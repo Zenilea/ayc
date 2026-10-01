@@ -5,9 +5,9 @@
   "packageManager": "pnpm@12.8.1",
   "scripts": {
     "lint": "pnpm -r --workspace-concurrency=1 lint",
-    "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
-    "test": "pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
-    "build": "pnpm --filter @ayc/web build",
+    "typecheck": "pnpm --filter @ayc/db build && pnpm -r --workspace-concurrency=1 typecheck",
+    "test": "pnpm --filter @ayc/db build && pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
+    "build": "pnpm --filter @ayc/db build && pnpm --filter @ayc/web build",
     "content:check": "pnpm --filter @ayc/content content:check",
     "e2e": "pnpm --filter @ayc/web e2e",
     "dev": "pnpm --filter @ayc/web dev",
@@ -27,5 +27,8 @@
   },
   "bin": {
     "ayc": "bin/ayc.mjs"
+  },
+  "dependencies": {
+    "@ayc/db": "workspace:*"
   }
 }

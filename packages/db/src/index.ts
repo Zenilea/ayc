@@ -5,7 +5,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
 import { migrate as drizzleMigrate } from 'drizzle-orm/pglite/migrator';
 import { eq } from 'drizzle-orm';
-import * as schema from './schema';
+import * as schema from './schema.js';
 
 export type AycDb = PgliteDatabase<typeof schema>;
 type DbState = { client: PGlite; db: AycDb; ready: Promise<void> };

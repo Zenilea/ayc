@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import os from 'node:os';
 import path from 'node:path';
-import { access, readdir, stat } from 'node:fs/promises';
+import { access, readdir, rm, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -117,9 +117,12 @@ async function backup(args) {
   const db = await import('@ayc/db');
   await db.getDb();
   await db.backup(directory);
-  const files = (await readdir(directory)).filter((name) => /^ayc-.*\.tar\.gz$/.test(name)).map(async (name) => ({ name, mtime: (await stat(path.join(directory, name))).mtimeMs }));
+  const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
+  const files = (await readdir(directory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && backupName.test(entry.name))
+    .map(async (entry) => ({ name: entry.name, mtime: (await stat(path.join(directory, entry.name))).mtimeMs }));
   const sorted = (await Promise.all(files)).sort((a, b) => b.mtime - a.mtime);
-  for (const old of sorted.slice(7)) await import('node:fs/promises').then(({ rm }) => rm(path.join(directory, old.name)));
+  for (const old of sorted.slice(7)) await rm(path.join(directory, old.name));
   console.log(`Backup created in ${directory}; retained ${Math.min(sorted.length, 7)} backup(s).`);
 }
 
