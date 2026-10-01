@@ -11,6 +11,31 @@ pass() { printf 'PASS %s\n' "$*"; }
 while IFS= read -r script; do bash -n "$script" || fail "bash -n $script"; done < <(find "$ROOT/scripts" -type f -name '*.sh' -print)
 pass 'bash -n on all shell scripts'
 
+# Exercise the same plist renderer used by install_agent without calling launchctl.
+. "$ROOT/scripts/lib.sh"
+RENDERED_PLIST="$TEST_ROOT/rendered-web.plist"
+RENDER_ROOT="$TEST_ROOT/render-root"
+RENDER_DATA="$TEST_ROOT/render-data"
+RENDER_PATH="$TEST_ROOT/render-bin:/usr/bin"
+render_plist "$ROOT/launchd/ai.ayc.web.plist.tmpl" "$RENDERED_PLIST" "$RENDER_ROOT" "$RENDER_DATA" "$RENDER_PATH"
+grep -Fq "$RENDER_ROOT/scripts/run-web.sh" "$RENDERED_PLIST" || fail 'plist renderer REPO_ROOT substitution'
+grep -Fq "$RENDER_PATH" "$RENDERED_PLIST" || fail 'plist renderer PATH substitution'
+grep -Fq "$RENDER_DATA/logs/web.log" "$RENDERED_PLIST" || fail 'plist renderer DATA_DIR substitution'
+if grep -Fq '{{' "$RENDERED_PLIST"; then fail 'plist renderer left an unsubstituted placeholder'; fi
+pass 'plist renderer substitutes REPO_ROOT, PATH, and DATA_DIR without launchctl'
+
+mkdir -p "$TEST_ROOT/setup-bin"
+cat > "$TEST_ROOT/setup-bin/launchctl" <<'LAUNCHCTL'
+#!/bin/sh
+exit 1
+LAUNCHCTL
+chmod +x "$TEST_ROOT/setup-bin/launchctl"
+if SETUP_OUTPUT="$(PATH="$TEST_ROOT/setup-bin:$PATH" bash "$ROOT/scripts/setup.sh" --no-pull 2>&1)"; then
+  fail 'setup continued without a loaded web LaunchAgent'
+fi
+printf '%s\n' "$SETUP_OUTPUT" | grep -Fq 'run scripts/install.sh first' || fail 'setup missing install instruction for unloaded LaunchAgent'
+pass 'setup stops clearly when ai.ayc.web is not loaded'
+
 # Build an isolated repo with a remote main and one unpublished commit.
 REMOTE="$TEST_ROOT/remote.git"
 FAKE_REPO="$TEST_ROOT/repo"

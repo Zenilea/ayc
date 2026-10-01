@@ -23,6 +23,28 @@ load_env() {
   fi
 }
 
+escape_sed_replacement() {
+  printf '%s' "$1" | sed 's/[\\&|]/\\&/g'
+}
+
+render_plist() {
+  local template="$1"
+  local output="$2"
+  local repository_root="$3"
+  local data_dir="$4"
+  local launch_path="$5"
+  local escaped_root
+  local escaped_data
+  local escaped_path
+  escaped_root="$(escape_sed_replacement "$repository_root")"
+  escaped_data="$(escape_sed_replacement "$data_dir")"
+  escaped_path="$(escape_sed_replacement "$launch_path")"
+  sed -e "s|{{REPO_ROOT}}|$escaped_root|g" \
+    -e "s|{{PATH}}|$escaped_path|g" \
+    -e "s|{{DATA_DIR}}|$escaped_data|g" "$template" > "$output"
+  chmod 600 "$output"
+}
+
 repo_root() {
   local source_path
   source_path="${BASH_SOURCE[0]}"

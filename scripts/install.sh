@@ -41,18 +41,14 @@ if [ ! -e "$ENV_FILE" ]; then
 fi
 chmod 600 "$ENV_FILE"
 load_env
-escape_sed() { printf '%s' "$1" | sed 's/[\\&|]/\\&/g'; }
-render() {
-  local template="$1" output="$2" escaped_root escaped_path escaped_data
-  escaped_root="$(escape_sed "$ROOT")"
-  escaped_path="$(escape_sed "${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}")"
-  escaped_data="$(escape_sed "$DATA_DIR")"
-  sed -e "s|{{REPO_ROOT}}|$escaped_root|g" -e "s|{{PATH}}|$escaped_path|g" -e "s|{{DATA_DIR}}|$escaped_data|g" "$template" > "$output"
-  chmod 600 "$output"
-}
 install_agent() {
-  local label="$1" template="$2" target="$AGENT_DIR/$label.plist"
-  render "$ROOT/launchd/$template" "$target"
+  local label
+  local template
+  local target
+  label="$1"
+  template="$2"
+  target="$AGENT_DIR/$label.plist"
+  render_plist "$ROOT/launchd/$template" "$target" "$ROOT" "$DATA_DIR" "${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
   launchctl bootout "$DOMAIN/$label" >/dev/null 2>&1 || true
   launchctl bootstrap "$DOMAIN" "$target"
   launchctl kickstart -k "$DOMAIN/$label"

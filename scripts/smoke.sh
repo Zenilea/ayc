@@ -21,7 +21,15 @@ FAILURES=0
 TMP_FILE="$(mktemp)"
 trap 'rm -f "$TMP_FILE"' EXIT
 check_http() {
-  local label="$1" path="$2" expected_status="$3" expected_text="${4:-}" status
+  local label
+  local path
+  local expected_status
+  local expected_text
+  local status
+  label="$1"
+  path="$2"
+  expected_status="$3"
+  expected_text="${4:-}"
   status="$(curl -sS -o "$TMP_FILE" -w '%{http_code}' "${OWNER_HEADER[@]}" "$BASE_URL$path" 2>/dev/null || true)"
   if [ "$status" = "$expected_status" ] && { [ -z "$expected_text" ] || grep -Fq "$expected_text" "$TMP_FILE"; }; then
     printf 'PASS %s\n' "$label"
