@@ -2,14 +2,15 @@
 
 import Link from 'next/link';
 import type { Course } from '@ayc/content';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { courseAccentVars } from '@/lib/course-view';
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { ProgressRing } from './ProgressRing';
 
 export function CourseCard({ course }: { course: Course }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   return (
-    <motion.div whileHover={reduceMotion ? undefined : { y: -4 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.18 }}>
+    <motion.div className="motion-safe-only" whileHover={reduceMotion ? undefined : { y: -4 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.18 }}>
       <Link href={`/c/${course.slug}`} className="group block h-full overflow-hidden rounded-card border border-line bg-paper shadow-card focus-visible:outline-offset-4">
         <div className="h-2" style={{ backgroundColor: courseAccentVars[course.slug] }} />
         <div className="flex min-h-40 items-center justify-between gap-4 p-5 sm:p-6">

@@ -12,7 +12,7 @@ export default async function HomePage() {
         <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-course-physics-tint px-3 py-1.5 text-sm font-bold text-ink"><span className="size-2 rounded-full bg-course-physics" aria-hidden="true" />A friendly place to learn</p>
         <h1 id="home-title" className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Ace Your Classes</h1>
         <p className="mt-4 max-w-xl text-lg leading-8 text-muted">Build confidence one clear idea and one small win at a time.</p>
-        <a href="#courses" className="mt-7 inline-flex min-h-12 items-center rounded-control bg-ink px-5 font-semibold text-white hover:bg-slate-700">Pick a course<span className="ml-3" aria-hidden="true">↓</span></a>
+        <a href="#courses" className="mt-7 inline-flex min-h-12 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700">Pick a course<span className="ml-3" aria-hidden="true">↓</span></a>
       </div>
       <div className="pointer-events-none absolute -right-12 -top-10 hidden size-72 rounded-full border-[28px] border-course-psychology-tint sm:block" aria-hidden="true"><div className="absolute inset-8 rounded-full border-[18px] border-course-biology-tint" /></div>
     </section>

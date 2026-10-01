@@ -11,7 +11,7 @@ export function VideoTabs({ videos }: { videos: VideoItem[] }) {
   const start = video.startSeconds ?? 0;
   return <section className="rounded-card border border-line bg-paper p-4 shadow-card sm:p-6" aria-label="Lesson videos">
     <div role="tablist" aria-label="Videos" className="mb-4 flex gap-2 overflow-x-auto pb-1">
-      {videos.map((item, index) => <button key={item.youtubeId} id={`video-tab-${index}`} type="button" role="tab" aria-selected={selected === index} aria-controls="video-panel" onClick={() => setSelected(index)} className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${selected === index ? 'bg-ink text-white' : 'bg-soft text-ink hover:bg-line'}`}>Video {index + 1}</button>)}
+      {videos.map((item, index) => <button key={item.youtubeId} id={`video-tab-${index}`} type="button" role="tab" aria-selected={selected === index} aria-controls="video-panel" onClick={() => setSelected(index)} className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${selected === index ? 'bg-primary text-primary-foreground' : 'bg-soft text-ink hover:bg-line'}`}>Video {index + 1}</button>)}
     </div>
     <div id="video-panel" role="tabpanel" aria-labelledby={`video-tab-${selected}`}>
       <div className="aspect-video overflow-hidden rounded-panel bg-ink"><iframe className="size-full" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}?start=${start}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>

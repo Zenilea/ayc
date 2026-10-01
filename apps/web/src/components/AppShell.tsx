@@ -17,7 +17,7 @@ export function AppShell({ courses, children }: { courses: Course[]; children: R
                 {courses.map((course) => <Link key={course.slug} className="flex min-h-11 items-center rounded-control px-3 text-sm hover:bg-soft" href={`/c/${course.slug}`}>{course.title}</Link>)}
               </div>
             </details>
-            <Link className="hidden min-h-11 items-center rounded-control px-3 text-sm font-semibold hover:bg-soft sm:flex" href="/me">My learning</Link>
+            <Link aria-label="My learning" className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold hover:bg-soft" href="/me">My learning</Link>
           </nav>
         </div>
       </header>

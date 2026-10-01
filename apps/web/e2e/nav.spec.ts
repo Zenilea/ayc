@@ -9,6 +9,12 @@ test('home shows four course cards and the shared footer', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Pick a course' })).toBeVisible();
   await expect(page.locator('#courses a')).toHaveCount(4);
   await expect(page.getByText(disclaimer)).toBeVisible();
+  const heroButtonStyle = await page.locator('a[href="#courses"]').evaluate((element) => {
+    const style = window.getComputedStyle(element);
+    return { color: style.color, backgroundColor: style.backgroundColor, opacity: style.opacity };
+  });
+  expect(heroButtonStyle.color).not.toBe(heroButtonStyle.backgroundColor);
+  expect(heroButtonStyle.opacity).toBe('1');
 });
 
 test('walks from home through psychology to practice', async ({ page }) => {
@@ -51,6 +57,7 @@ test('key learning pages fit mobile and desktop viewports', async ({ page }) => 
       await page.goto(path);
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth, `${path} overflows at ${width}px`).toBeLessThanOrEqual(width);
+      if (width === 390) await expect(page.getByRole('link', { name: 'My learning' })).toBeVisible();
     }
   }
 });

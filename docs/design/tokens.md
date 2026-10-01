@@ -7,7 +7,8 @@ Phase 1 establishes a provisional token set for the web app. The single source o
 | Display font | Nunito, loaded with `next/font/google`, for headings and display labels |
 | Body font | Inter, loaded with `next/font/google`, for paragraph and interface text |
 | Base background | Cream `#FFFBF5`; paper surfaces are white |
-| Ink / muted text | `#1F2933` / `#6B7280` |
+| Ink / muted text | `#1F2933` / `#5B6472` |
+| Primary button | Ink `#1F2933` with cream foreground `#FFFBF5` |
 | Radii | Control 12 px, panel 16 px, card 24 px |
 | Physics 1 | Teal `#0F9D8F`; surface tint `#E7F5F2` |
 | Biology | Green `#3E9B4F`; surface tint `#ECF6ED` |
@@ -19,4 +20,4 @@ Phase 1 establishes a provisional token set for the web app. The single source o
 
 Course accent and tint aliases (`--course-<slug>` and `--course-<slug>-tint`) are declared beside the theme tokens. Apply `.course-<slug>` to a route container to set its accent context. Keep text on accent tints in ink or muted colors to preserve contrast.
 
-Framer Motion is limited to card hover lift and progress-ring fill. Both use `useReducedMotion`, and CSS removes transitions and smooth scrolling under `prefers-reduced-motion: reduce`.
+Framer Motion is limited to card hover lift and progress-ring fill. Both use the `usePrefersReducedMotion` media-query subscription, and CSS removes transitions and smooth scrolling under `prefers-reduced-motion: reduce`.
