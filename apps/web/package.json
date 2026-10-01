@@ -1,16 +1,17 @@
 {
   "name": "@ayc/web",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 8790",
     "build": "next build",
-    "start": "node scripts/start.mjs",
+    "start": "HOSTNAME=127.0.0.1 PORT=${PORT:-8790} node .next/standalone/apps/web/server.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "postbuild": "rm -rf .next/standalone/apps/web/.next/static .next/standalone/apps/web/public && mkdir -p .next/standalone/apps/web/.next && cp -R .next/static .next/standalone/apps/web/.next/static && if [ -d public ]; then cp -R public .next/standalone/apps/web/public; fi"
   },
   "dependencies": {
     "@ayc/content": "workspace:*",

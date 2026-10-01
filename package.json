@@ -1,16 +1,17 @@
 {
   "name": "ayc",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.8.1",
   "scripts": {
     "lint": "pnpm -r --workspace-concurrency=1 lint",
     "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
-    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test": "pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
     "build": "pnpm --filter @ayc/web build",
     "content:check": "pnpm --filter @ayc/content content:check",
     "e2e": "pnpm --filter @ayc/web e2e",
-    "dev": "pnpm --filter @ayc/web dev"
+    "dev": "pnpm --filter @ayc/web dev",
+    "test:scripts": "bash scripts/test/run.sh"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -23,5 +24,8 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.71.0",
     "vitest": "5.0.3"
+  },
+  "bin": {
+    "ayc": "bin/ayc.mjs"
   }
 }
