@@ -1,6 +1,6 @@
 # Mac Mini operations
 
-AYC runs as a per-user macOS LaunchAgent on the Mini. The web server listens only on `127.0.0.1:8790`; Tailscale Serve publishes it on HTTPS port `8443`. The existing app using ports `80` and `443` is not managed by AYC.
+AYC runs as a per-user macOS LaunchAgent on the Mini. The production web server listens only on `127.0.0.1:8790`; development and Playwright use `127.0.0.1:8795`. Tailscale Serve publishes production on HTTPS port `8443`. The existing app using ports `80` and `443` is not managed by AYC.
 
 ## Install
 
@@ -21,7 +21,7 @@ The installer creates `~/.config/ayc/ayc.env` only if it does not exist, sets th
 | `AUTH_MODE` | Authentication mode; Tailscale mode trusts the proxy login header | `tailscale` |
 | `AYC_OWNER_EMAIL` | Owner email allowed by the Tailscale auth middleware | Empty; set before use |
 | `AYC_DATA_DIR` | PGlite database directory (database files live under `pg/`) | `~/.local/share/ayc` |
-| `PORT` | Local web listener port | `8790` |
+| `PORT` | Local web listener port for the production LaunchAgent | `8790` |
 | `AYC_VAULT_DIR` | Optional Obsidian vault root for nightly docs sync | Empty; sync is skipped |
 | `AYC_PUBLIC_URL` | Public smoke-check URL | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
 
@@ -57,11 +57,22 @@ pnpm exec ayc backup --dir ~/ayc-backups
 
 | Port | Service | Binding/publication |
 | --- | --- | --- |
-| `8790` | AYC web | `127.0.0.1` only |
+| `8790` | AYC production web | `127.0.0.1` only; reserved for the LaunchAgent |
+| `8795` | AYC development and Playwright | `127.0.0.1` only; never reused by Playwright |
 | `8791` | Tutor bridge (future) | Reserved for a later phase |
 | `8792` | Tutor bridge login (future) | Reserved for a later phase |
 | `8443` | Public AYC HTTPS | Tailscale Serve to `127.0.0.1:8790` |
 | `80`, `443` | Another app on this node | Leave unchanged |
+
+`pnpm dev` defaults to port `8795`; Playwright starts its own server on `8795` and always disables server reuse. Keep `8790` for the production LaunchAgent only.
+
+## Troubleshooting
+
+The standalone Next.js process may be named `next-server`, so `pkill -f server.js` may not find it. To identify the process listening on the production port, run:
+
+```sh
+lsof -nP -iTCP:8790 -sTCP:LISTEN
+```
 
 ## Logs and nightly doc sync
 

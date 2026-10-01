@@ -10,6 +10,7 @@ pass() { printf 'PASS %s\n' "$*"; }
 
 while IFS= read -r script; do bash -n "$script" || fail "bash -n $script"; done < <(find "$ROOT/scripts" -type f -name '*.sh' -print)
 pass 'bash -n on all shell scripts'
+bash "$ROOT/scripts/test/ports.sh"
 
 # Exercise the same plist renderer used by install_agent without calling launchctl.
 . "$ROOT/scripts/lib.sh"

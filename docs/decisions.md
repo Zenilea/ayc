@@ -10,3 +10,4 @@
 8. 2026-10-01 Learning objectives paraphrased, linked to the CED; AP® trademark disclaimer in the footer; videos embed-only with link-out, YouTube IDs stored, titles via oEmbed.
 9. 2026-10-01 Own documents importer: the user drops PDFs, notes and question sets into Courses/AP <course>/ in their Obsidian vault; imported material is owner-scoped and never committed.
 10. 2026-10-01 Ports: web 8790, tutor bridge 8791, bridge login 8792, published via tailscale serve --https=8443 (443 belongs to another app).
+12. 2026-10-01 Dev and e2e run on port 8795; 8790 is reserved for the LaunchAgent; Playwright never reuses an existing server.

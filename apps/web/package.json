@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 8790",
+    "dev": "next dev -H 127.0.0.1 -p ${PORT:-8795}",
     "build": "next build",
     "start": "HOSTNAME=127.0.0.1 PORT=${PORT:-8790} node .next/standalone/apps/web/server.js",
     "lint": "eslint .",
