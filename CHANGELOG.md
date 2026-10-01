@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-10-01
+
 ### Added
 - Phase 0 workspace, route skeleton, course catalog, content validation, embedded database, CI, and architecture documentation.
 
