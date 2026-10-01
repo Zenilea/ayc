@@ -9,8 +9,8 @@
     "test": "pnpm --filter @ayc/db build && pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
     "build": "pnpm --filter @ayc/db build && pnpm --filter @ayc/web build",
     "content:check": "pnpm --filter @ayc/content content:check",
-    "curate:videos": "pnpm --filter @ayc/content exec tsx bin/discover-videos.ts",
-    "content:promote": "pnpm --filter @ayc/content exec tsx bin/promote.ts",
+    "curate:videos": "pnpm --filter @ayc/db build && pnpm --filter @ayc/content exec tsx bin/discover-videos.ts",
+    "content:promote": "pnpm --filter @ayc/db build && pnpm --filter @ayc/content exec tsx bin/promote.ts",
     "e2e": "pnpm --filter @ayc/web e2e",
     "dev": "pnpm --filter @ayc/web dev",
     "test:scripts": "bash scripts/test/run.sh"
