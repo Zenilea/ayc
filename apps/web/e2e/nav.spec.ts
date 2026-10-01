@@ -40,7 +40,8 @@ test('all 31 course units have a welcoming unit page', async ({ page }) => {
     await expect(page.locator('ol li')).toHaveCount(count);
     await page.goto(`/c/${slug}/u/1`);
     await expect(page.getByRole('heading', { name: /Unit 1|Kinematics|Chemistry of Life|Limits and Continuity|Biological Bases of Behavior/ }).first()).toBeVisible();
-    if (slug !== 'psychology') await expect(page.getByRole('heading', { name: 'Topics for this unit arrive soon' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Explore the topics' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^1\.1\b/ }).first()).toBeVisible();
   }
 });
 

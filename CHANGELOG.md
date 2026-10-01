@@ -6,6 +6,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-10-01
+
+### Added
+- Phase 2: full unit and topic structure for AP Physics 1, AP Biology, AP Calculus BC and AP Psychology (249 topics, exam weights, paraphrased objectives, key ideas) from the official Course and Exam Descriptions.
+
 ### Added
 - Phase 1 learning UI: shared tokenized design system, responsive shell, course and unit paths, topic and practice views, and friendly placeholders across all 31 units.
 - Added the AP Psychology 1.1 sample topic, KaTeX key-idea rendering, cached YouTube metadata support, progress stubs, and accessibility/navigation coverage.
