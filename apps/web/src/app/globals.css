@@ -41,21 +41,33 @@
   --course-psychology-tint: var(--color-course-psychology-tint);
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
-a { color: inherit; text-decoration: none; }
-button, summary, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--focus-accent, var(--color-course-physics)); outline-offset: 3px; }
-.font-display { font-family: var(--font-display); }
-.course-physics-1 { --focus-accent: var(--course-physics-1); --course-accent: var(--course-physics-1); --course-tint: var(--course-physics-1-tint); }
-.course-biology { --focus-accent: var(--course-biology); --course-accent: var(--course-biology); --course-tint: var(--course-biology-tint); }
-.course-calculus-bc { --focus-accent: var(--course-calculus-bc); --course-accent: var(--course-calculus-bc); --course-tint: var(--course-calculus-bc-tint); }
-.course-psychology { --focus-accent: var(--course-psychology); --course-accent: var(--course-psychology); --course-tint: var(--course-psychology-tint); }
-.tutor-dialog { position: fixed; inset: auto 1rem 1rem auto; margin: 0; width: min(420px, calc(100vw - 2rem)); max-height: min(70vh, 520px); border: 1px solid var(--color-line); border-radius: 24px; padding: 1.5rem; color: var(--color-ink); box-shadow: var(--shadow-float); }
-.tutor-dialog::backdrop { background: rgb(31 41 51 / 24%); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .motion-safe-only { animation: none !important; transition: none !important; }
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
+  a { color: inherit; text-decoration: none; }
+  button, summary, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--focus-accent, var(--color-course-physics)); outline-offset: 3px; }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-display); }
+  .course-physics-1 { --focus-accent: var(--course-physics-1); --course-accent: var(--course-physics-1); --course-tint: var(--course-physics-1-tint); }
+  .course-biology { --focus-accent: var(--course-biology); --course-accent: var(--course-biology); --course-tint: var(--course-biology-tint); }
+  .course-calculus-bc { --focus-accent: var(--course-calculus-bc); --course-accent: var(--course-calculus-bc); --course-tint: var(--course-calculus-bc-tint); }
+  .course-psychology { --focus-accent: var(--course-psychology); --course-accent: var(--course-psychology); --course-tint: var(--course-psychology-tint); }
+  .tutor-dialog { position: fixed; inset: auto 1rem 1rem auto; margin: 0; width: min(420px, calc(100vw - 2rem)); max-height: min(70vh, 520px); border: 1px solid var(--color-line); border-radius: 24px; padding: 1.5rem; color: var(--color-ink); box-shadow: var(--shadow-float); }
+  .tutor-dialog::backdrop { background: rgb(31 41 51 / 24%); }
+}
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .motion-safe-only { animation: none !important; transition: none !important; }
+  }
 }
