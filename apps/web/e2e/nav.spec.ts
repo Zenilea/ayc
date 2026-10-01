@@ -1,18 +1,66 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-const courses = [
-  ['physics-1', 8], ['biology', 8], ['calculus-bc', 10], ['psychology', 5],
-] as const;
-test('home shows four course cards', async ({ page }) => {
+
+const disclaimer = 'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.';
+
+test('home shows four course cards and the shared footer', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Ace Your Classes' })).toBeVisible();
-  await expect(page.getByRole('link').filter({ hasText: 'AP ' })).toHaveCount(4);
+  await expect(page.getByRole('heading', { name: 'Pick a course' })).toBeVisible();
+  await expect(page.locator('#courses a')).toHaveCount(4);
+  await expect(page.getByText(disclaimer)).toBeVisible();
 });
-for (const [slug, count] of courses) {
-  test(`${slug} lists its units and opens the first unit`, async ({ page }) => {
+
+test('walks from home through psychology to practice', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /AP Psychology/ }).click();
+  await page.getByRole('link', { name: /Unit 1 Biological Bases of Behavior/ }).click();
+  await page.getByRole('link', { name: /1\.1 Interaction of Heredity and Environment/ }).click();
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('1.1')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { name: 'No video picked yet' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ask the tutor' })).toBeVisible();
+  await expect(page.getByText(disclaimer)).toBeVisible();
+  await page.getByRole('link', { name: 'Practice this topic' }).click();
+  await expect(page.getByRole('heading', { name: /Practice · Interaction of Heredity and Environment/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'AP Psychology past exam questions' })).toBeVisible();
+  await expect(page.getByText(disclaimer)).toBeVisible();
+});
+
+test('all 31 course units have a welcoming unit page', async ({ page }) => {
+  const courses = [['physics-1', 8], ['biology', 8], ['calculus-bc', 10], ['psychology', 5]] as const;
+  for (const [slug, count] of courses) {
     await page.goto(`/c/${slug}`);
     await expect(page.locator('ol li')).toHaveCount(count);
     await page.goto(`/c/${slug}/u/1`);
-    await expect(page.getByRole('heading', { name: /Unit 1:/ })).toBeVisible();
-    await expect(page.getByText('Topics arrive in Phase 2')).toBeVisible();
-  });
-}
+    await expect(page.getByRole('heading', { name: /Unit 1|Kinematics|Chemistry of Life|Limits and Continuity|Biological Bases of Behavior/ }).first()).toBeVisible();
+    if (slug !== 'psychology') await expect(page.getByRole('heading', { name: 'Topics for this unit arrive soon' })).toBeVisible();
+  }
+});
+
+test('supports reduced motion for progress rings', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[role="img"][aria-label*="progress"]').first()).toHaveAttribute('data-reduced-motion', 'true');
+});
+
+test('key learning pages fit mobile and desktop viewports', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/', '/c/psychology', '/c/psychology/u/1', '/c/psychology/u/1/t/1.1', '/c/psychology/u/1/t/1.1/practice']) {
+      await page.goto(path);
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(documentWidth, `${path} overflows at ${width}px`).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('home, course, unit, topic, and practice have no serious or critical axe violations', async ({ page }) => {
+  const paths = ['/', '/c/psychology', '/c/psychology/u/1', '/c/psychology/u/1/t/1.1', '/c/psychology/u/1/t/1.1/practice'];
+  for (const path of paths) {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page }).analyze();
+    const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+    expect(seriousOrCritical, `${path}: ${JSON.stringify(seriousOrCritical)}`).toEqual([]);
+  }
+});

@@ -1,6 +1,23 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCourse } from '@ayc/content';
-import { Badge } from '@/components/ui/badge';
+import { UnitPath } from '@/components/UnitPath';
+
 export const dynamic = 'force-dynamic';
-export default async function CoursePage({ params }: { params: Promise<{course:string}> }) { const {course:slug}=await params; const course=await getCourse(slug); if(!course) notFound(); return <><p className="mb-3 font-semibold" style={{color:`var(--${course.slug})`}}>Course</p><h1 className="mb-7 text-3xl font-bold">{course.title}</h1><ol className="space-y-3">{course.units.map((unit)=><li key={unit.number}><Link className="flex min-h-16 items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 hover:border-slate-300" href={`/c/${course.slug}/u/${unit.number}`}><span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-100 font-semibold">{unit.number}</span><span className="flex-1 font-medium">{unit.title}</span>{unit.examWeight&&<Badge>{unit.examWeight}</Badge>}</Link></li>)}</ol></>; }
+
+export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {
+  const { course: slug } = await params;
+  const course = await getCourse(slug);
+  if (!course) notFound();
+  return <div className={`course-${course.slug}`}>
+    <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
+      <div className="h-2.5 bg-[var(--course-accent)]" />
+      <div className="px-5 py-7 sm:px-8 sm:py-9">
+        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">Your course path</p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{course.title}</h1>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">Take it one unit at a time. Every step is a chance to understand something new.</p>
+      </div>
+    </section>
+    <div className="mb-5 flex items-end justify-between gap-3"><div><h2 className="font-display text-2xl font-extrabold">Your unit path</h2><p className="mt-1 text-sm text-muted">{course.units.length} units · Start anywhere</p></div><span className="rounded-full bg-[var(--course-tint)] px-3 py-2 text-xs font-bold text-ink">0% explored</span></div>
+    <UnitPath course={course} />
+  </div>;
+}

@@ -6,6 +6,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Phase 1 learning UI: shared tokenized design system, responsive shell, course and unit paths, topic and practice views, and friendly placeholders across all 31 units.
+- Added the AP Psychology 1.1 sample topic, KaTeX key-idea rendering, cached YouTube metadata support, progress stubs, and accessibility/navigation coverage.
+
 ## [0.0.1] - 2026-10-01
 
 ### Added
