@@ -1,0 +1,15 @@
+import { describe, expect, it } from 'vitest';
+import { getCourse, getTopic, getUnit, loadCourses } from '../src/index.js';
+describe('content loader', () => {
+  it('loads all 31 ordered units', async () => {
+    const courses = await loadCourses();
+    expect(courses).toHaveLength(4);
+    expect(courses.reduce((sum, course) => sum + course.units.length, 0)).toBe(31);
+    expect(courses.find((course) => course.slug === 'physics-1')?.units[0]?.number).toBe(1);
+  });
+  it('looks up course and unit and returns no missing topic', async () => {
+    expect((await getCourse('biology'))?.title).toBe('AP Biology');
+    expect((await getUnit('biology', 1))?.title).toBe('Chemistry of Life');
+    expect(await getTopic('biology', '1.1')).toBeUndefined();
+  });
+});
