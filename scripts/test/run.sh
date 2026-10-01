@@ -36,6 +36,81 @@ fi
 printf '%s\n' "$SETUP_OUTPUT" | grep -Fq 'run scripts/install.sh first' || fail 'setup missing install instruction for unloaded LaunchAgent'
 pass 'setup stops clearly when ai.ayc.web is not loaded'
 
+# Run setup against a disposable checkout with command shims to verify commit ordering.
+SETUP_REPO="$TEST_ROOT/setup-repo"
+SETUP_HOME="$TEST_ROOT/setup-home"
+SETUP_BIN="$TEST_ROOT/setup-bin-loaded"
+SETUP_ORDER="$TEST_ROOT/setup-order.log"
+SETUP_SHA='abc1234'
+mkdir -p "$SETUP_REPO/scripts" "$SETUP_REPO/apps/web/.next/static" "$SETUP_HOME" "$SETUP_BIN"
+cp "$ROOT/scripts/lib.sh" "$ROOT/scripts/setup.sh" "$ROOT/scripts/smoke.sh" "$SETUP_REPO/scripts/"
+touch "$SETUP_REPO/apps/web/.next/static/fixture.js"
+cat > "$SETUP_BIN/launchctl" <<'LAUNCHCTL'
+#!/bin/sh
+if [ "${1:-}" = print ]; then
+  printf 'print\n' >> "$AYC_SETUP_ORDER"
+  exit 0
+fi
+if [ "${1:-}" = kickstart ]; then
+  commit_file="$HOME/.config/ayc/commit"
+  [ -s "$commit_file" ] || exit 2
+  printf 'kickstart:%s\n' "$(cat "$commit_file")" >> "$AYC_SETUP_ORDER"
+  exit 0
+fi
+exit 1
+LAUNCHCTL
+cat > "$SETUP_BIN/pnpm" <<'PNPM'
+#!/bin/sh
+printf 'pnpm %s\n' "$*" >> "$AYC_SETUP_ORDER"
+PNPM
+cat > "$SETUP_BIN/git" <<'GIT'
+#!/bin/sh
+case "$*" in
+  *'rev-parse --short HEAD'*) printf '%s\n' "$AYC_SETUP_SHA" ;;
+  *) exit 1 ;;
+esac
+GIT
+cat > "$SETUP_BIN/curl" <<'CURL'
+#!/bin/sh
+output_file=''
+write_status=0
+url=''
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -o) output_file="$2"; shift 2; continue ;;
+    -w) write_status=1; shift 2; continue ;;
+    -H) shift 2; continue ;;
+    http*) url="$1" ;;
+  esac
+  shift
+done
+case "$url" in
+  */api/health) body="{\"ok\":true,\"db\":\"ok\",\"commit\":\"$AYC_SETUP_SHA\"}" ;;
+  */c/physics-1) body='Physics 1' ;;
+  */) body='Ace Your Classes' ;;
+  *) exit 22 ;;
+esac
+if [ -n "$output_file" ]; then printf '%s' "$body" > "$output_file"; else printf '%s' "$body"; fi
+if [ "$write_status" -eq 1 ]; then printf '200'; fi
+CURL
+cat > "$SETUP_BIN/tailscale" <<'TAILSCALE'
+#!/bin/sh
+if [ "${1:-}" = serve ] && [ "${2:-}" = status ]; then printf 'https://fixture.ts.net:8443\n'; exit 0; fi
+exit 1
+TAILSCALE
+chmod +x "$SETUP_BIN/launchctl" "$SETUP_BIN/pnpm" "$SETUP_BIN/git" "$SETUP_BIN/curl" "$SETUP_BIN/tailscale"
+if SETUP_OUTPUT="$(PATH="$SETUP_BIN:$PATH" HOME="$SETUP_HOME" AYC_ENV_FILE="$TEST_ROOT/config/no-env" AYC_PUBLIC_URL='http://127.0.0.1:8790' AYC_OWNER_EMAIL='owner@example.test' AYC_SETUP_ORDER="$SETUP_ORDER" AYC_SETUP_SHA="$SETUP_SHA" bash "$SETUP_REPO/scripts/setup.sh" --no-pull 2>&1)"; then
+  :
+else
+  printf '%s\n' "$SETUP_OUTPUT" >&2
+  fail 'setup ordering fixture failed'
+fi
+grep -Fq "kickstart:$SETUP_SHA" "$SETUP_ORDER" || fail 'setup did not write commit before kickstart'
+printf '%s\n' "$SETUP_OUTPUT" | grep -Fq "Deployed short SHA: $SETUP_SHA" || fail 'setup did not print deployed short SHA'
+printf '%s\n' "$SETUP_OUTPUT" | grep -Fq "Health JSON commit: $SETUP_SHA" || fail 'setup did not print health commit'
+printf '%s\n' "$SETUP_OUTPUT" | grep -Fq 'Commit status: MATCH' || fail 'setup did not report matching commits'
+pass 'setup writes commit before kickstart and reports deployed/health commits'
+
 # Build an isolated repo with a remote main and one unpublished commit.
 REMOTE="$TEST_ROOT/remote.git"
 FAKE_REPO="$TEST_ROOT/repo"
@@ -74,11 +149,13 @@ pass 'doc-sync --dry-run prints all three steps and leaves vault/remote unchange
 
 # Start an HTTP fixture bound only to loopback, then exercise smoke.sh.
 PORT_FILE="$TEST_ROOT/port"
+REQUEST_LOG="$TEST_ROOT/requests.log"
 node -e '
 const http=require("node:http");
-const server=http.createServer((req,res)=>{if(req.url==="/api/health"){res.setHeader("content-type","application/json");res.end(JSON.stringify({ok:true,db:"ok"}));}else if(req.url==="/"){res.end("Ace Your Classes");}else if(req.url==="/c/physics-1"){res.end("Physics 1");}else{res.statusCode=404;res.end("missing");}});
+const fs=require("node:fs");
+const server=http.createServer((req,res)=>{if(req.url==="/api/health"){res.setHeader("content-type","application/json");res.end(JSON.stringify({ok:true,db:"ok"}));}else if(req.url==="/"||req.url==="/c/physics-1"){fs.appendFileSync(process.argv[2],(req.headers["tailscale-user-login"]||"<none>")+"\n");res.end(req.url==="/"?"Ace Your Classes":"Physics 1");}else{res.statusCode=404;res.end("missing");}});
 server.listen(0,"127.0.0.1",()=>{require("node:fs").writeFileSync(process.argv[1],String(server.address().port));});
-' "$PORT_FILE" &
+' "$PORT_FILE" "$REQUEST_LOG" &
 SERVER_PID=$!
 for _ in $(seq 1 50); do [ -s "$PORT_FILE" ] && break; sleep 0.1; done
 if [ -s "$PORT_FILE" ]; then
@@ -94,6 +171,13 @@ TS
   else
     fail 'smoke.sh against loopback fixture'
   fi
+  grep -Fq 'owner@example.test' "$REQUEST_LOG" || fail 'smoke.sh owner-header path did not send Tailscale-User-Login'
+  if (unset AYC_OWNER_EMAIL; PATH="$TEST_ROOT/fake-bin:$PATH" AYC_ENV_FILE="$TEST_ROOT/config/missing" bash "$ROOT/scripts/smoke.sh" "http://127.0.0.1:$(cat "$PORT_FILE")"); then
+    pass 'smoke.sh against fixture with empty owner-header array'
+  else
+    fail 'smoke.sh against fixture with empty owner-header array'
+  fi
+  grep -Fq '<none>' "$REQUEST_LOG" || fail 'smoke.sh no-header path unexpectedly sent Tailscale-User-Login'
 else
   printf 'SKIP smoke.sh loopback fixture: sandbox did not allow binding to 127.0.0.1\n'
 fi

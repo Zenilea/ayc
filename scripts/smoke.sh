@@ -30,7 +30,7 @@ check_http() {
   path="$2"
   expected_status="$3"
   expected_text="${4:-}"
-  status="$(curl -sS -o "$TMP_FILE" -w '%{http_code}' "${OWNER_HEADER[@]}" "$BASE_URL$path" 2>/dev/null || true)"
+  status="$(curl -sS -o "$TMP_FILE" -w '%{http_code}' ${OWNER_HEADER[@]+"${OWNER_HEADER[@]}"} "$BASE_URL$path" 2>/dev/null || true)"
   if [ "$status" = "$expected_status" ] && { [ -z "$expected_text" ] || grep -Fq "$expected_text" "$TMP_FILE"; }; then
     printf 'PASS %s\n' "$label"
   else

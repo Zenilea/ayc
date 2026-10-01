@@ -59,3 +59,12 @@ if [ "$publish_https" -eq 1 ]; then
   "$TS" serve --bg --https=8443 http://127.0.0.1:8790
 fi
 "$SCRIPT_DIR/smoke.sh"
+HEALTH_JSON="$(curl -fsS http://127.0.0.1:8790/api/health)" || die "could not read deployed health commit"
+HEALTH_COMMIT="$(printf '%s' "$HEALTH_JSON" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(String(JSON.parse(s).commit ?? ""))}catch{process.exit(1)}})')" || die "health endpoint returned invalid JSON"
+log "Deployed short SHA: $SHORT_SHA"
+log "Health JSON commit: $HEALTH_COMMIT"
+if [ "$SHORT_SHA" = "$HEALTH_COMMIT" ]; then
+  log "Commit status: MATCH"
+else
+  log "WARNING: deployed short SHA and health commit do not match"
+fi
