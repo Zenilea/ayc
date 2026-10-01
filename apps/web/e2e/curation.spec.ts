@@ -1,0 +1,28 @@
+import { expect, test } from '@playwright/test';
+
+test('owner can approve a candidate and flag it from its topic page', async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/**', (route) => route.abort());
+  const seeded = await page.request.post('/api/test/seed-curation');
+  expect(seeded.ok()).toBeTruthy();
+  const candidate = await seeded.json() as { youtubeId: string };
+  await page.goto('/curate');
+  await expect(page.getByRole('heading', { name: 'Curate videos' })).toBeVisible();
+  await page.locator('article').filter({ has: page.locator(`iframe[src*="${candidate.youtubeId}"]`) }).getByRole('button', { name: /Approve/ }).click();
+  await expect(page.getByText('Nothing waiting for review')).toBeVisible();
+  await page.goto('/c/biology/u/1/t/1.1');
+  await expect(page.getByRole('heading', { name: 'Video' })).toBeVisible();
+  await page.getByRole('link', { name: 'Something off with this video?' }).click();
+  await expect(page.getByText('No video picked yet')).toBeVisible();
+});
+
+test('manual add approves a video immediately', async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/**', (route) => route.abort());
+  const manualId = crypto.randomUUID().replaceAll('-', '').slice(0, 11);
+  await page.goto('/curate');
+  await page.getByLabel('Course').selectOption('biology');
+  await page.getByLabel('Topic').selectOption('1.1');
+  await page.getByLabel('YouTube URL or ID').fill(manualId);
+  await page.getByRole('button', { name: 'Add approved video' }).click();
+  await page.goto('/c/biology/u/1/t/1.1');
+  await expect(page.getByRole('heading', { name: 'Video' })).toBeVisible();
+});

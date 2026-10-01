@@ -10,6 +10,6 @@ describe('content loader', () => {
   it('looks up course and unit and returns no missing topic', async () => {
     expect((await getCourse('biology'))?.title).toBe('AP Biology');
     expect((await getUnit('biology', 1))?.title).toBe('Chemistry of Life');
-    expect(await getTopic('biology', '1.1')).toBeUndefined();
+    expect(await getTopic('biology', '99.99')).toBeUndefined();
   });
 });

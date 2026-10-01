@@ -6,6 +6,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Phase 3 video curation queue, owner review UI, flags and approved-video overlay.
+- YouTube discovery and idempotent content promotion scripts, with an allowlisted channel configuration.
+
 ## [0.1.0] - 2026-10-01
 
 ### Added

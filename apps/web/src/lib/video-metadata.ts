@@ -4,6 +4,7 @@ const CACHE_TTL = 24 * 60 * 60 * 1000;
 const cache = new Map<string, { expiresAt: number; value: Promise<VideoMetadata> }>();
 
 async function fetchMetadata(youtubeId: string): Promise<VideoMetadata> {
+  if (process.env.AYC_DISABLE_EXTERNAL_METADATA === '1') return { title: 'Video', channel: 'Video' };
   try {
     const response = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${youtubeId}`)}&format=json`);
     if (!response.ok) return { title: 'Video', channel: 'Video' };

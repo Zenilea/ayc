@@ -41,3 +41,4 @@ export async function backup(dir: string): Promise<void> {
   await writeFile(path.join(dir, `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`), new Uint8Array(await dump.arrayBuffer()));
 }
 export { schema };
+export * from './curation.js';

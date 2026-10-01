@@ -1,5 +1,33 @@
-import { boolean, jsonb, pgEnum, pgTable, primaryKey, timestamp, uuid, text } from 'drizzle-orm/pg-core';
+import { boolean, check, index, jsonb, pgEnum, pgTable, primaryKey, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
 export const progressStatus = pgEnum('progress_status', ['not_started', 'in_progress', 'mastered']);
 export const users = pgTable('users', { id: uuid('id').defaultRandom().primaryKey(), email: text('email').notNull().unique(), displayName: text('display_name'), createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow() });
 export const topicProgress = pgTable('topic_progress', { userId: uuid('user_id').notNull().references(() => users.id), course: text('course').notNull(), topicId: text('topic_id').notNull(), status: progressStatus('status').notNull().default('not_started'), updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow() }, (table) => [primaryKey({ columns: [table.userId, table.course, table.topicId] })]);
 export const attempts = pgTable('attempts', { id: uuid('id').defaultRandom().primaryKey(), userId: uuid('user_id').notNull().references(() => users.id), course: text('course').notNull(), topicId: text('topic_id').notNull(), questionId: text('question_id').notNull(), answer: jsonb('answer').notNull(), correct: boolean('correct'), createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow() });
+export const curationQueue = pgTable('curation_queue', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  course: text('course').notNull(),
+  topicId: text('topic_id').notNull(),
+  kind: text('kind').notNull().default('video'),
+  payload: jsonb('payload').$type<{ youtubeId: string; startSeconds?: number; channelHint?: string; source: 'api' | 'playlist' | 'manual'; note?: string; query?: string }>().notNull(),
+  status: text('status').notNull().default('pending'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  decidedAt: timestamp('decided_at', { withTimezone: true }),
+  decidedBy: text('decided_by'),
+}, (table) => [
+  check('curation_queue_kind_check', sql`${table.kind} in ('video')`),
+  check('curation_queue_status_check', sql`${table.status} in ('pending', 'approved', 'rejected')`),
+  uniqueIndex('curation_queue_course_topic_kind_youtube_unique').on(table.course, table.topicId, table.kind, sql`(${table.payload}->>'youtubeId')`),
+  index('curation_queue_status_course_idx').on(table.status, table.course),
+]);
+export const contentFlags = pgTable('content_flags', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  course: text('course').notNull(),
+  topicId: text('topic_id').notNull(),
+  questionId: text('question_id'),
+  youtubeId: text('youtube_id'),
+  reason: text('reason').notNull(),
+  createdBy: text('created_by').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+}, (table) => [index('content_flags_unresolved_video_idx').on(table.course, table.topicId, table.youtubeId, table.resolvedAt)]);

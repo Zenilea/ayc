@@ -21,6 +21,7 @@ The installer creates `~/.config/ayc/ayc.env` only if it does not exist, sets th
 | `AUTH_MODE` | Authentication mode; Tailscale mode trusts the proxy login header | `tailscale` |
 | `AYC_OWNER_EMAIL` | Owner email allowed by the Tailscale auth middleware | Empty; set before use |
 | `AYC_DATA_DIR` | PGlite database directory (database files live under `pg/`) | `~/.local/share/ayc` |
+| `YOUTUBE_API_KEY` | YouTube Data API v3 key used only by `pnpm curate:videos`; read from this env file | Empty; discovery exits with code 2 until set |
 | `PORT` | Local web listener port for the production LaunchAgent | `8790` |
 | `AYC_VAULT_DIR` | Optional Obsidian vault root for nightly docs sync | Empty; sync is skipped |
 | `AYC_PUBLIC_URL` | Public smoke-check URL | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
