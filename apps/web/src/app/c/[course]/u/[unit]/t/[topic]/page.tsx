@@ -1,0 +1,4 @@
+import { notFound } from 'next/navigation';
+import { getCourse, getTopic, getUnit } from '@ayc/content';
+export const dynamic = 'force-dynamic';
+export default async function TopicPage({params}:{params:Promise<{course:string;unit:string;topic:string}>}) { const {course:slug,unit:rawUnit,topic:id}=await params; const course=await getCourse(slug); const unit=course&&await getUnit(course,Number(rawUnit)); const topic=course&&await getTopic(course,id); if(!course||!unit||!topic||Number(id.split('.')[0])!==unit.number) notFound(); return <><p className="text-sm text-slate-600">{course.title} · Unit {unit.number}</p><h1 className="mb-5 mt-2 text-3xl font-bold">{topic.title}</h1><section className="rounded-3xl bg-white p-6"><h2 className="mb-3 text-xl font-semibold">Learning objectives</h2>{topic.objectives.length?<ul className="list-disc space-y-2 pl-5">{topic.objectives.map((x)=><li key={x}>{x}</li>)}</ul>:<p>Content is on the way.</p>}</section></>; }

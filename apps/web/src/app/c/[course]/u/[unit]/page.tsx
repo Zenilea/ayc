@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getCourse, getTopics, getUnit } from '@ayc/content';
+export const dynamic = 'force-dynamic';
+export default async function UnitPage({params}:{params:Promise<{course:string;unit:string}>}) { const {course:slug,unit:unitParam}=await params; const n=Number(unitParam); const course=await getCourse(slug); const unit=course&&await getUnit(course,n); if(!course||!unit||!Number.isInteger(n)) notFound(); const topics=await getTopics(course,n); return <><Link className="text-sm font-medium text-slate-600 hover:text-slate-900" href={`/c/${slug}`}>{course.title}</Link><h1 className="mb-8 mt-3 text-3xl font-bold">Unit {unit.number}: {unit.title}</h1>{topics.length===0?<div className="rounded-3xl bg-white p-8 text-slate-600">Topics arrive in Phase 2</div>:<ol className="space-y-3">{topics.map(topic=><li key={topic.id}><Link className="block rounded-2xl border border-slate-200 bg-white p-5" href={`/c/${slug}/u/${n}/t/${topic.id}`}>{topic.id} · {topic.title}</Link></li>)}</ol>}</>; }
