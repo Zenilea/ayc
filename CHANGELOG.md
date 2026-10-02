@@ -20,7 +20,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 - CI has failed on every run since it was added: `setup-node` with `cache: pnpm` shells out to pnpm before it is installed. pnpm is now installed before the Node setup step, and the first fully green run has been observed.
+- Unit tests could open the real database, because each test file set the data directory itself and a file that forgot fell through to the default directory. That default is the same one the running production app uses, since the installed LaunchAgent does not override it, so a failing run wrote test attempt rows into the live database. The data directory is now set in vitest config for both packages and an `afterAll` guard fails the run if the suite is pointed anywhere but memory.
 - The course page hardcoded "0% explored" and "Start anywhere" regardless of what had been answered. Both are now derived from recorded attempts.
+- The home page promised to remember where you left off while offering no way to. It now shows the most recently practised topic with a link back to it.
 - Answers were written to the database but never read back, so reloading a practice page showed a solved set as unanswered.
 - The banned-visual-pattern gate now runs in CI rather than only on the owner's machine.
 - A single millisecond tie between two recorded attempts could report either one as the latest; ties are now documented as harmless and the tests no longer depend on the winner.
