@@ -134,3 +134,40 @@ export async function latestAttempts(userId: string, course: string, topicId: st
     })
     .sort((a, b) => a.questionId.localeCompare(b.questionId));
 }
+export type CourseProgress = {
+  started: number;
+  mastered: number;
+};
+
+/**
+ * How far a student has got in one course, counted from recorded answers rather
+ * than from visited pages. A topic counts as started once anything has been
+ * answered in it, which is the only evidence available that it was practised.
+ */
+export async function courseProgress(userId: string, course: string, database?: AycDb): Promise<CourseProgress> {
+  const db = database ?? await getDb();
+  const [row] = await db.select({
+    started: sql<number>`count(*)::int`,
+    mastered: sql<number>`coalesce(sum(case when ${topicProgress.status} = 'mastered' then 1 else 0 end), 0)::int`,
+  })
+    .from(topicProgress)
+    .where(and(eq(topicProgress.userId, userId), eq(topicProgress.course, course), sql`${topicProgress.status} <> 'not_started'`));
+  return { started: Number(row?.started ?? 0), mastered: Number(row?.mastered ?? 0) };
+}
+
+/** Every course the student has touched, for an overview page. */
+export async function allCourseProgress(userId: string, database?: AycDb): Promise<Record<string, CourseProgress>> {
+  const db = database ?? await getDb();
+  const rows = await db.select({
+    course: topicProgress.course,
+    started: sql<number>`count(*)::int`,
+    mastered: sql<number>`coalesce(sum(case when ${topicProgress.status} = 'mastered' then 1 else 0 end), 0)::int`,
+  })
+    .from(topicProgress)
+    .where(and(eq(topicProgress.userId, userId), sql`${topicProgress.status} <> 'not_started'`))
+    .groupBy(topicProgress.course);
+  return Object.fromEntries(rows.map((row) => [
+    row.course,
+    { started: Number(row.started), mastered: Number(row.mastered) },
+  ]));
+}
