@@ -38,8 +38,8 @@
   "options": [
    {
     "key": "A",
-    "text": "Disk A, because its mass is farther from the axis.",
-    "rationale": "Correct: $I$ depends on how far the mass is from the axis, weighted by $r^2$."
+    "text": "They are equal, because the masses are equal.",
+    "rationale": "Not quite: equal total masses do not imply equal rotational inertia; mass concentrated near the center contributes less."
    },
    {
     "key": "B",
@@ -48,16 +48,16 @@
    },
    {
     "key": "C",
-    "text": "They are equal, because the masses are equal.",
-    "rationale": "Not quite: distribution of mass matters, not just total mass."
+    "text": "It cannot be compared without the angular velocity.",
+    "rationale": "Not quite: the angular velocity is not needed to compare rotational inertia; it depends on mass distribution and axis."
    },
    {
     "key": "D",
-    "text": "It cannot be compared without the angular velocity.",
-    "rationale": "Not quite: rotational inertia depends only on mass distribution and the axis."
+    "text": "Disk A, because its mass is farther from the axis.",
+    "rationale": "Correct: disk A has greater rotational inertia because more of its mass lies farther from the axis, where it contributes more to I."
    }
   ],
-  "answer": "A",
+  "answer": "D",
   "difficulty": 1,
   "source": "generated"
  },
@@ -79,16 +79,16 @@
    },
    {
     "key": "C",
-    "text": "It is the same for every axis.",
-    "rationale": "Not quite: rotational inertia depends on the chosen axis."
+    "text": "The axis through its center of mass.",
+    "rationale": "Correct: for a given object, rotational inertia is smallest about an axis through its center of mass."
    },
    {
     "key": "D",
-    "text": "The axis through its center of mass.",
-    "rationale": "Correct: any parallel axis shifted away adds $Md^2$."
+    "text": "It is the same for every axis.",
+    "rationale": "Not quite: an axis through the point farthest from the center of mass increases rotational inertia rather than minimizing it."
    }
   ],
-  "answer": "D",
+  "answer": "C",
   "difficulty": 1,
   "source": "generated"
  },
@@ -224,8 +224,8 @@
   "options": [
    {
     "key": "A",
-    "text": "1.0 kg·m²",
-    "rationale": "Not quite: this is the value about the center, $2(2)(0.5)^2$."
+    "text": "2.0 kg·m²",
+    "rationale": "Correct: the mass at the axis contributes zero, while the mass 1.0 m away contributes 2 times (1.0 squared) = 2.0 kg m squared."
    },
    {
     "key": "B",
@@ -234,8 +234,8 @@
    },
    {
     "key": "C",
-    "text": "2.0 kg·m²",
-    "rationale": "Correct: the mass at the axis contributes 0, and the other contributes $(2)(1.0)^2=2.0$ kg·m²."
+    "text": "1.0 kg·m²",
+    "rationale": "Not quite: 4.0 kg m squared counts both masses as if each were 1.0 m from the axis, but one is on the axis."
    },
    {
     "key": "D",
@@ -243,7 +243,7 @@
     "rationale": "Not quite: this squares the mass or uses the wrong distances."
    }
   ],
-  "answer": "C",
+  "answer": "A",
   "difficulty": 3,
   "source": "generated"
  },
@@ -293,7 +293,7 @@
    },
    {
     "points": 1,
-    "criterion": "(c) Notes the end value is 4 times larger because the parallel axis theorem always adds $Md^2\\ge0$."
+    "criterion": "(c) Compares the values using $1.44/0.36=4$, and explains that the positive $Md^2$ term makes the inertia about the end axis larger."
    }
   ],
   "difficulty": 3,

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "calculus-bc-10.15-q01",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "Starting from $1/(1-x)=\\sum_{n=0}^\\infty x^n$, derive a series for $1/(1-x)^2$ valid for $|x|<1$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum x^n/(n+1)$.",
+        "rationale": "Not quite: That series comes from integrating the geometric series, not differentiating."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum n x^n$.",
+        "rationale": "Not quite: Reindexing the derivative shifts coefficient $n$ to $n+1$ at power $x^n$."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum_{n=0}^\\infty(n+1)x^n$.",
+        "rationale": "Differentiate the geometric series: $1/(1-x)^2=\\sum_{n=1}^\\infty n x^{n-1}$; reindex to coefficient $n+1$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum(-1)^n(n+1)x^n$.",
+        "rationale": "Not quite: Alternating signs correspond to differentiating $1/(1+x)$ instead."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q02",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "The function $1/(1+x^2)$ has expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}$ for $|x|<1$. Which series gives its antiderivative that equals 0 at $x=0$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum(-1)^n x^{2n}$.",
+        "rationale": "Not quite: This repeats the derivative series without integrating."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum_{n=0}^\\infty(-1)^n x^{2n+1}/(2n+1)$.",
+        "rationale": "Integrating each term raises the exponent by 1 and divides by $2n+1$; the constant is zero at $x=0$."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum(-1)^n x^{2n+1}$.",
+        "rationale": "Not quite: Termwise integration requires division by the new exponent $2n+1$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum x^{2n+1}/(2n+1)$.",
+        "rationale": "Not quite: This drops the alternating factor inherited from the geometric expansion."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q03",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "Use $e^u=\\sum_{n=0}^\\infty u^n/n!$ to write a power series for $e^{-3x}$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum_{n=0}^\\infty (-3)^n x^n/n!$.",
+        "rationale": "Substitution $u=-3x$ gives $(-3x)^n/n!$."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum3^n x^n/n!$.",
+        "rationale": "Not quite: This represents $e^{3x}$ and loses the negative input."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum(-3)x^n/n!$.",
+        "rationale": "Not quite: The substitution is raised to the nth power, giving $(-3)^n$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum(-3x)^n/n$.",
+        "rationale": "Not quite: The exponential coefficients use $n!$, not $n$."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q04",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "The sine function has expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n+1}/(2n+1)!$. Which power series equals $\\cos x$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum(-1)^n x^{2n+2}/(2n+2)!$.",
+        "rationale": "Not quite: This integrates or raises powers instead of differentiating."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$.",
+        "rationale": "Differentiation multiplies by $2n+1$ and lowers the exponent; $(2n+1)/(2n+1)! =1/(2n)!$."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum(-1)^n x^{2n}/(2n+1)!$.",
+        "rationale": "Not quite: Differentiating the power also multiplies the coefficient by $2n+1$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum(-1)^{n+1}x^{2n}/(2n)!$.",
+        "rationale": "Not quite: Differentiation preserves the signs; it does not introduce an extra negative factor."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q05",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "The geometric expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$ is given for $|x|<1$. Which series equals $-\\ln(1-x)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum(n+1)x^n$.",
+        "rationale": "Not quite: That follows from differentiation, not integration."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum x^n$.",
+        "rationale": "Not quite: This leaves the geometric series unchanged rather than integrating."
+      },
+      {
+        "key": "C",
+        "text": " $-\\sum x^{n+1}/(n+1)$.",
+        "rationale": "Not quite: The integral from 0 to $x$ is $-\\ln(1-x)$ with positive power-series coefficients."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
+        "rationale": "Integrating $t^n$ gives $x^{n+1}/(n+1)$, and $\\int_0^x(1-t)^{-1}dt=-\\ln(1-x)$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q06",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "Replace $x$ by $x^2$ in $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}x^n/n$. What series represents $\\ln(1+x^2)$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum_{n=1}^\\infty(-1)^{n+1}x^{2n}/n$.",
+        "rationale": "Substitution changes each power to $(x^2)^n=x^{2n}$ and leaves the coefficient and sign pattern intact."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum(-1)^{n+1}x^n/n$.",
+        "rationale": "Not quite: This omits the substitution in the exponent."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum x^{2n}/(2n)$.",
+        "rationale": "Not quite: The denominator remains $n$; substitution does not change it to $2n$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum(-1)^n x^{2n}/n$.",
+        "rationale": "Not quite: The original sign $(-1)^{n+1}$ is preserved."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q07",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "The expansion $1/(1+x)=\\sum_{n=0}^\\infty(-1)^n x^n$ holds for $|x|<1$. Which series represents $1/(1+x)^2$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum(-1)^n x^n/(n+1)$.",
+        "rationale": "Not quite: This is associated with integration and also does not match the squared denominator."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum(n+1)x^n$.",
+        "rationale": "Not quite: This drops the alternating factor from the original geometric series."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum(-1)^{n+1}(n+1)x^n$.",
+        "rationale": "Not quite: The negative from solving for $1/(1+x)^2$ cancels the derivative sign shift; the coefficients start positive."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum_{n=0}^\\infty(-1)^n(n+1)x^n$.",
+        "rationale": "Since $1/(1+x)=\\sum(-1)^n x^n$, its derivative is $-1/(1+x)^2=\\sum_{n=1}^\\infty(-1)^n n x^{n-1}$; multiplying by $-1$ and reindexing gives the stated coefficients."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q08",
+    "topicId": "10.15",
+    "kind": "mcq",
+    "stem": "From $\\cos x=\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$, select the series representing $x\\cos(x^2)$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $\\sum(-1)^n x^{2n+1}/(2n)!$.",
+        "rationale": "Not quite: This multiplies by $x$ but fails to substitute $x^2$ into cosine."
+      },
+      {
+        "key": "B",
+        "text": " $\\sum(-1)^n x^{4n}/(2n)!$.",
+        "rationale": "Not quite: This omits the outside factor $x$."
+      },
+      {
+        "key": "C",
+        "text": " $\\sum_{n=0}^\\infty(-1)^n x^{4n+1}/(2n)!$.",
+        "rationale": "Substituting $x^2$ gives powers $x^{4n}$, then multiplication by $x$ gives $x^{4n+1}$."
+      },
+      {
+        "key": "D",
+        "text": " $\\sum(-1)^n x^{4n+1}/(4n)!$.",
+        "rationale": "Not quite: The factorial denominator stays $(2n)!$ under substitution; only the power changes."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q09",
+    "topicId": "10.15",
+    "kind": "frq",
+    "stem": "For $|x|<1$, begin with the given expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$. (a) Find a power series representing $1/(1-x)^2$. (b) Find a power series for the antiderivative of $1/(1-x)$ that is zero at $x=0$. (c) Identify the function represented by your second series.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Differentiates term by term to obtain $\\sum_{n=1}^\\infty n x^{n-1}$."
+      },
+      {
+        "points": 1,
+        "criterion": "Reindexes to $\\sum_{n=0}^\\infty(n+1)x^n=1/(1-x)^2$."
+      },
+      {
+        "points": 1,
+        "criterion": "Integrates to $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$."
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the integrated function as $-\\ln(1-x)$."
+      }
+    ],
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.15-q10",
+    "topicId": "10.15",
+    "kind": "frq",
+    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^\\infty u^n$ is valid for $|u|<1$. (a) Develop a series representing $1/(1+x^2)$. (b) From that expansion, derive a power series for the function whose derivative is $1/(1+x^2)$ and whose value at zero is zero. (c) State its full interval of convergence, including any endpoints.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Substitutes $u=-x^2$ to obtain $\\sum(-1)^n x^{2n}$."
+      },
+      {
+        "points": 1,
+        "criterion": "Integrates term by term to get $\\sum(-1)^n x^{2n+1}/(2n+1)$."
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the function as $\\arctan x$."
+      },
+      {
+        "points": 1,
+        "criterion": "Checks the endpoints $x=-1$ and $x=1$ and reports the interval $[-1,1]$."
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  }
+]

@@ -74,8 +74,8 @@
    },
    {
     "key": "B",
-    "text": "Both have the same angular acceleration.",
-    "rationale": "Not quite: $\\alpha$ depends on $I$ as well as torque."
+    "text": "The wheel with the smaller rotational inertia.",
+    "rationale": "Correct: from angular acceleration = torque divided by rotational inertia, the wheel with smaller inertia has greater angular acceleration under the same torque."
    },
    {
     "key": "C",
@@ -84,11 +84,11 @@
    },
    {
     "key": "D",
-    "text": "The wheel with the smaller rotational inertia.",
-    "rationale": "Correct: $\\alpha=\\tau/I$, so smaller $I$ gives larger $\\alpha$."
+    "text": "Both have the same angular acceleration.",
+    "rationale": "Not quite: the larger-inertia wheel accelerates less, since angular acceleration is inversely proportional to rotational inertia."
    }
   ],
-  "answer": "D",
+  "answer": "B",
   "difficulty": 1,
   "source": "generated"
  },
@@ -136,8 +136,8 @@
    },
    {
     "key": "B",
-    "text": "10 rad/s²",
-    "rationale": "Correct: $\\tau=rF=(0.30)(20)=6.0$ N·m, so $\\alpha=6.0/0.60=10$ rad/s²."
+    "text": "1.0 rad/s²",
+    "rationale": "Not quite: 33 rad/s squared ignores the lever arm; the torque is radius times force, not just force."
    },
    {
     "key": "C",
@@ -146,11 +146,11 @@
    },
    {
     "key": "D",
-    "text": "1.0 rad/s²",
-    "rationale": "Not quite: this is $I/\\tau$, the inverse of the correct ratio."
+    "text": "10 rad/s²",
+    "rationale": "Correct: torque = radius times force = (0.30)(20) = 6.0 N m, so angular acceleration = torque divided by inertia = 6.0/0.60 = 10 rad/s squared."
    }
   ],
-  "answer": "B",
+  "answer": "D",
   "difficulty": 2,
   "source": "generated"
  },
@@ -255,19 +255,15 @@
   "rubric": [
    {
     "points": 1,
-    "criterion": "(a) $\\tau=rF=(0.50)(16)=8.0$ N·m."
+    "criterion": "(a) Calculates $\\tau=rF=(0.50)(16)=8.0$ N·m."
    },
    {
     "points": 1,
-    "criterion": "(b) $\\alpha=\\tau/I=8.0/0.80=10$ rad/s²."
+    "criterion": "(b) Uses $\\alpha=\\tau/I=8.0/0.80=10$ rad/s²."
    },
    {
     "points": 1,
-    "criterion": "(c) $\\omega=\\alpha t=(10)(3.0)=30$ rad/s."
-   },
-   {
-    "points": 1,
-    "criterion": "(c) States the units correctly or shows the substitution."
+    "criterion": "(c) From rest, calculates $\\omega=\\alpha t=(10)(3.0)=30$ rad/s."
    }
   ],
   "difficulty": 2,
