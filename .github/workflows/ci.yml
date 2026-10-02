@@ -7,17 +7,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # pnpm must exist before setup-node runs, because `cache: pnpm` shells out to
+      # `pnpm store path` while it is preparing the cache. Installing pnpm afterwards
+      # fails the run before any build step starts.
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 26
           cache: pnpm
-      - name: Enable pnpm through Corepack
-        run: corepack enable && corepack prepare pnpm@12.8.1 --activate
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm content:check
+      - name: Check banned visual patterns
+        run: python3 scripts/check-visual-patterns.py
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
