@@ -1,0 +1,302 @@
+[
+  {
+    "id": "calculus-bc-10.12-q01",
+    "topicId": "10.12",
+    "kind": "mcq",
+  "stem": "For $f(x)=\\ln x$ centered at 1, what error bound does the Lagrange remainder estimate give for its degree-2 Taylor polynomial at $x=1.2$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_2|\\le(0.2)^2/2$.",
+        "rationale": "Not quite: This uses the degree-2 term rather than the remainder order 3."
+      },
+      {
+        "key": "B",
+        "text": " $|R_2|\\le(2)(0.2)^2/2$.",
+        "rationale": "Not quite: The Lagrange remainder uses the third derivative and a cubic displacement."
+      },
+      {
+        "key": "C",
+        "text": " $|R_2|\\le2(0.2)^3$.",
+        "rationale": "Not quite: This omits division by $3!$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_2|\\le2(0.2)^3/3!$.",
+        "rationale": "Since $f^{(3)}(x)=2/x^3$, $|f^{(3)}(x)|\\le2$ on $[1,1.2]$; use $M|x-1|^3/3!$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q02",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "For $f(x)=\\cos x$, its degree-1 Taylor polynomial is centered at $a=0$. Given $|f^{(2)}(t)|\\le1$, what bound holds at $x=0.3$?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_1|\\le0.3$.",
+        "rationale": "Not quite: A degree-1 approximation has a second-order remainder."
+      },
+      {
+        "key": "B",
+        "text": " $|R_1|\\le2(0.3)^2/2$.",
+        "rationale": "Not quite: The given maximum is 1, not 2."
+      },
+      {
+        "key": "C",
+        "text": " $|R_1|\\le(0.3)^2/2$.",
+        "rationale": "Lagrange gives $M|x-a|^2/2!$ with $M=1$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_1|\\le(0.3)^2$.",
+        "rationale": "Not quite: This omits $2!$ in the denominator."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q03",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "A degree-4 Taylor polynomial for $e^x$ is centered at 0. On $[0,0.1]$, bound the error at $x=0.1$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_4|\\le e^{0.1}(0.1)^4/4!$.",
+        "rationale": "Not quite: This estimates a fourth-degree term rather than the fifth-order remainder."
+      },
+      {
+        "key": "B",
+        "text": " $|R_4|\\le(0.1)^5/5!$.",
+        "rationale": "Not quite: This takes $M=1$, though $e^x$ reaches $e^{0.1}>1$ on the interval."
+      },
+      {
+        "key": "C",
+        "text": " $|R_4|\\le e^{0.1}(0.1)^5/5!$.",
+        "rationale": "The fifth derivative is $e^x$, bounded by $e^{0.1}$ on the interval, and the Lagrange remainder divides by $5!$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_4|\\le e^{0.1}(0.1)^5$.",
+        "rationale": "Not quite: This omits the factorial denominator."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q04",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "For the degree-2 Maclaurin polynomial of $\\sin x$, use $|f^{(3)}(t)|\\le1$ to bound the error at $x=0.4$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_2|\\le(0.4)^3/3!$.",
+        "rationale": "The Lagrange remainder order is 3, with $M=1$."
+      },
+      {
+        "key": "B",
+        "text": " $|R_2|\\le(0.4)^2/2$.",
+        "rationale": "Not quite: This is the degree-2 term scale, not the degree-2 remainder bound."
+      },
+      {
+        "key": "C",
+        "text": " $|R_2|\\le3(0.4)^3/3!$.",
+        "rationale": "Not quite: The derivative maximum provided is 1; 3 is the derivative order, not $M$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_2|\\le(0.4)^3$.",
+        "rationale": "Not quite: This omits the divisor $3!$."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q05",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "For $f(x)=1/x$ centered at $a=1$, bound the degree-1 Taylor error at $x=1.1$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_1|\\le2(0.1)$.",
+        "rationale": "Not quite: A linear Taylor polynomial has a second-order remainder."
+      },
+      {
+        "key": "B",
+        "text": " $|R_1|\\le(0.1)^2/2$.",
+        "rationale": "Not quite: This uses $M=1$, but the second derivative maximum is 2."
+      },
+      {
+        "key": "C",
+        "text": " $|R_1|\\le2(0.1)^2$.",
+        "rationale": "Not quite: This omits the factorial $2!$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_1|\\le2(0.1)^2/2$.",
+        "rationale": "The second derivative is $2/x^3$, whose magnitude is at most 2 on $[1,1.1]$; apply $M|x-a|^2/2!$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q06",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "A degree-3 Taylor polynomial approximates $\\ln x$ around $a=1$. For $x=1.05$, use the bound $|f^{(4)}(t)|\\le6$ on $[1,1.05]$.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_3|\\le6(0.05)^3/3!$.",
+        "rationale": "Not quite: The remainder order for a cubic polynomial is 4."
+      },
+      {
+        "key": "B",
+        "text": " $|R_3|\\le6(0.05)^4/4!$.",
+        "rationale": "Use the given $M=6$ and $|x-a|^{4}/4!$."
+      },
+      {
+        "key": "C",
+        "text": " $|R_3|\\le4(0.05)^4/4!$.",
+        "rationale": "Not quite: The stated derivative bound is 6, not the derivative order 4."
+      },
+      {
+        "key": "D",
+        "text": " $|R_3|\\le6(0.05)^4$.",
+        "rationale": "Not quite: This omits the factorial $4!$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q07",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "For $f(x)=\\sqrt{x}$ centered at 1, bound the error of its degree-2 polynomial at $x=1.1$. Since $f^{(3)}(x)=3/(8x^{5/2})$ for $x>0$, use a valid interval maximum.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_2|\\le(3/8)(0.1)^2/2$.",
+        "rationale": "Not quite: This uses the polynomial degree term instead of the remainder order."
+      },
+      {
+        "key": "B",
+        "text": " $|R_2|\\le(3/8)(0.1)^3/3!$.",
+        "rationale": "On $[1,1.1]$, the third-derivative magnitude is at most $3/8$; the Lagrange remainder is $M(0.1)^3/3!$."
+      },
+      {
+        "key": "C",
+        "text": " $|R_2|\\le(3/8)(1.1)^3/3!$.",
+        "rationale": "Not quite: The displacement from center is $0.1$, not the coordinate $1.1$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_2|\\le(3/8)(0.1)^3$.",
+        "rationale": "Not quite: This leaves out the factorial $3!$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q08",
+    "topicId": "10.12",
+    "kind": "mcq",
+    "stem": "A degree-2 Taylor approximation to $e^x$ is centered at 0 and evaluated at $x=-0.2$. On $[-0.2,0]$, the third derivative has maximum magnitude 1. What error bound follows?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_2(-0.2)|\\le(0.2)^3/3!$.",
+        "rationale": "With $M=1$ and distance $|x-a|=0.2$, Lagrange gives $M(0.2)^3/3!$."
+      },
+      {
+        "key": "B",
+        "text": " $|R_2|\\le(0.2)^2/2$.",
+        "rationale": "Not quite: The error after degree 2 is third order."
+      },
+      {
+        "key": "C",
+        "text": " $|R_2|\\le e^{-0.2}(0.2)^3/3!$.",
+        "rationale": "Not quite: This uses a derivative value below the interval maximum; $e^x$ reaches 1 at the center, so $e^{-0.2}$ is not a valid bound for $|f^{(3)}|$."
+      },
+      {
+        "key": "D",
+        "text": " $|R_2|\\le(0.2)^3$.",
+        "rationale": "Not quite: This omits the divisor $3!$."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q09",
+    "topicId": "10.12",
+    "kind": "frq",
+    "stem": "For $f(x)=e^x$, use the degree-2 Maclaurin polynomial to approximate $f(0.1)$. (a) State a bound $M$ for the third derivative on $[0,0.1]$. (b) Write the Lagrange error bound. (c) Give the resulting numerical expression for the maximum error.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Identifies the degree-2 polynomial as $1+x+x^2/2$."
+      },
+      {
+        "points": 1,
+        "criterion": "Uses $M=e^{0.1}$ as a bound for $|f^{(3)}|$ on the interval."
+      },
+      {
+        "points": 1,
+        "criterion": "Applies $|R_2(0.1)|\\le M(0.1)^3/3!$."
+      },
+      {
+        "points": 1,
+        "criterion": "Substitutes to give $e^{0.1}(0.1)^3/6$ as the bound."
+      }
+    ],
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.12-q10",
+    "topicId": "10.12",
+    "kind": "frq",
+    "stem": "Approximate $\\cos(0.3)$ with its degree-3 Maclaurin polynomial. (a) Write the polynomial. (b) Use $|f^{(4)}(x)|\\le1$ to obtain a Lagrange error bound. (c) Explain why a fourth derivative enters for a cubic polynomial.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Writes $P_3(x)=1-x^2/2$ for cosine."
+      },
+      {
+        "points": 1,
+        "criterion": "Uses $M=1$ on the interval from 0 to 0.3."
+      },
+      {
+        "points": 1,
+        "criterion": "Gives $|R_3(0.3)|\\le(0.3)^4/4!$."
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that the remainder after degree 3 uses derivative order 4."
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  }
+]

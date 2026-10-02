@@ -1,0 +1,302 @@
+[
+  {
+    "id": "calculus-bc-10.10-q01",
+    "topicId": "10.10",
+    "kind": "mcq",
+  "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of the first four terms. What bound does the alternating-series error estimate give by its first-omitted-term rule?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|S-S_4|\\le1/16$.",
+        "rationale": "Not quite: This uses the fourth included term instead of the first omitted term."
+      },
+      {
+        "key": "B",
+        "text": " $|S-S_4|\\le1/25$.",
+        "rationale": "The first omitted term is $1/5^2=1/25$; the magnitudes decrease to zero."
+      },
+      {
+        "key": "C",
+        "text": " $|S-S_4|=1/25$.",
+        "rationale": "Not quite: The alternating-series result is an upper bound, not an assertion of equality."
+      },
+      {
+        "key": "D",
+        "text": "No finite bound follows because the series alternates.",
+        "rationale": "Not quite: The terms decrease to zero, so the alternating-series error bound applies."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q02",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "A student approximates $\\sum_{n=1}^\\infty(-1)^{n-1}/(2n+1)$ using its first 5 terms. What guaranteed error bound follows?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_5|\\le1/11$.",
+        "rationale": "Not quite: This is the fifth included term, not the first omitted one."
+      },
+      {
+        "key": "B",
+        "text": " $|R_5|=1/13$.",
+        "rationale": "Not quite: The theorem gives a bound; the actual remainder need not equal that term."
+      },
+      {
+        "key": "C",
+        "text": " $|R_5|\\le1/13$.",
+        "rationale": "The next omitted term corresponds to $n=6$: $1/(2(6)+1)=1/13$."
+      },
+      {
+        "key": "D",
+        "text": "The theorem gives no bound because the terms do not tend to zero.",
+        "rationale": "Not quite: Here $1/(2n+1)$ decreases to zero, satisfying the needed condition."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q03",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. Give the alternating-series error bound.",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R|\\le1/6! =1/720$.",
+        "rationale": "The first omitted magnitude is $1^6/6!=1/720$, and later magnitudes decrease."
+      },
+      {
+        "key": "B",
+        "text": " $|R|\\le1/4! =1/24$.",
+        "rationale": "Not quite: That is the last retained magnitude, not the next omitted one."
+      },
+      {
+        "key": "C",
+        "text": " $|R|=1/720$.",
+        "rationale": "Not quite: The bound does not claim the error is exactly the omitted term."
+      },
+      {
+        "key": "D",
+        "text": "No alternating-series bound applies because factorials increase.",
+        "rationale": "Not quite: The actual terms $1/(2n)!$ decrease for this fixed $x=1$."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q04",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "Take $S_3=1-1/2+1/3$ for $\\sum_{n=1}^\\infty(-1)^{n-1}/n$. Which interval is guaranteed to contain the sum?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $S_3-1/4\\le S\\le S_3$.",
+        "rationale": "The next term is negative with magnitude $1/4$; the alternating remainder has that sign and magnitude at most $1/4$."
+      },
+      {
+        "key": "B",
+        "text": " $S_3\\le S\\le S_3+1/4$.",
+        "rationale": "Not quite: The next omitted term is negative, so the remainder has the opposite interval direction."
+      },
+      {
+        "key": "C",
+        "text": " $S=S_3-1/4$.",
+        "rationale": "Not quite: The next term gives a bound, not the exact infinite tail."
+      },
+      {
+        "key": "D",
+        "text": "No interval follows because the harmonic series diverges.",
+        "rationale": "Not quite: The signed alternating harmonic series converges, and its decreasing terms permit the bound."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q05",
+    "topicId": "10.10",
+    "kind": "mcq",
+  "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1} n/2^n$, consider the partial sum through $n=4$. Does the alternating-series error theorem apply, and what bound does its first-omitted-term rule give?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Yes; $|R_4|\\le4/16$.",
+        "rationale": "Not quite: This uses the last included term rather than the first omitted term."
+      },
+      {
+        "key": "B",
+        "text": "No, because $n/2^n$ initially increases.",
+        "rationale": "Not quite: A finite initial increase does not prevent eventual decrease; the tail from $n=2$ onward decreases."
+      },
+      {
+        "key": "C",
+        "text": "Yes; the error equals $5/32$.",
+        "rationale": "Not quite: The theorem supplies an upper bound, not necessarily exact error."
+      },
+      {
+        "key": "D",
+        "text": "Yes; $|R_4|\\le5/32$.",
+        "rationale": "The magnitudes $n/2^n$ decrease for $n\\ge2$ and tend to zero; the first omitted magnitude is $5/2^5=5/32$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q06",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "An alternating series has terms $(-1)^{n-1}b_n$ with $b_n=1/\\sqrt{n+1}$. A four-term partial sum is used. What bound is guaranteed for its remainder?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $|R_4|\\le1/\\sqrt5$.",
+        "rationale": "Not quite: That magnitude belongs to the fourth, included term."
+      },
+      {
+        "key": "B",
+        "text": "The error is exactly $1/\\sqrt6$.",
+        "rationale": "Not quite: The omitted term is only an upper bound for the full tail."
+      },
+      {
+        "key": "C",
+        "text": "No bound is guaranteed since $b_n$ does not decrease.",
+        "rationale": "Not quite: The sequence $1/\\sqrt{n+1}$ decreases to zero."
+      },
+      {
+        "key": "D",
+        "text": " $|R_4|\\le1/\\sqrt6$.",
+        "rationale": "The first omitted term has index 5 and magnitude $b_5=1/\\sqrt6$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q07",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "For $\\sum_{n=0}^\\infty(-1)^n/(n+1)^3$, how many initial terms suffice to guarantee error below $0.01$ using the alternating-series bound?",
+    "options": [
+      {
+        "key": "A",
+        "text": "At least 3 terms.",
+        "rationale": "Not quite: The first omitted term after 3 terms is $1/4^3=1/64>0.01$."
+      },
+      {
+        "key": "B",
+        "text": "At least 5 terms.",
+        "rationale": "Not quite: Four already suffice because $1/125<0.01$."
+      },
+      {
+        "key": "C",
+        "text": "At least 4 terms.",
+        "rationale": "After $N$ terms the first omitted term is $1/(N+1)^3$; with $N=4$ it is $1/125<0.01$, while $N=3$ gives $1/64>0.01$."
+      },
+      {
+        "key": "D",
+        "text": "No finite number suffices because the series alternates.",
+        "rationale": "Not quite: The terms decrease to zero, so sufficiently many terms make the bound arbitrarily small."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q08",
+    "topicId": "10.10",
+    "kind": "mcq",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What is the largest error permitted by the alternating-series estimate?",
+    "options": [
+      {
+        "key": "A",
+        "text": " $1/7$.",
+        "rationale": "Not quite: This mistakes the denominator index for the first omitted denominator $8$."
+      },
+      {
+        "key": "B",
+        "text": " $1/8$.",
+        "rationale": "The first omitted term is at $n=7$, with magnitude $1/(7+1)=1/8$."
+      },
+      {
+        "key": "C",
+        "text": "Exactly $1/8$.",
+        "rationale": "Not quite: It is an upper bound, not necessarily the exact tail."
+      },
+      {
+        "key": "D",
+        "text": "No estimate is possible because the terms are shifted.",
+        "rationale": "Not quite: The shifted magnitudes still decrease to zero, so the theorem applies."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q09",
+    "topicId": "10.10",
+    "kind": "frq",
+    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_5$ denote its first five terms. (a) Describe the behavior of the magnitudes of the terms and their limit. (b) Give a guaranteed maximum size for the difference between $S$ and $S_5$. (c) State whether that maximum must equal the actual error.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Checks that $1/n^2$ decreases and tends to zero."
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the first omitted term as the sixth term."
+      },
+      {
+        "points": 1,
+        "criterion": "Gives $|S-S_5|\\le1/36$."
+      },
+      {
+        "points": 1,
+        "criterion": "Explains the result is an upper bound and need not be equality."
+      }
+    ],
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.10-q10",
+    "topicId": "10.10",
+    "kind": "frq",
+    "stem": "The convergent series $E=\\sum_{n=0}^\\infty(-1)^n/(n+1)^2$ is approximated by $E_3$, the sum of terms indexed $n=0,1,2$. (a) Find the sign of the next omitted term. (b) Give an interval guaranteed to contain $E$. (c) Give an absolute error bound for this approximation.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Recognizes that the next omitted term is negative, since it has index 3."
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies its magnitude as $1/16$."
+      },
+      {
+        "points": 1,
+        "criterion": "Uses alternating-tail sign to place $E$ in $[E_3-1/16,E_3]$."
+      },
+      {
+        "points": 1,
+        "criterion": "States $|E-E_3|\\le1/16$."
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  }
+]

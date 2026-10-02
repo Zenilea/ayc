@@ -1,0 +1,302 @@
+[
+  {
+    "id": "calculus-bc-2.4-q01",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "For $f(x)=|x-2|+1$, determine the left and right derivative limits at $x=2$ and the consequence for $f\\prime(2)$.",
+    "options": [
+      {
+        "key": "A",
+        "text": "left 1; right 1; derivative 1",
+        "rationale": "This treats $|h|$ as $h$ for negative increments."
+      },
+      {
+        "key": "B",
+        "text": "left -1; right -1; derivative -1",
+        "rationale": "This treats $|h|$ as $-h$ for positive increments."
+      },
+      {
+        "key": "C",
+        "text": "left -1; right 1; derivative absent",
+        "rationale": "$f(2)=1$ and $[f(2+h)-f(2)]/h=|h|/h$; it tends to -1 from left and 1 from right, so the derivative fails."
+      },
+      {
+        "key": "D",
+        "text": "left 0; right 0; derivative 0",
+        "rationale": "This mistakes the corner minimum for a horizontal tangent."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q02",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "A piecewise function is $g(x)=2x+3$ for $x<1$ and $g(x)=x+4$ for $x\\ge1$. Evaluate its one-sided derivatives at the join.",
+    "options": [
+      {
+        "key": "A",
+        "text": "left 2; right 2; derivative 2",
+        "rationale": "This extends the left slope into the right branch."
+      },
+      {
+        "key": "B",
+        "text": "left 1; right 1; derivative 1",
+        "rationale": "This extends the right slope into the left branch."
+      },
+      {
+        "key": "C",
+        "text": "left 0; right 0; derivative 0",
+        "rationale": "Meeting values do not force a horizontal tangent."
+      },
+      {
+        "key": "D",
+        "text": "left 2; right 1; no derivative at 1",
+        "rationale": "$g(1)=5$ and both pieces meet at 5; difference quotients from the left and right give slopes 2 and 1, so $g\\prime(1)$ fails."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q03",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "Let $u(x)=x^2$ for $x\\le0$ and $u(x)=3x$ for $x>0$. What do the difference quotients say at zero?",
+    "options": [
+      {
+        "key": "A",
+        "text": "left 3; right 3; derivative 3",
+        "rationale": "This applies the right formula on negative inputs."
+      },
+      {
+        "key": "B",
+        "text": "left 0; right 0; derivative 0",
+        "rationale": "This applies the left formula on positive inputs."
+      },
+      {
+        "key": "C",
+        "text": "left 0; right -3; no derivative",
+        "rationale": "This introduces a minus sign absent from the right branch."
+      },
+      {
+        "key": "D",
+        "text": "left 0; right 3; no derivative at 0",
+        "rationale": "$u(0)=0$; for negative increments the quotient is $h^2/h=h\\to0$, while for positive increments it is $3h/h=3$."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 1,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q04",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "For $p(x)=|x|^{2/3}$ with $p(0)=0$, inspect the derivative quotients as $x\\to0$ from both sides.",
+    "options": [
+      {
+        "key": "A",
+        "text": "left $+\\infty$; right $+\\infty$",
+        "rationale": "This ignores the negative denominator for left increments."
+      },
+      {
+        "key": "B",
+        "text": "left 0; right 0",
+        "rationale": "The quotient magnitude is $|h|^{-1/3}$, which grows rather than shrinks."
+      },
+      {
+        "key": "C",
+        "text": "left $-\\infty$; right $+\\infty$; derivative absent",
+        "rationale": "The quotient is $|h|^{2/3}/h$; it equals $-|h|^{-1/3}$ on the left and $h^{-1/3}$ on the right."
+      },
+      {
+        "key": "D",
+        "text": "left -1; right 1",
+        "rationale": "These are slopes of $|x|$, not of the cusp power $|x|^{2/3}$."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q05",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "A function is $R(x)=x+2$ for $x\\ne3$ but $R(3)=9$. What happens to its derivative difference quotient at $x=3$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "left 1; right 1; derivative 1",
+        "rationale": "This differentiates the nearby line but ignores the assigned value 9."
+      },
+      {
+        "key": "B",
+        "text": "left $+\\infty$; right $-\\infty$; no derivative",
+        "rationale": "$[R(3+h)-R(3)]/h=[(5+h)-9]/h=1-4/h$; left $h<0$ gives $+\\infty$, right $h>0$ gives $-\\infty$."
+      },
+      {
+        "key": "C",
+        "text": "left $-\\infty$; right $+\\infty$",
+        "rationale": "This reverses the sign of $-4/h$ on each side."
+      },
+      {
+        "key": "D",
+        "text": "left 0; right 0; derivative 0",
+        "rationale": "An isolated value mismatch does not create a horizontal tangent."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q06",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "Let $F(x)=x^2+2x$ for $x<1$ and $F(x)=4x-1$ for $x\\ge1$. Is its derivative defined at $x=1$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "left 2; right 4; no derivative",
+        "rationale": "This omits the derivative 2 of the linear term on the left."
+      },
+      {
+        "key": "B",
+        "text": "left 4; right 4; derivative 4",
+        "rationale": "$F(1)=3$ and both expressions approach 3; left quotient from $x^2+2x$ tends to $2(1)+2=4$, and right quotient from $4x-1$ equals 4."
+      },
+      {
+        "key": "C",
+        "text": "left 4; right -4; no derivative",
+        "rationale": "This changes the sign of the right linear slope."
+      },
+      {
+        "key": "D",
+        "text": "left 3; right 3; derivative 3",
+        "rationale": "This uses the function value at 1 as the slope."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q07",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "The function $f(x)=|x|$ is continuous at 0. What is true about its derivative at 0?",
+    "options": [
+      {
+        "key": "A",
+        "text": "it does not exist",
+        "rationale": "The left and right slopes are -1 and 1, so the corner makes the derivative fail to exist."
+      },
+      {
+        "key": "B",
+        "text": "it exists and equals 0",
+        "rationale": "Not quite: The one-sided slopes disagree, so 0 is not the derivative."
+      },
+      {
+        "key": "C",
+        "text": "f is discontinuous",
+        "rationale": "Not quite: The graph has a corner, not a horizontal tangent."
+      },
+      {
+        "key": "D",
+        "text": "it exists and equals 1",
+        "rationale": "Not quite: A right-hand slope of 1 alone does not give a two-sided derivative."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q08",
+    "topicId": "2.4",
+    "kind": "mcq",
+    "stem": "At $x=-1$, define $Q(x)=x^2$ for $x<-1$ and $Q(x)=-2x-1$ for $x\\ge-1$. What does comparing one-sided derivative limits show?",
+    "options": [
+      {
+        "key": "A",
+        "text": "left -2; right -2; derivative -2",
+        "rationale": "$Q(-1)=1$; the left difference quotient for $x^2$ tends to $2(-1)=-2$, and the right linear quotient equals -2."
+      },
+      {
+        "key": "B",
+        "text": "left 2; right -2; no derivative",
+        "rationale": "This loses the negative input sign in $2(-1)$."
+      },
+      {
+        "key": "C",
+        "text": "left -2; right 2; no derivative",
+        "rationale": "This reverses the right branch slope -2."
+      },
+      {
+        "key": "D",
+        "text": "left 1; right 1; derivative 1",
+        "rationale": "This substitutes the shared function height for both slopes."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q09",
+    "topicId": "2.4",
+    "kind": "frq",
+    "stem": "Let $f(x)=|x+1|+2$ near $x=-1$. Check continuity at the point, compute the left and right difference-quotient limits, and decide whether $f\\prime(-1)$ exists.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Finds $f(-1)=2$ and the two-sided function limit 2, establishing continuity."
+      },
+      {
+        "points": 1,
+        "criterion": "Forms $[f(-1+h)-f(-1)]/h=|h|/h$ for nonzero $h$."
+      },
+      {
+        "points": 1,
+        "criterion": "Computes left derivative limit -1 and right derivative limit 1."
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes $f\\prime(-1)$ does not exist because the one-sided slopes differ."
+      }
+    ],
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "calculus-bc-2.4-q10",
+    "topicId": "2.4",
+    "kind": "frq",
+    "stem": "Define $g(x)=x^2+1$ when $x<2$ and $g(x)=5x-5$ when $x\\ge2$. Test continuity and differentiability at $x=2$ by computing the function limits and both one-sided derivative limits.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Computes $g(2)=5$ and both one-sided function limits as 5, so $g$ is continuous."
+      },
+      {
+        "points": 1,
+        "criterion": "Uses the left difference quotient to get slope $2(2)=4$."
+      },
+      {
+        "points": 1,
+        "criterion": "Uses the right difference quotient to get slope 5."
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes $g\\prime(2)$ does not exist because 4 and 5 differ, despite continuity."
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  }
+]
