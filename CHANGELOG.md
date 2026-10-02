@@ -7,8 +7,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Phase 4 practice UI: every topic page renders its question bank as eight multiple-choice items with per-option rationales, plus two free-response items with the rubric revealed on demand or saved to check later.
+- Recorded practice attempts with instant marking, "check later" for free response, and a topic progress status that advances to mastered at four correct answers and never moves backwards.
+- Answers are restored on reload, so a refresh no longer shows a solved set as unanswered.
+- "Report a problem" on every question, filing into the existing content flags queue alongside video reports.
+- Verified question banks for all four courses: 2,490 questions across 249 topics (600 biology, 1,110 calculus, 430 physics, 350 psychology).
+- Question bank loaders in `@ayc/content` (`getQuestions`, `getQuestionCounts`, `getAllQuestions`).
 - Phase 3 video curation queue, owner review UI, flags and approved-video overlay.
 - YouTube discovery and idempotent content promotion scripts, with an allowlisted channel configuration.
+
+### Fixed
+- CI has failed on every run since it was added: `setup-node` with `cache: pnpm` shells out to pnpm before it is installed. pnpm is now installed before the Node setup step.
+- The banned-visual-pattern gate now runs in CI rather than only on the owner's machine.
+- A single millisecond tie between two recorded attempts could report either one as the latest; ties are now documented as harmless and the tests no longer depend on the winner.
 
 ## [0.1.0] - 2026-10-01
 
