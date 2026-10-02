@@ -171,3 +171,36 @@ export async function allCourseProgress(userId: string, database?: AycDb): Promi
     { started: Number(row.started), mastered: Number(row.mastered) },
   ]));
 }
+
+export type RecentTopic = {
+  course: string;
+  topicId: string;
+  lastAnsweredAt: Date;
+};
+
+/**
+ * The most recently practised topics, newest first, for a "pick up where you left
+ * off" link. Topics answered within the same millisecond tie on the clock, so the
+ * topic id breaks the tie to keep the ordering stable across reloads.
+ */
+export async function recentTopics(userId: string, limit = 5, database?: AycDb): Promise<RecentTopic[]> {
+  const db = database ?? await getDb();
+  const rows = await db.execute(sql`
+    select distinct on (course, topic_id) course, topic_id, max(created_at) as last_answered_at
+      from ${attempts}
+     where user_id = ${userId}
+     group by course, topic_id
+     order by course, topic_id, last_answered_at desc
+  `);
+  return rows.rows
+    .map((row) => {
+      const record = row as Record<string, unknown>;
+      return {
+        course: String(record.course),
+        topicId: String(record.topic_id),
+        lastAnsweredAt: asDate(record.last_answered_at as Date | string) as Date,
+      };
+    })
+    .sort((a, b) => b.lastAnsweredAt.getTime() - a.lastAnsweredAt.getTime() || a.topicId.localeCompare(b.topicId))
+    .slice(0, limit);
+}

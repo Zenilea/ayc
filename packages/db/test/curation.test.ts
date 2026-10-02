@@ -1,7 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { approvedVideos, decide, enqueueVideo, flagContent, getDb, listQueue, schema } from '../src/index.js';
 
-beforeEach(() => { process.env.AYC_DATA_DIR = 'memory'; });
 afterEach(async () => {
   const db = await getDb();
   await db.delete(schema.contentFlags);
