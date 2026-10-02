@@ -1,11 +1,21 @@
-import type { Topic } from '@ayc/content';
+import type { Question, Topic } from '@ayc/content';
+import { usableQuestions } from '@/lib/practice-questions';
 import { EmptyState } from './EmptyState';
+import { PracticeSet, type ResumedAnswer } from './PracticeSet';
 
-export function PracticeShell({ topic }: { topic: Topic }) {
+export function PracticeShell({ topic, course, questions, resumed }: {
+  topic: Topic;
+  course: string;
+  questions: Question[];
+  resumed: ResumedAnswer[];
+}) {
+  const usable = usableQuestions(questions);
   return <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
     <section aria-labelledby="practice-set-heading" className="order-2 lg:order-1">
       <h2 id="practice-set-heading" className="mb-4 font-display text-2xl font-extrabold">Your practice set</h2>
-      <EmptyState title="Your questions are taking shape">Try a few official questions while this practice set is being prepared.</EmptyState>
+      {usable.length === 0
+        ? <EmptyState title="No questions here yet">This topic does not have a written practice set yet. Try a few official questions in the meantime.</EmptyState>
+        : <PracticeSet questions={usable} course={course} topicId={topic.id} resumed={resumed} />}
     </section>
     <aside className="order-1 h-fit rounded-card border border-line bg-paper p-5 shadow-sm lg:order-2" aria-labelledby="official-heading">
       <h2 id="official-heading" className="font-display text-lg font-bold">Official practice</h2>

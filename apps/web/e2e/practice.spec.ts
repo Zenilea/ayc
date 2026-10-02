@@ -1,0 +1,113 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+type BankItem = { id: string; kind: string; answer?: string };
+
+/** The authored bank for a topic, read from disk so tests assert against the real key. */
+async function bank(topic: string): Promise<BankItem[]> {
+  const raw = await readFile(path.join(process.cwd(), '../../packages/content/questions/psychology', `${topic}.json`), 'utf8');
+  return JSON.parse(raw) as BankItem[];
+}
+
+// The dev server keeps one in-memory database for the whole run, so a topic already
+// answered by an earlier test starts out answered. Giving each test its own topic
+// keeps them independent without adding a reset endpoint to the app.
+function url(topic: string) {
+  return `/c/psychology/u/${topic.split('.')[0]}/t/${topic}/practice`;
+}
+
+test('a practice page renders the bank with eight multiple-choice and two free-response items', async ({ page }) => {
+  await page.goto(url('1.1'));
+  await expect(page.getByRole('heading', { name: 'Your practice set' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Multiple choice' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Free response' })).toBeVisible();
+  await expect(page.getByText('10 questions')).toBeVisible();
+  await expect(page.locator('input[type="radio"]')).toHaveCount(32);
+  await expect(page.locator('textarea[placeholder="Write your working here."]')).toHaveCount(2);
+  await expect(page.getByText('0 answered')).toBeVisible();
+});
+
+test('picking a wrong answer reveals the key and every rationale', async ({ page }) => {
+  await page.goto(url('1.2'));
+  const firstItem = page.locator('article').first();
+  await expect(firstItem.getByText('Report a problem')).toBeVisible();
+
+  // Take the key from the bank rather than hardcoding it, so a change to the
+  // authored answer fails this test instead of quietly checking the wrong letter.
+  const key = (await bank('1.2')).find((item) => item.kind === 'mcq')!.answer!;
+  expect(['A', 'B', 'C', 'D']).toContain(key);
+  const wrongKey = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
+
+  await firstItem.getByRole('radio').nth(wrongKey.charCodeAt(0) - 65).check();
+  await expect(firstItem.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`))).toBeVisible();
+  // Every option gets a rationale once the item is answered.
+  await expect(firstItem.locator('fieldset p')).toHaveCount(4);
+  await expect(page.getByText('1 answered')).toBeVisible();
+});
+
+test('an answer persists across a reload with its own choice and rationale', async ({ page }) => {
+  await page.goto(url('1.3'));
+  const firstItem = page.locator('article').first();
+  await firstItem.getByRole('radio').first().check();
+  await expect(firstItem.getByText(/^(Correct\. Read the notes|Not quite\. The answer is [A-D]\.)/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText('1 answered')).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
+  // The restored item keeps its own pick, stays locked, and still shows why.
+  await expect(firstItem.getByRole('radio').nth(0)).toBeChecked();
+  await expect(firstItem.locator('fieldset p')).toHaveCount(4);
+  await expect(firstItem.getByRole('radio').nth(1)).toBeDisabled();
+});
+
+test('a free-response answer can be checked against the rubric', async ({ page }) => {
+  await page.goto(url('1.4'));
+  const frq = page.locator('article').filter({ has: page.locator('textarea') }).first();
+  await expect(frq.getByRole('button', { name: 'Check my answer' })).toBeDisabled();
+
+  await frq.locator('textarea').fill('The somatic nervous system controls voluntary muscle movement.');
+  await expect(frq.getByRole('button', { name: 'Check my answer' })).toBeEnabled();
+  await frq.getByRole('button', { name: 'Check my answer' }).click();
+  await expect(frq.getByRole('heading', { name: 'What a full-credit answer shows' })).toBeVisible();
+  await expect(frq.locator('li')).not.toHaveCount(0);
+});
+
+test('check later saves a free-response answer without revealing the rubric', async ({ page }) => {
+  await page.goto(url('1.5'));
+  const frq = page.locator('article').filter({ has: page.locator('textarea') }).first();
+  await frq.locator('textarea').fill('A draft I want to come back to.');
+  await frq.getByRole('button', { name: 'Save and check later' }).click();
+  await expect(frq.getByText('Saved. Come back when you want to compare it with the rubric.')).toBeVisible();
+  await expect(frq.getByRole('heading', { name: 'What a full-credit answer shows' })).toBeHidden();
+});
+
+test('a restored free-response answer comes back but stays un-revealed', async ({ page }) => {
+  await page.goto(url('1.6'));
+  const frq = page.locator('article').filter({ has: page.locator('textarea') }).first();
+  const draft = 'The somatic system drives voluntary muscle movement.';
+  await frq.locator('textarea').fill(draft);
+  await frq.getByRole('button', { name: 'Save and check later' }).click();
+
+  await page.reload();
+  const reloaded = page.locator('article').filter({ has: page.locator('textarea') }).first();
+  await expect(reloaded.locator('textarea')).toHaveValue(draft);
+  await expect(reloaded.getByRole('heading', { name: 'What a full-credit answer shows' })).toBeHidden();
+});
+
+test('a student can report a question in place', async ({ page }) => {
+  await page.goto(url('2.1'));
+  const firstItem = page.locator('article').first();
+  await firstItem.getByRole('button', { name: 'Report a problem' }).click();
+  await firstItem.getByPlaceholder('What looks wrong with this question?').fill('The keyed answer looks wrong to me.');
+  await firstItem.getByRole('button', { name: 'Send report' }).click();
+  await expect(firstItem.getByText('Reported. Thank you.')).toBeVisible();
+  await expect(page.getByText('Thanks. You reported 1 question for review.')).toBeVisible();
+});
+
+test('the practice page passes an accessibility audit', async ({ page }) => {
+  await page.goto(url('2.2'));
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});

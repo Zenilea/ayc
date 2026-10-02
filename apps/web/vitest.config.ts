@@ -1,2 +1,11 @@
+import path from 'node:path';
 import { defineConfig } from 'vitest/config';
-export default defineConfig({ test: { include: ['test/**/*.test.ts', 'src/**/*.test.ts'] } });
+
+export default defineConfig({
+  resolve: {
+    // Next resolves `@/` from the tsconfig paths; unit tests import source files
+    // directly, so they need the same alias rather than the Next resolution.
+    alias: { '@': path.resolve(import.meta.dirname, 'src') },
+  },
+  test: { include: ['test/**/*.test.ts', 'src/**/*.test.ts'] },
+});
