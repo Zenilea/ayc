@@ -11,3 +11,16 @@
 - `EmptyState({ title, children })` — friendly illustration slot and short explanatory copy.
 - `ProgressRing({ value, label })` — accessible SVG progress ring with reduced-motion-aware fill.
 - `Math({ children })` — renders inline `$...$` expressions with KaTeX while keeping other text as React text.
+
+## Constraints when adding components
+
+The banned-pattern list in [`tokens.md`](tokens.md#banned-visual-patterns) applies to
+every new component. Two that come up most when adding UI here:
+
+- No new icon dependency. `lucide-react` is deliberately absent; if a control
+  needs a glyph, use text or an inline SVG drawn for that control.
+- Motion is limited to the two existing uses, card hover lift and progress-ring
+  fill. No scroll-triggered reveals, no cursor effects, no opacity fades on
+  interactive elements.
+- Copy names the actual state. `EmptyState` copy should say what is missing and
+  what still works, not use placeholder phrasing.
