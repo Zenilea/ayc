@@ -106,6 +106,27 @@ test('a student can report a question in place', async ({ page }) => {
   await expect(page.getByText('Thanks. You reported 1 question for review.')).toBeVisible();
 });
 
+test('the topic call to action reports progress once a question is answered', async ({ page }) => {
+  const topicUrl = '/c/psychology/u/2/t/2.4';
+  await page.goto(`${topicUrl}/practice`);
+  const firstItem = page.locator('article').first();
+  await firstItem.getByRole('radio').first().check();
+  await expect(firstItem.getByText(/^(Correct\. Read the notes|Not quite\.)/)).toBeVisible();
+
+  await page.goto(topicUrl);
+  await expect(page.getByRole('link', { name: /Keep practising/ })).toBeVisible();
+  await expect(page.getByText('1 of 10 answered')).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: '1 of 10 questions answered' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ready to try a few?' })).toHaveCount(0);
+});
+
+test('an untouched topic still invites the student to start', async ({ page }) => {
+  await page.goto('/c/psychology/u/3/t/3.1');
+  await expect(page.getByText('Ready to try a few?')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Practice this topic/ })).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
+});
+
 test('the practice page passes an accessibility audit', async ({ page }) => {
   await page.goto(url('2.2'));
   const results = await new AxeBuilder({ page }).analyze();
