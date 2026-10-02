@@ -149,6 +149,36 @@ test('a reported question reaches the curate page and can be marked handled', as
   await expect(section.getByText('The second option reads like it is also right.')).toHaveCount(0);
 });
 
+test('the course page reports real progress instead of a hardcoded zero', async ({ page }) => {
+  const courseUrl = '/c/psychology';
+  // Other specs share this database and answer in Psychology too, so compare the
+  // count before and after rather than assuming the course starts untouched.
+  await page.goto(courseUrl);
+  const before = await page.getByText(/topics started|Start anywhere/).first().textContent();
+
+  await page.goto(url('4.1'));
+  await page.locator('article').first().getByRole('radio').first().check();
+  await page.goto(courseUrl);
+
+  await expect(page.getByText(/[1-9][0-9]* of 35 topics started/)).toBeVisible();
+  await expect(page.getByText(/[1-9][0-9]*% explored/)).toBeVisible();
+  expect(await page.getByText(/topics started|Start anywhere/).first().textContent()).not.toBe(before);
+});
+
+test('the learning overview lists started courses and keeps the rest reachable', async ({ page }) => {
+  await page.goto(url('4.2'));
+  await page.locator('article').first().getByRole('radio').first().check();
+
+  await page.goto('/me');
+  await expect(page.getByRole('heading', { name: 'My learning' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'By course' })).toBeVisible();
+  await expect(page.locator('li').filter({ hasText: 'AP Psychology' }).first()).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: /AP Psychology/ })).toBeVisible();
+  // Courses with nothing answered stay listed rather than vanishing.
+  await expect(page.getByRole('link', { name: /AP Biology/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /AP Physics 1/ })).toBeVisible();
+});
+
 test('the practice page passes an accessibility audit', async ({ page }) => {
   await page.goto(url('2.2'));
   const results = await new AxeBuilder({ page }).analyze();
