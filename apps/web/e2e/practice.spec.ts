@@ -127,6 +127,28 @@ test('an untouched topic still invites the student to start', async ({ page }) =
   await expect(page.getByRole('progressbar')).toHaveCount(0);
 });
 
+test('a reported question reaches the curate page and can be marked handled', async ({ page }) => {
+  await page.goto(url('3.2'));
+  const item = page.locator('article').first();
+  await item.getByRole('button', { name: 'Report a problem' }).click();
+  await item.getByPlaceholder('What looks wrong with this question?').fill('The second option reads like it is also right.');
+  await item.getByRole('button', { name: 'Send report' }).click();
+  await expect(item.getByText('Reported. Thank you.')).toBeVisible();
+
+  await page.goto('/curate');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: /Reported questions/ }) });
+  await expect(section.getByText('The second option reads like it is also right.')).toBeVisible();
+
+  // The report is only actionable beside the item, so the stem is one click away.
+  await section.getByRole('button', { name: 'Show the question' }).first().click();
+  await expect(section.getByText('(keyed)')).toBeVisible();
+
+  await section.getByRole('button', { name: 'Mark handled' }).first().click();
+  // Other specs leave their own reports, so assert on this one rather than on the
+  // section emptying out.
+  await expect(section.getByText('The second option reads like it is also right.')).toHaveCount(0);
+});
+
 test('the practice page passes an accessibility audit', async ({ page }) => {
   await page.goto(url('2.2'));
   const results = await new AxeBuilder({ page }).analyze();
