@@ -1,5 +1,25 @@
 # Mac Mini operations
 
+## Repository location
+
+Every script in `scripts/` and `bin/` resolves the repository root from its own
+path (`BASH_SOURCE` in shell, `import.meta.url` in Node), so the checkout can live
+anywhere. Nothing in `apps/`, `packages/`, `scripts/`, `bin/`, `launchd/` or
+`.github/` hardcodes a directory, and CI does not depend on the checkout path.
+
+The dev checkout is `/Users/adhitya/Projects/ayc`. It may move; if it does, no code
+change is needed for builds, tests or CI. Two things do need attention, both
+outside the repo:
+
+- The **installed LaunchAgent** bakes in an absolute path at install time. After
+  moving either checkout, reinstall it so `ai.ayc.web` and `ai.ayc.docsync` point
+  at the new location:
+  `bash scripts/install.sh` (then `launchctl kickstart` if already loaded). Until
+  that is done the agents keep running the old path and will fail once it is gone.
+- **Git worktrees** record the main repository's absolute path in
+  `<worktree>/.git`. A worktree created before the move will not resolve afterwards.
+  Recreate worktrees after moving rather than trying to repair them.
+
 AYC runs as a per-user macOS LaunchAgent on the Mini. The production web server listens only on `127.0.0.1:8790`; development and Playwright use `127.0.0.1:8795`. Tailscale Serve publishes production on HTTPS port `8443`. The existing app using ports `80` and `443` is not managed by AYC.
 
 ## Install
