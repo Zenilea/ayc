@@ -6,6 +6,15 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-02
+
+Practice reaches the student. The question banks built in the previous release were
+validated and on GitHub but no page could render them; every practice page showed a
+placeholder. This release makes 2,490 questions usable, records what a student
+answers, and reports progress back.
+
+It also fixes a CI workflow that had never once succeeded.
+
 ### Added
 - Phase 4 practice UI: every topic page renders its question bank as eight multiple-choice items with per-option rationales, plus two free-response items with the rubric revealed on demand or saved to check later.
 - Recorded practice attempts with instant marking, "check later" for free response, and a topic progress status that advances to mastered at four correct answers and never moves backwards.
