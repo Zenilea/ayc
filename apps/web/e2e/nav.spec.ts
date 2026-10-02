@@ -63,8 +63,8 @@ test('key learning pages fit mobile and desktop viewports', async ({ page }) => 
   }
 });
 
-test('home, course, unit, topic, and practice have no serious or critical axe violations', async ({ page }) => {
-  const paths = ['/', '/c/psychology', '/c/psychology/u/1', '/c/psychology/u/1/t/1.1', '/c/psychology/u/1/t/1.1/practice'];
+test('every page has no serious or critical axe violations', async ({ page }) => {
+  const paths = ['/', '/me', '/curate', '/c/psychology', '/c/psychology/u/1', '/c/psychology/u/1/t/1.1', '/c/psychology/u/1/t/1.1/practice'];
   for (const path of paths) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
