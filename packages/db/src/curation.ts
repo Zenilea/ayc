@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import { contentFlags, curationQueue } from './schema.js';
 
@@ -50,4 +50,28 @@ export async function flagContent(input: { course: string; topicId: string; ques
   const db = database ?? await getDb();
   const [row] = await db.insert(contentFlags).values({ ...input, questionId: input.questionId ?? null, youtubeId: input.youtubeId ?? null }).returning();
   return row!;
+}
+
+/**
+ * Open reports against questions, newest first, so the owner can see what a
+ * student said is wrong. Resolved reports are excluded because a fix is a commit,
+ * and the commit is the record; re-opening is done by editing the question rather
+ * than by un-resolving here.
+ */
+export async function openQuestionFlags(course?: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const conditions = [isNull(contentFlags.resolvedAt), isNotNull(contentFlags.questionId)];
+  return db.select()
+    .from(contentFlags)
+    .where(course ? and(...conditions, eq(contentFlags.course, course)) : and(...conditions))
+    .orderBy(desc(contentFlags.createdAt));
+}
+
+export async function resolveFlag(id: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.update(contentFlags)
+    .set({ resolvedAt: new Date() })
+    .where(eq(contentFlags.id, id))
+    .returning();
+  return row ?? null;
 }
