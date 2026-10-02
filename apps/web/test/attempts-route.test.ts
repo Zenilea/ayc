@@ -4,8 +4,6 @@ import { POST } from '../src/app/api/attempts/route';
 import { POST as flagPost } from '../src/app/api/flags/route';
 import { getDb, schema } from '@ayc/db';
 
-process.env.AYC_DATA_DIR = 'memory';
-
 function post(body: unknown) {
   return new NextRequest('http://127.0.0.1:8790/api/attempts', {
     method: 'POST',

@@ -179,6 +179,18 @@ test('the learning overview lists started courses and keeps the rest reachable',
   await expect(page.getByRole('link', { name: /AP Physics 1/ })).toBeVisible();
 });
 
+test('the home page offers a real place to resume instead of a promise', async ({ page }) => {
+  await page.goto(url('4.3'));
+  await page.locator('article').first().getByRole('radio').first().check();
+
+  await page.goto('/');
+  const resume = page.locator('section[aria-labelledby="continue-title"]');
+  await expect(resume.getByRole('link', { name: /Keep practising/ })).toBeVisible();
+  await expect(resume.getByRole('link', { name: /Keep practising/ })).toHaveAttribute('href', '/c/psychology/u/4/t/4.3/practice');
+  await expect(resume.getByText(/answered just now/)).toBeVisible();
+  await expect(page.getByText('Start anywhere; AYC will remember where you left off')).toHaveCount(0);
+});
+
 test('the practice page passes an accessibility audit', async ({ page }) => {
   await page.goto(url('2.2'));
   const results = await new AxeBuilder({ page }).analyze();

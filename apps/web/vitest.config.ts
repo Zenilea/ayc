@@ -7,5 +7,9 @@ export default defineConfig({
     // directly, so they need the same alias rather than the Next resolution.
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
-  test: { include: ['test/**/*.test.ts', 'src/**/*.test.ts'] },
+  test: {
+    include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
+    // Route tests exercise the database, which must never be the real one.
+    env: { AYC_DATA_DIR: 'memory' },
+  },
 });
