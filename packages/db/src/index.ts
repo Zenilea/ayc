@@ -117,3 +117,4 @@ export { schema };
 export * from './curation.js';
 export * from './practice.js';
 export * from './tutor.js';
+export * from './review.js';

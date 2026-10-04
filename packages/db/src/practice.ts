@@ -204,3 +204,12 @@ export async function recentTopics(userId: string, limit = 5, database?: AycDb):
     .sort((a, b) => b.lastAnsweredAt.getTime() - a.lastAnsweredAt.getTime() || a.topicId.localeCompare(b.topicId))
     .slice(0, limit);
 }
+
+/** Topics in a course where the student has answered anything, for progress rings. */
+export async function startedTopicIds(userId: string, course: string, database?: AycDb): Promise<string[]> {
+  const db = database ?? await getDb();
+  const rows = await db.select({ topicId: topicProgress.topicId })
+    .from(topicProgress)
+    .where(and(eq(topicProgress.userId, userId), eq(topicProgress.course, course)));
+  return rows.map((row) => row.topicId);
+}

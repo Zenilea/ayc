@@ -1,4 +1,4 @@
-import { boolean, check, index, jsonb, pgEnum, pgTable, primaryKey, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
+import { boolean, check, index, integer, jsonb, pgEnum, pgTable, primaryKey, real, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 export const progressStatus = pgEnum('progress_status', ['not_started', 'in_progress', 'mastered']);
 export const users = pgTable('users', { id: uuid('id').defaultRandom().primaryKey(), email: text('email').notNull().unique(), displayName: text('display_name'), createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow() });
@@ -65,3 +65,25 @@ export const misconceptions = pgTable('misconceptions', {
   note: text('note').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [index('misconceptions_user_topic_idx').on(table.userId, table.course, table.topicId)]);
+
+export const reviewCards = pgTable('review_cards', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id),
+  course: text('course').notNull(),
+  topicId: text('topic_id').notNull(),
+  questionId: text('question_id').notNull(),
+  state: text('state').notNull().default('new'),
+  stability: real('stability').notNull().default(1),
+  difficulty: real('difficulty').notNull().default(5),
+  reps: integer('reps').notNull().default(0),
+  lapses: integer('lapses').notNull().default(0),
+  dueAt: timestamp('due_at', { withTimezone: true }),
+  lastReviewedAt: timestamp('last_reviewed_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  check('review_cards_state_check', sql`${table.state} in ('new', 'learning', 'review', 'relearning')`),
+  check('review_cards_difficulty_check', sql`${table.difficulty} >= 1 and ${table.difficulty} <= 10`),
+  check('review_cards_stability_check', sql`${table.stability} >= 1`),
+  uniqueIndex('review_cards_user_question_unique').on(table.userId, table.questionId),
+  index('review_cards_due_idx').on(table.userId, table.dueAt),
+]);
