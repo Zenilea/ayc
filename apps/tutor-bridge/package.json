@@ -1,1 +1,15 @@
-{"name":"@ayc/tutor-bridge","version":"0.1.0","private":true,"type":"module","scripts":{"lint":"eslint .","typecheck":"tsc --noEmit","test":"vitest run"}}
+{
+  "name": "@ayc/tutor-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node --enable-source-maps dist/index.js"
+  },
+  "engines": { "node": ">=22" }
+}

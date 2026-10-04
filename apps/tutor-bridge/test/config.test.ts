@@ -1,0 +1,92 @@
+import { describe, expect, it, afterEach } from 'vitest';
+import { rmSync, statSync, writeFileSync, chmodSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { loadConfig, readToken, tokenIsFresh, writeToken } from '../src/config.js';
+
+const dirs: string[] = [];
+function scratchDir(): string {
+  const dir = path.join(tmpdir(), `ayc-config-${Math.random().toString(16).slice(2)}`);
+  dirs.push(dir);
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+afterEach(() => { while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true }); });
+
+describe('bridge configuration', () => {
+  it('binds loopback and never takes a host from the environment', () => {
+    expect(loadConfig({ AYC_BRIDGE_HOST: '0.0.0.0' }).host).toBe('127.0.0.1');
+  });
+
+  it('defaults to the mock provider and treats anything unknown as mock', () => {
+    expect(loadConfig({}).provider).toBe('mock');
+    expect(loadConfig({ AYC_TUTOR_PROVIDER: 'nonsense' }).provider).toBe('mock');
+    expect(loadConfig({ AYC_TUTOR_PROVIDER: 'siwc' }).provider).toBe('siwc');
+  });
+
+  it('has no shared secret and no client id when the environment is empty', () => {
+    const config = loadConfig({});
+    expect(config.sharedSecret).toBeNull();
+    expect(config.clientId).toBeNull();
+  });
+
+  it('uses the documented ports', () => {
+    const config = loadConfig({});
+    expect(config.apiPort).toBe(8791);
+    expect(config.loginPort).toBe(8792);
+  });
+
+  it('ignores a nonsense port rather than binding something surprising', () => {
+    expect(loadConfig({ AYC_BRIDGE_API_PORT: 'not-a-port' }).apiPort).toBe(8791);
+    expect(loadConfig({ AYC_BRIDGE_API_PORT: '0' }).apiPort).toBe(8791);
+    expect(loadConfig({ AYC_BRIDGE_API_PORT: '9000' }).apiPort).toBe(9000);
+  });
+});
+
+describe('token storage', () => {
+  it('writes the token file 0600', () => {
+    const target = path.join(scratchDir(), 'nested', 'tutor.json');
+    writeToken(target, { accessToken: 'secret-value' });
+    // Read the mode as octal: 0600 is exactly owner read/write.
+    expect(statSync(target).mode & 0o777).toBe(0o600);
+  });
+
+  it('tightens permissions on a file that already exists too loosely', () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    writeFileSync(target, '{}', { mode: 0o666 });
+    chmodSync(target, 0o666);
+    writeToken(target, { accessToken: 'secret-value' });
+    expect(statSync(target).mode & 0o777).toBe(0o600);
+  });
+
+  it('round-trips a token and reads back null when there is none', () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    expect(readToken(target)).toBeNull();
+    writeToken(target, { accessToken: 'abc', refreshToken: 'def', expiresAt: 123, agentHostId: 'host' });
+    expect(readToken(target)).toEqual({ accessToken: 'abc', refreshToken: 'def', expiresAt: 123, agentHostId: 'host' });
+  });
+
+  it('treats a corrupt token file as no token rather than crashing', () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    writeFileSync(target, 'not json at all');
+    expect(readToken(target)).toBeNull();
+    writeFileSync(target, JSON.stringify({ refreshToken: 'only-refresh' }));
+    expect(readToken(target)).toBeNull();
+  });
+});
+
+describe('token freshness', () => {
+  const now = 1_000_000;
+  it('treats a missing token as stale', () => {
+    expect(tokenIsFresh(null)).toBe(false);
+  });
+
+  it('treats a token without an expiry as fresh', () => {
+    expect(tokenIsFresh({ accessToken: 'a' })).toBe(true);
+  });
+
+  it('refuses a token inside the refresh window', () => {
+    expect(tokenIsFresh({ accessToken: 'a', expiresAt: now + 30_000 }, 60_000, now)).toBe(false);
+    expect(tokenIsFresh({ accessToken: 'a', expiresAt: now + 300_000 }, 60_000, now)).toBe(true);
+  });
+});
