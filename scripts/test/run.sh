@@ -11,6 +11,7 @@ pass() { printf 'PASS %s\n' "$*"; }
 while IFS= read -r script; do bash -n "$script" || fail "bash -n $script"; done < <(find "$ROOT/scripts" -type f -name '*.sh' -print)
 pass 'bash -n on all shell scripts'
 bash "$ROOT/scripts/test/ports.sh"
+bash "$ROOT/scripts/test/tutor-bridge.sh"
 
 # Exercise the same plist renderer used by install_agent without calling launchctl.
 . "$ROOT/scripts/lib.sh"
@@ -24,6 +25,22 @@ grep -Fq "$RENDER_PATH" "$RENDERED_PLIST" || fail 'plist renderer PATH substitut
 grep -Fq "$RENDER_DATA/logs/web.log" "$RENDERED_PLIST" || fail 'plist renderer DATA_DIR substitution'
 if grep -Fq '{{' "$RENDERED_PLIST"; then fail 'plist renderer left an unsubstituted placeholder'; fi
 pass 'plist renderer substitutes REPO_ROOT, PATH, and DATA_DIR without launchctl'
+
+# The tutor LaunchAgent renders with the same substitutions as the web one.
+RENDERED_TUTOR="$TEST_ROOT/rendered-tutor.plist"
+render_plist "$ROOT/launchd/ai.ayc.tutor.plist.tmpl" "$RENDERED_TUTOR" "$RENDER_ROOT" "$RENDER_DATA" "$RENDER_PATH"
+grep -Fq "$RENDER_ROOT/scripts/run-tutor.sh" "$RENDERED_TUTOR" || fail 'tutor plist REPO_ROOT substitution'
+grep -Fq "$RENDER_DATA/logs/tutor.log" "$RENDERED_TUTOR" || fail 'tutor plist DATA_DIR substitution'
+grep -Fq '<string>ai.ayc.tutor</string>' "$RENDERED_TUTOR" || fail 'tutor plist label'
+if grep -Fq '{{' "$RENDERED_TUTOR"; then fail 'tutor plist left an unsubstituted placeholder'; fi
+pass 'tutor plist renders with the shared substitutions'
+
+# run-tutor.sh must say what to do rather than starting a service that cannot work.
+if [ -f "$ROOT/apps/tutor-bridge/dist/index.js" ]; then
+  pass 'tutor bridge is built'
+else
+  printf 'NOTE tutor bridge is not built; run pnpm --filter @ayc/tutor-bridge build\n'
+fi
 
 mkdir -p "$TEST_ROOT/setup-bin"
 cat > "$TEST_ROOT/setup-bin/launchctl" <<'LAUNCHCTL'

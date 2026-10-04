@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.ayc.tutor</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>{{REPO_ROOT}}/scripts/run-tutor.sh</string></array>
+  <key>WorkingDirectory</key><string>{{REPO_ROOT}}</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>{{PATH}}</string></dict>
+  <!--
+    Kept running rather than restarted on demand. The bridge is the only thing that
+    can hold the plan token, and a restart that has to wait for a login would fail in
+    a way that looks like the tutor being broken rather than a service being down.
+  -->
+  <key>KeepAlive</key><true/>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>{{DATA_DIR}}/logs/tutor.log</string>
+  <key>StandardErrorPath</key><string>{{DATA_DIR}}/logs/tutor.log</string>
+</dict>
+</plist>
