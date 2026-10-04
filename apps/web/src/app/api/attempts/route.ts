@@ -1,5 +1,6 @@
 import { ensureUser, getDb, recordAttempt, touchTopicProgress } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
+import { reviewAnAttempt } from '@/lib/review/queue';
 import { NextRequest } from 'next/server';
 
 const topicIdPattern = /^\d+\.\d+$/;
@@ -42,9 +43,29 @@ export async function POST(request: NextRequest) {
   }, db);
   const progress = await touchTopicProgress(userId, body.course, body.topicId, db);
 
+  // A wrong answer becomes something to come back to. This must not be able to fail the
+  // attempt: the answer is already saved, and losing that would be worse than a card
+  // that does not get created.
+  let review: 'created' | 'scheduled' | 'ignored' = 'ignored';
+  if (typeof body.correct === 'boolean') {
+    try {
+      review = await reviewAnAttempt({
+        userId,
+        course: body.course,
+        topicId: body.topicId,
+        questionId: body.questionId,
+        correct: body.correct,
+        db,
+      });
+    } catch {
+      review = 'ignored';
+    }
+  }
+
   return Response.json({
     ok: true,
     attemptId: attempt.id,
     status: progress.status,
+    review,
   }, { status: 201 });
 }

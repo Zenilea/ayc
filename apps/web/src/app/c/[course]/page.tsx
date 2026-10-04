@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getCourse, getQuestionCounts } from '@ayc/content';
 import { courseProgress, ensureUser } from '@ayc/db';
 import { UnitPath } from '@/components/UnitPath';
+import { unitProgressFor } from '@/lib/progress';
 import { identity } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +28,6 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       </div>
     </section>
     <div className="mb-5 flex items-end justify-between gap-3"><div><h2 className="font-display text-2xl font-extrabold">Your unit path</h2><p className="mt-1 text-sm text-muted">{course.units.length} units · {progress.started === 0 ? 'Start anywhere' : `${progress.started} of ${topicTotal} topics started`}</p></div><span className="rounded-full bg-[var(--course-tint)] px-3 py-2 text-xs font-bold text-ink">{explored}% explored</span></div>
-    <UnitPath course={course} />
+    <UnitPath course={course} progress={await unitProgressFor(course)} />
   </div>;
 }
