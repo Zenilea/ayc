@@ -1,0 +1,94 @@
+import { and, asc, desc, eq } from 'drizzle-orm';
+import { getDb, type AycDb } from './index.js';
+import { misconceptions, tutorMessages, tutorThreads } from './schema.js';
+
+export type TutorContext = { course: string; topicId: string; mode: string };
+
+export async function openThread(userId: string, context: TutorContext, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.insert(tutorThreads)
+    .values({ userId, course: context.course, topicId: context.topicId, mode: context.mode })
+    .returning();
+  return row!;
+}
+
+export async function touchThread(threadId: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.update(tutorThreads)
+    .set({ updatedAt: new Date() })
+    .where(eq(tutorThreads.id, threadId))
+    .returning();
+  return row ?? null;
+}
+
+export async function recordMessage(input: {
+  threadId: string;
+  role: 'user' | 'assistant' | 'tool';
+  content: string;
+  toolCalls?: unknown;
+  toolResults?: unknown;
+}, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.insert(tutorMessages).values({ ...input }).returning();
+  return row!;
+}
+
+/**
+ * Prior turns for a thread, oldest first, which is the order a model needs. Only
+ * user and assistant text is returned: tool traffic is stored for the audit trail
+ * but replaying it would need the exact tool schemas that produced it.
+ */
+export async function threadHistory(threadId: string, limit = 20, database?: AycDb): Promise<Array<{
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: Date;
+}>> {
+  const db = database ?? await getDb();
+  const rows = await db.select({
+    role: tutorMessages.role,
+    content: tutorMessages.content,
+    createdAt: tutorMessages.createdAt,
+  })
+    .from(tutorMessages)
+    .where(and(eq(tutorMessages.threadId, threadId), eq(tutorMessages.role, 'assistant')))
+    .orderBy(asc(tutorMessages.createdAt));
+  // The column is text with a check constraint, so the role is narrowed here rather
+  // than leaking `string` to callers that switch on it.
+  return rows.slice(-limit).map((row) => ({
+    role: row.role as 'user' | 'assistant',
+    content: row.content,
+    createdAt: row.createdAt,
+  }));
+}
+
+export async function recentThreads(userId: string, limit = 10, database?: AycDb) {
+  const db = database ?? await getDb();
+  return db.select()
+    .from(tutorThreads)
+    .where(eq(tutorThreads.userId, userId))
+    .orderBy(desc(tutorThreads.updatedAt))
+    .limit(limit);
+}
+
+/**
+ * What the student has flagged as a sticking point. The tutor reads this instead of
+ * maintaining its own model, so it cannot drift from what the student actually said.
+ */
+export async function logMisconception(input: {
+  userId: string;
+  course: string;
+  topicId: string;
+  note: string;
+}, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.insert(misconceptions).values(input).returning();
+  return row!;
+}
+
+export async function listMisconceptions(userId: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  return db.select()
+    .from(misconceptions)
+    .where(eq(misconceptions.userId, userId))
+    .orderBy(desc(misconceptions.createdAt));
+}

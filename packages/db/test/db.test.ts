@@ -18,7 +18,9 @@ describe('PGlite database', () => {
     expect(await getDb()).toBe(first);
     expect(await first.select().from(schema.users)).toEqual([]);
     const tables = await first.execute(sql`select tablename from pg_tables where schemaname = 'public'`);
-    expect(tables.rows.map((row) => row.tablename).sort()).toEqual(['attempts', 'content_flags', 'curation_queue', 'topic_progress', 'users']);
+    expect(tables.rows.map((row) => row.tablename).sort()).toEqual([
+      'attempts', 'content_flags', 'curation_queue', 'misconceptions', 'topic_progress', 'tutor_messages', 'tutor_threads', 'users',
+    ]);
   });
   it('ensures users idempotently and inserts attempts', async () => {
     const user = await ensureUser('dev@local');

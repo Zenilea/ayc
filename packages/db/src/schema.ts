@@ -31,3 +31,37 @@ export const contentFlags = pgTable('content_flags', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   resolvedAt: timestamp('resolved_at', { withTimezone: true }),
 }, (table) => [index('content_flags_unresolved_video_idx').on(table.course, table.topicId, table.youtubeId, table.resolvedAt)]);
+
+export const tutorThreads = pgTable('tutor_threads', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id),
+  course: text('course').notNull(),
+  topicId: text('topic_id').notNull(),
+  mode: text('mode').notNull().default('explain'),
+  title: text('title'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  check('tutor_threads_mode_check', sql`${table.mode} in ('explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back')`),
+  index('tutor_threads_user_updated_idx').on(table.userId, table.updatedAt),
+]);
+export const tutorMessages = pgTable('tutor_messages', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  threadId: uuid('thread_id').notNull().references(() => tutorThreads.id, { onDelete: 'cascade' }),
+  role: text('role').notNull(),
+  content: text('content').notNull(),
+  toolCalls: jsonb('tool_calls'),
+  toolResults: jsonb('tool_results'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  check('tutor_messages_role_check', sql`${table.role} in ('user', 'assistant', 'tool')`),
+  index('tutor_messages_thread_created_idx').on(table.threadId, table.createdAt),
+]);
+export const misconceptions = pgTable('misconceptions', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id),
+  course: text('course').notNull(),
+  topicId: text('topic_id').notNull(),
+  note: text('note').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('misconceptions_user_topic_idx').on(table.userId, table.course, table.topicId)]);

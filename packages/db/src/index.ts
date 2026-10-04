@@ -43,3 +43,4 @@ export async function backup(dir: string): Promise<void> {
 export { schema };
 export * from './curation.js';
 export * from './practice.js';
+export * from './tutor.js';
