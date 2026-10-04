@@ -5,9 +5,9 @@
   "packageManager": "pnpm@12.8.1",
   "scripts": {
     "lint": "pnpm -r --workspace-concurrency=1 lint",
-    "typecheck": "pnpm --filter @ayc/db build && pnpm -r --workspace-concurrency=1 typecheck",
-    "test": "pnpm --filter @ayc/db build && pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
-    "build": "pnpm --filter @ayc/db build && pnpm --filter @ayc/web build",
+    "typecheck": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm -r --workspace-concurrency=1 typecheck",
+    "test": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
+    "build": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm --filter @ayc/web build",
     "content:check": "pnpm --filter @ayc/content content:check",
     "curate:videos": "pnpm --filter @ayc/db build && pnpm --filter @ayc/content exec tsx bin/discover-videos.ts",
     "content:promote": "pnpm --filter @ayc/db build && pnpm --filter @ayc/content exec tsx bin/promote.ts",
