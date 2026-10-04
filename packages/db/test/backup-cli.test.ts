@@ -46,3 +46,99 @@ describe('ayc backup CLI', () => {
     expect(await readFile(unrelated, 'utf8')).toBe('keep this file');
   }, 60_000);
 });
+
+describe('ayc restore CLI', () => {
+  /** Writes a database with one known row, then backs it up. */
+  async function seedAndBackup(tempDir: string) {
+    const dataDir = path.join(tempDir, 'data');
+    const backupDir = path.join(tempDir, 'backups');
+    await mkdir(backupDir, { recursive: true });
+
+    // A separate process against a real PGlite directory, because that is what the
+    // backup captures and what the restore has to reproduce.
+    const seedScript = path.join(tempDir, 'seed.mjs');
+    await writeFile(seedScript, `
+      import { getDb, ensureUser, recordAttempt, closeDb } from ${JSON.stringify(path.join(repoRoot, 'packages/db/dist/index.js'))};
+      const user = await ensureUser('restore-test@local');
+      await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.1', questionId: 'biology-1.1-q01', answer: 'C', correct: true });
+      await closeDb();
+      console.log('seeded');
+    `);
+    const seed = spawnSync(process.execPath, [seedScript], {
+      cwd: path.join(repoRoot, 'apps/web'),
+      encoding: 'utf8',
+      env: { ...process.env, AYC_DATA_DIR: dataDir },
+      timeout: 90_000,
+    });
+    expect(seed.status, seed.stderr || seed.stdout).toBe(0);
+
+    const backup = spawnSync(process.execPath, [path.join(repoRoot, 'bin/ayc.mjs'), 'backup', '--dir', backupDir], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      env: { ...process.env, AYC_DATA_DIR: dataDir },
+      timeout: 90_000,
+    });
+    expect(backup.status, backup.stderr || backup.stdout).toBe(0);
+    return { dataDir, backupDir };
+  }
+
+  it('restores a backup into a fresh data directory with the rows intact', async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-'));
+    tempDirs.push(tempDir);
+    const { backupDir } = await seedAndBackup(tempDir);
+
+    const fresh = path.join(tempDir, 'restored');
+    const restore = spawnSync(process.execPath, [
+      path.join(repoRoot, 'bin/ayc.mjs'), 'restore', '--from', backupDir, '--into', fresh,
+    ], { cwd: repoRoot, encoding: 'utf8', timeout: 90_000 });
+    expect(restore.status, restore.stderr || restore.stdout).toBe(0);
+    expect(restore.stdout).toContain('Restored');
+
+    // Prove it by opening the restored copy and reading the row back.
+    const checkScript = path.join(tempDir, 'check.mjs');
+    await writeFile(checkScript, `
+      import { getDb, closeDb } from ${JSON.stringify(path.join(repoRoot, 'packages/db/dist/index.js'))};
+      const db = await getDb();
+      const rows = await db.execute("select email from users");
+      const attempts = await db.execute("select question_id from attempts");
+      await closeDb();
+      console.log(JSON.stringify({ users: rows.rows, attempts: attempts.rows.length }));
+    `);
+    const check = spawnSync(process.execPath, [checkScript], {
+      cwd: path.join(repoRoot, 'apps/web'),
+      encoding: 'utf8',
+      env: { ...process.env, AYC_DATA_DIR: fresh },
+      timeout: 90_000,
+    });
+    expect(check.status, check.stderr || check.stdout).toBe(0);
+    expect(JSON.parse(check.stdout.trim().split('\n').pop()!)).toEqual({
+      users: [{ email: 'restore-test@local' }],
+      attempts: 1,
+    });
+  }, 120_000);
+
+  it('refuses to overwrite an existing data directory without --force', async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-guard-'));
+    tempDirs.push(tempDir);
+    const { dataDir, backupDir } = await seedAndBackup(tempDir);
+
+    const guarded = spawnSync(process.execPath, [
+      path.join(repoRoot, 'bin/ayc.mjs'), 'restore', '--from', backupDir, '--into', dataDir,
+    ], { cwd: repoRoot, encoding: 'utf8', timeout: 90_000 });
+    expect(guarded.status).not.toBe(0);
+    expect(guarded.stderr).toContain('--force');
+  }, 120_000);
+
+  it('says so plainly when there is no backup to restore', async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-empty-'));
+    tempDirs.push(tempDir);
+    const empty = path.join(tempDir, 'empty');
+    await mkdir(empty, { recursive: true });
+
+    const result = spawnSync(process.execPath, [
+      path.join(repoRoot, 'bin/ayc.mjs'), 'restore', '--from', empty, '--into', path.join(tempDir, 'out'),
+    ], { cwd: repoRoot, encoding: 'utf8', timeout: 60_000 });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('No AYC backups found');
+  }, 60_000);
+});

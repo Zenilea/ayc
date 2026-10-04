@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.ayc.backup</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>{{REPO_ROOT}}/scripts/backup.sh</string></array>
+  <key>WorkingDirectory</key><string>{{REPO_ROOT}}</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>{{PATH}}</string></dict>
+  <!--
+    03:17 rather than 03:00. Several other jobs on this machine fire on the hour, and
+    a backup that competes with them gets skipped or times out.
+  -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>17</integer></dict>
+  <key>StandardOutPath</key><string>{{DATA_DIR}}/logs/backup.log</string>
+  <key>StandardErrorPath</key><string>{{DATA_DIR}}/logs/backup.log</string>
+</dict>
+</plist>

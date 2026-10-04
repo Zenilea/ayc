@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import os from 'node:os';
 import path from 'node:path';
-import { access, readdir, rm, stat } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -29,6 +29,8 @@ function usage() {
 Commands:
   doctor             Check LaunchAgents, listener, health, Tailscale, and data directory
   backup [--dir DIR] Back up the database (default: ~/ayc-backups; keep 7)
+  restore [--from DIR] [--into DIR] [--force]
+                           Restore the newest backup (or a named .tar.gz) into a data directory
   version            Print the installed AYC version`);
 }
 function run(command, args, options = {}) {
@@ -40,10 +42,34 @@ function commandExists(command) {
 function addCheck(rows, name, ok, detail) {
   rows.push({ name, ok, detail });
 }
+/** Age in ms of the newest AYC backup, or null when there is none. */
+async function newestBackupAge(directory) {
+  const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
+  const entries = await readdir(directory, { withFileTypes: true }).catch(() => []);
+  const times = await Promise.all(entries
+    .filter((entry) => entry.isFile() && backupName.test(entry.name))
+    .map((entry) => stat(path.join(directory, entry.name)).then((info) => info.mtimeMs, () => 0)));
+  return times.length === 0 ? null : Date.now() - Math.max(...times);
+}
 async function doctor() {
   const rows = [];
   const web = run('launchctl', ['print', `${domain}/${label}`]);
   addCheck(rows, 'LaunchAgent ai.ayc.web loaded', web.status === 0, web.status === 0 ? 'loaded' : 'not loaded');
+
+  // The tutor bridge is optional: with no client id the tutor runs on mock and
+  // nothing needs the bridge. So this only complains if it is expected.
+  const provider = (process.env.AYC_TUTOR_PROVIDER || 'mock').trim();
+  if (provider === 'siwc') {
+    const tutor = run('launchctl', ['print', `${domain}/ai.ayc.tutor`]);
+    addCheck(rows, 'LaunchAgent ai.ayc.tutor loaded', tutor.status === 0, tutor.status === 0 ? 'loaded' : 'not loaded');
+  }
+
+  const backupDir = path.resolve((process.env.AYC_BACKUP_DIR || path.join(os.homedir(), 'ayc-backups')).replace(/^~(?=\/|$)/, os.homedir()));
+  const backupAgent = run('launchctl', ['print', `${domain}/ai.ayc.backup`]);
+  addCheck(rows, 'LaunchAgent ai.ayc.backup loaded', backupAgent.status === 0, backupAgent.status === 0 ? 'loaded' : 'not loaded');
+  const newest = await newestBackupAge(backupDir);
+  addCheck(rows, 'A recent backup exists', newest !== null && newest < 40 * 60 * 60 * 1000,
+    newest === null ? `none in ${backupDir}` : `newest is ${Math.round(newest / 3600000)}h old`);
 
   let listenerOk = false;
   let listenerDetail = 'lsof unavailable or no listener';
@@ -115,8 +141,13 @@ async function backup(args) {
   directory = path.resolve(directory.replace(/^~(?=\/|$)/, os.homedir()));
   process.chdir(path.join(root, 'apps/web'));
   const db = await import('@ayc/db');
-  await db.getDb();
-  await db.backup(directory);
+  try {
+    await db.getDb();
+    await db.backup(directory);
+  } finally {
+    // PGlite keeps the event loop alive, so the command would hang after printing.
+    await db.closeDb();
+  }
   const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
   const files = (await readdir(directory, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && backupName.test(entry.name))
@@ -126,10 +157,60 @@ async function backup(args) {
   console.log(`Backup created in ${directory}; retained ${Math.min(sorted.length, 7)} backup(s).`);
 }
 
+/**
+ * Restore the newest archive (or a named one) into a data directory.
+ *
+ * Refuses to write into a directory that is already in use, and refuses by default
+ * to overwrite anything, because the failure mode here is losing study history that
+ * existed in exactly one place. `--force` is required to replace existing data.
+ */
+async function restore(args) {
+  let directory = '';
+  let into = dataDir;
+  let force = false;
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--from' && args[i + 1]) directory = args[++i];
+    else if (args[i] === '--into' && args[i + 1]) into = args[++i];
+    else if (args[i] === '--force') force = true;
+    else throw new Error(`Unknown restore option: ${args[i]}`);
+  }
+  directory = path.resolve((directory || path.join(os.homedir(), 'ayc-backups')).replace(/^~(?=\/|$)/, os.homedir()));
+  into = path.resolve(into.replace(/^~(?=\/|$)/, os.homedir()));
+
+  const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
+  const archives = (await readdir(directory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && backupName.test(entry.name))
+    .map(async (entry) => ({ name: entry.name, path: path.join(directory, entry.name), mtime: (await stat(path.join(directory, entry.name))).mtimeMs }));
+  const sorted = (await Promise.all(archives)).sort((a, b) => b.mtime - a.mtime);
+  if (sorted.length === 0) throw new Error(`No AYC backups found in ${directory}`);
+
+  const chosen = path.resolve(args.find((arg) => arg.endsWith('.tar.gz')) ?? sorted[0].path);
+  if (!backupName.test(path.basename(chosen))) {
+    throw new Error(`${path.basename(chosen)} does not look like an AYC backup.`);
+  }
+
+  const target = path.join(into, 'pg');
+  const existing = await readdir(target).catch(() => null);
+  if (existing && existing.length > 0 && !force) {
+    throw new Error(`${target} already holds data. Re-run with --force to replace it, or restore somewhere else with --into.`);
+  }
+  if (existing && existing.length > 0) await rm(target, { recursive: true, force: true });
+  await mkdir(target, { recursive: true });
+
+  process.chdir(path.join(root, 'apps/web'));
+  const db = await import('@ayc/db');
+  await db.restoreInto(target, new Uint8Array(await readFile(chosen)));
+  // restoreInto works on the filesystem only and never opens PGlite, so there is
+  // nothing to close here.
+  console.log(`Restored ${path.basename(chosen)} into ${target}.`);
+  if (into === dataDir) console.log('Start the web app to pick this up; nothing is running against it right now.');
+}
+
 const [command, ...args] = process.argv.slice(2);
 if (!command || command === '--help' || command === '-h') usage();
 else if (command === 'doctor') await doctor();
 else if (command === 'backup') await backup(args);
+else if (command === 'restore') await restore(args);
 else if (command === 'version') {
   const packageJson = require(path.join(root, 'package.json'));
   console.log(packageJson.version);

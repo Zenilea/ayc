@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/lib.sh"
 usage() {
   cat <<'USAGE'
-Usage: scripts/install.sh [--web-only | --tutor-only | --docsync-only | --uninstall]
+Usage: scripts/install.sh [--web-only | --tutor-only | --docsync-only | --backup-only | --uninstall]
 Install or remove AYC LaunchAgents for the current macOS user.
 USAGE
 }
@@ -14,6 +14,7 @@ case "${1:-}" in
   --web-only) mode=web ;;
   --tutor-only) mode=tutor ;;
   --docsync-only) mode=docsync ;;
+  --backup-only) mode=backup ;;
   --uninstall) mode=uninstall ;;
   "") ;;
   *) usage >&2; exit 2 ;;
@@ -26,7 +27,7 @@ AGENT_DIR="$HOME/Library/LaunchAgents"
 UID_NUM="$(id -u)"
 DOMAIN="gui/$UID_NUM"
 if [ "$mode" = uninstall ]; then
-  for label in ai.ayc.web ai.ayc.tutor ai.ayc.docsync; do
+  for label in ai.ayc.web ai.ayc.tutor ai.ayc.docsync ai.ayc.backup; do
     launchctl bootout "$DOMAIN/$label" >/dev/null 2>&1 || true
     rm -f "$AGENT_DIR/$label.plist"
   done
@@ -63,4 +64,7 @@ case "$mode" in
 esac
 case "$mode" in
   all|docsync) install_agent ai.ayc.docsync ai.ayc.docsync.plist.tmpl ;;
+esac
+case "$mode" in
+  all|backup) install_agent ai.ayc.backup ai.ayc.backup.plist.tmpl ;;
 esac

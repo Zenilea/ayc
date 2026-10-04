@@ -1,4 +1,5 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { PGlite } from '@electric-sql/pglite';
@@ -31,6 +32,22 @@ export async function ensureUser(email: string, displayName?: string) {
   const [created] = await db.insert(schema.users).values({ email, displayName }).returning();
   return created!;
 }
+/**
+ * Close the embedded database and forget the singleton.
+ *
+ * A CLI that opens the database and exits must call this. PGlite keeps the event loop
+ * alive after its last statement, so without it a command that has already finished
+ * printing hangs forever, which would turn the nightly backup into a job that never
+ * completes.
+ */
+export async function closeDb(): Promise<void> {
+  const state = globalDb.__aycDb;
+  if (!state) return;
+  await state.ready;
+  await state.client.close();
+  delete globalDb.__aycDb;
+}
+
 export async function backup(dir: string): Promise<void> {
   const state = globalDb.__aycDb;
   if (!state) throw new Error('Database has not been opened');
@@ -40,6 +57,62 @@ export async function backup(dir: string): Promise<void> {
   const { writeFile } = await import('node:fs/promises');
   await writeFile(path.join(dir, `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`), new Uint8Array(await dump.arrayBuffer()));
 }
+/**
+ * Unpack a `backup()` archive into a data directory.
+ *
+ * This deliberately does not go through the running client's PGlite: a restore is
+ * for a database nothing is using, and opening the live one to do it would risk
+ * writing over the copy being restored. The archive is extracted by a child process
+ * so the calling process never holds the data directory open.
+ */
+export async function restoreInto(targetDir: string, archive: Uint8Array): Promise<void> {
+  const staging = path.join(path.dirname(targetDir), `.restore-${process.pid}-${Date.now()}`);
+  await mkdir(staging, { recursive: true });
+  const archivePath = path.join(staging, 'archive.tar.gz');
+  await writeFile(archivePath, archive, { mode: 0o600 });
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn('tar', ['-xzf', archivePath, '-C', staging], { stdio: ['ignore', 'ignore', 'pipe'] });
+      let stderr = '';
+      child.stderr?.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
+      child.on('error', reject);
+      child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`tar failed (${code}): ${stderr.trim()}`))));
+    });
+    // dumpDataDir writes the contents of pg/, not a pg/ directory, so the extracted
+    // entries are the database itself and move up one level into place.
+    const extracted = await readdir(staging);
+    if (!extracted.includes('PG_VERSION')) {
+      throw new Error('That archive does not contain a PostgreSQL data directory.');
+    }
+    await mkdir(path.dirname(targetDir), { recursive: true });
+    await rm(targetDir, { recursive: true, force: true });
+    await rename(staging, targetDir);
+  } catch (error) {
+    await rm(staging, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+/** Backup file naming, shared by the CLI and the running app so they cannot disagree. */
+export const BACKUP_FILE_PATTERN = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
+
+/**
+ * Write a backup and prune old ones.
+ *
+ * Returns the archive name. Pruning only ever deletes files matching the backup
+ * naming pattern, so anything else the owner has put in the directory survives.
+ */
+export async function backupAndPrune(dir: string, keep = 7): Promise<string> {
+  await backup(dir);
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = await Promise.all(entries
+    .filter((entry) => entry.isFile() && BACKUP_FILE_PATTERN.test(entry.name))
+    .map(async (entry) => ({ name: entry.name, mtime: (await stat(path.join(dir, entry.name))).mtimeMs })));
+  const sorted = files.sort((a, b) => b.mtime - a.mtime);
+  for (const old of sorted.slice(keep)) await rm(path.join(dir, old.name));
+  return sorted[0]?.name ?? '';
+}
+
 export { schema };
 export * from './curation.js';
 export * from './practice.js';
