@@ -1,0 +1,136 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
+import { GET, POST } from '../src/app/api/tutor/chat/route';
+import { getDb, schema } from '@ayc/db';
+
+function post(body: unknown) {
+  return new NextRequest('http://127.0.0.1:8795/api/tutor/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+/** Reads the SSE body to completion and returns the decoded events. */
+async function readEvents(response: Response): Promise<Array<Record<string, unknown>>> {
+  const text = await response.text();
+  return text
+    .split('\n')
+    .filter((line) => line.startsWith('data: '))
+    .map((line) => JSON.parse(line.slice(6)) as Record<string, unknown>);
+}
+
+const valid = { course: 'psychology', topicId: '1.1', mode: 'explain', message: 'Explain the somatic system.' };
+
+afterEach(async () => {
+  const db = await getDb();
+  await db.delete(schema.tutorMessages);
+  await db.delete(schema.tutorThreads);
+  await db.delete(schema.misconceptions);
+  await db.delete(schema.users);
+});
+
+describe('POST /api/tutor/chat', () => {
+  it('streams a reply and records the conversation', async () => {
+    const response = await POST(post(valid));
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toContain('text/event-stream');
+
+    const events = await readEvents(response);
+    const final = events.find((event) => event.type === 'final') as { text: string; threadId: string };
+    expect(final.text.length).toBeGreaterThan(0);
+    expect(final.threadId).toBeTruthy();
+    // The mock proves the tool loop ran, not just that a string came back.
+    expect(events.some((event) => event.type === 'tool')).toBe(true);
+
+    const db = await getDb();
+    const messages = await db.select().from(schema.tutorMessages);
+    expect(messages.filter((message) => message.role === 'user')).toHaveLength(1);
+    expect(messages.filter((message) => message.role === 'assistant')).toHaveLength(1);
+  });
+
+  it('keeps the thread when one is supplied, so the conversation continues', async () => {
+    const first = await readEvents(await POST(post(valid)));
+    const threadId = (first.find((event) => event.type === 'final') as { threadId: string }).threadId;
+    const second = await readEvents(await POST(post({ ...valid, message: 'And a second question.', threadId })));
+    expect((second.find((event) => event.type === 'final') as { threadId: string }).threadId).toBe(threadId);
+
+    const db = await getDb();
+    expect(await db.select().from(schema.tutorThreads)).toHaveLength(1);
+    expect((await db.select().from(schema.tutorMessages)).filter((m) => m.role === 'user')).toHaveLength(2);
+  });
+
+  it('accepts every mode and rejects nothing that is a real mode', async () => {
+    for (const mode of ['explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back']) {
+      const response = await POST(post({ ...valid, mode }));
+      expect(response.status, mode).toBe(200);
+      await response.text();
+    }
+  });
+
+  it('falls back to explain for an unknown mode rather than failing', async () => {
+    const response = await POST(post({ ...valid, mode: 'do-something-else' }));
+    expect(response.status).toBe(200);
+    await response.text();
+    const db = await getDb();
+    const [thread] = await db.select().from(schema.tutorThreads);
+    expect(thread!.mode).toBe('explain');
+  });
+
+  it('rejects a malformed request without opening a stream', async () => {
+    for (const body of [
+      { ...valid, course: '' },
+      { ...valid, topicId: 'nope' },
+      { ...valid, message: '   ' },
+      { topicId: '1.1', message: 'hi' },
+    ]) {
+      expect((await POST(post(body))).status, JSON.stringify(body)).toBe(400);
+    }
+  });
+
+  it('refuses an unknown course or topic', async () => {
+    expect((await POST(post({ ...valid, course: 'not-a-course' }))).status).toBe(404);
+    expect((await POST(post({ ...valid, topicId: '9.9' }))).status).toBe(404);
+  });
+
+  it('refuses an over-long message', async () => {
+    expect((await POST(post({ ...valid, message: 'x'.repeat(4001) }))).status).toBe(413);
+  });
+
+  it('never echoes anything token-shaped', async () => {
+    const raw = await (await POST(post(valid))).text();
+    expect(raw).not.toMatch(/accessToken|refreshToken|Bearer |eyJ[A-Za-z0-9_-]{10,}/);
+  });
+
+  it('refuses a caller that is not the owner under tailscale auth', async () => {
+    process.env.AUTH_MODE = 'tailscale';
+    process.env.AYC_OWNER_EMAIL = 'owner@local';
+    try {
+      expect((await POST(post(valid))).status).toBe(403);
+    } finally {
+      delete process.env.AUTH_MODE;
+      delete process.env.AYC_OWNER_EMAIL;
+    }
+  });
+});
+
+describe('GET /api/tutor/chat', () => {
+  it('reports the provider without revealing any secret', async () => {
+    const body = await (await GET()).json() as Record<string, unknown>;
+    expect(body.provider).toBe('mock');
+    expect(JSON.stringify(body)).not.toMatch(/secret|token/i);
+  });
+
+  it('says the bridge is configured without naming it when siwc is selected', async () => {
+    process.env.AYC_TUTOR_PROVIDER = 'siwc';
+    process.env.AYC_TUTOR_SECRET = 'super-secret-value';
+    try {
+      const raw = await (await GET()).text();
+      expect(JSON.parse(raw)).toEqual({ provider: 'siwc', bridgeConfigured: true });
+      expect(raw).not.toContain('super-secret-value');
+    } finally {
+      delete process.env.AYC_TUTOR_PROVIDER;
+      delete process.env.AYC_TUTOR_SECRET;
+    }
+  });
+});

@@ -1,0 +1,132 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const topicUrl = '/c/psychology/u/1/t/1.1';
+
+async function openDock(page: import('@playwright/test').Page) {
+  await page.goto(topicUrl);
+  await page.getByRole('button', { name: 'Ask the tutor' }).click();
+  // The dialog heading is the topic title, so assert on the dialog itself rather than
+  // hardcoding a title that the content can legitimately change.
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { level: 2 })).toBeVisible();
+  await expect(page.getByLabel('Ask the tutor')).toBeVisible();
+}
+
+async function ask(page: import('@playwright/test').Page, message: string) {
+  await page.getByLabel('Ask the tutor').fill(message);
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.getByText('Tutor', { exact: true }).last()).toBeVisible();
+}
+
+test('the tutor dock offers all five modes and marks the active one', async ({ page }) => {
+  await openDock(page);
+  const group = page.getByRole('group', { name: 'Tutor mode' });
+  for (const label of ['Explain it', 'Quiz me', 'Walk me through this unit', 'Check my FRQ', 'Teach it back to me']) {
+    await expect(group.getByRole('button', { name: label })).toBeVisible();
+  }
+  await expect(group.getByRole('button', { name: 'Explain it' })).toHaveAttribute('aria-pressed', 'true');
+  await group.getByRole('button', { name: 'Quiz me' }).click();
+  await expect(group.getByRole('button', { name: 'Quiz me' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(group.getByRole('button', { name: 'Explain it' })).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a reply streams in and names the tools it used', async ({ page }) => {
+  await openDock(page);
+  await page.getByLabel('Ask the tutor').fill('Explain the somatic system to me.');
+  await page.getByRole('button', { name: 'Send' }).click();
+
+  const conversation = page.getByLabel('Tutor conversation');
+  await expect(conversation.getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+  // The loop really called a tool; the student can see which one.
+  await expect(conversation.getByText(/Used: /)).toBeVisible();
+  await expect(page.getByText('You', { exact: true })).toBeVisible();
+});
+
+test('the conversation continues across messages in one thread', async ({ page }) => {
+  await openDock(page);
+  await ask(page, 'First question about this topic.');
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+  await ask(page, 'A second question about the same topic.');
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toHaveCount(2, { timeout: 15_000 });
+});
+
+test('switching topic starts a fresh conversation', async ({ page }) => {
+  await openDock(page);
+  await ask(page, 'A question on this topic.');
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+
+  await page.goto('/c/psychology/u/1/t/1.2');
+  await page.getByRole('button', { name: 'Ask the tutor' }).click();
+  await expect(page.getByLabel('Tutor conversation')).toHaveText(/Ask me anything about this topic/);
+});
+
+test('Enter sends and Shift+Enter does not', async ({ page }) => {
+  await openDock(page);
+  const box = page.getByLabel('Ask the tutor');
+  await box.click();
+  await box.type('A question');
+  await box.press('Shift+Enter');
+  await box.type('with a newline');
+  await expect(box).toHaveValue('A question\nwith a newline');
+
+  await box.fill('Now send it');
+  await box.press('Enter');
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+});
+
+test('the send button stays disabled until there is something to send', async ({ page }) => {
+  await openDock(page);
+  const send = page.getByRole('button', { name: 'Send' });
+  await expect(send).toBeDisabled();
+  await page.getByLabel('Ask the tutor').fill('   ');
+  await expect(send).toBeDisabled();
+  await page.getByLabel('Ask the tutor').fill('Something real.');
+  await expect(send).toBeEnabled();
+});
+
+test('no response ever contains a token', async ({ page }) => {
+  const seen: string[] = [];
+  page.on('response', async (response) => {
+    if (!response.url().includes('/api/tutor')) return;
+    seen.push(response.url());
+    const body = await response.text().catch(() => '');
+    expect(body, `leak in ${response.url()}`).not.toMatch(/accessToken|refreshToken|Bearer\s|eyJ[A-Za-z0-9_-]{10,}|AYC_TUTOR_SECRET/);
+  });
+
+  await openDock(page);
+  await ask(page, 'Please explain this topic.');
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+  expect(seen.length).toBeGreaterThan(0);
+});
+
+test('the tutor reports which provider it is running, without naming a secret', async ({ page }) => {
+  await openDock(page);
+  await expect(page.getByText('Mock provider, deterministic replies')).toBeVisible();
+  await expect(page.locator('dialog')).not.toContainText(/secret/i);
+});
+
+test('the tutor page lists the five modes and links into a topic', async ({ page }) => {
+  await page.goto('/tutor');
+  await expect(page.getByRole('heading', { name: 'Tutor', level: 1 })).toBeVisible();
+  // The modes are a description list, so they are terms rather than headings.
+  const terms = page.locator('dt');
+  await expect(terms).toHaveCount(5);
+  for (const label of ['Explain it', 'Quiz me', 'Walk me through this unit', 'Check my FRQ', 'Teach it back to me']) {
+    await expect(page.locator('dt', { hasText: label })).toBeVisible();
+  }
+  await expect(page.getByRole('link', { name: /AP Psychology/ })).toBeVisible();
+  await page.getByRole('link', { name: /AP Psychology/ }).click();
+  await expect(page.getByRole('button', { name: 'Ask the tutor' })).toBeVisible();
+});
+
+test('the tutor dock has no serious or critical axe violations', async ({ page }) => {
+  await openDock(page);
+  await page.getByLabel('Ask the tutor').fill('Explain this topic.');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/)).toBeVisible({ timeout: 15_000 });
+  const results = await new AxeBuilder({ page }).analyze();
+  const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+  expect(seriousOrCritical, JSON.stringify(seriousOrCritical)).toEqual([]);
+});
