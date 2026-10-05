@@ -21,7 +21,7 @@ export default async function ReviewPage() {
     if (question?.kind === 'mcq' && question.options?.length && question.answer) {
       view = {
         kind: 'mcq',
-        item: { id: question.id, stem: question.stem, difficulty: question.difficulty, kind: 'mcq', options: question.options, answer: question.answer },
+        item: { id: question.id, stem: question.stem, difficulty: question.difficulty, kind: 'mcq', options: question.options.map(({ key, text }) => ({ key, text })) },
       };
     }
     return { card, view };

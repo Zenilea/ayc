@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Question } from '@ayc/content';
-import { usableQuestions } from '../src/lib/practice-questions';
+import { revealFor, usableQuestions } from '../src/lib/practice-questions';
 
 const base = { id: 'psychology-1.1-q01', topicId: '1.1', difficulty: 1, source: 'generated' } as const;
 
@@ -20,7 +20,7 @@ describe('usable questions for the practice page', () => {
     };
     const usable = usableQuestions([question]);
     expect(usable).toHaveLength(1);
-    expect(usable[0]).toMatchObject({ kind: 'mcq', answer: 'A', id: 'psychology-1.1-q01' });
+    expect(usable[0]).toMatchObject({ kind: 'mcq', id: 'psychology-1.1-q01' });
   });
 
   it('drops a multiple-choice item with no answer key rather than rendering an unmarkable question', () => {
@@ -52,5 +52,38 @@ describe('usable questions for the practice page', () => {
 
   it('returns nothing for an empty bank', () => {
     expect(usableQuestions([])).toEqual([]);
+  });
+
+  it('ships no answer key, rationale or rubric in the client payload', () => {
+    const questions: Question[] = [
+      {
+        ...base, kind: 'mcq', stem: 'Stem',
+        options: [{ key: 'A', text: 'Opt A', rationale: 'SECRET-RATIONALE-A' }, { key: 'B', text: 'Opt B', rationale: 'SECRET-RATIONALE-B' }],
+        answer: 'A',
+      },
+      { ...base, id: 'f', kind: 'frq', stem: 'Explain.', rubric: [{ points: 1, criterion: 'SECRET-CRITERION' }] },
+    ];
+    const payload = usableQuestions(questions);
+    expect(payload).toHaveLength(2);
+    const json = JSON.stringify(payload);
+    expect(json).not.toContain('SECRET');
+    for (const item of payload) {
+      expect(item).not.toHaveProperty('answer');
+      expect(item).not.toHaveProperty('rubric');
+      expect(item).not.toHaveProperty('rationale');
+    }
+    for (const option of (payload[0] as { options: object[] }).options) {
+      expect(Object.keys(option).sort()).toEqual(['key', 'text']);
+    }
+  });
+
+  it('builds the reveal on the server from the bank', () => {
+    const mcq: Question = {
+      ...base, kind: 'mcq', stem: 'Stem', answer: 'B',
+      options: [{ key: 'A', text: 'a', rationale: 'ra' }, { key: 'B', text: 'b', rationale: 'rb' }],
+    };
+    expect(revealFor(mcq, false)).toEqual({ kind: 'mcq', correct: false, answer: 'B', rationales: { A: 'ra', B: 'rb' } });
+    const frq: Question = { ...base, kind: 'frq', stem: 's', rubric: [{ points: 1, criterion: 'c' }] };
+    expect(revealFor(frq, null)).toEqual({ kind: 'frq', rubric: [{ points: 1, criterion: 'c' }] });
   });
 });

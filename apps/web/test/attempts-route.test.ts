@@ -57,6 +57,33 @@ describe('POST /api/attempts', () => {
     expect(stored[0]!.answer).toMatchObject({ value: 'A' });
   });
 
+  it('returns the reveal for a multiple-choice answer: verdict, key and rationales', async () => {
+    const wrong = await (await POST(post({ ...valid, answer: 'C' }))).json();
+    expect(wrong.correct).toBe(false);
+    expect(wrong.reveal).toMatchObject({ kind: 'mcq', correct: false, answer: 'A' });
+    expect(Object.keys(wrong.reveal.rationales).sort()).toEqual(['A', 'B', 'C', 'D']);
+    expect(wrong.reveal.rationales.A).toBe('Yes: shared genes despite different environments point to a genetic influence.');
+
+    const right = await (await POST(post({ ...valid, questionId: 'psychology-1.1-q01', answer: 'A' }))).json();
+    expect(right.reveal).toMatchObject({ kind: 'mcq', correct: true, answer: 'A' });
+  });
+
+  it('returns the rubric for a free-response answer', async () => {
+    const response = await POST(post({ ...valid, questionId: 'psychology-1.1-q09', answer: 'My working' }));
+    expect(response.status).toBe(201);
+    const body = await response.json();
+    expect(body.correct).toBeNull();
+    expect(body.reveal.kind).toBe('frq');
+    expect(body.reveal.rubric.length).toBeGreaterThan(0);
+    expect(body.reveal.rubric[0]).toEqual({ points: expect.any(Number), criterion: expect.any(String) });
+  });
+
+  it('does not reveal anything for a rejected answer', async () => {
+    const response = await POST(post({ ...valid, answer: 'Z' }));
+    expect(response.status).toBe(400);
+    expect(JSON.stringify(await response.json())).not.toContain('rationale');
+  });
+
   it('computes MCQ correctness from the bank and ignores the client flag', async () => {
     const response = await POST(post({ ...valid, answer: 'C', correct: true }));
     expect(response.status).toBe(201);

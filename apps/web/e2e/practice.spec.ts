@@ -7,7 +7,7 @@ import { saveAfter } from './helpers';
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'practice@e2e.test' } });
 
-type BankItem = { id: string; kind: string; answer?: string };
+type BankItem = { id: string; kind: string; answer?: string; options?: { key: string; rationale: string }[]; rubric?: { criterion: string }[] };
 
 /** The authored bank for a topic, read from disk so tests assert against the real key. */
 async function bank(topic: string): Promise<BankItem[]> {
@@ -31,6 +31,33 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
   await expect(page.locator('input[type="radio"]')).toHaveCount(32);
   await expect(page.locator('textarea[placeholder="Write your working here."]')).toHaveCount(2);
   await expect(page.getByText('0 answered')).toBeVisible();
+});
+
+test('no key, rationale or rubric is in the page before answering, and the rationale appears after', async ({ page }) => {
+  const topic = '5.1';
+  const items = await bank(topic);
+  const mcq = items.find((item) => item.kind === 'mcq')!;
+  const keyed = mcq.options!.find((option) => option.key === mcq.answer)!.rationale;
+  const criterion = items.find((item) => item.kind === 'frq')!.rubric![0]!.criterion;
+
+  // The server-rendered HTML carries the RSC payload, so one text fetch covers both.
+  const before = await (await page.request.get(url(topic))).text();
+  expect(before).toContain('questions');
+  expect(before).not.toContain(keyed);
+  expect(before).not.toContain(criterion);
+  expect(before).not.toContain('rationale');
+  expect(before).not.toContain('rubric');
+
+  await page.goto(url(topic));
+  const firstItem = page.locator('article').first();
+  await saveAfter(page, () => firstItem.getByRole('radio').nth(mcq.answer!.charCodeAt(0) - 65).check());
+  await expect(firstItem.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+  await expect(firstItem.getByText(keyed)).toBeVisible();
+
+  // Once answered, a reload may show that question's reveal, and only that one.
+  const after = await (await page.request.get(url(topic))).text();
+  expect(after).toContain(keyed);
+  expect(after).not.toContain(criterion);
 });
 
 test('picking a wrong answer reveals the key and every rationale', async ({ page }) => {

@@ -178,12 +178,16 @@ test.describe('a failed save', () => {
     const item = page.locator('article').first();
     await item.getByRole('radio').nth(key.charCodeAt(0) - 65).check();
 
-    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+    // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
+    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toHaveCount(0);
+    await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
+    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+    await expect(item.locator('fieldset p')).toHaveCount(4);
     await expect(item.getByText('Not saved.')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toBeVisible();
 

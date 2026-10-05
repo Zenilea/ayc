@@ -36,6 +36,8 @@ export async function POST(request: NextRequest) {
       attemptId: result.attempt.id,
       status: result.progress.status,
       review: result.review,
+      correct: result.correct,
+      reveal: result.reveal,
     }, { status: 201 });
   } catch (error) {
     if (error instanceof AnswerRecordError) {

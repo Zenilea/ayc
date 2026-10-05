@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Math } from './Math';
 
-export type McqOption = { key: string; text: string; rationale: string };
+export type McqOption = { key: string; text: string };
 export type RubricCriterion = { points: number; criterion: string };
 
 type BaseItem = {
@@ -12,9 +12,18 @@ type BaseItem = {
   difficulty: number;
 };
 
-export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[]; answer: string };
-export type FrqItemData = BaseItem & { kind: 'frq'; rubric: RubricCriterion[] };
+export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[] };
+export type FrqItemData = BaseItem & { kind: 'frq' };
 export type PracticeQuestion = McqItemData | FrqItemData;
+
+/**
+ * What the server reveals once an attempt is saved. Nothing here is part of the page
+ * payload for an unanswered question; it arrives only in the POST /api/attempts
+ * response (or, for a question already answered, in the page the server renders).
+ */
+export type McqReveal = { kind: 'mcq'; correct: boolean; answer: string; rationales: Record<string, string> };
+export type FrqReveal = { kind: 'frq'; rubric: RubricCriterion[] };
+export type Reveal = McqReveal | FrqReveal;
 
 /**
  * The last recorded answer for one question, read from the database when the page
@@ -25,22 +34,22 @@ export type ResumedAnswer = {
   questionId: string;
   answer: string;
   correct: boolean | null;
+  /** Present only for an answered multiple-choice question, built on the server. */
+  reveal?: McqReveal;
 };
 
 /** A question plus where it lives, so a child component can record its own answer. */
 type Located<T> = T & { course: string; topicId: string };
 
-type Choice = { picked: string; correct: boolean };
-
 /** Where a save stands. `failed` keeps the student's work on screen and offers a retry. */
 type SaveState = 'saving' | 'saved' | 'failed';
 
 /**
- * Send one answer. `keepalive` lets the request finish if the student navigates away
+ * Send one answer and return the server's reveal. `keepalive` lets the request finish if the student navigates away
  * straight after answering, and only a 2xx counts as saved, so a 500 or a dropped
  * connection can never be mistaken for a recorded answer.
  */
-async function saveAttempt(body: Record<string, unknown>): Promise<boolean> {
+async function saveAttempt(body: Record<string, unknown>): Promise<Reveal | null> {
   try {
     const response = await fetch('/api/attempts', {
       method: 'POST',
@@ -48,9 +57,11 @@ async function saveAttempt(body: Record<string, unknown>): Promise<boolean> {
       body: JSON.stringify(body),
       keepalive: true,
     });
-    return response.ok;
+    if (!response.ok) return null;
+    const data = (await response.json()) as { reveal?: Reveal };
+    return data.reveal ?? null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -151,32 +162,34 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
 }) {
   // A previously recorded answer is restored on load, so a reload does not silently
   // mark the item unanswered and let the student re-answer what they already did.
-  const [choice, setChoice] = useState<Choice | null>(
-    resumed && resumed.correct !== null ? { picked: resumed.answer, correct: resumed.correct } : null,
-  );
+  const restored = resumed && resumed.correct !== null && resumed.reveal ? resumed : undefined;
+  const [picked, setPicked] = useState<string | null>(restored ? restored.answer : null);
+  const [reveal, setReveal] = useState<McqReveal | null>(restored?.reveal ?? null);
   const [saveState, setSaveState] = useState<SaveState>('saved');
-  const keyed = question.options.find((option) => option.key === question.answer);
 
-  async function save(picked: string, correct: boolean) {
+  async function save(key: string) {
     setSaveState('saving');
-    const ok = await saveAttempt({
+    const result = await saveAttempt({
       course: question.course,
       topicId: question.topicId,
       questionId: question.id,
-      answer: picked,
-      correct,
+      answer: key,
     });
-    setSaveState(ok ? 'saved' : 'failed');
-    if (ok) onAnswered(question.id, correct);
+    if (result?.kind === 'mcq') {
+      setReveal(result);
+      setSaveState('saved');
+      onAnswered(question.id, result.correct);
+    } else {
+      setSaveState('failed');
+    }
   }
 
   function choose(key: string) {
-    if (choice) return;
-    const correct = key === question.answer;
-    // The choice and its feedback stay on screen even if the save fails, so the
-    // student is never made to answer twice and the retry re-sends this same answer.
-    setChoice({ picked: key, correct });
-    void save(key, correct);
+    if (picked) return;
+    // The pick stays on screen even if the save fails, so the student is never made to
+    // answer twice and the retry re-sends this same answer. Feedback waits for the server.
+    setPicked(key);
+    void save(key);
   }
 
   return <article className="rounded-panel border border-line bg-paper p-5 shadow-sm" aria-labelledby={`${question.id}-stem`}>
@@ -185,12 +198,12 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
       <FlagForm course={question.course} topicId={question.topicId} questionId={question.id} onReported={onReported} />
     </div>
     <p id={`${question.id}-stem`} className="mb-4 text-base font-semibold leading-7"><Math>{question.stem}</Math></p>
-    <fieldset disabled={choice !== null} className="space-y-2">
+    <fieldset disabled={picked !== null} className="space-y-2">
       <legend className="sr-only">Choose one answer</legend>
       {question.options.map((option) => {
-        const isKey = option.key === question.answer;
-        const isPicked = choice?.picked === option.key;
-        const tone = choice !== null && isKey ? 'border-ink bg-soft' : 'border-line bg-paper hover:border-ink';
+        const isKey = reveal !== null && option.key === reveal.answer;
+        const isPicked = picked === option.key;
+        const tone = isKey ? 'border-ink bg-soft' : 'border-line bg-paper hover:border-ink';
         return <div key={option.key}>
           <label className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-control border px-4 py-3 ${tone}`}>
             <input
@@ -204,18 +217,21 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
             <span className="text-sm font-semibold">{option.key}</span>
             <span className="text-sm leading-6"><Math>{option.text}</Math></span>
           </label>
-          {choice !== null && (
-            <p className="mt-1 pl-4 text-sm leading-6 text-muted"><Math>{option.rationale}</Math></p>
+          {reveal !== null && (
+            <p className="mt-1 pl-4 text-sm leading-6 text-muted"><Math>{reveal.rationales[option.key] ?? ''}</Math></p>
           )}
         </div>;
       })}
     </fieldset>
-    {choice !== null && saveState === 'failed' && <RetrySave onRetry={() => void save(choice.picked, choice.correct)} />}
-    {choice !== null && (
+    {picked !== null && saveState === 'failed' && <RetrySave onRetry={() => void save(picked)} />}
+    {picked !== null && saveState === 'saving' && (
+      <p role="status" className="mt-4 text-sm text-muted">Saving your answer…</p>
+    )}
+    {reveal !== null && (
       <p className="mt-4 text-sm font-semibold">
-        {choice.correct
+        {reveal.correct
           ? 'Correct. Read the notes above, then carry on.'
-          : <>Not quite. The answer is {keyed?.key}. Read the notes above, then try the next one.</>}
+          : <>Not quite. The answer is {reveal.answer}. Read the notes above, then try the next one.</>}
       </p>
     )}
   </article>;
@@ -237,19 +253,25 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
   // A restored answer was deliberately left unchecked, so it stays un-revealed.
   const [revealed, setRevealed] = useState(false);
   const [saveState, setSaveState] = useState<SaveState | null>(resumed ? 'saved' : null);
+  const [rubric, setRubric] = useState<RubricCriterion[] | null>(null);
   // The text that was actually sent, so a retry re-sends it even if the box was edited since.
   const [sent, setSent] = useState(resumed?.answer ?? '');
 
   async function save(answer: string) {
     setSaveState('saving');
-    const ok = await saveAttempt({
+    const result = await saveAttempt({
       course: question.course,
       topicId: question.topicId,
       questionId: question.id,
       answer,
     });
-    setSaveState(ok ? 'saved' : 'failed');
-    if (ok) onAnswered(question.id, null);
+    if (result?.kind === 'frq') {
+      setRubric(result.rubric);
+      setSaveState('saved');
+      onAnswered(question.id, null);
+    } else {
+      setSaveState('failed');
+    }
   }
 
   function submit(reveal: boolean) {
@@ -294,11 +316,14 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
         Save and check later
       </button>
     </div>
-    {revealed && (
+    {revealed && saveState === 'saving' && (
+      <p role="status" className="mt-4 text-sm text-muted">Saving your answer…</p>
+    )}
+    {revealed && rubric !== null && saveState === 'saved' && (
       <div className="mt-4 rounded-control bg-soft p-4">
         <h3 className="mb-2 text-sm font-bold">What a full-credit answer shows</h3>
         <ul className="space-y-2">
-          {question.rubric.map((criterion, index) => (
+          {rubric.map((criterion, index) => (
             <li key={index} className="flex gap-2 text-sm leading-6">
               <span className="shrink-0 font-bold">{criterion.points} pt</span>
               <span><Math>{criterion.criterion}</Math></span>

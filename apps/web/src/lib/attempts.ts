@@ -1,6 +1,7 @@
 import { getCourse, getQuestions, getTopic } from '@ayc/content';
 import { getDb, recordAttempt, touchTopicProgress, type AycDb } from '@ayc/db';
 import { reviewAnAttempt } from '@/lib/review/queue';
+import { revealFor } from '@/lib/practice-questions';
 
 export class AnswerRecordError extends Error {
   constructor(message: string, readonly status: 400 | 404 | 413) {
@@ -68,5 +69,5 @@ export async function recordAnswer(input: {
       review = 'ignored';
     }
   }
-  return { attempt, progress, review, question, correct };
+  return { attempt, progress, review, question, correct, reveal: revealFor(question, correct) };
 }
