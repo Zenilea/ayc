@@ -66,7 +66,7 @@ function originMatchesHost(origin: URL, host: string | null): boolean {
   const parsedHost = hostPort(host);
   if (!parsedHost || parsedHost.hostname !== origin.hostname.replace(/^\[|\]$/g, '').toLowerCase()) return false;
   const defaultPort = origin.protocol === 'https:' ? '443' : '80';
-  const hostPortValue = parsedHost.port === defaultPort ? '' : parsedHost.port;
+  const hostPortValue = parsedHost.port === defaultPort ? null : parsedHost.port;
   return hostPortValue === (origin.port || null);
 }
 
