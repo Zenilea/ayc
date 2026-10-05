@@ -6,6 +6,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-10-05
+
+The study site is ready for real use. A tutor that runs on the owner's own AI plan, a review queue for missed questions, mastery rings, a streak, a daily goal and an exam countdown join practice. A Phase 7 security review hardened the web app, the tutor bridge and the Mac Mini install.
+
+0.2.0 was cut but never tagged or deployed; its changes ship in this release.
+
 ### Added
 - The tutor. A token-holding bridge (`apps/tutor-bridge`) signs in with a ChatGPT plan through PKCE (login on 8792, API on 8791), and the tutor dock on topic pages runs the tool loop in five modes. Tutor threads, messages and misconceptions are stored per owner.
 - The tutor bridge runs as its own LaunchAgent, `ai.ayc.tutor`.
