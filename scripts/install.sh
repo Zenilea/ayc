@@ -46,7 +46,12 @@ fi
 if [ -d "$AGENT_DIR" ]; then
   while IFS= read -r plist; do
     [ -n "$plist" ] || continue
-    installed_root="$(/usr/bin/sed -n 's#.*<string>\(.*\)</string>.*#\1#p' "$plist" | /usr/bin/grep '/scripts/run-' | /usr/bin/head -n 1 | /usr/bin/sed 's#/scripts/run-[^/]*$##' || true)"
+    installed_root="$(/usr/bin/sed -n '/<key>WorkingDirectory<\/key>/{
+      s#.*<key>WorkingDirectory</key>[[:space:]]*<string>\(.*\)</string>.*#\1#p
+      t
+      n
+      s#.*<string>\(.*\)</string>.*#\1#p
+    }' "$plist")"
     [ -n "$installed_root" ] || continue
     if [ "$installed_root" != "$ROOT" ] && [ "$relocate" = false ]; then
       die "LaunchAgent $plist points to $installed_root, but this checkout is $ROOT. Pass --relocate to move the installed agents."

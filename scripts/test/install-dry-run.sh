@@ -28,7 +28,7 @@ pass 'install.sh --dry-run reports actions without calling launchctl or writing 
 # operator explicitly chooses relocation.
 mkdir -p "$HOME_FIXTURE/Library/LaunchAgents"
 cat > "$HOME_FIXTURE/Library/LaunchAgents/ai.ayc.web.plist" <<'PLIST'
-<dict><key>ProgramArguments</key><array><string>/bin/bash</string><string>/old/production/checkout/scripts/run-web.sh</string></array></dict>
+<dict><key>ProgramArguments</key><array><string>/bin/bash</string><string>/old/production/checkout/scripts/run-web.sh</string></array><key>WorkingDirectory</key><string>/old/production/checkout</string></dict>
 PLIST
 if OUTPUT="$(HOME="$HOME_FIXTURE" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --dry-run --tutor-only 2>&1)"; then fail 'relocation guard allowed dry-run against another checkout'; fi
 printf '%s\n' "$OUTPUT" | grep -Fq '/old/production/checkout' || fail 'relocation refusal omitted installed checkout root'
@@ -37,6 +37,33 @@ grep -Fq '/old/production/checkout' "$HOME_FIXTURE/Library/LaunchAgents/ai.ayc.w
 OUTPUT="$(HOME="$HOME_FIXTURE" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --dry-run --relocate --tutor-only 2>&1)" || fail 'explicit --relocate dry-run was refused'
 printf '%s\n' "$OUTPUT" | grep -Fq 'DRY RUN: write' || fail '--relocate did not continue with planned install'
 pass 'install.sh requires --relocate when installed agents point at another checkout'
+
+# WorkingDirectory must guard every agent type, including agents without a
+# scripts/run-* ProgramArgument such as doc-sync.
+HOME_DOCSYNC="$TEST_ROOT/docsync-home"
+DOCSYNC_AGENTS="$HOME_DOCSYNC/Library/LaunchAgents"
+mkdir -p "$DOCSYNC_AGENTS"
+cat > "$DOCSYNC_AGENTS/ai.ayc.docsync.plist" <<'PLIST'
+<dict><key>Label</key><string>ai.ayc.docsync</string><key>WorkingDirectory</key><string>/old/docsync/checkout</string></dict>
+PLIST
+if OUTPUT="$(HOME="$HOME_DOCSYNC" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --docsync-only 2>&1)"; then fail 'normal install ignored a foreign docsync WorkingDirectory'; fi
+printf '%s\n' "$OUTPUT" | grep -Fq '/old/docsync/checkout' || fail 'docsync install refusal omitted installed root'
+printf '%s\n' "$OUTPUT" | grep -Fq "$ROOT" || fail 'docsync install refusal omitted current root'
+[ ! -e "$HOME_DOCSYNC/.config" ] || fail 'refused docsync install wrote config files'
+if OUTPUT="$(HOME="$HOME_DOCSYNC" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --dry-run --docsync-only 2>&1)"; then fail 'dry-run ignored a foreign docsync WorkingDirectory'; fi
+printf '%s\n' "$OUTPUT" | grep -Fq '/old/docsync/checkout' || fail 'docsync dry-run refusal omitted installed root'
+OUTPUT="$(HOME="$HOME_DOCSYNC" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --dry-run --relocate --docsync-only 2>&1)" || fail 'doc-sync --relocate dry-run was refused'
+printf '%s\n' "$OUTPUT" | grep -Fq 'DRY RUN: write' || fail 'doc-sync --relocate dry-run did not proceed'
+cat > "$SHIM_DIR/launchctl" <<'STUB'
+#!/bin/sh
+printf '%s\n' "$*" >> "$LAUNCHCTL_LOG"
+[ "${1:-}" = print ] && exit 1
+exit 0
+STUB
+chmod +x "$SHIM_DIR/launchctl"
+if OUTPUT="$(HOME="$HOME_DOCSYNC" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --relocate --docsync-only 2>&1)"; then :; else printf '%s\n' "$OUTPUT" >&2; fail 'doc-sync --relocate install did not proceed'; fi
+grep -Fq "<key>WorkingDirectory</key><string>$ROOT</string>" "$DOCSYNC_AGENTS/ai.ayc.docsync.plist" || fail 'relocated docsync plist does not point at this checkout'
+pass 'install.sh guards docsync WorkingDirectory for installs and dry-runs'
 
 # Real install mutations stay in this fake HOME. Verify generated secret and mode
 # tightening without exposing the secret in installer output.
