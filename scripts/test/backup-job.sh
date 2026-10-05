@@ -15,7 +15,7 @@ fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
 
 grep -Fq '/api/backup' "$BACKUP_SCRIPT" || fail 'the nightly backup does not go through the running app'
 grep -Fq 'ayc.mjs' "$BACKUP_SCRIPT" || fail 'the nightly backup has no offline fallback'
-grep -Eq 'ayc\.mjs"? +backup' "$BACKUP_SCRIPT" || fail 'the offline fallback does not invoke the backup command'
+grep -Fq '"$AYC_BIN" backup --dir "$DEST"' "$BACKUP_SCRIPT" || fail 'the offline fallback does not invoke the overridable backup command'
 
 grep -Fq 'ai.ayc.backup' "$ROOT/scripts/install.sh" || fail 'install.sh never installs the backup agent'
 grep -Fq 'ai.ayc.backup' "$ROOT/bin/ayc.mjs" || fail 'ayc doctor does not consider the backup agent'

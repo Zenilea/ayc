@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import os from 'node:os';
 import path from 'node:path';
-import { access, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { access, lstat, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -29,8 +29,8 @@ function usage() {
 Commands:
   doctor             Check LaunchAgents, listener, health, Tailscale, and data directory
   backup [--dir DIR] Back up the database (default: ~/ayc-backups; keep 7)
-  restore [--from DIR] [--into DIR] [--force]
-                           Restore the newest backup (or a named .tar.gz) into a data directory
+  restore [--from DIR | --file ARCHIVE | ARCHIVE] [--into DIR] [--force]
+                           Restore the newest backup from a directory or one named archive
   version            Print the installed AYC version`);
 }
 function run(command, args, options = {}) {
@@ -141,60 +141,105 @@ async function backup(args) {
   directory = path.resolve(directory.replace(/^~(?=\/|$)/, os.homedir()));
   process.chdir(path.join(root, 'apps/web'));
   const db = await import('@ayc/db');
+  let backupName;
   try {
     await db.getDb();
-    await db.backup(directory);
+    backupName = await db.backupAndPrune(directory);
+    if (!backupName) throw new Error('No backup was written');
   } finally {
     // PGlite keeps the event loop alive, so the command would hang after printing.
     await db.closeDb();
   }
-  const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
-  const files = (await readdir(directory, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && backupName.test(entry.name))
-    .map(async (entry) => ({ name: entry.name, mtime: (await stat(path.join(directory, entry.name))).mtimeMs }));
-  const sorted = (await Promise.all(files)).sort((a, b) => b.mtime - a.mtime);
-  for (const old of sorted.slice(7)) await rm(path.join(directory, old.name));
-  console.log(`Backup created in ${directory}; retained ${Math.min(sorted.length, 7)} backup(s).`);
+  const entries = (await readdir(directory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/.test(entry.name));
+  console.log(`Backup created: ${backupName}; retained ${entries.length} backup(s).`);
 }
 
 /**
  * Restore the newest archive (or a named one) into a data directory.
  *
- * Refuses to write into a directory that is already in use, and refuses by default
- * to overwrite anything, because the failure mode here is losing study history that
- * existed in exactly one place. `--force` is required to replace existing data.
+ * Refuses to run while the app answers locally or a process has files open in the
+ * target database, even with `--force`. `--force` is required to replace existing
+ * non-empty data because it may contain study history that exists in one place.
  */
 async function restore(args) {
   let directory = '';
+  let file = '';
   let into = dataDir;
   let force = false;
   for (let i = 0; i < args.length; i += 1) {
-    if (args[i] === '--from' && args[i + 1]) directory = args[++i];
-    else if (args[i] === '--into' && args[i + 1]) into = args[++i];
+    if (args[i] === '--from') {
+      if (!args[i + 1] || args[i + 1].startsWith('-')) throw new Error('--from requires a directory path.');
+      if (directory || file) throw new Error('Choose either --from DIR or one archive path, not both.');
+      directory = args[++i];
+    }
+    else if (args[i] === '--file') {
+      if (!args[i + 1] || args[i + 1].startsWith('-')) throw new Error('--file requires an archive path.');
+      if (directory || file) throw new Error('Choose either --from DIR or one archive path, not both.');
+      file = args[++i];
+    }
+    else if (args[i] === '--into') {
+      if (!args[i + 1] || args[i + 1].startsWith('-')) throw new Error('--into requires a directory path.');
+      into = args[++i];
+    }
     else if (args[i] === '--force') force = true;
-    else throw new Error(`Unknown restore option: ${args[i]}`);
+    else if (!args[i].startsWith('-')) {
+      if (directory || file) throw new Error('Choose either --from DIR or one archive path, not both.');
+      file = args[i];
+    } else throw new Error(`Unknown restore option: ${args[i]}`);
   }
-  directory = path.resolve((directory || path.join(os.homedir(), 'ayc-backups')).replace(/^~(?=\/|$)/, os.homedir()));
-  into = path.resolve(into.replace(/^~(?=\/|$)/, os.homedir()));
 
   const backupName = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
-  const archives = (await readdir(directory, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && backupName.test(entry.name))
-    .map(async (entry) => ({ name: entry.name, path: path.join(directory, entry.name), mtime: (await stat(path.join(directory, entry.name))).mtimeMs }));
-  const sorted = (await Promise.all(archives)).sort((a, b) => b.mtime - a.mtime);
-  if (sorted.length === 0) throw new Error(`No AYC backups found in ${directory}`);
-
-  const chosen = path.resolve(args.find((arg) => arg.endsWith('.tar.gz')) ?? sorted[0].path);
-  if (!backupName.test(path.basename(chosen))) {
-    throw new Error(`${path.basename(chosen)} does not look like an AYC backup.`);
+  let chosen;
+  if (file) {
+    const expanded = file.replace(/^~(?=\/|$)/, os.homedir());
+    chosen = path.resolve(expanded);
+  } else {
+    directory = path.resolve((directory || path.join(os.homedir(), 'ayc-backups')).replace(/^~(?=\/|$)/, os.homedir()));
+    const archives = (await readdir(directory, { withFileTypes: true }).catch(() => []))
+      .filter((entry) => entry.isFile() && backupName.test(entry.name))
+      .map(async (entry) => ({ name: entry.name, path: path.join(directory, entry.name), mtime: (await stat(path.join(directory, entry.name))).mtimeMs }));
+    const sorted = (await Promise.all(archives)).sort((a, b) => b.mtime - a.mtime);
+    if (sorted.length === 0) throw new Error(`No AYC backups found in ${directory}`);
+    chosen = sorted[0].path;
   }
+  if (!backupName.test(path.basename(chosen))) throw new Error(`${path.basename(chosen)} does not look like an AYC backup.`);
+  const archiveStat = await lstat(chosen).catch(() => null);
+  if (!archiveStat?.isFile()) throw new Error(`Backup archive is not a regular file: ${chosen}`);
+
+  const expandedInto = into.replace(/^~(?=\/|$)/, os.homedir());
+  if (!path.isAbsolute(expandedInto)) throw new Error('--into must be an absolute directory path (or begin with ~/).');
+  into = path.resolve(expandedInto);
+  if (into === path.parse(into).root || into === path.resolve(os.homedir())) {
+    throw new Error('--into cannot be / or your home directory. Choose a dedicated data directory.');
+  }
+  const intoStat = await stat(into).catch(() => null);
+  if (intoStat && !intoStat.isDirectory()) throw new Error(`--into must be a directory: ${into}`);
 
   const target = path.join(into, 'pg');
+  let appAnswered = false;
+  try {
+    await fetch(`http://127.0.0.1:${process.env.PORT || 8790}/api/health`, { signal: AbortSignal.timeout(1500) });
+    appAnswered = true;
+  } catch { /* Connection refused or no HTTP response means the local app is not answering. */ }
+  if (appAnswered) {
+    throw new Error(`The app is answering on port ${process.env.PORT || 8790}; stop ai.ayc.web before restoring.`);
+  }
+  if (commandExists('lsof')) {
+    const targetStat = await stat(target).catch(() => null);
+    if (targetStat?.isDirectory()) {
+      const open = run('lsof', ['-nP', '+D', target]);
+      if (open.stdout.trim().split('\n').some((line) => line && !line.startsWith('COMMAND'))) {
+        throw new Error(`A process has files open under ${target}; stop ai.ayc.web (and any other process using this database) before restoring.`);
+      }
+    }
+  }
   const existing = await readdir(target).catch(() => null);
-  if (existing && existing.length > 0 && !force) {
+  const hasExistingData = existing !== null && existing.length > 0;
+  if (hasExistingData && !force) {
     throw new Error(`${target} already holds data. Re-run with --force to replace it, or restore somewhere else with --into.`);
   }
-  if (existing && existing.length > 0) await rm(target, { recursive: true, force: true });
+  if (hasExistingData) await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
 
   process.chdir(path.join(root, 'apps/web'));

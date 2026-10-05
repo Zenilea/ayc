@@ -1,4 +1,4 @@
-import { mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rename, rm, stat, writeFile, chmod } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
@@ -52,10 +52,13 @@ export async function backup(dir: string): Promise<void> {
   const state = globalDb.__aycDb;
   if (!state) throw new Error('Database has not been opened');
   await state.ready;
-  await mkdir(dir, { recursive: true });
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  await chmod(dir, 0o700);
   const dump = await state.client.dumpDataDir();
   const { writeFile } = await import('node:fs/promises');
-  await writeFile(path.join(dir, `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`), new Uint8Array(await dump.arrayBuffer()));
+  const file = path.join(dir, `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`);
+  await writeFile(file, new Uint8Array(await dump.arrayBuffer()), { mode: 0o600 });
+  await chmod(file, 0o600);
 }
 /**
  * Unpack a `backup()` archive into a data directory.
@@ -66,11 +69,20 @@ export async function backup(dir: string): Promise<void> {
  * so the calling process never holds the data directory open.
  */
 export async function restoreInto(targetDir: string, archive: Uint8Array): Promise<void> {
-  const staging = path.join(path.dirname(targetDir), `.restore-${process.pid}-${Date.now()}`);
-  await mkdir(staging, { recursive: true });
-  const archivePath = path.join(staging, 'archive.tar.gz');
-  await writeFile(archivePath, archive, { mode: 0o600 });
+  const parent = path.dirname(targetDir);
+  await mkdir(parent, { recursive: true });
+  const stale = await readdir(parent, { withFileTypes: true });
+  for (const entry of stale) {
+    if (entry.isDirectory() && /^\.restore-[A-Za-z0-9._-]+$/.test(entry.name)) {
+      await rm(path.join(parent, entry.name), { recursive: true, force: true });
+    }
+  }
+  const suffix = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const staging = path.join(parent, `.restore-${suffix}`);
+  const archivePath = path.join(parent, `.restore-archive-${suffix}.tar.gz`);
+  await mkdir(staging, { mode: 0o700 });
   try {
+    await writeFile(archivePath, archive, { mode: 0o600 });
     await new Promise<void>((resolve, reject) => {
       const child = spawn('tar', ['-xzf', archivePath, '-C', staging], { stdio: ['ignore', 'ignore', 'pipe'] });
       let stderr = '';
@@ -84,12 +96,11 @@ export async function restoreInto(targetDir: string, archive: Uint8Array): Promi
     if (!extracted.includes('PG_VERSION')) {
       throw new Error('That archive does not contain a PostgreSQL data directory.');
     }
-    await mkdir(path.dirname(targetDir), { recursive: true });
     await rm(targetDir, { recursive: true, force: true });
     await rename(staging, targetDir);
-  } catch (error) {
+  } finally {
     await rm(staging, { recursive: true, force: true });
-    throw error;
+    await rm(archivePath, { force: true });
   }
 }
 

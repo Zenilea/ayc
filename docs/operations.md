@@ -11,10 +11,9 @@ The dev checkout is `/Users/adhitya/Projects/ayc`. It may move; if it does, no c
 change is needed for builds, tests or CI. Two things do need attention, both
 outside the repo:
 
-- The **installed LaunchAgent** bakes in an absolute path at install time. After
-  moving either checkout, reinstall it so `ai.ayc.web` and `ai.ayc.docsync` point
-  at the new location:
-  `bash scripts/install.sh` (then `launchctl kickstart` if already loaded). Until
+- The **installed LaunchAgents** bake in an absolute path at install time. After
+  moving either checkout, reinstall them so the AYC agents point at the new location:
+  `bash scripts/install.sh`. Until
   that is done the agents keep running the old path and will fail once it is gone.
 - **Git worktrees** record the main repository's absolute path in
   `<worktree>/.git`. A worktree created before the move will not resolve afterwards.
@@ -30,7 +29,7 @@ From the repository checkout on the Mini, run:
 bash scripts/install.sh
 ```
 
-The installer creates `~/.config/ayc/ayc.env` only if it does not exist, sets the config directory to mode `0700` and the env file to `0600`, creates `~/.local/share/ayc/logs/`, renders the LaunchAgent plists with the checkout's real path, and bootstraps `ai.ayc.web` and `ai.ayc.docsync`. It preserves an existing env file. Edit the env file before exposing the site. Use `--web-only` or `--docsync-only` to install one agent. `--uninstall` boots out and removes both LaunchAgents while retaining config and application data.
+The installer creates `~/.config/ayc/ayc.env` only if it does not exist, under `umask 077`, sets the config directory to mode `0700` and the env file to `0600`, creates `~/.local/share/ayc/logs/`, and renders and bootstraps the four LaunchAgents. It kickstarts web, tutor, and doc sync after installation; it does not kickstart the scheduled backup agent. Use `--dry-run` to print planned paths and `launchctl` commands without writing files or calling `launchctl`. It preserves an existing env file. Edit the env file before exposing the site. Use `--web-only`, `--tutor-only`, `--docsync-only`, or `--backup-only` to install one agent. `--uninstall` boots out and removes the four LaunchAgents while retaining config and application data.
 
 ## Environment
 
@@ -81,7 +80,16 @@ pnpm exec ayc backup
 pnpm exec ayc backup --dir ~/ayc-backups
 ```
 
-`ayc doctor` reports LaunchAgent state, verifies that port `8790` has only a `127.0.0.1` listener, checks `/api/health`, checks the Tailscale Serve `:8443` endpoint, confirms the data directory is writable, and checks the env file mode. `scripts/smoke.sh` checks health (`ok:true`, `db:"ok"`), the home title, the Physics 1 route, and Tailscale Serve status. Backups are written as timestamped archives and the CLI keeps the newest seven.
+`ayc doctor` reports LaunchAgent state, verifies that port `8790` has only a `127.0.0.1` listener, checks `/api/health`, checks the Tailscale Serve `:8443` endpoint, confirms the data directory is writable, and checks the env file mode. `scripts/smoke.sh` checks health (`ok:true`, `db:"ok"`), the home title, the Physics 1 route, and Tailscale Serve status. For a live app, use `scripts/backup.sh`: it asks the owning web process to create the archive and uses the CLI only if it cannot connect. In Tailscale auth mode it needs `AYC_OWNER_EMAIL`. Run `ayc backup` only after stopping the app. Backups are timestamped, mode `0600`, stored in a mode `0700` directory, and the newest seven are retained.
+
+Restore only while `ai.ayc.web` is stopped. The CLI also checks the local health endpoint and open files under the target `pg/`, including when `--force` is supplied. Choose the newest archive in a directory or one archive file:
+
+```sh
+pnpm exec ayc restore --from ~/ayc-backups --into ~/.local/share/ayc
+pnpm exec ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz --into ~/.local/share/ayc --force
+```
+
+`--force` is required to replace non-empty database data. The restore target must be a dedicated absolute data directory, not `/` or your home directory.
 
 ## Ports
 

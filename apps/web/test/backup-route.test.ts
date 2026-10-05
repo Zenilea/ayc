@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { NextRequest } from 'next/server';
@@ -34,7 +34,7 @@ describe('POST /api/backup', () => {
     expect(await readdir(dir).catch(() => 'absent')).toBe('absent');
   });
 
-  it('writes one archive for the owner and reports where it went', async () => {
+  it('writes one private archive for the owner without exposing its directory', async () => {
     const dir = await destination();
     process.env.AUTH_MODE = 'tailscale';
     process.env.AYC_OWNER_EMAIL = 'owner@local';
@@ -45,13 +45,17 @@ describe('POST /api/backup', () => {
       headers: { 'Tailscale-User-Login': 'owner@local' },
     }));
     expect(response.status).toBe(201);
-    const body = await response.json() as { ok: boolean; name: string; directory: string };
+    const body = await response.json() as { ok: boolean; name: string; retained: number };
     expect(body.ok).toBe(true);
     expect(body.name).toMatch(/^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/);
-    expect(body.directory).toBe(dir);
+    expect(body.retained).toBe(1);
+    expect(Object.values(body).some((value) => typeof value === 'string' && value.startsWith('/'))).toBe(false);
 
     const written = await readdir(dir);
     expect(written).toEqual([body.name]);
+    const archive = await stat(path.join(dir, body.name));
+    expect(archive.isFile()).toBe(true);
+    expect(archive.mode & 0o777).toBe(0o600);
   }, 60_000);
 
   it('keeps seven and leaves anything else in the directory alone', async () => {

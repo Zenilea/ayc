@@ -1,7 +1,7 @@
-import { mkdir } from 'node:fs/promises';
+import { chmod, mkdir, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { backupAndPrune, getDb } from '@ayc/db';
+import { BACKUP_FILE_PATTERN, backupAndPrune, getDb } from '@ayc/db';
 import { isAuthorized } from '@/lib/auth';
 import { NextRequest } from 'next/server';
 
@@ -24,7 +24,8 @@ export async function POST(request: NextRequest) {
   const directory = path.resolve(
     (process.env.AYC_BACKUP_DIR?.trim() || path.join(os.homedir(), 'ayc-backups')).replace(/^~(?=\/|$)/, os.homedir()),
   );
-  await mkdir(directory, { recursive: true });
+  await mkdir(directory, { recursive: true, mode: 0o700 });
+  await chmod(directory, 0o700);
 
   // Ensure the database is open. In normal operation the app already has it; this
   // also makes the route correct on its own rather than depending on call order.
@@ -32,5 +33,7 @@ export async function POST(request: NextRequest) {
 
   const name = await backupAndPrune(directory);
   if (!name) return Response.json({ error: 'No backup was written' }, { status: 500 });
-  return Response.json({ ok: true, name, directory }, { status: 201 });
+  const retained = (await readdir(directory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && BACKUP_FILE_PATTERN.test(entry.name)).length;
+  return Response.json({ ok: true, name, retained }, { status: 201 });
 }

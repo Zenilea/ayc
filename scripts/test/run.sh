@@ -13,6 +13,8 @@ pass 'bash -n on all shell scripts'
 bash "$ROOT/scripts/test/ports.sh"
 bash "$ROOT/scripts/test/tutor-bridge.sh"
 bash "$ROOT/scripts/test/backup-job.sh"
+bash "$ROOT/scripts/test/backup-restore-safety.sh"
+bash "$ROOT/scripts/test/install-dry-run.sh"
 
 # Exercise the same plist renderer used by install_agent without calling launchctl.
 . "$ROOT/scripts/lib.sh"
@@ -173,6 +175,7 @@ node -e '
 const http=require("node:http");
 const fs=require("node:fs");
 const server=http.createServer((req,res)=>{if(req.url==="/api/health"){res.setHeader("content-type","application/json");res.end(JSON.stringify({ok:true,db:"ok"}));}else if(req.url==="/"||req.url==="/c/physics-1"){fs.appendFileSync(process.argv[2],(req.headers["tailscale-user-login"]||"<none>")+"\n");res.end(req.url==="/"?"Ace Your Classes":"Physics 1");}else{res.statusCode=404;res.end("missing");}});
+server.on("error",err=>{if(err.code==="EPERM"||err.code==="EACCES")process.exit(23);throw err;});
 server.listen(0,"127.0.0.1",()=>{require("node:fs").writeFileSync(process.argv[1],String(server.address().port));});
 ' "$PORT_FILE" "$REQUEST_LOG" &
 SERVER_PID=$!
