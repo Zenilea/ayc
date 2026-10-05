@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'unit-test@e2e.test', 'x-ayc-dev-mock-count': '4' } });
 
@@ -8,15 +7,16 @@ test('takes a unit test and sees its topic report on the unit page', async ({ pa
   const start = page.getByRole('button', { name: /Start unit test/ });
   const reportHeading = page.getByRole('heading', { name: 'Unit 1 test report' });
   await expect(async () => {
-    await start.click();
+    if (await start.isVisible()) await start.click();
     await expect(page.getByText('Question 1 of 4')).toBeVisible({ timeout: 1_000 });
   }).toPass({ timeout: 15_000 });
   for (let i = 0; i < 4; i++) {
     const optionA = page.getByRole('button').filter({ hasText: /^A/ }).first();
     await expect(async () => {
-      await saveAfter(page, () => optionA.click(), { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 });
+      await optionA.click();
       await expect(optionA).toHaveAttribute('aria-pressed', 'true', { timeout: 1_000 });
     }).toPass({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: `Question ${i + 1}, answered` })).toBeVisible();
     if (i < 3) await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Submit test' }).click();
