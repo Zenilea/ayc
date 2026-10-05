@@ -10,7 +10,7 @@ test('takes and reviews a short mock exam', async ({ page }) => {
     const saved = page.waitForResponse((response) => response.url().includes('/answers') && response.request().method() === 'POST');
     await page.getByRole('button').filter({ hasText: /^A/ }).first().click();
     expect((await saved).ok()).toBeTruthy();
-    if (i === 0) await page.getByRole('button', { name: 'Next' }).click();
+    if (i === 0) await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Submit exam' }).first().click();
   await page.getByRole('dialog').getByRole('button', { name: 'Submit exam' }).click();

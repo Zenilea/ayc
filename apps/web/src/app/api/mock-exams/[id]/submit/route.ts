@@ -15,5 +15,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (exam.submittedAt) return Response.json({ ok: true, submitted: true });
   const result = await finishMockExam(user.id, exam);
   if ('error' in result) return Response.json({ error: 'Unable to submit exam' }, { status: result.error });
+  if ('alreadySubmitted' in result) return Response.json({ ok: true, submitted: true });
   return Response.json({ ok: true });
 }

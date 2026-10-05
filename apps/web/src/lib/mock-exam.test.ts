@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Question, Unit } from '@ayc/content';
-import { acceptsMockAnswer, allocateUnitCounts, devMockCount, scoreAnswers, selectMockQuestions, unitWeights } from './mock-exam';
+import { acceptsMockAnswer, allocateUnitCounts, devMockCount, remainingMockTime, scoreAnswers, selectMockQuestions, unitWeights } from './mock-exam';
 
 const units: Unit[] = [
   { number: 1, title: 'One', examWeight: '8–11%' },
@@ -27,6 +27,13 @@ describe('mock exam allocation and scoring', () => {
     const bank = new Map(ids.map((id) => [id, question(id, '1.1')]));
     const score = (correct: number) => scoreAnswers(ids, Object.fromEntries(ids.slice(0, correct).map((id) => [id, 'A'])), bank).estimatedAp;
     expect(score(15)).toBe(5); expect(score(12)).toBe(4); expect(score(9)).toBe(3); expect(score(6)).toBe(2); expect(score(5)).toBe(1);
+  });
+  it('restores remaining time from server deadline across client clock skew and elapsed time', () => {
+    const serverNow = '2026-10-05T12:00:00Z';
+    const deadline = '2026-10-05T12:30:00Z';
+    expect(remainingMockTime(deadline, serverNow)).toBe(30 * 60_000);
+    expect(remainingMockTime(deadline, serverNow, 5 * 60_000)).toBe(25 * 60_000);
+    expect(remainingMockTime(serverNow, serverNow, 1000)).toBe(0);
   });
   it('accepts answers through the 30 second grace period only', () => {
     const deadline = new Date('2026-10-05T12:00:00Z');

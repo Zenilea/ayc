@@ -29,8 +29,20 @@ export async function saveMockExamAnswer(userId: string, id: string, questionId:
   const [row] = await database.update(mockExams).set({ answers: sql`${mockExams.answers} || ${patch}::jsonb` }).where(and(eq(mockExams.id, id), eq(mockExams.userId, userId), isNull(mockExams.submittedAt))).returning();
   return row;
 }
-export async function submitMockExam(userId: string, id: string, correct: number, db?: AycDb) {
+/** Atomically claims an open exam before its answers are recorded as attempts. */
+export async function claimMockExam(userId: string, id: string, db?: AycDb) {
   const database = db ?? await getDb();
-  const [row] = await database.update(mockExams).set({ correct, submittedAt: new Date() }).where(and(eq(mockExams.id, id), eq(mockExams.userId, userId), isNull(mockExams.submittedAt))).returning();
+  const [row] = await database.update(mockExams).set({ submittedAt: new Date() })
+    .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId), isNull(mockExams.submittedAt)))
+    .returning();
+  return row;
+}
+
+/** Store the score after the winning submit request has recorded each answer. */
+export async function saveMockExamScore(userId: string, id: string, correct: number, db?: AycDb) {
+  const database = db ?? await getDb();
+  const [row] = await database.update(mockExams).set({ correct })
+    .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
+    .returning();
   return row;
 }

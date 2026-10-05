@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { getCourse } from '@ayc/content';
 import { ensureUser, mockExamById } from '@ayc/db';
 import { identity } from '@/lib/auth';
-import { loadMockBank } from '@/lib/mock-exam';
+import { loadMockBank, mockExamExpired } from '@/lib/mock-exam';
+import { finishMockExam } from '@/lib/mock-exam-submit';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({ params }: { params: Promise<{ course: string; id: string }> }) {
@@ -12,7 +13,11 @@ export default async function MockExamReportPage({ params }: { params: Promise<{
   const course = await getCourse(slug);
   if (!course) notFound();
   const user = await ensureUser(await identity());
-  const exam = await mockExamById(user.id, id);
+  let exam = await mockExamById(user.id, id);
+  if (exam && exam.course === slug && !exam.submittedAt && mockExamExpired(exam.deadlineAt)) {
+    await finishMockExam(user.id, exam);
+    exam = await mockExamById(user.id, id);
+  }
   if (!exam || exam.course !== slug || !exam.submittedAt || exam.correct === null) notFound();
   const bank = await loadMockBank(slug);
   if (!bank) notFound();

@@ -11,7 +11,7 @@ function request(path: string, user: string, body: unknown, count = false) {
 }
 async function started(user: string) {
   const response = await start(request('/api/mock-exams', user, { course: 'biology', length: 'half' }, true));
-  return { response, data: await response.json() as { id: string; questions: { id: string; options: { key: string }[] }[] } };
+  return { response, data: await response.json() as { id: string; questions: { id: string; options: { key: string }[] }[]; answers: Record<string, string>; deadlineAt: string; serverNow: string } };
 }
 
 describe('mock exam routes', () => {
@@ -28,6 +28,10 @@ describe('mock exam routes', () => {
     const item = first.data.questions[0]!;
     const saved = await answer(request(`/api/mock-exams/${first.data.id}/answers`, user, { questionId: item.id, answer: item.options[0]!.key }), { params: Promise.resolve({ id: first.data.id }) });
     expect(saved.status).toBe(200);
+    const resumedWithAnswer = await started(user);
+    expect(resumedWithAnswer.data.answers[item.id]).toBe(item.options[0]!.key);
+    expect(resumedWithAnswer.data.deadlineAt).toBe(first.data.deadlineAt);
+    expect(Date.parse(resumedWithAnswer.data.serverNow)).toBeGreaterThan(0);
     const submitted = await submit(request(`/api/mock-exams/${first.data.id}/submit`, user, {}), { params: Promise.resolve({ id: first.data.id }) });
     expect(submitted.status).toBe(200);
     const userRecord = await ensureUser(user);
@@ -49,6 +53,36 @@ describe('mock exam routes', () => {
     expect(late.status).toBe(400);
     const hidden = await submit(request(`/api/mock-exams/${data.id}/submit`, other, {}), { params: Promise.resolve({ id: data.id }) });
     expect(hidden.status).toBe(404);
+  });
+
+
+  it('claims concurrent submits once so an answered question creates one attempt', async () => {
+    const user = email();
+    const { data } = await started(user);
+    const item = data.questions[0]!;
+    const saved = await answer(request(`/api/mock-exams/${data.id}/answers`, user, { questionId: item.id, answer: item.options[0]!.key }), { params: Promise.resolve({ id: data.id }) });
+    expect(saved.status).toBe(200);
+    const submitBoth = () => submit(request(`/api/mock-exams/${data.id}/submit`, user, {}), { params: Promise.resolve({ id: data.id }) });
+    const responses = await Promise.all([submitBoth(), submitBoth()]);
+    expect(responses.every((response) => response.status === 200)).toBe(true);
+    const userRecord = await ensureUser(user);
+    expect((await topicSummaries(userRecord.id, 'biology')).reduce((sum, topic) => sum + topic.answered, 0)).toBe(1);
+  });
+
+  it('finalizes an expired exam during start and starts a fresh one', async () => {
+    const user = email();
+    const { data } = await started(user);
+    const saved = await answer(request(`/api/mock-exams/${data.id}/answers`, user, { questionId: data.questions[0]!.id, answer: data.questions[0]!.options[0]!.key }), { params: Promise.resolve({ id: data.id }) });
+    expect(saved.status).toBe(200);
+    const userRecord = await ensureUser(user);
+    const oldExam = await mockExamById(userRecord.id, data.id);
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(new Date(oldExam!.deadlineAt).getTime() + 30_001));
+    const next = await started(user);
+    expect(next.response.status).toBe(201);
+    expect(next.data.id).not.toBe(data.id);
+    expect((await mockExamById(userRecord.id, data.id))?.submittedAt).toBeTruthy();
+    expect((await topicSummaries(userRecord.id, 'biology')).reduce((sum, topic) => sum + topic.answered, 0)).toBe(1);
   });
 
   it('rejects malformed submit requests and invalid exam ids', async () => {

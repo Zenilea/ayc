@@ -5,6 +5,8 @@ import { startedTopicCount, unitProgressFor } from '@/lib/progress';
 import Link from 'next/link';
 import { ensureUser, listMockExams, activeMockExam } from '@ayc/db';
 import { identity } from '@/lib/auth';
+import { mockExamExpired } from '@/lib/mock-exam';
+import { finishMockExam } from '@/lib/mock-exam-submit';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,8 +18,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const { started, total: topicTotal } = await startedTopicCount(course);
   const explored = topicTotal === 0 ? 0 : Math.round((started / topicTotal) * 100);
   const user = await ensureUser(await identity());
+  let activeExam = await activeMockExam(user.id, slug);
+  if (activeExam && mockExamExpired(activeExam.deadlineAt)) {
+    await finishMockExam(user.id, activeExam);
+    activeExam = await activeMockExam(user.id, slug);
+  }
   const history = await listMockExams(user.id, slug);
-  const activeExam = await activeMockExam(user.id, slug);
   return <div className={`course-${course.slug}`}>
     <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
       <div className="h-2.5 bg-[var(--course-accent)]" />

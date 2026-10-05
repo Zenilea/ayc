@@ -1,6 +1,7 @@
 import { ensureUser, mockExamById, saveMockExamAnswer } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { acceptsMockAnswer, loadMockBank } from '@/lib/mock-exam';
+import { finishMockExam } from '@/lib/mock-exam-submit';
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   if (!isAuthorized(request)) return Response.json({ error: 'Forbidden' }, { status: 403 });
@@ -14,7 +15,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const user = await ensureUser(await identity(request));
   const exam = await mockExamById(user.id, id);
   if (!exam) return Response.json({ error: 'Exam not found' }, { status: 404 });
-  if (exam.submittedAt || !acceptsMockAnswer(exam.deadlineAt)) return Response.json({ error: 'Exam is closed' }, { status: 400 });
+  if (exam.submittedAt) return Response.json({ error: 'Exam is closed' }, { status: 400 });
+  if (!acceptsMockAnswer(exam.deadlineAt)) {
+    await finishMockExam(user.id, exam);
+    return Response.json({ error: 'Exam is closed' }, { status: 400 });
+  }
   if (!exam.questionIds.includes(questionId)) return Response.json({ error: 'Unknown question' }, { status: 400 });
   const bank = await loadMockBank(exam.course);
   const option = bank?.byId.get(questionId)?.options?.some((item) => item.key === answer);

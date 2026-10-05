@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { remainingMockTime } from '@/lib/mock-exam';
 
 type Question = { id: string; stem: string; difficulty: 1 | 2 | 3; kind: 'mcq'; options: { key: string; text: string }[] };
-type ExamState = { id: string; questions: Question[]; answers: Record<string, string>; deadlineAt: string | Date; startedAt: string | Date };
+type ExamState = { id: string; questions: Question[]; answers: Record<string, string>; deadlineAt: string | Date; startedAt: string | Date; serverNow: string | Date };
 
 export function MockExamLauncher({ course, title, counts, minutes, sourceUrl }: { course: string; title: string; counts: { full: number; half: number }; minutes: { full: number; half: number }; sourceUrl: string }) {
   const [error, setError] = useState('');
@@ -28,17 +29,17 @@ export function MockExamTaker({ course, exam }: { course: string; exam: ExamStat
   const [answers, setAnswers] = useState(exam.answers);
   const [active, setActive] = useState(0);
   const [flags, setFlags] = useState<Set<string>>(new Set());
-  const [now, setNow] = useState(Date.now());
+  const [elapsedMs, setElapsedMs] = useState(0);
   const [saving, setSaving] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState('');
   const pendingSaves = useRef<Promise<void>[]>([]);
   const submitted = useRef(false);
   const question = exam.questions[active];
-  const remaining = Math.max(0, new Date(exam.deadlineAt).getTime() - now);
+  const remaining = remainingMockTime(exam.deadlineAt, exam.serverNow, elapsedMs);
   const unanswered = exam.questions.length - Object.keys(answers).length;
   const label = useMemo(() => `${Math.floor(remaining / 60000)}:${String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0')}`, [remaining]);
-  useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
+  useEffect(() => { const started = performance.now(); const timer = setInterval(() => setElapsedMs(performance.now() - started), 1000); return () => clearInterval(timer); }, []);
   useEffect(() => { if (remaining === 0) void submit(); }, [remaining]);
   const answer = async (option: string) => {
     if (!question) return;

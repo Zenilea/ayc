@@ -1,6 +1,7 @@
 import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
-import { devMockCount, loadMockBank, safeExamPayload, selectMockQuestions, unseenQuestionIds } from '@/lib/mock-exam';
+import { devMockCount, loadMockBank, mockExamExpired, safeExamPayload, selectMockQuestions, unseenQuestionIds } from '@/lib/mock-exam';
+import { finishMockExam } from '@/lib/mock-exam-submit';
 
 export async function POST(request: Request) {
   if (!isAuthorized(request)) return Response.json({ error: 'Forbidden' }, { status: 403 });
@@ -13,13 +14,17 @@ export async function POST(request: Request) {
   if (!bank) return Response.json({ error: 'Unknown course' }, { status: 404 });
   const user = await ensureUser(await identity(request));
   const db = await getDb();
-  const current = await activeMockExam(user.id, course, db);
-  if (current) return Response.json({ id: current.id, resumed: true, questions: safeExamPayload(current.questionIds, bank.byId), answers: current.answers, deadlineAt: current.deadlineAt, startedAt: current.startedAt });
+  let current = await activeMockExam(user.id, course, db);
+  if (current && mockExamExpired(current.deadlineAt)) {
+    await finishMockExam(user.id, current);
+    current = await activeMockExam(user.id, course, db);
+  }
+  if (current) return Response.json({ id: current.id, resumed: true, questions: safeExamPayload(current.questionIds, bank.byId), answers: current.answers, deadlineAt: current.deadlineAt, startedAt: current.startedAt, serverNow: new Date().toISOString() });
   const normal = length === 'half' ? Math.ceil(bank.course.mockExam.mcqCount / 2) : bank.course.mockExam.mcqCount;
   const count = devMockCount(request, normal);
   const seen = await unseenQuestionIds(user.id, course, db);
   const questions = selectMockQuestions(bank.course.units, bank.all, count, seen);
   if (questions.length !== count) return Response.json({ error: 'Not enough multiple-choice questions' }, { status: 400 });
   const exam = await createMockExam({ userId: user.id, course, length, questionIds: questions.map((q) => q.id), minutes: length === 'half' ? Math.ceil(bank.course.mockExam.minutes / 2) : bank.course.mockExam.minutes });
-  return Response.json({ id: exam.id, resumed: false, questions: safeExamPayload(exam.questionIds, bank.byId), answers: exam.answers, deadlineAt: exam.deadlineAt, startedAt: exam.startedAt }, { status: 201 });
+  return Response.json({ id: exam.id, resumed: false, questions: safeExamPayload(exam.questionIds, bank.byId), answers: exam.answers, deadlineAt: exam.deadlineAt, startedAt: exam.startedAt, serverNow: new Date().toISOString() }, { status: 201 });
 }
