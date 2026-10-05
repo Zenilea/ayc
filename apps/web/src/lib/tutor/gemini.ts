@@ -1,0 +1,171 @@
+import type { ProviderRequest, ProviderTurn, ToolCall, TutorProvider, Event } from './provider';
+import { GoogleAccessTokenProvider, defaultCredentialsPath, quotaProject, readAdcCredentials, type AdcCredentials } from './google-auth';
+
+export const GEMINI_MODELS = [
+  'gemini-3.1-pro-preview', 'gemini-3.8-flash', 'gemini-2.5-pro', 'gemini-2.5-flash',
+] as const;
+export type GeminiModel = (typeof GEMINI_MODELS)[number];
+
+export type GeminiProviderOptions = {
+  project?: string;
+  location: string;
+  model: string;
+  credentialsPath?: string;
+  timeoutMs: number;
+  fetchImpl?: typeof fetch;
+  loadCredentials?: () => Promise<AdcCredentials>;
+  now?: () => number;
+};
+
+type GeminiPart = { text?: unknown; functionCall?: { name?: unknown; args?: unknown } };
+const sharedTokenProviders = new Map<string, GoogleAccessTokenProvider>();
+
+function geminiContents(input: Array<Record<string, unknown>>) {
+  const contents: Array<{ role: 'user' | 'model'; parts: Array<Record<string, unknown>> }> = [];
+  const callNames: string[] = [];
+  for (const item of input) {
+    if (item.type === 'function_call') {
+      const args = (() => {
+        try { return JSON.parse(typeof item.arguments === 'string' ? item.arguments : '{}') as unknown; }
+        catch { return {}; }
+      })();
+      contents.push({ role: 'model', parts: [{ functionCall: { name: item.name, args } }] });
+      callNames.push(typeof item.name === 'string' ? item.name : 'unknown_tool');
+    } else if (item.type === 'function_call_output') {
+      let result: unknown = item.output;
+      try { result = JSON.parse(typeof item.output === 'string' ? item.output : ''); } catch { /* preserve plain text tool output */ }
+      const name = typeof item.name === 'string' ? item.name : callNames.shift() ?? 'unknown_tool';
+      if (typeof item.name === 'string') callNames.shift();
+      contents.push({ role: 'user', parts: [{ functionResponse: { name, response: { result } } }] });
+    } else if (typeof item.content === 'string') {
+      contents.push({ role: item.role === 'assistant' ? 'model' : 'user', parts: [{ text: item.content }] });
+    }
+  }
+  return contents;
+}
+
+function parseGeminiBlock(raw: string): Array<{ text?: string; call?: ToolCall }> {
+  let parsed: { candidates?: Array<{ content?: { parts?: GeminiPart[] } }>; error?: unknown };
+  try { parsed = JSON.parse(raw) as typeof parsed; } catch { return []; }
+  if (parsed.error) throw new Error('Gemini returned an error response.');
+  const parts = parsed.candidates?.[0]?.content?.parts ?? [];
+  const events: Array<{ text?: string; call?: ToolCall }> = [];
+  for (const part of parts) {
+    if (typeof part.text === 'string') events.push({ text: part.text });
+    if (part.functionCall && typeof part.functionCall.name === 'string') {
+      events.push({ call: {
+        id: `gemini-call-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        name: part.functionCall.name,
+        arguments: JSON.stringify(part.functionCall.args ?? {}),
+      } });
+    }
+  }
+  return events;
+}
+
+async function* sseData(response: Response): AsyncGenerator<string> {
+  if (!response.body) throw new Error('empty');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffered = '';
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      buffered = `${buffered}${decoder.decode(value, { stream: !done })}`.replace(/\r\n/g, '\n');
+      let boundary: number;
+      while ((boundary = buffered.indexOf('\n\n')) !== -1) {
+        const block = buffered.slice(0, boundary);
+        buffered = buffered.slice(boundary + 2);
+        const data = block.split(/\r?\n/).filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).trim()).join('\n');
+        if (data && data !== '[DONE]') yield data;
+      }
+      if (done) break;
+    }
+    if (buffered.trim()) {
+      const data = buffered.split(/\r?\n/).filter((line) => line.startsWith('data:'))
+        .map((line) => line.slice(5).trim()).join('\n');
+      if (data && data !== '[DONE]') yield data;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export function geminiProvider(options: GeminiProviderOptions, fetchImpl = options.fetchImpl ?? fetch): TutorProvider {
+  if (!(GEMINI_MODELS as readonly string[]).includes(options.model)) {
+    throw new Error(`Invalid AYC_GEMINI_MODEL "${options.model}". Allowed values: ${GEMINI_MODELS.join(', ')}.`);
+  }
+  const loadCredentials = options.loadCredentials ?? (() => readAdcCredentials(options.credentialsPath ?? defaultCredentialsPath()));
+  const credentialsPath = options.credentialsPath ?? defaultCredentialsPath();
+  let tokenProvider: GoogleAccessTokenProvider;
+  if (options.fetchImpl || options.loadCredentials || options.now) {
+    tokenProvider = new GoogleAccessTokenProvider({ fetchImpl, loadCredentials, now: options.now });
+  } else {
+    tokenProvider = sharedTokenProviders.get(credentialsPath) ?? new GoogleAccessTokenProvider({ loadCredentials });
+    sharedTokenProviders.set(credentialsPath, tokenProvider);
+  }
+  let credentialsPromise: Promise<AdcCredentials> | undefined;
+  const credentials = () => credentialsPromise ??= loadCredentials();
+
+  return {
+    name: 'gemini',
+    async stream(request: ProviderRequest, onEvent: (event: Event) => void): Promise<ProviderTurn> {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
+      try {
+        const credential = await credentials();
+        const project = options.project || quotaProject(credential);
+        if (!project) throw new Error('Gemini is not set up. See docs/tutor.md.');
+        const token = await tokenProvider.getAccessToken();
+        const host = options.location === 'global'
+          ? 'https://aiplatform.googleapis.com'
+          : `https://${options.location}-aiplatform.googleapis.com`;
+        const url = `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(options.location)}/publishers/google/models/${encodeURIComponent(options.model)}:streamGenerateContent?alt=sse`;
+        const response = await fetchImpl(url, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${token}`,
+            'content-type': 'application/json',
+            'x-goog-user-project': project,
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: request.system }] },
+            contents: geminiContents(request.input),
+            tools: [{ functionDeclarations: request.tools.map(({ name, description, parameters }) => ({ name, description, parameters })) }],
+            generationConfig: { maxOutputTokens: 2048 },
+          }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('upstream refused request');
+        const turn: ProviderTurn = { text: '', toolCalls: [] };
+        for await (const raw of sseData(response)) {
+          for (const event of parseGeminiBlock(raw)) {
+            if (event.text !== undefined) {
+              turn.text += event.text;
+              onEvent({ type: 'delta', text: event.text });
+            }
+            if (event.call) {
+              turn.toolCalls.push(event.call);
+              onEvent({ type: 'tool', name: event.call.name });
+            }
+          }
+        }
+        onEvent({ type: 'done', turn });
+        return turn;
+      } catch (failure) {
+        const message = failure instanceof Error && (failure.message.startsWith('Gemini is not set up.')
+          || failure.message.startsWith('Gemini credentials are invalid.')
+          || failure.message.startsWith('Invalid AYC_GEMINI_MODEL'))
+          ? failure.message
+          : 'The tutor could not reach Gemini.';
+        onEvent({ type: 'error', message });
+        // Drop the original cause because fetch and OAuth errors may contain credentials.
+        // eslint-disable-next-line preserve-caught-error
+        throw new Error(message, { cause: new Error('Gemini provider failure was redacted.') });
+      } finally {
+        clearTimeout(timeout);
+      }
+    },
+  };
+}

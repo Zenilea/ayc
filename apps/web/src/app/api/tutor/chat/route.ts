@@ -80,7 +80,15 @@ export async function POST(request: NextRequest) {
 
   await recordMessage({ threadId, role: 'user', content: message });
 
-  const provider = providerFor(resolveProvider());
+  let provider: ReturnType<typeof providerFor>;
+  try {
+    provider = providerFor(resolveProvider());
+  } catch (failure) {
+    const message = failure instanceof Error && failure.message.startsWith('Invalid AYC_GEMINI_MODEL')
+      ? failure.message
+      : 'The tutor could not reach Gemini.';
+    return Response.json({ error: message }, { status: 503 });
+  }
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: Event) => controller.enqueue(frame(event));
@@ -101,8 +109,7 @@ export async function POST(request: NextRequest) {
         });
         controller.enqueue(frame({ type: 'final', text: result.text, threadId, provider: provider.name }));
       } catch (failure) {
-        // The reason is safe to pass on: it comes from a tool or from the bridge's own
-        // plain-language refusals, never from a token.
+        // Providers redact upstream failures before they reach this route.
         const reason = (failure as Error).message;
         await recordMessage({ threadId, role: 'assistant', content: `Tutor error: ${reason}` });
         controller.enqueue(frame({ type: 'final', text: `Sorry, that did not work: ${reason}`, threadId, provider: provider.name }));

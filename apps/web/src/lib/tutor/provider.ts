@@ -1,5 +1,6 @@
 import { mockStream } from '@ayc/tutor-bridge/mock';
 import type { MockInput, MockTool } from '@ayc/tutor-bridge/mock';
+import { geminiProvider } from './gemini';
 
 export type ToolCall = { id: string; name: string; arguments: string };
 
@@ -22,7 +23,7 @@ export type Event =
   | { type: 'error'; message: string };
 
 export interface TutorProvider {
-  readonly name: 'siwc' | 'mock';
+  readonly name: 'siwc' | 'mock' | 'gemini';
   /** Streams one model turn, calling `onEvent` as it goes. */
   stream(request: ProviderRequest, onEvent: (event: Event) => void): Promise<ProviderTurn>;
 }
@@ -192,21 +193,41 @@ export function mockProvider(_options: MockProviderOptions = {}): TutorProvider 
   };
 }
 
-export type ProviderChoice = { kind: 'mock' } | { kind: 'siwc'; baseUrl: string; secret: string };
+export type ProviderChoice = { kind: 'mock' }
+  | { kind: 'siwc'; baseUrl: string; secret: string }
+  | { kind: 'gemini'; project?: string; location: string; model: string; credentialsPath?: string; timeoutMs: number };
 
 /**
- * Picks a provider from the environment. `mock` is the default so a fresh checkout
- * runs with no credentials and no bridge, rather than failing closed on every page.
+ * Automated tests and e2e stay deterministic by default. Other runs default to
+ * Gemini; setting `chatgpt` selects the existing local bridge.
  */
 export function resolveProvider(env: Record<string, string | undefined> = process.env): ProviderChoice {
   const secret = env.AYC_TUTOR_SECRET?.trim();
-  if (env.AYC_TUTOR_PROVIDER === 'siwc' && secret) {
-    return { kind: 'siwc', baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791', secret };
+  const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
+  if (env.AYC_TUTOR_PROVIDER && !['mock', 'gemini', 'chatgpt', 'siwc'].includes(env.AYC_TUTOR_PROVIDER)) {
+    throw new Error('Invalid AYC_TUTOR_PROVIDER. Use gemini or chatgpt.');
   }
-  return { kind: 'mock' };
+  if (env.AYC_TUTOR_PROVIDER === 'chatgpt' || env.AYC_TUTOR_PROVIDER === 'siwc') {
+    return secret
+      ? { kind: 'siwc', baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791', secret }
+      : { kind: 'mock' };
+  }
+  if (env.AYC_TUTOR_PROVIDER === 'mock' || (!env.AYC_TUTOR_PROVIDER
+    && (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'))) {
+    return { kind: 'mock' };
+  }
+  return {
+    kind: 'gemini',
+    project: env.AYC_GCP_PROJECT?.trim() || undefined,
+    location: env.AYC_GCP_LOCATION?.trim() || 'global',
+    model: env.AYC_GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
+    credentialsPath: env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || undefined,
+    timeoutMs: Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
+  };
 }
 
 export function providerFor(choice: ProviderChoice, fetchImpl?: typeof fetch): TutorProvider {
   if (choice.kind === 'mock') return mockProvider();
-  return siwcProvider({ baseUrl: choice.baseUrl, secret: choice.secret, fetchImpl });
+  if (choice.kind === 'siwc') return siwcProvider({ baseUrl: choice.baseUrl, secret: choice.secret, fetchImpl });
+  return geminiProvider(choice, fetchImpl);
 }

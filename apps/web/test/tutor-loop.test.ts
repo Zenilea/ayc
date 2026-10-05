@@ -39,19 +39,29 @@ describe('SSE parsing', () => {
 });
 
 describe('provider selection', () => {
-  it('defaults to mock so a fresh checkout runs with no credentials', () => {
-    expect(resolveProvider({})).toEqual({ kind: 'mock' });
+  it('keeps local and test runs on mock and defaults production to Gemini', () => {
+    expect(resolveProvider({ NODE_ENV: 'test' })).toEqual({ kind: 'mock' });
+    expect(resolveProvider({ NODE_ENV: 'development' })).toMatchObject({ kind: 'gemini' });
+    expect(resolveProvider({ NODE_ENV: 'production' })).toMatchObject({ kind: 'gemini', model: 'gemini-3.8-flash', location: 'global' });
+    expect(resolveProvider({ NODE_ENV: 'production', AYC_DATA_DIR: 'memory' })).toEqual({ kind: 'mock' });
+    expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'gemini' })).toMatchObject({ kind: 'gemini' });
   });
 
   it('only uses the bridge when both a provider and a secret are configured', () => {
     expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'siwc' })).toEqual({ kind: 'mock' });
     expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'siwc', AYC_TUTOR_SECRET: 's' }))
       .toEqual({ kind: 'siwc', baseUrl: 'http://127.0.0.1:8791', secret: 's' });
+    expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'chatgpt', AYC_TUTOR_SECRET: 's' }))
+      .toEqual({ kind: 'siwc', baseUrl: 'http://127.0.0.1:8791', secret: 's' });
   });
 
   it('builds a provider of the chosen kind', () => {
     expect(providerFor({ kind: 'mock' }).name).toBe('mock');
     expect(providerFor({ kind: 'siwc', baseUrl: 'http://127.0.0.1:1', secret: 's' }).name).toBe('siwc');
+  });
+
+  it('rejects an unknown provider setting clearly', () => {
+    expect(() => resolveProvider({ AYC_TUTOR_PROVIDER: 'other' })).toThrow(/Invalid AYC_TUTOR_PROVIDER/);
   });
 });
 

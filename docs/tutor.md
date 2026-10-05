@@ -27,24 +27,57 @@ OpenAI token.
 
 | Provider | What it is | When |
 | --- | --- | --- |
-| `mock` | Deterministic in-process replies. Emits one tool call, then answers. | Default, tests, and working without credentials |
-| `siwc` | Forwards through the bridge to the Responses API | When `AYC_TUTOR_PROVIDER=siwc` and a secret is set |
+| `mock` | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or set `AYC_TUTOR_PROVIDER=mock` |
+| `gemini` | Calls Gemini on Vertex AI from the web server using ADC | Default when unset outside tests/e2e, or when selected explicitly |
+| `chatgpt` | Forwards through the bridge to the Responses API | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set |
 
-`mock` is the default so a fresh checkout runs with no credentials and no bridge
-running. It is a test double, not a model, and it says so in the UI.
+When unset, the provider is `gemini`; automated tests and e2e use `mock` by default.
+`mock` is a test double, not a model, and says so in the UI. The legacy provider name
+`siwc` remains accepted as an alias for `chatgpt`.
+
+## Gemini on Vertex AI
+
+Gemini lets the tutor work while the Sign in with ChatGPT client ID is pending. The
+web server reads Application Default Credentials (ADC) and keeps all credential
+material server-side. Set `AYC_GCP_PROJECT`, or use an ADC file with
+`quota_project_id`. The default location is `global`; the model defaults to
+`gemini-3.8-flash` and must be one of the models listed below.
+
+For a one-time local sign-in, run:
+
+```sh
+gcloud auth application-default login
+```
+
+Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other than
+`~/.config/gcloud/application_default_credentials.json`. Vertex AI usage is billed
+to the selected Google Cloud project's credits.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `AYC_TUTOR_PROVIDER` | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt` |
+| `AYC_GCP_PROJECT` | ADC `quota_project_id` | Google Cloud project for Vertex AI |
+| `AYC_GCP_LOCATION` | `global` | Vertex AI location |
+| `AYC_GEMINI_MODEL` | `gemini-3.8-flash` | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`, `gemini-2.5-pro`, `gemini-2.5-flash` |
+| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each model request |
+
+ADC can use `authorized_user` credentials from the gcloud login or a
+`service_account` credential file. Access tokens are cached in memory and refreshed
+before expiry. Tokens and private keys are never sent to the browser.
 
 ## Bridge configuration
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `AYC_TUTOR_PROVIDER` | `mock` | `mock` or `siwc` |
+| `AYC_TUTOR_PROVIDER` | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt` |
 | `AYC_TUTOR_SECRET` | unset | Shared secret the web app must present |
 | `AYC_TUTOR_CLIENT_ID` | unset | OAuth client id, from OpenAI's interest form |
 | `AYC_BRIDGE_URL` | `http://127.0.0.1:8791` | Where the web app reaches the bridge |
 | `AYC_BRIDGE_API_PORT` | `8791` | Model proxy port |
 | `AYC_BRIDGE_LOGIN_PORT` | `8792` | OAuth callback port |
 | `AYC_TUTOR_TOKEN_PATH` | `~/.config/ayc/tutor.json` | Token file, always `0600` |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each request to the Responses API |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each Gemini or bridge request |
 
 There is deliberately **no** host variable. The bridge binds `127.0.0.1` and will not
 listen on a routable interface, because it proxies a paid plan.

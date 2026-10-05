@@ -70,6 +70,16 @@ The file is created with mode `0600`; keep it private and do not enable shell tr
 | `PORT` | Local web listener port for the production LaunchAgent | `8790` |
 | `AYC_VAULT_DIR` | Optional Obsidian vault root for nightly docs sync | Empty; sync is skipped |
 | `AYC_PUBLIC_URL` | Public smoke-check URL | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
+| `AYC_TUTOR_PROVIDER` | Tutor engine | `gemini`; set `chatgpt` to use the local bridge |
+| `AYC_GCP_PROJECT` | Vertex AI project | ADC `quota_project_id`; set explicitly when absent |
+| `AYC_GCP_LOCATION` | Vertex AI location | `global` |
+| `AYC_GEMINI_MODEL` | Gemini model | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md` |
+| `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path | `~/.config/gcloud/application_default_credentials.json` |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | Tutor upstream timeout | `120000` milliseconds |
+
+Gemini uses server-side Application Default Credentials. Run `gcloud auth
+application-default login` once on the host; Vertex AI usage is billed to the
+selected project's credits. See `docs/tutor.md` for project and model setup.
 
 The setup command records the deployed short Git SHA in `~/.config/ayc/commit`; the web wrapper exports it as `AYC_COMMIT` for `/api/health`.
 

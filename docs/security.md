@@ -16,6 +16,8 @@ bridge traffic stays local to the Mini.
   The API also requires a shared secret with at least 32 characters. Sign in uses
   PKCE S256 and one-time state that expires after 10 minutes. The token file is
   mode `0600`, in a mode `0700` directory.
+- **Gemini:** credentials use server-side Application Default Credentials and are
+  never sent to the browser.
 - **Operations:** the installer sets the env file and token files to `0600`, config,
   data and log directories to `0700`, and removes group and other permissions under
   the data directory. Restore extracts and verifies an archive in a staging
