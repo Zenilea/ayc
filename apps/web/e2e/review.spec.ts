@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
@@ -24,7 +25,7 @@ async function answerFirst(page: import('@playwright/test').Page, topic: string,
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const pick = right ? key : ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
-  await item.getByRole('radio').nth(pick.charCodeAt(0) - 65).check();
+  await saveAfter(page, () => item.getByRole('radio').nth(pick.charCodeAt(0) - 65).check());
   await expect(item.getByText(right ? 'Correct. Read the notes above, then carry on.' : new RegExp(`Not quite\\. The answer is ${key}\\.`))).toBeVisible();
 }
 
@@ -110,7 +111,7 @@ test.describe('answering a due card', () => {
 
     const { question, card } = await dueCard(page, '1.1');
     await expect(card).toBeVisible();
-    await card.getByRole('radio').nth(question.answer!.charCodeAt(0) - 65).check();
+    await saveAfter(page, () => card.getByRole('radio').nth(question.answer!.charCodeAt(0) - 65).check());
     await expect(card.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
@@ -133,7 +134,7 @@ test.describe('a repeated miss', () => {
     await page.goto('/review');
     const { question, card } = await dueCard(page, '3.1');
     await expect(card).toBeVisible();
-    await card.getByRole('radio').nth(wrongLetter(question.answer!).charCodeAt(0) - 65).check();
+    await saveAfter(page, () => card.getByRole('radio').nth(wrongLetter(question.answer!).charCodeAt(0) - 65).check());
     await expect(card.getByText(new RegExp(`Not quite\\. The answer is ${question.answer}\\.`))).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();

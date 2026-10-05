@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'practice@e2e.test' } });
@@ -43,7 +44,7 @@ test('picking a wrong answer reveals the key and every rationale', async ({ page
   expect(['A', 'B', 'C', 'D']).toContain(key);
   const wrongKey = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
 
-  await firstItem.getByRole('radio').nth(wrongKey.charCodeAt(0) - 65).check();
+  await saveAfter(page, () => firstItem.getByRole('radio').nth(wrongKey.charCodeAt(0) - 65).check());
   await expect(firstItem.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`))).toBeVisible();
   // Every option gets a rationale once the item is answered.
   await expect(firstItem.locator('fieldset p')).toHaveCount(4);
@@ -53,7 +54,7 @@ test('picking a wrong answer reveals the key and every rationale', async ({ page
 test('an answer persists across a reload with its own choice and rationale', async ({ page }) => {
   await page.goto(url('1.3'));
   const firstItem = page.locator('article').first();
-  await firstItem.getByRole('radio').first().check();
+  await saveAfter(page, () => firstItem.getByRole('radio').first().check());
   await expect(firstItem.getByText(/^(Correct\. Read the notes|Not quite\. The answer is [A-D]\.)/)).toBeVisible();
 
   await page.reload();
@@ -72,7 +73,7 @@ test('a free-response answer can be checked against the rubric', async ({ page }
 
   await frq.locator('textarea').fill('The somatic nervous system controls voluntary muscle movement.');
   await expect(frq.getByRole('button', { name: 'Check my answer' })).toBeEnabled();
-  await frq.getByRole('button', { name: 'Check my answer' }).click();
+  await saveAfter(page, () => frq.getByRole('button', { name: 'Check my answer' }).click());
   await expect(frq.getByRole('heading', { name: 'What a full-credit answer shows' })).toBeVisible();
   await expect(frq.locator('li')).not.toHaveCount(0);
 });
@@ -81,7 +82,7 @@ test('check later saves a free-response answer without revealing the rubric', as
   await page.goto(url('1.5'));
   const frq = page.locator('article').filter({ has: page.locator('textarea') }).first();
   await frq.locator('textarea').fill('A draft I want to come back to.');
-  await frq.getByRole('button', { name: 'Save and check later' }).click();
+  await saveAfter(page, () => frq.getByRole('button', { name: 'Save and check later' }).click());
   await expect(frq.getByText('Saved. Come back when you want to compare it with the rubric.')).toBeVisible();
   await expect(frq.getByRole('heading', { name: 'What a full-credit answer shows' })).toBeHidden();
 });
@@ -91,7 +92,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   const frq = page.locator('article').filter({ has: page.locator('textarea') }).first();
   const draft = 'The somatic system drives voluntary muscle movement.';
   await frq.locator('textarea').fill(draft);
-  await frq.getByRole('button', { name: 'Save and check later' }).click();
+  await saveAfter(page, () => frq.getByRole('button', { name: 'Save and check later' }).click());
 
   await page.reload();
   const reloaded = page.locator('article').filter({ has: page.locator('textarea') }).first();
@@ -113,7 +114,7 @@ test('the topic call to action reports progress once a question is answered', as
   const topicUrl = '/c/psychology/u/2/t/2.4';
   await page.goto(`${topicUrl}/practice`);
   const firstItem = page.locator('article').first();
-  await firstItem.getByRole('radio').first().check();
+  await saveAfter(page, () => firstItem.getByRole('radio').first().check());
   await expect(firstItem.getByText(/^(Correct\. Read the notes|Not quite\.)/)).toBeVisible();
 
   await page.goto(topicUrl);
@@ -160,7 +161,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
   const before = await page.getByText(/topics started|Start anywhere/).first().textContent();
 
   await page.goto(url('4.1'));
-  await page.locator('article').first().getByRole('radio').first().check();
+  await saveAfter(page, () => page.locator('article').first().getByRole('radio').first().check());
   await page.goto(courseUrl);
 
   await expect(page.getByText(/[1-9][0-9]* of 35 topics started/)).toBeVisible();
@@ -170,7 +171,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
 
 test('the learning overview lists started courses and keeps the rest reachable', async ({ page }) => {
   await page.goto(url('4.2'));
-  await page.locator('article').first().getByRole('radio').first().check();
+  await saveAfter(page, () => page.locator('article').first().getByRole('radio').first().check());
 
   await page.goto('/me');
   await expect(page.getByRole('heading', { name: 'My learning' })).toBeVisible();
@@ -184,7 +185,7 @@ test('the learning overview lists started courses and keeps the rest reachable',
 
 test('the home page offers a real place to resume instead of a promise', async ({ page }) => {
   await page.goto(url('4.3'));
-  await page.locator('article').first().getByRole('radio').first().check();
+  await saveAfter(page, () => page.locator('article').first().getByRole('radio').first().check());
 
   await page.goto('/');
   const resume = page.locator('section[aria-labelledby="continue-title"]');

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { saveAfter } from './helpers';
 
 // Runs only in the `tailscale` project: the production build with AUTH_MODE=tailscale. The
 // owner is identified purely by the Tailscale-User-Login header, which is how production works.
@@ -23,7 +24,7 @@ async function missFirst(page: import('@playwright/test').Page, topic: string) {
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const wrong = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
-  await item.getByRole('radio').nth(wrong.charCodeAt(0) - 65).check();
+  await saveAfter(page, () => item.getByRole('radio').nth(wrong.charCodeAt(0) - 65).check());
   await expect(item.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`))).toBeVisible();
 }
 

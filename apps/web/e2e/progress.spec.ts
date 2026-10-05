@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'progress@e2e.test' } });
@@ -8,7 +9,7 @@ test('answering a question starts a 1-day streak and counts toward the daily goa
   await page.goto('/me');
   await expect(page.getByText('0 of 10 questions today')).toBeVisible();
   await page.goto('/c/psychology/u/1/t/1.1/practice');
-  await page.locator('article').first().getByRole('radio').first().check();
+  await saveAfter(page, () => page.locator('article').first().getByRole('radio').first().check());
   await expect(page.getByText('1 answered')).toBeVisible();
 
   await page.goto('/me');
