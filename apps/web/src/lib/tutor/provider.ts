@@ -6,7 +6,7 @@ export type ToolCall = { id: string; name: string; arguments: string };
 export type ProviderRequest = {
   system: string;
   input: Array<Record<string, unknown>>;
-  tools: Array<{ name: string; description: string; parameters: unknown }>;
+  tools: Array<{ type: 'function'; name: string; description: string; parameters: unknown }>;
 };
 
 export type ProviderTurn = {

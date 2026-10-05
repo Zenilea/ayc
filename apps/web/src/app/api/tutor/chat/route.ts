@@ -1,5 +1,5 @@
 import { getCourse, getTopic, getUnit } from '@ayc/content';
-import { ensureUser, openThread, recordMessage, threadHistory, topicSummaries } from '@ayc/db';
+import { ensureUser, getUserThread, openThread, recordMessage, threadHistory, topicSummaries } from '@ayc/db';
 import { isTutorMode, type TutorMode } from '@/lib/tutor/modes';
 import { identity, isAuthorized } from '@/lib/auth';
 import { describeContext, systemPrompt } from '@/lib/tutor/prompt';
@@ -10,6 +10,7 @@ import { NextRequest } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 const encoder = new TextEncoder();
+const threadIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function frame(event: unknown): Uint8Array {
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
@@ -30,6 +31,12 @@ export async function POST(request: NextRequest) {
   if (!courseSlug || !/^\d+\.\d+$/.test(topicId) || message.length === 0) {
     return Response.json({ error: 'course, topicId and a message are required' }, { status: 400 });
   }
+  const requestedThreadId = typeof body?.threadId === 'string' && body.threadId.length > 0
+    ? body.threadId
+    : undefined;
+  if (requestedThreadId && !threadIdPattern.test(requestedThreadId)) {
+    return Response.json({ error: 'Invalid threadId' }, { status: 400 });
+  }
   if (message.length > 4_000) return Response.json({ error: 'Message too long' }, { status: 413 });
 
   const course = await getCourse(courseSlug);
@@ -43,9 +50,16 @@ export async function POST(request: NextRequest) {
     .filter((summary) => summary.answered >= 2 && summary.correct / summary.answered < 0.7)
     .map((summary) => ({ topicId: summary.topicId, correct: summary.correct, answered: summary.answered }));
 
-  const threadId = typeof body?.threadId === 'string' && body.threadId.length > 0
-    ? body.threadId
-    : (await openThread(user.id, { course: courseSlug, topicId, mode })).id;
+  let threadId: string;
+  if (requestedThreadId) {
+    const thread = await getUserThread(requestedThreadId, user.id);
+    if (!thread || thread.course !== courseSlug || thread.topicId !== topicId) {
+      return Response.json({ error: 'Thread not found' }, { status: 404 });
+    }
+    threadId = thread.id;
+  } else {
+    threadId = (await openThread(user.id, { course: courseSlug, topicId, mode })).id;
+  }
 
   const history = await threadHistory(threadId, 12);
   const unitNumber = Number(topicId.split('.')[0]);

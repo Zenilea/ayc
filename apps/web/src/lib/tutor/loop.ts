@@ -2,11 +2,11 @@ import { findTool, parseToolArguments, toolSchemas, type ToolContext } from './t
 import type { Event, ProviderTurn, TutorProvider } from './provider';
 
 /**
- * Ceiling on tool round trips in one reply. Each round trip is a full model turn, so
- * an unbounded loop is both slow and expensive. Six is enough for a hint ladder and
- * a rubric walk-through; hitting it is reported rather than hidden.
+ * Ceiling on model turns in one reply, including turns that return tool calls.
  */
 export const MAX_TOOL_ROUNDS = 6;
+export const MAX_TOOL_CALLS_PER_TURN = 4;
+export const MAX_TOOL_CALLS_PER_REQUEST = 8;
 
 export type LoopInput = {
   provider: TutorProvider;
@@ -32,6 +32,8 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
   const schemas = toolSchemas();
   const results: LoopResult['toolCalls'] = [];
   let text = '';
+  let executedCalls = 0;
+  const toolContext = { ...input.toolContext, requestState: { misconceptionWrites: 0 } };
 
   const inputItems: Array<Record<string, unknown>> = [
     ...input.history.map((turn) => ({ role: turn.role, content: turn.content })),
@@ -49,20 +51,26 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
       return { text: text.trim(), toolCalls: results, rounds: round, truncated: false };
     }
 
-    inputItems.push({ role: 'assistant', content: turn.text || '(calling tools)' });
-    for (const call of turn.toolCalls) {
+    for (const [index, call] of turn.toolCalls.entries()) {
       const tool = findTool(call.name);
       const args = parseToolArguments(call.arguments);
 
-      // An unknown tool is reported back to the model as a tool result rather than
-      // thrown, so it can correct itself instead of the whole reply failing.
-      const output = tool
-        ? await tool.run(args, input.toolContext)
-        : JSON.stringify({ error: `There is no tool called ${call.name}.` });
+      // Responses requires the exact function call to be echoed before its result.
+      inputItems.push({ type: 'function_call', call_id: call.id, name: call.name, arguments: call.arguments });
+      let output: string;
+      if (index >= MAX_TOOL_CALLS_PER_TURN || executedCalls >= MAX_TOOL_CALLS_PER_REQUEST) {
+        output = JSON.stringify({ error: 'tool call limit reached' });
+      } else {
+        executedCalls += 1;
+        // Unknown tools are returned as results so the model can correct itself.
+        output = tool
+          ? await tool.run(args, toolContext)
+          : JSON.stringify({ error: `There is no tool called ${call.name}.` });
+      }
 
       results.push({ name: call.name, args, ok: !output.includes('"error"'), output });
       emit({ type: 'tool', name: call.name });
-      inputItems.push({ type: 'function_call_output', call_id: call.id, name: call.name, output });
+      inputItems.push({ type: 'function_call_output', call_id: call.id, output });
     }
   }
 

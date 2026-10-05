@@ -24,15 +24,22 @@ const valid = {
   course: 'psychology',
   topicId: '1.1',
   questionId: 'psychology-1.1-q01',
-  answer: 'C',
+  answer: 'A',
   correct: true,
 };
+
+function rawPost(body: string) {
+  return new NextRequest('http://127.0.0.1:8790/api/attempts', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body,
+  });
+}
 
 afterEach(async () => {
   delete process.env.AUTH_MODE;
   const db = await getDb();
   await db.delete(schema.attempts);
   await db.delete(schema.topicProgress);
+  await db.delete(schema.reviewCards);
   await db.delete(schema.contentFlags);
   await db.delete(schema.users);
 });
@@ -47,7 +54,14 @@ describe('POST /api/attempts', () => {
     const stored = await db.select().from(schema.attempts);
     expect(stored).toHaveLength(1);
     expect(stored[0]).toMatchObject({ course: 'psychology', topicId: '1.1', questionId: 'psychology-1.1-q01', correct: true });
-    expect(stored[0]!.answer).toMatchObject({ value: 'C' });
+    expect(stored[0]!.answer).toMatchObject({ value: 'A' });
+  });
+
+  it('computes MCQ correctness from the bank and ignores the client flag', async () => {
+    const response = await POST(post({ ...valid, answer: 'C', correct: true }));
+    expect(response.status).toBe(201);
+    const [stored] = await (await getDb()).select().from(schema.attempts);
+    expect(stored!.correct).toBe(false);
   });
 
   it('keeps a free-text answer with no correctness claim', async () => {
@@ -59,10 +73,10 @@ describe('POST /api/attempts', () => {
   });
 
   it('masters a topic only after enough correct answers', async () => {
-    for (const questionId of ['q01', 'q02', 'q03']) {
-      await POST(post({ ...valid, questionId }));
+    for (const [questionId, answer] of [['q01', 'A'], ['q02', 'D'], ['q03', 'C']] as const) {
+      await POST(post({ ...valid, questionId: `psychology-1.1-${questionId}`, answer }));
     }
-    const fourth = await POST(post({ ...valid, questionId: 'q04' }));
+    const fourth = await POST(post({ ...valid, questionId: 'psychology-1.1-q04', answer: 'B' }));
     expect(await fourth.json()).toMatchObject({ status: 'mastered' });
   });
 
@@ -73,13 +87,24 @@ describe('POST /api/attempts', () => {
       { ...valid, topicId: 'one.one' },
       { ...valid, questionId: '' },
       { ...valid, answer: 42 },
-      { ...valid, correct: 'yes' },
     ]) {
       const response = await POST(post(body));
       expect(response.status, JSON.stringify(body).slice(0, 60)).toBe(400);
     }
     const db = await getDb();
     expect(await db.select().from(schema.attempts)).toEqual([]);
+  });
+
+  it('returns 400 for malformed JSON, empty and null bodies, and non-option answers', async () => {
+    for (const request of [rawPost('{'), rawPost(''), rawPost('null'), post({ ...valid, answer: 'Z' })]) {
+      expect((await POST(request)).status).toBe(400);
+    }
+  });
+
+  it('returns 404 for syntactically valid unknown content ids', async () => {
+    expect((await POST(post({ ...valid, questionId: 'psychology-1.1-q99' }))).status).toBe(404);
+    expect((await POST(post({ ...valid, course: 'unknown-course', questionId: 'unknown-course-1.1-q01' }))).status).toBe(404);
+    expect((await POST(post({ ...valid, topicId: '9.9', questionId: 'psychology-9.9-q01' }))).status).toBe(404);
   });
 
   it('rejects an oversized answer with 413 rather than storing it', async () => {

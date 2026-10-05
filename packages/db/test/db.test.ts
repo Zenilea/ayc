@@ -9,6 +9,7 @@ afterEach(async () => {
   const db = await getDb();
   await db.delete(schema.attempts);
   await db.delete(schema.topicProgress);
+  await db.delete(schema.reviewCards);
   await db.delete(schema.users);
 });
 describe('PGlite database', () => {

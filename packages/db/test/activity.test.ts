@@ -4,6 +4,7 @@ import { attemptsPerDay, ensureUser, getDb, localDayKey, schema } from '../src/i
 afterEach(async () => {
   const db = await getDb();
   await db.delete(schema.attempts);
+  await db.delete(schema.reviewCards);
   await db.delete(schema.users);
 });
 

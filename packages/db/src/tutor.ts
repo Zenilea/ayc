@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import { misconceptions, tutorMessages, tutorThreads } from './schema.js';
 
@@ -18,6 +18,15 @@ export async function touchThread(threadId: string, database?: AycDb) {
     .set({ updatedAt: new Date() })
     .where(eq(tutorThreads.id, threadId))
     .returning();
+  return row ?? null;
+}
+
+/** Load a thread only when it belongs to the caller. */
+export async function getUserThread(threadId: string, userId: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.select().from(tutorThreads)
+    .where(and(eq(tutorThreads.id, threadId), eq(tutorThreads.userId, userId)))
+    .limit(1);
   return row ?? null;
 }
 
@@ -50,7 +59,7 @@ export async function threadHistory(threadId: string, limit = 20, database?: Ayc
     createdAt: tutorMessages.createdAt,
   })
     .from(tutorMessages)
-    .where(and(eq(tutorMessages.threadId, threadId), eq(tutorMessages.role, 'assistant')))
+    .where(and(eq(tutorMessages.threadId, threadId), inArray(tutorMessages.role, ['user', 'assistant'])))
     .orderBy(asc(tutorMessages.createdAt));
   // The column is text with a check constraint, so the role is narrowed here rather
   // than leaking `string` to callers that switch on it.

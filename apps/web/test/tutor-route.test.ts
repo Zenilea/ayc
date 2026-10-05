@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
-import { getDb, schema } from '@ayc/db';
+import { ensureUser, getDb, openThread, schema } from '@ayc/db';
 
 function post(body: unknown) {
   return new NextRequest('http://127.0.0.1:8795/api/tutor/chat', {
@@ -27,6 +27,7 @@ afterEach(async () => {
   await db.delete(schema.tutorMessages);
   await db.delete(schema.tutorThreads);
   await db.delete(schema.misconceptions);
+  await db.delete(schema.reviewCards);
   await db.delete(schema.users);
 });
 
@@ -60,6 +61,17 @@ describe('POST /api/tutor/chat', () => {
     expect((await db.select().from(schema.tutorMessages)).filter((m) => m.role === 'user')).toHaveLength(2);
   });
 
+  it('opens a new thread when threadId is null or empty', async () => {
+    for (const threadId of [null, '']) {
+      const response = await POST(post({ ...valid, threadId }));
+      expect(response.status).toBe(200);
+      const events = await readEvents(response);
+      expect((events.find((event) => event.type === 'final') as { threadId: string }).threadId).toBeTruthy();
+    }
+    const db = await getDb();
+    expect(await db.select().from(schema.tutorThreads)).toHaveLength(2);
+  });
+
   it('accepts every mode and rejects nothing that is a real mode', async () => {
     for (const mode of ['explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back']) {
       const response = await POST(post({ ...valid, mode }));
@@ -91,6 +103,18 @@ describe('POST /api/tutor/chat', () => {
   it('refuses an unknown course or topic', async () => {
     expect((await POST(post({ ...valid, course: 'not-a-course' }))).status).toBe(404);
     expect((await POST(post({ ...valid, topicId: '9.9' }))).status).toBe(404);
+  });
+
+  it('rejects malformed thread ids with 400 and inaccessible context with 404', async () => {
+    expect((await POST(post({ ...valid, threadId: 'not-a-uuid' }))).status).toBe(400);
+    const owner = await ensureUser('dev@local');
+    const ownThread = await openThread(owner.id, { course: 'biology', topicId: '1.1', mode: 'explain' });
+    expect((await POST(post({ ...valid, threadId: ownThread.id }))).status).toBe(404);
+    const otherTopicThread = await openThread(owner.id, { course: 'psychology', topicId: '1.2', mode: 'explain' });
+    expect((await POST(post({ ...valid, threadId: otherTopicThread.id }))).status).toBe(404);
+    const other = await ensureUser('other-user@local');
+    const foreignThread = await openThread(other.id, { course: 'psychology', topicId: '1.1', mode: 'explain' });
+    expect((await POST(post({ ...valid, threadId: foreignThread.id }))).status).toBe(404);
   });
 
   it('refuses an over-long message', async () => {

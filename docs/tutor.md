@@ -130,12 +130,23 @@ In the system prompt, and stated in `src/lib/tutor/prompt.ts`:
 
 ## Limits
 
-- The loop stops after **six** tool round trips and says so, rather than returning a
-  reply that quietly stops mid-thought.
+- The loop allows at most **six model turns** in one reply (including turns with tool
+  calls) and reports when it reaches that ceiling.
+- Each model turn can execute at most four tool calls, and one request can execute at
+  most eight. Excess calls receive a tool error result. Misconception notes are
+  trimmed to 280 characters, with at most three saved per request.
+- `next_question` withholds all keyed material and directs the tutor to call
+  `check_answer` only after the student states an answer. `check_answer` records that
+  answer before returning correctness, the keyed answer, and its rationale.
+  `grade_frq` likewise records the student's text before returning the rubric.
+  `get_question` includes keyed answers, rationales, and rubrics only for questions
+  the student has already attempted.
 - A conversation is per topic and per thread. Changing topic starts fresh.
 - Only `user` and `assistant` text is replayed as history. Tool traffic is stored for
   the audit trail but not replayed, because replaying it would need the exact tool
   schemas that produced it.
+- A supplied thread id must be a UUID for a thread owned by the caller in the same
+  course and topic; malformed ids return 400 and unavailable threads return 404.
 
 ## Verifying it
 
