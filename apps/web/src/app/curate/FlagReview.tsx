@@ -39,56 +39,88 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
     router.refresh();
   }
 
-  return <>
-    {error && <p role="alert" className="mb-3 text-sm font-semibold text-[var(--color-not-yet)]">{error}</p>}
-    <ul className="space-y-3">
-      {flags.map((flag) => {
-        const open = openId === flag.id;
-        return <li key={flag.id} className="rounded-panel border border-line bg-paper p-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">{flag.course} · {flag.topicId}{flag.kind ? ` · ${flag.kind}` : ''}</p>
-              <p className="mt-1 leading-6">{flag.reason}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => void resolve(flag.id)}
-              className="min-h-11 shrink-0 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+  return (
+    <>
+      {error && (
+        <p
+          role="alert"
+          className="mb-3 text-sm font-semibold text-[var(--color-not-yet)]"
+        >
+          {error}
+        </p>
+      )}
+      <ul className="space-y-3">
+        {flags.map((flag) => {
+          const open = openId === flag.id;
+          return (
+            <li
+              key={flag.id}
+              className="rounded-panel border border-line bg-paper p-4"
             >
-              Mark handled
-            </button>
-          </div>
-          {flag.stem === null
-            ? <p className="mt-2 text-sm text-muted">That question is no longer in the bank.</p>
-            : <>
-              <button
-                type="button"
-                onClick={() => setOpenId(open ? null : flag.id)}
-                aria-expanded={open}
-                className="mt-2 min-h-11 text-sm font-semibold underline underline-offset-2 hover:text-ink"
-              >
-                {open ? 'Hide the question' : 'Show the question'}
-              </button>
-              {open && (
-                <div className="mt-2 rounded-control bg-soft p-4">
-                  <p className="font-semibold leading-7">{flag.stem}</p>
-                  {flag.options && (
-                    <ul className="mt-3 space-y-1">
-                      {flag.options.map((option) => (
-                        <li key={option.key} className="flex gap-2 text-sm leading-6">
-                          <span className="shrink-0 font-bold">{option.key}</span>
-                          <span>{option.text}</span>
-                          {option.key === flag.keyed && <span className="font-bold"> (keyed)</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {!flag.options && <p className="mt-2 text-sm text-muted">Free response. The rubric is in the bank file.</p>}
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                    {flag.course} · {flag.topicId}
+                    {flag.kind ? ` · ${flag.kind}` : ''}
+                  </p>
+                  <p className="mt-1 leading-6">{flag.reason}</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => void resolve(flag.id)}
+                  className="min-h-11 shrink-0 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+                >
+                  Mark handled
+                </button>
+              </div>
+              {flag.stem === null ? (
+                <p className="mt-2 text-sm text-muted">
+                  That question is no longer in the bank.
+                </p>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(open ? null : flag.id)}
+                    aria-expanded={open}
+                    className="mt-2 min-h-11 text-sm font-semibold underline underline-offset-2 hover:text-ink"
+                  >
+                    {open ? 'Hide the question' : 'Show the question'}
+                  </button>
+                  {open && (
+                    <div className="mt-2 rounded-control bg-soft p-4">
+                      <p className="font-semibold leading-7">{flag.stem}</p>
+                      {flag.options && (
+                        <ul className="mt-3 space-y-1">
+                          {flag.options.map((option) => (
+                            <li
+                              key={option.key}
+                              className="flex gap-2 text-sm leading-6"
+                            >
+                              <span className="shrink-0 font-bold">
+                                {option.key}
+                              </span>
+                              <span>{option.text}</span>
+                              {option.key === flag.keyed && (
+                                <span className="font-bold"> (keyed)</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {!flag.options && (
+                        <p className="mt-2 text-sm text-muted">
+                          Free response. The rubric is in the bank file.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
-            </>}
-        </li>;
-      })}
-    </ul>
-  </>;
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
 }

@@ -1,30 +1,67 @@
-import { getAllQuestions, getCourse, type Question, type Unit } from '@ayc/content';
+import {
+  getAllQuestions,
+  getCourse,
+  type Question,
+  type Unit,
+} from '@ayc/content';
 import { answeredQuestionIds, type AycDb } from '@ayc/db';
 import { usableQuestions } from '@/lib/practice-questions';
-export { acceptsMockAnswer, mockExamExpired, remainingMockTime } from './mock-exam-time';
+export {
+  acceptsMockAnswer,
+  mockExamExpired,
+  remainingMockTime,
+} from './mock-exam-time';
 
 export function unitWeights(units: Unit[]): Record<number, number> {
   const parsed = units.map((unit) => {
-    const match = unit.examWeight?.match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%?/);
-    return { number: unit.number, weight: match ? (Number(match[1]) + Number(match[2] ?? match[1])) / 2 : null };
+    const match = unit.examWeight?.match(
+      /(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%?/,
+    );
+    return {
+      number: unit.number,
+      weight: match
+        ? (Number(match[1]) + Number(match[2] ?? match[1])) / 2
+        : null,
+    };
   });
   const fixed = parsed.filter((item) => item.weight !== null);
   const missing = parsed.filter((item) => item.weight === null);
   const sum = fixed.reduce((total, item) => total + item.weight!, 0);
   if (missing.length === 0) {
     const denominator = sum || parsed.length;
-    return Object.fromEntries(parsed.map((item) => [item.number, sum ? item.weight! * 100 / denominator : 100 / denominator]));
+    return Object.fromEntries(
+      parsed.map((item) => [
+        item.number,
+        sum ? (item.weight! * 100) / denominator : 100 / denominator,
+      ]),
+    );
   }
   const scale = sum > 100 ? 100 / sum : 1;
   const remaining = Math.max(0, 100 - sum * scale);
-  return Object.fromEntries(parsed.map((item) => [item.number, item.weight === null ? (missing.length ? remaining / missing.length : 0) : item.weight * scale]));
+  return Object.fromEntries(
+    parsed.map((item) => [
+      item.number,
+      item.weight === null
+        ? missing.length
+          ? remaining / missing.length
+          : 0
+        : item.weight * scale,
+    ]),
+  );
 }
 
-export function allocateUnitCounts(units: Unit[], count: number): Record<number, number> {
+export function allocateUnitCounts(
+  units: Unit[],
+  count: number,
+): Record<number, number> {
   const weights = unitWeights(units);
   const rows = units.map((unit) => {
-    const exact = count * (weights[unit.number] ?? 0) / 100;
-    return { number: unit.number, n: Math.floor(exact), remainder: exact - Math.floor(exact) };
+    const exact = (count * (weights[unit.number] ?? 0)) / 100;
+    return {
+      number: unit.number,
+      n: Math.floor(exact),
+      remainder: exact - Math.floor(exact),
+    };
   });
   let left = count - rows.reduce((sum, row) => sum + row.n, 0);
   rows.sort((a, b) => b.remainder - a.remainder || a.number - b.number);
@@ -32,41 +69,102 @@ export function allocateUnitCounts(units: Unit[], count: number): Record<number,
   return Object.fromEntries(rows.map((row) => [row.number, row.n]));
 }
 
-export function selectMockQuestions(units: Unit[], questions: Question[], count: number, seen: Set<string>, random = Math.random): Question[] {
+export function selectMockQuestions(
+  units: Unit[],
+  questions: Question[],
+  count: number,
+  seen: Set<string>,
+  random = Math.random,
+): Question[] {
   const allocation = allocateUnitCounts(units, count);
   const output: Question[] = [];
   for (const unit of units) {
-    const candidates = questions.filter((q) => Number(q.topicId.split('.')[0]) === unit.number && q.kind === 'mcq' && q.answer && q.options?.length);
+    const candidates = questions.filter(
+      (q) =>
+        Number(q.topicId.split('.')[0]) === unit.number &&
+        q.kind === 'mcq' &&
+        q.answer &&
+        q.options?.length,
+    );
     const unseen = candidates.filter((q) => !seen.has(q.id));
-    const pool = [...unseen.sort(() => random() - 0.5), ...candidates.filter((q) => seen.has(q.id)).sort(() => random() - 0.5)];
+    const pool = [
+      ...unseen.sort(() => random() - 0.5),
+      ...candidates.filter((q) => seen.has(q.id)).sort(() => random() - 0.5),
+    ];
     output.push(...pool.slice(0, allocation[unit.number] ?? 0));
   }
   if (output.length < count) {
     const selected = new Set(output.map((question) => question.id));
-    const remaining = questions.filter((q) => q.kind === 'mcq' && q.answer && q.options?.length && !selected.has(q.id));
-    const unseen = remaining.filter((q) => !seen.has(q.id)).sort(() => random() - 0.5);
-    const seenQuestions = remaining.filter((q) => seen.has(q.id)).sort(() => random() - 0.5);
-    output.push(...[...unseen, ...seenQuestions].slice(0, count - output.length));
+    const remaining = questions.filter(
+      (q) =>
+        q.kind === 'mcq' &&
+        q.answer &&
+        q.options?.length &&
+        !selected.has(q.id),
+    );
+    const unseen = remaining
+      .filter((q) => !seen.has(q.id))
+      .sort(() => random() - 0.5);
+    const seenQuestions = remaining
+      .filter((q) => seen.has(q.id))
+      .sort(() => random() - 0.5);
+    output.push(
+      ...[...unseen, ...seenQuestions].slice(0, count - output.length),
+    );
   }
   return output.sort(() => random() - 0.5);
 }
 
-export function selectUnitQuestions(unit: Unit, questions: Question[], count: number, seen: Set<string>, random = Math.random): Question[] {
-  const candidates = questions.filter((q) => Number(q.topicId.split('.')[0]) === unit.number && q.kind === 'mcq' && q.answer && q.options?.length);
-  const unseen = candidates.filter((q) => !seen.has(q.id)).sort(() => random() - 0.5);
-  const answered = candidates.filter((q) => seen.has(q.id)).sort(() => random() - 0.5);
+export function selectUnitQuestions(
+  unit: Unit,
+  questions: Question[],
+  count: number,
+  seen: Set<string>,
+  random = Math.random,
+): Question[] {
+  const candidates = questions.filter(
+    (q) =>
+      Number(q.topicId.split('.')[0]) === unit.number &&
+      q.kind === 'mcq' &&
+      q.answer &&
+      q.options?.length,
+  );
+  const unseen = candidates
+    .filter((q) => !seen.has(q.id))
+    .sort(() => random() - 0.5);
+  const answered = candidates
+    .filter((q) => seen.has(q.id))
+    .sort(() => random() - 0.5);
   return [...unseen, ...answered].slice(0, count);
 }
 
-export function scoreAnswers(questionIds: string[], answers: Record<string, string>, byId: Map<string, Question>) {
+export function scoreAnswers(
+  questionIds: string[],
+  answers: Record<string, string>,
+  byId: Map<string, Question>,
+) {
   const correct = questionIds.reduce((n, id) => {
     const question = byId.get(id);
-    return n + (question?.answer !== undefined && answers[id] === question.answer ? 1 : 0);
+    return (
+      n +
+      (question?.answer !== undefined && answers[id] === question.answer
+        ? 1
+        : 0)
+    );
   }, 0);
   const total = questionIds.length;
-  const percent = total ? Math.round(correct * 100 / total) : 0;
+  const percent = total ? Math.round((correct * 100) / total) : 0;
   const ratio = total ? correct / total : 0;
-  const estimatedAp = ratio >= 0.75 ? 5 : ratio >= 0.60 ? 4 : ratio >= 0.45 ? 3 : ratio >= 0.30 ? 2 : 1;
+  const estimatedAp =
+    ratio >= 0.75
+      ? 5
+      : ratio >= 0.6
+        ? 4
+        : ratio >= 0.45
+          ? 3
+          : ratio >= 0.3
+            ? 2
+            : 1;
   return { correct, total, percent, estimatedAp };
 }
 
@@ -84,9 +182,18 @@ export async function loadMockBank(courseSlug: string) {
   const byId = new Map(all.map((question) => [question.id, question]));
   return { course, all, byId };
 }
-export async function unseenQuestionIds(userId: string, course: string, db?: AycDb) {
+export async function unseenQuestionIds(
+  userId: string,
+  course: string,
+  db?: AycDb,
+) {
   return new Set(await answeredQuestionIds(userId, course, db));
 }
-export function safeExamPayload(questionIds: string[], byId: Map<string, Question>) {
-  return usableQuestions(questionIds.flatMap((id) => byId.has(id) ? [byId.get(id)!] : []));
+export function safeExamPayload(
+  questionIds: string[],
+  byId: Map<string, Question>,
+) {
+  return usableQuestions(
+    questionIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])),
+  );
 }

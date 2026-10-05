@@ -61,21 +61,21 @@ pnpm curate:videos -- --course psychology
 
 The file is created with mode `0600`; keep it private and do not enable shell tracing while sourcing it.
 
-| Key | Purpose | Default |
-| --- | --- | --- |
-| `AUTH_MODE` | Authentication mode; Tailscale mode trusts the proxy login header | `tailscale` |
-| `AYC_OWNER_EMAIL` | Owner email allowed by the Tailscale auth middleware | Empty; set before use |
-| `AYC_DATA_DIR` | PGlite database directory (database files live under `pg/`) | `~/.local/share/ayc` |
-| `YOUTUBE_API_KEY` | YouTube Data API v3 key exported from this env file for `pnpm curate:videos` | Empty; discovery exits with code 2 until set |
-| `PORT` | Local web listener port for the production LaunchAgent | `8790` |
-| `AYC_VAULT_DIR` | Optional Obsidian vault root for nightly docs sync | Empty; sync is skipped |
-| `AYC_PUBLIC_URL` | Public smoke-check URL | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
-| `AYC_TUTOR_PROVIDER` | Tutor engine | `gemini`; set `chatgpt` to use the local bridge |
-| `AYC_GCP_PROJECT` | Vertex AI project | ADC `quota_project_id`; set explicitly when absent |
-| `AYC_GCP_LOCATION` | Vertex AI location | `global` |
-| `AYC_GEMINI_MODEL` | Gemini model | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md` |
-| `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path | `~/.config/gcloud/application_default_credentials.json` |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | Tutor upstream timeout | `120000` milliseconds |
+| Key                              | Purpose                                                                      | Default                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `AUTH_MODE`                      | Authentication mode; Tailscale mode trusts the proxy login header            | `tailscale`                                                                 |
+| `AYC_OWNER_EMAIL`                | Owner email allowed by the Tailscale auth middleware                         | Empty; set before use                                                       |
+| `AYC_DATA_DIR`                   | PGlite database directory (database files live under `pg/`)                  | `~/.local/share/ayc`                                                        |
+| `YOUTUBE_API_KEY`                | YouTube Data API v3 key exported from this env file for `pnpm curate:videos` | Empty; discovery exits with code 2 until set                                |
+| `PORT`                           | Local web listener port for the production LaunchAgent                       | `8790`                                                                      |
+| `AYC_VAULT_DIR`                  | Optional Obsidian vault root for nightly docs sync                           | Empty; sync is skipped                                                      |
+| `AYC_PUBLIC_URL`                 | Public smoke-check URL                                                       | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
+| `AYC_TUTOR_PROVIDER`             | Tutor engine                                                                 | `gemini`; set `chatgpt` to use the local bridge                             |
+| `AYC_GCP_PROJECT`                | Vertex AI project                                                            | ADC `quota_project_id`; set explicitly when absent                          |
+| `AYC_GCP_LOCATION`               | Vertex AI location                                                           | `global`                                                                    |
+| `AYC_GEMINI_MODEL`               | Gemini model                                                                 | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md`  |
+| `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path                                                                | `~/.config/gcloud/application_default_credentials.json`                     |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | Tutor upstream timeout                                                       | `120000` milliseconds                                                       |
 
 Gemini uses server-side Application Default Credentials. Run `gcloud auth
 application-default login` once on the host; Vertex AI usage is billed to the
@@ -125,14 +125,14 @@ named `pg.pre-restore-<UTC timestamp>` before the staged database is installed.
 
 ## Ports
 
-| Port | Service | Binding/publication |
-| --- | --- | --- |
-| `8790` | AYC production web | `127.0.0.1` only; reserved for the LaunchAgent |
-| `8795` | AYC development and Playwright | `127.0.0.1` only; never reused by Playwright |
-| `8791` | Tutor bridge API | `127.0.0.1` only |
-| `8792` | Tutor bridge login | `127.0.0.1` only; forward from the owner's laptop |
-| `8443` | Public AYC HTTPS | Tailscale Serve to `127.0.0.1:8790` |
-| `80`, `443` | Another app on this node | Leave unchanged |
+| Port        | Service                        | Binding/publication                               |
+| ----------- | ------------------------------ | ------------------------------------------------- |
+| `8790`      | AYC production web             | `127.0.0.1` only; reserved for the LaunchAgent    |
+| `8795`      | AYC development and Playwright | `127.0.0.1` only; never reused by Playwright      |
+| `8791`      | Tutor bridge API               | `127.0.0.1` only                                  |
+| `8792`      | Tutor bridge login             | `127.0.0.1` only; forward from the owner's laptop |
+| `8443`      | Public AYC HTTPS               | Tailscale Serve to `127.0.0.1:8790`               |
+| `80`, `443` | Another app on this node       | Leave unchanged                                   |
 
 `pnpm dev` defaults to port `8795`; Playwright starts its own server on `8795` and always disables server reuse. Keep `8790` for the production LaunchAgent only.
 

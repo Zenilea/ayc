@@ -21,13 +21,21 @@ export type ServiceAccountCredentials = {
   token_uri?: string;
   quota_project_id?: string;
 };
-export type AdcCredentials = AuthorizedUserCredentials | ServiceAccountCredentials;
+export type AdcCredentials =
+  AuthorizedUserCredentials | ServiceAccountCredentials;
 
-export function defaultCredentialsPath(env: Record<string, string | undefined> = process.env): string {
-  return env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || join(homedir(), '.config/gcloud/application_default_credentials.json');
+export function defaultCredentialsPath(
+  env: Record<string, string | undefined> = process.env,
+): string {
+  return (
+    env.GOOGLE_APPLICATION_CREDENTIALS?.trim() ||
+    join(homedir(), '.config/gcloud/application_default_credentials.json')
+  );
 }
 
-export async function readAdcCredentials(path = defaultCredentialsPath()): Promise<AdcCredentials> {
+export async function readAdcCredentials(
+  path = defaultCredentialsPath(),
+): Promise<AdcCredentials> {
   let raw: string;
   try {
     raw = await readFile(path, 'utf8');
@@ -36,12 +44,20 @@ export async function readAdcCredentials(path = defaultCredentialsPath()): Promi
   }
   try {
     const value = JSON.parse(raw) as Record<string, unknown>;
-    if (value.type === 'authorized_user' && typeof value.client_id === 'string'
-      && typeof value.client_secret === 'string' && typeof value.refresh_token === 'string') {
+    if (
+      value.type === 'authorized_user' &&
+      typeof value.client_id === 'string' &&
+      typeof value.client_secret === 'string' &&
+      typeof value.refresh_token === 'string'
+    ) {
       return value as AuthorizedUserCredentials;
     }
-    if (value.type === 'service_account' && typeof value.client_email === 'string'
-      && typeof value.private_key === 'string') return value as ServiceAccountCredentials;
+    if (
+      value.type === 'service_account' &&
+      typeof value.client_email === 'string' &&
+      typeof value.private_key === 'string'
+    )
+      return value as ServiceAccountCredentials;
   } catch {
     // Use a fixed configuration error so parse errors can never expose file contents.
   }
@@ -52,16 +68,21 @@ function base64url(value: string | Buffer): string {
   return Buffer.from(value).toString('base64url');
 }
 
-function serviceAccountAssertion(credentials: ServiceAccountCredentials, now = Date.now()): string {
+function serviceAccountAssertion(
+  credentials: ServiceAccountCredentials,
+  now = Date.now(),
+): string {
   const issuedAt = Math.floor(now / 1000);
   const header = base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
-  const claims = base64url(JSON.stringify({
-    iss: credentials.client_email,
-    scope: SCOPE,
-    aud: TOKEN_URL,
-    iat: issuedAt,
-    exp: issuedAt + 3600,
-  }));
+  const claims = base64url(
+    JSON.stringify({
+      iss: credentials.client_email,
+      scope: SCOPE,
+      aud: TOKEN_URL,
+      iat: issuedAt,
+      exp: issuedAt + 3600,
+    }),
+  );
   const unsigned = `${header}.${claims}`;
   const signer = createSign('RSA-SHA256');
   signer.update(unsigned);
@@ -78,22 +99,28 @@ export class GoogleAccessTokenProvider {
   private readonly fetchImpl: typeof fetch;
   private readonly loadCredentials: () => Promise<AdcCredentials>;
 
-  constructor(options: {
-    fetchImpl?: typeof fetch;
-    loadCredentials?: () => Promise<AdcCredentials>;
-    now?: () => number;
-  } = {}) {
+  constructor(
+    options: {
+      fetchImpl?: typeof fetch;
+      loadCredentials?: () => Promise<AdcCredentials>;
+      now?: () => number;
+    } = {},
+  ) {
     this.fetchImpl = options.fetchImpl ?? fetch;
-    this.loadCredentials = options.loadCredentials ?? (() => readAdcCredentials());
+    this.loadCredentials =
+      options.loadCredentials ?? (() => readAdcCredentials());
     this.now = options.now ?? Date.now;
   }
 
   private readonly now: () => number;
 
   async getAccessToken(): Promise<string> {
-    if (this.cached && this.cached.expiresAt - this.now() > 5 * 60_000) return this.cached.value;
+    if (this.cached && this.cached.expiresAt - this.now() > 5 * 60_000)
+      return this.cached.value;
     if (!this.pending) {
-      this.pending = this.refresh().finally(() => { this.pending = undefined; });
+      this.pending = this.refresh().finally(() => {
+        this.pending = undefined;
+      });
     }
     const value = await this.pending;
     this.cached = value;
@@ -119,32 +146,52 @@ export class GoogleAccessTokenProvider {
         body: form.toString(),
       });
       if (!response.ok) throw new Error('token exchange failed');
-      const result = await response.json() as TokenResponse;
-      if (typeof result.access_token !== 'string' || typeof result.expires_in !== 'number') {
+      const result = (await response.json()) as TokenResponse;
+      if (
+        typeof result.access_token !== 'string' ||
+        typeof result.expires_in !== 'number'
+      ) {
         throw new Error('invalid token response');
       }
-      return { value: result.access_token, expiresAt: this.now() + result.expires_in * 1000 };
+      return {
+        value: result.access_token,
+        expiresAt: this.now() + result.expires_in * 1000,
+      };
     } catch (error) {
-      if (error instanceof Error && error.message.startsWith('Gemini ')) throw error;
+      if (error instanceof Error && error.message.startsWith('Gemini '))
+        throw error;
       // Drop the original cause because OAuth errors may contain credential material.
-      // eslint-disable-next-line preserve-caught-error
-      throw new Error('Gemini authentication failed.', { cause: new Error('Google authentication failure was redacted.') });
+      /* eslint-disable preserve-caught-error */
+      throw new Error('Gemini authentication failed.', {
+        cause: new Error('Google authentication failure was redacted.'),
+      });
+      /* eslint-enable preserve-caught-error */
     }
   }
 }
 
 /** Shared Vertex ADC and token cache used by both the tutor and FRQ grader. */
-const sharedVertexAuth = new Map<string, { credentials: () => Promise<AdcCredentials>; tokens: GoogleAccessTokenProvider }>();
+const sharedVertexAuth = new Map<
+  string,
+  {
+    credentials: () => Promise<AdcCredentials>;
+    tokens: GoogleAccessTokenProvider;
+  }
+>();
 
-export function vertexAuth(options: {
-  credentialsPath?: string;
-  fetchImpl?: typeof fetch;
-  loadCredentials?: () => Promise<AdcCredentials>;
-  now?: () => number;
-} = {}) {
+export function vertexAuth(
+  options: {
+    credentialsPath?: string;
+    fetchImpl?: typeof fetch;
+    loadCredentials?: () => Promise<AdcCredentials>;
+    now?: () => number;
+  } = {},
+) {
   const path = options.credentialsPath ?? defaultCredentialsPath();
   const loader = options.loadCredentials ?? (() => readAdcCredentials(path));
-  const isolated = Boolean(options.fetchImpl || options.loadCredentials || options.now);
+  const isolated = Boolean(
+    options.fetchImpl || options.loadCredentials || options.now,
+  );
   let entry = isolated ? undefined : sharedVertexAuth.get(path);
   if (!entry) {
     let credentialsPromise: Promise<AdcCredentials> | undefined;
@@ -173,13 +220,27 @@ export function vertexAuth(options: {
   };
 }
 
-export function vertexGenerateContentUrl(project: string, location: string, model: string): string {
-  const host = location === 'global' ? 'https://aiplatform.googleapis.com' : `https://${location}-aiplatform.googleapis.com`;
+export function vertexGenerateContentUrl(
+  project: string,
+  location: string,
+  model: string,
+): string {
+  const host =
+    location === 'global'
+      ? 'https://aiplatform.googleapis.com'
+      : `https://${location}-aiplatform.googleapis.com`;
   return `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
 }
 
-export function vertexHeaders(token: string, project: string): Record<string, string> {
-  return { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'x-goog-user-project': project };
+export function vertexHeaders(
+  token: string,
+  project: string,
+): Record<string, string> {
+  return {
+    authorization: `Bearer ${token}`,
+    'content-type': 'application/json',
+    'x-goog-user-project': project,
+  };
 }
 
 export function quotaProject(credentials: AdcCredentials): string | undefined {

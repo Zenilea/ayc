@@ -2,7 +2,11 @@ import { expect, test } from '@playwright/test';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'flashcards@e2e.test' } });
 
-async function revealAfterHydration(page: import('@playwright/test').Page, answer: string, trigger: () => Promise<unknown>) {
+async function revealAfterHydration(
+  page: import('@playwright/test').Page,
+  answer: string,
+  trigger: () => Promise<unknown>,
+) {
   const back = page.getByText(answer, { exact: true });
   await expect(async () => {
     if (await back.isVisible().catch(() => false)) return;
@@ -11,11 +15,17 @@ async function revealAfterHydration(page: import('@playwright/test').Page, answe
   }).toPass({ timeout: 15_000 });
 }
 
-test('topic flashcards flip, rate, finish, and repeat only cards still being learned', async ({ page }) => {
+test('topic flashcards flip, rate, finish, and repeat only cards still being learned', async ({
+  page,
+}) => {
   await page.goto('/c/biology/u/1/t/1.1');
   await page.getByRole('link', { name: 'Flashcards (6)' }).click();
   await expect(page.getByText('Card 1 of 6')).toBeVisible();
-  await revealAfterHydration(page, 'Oxygen pulls shared electrons more strongly, giving it a partial negative charge and the hydrogens partial positive charges.', () => page.getByRole('button', { name: 'Show answer' }).click());
+  await revealAfterHydration(
+    page,
+    'Oxygen pulls shared electrons more strongly, giving it a partial negative charge and the hydrogens partial positive charges.',
+    () => page.getByRole('button', { name: 'Show answer' }).click(),
+  );
   await page.getByRole('button', { name: 'Got it' }).click();
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await page.getByRole('button', { name: 'Show answer' }).click();
@@ -24,19 +34,29 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
     await page.getByRole('button', { name: 'Show answer' }).click();
     await page.getByRole('button', { name: 'Got it' }).click();
   }
-  await expect(page.getByRole('heading', { name: '5 got it, 1 still learning' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '5 got it, 1 still learning' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Go again' }).click();
   await expect(page.getByText('Card 1 of 1')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Show answer' })).toBeVisible();
 });
 
-test('the Space and 2 keys flip and rate a card, and course page shows the due count', async ({ page }) => {
+test('the Space and 2 keys flip and rate a card, and course page shows the due count', async ({
+  page,
+}) => {
   await page.goto('/c/biology/u/1/t/1.2/flashcards');
-  await revealAfterHydration(page, 'Carbon can form four covalent bonds, allowing stable chains and varied molecular structures.', () => page.keyboard.press('Space'));
+  await revealAfterHydration(
+    page,
+    'Carbon can form four covalent bonds, allowing stable chains and varied molecular structures.',
+    () => page.keyboard.press('Space'),
+  );
   await page.keyboard.press('2');
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await page.goto('/c/biology');
   await expect(page.getByRole('heading', { name: 'Flashcards' })).toBeVisible();
   await expect(page.getByText(/\d+ cards? due/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Review due cards' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Review due cards' }),
+  ).toBeVisible();
 });

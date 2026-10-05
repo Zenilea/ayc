@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'security@e2e.test', 'Tailscale-User-Login': 'owner@e2e.test' } });
+test.use({
+  extraHTTPHeaders: {
+    'x-ayc-dev-user': 'security@e2e.test',
+    'Tailscale-User-Login': 'owner@e2e.test',
+  },
+});
 
-test('security response headers and JSON API guards', async ({ page, request }) => {
+test('security response headers and JSON API guards', async ({
+  page,
+  request,
+}) => {
   const pageResponse = await page.goto('/');
   expect(pageResponse?.headers()['x-frame-options']).toBe('DENY');
 
@@ -13,13 +21,19 @@ test('security response headers and JSON API guards', async ({ page, request }) 
   expect(textResponse.status()).toBe(415);
 
   const crossSiteResponse = await request.post('/api/attempts', {
-    headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' },
+    headers: {
+      'content-type': 'application/json',
+      'sec-fetch-site': 'cross-site',
+    },
     data: '{}',
   });
   expect(crossSiteResponse.status()).toBe(403);
 
   const evilOriginResponse = await request.post('/api/attempts', {
-    headers: { 'content-type': 'application/json', origin: 'https://evil.example' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://evil.example',
+    },
     data: {},
   });
   expect(evilOriginResponse.status()).toBe(403);

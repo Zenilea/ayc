@@ -43,23 +43,26 @@ export async function reviewAnAttempt(input: {
   const existing = await findCard(input.userId, input.questionId, input.db);
   if (!existing && input.correct) return 'ignored';
 
-  const row = existing ?? await ensureCard(input, input.db);
+  const row = existing ?? (await ensureCard(input, input.db));
   const wasAbsent = row.reps === 0 && row.lastReviewedAt === null;
 
   // Correct is treated as "good": remembered. There is no UI yet for choosing among
   // hard/good/easy, and defaulting to the middle is the safe reading.
   const rating: Rating = input.correct ? 'good' : 'again';
   const next = schedule(toCard(row), rating, now);
-  await saveSchedule({
-    id: row.id,
-    state: next.card.state,
-    stability: next.card.stability,
-    difficulty: next.card.difficulty,
-    reps: next.card.reps,
-    lapses: next.card.lapses,
-    dueAt: next.dueAt,
-    reviewedAt: now,
-  }, input.db);
+  await saveSchedule(
+    {
+      id: row.id,
+      state: next.card.state,
+      stability: next.card.stability,
+      difficulty: next.card.difficulty,
+      reps: next.card.reps,
+      lapses: next.card.lapses,
+      dueAt: next.dueAt,
+      reviewedAt: now,
+    },
+    input.db,
+  );
 
   return wasAbsent ? 'created' : 'scheduled';
 }
@@ -68,7 +71,11 @@ export async function reviewAnAttempt(input: {
  * The question text for a queue card. A card can outlive its question if the bank is
  * edited, so callers must handle a null here rather than assume it exists.
  */
-export async function cardQuestion(card: { course: string; topicId: string; questionId: string }) {
+export async function cardQuestion(card: {
+  course: string;
+  topicId: string;
+  questionId: string;
+}) {
   const questions = await getQuestions(card.course, card.topicId);
   return questions.find((question) => question.id === card.questionId) ?? null;
 }

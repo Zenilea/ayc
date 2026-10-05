@@ -4,47 +4,145 @@ import { mockExams } from './schema.js';
 
 export type MockExamLength = 'full' | 'half';
 export type MockExamKind = 'mock' | 'unit' | 'challenge';
-export async function activeMockExam(userId: string, course: string, db?: AycDb, scope: { kind?: MockExamKind; unit?: number } = {}) {
-  const database = db ?? await getDb();
+export async function activeMockExam(
+  userId: string,
+  course: string,
+  db?: AycDb,
+  scope: { kind?: MockExamKind; unit?: number } = {},
+) {
+  const database = db ?? (await getDb());
   const kind = scope.kind ?? 'mock';
-  const [row] = await database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course), eq(mockExams.kind, kind), kind === 'unit' ? eq(mockExams.unit, scope.unit!) : isNull(mockExams.unit), isNull(mockExams.submittedAt))).orderBy(desc(mockExams.startedAt)).limit(1);
+  const [row] = await database
+    .select()
+    .from(mockExams)
+    .where(
+      and(
+        eq(mockExams.userId, userId),
+        eq(mockExams.course, course),
+        eq(mockExams.kind, kind),
+        kind === 'unit'
+          ? eq(mockExams.unit, scope.unit!)
+          : isNull(mockExams.unit),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .orderBy(desc(mockExams.startedAt))
+    .limit(1);
   return row;
 }
 export async function mockExamById(userId: string, id: string, db?: AycDb) {
-  const database = db ?? await getDb();
-  const [row] = await database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.id, id))).limit(1);
+  const database = db ?? (await getDb());
+  const [row] = await database
+    .select()
+    .from(mockExams)
+    .where(and(eq(mockExams.userId, userId), eq(mockExams.id, id)))
+    .limit(1);
   return row;
 }
-export async function listMockExams(userId: string, course: string, db?: AycDb, kind?: MockExamKind) {
-  const database = db ?? await getDb();
-  return database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course), ...(kind ? [eq(mockExams.kind, kind)] : []))).orderBy(desc(mockExams.startedAt));
+export async function listMockExams(
+  userId: string,
+  course: string,
+  db?: AycDb,
+  kind?: MockExamKind,
+) {
+  const database = db ?? (await getDb());
+  return database
+    .select()
+    .from(mockExams)
+    .where(
+      and(
+        eq(mockExams.userId, userId),
+        eq(mockExams.course, course),
+        ...(kind ? [eq(mockExams.kind, kind)] : []),
+      ),
+    )
+    .orderBy(desc(mockExams.startedAt));
 }
-export async function createMockExam(input: { userId: string; course: string; length: MockExamLength; questionIds: string[]; minutes: number | null; kind?: MockExamKind; unit?: number | null }, db?: AycDb) {
-  const database = db ?? await getDb();
+export async function createMockExam(
+  input: {
+    userId: string;
+    course: string;
+    length: MockExamLength;
+    questionIds: string[];
+    minutes: number | null;
+    kind?: MockExamKind;
+    unit?: number | null;
+  },
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
   const startedAt = new Date();
   // Untimed tests use a null deadline; all expiry checks must skip these rows.
-  const [row] = await database.insert(mockExams).values({ userId: input.userId, course: input.course, kind: input.kind ?? 'mock', unit: input.unit ?? null, length: input.length, questionIds: input.questionIds, answers: {}, total: input.questionIds.length, startedAt, deadlineAt: input.minutes === null ? null : new Date(startedAt.getTime() + input.minutes * 60_000) }).returning();
+  const [row] = await database
+    .insert(mockExams)
+    .values({
+      userId: input.userId,
+      course: input.course,
+      kind: input.kind ?? 'mock',
+      unit: input.unit ?? null,
+      length: input.length,
+      questionIds: input.questionIds,
+      answers: {},
+      total: input.questionIds.length,
+      startedAt,
+      deadlineAt:
+        input.minutes === null
+          ? null
+          : new Date(startedAt.getTime() + input.minutes * 60_000),
+    })
+    .returning();
   return row!;
 }
-export async function saveMockExamAnswer(userId: string, id: string, questionId: string, answer: string, db?: AycDb) {
-  const database = db ?? await getDb();
+export async function saveMockExamAnswer(
+  userId: string,
+  id: string,
+  questionId: string,
+  answer: string,
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
   const patch = JSON.stringify({ [questionId]: answer });
-  const [row] = await database.update(mockExams).set({ answers: sql`${mockExams.answers} || ${patch}::jsonb` }).where(and(eq(mockExams.id, id), eq(mockExams.userId, userId), isNull(mockExams.submittedAt))).returning();
+  const [row] = await database
+    .update(mockExams)
+    .set({ answers: sql`${mockExams.answers} || ${patch}::jsonb` })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
   return row;
 }
 /** Atomically claims an open exam before its answers are recorded as attempts. */
 export async function claimMockExam(userId: string, id: string, db?: AycDb) {
-  const database = db ?? await getDb();
-  const [row] = await database.update(mockExams).set({ submittedAt: new Date() })
-    .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId), isNull(mockExams.submittedAt)))
+  const database = db ?? (await getDb());
+  const [row] = await database
+    .update(mockExams)
+    .set({ submittedAt: new Date() })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNull(mockExams.submittedAt),
+      ),
+    )
     .returning();
   return row;
 }
 
 /** Store the score after the winning submit request has recorded each answer. */
-export async function saveMockExamScore(userId: string, id: string, correct: number, db?: AycDb) {
-  const database = db ?? await getDb();
-  const [row] = await database.update(mockExams).set({ correct })
+export async function saveMockExamScore(
+  userId: string,
+  id: string,
+  correct: number,
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const [row] = await database
+    .update(mockExams)
+    .set({ correct })
     .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
     .returning();
   return row;

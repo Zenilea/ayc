@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { getCourse, getTopic, getUnit, loadCourses, TopicSchema } from '../src/index.js';
+import {
+  getCourse,
+  getTopic,
+  getUnit,
+  loadCourses,
+  TopicSchema,
+} from '../src/index.js';
 describe('content loader', () => {
   it('loads all 31 ordered units', async () => {
     const courses = await loadCourses();
     expect(courses).toHaveLength(4);
-    expect(courses.reduce((sum, course) => sum + course.units.length, 0)).toBe(31);
-    expect(courses.find((course) => course.slug === 'physics-1')?.units[0]?.number).toBe(1);
+    expect(courses.reduce((sum, course) => sum + course.units.length, 0)).toBe(
+      31,
+    );
+    expect(
+      courses.find((course) => course.slug === 'physics-1')?.units[0]?.number,
+    ).toBe(1);
   });
   it('looks up course and unit and returns no missing topic', async () => {
     expect((await getCourse('biology'))?.title).toBe('AP Biology');
@@ -15,8 +25,13 @@ describe('content loader', () => {
   it('loads authored flashcards and accepts a topic fixture without cards', async () => {
     expect((await getTopic('biology', '1.1'))?.flashcards).toHaveLength(6);
     const withoutCards = TopicSchema.parse({
-      id: '99.1', title: 'Topic without authored cards', objectives: [], cedUrl: 'https://example.com',
-      keyIdeas: [], videos: [], practice: { official: [] },
+      id: '99.1',
+      title: 'Topic without authored cards',
+      objectives: [],
+      cedUrl: 'https://example.com',
+      keyIdeas: [],
+      videos: [],
+      practice: { official: [] },
     });
     expect(withoutCards.flashcards).toBeUndefined();
   });

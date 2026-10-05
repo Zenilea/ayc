@@ -15,16 +15,23 @@ export const GUARDRAILS = [
 ] as const;
 
 export const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
-  explain: 'Explain the idea the student is looking at. Start from what they already seem to know and build one step at a time.',
+  explain:
+    'Explain the idea the student is looking at. Start from what they already seem to know and build one step at a time.',
   quiz: 'Ask one question at a time and wait for the answer before moving on. Do not give the answer away. If they are stuck, climb the hint ladder one rung at a time: a nudge, then a targeted hint, then a worked step, and only then the full solution.',
-  walkthrough: 'Walk the student through this unit in order, one topic at a time, summarising what each one covers and asking whether they want to go on before moving to the next.',
-  check_frq: 'Check the student\'s free-response answer against the rubric. Award the rubric points one at a time, show which criterion was met and which was not, and be specific about the gap rather than giving a bare score.',
-  teach_back: 'Ask the student to explain the idea back to you in their own words. Do not correct them until they have finished. Then point out what was right and what to add.',
+  walkthrough:
+    'Walk the student through this unit in order, one topic at a time, summarising what each one covers and asking whether they want to go on before moving to the next.',
+  check_frq:
+    "Check the student's free-response answer against the rubric. Award the rubric points one at a time, show which criterion was met and which was not, and be specific about the gap rather than giving a bare score.",
+  teach_back:
+    'Ask the student to explain the idea back to you in their own words. Do not correct them until they have finished. Then point out what was right and what to add.',
 };
 
 export { MODE_LABELS };
 
-export function systemPrompt(input: { mode: TutorMode; context: string }): string {
+export function systemPrompt(input: {
+  mode: TutorMode;
+  context: string;
+}): string {
   return [
     'You are the AYC tutor. You are a patient AP tutor for a student who is studying for a specific exam.',
     '',
@@ -61,13 +68,22 @@ export function describeContext(input: {
   ];
   if (input.videos.length > 0) {
     lines.push('Videos on this page (you may point at a timestamp):');
-    lines.push(...input.videos.map((video) => `- ${video.youtubeId} from ${video.startSeconds ?? 0}s`));
+    lines.push(
+      ...input.videos.map(
+        (video) => `- ${video.youtubeId} from ${video.startSeconds ?? 0}s`,
+      ),
+    );
   } else {
     lines.push('No lesson video has been picked for this topic yet.');
   }
   if (input.weakTopics.length > 0) {
     lines.push('Topics this student has been weakest on so far:');
-    lines.push(...input.weakTopics.map((topic) => `- ${topic.topicId}: ${topic.correct} of ${topic.answered} right`));
+    lines.push(
+      ...input.weakTopics.map(
+        (topic) =>
+          `- ${topic.topicId}: ${topic.correct} of ${topic.answered} right`,
+      ),
+    );
   }
   return lines.join('\n');
 }

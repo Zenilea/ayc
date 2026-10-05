@@ -4,39 +4,69 @@ import { apiRequestFailure, isAllowedHostHeader } from './request-guard';
 afterEach(() => vi.unstubAllEnvs());
 
 describe('request host guard', () => {
-  it.each(['localhost', 'localhost:8795', '127.0.0.1', '127.0.0.1:8790', '[::1]:8790', 'mini.tail1234.ts.net:8443'])('allows %s', (host) => {
+  it.each([
+    'localhost',
+    'localhost:8795',
+    '127.0.0.1',
+    '127.0.0.1:8790',
+    '[::1]:8790',
+    'mini.tail1234.ts.net:8443',
+  ])('allows %s', (host) => {
     expect(isAllowedHostHeader(host)).toBe(true);
   });
 
   it('allows the configured public URL hostname', () => {
-    expect(isAllowedHostHeader('AYC.example:8443', 'https://ayc.example/path')).toBe(true);
+    expect(
+      isAllowedHostHeader('AYC.example:8443', 'https://ayc.example/path'),
+    ).toBe(true);
   });
 
-  it.each(['evil.example', '127.0.0.1.evil.example', 'ts.net.evil.example', ''])('rejects %s', (host) => {
+  it.each([
+    'evil.example',
+    '127.0.0.1.evil.example',
+    'ts.net.evil.example',
+    '',
+  ])('rejects %s', (host) => {
     expect(isAllowedHostHeader(host)).toBe(false);
   });
 
-  it('rejects a missing Host header', () => expect(isAllowedHostHeader(null)).toBe(false));
+  it('rejects a missing Host header', () =>
+    expect(isAllowedHostHeader(null)).toBe(false));
 });
 
 describe('API CSRF guard', () => {
-  const failure = (headers: Record<string, string>, method = 'POST', path = '/api/attempts') => {
+  const failure = (
+    headers: Record<string, string>,
+    method = 'POST',
+    path = '/api/attempts',
+  ) => {
     const parsedHeaders = new Headers(headers);
-    return apiRequestFailure(method, path, parsedHeaders, parsedHeaders.get('host'));
+    return apiRequestFailure(
+      method,
+      path,
+      parsedHeaders,
+      parsedHeaders.get('host'),
+    );
   };
 
   it.each(['same-site', 'cross-site'])('rejects Sec-Fetch-Site: %s', (site) => {
-    expect(failure({ 'sec-fetch-site': site, 'content-type': 'application/json' })).toBe(403);
+    expect(
+      failure({ 'sec-fetch-site': site, 'content-type': 'application/json' }),
+    ).toBe(403);
   });
   it.each(['none', 'same-origin'])('allows Sec-Fetch-Site: %s', (site) => {
-    expect(failure({ 'sec-fetch-site': site, 'content-type': 'application/json' })).toBeNull();
+    expect(
+      failure({ 'sec-fetch-site': site, 'content-type': 'application/json' }),
+    ).toBeNull();
   });
   it('allows absent Sec-Fetch-Site when the media type is JSON', () => {
     expect(failure({ 'content-type': 'application/json' })).toBeNull();
   });
   it('requires application/json and accepts parameters case-insensitively', () => {
     expect(failure({ 'content-type': 'text/plain' })).toBe(415);
-    expect(failure({ 'content-type': 'application/json; charset=utf-8' })).toBeNull();
+    expect(
+      failure({ 'content-type': 'application/json; charset=utf-8' }),
+    ).toBeNull();
     expect(failure({})).toBe(415);
   });
   it.each([

@@ -1,4 +1,9 @@
-import { findTool, parseToolArguments, toolSchemas, type ToolContext } from './tools';
+import {
+  findTool,
+  parseToolArguments,
+  toolSchemas,
+  type ToolContext,
+} from './tools';
 import type { Event, ProviderTurn, TutorProvider } from './provider';
 
 /**
@@ -21,7 +26,12 @@ export type LoopInput = {
 export type LoopResult = {
   /** Everything the student saw this turn, across all rounds. */
   text: string;
-  toolCalls: Array<{ name: string; args: Record<string, unknown>; ok: boolean; output: string }>;
+  toolCalls: Array<{
+    name: string;
+    args: Record<string, unknown>;
+    ok: boolean;
+    output: string;
+  }>;
   rounds: number;
   /** Set when the loop stopped because it ran out of rounds. */
   truncated: boolean;
@@ -33,10 +43,16 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
   const results: LoopResult['toolCalls'] = [];
   let text = '';
   let executedCalls = 0;
-  const toolContext = { ...input.toolContext, requestState: { misconceptionWrites: 0 } };
+  const toolContext = {
+    ...input.toolContext,
+    requestState: { misconceptionWrites: 0 },
+  };
 
   const inputItems: Array<Record<string, unknown>> = [
-    ...input.history.map((turn) => ({ role: turn.role, content: turn.content })),
+    ...input.history.map((turn) => ({
+      role: turn.role,
+      content: turn.content,
+    })),
     { role: 'user', content: input.message },
   ];
 
@@ -48,7 +64,12 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
     text += turn.text;
 
     if (turn.toolCalls.length === 0) {
-      return { text: text.trim(), toolCalls: results, rounds: round, truncated: false };
+      return {
+        text: text.trim(),
+        toolCalls: results,
+        rounds: round,
+        truncated: false,
+      };
     }
 
     for (const [index, call] of turn.toolCalls.entries()) {
@@ -56,9 +77,17 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
       const args = parseToolArguments(call.arguments);
 
       // Responses requires the exact function call to be echoed before its result.
-      inputItems.push({ type: 'function_call', call_id: call.id, name: call.name, arguments: call.arguments });
+      inputItems.push({
+        type: 'function_call',
+        call_id: call.id,
+        name: call.name,
+        arguments: call.arguments,
+      });
       let output: string;
-      if (index >= MAX_TOOL_CALLS_PER_TURN || executedCalls >= MAX_TOOL_CALLS_PER_REQUEST) {
+      if (
+        index >= MAX_TOOL_CALLS_PER_TURN ||
+        executedCalls >= MAX_TOOL_CALLS_PER_REQUEST
+      ) {
         output = JSON.stringify({ error: 'tool call limit reached' });
       } else {
         executedCalls += 1;
@@ -68,15 +97,30 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
           : JSON.stringify({ error: `There is no tool called ${call.name}.` });
       }
 
-      results.push({ name: call.name, args, ok: !output.includes('"error"'), output });
+      results.push({
+        name: call.name,
+        args,
+        ok: !output.includes('"error"'),
+        output,
+      });
       emit({ type: 'tool', name: call.name });
-      inputItems.push({ type: 'function_call_output', call_id: call.id, output });
+      inputItems.push({
+        type: 'function_call_output',
+        call_id: call.id,
+        output,
+      });
     }
   }
 
   // Out of rounds. Say so plainly instead of returning a reply that quietly stops
   // mid-thought.
-  const notice = 'I stopped there because I went past the number of steps I take in one go. Try asking me one thing at a time.';
+  const notice =
+    'I stopped there because I went past the number of steps I take in one go. Try asking me one thing at a time.';
   emit({ type: 'delta', text: ` ${notice}` });
-  return { text: `${text} ${notice}`.trim(), toolCalls: results, rounds: MAX_TOOL_ROUNDS, truncated: true };
+  return {
+    text: `${text} ${notice}`.trim(),
+    toolCalls: results,
+    rounds: MAX_TOOL_ROUNDS,
+    truncated: true,
+  };
 }

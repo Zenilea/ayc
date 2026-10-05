@@ -3,7 +3,13 @@
  * component and `@ayc/db` pulls in PGlite, which cannot be bundled for the browser.
  */
 
-export const TUTOR_MODES = ['explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back'] as const;
+export const TUTOR_MODES = [
+  'explain',
+  'quiz',
+  'walkthrough',
+  'check_frq',
+  'teach_back',
+] as const;
 export type TutorMode = (typeof TUTOR_MODES)[number];
 
 export const MODE_LABELS: Record<TutorMode, string> = {
@@ -15,5 +21,8 @@ export const MODE_LABELS: Record<TutorMode, string> = {
 };
 
 export function isTutorMode(value: unknown): value is TutorMode {
-  return typeof value === 'string' && (TUTOR_MODES as readonly string[]).includes(value);
+  return (
+    typeof value === 'string' &&
+    (TUTOR_MODES as readonly string[]).includes(value)
+  );
 }

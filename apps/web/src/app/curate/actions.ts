@@ -8,15 +8,22 @@ import { identity, isAuthorized } from '@/lib/auth';
 import { queueManualVideo } from '@/lib/manual-video';
 
 async function owner() {
-  const request = new NextRequest('http://localhost/curate', { headers: await headers() });
+  const request = new NextRequest('http://localhost/curate', {
+    headers: await headers(),
+  });
   if (!isAuthorized(request)) throw new Error('Forbidden');
   return await identity(request);
 }
 
-const CANDIDATE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CANDIDATE_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function decideCandidate(id: unknown, status: unknown) {
-  if (typeof id !== 'string' || !CANDIDATE_ID_PATTERN.test(id) || (status !== 'approved' && status !== 'rejected')) {
+  if (
+    typeof id !== 'string' ||
+    !CANDIDATE_ID_PATTERN.test(id) ||
+    (status !== 'approved' && status !== 'rejected')
+  ) {
     throw new Error('Invalid candidate decision');
   }
   const by = await owner();

@@ -7,16 +7,29 @@ export default defineConfig({
   testDir: './e2e',
   projects: [
     // Most specs run against dev, with isolated user headers; identity is production-only.
-    { name: 'dev', testIgnore: /identity\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: devUrl } },
+    {
+      name: 'dev',
+      testIgnore: /identity\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], baseURL: devUrl },
+    },
     // Identity and security also run against production with real header auth.
-    { name: 'tailscale', testMatch: /(?:identity|security)\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: tailscaleUrl } },
+    {
+      name: 'tailscale',
+      testMatch: /(?:identity|security)\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], baseURL: tailscaleUrl },
+    },
   ],
   webServer: [
     {
       command: 'pnpm dev',
       url: devUrl,
       reuseExistingServer: false,
-      env: { AUTH_MODE: 'dev', PORT: '8795', AYC_DATA_DIR: 'memory', AYC_DISABLE_EXTERNAL_METADATA: '1' },
+      env: {
+        AUTH_MODE: 'dev',
+        PORT: '8795',
+        AYC_DATA_DIR: 'memory',
+        AYC_DISABLE_EXTERNAL_METADATA: '1',
+      },
       timeout: 120_000,
     },
     {

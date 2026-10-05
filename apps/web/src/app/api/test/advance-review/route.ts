@@ -10,8 +10,16 @@ export const dynamic = 'force-dynamic';
  */
 export async function POST(request: NextRequest) {
   if (authMode() !== 'dev') return new Response('Not found', { status: 404 });
-  const body = await request.json().catch(() => null) as { days?: unknown } | null;
-  const days = typeof body?.days === 'number' && Number.isInteger(body.days) && body.days > 0 && body.days <= 3650 ? body.days : 1;
+  const body = (await request.json().catch(() => null)) as {
+    days?: unknown;
+  } | null;
+  const days =
+    typeof body?.days === 'number' &&
+    Number.isInteger(body.days) &&
+    body.days > 0 &&
+    body.days <= 3650
+      ? body.days
+      : 1;
   const user = await ensureUser(await identity(request));
   return Response.json({ moved: await advanceReviewDue(user.id, days) });
 }

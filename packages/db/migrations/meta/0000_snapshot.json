@@ -65,12 +65,8 @@
           "name": "attempts_user_id_users_id_fk",
           "tableFrom": "attempts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -125,12 +121,8 @@
           "name": "topic_progress_user_id_users_id_fk",
           "tableFrom": "topic_progress",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -138,11 +130,7 @@
       "compositePrimaryKeys": {
         "topic_progress_user_id_course_topic_id_pk": {
           "name": "topic_progress_user_id_course_topic_id_pk",
-          "columns": [
-            "user_id",
-            "course",
-            "topic_id"
-          ]
+          "columns": ["user_id", "course", "topic_id"]
         }
       },
       "uniqueConstraints": {},
@@ -188,9 +176,7 @@
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -202,11 +188,7 @@
     "public.progress_status": {
       "name": "progress_status",
       "schema": "public",
-      "values": [
-        "not_started",
-        "in_progress",
-        "mastered"
-      ]
+      "values": ["not_started", "in_progress", "mastered"]
     }
   },
   "schemas": {},

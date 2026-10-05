@@ -1,5 +1,10 @@
 import { getQuestions, getTopics, type Course } from '@ayc/content';
-import { courseLatestAttempts, ensureUser, startedTopicIds, type AycDb } from '@ayc/db';
+import {
+  courseLatestAttempts,
+  ensureUser,
+  startedTopicIds,
+  type AycDb,
+} from '@ayc/db';
 import { identity } from './auth';
 import type { UnitProgress } from '@/components/UnitPath';
 
@@ -9,7 +14,10 @@ import type { UnitProgress } from '@/components/UnitPath';
  * response is excluded because nothing grades it, and ids not in the bank are ignored
  * so a retired question cannot push a topic past 100%.
  */
-export function topicMastery(mcqIds: readonly string[], correctIds: ReadonlySet<string>): number {
+export function topicMastery(
+  mcqIds: readonly string[],
+  correctIds: ReadonlySet<string>,
+): number {
   const bank = new Set(mcqIds);
   if (bank.size === 0) return 0;
   let right = 0;
@@ -23,7 +31,9 @@ export function topicMastery(mcqIds: readonly string[], correctIds: ReadonlySet<
  */
 export function unitMasteryPercent(topicMasteries: readonly number[]): number {
   if (topicMasteries.length === 0) return 0;
-  const mean = topicMasteries.reduce((sum, value) => sum + value, 0) / topicMasteries.length;
+  const mean =
+    topicMasteries.reduce((sum, value) => sum + value, 0) /
+    topicMasteries.length;
   return Math.round(mean * 100);
 }
 
@@ -33,7 +43,10 @@ export function unitMasteryPercent(topicMasteries: readonly number[]): number {
  *
  * The queries stay in `@ayc/db`, which is the only package that talks to drizzle.
  */
-export async function unitProgressFor(course: Course, database?: AycDb): Promise<UnitProgress[]> {
+export async function unitProgressFor(
+  course: Course,
+  database?: AycDb,
+): Promise<UnitProgress[]> {
   const user = await ensureUser(await identity());
   const [startedIds, latest] = await Promise.all([
     startedTopicIds(user.id, course.slug, database),
@@ -47,25 +60,46 @@ export async function unitProgressFor(course: Course, database?: AycDb): Promise
     ids.add(attempt.questionId);
     correctByTopic.set(attempt.topicId, ids);
   }
-  return await Promise.all(course.units.map(async (unit) => {
-    const topics = await getTopics(course, unit.number);
-    const masteries = await Promise.all(topics.map(async (topic) => {
-      const mcqIds = (await getQuestions(course, topic.id)).filter((question) => question.kind === 'mcq').map((question) => question.id);
-      return topicMastery(mcqIds, correctByTopic.get(topic.id) ?? new Set());
-    }));
-    return {
-      unit: unit.number,
-      started: topics.filter((topic) => started.has(topic.id)).length,
-      total: topics.length,
-      value: unitMasteryPercent(masteries),
-    };
-  }));
+  return await Promise.all(
+    course.units.map(async (unit) => {
+      const topics = await getTopics(course, unit.number);
+      const masteries = await Promise.all(
+        topics.map(async (topic) => {
+          const mcqIds = (await getQuestions(course, topic.id))
+            .filter((question) => question.kind === 'mcq')
+            .map((question) => question.id);
+          return topicMastery(
+            mcqIds,
+            correctByTopic.get(topic.id) ?? new Set(),
+          );
+        }),
+      );
+      return {
+        unit: unit.number,
+        started: topics.filter((topic) => started.has(topic.id)).length,
+        total: topics.length,
+        value: unitMasteryPercent(masteries),
+      };
+    }),
+  );
 }
 
 /** Topics that exist in the course and have an answer, for the course-level "started" count. */
-export async function startedTopicCount(course: Course, database?: AycDb): Promise<{ started: number; total: number }> {
+export async function startedTopicCount(
+  course: Course,
+  database?: AycDb,
+): Promise<{ started: number; total: number }> {
   const user = await ensureUser(await identity());
-  const started = new Set(await startedTopicIds(user.id, course.slug, database));
-  const all = (await Promise.all(course.units.map((unit) => getTopics(course, unit.number)))).flat();
-  return { started: all.filter((topic) => started.has(topic.id)).length, total: all.length };
+  const started = new Set(
+    await startedTopicIds(user.id, course.slug, database),
+  );
+  const all = (
+    await Promise.all(
+      course.units.map((unit) => getTopics(course, unit.number)),
+    )
+  ).flat();
+  return {
+    started: all.filter((topic) => started.has(topic.id)).length,
+    total: all.length,
+  };
 }

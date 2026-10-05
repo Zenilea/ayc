@@ -1,5 +1,9 @@
 import type { Question } from '@ayc/content';
-import type { FrqGradeDisplay, PracticeQuestion, Reveal } from '@/components/PracticeSet';
+import type {
+  FrqGradeDisplay,
+  PracticeQuestion,
+  Reveal,
+} from '@/components/PracticeSet';
 
 /**
  * Keeps only questions the practice page can actually mark, and strips everything
@@ -12,10 +16,25 @@ import type { FrqGradeDisplay, PracticeQuestion, Reveal } from '@/components/Pra
  */
 export function usableQuestions(questions: Question[]): PracticeQuestion[] {
   return questions.flatMap((question): PracticeQuestion[] => {
-    const base = { id: question.id, stem: question.stem, difficulty: question.difficulty };
+    const base = {
+      id: question.id,
+      stem: question.stem,
+      difficulty: question.difficulty,
+    };
     if (question.kind === 'mcq') {
-      if (!question.options || question.options.length === 0 || !question.answer) return [];
-      return [{ ...base, kind: 'mcq', options: question.options.map(({ key, text }) => ({ key, text })) }];
+      if (
+        !question.options ||
+        question.options.length === 0 ||
+        !question.answer
+      )
+        return [];
+      return [
+        {
+          ...base,
+          kind: 'mcq',
+          options: question.options.map(({ key, text }) => ({ key, text })),
+        },
+      ];
     }
     if (!question.rubric || question.rubric.length === 0) return [];
     return [{ ...base, kind: 'frq' }];
@@ -27,7 +46,12 @@ export function usableQuestions(questions: Question[]): PracticeQuestion[] {
  * server's own verdict for a multiple-choice answer. Returns null when the question
  * has nothing to reveal (no key, or no rubric).
  */
-export function revealFor(question: Question, correct: boolean | null, attemptId?: string, grade?: FrqGradeDisplay | null): Reveal | null {
+export function revealFor(
+  question: Question,
+  correct: boolean | null,
+  attemptId?: string,
+  grade?: FrqGradeDisplay | null,
+): Reveal | null {
   if (question.kind === 'mcq') {
     if (!question.options || !question.answer || correct === null) return null;
     return {
@@ -35,7 +59,9 @@ export function revealFor(question: Question, correct: boolean | null, attemptId
       correct,
       answer: question.answer,
       ...(attemptId ? { attemptId } : {}),
-      rationales: Object.fromEntries(question.options.map((option) => [option.key, option.rationale])),
+      rationales: Object.fromEntries(
+        question.options.map((option) => [option.key, option.rationale]),
+      ),
     };
   }
   if (!question.rubric || question.rubric.length === 0) return null;
@@ -43,6 +69,9 @@ export function revealFor(question: Question, correct: boolean | null, attemptId
     kind: 'frq',
     ...(attemptId ? { attemptId } : {}),
     ...(grade ? { grade } : {}),
-    rubric: question.rubric.map(({ points, criterion }) => ({ points, criterion })),
+    rubric: question.rubric.map(({ points, criterion }) => ({
+      points,
+      criterion,
+    })),
   };
 }

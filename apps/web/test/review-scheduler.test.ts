@@ -1,15 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { startOfLocalDayAfter, bucketOf, intervalForStability, newCard, retrievability, schedule, type Card } from '../src/lib/review/scheduler';
+import {
+  startOfLocalDayAfter,
+  bucketOf,
+  intervalForStability,
+  newCard,
+  retrievability,
+  schedule,
+  type Card,
+} from '../src/lib/review/scheduler';
 
 const NOW = new Date('2026-03-10T19:30:00');
 
 function daysBetween(from: Date, to: Date): number {
-  return Math.round((startOfLocalDayAfter(to, 0).getTime() - startOfLocalDayAfter(from, 0).getTime()) / 86_400_000);
+  return Math.round(
+    (startOfLocalDayAfter(to, 0).getTime() -
+      startOfLocalDayAfter(from, 0).getTime()) /
+      86_400_000,
+  );
 }
 
 describe('the forgetting curve', () => {
   it('forgets faster when stability is lower', () => {
-    expect(retrievability({ ...newCard(), stability: 1 }, 1)).toBeLessThan(retrievability({ ...newCard(), stability: 30 }, 1));
+    expect(retrievability({ ...newCard(), stability: 1 }, 1)).toBeLessThan(
+      retrievability({ ...newCard(), stability: 30 }, 1),
+    );
   });
 
   it('forgets more over more time', () => {
@@ -37,7 +51,13 @@ describe('the forgetting curve', () => {
 
 describe('scheduling a missed question', () => {
   it('brings a forgotten question back tomorrow', () => {
-    const card = { ...newCard(), state: 'review' as const, stability: 20, reps: 4, lastReviewedAt: new Date('2026-03-01') };
+    const card = {
+      ...newCard(),
+      state: 'review' as const,
+      stability: 20,
+      reps: 4,
+      lastReviewedAt: new Date('2026-03-01'),
+    };
     const next = schedule(card, 'again', NOW);
     expect(daysBetween(NOW, next.dueAt)).toBe(1);
     expect(next.card.state).toBe('relearning');
@@ -52,8 +72,16 @@ describe('scheduling a missed question', () => {
   });
 
   it('costs stability when forgotten', () => {
-    const card = { ...newCard(), state: 'review' as const, stability: 20, reps: 2, lastReviewedAt: new Date('2026-03-01') };
-    expect(schedule(card, 'again', NOW).card.stability).toBeLessThan(card.stability);
+    const card = {
+      ...newCard(),
+      state: 'review' as const,
+      stability: 20,
+      reps: 2,
+      lastReviewedAt: new Date('2026-03-01'),
+    };
+    expect(schedule(card, 'again', NOW).card.stability).toBeLessThan(
+      card.stability,
+    );
   });
 
   it('pushes a forgotten question back repeatedly until it is recalled', () => {
@@ -73,14 +101,19 @@ describe('scheduling a missed question', () => {
 describe('what counts as a lapse', () => {
   it('does not count repeated misses of a question that was never recalled', () => {
     let card: Card = newCard();
-    for (let round = 0; round < 3; round += 1) card = schedule(card, 'again', NOW).card;
+    for (let round = 0; round < 3; round += 1)
+      card = schedule(card, 'again', NOW).card;
     expect(card.state).toBe('learning');
     expect(card.reps).toBe(3);
     expect(card.lapses).toBe(0);
   });
 
   it('counts forgetting something that was recalled, once', () => {
-    const recalled = schedule(schedule(newCard(), 'again', NOW).card, 'good', NOW).card;
+    const recalled = schedule(
+      schedule(newCard(), 'again', NOW).card,
+      'good',
+      NOW,
+    ).card;
     expect(recalled.state).toBe('review');
     const forgotten = schedule(recalled, 'again', NOW).card;
     expect(forgotten.state).toBe('relearning');
@@ -94,26 +127,48 @@ describe('what counts as a lapse', () => {
 
 describe('scheduling a recalled question', () => {
   it('pushes it further out the better it went', () => {
-    const card = { ...newCard(), state: 'review' as const, stability: 10, reps: 3, lastReviewedAt: new Date('2026-03-05') };
+    const card = {
+      ...newCard(),
+      state: 'review' as const,
+      stability: 10,
+      reps: 3,
+      lastReviewedAt: new Date('2026-03-05'),
+    };
     const again = schedule(card, 'again', NOW);
     const hard = schedule(card, 'hard', NOW);
     const good = schedule(card, 'good', NOW);
     const easy = schedule(card, 'easy', NOW);
-    const span = [again, hard, good, easy].map((next) => daysBetween(NOW, next.dueAt));
+    const span = [again, hard, good, easy].map((next) =>
+      daysBetween(NOW, next.dueAt),
+    );
     expect(span[0]!).toBeLessThan(span[1]!);
     expect(span[1]!).toBeLessThan(span[2]!);
     expect(span[2]!).toBeLessThan(span[3]!);
   });
 
   it('never schedules for today', () => {
-    const card = { ...newCard(), state: 'review' as const, stability: 1, reps: 2, lastReviewedAt: new Date('2026-03-09') };
+    const card = {
+      ...newCard(),
+      state: 'review' as const,
+      stability: 1,
+      reps: 2,
+      lastReviewedAt: new Date('2026-03-09'),
+    };
     for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
-      expect(daysBetween(NOW, schedule(card, rating, NOW).dueAt)).toBeGreaterThanOrEqual(1);
+      expect(
+        daysBetween(NOW, schedule(card, rating, NOW).dueAt),
+      ).toBeGreaterThanOrEqual(1);
     }
   });
 
   it('grows stability every time it is recalled', () => {
-    let card: Card = { ...newCard(), state: 'review', stability: 5, reps: 1, lastReviewedAt: new Date('2026-02-01') };
+    let card: Card = {
+      ...newCard(),
+      state: 'review',
+      stability: 5,
+      reps: 1,
+      lastReviewedAt: new Date('2026-02-01'),
+    };
     for (let round = 0; round < 4; round += 1) {
       const next = schedule(card, 'good', NOW);
       expect(next.card.stability).toBeGreaterThan(card.stability);
@@ -123,12 +178,33 @@ describe('scheduling a recalled question', () => {
 
   it('keeps difficulty inside 1 to 10 however it is rated', () => {
     let card: Card = newCard();
-    for (const rating of ['easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'easy'] as const) {
+    for (const rating of [
+      'easy',
+      'easy',
+      'easy',
+      'easy',
+      'easy',
+      'easy',
+      'easy',
+      'easy',
+    ] as const) {
       card = schedule(card, rating, NOW).card;
       expect(card.difficulty).toBeGreaterThanOrEqual(1);
       expect(card.difficulty).toBeLessThanOrEqual(10);
     }
-    for (const rating of ['again', 'again', 'again', 'again', 'again', 'again', 'again', 'again', 'again', 'again', 'again'] as const) {
+    for (const rating of [
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+      'again',
+    ] as const) {
       card = schedule(card, rating, NOW).card;
       expect(card.difficulty).toBeLessThanOrEqual(10);
     }
@@ -145,7 +221,15 @@ describe('scheduling a recalled question', () => {
 });
 
 describe('bucketing a card', () => {
-  const learned = { ...newCard(), state: 'review' as const, reps: 3, stability: 10, difficulty: 5, lapses: 0, lastReviewedAt: new Date('2026-03-01') };
+  const learned = {
+    ...newCard(),
+    state: 'review' as const,
+    reps: 3,
+    stability: 10,
+    difficulty: 5,
+    lapses: 0,
+    lastReviewedAt: new Date('2026-03-01'),
+  };
 
   it('calls an unseen card new', () => {
     expect(bucketOf(newCard(), null, NOW)).toBe('new');
@@ -179,6 +263,8 @@ describe('due dates', () => {
   });
 
   it('never returns today', () => {
-    expect(daysBetween(NOW, startOfLocalDayAfter(NOW, 0))).toBeGreaterThanOrEqual(1);
+    expect(
+      daysBetween(NOW, startOfLocalDayAfter(NOW, 0)),
+    ).toBeGreaterThanOrEqual(1);
   });
 });

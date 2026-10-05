@@ -1,4 +1,12 @@
-import { mkdir, readdir, rename, rm, stat, writeFile, chmod } from 'node:fs/promises';
+import {
+  mkdir,
+  readdir,
+  rename,
+  rm,
+  stat,
+  writeFile,
+  chmod,
+} from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
@@ -11,11 +19,16 @@ import * as schema from './schema.js';
 export type AycDb = PgliteDatabase<typeof schema>;
 type DbState = { client: PGlite; db: AycDb; ready: Promise<void> };
 const globalDb = globalThis as typeof globalThis & { __aycDb?: DbState };
-const migrationsFolder = path.join(process.cwd(), '../../packages/db/migrations');
+const migrationsFolder = path.join(
+  process.cwd(),
+  '../../packages/db/migrations',
+);
 export async function getDb(): Promise<AycDb> {
   if (!globalDb.__aycDb) {
-    const dataSetting = process.env.AYC_DATA_DIR ?? path.join(os.homedir(), '.local/share/ayc');
-    const dataDir = dataSetting === 'memory' ? undefined : path.join(dataSetting, 'pg');
+    const dataSetting =
+      process.env.AYC_DATA_DIR ?? path.join(os.homedir(), '.local/share/ayc');
+    const dataDir =
+      dataSetting === 'memory' ? undefined : path.join(dataSetting, 'pg');
     if (dataDir) await mkdir(dataDir, { recursive: true });
     const client = new PGlite(dataDir);
     const db = drizzle(client, { schema });
@@ -27,9 +40,16 @@ export async function getDb(): Promise<AycDb> {
 }
 export async function ensureUser(email: string, displayName?: string) {
   const db = await getDb();
-  const [found] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
+  const [found] = await db
+    .select()
+    .from(schema.users)
+    .where(eq(schema.users.email, email))
+    .limit(1);
   if (found) return found;
-  const [created] = await db.insert(schema.users).values({ email, displayName }).returning();
+  const [created] = await db
+    .insert(schema.users)
+    .values({ email, displayName })
+    .returning();
   return created!;
 }
 /**
@@ -56,8 +76,13 @@ export async function backup(dir: string): Promise<void> {
   await chmod(dir, 0o700);
   const dump = await state.client.dumpDataDir();
   const { writeFile } = await import('node:fs/promises');
-  const file = path.join(dir, `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`);
-  await writeFile(file, new Uint8Array(await dump.arrayBuffer()), { mode: 0o600 });
+  const file = path.join(
+    dir,
+    `ayc-${new Date().toISOString().replaceAll(':', '-')}.tar.gz`,
+  );
+  await writeFile(file, new Uint8Array(await dump.arrayBuffer()), {
+    mode: 0o600,
+  });
   await chmod(file, 0o600);
 }
 /**
@@ -68,7 +93,10 @@ export async function backup(dir: string): Promise<void> {
  * writing over the copy being restored. The archive is extracted by a child process
  * so the calling process never holds the data directory open.
  */
-export async function restoreInto(targetDir: string, archive: Uint8Array): Promise<void> {
+export async function restoreInto(
+  targetDir: string,
+  archive: Uint8Array,
+): Promise<void> {
   const parent = path.dirname(targetDir);
   await mkdir(parent, { recursive: true });
   const stale = await readdir(parent, { withFileTypes: true });
@@ -84,17 +112,27 @@ export async function restoreInto(targetDir: string, archive: Uint8Array): Promi
   try {
     await writeFile(archivePath, archive, { mode: 0o600 });
     await new Promise<void>((resolve, reject) => {
-      const child = spawn('tar', ['-xzf', archivePath, '-C', staging], { stdio: ['ignore', 'ignore', 'pipe'] });
+      const child = spawn('tar', ['-xzf', archivePath, '-C', staging], {
+        stdio: ['ignore', 'ignore', 'pipe'],
+      });
       let stderr = '';
-      child.stderr?.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
+      child.stderr?.on('data', (chunk: Buffer) => {
+        stderr += chunk.toString();
+      });
       child.on('error', reject);
-      child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`tar failed (${code}): ${stderr.trim()}`))));
+      child.on('close', (code) =>
+        code === 0
+          ? resolve()
+          : reject(new Error(`tar failed (${code}): ${stderr.trim()}`)),
+      );
     });
     // dumpDataDir writes the contents of pg/, not a pg/ directory, so the extracted
     // entries are the database itself and move up one level into place.
     const extracted = await readdir(staging);
     if (!extracted.includes('PG_VERSION')) {
-      throw new Error('That archive does not contain a PostgreSQL data directory.');
+      throw new Error(
+        'That archive does not contain a PostgreSQL data directory.',
+      );
     }
     let stagedClient: PGlite | undefined;
     let validationError: unknown;
@@ -114,7 +152,10 @@ export async function restoreInto(targetDir: string, archive: Uint8Array): Promi
       }
     }
     if (validationError) {
-      throw new Error('That archive contains a PostgreSQL data directory that cannot be opened or read.', { cause: validationError });
+      throw new Error(
+        'That archive contains a PostgreSQL data directory that cannot be opened or read.',
+        { cause: validationError },
+      );
     }
     await rm(targetDir, { recursive: true, force: true });
     await rename(staging, targetDir);
@@ -125,7 +166,8 @@ export async function restoreInto(targetDir: string, archive: Uint8Array): Promi
 }
 
 /** Backup file naming, shared by the CLI and the running app so they cannot disagree. */
-export const BACKUP_FILE_PATTERN = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
+export const BACKUP_FILE_PATTERN =
+  /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/;
 
 /**
  * Write a backup and prune old ones.
@@ -136,9 +178,14 @@ export const BACKUP_FILE_PATTERN = /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d
 export async function backupAndPrune(dir: string, keep = 7): Promise<string> {
   await backup(dir);
   const entries = await readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(entries
-    .filter((entry) => entry.isFile() && BACKUP_FILE_PATTERN.test(entry.name))
-    .map(async (entry) => ({ name: entry.name, mtime: (await stat(path.join(dir, entry.name))).mtimeMs })));
+  const files = await Promise.all(
+    entries
+      .filter((entry) => entry.isFile() && BACKUP_FILE_PATTERN.test(entry.name))
+      .map(async (entry) => ({
+        name: entry.name,
+        mtime: (await stat(path.join(dir, entry.name))).mtimeMs,
+      })),
+  );
   const sorted = files.sort((a, b) => b.mtime - a.mtime);
   for (const old of sorted.slice(keep)) await rm(path.join(dir, old.name));
   return sorted[0]?.name ?? '';

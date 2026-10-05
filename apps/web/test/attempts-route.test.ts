@@ -30,7 +30,9 @@ const valid = {
 
 function rawPost(body: string) {
   return new NextRequest('http://127.0.0.1:8790/api/attempts', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body,
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
   });
 }
 
@@ -48,35 +50,71 @@ describe('POST /api/attempts', () => {
   it('records an answer and reports progress', async () => {
     const response = await POST(post(valid));
     expect(response.status).toBe(201);
-    expect(await response.json()).toMatchObject({ ok: true, status: 'in_progress' });
+    expect(await response.json()).toMatchObject({
+      ok: true,
+      status: 'in_progress',
+    });
 
     const db = await getDb();
     const stored = await db.select().from(schema.attempts);
     expect(stored).toHaveLength(1);
-    expect(stored[0]).toMatchObject({ course: 'psychology', topicId: '1.1', questionId: 'psychology-1.1-q01', correct: true });
+    expect(stored[0]).toMatchObject({
+      course: 'psychology',
+      topicId: '1.1',
+      questionId: 'psychology-1.1-q01',
+      correct: true,
+    });
     expect(stored[0]!.answer).toMatchObject({ value: 'A' });
   });
 
   it('returns the reveal for a multiple-choice answer: verdict, key and rationales', async () => {
     const wrong = await (await POST(post({ ...valid, answer: 'C' }))).json();
     expect(wrong.correct).toBe(false);
-    expect(wrong.reveal).toMatchObject({ kind: 'mcq', correct: false, answer: 'A' });
-    expect(Object.keys(wrong.reveal.rationales).sort()).toEqual(['A', 'B', 'C', 'D']);
-    expect(wrong.reveal.rationales.A).toBe('Yes: shared genes despite different environments point to a genetic influence.');
+    expect(wrong.reveal).toMatchObject({
+      kind: 'mcq',
+      correct: false,
+      answer: 'A',
+    });
+    expect(Object.keys(wrong.reveal.rationales).sort()).toEqual([
+      'A',
+      'B',
+      'C',
+      'D',
+    ]);
+    expect(wrong.reveal.rationales.A).toBe(
+      'Yes: shared genes despite different environments point to a genetic influence.',
+    );
 
-    const right = await (await POST(post({ ...valid, questionId: 'psychology-1.1-q01', answer: 'A' }))).json();
-    expect(right.reveal).toMatchObject({ kind: 'mcq', correct: true, answer: 'A' });
+    const right = await (
+      await POST(
+        post({ ...valid, questionId: 'psychology-1.1-q01', answer: 'A' }),
+      )
+    ).json();
+    expect(right.reveal).toMatchObject({
+      kind: 'mcq',
+      correct: true,
+      answer: 'A',
+    });
   });
 
   it('returns the rubric for a free-response answer', async () => {
-    const response = await POST(post({ ...valid, questionId: 'psychology-1.1-q09', answer: 'My working' }));
+    const response = await POST(
+      post({
+        ...valid,
+        questionId: 'psychology-1.1-q09',
+        answer: 'My working',
+      }),
+    );
     expect(response.status).toBe(201);
     const body = await response.json();
     expect(body.attemptId).toMatch(/^[0-9a-f-]{36}$/i);
     expect(body.correct).toBeNull();
     expect(body.reveal.kind).toBe('frq');
     expect(body.reveal.rubric.length).toBeGreaterThan(0);
-    expect(body.reveal.rubric[0]).toEqual({ points: expect.any(Number), criterion: expect.any(String) });
+    expect(body.reveal.rubric[0]).toEqual({
+      points: expect.any(Number),
+      criterion: expect.any(String),
+    });
   });
 
   it('does not reveal anything for a rejected answer', async () => {
@@ -93,7 +131,14 @@ describe('POST /api/attempts', () => {
   });
 
   it('keeps a free-text answer with no correctness claim', async () => {
-    const response = await POST(post({ ...valid, questionId: 'psychology-1.1-q09', answer: 'My working is ...', correct: undefined }));
+    const response = await POST(
+      post({
+        ...valid,
+        questionId: 'psychology-1.1-q09',
+        answer: 'My working is ...',
+        correct: undefined,
+      }),
+    );
     expect(response.status).toBe(201);
     const db = await getDb();
     const [stored] = await db.select().from(schema.attempts);
@@ -101,10 +146,18 @@ describe('POST /api/attempts', () => {
   });
 
   it('masters a topic only after enough correct answers', async () => {
-    for (const [questionId, answer] of [['q01', 'A'], ['q02', 'D'], ['q03', 'C']] as const) {
-      await POST(post({ ...valid, questionId: `psychology-1.1-${questionId}`, answer }));
+    for (const [questionId, answer] of [
+      ['q01', 'A'],
+      ['q02', 'D'],
+      ['q03', 'C'],
+    ] as const) {
+      await POST(
+        post({ ...valid, questionId: `psychology-1.1-${questionId}`, answer }),
+      );
     }
-    const fourth = await POST(post({ ...valid, questionId: 'psychology-1.1-q04', answer: 'B' }));
+    const fourth = await POST(
+      post({ ...valid, questionId: 'psychology-1.1-q04', answer: 'B' }),
+    );
     expect(await fourth.json()).toMatchObject({ status: 'mastered' });
   });
 
@@ -124,15 +177,38 @@ describe('POST /api/attempts', () => {
   });
 
   it('returns 400 for malformed JSON, empty and null bodies, and non-option answers', async () => {
-    for (const request of [rawPost('{'), rawPost(''), rawPost('null'), post({ ...valid, answer: 'Z' })]) {
+    for (const request of [
+      rawPost('{'),
+      rawPost(''),
+      rawPost('null'),
+      post({ ...valid, answer: 'Z' }),
+    ]) {
       expect((await POST(request)).status).toBe(400);
     }
   });
 
   it('returns 404 for syntactically valid unknown content ids', async () => {
-    expect((await POST(post({ ...valid, questionId: 'psychology-1.1-q99' }))).status).toBe(404);
-    expect((await POST(post({ ...valid, course: 'unknown-course', questionId: 'unknown-course-1.1-q01' }))).status).toBe(404);
-    expect((await POST(post({ ...valid, topicId: '9.9', questionId: 'psychology-9.9-q01' }))).status).toBe(404);
+    expect(
+      (await POST(post({ ...valid, questionId: 'psychology-1.1-q99' }))).status,
+    ).toBe(404);
+    expect(
+      (
+        await POST(
+          post({
+            ...valid,
+            course: 'unknown-course',
+            questionId: 'unknown-course-1.1-q01',
+          }),
+        )
+      ).status,
+    ).toBe(404);
+    expect(
+      (
+        await POST(
+          post({ ...valid, topicId: '9.9', questionId: 'psychology-9.9-q01' }),
+        )
+      ).status,
+    ).toBe(404);
   });
 
   it('rejects an oversized answer with 413 rather than storing it', async () => {
@@ -153,16 +229,35 @@ describe('POST /api/attempts', () => {
 
 describe('POST /api/flags', () => {
   it('accepts a question report', async () => {
-    const response = await flagPost(flag({ course: 'psychology', topicId: '1.1', questionId: 'psychology-1.1-q01', reason: 'The keyed answer is wrong.' }));
+    const response = await flagPost(
+      flag({
+        course: 'psychology',
+        topicId: '1.1',
+        questionId: 'psychology-1.1-q01',
+        reason: 'The keyed answer is wrong.',
+      }),
+    );
     expect(response.status).toBe(201);
     const db = await getDb();
     const [row] = await db.select().from(schema.contentFlags);
-    expect(row).toMatchObject({ course: 'psychology', topicId: '1.1', questionId: 'psychology-1.1-q01', createdBy: 'dev@local' });
+    expect(row).toMatchObject({
+      course: 'psychology',
+      topicId: '1.1',
+      questionId: 'psychology-1.1-q01',
+      createdBy: 'dev@local',
+    });
     expect(row!.youtubeId).toBeNull();
   });
 
   it('still accepts a video report', async () => {
-    const response = await flagPost(flag({ course: 'biology', topicId: '1.1', youtubeId: 'abc12345678', reason: 'Wrong video.' }));
+    const response = await flagPost(
+      flag({
+        course: 'biology',
+        topicId: '1.1',
+        youtubeId: 'abc12345678',
+        reason: 'Wrong video.',
+      }),
+    );
     expect(response.status).toBe(201);
   });
 
@@ -170,10 +265,22 @@ describe('POST /api/flags', () => {
     for (const body of [
       { course: 'psychology', topicId: '1.1', reason: 'No target.' },
       { course: 'psychology', topicId: '1.1', questionId: 'q1', reason: '   ' },
-      { course: 'psychology', topicId: 'bad', questionId: 'q1', reason: 'Bad topic.' },
-      { course: 'psychology', topicId: '1.1', questionId: 7, reason: 'Bad id.' },
+      {
+        course: 'psychology',
+        topicId: 'bad',
+        questionId: 'q1',
+        reason: 'Bad topic.',
+      },
+      {
+        course: 'psychology',
+        topicId: '1.1',
+        questionId: 7,
+        reason: 'Bad id.',
+      },
     ]) {
-      expect((await flagPost(flag(body))).status, JSON.stringify(body)).toBe(400);
+      expect((await flagPost(flag(body))).status, JSON.stringify(body)).toBe(
+        400,
+      );
     }
   });
 });

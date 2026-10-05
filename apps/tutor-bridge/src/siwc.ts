@@ -32,7 +32,11 @@ export function createPkce(): Pkce {
   };
 }
 
-export function authorizeUrl(clientId: string, redirectUri: string, pkce: Pkce): string {
+export function authorizeUrl(
+  clientId: string,
+  redirectUri: string,
+  pkce: Pkce,
+): string {
   const url = new URL(AUTHORIZE_URL);
   url.searchParams.set('response_type', 'code');
   url.searchParams.set('client_id', clientId);
@@ -46,7 +50,10 @@ export function authorizeUrl(clientId: string, redirectUri: string, pkce: Pkce):
 }
 
 /** Constant-time compare, so a wrong state cannot be probed a character at a time. */
-export function stateMatches(expected: string, received: string | null): boolean {
+export function stateMatches(
+  expected: string,
+  received: string | null,
+): boolean {
   if (received === null) return false;
   const a = createHash('sha256').update(expected).digest();
   const b = createHash('sha256').update(received).digest();
@@ -65,24 +72,36 @@ export type TokenResponse = {
 };
 
 export function toStoredToken(response: TokenResponse): StoredToken {
-  if (!response.access_token) throw new Error('Token response had no access_token');
+  if (!response.access_token)
+    throw new Error('Token response had no access_token');
   const stored: StoredToken = { accessToken: response.access_token };
   if (response.refresh_token) stored.refreshToken = response.refresh_token;
-  if (typeof response.expires_in === 'number') stored.expiresAt = Date.now() + response.expires_in * 1000;
+  if (typeof response.expires_in === 'number')
+    stored.expiresAt = Date.now() + response.expires_in * 1000;
   return stored;
 }
 
-async function postToken(body: URLSearchParams, fetchImpl: typeof fetch = fetch): Promise<TokenResponse> {
+async function postToken(
+  body: URLSearchParams,
+  fetchImpl: typeof fetch = fetch,
+): Promise<TokenResponse> {
   const response = await fetchImpl(TOKEN_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body,
   });
-  if (!response.ok) throw new Error(`Token endpoint refused the exchange: ${response.status}`);
-  return await response.json() as TokenResponse;
+  if (!response.ok)
+    throw new Error(`Token endpoint refused the exchange: ${response.status}`);
+  return (await response.json()) as TokenResponse;
 }
 
-export async function exchangeCode(input: { clientId: string; code: string; verifier: string; loginPort: number; fetchImpl?: typeof fetch }): Promise<StoredToken> {
+export async function exchangeCode(input: {
+  clientId: string;
+  code: string;
+  verifier: string;
+  loginPort: number;
+  fetchImpl?: typeof fetch;
+}): Promise<StoredToken> {
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
     client_id: input.clientId,
@@ -98,7 +117,11 @@ export async function exchangeCode(input: { clientId: string; code: string; veri
  * Some providers rotate on every refresh and some do not, so replacing blindly can
  * strand a session that was working.
  */
-export async function refresh(input: { clientId: string; current: StoredToken; fetchImpl?: typeof fetch }): Promise<StoredToken> {
+export async function refresh(input: {
+  clientId: string;
+  current: StoredToken;
+  fetchImpl?: typeof fetch;
+}): Promise<StoredToken> {
   if (!input.current.refreshToken) throw new Error('No refresh token stored');
   const body = new URLSearchParams({
     grant_type: 'refresh_token',
@@ -107,25 +130,44 @@ export async function refresh(input: { clientId: string; current: StoredToken; f
   });
   const response = await postToken(body, input.fetchImpl);
   const next = toStoredToken(response);
-  return { ...next, refreshToken: next.refreshToken ?? input.current.refreshToken };
+  return {
+    ...next,
+    refreshToken: next.refreshToken ?? input.current.refreshToken,
+  };
 }
 
 /** Refresh only when the token is missing or close to expiry. */
 let refreshInFlight: Promise<StoredToken> | null = null;
 
-async function refreshOnce(input: { clientId: string; tokenPath: string; current: StoredToken; fetchImpl?: typeof fetch }): Promise<StoredToken> {
+async function refreshOnce(input: {
+  clientId: string;
+  tokenPath: string;
+  current: StoredToken;
+  fetchImpl?: typeof fetch;
+}): Promise<StoredToken> {
   if (refreshInFlight) return refreshInFlight;
-  refreshInFlight = refresh({ clientId: input.clientId, current: input.current, fetchImpl: input.fetchImpl })
+  refreshInFlight = refresh({
+    clientId: input.clientId,
+    current: input.current,
+    fetchImpl: input.fetchImpl,
+  })
     .then((next) => {
       writeToken(input.tokenPath, next);
       return next;
     })
-    .finally(() => { refreshInFlight = null; });
+    .finally(() => {
+      refreshInFlight = null;
+    });
   return refreshInFlight;
 }
 
 /** Refresh after an upstream 401, unless another request already replaced the token. */
-export async function refreshTokenAfterUnauthorized(input: { clientId: string; tokenPath: string; usedAccessToken: string; fetchImpl?: typeof fetch }): Promise<StoredToken | null> {
+export async function refreshTokenAfterUnauthorized(input: {
+  clientId: string;
+  tokenPath: string;
+  usedAccessToken: string;
+  fetchImpl?: typeof fetch;
+}): Promise<StoredToken | null> {
   const current = readToken(input.tokenPath);
   if (!current) return null;
   if (current.accessToken !== input.usedAccessToken) return current;
@@ -141,7 +183,11 @@ export async function ensureFreshToken(input: {
   const current = readToken(input.tokenPath);
   if (!current) return null;
   const skew = 120_000;
-  if (current.expiresAt !== undefined && current.expiresAt - skew > (input.now ?? Date.now())) return current;
+  if (
+    current.expiresAt !== undefined &&
+    current.expiresAt - skew > (input.now ?? Date.now())
+  )
+    return current;
   // Another caller may have completed a refresh after our initial read.
   if (refreshInFlight) return refreshInFlight;
   const latest = readToken(input.tokenPath);

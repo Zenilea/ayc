@@ -5,6 +5,8 @@
   "packageManager": "pnpm@12.8.1",
   "scripts": {
     "lint": "pnpm -r --workspace-concurrency=1 lint",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
     "typecheck": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm -r --workspace-concurrency=1 typecheck",
     "test": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
     "build": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm --filter @ayc/web build",

@@ -2,41 +2,89 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
 import { fileURLToPath } from 'node:url';
-import { CourseSchema, TopicSchema, QuestionSchema, assertUniqueFlashcardIds, type Topic } from '../src/schema.js';
+import {
+  CourseSchema,
+  TopicSchema,
+  QuestionSchema,
+  assertUniqueFlashcardIds,
+  type Topic,
+} from '../src/schema.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
 const questionsRoot = path.join(root, 'questions');
 let failed = false;
-const rows: { course: string; units: number; topics: number; questions: number }[] = [];
-for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter((d) => d.isDirectory())) {
+const rows: {
+  course: string;
+  units: number;
+  topics: number;
+  questions: number;
+}[] = [];
+for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
+  (d) => d.isDirectory(),
+)) {
   try {
-    const course = CourseSchema.parse(YAML.parse(await readFile(path.join(coursesRoot, dir.name, 'course.yaml'), 'utf8')));
+    const course = CourseSchema.parse(
+      YAML.parse(
+        await readFile(path.join(coursesRoot, dir.name, 'course.yaml'), 'utf8'),
+      ),
+    );
     let topics = 0;
     const courseTopics: Topic[] = [];
     for (const unit of course.units) {
-      const topicDir = path.join(coursesRoot, course.slug, 'units', String(unit.number), 'topics');
+      const topicDir = path.join(
+        coursesRoot,
+        course.slug,
+        'units',
+        String(unit.number),
+        'topics',
+      );
       try {
-        for (const file of (await readdir(topicDir)).filter((f) => /\.ya?ml$/.test(f))) {
-          const topic = TopicSchema.parse(YAML.parse(await readFile(path.join(topicDir, file), 'utf8')));
+        for (const file of (await readdir(topicDir)).filter((f) =>
+          /\.ya?ml$/.test(f),
+        )) {
+          const topic = TopicSchema.parse(
+            YAML.parse(await readFile(path.join(topicDir, file), 'utf8')),
+          );
           courseTopics.push(topic);
           topics++;
         }
-      } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+      }
     }
     assertUniqueFlashcardIds(courseTopics);
     let questions = 0;
     const qdir = path.join(questionsRoot, course.slug);
     try {
-      for (const file of (await readdir(qdir)).filter((f) => f.endsWith('.json'))) {
-        const parsed = JSON.parse(await readFile(path.join(qdir, file), 'utf8')) as unknown;
+      for (const file of (await readdir(qdir)).filter((f) =>
+        f.endsWith('.json'),
+      )) {
+        const parsed = JSON.parse(
+          await readFile(path.join(qdir, file), 'utf8'),
+        ) as unknown;
         const values = Array.isArray(parsed) ? parsed : [parsed];
-        for (const value of values) { QuestionSchema.parse(value); questions++; }
+        for (const value of values) {
+          QuestionSchema.parse(value);
+          questions++;
+        }
       }
-    } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
-    rows.push({ course: course.title, units: course.units.length, topics, questions });
-  } catch (error) { failed = true; console.error(`${dir.name}: ${String(error)}`); }
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
+    rows.push({
+      course: course.title,
+      units: course.units.length,
+      topics,
+      questions,
+    });
+  } catch (error) {
+    failed = true;
+    console.error(`${dir.name}: ${String(error)}`);
+  }
 }
 console.table(rows);
-console.log(`${rows.length} courses, ${rows.reduce((n,r)=>n+r.units,0)} units, ${rows.reduce((n,r)=>n+r.topics,0)} topics, ${rows.reduce((n,r)=>n+r.questions,0)} questions`);
+console.log(
+  `${rows.length} courses, ${rows.reduce((n, r) => n + r.units, 0)} units, ${rows.reduce((n, r) => n + r.topics, 0)} topics, ${rows.reduce((n, r) => n + r.questions, 0)} questions`,
+);
 if (failed) process.exitCode = 1;

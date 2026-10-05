@@ -5,20 +5,33 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 
-const migrationsFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
+const migrationsFolder = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../migrations',
+);
 
 describe('migrations applied to a fresh database', () => {
   it('creates unique, user-owned FRQ grades with a user/time index', async () => {
     const client = new PGlite();
     try {
       await migrate(drizzle(client), { migrationsFolder });
-      const constraints = await client.query<{ conname: string; target: string; confdeltype: string }>(`
+      const constraints = await client.query<{
+        conname: string;
+        target: string;
+        confdeltype: string;
+      }>(`
         select conname, confrelid::regclass::text as target, confdeltype
           from pg_constraint where conrelid = 'frq_grades'::regclass order by conname`);
-      expect(constraints.rows.map((row) => [row.target, row.confdeltype])).toContainEqual(['attempts', 'c']);
+      expect(
+        constraints.rows.map((row) => [row.target, row.confdeltype]),
+      ).toContainEqual(['attempts', 'c']);
       expect(constraints.rows.some((row) => row.target === 'users')).toBe(true);
-      const indexes = await client.query<{ indexname: string }>(`select indexname from pg_indexes where tablename = 'frq_grades'`);
-      expect(indexes.rows.map((row) => row.indexname)).toContain('frq_grades_user_created_idx');
+      const indexes = await client.query<{ indexname: string }>(
+        `select indexname from pg_indexes where tablename = 'frq_grades'`,
+      );
+      expect(indexes.rows.map((row) => row.indexname)).toContain(
+        'frq_grades_user_created_idx',
+      );
     } finally {
       await client.close();
     }
@@ -32,14 +45,25 @@ describe('migrations applied to a fresh database', () => {
         select conname, confrelid::regclass::text as target
           from pg_constraint
          where conrelid = 'review_cards'::regclass and contype = 'f'`);
-      expect(fk.rows).toEqual([{ conname: 'review_cards_user_id_users_id_fk', target: 'users' }]);
+      expect(fk.rows).toEqual([
+        { conname: 'review_cards_user_id_users_id_fk', target: 'users' },
+      ]);
 
-      const columns = await client.query<{ column_name: string; data_type: string }>(`
+      const columns = await client.query<{
+        column_name: string;
+        data_type: string;
+      }>(`
         select column_name, data_type from information_schema.columns
          where table_name = 'review_cards' and column_name in ('stability', 'difficulty') order by column_name`);
-      expect(columns.rows.map((row) => row.data_type)).toEqual(['double precision', 'double precision']);
+      expect(columns.rows.map((row) => row.data_type)).toEqual([
+        'double precision',
+        'double precision',
+      ]);
 
-      const examColumns = await client.query<{ column_name: string; data_type: string }>(`
+      const examColumns = await client.query<{
+        column_name: string;
+        data_type: string;
+      }>(`
         select column_name, data_type from information_schema.columns
          where table_name = 'mock_exams' and column_name in ('question_ids', 'answers', 'deadline_at') order by column_name`);
       expect(examColumns.rows).toEqual([
@@ -49,13 +73,17 @@ describe('migrations applied to a fresh database', () => {
       ]);
       const openExamIndex = await client.query<{ indexname: string }>(`
         select indexname from pg_indexes where tablename = 'mock_exams' and indexname = 'mock_exams_one_open_per_scope'`);
-      expect(openExamIndex.rows).toEqual([{ indexname: 'mock_exams_one_open_per_scope' }]);
+      expect(openExamIndex.rows).toEqual([
+        { indexname: 'mock_exams_one_open_per_scope' },
+      ]);
 
       // The constraint must actually bite, not merely exist.
-      await expect(client.query(
-        `insert into review_cards (user_id, course, topic_id, question_id)
+      await expect(
+        client.query(
+          `insert into review_cards (user_id, course, topic_id, question_id)
          values (gen_random_uuid(), 'psychology', '1.1', 'q')`,
-      )).rejects.toThrow(/foreign key/i);
+        ),
+      ).rejects.toThrow(/foreign key/i);
     } finally {
       await client.close();
     }

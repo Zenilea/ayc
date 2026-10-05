@@ -26,6 +26,7 @@ The study site is ready for real use. A tutor that runs on the owner's own AI pl
 0.2.0 was cut but never tagged or deployed; its changes ship in this release.
 
 ### Added
+
 - The tutor. A token-holding bridge (`apps/tutor-bridge`) signs in with a ChatGPT plan through PKCE (login on 8792, API on 8791), and the tutor dock on topic pages runs the tool loop in five modes. Tutor threads, messages and misconceptions are stored per owner.
 - The tutor bridge runs as its own LaunchAgent, `ai.ayc.tutor`.
 - A review queue. Wrong answers become review cards on an FSRS-style schedule, and due cards are answered inline on `/review` through the same save path as practice.
@@ -35,6 +36,7 @@ The study site is ready for real use. A tutor that runs on the owner's own AI pl
 - `docs/security.md`: the threat model, the controls, and the accepted risks.
 
 ### Changed
+
 - Identity is read from each request's own headers everywhere, and auth fails closed. `dev` applies only when `AUTH_MODE` is `dev` or unset outside production; in a production build every other value, including `dev`, locks the app.
 - The request gate moved to `apps/web/src/proxy.ts`, the Next.js 16 convention. The old `apps/web/middleware.ts` was only picked up by `next build`, so `next dev` and the dev e2e project never ran the gate.
 - Answer keys, rationales and rubrics are no longer sent with the page. The server computes correctness from the bank and returns the reveal in the attempt response once the answer is saved.
@@ -46,6 +48,7 @@ The study site is ready for real use. A tutor that runs on the owner's own AI pl
 - Each e2e spec runs as its own user, and a second Playwright project tests the standalone build in Tailscale mode on port 8796.
 
 ### Fixed
+
 - CI run 37216811478 was red because the e2e specs shared one database user. Each spec now has its own.
 - Practice saves check the response and offer a retry instead of dropping an answer silently.
 - `ayc restore --force` deleted the live database before checking the archive. It now restores into a staging directory, opens the staged database and queries it, and only then swaps it in, keeping the previous database as `pg.pre-restore-<timestamp>`.
@@ -54,6 +57,7 @@ The study site is ready for real use. A tutor that runs on the owner's own AI pl
 - Tutor bridge: an upstream timeout with a typed error event, one token refresh and retry on 401, and atomic `0600` token writes.
 
 ### Security
+
 - Writes to `/api/*` must send `content-type: application/json` (otherwise 415) and are refused (403) on a cross-site `Sec-Fetch-Site`, a `null` `Origin`, or an `Origin` that does not match the request's own host and port.
 - A Host allowlist against DNS rebinding: the web app accepts loopback names, `*.ts.net` and the `AYC_PUBLIC_URL` host, the bridge accepts loopback names only, and anything else gets 421.
 - Every response carries `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: same-origin`.
@@ -65,6 +69,7 @@ The study site is ready for real use. A tutor that runs on the owner's own AI pl
 - CI runs with `permissions: contents: read` and pins every action by commit SHA.
 
 ### Removed
+
 - `GET` and `POST /api/review`, unreachable once due cards are answered inline.
 
 ## [0.2.0] - 2026-10-02
@@ -77,6 +82,7 @@ answers, and reports progress back.
 It also fixes a CI workflow that had never once succeeded.
 
 ### Added
+
 - Phase 4 practice UI: every topic page renders its question bank as eight multiple-choice items with per-option rationales, plus two free-response items with the rubric revealed on demand or saved to check later.
 - Recorded practice attempts with instant marking, "check later" for free response, and a topic progress status that advances to mastered at four correct answers and never moves backwards.
 - Answers are restored on reload, so a refresh no longer shows a solved set as unanswered.
@@ -89,6 +95,7 @@ It also fixes a CI workflow that had never once succeeded.
 - YouTube discovery and idempotent content promotion scripts, with an allowlisted channel configuration.
 
 ### Fixed
+
 - CI has failed on every run since it was added: `setup-node` with `cache: pnpm` shells out to pnpm before it is installed. pnpm is now installed before the Node setup step, and the first fully green run has been observed.
 - Unit tests could open the real database, because each test file set the data directory itself and a file that forgot fell through to the default directory. That default is the same one the running production app uses, since the installed LaunchAgent does not override it, so a failing run wrote test attempt rows into the live database. The data directory is now set in vitest config for both packages and an `afterAll` guard fails the run if the suite is pointed anywhere but memory.
 - The course page hardcoded "0% explored" and "Start anywhere" regardless of what had been answered. Both are now derived from recorded attempts.
@@ -100,18 +107,22 @@ It also fixes a CI workflow that had never once succeeded.
 ## [0.1.0] - 2026-10-01
 
 ### Added
+
 - Phase 2: full unit and topic structure for AP Physics 1, AP Biology, AP Calculus BC and AP Psychology (249 topics, exam weights, paraphrased objectives, key ideas) from the official Course and Exam Descriptions.
 
 ### Added
+
 - Phase 1 learning UI: shared tokenized design system, responsive shell, course and unit paths, topic and practice views, and friendly placeholders across all 31 units.
 - Added the AP Psychology 1.1 sample topic, KaTeX key-idea rendering, cached YouTube metadata support, progress stubs, and accessibility/navigation coverage.
 
 ## [0.0.1] - 2026-10-01
 
 ### Added
+
 - Phase 0 workspace, route skeleton, course catalog, content validation, embedded database, CI, and architecture documentation.
 
 ### Operations
+
 - Add Mac Mini install, deploy, health-check, backup, and nightly documentation-sync tooling with LaunchAgents.
 - Run the web app from its standalone Next.js output with static assets copied into the traced app directory.
 - Set the initial workspace and web app version to 0.0.1.

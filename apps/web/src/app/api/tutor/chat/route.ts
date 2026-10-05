@@ -1,5 +1,12 @@
 import { getCourse, getTopic, getUnit } from '@ayc/content';
-import { ensureUser, getUserThread, openThread, recordMessage, threadHistory, topicSummaries } from '@ayc/db';
+import {
+  ensureUser,
+  getUserThread,
+  openThread,
+  recordMessage,
+  threadHistory,
+  topicSummaries,
+} from '@ayc/db';
 import { isTutorMode, type TutorMode } from '@/lib/tutor/modes';
 import { identity, isAuthorized } from '@/lib/auth';
 import { describeContext, systemPrompt } from '@/lib/tutor/prompt';
@@ -10,7 +17,8 @@ import { NextRequest } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 const encoder = new TextEncoder();
-const threadIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const threadIdPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function frame(event: unknown): Uint8Array {
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
@@ -19,8 +27,12 @@ function frame(event: unknown): Uint8Array {
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
 
-  const body = await request.json().catch(() => null) as {
-    course?: unknown; topicId?: unknown; mode?: unknown; message?: unknown; threadId?: unknown;
+  const body = (await request.json().catch(() => null)) as {
+    course?: unknown;
+    topicId?: unknown;
+    mode?: unknown;
+    message?: unknown;
+    threadId?: unknown;
   } | null;
 
   const courseSlug = typeof body?.course === 'string' ? body.course : '';
@@ -29,26 +41,39 @@ export async function POST(request: NextRequest) {
   const mode: TutorMode = isTutorMode(body?.mode) ? body.mode : 'explain';
 
   if (!courseSlug || !/^\d+\.\d+$/.test(topicId) || message.length === 0) {
-    return Response.json({ error: 'course, topicId and a message are required' }, { status: 400 });
+    return Response.json(
+      { error: 'course, topicId and a message are required' },
+      { status: 400 },
+    );
   }
-  const requestedThreadId = typeof body?.threadId === 'string' && body.threadId.length > 0
-    ? body.threadId
-    : undefined;
+  const requestedThreadId =
+    typeof body?.threadId === 'string' && body.threadId.length > 0
+      ? body.threadId
+      : undefined;
   if (requestedThreadId && !threadIdPattern.test(requestedThreadId)) {
     return Response.json({ error: 'Invalid threadId' }, { status: 400 });
   }
-  if (message.length > 4_000) return Response.json({ error: 'Message too long' }, { status: 413 });
+  if (message.length > 4_000)
+    return Response.json({ error: 'Message too long' }, { status: 413 });
 
   const course = await getCourse(courseSlug);
   const topic = course ? await getTopic(course, topicId) : undefined;
-  if (!course || !topic) return Response.json({ error: 'Unknown course or topic' }, { status: 404 });
+  if (!course || !topic)
+    return Response.json({ error: 'Unknown course or topic' }, { status: 404 });
 
   const user = await ensureUser(await identity(request));
   // Topics answered at least twice and scored below 70% are the ones worth naming.
   // A single unlucky answer should not be presented to the student as a weakness.
   const weak = (await topicSummaries(user.id, courseSlug))
-    .filter((summary) => summary.answered >= 2 && summary.correct / summary.answered < 0.7)
-    .map((summary) => ({ topicId: summary.topicId, correct: summary.correct, answered: summary.answered }));
+    .filter(
+      (summary) =>
+        summary.answered >= 2 && summary.correct / summary.answered < 0.7,
+    )
+    .map((summary) => ({
+      topicId: summary.topicId,
+      correct: summary.correct,
+      answered: summary.answered,
+    }));
 
   let threadId: string;
   if (requestedThreadId) {
@@ -58,7 +83,9 @@ export async function POST(request: NextRequest) {
     }
     threadId = thread.id;
   } else {
-    threadId = (await openThread(user.id, { course: courseSlug, topicId, mode })).id;
+    threadId = (
+      await openThread(user.id, { course: courseSlug, topicId, mode })
+    ).id;
   }
 
   const history = await threadHistory(threadId, 12);
@@ -68,7 +95,8 @@ export async function POST(request: NextRequest) {
     context: describeContext({
       courseTitle: course.title,
       unitNumber,
-      unitTitle: (await getUnit(course, unitNumber))?.title ?? `Unit ${unitNumber}`,
+      unitTitle:
+        (await getUnit(course, unitNumber))?.title ?? `Unit ${unitNumber}`,
       topicId: topic.id,
       topicTitle: topic.title,
       objectives: topic.objectives,
@@ -84,9 +112,11 @@ export async function POST(request: NextRequest) {
   try {
     provider = providerFor(resolveProvider());
   } catch (failure) {
-    const message = failure instanceof Error && failure.message.startsWith('Invalid AYC_GEMINI_MODEL')
-      ? failure.message
-      : 'The tutor could not reach Gemini.';
+    const message =
+      failure instanceof Error &&
+      failure.message.startsWith('Invalid AYC_GEMINI_MODEL')
+        ? failure.message
+        : 'The tutor could not reach Gemini.';
     return Response.json({ error: message }, { status: 503 });
   }
   const stream = new ReadableStream<Uint8Array>({
@@ -96,7 +126,10 @@ export async function POST(request: NextRequest) {
         const result = await runTutorLoop({
           provider,
           system,
-          history: history.map((turn) => ({ role: turn.role, content: turn.content })),
+          history: history.map((turn) => ({
+            role: turn.role,
+            content: turn.content,
+          })),
           message,
           toolContext: { userId: user.id, course: courseSlug, topicId },
           onEvent: send,
@@ -105,14 +138,35 @@ export async function POST(request: NextRequest) {
           threadId,
           role: 'assistant',
           content: result.text,
-          toolResults: result.toolCalls.map((call) => ({ name: call.name, ok: call.ok })),
+          toolResults: result.toolCalls.map((call) => ({
+            name: call.name,
+            ok: call.ok,
+          })),
         });
-        controller.enqueue(frame({ type: 'final', text: result.text, threadId, provider: provider.name }));
+        controller.enqueue(
+          frame({
+            type: 'final',
+            text: result.text,
+            threadId,
+            provider: provider.name,
+          }),
+        );
       } catch (failure) {
         // Providers redact upstream failures before they reach this route.
         const reason = (failure as Error).message;
-        await recordMessage({ threadId, role: 'assistant', content: `Tutor error: ${reason}` });
-        controller.enqueue(frame({ type: 'final', text: `Sorry, that did not work: ${reason}`, threadId, provider: provider.name }));
+        await recordMessage({
+          threadId,
+          role: 'assistant',
+          content: `Tutor error: ${reason}`,
+        });
+        controller.enqueue(
+          frame({
+            type: 'final',
+            text: `Sorry, that did not work: ${reason}`,
+            threadId,
+            provider: provider.name,
+          }),
+        );
       } finally {
         controller.close();
       }
@@ -137,5 +191,8 @@ export async function POST(request: NextRequest) {
  */
 export async function GET() {
   const choice = resolveProvider();
-  return Response.json({ provider: choice.kind, bridgeConfigured: choice.kind === 'siwc' });
+  return Response.json({
+    provider: choice.kind,
+    bridgeConfigured: choice.kind === 'siwc',
+  });
 }

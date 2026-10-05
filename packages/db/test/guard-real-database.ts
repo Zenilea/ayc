@@ -9,7 +9,10 @@ import { getDb } from '../src/index.js';
  * first use and a test may be what opens it.
  */
 afterAll(async () => {
-  expect(process.env.AYC_DATA_DIR, 'tests must not use the real data directory').toBe('memory');
+  expect(
+    process.env.AYC_DATA_DIR,
+    'tests must not use the real data directory',
+  ).toBe('memory');
 
   // Touching getDb() here is safe: by this point it is already resolved, and if no
   // test opened a database at all this stays an in-memory one.

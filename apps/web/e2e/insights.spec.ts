@@ -3,7 +3,9 @@ import { saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'insights@e2e.test' } });
 
-test('an answer appears in insights, the four-course plan, and topic search', async ({ page }) => {
+test('an answer appears in insights, the four-course plan, and topic search', async ({
+  page,
+}) => {
   await page.goto('/c/psychology/u/1/t/1.1/practice');
   const firstQuestion = page.locator('article').first();
   await saveAfter(page, () => firstQuestion.getByRole('radio').first().check());
@@ -11,14 +13,22 @@ test('an answer appears in insights, the four-course plan, and topic search', as
   await page.goto('/me');
   await expect(page.getByRole('heading', { name: 'Accuracy' })).toBeVisible();
   await expect(page.getByText(/\d\/1 correct \(\d+%\)/).first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Practise these next' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Practise these next' }),
+  ).toBeVisible();
 
   await page.goto('/plan');
   await expect(page.getByRole('heading', { name: 'Study plan' })).toBeVisible();
-  await expect(page.locator('main section[aria-labelledby^="plan-"]')).toHaveCount(4);
+  await expect(
+    page.locator('main section[aria-labelledby^="plan-"]'),
+  ).toHaveCount(4);
 
-  await page.getByRole('searchbox', { name: 'Search courses and topics' }).fill('Interaction of Heredity and Environment');
+  await page
+    .getByRole('searchbox', { name: 'Search courses and topics' })
+    .fill('Interaction of Heredity and Environment');
   await page.getByRole('button', { name: 'Search' }).click();
   await expect(page).toHaveURL(/\/search\?q=/);
-  await expect(page.getByRole('link', { name: /Interaction of Heredity and Environment/ })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: /Interaction of Heredity and Environment/ }),
+  ).toBeVisible();
 });

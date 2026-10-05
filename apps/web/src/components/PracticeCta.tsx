@@ -11,7 +11,13 @@ import type { TopicSummary } from '@ayc/db';
  * attempts have no correctness value, so folding them into a percentage would
  * claim a score nobody assigned.
  */
-export function PracticeCta({ course, unit, topicId, total, summary }: {
+export function PracticeCta({
+  course,
+  unit,
+  topicId,
+  total,
+  summary,
+}: {
   course: string;
   unit: number;
   topicId: string;
@@ -40,18 +46,36 @@ export function PracticeCta({ course, unit, topicId, total, summary }: {
 
   const percentage = total === 0 ? 0 : Math.round((answered / total) * 100);
 
-  return <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-    <div>
-      <p className="font-display text-xl font-extrabold">{title}</p>
-      <p className="mt-1 text-sm text-muted">{detail}</p>
-      {started && (
-        <div className="mt-3 h-2 w-48 max-w-full overflow-hidden rounded-full bg-paper" role="progressbar" aria-valuenow={answered} aria-valuemin={0} aria-valuemax={total} aria-label={`${answered} of ${total} questions answered`}>
-          <div className="h-full rounded-full bg-ink" style={{ width: `${percentage}%` }} />
-        </div>
-      )}
+  return (
+    <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div>
+        <p className="font-display text-xl font-extrabold">{title}</p>
+        <p className="mt-1 text-sm text-muted">{detail}</p>
+        {started && (
+          <div
+            className="mt-3 h-2 w-48 max-w-full overflow-hidden rounded-full bg-paper"
+            role="progressbar"
+            aria-valuenow={answered}
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-label={`${answered} of ${total} questions answered`}
+          >
+            <div
+              className="h-full rounded-full bg-ink"
+              style={{ width: `${percentage}%` }}
+            />
+          </div>
+        )}
+      </div>
+      <Link
+        href={`/c/${course}/u/${unit}/t/${topicId}/practice`}
+        className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
+      >
+        {started ? 'Keep practising' : 'Practice this topic'}
+        <span className="ml-2" aria-hidden="true">
+          →
+        </span>
+      </Link>
     </div>
-    <Link href={`/c/${course}/u/${unit}/t/${topicId}/practice`} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700">
-      {started ? 'Keep practising' : 'Practice this topic'}<span className="ml-2" aria-hidden="true">→</span>
-    </Link>
-  </div>;
+  );
 }

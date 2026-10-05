@@ -1,21 +1,81 @@
 import { describe, expect, it } from 'vitest';
-import { assertUniqueFlashcardIds, CourseSchema, QuestionSchema, TopicSchema } from '../src/schema.js';
-const exam = { date: '2027-05-03', session: 'afternoon', sourceUrl: 'https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates' };
-const mockExam = { mcqCount: 60, minutes: 90, sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam' };
-const course = { slug: 'biology', title: 'AP Biology', accent: 'green', exam, mockExam, units: [] };
+import {
+  assertUniqueFlashcardIds,
+  CourseSchema,
+  QuestionSchema,
+  TopicSchema,
+} from '../src/schema.js';
+const exam = {
+  date: '2027-05-03',
+  session: 'afternoon',
+  sourceUrl:
+    'https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates',
+};
+const mockExam = {
+  mcqCount: 60,
+  minutes: 90,
+  sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam',
+};
+const course = {
+  slug: 'biology',
+  title: 'AP Biology',
+  accent: 'green',
+  exam,
+  mockExam,
+  units: [],
+};
 describe('content schemas', () => {
   it('rejects a missing or malformed exam date', () => {
-    expect(CourseSchema.safeParse({ ...course, exam: undefined }).success).toBe(false);
-    for (const date of ['2027-5-3', '2027-02-30', '2027-13-01', 'May 3 2027', '']) {
-      expect(CourseSchema.safeParse({ ...course, exam: { ...exam, date } }).success, date).toBe(false);
+    expect(CourseSchema.safeParse({ ...course, exam: undefined }).success).toBe(
+      false,
+    );
+    for (const date of [
+      '2027-5-3',
+      '2027-02-30',
+      '2027-13-01',
+      'May 3 2027',
+      '',
+    ]) {
+      expect(
+        CourseSchema.safeParse({ ...course, exam: { ...exam, date } }).success,
+        date,
+      ).toBe(false);
     }
-    expect(CourseSchema.safeParse({ ...course, exam: { ...exam, session: 'evening' } }).success).toBe(false);
-    expect(CourseSchema.safeParse({ ...course, exam: { ...exam, sourceUrl: 'nope' } }).success).toBe(false);
+    expect(
+      CourseSchema.safeParse({
+        ...course,
+        exam: { ...exam, session: 'evening' },
+      }).success,
+    ).toBe(false);
+    expect(
+      CourseSchema.safeParse({
+        ...course,
+        exam: { ...exam, sourceUrl: 'nope' },
+      }).success,
+    ).toBe(false);
     expect(CourseSchema.safeParse(course).success).toBe(true);
   });
   it('accepts a course and rejects invalid accent', () => {
-    expect(CourseSchema.safeParse({slug:'biology',title:'AP Biology',accent:'green',exam,mockExam,units:[{number:1,title:'Chemistry'}]}).success).toBe(true);
-    expect(CourseSchema.safeParse({slug:'biology',title:'AP Biology',accent:'red',exam,mockExam,units:[]}).success).toBe(false);
+    expect(
+      CourseSchema.safeParse({
+        slug: 'biology',
+        title: 'AP Biology',
+        accent: 'green',
+        exam,
+        mockExam,
+        units: [{ number: 1, title: 'Chemistry' }],
+      }).success,
+    ).toBe(true);
+    expect(
+      CourseSchema.safeParse({
+        slug: 'biology',
+        title: 'AP Biology',
+        accent: 'red',
+        exam,
+        mockExam,
+        units: [],
+      }).success,
+    ).toBe(false);
   });
   it('rejects invalid mock exam formats', () => {
     for (const invalid of [
@@ -23,24 +83,92 @@ describe('content schemas', () => {
       { ...mockExam, minutes: -1 },
       { ...mockExam, sourceUrl: 'not-a-url' },
     ]) {
-      expect(CourseSchema.safeParse({ ...course, mockExam: invalid }).success).toBe(false);
+      expect(
+        CourseSchema.safeParse({ ...course, mockExam: invalid }).success,
+      ).toBe(false);
     }
   });
   it('accepts topic and question records', () => {
-    expect(TopicSchema.safeParse({id:'1.2',title:'Topic',objectives:[],cedUrl:'https://example.com',keyIdeas:[],videos:[],practice:{official:[]}}).success).toBe(true);
-    expect(QuestionSchema.safeParse({id:'q1',topicId:'1.2',kind:'mcq',stem:'Which?',difficulty:2,source:'generated'}).success).toBe(true);
+    expect(
+      TopicSchema.safeParse({
+        id: '1.2',
+        title: 'Topic',
+        objectives: [],
+        cedUrl: 'https://example.com',
+        keyIdeas: [],
+        videos: [],
+        practice: { official: [] },
+      }).success,
+    ).toBe(true);
+    expect(
+      QuestionSchema.safeParse({
+        id: 'q1',
+        topicId: '1.2',
+        kind: 'mcq',
+        stem: 'Which?',
+        difficulty: 2,
+        source: 'generated',
+      }).success,
+    ).toBe(true);
   });
   it('validates flashcard ids, lengths, and course-wide uniqueness', () => {
-    const topic = { id: '1.2', title: 'Topic', objectives: [], cedUrl: 'https://example.com', keyIdeas: [], videos: [], practice: { official: [] } };
-    const card = { id: '1.2-water', front: 'Why is water polar?', back: 'Its bonds share electrons unequally.' };
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [card] }).success).toBe(true);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, id: '1.3-water' }] }).success).toBe(false);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, id: '1.2-Upper' }] }).success).toBe(false);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, front: '' }] }).success).toBe(false);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, front: 'x'.repeat(201) }] }).success).toBe(false);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, back: 'x'.repeat(401) }] }).success).toBe(false);
-    expect(TopicSchema.safeParse({ ...topic, flashcards: Array.from({ length: 13 }, (_, index) => ({ ...card, id: `1.2-${index}` })) }).success).toBe(false);
+    const topic = {
+      id: '1.2',
+      title: 'Topic',
+      objectives: [],
+      cedUrl: 'https://example.com',
+      keyIdeas: [],
+      videos: [],
+      practice: { official: [] },
+    };
+    const card = {
+      id: '1.2-water',
+      front: 'Why is water polar?',
+      back: 'Its bonds share electrons unequally.',
+    };
+    expect(
+      TopicSchema.safeParse({ ...topic, flashcards: [card] }).success,
+    ).toBe(true);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        flashcards: [{ ...card, id: '1.3-water' }],
+      }).success,
+    ).toBe(false);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        flashcards: [{ ...card, id: '1.2-Upper' }],
+      }).success,
+    ).toBe(false);
+    expect(
+      TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, front: '' }] })
+        .success,
+    ).toBe(false);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        flashcards: [{ ...card, front: 'x'.repeat(201) }],
+      }).success,
+    ).toBe(false);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        flashcards: [{ ...card, back: 'x'.repeat(401) }],
+      }).success,
+    ).toBe(false);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        flashcards: Array.from({ length: 13 }, (_, index) => ({
+          ...card,
+          id: `1.2-${index}`,
+        })),
+      }).success,
+    ).toBe(false);
     const parsed = TopicSchema.parse({ ...topic, flashcards: [card] });
-    expect(() => assertUniqueFlashcardIds([parsed, parsed])).toThrow(/Duplicate flashcard id/);
+    expect(() => assertUniqueFlashcardIds([parsed, parsed])).toThrow(
+      /Duplicate flashcard id/,
+    );
   });
 });

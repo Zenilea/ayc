@@ -2,12 +2,23 @@ import { describe, expect, it, vi, afterEach } from 'vitest';
 import { rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { authorizeUrl, createPkce, ensureFreshToken, redirectUri, SCOPES, stateMatches, toStoredToken } from '../src/siwc.js';
+import {
+  authorizeUrl,
+  createPkce,
+  ensureFreshToken,
+  redirectUri,
+  SCOPES,
+  stateMatches,
+  toStoredToken,
+} from '../src/siwc.js';
 import { readToken } from '../src/config.js';
 
 const dirs: string[] = [];
 function scratchDir(): string {
-  const dir = path.join(tmpdir(), `ayc-siwc-${Math.random().toString(16).slice(2)}`);
+  const dir = path.join(
+    tmpdir(),
+    `ayc-siwc-${Math.random().toString(16).slice(2)}`,
+  );
   dirs.push(dir);
   mkdirSync(dir, { recursive: true });
   return dir;
@@ -28,15 +39,26 @@ describe('PKCE', () => {
   });
 
   it('uses the S256 challenge method and a 127.0.0.1 loopback redirect', () => {
-    const url = new URL(authorizeUrl('client-1', redirectUri(8792), createPkce()));
-    expect(url.origin + url.pathname).toBe('https://auth.openai.com/oauth/authorize');
+    const url = new URL(
+      authorizeUrl('client-1', redirectUri(8792), createPkce()),
+    );
+    expect(url.origin + url.pathname).toBe(
+      'https://auth.openai.com/oauth/authorize',
+    );
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
-    expect(url.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:8792/auth/callback');
+    expect(url.searchParams.get('redirect_uri')).toBe(
+      'http://127.0.0.1:8792/auth/callback',
+    );
     expect(url.searchParams.get('scope')).toBe(SCOPES);
   });
 
   it('requests the scopes the plan usage needs', () => {
-    for (const scope of ['openid', 'offline_access', 'resource.invoke', 'chatgpt.tokens.use.direct']) {
+    for (const scope of [
+      'openid',
+      'offline_access',
+      'resource.invoke',
+      'chatgpt.tokens.use.direct',
+    ]) {
       expect(SCOPES.split(' ')).toContain(scope);
     }
   });
@@ -71,10 +93,26 @@ describe('refresh', () => {
     const { writeToken } = await import('../src/config.js');
     // Expired, and the provider returns a response with no refresh_token, which some
     // providers do. Replacing blindly here would strand a session that was working.
-    writeToken(target, { accessToken: 'old', refreshToken: 'keep-me', expiresAt: Date.now() - 1 });
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ access_token: 'new', expires_in: 3600 }), { status: 200, headers: { 'content-type': 'application/json' } })));
+    writeToken(target, {
+      accessToken: 'old',
+      refreshToken: 'keep-me',
+      expiresAt: Date.now() - 1,
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({ access_token: 'new', expires_in: 3600 }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          ),
+      ),
+    );
 
-    const next = await ensureFreshToken({ clientId: 'client-1', tokenPath: target });
+    const next = await ensureFreshToken({
+      clientId: 'client-1',
+      tokenPath: target,
+    });
     expect(next?.accessToken).toBe('new');
     expect(next?.refreshToken).toBe('keep-me');
   });
@@ -82,10 +120,26 @@ describe('refresh', () => {
   it('writes a refreshed token at 0600 and keeps the refresh token', async () => {
     const target = path.join(scratchDir(), 'tutor.json');
     const { writeToken } = await import('../src/config.js');
-    writeToken(target, { accessToken: 'old', refreshToken: 'keep-me', expiresAt: Date.now() - 1 });
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ access_token: 'new', expires_in: 3600 }), { status: 200, headers: { 'content-type': 'application/json' } })));
+    writeToken(target, {
+      accessToken: 'old',
+      refreshToken: 'keep-me',
+      expiresAt: Date.now() - 1,
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({ access_token: 'new', expires_in: 3600 }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          ),
+      ),
+    );
 
-    const next = await ensureFreshToken({ clientId: 'client-1', tokenPath: target });
+    const next = await ensureFreshToken({
+      clientId: 'client-1',
+      tokenPath: target,
+    });
     expect(next?.accessToken).toBe('new');
     expect(next?.refreshToken).toBe('keep-me');
     expect(readToken(target)?.accessToken).toBe('new');
@@ -94,11 +148,17 @@ describe('refresh', () => {
   it('does not call the network when the stored token is still fresh', async () => {
     const target = path.join(scratchDir(), 'tutor.json');
     const { writeToken } = await import('../src/config.js');
-    writeToken(target, { accessToken: 'still-good', expiresAt: Date.now() + 3_600_000 });
+    writeToken(target, {
+      accessToken: 'still-good',
+      expiresAt: Date.now() + 3_600_000,
+    });
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    const next = await ensureFreshToken({ clientId: 'client-1', tokenPath: target });
+    const next = await ensureFreshToken({
+      clientId: 'client-1',
+      tokenPath: target,
+    });
     expect(next?.accessToken).toBe('still-good');
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -107,17 +167,26 @@ describe('refresh', () => {
     const target = path.join(scratchDir(), 'tutor.json');
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    expect(await ensureFreshToken({ clientId: 'client-1', tokenPath: target })).toBeNull();
+    expect(
+      await ensureFreshToken({ clientId: 'client-1', tokenPath: target }),
+    ).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('shares one refresh across concurrent callers', async () => {
     const target = path.join(scratchDir(), 'tutor.json');
     const { writeToken } = await import('../src/config.js');
-    writeToken(target, { accessToken: 'old', refreshToken: 'one-use-refresh', expiresAt: Date.now() - 1 });
+    writeToken(target, {
+      accessToken: 'old',
+      refreshToken: 'one-use-refresh',
+      expiresAt: Date.now() - 1,
+    });
     const fetchMock = vi.fn(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
-      return new Response(JSON.stringify({ access_token: 'new', expires_in: 3600 }), { status: 200 });
+      return new Response(
+        JSON.stringify({ access_token: 'new', expires_in: 3600 }),
+        { status: 200 },
+      );
     });
     vi.stubGlobal('fetch', fetchMock);
     const results = await Promise.all([
@@ -126,6 +195,10 @@ describe('refresh', () => {
       ensureFreshToken({ clientId: 'client-1', tokenPath: target }),
     ]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(results.map((item) => item?.accessToken)).toEqual(['new', 'new', 'new']);
+    expect(results.map((item) => item?.accessToken)).toEqual([
+      'new',
+      'new',
+      'new',
+    ]);
   });
 });

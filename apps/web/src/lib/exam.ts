@@ -1,9 +1,16 @@
 import type { Exam } from '@ayc/content';
 
-export type Countdown = { state: 'future' | 'tomorrow' | 'today' | 'past'; days: number };
+export type Countdown = {
+  state: 'future' | 'tomorrow' | 'today' | 'past';
+  days: number;
+};
 
 function parts(date: string): [number, number, number] {
-  const [year, month, day] = date.split('-').map(Number) as [number, number, number];
+  const [year, month, day] = date.split('-').map(Number) as [
+    number,
+    number,
+    number,
+  ];
   return [year, month, day];
 }
 
@@ -27,14 +34,30 @@ export function countdown(examDate: string, now: Date = new Date()): Countdown {
 export function examWhen(exam: Exam): string {
   const [year, month, day] = parts(exam.date);
   const date = new Date(Date.UTC(year, month - 1, day));
-  const weekday = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
-  const monthName = date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+  const weekday = date.toLocaleDateString('en-US', {
+    weekday: 'short',
+    timeZone: 'UTC',
+  });
+  const monthName = date.toLocaleDateString('en-US', {
+    month: 'long',
+    timeZone: 'UTC',
+  });
   return `${weekday}, ${monthName} ${day} ${year}, ${exam.session}`;
 }
 
-export function examLine(title: string, exam: Exam, now: Date = new Date()): string {
+export function examLine(
+  title: string,
+  exam: Exam,
+  now: Date = new Date(),
+): string {
   const result = countdown(exam.date, now);
-  if (result.state === 'past') return `${title} exam has happened · ${examWhen(exam)}`;
-  const when = result.state === 'today' ? 'today' : result.state === 'tomorrow' ? 'tomorrow' : `in ${result.days} days`;
+  if (result.state === 'past')
+    return `${title} exam has happened · ${examWhen(exam)}`;
+  const when =
+    result.state === 'today'
+      ? 'today'
+      : result.state === 'tomorrow'
+        ? 'tomorrow'
+        : `in ${result.days} days`;
   return `${title} exam ${when} · ${examWhen(exam)}`;
 }

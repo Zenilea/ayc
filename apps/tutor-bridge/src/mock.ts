@@ -35,7 +35,8 @@ function sse(event: string, data: unknown): string {
 /** Call ids must be stable across a run so a rerun produces identical output. */
 function stableCallId(toolName: string): string {
   let hash = 0;
-  for (const character of toolName) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  for (const character of toolName)
+    hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
   return `call_mock_${hash.toString(16).padStart(8, '0')}`;
 }
 
@@ -47,16 +48,23 @@ export function scriptFor(request: MockRequest): MockScript {
   const input = request.input ?? [];
   const answered = input.some((item) => item.type === 'function_call_output');
   const firstTool = request.tools?.[0];
-  const toolName = typeof firstTool?.name === 'string' ? firstTool.name : 'get_topic';
+  const toolName =
+    typeof firstTool?.name === 'string' ? firstTool.name : 'get_topic';
 
   if (!answered && firstTool) {
-    return { kind: 'tool_call', toolName, callId: stableCallId(toolName), text: '' };
+    return {
+      kind: 'tool_call',
+      toolName,
+      callId: stableCallId(toolName),
+      text: '',
+    };
   }
 
   // Echo the tool result back so a test can assert the loop really carried data
   // across the bridge, rather than only that a response arrived.
   const output = input.find((item) => item.type === 'function_call_output');
-  const summary = typeof output?.output === 'string' ? output.output : 'no result';
+  const summary =
+    typeof output?.output === 'string' ? output.output : 'no result';
   return {
     kind: 'text',
     text: `Mock tutor reply. Tool result received: ${summary}`,
@@ -98,7 +106,12 @@ export function mockStream(request: MockRequest): string {
     stream += sse('response.output_item.done', {
       type: 'response.output_item.done',
       output_index: 0,
-      item: { type: 'message', id: 'msg_mock', role: 'assistant', content: [{ type: 'output_text', text: script.text }] },
+      item: {
+        type: 'message',
+        id: 'msg_mock',
+        role: 'assistant',
+        content: [{ type: 'output_text', text: script.text }],
+      },
     });
   }
 
@@ -116,8 +129,23 @@ export function mockJson(request: MockRequest): unknown {
   return {
     id: 'resp_mock',
     status: 'completed',
-    output: script.kind === 'tool_call'
-      ? [{ type: 'function_call', id: script.callId, call_id: script.callId, name: script.toolName, arguments: '{}' }]
-      : [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: script.text }] }],
+    output:
+      script.kind === 'tool_call'
+        ? [
+            {
+              type: 'function_call',
+              id: script.callId,
+              call_id: script.callId,
+              name: script.toolName,
+              arguments: '{}',
+            },
+          ]
+        : [
+            {
+              type: 'message',
+              role: 'assistant',
+              content: [{ type: 'output_text', text: script.text }],
+            },
+          ],
   };
 }

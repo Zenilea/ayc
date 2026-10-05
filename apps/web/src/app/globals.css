@@ -2,24 +2,24 @@
 @import 'katex/dist/katex.min.css';
 
 @theme {
-  --color-cream: #FFFBF5;
-  --color-ink: #1F2933;
-  --color-muted: #5B6472;
-  --color-primary: #1F2933;
-  --color-primary-foreground: #FFFBF5;
-  --color-paper: #FFFFFF;
-  --color-line: #E9E4DC;
-  --color-soft: #F5F0E8;
-  --color-success: #438A59;
-  --color-not-yet: #A46116;
-  --color-course-physics: #0F9D8F;
-  --color-course-physics-tint: #E7F5F2;
-  --color-course-biology: #3E9B4F;
-  --color-course-biology-tint: #ECF6ED;
-  --color-course-calculus: #4F5BD5;
-  --color-course-calculus-tint: #EDEEFF;
-  --color-course-psychology: #E8705F;
-  --color-course-psychology-tint: #FCEDEA;
+  --color-cream: #fffbf5;
+  --color-ink: #1f2933;
+  --color-muted: #5b6472;
+  --color-primary: #1f2933;
+  --color-primary-foreground: #fffbf5;
+  --color-paper: #ffffff;
+  --color-line: #e9e4dc;
+  --color-soft: #f5f0e8;
+  --color-success: #438a59;
+  --color-not-yet: #a46116;
+  --color-course-physics: #0f9d8f;
+  --color-course-physics-tint: #e7f5f2;
+  --color-course-biology: #3e9b4f;
+  --color-course-biology-tint: #ecf6ed;
+  --color-course-calculus: #4f5bd5;
+  --color-course-calculus-tint: #edeeff;
+  --color-course-psychology: #e8705f;
+  --color-course-psychology-tint: #fcedea;
   --radius-card: 24px;
   --radius-panel: 16px;
   --radius-control: 12px;
@@ -42,32 +42,93 @@
 }
 
 @layer base {
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
-  a { color: inherit; text-decoration: none; }
-  button, summary, a { -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 3px solid var(--focus-accent, var(--color-course-physics)); outline-offset: 3px; }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button,
+  summary,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus-accent, var(--color-course-physics));
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
-  .font-display { font-family: var(--font-display); }
-  .course-physics-1 { --focus-accent: var(--course-physics-1); --course-accent: var(--course-physics-1); --course-tint: var(--course-physics-1-tint); }
-  .course-biology { --focus-accent: var(--course-biology); --course-accent: var(--course-biology); --course-tint: var(--course-biology-tint); }
-  .course-calculus-bc { --focus-accent: var(--course-calculus-bc); --course-accent: var(--course-calculus-bc); --course-tint: var(--course-calculus-bc-tint); }
-  .course-psychology { --focus-accent: var(--course-psychology); --course-accent: var(--course-psychology); --course-tint: var(--course-psychology-tint); }
-  .tutor-dialog { position: fixed; inset: auto 1rem 1rem auto; margin: 0; width: min(420px, calc(100vw - 2rem)); max-height: min(70vh, 520px); border: 1px solid var(--color-line); border-radius: 24px; padding: 1.5rem; color: var(--color-ink); box-shadow: var(--shadow-float); }
-  .tutor-dialog::backdrop { background: rgb(31 41 51 / 24%); }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .course-physics-1 {
+    --focus-accent: var(--course-physics-1);
+    --course-accent: var(--course-physics-1);
+    --course-tint: var(--course-physics-1-tint);
+  }
+  .course-biology {
+    --focus-accent: var(--course-biology);
+    --course-accent: var(--course-biology);
+    --course-tint: var(--course-biology-tint);
+  }
+  .course-calculus-bc {
+    --focus-accent: var(--course-calculus-bc);
+    --course-accent: var(--course-calculus-bc);
+    --course-tint: var(--course-calculus-bc-tint);
+  }
+  .course-psychology {
+    --focus-accent: var(--course-psychology);
+    --course-accent: var(--course-psychology);
+    --course-tint: var(--course-psychology-tint);
+  }
+  .tutor-dialog {
+    position: fixed;
+    inset: auto 1rem 1rem auto;
+    margin: 0;
+    width: min(420px, calc(100vw - 2rem));
+    max-height: min(70vh, 520px);
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    padding: 1.5rem;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-float);
+  }
+  .tutor-dialog::backdrop {
+    background: rgb(31 41 51 / 24%);
+  }
 }
 @layer base {
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
   @media (prefers-reduced-motion: reduce) {
-    .motion-safe-only { animation: none !important; transition: none !important; }
+    .motion-safe-only {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

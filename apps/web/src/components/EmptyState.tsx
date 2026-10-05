@@ -1,11 +1,32 @@
-export function EmptyState({ title, children }: { title: string; children?: React.ReactNode }) {
+export function EmptyState({
+  title,
+  children,
+}: {
+  title: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <section className="rounded-card border border-dashed border-line bg-paper px-6 py-10 text-center shadow-sm" aria-label={title}>
-      <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-soft" aria-hidden="true">
-        <svg viewBox="0 0 48 48" className="size-9 text-muted" fill="none"><path d="M12 34V18a12 12 0 0 1 24 0v16M9 34h30M18 19h.01M30 19h.01M19 27c3 3 7 3 10 0" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
+    <section
+      className="rounded-card border border-dashed border-line bg-paper px-6 py-10 text-center shadow-sm"
+      aria-label={title}
+    >
+      <div
+        className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-soft"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 48 48" className="size-9 text-muted" fill="none">
+          <path
+            d="M12 34V18a12 12 0 0 1 24 0v16M9 34h30M18 19h.01M30 19h.01M19 27c3 3 7 3 10 0"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
       <h2 className="font-display text-xl font-bold">{title}</h2>
-      {children && <p className="mx-auto mt-2 max-w-lg leading-7 text-muted">{children}</p>}
+      {children && (
+        <p className="mx-auto mt-2 max-w-lg leading-7 text-muted">{children}</p>
+      )}
     </section>
   );
 }

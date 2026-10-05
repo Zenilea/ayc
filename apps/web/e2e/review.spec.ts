@@ -11,7 +11,14 @@ type BankItem = { id: string; kind: string; stem: string; answer?: string };
 
 /** The authored bank for a topic, so a test can pick a known-correct or known-wrong answer. */
 async function bank(topic: string): Promise<BankItem[]> {
-  const raw = await readFile(path.join(process.cwd(), '../../packages/content/questions/psychology', `${topic}.json`), 'utf8');
+  const raw = await readFile(
+    path.join(
+      process.cwd(),
+      '../../packages/content/questions/psychology',
+      `${topic}.json`,
+    ),
+    'utf8',
+  );
   return JSON.parse(raw) as BankItem[];
 }
 
@@ -20,31 +27,54 @@ function url(topic: string) {
 }
 
 /** Answers the first multiple-choice item. `right: false` picks a deliberately wrong option. */
-async function answerFirst(page: import('@playwright/test').Page, topic: string, right: boolean) {
+async function answerFirst(
+  page: import('@playwright/test').Page,
+  topic: string,
+  right: boolean,
+) {
   await page.goto(`${url(topic)}/practice`);
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
-  const pick = right ? key : ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
+  const pick = right
+    ? key
+    : ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
-  await saveAfter(page, () => item.getByRole('radio').nth(pick.charCodeAt(0) - 65).check());
-  await expect(item.getByText(right ? 'Correct. Read the notes above, then carry on.' : new RegExp(`Not quite\\. The answer is ${key}\\.`))).toBeVisible();
+  await saveAfter(page, () =>
+    item
+      .getByRole('radio')
+      .nth(pick.charCodeAt(0) - 65)
+      .check(),
+  );
+  await expect(
+    item.getByText(
+      right
+        ? 'Correct. Read the notes above, then carry on.'
+        : new RegExp(`Not quite\\. The answer is ${key}\\.`),
+    ),
+  ).toBeVisible();
 }
 
 /** Reads the "in the queue" count off the summary tiles. */
-async function queuedCount(page: import('@playwright/test').Page): Promise<number> {
+async function queuedCount(
+  page: import('@playwright/test').Page,
+): Promise<number> {
   const text = await page.getByText('in the queue').locator('..').textContent();
   return Number(/(\d+)/.exec(text ?? '')?.[1] ?? '-1');
 }
 
 test('the review queue starts empty', async ({ page }) => {
   await page.goto('/review');
-  await expect(page.getByRole('heading', { name: 'Review queue' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Review queue' }),
+  ).toBeVisible();
   // The count tiles always render; the empty state replaces the list when nothing is due.
   await expect(page.getByText('ready now').locator('..')).toContainText('0');
   expect(await queuedCount(page)).toBe(0);
   await expect(page.getByText('Your queue is empty')).toBeVisible();
 });
 
-test('a question answered correctly never joins the queue', async ({ page }) => {
+test('a question answered correctly never joins the queue', async ({
+  page,
+}) => {
   await page.goto('/review');
   const before = await queuedCount(page);
 
@@ -54,24 +84,34 @@ test('a question answered correctly never joins the queue', async ({ page }) => 
   expect(await queuedCount(page)).toBe(before);
 });
 
-test('a missed question is scheduled for tomorrow, not shown as due now', async ({ page }) => {
+test('a missed question is scheduled for tomorrow, not shown as due now', async ({
+  page,
+}) => {
   // This is the queue's central promise: a question you got wrong comes back tomorrow.
   await answerFirst(page, '1.2', false);
 
   await page.goto('/review');
-  await expect(page.getByText('The next question is due tomorrow.').first()).toBeVisible();
+  await expect(
+    page.getByText('The next question is due tomorrow.').first(),
+  ).toBeVisible();
   await expect(page.getByText('Nothing is due right now')).toBeVisible();
   // Other specs may already have queued things, so assert the count went up by one.
   expect(await queuedCount(page)).toBeGreaterThanOrEqual(1);
 });
 
-test('a missed question is counted in the queue and links back to its topic', async ({ page }) => {
+test('a missed question is counted in the queue and links back to its topic', async ({
+  page,
+}) => {
   await answerFirst(page, '2.4', false);
 
   await page.goto('/review');
-  await expect(page.getByText('The next question is due tomorrow.').first()).toBeVisible();
+  await expect(
+    page.getByText('The next question is due tomorrow.').first(),
+  ).toBeVisible();
   await page.goto('/c/psychology/u/2/t/2.4/practice');
-  await expect(page.getByRole('heading', { name: 'Your practice set' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Your practice set' }),
+  ).toBeVisible();
 });
 
 /** Any letter that is not the key, for a deliberate miss. */
@@ -81,7 +121,9 @@ function wrongLetter(key: string): string {
 
 /** Makes every scheduled card for the current user due, as if `days` days had passed. */
 async function advance(page: import('@playwright/test').Page, days = 2) {
-  const response = await page.request.post('/api/test/advance-review', { data: { days } });
+  const response = await page.request.post('/api/test/advance-review', {
+    data: { days },
+  });
   expect(response.ok()).toBe(true);
 }
 
@@ -92,14 +134,18 @@ async function advance(page: import('@playwright/test').Page, days = 2) {
  */
 async function dueCard(page: import('@playwright/test').Page, topic: string) {
   const question = (await bank(topic)).find((item) => item.kind === 'mcq')!;
-  const card = page.getByRole('listitem').filter({ hasText: question.stem.slice(0, 50) });
+  const card = page
+    .getByRole('listitem')
+    .filter({ hasText: question.stem.slice(0, 50) });
   return { question, card };
 }
 
 test.describe('answering a due card', () => {
   test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-due@e2e.test' } });
 
-  test('a missed question becomes due, is answered on the review page, and leaves the queue', async ({ page }) => {
+  test('a missed question becomes due, is answered on the review page, and leaves the queue', async ({
+    page,
+  }) => {
     await answerFirst(page, '1.1', false);
 
     await page.goto('/review');
@@ -107,12 +153,21 @@ test.describe('answering a due card', () => {
 
     await advance(page);
     await page.goto('/review');
-    await expect(page.getByRole('heading', { name: 'Ready now (1)' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Ready now (1)' }),
+    ).toBeVisible();
 
     const { question, card } = await dueCard(page, '1.1');
     await expect(card).toBeVisible();
-    await saveAfter(page, () => card.getByRole('radio').nth(question.answer!.charCodeAt(0) - 65).check());
-    await expect(card.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+    await saveAfter(page, () =>
+      card
+        .getByRole('radio')
+        .nth(question.answer!.charCodeAt(0) - 65)
+        .check(),
+    );
+    await expect(
+      card.getByText('Correct. Read the notes above, then carry on.'),
+    ).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(page.getByText('Nothing is due right now')).toBeVisible();
@@ -123,9 +178,13 @@ test.describe('answering a due card', () => {
 });
 
 test.describe('a repeated miss', () => {
-  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-repeat@e2e.test' } });
+  test.use({
+    extraHTTPHeaders: { 'x-ayc-dev-user': 'review-repeat@e2e.test' },
+  });
 
-  test('is still one card: missed in practice, then missed again on the review page', async ({ page }) => {
+  test('is still one card: missed in practice, then missed again on the review page', async ({
+    page,
+  }) => {
     await answerFirst(page, '3.1', false);
     await page.goto('/review');
     expect(await queuedCount(page)).toBe(1);
@@ -134,14 +193,25 @@ test.describe('a repeated miss', () => {
     await page.goto('/review');
     const { question, card } = await dueCard(page, '3.1');
     await expect(card).toBeVisible();
-    await saveAfter(page, () => card.getByRole('radio').nth(wrongLetter(question.answer!).charCodeAt(0) - 65).check());
-    await expect(card.getByText(new RegExp(`Not quite\\. The answer is ${question.answer}\\.`))).toBeVisible();
+    await saveAfter(page, () =>
+      card
+        .getByRole('radio')
+        .nth(wrongLetter(question.answer!).charCodeAt(0) - 65)
+        .check(),
+    );
+    await expect(
+      card.getByText(
+        new RegExp(`Not quite\\. The answer is ${question.answer}\\.`),
+      ),
+    ).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(page.getByText('Nothing is due right now')).toBeVisible();
     // Two misses at the same question is still one card, back again tomorrow.
     expect(await queuedCount(page)).toBe(1);
-    await expect(page.getByText('The next question is due tomorrow.').first()).toBeVisible();
+    await expect(
+      page.getByText('The next question is due tomorrow.').first(),
+    ).toBeVisible();
   });
 });
 
@@ -150,10 +220,14 @@ test.describe('the unit ring', () => {
 
   async function ringLabel(page: import('@playwright/test').Page) {
     await page.goto('/c/psychology');
-    return await page.getByRole('img', { name: /^Unit 1 mastery/ }).getAttribute('aria-label');
+    return await page
+      .getByRole('img', { name: /^Unit 1 mastery/ })
+      .getAttribute('aria-label');
   }
 
-  test('measures mastery: a wrong answer leaves it alone and a correct one moves it', async ({ page }) => {
+  test('measures mastery: a wrong answer leaves it alone and a correct one moves it', async ({
+    page,
+  }) => {
     expect(await ringLabel(page)).toBe('Unit 1 mastery: 0%');
 
     await answerFirst(page, '1.4', false);
@@ -171,37 +245,60 @@ test.describe('the unit ring', () => {
 test.describe('a failed save', () => {
   test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-save@e2e.test' } });
 
-  test('keeps the answer on screen and offers a retry that re-sends it', async ({ page }) => {
-    await page.route('**/api/attempts', (route) => route.fulfill({ status: 500, body: 'nope' }));
+  test('keeps the answer on screen and offers a retry that re-sends it', async ({
+    page,
+  }) => {
+    await page.route('**/api/attempts', (route) =>
+      route.fulfill({ status: 500, body: 'nope' }),
+    );
     await page.goto('/c/psychology/u/2/t/2.1/practice');
-    const key = (await bank('2.1')).find((item) => item.kind === 'mcq')!.answer!;
+    const key = (await bank('2.1')).find(
+      (item) => item.kind === 'mcq',
+    )!.answer!;
     const item = page.locator('article').first();
-    await item.getByRole('radio').nth(key.charCodeAt(0) - 65).check();
+    await item
+      .getByRole('radio')
+      .nth(key.charCodeAt(0) - 65)
+      .check();
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
-    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toHaveCount(0);
+    await expect(
+      item.getByText('Correct. Read the notes above, then carry on.'),
+    ).toHaveCount(0);
     await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
-    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+    await expect(
+      item.getByText('Correct. Read the notes above, then carry on.'),
+    ).toBeVisible();
     await expect(item.locator('fieldset p')).toHaveCount(4);
     await expect(item.getByText('Not saved.')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toBeVisible();
 
     // The retried answer really was recorded: a reload restores it as answered.
     await page.reload();
-    await expect(page.locator('article').first().getByRole('radio').nth(key.charCodeAt(0) - 65)).toBeChecked();
+    await expect(
+      page
+        .locator('article')
+        .first()
+        .getByRole('radio')
+        .nth(key.charCodeAt(0) - 65),
+    ).toBeChecked();
   });
 });
 
-test('the review page has no serious or critical axe violations', async ({ page }) => {
+test('the review page has no serious or critical axe violations', async ({
+  page,
+}) => {
   await answerFirst(page, '4.2', false);
   await page.goto('/review');
   const results = await new AxeBuilder({ page }).analyze();
-  const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+  const seriousOrCritical = results.violations.filter((violation) =>
+    ['serious', 'critical'].includes(violation.impact ?? ''),
+  );
   expect(seriousOrCritical, JSON.stringify(seriousOrCritical)).toEqual([]);
 });
 
@@ -212,9 +309,13 @@ test.describe('the review page with a card ready', () => {
     await answerFirst(page, '4.1', false);
     await advance(page);
     await page.goto('/review');
-    await expect(page.getByRole('heading', { name: 'Ready now (1)' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Ready now (1)' }),
+    ).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();
-    const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+    const seriousOrCritical = results.violations.filter((violation) =>
+      ['serious', 'critical'].includes(violation.impact ?? ''),
+    );
     expect(seriousOrCritical, JSON.stringify(seriousOrCritical)).toEqual([]);
   });
 });

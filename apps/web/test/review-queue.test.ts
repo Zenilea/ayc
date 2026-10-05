@@ -11,7 +11,10 @@ afterEach(async () => {
 });
 
 /** Answer one question wrong, which is what puts a card in the queue. */
-async function missAQuestion(userId: string, questionId = 'psychology-1.1-q01') {
+async function missAQuestion(
+  userId: string,
+  questionId = 'psychology-1.1-q01',
+) {
   return await reviewAnAttempt({
     userId,
     course: 'psychology',
@@ -110,11 +113,15 @@ describe('a missed question comes back tomorrow', () => {
       });
       const db = await getDb();
       const [card] = await db.select().from(schema.reviewCards);
-      expect(card!.dueAt!.getTime(), `round ${round}`).toBeGreaterThan(previous.getTime());
+      expect(card!.dueAt!.getTime(), `round ${round}`).toBeGreaterThan(
+        previous.getTime(),
+      );
       previous = card!.dueAt!;
       now = card!.dueAt!;
     }
     // After four clean recalls it is a genuinely spaced-out card.
-    expect(previous.getTime()).toBeGreaterThan(new Date('2026-03-20T00:00:00').getTime());
+    expect(previous.getTime()).toBeGreaterThan(
+      new Date('2026-03-20T00:00:00').getTime(),
+    );
   });
 });

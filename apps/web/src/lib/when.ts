@@ -4,7 +4,8 @@
  * afternoon, which is four hours away and would round to today.
  */
 export function daysUntil(date: Date, now: Date = new Date()): number {
-  const startOfDay = (value: Date) => new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
+  const startOfDay = (value: Date) =>
+    new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
   return Math.round((startOfDay(date) - startOfDay(now)) / 86_400_000);
 }
 

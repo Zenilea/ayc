@@ -2,7 +2,15 @@ import { claimMockExam, saveMockExamScore } from '@ayc/db';
 import { AnswerRecordError, recordAnswer } from '@/lib/attempts';
 import { loadMockBank, scoreAnswers } from '@/lib/mock-exam';
 
-export async function finishMockExam(userId: string, exam: { id: string; course: string; questionIds: string[]; answers: Record<string, string> }) {
+export async function finishMockExam(
+  userId: string,
+  exam: {
+    id: string;
+    course: string;
+    questionIds: string[];
+    answers: Record<string, string>;
+  },
+) {
   const claimed = await claimMockExam(userId, exam.id);
   if (!claimed) return { alreadySubmitted: true as const };
   const bank = await loadMockBank(exam.course);
@@ -13,7 +21,13 @@ export async function finishMockExam(userId: string, exam: { id: string; course:
     const question = bank.byId.get(questionId);
     if (!question) return { error: 404 as const };
     try {
-      await recordAnswer({ userId, course: claimed.course, topicId: question.topicId, questionId, answer });
+      await recordAnswer({
+        userId,
+        course: claimed.course,
+        topicId: question.topicId,
+        questionId,
+        answer,
+      });
     } catch (error) {
       if (error instanceof AnswerRecordError) return { error: error.status };
       throw error;
@@ -25,7 +39,17 @@ export async function finishMockExam(userId: string, exam: { id: string; course:
 }
 
 /** Recover a claimed exam if the process stopped before writing its score. */
-export async function recoverMockExamScore(userId: string, exam: { id: string; course: string; questionIds: string[]; answers: Record<string, string>; submittedAt: Date | null; correct: number | null }) {
+export async function recoverMockExamScore(
+  userId: string,
+  exam: {
+    id: string;
+    course: string;
+    questionIds: string[];
+    answers: Record<string, string>;
+    submittedAt: Date | null;
+    correct: number | null;
+  },
+) {
   if (!exam.submittedAt || exam.correct !== null) return exam.correct;
   const bank = await loadMockBank(exam.course);
   if (!bank) return null;

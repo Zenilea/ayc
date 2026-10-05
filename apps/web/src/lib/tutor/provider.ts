@@ -7,7 +7,12 @@ export type ToolCall = { id: string; name: string; arguments: string };
 export type ProviderRequest = {
   system: string;
   input: Array<Record<string, unknown>>;
-  tools: Array<{ type: 'function'; name: string; description: string; parameters: unknown }>;
+  tools: Array<{
+    type: 'function';
+    name: string;
+    description: string;
+    parameters: unknown;
+  }>;
 };
 
 export type ProviderTurn = {
@@ -25,7 +30,10 @@ export type Event =
 export interface TutorProvider {
   readonly name: 'siwc' | 'mock' | 'gemini';
   /** Streams one model turn, calling `onEvent` as it goes. */
-  stream(request: ProviderRequest, onEvent: (event: Event) => void): Promise<ProviderTurn>;
+  stream(
+    request: ProviderRequest,
+    onEvent: (event: Event) => void,
+  ): Promise<ProviderTurn>;
 }
 
 type ParsedEvent =
@@ -42,7 +50,9 @@ type ParsedEvent =
 export function parseSseChunk(chunk: string): ParsedEvent[] {
   const parsed: ParsedEvent[] = [];
   for (const block of chunk.split('\n\n')) {
-    const dataLines = block.split('\n').filter((line) => line.startsWith('data:'));
+    const dataLines = block
+      .split('\n')
+      .filter((line) => line.startsWith('data:'));
     if (dataLines.length === 0) continue;
     const raw = dataLines.map((line) => line.slice(5).trim()).join('');
     if (raw.length === 0 || raw === '[DONE]') continue;
@@ -51,15 +61,29 @@ export function parseSseChunk(chunk: string): ParsedEvent[] {
     try {
       event = JSON.parse(raw) as Record<string, unknown>;
     } catch {
-      parsed.push({ kind: 'error', message: 'Bridge sent a chunk that was not JSON.' });
+      parsed.push({
+        kind: 'error',
+        message: 'Bridge sent a chunk that was not JSON.',
+      });
       continue;
     }
 
     const type = event.type;
-    if (type === 'response.output_text.delta' && typeof event.delta === 'string') {
+    if (
+      type === 'response.output_text.delta' &&
+      typeof event.delta === 'string'
+    ) {
       parsed.push({ kind: 'delta', text: event.delta });
     } else if (type === 'response.output_item.done') {
-      const item = event.item as { type?: string; call_id?: string; id?: string; name?: string; arguments?: string } | undefined;
+      const item = event.item as
+        | {
+            type?: string;
+            call_id?: string;
+            id?: string;
+            name?: string;
+            arguments?: string;
+          }
+        | undefined;
       if (item?.type === 'function_call' && typeof item.name === 'string') {
         parsed.push({
           kind: 'tool',
@@ -71,7 +95,9 @@ export function parseSseChunk(chunk: string): ParsedEvent[] {
         });
       }
     } else if (type === 'error') {
-      const message = (event.message as string | undefined) ?? 'The bridge reported an error.';
+      const message =
+        (event.message as string | undefined) ??
+        'The bridge reported an error.';
       parsed.push({ kind: 'error', message });
     } else if (type === 'response.completed') {
       parsed.push({ kind: 'completed' });
@@ -113,7 +139,9 @@ export function siwcProvider(options: SiwcProviderOptions): TutorProvider {
       if (!response.ok) {
         // The bridge's own message is safe to pass on: it never contains a token, and
         // it is written specifically to explain the refusal to a human.
-        const message = (await response.text()).slice(0, 300) || `Bridge refused the request (${response.status}).`;
+        const message =
+          (await response.text()).slice(0, 300) ||
+          `Bridge refused the request (${response.status}).`;
         onEvent({ type: 'error', message });
         throw new Error(message);
       }
@@ -168,7 +196,9 @@ export type MockProviderOptions = { mode?: string };
  * running. It emits one tool call and then answers, so the loop is exercised rather
  * than stubbed out. It is not a model and never pretends to be one.
  */
-export function mockProvider(_options: MockProviderOptions = {}): TutorProvider {
+export function mockProvider(
+  _options: MockProviderOptions = {},
+): TutorProvider {
   return {
     name: 'mock',
     async stream(request, onEvent) {
@@ -176,7 +206,12 @@ export function mockProvider(_options: MockProviderOptions = {}): TutorProvider 
       // mockStream returns a whole SSE body, so it is parsed in one go. Feeding it
       // through the same parser as the bridge keeps the mock honest: if the parser
       // is wrong, the mock breaks too rather than papering over it.
-      for (const item of parseSseChunk(mockStream({ input: request.input as MockInput[], tools: request.tools as MockTool[] }))) {
+      for (const item of parseSseChunk(
+        mockStream({
+          input: request.input as MockInput[],
+          tools: request.tools as MockTool[],
+        }),
+      )) {
         if (item.kind === 'delta') {
           turn.text += item.text;
           onEvent({ type: 'delta', text: item.text });
@@ -193,27 +228,50 @@ export function mockProvider(_options: MockProviderOptions = {}): TutorProvider 
   };
 }
 
-export type ProviderChoice = { kind: 'mock' }
+export type ProviderChoice =
+  | { kind: 'mock' }
   | { kind: 'siwc'; baseUrl: string; secret: string }
-  | { kind: 'gemini'; project?: string; location: string; model: string; credentialsPath?: string; timeoutMs: number };
+  | {
+      kind: 'gemini';
+      project?: string;
+      location: string;
+      model: string;
+      credentialsPath?: string;
+      timeoutMs: number;
+    };
 
 /**
  * Automated tests and e2e stay deterministic by default. Other runs default to
  * Gemini; setting `chatgpt` selects the existing local bridge.
  */
-export function resolveProvider(env: Record<string, string | undefined> = process.env): ProviderChoice {
+export function resolveProvider(
+  env: Record<string, string | undefined> = process.env,
+): ProviderChoice {
   const secret = env.AYC_TUTOR_SECRET?.trim();
   const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
-  if (env.AYC_TUTOR_PROVIDER && !['mock', 'gemini', 'chatgpt', 'siwc'].includes(env.AYC_TUTOR_PROVIDER)) {
+  if (
+    env.AYC_TUTOR_PROVIDER &&
+    !['mock', 'gemini', 'chatgpt', 'siwc'].includes(env.AYC_TUTOR_PROVIDER)
+  ) {
     throw new Error('Invalid AYC_TUTOR_PROVIDER. Use gemini or chatgpt.');
   }
-  if (env.AYC_TUTOR_PROVIDER === 'chatgpt' || env.AYC_TUTOR_PROVIDER === 'siwc') {
+  if (
+    env.AYC_TUTOR_PROVIDER === 'chatgpt' ||
+    env.AYC_TUTOR_PROVIDER === 'siwc'
+  ) {
     return secret
-      ? { kind: 'siwc', baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791', secret }
+      ? {
+          kind: 'siwc',
+          baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791',
+          secret,
+        }
       : { kind: 'mock' };
   }
-  if (env.AYC_TUTOR_PROVIDER === 'mock' || (!env.AYC_TUTOR_PROVIDER
-    && (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'))) {
+  if (
+    env.AYC_TUTOR_PROVIDER === 'mock' ||
+    (!env.AYC_TUTOR_PROVIDER &&
+      (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'))
+  ) {
     return { kind: 'mock' };
   }
   return {
@@ -222,12 +280,21 @@ export function resolveProvider(env: Record<string, string | undefined> = proces
     location: env.AYC_GCP_LOCATION?.trim() || 'global',
     model: env.AYC_GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
     credentialsPath: env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || undefined,
-    timeoutMs: Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
+    timeoutMs:
+      Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
   };
 }
 
-export function providerFor(choice: ProviderChoice, fetchImpl?: typeof fetch): TutorProvider {
+export function providerFor(
+  choice: ProviderChoice,
+  fetchImpl?: typeof fetch,
+): TutorProvider {
   if (choice.kind === 'mock') return mockProvider();
-  if (choice.kind === 'siwc') return siwcProvider({ baseUrl: choice.baseUrl, secret: choice.secret, fetchImpl });
+  if (choice.kind === 'siwc')
+    return siwcProvider({
+      baseUrl: choice.baseUrl,
+      secret: choice.secret,
+      fetchImpl,
+    });
   return geminiProvider(choice, fetchImpl);
 }

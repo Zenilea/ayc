@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { getAllQuestions, getQuestionCounts, getQuestions } from '../src/index.js';
+import {
+  getAllQuestions,
+  getQuestionCounts,
+  getQuestions,
+} from '../src/index.js';
 
 describe('question bank loader', () => {
   it('loads the authored shape for one topic', async () => {
     const questions = await getQuestions('psychology', '1.1');
     expect(questions).toHaveLength(10);
-    expect(questions.map((q) => q.id)).toEqual(questions.map((_, index) => `psychology-1.1-q${String(index + 1).padStart(2, '0')}`));
+    expect(questions.map((q) => q.id)).toEqual(
+      questions.map(
+        (_, index) => `psychology-1.1-q${String(index + 1).padStart(2, '0')}`,
+      ),
+    );
     expect(questions.filter((q) => q.kind === 'mcq')).toHaveLength(8);
     expect(questions.filter((q) => q.kind === 'frq')).toHaveLength(2);
     for (const question of questions) {
@@ -13,7 +21,12 @@ describe('question bank loader', () => {
       expect(question.source).toBe('generated');
       if (question.kind === 'mcq') {
         expect(question.options).toHaveLength(4);
-        expect(question.options?.map((o) => o.key)).toEqual(['A', 'B', 'C', 'D']);
+        expect(question.options?.map((o) => o.key)).toEqual([
+          'A',
+          'B',
+          'C',
+          'D',
+        ]);
         expect(['A', 'B', 'C', 'D']).toContain(question.answer);
       } else {
         expect(question.options).toBeUndefined();
@@ -48,7 +61,12 @@ describe('question bank loader', () => {
   });
 
   it('covers all four courses with ten items per topic', async () => {
-    for (const [slug, topics] of [['biology', 60], ['physics-1', 43], ['psychology', 35], ['calculus-bc', 111]] as const) {
+    for (const [slug, topics] of [
+      ['biology', 60],
+      ['physics-1', 43],
+      ['psychology', 35],
+      ['calculus-bc', 111],
+    ] as const) {
       const all = await getAllQuestions(slug);
       expect(all, slug).toHaveLength(topics * 10);
     }

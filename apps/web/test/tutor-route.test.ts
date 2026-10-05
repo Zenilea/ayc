@@ -12,7 +12,9 @@ function post(body: unknown) {
 }
 
 /** Reads the SSE body to completion and returns the decoded events. */
-async function readEvents(response: Response): Promise<Array<Record<string, unknown>>> {
+async function readEvents(
+  response: Response,
+): Promise<Array<Record<string, unknown>>> {
   const text = await response.text();
   return text
     .split('\n')
@@ -20,7 +22,12 @@ async function readEvents(response: Response): Promise<Array<Record<string, unkn
     .map((line) => JSON.parse(line.slice(6)) as Record<string, unknown>);
 }
 
-const valid = { course: 'psychology', topicId: '1.1', mode: 'explain', message: 'Explain the somatic system.' };
+const valid = {
+  course: 'psychology',
+  topicId: '1.1',
+  mode: 'explain',
+  message: 'Explain the somatic system.',
+};
 
 afterEach(async () => {
   const db = await getDb();
@@ -38,7 +45,10 @@ describe('POST /api/tutor/chat', () => {
     expect(response.headers.get('content-type')).toContain('text/event-stream');
 
     const events = await readEvents(response);
-    const final = events.find((event) => event.type === 'final') as { text: string; threadId: string };
+    const final = events.find((event) => event.type === 'final') as {
+      text: string;
+      threadId: string;
+    };
     expect(final.text.length).toBeGreaterThan(0);
     expect(final.threadId).toBeTruthy();
     // The mock proves the tool loop ran, not just that a string came back.
@@ -46,19 +56,36 @@ describe('POST /api/tutor/chat', () => {
 
     const db = await getDb();
     const messages = await db.select().from(schema.tutorMessages);
-    expect(messages.filter((message) => message.role === 'user')).toHaveLength(1);
-    expect(messages.filter((message) => message.role === 'assistant')).toHaveLength(1);
+    expect(messages.filter((message) => message.role === 'user')).toHaveLength(
+      1,
+    );
+    expect(
+      messages.filter((message) => message.role === 'assistant'),
+    ).toHaveLength(1);
   });
 
   it('keeps the thread when one is supplied, so the conversation continues', async () => {
     const first = await readEvents(await POST(post(valid)));
-    const threadId = (first.find((event) => event.type === 'final') as { threadId: string }).threadId;
-    const second = await readEvents(await POST(post({ ...valid, message: 'And a second question.', threadId })));
-    expect((second.find((event) => event.type === 'final') as { threadId: string }).threadId).toBe(threadId);
+    const threadId = (
+      first.find((event) => event.type === 'final') as { threadId: string }
+    ).threadId;
+    const second = await readEvents(
+      await POST(
+        post({ ...valid, message: 'And a second question.', threadId }),
+      ),
+    );
+    expect(
+      (second.find((event) => event.type === 'final') as { threadId: string })
+        .threadId,
+    ).toBe(threadId);
 
     const db = await getDb();
     expect(await db.select().from(schema.tutorThreads)).toHaveLength(1);
-    expect((await db.select().from(schema.tutorMessages)).filter((m) => m.role === 'user')).toHaveLength(2);
+    expect(
+      (await db.select().from(schema.tutorMessages)).filter(
+        (m) => m.role === 'user',
+      ),
+    ).toHaveLength(2);
   });
 
   it('opens a new thread when threadId is null or empty', async () => {
@@ -66,14 +93,23 @@ describe('POST /api/tutor/chat', () => {
       const response = await POST(post({ ...valid, threadId }));
       expect(response.status).toBe(200);
       const events = await readEvents(response);
-      expect((events.find((event) => event.type === 'final') as { threadId: string }).threadId).toBeTruthy();
+      expect(
+        (events.find((event) => event.type === 'final') as { threadId: string })
+          .threadId,
+      ).toBeTruthy();
     }
     const db = await getDb();
     expect(await db.select().from(schema.tutorThreads)).toHaveLength(2);
   });
 
   it('accepts every mode and rejects nothing that is a real mode', async () => {
-    for (const mode of ['explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back']) {
+    for (const mode of [
+      'explain',
+      'quiz',
+      'walkthrough',
+      'check_frq',
+      'teach_back',
+    ]) {
       const response = await POST(post({ ...valid, mode }));
       expect(response.status, mode).toBe(200);
       await response.text();
@@ -101,29 +137,55 @@ describe('POST /api/tutor/chat', () => {
   });
 
   it('refuses an unknown course or topic', async () => {
-    expect((await POST(post({ ...valid, course: 'not-a-course' }))).status).toBe(404);
+    expect(
+      (await POST(post({ ...valid, course: 'not-a-course' }))).status,
+    ).toBe(404);
     expect((await POST(post({ ...valid, topicId: '9.9' }))).status).toBe(404);
   });
 
   it('rejects malformed thread ids with 400 and inaccessible context with 404', async () => {
-    expect((await POST(post({ ...valid, threadId: 'not-a-uuid' }))).status).toBe(400);
+    expect(
+      (await POST(post({ ...valid, threadId: 'not-a-uuid' }))).status,
+    ).toBe(400);
     const owner = await ensureUser('dev@local');
-    const ownThread = await openThread(owner.id, { course: 'biology', topicId: '1.1', mode: 'explain' });
-    expect((await POST(post({ ...valid, threadId: ownThread.id }))).status).toBe(404);
-    const otherTopicThread = await openThread(owner.id, { course: 'psychology', topicId: '1.2', mode: 'explain' });
-    expect((await POST(post({ ...valid, threadId: otherTopicThread.id }))).status).toBe(404);
+    const ownThread = await openThread(owner.id, {
+      course: 'biology',
+      topicId: '1.1',
+      mode: 'explain',
+    });
+    expect(
+      (await POST(post({ ...valid, threadId: ownThread.id }))).status,
+    ).toBe(404);
+    const otherTopicThread = await openThread(owner.id, {
+      course: 'psychology',
+      topicId: '1.2',
+      mode: 'explain',
+    });
+    expect(
+      (await POST(post({ ...valid, threadId: otherTopicThread.id }))).status,
+    ).toBe(404);
     const other = await ensureUser('other-user@local');
-    const foreignThread = await openThread(other.id, { course: 'psychology', topicId: '1.1', mode: 'explain' });
-    expect((await POST(post({ ...valid, threadId: foreignThread.id }))).status).toBe(404);
+    const foreignThread = await openThread(other.id, {
+      course: 'psychology',
+      topicId: '1.1',
+      mode: 'explain',
+    });
+    expect(
+      (await POST(post({ ...valid, threadId: foreignThread.id }))).status,
+    ).toBe(404);
   });
 
   it('refuses an over-long message', async () => {
-    expect((await POST(post({ ...valid, message: 'x'.repeat(4001) }))).status).toBe(413);
+    expect(
+      (await POST(post({ ...valid, message: 'x'.repeat(4001) }))).status,
+    ).toBe(413);
   });
 
   it('never echoes anything token-shaped', async () => {
     const raw = await (await POST(post(valid))).text();
-    expect(raw).not.toMatch(/accessToken|refreshToken|Bearer |eyJ[A-Za-z0-9_-]{10,}/);
+    expect(raw).not.toMatch(
+      /accessToken|refreshToken|Bearer |eyJ[A-Za-z0-9_-]{10,}/,
+    );
   });
 
   it('refuses a caller that is not the owner under tailscale auth', async () => {
@@ -140,7 +202,7 @@ describe('POST /api/tutor/chat', () => {
 
 describe('GET /api/tutor/chat', () => {
   it('reports the provider without revealing any secret', async () => {
-    const body = await (await GET()).json() as Record<string, unknown>;
+    const body = (await (await GET()).json()) as Record<string, unknown>;
     expect(body.provider).toBe('mock');
     expect(JSON.stringify(body)).not.toMatch(/secret|token/i);
   });
@@ -150,7 +212,10 @@ describe('GET /api/tutor/chat', () => {
     process.env.AYC_TUTOR_SECRET = 'super-secret-value';
     try {
       const raw = await (await GET()).text();
-      expect(JSON.parse(raw)).toEqual({ provider: 'siwc', bridgeConfigured: true });
+      expect(JSON.parse(raw)).toEqual({
+        provider: 'siwc',
+        bridgeConfigured: true,
+      });
       expect(raw).not.toContain('super-secret-value');
     } finally {
       delete process.env.AYC_TUTOR_PROVIDER;

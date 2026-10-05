@@ -13,41 +13,67 @@ export const dynamic = 'force-dynamic';
 export default async function TutorPage() {
   const courses = await loadCourses();
 
-  return <div className="mx-auto max-w-3xl">
-    <header className="mb-7">
-      <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">Personal study support</p>
-      <h1 className="font-display text-4xl font-extrabold">Tutor</h1>
-      <p className="mt-3 max-w-2xl leading-7 text-muted">
-        Ask from any topic page and the tutor answers with that topic in front of it. It reads your own
-        practice questions and can score a free-response answer against the rubric.
-      </p>
-    </header>
+  return (
+    <div className="mx-auto max-w-3xl">
+      <header className="mb-7">
+        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
+          Personal study support
+        </p>
+        <h1 className="font-display text-4xl font-extrabold">Tutor</h1>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">
+          Ask from any topic page and the tutor answers with that topic in front
+          of it. It reads your own practice questions and can score a
+          free-response answer against the rubric.
+        </p>
+      </header>
 
-    <section aria-labelledby="modes-heading" className="mb-8">
-      <h2 id="modes-heading" className="mb-3 font-display text-2xl font-extrabold">Five ways to work</h2>
-      <dl className="space-y-3">
-        {TUTOR_MODES.map((mode) => (
-          <div key={mode} className="rounded-panel border border-line bg-paper p-4">
-            <dt className="font-display text-lg font-extrabold">{MODE_LABELS[mode]}</dt>
-            <dd className="mt-1 text-sm leading-6 text-muted">{MODE_HINTS[mode]}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section aria-labelledby="start-heading">
-      <h2 id="start-heading" className="mb-3 font-display text-2xl font-extrabold">Start somewhere</h2>
-      {courses.length === 0
-        ? <EmptyState title="No courses yet">Add a course and the tutor will have something to talk about.</EmptyState>
-        : <ul className="space-y-2">
-          {courses.map((course) => (
-            <li key={course.slug}>
-              <TopicLink course={course.slug} />
-            </li>
+      <section aria-labelledby="modes-heading" className="mb-8">
+        <h2
+          id="modes-heading"
+          className="mb-3 font-display text-2xl font-extrabold"
+        >
+          Five ways to work
+        </h2>
+        <dl className="space-y-3">
+          {TUTOR_MODES.map((mode) => (
+            <div
+              key={mode}
+              className="rounded-panel border border-line bg-paper p-4"
+            >
+              <dt className="font-display text-lg font-extrabold">
+                {MODE_LABELS[mode]}
+              </dt>
+              <dd className="mt-1 text-sm leading-6 text-muted">
+                {MODE_HINTS[mode]}
+              </dd>
+            </div>
           ))}
-        </ul>}
-    </section>
-  </div>;
+        </dl>
+      </section>
+
+      <section aria-labelledby="start-heading">
+        <h2
+          id="start-heading"
+          className="mb-3 font-display text-2xl font-extrabold"
+        >
+          Start somewhere
+        </h2>
+        {courses.length === 0 ? (
+          <EmptyState title="No courses yet">
+            Add a course and the tutor will have something to talk about.
+          </EmptyState>
+        ) : (
+          <ul className="space-y-2">
+            {courses.map((course) => (
+              <li key={course.slug}>
+                <TopicLink course={course.slug} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
 }
 
 const MODE_HINTS: Record<(typeof TUTOR_MODES)[number], string> = {
@@ -66,13 +92,19 @@ async function TopicLink({ course }: { course: string }) {
   const first = topics[0];
 
   if (!record || unitNumber === undefined || !first) {
-    return <span className="flex min-h-12 items-center text-sm font-semibold text-muted">{record?.title ?? course}</span>;
+    return (
+      <span className="flex min-h-12 items-center text-sm font-semibold text-muted">
+        {record?.title ?? course}
+      </span>
+    );
   }
-  return <Link
-    href={`/c/${record.slug}/u/${unitNumber}/t/${first.id}`}
-    className="flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
-  >
-    {record.title}
-    <span aria-hidden="true">→</span>
-  </Link>;
+  return (
+    <Link
+      href={`/c/${record.slug}/u/${unitNumber}/t/${first.id}`}
+      className="flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+    >
+      {record.title}
+      <span aria-hidden="true">→</span>
+    </Link>
+  );
 }

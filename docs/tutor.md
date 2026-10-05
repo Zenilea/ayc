@@ -25,11 +25,11 @@ OpenAI token.
 
 ## Providers
 
-| Provider | What it is | When |
-| --- | --- | --- |
-| `mock` | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or set `AYC_TUTOR_PROVIDER=mock` |
-| `gemini` | Calls Gemini on Vertex AI from the web server using ADC | Default when unset outside tests/e2e, or when selected explicitly |
-| `chatgpt` | Forwards through the bridge to the Responses API | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set |
+| Provider  | What it is                                                           | When                                                              |
+| --------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `mock`    | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or set `AYC_TUTOR_PROVIDER=mock`                       |
+| `gemini`  | Calls Gemini on Vertex AI from the web server using ADC              | Default when unset outside tests/e2e, or when selected explicitly |
+| `chatgpt` | Forwards through the bridge to the Responses API                     | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set             |
 
 When unset, the provider is `gemini`; automated tests and e2e use `mock` by default.
 `mock` is a test double, not a model, and says so in the UI. The legacy provider name
@@ -53,14 +53,14 @@ Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other t
 `~/.config/gcloud/application_default_credentials.json`. Vertex AI usage is billed
 to the selected Google Cloud project's credits.
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `AYC_TUTOR_PROVIDER` | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt` |
-| `AYC_GCP_PROJECT` | ADC `quota_project_id` | Google Cloud project for Vertex AI |
-| `AYC_GCP_LOCATION` | `global` | Vertex AI location |
-| `AYC_GEMINI_MODEL` | `gemini-3.8-flash` | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`, `gemini-2.5-pro`, `gemini-2.5-flash` |
-| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each model request |
+| Variable                         | Default                                                 | Meaning                                                                                   |
+| -------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `AYC_TUTOR_PROVIDER`             | `gemini`; `mock` in tests/e2e                           | `gemini` or `chatgpt`                                                                     |
+| `AYC_GCP_PROJECT`                | ADC `quota_project_id`                                  | Google Cloud project for Vertex AI                                                        |
+| `AYC_GCP_LOCATION`               | `global`                                                | Vertex AI location                                                                        |
+| `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                      | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`, `gemini-2.5-pro`, `gemini-2.5-flash` |
+| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path                                                                    |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                | Timeout for each model request                                                            |
 
 ADC can use `authorized_user` credentials from the gcloud login or a
 `service_account` credential file. Access tokens are cached in memory and refreshed
@@ -68,16 +68,16 @@ before expiry. Tokens and private keys are never sent to the browser.
 
 ## Bridge configuration
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `AYC_TUTOR_PROVIDER` | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt` |
-| `AYC_TUTOR_SECRET` | unset | Shared secret the web app must present |
-| `AYC_TUTOR_CLIENT_ID` | unset | OAuth client id, from OpenAI's interest form |
-| `AYC_BRIDGE_URL` | `http://127.0.0.1:8791` | Where the web app reaches the bridge |
-| `AYC_BRIDGE_API_PORT` | `8791` | Model proxy port |
-| `AYC_BRIDGE_LOGIN_PORT` | `8792` | OAuth callback port |
-| `AYC_TUTOR_TOKEN_PATH` | `~/.config/ayc/tutor.json` | Token file, always `0600` |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each Gemini or bridge request |
+| Variable                        | Default                       | Meaning                                      |
+| ------------------------------- | ----------------------------- | -------------------------------------------- |
+| `AYC_TUTOR_PROVIDER`            | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt`                        |
+| `AYC_TUTOR_SECRET`              | unset                         | Shared secret the web app must present       |
+| `AYC_TUTOR_CLIENT_ID`           | unset                         | OAuth client id, from OpenAI's interest form |
+| `AYC_BRIDGE_URL`                | `http://127.0.0.1:8791`       | Where the web app reaches the bridge         |
+| `AYC_BRIDGE_API_PORT`           | `8791`                        | Model proxy port                             |
+| `AYC_BRIDGE_LOGIN_PORT`         | `8792`                        | OAuth callback port                          |
+| `AYC_TUTOR_TOKEN_PATH`          | `~/.config/ayc/tutor.json`    | Token file, always `0600`                    |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000`                      | Timeout for each Gemini or bridge request    |
 
 There is deliberately **no** host variable. The bridge binds `127.0.0.1` and will not
 listen on a routable interface, because it proxies a paid plan.
@@ -122,13 +122,13 @@ prevents a partially written token file. The PKCE verifier is never written to d
 
 ## The five modes
 
-| Mode | What it does |
-| --- | --- |
-| Explain it | Walks through the idea on screen, one step at a time |
-| Quiz me | One question at a time, waiting for each answer |
-| Walk me through this unit | Goes through the unit in order, asking before moving on |
-| Check my FRQ | Scores a free-response answer against the rubric, criterion by criterion |
-| Teach it back to me | Asks you to explain it back, then corrects |
+| Mode                      | What it does                                                             |
+| ------------------------- | ------------------------------------------------------------------------ |
+| Explain it                | Walks through the idea on screen, one step at a time                     |
+| Quiz me                   | One question at a time, waiting for each answer                          |
+| Walk me through this unit | Goes through the unit in order, asking before moving on                  |
+| Check my FRQ              | Scores a free-response answer against the rubric, criterion by criterion |
+| Teach it back to me       | Asks you to explain it back, then corrects                               |
 
 In quiz mode the tutor climbs a four-rung hint ladder and only climbs when it has to:
 nudge, targeted hint, worked step, full solution.
@@ -137,14 +137,14 @@ nudge, targeted hint, worked step, full solution.
 
 Owned by the web app, not the bridge.
 
-| Tool | Notes |
-| --- | --- |
-| `get_topic` | Objectives, key ideas, official practice links |
-| `get_question` | One bank item with its keyed answer and rubric |
-| `next_question` | A question the student has **not** answered. Withholds the key on purpose, so the tutor cannot quiz out of an answer it already has |
-| `grade_frq` | Returns the rubric. Awards nothing itself: a rubric is a checklist for the tutor to reason through out loud, not an answer key |
-| `log_misconception` | Records a sticking point in the student's own words |
-| `list_units` | Units and topic counts |
+| Tool                | Notes                                                                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `get_topic`         | Objectives, key ideas, official practice links                                                                                      |
+| `get_question`      | One bank item with its keyed answer and rubric                                                                                      |
+| `next_question`     | A question the student has **not** answered. Withholds the key on purpose, so the tutor cannot quiz out of an answer it already has |
+| `grade_frq`         | Returns the rubric. Awards nothing itself: a rubric is a checklist for the tutor to reason through out loud, not an answer key      |
+| `log_misconception` | Records a sticking point in the student's own words                                                                                 |
+| `list_units`        | Units and topic counts                                                                                                              |
 
 `grade_frq` needs the text the student actually wrote and refuses an empty answer,
 because a score against an empty string is worse than no score.

@@ -3,10 +3,16 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { decide, enqueueVideo, flagContent, getDb, schema } from '@ayc/db';
-import { buildVideoQuery, discover, rankCandidates } from '../bin/discover-videos.js';
+import {
+  buildVideoQuery,
+  discover,
+  rankCandidates,
+} from '../bin/discover-videos.js';
 import { promote } from '../bin/promote.js';
 
-beforeEach(() => { process.env.AYC_DATA_DIR = 'memory'; });
+beforeEach(() => {
+  process.env.AYC_DATA_DIR = 'memory';
+});
 afterEach(async () => {
   const db = await getDb();
   await db.delete(schema.contentFlags);
@@ -15,22 +21,47 @@ afterEach(async () => {
 
 describe('video curation scripts', () => {
   it('builds queries and ranks candidates by allowlist priority before API relevance', () => {
-    expect(buildVideoQuery('AP Biology', 'Water', 'Chemistry of Life')).toBe('AP Biology Water AP Chemistry of Life');
-    const ranked = rankCandidates([
-      { id: { videoId: 'laterfirst' }, snippet: { channelTitle: 'Amoeba Sisters' } },
-      { id: { videoId: 'priorityfirst' }, snippet: { channelTitle: 'Bozeman Science' } },
-      { id: { videoId: 'badsource' }, snippet: { channelTitle: 'Other Channel' } },
-    ], [
-      { name: 'Bozeman Science', channelId: '', courses: ['biology'] },
-      { name: 'Amoeba Sisters', channelId: '', courses: ['biology'] },
+    expect(buildVideoQuery('AP Biology', 'Water', 'Chemistry of Life')).toBe(
+      'AP Biology Water AP Chemistry of Life',
+    );
+    const ranked = rankCandidates(
+      [
+        {
+          id: { videoId: 'laterfirst' },
+          snippet: { channelTitle: 'Amoeba Sisters' },
+        },
+        {
+          id: { videoId: 'priorityfirst' },
+          snippet: { channelTitle: 'Bozeman Science' },
+        },
+        {
+          id: { videoId: 'badsource' },
+          snippet: { channelTitle: 'Other Channel' },
+        },
+      ],
+      [
+        { name: 'Bozeman Science', channelId: '', courses: ['biology'] },
+        { name: 'Amoeba Sisters', channelId: '', courses: ['biology'] },
+      ],
+    );
+    expect(ranked.map((item) => item.youtubeId)).toEqual([
+      'priorityfirst',
+      'laterfirst',
     ]);
-    expect(ranked.map((item) => item.youtubeId)).toEqual(['priorityfirst', 'laterfirst']);
   });
 
   it('returns code 2 without an API key and makes no request', async () => {
     const fetcher = vi.fn();
     const lines: string[] = [];
-    expect(await discover({ course: 'psychology', dryRun: true, key: '', fetcher: fetcher as typeof fetch, log: (line) => lines.push(line) })).toBe(2);
+    expect(
+      await discover({
+        course: 'psychology',
+        dryRun: true,
+        key: '',
+        fetcher: fetcher as typeof fetch,
+        log: (line) => lines.push(line),
+      }),
+    ).toBe(2);
     expect(fetcher).not.toHaveBeenCalled();
     expect(lines.join('\n')).toContain('YOUTUBE_API_KEY');
   });
@@ -42,11 +73,20 @@ describe('video curation scripts', () => {
     await db.delete(schema.curationQueue);
     const urls: URL[] = [];
     const fetcher = vi.fn(async (input: RequestInfo | URL) => {
-      const url = new URL(String(input)); urls.push(url);
+      const url = new URL(String(input));
+      urls.push(url);
       return Response.json({ items: [] });
     }) as unknown as typeof fetch;
     const logs: string[] = [];
-    expect(await discover({ course: 'calculus-bc', key: 'test-key', dryRun: true, fetcher, log: (line) => logs.push(line) })).toBe(0);
+    expect(
+      await discover({
+        course: 'calculus-bc',
+        key: 'test-key',
+        dryRun: true,
+        fetcher,
+        log: (line) => logs.push(line),
+      }),
+    ).toBe(0);
     expect(urls).toHaveLength(100);
     expect(urls[0]?.searchParams.get('type')).toBe('video');
     expect(urls[0]?.searchParams.get('videoEmbeddable')).toBe('true');
@@ -60,30 +100,89 @@ describe('video curation scripts', () => {
   it('promotes approved unflagged videos once and only in the selected course', async () => {
     process.env.AYC_DATA_DIR = 'memory';
     const db = await getDb();
-    await db.delete(schema.contentFlags); await db.delete(schema.curationQueue);
+    await db.delete(schema.contentFlags);
+    await db.delete(schema.curationQueue);
     const root = await mkdtemp(path.join(os.tmpdir(), 'ayc-promote-'));
     try {
       const biology = path.join(root, 'biology');
       const physics = path.join(root, 'physics-1');
-      for (const [dir, slug] of [[biology, 'biology'], [physics, 'physics-1']] as const) {
+      for (const [dir, slug] of [
+        [biology, 'biology'],
+        [physics, 'physics-1'],
+      ] as const) {
         await mkdir(path.join(dir, 'units/1/topics'), { recursive: true });
-        await writeFile(path.join(dir, 'course.yaml'), `slug: ${slug}\ntitle: ${slug}\naccent: teal\nexam:\n  date: "2027-05-03"\n  session: morning\n  sourceUrl: https://example.com\nmockExam:\n  mcqCount: 60\n  minutes: 90\n  sourceUrl: https://example.com/mock\nunits:\n  - number: 1\n    title: Unit one\n`);
-        await writeFile(path.join(dir, 'units/1/topics/1.1.yaml'), 'id: "1.1"\ntitle: Topic\nobjectives: []\ncedUrl: https://example.com\nkeyIdeas: []\nvideos: []\npractice:\n  official: []\n');
+        await writeFile(
+          path.join(dir, 'course.yaml'),
+          `slug: ${slug}\ntitle: ${slug}\naccent: teal\nexam:\n  date: "2027-05-03"\n  session: morning\n  sourceUrl: https://example.com\nmockExam:\n  mcqCount: 60\n  minutes: 90\n  sourceUrl: https://example.com/mock\nunits:\n  - number: 1\n    title: Unit one\n`,
+        );
+        await writeFile(
+          path.join(dir, 'units/1/topics/1.1.yaml'),
+          'id: "1.1"\ntitle: Topic\nobjectives: []\ncedUrl: https://example.com\nkeyIdeas: []\nvideos: []\npractice:\n  official: []\n',
+        );
       }
-      const approved = await enqueueVideo({ course: 'biology', topicId: '1.1', payload: { youtubeId: 'approvedid1', source: 'manual', startSeconds: 12 } });
-      await flagContent({ course: 'biology', topicId: '1.1', youtubeId: 'flaggedid01', reason: 'broken', createdBy: 'owner' });
-      await enqueueVideo({ course: 'biology', topicId: '1.1', payload: { youtubeId: 'flaggedid01', source: 'manual' }, status: 'approved' });
-      await enqueueVideo({ course: 'biology', topicId: '1.1', payload: { youtubeId: 'rejectedid1', source: 'manual' }, status: 'rejected' });
-      await enqueueVideo({ course: 'physics-1', topicId: '1.1', payload: { youtubeId: 'untouched01', source: 'manual' }, status: 'approved' });
+      const approved = await enqueueVideo({
+        course: 'biology',
+        topicId: '1.1',
+        payload: {
+          youtubeId: 'approvedid1',
+          source: 'manual',
+          startSeconds: 12,
+        },
+      });
+      await flagContent({
+        course: 'biology',
+        topicId: '1.1',
+        youtubeId: 'flaggedid01',
+        reason: 'broken',
+        createdBy: 'owner',
+      });
+      await enqueueVideo({
+        course: 'biology',
+        topicId: '1.1',
+        payload: { youtubeId: 'flaggedid01', source: 'manual' },
+        status: 'approved',
+      });
+      await enqueueVideo({
+        course: 'biology',
+        topicId: '1.1',
+        payload: { youtubeId: 'rejectedid1', source: 'manual' },
+        status: 'rejected',
+      });
+      await enqueueVideo({
+        course: 'physics-1',
+        topicId: '1.1',
+        payload: { youtubeId: 'untouched01', source: 'manual' },
+        status: 'approved',
+      });
       await decide(approved.id, 'approved', 'owner');
-      const first = await promote({ course: 'biology', coursesRoot: root, log: () => undefined });
-      expect(first).toMatchObject({ videos: 1, files: ['biology/units/1/topics/1.1.yaml'] });
-      const text = await readFile(path.join(biology, 'units/1/topics/1.1.yaml'), 'utf8');
+      const first = await promote({
+        course: 'biology',
+        coursesRoot: root,
+        log: () => undefined,
+      });
+      expect(first).toMatchObject({
+        videos: 1,
+        files: ['biology/units/1/topics/1.1.yaml'],
+      });
+      const text = await readFile(
+        path.join(biology, 'units/1/topics/1.1.yaml'),
+        'utf8',
+      );
       expect(text).toContain('youtubeId: approvedid1');
       expect(text).not.toContain('rejectedid1');
       expect(text).not.toContain('flaggedid01');
-      expect((await readFile(path.join(physics, 'units/1/topics/1.1.yaml'), 'utf8'))).toContain('videos: []');
-      expect(await promote({ course: 'biology', coursesRoot: root, log: () => undefined })).toMatchObject({ videos: 0, files: [] });
-    } finally { await rm(root, { recursive: true, force: true }); }
+      expect(
+        await readFile(path.join(physics, 'units/1/topics/1.1.yaml'), 'utf8'),
+      ).toContain('videos: []');
+      expect(
+        await promote({
+          course: 'biology',
+          coursesRoot: root,
+          log: () => undefined,
+        }),
+      ).toMatchObject({ videos: 0, files: [] });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });

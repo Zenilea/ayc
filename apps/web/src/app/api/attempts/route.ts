@@ -17,8 +17,12 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'Invalid attempt' }, { status: 400 });
   }
   const value = body as Record<string, unknown>;
-  if (typeof value.course !== 'string' || typeof value.topicId !== 'string'
-    || typeof value.questionId !== 'string' || typeof value.answer !== 'string') {
+  if (
+    typeof value.course !== 'string' ||
+    typeof value.topicId !== 'string' ||
+    typeof value.questionId !== 'string' ||
+    typeof value.answer !== 'string'
+  ) {
     return Response.json({ error: 'Invalid attempt' }, { status: 400 });
   }
 
@@ -31,14 +35,17 @@ export async function POST(request: NextRequest) {
       questionId: value.questionId,
       answer: value.answer,
     });
-    return Response.json({
-      ok: true,
-      attemptId: result.attempt.id,
-      status: result.progress.status,
-      review: result.review,
-      correct: result.correct,
-      reveal: result.reveal,
-    }, { status: 201 });
+    return Response.json(
+      {
+        ok: true,
+        attemptId: result.attempt.id,
+        status: result.progress.status,
+        review: result.review,
+        correct: result.correct,
+        reveal: result.reveal,
+      },
+      { status: 201 },
+    );
   } catch (error) {
     if (error instanceof AnswerRecordError) {
       return Response.json({ error: error.message }, { status: error.status });
