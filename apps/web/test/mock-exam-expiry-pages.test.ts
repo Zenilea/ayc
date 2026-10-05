@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isValidElement, type ReactElement } from 'react';
 import { createMockExam, ensureUser, mockExamById, saveMockExamAnswer, claimMockExam } from '@ayc/db';
 import { getAllQuestions, getCourse } from '@ayc/content';
 
@@ -22,6 +23,27 @@ async function createExpiredExam(offset: number) {
 }
 
 afterEach(() => vi.useRealTimers());
+
+function childrenOf(node: unknown): unknown[] {
+  if (Array.isArray(node)) return node;
+  if (isValidElement(node)) return [(node.props as { children?: unknown }).children];
+  return [];
+}
+function textOf(node: unknown): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  return childrenOf(node).map(textOf).join(' ');
+}
+function findElement(node: unknown, type: string, predicate: (element: ReactElement) => boolean = () => true): ReactElement | undefined {
+  if (Array.isArray(node)) return node.map((item) => findElement(item, type, predicate)).find(Boolean);
+  if (!isValidElement(node)) return undefined;
+  if (node.type === type && predicate(node)) return node;
+  return findElement((node.props as { children?: unknown }).children, type, predicate);
+}
+function containsElement(node: unknown, type: string): boolean {
+  if (Array.isArray(node)) return node.some((item) => containsElement(item, type));
+  if (!isValidElement(node)) return false;
+  return node.type === type || containsElement((node.props as { children?: unknown }).children, type);
+}
 
 describe('expired mock exam page handling', () => {
   it('finalizes an abandoned exam while viewing the course page', async () => {
@@ -47,5 +69,17 @@ describe('expired mock exam page handling', () => {
     const report = await MockExamReportPage({ params: Promise.resolve({ course: 'biology', id: exam.id }) });
     expect(report).toBeTruthy();
     expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
+  });
+
+  it('keeps a submitted unit test out of the course mock exam history', async () => {
+    mockedIdentity.mockResolvedValue('mock-history-kind@e2e.test');
+    const user = await ensureUser('mock-history-kind@e2e.test');
+    const question = (await getAllQuestions('biology')).find((item) => item.kind === 'mcq' && item.answer && item.options?.length)!;
+    const unitTest = await createMockExam({ userId: user.id, course: 'biology', kind: 'unit', unit: 1, length: 'full', questionIds: [question.id], minutes: null });
+    await claimMockExam(user.id, unitTest.id);
+    const page = await CoursePage({ params: Promise.resolve({ course: 'biology' }) });
+    const mockSection = findElement(page, 'section', (element) => textOf(element).includes('Mock exams'));
+    expect(mockSection).toBeTruthy();
+    expect(containsElement(mockSection, 'ul')).toBe(false);
   });
 });

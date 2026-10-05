@@ -15,9 +15,9 @@ export async function mockExamById(userId: string, id: string, db?: AycDb) {
   const [row] = await database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.id, id))).limit(1);
   return row;
 }
-export async function listMockExams(userId: string, course: string, db?: AycDb) {
+export async function listMockExams(userId: string, course: string, db?: AycDb, kind?: MockExamKind) {
   const database = db ?? await getDb();
-  return database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course))).orderBy(desc(mockExams.startedAt));
+  return database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course), ...(kind ? [eq(mockExams.kind, kind)] : []))).orderBy(desc(mockExams.startedAt));
 }
 export async function createMockExam(input: { userId: string; course: string; length: MockExamLength; questionIds: string[]; minutes: number | null; kind?: MockExamKind; unit?: number | null }, db?: AycDb) {
   const database = db ?? await getDb();

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
-import { getDb, ensureUser, schema, createMockExam, activeMockExam, saveMockExamScore } from '../src/index.js';
+import { getDb, ensureUser, schema, createMockExam, activeMockExam, saveMockExamScore, listMockExams } from '../src/index.js';
 import { sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +45,9 @@ describe('PGlite database', () => {
     expect((await activeMockExam(user.id, 'biology', undefined, { kind: 'challenge' }))?.id).toBe(challenge.id);
     expect((await activeMockExam(user.id, 'biology', undefined, { kind: 'unit', unit: 2 }))?.id).toBe(anotherUnit.id);
     await saveMockExamScore(user.id, unitTest.id, 1);
+    const mocks = await createMockExam({ userId: user.id, course: 'biology', kind: 'mock', length: 'half', questionIds: ['q5'], minutes: 30 });
+    const filtered = await listMockExams(user.id, 'biology', undefined, 'mock');
+    expect(filtered.map((exam) => exam.id)).toEqual([mocks.id]);
   });
 
   it('applies curation migration to a database already at migration 0001', async () => {
