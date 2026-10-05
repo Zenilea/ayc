@@ -16,7 +16,7 @@ describe('authMode', () => {
   it.each([
     ['tailscale', 'production', 'tailscale'],
     ['tailscale', 'development', 'tailscale'],
-    ['dev', 'production', 'dev'],
+    ['dev', 'production', 'locked'],
     ['dev', 'development', 'dev'],
     [undefined, 'development', 'dev'],
     [undefined, 'test', 'dev'],
@@ -66,8 +66,10 @@ describe('identityFromHeaders', () => {
 
 describe('isAuthorized', () => {
   it('allows everything in dev and nothing when locked', () => {
-    env('dev', 'production');
+    env('dev', 'development');
     expect(isAuthorized(req())).toBe(true);
+    env('dev', 'production');
+    expect(isAuthorized(req())).toBe(false);
     env(undefined, 'production');
     expect(isAuthorized(req({ 'Tailscale-User-Login': 'owner@e2e.test' }))).toBe(false);
   });

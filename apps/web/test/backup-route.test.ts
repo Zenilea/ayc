@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { mkdtemp, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rm, stat, utimes, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { NextRequest } from 'next/server';
@@ -18,6 +18,7 @@ afterEach(async () => {
   delete process.env.AUTH_MODE;
   delete process.env.AYC_OWNER_EMAIL;
   delete process.env.AYC_BACKUP_DIR;
+  delete process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS;
 });
 
 describe('POST /api/backup', () => {
@@ -26,6 +27,7 @@ describe('POST /api/backup', () => {
     process.env.AUTH_MODE = 'tailscale';
     process.env.AYC_OWNER_EMAIL = 'owner@local';
     process.env.AYC_BACKUP_DIR = dir;
+    process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS = '0';
 
     const response = await POST(new NextRequest('http://127.0.0.1:8790/api/backup', { method: 'POST' }));
     expect(response.status).toBe(403);
@@ -39,6 +41,7 @@ describe('POST /api/backup', () => {
     process.env.AUTH_MODE = 'tailscale';
     process.env.AYC_OWNER_EMAIL = 'owner@local';
     process.env.AYC_BACKUP_DIR = dir;
+    process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS = '0';
 
     const response = await POST(new NextRequest('http://127.0.0.1:8790/api/backup', {
       method: 'POST',
@@ -63,6 +66,7 @@ describe('POST /api/backup', () => {
     process.env.AUTH_MODE = 'tailscale';
     process.env.AYC_OWNER_EMAIL = 'owner@local';
     process.env.AYC_BACKUP_DIR = dir;
+    process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS = '0';
 
     const request = () => POST(new NextRequest('http://127.0.0.1:8790/api/backup', {
       method: 'POST',
@@ -80,4 +84,43 @@ describe('POST /api/backup', () => {
     const entries = await readdir(dir);
     expect(entries.filter((name) => name.endsWith('.tar.gz'))).toHaveLength(7);
   }, 120_000);
+
+  it('rejects a concurrent backup with 409', async () => {
+    const dir = await destination();
+    process.env.AUTH_MODE = 'tailscale';
+    process.env.AYC_OWNER_EMAIL = 'owner@local';
+    process.env.AYC_BACKUP_DIR = dir;
+    process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS = '0';
+    const request = () => POST(new NextRequest('http://127.0.0.1:8790/api/backup', {
+      method: 'POST', headers: { 'Tailscale-User-Login': 'owner@local' },
+    }));
+
+    const first = request();
+    const second = await request();
+    expect(second.status).toBe(409);
+    expect(await second.json()).toEqual({ ok: false, error: 'A backup is already running' });
+    expect((await first).status).toBe(201);
+  }, 60_000);
+
+  it('returns 429 and preserves files when the newest backup is too recent', async () => {
+    const dir = await destination();
+    process.env.AUTH_MODE = 'tailscale';
+    process.env.AYC_OWNER_EMAIL = 'owner@local';
+    process.env.AYC_BACKUP_DIR = dir;
+    process.env.AYC_BACKUP_MIN_INTERVAL_SECONDS = '60';
+    const name = 'ayc-2026-10-05T12-00-00.000Z.tar.gz';
+    const file = path.join(dir, name);
+    await mkdir(dir, { recursive: true });
+    await writeFile(file, 'existing');
+    const now = new Date();
+    await utimes(file, now, now);
+
+    const response = await POST(new NextRequest('http://127.0.0.1:8790/api/backup', {
+      method: 'POST', headers: { 'Tailscale-User-Login': 'owner@local' },
+    }));
+    expect(response.status).toBe(429);
+    expect(Number(response.headers.get('retry-after'))).toBeGreaterThanOrEqual(1);
+    expect(await response.json()).toEqual({ ok: false, error: 'A backup was taken less than 1 minute ago', name });
+    expect(await readdir(dir)).toEqual([name]);
+  });
 });

@@ -13,7 +13,12 @@ async function owner() {
   return await identity(request);
 }
 
-export async function decideCandidate(id: string, status: 'approved' | 'rejected') {
+const CANDIDATE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function decideCandidate(id: unknown, status: unknown) {
+  if (typeof id !== 'string' || !CANDIDATE_ID_PATTERN.test(id) || (status !== 'approved' && status !== 'rejected')) {
+    throw new Error('Invalid candidate decision');
+  }
   const by = await owner();
   await decide(id, status, by);
   revalidatePath('/curate');

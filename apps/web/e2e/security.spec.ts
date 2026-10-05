@@ -1,0 +1,20 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'security@e2e.test' } });
+
+test('security response headers and JSON API guards', async ({ page, request }) => {
+  const pageResponse = await page.goto('/');
+  expect(pageResponse?.headers()['x-frame-options']).toBe('DENY');
+
+  const textResponse = await request.post('/api/attempts', {
+    headers: { 'content-type': 'text/plain' },
+    data: '{}',
+  });
+  expect(textResponse.status()).toBe(415);
+
+  const crossSiteResponse = await request.post('/api/attempts', {
+    headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' },
+    data: '{}',
+  });
+  expect(crossSiteResponse.status()).toBe(403);
+});

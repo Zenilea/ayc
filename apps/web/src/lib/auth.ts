@@ -6,7 +6,7 @@ export type AuthMode = 'dev' | 'tailscale' | 'locked';
 export function authMode(): AuthMode {
   const mode = process.env.AUTH_MODE;
   if (mode === 'tailscale') return 'tailscale';
-  if (mode === 'dev') return 'dev';
+  if (mode === 'dev') return process.env.NODE_ENV === 'production' ? 'locked' : 'dev';
   // Only an unset variable outside production falls back to dev, so `pnpm dev` works untouched.
   // A typo or a missing variable in production must not quietly open the app.
   if (mode === undefined && process.env.NODE_ENV !== 'production') return 'dev';
