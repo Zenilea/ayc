@@ -178,15 +178,13 @@ export function createBridge(deps: BridgeDeps = {}) {
     res.end();
   }
 
-  function finishLogin(url: URL, res: http.ServerResponse, port: number): void {
-    const error = url.searchParams.get('error');
-    if (error) return sendText(res, 400, 'Sign in failed.');
+  async function finishLogin(url: URL, res: http.ServerResponse, port: number): Promise<void> {
     if (!pending || now() - pending.createdAt > LOGIN_TTL_MS) {
       pending = null;
       return sendText(res, 400, 'That sign in link has expired. Start again.');
     }
+    if (url.searchParams.has('error')) return sendText(res, 400, 'Sign in failed.');
     if (!stateMatches(pending.pkce.state, url.searchParams.get('state'))) {
-      pending = null;
       return sendText(res, 400, 'Sign in state did not match.');
     }
     const code = url.searchParams.get('code');
@@ -197,9 +195,13 @@ export function createBridge(deps: BridgeDeps = {}) {
 
     // The exchange is async and the browser is already waiting on this response, so
     // the work starts here and the page says plainly what happens next.
-    void exchangeCode({ clientId: config.clientId!, code, verifier, loginPort: port })
-      .then((token) => writeToken(config.tokenPath, token))
-      .catch(() => console.error('tutor login failed.'));
+    try {
+      const token = await exchangeCode({ clientId: config.clientId!, code, verifier, loginPort: port, fetchImpl });
+      writeToken(config.tokenPath, token);
+    } catch {
+      console.error('tutor login failed.');
+      return sendText(res, 502, 'Could not finish sign in. Start again.');
+    }
 
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end('<!doctype html><meta charset="utf-8"><title>AYC tutor</title><p>Finishing sign in. You can close this tab.</p>');
@@ -210,13 +212,18 @@ export function createBridge(deps: BridgeDeps = {}) {
       if (!isLoopback(request.socket.remoteAddress ?? undefined)) {
         return sendText(response, 403, 'Bridge accepts loopback callers only.');
       }
+      if (!allowedHost(request.headers.host)) return sendText(response, 421, 'Host is not allowed.');
       const url = new URL(request.url ?? '/', `http://${request.headers.host ?? '127.0.0.1'}`);
 
       if (listener === 'api' && url.pathname.startsWith('/auth/')) return sendText(response, 404, 'Not found.');
       if (listener === 'login' && url.pathname.startsWith('/v1/')) return sendText(response, 404, 'Not found.');
       if (listener === 'login') {
-        if (url.pathname === '/auth/login') return await startLogin(response, port);
-        if (url.pathname === '/auth/callback') return finishLogin(url, response, port);
+        if (url.pathname === '/auth/login') {
+          const fetchSite = request.headers['sec-fetch-site'];
+          if (fetchSite !== undefined && fetchSite !== 'none' && fetchSite !== 'same-origin') return sendText(response, 403, 'Cross-site login start refused.');
+          return await startLogin(response, port);
+        }
+        if (url.pathname === '/auth/callback') return await finishLogin(url, response, port);
         if (url.pathname === '/health') return health(response);
         return sendText(response, 404, 'Not found.');
       }
@@ -245,6 +252,20 @@ export function createBridge(deps: BridgeDeps = {}) {
   const loginServer = http.createServer((request, response) => void handleRequest(request, response, config.loginPort, 'login'));
 
   return { server, loginServer, config, handleRequest };
+}
+
+export function allowedHost(header: string | undefined): boolean {
+  if (!header) return false;
+  let hostname: string;
+  try {
+    const parsed = new URL(`http://${header}`);
+    if (parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) return false;
+    hostname = parsed.hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  hostname = hostname.replace(/^\[|\]$/g, '');
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
 }
 
 export type Bridge = ReturnType<typeof createBridge>;

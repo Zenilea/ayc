@@ -25,13 +25,17 @@ function int(env: NodeJS.ProcessEnv, name: string, fallback: number): number {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): BridgeConfig {
+  const configuredSecret = env.AYC_TUTOR_SECRET;
+  const rawSecret = configuredSecret?.trim();
+  const sharedSecret = rawSecret && rawSecret.length >= 32 ? rawSecret : null;
+  if (configuredSecret !== undefined && (rawSecret?.length ?? 0) < 32) console.error('AYC_TUTOR_SECRET is shorter than 32 characters; bridge shared secret is disabled.');
   return {
     apiPort: int(env, 'AYC_BRIDGE_API_PORT', 8791),
     loginPort: int(env, 'AYC_BRIDGE_LOGIN_PORT', 8792),
     // Loopback only, always. The bridge holds a paid plan's token and a model proxy
     // is exactly the thing that must never listen on a routable interface.
     host: '127.0.0.1',
-    sharedSecret: env.AYC_TUTOR_SECRET?.trim() || null,
+    sharedSecret,
     tokenPath: env.AYC_TUTOR_TOKEN_PATH?.trim()
       || path.join(env.AYC_CONFIG_DIR?.trim() || path.join(os.homedir(), '.config', 'ayc'), 'tutor.json'),
     clientId: env.AYC_TUTOR_CLIENT_ID?.trim() || null,

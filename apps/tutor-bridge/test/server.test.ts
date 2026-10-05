@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { close, createBridge, isLoopback, listen, SECRET_HEADER, type Bridge } from '../src/server.js';
+import { allowedHost, close, createBridge, isLoopback, listen, SECRET_HEADER, type Bridge } from '../src/server.js';
 import type { BridgeConfig } from '../src/config.js';
 import { writeToken } from '../src/config.js';
 import { TOKEN_URL } from '../src/siwc.js';
@@ -59,7 +59,7 @@ async function callResponses(bridge: Bridge, body: unknown, secret: string | nul
   return { status: response.status, text: await response.text() };
 }
 
-async function dispatch(bridge: Bridge, pathname: string, listener: 'api' | 'login', options: { peer?: string; body?: string; secret?: string } = {}) {
+async function dispatch(bridge: Bridge, pathname: string, listener: 'api' | 'login', options: { peer?: string; body?: string; secret?: string; host?: string | null; fetchSite?: string } = {}) {
   const response = {
     headersSent: false,
     status: 0,
@@ -76,7 +76,7 @@ async function dispatch(bridge: Bridge, pathname: string, listener: 'api' | 'log
   const request = {
     url: pathname,
     method: 'POST',
-    headers: { host: '127.0.0.1', [SECRET_HEADER]: options.secret },
+    headers: { host: options.host === null ? undefined : options.host ?? '127.0.0.1', [SECRET_HEADER]: options.secret, 'sec-fetch-site': options.fetchSite },
     socket: { remoteAddress: options.peer ?? '127.0.0.1' },
     async *[Symbol.asyncIterator]() { if (options.body) yield Buffer.from(options.body); },
   };
@@ -94,6 +94,22 @@ describe('loopback detection', () => {
     expect(isLoopback('192.168.1.20')).toBe(false);
     expect(isLoopback('::ffff:10.0.0.4')).toBe(false);
     expect(isLoopback(undefined)).toBe(false);
+  });
+});
+
+describe('Host allowlist', () => {
+  it('accepts allowed loopback hosts and rejects missing or unrelated hosts on both listeners', async () => {
+    const bridge = createBridge({ config: config({ clientId: 'client-123' }) });
+    for (const host of ['localhost', 'localhost:8792', 'LOCALHOST:8791', '127.0.0.1:8791', '[::1]:8792']) {
+      expect(allowedHost(host)).toBe(true);
+      expect((await dispatch(bridge, '/health', 'api', { host })).status).toBe(200);
+      expect((await dispatch(bridge, '/health', 'login', { host })).status).toBe(200);
+    }
+    for (const host of [null, 'evil.example', 'localhost.evil.example', '127.0.0.2:8791', '[::2]:8792'] as const) {
+      expect(allowedHost(host ?? undefined)).toBe(false);
+      expect((await dispatch(bridge, '/health', 'api', { host })).status).toBe(421);
+      expect((await dispatch(bridge, '/health', 'login', { host })).status).toBe(421);
+    }
   });
 });
 
@@ -272,6 +288,13 @@ describe('mock provider', () => {
 });
 
 describe('login route', () => {
+  it('refuses a cross-site login start but allows typed URL and clients without the header', async () => {
+    const bridge = createBridge({ config: config({ clientId: 'client-123' }) });
+    expect((await dispatch(bridge, '/auth/login', 'login', { fetchSite: 'cross-site' })).status).toBe(403);
+    expect((await dispatch(bridge, '/auth/login', 'login', { fetchSite: 'none' })).status).toBe(302);
+    expect((await dispatch(bridge, '/auth/login', 'login')).status).toBe(302);
+  });
+
   it('redirects to the provider with a PKCE challenge when a client id exists', async () => {
     const bridge = await running({ clientId: 'client-123' });
     const response = await fetch(`http://127.0.0.1:${bridge.config.loginPort}/auth/login`, { redirect: 'manual' });
@@ -297,5 +320,31 @@ describe('login route', () => {
     const response = await fetch(`http://127.0.0.1:${bridge.config.loginPort}/auth/callback?code=abc&state=wrong`);
     expect(response.status).toBe(400);
     expect(await response.text()).toContain('state did not match');
+  });
+
+  it('keeps a pending login after a forged callback and successfully exchanges the real code', async () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    const fetchImpl: typeof fetch = vi.fn(async () => new Response(JSON.stringify({ access_token: 'injected-access-token', refresh_token: 'injected-refresh-token', expires_in: 3600 }), { status: 200 }));
+    const bridge = createBridge({ config: config({ clientId: 'client-123', tokenPath: target }), fetchImpl });
+    const start = await dispatch(bridge, '/auth/login', 'login');
+    const state = new URL(String(start.headers.location)).searchParams.get('state')!;
+    expect((await dispatch(bridge, '/auth/callback?code=forged&state=wrong', 'login')).status).toBe(400);
+    expect((await dispatch(bridge, '/auth/callback?state=' + state, 'login')).status).toBe(400);
+    expect((await dispatch(bridge, '/auth/callback?error=access_denied&state=' + state, 'login')).status).toBe(400);
+    const complete = await dispatch(bridge, '/auth/callback?code=good-code&state=' + state, 'login');
+    expect(complete.status).toBe(200);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(JSON.parse((await import('node:fs')).readFileSync(target, 'utf8'))).toMatchObject({ accessToken: 'injected-access-token', refreshToken: 'injected-refresh-token' });
+  });
+
+  it('expires pending login after ten minutes using the injected clock', async () => {
+    let now = 1_000;
+    const bridge = createBridge({ config: config({ clientId: 'client-123' }), now: () => now });
+    const start = await dispatch(bridge, '/auth/login', 'login');
+    const state = new URL(String(start.headers.location)).searchParams.get('state')!;
+    now += 10 * 60_000 + 1;
+    const result = await dispatch(bridge, `/auth/callback?code=abc&state=${state}`, 'login');
+    expect(result.status).toBe(400);
+    expect(result.body).toContain('expired');
   });
 });

@@ -82,7 +82,7 @@ async function postToken(body: URLSearchParams, fetchImpl: typeof fetch = fetch)
   return await response.json() as TokenResponse;
 }
 
-export async function exchangeCode(input: { clientId: string; code: string; verifier: string; loginPort: number }): Promise<StoredToken> {
+export async function exchangeCode(input: { clientId: string; code: string; verifier: string; loginPort: number; fetchImpl?: typeof fetch }): Promise<StoredToken> {
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
     client_id: input.clientId,
@@ -90,7 +90,7 @@ export async function exchangeCode(input: { clientId: string; code: string; veri
     redirect_uri: redirectUri(input.loginPort),
     code_verifier: input.verifier,
   });
-  return toStoredToken(await postToken(body));
+  return toStoredToken(await postToken(body, input.fetchImpl));
 }
 
 /**

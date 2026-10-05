@@ -1,4 +1,4 @@
-import { describe, expect, it, afterEach } from 'vitest';
+import { describe, expect, it, afterEach, vi } from 'vitest';
 import { rmSync, statSync, writeFileSync, chmodSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -28,6 +28,17 @@ describe('bridge configuration', () => {
     const config = loadConfig({});
     expect(config.sharedSecret).toBeNull();
     expect(config.clientId).toBeNull();
+  });
+
+  it('treats secrets shorter than 32 trimmed characters as unset and accepts 32', () => {
+    const warning = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(loadConfig({ AYC_TUTOR_SECRET: ` ${'x'.repeat(31)} ` }).sharedSecret).toBeNull();
+    expect(warning).toHaveBeenCalledTimes(1);
+    expect(warning.mock.calls[0]?.join(' ')).not.toContain('x'.repeat(31));
+    expect(loadConfig({ AYC_TUTOR_SECRET: 'x'.repeat(32) }).sharedSecret).toBe('x'.repeat(32));
+    expect(loadConfig({ AYC_TUTOR_SECRET: '   ' }).sharedSecret).toBeNull();
+    expect(warning).toHaveBeenCalledTimes(2);
+    warning.mockRestore();
   });
 
   it('uses the documented ports', () => {
