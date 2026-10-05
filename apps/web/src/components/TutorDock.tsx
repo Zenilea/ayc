@@ -21,11 +21,11 @@ export function TutorDock({ course, topicId, topicTitle }: { course: string; top
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [threadId, setThreadId] = useState<string | null>(null);
-  const [provider, setProvider] = useState<'mock' | 'siwc' | null>(null);
+  const [provider, setProvider] = useState<'mock' | 'siwc' | 'gemini' | null>(null);
 
   useEffect(() => {
     void fetch('/api/tutor/chat').then((response) => response.json())
-      .then((body: { provider: 'mock' | 'siwc' }) => setProvider(body.provider))
+      .then((body: { provider: 'mock' | 'siwc' | 'gemini' }) => setProvider(body.provider))
       .catch(() => setProvider('mock'));
   }, []);
 
@@ -113,7 +113,11 @@ export function TutorDock({ course, topicId, topicTitle }: { course: string; top
         <div>
           <h2 id="tutor-heading" className="font-display text-xl font-extrabold">{topicTitle}</h2>
           <p className="mt-1 text-xs text-muted">
-            {provider === 'siwc' ? 'Running on your ChatGPT plan' : 'Mock provider, deterministic replies'}
+            {provider === 'siwc'
+              ? 'Running on your ChatGPT plan'
+              : provider === 'gemini'
+                ? 'Running on Gemini through your Google Cloud project'
+                : 'Mock provider, deterministic replies'}
           </p>
         </div>
         <button type="button" autoFocus onClick={() => dialog.current?.close()} className="min-h-11 min-w-11 rounded-full bg-soft text-xl" aria-label="Close tutor panel">×</button>
