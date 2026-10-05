@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCourse, getTopic, getUnit, loadCourses } from '../src/index.js';
+import { getCourse, getTopic, getUnit, loadCourses, TopicSchema } from '../src/index.js';
 describe('content loader', () => {
   it('loads all 31 ordered units', async () => {
     const courses = await loadCourses();
@@ -12,8 +12,12 @@ describe('content loader', () => {
     expect((await getUnit('biology', 1))?.title).toBe('Chemistry of Life');
     expect(await getTopic('biology', '99.99')).toBeUndefined();
   });
-  it('exposes authored topic flashcards and supports topics without cards', async () => {
+  it('loads authored flashcards and accepts a topic fixture without cards', async () => {
     expect((await getTopic('biology', '1.1'))?.flashcards).toHaveLength(6);
-    expect((await getTopic('biology', '2.1'))?.flashcards ?? []).toEqual([]);
+    const withoutCards = TopicSchema.parse({
+      id: '99.1', title: 'Topic without authored cards', objectives: [], cedUrl: 'https://example.com',
+      keyIdeas: [], videos: [], practice: { official: [] },
+    });
+    expect(withoutCards.flashcards).toBeUndefined();
   });
 });
