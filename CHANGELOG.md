@@ -13,6 +13,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Learning insights on My learning: totals, accuracy by course, unit and difficulty, activity over the last 14 days, and the topics to practise next.
 - A study plan page that paces the topics you have not mastered in course order so each course is covered 14 days before its exam.
 - Search across courses, units and topics from the header.
+- AI grading for free-response answers. After you save an answer, "Grade my answer" scores it against the rubric criterion by criterion with feedback and a short summary of what to fix. Grades are saved and shown again on reload. Up to 40 new grades a day.
+- "Ask the tutor about this" on every answered question opens the tutor with the question ready to discuss.
+- Flashcards for every topic, with spaced repetition: flip a card, mark it "Got it" or "Still learning", and it comes back when it is due. Each course page shows how many cards are due. Space flips and 1 and 2 rate.
+- A mistake notebook on My learning lists the multiple-choice questions you last got wrong so you can retry them in place.
+- Unit tests (15 questions from one unit) and a course challenge (30 questions across the course, weighted like the exam). Both are untimed, resume where you left off, and report accuracy by topic or unit.
 
 ## [1.0.0] - 2026-10-05
 
