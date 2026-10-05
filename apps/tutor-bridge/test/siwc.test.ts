@@ -12,7 +12,11 @@ function scratchDir(): string {
   mkdirSync(dir, { recursive: true });
   return dir;
 }
-afterEach(() => { vi.unstubAllGlobals(); while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true }); });
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
+});
 
 describe('PKCE', () => {
   it('produces a fresh verifier and state each time', () => {
@@ -44,6 +48,7 @@ describe('state comparison', () => {
     expect(stateMatches('abc', 'abd')).toBe(false);
     expect(stateMatches('abc', 'ab')).toBe(false);
     expect(stateMatches('abc', 'abcd')).toBe(false);
+    expect(stateMatches('abc', '')).toBe(false);
     expect(stateMatches('abc', null)).toBe(false);
   });
 });
@@ -104,5 +109,23 @@ describe('refresh', () => {
     vi.stubGlobal('fetch', fetchMock);
     expect(await ensureFreshToken({ clientId: 'client-1', tokenPath: target })).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('shares one refresh across concurrent callers', async () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    const { writeToken } = await import('../src/config.js');
+    writeToken(target, { accessToken: 'old', refreshToken: 'one-use-refresh', expiresAt: Date.now() - 1 });
+    const fetchMock = vi.fn(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return new Response(JSON.stringify({ access_token: 'new', expires_in: 3600 }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const results = await Promise.all([
+      ensureFreshToken({ clientId: 'client-1', tokenPath: target }),
+      ensureFreshToken({ clientId: 'client-1', tokenPath: target }),
+      ensureFreshToken({ clientId: 'client-1', tokenPath: target }),
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(results.map((item) => item?.accessToken)).toEqual(['new', 'new', 'new']);
   });
 });

@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -14,6 +14,7 @@ export type BridgeConfig = {
   tokenPath: string;
   clientId: string | null;
   provider: 'siwc' | 'mock';
+  upstreamTimeoutMs: number;
 };
 
 function int(env: NodeJS.ProcessEnv, name: string, fallback: number): number {
@@ -32,9 +33,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): BridgeConfig {
     host: '127.0.0.1',
     sharedSecret: env.AYC_TUTOR_SECRET?.trim() || null,
     tokenPath: env.AYC_TUTOR_TOKEN_PATH?.trim()
-      ?? path.join(env.AYC_CONFIG_DIR?.trim() || path.join(os.homedir(), '.config', 'ayc'), 'tutor.json'),
+      || path.join(env.AYC_CONFIG_DIR?.trim() || path.join(os.homedir(), '.config', 'ayc'), 'tutor.json'),
     clientId: env.AYC_TUTOR_CLIENT_ID?.trim() || null,
     provider: env.AYC_TUTOR_PROVIDER === 'siwc' ? 'siwc' : 'mock',
+    upstreamTimeoutMs: int(env, 'AYC_TUTOR_UPSTREAM_TIMEOUT_MS', 120_000),
   };
 }
 
@@ -67,11 +69,27 @@ export function readToken(tokenPath: string): StoredToken | null {
 }
 
 export function writeToken(tokenPath: string, token: StoredToken): void {
-  mkdirSync(path.dirname(tokenPath), { recursive: true, mode: 0o700 });
-  // Write then chmod rather than relying on the mode argument: on some systems the
-  // mode is applied by umask, which can leave the file group or world readable.
-  writeFileSync(tokenPath, JSON.stringify(token, null, 2), { encoding: 'utf8', mode: 0o600 });
-  chmodSync(tokenPath, 0o600);
+  const directory = path.dirname(tokenPath);
+  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  chmodSync(directory, 0o700);
+  const temporary = path.join(directory, `.${path.basename(tokenPath)}.${process.pid}.${Math.random().toString(16).slice(2)}.tmp`);
+  let descriptor: number | undefined;
+  try {
+    descriptor = openSync(temporary, 'wx', 0o600);
+    const contents = Buffer.from(JSON.stringify(token, null, 2), 'utf8');
+    let offset = 0;
+    while (offset < contents.length) offset += writeSync(descriptor, contents, offset, contents.length - offset);
+    fsyncSync(descriptor);
+    closeSync(descriptor);
+    descriptor = undefined;
+    renameSync(temporary, tokenPath);
+    // umask only removes permission bits. The risk is an existing loose target and
+    // a partial in-place write, so atomic replacement is followed by explicit chmod.
+    chmodSync(tokenPath, 0o600);
+  } finally {
+    if (descriptor !== undefined) closeSync(descriptor);
+    if (existsSync(temporary)) unlinkSync(temporary);
+  }
 }
 
 /**

@@ -1,8 +1,8 @@
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import http from 'node:http';
 import { loadConfig, readToken, tokenIsFresh, writeToken, type BridgeConfig } from './config.js';
 import { mockStream, type MockInput, type MockTool } from './mock.js';
-import { authorizeUrl, createPkce, ensureFreshToken, exchangeCode, redirectUri, stateMatches, type Pkce } from './siwc.js';
+import { authorizeUrl, createPkce, ensureFreshToken, exchangeCode, redirectUri, refreshTokenAfterUnauthorized, stateMatches, type Pkce } from './siwc.js';
 
 export const RESPONSES_URL = 'https://api.openai.com/v1/responses';
 export const SECRET_HEADER = 'x-ayc-bridge-secret';
@@ -13,10 +13,15 @@ type PendingLogin = { pkce: Pkce; createdAt: number };
 const LOGIN_TTL_MS = 10 * 60_000;
 
 function secretsMatch(provided: string | undefined, expected: string): boolean {
-  if (!provided) return false;
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
+  if (provided === undefined) return false;
+  const a = createHash('sha256').update(provided).digest();
+  const b = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(a, b);
+}
+
+function sendSseError(res: http.ServerResponse, message: string): void {
+  if (!res.headersSent) res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
+  res.end(`event: error\ndata: ${JSON.stringify({ type: 'error', message })}\n\n`);
 }
 
 /**
@@ -75,10 +80,6 @@ export function createBridge(deps: BridgeDeps = {}) {
     if (!secretsMatch(request.headers[SECRET_HEADER] as string | undefined, config.sharedSecret)) {
       return sendText(res, 401, 'Missing or wrong shared secret.');
     }
-    if (!isLoopback(request.socket.remoteAddress ?? undefined)) {
-      return sendText(res, 403, 'Bridge accepts loopback callers only.');
-    }
-
     const raw = await readBody(request);
     let payload: { input?: unknown[]; tools?: unknown[] };
     try {
@@ -87,19 +88,14 @@ export function createBridge(deps: BridgeDeps = {}) {
       return sendText(res, 400, 'Body was not JSON.');
     }
 
-    res.writeHead(200, {
-      'content-type': 'text/event-stream',
-      'cache-control': 'no-store',
-      connection: 'keep-alive',
-    });
-
     if (config.provider === 'mock') {
+      res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       res.end(mockStream({ input: payload.input as MockInput[] | undefined, tools: payload.tools as MockTool[] | undefined }));
       return;
     }
 
     if (!config.clientId) {
-      res.end(`event: error\ndata: ${JSON.stringify({ message: 'No client id configured.' })}\n\n`);
+      sendSseError(res, 'No client id configured.');
       return;
     }
 
@@ -107,41 +103,71 @@ export function createBridge(deps: BridgeDeps = {}) {
     try {
       token = token && tokenIsFresh(token)
         ? token
-        : await ensureFreshToken({ clientId: config.clientId, tokenPath: config.tokenPath, now: now() });
-    } catch (error) {
-      res.end(`event: error\ndata: ${JSON.stringify({ message: (error as Error).message })}\n\n`);
+        : await ensureFreshToken({ clientId: config.clientId, tokenPath: config.tokenPath, now: now(), fetchImpl });
+    } catch {
+      sendSseError(res, 'Could not refresh the sign in token.');
       return;
     }
     if (!token) {
-      res.end(`event: error\ndata: ${JSON.stringify({ message: 'Not signed in. Run the tutor login first.' })}\n\n`);
+      sendSseError(res, 'Not signed in. Run the tutor login first.');
       return;
     }
 
     // Forward to the Responses API and pass the stream straight through. The bridge
     // adds nothing here: no prompt editing, no tool handling, no logging of the body.
-    const upstream = await fetchImpl(RESPONSES_URL, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${token.accessToken}`,
-        'content-type': 'application/json',
-        accept: 'text/event-stream',
-      },
-      body: raw,
-    });
+    const callUpstream = async (accessToken: string) => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), config.upstreamTimeoutMs);
+      try {
+        const response = await fetchImpl(RESPONSES_URL, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'text/event-stream' },
+          body: raw,
+          signal: controller.signal,
+        });
+        return { response, finish: () => clearTimeout(timeout) };
+      } catch (failure) {
+        clearTimeout(timeout);
+        throw failure;
+      }
+    };
+    let upstream: Response;
+    let finishRequest: () => void;
+    try {
+      const firstAttempt = await callUpstream(token.accessToken);
+      upstream = firstAttempt.response;
+      finishRequest = firstAttempt.finish;
+      if (upstream.status === 401) {
+        finishRequest();
+        const refreshed = await refreshTokenAfterUnauthorized({ clientId: config.clientId, tokenPath: config.tokenPath, usedAccessToken: token.accessToken, fetchImpl });
+        if (!refreshed) return sendSseError(res, 'Not signed in. Run the tutor login first.');
+        const retry = await callUpstream(refreshed.accessToken);
+        upstream = retry.response;
+        finishRequest = retry.finish;
+      }
+    } catch (error) {
+      return sendSseError(res, (error as Error).name === 'AbortError' ? 'Upstream request timed out.' : 'Upstream request failed.');
+    }
     if (!upstream.ok || !upstream.body) {
-      // Report the status only. Echoing the upstream body could surface identifiers
-      // the bridge has no reason to pass on.
-      res.end(`event: error\ndata: ${JSON.stringify({ message: `Upstream refused the request: ${upstream.status}` })}\n\n`);
-      return;
+      finishRequest();
+      return sendSseError(res, `Upstream refused the request: ${upstream.status}`);
     }
 
-    const reader = upstream.body.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      res.write(Buffer.from(value));
+    res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
+
+    try {
+      const reader = upstream.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        res.write(Buffer.from(value));
+      }
+      res.end();
+    } catch (error) {
+      sendSseError(res, (error as Error).name === 'AbortError' ? 'Upstream request timed out.' : 'Upstream stream failed.');
+    } finally {
+      finishRequest();
     }
-    res.end();
   }
 
   async function startLogin(res: http.ServerResponse, port: number): Promise<void> {
@@ -154,7 +180,7 @@ export function createBridge(deps: BridgeDeps = {}) {
 
   function finishLogin(url: URL, res: http.ServerResponse, port: number): void {
     const error = url.searchParams.get('error');
-    if (error) return sendText(res, 400, `Sign in failed: ${error}`);
+    if (error) return sendText(res, 400, 'Sign in failed.');
     if (!pending || now() - pending.createdAt > LOGIN_TTL_MS) {
       pending = null;
       return sendText(res, 400, 'That sign in link has expired. Start again.');
@@ -173,50 +199,52 @@ export function createBridge(deps: BridgeDeps = {}) {
     // the work starts here and the page says plainly what happens next.
     void exchangeCode({ clientId: config.clientId!, code, verifier, loginPort: port })
       .then((token) => writeToken(config.tokenPath, token))
-      .catch((failure: Error) => console.error('tutor login failed:', failure.message));
+      .catch(() => console.error('tutor login failed.'));
 
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end('<!doctype html><meta charset="utf-8"><title>AYC tutor</title><p>Finishing sign in. You can close this tab.</p>');
   }
 
-  async function handleRequest(request: http.IncomingMessage, response: http.ServerResponse, port: number): Promise<void> {
+  async function handleRequest(request: http.IncomingMessage, response: http.ServerResponse, port: number, listener: 'api' | 'login'): Promise<void> {
     try {
-      const url = new URL(request.url ?? '/', `http://${request.headers.host ?? '127.0.0.1'}`);
-
-      // Login routes need no shared secret: the caller is the browser, and the PKCE
-      // state parameter is what protects the callback.
-      if (url.pathname === '/auth/login') return await startLogin(response, port);
-      if (url.pathname === '/auth/callback') return finishLogin(url, response, port);
-
       if (!isLoopback(request.socket.remoteAddress ?? undefined)) {
         return sendText(response, 403, 'Bridge accepts loopback callers only.');
       }
+      const url = new URL(request.url ?? '/', `http://${request.headers.host ?? '127.0.0.1'}`);
+
+      if (listener === 'api' && url.pathname.startsWith('/auth/')) return sendText(response, 404, 'Not found.');
+      if (listener === 'login' && url.pathname.startsWith('/v1/')) return sendText(response, 404, 'Not found.');
+      if (listener === 'login') {
+        if (url.pathname === '/auth/login') return await startLogin(response, port);
+        if (url.pathname === '/auth/callback') return finishLogin(url, response, port);
+        if (url.pathname === '/health') return health(response);
+        return sendText(response, 404, 'Not found.');
+      }
       if (url.pathname === '/health') {
-        const token = readToken(config.tokenPath);
-        return sendJson(response, 200, {
-          ok: true,
-          provider: config.provider,
-          signedIn: Boolean(token),
-          tokenFresh: tokenIsFresh(token),
-        });
+        return health(response);
       }
       if (url.pathname === '/v1/responses') {
         if (request.method !== 'POST') return sendText(response, 405, 'Use POST.');
         return await proxyResponses(request, response);
       }
       return sendText(response, 404, 'Not found.');
-    } catch (failure) {
-      if (!response.headersSent) sendText(response, 500, (failure as Error).message);
+    } catch {
+      if (!response.headersSent) sendText(response, 500, 'Bridge request failed.');
       else response.end();
     }
   }
 
+  function health(response: http.ServerResponse): void {
+    const token = readToken(config.tokenPath);
+    sendJson(response, 200, { ok: true, provider: config.provider, signedIn: Boolean(token), tokenFresh: tokenIsFresh(token) });
+  }
+
   // Both listeners share one handler. `port` is passed in because the OAuth redirect
   // URI has to name the port the browser actually reached.
-  const server = http.createServer((request, response) => void handleRequest(request, response, config.apiPort));
-  const loginServer = http.createServer((request, response) => void handleRequest(request, response, config.loginPort));
+  const server = http.createServer((request, response) => void handleRequest(request, response, config.apiPort, 'api'));
+  const loginServer = http.createServer((request, response) => void handleRequest(request, response, config.loginPort, 'login'));
 
-  return { server, loginServer, config };
+  return { server, loginServer, config, handleRequest };
 }
 
 export type Bridge = ReturnType<typeof createBridge>;

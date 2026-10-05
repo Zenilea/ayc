@@ -44,6 +44,7 @@ running. It is a test double, not a model, and it says so in the UI.
 | `AYC_BRIDGE_API_PORT` | `8791` | Model proxy port |
 | `AYC_BRIDGE_LOGIN_PORT` | `8792` | OAuth callback port |
 | `AYC_TUTOR_TOKEN_PATH` | `~/.config/ayc/tutor.json` | Token file, always `0600` |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000` | Timeout for each request to the Responses API |
 
 There is deliberately **no** host variable. The bridge binds `127.0.0.1` and will not
 listen on a routable interface, because it proxies a paid plan.
@@ -62,6 +63,10 @@ listen on a routable interface, because it proxies a paid plan.
 `GET /health` needs no secret, because it returns only `{provider, signedIn,
 tokenFresh}` and never any part of a token.
 
+The API listener on `8791` serves `/v1/*` and `/health`. The login listener on
+`8792` serves `/auth/*` and `/health`. Both reject non-loopback peers before route
+handling.
+
 ## Sign in (needs the client id)
 
 Until OpenAI issues a client id there is no live `siwc` path. When there is:
@@ -77,8 +82,10 @@ open http://127.0.0.1:8792/auth/login
 curl -s http://127.0.0.1:8791/health
 ```
 
-Tokens are written `0600` by write-then-chmod, because a mode argument is still
-subject to umask. The PKCE verifier is never written to disk.
+Tokens are written by an atomic temporary-file replacement in a `0700` directory;
+the temporary and final files are `0600`. A umask can only remove permission bits.
+The explicit chmod also tightens an existing loose token file, and atomic replacement
+prevents a partially written token file. The PKCE verifier is never written to disk.
 
 ## The five modes
 

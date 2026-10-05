@@ -41,6 +41,13 @@ describe('bridge configuration', () => {
     expect(loadConfig({ AYC_BRIDGE_API_PORT: '0' }).apiPort).toBe(8791);
     expect(loadConfig({ AYC_BRIDGE_API_PORT: '9000' }).apiPort).toBe(9000);
   });
+
+  it('treats a blank token path as unset and configures the upstream timeout', () => {
+    const fallback = loadConfig({ AYC_TUTOR_TOKEN_PATH: '   ' });
+    expect(fallback.tokenPath).toBe(path.join(process.env.HOME!, '.config', 'ayc', 'tutor.json'));
+    expect(fallback.upstreamTimeoutMs).toBe(120_000);
+    expect(loadConfig({ AYC_TUTOR_UPSTREAM_TIMEOUT_MS: '2500' }).upstreamTimeoutMs).toBe(2500);
+  });
 });
 
 describe('token storage', () => {
@@ -49,6 +56,7 @@ describe('token storage', () => {
     writeToken(target, { accessToken: 'secret-value' });
     // Read the mode as octal: 0600 is exactly owner read/write.
     expect(statSync(target).mode & 0o777).toBe(0o600);
+    expect(statSync(path.dirname(target)).mode & 0o777).toBe(0o700);
   });
 
   it('tightens permissions on a file that already exists too loosely', () => {
@@ -57,6 +65,13 @@ describe('token storage', () => {
     chmodSync(target, 0o666);
     writeToken(target, { accessToken: 'secret-value' });
     expect(statSync(target).mode & 0o777).toBe(0o600);
+  });
+
+  it('tightens an existing parent directory before writing', () => {
+    const directory = scratchDir();
+    chmodSync(directory, 0o777);
+    writeToken(path.join(directory, 'tutor.json'), { accessToken: 'secret-value' });
+    expect(statSync(directory).mode & 0o777).toBe(0o700);
   });
 
   it('round-trips a token and reads back null when there is none', () => {

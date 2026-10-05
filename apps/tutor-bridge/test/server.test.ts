@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { close, createBridge, isLoopback, listen, SECRET_HEADER, type Bridge } from '../src/server.js';
 import type { BridgeConfig } from '../src/config.js';
+import { writeToken } from '../src/config.js';
+import { TOKEN_URL } from '../src/siwc.js';
 
 const started: Bridge[] = [];
 const scratchDirs: string[] = [];
@@ -17,6 +19,8 @@ function scratchDir(): string {
 afterEach(async () => {
   while (started.length > 0) await close(started.pop()!);
   while (scratchDirs.length > 0) rmSync(scratchDirs.pop()!, { recursive: true, force: true });
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 /** Ports above 48000 keep the bridge out of the way of the app and the real bridge. */
@@ -32,6 +36,7 @@ function config(overrides: Partial<BridgeConfig> = {}): BridgeConfig {
     tokenPath: path.join(scratchDir(), 'tutor.json'),
     clientId: null,
     provider: 'mock',
+    upstreamTimeoutMs: 120_000,
     ...overrides,
   };
 }
@@ -52,6 +57,31 @@ async function callResponses(bridge: Bridge, body: unknown, secret: string | nul
   if (secret !== null) headers[SECRET_HEADER] = secret;
   const response = await fetch(url(bridge, '/v1/responses'), { method: 'POST', headers, body: JSON.stringify(body) });
   return { status: response.status, text: await response.text() };
+}
+
+async function dispatch(bridge: Bridge, pathname: string, listener: 'api' | 'login', options: { peer?: string; body?: string; secret?: string } = {}) {
+  const response = {
+    headersSent: false,
+    status: 0,
+    headers: {} as Record<string, unknown>,
+    body: '',
+    writeHead(this: { headersSent: boolean; status: number; headers: Record<string, unknown> }, status: number, headers?: Record<string, unknown>) {
+      this.status = status;
+      this.headers = headers ?? {};
+      this.headersSent = true;
+    },
+    write(this: { body: string }, chunk: Buffer | string) { this.body += chunk.toString(); },
+    end(this: { body: string }, chunk?: Buffer | string) { if (chunk) this.body += chunk.toString(); },
+  };
+  const request = {
+    url: pathname,
+    method: 'POST',
+    headers: { host: '127.0.0.1', [SECRET_HEADER]: options.secret },
+    socket: { remoteAddress: options.peer ?? '127.0.0.1' },
+    async *[Symbol.asyncIterator]() { if (options.body) yield Buffer.from(options.body); },
+  };
+  await bridge.handleRequest(request as never, response as never, listener === 'api' ? bridge.config.apiPort : bridge.config.loginPort, listener);
+  return response;
 }
 
 describe('loopback detection', () => {
@@ -95,6 +125,111 @@ describe('bridge access control', () => {
     const body = await response.text();
     expect(JSON.parse(body)).toMatchObject({ ok: true, provider: 'mock', signedIn: false });
     expect(body).not.toMatch(/accessToken|Bearer /);
+  });
+
+  it('keeps listener routes separate', async () => {
+    const bridge = createBridge({ config: config({ clientId: 'client-123' }) });
+    expect((await dispatch(bridge, '/auth/login', 'api')).status).toBe(404);
+    expect((await dispatch(bridge, '/v1/responses', 'login')).status).toBe(404);
+    expect((await dispatch(bridge, '/health', 'login')).status).toBe(200);
+  });
+
+  it('refuses a non-loopback peer before routing', async () => {
+    const bridge = createBridge({ config: config() });
+    for (const [pathName, listener] of [['/auth/login', 'login'], ['/auth/callback', 'login'], ['/v1/responses', 'api'], ['/health', 'api']] as const) {
+      const response = await dispatch(bridge, pathName, listener, { peer: '10.0.0.2' });
+      expect(response.status).toBe(403);
+      expect(response.body).toContain('loopback');
+    }
+  });
+
+  it('fails closed with 503 when the API secret is unset or empty', async () => {
+    for (const sharedSecret of [null, '']) {
+      const bridge = createBridge({ config: config({ sharedSecret }) });
+      const response = await dispatch(bridge, '/v1/responses', 'api', { body: JSON.stringify({ input: [] }), secret: 'anything' });
+      expect(response.status).toBe(503);
+    }
+  });
+
+  it('rejects an empty supplied secret through the fixed-length comparison', async () => {
+    const bridge = createBridge({ config: config() });
+    const response = await dispatch(bridge, '/v1/responses', 'api', { body: JSON.stringify({ input: [] }), secret: '' });
+    expect(response.status).toBe(401);
+  });
+
+  it('returns a successful SIWC upstream stream verbatim through the handler', async () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    writeToken(target, { accessToken: 'fresh-access', expiresAt: Date.now() + 3_600_000 });
+    const streamBody = 'data: {"type":"response.output_text.delta","delta":"hello"}\n\n';
+    const fetchImpl: typeof fetch = vi.fn(async () => new Response(streamBody, {
+      status: 200,
+      headers: { 'content-type': 'text/event-stream' },
+    }));
+    const bridge = createBridge({ config: config({ provider: 'siwc', clientId: 'client-123', tokenPath: target }), fetchImpl });
+
+    const response = await dispatch(bridge, '/v1/responses', 'api', {
+      body: JSON.stringify({ input: [] }),
+      secret: 'test-secret',
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toBe(streamBody);
+  });
+
+  it('returns the mock function_call stream through the handler', async () => {
+    const bridge = createBridge({ config: config() });
+
+    const response = await dispatch(bridge, '/v1/responses', 'api', {
+      body: JSON.stringify({ input: [{ type: 'message' }], tools: [{ name: 'get_topic' }] }),
+      secret: 'test-secret',
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toContain('"type":"function_call"');
+    expect(response.body).toContain('"name":"get_topic"');
+  });
+
+  it('refreshes an expiry-less token after 401 and retries upstream once', async () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    writeToken(target, { accessToken: 'old-access', refreshToken: 'old-refresh' });
+    const proxyFetch = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response('old-access old-refresh test-secret Bearer old-access', { status: 401 }))
+      .mockResolvedValueOnce(new Response('data: {"type":"response.completed"}\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } }));
+    const fetchImpl: typeof fetch = vi.fn(async (input, init) => {
+      if (String(input) === TOKEN_URL) {
+        return new Response(JSON.stringify({ access_token: 'new-access', refresh_token: 'new-refresh', expires_in: 3600 }), { status: 200 });
+      }
+      return proxyFetch(input, init);
+    });
+    const bridge = createBridge({ config: config({ provider: 'siwc', clientId: 'client-123', tokenPath: target }), fetchImpl });
+    const response = await dispatch(bridge, '/v1/responses', 'api', { body: JSON.stringify({ input: [] }), secret: 'test-secret' });
+    const result = { status: response.status, text: response.body };
+    expect(result.status).toBe(200);
+    expect(proxyFetch).toHaveBeenCalledTimes(2);
+    expect(proxyFetch.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: 'Bearer old-access' });
+    expect(proxyFetch.mock.calls[1]?.[1]?.headers).toMatchObject({ authorization: 'Bearer new-access' });
+    expect(result.text).not.toContain('old-access');
+    expect(result.text).not.toContain('new-access');
+    expect(result.text).not.toContain('old-refresh');
+    expect(result.text).not.toContain('new-refresh');
+    expect(result.text).not.toContain('test-secret');
+    expect(result.text).not.toContain('Bearer ');
+  });
+
+  it('emits a parser-compatible SSE error when upstream times out', async () => {
+    const target = path.join(scratchDir(), 'tutor.json');
+    writeToken(target, { accessToken: 'private-access', refreshToken: 'private-refresh', expiresAt: Date.now() + 3_600_000 });
+    const proxyFetch: typeof fetch = (_input, init) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true });
+    });
+    const bridge = createBridge({ config: config({ provider: 'siwc', clientId: 'client-123', tokenPath: target, upstreamTimeoutMs: 5 }), fetchImpl: proxyFetch });
+    const response = await dispatch(bridge, '/v1/responses', 'api', { body: JSON.stringify({ input: [] }), secret: 'test-secret' });
+    expect(response.status).toBe(200);
+    expect(response.body).toContain('event: error');
+    expect(response.body).toContain('"type":"error"');
+    expect(response.body).toContain('Upstream request timed out.');
+    expect(response.body).not.toContain('private-access');
+    expect(response.body).not.toContain('private-refresh');
   });
 });
 
