@@ -96,6 +96,26 @@ export async function restoreInto(targetDir: string, archive: Uint8Array): Promi
     if (!extracted.includes('PG_VERSION')) {
       throw new Error('That archive does not contain a PostgreSQL data directory.');
     }
+    let stagedClient: PGlite | undefined;
+    let validationError: unknown;
+    try {
+      stagedClient = new PGlite(staging);
+      await stagedClient.query('SELECT 1');
+      // `users` is created by the initial migration and is present in every real AYC DB.
+      await stagedClient.query('SELECT count(*) FROM users');
+    } catch (error) {
+      validationError = error;
+    }
+    if (stagedClient) {
+      try {
+        await stagedClient.close();
+      } catch (error) {
+        validationError ??= error;
+      }
+    }
+    if (validationError) {
+      throw new Error('That archive contains a PostgreSQL data directory that cannot be opened or read.', { cause: validationError });
+    }
     await rm(targetDir, { recursive: true, force: true });
     await rename(staging, targetDir);
   } finally {

@@ -156,6 +156,36 @@ describe('ayc restore CLI', () => {
     expect((await readdir(path.join(tempDir, 'data'))).filter((name) => name.startsWith('pg.restore-staging-'))).toEqual([]);
   }, 60_000);
 
+  it('refuses a partial PostgreSQL archive and preserves the original data', async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-partial-'));
+    tempDirs.push(tempDir);
+    const { backupDir } = await seedAndBackup(tempDir);
+    const backupName = (await readdir(backupDir)).find((name) => name.endsWith('.tar.gz'))!;
+    const extracted = path.join(tempDir, 'partial-tree');
+    await mkdir(extracted);
+    const unpack = spawnSync('tar', ['-xzf', path.join(backupDir, backupName), '-C', extracted], { encoding: 'utf8' });
+    expect(unpack.status, unpack.stderr).toBe(0);
+
+    // PG_VERSION remains present, but this essential control file makes PGlite
+    // unable to open the staged database.
+    const controlFile = path.join(extracted, 'global', 'pg_control');
+    await stat(controlFile);
+    await rm(controlFile);
+    const partialArchive = path.join(tempDir, 'ayc-2026-10-05T00-00-00.000Z.tar.gz');
+    const pack = spawnSync('tar', ['-czf', partialArchive, '-C', extracted, '.'], { encoding: 'utf8' });
+    expect(pack.status, pack.stderr).toBe(0);
+
+    const targetDir = path.join(tempDir, 'data', 'pg');
+    await mkdir(targetDir, { recursive: true });
+    await writeFile(path.join(targetDir, 'sentinel'), 'original database contents');
+    const result = spawnSync(process.execPath, [
+      path.join(repoRoot, 'bin/ayc.mjs'), 'restore', '--file', partialArchive, '--into', path.join(tempDir, 'data'), '--force',
+    ], { cwd: repoRoot, encoding: 'utf8', timeout: 90_000, env: { ...process.env, HOME: tempDir, AYC_DATA_DIR: path.join(tempDir, 'other-data'), PORT: '1' } });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('cannot be opened or read');
+    expect(await readFile(path.join(targetDir, 'sentinel'), 'utf8')).toBe('original database contents');
+  }, 120_000);
+
   it('says so plainly when there is no backup to restore', async () => {
     const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-empty-'));
     tempDirs.push(tempDir);

@@ -29,7 +29,48 @@ export function isAllowedHostHeader(host: string | null, publicUrl = process.env
   return hostname !== null && isAllowedHostname(hostname, publicUrl);
 }
 
-export function apiRequestFailure(method: string, pathname: string, headers: Headers, publicUrl?: string): 403 | 415 | null {
+function hostPort(value: string): { hostname: string; port: string | null } | null {
+  if (value.includes('://')) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(`http://${value}`);
+  } catch {
+    return null;
+  }
+  if (parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) return null;
+
+  // URL.port normalizes :80 away for this temporary HTTP URL. Read the raw port
+  // separately so it can be normalized against the Origin's actual scheme.
+  let rawPort: string | null = null;
+  if (value.startsWith('[')) {
+    const bracket = value.indexOf(']');
+    if (bracket < 0) return null;
+    const suffix = value.slice(bracket + 1);
+    if (suffix) {
+      if (!suffix.startsWith(':')) return null;
+      rawPort = suffix.slice(1);
+    }
+  } else {
+    const colon = value.lastIndexOf(':');
+    if (colon >= 0) rawPort = value.slice(colon + 1);
+  }
+  if (rawPort !== null && (!/^\d+$/.test(rawPort) || Number(rawPort) > 65535)) return null;
+  return {
+    hostname: parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase(),
+    port: rawPort === null ? null : String(Number(rawPort)),
+  };
+}
+
+function originMatchesHost(origin: URL, host: string | null): boolean {
+  if (!host) return false;
+  const parsedHost = hostPort(host);
+  if (!parsedHost || parsedHost.hostname !== origin.hostname.replace(/^\[|\]$/g, '').toLowerCase()) return false;
+  const defaultPort = origin.protocol === 'https:' ? '443' : '80';
+  const hostPortValue = parsedHost.port === defaultPort ? '' : parsedHost.port;
+  return hostPortValue === (origin.port || null);
+}
+
+export function apiRequestFailure(method: string, pathname: string, headers: Headers, host: string | null, publicUrl?: string): 403 | 415 | null {
   if (!pathname.startsWith('/api/') || SAFE_API_METHODS.has(method.toUpperCase())) return null;
 
   const fetchSite = headers.get('sec-fetch-site');
@@ -38,15 +79,15 @@ export function apiRequestFailure(method: string, pathname: string, headers: Hea
   const origin = headers.get('origin');
   if (origin !== null) {
     if (origin.trim().toLowerCase() === 'null') return 403;
-    let originHost: string;
+    let parsedOrigin: URL;
     try {
-      const parsed = new URL(origin);
-      if (!['http:', 'https:'].includes(parsed.protocol)) return 403;
-      originHost = parsed.hostname;
+      parsedOrigin = new URL(origin);
+      if (!['http:', 'https:'].includes(parsedOrigin.protocol)) return 403;
     } catch {
       return 403;
     }
-    if (!isAllowedHostname(originHost, publicUrl)) return 403;
+    if (!isAllowedHostname(parsedOrigin.hostname, publicUrl)) return 403;
+    if (!originMatchesHost(parsedOrigin, host)) return 403;
   }
 
   const mediaType = (headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();

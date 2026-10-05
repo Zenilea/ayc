@@ -20,7 +20,10 @@ describe('request host guard', () => {
 });
 
 describe('API CSRF guard', () => {
-  const failure = (headers: Record<string, string>, method = 'POST', path = '/api/attempts') => apiRequestFailure(method, path, new Headers(headers));
+  const failure = (headers: Record<string, string>, method = 'POST', path = '/api/attempts') => {
+    const parsedHeaders = new Headers(headers);
+    return apiRequestFailure(method, path, parsedHeaders, parsedHeaders.get('host'));
+  };
 
   it.each(['same-site', 'cross-site'])('rejects Sec-Fetch-Site: %s', (site) => {
     expect(failure({ 'sec-fetch-site': site, 'content-type': 'application/json' })).toBe(403);
@@ -37,11 +40,19 @@ describe('API CSRF guard', () => {
     expect(failure({})).toBe(415);
   });
   it.each([
-    ['null', 403],
-    ['https://evil.example', 403],
-    ['https://mini.tail1234.ts.net:8443', null],
-  ] as const)('checks Origin %s', (origin, expected) => {
-    expect(failure({ origin, 'content-type': 'application/json' })).toBe(expected);
+    ['null', 'mini.tail1234.ts.net:8443', 403],
+    ['https://evil.example', 'evil.example', 403],
+    ['https://mini.tail1234.ts.net:8443', 'mini.tail1234.ts.net:8443', null],
+    ['https://mini.tail1234.ts.net', 'mini.tail1234.ts.net', null],
+    ['https://mini.tail1234.ts.net:443', 'mini.tail1234.ts.net', null],
+    ['http://localhost:80', 'localhost', null],
+    ['https://MINI.TAIL1234.TS.NET:8443', 'mini.tail1234.ts.net:8443', null],
+    ['https://mini.tail1234.ts.net:443', 'mini.tail1234.ts.net:8443', 403],
+    ['http://mini.tail1234.ts.net:8795', 'mini.tail1234.ts.net:8443', 403],
+    ['https://mini.tail1234.ts.net:8443', '', 403],
+  ] as const)('checks Origin %s against Host %s', (origin, host, expected) => {
+    const headers = { origin, 'content-type': 'application/json' };
+    expect(failure(host ? { ...headers, host } : headers)).toBe(expected);
   });
   it('does not apply API CSRF checks to safe methods or non-API paths', () => {
     expect(failure({}, 'GET')).toBeNull();
