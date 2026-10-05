@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { countFrqGradesSince, ensureUser, getDb, getFrqGrade, recordAttempt, saveFrqGrade, schema } from '../src/index.js';
+import { countFrqGradesSince, ensureUser, getAttemptForUser, getDb, getFrqGrade, recordAttempt, saveFrqGrade, schema } from '../src/index.js';
 
 afterEach(async () => {
   const db = await getDb();
@@ -31,5 +31,14 @@ describe('FRQ grades', () => {
     expect(second.id).toBe(first.id);
     expect(second.summary).toBe('First');
     expect(await (await getDb()).select().from(schema.frqGrades)).toHaveLength(1);
+  });
+
+  it('loads an attempt only for its owner', async () => {
+    const user = await ensureUser('attempt-owner@local');
+    const other = await ensureUser('attempt-other@local');
+    const attempt = await recordAttempt({ userId: user.id, course: 'psychology', topicId: '1.1', questionId: 'psychology-1.1-q09', answer: 'Work' });
+    expect(await getAttemptForUser(user.id, attempt.id)).toMatchObject({ id: attempt.id, userId: user.id });
+    expect(await getAttemptForUser(other.id, attempt.id)).toBeNull();
+    expect(await getAttemptForUser(user.id, '00000000-0000-0000-0000-000000000000')).toBeNull();
   });
 });

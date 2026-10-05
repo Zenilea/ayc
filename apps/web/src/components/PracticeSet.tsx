@@ -182,7 +182,7 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
   // mark the item unanswered and let the student re-answer what they already did.
   const restored = resumed && resumed.correct !== null && resumed.reveal ? resumed : undefined;
   const [picked, setPicked] = useState<string | null>(restored ? restored.answer : null);
-  const [reveal, setReveal] = useState<McqReveal | null>(restored?.reveal ?? null);
+  const [reveal, setReveal] = useState<McqReveal | null>(restored?.reveal?.kind === 'mcq' ? restored.reveal : null);
   const [saveState, setSaveState] = useState<SaveState>('saved');
 
   async function save(key: string) {
@@ -196,7 +196,7 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
     if (result?.reveal.kind === 'mcq') {
       setReveal(result.reveal);
       setSaveState('saved');
-      onAnswered(question.id, result.correct);
+      onAnswered(question.id, result.reveal.correct);
     } else {
       setSaveState('failed');
     }

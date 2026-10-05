@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generateKeyPairSync } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GoogleAccessTokenProvider, readAdcCredentials } from '../src/lib/tutor/google-auth';
+import { GoogleAccessTokenProvider, readAdcCredentials, vertexAuth } from '../src/lib/tutor/google-auth';
 import { geminiProvider } from '../src/lib/tutor/gemini';
 import { runTutorLoop } from '../src/lib/tutor/loop';
 import type { Event } from '../src/lib/tutor/provider';
@@ -25,6 +25,19 @@ afterEach(async () => {
 });
 
 describe('Google ADC token exchange', () => {
+  it('retries ADC loading after a rejected credentials read', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'ayc-gemini-retry-'));
+    directories.push(directory);
+    const file = join(directory, 'adc.json');
+    const auth = vertexAuth({ credentialsPath: file });
+
+    await expect(auth.credentials()).rejects.toThrow('Gemini is not set up. See docs/tutor.md.');
+    await writeFile(file, JSON.stringify({
+      type: 'authorized_user', client_id: 'retry-client', client_secret: 'retry-secret', refresh_token: 'retry-refresh',
+    }), { mode: 0o600 });
+    await expect(auth.credentials()).resolves.toMatchObject({ type: 'authorized_user', client_id: 'retry-client' });
+  });
+
   it('exchanges authorized_user refresh credentials and caches the access token', async () => {
     const file = await credentialFile({
       type: 'authorized_user', client_id: 'test-client', client_secret: 'test-secret',

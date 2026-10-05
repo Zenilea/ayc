@@ -1,5 +1,4 @@
-import { and, eq } from 'drizzle-orm';
-import { countFrqGradesSince, ensureUser, getDb, getFrqGrade, saveFrqGrade, schema } from '@ayc/db';
+import { countFrqGradesSince, ensureUser, getAttemptForUser, getDb, getFrqGrade, saveFrqGrade } from '@ayc/db';
 import { getQuestions } from '@ayc/content';
 import { identity, isAuthorized } from '@/lib/auth';
 import { gradeFrq, GraderOutputError, GraderUnavailableError, GradingProviderUnsupportedError } from '@/lib/grading';
@@ -37,8 +36,7 @@ export async function POST(request: NextRequest) {
   const user = await ensureUser(await identity(request));
   const attemptId = (body as { attemptId: string }).attemptId;
   const db = await getDb();
-  const [attempt] = await db.select().from(schema.attempts)
-    .where(and(eq(schema.attempts.id, attemptId), eq(schema.attempts.userId, user.id))).limit(1);
+  const attempt = await getAttemptForUser(user.id, attemptId, db);
   if (!attempt) return Response.json({ error: 'That answer was not found.' }, { status: 404 });
   const answer = typeof attempt.answer === 'object' && attempt.answer !== null && 'value' in attempt.answer
     ? (attempt.answer as { value?: unknown }).value : undefined;

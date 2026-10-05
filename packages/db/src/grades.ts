@@ -1,6 +1,6 @@
 import { and, eq, gte, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
-import { frqGrades } from './schema.js';
+import { attempts, frqGrades } from './schema.js';
 
 export type FrqGradeRecord = {
   attemptId: string;
@@ -11,6 +11,13 @@ export type FrqGradeRecord = {
   max: number;
   summary: string;
 };
+
+export async function getAttemptForUser(userId: string, attemptId: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const [row] = await db.select().from(attempts)
+    .where(and(eq(attempts.userId, userId), eq(attempts.id, attemptId))).limit(1);
+  return row ?? null;
+}
 
 export async function getFrqGrade(userId: string, attemptId: string, database?: AycDb) {
   const db = database ?? await getDb();

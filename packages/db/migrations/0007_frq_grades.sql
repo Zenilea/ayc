@@ -9,4 +9,5 @@ CREATE TABLE "frq_grades" (
   "summary" text NOT NULL,
   "created_at" timestamptz NOT NULL DEFAULT now()
 );
+--> statement-breakpoint
 CREATE INDEX "frq_grades_user_created_idx" ON "frq_grades" USING btree ("user_id", "created_at");

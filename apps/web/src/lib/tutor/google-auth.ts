@@ -148,7 +148,17 @@ export function vertexAuth(options: {
   let entry = isolated ? undefined : sharedVertexAuth.get(path);
   if (!entry) {
     let credentialsPromise: Promise<AdcCredentials> | undefined;
-    const credentials = () => credentialsPromise ??= loader();
+    const credentials = () => {
+      if (!credentialsPromise) {
+        const pending = loader();
+        const cached = pending.catch((error: unknown) => {
+          if (credentialsPromise === cached) credentialsPromise = undefined;
+          throw error;
+        });
+        credentialsPromise = cached;
+      }
+      return credentialsPromise;
+    };
     const tokens = new GoogleAccessTokenProvider({
       fetchImpl: options.fetchImpl,
       loadCredentials: credentials,

@@ -53,6 +53,8 @@ describe('POST /api/frq-grades', () => {
     const existing = await POST(post(attempt.id));
     expect(existing.status).toBe(200);
     expect((await existing.json()).grade.id).toBe(saved.id);
+    delete process.env.AYC_TUTOR_PROVIDER;
+    delete process.env.AYC_TUTOR_SECRET;
 
     const fresh = await myAttempt(frqId);
     const responses = await Promise.all([POST(post(fresh.id)), POST(post(fresh.id))]);

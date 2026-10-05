@@ -34,10 +34,15 @@ export function revealFor(question: Question, correct: boolean | null, attemptId
       kind: 'mcq',
       correct,
       answer: question.answer,
-      attemptId,
+      ...(attemptId ? { attemptId } : {}),
       rationales: Object.fromEntries(question.options.map((option) => [option.key, option.rationale])),
     };
   }
   if (!question.rubric || question.rubric.length === 0) return null;
-  return { kind: 'frq', attemptId, grade: grade ?? null, rubric: question.rubric.map(({ points, criterion }) => ({ points, criterion })) };
+  return {
+    kind: 'frq',
+    ...(attemptId ? { attemptId } : {}),
+    ...(grade ? { grade } : {}),
+    rubric: question.rubric.map(({ points, criterion }) => ({ points, criterion })),
+  };
 }
