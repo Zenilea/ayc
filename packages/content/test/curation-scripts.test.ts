@@ -67,7 +67,7 @@ describe('video curation scripts', () => {
       const physics = path.join(root, 'physics-1');
       for (const [dir, slug] of [[biology, 'biology'], [physics, 'physics-1']] as const) {
         await mkdir(path.join(dir, 'units/1/topics'), { recursive: true });
-        await writeFile(path.join(dir, 'course.yaml'), `slug: ${slug}\ntitle: ${slug}\naccent: teal\nunits:\n  - number: 1\n    title: Unit one\n`);
+        await writeFile(path.join(dir, 'course.yaml'), `slug: ${slug}\ntitle: ${slug}\naccent: teal\nexam:\n  date: "2027-05-03"\n  session: morning\n  sourceUrl: https://example.com\nunits:\n  - number: 1\n    title: Unit one\n`);
         await writeFile(path.join(dir, 'units/1/topics/1.1.yaml'), 'id: "1.1"\ntitle: Topic\nobjectives: []\ncedUrl: https://example.com\nkeyIdeas: []\nvideos: []\npractice:\n  official: []\n');
       }
       const approved = await enqueueVideo({ course: 'biology', topicId: '1.1', payload: { youtubeId: 'approvedid1', source: 'manual', startSeconds: 12 } });

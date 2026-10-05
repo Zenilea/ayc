@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { loadCourses } from '@ayc/content';
-import { allCourseProgress, ensureUser } from '@ayc/db';
+import { allCourseProgress, attemptsPerDay, ensureUser, localDayKey } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
+import { DailyGoal } from '@/components/DailyGoal';
+import { StreakCard } from '@/components/StreakCard';
 import { identity } from '@/lib/auth';
+import { summarizeStreak } from '@/lib/streak';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +19,8 @@ export default async function MePage() {
   });
   const started = rows.reduce((sum, row) => sum + row.started, 0);
   const mastered = rows.reduce((sum, row) => sum + row.mastered, 0);
+  const days = await attemptsPerDay(user.id);
+  const summary = summarizeStreak(days, localDayKey(new Date()));
   const untouched = started === 0;
 
   return <div className="mx-auto max-w-3xl">
@@ -23,6 +28,11 @@ export default async function MePage() {
       <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">Your learning space</p>
       <h1 className="font-display text-4xl font-extrabold">My learning</h1>
     </header>
+
+    <section aria-label="Streak and daily goal" className="mb-8 grid gap-3 sm:grid-cols-2">
+      <StreakCard summary={summary} hasHistory={days.length > 0} />
+      <DailyGoal summary={summary} />
+    </section>
 
     {untouched ? (
       <EmptyState title="Nothing started yet">Choose any course and answer a question in a topic. This page will keep track from there.</EmptyState>

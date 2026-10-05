@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { getTopic, loadCourses } from '@ayc/content';
-import { ensureUser, recentTopics } from '@ayc/db';
+import { attemptsPerDay, ensureUser, localDayKey, recentTopics } from '@ayc/db';
 import { CourseCard } from '@/components/CourseCard';
 import { Card } from '@/components/ui/card';
+import { DailyGoal } from '@/components/DailyGoal';
+import { ExamCountdown } from '@/components/ExamCountdown';
 import { identity } from '@/lib/auth';
+import { summarizeStreak } from '@/lib/streak';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +27,8 @@ function ago(when: Date): string {
 export default async function HomePage() {
   const [courses, user] = await Promise.all([loadCourses(), ensureUser(await identity())]);
   const recent = await recentTopics(user.id, 3);
+  const now = new Date();
+  const summary = summarizeStreak(await attemptsPerDay(user.id), localDayKey(now));
   const titles = new Map(courses.map((course) => [course.slug, course.title]));
   const [latest, ...earlier] = recent;
   const latestUnit = latest?.topicId.split('.')[0];
@@ -42,6 +47,8 @@ export default async function HomePage() {
       <div className="mb-5"><p className="text-sm font-bold uppercase tracking-wider text-muted">Choose your next step</p><h2 id="courses-title" className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Pick a course</h2></div>
       <div className="grid gap-4 sm:grid-cols-2">{courses.map((course) => <CourseCard key={course.slug} course={course} />)}</div>
     </section>
+    <section aria-label="Daily goal" className="max-w-xl"><DailyGoal summary={summary} /></section>
+    <ExamCountdown courses={courses} now={now} />
     <section aria-labelledby="continue-title">
       <Card className="border-0 bg-soft p-6 shadow-none sm:p-7">
         {!latest ? (
