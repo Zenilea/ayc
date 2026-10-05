@@ -87,3 +87,21 @@ export const reviewCards = pgTable('review_cards', {
   uniqueIndex('review_cards_user_question_unique').on(table.userId, table.questionId),
   index('review_cards_due_idx').on(table.userId, table.dueAt),
 ]);
+
+export const mockExams = pgTable('mock_exams', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id),
+  course: text('course').notNull(),
+  length: text('length').notNull(),
+  questionIds: jsonb('question_ids').$type<string[]>().notNull(),
+  answers: jsonb('answers').$type<Record<string, string>>().notNull().default({}),
+  startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+  deadlineAt: timestamp('deadline_at', { withTimezone: true }).notNull(),
+  submittedAt: timestamp('submitted_at', { withTimezone: true }),
+  correct: integer('correct'),
+  total: integer('total').notNull(),
+}, (table) => [
+  check('mock_exams_length_check', sql`${table.length} in ('full', 'half')`),
+  index('mock_exams_user_course_started_idx').on(table.userId, table.course, table.startedAt),
+  uniqueIndex('mock_exams_one_open_per_course').on(table.userId, table.course).where(sql`${table.submittedAt} is null`),
+]);

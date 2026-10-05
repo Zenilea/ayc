@@ -29,6 +29,13 @@ export async function recordAttempt(input: AttemptInput, database?: AycDb) {
   return row!;
 }
 
+export async function answeredQuestionIds(userId: string, course: string, database?: AycDb): Promise<string[]> {
+  const db = database ?? await getDb();
+  const rows = await db.select({ questionId: attempts.questionId }).from(attempts)
+    .where(and(eq(attempts.userId, userId), eq(attempts.course, course)));
+  return rows.map((row) => row.questionId);
+}
+
 export type TopicSummary = {
   topicId: string;
   answered: number;

@@ -16,11 +16,13 @@ export const ExamSchema = z.object({
   session: z.enum(['morning', 'afternoon']),
   sourceUrl: z.string().url(),
 });
+export const MockExamSchema = z.object({ mcqCount: z.number().int().positive(), minutes: z.number().int().positive(), sourceUrl: z.string().url() });
 export const CourseSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   accent: z.enum(['teal', 'green', 'indigo', 'coral']),
   exam: ExamSchema,
+  mockExam: MockExamSchema,
   units: z.array(UnitSchema),
 });
 export const TopicSchema = z.object({
@@ -40,6 +42,7 @@ export const QuestionSchema = z.object({
 });
 export type Course = z.infer<typeof CourseSchema>;
 export type Exam = z.infer<typeof ExamSchema>;
+export type MockExam = z.infer<typeof MockExamSchema>;
 export type Unit = z.infer<typeof UnitSchema>;
 export type Topic = z.infer<typeof TopicSchema>;
 export type Question = z.infer<typeof QuestionSchema>;

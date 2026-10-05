@@ -23,6 +23,18 @@ describe('migrations applied to a fresh database', () => {
          where table_name = 'review_cards' and column_name in ('stability', 'difficulty') order by column_name`);
       expect(columns.rows.map((row) => row.data_type)).toEqual(['double precision', 'double precision']);
 
+      const examColumns = await client.query<{ column_name: string; data_type: string }>(`
+        select column_name, data_type from information_schema.columns
+         where table_name = 'mock_exams' and column_name in ('question_ids', 'answers', 'deadline_at') order by column_name`);
+      expect(examColumns.rows).toEqual([
+        { column_name: 'answers', data_type: 'jsonb' },
+        { column_name: 'deadline_at', data_type: 'timestamp with time zone' },
+        { column_name: 'question_ids', data_type: 'jsonb' },
+      ]);
+      const openExamIndex = await client.query<{ indexname: string }>(`
+        select indexname from pg_indexes where tablename = 'mock_exams' and indexname = 'mock_exams_one_open_per_course'`);
+      expect(openExamIndex.rows).toEqual([{ indexname: 'mock_exams_one_open_per_course' }]);
+
       // The constraint must actually bite, not merely exist.
       await expect(client.query(
         `insert into review_cards (user_id, course, topic_id, question_id)

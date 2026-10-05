@@ -150,3 +150,4 @@ export * from './practice.js';
 export * from './tutor.js';
 export * from './review.js';
 export * from './activity.js';
+export * from './mock-exams.js';
