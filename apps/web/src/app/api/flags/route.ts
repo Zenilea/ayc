@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     questionId,
     youtubeId,
     reason: body.reason.trim(),
-    createdBy: identity(request),
+    createdBy: await identity(request),
   });
   return Response.json({ ok: true }, { status: 201 });
 }

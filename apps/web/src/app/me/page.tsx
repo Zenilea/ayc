@@ -7,7 +7,7 @@ import { identity } from '@/lib/auth';
 export const dynamic = 'force-dynamic';
 
 export default async function MePage() {
-  const [courses, user] = await Promise.all([loadCourses(), ensureUser(identity())]);
+  const [courses, user] = await Promise.all([loadCourses(), ensureUser(await identity())]);
   const progress = await allCourseProgress(user.id);
 
   const rows = courses.map((course) => {

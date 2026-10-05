@@ -10,7 +10,7 @@ import { queueManualVideo } from '@/lib/manual-video';
 async function owner() {
   const request = new NextRequest('http://localhost/curate', { headers: await headers() });
   if (!isAuthorized(request)) throw new Error('Forbidden');
-  return identity(request);
+  return await identity(request);
 }
 
 export async function decideCandidate(id: string, status: 'approved' | 'rejected') {

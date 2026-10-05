@@ -6,8 +6,8 @@ import { NextRequest } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 /** The next card to work on, with its question. Null card means the queue is empty. */
-export async function GET() {
-  const user = await ensureUser(identity());
+export async function GET(request: NextRequest) {
+  const user = await ensureUser(await identity(request));
   const [cards, counts, next] = await Promise.all([dueCards(user.id), queueCounts(user.id), nextDueAt(user.id)]);
   const card = cards[0];
   return Response.json({
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'cardId and a valid rating are required' }, { status: 400 });
   }
 
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity(request));
   const cards = await dueCards(user.id, new Date(), 200);
   const card = cards.find((item) => item.id === cardId);
   // A card that is no longer due means the queue moved on under the student. Saying so

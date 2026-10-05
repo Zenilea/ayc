@@ -13,7 +13,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   if (!course) notFound();
   // Counted from recorded answers, not from pages visited, because answering is
   // the only evidence that a topic was actually practised.
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity());
   const progress = await courseProgress(user.id, slug);
   // Topics live in their own files, so the bank is also the list of topics.
   const topicTotal = Object.keys(await getQuestionCounts(course)).length;

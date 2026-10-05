@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
   const topic = course ? await getTopic(course, topicId) : undefined;
   if (!course || !topic) return Response.json({ error: 'Unknown course or topic' }, { status: 404 });
 
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity(request));
   // Topics answered at least twice and scored below 70% are the ones worth naming.
   // A single unlucky answer should not be presented to the student as a weakness.
   const weak = (await topicSummaries(user.id, courseSlug))

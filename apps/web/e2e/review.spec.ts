@@ -3,6 +3,9 @@ import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+// Each spec file owns a user, so files never see one another's answers or flags.
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
+
 type BankItem = { id: string; kind: string; answer?: string };
 
 /** The authored bank for a topic, so a test can pick a known-correct or known-wrong answer. */

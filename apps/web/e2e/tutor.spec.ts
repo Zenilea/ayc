@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+// Each spec file owns a user, so files never see one another's answers or flags.
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'tutor@e2e.test' } });
+
 const topicUrl = '/c/psychology/u/1/t/1.1';
 
 async function openDock(page: import('@playwright/test').Page) {

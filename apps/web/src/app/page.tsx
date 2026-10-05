@@ -22,7 +22,7 @@ function ago(when: Date): string {
 }
 
 export default async function HomePage() {
-  const [courses, user] = await Promise.all([loadCourses(), ensureUser(identity())]);
+  const [courses, user] = await Promise.all([loadCourses(), ensureUser(await identity())]);
   const recent = await recentTopics(user.id, 3);
   const titles = new Map(courses.map((course) => [course.slug, course.title]));
   const [latest, ...earlier] = recent;

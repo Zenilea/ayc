@@ -13,7 +13,7 @@ import { ringValue, type UnitProgress } from '@/components/UnitPath';
  * The query itself stays in `@ayc/db`, which is the only package that talks to drizzle.
  */
 export async function unitProgressFor(course: Course, database?: AycDb): Promise<UnitProgress[]> {
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity());
   const started = new Set(await startedTopicIds(user.id, course.slug, database));
   return await Promise.all(course.units.map(async (unit) => {
     const topics = await getTopics(course, unit.number);

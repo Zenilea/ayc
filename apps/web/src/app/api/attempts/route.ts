@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   const db = await getDb();
   // Identity is the email, so an attempt is attributed to a person without a login
   // flow. The row is created on demand the first time someone answers anything.
-  const user = await ensureUser(identity(request));
+  const user = await ensureUser(await identity(request));
   const userId = user.id;
 
   const attempt = await recordAttempt({

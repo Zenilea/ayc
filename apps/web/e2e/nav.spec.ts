@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+// Each spec file owns a user, so files never see one another's answers or flags.
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'nav@e2e.test' } });
+
 const disclaimer = 'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.';
 
 test('home shows four course cards and the shared footer', async ({ page }) => {

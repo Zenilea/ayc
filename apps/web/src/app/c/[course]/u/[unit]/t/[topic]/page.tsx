@@ -23,7 +23,7 @@ export default async function TopicPage({ params }: { params: Promise<{ course: 
   // Counts only, so the page can report progress without shipping question bodies.
   const counts = await getQuestionCounts(course);
   const questionCount = counts[topic.id] ?? 0;
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity());
   const summary = (await topicSummaries(user.id, slug)).find((item) => item.topicId === topic.id);
   return <div className={`course-${course.slug} mx-auto max-w-4xl`}>
     <TopicHeader course={slug} courseTitle={course.title} unit={unit.number} topic={topic.id} />

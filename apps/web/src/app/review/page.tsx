@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
  * never appears here.
  */
 export default async function ReviewPage() {
-  const user = await ensureUser(identity());
+  const user = await ensureUser(await identity());
   const [cards, counts, next] = await Promise.all([dueCards(user.id), queueCounts(user.id), nextDueAt(user.id)]);
   const questions = await Promise.all(cards.slice(0, 5).map(async (card) => ({
     card,

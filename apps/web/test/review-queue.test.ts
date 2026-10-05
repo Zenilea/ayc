@@ -4,7 +4,6 @@ import { GET, POST } from '../src/app/api/review/route';
 import { getDb, schema } from '@ayc/db';
 import { reviewAnAttempt } from '../src/lib/review/queue';
 import { ensureUser } from '@ayc/db';
-import { identity } from '../src/lib/auth';
 
 afterEach(async () => {
   const db = await getDb();
@@ -27,7 +26,7 @@ async function missAQuestion(userId: string, questionId = 'psychology-1.1-q01') 
 
 describe('a missed question comes back tomorrow', () => {
   it('creates a card due the next day', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     expect(await missAQuestion(user.id)).toBe('created');
 
     const db = await getDb();
@@ -46,7 +45,7 @@ describe('a missed question comes back tomorrow', () => {
   });
 
   it('keeps answering the same question to one card and counts the misses', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
     await missAQuestion(user.id);
     await missAQuestion(user.id);
@@ -59,7 +58,7 @@ describe('a missed question comes back tomorrow', () => {
   });
 
   it('does not queue a question answered right on the first attempt', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     const outcome = await reviewAnAttempt({
       userId: user.id,
       course: 'psychology',
@@ -74,7 +73,7 @@ describe('a missed question comes back tomorrow', () => {
   });
 
   it('does queue a question that was wrong once and is right now', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
     const outcome = await reviewAnAttempt({
       userId: user.id,
@@ -95,7 +94,7 @@ describe('a missed question comes back tomorrow', () => {
   });
 
   it('pushes a recovered question further out each time it is recalled', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
 
     let now = new Date('2026-03-11T09:00:00');
@@ -122,15 +121,15 @@ describe('a missed question comes back tomorrow', () => {
 
 describe('GET /api/review', () => {
   it('reports an empty queue when nothing has been missed', async () => {
-    const body = await (await GET()).json() as { card: unknown; counts: { total: number } };
+    const body = await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: unknown; counts: { total: number } };
     expect(body.card).toBeNull();
     expect(body.counts.total).toBe(0);
   });
 
   it('hands back the card with its question text', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
-    const body = await (await GET()).json() as {
+    const body = await (await GET(new NextRequest('http://localhost/api/review'))).json() as {
       card: { questionId: string } | null;
       question: { stem: string } | null;
       counts: { due: number };
@@ -151,9 +150,9 @@ describe('POST /api/review', () => {
   }
 
   it('reschedules the card and reports when it returns', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
-    const cardId = (await (await GET()).json() as { card: { id: string } }).card.id;
+    const cardId = (await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: { id: string } }).card.id;
 
     const response = await POST(request({ cardId, rating: 'good' }));
     expect(response.status).toBe(200);
@@ -166,9 +165,9 @@ describe('POST /api/review', () => {
   });
 
   it('brings it back tomorrow when rated again', async () => {
-    const user = await ensureUser(identity());
+    const user = await ensureUser('dev@local');
     await missAQuestion(user.id);
-    const cardId = (await (await GET()).json() as { card: { id: string } }).card.id;
+    const cardId = (await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: { id: string } }).card.id;
 
     const response = await POST(request({ cardId, rating: 'again' }));
     const body = await response.json() as { scheduledFor: string };

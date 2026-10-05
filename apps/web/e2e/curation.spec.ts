@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// Each spec file owns a user, so files never see one another's answers or flags.
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'curation@e2e.test' } });
+
 test('owner can approve a candidate and flag it from its topic page', async ({ page }) => {
   await page.route('https://www.youtube-nocookie.com/**', (route) => route.abort());
   const seeded = await page.request.post('/api/test/seed-curation');
