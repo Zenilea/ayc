@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Question, Unit } from '@ayc/content';
-import { acceptsMockAnswer, allocateUnitCounts, devMockCount, remainingMockTime, scoreAnswers, selectMockQuestions, unitWeights } from './mock-exam';
+import { allocateUnitCounts, devMockCount, scoreAnswers, selectMockQuestions, unitWeights } from './mock-exam';
+import { acceptsMockAnswer, remainingMockTime } from './mock-exam-time';
 
 const units: Unit[] = [
   { number: 1, title: 'One', examWeight: '8–11%' },

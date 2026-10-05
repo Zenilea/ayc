@@ -1,6 +1,7 @@
 import { getAllQuestions, getCourse, type Question, type Unit } from '@ayc/content';
 import { answeredQuestionIds, type AycDb } from '@ayc/db';
 import { usableQuestions } from '@/lib/practice-questions';
+export { acceptsMockAnswer, mockExamExpired, remainingMockTime } from './mock-exam-time';
 
 export function unitWeights(units: Unit[]): Record<number, number> {
   const parsed = units.map((unit) => {
@@ -69,18 +70,6 @@ export function devMockCount(request: Request, normal: number): number {
   const count = Number(raw);
   return count > 0 ? Math.min(count, normal) : normal;
 }
-export function acceptsMockAnswer(deadlineAt: Date | string, now = Date.now()): boolean {
-  return now <= new Date(deadlineAt).getTime() + 30_000;
-}
-
-export function mockExamExpired(deadlineAt: Date | string, now = Date.now()): boolean {
-  return now > new Date(deadlineAt).getTime() + 30_000;
-}
-
-export function remainingMockTime(deadlineAt: Date | string, serverNow: Date | string, elapsedMs = 0): number {
-  return Math.max(0, new Date(deadlineAt).getTime() - new Date(serverNow).getTime() - elapsedMs);
-}
-
 export async function loadMockBank(courseSlug: string) {
   const course = await getCourse(courseSlug);
   if (!course) return undefined;

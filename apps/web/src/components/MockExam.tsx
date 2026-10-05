@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { remainingMockTime } from '@/lib/mock-exam';
+import { remainingMockTime } from '@/lib/mock-exam-time';
 
 type Question = { id: string; stem: string; difficulty: 1 | 2 | 3; kind: 'mcq'; options: { key: string; text: string }[] };
 type ExamState = { id: string; questions: Question[]; answers: Record<string, string>; deadlineAt: string | Date; startedAt: string | Date; serverNow: string | Date };
