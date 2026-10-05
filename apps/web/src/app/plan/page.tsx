@@ -24,7 +24,7 @@ export default async function PlanPage() {
       (await getTopics(course, unit.number)).map(async (topic) => {
         const bank = (await getQuestions(course, topic.id)).filter((question) => question.kind === 'mcq').map((question) => question.id);
         const mastery = topicMastery(bank, correctByTopic.get(topic.id) ?? new Set());
-        return { id: topic.id, title: topic.title, unit: unit.number, unitTitle: unit.title, examWeight: unit.examWeight, mastery, mastered: mastery === 1 };
+        return { id: topic.id, title: topic.title, unit: unit.number, unitTitle: unit.title, mastery, mastered: mastery === 1 };
       }),
     )));
     const topics: PlanTopic[] = topicGroups.flat();

@@ -3,7 +3,6 @@ export type PlanTopic = {
   title: string;
   unit: number;
   unitTitle: string;
-  examWeight?: string;
   mastered: boolean;
   mastery?: number;
 };
@@ -19,20 +18,9 @@ export type CoursePlan = {
   studyDays: number;
 };
 
-/** Returns the midpoint of a range such as "8-11%" or "8–11%". */
-export function examWeightMidpoint(weight: string | undefined): number {
-  if (!weight) return 0;
-  const values = [...weight.matchAll(/\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
-  if (values.length === 0) return 0;
-  return values.length === 1 ? values[0]! : (values[0]! + values[1]!) / 2;
-}
-
-/** Sort units by exam weight, then retain authored topic order within each unit. */
+/** Preserve curriculum sequence so later units never precede their prerequisites. */
 export function orderPlanTopics(topics: readonly PlanTopic[]): PlanTopic[] {
-  const weights = new Map<number, number>();
-  for (const topic of topics) weights.set(topic.unit, examWeightMidpoint(topic.examWeight));
-  return [...topics].sort((a, b) => weights.get(b.unit)! - weights.get(a.unit)!
-    || a.unit - b.unit
+  return [...topics].sort((a, b) => a.unit - b.unit
     || a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
 
