@@ -22,9 +22,9 @@ test('manual add approves a video immediately', async ({ page }) => {
   await page.route('https://www.youtube-nocookie.com/**', (route) => route.abort());
   const manualId = crypto.randomUUID().replaceAll('-', '').slice(0, 11);
   await page.goto('/curate');
-  await page.getByLabel('Course', { exact: true }).selectOption('biology');
-  await page.getByLabel('Topic', { exact: true }).selectOption('1.1');
-  await page.getByLabel('YouTube URL or ID', { exact: true }).fill(manualId);
+  await page.getByRole('combobox', { name: 'Course' }).selectOption('biology');
+  await page.getByRole('combobox', { name: 'Topic' }).selectOption('1.1');
+  await page.getByRole('textbox', { name: 'YouTube URL or ID' }).fill(manualId);
   await page.getByRole('button', { name: 'Add approved video' }).click();
   await page.goto('/c/biology/u/1/t/1.1');
   await expect(page.getByRole('heading', { name: 'Video' })).toBeVisible();
