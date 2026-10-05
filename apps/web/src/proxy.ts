@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { isAuthorized } from './src/lib/auth';
-import { apiRequestFailure, isAllowedHostHeader } from './src/lib/request-guard';
-export function middleware(request: NextRequest) {
+import { isAuthorized } from './lib/auth';
+import { apiRequestFailure, isAllowedHostHeader } from './lib/request-guard';
+export function proxy(request: NextRequest) {
   if (!isAllowedHostHeader(request.headers.get('host'))) return new NextResponse('Misdirected Request', { status: 421, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const apiFailure = apiRequestFailure(request.method, request.nextUrl.pathname, request.headers);
   if (apiFailure === 403) return new NextResponse('Forbidden', { status: 403 });

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'security@e2e.test' } });
+test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'security@e2e.test', 'Tailscale-User-Login': 'owner@e2e.test' } });
 
 test('security response headers and JSON API guards', async ({ page, request }) => {
   const pageResponse = await page.goto('/');
@@ -17,4 +17,10 @@ test('security response headers and JSON API guards', async ({ page, request }) 
     data: '{}',
   });
   expect(crossSiteResponse.status()).toBe(403);
+
+  const evilOriginResponse = await request.post('/api/attempts', {
+    headers: { 'content-type': 'application/json', origin: 'https://evil.example' },
+    data: {},
+  });
+  expect(evilOriginResponse.status()).toBe(403);
 });

@@ -6,11 +6,10 @@ const tailscaleUrl = 'http://127.0.0.1:8796';
 export default defineConfig({
   testDir: './e2e',
   projects: [
-    // Everything except the identity spec runs against the dev server, one user per spec file.
+    // Most specs run against dev, with isolated user headers; identity is production-only.
     { name: 'dev', testIgnore: /identity\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: devUrl } },
-    // The identity spec runs against the production build with real header auth, so a regression
-    // in how identity is resolved under AUTH_MODE=tailscale cannot pass unnoticed.
-    { name: 'tailscale', testMatch: /identity\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: tailscaleUrl } },
+    // Identity and security also run against production with real header auth.
+    { name: 'tailscale', testMatch: /(?:identity|security)\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: tailscaleUrl } },
   ],
   webServer: [
     {

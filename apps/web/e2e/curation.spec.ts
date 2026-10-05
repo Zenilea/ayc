@@ -5,7 +5,7 @@ test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'curation@e2e.test' } });
 
 test('owner can approve a candidate and flag it from its topic page', async ({ page }) => {
   await page.route('https://www.youtube-nocookie.com/**', (route) => route.abort());
-  const seeded = await page.request.post('/api/test/seed-curation');
+  const seeded = await page.request.post('/api/test/seed-curation', { headers: { 'content-type': 'application/json' } });
   expect(seeded.ok()).toBeTruthy();
   const candidate = await seeded.json() as { youtubeId: string };
   await page.goto('/curate');
