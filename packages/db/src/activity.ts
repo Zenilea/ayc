@@ -24,3 +24,25 @@ export async function attemptsPerDay(userId: string): Promise<{ day: string; cou
   }
   return [...counts].map(([day, count]) => ({ day, count })).sort((a, b) => a.day.localeCompare(b.day));
 }
+
+/** Read-only attempt facts used by the learning insights. Correct is null for ungraded FRQs. */
+export async function insightAttempts(userId: string): Promise<{
+  course: string; topicId: string; questionId: string; correct: boolean | null; createdAt: Date;
+}[]> {
+  const db = await getDb();
+  const rows = await db.select({
+    course: attempts.course,
+    topicId: attempts.topicId,
+    questionId: attempts.questionId,
+    correct: attempts.correct,
+    createdAt: attempts.createdAt,
+  }).from(attempts).where(eq(attempts.userId, userId));
+  return rows;
+}
+
+/** Topics with at least one saved response, independent of their progress label. */
+export async function attemptedTopics(userId: string): Promise<{ course: string; topicId: string }[]> {
+  const db = await getDb();
+  const rows = await db.selectDistinct({ course: attempts.course, topicId: attempts.topicId }).from(attempts).where(eq(attempts.userId, userId));
+  return rows;
+}
