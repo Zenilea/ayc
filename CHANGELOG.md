@@ -6,6 +6,48 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- The tutor. A token-holding bridge (`apps/tutor-bridge`) signs in with a ChatGPT plan through PKCE (login on 8792, API on 8791), and the tutor dock on topic pages runs the tool loop in five modes. Tutor threads, messages and misconceptions are stored per owner.
+- The tutor bridge runs as its own LaunchAgent, `ai.ayc.tutor`.
+- A review queue. Wrong answers become review cards on an FSRS-style schedule, and due cards are answered inline on `/review` through the same save path as practice.
+- Mastery rings that mean mastery. A topic's ring is correct distinct multiple-choice questions over the topic's multiple-choice bank; a unit's ring is the mean of its topics.
+- A streak that forgives a single missed day and a daily goal of 10 answers on `/me`, and an exam countdown on Home for the 2027 College Board dates: Biology 3 May, Physics 1 5 May, Calculus BC 10 May, Psychology 14 May.
+- Nightly backups taken through the running app (`ai.ayc.backup`, `scripts/backup.sh`, `POST /api/backup`), `ayc restore`, and `scripts/install.sh --dry-run`.
+- `docs/security.md`: the threat model, the controls, and the accepted risks.
+
+### Changed
+- Identity is read from each request's own headers everywhere, and auth fails closed. `dev` applies only when `AUTH_MODE` is `dev` or unset outside production; in a production build every other value, including `dev`, locks the app.
+- The request gate moved to `apps/web/src/proxy.ts`, the Next.js 16 convention. The old `apps/web/middleware.ts` was only picked up by `next build`, so `next dev` and the dev e2e project never ran the gate.
+- Answer keys, rationales and rubrics are no longer sent with the page. The server computes correctness from the bank and returns the reveal in the attempt response once the answer is saved.
+- The tutor reveals a key only after an attempt exists; `check_answer` and `grade_frq` record the answer first. Question tools are scoped to the topic's course and capped at 4 calls per turn and 8 per request.
+- Tutor requests use the OpenAI Responses API input shape.
+- Backups are `0600` in a `0700` directory, the newest seven are kept, and `backup.sh` falls back to the CLI only when it cannot connect to the app.
+- LaunchAgents get a fixed `PATH` (`/usr/bin:/bin:/usr/sbin:/sbin` plus the directories of `node` and `tailscale`) instead of a snapshot of the installer's `PATH`.
+- A deploy (`scripts/setup.sh`) restarts the tutor bridge as well as the web app.
+- Each e2e spec runs as its own user, and a second Playwright project tests the standalone build in Tailscale mode on port 8796.
+
+### Fixed
+- CI run 37216811478 was red because the e2e specs shared one database user. Each spec now has its own.
+- Practice saves check the response and offer a retry instead of dropping an answer silently.
+- `ayc restore --force` deleted the live database before checking the archive. It now restores into a staging directory, opens the staged database and queries it, and only then swaps it in, keeping the previous database as `pg.pre-restore-<timestamp>`.
+- The review scheduler counts a lapse only from the review state.
+- Tutor threads: a null id opens a new thread, and another user's or another topic's thread answers 404.
+- Tutor bridge: an upstream timeout with a typed error event, one token refresh and retry on 401, and atomic `0600` token writes.
+
+### Security
+- Writes to `/api/*` must send `content-type: application/json` (otherwise 415) and are refused (403) on a cross-site `Sec-Fetch-Site`, a `null` `Origin`, or an `Origin` that does not match the request's own host and port.
+- A Host allowlist against DNS rebinding: the web app accepts loopback names, `*.ts.net` and the `AYC_PUBLIC_URL` host, the bridge accepts loopback names only, and anything else gets 421.
+- Every response carries `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: same-origin`.
+- `POST /api/backup` runs one backup at a time (409) and refuses within 10 minutes of the newest backup (429), so repeated requests cannot prune the retained history. Its response no longer includes the backup directory.
+- KaTeX output is capped (`maxSize` 10, `maxExpand` 100).
+- Curation decisions are validated at runtime.
+- Tutor bridge: the loopback peer is checked before routing; the API and login listeners are separate; the shared secret and OAuth state are compared in constant time; secrets shorter than 32 characters are refused; a web page cannot start a sign-in, and a forged callback cannot cancel one in progress.
+- `scripts/install.sh` refuses to repoint installed agents at a different checkout without `--relocate`, generates a 64-character tutor secret when it is missing or short, and removes group and other permissions under the data directory.
+- CI runs with `permissions: contents: read` and pins every action by commit SHA.
+
+### Removed
+- `GET` and `POST /api/review`, unreachable once due cards are answered inline.
+
 ## [0.2.0] - 2026-10-02
 
 Practice reaches the student. The question banks built in the previous release were
