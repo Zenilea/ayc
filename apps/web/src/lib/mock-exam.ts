@@ -51,6 +51,13 @@ export function selectMockQuestions(units: Unit[], questions: Question[], count:
   return output.sort(() => random() - 0.5);
 }
 
+export function selectUnitQuestions(unit: Unit, questions: Question[], count: number, seen: Set<string>, random = Math.random): Question[] {
+  const candidates = questions.filter((q) => Number(q.topicId.split('.')[0]) === unit.number && q.kind === 'mcq' && q.answer && q.options?.length);
+  const unseen = candidates.filter((q) => !seen.has(q.id)).sort(() => random() - 0.5);
+  const answered = candidates.filter((q) => seen.has(q.id)).sort(() => random() - 0.5);
+  return [...unseen, ...answered].slice(0, count);
+}
+
 export function scoreAnswers(questionIds: string[], answers: Record<string, string>, byId: Map<string, Question>) {
   const correct = questionIds.reduce((n, id) => {
     const question = byId.get(id);

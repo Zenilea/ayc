@@ -3,9 +3,11 @@ import { getDb, type AycDb } from './index.js';
 import { mockExams } from './schema.js';
 
 export type MockExamLength = 'full' | 'half';
-export async function activeMockExam(userId: string, course: string, db?: AycDb) {
+export type MockExamKind = 'mock' | 'unit' | 'challenge';
+export async function activeMockExam(userId: string, course: string, db?: AycDb, scope: { kind?: MockExamKind; unit?: number } = {}) {
   const database = db ?? await getDb();
-  const [row] = await database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course), isNull(mockExams.submittedAt))).orderBy(desc(mockExams.startedAt)).limit(1);
+  const kind = scope.kind ?? 'mock';
+  const [row] = await database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course), eq(mockExams.kind, kind), kind === 'unit' ? eq(mockExams.unit, scope.unit!) : isNull(mockExams.unit), isNull(mockExams.submittedAt))).orderBy(desc(mockExams.startedAt)).limit(1);
   return row;
 }
 export async function mockExamById(userId: string, id: string, db?: AycDb) {
@@ -17,10 +19,11 @@ export async function listMockExams(userId: string, course: string, db?: AycDb) 
   const database = db ?? await getDb();
   return database.select().from(mockExams).where(and(eq(mockExams.userId, userId), eq(mockExams.course, course))).orderBy(desc(mockExams.startedAt));
 }
-export async function createMockExam(input: { userId: string; course: string; length: MockExamLength; questionIds: string[]; minutes: number }, db?: AycDb) {
+export async function createMockExam(input: { userId: string; course: string; length: MockExamLength; questionIds: string[]; minutes: number | null; kind?: MockExamKind; unit?: number | null }, db?: AycDb) {
   const database = db ?? await getDb();
   const startedAt = new Date();
-  const [row] = await database.insert(mockExams).values({ userId: input.userId, course: input.course, length: input.length, questionIds: input.questionIds, answers: {}, total: input.questionIds.length, startedAt, deadlineAt: new Date(startedAt.getTime() + input.minutes * 60_000) }).returning();
+  // Untimed tests use a null deadline; all expiry checks must skip these rows.
+  const [row] = await database.insert(mockExams).values({ userId: input.userId, course: input.course, kind: input.kind ?? 'mock', unit: input.unit ?? null, length: input.length, questionIds: input.questionIds, answers: {}, total: input.questionIds.length, startedAt, deadlineAt: input.minutes === null ? null : new Date(startedAt.getTime() + input.minutes * 60_000) }).returning();
   return row!;
 }
 export async function saveMockExamAnswer(userId: string, id: string, questionId: string, answer: string, db?: AycDb) {

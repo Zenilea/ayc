@@ -48,8 +48,8 @@ describe('migrations applied to a fresh database', () => {
         { column_name: 'question_ids', data_type: 'jsonb' },
       ]);
       const openExamIndex = await client.query<{ indexname: string }>(`
-        select indexname from pg_indexes where tablename = 'mock_exams' and indexname = 'mock_exams_one_open_per_course'`);
-      expect(openExamIndex.rows).toEqual([{ indexname: 'mock_exams_one_open_per_course' }]);
+        select indexname from pg_indexes where tablename = 'mock_exams' and indexname = 'mock_exams_one_open_per_scope'`);
+      expect(openExamIndex.rows).toEqual([{ indexname: 'mock_exams_one_open_per_scope' }]);
 
       // The constraint must actually bite, not merely exist.
       await expect(client.query(

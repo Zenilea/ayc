@@ -7,6 +7,7 @@ import { UnitPath } from '@/components/UnitPath';
 import { startedTopicCount, unitProgressFor } from '@/lib/progress';
 import { mockExamExpired } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
+import { PracticeTestLauncher } from '@/components/MockExam';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
   const saved = new Map(progress.map((item) => [item.cardId, item]));
   const now = new Date();
   const dueCount = allCards.filter((card) => !saved.has(card.id) || saved.get(card.id)!.dueAt <= now).length;
+  const lastChallenge = history.find((exam) => exam.kind === 'challenge' && exam.submittedAt);
   return <div className={`course-${course.slug}`}>
     <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
       <div className="h-2.5 bg-[var(--course-accent)]" />
@@ -50,6 +52,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       <p className="mt-2 text-sm text-muted">{dueCount} {dueCount === 1 ? 'card' : 'cards'} due</p>
       <Link href={`/c/${course.slug}/flashcards`} className="mt-3 inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink">Review due cards</Link>
     </section>}
+    <section className="mt-8 rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7"><h2 className="font-display text-2xl font-extrabold">Course challenge</h2><PracticeTestLauncher course={slug} kind="challenge" title="course challenge" count={30} />{lastChallenge && <p className="mt-4 text-sm text-muted"><Link href={`/c/${slug}/mock-exam/${lastChallenge.id}`} className="font-semibold underline">Last course challenge: {lastChallenge.correct} of {lastChallenge.total}</Link></p>}</section>
   </div>;
 }
 

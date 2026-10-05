@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Question, Unit } from '@ayc/content';
-import { allocateUnitCounts, devMockCount, scoreAnswers, selectMockQuestions, unitWeights } from './mock-exam';
-import { acceptsMockAnswer, remainingMockTime } from './mock-exam-time';
+import { allocateUnitCounts, devMockCount, scoreAnswers, selectMockQuestions, selectUnitQuestions, unitWeights } from './mock-exam';
+import { acceptsMockAnswer, mockExamExpired, remainingMockTime } from './mock-exam-time';
 
 const units: Unit[] = [
   { number: 1, title: 'One', examWeight: '8–11%' },
@@ -18,10 +18,17 @@ describe('mock exam allocation and scoring', () => {
     expect(counts).toEqual({ 1: 1, 2: 2, 3: 8 });
   });
   it('selects unique questions and prefers unseen questions', () => {
-    const bank = [question('a', '1.1'), question('b', '1.2'), question('c', '2.1'), question('d', '3.1'), question('e', '3.2')];
+    const bank = [question('a', '1.1'), question('b', '1.2'), question('c', '2.1'), question('d', '3.1'), question('e', '3.2'), question('f', '3.3')];
     const selected = selectMockQuestions(units, bank, 4, new Set(['a']), () => 0.8);
     expect(new Set(selected.map((item) => item.id)).size).toBe(4);
     expect(selected.map((item) => item.id)).not.toContain('a');
+  });
+  it('keeps unit tests inside the chosen unit and allocates challenges by exam weight', () => {
+    const bank = [question('a', '1.1'), question('b', '1.2'), question('c', '2.1'), question('d', '3.1'), question('e', '3.2'), question('f', '3.3')];
+    expect(selectUnitQuestions(units[0]!, bank, 2, new Set(['a']), () => 0.8).map((q) => q.topicId)).toEqual(['1.2', '1.1']);
+    const challenge = selectMockQuestions(units, bank, 5, new Set(), () => 0.7);
+    const distribution = Object.fromEntries(units.map((unit) => [unit.number, challenge.filter((q) => Number(q.topicId.split('.')[0]) === unit.number).length]));
+    expect(distribution).toEqual({ 1: 1, 2: 1, 3: 3 });
   });
   it('scores answers and applies score bands at their edges', () => {
     const ids = Array.from({ length: 20 }, (_, i) => `q${i}`);
@@ -40,6 +47,10 @@ describe('mock exam allocation and scoring', () => {
     const deadline = new Date('2026-10-05T12:00:00Z');
     expect(acceptsMockAnswer(deadline, deadline.getTime() + 30_000)).toBe(true);
     expect(acceptsMockAnswer(deadline, deadline.getTime() + 30_001)).toBe(false);
+  });
+  it('does not expire untimed tests', () => {
+    expect(mockExamExpired(null, Number.MAX_SAFE_INTEGER)).toBe(false);
+    expect(acceptsMockAnswer(null, Number.MAX_SAFE_INTEGER)).toBe(true);
   });
   it('ignores dev question count overrides in production', () => {
     vi.stubEnv('NODE_ENV', 'production');

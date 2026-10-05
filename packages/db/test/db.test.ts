@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
-import { getDb, ensureUser, schema } from '../src/index.js';
+import { getDb, ensureUser, schema, createMockExam, activeMockExam, saveMockExamScore } from '../src/index.js';
 import { sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ afterEach(async () => {
   await db.delete(schema.attempts);
   await db.delete(schema.topicProgress);
   await db.delete(schema.reviewCards);
+  await db.delete(schema.mockExams);
   await db.delete(schema.users);
 });
 describe('PGlite database', () => {
@@ -30,6 +31,20 @@ describe('PGlite database', () => {
     const db = await getDb();
     const [attempt] = await db.insert(schema.attempts).values({userId:user.id,course:'biology',topicId:'1.1',questionId:'q1',answer:{choice:'A'}}).returning();
     expect(attempt?.questionId).toBe('q1');
+  });
+
+  it('stores untimed kind and unit, scopes open tests, and leaves their deadline unset', async () => {
+    process.env.AYC_DATA_DIR = 'memory';
+    const user = await ensureUser('practice-tests@local');
+    const unitTest = await createMockExam({ userId: user.id, course: 'biology', kind: 'unit', unit: 1, length: 'full', questionIds: ['q1'], minutes: null });
+    expect(unitTest).toMatchObject({ kind: 'unit', unit: 1, deadlineAt: null });
+    await expect(createMockExam({ userId: user.id, course: 'biology', kind: 'unit', unit: 1, length: 'full', questionIds: ['q2'], minutes: null })).rejects.toThrow();
+    const challenge = await createMockExam({ userId: user.id, course: 'biology', kind: 'challenge', length: 'full', questionIds: ['q3'], minutes: null });
+    const anotherUnit = await createMockExam({ userId: user.id, course: 'biology', kind: 'unit', unit: 2, length: 'full', questionIds: ['q4'], minutes: null });
+    expect((await activeMockExam(user.id, 'biology', undefined, { kind: 'unit', unit: 1 }))?.id).toBe(unitTest.id);
+    expect((await activeMockExam(user.id, 'biology', undefined, { kind: 'challenge' }))?.id).toBe(challenge.id);
+    expect((await activeMockExam(user.id, 'biology', undefined, { kind: 'unit', unit: 2 }))?.id).toBe(anotherUnit.id);
+    await saveMockExamScore(user.id, unitTest.id, 1);
   });
 
   it('applies curation migration to a database already at migration 0001', async () => {

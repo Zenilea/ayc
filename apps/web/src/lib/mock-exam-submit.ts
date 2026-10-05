@@ -23,3 +23,13 @@ export async function finishMockExam(userId: string, exam: { id: string; course:
   const saved = await saveMockExamScore(userId, exam.id, score.correct);
   return saved ? { score } : { error: 404 as const };
 }
+
+/** Recover a claimed exam if the process stopped before writing its score. */
+export async function recoverMockExamScore(userId: string, exam: { id: string; course: string; questionIds: string[]; answers: Record<string, string>; submittedAt: Date | null; correct: number | null }) {
+  if (!exam.submittedAt || exam.correct !== null) return exam.correct;
+  const bank = await loadMockBank(exam.course);
+  if (!bank) return null;
+  const score = scoreAnswers(exam.questionIds, exam.answers, bank.byId);
+  const saved = await saveMockExamScore(userId, exam.id, score.correct);
+  return saved?.correct ?? null;
+}

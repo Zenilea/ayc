@@ -3,6 +3,7 @@ import { ensureUser, mockExamById, topicSummaries } from '@ayc/db';
 import { POST as start } from '../src/app/api/mock-exams/route';
 import { POST as answer } from '../src/app/api/mock-exams/[id]/answers/route';
 import { POST as submit } from '../src/app/api/mock-exams/[id]/submit/route';
+import { POST as startRoute } from '../src/app/api/mock-exams/route';
 
 let sequence = 0;
 const email = () => `mock-route-${++sequence}@e2e.test`;
@@ -15,7 +16,7 @@ async function started(user: string) {
 }
 
 describe('mock exam routes', () => {
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
   it('starts and resumes one exam, autosaves answers without revealing a key, then submits', async () => {
     const user = email();
     const first = await started(user);
@@ -77,7 +78,7 @@ describe('mock exam routes', () => {
     const userRecord = await ensureUser(user);
     const oldExam = await mockExamById(userRecord.id, data.id);
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(new Date(oldExam!.deadlineAt).getTime() + 30_001));
+    vi.setSystemTime(new Date(new Date(oldExam!.deadlineAt!).getTime() + 30_001));
     const next = await started(user);
     expect(next.response.status).toBe(201);
     expect(next.data.id).not.toBe(data.id);
@@ -91,5 +92,33 @@ describe('mock exam routes', () => {
     expect(malformed.status).toBe(400);
     const invalidId = await submit(request('/api/mock-exams/bad/submit', user, {}), { params: Promise.resolve({ id: 'bad' }) });
     expect(invalidId.status).toBe(400);
+  });
+
+  it('validates test scope, authorizes starts, and resumes unit tests with saved answers', async () => {
+    const user = email();
+    const badChallengeUnit = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'challenge', unit: 1 }));
+    expect(badChallengeUnit.status).toBe(400);
+    const unknownUnit = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'unit', unit: 999 }));
+    expect(unknownUnit.status).toBe(400);
+    const missingUnit = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'unit' }));
+    expect(missingUnit.status).toBe(400);
+    vi.stubEnv('AUTH_MODE', 'locked');
+    const unauthorized = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'unit', unit: 1 }));
+    expect(unauthorized.status).toBe(403);
+    vi.stubEnv('AUTH_MODE', 'dev');
+    const first = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'unit', unit: 1 }, true));
+    const payload = await first.json() as { id: string; questions: { id: string; options: { key: string }[] }[]; answers: Record<string, string>; deadlineAt: string | null };
+    expect(first.status).toBe(201);
+    expect(payload.questions.every((q) => q.id.startsWith('biology-1.'))).toBe(true);
+    expect(payload.deadlineAt).toBeNull();
+    const item = payload.questions[0]!;
+    await answer(request(`/api/mock-exams/${payload.id}/answers`, user, { questionId: item.id, answer: item.options[0]!.key }), { params: Promise.resolve({ id: payload.id }) });
+    const resumedResponse = await startRoute(request('/api/mock-exams', user, { course: 'biology', kind: 'unit', unit: 1 }, true));
+    const resumed = await resumedResponse.json() as typeof payload & { resumed: boolean };
+    expect(resumedResponse.status).toBe(200);
+    expect(resumed.id).toBe(payload.id);
+    expect(resumed.questions.map((q) => q.id)).toEqual(payload.questions.map((q) => q.id));
+    expect(resumed.answers[item.id]).toBe(item.options[0]!.key);
+    expect(JSON.stringify(resumed)).not.toMatch(/rationale|"answer"|"rubric"/i);
   });
 });
