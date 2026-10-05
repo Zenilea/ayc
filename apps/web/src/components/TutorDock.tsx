@@ -11,11 +11,11 @@ type Turn = { role: 'student' | 'tutor'; text: string; tools?: string[] };
  * named, because a student seeing "read the topic" understands where the answer came
  * from while one seeing nothing has to trust it.
  */
-export function TutorDock({ course, topicId, topicTitle }: { course: string; topicId: string; topicTitle: string }) {
+export function TutorDock({ course, topicId, topicTitle, questionId }: { course: string; topicId: string; topicTitle: string; questionId?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<TutorMode>('explain');
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(() => questionId ? `Help me understand question ${questionId}.` : '');
   const [streaming, setStreaming] = useState('');
   const [toolsUsed, setToolsUsed] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -36,6 +36,13 @@ export function TutorDock({ course, topicId, topicTitle }: { course: string; top
     setThreadId(null);
     setProblem('');
   }, [course, topicId]);
+
+  useEffect(() => {
+    if (questionId) {
+      setDraft(`Help me understand question ${questionId}.`);
+      if (!dialog.current?.open) dialog.current?.showModal();
+    }
+  }, [questionId]);
 
   const send = useCallback(async () => {
     const message = draft.trim();

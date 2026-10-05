@@ -1,5 +1,5 @@
 import type { Question } from '@ayc/content';
-import type { PracticeQuestion, Reveal } from '@/components/PracticeSet';
+import type { FrqGradeDisplay, PracticeQuestion, Reveal } from '@/components/PracticeSet';
 
 /**
  * Keeps only questions the practice page can actually mark, and strips everything
@@ -27,16 +27,17 @@ export function usableQuestions(questions: Question[]): PracticeQuestion[] {
  * server's own verdict for a multiple-choice answer. Returns null when the question
  * has nothing to reveal (no key, or no rubric).
  */
-export function revealFor(question: Question, correct: boolean | null): Reveal | null {
+export function revealFor(question: Question, correct: boolean | null, attemptId?: string, grade?: FrqGradeDisplay | null): Reveal | null {
   if (question.kind === 'mcq') {
     if (!question.options || !question.answer || correct === null) return null;
     return {
       kind: 'mcq',
       correct,
       answer: question.answer,
+      attemptId,
       rationales: Object.fromEntries(question.options.map((option) => [option.key, option.rationale])),
     };
   }
   if (!question.rubric || question.rubric.length === 0) return null;
-  return { kind: 'frq', rubric: question.rubric.map(({ points, criterion }) => ({ points, criterion })) };
+  return { kind: 'frq', attemptId, grade: grade ?? null, rubric: question.rubric.map(({ points, criterion }) => ({ points, criterion })) };
 }

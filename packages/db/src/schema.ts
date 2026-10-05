@@ -105,3 +105,14 @@ export const mockExams = pgTable('mock_exams', {
   index('mock_exams_user_course_started_idx').on(table.userId, table.course, table.startedAt),
   uniqueIndex('mock_exams_one_open_per_course').on(table.userId, table.course).where(sql`${table.submittedAt} is null`),
 ]);
+export const frqGrades = pgTable('frq_grades', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  attemptId: uuid('attempt_id').notNull().unique().references(() => attempts.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id),
+  model: text('model').notNull(),
+  criteria: jsonb('criteria').$type<Array<{ awarded: number; max: number; feedback: string }>>().notNull(),
+  total: integer('total').notNull(),
+  max: integer('max').notNull(),
+  summary: text('summary').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('frq_grades_user_created_idx').on(table.userId, table.createdAt)]);

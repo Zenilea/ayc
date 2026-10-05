@@ -190,3 +190,7 @@ pnpm e2e                               # includes all five modes and the token-l
 ```
 
 The e2e suite fails if any `/api/tutor` response body matches a token shape.
+
+## AI grading
+
+Free-response grades score each rubric criterion and return specific feedback with a short summary. The app saves one grade per answer and allows up to 40 new AI grades per user in a rolling 24-hour period. `AYC_GRADER_MODEL` selects an allowed Gemini model; if it is unset or not on the allowlist, grading uses the tutor's `AYC_GEMINI_MODEL` (or its default). Grading is available only when the tutor provider resolves to Gemini. The student's answer and the question rubric are sent to Vertex AI in the configured owner's Google Cloud project.

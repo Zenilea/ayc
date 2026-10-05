@@ -133,6 +133,45 @@ export class GoogleAccessTokenProvider {
   }
 }
 
+/** Shared Vertex ADC and token cache used by both the tutor and FRQ grader. */
+const sharedVertexAuth = new Map<string, { credentials: () => Promise<AdcCredentials>; tokens: GoogleAccessTokenProvider }>();
+
+export function vertexAuth(options: {
+  credentialsPath?: string;
+  fetchImpl?: typeof fetch;
+  loadCredentials?: () => Promise<AdcCredentials>;
+  now?: () => number;
+} = {}) {
+  const path = options.credentialsPath ?? defaultCredentialsPath();
+  const loader = options.loadCredentials ?? (() => readAdcCredentials(path));
+  const isolated = Boolean(options.fetchImpl || options.loadCredentials || options.now);
+  let entry = isolated ? undefined : sharedVertexAuth.get(path);
+  if (!entry) {
+    let credentialsPromise: Promise<AdcCredentials> | undefined;
+    const credentials = () => credentialsPromise ??= loader();
+    const tokens = new GoogleAccessTokenProvider({
+      fetchImpl: options.fetchImpl,
+      loadCredentials: credentials,
+      now: options.now,
+    });
+    entry = { credentials, tokens };
+    if (!isolated) sharedVertexAuth.set(path, entry);
+  }
+  return {
+    credentials: () => entry!.credentials(),
+    accessToken: () => entry!.tokens.getAccessToken(),
+  };
+}
+
+export function vertexGenerateContentUrl(project: string, location: string, model: string): string {
+  const host = location === 'global' ? 'https://aiplatform.googleapis.com' : `https://${location}-aiplatform.googleapis.com`;
+  return `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+}
+
+export function vertexHeaders(token: string, project: string): Record<string, string> {
+  return { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'x-goog-user-project': project };
+}
+
 export function quotaProject(credentials: AdcCredentials): string | undefined {
   return credentials.quota_project_id?.trim() || undefined;
 }

@@ -1,5 +1,5 @@
 import type { ProviderRequest, ProviderTurn, ToolCall, TutorProvider, Event } from './provider';
-import { GoogleAccessTokenProvider, defaultCredentialsPath, quotaProject, readAdcCredentials, type AdcCredentials } from './google-auth';
+import { defaultCredentialsPath, quotaProject, vertexAuth, vertexHeaders, type AdcCredentials } from './google-auth';
 
 export const GEMINI_MODELS = [
   'gemini-3.1-pro-preview', 'gemini-3.8-flash', 'gemini-2.5-pro', 'gemini-2.5-flash',
@@ -18,7 +18,6 @@ export type GeminiProviderOptions = {
 };
 
 type GeminiPart = { text?: unknown; functionCall?: { name?: unknown; args?: unknown } };
-const sharedTokenProviders = new Map<string, GoogleAccessTokenProvider>();
 
 function geminiContents(input: Array<Record<string, unknown>>) {
   const contents: Array<{ role: 'user' | 'model'; parts: Array<Record<string, unknown>> }> = [];
@@ -96,17 +95,8 @@ export function geminiProvider(options: GeminiProviderOptions, fetchImpl = optio
   if (!(GEMINI_MODELS as readonly string[]).includes(options.model)) {
     throw new Error(`Invalid AYC_GEMINI_MODEL "${options.model}". Allowed values: ${GEMINI_MODELS.join(', ')}.`);
   }
-  const loadCredentials = options.loadCredentials ?? (() => readAdcCredentials(options.credentialsPath ?? defaultCredentialsPath()));
   const credentialsPath = options.credentialsPath ?? defaultCredentialsPath();
-  let tokenProvider: GoogleAccessTokenProvider;
-  if (options.fetchImpl || options.loadCredentials || options.now) {
-    tokenProvider = new GoogleAccessTokenProvider({ fetchImpl, loadCredentials, now: options.now });
-  } else {
-    tokenProvider = sharedTokenProviders.get(credentialsPath) ?? new GoogleAccessTokenProvider({ loadCredentials });
-    sharedTokenProviders.set(credentialsPath, tokenProvider);
-  }
-  let credentialsPromise: Promise<AdcCredentials> | undefined;
-  const credentials = () => credentialsPromise ??= loadCredentials();
+  const auth = vertexAuth({ credentialsPath, fetchImpl: options.fetchImpl, loadCredentials: options.loadCredentials, now: options.now });
 
   return {
     name: 'gemini',
@@ -114,21 +104,17 @@ export function geminiProvider(options: GeminiProviderOptions, fetchImpl = optio
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
       try {
-        const credential = await credentials();
+        const credential = await auth.credentials();
         const project = options.project || quotaProject(credential);
         if (!project) throw new Error('Gemini is not set up. See docs/tutor.md.');
-        const token = await tokenProvider.getAccessToken();
+        const token = await auth.accessToken();
         const host = options.location === 'global'
           ? 'https://aiplatform.googleapis.com'
           : `https://${options.location}-aiplatform.googleapis.com`;
         const url = `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(options.location)}/publishers/google/models/${encodeURIComponent(options.model)}:streamGenerateContent?alt=sse`;
         const response = await fetchImpl(url, {
           method: 'POST',
-          headers: {
-            authorization: `Bearer ${token}`,
-            'content-type': 'application/json',
-            'x-goog-user-project': project,
-          },
+          headers: vertexHeaders(token, project),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: request.system }] },
             contents: geminiContents(request.input),

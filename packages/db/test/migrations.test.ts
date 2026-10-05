@@ -8,6 +8,22 @@ import { migrate } from 'drizzle-orm/pglite/migrator';
 const migrationsFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
 describe('migrations applied to a fresh database', () => {
+  it('creates unique, user-owned FRQ grades with a user/time index', async () => {
+    const client = new PGlite();
+    try {
+      await migrate(drizzle(client), { migrationsFolder });
+      const constraints = await client.query<{ conname: string; target: string; confdeltype: string }>(`
+        select conname, confrelid::regclass::text as target, confdeltype
+          from pg_constraint where conrelid = 'frq_grades'::regclass order by conname`);
+      expect(constraints.rows.map((row) => [row.target, row.confdeltype])).toContainEqual(['attempts', 'c']);
+      expect(constraints.rows.some((row) => row.target === 'users')).toBe(true);
+      const indexes = await client.query<{ indexname: string }>(`select indexname from pg_indexes where tablename = 'frq_grades'`);
+      expect(indexes.rows.map((row) => row.indexname)).toContain('frq_grades_user_created_idx');
+    } finally {
+      await client.close();
+    }
+  });
+
   it('give review_cards a foreign key to users and double-precision scheduling columns', async () => {
     const client = new PGlite();
     try {

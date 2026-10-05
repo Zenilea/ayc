@@ -72,6 +72,7 @@ describe('POST /api/attempts', () => {
     const response = await POST(post({ ...valid, questionId: 'psychology-1.1-q09', answer: 'My working' }));
     expect(response.status).toBe(201);
     const body = await response.json();
+    expect(body.attemptId).toMatch(/^[0-9a-f-]{36}$/i);
     expect(body.correct).toBeNull();
     expect(body.reveal.kind).toBe('frq');
     expect(body.reveal.rubric.length).toBeGreaterThan(0);

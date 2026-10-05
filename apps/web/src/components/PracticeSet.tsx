@@ -1,10 +1,18 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { Math } from './Math';
 
 export type McqOption = { key: string; text: string };
 export type RubricCriterion = { points: number; criterion: string };
+export type FrqGradeDisplay = {
+  criteria: Array<{ awarded: number; max: number; feedback: string }>;
+  total: number;
+  max: number;
+  summary: string;
+  model?: string;
+};
 
 type BaseItem = {
   id: string;
@@ -21,8 +29,8 @@ export type PracticeQuestion = McqItemData | FrqItemData;
  * payload for an unanswered question; it arrives only in the POST /api/attempts
  * response (or, for a question already answered, in the page the server renders).
  */
-export type McqReveal = { kind: 'mcq'; correct: boolean; answer: string; rationales: Record<string, string> };
-export type FrqReveal = { kind: 'frq'; rubric: RubricCriterion[] };
+export type McqReveal = { kind: 'mcq'; correct: boolean; answer: string; rationales: Record<string, string>; attemptId?: string };
+export type FrqReveal = { kind: 'frq'; rubric: RubricCriterion[]; attemptId?: string; grade?: FrqGradeDisplay | null };
 export type Reveal = McqReveal | FrqReveal;
 
 /**
@@ -31,11 +39,14 @@ export type Reveal = McqReveal | FrqReveal;
  * answer is told apart from a restored multiple-choice one.
  */
 export type ResumedAnswer = {
+  attemptId?: string;
   questionId: string;
   answer: string;
   correct: boolean | null;
   /** Present only for an answered multiple-choice question, built on the server. */
-  reveal?: McqReveal;
+  reveal?: Reveal;
+  grade?: FrqGradeDisplay | null;
+  answerTruncated?: boolean;
 };
 
 /** A question plus where it lives, so a child component can record its own answer. */
@@ -49,7 +60,7 @@ type SaveState = 'saving' | 'saved' | 'failed';
  * straight after answering, and only a 2xx counts as saved, so a 500 or a dropped
  * connection can never be mistaken for a recorded answer.
  */
-async function saveAttempt(body: Record<string, unknown>): Promise<Reveal | null> {
+async function saveAttempt(body: Record<string, unknown>): Promise<{ reveal: Reveal; attemptId?: string } | null> {
   try {
     const response = await fetch('/api/attempts', {
       method: 'POST',
@@ -58,11 +69,18 @@ async function saveAttempt(body: Record<string, unknown>): Promise<Reveal | null
       keepalive: true,
     });
     if (!response.ok) return null;
-    const data = (await response.json()) as { reveal?: Reveal };
-    return data.reveal ?? null;
+    const data = (await response.json()) as { reveal?: Reveal; attemptId?: string };
+    return data.reveal ? { reveal: data.reveal, attemptId: data.attemptId } : null;
   } catch {
     return null;
   }
+}
+
+function TutorQuestionLink({ course, topicId, questionId }: { course: string; topicId: string; questionId: string }) {
+  const unit = topicId.split('.')[0];
+  return <Link className="text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink" href={`/c/${course}/u/${unit}/t/${topicId}?questionId=${encodeURIComponent(questionId)}`}>
+    Ask the tutor about this
+  </Link>;
 }
 
 export function RetrySave({ onRetry }: { onRetry: () => void }) {
@@ -175,8 +193,8 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
       questionId: question.id,
       answer: key,
     });
-    if (result?.kind === 'mcq') {
-      setReveal(result);
+    if (result?.reveal.kind === 'mcq') {
+      setReveal(result.reveal);
       setSaveState('saved');
       onAnswered(question.id, result.correct);
     } else {
@@ -234,15 +252,11 @@ export function McqItem({ question, resumed, onAnswered, onReported }: {
           : <>Not quite. The answer is {reveal.answer}. Read the notes above, then try the next one.</>}
       </p>
     )}
+    {reveal !== null && <div className="mt-4"><TutorQuestionLink course={question.course} topicId={question.topicId} questionId={question.id} /></div>}
   </article>;
 }
 
-/**
- * A free-response item. There is no grader yet, so the student writes their working and
- * then reveals the rubric to self-check against it. "Check later" saves the attempt
- * without showing the criteria, which is the honest thing to offer when nobody is
- * marking it.
- */
+/** A free-response item with rubric review and an optional AI grade for a saved answer. */
 function FrqItem({ question, resumed, onAnswered, onReported }: {
   question: Located<FrqItemData>;
   resumed?: ResumedAnswer;
@@ -250,10 +264,15 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
   onReported: () => void;
 }) {
   const [draft, setDraft] = useState(resumed?.answer ?? '');
-  // A restored answer was deliberately left unchecked, so it stays un-revealed.
-  const [revealed, setRevealed] = useState(false);
+  // A completed AI grade restores with its rubric; saved drafts stay closed until checked.
+  const [revealed, setRevealed] = useState(Boolean(resumed?.grade));
   const [saveState, setSaveState] = useState<SaveState | null>(resumed ? 'saved' : null);
-  const [rubric, setRubric] = useState<RubricCriterion[] | null>(null);
+  const [rubric, setRubric] = useState<RubricCriterion[] | null>(resumed?.reveal?.kind === 'frq' ? resumed.reveal.rubric : null);
+  const [attemptId, setAttemptId] = useState<string | undefined>(resumed?.attemptId ?? (resumed?.reveal?.kind === 'frq' ? resumed.reveal.attemptId : undefined));
+  const [grade, setGrade] = useState<FrqGradeDisplay | null>(resumed?.grade ?? (resumed?.reveal?.kind === 'frq' ? resumed.reveal.grade ?? null : null));
+  const [grading, setGrading] = useState(false);
+  const [gradeProblem, setGradeProblem] = useState('');
+  const [answerTruncated, setAnswerTruncated] = useState(Boolean(resumed?.answerTruncated));
   // The text that was actually sent, so a retry re-sends it even if the box was edited since.
   const [sent, setSent] = useState(resumed?.answer ?? '');
 
@@ -265,12 +284,40 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
       questionId: question.id,
       answer,
     });
-    if (result?.kind === 'frq') {
-      setRubric(result.rubric);
+    if (result?.reveal.kind === 'frq') {
+      setRubric(result.reveal.rubric);
+      setAttemptId(result.attemptId);
+      setGrade(result.reveal.grade ?? null);
+      setAnswerTruncated(false);
+      setGradeProblem('');
       setSaveState('saved');
       onAnswered(question.id, null);
     } else {
       setSaveState('failed');
+    }
+  }
+
+  async function gradeAnswer() {
+    if (!attemptId || grading) return;
+    setGrading(true);
+    setGradeProblem('');
+    try {
+      const response = await fetch('/api/frq-grades', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ attemptId }),
+      });
+      const data = await response.json() as { grade?: FrqGradeDisplay; answerTruncated?: boolean; error?: string };
+      if (!response.ok || !data.grade) {
+        setGradeProblem(data.error ?? 'The grader could not grade this answer. Try again.');
+      } else {
+        setGrade(data.grade);
+        setAnswerTruncated(Boolean(data.answerTruncated));
+      }
+    } catch {
+      setGradeProblem('The grader could not grade this answer. Try again.');
+    } finally {
+      setGrading(false);
     }
   }
 
@@ -292,7 +339,12 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
       <span className="mb-1 block text-sm font-semibold">Your answer</span>
       <textarea
         value={draft}
-        onChange={(event) => setDraft(event.target.value)}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setAttemptId(undefined);
+          setGrade(null);
+          setAnswerTruncated(false);
+        }}
         rows={6}
         className="w-full rounded-control border border-line bg-paper px-4 py-3 text-sm leading-6"
         placeholder="Write your working here."
@@ -330,8 +382,26 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
             </li>
           ))}
         </ul>
+        {grade ? <section className="mt-5 border-t border-line pt-4" aria-labelledby={`${question.id}-ai-grade`}>
+          <h3 id={`${question.id}-ai-grade`} className="font-display text-lg font-extrabold">AI grade</h3>
+          <p className="mt-1 text-sm font-bold">{grade.total} of {grade.max} points</p>
+          <ul className="mt-3 space-y-3">{grade.criteria.map((criterion, index) => <li key={index} className="text-sm leading-6">
+            <p className="font-semibold">{criterion.awarded} of {criterion.max}</p>
+            <p>{criterion.feedback}</p>
+          </li>)}</ul>
+          <p className="mt-3 text-sm leading-6">{grade.summary}</p>
+          {answerTruncated && <p className="mt-2 text-sm text-muted">This grade uses the first 8,000 characters of your answer.</p>}
+          <p className="mt-3 text-xs text-muted">AI grading can be wrong. Check it against the rubric.</p>
+        </section> : <div className="mt-4">
+          <button type="button" onClick={() => void gradeAnswer()} disabled={!attemptId || grading}
+            className="min-h-11 rounded-control bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+            {grading ? 'Grading' : 'Grade my answer'}
+          </button>
+          {gradeProblem && <p role="alert" className="mt-2 text-sm font-semibold text-[var(--color-not-yet)]">{gradeProblem}</p>}
+        </div>}
       </div>
     )}
+    {saveState === 'saved' && <div className="mt-4"><TutorQuestionLink course={question.course} topicId={question.topicId} questionId={question.id} /></div>}
     {saveState === 'failed' && <RetrySave onRetry={() => void save(sent)} />}
     {saveState === 'saved' && !revealed && (
       <p className="mt-3 text-sm text-muted">Saved. Come back when you want to compare it with the rubric.</p>

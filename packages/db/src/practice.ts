@@ -123,7 +123,7 @@ export async function touchTopicProgress(userId: string, course: string, topicId
 export async function latestAttempts(userId: string, course: string, topicId: string, database?: AycDb) {
   const db = database ?? await getDb();
   const rows = await db.execute(sql`
-    select distinct on (question_id) question_id, answer, correct, created_at
+    select distinct on (question_id) id, question_id, answer, correct, created_at
       from ${attempts}
      where user_id = ${userId} and course = ${course} and topic_id = ${topicId}
      order by question_id, created_at desc, id desc
@@ -133,6 +133,7 @@ export async function latestAttempts(userId: string, course: string, topicId: st
       const record = row as Record<string, unknown>;
       const answer = record.answer as { value?: unknown } | string | null;
       return {
+        attemptId: String(record.id),
         questionId: String(record.question_id),
         answer: typeof answer === 'string' ? answer : typeof answer?.value === 'string' ? answer.value : '',
         correct: (record.correct ?? null) as boolean | null,

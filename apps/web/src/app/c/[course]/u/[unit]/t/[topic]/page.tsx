@@ -13,8 +13,8 @@ import { identity } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-export default async function TopicPage({ params }: { params: Promise<{ course: string; unit: string; topic: string }> }) {
-  const { course: slug, unit: rawUnit, topic: id } = await params;
+export default async function TopicPage({ params, searchParams }: { params: Promise<{ course: string; unit: string; topic: string }>; searchParams: Promise<{ questionId?: string }> }) {
+  const [{ course: slug, unit: rawUnit, topic: id }, query] = await Promise.all([params, searchParams]);
   const course = await getCourse(slug);
   const unit = course && await getUnit(course, Number(rawUnit));
   const topic = course && await getTopicWithOverlay(slug, id);
@@ -40,6 +40,6 @@ export default async function TopicPage({ params }: { params: Promise<{ course: 
       <section aria-labelledby="key-ideas-heading"><h2 id="key-ideas-heading" className="mb-3 font-display text-2xl font-extrabold">Key ideas</h2><div className="space-y-3">{topic.keyIdeas.map((idea, index) => <article key={`${idea}-${index}`} className="rounded-panel border border-line bg-paper p-5 shadow-sm"><span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-muted">Idea {index + 1}</span><p className="leading-7"><Math>{idea}</Math></p></article>)}</div></section>
       <PracticeCta course={slug} unit={unit.number} topicId={topic.id} total={questionCount} summary={summary} />
     </div>
-    <TutorDock course={slug} topicId={topic.id} topicTitle={topic.title} />
+    <TutorDock course={slug} topicId={topic.id} topicTitle={topic.title} questionId={query.questionId} />
   </div>;
 }

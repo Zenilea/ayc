@@ -15,8 +15,8 @@ export function PracticeShell({ topic, course, questions, resumed }: {
   const byId = new Map(questions.map((question) => [question.id, question]));
   const revealed = resumed.map((item): ResumedAnswer => {
     const source = byId.get(item.questionId);
-    const reveal = source && item.correct !== null ? revealFor(source, item.correct) : null;
-    return reveal?.kind === 'mcq' ? { ...item, reveal } : item;
+    const reveal = source ? revealFor(source, item.correct, item.attemptId, item.grade) : null;
+    return reveal ? { ...item, reveal } : item;
   });
   return <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
     <section aria-labelledby="practice-set-heading" className="order-2 lg:order-1">
