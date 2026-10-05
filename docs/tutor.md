@@ -79,7 +79,7 @@ ssh -L 8792:127.0.0.1:8792 <mini>
 open http://127.0.0.1:8792/auth/login
 
 # 3. Check it worked. `signedIn: true` and `tokenFresh: true`.
-curl -s http://127.0.0.1:8791/health
+curl -s http://127.0.0.1:8792/health
 ```
 
 Tokens are written by an atomic temporary-file replacement in a `0700` directory;

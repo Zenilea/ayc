@@ -99,7 +99,9 @@ describe('ayc restore CLI', () => {
     ], { cwd: repoRoot, encoding: 'utf8', timeout: 90_000, env: { ...process.env, HOME: tempDir, AYC_DATA_DIR: dataDir, PORT: '1' } });
     expect(restore.status, restore.stderr || restore.stdout).toBe(0);
     expect(restore.stdout).toContain('Restored');
+    expect(restore.stdout).toContain(`Previous database kept at ${fresh}/pg.pre-restore-`);
     expect(await readdir(path.join(fresh, 'pg'))).not.toContain('archive.tar.gz');
+    expect((await readdir(fresh)).some((name) => name.startsWith('pg.pre-restore-'))).toBe(true);
     expect(await readdir(fresh)).not.toContain('.restore-crashed-run');
 
     // Prove it by opening the restored copy and reading the row back.
@@ -136,6 +138,23 @@ describe('ayc restore CLI', () => {
     expect(guarded.status).not.toBe(0);
     expect(guarded.stderr).toContain('--force');
   }, 120_000);
+
+  it('keeps the original data intact when a corrupt archive is restored with --force', async () => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-corrupt-'));
+    tempDirs.push(tempDir);
+    const target = path.join(tempDir, 'data', 'pg');
+    await mkdir(target, { recursive: true });
+    await writeFile(path.join(target, 'sentinel'), 'original database contents');
+    const archive = path.join(tempDir, 'ayc-2026-10-05T00-00-00.000Z.tar.gz');
+    await writeFile(archive, 'not a gzip archive');
+
+    const result = spawnSync(process.execPath, [
+      path.join(repoRoot, 'bin/ayc.mjs'), 'restore', '--file', archive, '--into', path.join(tempDir, 'data'), '--force',
+    ], { cwd: repoRoot, encoding: 'utf8', timeout: 60_000, env: { ...process.env, HOME: tempDir, AYC_DATA_DIR: path.join(tempDir, 'other-data'), PORT: '1' } });
+    expect(result.status).not.toBe(0);
+    expect(await readFile(path.join(target, 'sentinel'), 'utf8')).toBe('original database contents');
+    expect((await readdir(path.join(tempDir, 'data'))).filter((name) => name.startsWith('pg.restore-staging-'))).toEqual([]);
+  }, 60_000);
 
   it('says so plainly when there is no backup to restore', async () => {
     const tempDir = await mkdtemp(path.join(os.tmpdir(), 'ayc-restore-empty-'));

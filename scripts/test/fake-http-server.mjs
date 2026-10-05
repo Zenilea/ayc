@@ -4,10 +4,12 @@ import { appendFile, writeFile } from 'node:fs/promises';
 const [statusArg, portFile, requestLog] = process.argv.slice(2);
 const status = Number(statusArg || 201);
 const server = createServer(async (request, response) => {
-  await appendFile(requestLog, `${request.method} ${request.url} ${request.headers['tailscale-user-login'] || '<none>'}\n`);
+  const hasJsonType = request.headers['content-type'] === 'application/json';
+  await appendFile(requestLog, `${request.method} ${request.url} ${request.headers['tailscale-user-login'] || '<none>'} ${request.headers['content-type'] || '<none>'}\n`);
   const health = request.url === '/api/health';
-  response.writeHead(health ? 403 : status, { 'content-type': 'application/json' });
-  response.end(health ? '{"error":"Forbidden"}' : status === 201 ? '{"ok":true,"name":"ayc-fixture.tar.gz","retained":1}' : '{"error":"Forbidden"}');
+  const actualStatus = health ? 403 : hasJsonType ? status : 415;
+  response.writeHead(actualStatus, { 'content-type': 'application/json', ...(actualStatus === 429 ? { 'retry-after': '600' } : {}) });
+  response.end(health ? '{"error":"Forbidden"}' : actualStatus === 201 ? '{"ok":true,"name":"ayc-fixture.tar.gz","retained":1}' : actualStatus === 429 ? '{"ok":false,"error":"recent","name":"ayc-fixture.tar.gz"}' : '{"ok":false,"error":"Forbidden"}');
 });
 server.on('error', (error) => {
   if (error.code === 'EPERM' || error.code === 'EACCES') process.exit(23);

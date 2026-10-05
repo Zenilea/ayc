@@ -46,6 +46,10 @@ mkdir -p "$CONFIG_DIR"
 printf '%s\n' "$SHORT_SHA" > "$CONFIG_DIR/commit"
 chmod 600 "$CONFIG_DIR/commit"
 launchctl kickstart -k "$WEB_SERVICE"
+TUTOR_SERVICE="gui/$UID_NUM/ai.ayc.tutor"
+if launchctl print "$TUTOR_SERVICE" >/dev/null 2>&1; then
+  launchctl kickstart -k "$TUTOR_SERVICE"
+fi
 log "Waiting for health endpoint"
 ready=0
 for _ in $(seq 1 60); do

@@ -15,7 +15,7 @@ mkdir -p "$DEST"
 chmod 700 "$DEST"
 AYC_BIN="${AYC_BIN:-$ROOT/bin/ayc.mjs}"
 if command -v curl >/dev/null 2>&1; then
-  CURL_ARGS=(-sS --max-time 300 -X POST -w $'\n%{http_code}')
+  CURL_ARGS=(-sS --max-time 300 -X POST -H 'content-type: application/json' --data '{}' -w $'\n%{http_code}')
   if [ "${AUTH_MODE:-}" = tailscale ]; then
     if [ -z "${AYC_OWNER_EMAIL:-}" ]; then
       die 'AUTH_MODE=tailscale requires AYC_OWNER_EMAIL to request an app backup.'
@@ -28,6 +28,10 @@ if command -v curl >/dev/null 2>&1; then
     if [[ "$HTTP_STATUS" =~ ^2[0-9][0-9]$ ]] && [[ "$BODY" == *'"ok":true'* ]]; then
       log "Backup taken through the running app."
       log "$BODY"
+      exit 0
+    fi
+    if [ "$HTTP_STATUS" = 429 ]; then
+      log "A recent backup already exists; skipping this run."
       exit 0
     fi
     log "The running app returned HTTP $HTTP_STATUS without a successful backup response; not opening the database."

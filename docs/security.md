@@ -1,0 +1,42 @@
+# Security model
+
+**As of 2026-10-05.** AYC runs for one owner on a Mac Mini with no other macOS
+users. The public entry point is tailnet-only through Tailscale Serve. The web app
+and tutor bridge bind to loopback; Tailscale Serve forwards to the web app, while
+bridge traffic stays local to the Mini.
+
+## Controls
+
+- **Web app:** requests use the Tailscale identity header. Host allowlisting,
+  JSON-only writes, `Sec-Fetch-Site` and `Origin` checks on `/api` writes, and
+  anti-framing headers reduce cross-site request and framing attacks. Backup uses
+  single-flight protection and a 10-minute minimum interval. Authentication modes
+  fail closed when required configuration is missing or invalid.
+- **Tutor bridge:** both listeners require a loopback peer and an allowed Host.
+  The API also requires a shared secret with at least 32 characters. Sign in uses
+  PKCE S256 and one-time state that expires after 10 minutes. The token file is
+  mode `0600`, in a mode `0700` directory.
+- **Operations:** the installer sets the env file and token files to `0600`, config,
+  data and log directories to `0700`, and removes group and other permissions under
+  the data directory. Restore extracts and verifies an archive in a staging
+  directory before moving the existing database aside and installing the staged
+  database.
+
+## Accepted risks
+
+1. Any process on the Mini that can reach `127.0.0.1:8790` and sends the owner's
+   `Tailscale-User-Login` is treated as the owner. Same-user processes can read the
+   data directory anyway; browser-based routes to it are blocked by the Host
+   allowlist and the write checks.
+2. A local process can start its own tutor login and bind the bridge to another
+   ChatGPT account. Same-user processes can read the data directory anyway; a
+   forged callback can no longer cancel the owner's sign-in.
+3. The tutor's `check_answer` tool can be called with a guessed answer. It records a
+   real attempt, so revealing a key costs an attempt exactly like answering in
+   practice; calls are capped at 4 tool calls per turn and 8 per request.
+4. `/api/health` is unauthenticated and returns version, commit, uptime and database
+   status. It is reachable only from loopback and the tailnet, and backup and restore
+   liveness checks depend on it.
+5. The bridge's 401 path is not rate limited. The secret is at least 32 random
+   characters (64 hex characters from `install.sh`), which makes guessing
+   infeasible.

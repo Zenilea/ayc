@@ -29,11 +29,28 @@ From the repository checkout on the Mini, run:
 bash scripts/install.sh
 ```
 
-The installer creates `~/.config/ayc/ayc.env` only if it does not exist, under `umask 077`, sets the config directory to mode `0700` and the env file to `0600`, creates `~/.local/share/ayc/logs/`, and renders and bootstraps the four LaunchAgents. It kickstarts web, tutor, and doc sync after installation; it does not kickstart the scheduled backup agent. Use `--dry-run` to print planned paths and `launchctl` commands without writing files or calling `launchctl`. It preserves an existing env file. Edit the env file before exposing the site. Use `--web-only`, `--tutor-only`, `--docsync-only`, or `--backup-only` to install one agent. `--uninstall` boots out and removes the four LaunchAgents while retaining config and application data.
+The installer creates `~/.config/ayc/ayc.env` only if it does not exist, under
+`umask 077`, sets the config directory and data/log directories to mode `0700`,
+the env file to `0600`, and removes group and other permissions recursively under
+the data directory. If `AYC_TUTOR_SECRET` is absent or shorter than 32 characters,
+it generates a 64-character random hex secret in the env file without printing it.
+LaunchAgents use `/usr/bin:/bin:/usr/sbin:/sbin` followed by the directory
+containing the `node` executable resolved during installation and, when found,
+the directory containing the Tailscale CLI. These extra directories let the web,
+bridge and Node CLI find Node, and let `ayc doctor` find a Tailscale CLI for nightly
+doc sync; other agent commands are available from system paths or use absolute paths.
+The installer renders and bootstraps the four LaunchAgents. It kickstarts web, tutor,
+and doc sync after installation; it does not kickstart the scheduled backup agent.
+Use `--dry-run` to print planned paths and `launchctl` commands without writing
+files or calling `launchctl`. If installed agents point to a different checkout,
+installation stops; pass `--relocate` when intentionally moving the agents. Use
+`--web-only`, `--tutor-only`, `--docsync-only`, or `--backup-only` to install one
+agent. `--uninstall` boots out and removes the four LaunchAgents while retaining
+config and application data.
 
 ## Environment
 
-`~/.config/ayc/ayc.env` is sourced by the web and doc-sync wrappers. A `pnpm curate:videos` command run directly in a shell does not source this file automatically; load it into the current shell before discovery. This exports the values without printing them:
+`~/.config/ayc/ayc.env` is sourced by the web, tutor, backup, and doc-sync scripts. A `pnpm curate:videos` command run directly in a shell does not source this file automatically; load it into the current shell before discovery. This exports the values without printing them:
 
 ```sh
 set -a
@@ -80,6 +97,9 @@ pnpm exec ayc backup
 pnpm exec ayc backup --dir ~/ayc-backups
 ```
 
+After deploying, run the first backup by hand from the production checkout with
+`bash scripts/backup.sh`; the default `~/ayc-backups` directory does not exist yet.
+
 `ayc doctor` reports LaunchAgent state, verifies that port `8790` has only a `127.0.0.1` listener, checks `/api/health`, checks the Tailscale Serve `:8443` endpoint, confirms the data directory is writable, and checks the env file mode. `scripts/smoke.sh` checks health (`ok:true`, `db:"ok"`), the home title, the Physics 1 route, and Tailscale Serve status. For a live app, use `scripts/backup.sh`: it asks the owning web process to create the archive and uses the CLI only if it cannot connect. In Tailscale auth mode it needs `AYC_OWNER_EMAIL`. Run `ayc backup` only after stopping the app. Backups are timestamped, mode `0600`, stored in a mode `0700` directory, and the newest seven are retained.
 
 Restore only while `ai.ayc.web` is stopped. The CLI also checks the local health endpoint and open files under the target `pg/`, including when `--force` is supplied. Choose the newest archive in a directory or one archive file:
@@ -90,6 +110,8 @@ pnpm exec ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz -
 ```
 
 `--force` is required to replace non-empty database data. The restore target must be a dedicated absolute data directory, not `/` or your home directory.
+After the archive is verified, an existing `pg/` directory is moved to a sibling
+named `pg.pre-restore-<UTC timestamp>` before the staged database is installed.
 
 ## Ports
 
@@ -97,8 +119,8 @@ pnpm exec ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz -
 | --- | --- | --- |
 | `8790` | AYC production web | `127.0.0.1` only; reserved for the LaunchAgent |
 | `8795` | AYC development and Playwright | `127.0.0.1` only; never reused by Playwright |
-| `8791` | Tutor bridge (future) | Reserved for a later phase |
-| `8792` | Tutor bridge login (future) | Reserved for a later phase |
+| `8791` | Tutor bridge API | `127.0.0.1` only |
+| `8792` | Tutor bridge login | `127.0.0.1` only; forward from the owner's laptop |
 | `8443` | Public AYC HTTPS | Tailscale Serve to `127.0.0.1:8790` |
 | `80`, `443` | Another app on this node | Leave unchanged |
 

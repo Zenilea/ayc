@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import os from 'node:os';
 import path from 'node:path';
-import { access, lstat, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { access, lstat, readdir, readFile, rename, rm, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -217,6 +217,7 @@ async function restore(args) {
   if (intoStat && !intoStat.isDirectory()) throw new Error(`--into must be a directory: ${into}`);
 
   const target = path.join(into, 'pg');
+  const targetStat = await lstat(target).catch(() => null);
   let appAnswered = false;
   try {
     await fetch(`http://127.0.0.1:${process.env.PORT || 8790}/api/health`, { signal: AbortSignal.timeout(1500) });
@@ -239,14 +240,29 @@ async function restore(args) {
   if (hasExistingData && !force) {
     throw new Error(`${target} already holds data. Re-run with --force to replace it, or restore somewhere else with --into.`);
   }
-  if (hasExistingData) await rm(target, { recursive: true, force: true });
-  await mkdir(target, { recursive: true });
-
+  const stamp = new Date().toISOString().replaceAll(':', '-');
+  const staging = `${target}.restore-staging-${stamp}-${process.pid}`;
+  const previous = `${target}.pre-restore-${stamp}`;
+  await rm(staging, { recursive: true, force: true });
   process.chdir(path.join(root, 'apps/web'));
   const db = await import('@ayc/db');
-  await db.restoreInto(target, new Uint8Array(await readFile(chosen)));
-  // restoreInto works on the filesystem only and never opens PGlite, so there is
-  // nothing to close here.
+  let movedOld = false;
+  try {
+    await db.restoreInto(staging, new Uint8Array(await readFile(chosen)));
+    if (targetStat) {
+      await rename(target, previous);
+      movedOld = true;
+    }
+    try {
+      await rename(staging, target);
+    } catch (error) {
+      if (movedOld) await rename(previous, target);
+      throw error;
+    }
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+  if (movedOld) console.log(`Previous database kept at ${previous}.`);
   console.log(`Restored ${path.basename(chosen)} into ${target}.`);
   if (into === dataDir) console.log('Start the web app to pick this up; nothing is running against it right now.');
 }

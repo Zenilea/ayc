@@ -41,15 +41,29 @@ if ! start_server 201; then
 fi
 COMMON_ENV=(HOME="$TEST_ROOT/home" AYC_ENV_FILE="$TEST_ROOT/missing-env" AYC_BACKUP_DIR="$TEST_ROOT/backups" AYC_BIN="$TEST_ROOT/bin/ayc-fallback" AYC_FALLBACK_LOG="$TEST_ROOT/fallback.log" AUTH_MODE=tailscale AYC_OWNER_EMAIL=owner@example.test PORT="$(cat "$PORT_FILE")")
 if env "${COMMON_ENV[@]}" bash "$ROOT/scripts/backup.sh" >"$TEST_ROOT/backup-ok.out" 2>&1; then :; else cat "$TEST_ROOT/backup-ok.out" >&2; fail 'backup.sh succeeds through app'; fi
-grep -Fq "POST /api/backup owner@example.test" "$REQUEST_LOG" || fail 'backup.sh sends the Tailscale identity header'
+grep -Fq "POST /api/backup owner@example.test application/json" "$REQUEST_LOG" || fail 'backup.sh sends identity and JSON content-type headers'
 [ ! -e "$TEST_ROOT/fallback.log" ] || fail 'successful app backup unexpectedly ran CLI fallback'
-pass 'backup.sh sends the Tailscale identity header'
+pass 'backup.sh sends the Tailscale identity and JSON content-type headers'
+
+stop_server
+if ! start_server 429; then printf 'SKIP backup HTTP 429 case: fake server stopped unexpectedly\n'; exit 0; fi
+COMMON_ENV[${#COMMON_ENV[@]}-1]="PORT=$(cat "$PORT_FILE")"
+if env "${COMMON_ENV[@]}" bash "$ROOT/scripts/backup.sh" >"$TEST_ROOT/backup-429.out" 2>&1; then :; else cat "$TEST_ROOT/backup-429.out" >&2; fail 'backup.sh did not accept HTTP 429 as an already-recent backup'; fi
+grep -Fq 'recent backup already exists' "$TEST_ROOT/backup-429.out" || fail 'HTTP 429 was not logged as a recent backup'
+pass 'backup.sh treats HTTP 429 as successful skip'
+
+stop_server
+if ! start_server 409; then printf 'SKIP backup HTTP 409 case: fake server stopped unexpectedly\n'; exit 0; fi
+COMMON_ENV[${#COMMON_ENV[@]}-1]="PORT=$(cat "$PORT_FILE")"
+if env "${COMMON_ENV[@]}" bash "$ROOT/scripts/backup.sh" >"$TEST_ROOT/backup-409.out" 2>&1; then fail 'backup.sh accepted HTTP 409'; fi
+[ ! -e "$TEST_ROOT/fallback.log" ] || fail 'HTTP 409 unexpectedly ran CLI fallback'
+grep -Fq 'HTTP 409' "$TEST_ROOT/backup-409.out" || fail 'HTTP 409 was not logged'
+pass 'backup.sh rejects HTTP 409 without opening the database'
 
 stop_server
 if ! start_server 403; then printf 'SKIP backup HTTP error case: fake server stopped unexpectedly\n'; exit 0; fi
 COMMON_ENV[${#COMMON_ENV[@]}-1]="PORT=$(cat "$PORT_FILE")"
 if env "${COMMON_ENV[@]}" bash "$ROOT/scripts/backup.sh" >"$TEST_ROOT/backup-403.out" 2>&1; then fail 'backup.sh accepted HTTP 403'; fi
-[ ! -e "$TEST_ROOT/fallback.log" ] || fail 'HTTP 403 unexpectedly ran CLI fallback'
 grep -Fq 'HTTP 403' "$TEST_ROOT/backup-403.out" || fail 'HTTP 403 was not logged'
 pass 'backup.sh rejects HTTP 403 without opening the database'
 

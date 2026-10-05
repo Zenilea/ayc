@@ -15,6 +15,8 @@ bash "$ROOT/scripts/test/tutor-bridge.sh"
 bash "$ROOT/scripts/test/backup-job.sh"
 bash "$ROOT/scripts/test/backup-restore-safety.sh"
 bash "$ROOT/scripts/test/install-dry-run.sh"
+grep -Fq 'export HOSTNAME=127.0.0.1' "$ROOT/scripts/run-web.sh" || fail 'run-web.sh must export HOSTNAME=127.0.0.1'
+pass 'run-web.sh always exports HOSTNAME=127.0.0.1'
 
 # Exercise the same plist renderer used by install_agent without calling launchctl.
 . "$ROOT/scripts/lib.sh"
@@ -75,7 +77,7 @@ fi
 if [ "${1:-}" = kickstart ]; then
   commit_file="$HOME/.config/ayc/commit"
   [ -s "$commit_file" ] || exit 2
-  printf 'kickstart:%s\n' "$(cat "$commit_file")" >> "$AYC_SETUP_ORDER"
+  case "${3:-}" in */ai.ayc.tutor) printf 'kickstart-tutor\n' >> "$AYC_SETUP_ORDER" ;; *) printf 'kickstart:%s\n' "$(cat "$commit_file")" >> "$AYC_SETUP_ORDER" ;; esac
   exit 0
 fi
 exit 1
@@ -127,10 +129,11 @@ else
   fail 'setup ordering fixture failed'
 fi
 grep -Fq "kickstart:$SETUP_SHA" "$SETUP_ORDER" || fail 'setup did not write commit before kickstart'
+grep -Fq 'kickstart-tutor' "$SETUP_ORDER" || fail 'setup did not restart the loaded tutor bridge'
 printf '%s\n' "$SETUP_OUTPUT" | grep -Fq "Deployed short SHA: $SETUP_SHA" || fail 'setup did not print deployed short SHA'
 printf '%s\n' "$SETUP_OUTPUT" | grep -Fq "Health JSON commit: $SETUP_SHA" || fail 'setup did not print health commit'
 printf '%s\n' "$SETUP_OUTPUT" | grep -Fq 'Commit status: MATCH' || fail 'setup did not report matching commits'
-pass 'setup writes commit before kickstart and reports deployed/health commits'
+pass 'setup writes commit before restart, restarts loaded tutor, and reports deployed/health commits'
 
 # Build an isolated repo with a remote main and one unpublished commit.
 REMOTE="$TEST_ROOT/remote.git"
