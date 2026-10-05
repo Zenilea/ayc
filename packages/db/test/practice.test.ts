@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { getDb, ensureUser, schema, recordAttempt, latestAttempts, topicSummaries, touchTopicProgress } from '../src/index.js';
+import { getDb, ensureUser, schema, recordAttempt, latestAttempts, latestWrongAttempts, topicSummaries, touchTopicProgress } from '../src/index.js';
 
 async function owner() {
   return await ensureUser('practice@local');
@@ -9,6 +9,7 @@ afterEach(async () => {
   const db = await getDb();
   await db.delete(schema.attempts);
   await db.delete(schema.topicProgress);
+  await db.delete(schema.flashcardProgress);
   await db.delete(schema.reviewCards);
   await db.delete(schema.users);
 });
@@ -79,6 +80,21 @@ describe('practice attempts', () => {
     const theirs = await ensureUser('someone-else@local');
     await recordAttempt({ userId: theirs.id, course: 'biology', topicId: '1.1', questionId: 'x', answer: 'A', correct: true });
     expect(await topicSummaries(mine.id, 'biology')).toEqual([]);
+  });
+
+  it('returns only questions whose latest attempt is wrong, newest first', async () => {
+    const user = await owner();
+    await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.1', questionId: 'stays-wrong', answer: 'A', correct: false });
+    await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.1', questionId: 'now-right', answer: 'A', correct: false });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.1', questionId: 'now-right', answer: 'B', correct: true });
+    await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.2', questionId: 'frq', answer: 'text' });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await recordAttempt({ userId: user.id, course: 'psychology', topicId: '2.1', questionId: 'newest-wrong', answer: 'C', correct: false });
+    expect(await latestWrongAttempts(user.id)).toMatchObject([
+      { course: 'psychology', questionId: 'newest-wrong' },
+      { course: 'biology', questionId: 'stays-wrong' },
+    ]);
   });
 });
 

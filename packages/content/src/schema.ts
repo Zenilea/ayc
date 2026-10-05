@@ -25,6 +25,11 @@ export const CourseSchema = z.object({
   mockExam: MockExamSchema,
   units: z.array(UnitSchema),
 });
+const FlashcardSchema = z.object({
+  id: z.string().regex(/^\d+\.\d+-[a-z0-9]+$/),
+  front: z.string().min(1).max(200),
+  back: z.string().min(1).max(400),
+});
 export const TopicSchema = z.object({
   id: z.string().regex(/^\d+\.\d+$/),
   title: z.string().min(1),
@@ -33,6 +38,11 @@ export const TopicSchema = z.object({
   keyIdeas: z.array(z.string()),
   videos: z.array(z.object({ youtubeId: z.string(), startSeconds: z.number().nonnegative().optional() })),
   practice: z.object({ official: z.array(z.object({ label: z.string(), url: z.string().url() })), bank: z.string().optional() }),
+  flashcards: z.array(FlashcardSchema).max(12).optional(),
+}).superRefine((topic, ctx) => {
+  for (const [index, card] of (topic.flashcards ?? []).entries()) {
+    if (!card.id.startsWith(`${topic.id}-`)) ctx.addIssue({ code: 'custom', path: ['flashcards', index, 'id'], message: 'Flashcard id must start with its topic id' });
+  }
 });
 export const QuestionSchema = z.object({
   id: z.string().min(1), topicId: z.string().regex(/^\d+\.\d+$/), kind: z.enum(['mcq', 'frq']), stem: z.string().min(1),
@@ -46,3 +56,13 @@ export type MockExam = z.infer<typeof MockExamSchema>;
 export type Unit = z.infer<typeof UnitSchema>;
 export type Topic = z.infer<typeof TopicSchema>;
 export type Question = z.infer<typeof QuestionSchema>;
+
+/** Checks the course-wide part of the flashcard ID contract after topic parsing. */
+export function assertUniqueFlashcardIds(topics: Topic[]): void {
+  const ids = new Set<string>();
+  for (const topic of topics) for (const card of topic.flashcards ?? []) {
+    if (!card.id.startsWith(`${topic.id}-`)) throw new Error(`Flashcard id ${card.id} must start with topic ${topic.id}`);
+    if (ids.has(card.id)) throw new Error(`Duplicate flashcard id ${card.id}`);
+    ids.add(card.id);
+  }
+}

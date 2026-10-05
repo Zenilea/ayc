@@ -97,7 +97,7 @@ export async function saveSchedule(input: {
  * Cards that are ready to be reviewed: due now, or never reviewed. Ordered so a card
  * due today comes before one due in a week, which is the order a student wants.
  */
-export async function dueCards(userId: string, now: Date = new Date(), limit = 20, database?: AycDb): Promise<ReviewCard[]> {
+export async function dueReviewCards(userId: string, now: Date = new Date(), limit = 20, database?: AycDb): Promise<ReviewCard[]> {
   const db = database ?? await getDb();
   const rows = await db.select()
     .from(reviewCards)

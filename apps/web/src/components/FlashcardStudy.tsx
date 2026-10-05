@@ -1,0 +1,85 @@
+'use client';
+
+import Link from 'next/link';
+import { useCallback, useEffect, useState } from 'react';
+import { Math } from './Math';
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
+
+export type StudyCard = { id: string; front: string; back: string };
+
+export function FlashcardStudy({ course, cards, backHref }: { course: string; cards: StudyCard[]; backHref: string }) {
+  const [deck, setDeck] = useState(cards);
+  const [position, setPosition] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [good, setGood] = useState(0);
+  const [again, setAgain] = useState<StudyCard[]>([]);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const current = deck[position];
+
+  const flip = useCallback(() => {
+    if (current && !saving) setFlipped((value) => !value);
+  }, [current, saving]);
+
+  const rate = useCallback(async (rating: 'again' | 'good') => {
+    if (!current || !flipped || saving) return;
+    setSaving(true);
+    setError('');
+    try {
+      const response = await fetch('/api/flashcards/rate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ course, cardId: current.id, rating }),
+      });
+      if (!response.ok) throw new Error('Could not save this review. Try again.');
+      if (rating === 'good') setGood((value) => value + 1);
+      else setAgain((value) => [...value, current]);
+      setPosition((value) => value + 1);
+      setFlipped(false);
+    } catch {
+      setError('Could not save this review. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  }, [course, current, flipped, saving]);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
+      if (event.code === 'Space' && !flipped) { event.preventDefault(); flip(); }
+      else if (event.key === '1' && flipped) void rate('again');
+      else if (event.key === '2' && flipped) void rate('good');
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [flip, flipped, rate]);
+
+  if (deck.length === 0) return null;
+  if (position >= deck.length) return <section className="rounded-card border border-line bg-paper p-6 shadow-card" aria-labelledby="flashcards-end">
+    <h2 id="flashcards-end" className="font-display text-2xl font-extrabold">{good} got it, {again.length} still learning</h2>
+    <div className="mt-5 flex flex-wrap gap-3">
+      {again.length > 0 && <button type="button" onClick={() => { setDeck(again); setPosition(0); setGood(0); setAgain([]); setFlipped(false); }} className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink">Go again</button>}
+      <Link href={backHref} className="inline-flex min-h-12 items-center rounded-control border border-line px-5 font-semibold hover:border-ink">Back to topic</Link>
+    </div>
+  </section>;
+
+  return <section className="mx-auto w-full max-w-2xl" aria-label="Flashcard study">
+    <p className="mb-3 text-sm font-semibold text-muted" aria-live="polite">Card {position + 1} of {deck.length}</p>
+    <div className="[perspective:1000px]">
+      <div className={`min-h-64 rounded-card border border-line bg-paper p-6 shadow-card sm:p-8 ${reducedMotion ? '' : 'transition-transform duration-200'}`} style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }} aria-live="polite">
+        <div style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
+          <p className="mb-6 text-sm font-semibold text-muted">{flipped ? 'Answer' : 'Prompt'}</p>
+          <p className="text-xl font-semibold leading-8"><Math>{flipped ? current.back : current.front}</Math></p>
+        </div>
+      </div>
+    </div>
+    {error && <p role="alert" className="mt-3 text-sm font-semibold text-muted">{error}</p>}
+    <div className="mt-4 flex flex-wrap gap-3">
+      {!flipped ? <button type="button" onClick={flip} className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink">Show answer</button> : <>
+        <button type="button" disabled={saving} onClick={() => void rate('again')} className="min-h-12 rounded-control border border-line px-5 font-semibold hover:border-ink disabled:cursor-wait">Still learning <span className="text-muted">1</span></button>
+        <button type="button" disabled={saving} onClick={() => void rate('good')} className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink disabled:cursor-wait">Got it <span className="text-primary-foreground/75">2</span></button>
+      </>}
+    </div>
+  </section>;
+}

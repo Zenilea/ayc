@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getCourse, getQuestionCounts, getUnit } from '@ayc/content';
+import Link from 'next/link';
+import { getCourse, getQuestionCounts, getTopic, getUnit } from '@ayc/content';
 import { ensureUser, topicSummaries } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { Math } from '@/components/Math';
@@ -23,6 +24,7 @@ export default async function TopicPage({ params, searchParams }: { params: Prom
   // Counts only, so the page can report progress without shipping question bodies.
   const counts = await getQuestionCounts(course);
   const questionCount = counts[topic.id] ?? 0;
+  const flashcardCount = (await getTopic(course, topic.id))?.flashcards?.length ?? 0;
   const user = await ensureUser(await identity());
   const summary = (await topicSummaries(user.id, slug)).find((item) => item.topicId === topic.id);
   return <div className={`course-${course.slug} mx-auto max-w-4xl`}>
@@ -38,6 +40,7 @@ export default async function TopicPage({ params, searchParams }: { params: Prom
       </section>
       <section aria-labelledby="lesson-video-heading"><h2 id="lesson-video-heading" className="mb-3 font-display text-xl font-extrabold">Watch and learn</h2>{videos.length > 0 ? <VideoTabs videos={videos} course={slug} topicId={topic.id} /> : <EmptyState title="No video picked yet">That’s okay. Start with the key ideas below and check back for a lesson video.</EmptyState>}</section>
       <section aria-labelledby="key-ideas-heading"><h2 id="key-ideas-heading" className="mb-3 font-display text-2xl font-extrabold">Key ideas</h2><div className="space-y-3">{topic.keyIdeas.map((idea, index) => <article key={`${idea}-${index}`} className="rounded-panel border border-line bg-paper p-5 shadow-sm"><span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-muted">Idea {index + 1}</span><p className="leading-7"><Math>{idea}</Math></p></article>)}</div></section>
+      {flashcardCount > 0 && <section className="rounded-panel border border-line bg-paper p-5 shadow-sm"><Link href={`/c/${slug}/u/${unit.number}/t/${topic.id}/flashcards`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2 hover:text-ink">Flashcards ({flashcardCount})</Link></section>}
       <PracticeCta course={slug} unit={unit.number} topicId={topic.id} total={questionCount} summary={summary} />
     </div>
     <TutorDock course={slug} topicId={topic.id} topicTitle={topic.title} questionId={query.questionId} />

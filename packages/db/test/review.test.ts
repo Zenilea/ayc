@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  advanceReviewDue, dueCards, ensureCard, ensureUser, findCard, getDb, nextDueAt, queueCounts, saveSchedule, schema,
+  advanceReviewDue, dueReviewCards, ensureCard, ensureUser, findCard, getDb, nextDueAt, queueCounts, saveSchedule, schema,
 } from '../src/index.js';
 
 afterEach(async () => {
   const db = await getDb();
+  await db.delete(schema.flashcardProgress);
   await db.delete(schema.reviewCards);
   await db.delete(schema.users);
 });
@@ -40,8 +41,8 @@ describe('review cards', () => {
     const saved = await saveSchedule({ id: future.id, ...base, dueAt: new Date('2026-03-20T00:00:00Z') });
     expect(saved.state).toBe('review');
 
-    expect((await dueCards(user.id, now)).map((card) => card.questionId)).toEqual(['early', 'late']);
-    expect(await dueCards(user.id, now, 1)).toHaveLength(1);
+    expect((await dueReviewCards(user.id, now)).map((card) => card.questionId)).toEqual(['early', 'late']);
+    expect(await dueReviewCards(user.id, now, 1)).toHaveLength(1);
     expect(await queueCounts(user.id, now)).toEqual({ total: 3, due: 2, upcoming: 1 });
     expect(await nextDueAt(user.id, now)).toEqual(new Date('2026-03-20T00:00:00Z'));
   });
@@ -50,7 +51,7 @@ describe('review cards', () => {
     const mine = await ensureUser('mine@local');
     const theirs = await ensureUser('theirs@local');
     await ensureCard(where(mine.id));
-    expect(await dueCards(theirs.id)).toEqual([]);
+    expect(await dueReviewCards(theirs.id)).toEqual([]);
     expect(await queueCounts(theirs.id)).toEqual({ total: 0, due: 0, upcoming: 0 });
   });
 
@@ -60,8 +61,8 @@ describe('review cards', () => {
     const now = new Date();
     const tomorrow = new Date(now.getTime() + 86_400_000);
     await saveSchedule({ id: card.id, state: 'learning', stability: 1, difficulty: 6, reps: 1, lapses: 0, dueAt: tomorrow, reviewedAt: now });
-    expect(await dueCards(user.id, now)).toHaveLength(0);
+    expect(await dueReviewCards(user.id, now)).toHaveLength(0);
     expect(await advanceReviewDue(user.id, 2)).toBe(1);
-    expect(await dueCards(user.id, now)).toHaveLength(1);
+    expect(await dueReviewCards(user.id, now)).toHaveLength(1);
   });
 });

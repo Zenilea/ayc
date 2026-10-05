@@ -12,4 +12,8 @@ describe('content loader', () => {
     expect((await getUnit('biology', 1))?.title).toBe('Chemistry of Life');
     expect(await getTopic('biology', '99.99')).toBeUndefined();
   });
+  it('exposes authored topic flashcards and supports topics without cards', async () => {
+    expect((await getTopic('biology', '1.1'))?.flashcards).toHaveLength(6);
+    expect((await getTopic('biology', '2.1'))?.flashcards ?? []).toEqual([]);
+  });
 });

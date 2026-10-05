@@ -142,6 +142,31 @@ export async function latestAttempts(userId: string, course: string, topicId: st
     })
     .sort((a, b) => a.questionId.localeCompare(b.questionId));
 }
+
+/** The latest incorrect MCQ attempt for each question across all of a user's courses. */
+export async function latestWrongAttempts(userId: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const rows = await db.execute(sql`
+    select course, topic_id, question_id, created_at
+      from (
+        select distinct on (course, question_id) course, topic_id, question_id, correct, created_at
+          from ${attempts}
+         where user_id = ${userId}
+         order by course, question_id, created_at desc, id desc
+      ) latest
+     where correct = false
+     order by created_at desc, course, topic_id, question_id
+  `);
+  return rows.rows.map((row) => {
+    const record = row as Record<string, unknown>;
+    return {
+      course: String(record.course),
+      topicId: String(record.topic_id),
+      questionId: String(record.question_id),
+      createdAt: asDate(record.created_at as Date | string) as Date,
+    };
+  });
+}
 export type CourseProgress = {
   started: number;
   mastered: number;

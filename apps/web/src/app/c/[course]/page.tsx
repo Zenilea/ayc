@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
-import { getCourse } from '@ayc/content';
+import Link from 'next/link';
+import { getCourse, getTopics } from '@ayc/content';
+import { ensureUser, listMockExams, activeMockExam, progressFor } from '@ayc/db';
+import { identity } from '@/lib/auth';
 import { UnitPath } from '@/components/UnitPath';
 import { startedTopicCount, unitProgressFor } from '@/lib/progress';
-import Link from 'next/link';
-import { ensureUser, listMockExams, activeMockExam } from '@ayc/db';
-import { identity } from '@/lib/auth';
 import { mockExamExpired } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
 
@@ -24,6 +24,12 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
     activeExam = await activeMockExam(user.id, slug);
   }
   const history = await listMockExams(user.id, slug);
+  const topics = (await Promise.all(course.units.map((unit) => getTopics(course, unit.number)))).flat();
+  const allCards = topics.flatMap((topic) => (topic.flashcards ?? []).map((card) => ({ ...card, topicId: topic.id })));
+  const progress = allCards.length ? await progressFor(user.id, course.slug, allCards.map((card) => card.id)) : [];
+  const saved = new Map(progress.map((item) => [item.cardId, item]));
+  const now = new Date();
+  const dueCount = allCards.filter((card) => !saved.has(card.id) || saved.get(card.id)!.dueAt <= now).length;
   return <div className={`course-${course.slug}`}>
     <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
       <div className="h-2.5 bg-[var(--course-accent)]" />
@@ -39,6 +45,11 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
       <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-display text-2xl font-extrabold">Mock exams</h2><p className="mt-1 text-sm text-muted">Timed multiple-choice practice with a score report.</p></div><Link href={`/c/${slug}/mock-exam`} className="inline-flex min-h-12 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700">{activeExam ? 'Resume exam' : 'Start a mock exam'}</Link></div>
       {history.length > 0 && <ul className="mt-5 divide-y divide-line">{history.map((exam) => <li key={exam.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span>{new Date(exam.startedAt).toLocaleDateString()} · {exam.length} · {exam.submittedAt ? `${exam.correct}/${exam.total} (${Math.round((exam.correct ?? 0) * 100 / exam.total)}%, estimate ${estimate(exam.correct ?? 0, exam.total)})` : 'In progress'}</span><Link href={exam.submittedAt ? `/c/${slug}/mock-exam/${exam.id}` : `/c/${slug}/mock-exam`} className="font-semibold underline">{exam.submittedAt ? 'View report' : 'Resume'}</Link></li>)}</ul>}
     </section>
+    {allCards.length > 0 && <section className="mt-8 rounded-card border border-line bg-paper p-5 shadow-card" aria-labelledby="flashcards-heading">
+      <h2 id="flashcards-heading" className="font-display text-2xl font-extrabold">Flashcards</h2>
+      <p className="mt-2 text-sm text-muted">{dueCount} {dueCount === 1 ? 'card' : 'cards'} due</p>
+      <Link href={`/c/${course.slug}/flashcards`} className="mt-3 inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink">Review due cards</Link>
+    </section>}
   </div>;
 }
 

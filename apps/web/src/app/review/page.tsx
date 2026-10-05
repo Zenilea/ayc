@@ -1,4 +1,4 @@
-import { dueCards, ensureUser, nextDueAt, queueCounts } from '@ayc/db';
+import { dueReviewCards, ensureUser, nextDueAt, queueCounts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
 import { cardQuestion } from '@/lib/review/queue';
@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
  */
 export default async function ReviewPage() {
   const user = await ensureUser(await identity());
-  const [cards, counts, next] = await Promise.all([dueCards(user.id), queueCounts(user.id), nextDueAt(user.id)]);
+  const [cards, counts, next] = await Promise.all([dueReviewCards(user.id), queueCounts(user.id), nextDueAt(user.id)]);
   const questions = await Promise.all(cards.slice(0, 5).map(async (card) => {
     const question = await cardQuestion(card);
     let view: ReviewQuestion = null;

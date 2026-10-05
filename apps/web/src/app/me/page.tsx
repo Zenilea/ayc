@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getQuestions, getTopics, loadCourses } from '@ayc/content';
-import { allCourseProgress, attemptedTopics, attemptsPerDay, ensureUser, insightAttempts, localDayKey, queueCounts, courseLatestAttempts } from '@ayc/db';
+import { allCourseProgress, attemptedTopics, attemptsPerDay, ensureUser, insightAttempts, localDayKey, queueCounts, courseLatestAttempts, latestWrongAttempts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { DailyGoal } from '@/components/DailyGoal';
 import { StreakCard } from '@/components/StreakCard';
@@ -13,8 +13,8 @@ export const dynamic = 'force-dynamic';
 
 export default async function MePage() {
   const [courses, user] = await Promise.all([loadCourses(), ensureUser(await identity())]);
-  const [progress, days, savedAttempts, review] = await Promise.all([
-    allCourseProgress(user.id), attemptsPerDay(user.id), insightAttempts(user.id), queueCounts(user.id),
+  const [progress, days, savedAttempts, review, mistakes] = await Promise.all([
+    allCourseProgress(user.id), attemptsPerDay(user.id), insightAttempts(user.id), queueCounts(user.id), latestWrongAttempts(user.id),
   ]);
   const rows = courses.map((course) => ({ course, ...(progress[course.slug] ?? { started: 0, mastered: 0 }) }));
   const started = rows.reduce((sum, row) => sum + row.started, 0);
@@ -63,6 +63,7 @@ export default async function MePage() {
       <StreakCard summary={summary} hasHistory={days.length > 0} />
       <DailyGoal summary={summary} />
     </section>
+    <Link href="/me/mistakes" className="mb-8 inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold hover:border-ink">Mistakes to revisit ({mistakes.length})</Link>
 
     {started === 0 ? (
       <EmptyState title="Nothing started yet">Choose any course and answer a question in a topic. This page will keep track from there.</EmptyState>

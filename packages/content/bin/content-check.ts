@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
 import { fileURLToPath } from 'node:url';
-import { CourseSchema, TopicSchema, QuestionSchema } from '../src/schema.js';
+import { CourseSchema, TopicSchema, QuestionSchema, assertUniqueFlashcardIds, type Topic } from '../src/schema.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
@@ -13,14 +13,18 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter((
   try {
     const course = CourseSchema.parse(YAML.parse(await readFile(path.join(coursesRoot, dir.name, 'course.yaml'), 'utf8')));
     let topics = 0;
+    const courseTopics: Topic[] = [];
     for (const unit of course.units) {
       const topicDir = path.join(coursesRoot, course.slug, 'units', String(unit.number), 'topics');
       try {
         for (const file of (await readdir(topicDir)).filter((f) => /\.ya?ml$/.test(f))) {
-          TopicSchema.parse(YAML.parse(await readFile(path.join(topicDir, file), 'utf8'))); topics++;
+          const topic = TopicSchema.parse(YAML.parse(await readFile(path.join(topicDir, file), 'utf8')));
+          courseTopics.push(topic);
+          topics++;
         }
       } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
     }
+    assertUniqueFlashcardIds(courseTopics);
     let questions = 0;
     const qdir = path.join(questionsRoot, course.slug);
     try {

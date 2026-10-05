@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CourseSchema, QuestionSchema, TopicSchema } from '../src/schema.js';
+import { assertUniqueFlashcardIds, CourseSchema, QuestionSchema, TopicSchema } from '../src/schema.js';
 const exam = { date: '2027-05-03', session: 'afternoon', sourceUrl: 'https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates' };
 const mockExam = { mcqCount: 60, minutes: 90, sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam' };
 const course = { slug: 'biology', title: 'AP Biology', accent: 'green', exam, mockExam, units: [] };
@@ -29,5 +29,18 @@ describe('content schemas', () => {
   it('accepts topic and question records', () => {
     expect(TopicSchema.safeParse({id:'1.2',title:'Topic',objectives:[],cedUrl:'https://example.com',keyIdeas:[],videos:[],practice:{official:[]}}).success).toBe(true);
     expect(QuestionSchema.safeParse({id:'q1',topicId:'1.2',kind:'mcq',stem:'Which?',difficulty:2,source:'generated'}).success).toBe(true);
+  });
+  it('validates flashcard ids, lengths, and course-wide uniqueness', () => {
+    const topic = { id: '1.2', title: 'Topic', objectives: [], cedUrl: 'https://example.com', keyIdeas: [], videos: [], practice: { official: [] } };
+    const card = { id: '1.2-water', front: 'Why is water polar?', back: 'Its bonds share electrons unequally.' };
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [card] }).success).toBe(true);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, id: '1.3-water' }] }).success).toBe(false);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, id: '1.2-Upper' }] }).success).toBe(false);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, front: '' }] }).success).toBe(false);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, front: 'x'.repeat(201) }] }).success).toBe(false);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: [{ ...card, back: 'x'.repeat(401) }] }).success).toBe(false);
+    expect(TopicSchema.safeParse({ ...topic, flashcards: Array.from({ length: 13 }, (_, index) => ({ ...card, id: `1.2-${index}` })) }).success).toBe(false);
+    const parsed = TopicSchema.parse({ ...topic, flashcards: [card] });
+    expect(() => assertUniqueFlashcardIds([parsed, parsed])).toThrow(/Duplicate flashcard id/);
   });
 });

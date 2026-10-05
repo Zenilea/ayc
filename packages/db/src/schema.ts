@@ -1,4 +1,4 @@
-import { boolean, check, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
+import { boolean, check, doublePrecision, index, integer, smallint, jsonb, pgEnum, pgTable, primaryKey, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 export const progressStatus = pgEnum('progress_status', ['not_started', 'in_progress', 'mastered']);
 export const users = pgTable('users', { id: uuid('id').defaultRandom().primaryKey(), email: text('email').notNull().unique(), displayName: text('display_name'), createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow() });
@@ -116,3 +116,16 @@ export const frqGrades = pgTable('frq_grades', {
   summary: text('summary').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [index('frq_grades_user_created_idx').on(table.userId, table.createdAt)]);
+export const flashcardProgress = pgTable('flashcard_progress', {
+  userId: uuid('user_id').notNull().references(() => users.id),
+  course: text('course').notNull(),
+  cardId: text('card_id').notNull(),
+  box: smallint('box').notNull().default(1),
+  dueAt: timestamp('due_at', { withTimezone: true }).notNull(),
+  reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+  lapses: integer('lapses').notNull().default(0),
+}, (table) => [
+  check('flashcard_progress_box_check', sql`${table.box} between 1 and 5`),
+  primaryKey({ columns: [table.userId, table.course, table.cardId] }),
+  index('flashcard_progress_user_course_due_idx').on(table.userId, table.course, table.dueAt),
+]);
