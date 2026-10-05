@@ -202,7 +202,7 @@ test('the learning overview lists started courses and keeps the rest reachable',
 
   await page.goto('/me');
   await expect(page.getByRole('heading', { name: 'My learning' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'By course' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'By course', exact: true })).toBeVisible();
   await expect(page.locator('li').filter({ hasText: 'AP Psychology' }).first()).toBeVisible();
   await expect(page.getByRole('progressbar', { name: /AP Psychology/ })).toBeVisible();
   // Courses with nothing answered stay listed rather than vanishing.
