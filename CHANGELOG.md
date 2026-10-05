@@ -6,6 +6,14 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- The tutor runs on Gemini through Vertex AI in the owner's Google Cloud project by default, using the Mac Mini's Application Default Credentials. Only the allowlisted Gemini models are accepted. `AYC_TUTOR_PROVIDER=chatgpt` switches back to the ChatGPT bridge. The tutor panel names the engine it is using.
+- Timed mock exams for each course, matching the College Board multiple-choice section: Biology 60 questions in 90 minutes, Physics 1 40 in 80, Calculus BC 45 in 105, Psychology 75 in 90, or a half-length version. Questions are spread across units by exam weight and prefer ones you have not seen. Answers save as you go, a reload resumes with the time left, and an exam that runs out of time is scored on the next visit. The report shows the score, accuracy by unit and an estimated AP score from the multiple-choice section only.
+- Learning insights on My learning: totals, accuracy by course, unit and difficulty, activity over the last 14 days, and the topics to practise next.
+- A study plan page that paces the topics you have not mastered in course order so each course is covered 14 days before its exam.
+- Search across courses, units and topics from the header.
+
 ## [1.0.0] - 2026-10-05
 
 The study site is ready for real use. A tutor that runs on the owner's own AI plan, a review queue for missed questions, mastery rings, a streak, a daily goal and an exam countdown join practice. A Phase 7 security review hardened the web app, the tutor bridge and the Mac Mini install.
