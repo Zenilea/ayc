@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { atUtcMidnight, bucketOf, intervalForStability, newCard, retrievability, schedule, type Card } from '../src/lib/review/scheduler';
+import { startOfLocalDayAfter, bucketOf, intervalForStability, newCard, retrievability, schedule, type Card } from '../src/lib/review/scheduler';
 
 const NOW = new Date('2026-03-10T19:30:00');
 
 function daysBetween(from: Date, to: Date): number {
-  return Math.round((atUtcMidnight(to, 0).getTime() - atUtcMidnight(from, 0).getTime()) / 86_400_000);
+  return Math.round((startOfLocalDayAfter(to, 0).getTime() - startOfLocalDayAfter(from, 0).getTime()) / 86_400_000);
 }
 
 describe('the forgetting curve', () => {
@@ -67,6 +67,28 @@ describe('scheduling a missed question', () => {
     }
     // Only once it is recalled does it move out of relearning.
     expect(schedule(card, 'good', now).card.state).toBe('review');
+  });
+});
+
+describe('what counts as a lapse', () => {
+  it('does not count repeated misses of a question that was never recalled', () => {
+    let card: Card = newCard();
+    for (let round = 0; round < 3; round += 1) card = schedule(card, 'again', NOW).card;
+    expect(card.state).toBe('learning');
+    expect(card.reps).toBe(3);
+    expect(card.lapses).toBe(0);
+  });
+
+  it('counts forgetting something that was recalled, once', () => {
+    const recalled = schedule(schedule(newCard(), 'again', NOW).card, 'good', NOW).card;
+    expect(recalled.state).toBe('review');
+    const forgotten = schedule(recalled, 'again', NOW).card;
+    expect(forgotten.state).toBe('relearning');
+    expect(forgotten.lapses).toBe(1);
+    // Missing it again before it is recalled is the same forgetting, not a second one.
+    const stillForgotten = schedule(forgotten, 'again', NOW).card;
+    expect(stillForgotten.state).toBe('relearning');
+    expect(stillForgotten.lapses).toBe(1);
   });
 });
 
@@ -150,13 +172,13 @@ describe('bucketing a card', () => {
 
 describe('due dates', () => {
   it('lands on local midnight so tomorrow means tomorrow', () => {
-    const due = atUtcMidnight(new Date('2026-03-10T23:59:00'), 1);
+    const due = startOfLocalDayAfter(new Date('2026-03-10T23:59:00'), 1);
     expect(due.getHours()).toBe(0);
     expect(due.getMinutes()).toBe(0);
     expect(daysBetween(new Date('2026-03-10T23:00:00'), due)).toBe(1);
   });
 
   it('never returns today', () => {
-    expect(daysBetween(NOW, atUtcMidnight(NOW, 0))).toBeGreaterThanOrEqual(1);
+    expect(daysBetween(NOW, startOfLocalDayAfter(NOW, 0))).toBeGreaterThanOrEqual(1);
   });
 });

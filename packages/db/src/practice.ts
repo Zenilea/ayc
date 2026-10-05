@@ -213,3 +213,27 @@ export async function startedTopicIds(userId: string, course: string, database?:
     .where(and(eq(topicProgress.userId, userId), eq(topicProgress.course, course)));
   return rows.map((row) => row.topicId);
 }
+
+
+/**
+ * The latest attempt for every question a user has answered in a course, one row per
+ * question. Mastery reads this: only a question's most recent answer counts, so a
+ * question once missed and later answered right is mastered, and the reverse is not.
+ */
+export async function courseLatestAttempts(userId: string, course: string, database?: AycDb) {
+  const db = database ?? await getDb();
+  const rows = await db.execute(sql`
+    select distinct on (question_id) topic_id, question_id, correct
+      from ${attempts}
+     where user_id = ${userId} and course = ${course}
+     order by question_id, created_at desc, id desc
+  `);
+  return rows.rows.map((row) => {
+    const record = row as Record<string, unknown>;
+    return {
+      topicId: String(record.topic_id),
+      questionId: String(record.question_id),
+      correct: (record.correct ?? null) as boolean | null,
+    };
+  });
+}

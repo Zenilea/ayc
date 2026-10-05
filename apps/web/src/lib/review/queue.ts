@@ -1,6 +1,6 @@
 import { getQuestions } from '@ayc/content';
-import { ensureCard, findCard, latestAttempts, saveSchedule, type AycDb } from '@ayc/db';
-import { newCard, schedule, type Card, type Rating } from './scheduler';
+import { ensureCard, findCard, saveSchedule, type AycDb } from '@ayc/db';
+import { schedule, type Card, type Rating } from './scheduler';
 
 /** The database row and the scheduler's in-memory shape are the same fields. */
 function toCard(row: {
@@ -64,28 +64,6 @@ export async function reviewAnAttempt(input: {
   return wasAbsent ? 'created' : 'scheduled';
 }
 
-/** Apply a student's own rating to a card they chose to review. */
-export async function rateCard(input: {
-  id: string;
-  row: Parameters<typeof toCard>[0];
-  rating: Rating;
-  db?: AycDb;
-  now?: Date;
-}) {
-  const now = input.now ?? new Date();
-  const next = schedule(toCard(input.row), input.rating, now);
-  return await saveSchedule({
-    id: input.id,
-    state: next.card.state,
-    stability: next.card.stability,
-    difficulty: next.card.difficulty,
-    reps: next.card.reps,
-    lapses: next.card.lapses,
-    dueAt: next.dueAt,
-    reviewedAt: now,
-  }, input.db);
-}
-
 /**
  * The question text for a queue card. A card can outlive its question if the bank is
  * edited, so callers must handle a null here rather than assume it exists.
@@ -94,18 +72,3 @@ export async function cardQuestion(card: { course: string; topicId: string; ques
   const questions = await getQuestions(card.course, card.topicId);
   return questions.find((question) => question.id === card.questionId) ?? null;
 }
-
-/** Convenience for the queue page: what is waiting, and what is the next question. */
-export async function queueHead(userId: string, course: string, db?: AycDb) {
-  const { dueCards } = await import('@ayc/db');
-  const due = await dueCards(userId, new Date(), 1, db);
-  const card = due[0];
-  if (!card) return { card: null, question: null, answered: [] };
-  return {
-    card,
-    question: await cardQuestion(card),
-    answered: await latestAttempts(userId, course, card.topicId, db),
-  };
-}
-
-export { newCard };

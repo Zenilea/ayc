@@ -19,8 +19,8 @@ const TARGET_RETENTION = 0.9;
 /** Stability floor, in days. A card is never scheduled for less than this. */
 const MIN_STABILITY_DAYS = 1;
 
-export const RATINGS = ['again', 'hard', 'good', 'easy'] as const;
-export type Rating = (typeof RATINGS)[number];
+// One definition of the ratings, owned by the db package that validates them.
+export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
 export const CARD_STATES = ['new', 'learning', 'review', 'relearning'] as const;
 export type CardState = (typeof CARD_STATES)[number];
@@ -60,10 +60,11 @@ export function intervalForStability(stability: number, target = TARGET_RETENTIO
 }
 
 /**
- * Due dates are whole local days, because "come back tomorrow" has to mean tomorrow
- * rather than "tomorrow at whatever hour you happened to finish".
+ * Local midnight, `days` whole days after the day of `from` (at least one). Due dates
+ * are whole local days, because "come back tomorrow" has to mean tomorrow rather than
+ * "tomorrow at whatever hour you happened to finish".
  */
-export function atUtcMidnight(from: Date, days: number): Date {
+export function startOfLocalDayAfter(from: Date, days: number): Date {
   const date = new Date(from);
   date.setHours(0, 0, 0, 0);
   date.setDate(date.getDate() + Math.max(1, Math.round(days)));
@@ -99,7 +100,12 @@ function nextDifficulty(difficulty: number, rating: Rating): number {
  * tomorrow's question, not next month's.
  */
 export function schedule(card: Card, rating: Rating, now: Date = new Date()): NextCard {
-  const wasLearned = card.reps > 0;
+  // A lapse is forgetting something that was once recalled correctly. Merely having been
+  // attempted (reps > 0) is not that: a card missed twice and never recalled has not been
+  // learned, so it stays in `learning` and records no lapse. Only a card in `review` has
+  // been recalled, so only a miss from there counts.
+  const wasRecalled = card.state === 'review';
+  const wasLearned = wasRecalled || card.state === 'relearning';
   const difficulty = nextDifficulty(card.difficulty, rating);
 
   if (rating === 'again') {
@@ -112,10 +118,10 @@ export function schedule(card: Card, rating: Rating, now: Date = new Date()): Ne
         stability,
         difficulty,
         reps: card.reps + 1,
-        lapses: card.lapses + (wasLearned ? 1 : 0),
+        lapses: card.lapses + (wasRecalled ? 1 : 0),
         lastReviewedAt: now,
       },
-      dueAt: atUtcMidnight(now, 1),
+      dueAt: startOfLocalDayAfter(now, 1),
     };
   }
 
@@ -140,6 +146,6 @@ export function schedule(card: Card, rating: Rating, now: Date = new Date()): Ne
       lapses: card.lapses,
       lastReviewedAt: now,
     },
-    dueAt: atUtcMidnight(now, days),
+    dueAt: startOfLocalDayAfter(now, days),
   };
 }

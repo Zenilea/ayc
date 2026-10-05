@@ -32,6 +32,41 @@ type Located<T> = T & { course: string; topicId: string };
 
 type Choice = { picked: string; correct: boolean };
 
+/** Where a save stands. `failed` keeps the student's work on screen and offers a retry. */
+type SaveState = 'saving' | 'saved' | 'failed';
+
+/**
+ * Send one answer. `keepalive` lets the request finish if the student navigates away
+ * straight after answering, and only a 2xx counts as saved, so a 500 or a dropped
+ * connection can never be mistaken for a recorded answer.
+ */
+async function saveAttempt(body: Record<string, unknown>): Promise<boolean> {
+  try {
+    const response = await fetch('/api/attempts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+      keepalive: true,
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+export function RetrySave({ onRetry }: { onRetry: () => void }) {
+  return <div role="alert" className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+    <span className="font-semibold text-muted">Not saved.</span>
+    <button
+      type="button"
+      onClick={onRetry}
+      className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+    >
+      Try again
+    </button>
+  </div>;
+}
+
 /**
  * "Report a problem" expands in place rather than opening a dialog, so the reason
  * sits next to the question it is about and the student can see what they typed
@@ -108,7 +143,7 @@ function FlagForm({ course, topicId, questionId, onReported }: {
  * why each alternative is not. Answers are revealed one at a time so the student
  * reads the reasoning instead of guessing through eight in a row.
  */
-function McqItem({ question, resumed, onAnswered, onReported }: {
+export function McqItem({ question, resumed, onAnswered, onReported }: {
   question: Located<McqItemData>;
   resumed?: ResumedAnswer;
   onAnswered: (id: string, correct: boolean) => void;
@@ -119,23 +154,29 @@ function McqItem({ question, resumed, onAnswered, onReported }: {
   const [choice, setChoice] = useState<Choice | null>(
     resumed && resumed.correct !== null ? { picked: resumed.answer, correct: resumed.correct } : null,
   );
+  const [saveState, setSaveState] = useState<SaveState>('saved');
   const keyed = question.options.find((option) => option.key === question.answer);
+
+  async function save(picked: string, correct: boolean) {
+    setSaveState('saving');
+    const ok = await saveAttempt({
+      course: question.course,
+      topicId: question.topicId,
+      questionId: question.id,
+      answer: picked,
+      correct,
+    });
+    setSaveState(ok ? 'saved' : 'failed');
+    if (ok) onAnswered(question.id, correct);
+  }
 
   function choose(key: string) {
     if (choice) return;
     const correct = key === question.answer;
+    // The choice and its feedback stay on screen even if the save fails, so the
+    // student is never made to answer twice and the retry re-sends this same answer.
     setChoice({ picked: key, correct });
-    void fetch('/api/attempts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        course: question.course,
-        topicId: question.topicId,
-        questionId: question.id,
-        answer: key,
-        correct,
-      }),
-    }).then(() => onAnswered(question.id, correct));
+    void save(key, correct);
   }
 
   return <article className="rounded-panel border border-line bg-paper p-5 shadow-sm" aria-labelledby={`${question.id}-stem`}>
@@ -169,6 +210,7 @@ function McqItem({ question, resumed, onAnswered, onReported }: {
         </div>;
       })}
     </fieldset>
+    {choice !== null && saveState === 'failed' && <RetrySave onRetry={() => void save(choice.picked, choice.correct)} />}
     {choice !== null && (
       <p className="mt-4 text-sm font-semibold">
         {choice.correct
@@ -194,22 +236,27 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
   const [draft, setDraft] = useState(resumed?.answer ?? '');
   // A restored answer was deliberately left unchecked, so it stays un-revealed.
   const [revealed, setRevealed] = useState(false);
-  const [saved, setSaved] = useState(Boolean(resumed));
+  const [saveState, setSaveState] = useState<SaveState | null>(resumed ? 'saved' : null);
+  // The text that was actually sent, so a retry re-sends it even if the box was edited since.
+  const [sent, setSent] = useState(resumed?.answer ?? '');
+
+  async function save(answer: string) {
+    setSaveState('saving');
+    const ok = await saveAttempt({
+      course: question.course,
+      topicId: question.topicId,
+      questionId: question.id,
+      answer,
+    });
+    setSaveState(ok ? 'saved' : 'failed');
+    if (ok) onAnswered(question.id, null);
+  }
 
   function submit(reveal: boolean) {
     if (draft.trim().length === 0) return;
     setRevealed(reveal);
-    setSaved(true);
-    void fetch('/api/attempts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        course: question.course,
-        topicId: question.topicId,
-        questionId: question.id,
-        answer: draft,
-      }),
-    }).then(() => onAnswered(question.id, null));
+    setSent(draft);
+    void save(draft);
   }
 
   return <article className="rounded-panel border border-line bg-paper p-5 shadow-sm" aria-labelledby={`${question.id}-stem`}>
@@ -260,7 +307,8 @@ function FrqItem({ question, resumed, onAnswered, onReported }: {
         </ul>
       </div>
     )}
-    {saved && !revealed && (
+    {saveState === 'failed' && <RetrySave onRetry={() => void save(sent)} />}
+    {saveState === 'saved' && !revealed && (
       <p className="mt-3 text-sm text-muted">Saved. Come back when you want to compare it with the rubric.</p>
     )}
   </article>;

@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PGlite } from '@electric-sql/pglite';
+import { drizzle } from 'drizzle-orm/pglite';
+import { migrate } from 'drizzle-orm/pglite/migrator';
+
+const migrationsFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
+
+describe('migrations applied to a fresh database', () => {
+  it('give review_cards a foreign key to users and double-precision scheduling columns', async () => {
+    const client = new PGlite();
+    try {
+      await migrate(drizzle(client), { migrationsFolder });
+      const fk = await client.query<{ conname: string; target: string }>(`
+        select conname, confrelid::regclass::text as target
+          from pg_constraint
+         where conrelid = 'review_cards'::regclass and contype = 'f'`);
+      expect(fk.rows).toEqual([{ conname: 'review_cards_user_id_users_id_fk', target: 'users' }]);
+
+      const columns = await client.query<{ column_name: string; data_type: string }>(`
+        select column_name, data_type from information_schema.columns
+         where table_name = 'review_cards' and column_name in ('stability', 'difficulty') order by column_name`);
+      expect(columns.rows.map((row) => row.data_type)).toEqual(['double precision', 'double precision']);
+
+      // The constraint must actually bite, not merely exist.
+      await expect(client.query(
+        `insert into review_cards (user_id, course, topic_id, question_id)
+         values (gen_random_uuid(), 'psychology', '1.1', 'q')`,
+      )).rejects.toThrow(/foreign key/i);
+    } finally {
+      await client.close();
+    }
+  });
+});

@@ -10,13 +10,6 @@ import { reviewCards } from './schema.js';
  * one small module. This file only persists what the scheduler decides.
  */
 
-export const RATINGS = ['again', 'hard', 'good', 'easy'] as const;
-export type Rating = (typeof RATINGS)[number];
-
-export function isRating(value: unknown): value is Rating {
-  return typeof value === 'string' && (RATINGS as readonly string[]).includes(value);
-}
-
 export type ReviewCard = {
   id: string;
   course: string;
@@ -32,10 +25,8 @@ export type ReviewCard = {
 };
 
 /**
- * Create the card for a question, or return the one that already exists.
- *
- * A question you answered right first time never becomes a card: the review queue is
- * for what needs work, and filling it with everything would be noise.
+ * The card a user already has for a question, or null. Never creates one: a question
+ * answered right first time must not get a queue slot (see `ensureCard`).
  */
 export async function findCard(userId: string, questionId: string, database?: AycDb): Promise<ReviewCard | null> {
   const db = database ?? await getDb();
@@ -45,6 +36,10 @@ export async function findCard(userId: string, questionId: string, database?: Ay
   return (row as ReviewCard | undefined) ?? null;
 }
 
+/**
+ * Create the card for a question, or return the one that already exists. Callers
+ * decide whether a card is wanted at all; this only guarantees there is at most one.
+ */
 export async function ensureCard(input: {
   userId: string;
   course: string;
@@ -60,6 +55,19 @@ export async function ensureCard(input: {
     .where(and(eq(reviewCards.userId, input.userId), eq(reviewCards.questionId, input.questionId)))
     .limit(1);
   return existing as ReviewCard;
+}
+
+/**
+ * Move a user's scheduled cards back in time by whole days. Test support only: it lets
+ * an e2e run make tomorrow's card due without waiting a day.
+ */
+export async function advanceReviewDue(userId: string, days: number, database?: AycDb): Promise<number> {
+  const db = database ?? await getDb();
+  const rows = await db.update(reviewCards).set({
+    dueAt: sql`${reviewCards.dueAt} - make_interval(days => ${days})`,
+    lastReviewedAt: sql`${reviewCards.lastReviewedAt} - make_interval(days => ${days})`,
+  }).where(and(eq(reviewCards.userId, userId), sql`${reviewCards.dueAt} is not null`)).returning({ id: reviewCards.id });
+  return rows.length;
 }
 
 export async function saveSchedule(input: {
@@ -122,14 +130,4 @@ export async function nextDueAt(userId: string, now: Date = new Date(), database
     .orderBy(asc(reviewCards.dueAt))
     .limit(1);
   return rows[0]?.dueAt ?? null;
-}
-
-/** Cards for one course, so a topic page can show what is waiting. */
-export async function courseCards(userId: string, course: string, database?: AycDb): Promise<ReviewCard[]> {
-  const db = database ?? await getDb();
-  const rows = await db.select()
-    .from(reviewCards)
-    .where(and(eq(reviewCards.userId, userId), eq(reviewCards.course, course)))
-    .orderBy(asc(reviewCards.dueAt));
-  return rows as ReviewCard[];
 }

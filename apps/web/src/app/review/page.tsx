@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { dueCards, ensureUser, nextDueAt, queueCounts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
+import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
 import { cardQuestion } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { whenLabel } from '@/lib/when';
@@ -9,16 +9,23 @@ export const dynamic = 'force-dynamic';
 
 /**
  * The review queue. It holds only questions that need another look: ones answered
- * wrong, or rated as forgotten when reviewed. A question answered right first time
- * never appears here.
+ * wrong, in practice or here. Due cards are answered inline, through the same
+ * /api/attempts path as practice. A question answered right first time never appears.
  */
 export default async function ReviewPage() {
   const user = await ensureUser(await identity());
   const [cards, counts, next] = await Promise.all([dueCards(user.id), queueCounts(user.id), nextDueAt(user.id)]);
-  const questions = await Promise.all(cards.slice(0, 5).map(async (card) => ({
-    card,
-    question: await cardQuestion(card),
-  })));
+  const questions = await Promise.all(cards.slice(0, 5).map(async (card) => {
+    const question = await cardQuestion(card);
+    let view: ReviewQuestion = null;
+    if (question?.kind === 'mcq' && question.options?.length && question.answer) {
+      view = {
+        kind: 'mcq',
+        item: { id: question.id, stem: question.stem, difficulty: question.difficulty, kind: 'mcq', options: question.options, answer: question.answer },
+      };
+    }
+    return { card, view };
+  }));
 
   return <div className="mx-auto max-w-3xl">
     <header className="mb-7">
@@ -55,43 +62,18 @@ export default async function ReviewPage() {
         <section aria-labelledby="now-heading">
           <h2 id="now-heading" className="mb-3 font-display text-2xl font-extrabold">Ready now ({counts.due})</h2>
           <ol className="space-y-3">
-            {questions.map(({ card, question }, index) => (
-              <li key={card.id} className="rounded-panel border border-line bg-paper p-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                  {index + 1}. {card.course} · {card.topicId} · {card.state === 'relearning' ? 'back for another go' : 'new to the queue'}
-                </p>
-                {question ? (
-                  <>
-                    <p className="mt-2 leading-7">{question.stem}</p>
-                    {question.kind === 'mcq' && question.options && (
-                      <ul className="mt-2 space-y-1">
-                        {question.options.map((option) => (
-                          <li key={option.key} className="flex gap-2 text-sm leading-6">
-                            <span className="shrink-0 font-bold">{option.key}</span>
-                            <span>{option.text}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  <p className="mt-2 text-sm text-muted">This question is no longer in the bank. It will be cleaned up at the next fix.</p>
-                )}
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <Link href={`/c/${card.course}/u/${card.topicId.split('.')[0]}/t/${card.topicId}/practice`} className="inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink">
-                    Answer in the topic
-                  </Link>
-                  <p className="text-xs text-muted">
-                    {card.reps > 0 ? `Reviewed ${card.reps} time${card.reps === 1 ? '' : 's'}` : 'First time seeing this'}
-                    {card.lapses > 0 ? ` · forgotten ${card.lapses}×` : ''}
-                  </p>
-                </div>
-              </li>
+            {questions.map(({ card, view }, index) => (
+              <ReviewCard
+                key={card.id}
+                index={index}
+                question={view}
+                card={{ id: card.id, course: card.course, topicId: card.topicId, state: card.state, reps: card.reps, lapses: card.lapses }}
+              />
             ))}
           </ol>
-          <p className="mt-4 text-sm text-muted">
-            When you answer these in the topic, anything you get wrong comes straight back here.
-          </p>
+          {counts.due > questions.length && (
+            <p className="mt-4 text-sm text-muted">Showing the first {questions.length}. The rest follow as you finish these.</p>
+          )}
         </section>
       </>
     )}

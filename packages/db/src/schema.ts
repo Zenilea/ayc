@@ -1,4 +1,4 @@
-import { boolean, check, index, integer, jsonb, pgEnum, pgTable, primaryKey, real, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
+import { boolean, check, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, timestamp, uniqueIndex, uuid, text } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 export const progressStatus = pgEnum('progress_status', ['not_started', 'in_progress', 'mastered']);
 export const users = pgTable('users', { id: uuid('id').defaultRandom().primaryKey(), email: text('email').notNull().unique(), displayName: text('display_name'), createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow() });
@@ -73,8 +73,8 @@ export const reviewCards = pgTable('review_cards', {
   topicId: text('topic_id').notNull(),
   questionId: text('question_id').notNull(),
   state: text('state').notNull().default('new'),
-  stability: real('stability').notNull().default(1),
-  difficulty: real('difficulty').notNull().default(5),
+  stability: doublePrecision('stability').notNull().default(1),
+  difficulty: doublePrecision('difficulty').notNull().default(5),
   reps: integer('reps').notNull().default(0),
   lapses: integer('lapses').notNull().default(0),
   dueAt: timestamp('due_at', { withTimezone: true }),

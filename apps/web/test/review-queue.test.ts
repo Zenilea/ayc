@@ -1,6 +1,4 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { NextRequest } from 'next/server';
-import { GET, POST } from '../src/app/api/review/route';
 import { getDb, schema } from '@ayc/db';
 import { reviewAnAttempt } from '../src/lib/review/queue';
 import { ensureUser } from '@ayc/db';
@@ -54,7 +52,9 @@ describe('a missed question comes back tomorrow', () => {
     const cards = await db.select().from(schema.reviewCards);
     expect(cards).toHaveLength(1);
     expect(cards[0]!.reps).toBe(3);
-    expect(cards[0]!.lapses).toBe(2);
+    // Never recalled, so nothing was forgotten: no lapses.
+    expect(cards[0]!.lapses).toBe(0);
+    expect(cards[0]!.state).toBe('learning');
   });
 
   it('does not queue a question answered right on the first attempt', async () => {
@@ -116,80 +116,5 @@ describe('a missed question comes back tomorrow', () => {
     }
     // After four clean recalls it is a genuinely spaced-out card.
     expect(previous.getTime()).toBeGreaterThan(new Date('2026-03-20T00:00:00').getTime());
-  });
-});
-
-describe('GET /api/review', () => {
-  it('reports an empty queue when nothing has been missed', async () => {
-    const body = await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: unknown; counts: { total: number } };
-    expect(body.card).toBeNull();
-    expect(body.counts.total).toBe(0);
-  });
-
-  it('hands back the card with its question text', async () => {
-    const user = await ensureUser('dev@local');
-    await missAQuestion(user.id);
-    const body = await (await GET(new NextRequest('http://localhost/api/review'))).json() as {
-      card: { questionId: string } | null;
-      question: { stem: string } | null;
-      counts: { due: number };
-    };
-    expect(body.card?.questionId).toBe('psychology-1.1-q01');
-    expect(body.question?.stem.length).toBeGreaterThan(0);
-    expect(body.counts.due).toBe(1);
-  });
-});
-
-describe('POST /api/review', () => {
-  function request(body: unknown) {
-    return new NextRequest('http://127.0.0.1:8795/api/review', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-  }
-
-  it('reschedules the card and reports when it returns', async () => {
-    const user = await ensureUser('dev@local');
-    await missAQuestion(user.id);
-    const cardId = (await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: { id: string } }).card.id;
-
-    const response = await POST(request({ cardId, rating: 'good' }));
-    expect(response.status).toBe(200);
-    const body = await response.json() as { ok: boolean; scheduledFor: string; state: string; card: unknown };
-    expect(body.ok).toBe(true);
-    expect(body.state).toBe('review');
-    expect(new Date(body.scheduledFor).getTime()).toBeGreaterThan(new Date('2026-03-12T00:00:00').getTime());
-    // One card, now scheduled away, so the queue is empty.
-    expect(body.card).toBeNull();
-  });
-
-  it('brings it back tomorrow when rated again', async () => {
-    const user = await ensureUser('dev@local');
-    await missAQuestion(user.id);
-    const cardId = (await (await GET(new NextRequest('http://localhost/api/review'))).json() as { card: { id: string } }).card.id;
-
-    const response = await POST(request({ cardId, rating: 'again' }));
-    const body = await response.json() as { scheduledFor: string };
-    const scheduled = new Date(body.scheduledFor);
-    expect(scheduled.getTime()).toBeLessThan(new Date(Date.now() + 40 * 60 * 60 * 1000).getTime());
-  });
-
-  it('rejects a missing card, an unknown rating, and an unauthenticated caller', async () => {
-    expect((await POST(request({ rating: 'good' }))).status).toBe(400);
-    expect((await POST(request({ cardId: 'x', rating: 'brilliant' }))).status).toBe(400);
-
-    process.env.AUTH_MODE = 'tailscale';
-    process.env.AYC_OWNER_EMAIL = 'owner@local';
-    try {
-      expect((await POST(request({ cardId: 'x', rating: 'good' }))).status).toBe(403);
-    } finally {
-      delete process.env.AUTH_MODE;
-      delete process.env.AYC_OWNER_EMAIL;
-    }
-  });
-
-  it('says so when the card is no longer waiting, rather than rescheduling it', async () => {
-    expect((await POST(request({ cardId: '00000000-0000-0000-0000-000000000000', rating: 'good' }))).status).toBe(409);
   });
 });

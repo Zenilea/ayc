@@ -1,5 +1,6 @@
 import { resolveFlag } from '@ayc/db';
 import { isAuthorized } from '@/lib/auth';
+import { isId, readJsonObject } from '@/lib/flag-input';
 import { NextRequest } from 'next/server';
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -11,8 +12,9 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
 
-  const body = await request.json() as { flagId?: unknown };
-  if (typeof body.flagId !== 'string' || !uuidPattern.test(body.flagId)) {
+  const body = await readJsonObject(request);
+  if (!body) return Response.json({ error: 'Body must be a JSON object' }, { status: 400 });
+  if (!isId(body.flagId) || !uuidPattern.test(body.flagId)) {
     return Response.json({ error: 'Invalid flag id' }, { status: 400 });
   }
 

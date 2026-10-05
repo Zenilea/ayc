@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
 
-type BankItem = { id: string; kind: string; answer?: string };
+type BankItem = { id: string; kind: string; stem: string; answer?: string };
 
 /** The authored bank for a topic, so a test can pick a known-correct or known-wrong answer. */
 async function bank(topic: string): Promise<BankItem[]> {
@@ -73,30 +73,123 @@ test('a missed question is counted in the queue and links back to its topic', as
   await expect(page.getByRole('heading', { name: 'Your practice set' })).toBeVisible();
 });
 
-test('the queue grows with each distinct miss and does not double-count a repeat', async ({ page }) => {
-  // Other specs share this database, so the count is compared before and after rather
-  // than assumed to start at zero.
-  await page.goto('/review');
-  const before = await queuedCount(page);
+/** Any letter that is not the key, for a deliberate miss. */
+function wrongLetter(key: string): string {
+  return ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
+}
 
-  await answerFirst(page, '3.1', false);
-  await answerFirst(page, '3.1', false);
+/** Makes every scheduled card for the current user due, as if `days` days had passed. */
+async function advance(page: import('@playwright/test').Page, days = 2) {
+  const response = await page.request.post('/api/test/advance-review', { data: { days } });
+  expect(response.ok()).toBe(true);
+}
 
-  await page.goto('/review');
-  // Two misses at the same question is still one card.
-  expect(await queuedCount(page)).toBe(before + 1);
+/**
+ * The review card for a topic's first multiple-choice question. These describes use a
+ * fresh user each, so the queue holds only what the test put there and the card is
+ * always on screen rather than hidden behind older ones.
+ */
+async function dueCard(page: import('@playwright/test').Page, topic: string) {
+  const question = (await bank(topic)).find((item) => item.kind === 'mcq')!;
+  const card = page.getByRole('listitem').filter({ hasText: question.stem.slice(0, 50) });
+  return { question, card };
+}
+
+test.describe('answering a due card', () => {
+  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-due@e2e.test' } });
+
+  test('a missed question becomes due, is answered on the review page, and leaves the queue', async ({ page }) => {
+    await answerFirst(page, '1.1', false);
+
+    await page.goto('/review');
+    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+
+    await advance(page);
+    await page.goto('/review');
+    await expect(page.getByRole('heading', { name: 'Ready now (1)' })).toBeVisible();
+
+    const { question, card } = await dueCard(page, '1.1');
+    await expect(card).toBeVisible();
+    await card.getByRole('radio').nth(question.answer!.charCodeAt(0) - 65).check();
+    await expect(card.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+
+    await card.getByRole('button', { name: 'Next question' }).click();
+    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+    await expect(page.getByText('ready now').locator('..')).toContainText('0');
+    // Still one card in total: answering reschedules it, it does not delete it.
+    expect(await queuedCount(page)).toBe(1);
+  });
 });
 
-test('a course ring moves once a topic is answered in', async ({ page }) => {
-  await page.goto('/c/psychology');
-  const before = await page.getByRole('img', { name: 'Unit 1 progress' }).getAttribute('aria-label');
+test.describe('a repeated miss', () => {
+  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-repeat@e2e.test' } });
 
-  await answerFirst(page, '1.4', false);
-  await page.goto('/c/psychology');
+  test('is still one card: missed in practice, then missed again on the review page', async ({ page }) => {
+    await answerFirst(page, '3.1', false);
+    await page.goto('/review');
+    expect(await queuedCount(page)).toBe(1);
 
-  const after = await page.getByRole('img', { name: 'Unit 1 progress' }).getAttribute('aria-label');
-  expect(after).not.toBe(before);
-  await expect(page.getByText(/topics started/).first()).toBeVisible();
+    await advance(page);
+    await page.goto('/review');
+    const { question, card } = await dueCard(page, '3.1');
+    await expect(card).toBeVisible();
+    await card.getByRole('radio').nth(wrongLetter(question.answer!).charCodeAt(0) - 65).check();
+    await expect(card.getByText(new RegExp(`Not quite\\. The answer is ${question.answer}\\.`))).toBeVisible();
+
+    await card.getByRole('button', { name: 'Next question' }).click();
+    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+    // Two misses at the same question is still one card, back again tomorrow.
+    expect(await queuedCount(page)).toBe(1);
+    await expect(page.getByText('The next question is due tomorrow.').first()).toBeVisible();
+  });
+});
+
+test.describe('the unit ring', () => {
+  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-ring@e2e.test' } });
+
+  async function ringLabel(page: import('@playwright/test').Page) {
+    await page.goto('/c/psychology');
+    return await page.getByRole('img', { name: /^Unit 1 mastery/ }).getAttribute('aria-label');
+  }
+
+  test('measures mastery: a wrong answer leaves it alone and a correct one moves it', async ({ page }) => {
+    expect(await ringLabel(page)).toBe('Unit 1 mastery: 0%');
+
+    await answerFirst(page, '1.4', false);
+    expect(await ringLabel(page)).toBe('Unit 1 mastery: 0%');
+    // The topic still counts as started, which is the secondary text.
+    await expect(page.getByText(/1 of 6 topics started/)).toBeVisible();
+
+    await answerFirst(page, '1.5', true);
+    const after = await ringLabel(page);
+    expect(after).not.toBe('Unit 1 mastery: 0%');
+    expect(after).toMatch(/^Unit 1 mastery: [1-9]\d*%$/);
+  });
+});
+
+test.describe('a failed save', () => {
+  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-save@e2e.test' } });
+
+  test('keeps the answer on screen and offers a retry that re-sends it', async ({ page }) => {
+    await page.route('**/api/attempts', (route) => route.fulfill({ status: 500, body: 'nope' }));
+    await page.goto('/c/psychology/u/2/t/2.1/practice');
+    const key = (await bank('2.1')).find((item) => item.kind === 'mcq')!.answer!;
+    const item = page.locator('article').first();
+    await item.getByRole('radio').nth(key.charCodeAt(0) - 65).check();
+
+    await expect(item.getByText('Correct. Read the notes above, then carry on.')).toBeVisible();
+    await expect(item.getByText('Not saved.')).toBeVisible();
+    await expect(page.getByText('1 answered')).toHaveCount(0);
+
+    await page.unroute('**/api/attempts');
+    await item.getByRole('button', { name: 'Try again' }).click();
+    await expect(item.getByText('Not saved.')).toHaveCount(0);
+    await expect(page.getByText('1 answered')).toBeVisible();
+
+    // The retried answer really was recorded: a reload restores it as answered.
+    await page.reload();
+    await expect(page.locator('article').first().getByRole('radio').nth(key.charCodeAt(0) - 65)).toBeChecked();
+  });
 });
 
 test('the review page has no serious or critical axe violations', async ({ page }) => {
@@ -105,4 +198,18 @@ test('the review page has no serious or critical axe violations', async ({ page 
   const results = await new AxeBuilder({ page }).analyze();
   const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
   expect(seriousOrCritical, JSON.stringify(seriousOrCritical)).toEqual([]);
+});
+
+test.describe('the review page with a card ready', () => {
+  test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-axe@e2e.test' } });
+
+  test('has no serious or critical axe violations', async ({ page }) => {
+    await answerFirst(page, '4.1', false);
+    await advance(page);
+    await page.goto('/review');
+    await expect(page.getByRole('heading', { name: 'Ready now (1)' })).toBeVisible();
+    const results = await new AxeBuilder({ page }).analyze();
+    const seriousOrCritical = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+    expect(seriousOrCritical, JSON.stringify(seriousOrCritical)).toEqual([]);
+  });
 });

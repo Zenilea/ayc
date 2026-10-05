@@ -2,16 +2,8 @@ import Link from 'next/link';
 import type { Course } from '@ayc/content';
 import { ProgressRing } from './ProgressRing';
 
+/** `value` is mastery (0 to 100); `started` is the secondary count of topics with any answer. */
 export type UnitProgress = { unit: number; started: number; total: number; value: number };
-
-/**
- * Topics start counting as soon as anything has been answered in them, so a student
- * who has touched a topic sees the ring move even before anything is mastered.
- */
-export function ringValue(started: number, total: number): number {
-  if (total <= 0) return 0;
-  return Math.round((started / total) * 100);
-}
 
 export function UnitPath({ course, progress }: { course: Course; progress: UnitProgress[] }) {
   const byUnit = new Map(progress.map((entry) => [entry.unit, entry]));
@@ -30,7 +22,7 @@ export function UnitPath({ course, progress }: { course: Course; progress: UnitP
               <span className="mt-1 block text-xs text-muted">{entry.started} of {entry.total} topics started</span>
             </span>
             {unit.examWeight && <span className="hidden rounded-full bg-soft px-3 py-2 text-xs font-semibold text-muted sm:inline-flex">{unit.examWeight}</span>}
-            <ProgressRing value={entry.value} label={`Unit ${unit.number} progress`} />
+            <ProgressRing value={entry.value} label={`Unit ${unit.number} mastery`} />
           </Link>
         </li>;
       })}
