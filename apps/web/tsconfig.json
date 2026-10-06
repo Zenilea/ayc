@@ -5,7 +5,12 @@
     "jsx": "preserve",
     "incremental": true,
     "allowJs": true,
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ayc/db": ["../../packages/db/src/index.ts"],
+      "@ayc/tutor-bridge": ["../../apps/tutor-bridge/src/index.ts"],
+      "@ayc/tutor-bridge/mock": ["../../apps/tutor-bridge/src/mock.ts"]
+    }
   },
   "include": [
     "next-env.d.ts",

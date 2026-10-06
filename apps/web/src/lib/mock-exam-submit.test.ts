@@ -2,14 +2,17 @@ import {
   attemptsForQuestions,
   claimMockExam,
   createMockExam,
+  courseProgress,
   ensureUser,
   mockExamById,
   saveMockExamAnswer,
   getDb,
+  sql,
 } from '@ayc/db';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadMockBank } from './mock-exam';
 import { finishMockExam } from './mock-exam-submit';
+import * as reviewQueue from './review/queue';
 
 describe('finishMockExam', () => {
   it('rolls back the claim and every attempt after a bad answer, then retries safely', async () => {
@@ -109,5 +112,62 @@ describe('finishMockExam', () => {
     expect(result).toHaveProperty('score.correct', 1);
     expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
     expect(await attemptsForQuestions(user.id, [question.id])).toHaveLength(0);
+  });
+
+  it('saves score, answers, and progress when review SQL fails', async () => {
+    const user = await ensureUser(
+      `mock-review-failure-${crypto.randomUUID()}@test`,
+    );
+    const bank = await loadMockBank('biology');
+    expect(bank).toBeDefined();
+    if (!bank) return;
+    const question = bank.all.find(
+      (item) =>
+        item.kind === 'mcq' &&
+        item.answer &&
+        item.options?.some((option) => option.key !== item.answer),
+    );
+    expect(question?.options).toBeDefined();
+    if (question?.kind !== 'mcq' || !question.options) return;
+    const wrongAnswer = question.options.find(
+      (option) => option.key !== question.answer,
+    )?.key;
+    expect(wrongAnswer).toBeDefined();
+    if (!wrongAnswer) return;
+
+    const exam = await createMockExam({
+      userId: user.id,
+      course: bank.course.slug,
+      length: 'full',
+      questionIds: [question.id],
+      minutes: null,
+    });
+    await saveMockExamAnswer(user.id, exam.id, question.id, wrongAnswer);
+
+    const reviewSpy = vi
+      .spyOn(reviewQueue, 'reviewAnAttempt')
+      .mockImplementationOnce(async (input) => {
+        await input.db!.execute(sql`select * from forced_review_failure`);
+        return 'ignored';
+      });
+    try {
+      const result = await finishMockExam(user.id, exam);
+
+      expect(result).toHaveProperty('score.correct', 0);
+      const saved = await mockExamById(user.id, exam.id);
+      expect(saved?.submittedAt).toBeInstanceOf(Date);
+      expect(saved?.answers[question.id]).toBe(wrongAnswer);
+      expect(saved?.correct).toBe(0);
+      expect(await attemptsForQuestions(user.id, [question.id])).toHaveLength(
+        1,
+      );
+      expect(await courseProgress(user.id, bank.course.slug)).toEqual({
+        started: 1,
+        mastered: 0,
+      });
+      expect(reviewSpy).toHaveBeenCalledOnce();
+    } finally {
+      reviewSpy.mockRestore();
+    }
   });
 });

@@ -73,14 +73,16 @@ export async function recordAnswer(input: {
   let review: 'created' | 'scheduled' | 'ignored' = 'ignored';
   if (correct !== null && input.source !== 'tutor') {
     try {
-      review = await reviewAnAttempt({
-        userId: input.userId,
-        course: input.course,
-        topicId: input.topicId,
-        questionId: input.questionId,
-        correct,
-        db,
-      });
+      review = await db.transaction((savepoint) =>
+        reviewAnAttempt({
+          userId: input.userId,
+          course: input.course,
+          topicId: input.topicId,
+          questionId: input.questionId,
+          correct,
+          db: savepoint,
+        }),
+      );
     } catch {
       review = 'ignored';
     }

@@ -16,6 +16,8 @@ import { migrate as drizzleMigrate } from 'drizzle-orm/pglite/migrator';
 import { eq } from 'drizzle-orm';
 import * as schema from './schema.js';
 
+export { sql } from 'drizzle-orm';
+
 export type AycDb = PgliteDatabase<typeof schema>;
 type DbState = { client: PGlite; db: AycDb; ready: Promise<void> };
 const globalDb = globalThis as typeof globalThis & { __aycDb?: DbState };

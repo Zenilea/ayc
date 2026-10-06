@@ -74,7 +74,7 @@ export default async function MockExamPage({
           exam={{
             id: active.id,
             kind: active.kind as 'mock' | 'unit' | 'challenge',
-            questions: safeExamPayload(active.questionIds, bank.byId) as never,
+            questions: safeExamPayload(active.questionIds, bank.byId),
             answers: active.answers,
             flags: active.flags,
             deadlineAt: active.deadlineAt,
