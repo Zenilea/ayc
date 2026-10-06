@@ -32,14 +32,14 @@ flashcards:
     back: "Find the derivative from the relation between $x$ and $y$ directly."
 lesson:
   explanation: |-
-      The main idea is straightforward: Implicit differentiation finds a derivative when x and y are related by an equation rather than an explicit formula for y. Treat y as a function of x and use the chain rule whenever differentiating a y term. Track the input, output, and known information so you can choose the right statement and conditions.
+      Implicit differentiation handles a relation involving both $x$ and $y$ without first solving for $y$. Treat $y$ as a function of $x$: differentiating $y^2$ gives $2y\,dy/dx$ by the Chain Rule. Differentiate both sides, collect derivative terms, and solve for $dy/dx$.
 
-      Think of the idea this way: A curve described by x^2+y^2=25 is like a track with both coordinates changing together; the equation constrains their rates even without solving for y first. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $x^2+y^2=25$, differentiation gives $2x+2y y'=0$, hence $y'=-x/y$ where $y\ne0$. At $(3,4)$ the tangent slope is $-3/4$.
 
-      A common misconception is that the derivative of y^2 is 2y rather than 2y dy/dx. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate an implicit relation, solve for dy/dx, and interpret the result at a point. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      The common mistake is differentiating $y^2$ as $2y$ and dropping $y'$. AP questions may ask for a tangent slope, a second derivative, or a rate at a specified point. Check that the point satisfies the relation and that division by a variable such as $y$ is valid at that point. At points where solving for $y'$ divides by zero, return to the differentiated equation to inspect the tangent. At $y=0$, the solved formula $-x/y$ fails, though the curve may have a vertical tangent. Each term containing $y$ contributes a factor of $dy/dx$ by the chain rule, not only powers such as $y^2$.
   example:
-    prompt: "For x^2+y^2=25, find dy/dx at (3,4)."
+    prompt: "For the circle $x^2+y^2=25$, find $dy/dx$ and the tangent slope at $(3,4)$."
     solution: |-
-      Differentiate both sides with respect to x: 2x+2y(dy/dx)=0. The derivative of y^2 includes dy/dx because y depends on x. Solve: 2y(dy/dx)=-2x, so dy/dx=-x/y. At (3,4), the slope is -3/4. The point lies on the circle since 9+16=25. The negative slope matches the upper-right part of the circle, where y falls as x increases.
+      Differentiate both sides with respect to $x$: $2x+2y\frac{dy}{dx}=0$. Solve for the derivative: $\frac{dy}{dx}=-\frac{x}{y}$. At $(3,4)$, this becomes $-3/4$. The point is on the curve because $3^2+4^2=25$. The factor $dy/dx$ appears when differentiating $y^2$, since $y$ changes as $x$ changes. Implicit differentiation keeps the equation's local branch information.
+
+      At this point $y$ is nonzero, so solving the differentiated equation by division is valid.

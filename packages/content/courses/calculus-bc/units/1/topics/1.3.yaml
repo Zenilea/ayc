@@ -33,14 +33,12 @@ flashcards:
     back: "If the function grows without bound near $c$, it does not approach a finite real value."
 lesson:
   explanation: |-
-      The main idea is straightforward: A graph can show a limit by revealing the y-values approached from the left and from the right. The plotted point at the target is separate evidence about the function value, not automatically about the limit. Track the input, output, and known information so you can choose the right statement and conditions.
+      A graph estimates $\lim_{x\to c}f(x)$ by showing the height the curve approaches as $x$ nears $c$. Read the left side and right side separately. The two-sided limit exists only if both sides approach the same finite height; a filled point at $x=c$ gives $f(c)$ and may sit elsewhere.
 
-      Think of the idea this way: Imagine tracing a road toward a bridge from each direction; the two approaches can lead to the same height even if a marker at the bridge is misplaced. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      Suppose both branches approach height $2$ near $x=3$, while the graph marks a filled point at $(3,5)$. Then $\lim_{x\to3}f(x)=2$ but $f(3)=5$. Trace the curve toward the target rather than reading only the dot. Check the graph scale: a narrow jump or steep curve can be hidden when axes use broad intervals.
 
-      A common misconception is that the filled dot alone gives the limit. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to read a graph's one-sided limits and decide whether the two-sided limit exists. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      The graph supports an estimate, not an exact proof, unless the function's rule or a theorem also supplies justification. AP prompts commonly ask for one-sided limits, a two-sided limit, or a conclusion that a limit does not exist because the sides disagree, the function is unbounded, or it oscillates. An open circle can show a limiting height, but only the path of the curve on each side determines the limit.
   example:
-    prompt: "A graph has an open circle at (3,2), a filled point at (3,5), and its curve approaches the open circle from both sides. Find lim as x approaches 3 of f(x) and f(3)."
+    prompt: "A graph has an open circle at $(3,2)$ and a filled point at $(3,5)$; the curve approaches the open circle from both sides. Find $\\lim_{x\\to3}f(x)$ and $f(3)$."
     solution: |-
-      From the left, the curve's y-values approach 2. From the right, they also approach 2, so the two-sided limit exists and equals 2. The filled point sets the actual function value, so f(3)=5. The open circle indicates that the nearby curve heads toward (3,2), but it does not override the filled point. State the limit and function value separately to avoid mixing nearby behavior with the value at one input.
+      Following the curve from the left, its height approaches $2$. Following it from the right gives the same approach, so the two-sided limit exists and equals $2$. The filled point records the function's assigned value, hence $f(3)=5$. Therefore $\lim_{x\to3}f(x)=2\ne f(3)$. The open circle describes nearby behavior, while the filled point defines the value at the input. These are separate readings of the graph.

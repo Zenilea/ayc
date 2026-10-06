@@ -32,14 +32,16 @@ flashcards:
     back: "The speed is zero because it is the absolute value of velocity."
 lesson:
   explanation: |-
-      The main idea is straightforward: For straight-line motion, position gives location, velocity is the derivative of position, and acceleration is the derivative of velocity. Speed is the nonnegative magnitude of velocity. Track the input, output, and known information so you can choose the right statement and conditions.
+      For one-dimensional motion, position $s(t)$ records location, velocity $v(t)=s'(t)$ gives signed direction and rate, and acceleration $a(t)=v'(t)=s''(t)$ measures velocity change. Speed is $|v(t)|$, so it is never negative. The chosen coordinate direction determines the sign of position and velocity.
 
-      Think of the idea this way: A car moving west can have negative velocity under an east-positive coordinate system, while its speed remains positive. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      If $s(t)=t^2-6t$ meters, then $v(t)=2t-6$ meters per second and $a(t)=2$ meters per second squared. At $t=4$, velocity is $2$ m/s and speed is also $2$ m/s; at an instant with negative velocity, speed would be its positive magnitude.
 
-      A common misconception is that negative velocity means negative speed. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to find and interpret position, velocity, acceleration, or speed from a motion model. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not confuse negative velocity with negative speed, or acceleration direction with motion direction. AP problems may give a position formula, velocity graph, or particle table. Differentiate or read slopes as appropriate, include units, and use velocity's sign to describe direction. If velocity is zero, the particle is instantaneously at rest, though its acceleration may still be nonzero. Positive acceleration means velocity is increasing, not necessarily that the particle is moving in the positive direction.
   example:
-    prompt: "A particle has position s(t)=t^2-6t meters for t>=0. Find velocity, acceleration, and speed at t=4 seconds."
+    prompt: "A particle has position $s(t)=t^2-6t$ meters for $t\\\\ge0$. Find velocity, acceleration, and speed at $t=2$ seconds."
     solution: |-
-      Differentiate position: v(t)=2t-6 meters per second. Differentiate again: a(t)=2 meters per second squared. At t=4, v(4)=8-6=2 m/s, so the particle moves in the positive direction. Its speed is |v(4)|=2 m/s. Acceleration is 2 m/s^2. Distinguish speed from velocity because velocity includes direction and can be negative, while speed cannot.
+      Differentiate position: $v(t)=2t-6$ m/s. Differentiate again: $a(t)=2$ m/s$^2$. At $t=2$, $v(2)=4-6=-2$ m/s, so the particle moves in the negative direction. Speed is the absolute value, $|v(2)|=2$ m/s. Acceleration remains $2$ m/s$^2$. The negative velocity indicates direction; it does not make speed negative.
+
+      Because velocity is negative, speed is its magnitude rather than the signed value.
+
+      The particle is moving toward decreasing position at two meters per second while its velocity is increasing.

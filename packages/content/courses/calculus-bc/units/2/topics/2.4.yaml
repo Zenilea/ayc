@@ -32,14 +32,14 @@ flashcards:
     back: "Differentiability implies continuity, but continuity alone does not imply differentiability."
 lesson:
   explanation: |-
-      The main idea is straightforward: Differentiability means a finite derivative exists at a point, which guarantees continuity there. Continuity alone does not guarantee differentiability because corners, cusps, vertical tangents, or discontinuities can defeat a finite tangent slope. Track the input, output, and known information so you can choose the right statement and conditions.
+      Differentiability at $c$ means the finite derivative limit exists there. Differentiability implies continuity: a function with a derivative at $c$ must have $\lim_{x\to c}f(x)=f(c)$. The reverse implication is false. A continuous graph can have a corner, cusp, or vertical tangent where no finite tangent slope exists.
 
-      Think of the idea this way: A smooth road has no gap, but an unbroken road can still have a sharp corner where its direction changes abruptly. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=|x|$, the left-hand slope at zero is $-1$ and the right-hand slope is $1$, so $f$ is continuous but not differentiable at zero. The graph meets without a gap, yet its direction changes sharply.
 
-      A common misconception is that every continuous function is differentiable. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to decide whether continuity and differentiability hold and explain the one-way implication. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not infer a derivative from continuity alone. AP prompts often ask whether a derivative exists and what can be concluded about continuity. Check the two-sided derivative limit or compare one-sided slopes; a discontinuity rules out differentiability, while continuity leaves the derivative question open. At a corner, the left and right secant slopes can approach different limits even when the function has no gap. A vertical tangent has unbounded difference quotients, another way a finite derivative can fail.
   example:
-    prompt: "Is f(x)=|x| differentiable at x=0? Explain, including its continuity."
+    prompt: "For $f(x)=|x|$, decide whether it is continuous and differentiable at $x=0$. Justify both conclusions."
     solution: |-
-      The function is continuous at 0 because |x| approaches 0 and f(0)=0. For x<0, the slope is -1; for x>0, the slope is 1. The one-sided slopes do not agree, so the derivative at 0 does not exist. This example shows continuity does not imply differentiability. The implication goes the other way: if a derivative exists, the function must be continuous at that point.
+      Since $|x|\to0=f(0)$ as $x\to0$, the function is continuous at zero. For $h>0$, $\frac{|h|-0}{h}=1$; for $h<0$, the quotient is $-1$. The one-sided difference quotients do not agree, so $f'(0)$ does not exist. This example confirms that continuity does not guarantee differentiability. The implication from differentiability to continuity still holds.
+
+      The unequal one-sided slopes prevent the difference quotient from having one limit.

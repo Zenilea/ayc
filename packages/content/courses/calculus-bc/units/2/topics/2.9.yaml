@@ -32,14 +32,16 @@ flashcards:
     back: "Keep the numerator order $u'v-uv'$ and square the original denominator."
 lesson:
   explanation: |-
-      The main idea is straightforward: The quotient rule differentiates a numerator divided by a changing denominator. It uses numerator derivative times denominator, minus numerator times denominator derivative, all over the denominator squared. Track the input, output, and known information so you can choose the right statement and conditions.
+      For differentiable $u$ and $v$ with $v\ne0$, the quotient rule is $(u/v)'=(u'v-uv')/v^2$. The order in the numerator is numerator derivative times denominator, minus numerator times denominator derivative. The rule applies on the domain where the original denominator is nonzero.
 
-      Think of the idea this way: A ratio changes when either its top or bottom changes; the denominator's change affects the ratio in the opposite direction, which explains the subtraction. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $y=(x+1)/(x-1)$, set $u=x+1$, $v=x-1$. Then $y'=((x-1)-(x+1))/(x-1)^2=-2/(x-1)^2$. The denominator is squared.
 
-      A common misconception is that the quotient rule has the denominator derivative first in the numerator. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate a quotient and check where its denominator is nonzero. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not reverse the subtraction or forget to square $v$. AP items may test quotient rule alone or combine it with a chain rule. Simplifying the original function first can sometimes avoid this rule, but any derivative formula must still respect excluded inputs such as $x=1$. The denominator restriction comes from the original quotient, even if algebra later simplifies its appearance. The quotient rule can sometimes be avoided if algebra first reveals a simpler equivalent expression. Before simplifying a quotient derivative, note every input where the original denominator vanishes. The formula follows by differentiating numerator and denominator in the indicated order.
   example:
-    prompt: "Differentiate y=(x+1)/(x-1)."
+    prompt: "Differentiate $y=\\\\frac{x+1}{x-1}$ and state the excluded input."
     solution: |-
-      Let u=x+1 and v=x-1, so u'=1 and v'=1. The quotient rule gives y'=[u'v-uv']/v^2=[(x-1)-(x+1)]/(x-1)^2. Simplify the numerator to -2, so y'=-2/(x-1)^2 for x not equal to 1. The denominator is squared, and the order of subtraction matters. The original function and derivative are defined only away from x=1.
+      Set $u=x+1$ and $v=x-1$, so $u'=v'=1$. The quotient rule gives $y'=\frac{u'v-uv'}{v^2}=\frac{(x-1)-(x+1)}{(x-1)^2}=-\frac{2}{(x-1)^2}$. The original denominator is zero at $x=1$, so the function and this derivative formula exclude that input. Keeping the numerator order prevents a sign error.
+
+      The numerator simplifies to negative two because the $x$ terms cancel.
+
+      Substituting $x=0$ into this derivative gives $-2$, while the original function remains undefined at $x=1$.

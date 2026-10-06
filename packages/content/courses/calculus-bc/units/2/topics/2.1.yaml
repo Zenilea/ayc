@@ -33,14 +33,16 @@ flashcards:
     back: "Units of the output per unit of the input, measured across the interval."
 lesson:
   explanation: |-
-      The main idea is straightforward: Average rate of change is the change in output divided by change in input over an interval. The instantaneous rate at a point is the limit of those average rates as the interval shrinks to that point. Track the input, output, and known information so you can choose the right statement and conditions.
+      The average rate of change of $f$ from $x=a$ to $x=b$ is the secant slope $\frac{f(b)-f(a)}{b-a}$. The derivative at $a$ is the limit of these slopes as the second input moves toward $a$: $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$, if that finite limit exists.
 
-      Think of the idea this way: Average speed over a drive uses total distance over total time; speed at one instant is found by narrowing the time window around that instant. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=x^2$ at $a=1$, the quotient is $\frac{(1+h)^2-1}{h}=2+h$ for $h\ne0$, so $f'(1)=2$. The average slope changes with interval width; the derivative is its limiting value.
 
-      A common misconception is that the difference quotient already is the instantaneous rate for any nonzero interval. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to compute an average rate or rewrite its limiting difference quotient as a derivative. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A frequent error is treating a quotient over a nonzero interval as instantaneous. AP questions ask for both an average rate and the derivative limit, sometimes with units or a contextual interpretation. Keep the denominator's input change visible, and do not substitute $h=0$ before simplifying: that creates division by zero rather than the derivative. When $h$ is negative, the second point lies to the left; taking $h$ to zero from either side must yield the same derivative. The difference quotient has a two-sided derivative only when both one-sided limits agree finitely.
   example:
-    prompt: "For f(x)=x^2, find the average rate from x=1 to x=1+h and use it to find f'(1)."
+    prompt: "For $f(x)=x^2$, calculate the average rate from $x=1$ to $x=1+h$, then use the limit definition to find $f'(1)$."
     solution: |-
-      The average rate is [f(1+h)-f(1)]/h=[(1+h)^2-1]/h. Expanding gives (2h+h^2)/h=2+h for h not equal to 0. As h approaches 0, this average rate approaches 2. Therefore f'(1)=2. The quotient for a nonzero h is an average slope; its limit is the instantaneous slope. Keeping those two roles separate gives the definition of the derivative.
+      The average rate is $\frac{f(1+h)-f(1)}h=\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h$ for $h\ne0$. By definition, $f'(1)=\lim_{h\to0}(2+h)=2$. The first value describes a secant over a nonzero interval; its limit is the instantaneous slope. We cancel $h$ only after noting $h\ne0$, then take the limit.
+
+      The limit is taken after simplifying for $h\ne0$; substituting zero in the original quotient would divide by zero.
+
+      The original interval has width $h$, so its average slope is defined only when $h$ is nonzero; the derivative is the limit as that width vanishes.

@@ -32,14 +32,14 @@ flashcards:
     back: "The new equivalent form makes the behavior near the target input easier to evaluate."
 lesson:
   explanation: |-
-      The main idea is straightforward: Algebraic manipulation can reveal a simpler expression with the same nearby values, making an otherwise indeterminate-looking limit accessible. Factoring, canceling a common factor, or rationalizing can expose that behavior. Track the input, output, and known information so you can choose the right statement and conditions.
+      Algebraic manipulation evaluates a limit when substitution gives an indeterminate form such as $0/0$. Factoring may expose a common factor to cancel; multiplying by a conjugate can remove a radical difference. The new expression must agree with the original for inputs near the target, even if both expressions behave differently at the target itself.
 
-      Think of the idea this way: Canceling a common factor is like removing the same nonzero scale from numerator and denominator; it changes the written form but preserves the quotient wherever the factor is nonzero. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $x\ne3$, $(x^2-9)/(x-3)=x+3$, so $\lim_{x\to3}(x^2-9)/(x-3)=6$. Cancellation simplifies nearby values; it does not make the original quotient defined at $3$.
 
-      A common misconception is that cancelling a factor means the original function has the same value at the point where that factor is zero. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to rewrite a quotient before taking a limit, especially when direct substitution gives 0/0. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not report $0/0$ as the limit, and do not claim cancellation preserves the function's value at the excluded input. AP problems often require you to choose a rewrite suited to the expression, then take the limit of the equivalent nearby form. After simplifying, verify that the canceled factor is nonzero for the inputs under consideration. After cancellation, verify the simplified denominator and domain are valid for every nearby input except the target. Rationalizing works by multiplying by a conjugate, turning a difference of squares into a factor that can cancel.
   example:
-    prompt: "Evaluate lim as x approaches 3 of (x^2-9)/(x-3)."
+    prompt: "Evaluate $\\lim_{x\\to3}\\frac{x^2-9}{x-3}$ by algebraic manipulation."
     solution: |-
-      Direct substitution gives 0/0, which is indeterminate rather than an answer. Factor the numerator: x^2-9=(x-3)(x+3). For x not equal to 3, cancel x-3 to get x+3. Now take the limit: as x approaches 3, x+3 approaches 6. The original quotient is undefined at 3, but its nearby values approach 6. Cancellation helps evaluate the limit and does not redefine the original function at the missing input.
+      Direct substitution gives $0/0$, which is indeterminate. Factor the numerator: $x^2-9=(x-3)(x+3)$. For $x\ne3$, cancel the shared factor, leaving $x+3$. The limit is then $\lim_{x\to3}(x+3)=6$. The cancellation is valid for nearby inputs other than $3$, exactly the inputs used to determine the limit. The original quotient remains undefined at $x=3$; its limit is nevertheless $6$.
+
+      The common factor is nonzero throughout the punctured neighborhood used for cancellation.

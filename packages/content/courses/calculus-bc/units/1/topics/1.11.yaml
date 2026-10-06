@@ -32,14 +32,12 @@ flashcards:
     back: "Check that its value and limit exist and that they are equal."
 lesson:
   explanation: |-
-      The main idea is straightforward: A function is continuous at c when three facts hold: f(c) exists, the limit as x approaches c exists, and that limit equals f(c). All three are needed for nearby behavior to connect to the function's value. Track the input, output, and known information so you can choose the right statement and conditions.
+      Continuity at $c$ requires all three conditions: $f(c)$ exists, $\lim_{x\to c}f(x)$ exists as a finite value, and that limit equals $f(c)$. Failing any one condition makes the function discontinuous there. The definition is about the function's local behavior, not whether its formula looks simple.
 
-      Think of the idea this way: A bridge at a point is continuous only when the road reaches that point, approaches one height from both sides, and meets at the same height. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=x+1$ except that $f(2)=5$, the nearby limit is $3$ while the point value is $5$, so the third condition fails. A hole can be repaired by defining the missing value to equal the limit, but a jump cannot.
 
-      A common misconception is that having a limit alone guarantees continuity. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to check each part of the continuity definition and identify which condition fails. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      AP questions often provide a piecewise rule and ask whether the join is continuous. Compute the left and right limits, check the boundary value, and compare them explicitly. Do not stop after finding a common limit: continuity also requires the function to be defined there with that same value. Continuity therefore joins the nearby behavior to the value assigned at the target input. A piecewise function's boundary value matters separately from the formula used on either side.
   example:
-    prompt: "Let f(x)=x+1 for x not equal to 2 and f(2)=5. Is f continuous at 2? Justify using the definition."
+    prompt: "Let $f(x)=x+1$ for $x\\ne2$ and $f(2)=5$. Determine whether $f$ is continuous at $2$ using all three conditions."
     solution: |-
-      First, f(2)=5 exists. Next, for x near 2, f(x)=x+1, so lim as x approaches 2 of f(x)=3. The limit exists, but it does not equal f(2), since 3 is not 5. Therefore f is not continuous at 2. The failed condition is the required equality between the function value and the limit. If f(2) were redefined as 3, all three conditions would hold.
+      The function value exists: $f(2)=5$. For inputs near $2$, $f(x)=x+1$, so the two-sided limit exists and equals $3$. The equality condition fails because $3\ne5$. Therefore $f$ is not continuous at $2$, even though its limit exists. If the definition instead assigned $f(2)=3$, all three conditions would hold. This check separates existence of the limit from agreement with the point value.

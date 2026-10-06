@@ -33,14 +33,16 @@ flashcards:
     back: "The derivatives of $\\cot x$ and $\\csc x$ are negative."
 lesson:
   explanation: |-
-      The main idea is straightforward: The derivatives of tangent, cotangent, secant, and cosecant can be obtained from quotient identities and the product or quotient rules. The signs are important: cotangent and cosecant derivatives are negative. Track the input, output, and known information so you can choose the right statement and conditions.
+      The trigonometric derivatives are $(\tan x)'=\sec^2x$, $(\cot x)'=-\csc^2x$, $(\sec x)'=\sec x\tan x$, and $(\csc x)'=-\csc x\cot x$. These follow by rewriting the functions as sine and cosine quotients and applying the quotient rule with the identity $\sin^2x+\cos^2x=1$.
 
-      Think of the idea this way: These four functions are built from sine and cosine, so rewriting them as ratios lets familiar derivative rules reveal their rates of change. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      At $x=\pi/4$, $(\tan x)'=\sec^2(\pi/4)=2$. The derivative gives a tangent slope; the trig function's domain still excludes inputs where its denominator vanishes.
 
-      A common misconception is that all four trigonometric derivatives are positive. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate a less familiar trigonometric function and show the correct sign. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Students often lose the negative signs for cotangent and cosecant. AP prompts can ask you to differentiate, derive a rule, or combine one of these derivatives with a chain rule. Keep angle inputs in radians and check where the original trigonometric function is defined. The reciprocal identities also explain their domains: tangent and secant fail where cosine is zero. The quotient derivation requires cosine nonzero for tangent and sine nonzero for cotangent at each input. These identities assume radian measure; changing to degrees would introduce a constant conversion factor. The signs follow from differentiating reciprocal sine and cosine forms.
   example:
-    prompt: "Differentiate y=tan(x) and evaluate y' at x=pi/4."
+    prompt: "Differentiate $y=\\\\tan x$ and evaluate the derivative at $x=\\\\pi/4$."
     solution: |-
-      The derivative rule is d/dx tan(x)=sec^2(x). At x=pi/4, cos(pi/4)=sqrt(2)/2, so sec(pi/4)=sqrt(2). Squaring gives y'(pi/4)=2. This is the tangent slope at that input. If deriving the rule, write tan(x)=sin(x)/cos(x) and apply the quotient rule; the identity sin^2(x)+cos^2(x)=1 simplifies the result to sec^2(x).
+      Use $(\tan x)'=\sec^2x$. At $x=\pi/4$, $\cos(\pi/4)=\sqrt2/2$, so $\sec(\pi/4)=\sqrt2$ and $y'(\pi/4)=(\sqrt2)^2=2$. This is the tangent slope at that input. The rule can be derived by writing $\tan x=\sin x/\cos x$ and applying the quotient rule; the Pythagorean identity simplifies the result to $\sec^2x$.
+
+      At this angle, tangent and secant are defined, so the derivative rule applies.
+
+      The positive value agrees with the graph of tangent, whose slope is increasing at $\pi/4$.

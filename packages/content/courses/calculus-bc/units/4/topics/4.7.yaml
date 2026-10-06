@@ -32,14 +32,16 @@ flashcards:
     back: "No. The new ratio limit must still be evaluated, and the rule can be applied again only if conditions hold."
 lesson:
   explanation: |-
-      The main idea is straightforward: L'Hospital's Rule can evaluate certain quotient limits when direct substitution gives 0/0 or infinity/infinity. Under its conditions, differentiate numerator and denominator separately, then evaluate the new limit if it exists. Track the input, output, and known information so you can choose the right statement and conditions.
+      L'Hospital's Rule applies to a quotient limit only when direct substitution gives the indeterminate form $0/0$ or $\infty/\infty$, the numerator and denominator are differentiable near the target (possibly excluding it), and the denominator derivative is nonzero nearby. Under these conditions, if $\lim f'(x)/g'(x)$ exists or is infinite, it equals $\lim f(x)/g(x)$.
 
-      Think of the idea this way: A quotient whose top and bottom both vanish has unresolved competition; comparing how quickly each changes can reveal the quotient's limit. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $\lim_{x\to0}(e^x-1)/x$, substitution gives $0/0$. Differentiating numerator and denominator separately yields $\lim_{x\to0}e^x/1=1$.
 
-      A common misconception is that differentiate the entire quotient as if using the quotient rule. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to identify an indeterminate form and apply L'Hospital's Rule to numerator and denominator. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not use the quotient rule here: L'Hospital differentiates top and bottom separately and only for the stated forms. Other indeterminate forms must first be rewritten as a quotient of type $0/0$ or $\infty/\infty$. AP prompts commonly test recognizing the form before using the rule; state that check. The rule can be repeated if the new limit remains an allowed indeterminate form and the hypotheses continue to hold. If the derivative quotient's limit also has form $0/0$ or $\infty/\infty$, the rule may be applied again after checking conditions.
   example:
-    prompt: "Evaluate lim as x approaches 0 of (e^x-1)/x."
+    prompt: "Evaluate $\\\\lim_{x\\\\to0}\\\\frac{e^x-1}{x}$ using L'Hospital's Rule, and state why the rule applies."
     solution: |-
-      Direct substitution gives 0/0, an indeterminate form. The numerator and denominator are differentiable near 0, and the denominator derivative is 1, so L'Hospital's Rule applies. Differentiate top and bottom separately to get lim as x approaches 0 of e^x/1. Substitution now gives 1. The limit is 1. This is not the quotient rule: L'Hospital compares derivatives only for a qualifying limit form.
+      Direct substitution gives $(e^0-1)/0=0/0$, an indeterminate form. The numerator and denominator are differentiable near zero, and the derivative of the denominator is $1$, which is nonzero. L'Hospital's Rule therefore gives $\lim_{x\to0}\frac{e^x}{1}=1$. The conclusion follows from the derivative quotient's limit; this is not an application of the quotient rule.
+
+      Both derivatives exist near zero, and the denominator derivative never vanishes.
+
+      The derivative quotient has a finite limit, satisfying the conclusion needed from the rule.

@@ -32,14 +32,14 @@ flashcards:
     back: "Zero, so a constant term contributes nothing to the derivative."
 lesson:
   explanation: |-
-      The main idea is straightforward: The constant rule gives derivative zero, while sums, differences, and constant multiples can be handled term by term. These rules work because differentiation respects linear combinations of differentiable functions. Track the input, output, and known information so you can choose the right statement and conditions.
+      Differentiation is linear: $(u+v)'=u'+v'$, $(u-v)'=u'-v'$, and $(ku)'=ku'$ for a constant $k$. The derivative of a constant is zero. Together with the power rule, linearity handles sums of polynomial and familiar function terms without a product rule.
 
-      Think of the idea this way: If a total is built by adding separate changing contributions, its rate of change is the sum of their rates; a fixed fee contributes no change. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $g(x)=3x^2+5\sin x-8$, differentiate each contribution to get $g'(x)=6x+5\cos x$. The fixed shift $-8$ changes the graph's height but not its slope.
 
-      A common misconception is that a constant term keeps its value as the derivative. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to combine basic derivative rules to differentiate an expression efficiently. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not apply the constant-multiple rule to a factor that actually depends on $x$; then a product or chain rule may be needed. AP questions often combine several basic terms. Label each term's derivative and preserve parentheses and signs, especially when a negative constant multiplies a function. Linearity works because the coefficients are constant; a variable factor requires a different rule. Because differentiation respects addition, termwise work preserves the expression's sum structure for every term. The sum rule can be applied repeatedly, so long polynomials need no special rule beyond termwise differentiation.
   example:
-    prompt: "Find g'(x) if g(x)=3x^2+5sin(x)-8."
+    prompt: "Find $g'(x)$ for $g(x)=3x^2+5\\\\sin x-8$."
     solution: |-
-      Differentiate each term separately. The derivative of 3x^2 is 6x by the constant multiple and power rules. The derivative of 5sin(x) is 5cos(x), since the constant multiple stays and the derivative of sine is cosine. The derivative of -8 is 0. Thus g'(x)=6x+5cos(x). The constant affects the function's height but not how its output changes with x.
+      Differentiate term by term. The power rule gives $(3x^2)'=6x$. The constant-multiple rule and $(\sin x)'=\cos x$ give $(5\sin x)'=5\cos x$. The constant has derivative $(-8)'=0$. Hence $g'(x)=6x+5\cos x$. The coefficient $5$ is fixed, so it remains outside the derivative; the term $-8$ contributes no slope. The constant term contributes no change as $x$ varies.
+
+      The derivative is defined wherever the original trigonometric expression is defined.

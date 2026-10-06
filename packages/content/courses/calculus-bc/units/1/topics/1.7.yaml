@@ -32,14 +32,16 @@ flashcards:
     back: "The form of the expression and the information available determine which procedure is appropriate."
 lesson:
   explanation: |-
-      The main idea is straightforward: Choosing a limit method starts with the expression's form. Direct substitution works for continuous expressions in their domains; algebra, a table, a graph, or the squeeze theorem helps when substitution does not decide the result. Track the input, output, and known information so you can choose the right statement and conditions.
+      No single procedure evaluates every limit. Try direct substitution when the expression is continuous at the target. If substitution yields $0/0$, factor or rationalize; if a bound is available, use the Squeeze Theorem; graphs and tables can estimate behavior when a formula is unavailable. The expression's form determines the sensible choice.
 
-      Think of the idea this way: A mechanic chooses a tool after looking at the fastener; choosing a limit procedure after inspecting the expression avoids doing extra work or applying a rule outside its conditions. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $(\sqrt{1+x}-1)/x$ as $x\to0$, substitution gives $0/0$. Multiplying by the conjugate produces $1/(\sqrt{1+x}+1)$, whose limit is $1/2$. The rewrite removes the obstruction rather than guessing from the original form.
 
-      A common misconception is that every limit should be solved with one memorized procedure. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to select and justify an efficient method for a limit, including when a first method fails. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A first method that fails has not proved that the limit fails to exist. AP questions may assess method selection as well as the result: show why the method fits, then state any theorem conditions. Do not use a numerical estimate as exact proof or apply a limit law when one of its hypotheses is missing. The Squeeze Theorem needs outer functions with the same limit; rationalization instead suits a radical difference.
   example:
-    prompt: "Evaluate lim as x approaches 0 of (sqrt(1+x)-1)/x, choosing a suitable method."
+    prompt: "Evaluate $\\lim_{x\\to0}\\frac{\\sqrt{1+x}-1}{x}$, selecting a method that resolves the indeterminate substitution."
     solution: |-
-      Substitution gives 0/0, so it does not determine the limit. Rationalize the numerator by multiplying by the conjugate: [sqrt(1+x)-1]/x times [sqrt(1+x)+1]/[sqrt(1+x)+1]. The numerator becomes x, which cancels the denominator for x not equal to 0. The expression simplifies to 1/[sqrt(1+x)+1]. Taking x to 0 gives 1/2. Rationalizing is a sensible choice because the square-root difference is the obstacle.
+      Substitution gives $0/0$, so simplify first. Multiply numerator and denominator by the conjugate: $\frac{\sqrt{1+x}-1}{x}\cdot\frac{\sqrt{1+x}+1}{\sqrt{1+x}+1}=\frac{1}{\sqrt{1+x}+1}$ for $x\ne0$. Now let $x\to0$: the denominator approaches $2$, so the limit is $1/2$. Rationalizing is useful because it removes the radical difference while preserving the quotient for nearby nonzero inputs.
+
+      The conjugate is nonzero near zero, so multiplying by its ratio preserves the expression.
+
+      This new denominator tends to two.

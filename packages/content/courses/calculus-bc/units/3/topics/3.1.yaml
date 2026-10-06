@@ -32,14 +32,16 @@ flashcards:
     back: "Differentiate the outer function evaluated at the inner function, then multiply by the inner derivative."
 lesson:
   explanation: |-
-      The main idea is straightforward: The chain rule differentiates a composition, a function applied to another function. Differentiate the outer rule while keeping its input, then multiply by the derivative of that inner input. Track the input, output, and known information so you can choose the right statement and conditions.
+      The Chain Rule differentiates a composition: if $y=f(g(x))$, then $y'=f'(g(x))g'(x)$. Differentiate the outer function while keeping its inner input, then multiply by the inner derivative. A power of a polynomial, for example, is a composition.
 
-      Think of the idea this way: If one changing gear turns another gear, the output rate depends on both the outer gear's response and how quickly the inner gear turns. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $y=(3x^2+1)^4$, the outer derivative contributes $4(3x^2+1)^3$ and the inner derivative contributes $6x$, giving $y'=24x(3x^2+1)^3$.
 
-      A common misconception is that differentiate the outer expression but forget the inner derivative. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to identify nested functions and apply the chain rule, often together with another rule. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Forgetting the inner factor is the main error: $(g(x))^n$ does not differentiate to $n(g(x))^{n-1}$ alone. AP questions commonly nest this rule with product, quotient, or trigonometric rules. Mark the inner function and differentiate it explicitly; repeat the chain rule when there are several layers. With three nested functions, apply the same outer-then-inner process at each layer and multiply all derivative factors. When the inner function is squared, its derivative still multiplies the outer derivative. For $\sin((x^2))$, the outside derivative is $\cos(x^2)$ and the inside contributes $2x$, illustrating the nesting. For example, $\frac{d}{dx}e^{x^2}=2xe^{x^2}$ because the inner input is $x^2$. Nested derivative factors multiply before simplification.
   example:
-    prompt: "Differentiate y=(3x^2+1)^4."
+    prompt: "Differentiate $y=(3x^2+1)^4$ and show the outer and inner derivatives."
     solution: |-
-      Let the outer power be u^4 and the inner function be u=3x^2+1. The outer derivative is 4u^3, and du/dx=6x. By the chain rule, dy/dx=4(3x^2+1)^3(6x)=24x(3x^2+1)^3. The inner derivative is essential because the inside changes with x. A useful check is to mark the outer and inner functions before differentiating.
+      Let $u=3x^2+1$, so $y=u^4$. The outer derivative is $4u^3$, while $du/dx=6x$. The Chain Rule gives $dy/dx=4(3x^2+1)^3(6x)=24x(3x^2+1)^3$. The factor $6x$ comes from the changing inner expression; leaving it out would differentiate as though $u$ itself were $x$. All factors are evaluated at the original input $x$.
+
+      The chain factors multiply before any further simplification.
+
+      The result is defined for every real $x$, since the polynomial inside the fourth power creates no domain restriction.

@@ -32,14 +32,14 @@ flashcards:
     back: "It identifies the quantity and conditions represented by the extremum, rather than only giving a number."
 lesson:
   explanation: |-
-      The main idea is straightforward: A complete applied optimization answer identifies the relevant candidate, proves it is the requested maximum or minimum over the allowed domain, and translates it back into the problem's quantities and units. Track the input, output, and known information so you can choose the right statement and conditions.
+      A complete optimization solution identifies the domain, finds candidates, proves which candidate is absolute, and translates it into the requested context. For a closed interval, compare function values at critical numbers and endpoints. A derivative test can classify an interior critical number, but endpoint comparisons may still be needed.
 
-      Think of the idea this way: A calculator's numerical peak matters only after you confirm it lies in the permitted range and represents the quantity the question asks to optimize. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For profit $P(q)=-q^2+12q-20$ thousand dollars on $0\le q\le10$, $P'(q)=-2q+12$ vanishes at $q=6$, and $P''=-2$ gives a local maximum. Comparing $P(0)=-20$, $P(6)=16$, and $P(10)=0$ confirms the absolute maximum.
 
-      A common misconception is that a local extremum automatically answers an absolute or contextual question. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to justify the extremum and state its contextual meaning with units. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A local maximum is not automatically the answer when the allowed domain is larger or bounded. AP asks you to state the amount and where it occurs, with units or contextual labels. Do not stop at the critical input; evaluate the objective and verify the requested interpretation. Report the optimized input and output with their meanings, not only the coordinate where the derivative vanishes. If the model includes a closed domain, evaluate its endpoints even when the interior derivative test succeeds.
   example:
-    prompt: "A profit model is P(q)=-q^2+12q-20 thousand dollars for 0<=q<=10 units. Find and interpret the maximum profit."
+    prompt: "Profit is $P(q)=-q^2+12q-20$ thousand dollars for $0\\\\le q\\\\le10$. Find and interpret the maximum profit."
     solution: |-
-      Differentiate: P'(q)=-2q+12, so the critical input is q=6, inside the allowed interval. The second derivative is -2, so this is a local maximum. Check the endpoints as well: P(0)=-20 and P(10)=0, while P(6)=16. Thus the absolute maximum on the domain is 16 thousand dollars, or 16,000 dollars, at 6 units. State both the production level and profit.
+      Differentiate: $P'(q)=-2q+12$, so the critical input is $q=6$, which is allowed. The second derivative $P''(q)=-2$ shows a local maximum. Check the closed-interval candidates: $P(0)=-20$, $P(6)=16$, and $P(10)=0$. Thus the absolute maximum is 16 thousand dollars, or 16,000 dollars, when 6 units are produced. The endpoint comparison confirms it is absolute on the stated domain.
+
+      The production level and profit both lie within the model's stated interpretation.

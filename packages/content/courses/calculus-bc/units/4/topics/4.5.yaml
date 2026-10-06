@@ -32,14 +32,16 @@ flashcards:
     back: "It tells whether the quantity is increasing or decreasing at the moment."
 lesson:
   explanation: |-
-      The main idea is straightforward: Solving a related-rates problem means finding a rate at one instant from a relationship and other rates at that same instant. Differentiate first, then substitute the moment's measurements and solve with units. Track the input, output, and known information so you can choose the right statement and conditions.
+      A related-rates solution starts with a geometric or physical constraint linking changing quantities, then differentiates that equation with respect to time. Substitute the measurements and known rates for one instant only after differentiating; solve for the unknown rate and interpret its sign.
 
-      Think of the idea this way: A ladder sliding down a wall changes its height and floor distance together; the fixed ladder length links their rates at each instant. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      A ladder of length 5 meters against a wall satisfies $x^2+y^2=25$, where $x$ is the foot's distance from the wall and $y$ is the top's height. Differentiate to get $2x\,dx/dt+2y\,dy/dt=0$. At $x=3$, $y=4$, and $dx/dt=2$, the top's rate is $dy/dt=-1.5$ m/s.
 
-      A common misconception is that substituting the instant's values before differentiating freezes variables that are changing. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to find an unknown rate and interpret its sign in the stated physical situation. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Using the Pythagorean equation, rather than differentiating it, is the setup; differentiating links rates. AP questions expect a signed rate and units. A negative result means the named quantity is decreasing, not that the rate calculation failed. The ladder equation constrains positions at every instant, so its differentiated version links simultaneous rates. Use the geometry to determine any missing instantaneous lengths before substituting into the rate equation.
   example:
     prompt: "A 5 m ladder has its foot 3 m from a wall and moves away at 2 m/s. How fast is its top moving at that instant?"
     solution: |-
-      Let x be the foot's distance and y the top's height. The constraint is x^2+y^2=25. At x=3, y=4. Differentiate in time: 2x dx/dt+2y dy/dt=0. Substitute x=3, y=4, and dx/dt=2: 12+8dy/dt=0, so dy/dt=-1.5 m/s. The top moves downward at 1.5 m/s; the negative sign records decreasing height.
+      Let $x$ be the foot's distance and $y$ the top's height. The fixed ladder gives $x^2+y^2=25$. At $x=3$, $y=4$. Differentiate in time: $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$. Substitute $x=3$, $y=4$, and $dx/dt=2$: $12+8\frac{dy}{dt}=0$, so $dy/dt=-1.5$ m/s. The top is descending at $1.5$ m/s; the negative sign records decreasing height.
+
+      The constraint holds at the instant as well as throughout the ladder's motion.
+
+      The negative rate means the height is decreasing at that instant.

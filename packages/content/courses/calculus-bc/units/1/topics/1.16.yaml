@@ -32,14 +32,12 @@ flashcards:
     back: "They determine which values are between the outputs that continuity guarantees the function attains."
 lesson:
   explanation: |-
-      The main idea is straightforward: The Intermediate Value Theorem says that a function continuous on [a,b] takes every value between f(a) and f(b) somewhere on that interval. Continuity across the whole interval is essential. Track the input, output, and known information so you can choose the right statement and conditions.
+      The Intermediate Value Theorem (IVT) requires that $f$ be continuous on the entire closed interval $[a,b]$. If $N$ lies strictly between $f(a)$ and $f(b)$, then there is at least one $c\in(a,b)$ with $f(c)=N$. The theorem guarantees existence, not the exact input or uniqueness.
 
-      Think of the idea this way: If a continuous thermometer reading moves from 18 degrees to 22 degrees, it must pass through 20 degrees along the way. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      If a continuous function has $f(1)=-2$ and $f(4)=7$, every value between $-2$ and $7$, including $3$, occurs at some input between $1$ and $4$. Think of a continuous temperature reading moving between those endpoint values: it cannot skip an intermediate reading.
 
-      A common misconception is that the theorem gives the exact input where the value occurs. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to justify that a target value is attained using endpoint values and continuity. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not invoke the IVT when continuity fails somewhere in $[a,b]$, or when the target lies outside the endpoint values. AP prompts typically ask you to justify a root or target value. State the closed interval continuity condition, show the target is between endpoint outputs, and conclude existence without claiming where the point is. The target may equal an endpoint value, but the guaranteed input can then be an endpoint rather than a strictly interior point.
   example:
-    prompt: "A continuous function has f(1)=-2 and f(4)=7. Explain why f(c)=3 for some c between 1 and 4."
+    prompt: "A function is continuous on $[1,4]$, with $f(1)=-2$ and $f(4)=7$. Use the IVT to justify that $f(c)=3$ for some $c\\in(1,4)$."
     solution: |-
-      The target value 3 lies between -2=f(1) and 7=f(4). Since f is continuous on the entire closed interval [1,4], the Intermediate Value Theorem guarantees at least one input c in (1,4) with f(c)=3. The theorem guarantees existence, not the exact value of c or how many such inputs there are. If continuity failed somewhere in the interval, this conclusion would not be justified by the theorem.
+      The target $3$ lies between the endpoint values $f(1)=-2$ and $f(4)=7$. Because $f$ is continuous on the full closed interval $[1,4]$, the Intermediate Value Theorem guarantees at least one $c$ in the open interval $(1,4)$ such that $f(c)=3$. The theorem establishes existence only; it does not identify $c$ or show it is unique. Continuity on the entire interval is essential.

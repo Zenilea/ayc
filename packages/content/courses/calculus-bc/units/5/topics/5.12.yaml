@@ -34,14 +34,16 @@ flashcards:
     back: "Its derivative information, including relevant first or second derivatives."
 lesson:
   explanation: |-
-      The main idea is straightforward: Implicit relations can be analyzed with derivatives even when y is not solved as a function of x. A critical point may have dy/dx zero or undefined, and higher derivatives can describe the curve's local behavior. Track the input, output, and known information so you can choose the right statement and conditions.
+      For an implicit curve $F(x,y)=0$, implicit differentiation treats $y$ as a function of $x$ and solves for $y'$. A critical point on a branch can occur where $y'=0$ or where the tangent is vertical and the derivative is undefined; the curve's local structure must be checked before classifying it. Differentiating again can produce $x$, $y$, and $y'$ in the formula for $y''$.
 
-      Think of the idea this way: For a circle, implicit differentiation describes the tangent direction all around the curve without choosing a top or bottom formula first. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $x^2+y^2=25$, $y'=-x/y$. Differentiating again gives $y''=-(1+(y')^2)/y$, so at $(3,4)$ the concavity value is $-25/64$.
 
-      A common misconception is that every point where dy/dx is undefined is automatically a cusp or endpoint. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate an implicit curve, identify critical behavior, and justify a conclusion at a point. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      An undefined slope alone does not prove a cusp or endpoint; it may be a vertical tangent on a smooth curve. AP tasks ask for critical behavior and derivative-based justification on an implicitly defined relation. Check the point lies on the relation and avoid dividing by zero without checking the branch value. For a vertical tangent, the denominator in the solved formula for $y'$ may vanish while the relation remains smooth. On a branch written as $y(x)$, a critical point is still checked in the domain of that branch and relation.
   example:
-    prompt: "For x^2+y^2=25, find the second derivative at (3,4)."
+    prompt: "For $x^2+y^2=25$, find $y''$ at $(3,4)$ and interpret its sign on that branch."
     solution: |-
-      First differentiate to get dy/dx=-x/y. Differentiate 2x+2y y'=0 again: 2+2[(y')^2+y y'']=0, using the product rule on y y'. Thus y''=-(1+(y')^2)/y. At (3,4), y'=-3/4, so y''=-(1+9/16)/4=-(25/16)/4=-25/64. The negative value describes downward concavity on this local branch of the circle.
+      First differentiate the relation: $2x+2yy'=0$, so $y'=-x/y$. Differentiate the equation again: $2+2[(y')^2+yy'']=0$, using the product rule on $yy'$. Therefore $y''=-(1+(y')^2)/y$. At $(3,4)$, $y'=-3/4$, hence $y''=-(1+9/16)/4=-25/64$. The negative value indicates the branch is concave down locally. The point satisfies the circle equation, so the local branch is defined.
+
+      All divisions are valid because the point has $y=4$, not zero.
+
+      The negative second derivative confirms the curve bends downward near this point.

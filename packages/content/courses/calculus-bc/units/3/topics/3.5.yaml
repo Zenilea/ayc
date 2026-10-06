@@ -32,14 +32,16 @@ flashcards:
     back: "It helps select the needed rules and apply them in a sensible order."
 lesson:
   explanation: |-
-      The main idea is straightforward: Selecting a derivative procedure means reading the function's structure: sums use term-by-term rules, products and quotients use their rules, nested forms use the chain rule, and relations may need implicit differentiation. Track the input, output, and known information so you can choose the right statement and conditions.
+      Choose a differentiation rule by looking at how the expression is built. Sums use linearity; products use the product rule; quotients use the quotient rule; nested functions use the Chain Rule; equations with both variables may require implicit differentiation. Complex expressions often need more than one rule.
 
-      Think of the idea this way: Before taking apart a machine, identify whether its parts are connected in series, in parallel, or as a ratio; the structure tells you which rule fits. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $y=x^2\cos(3x)$, first use the product rule, then the Chain Rule on the cosine: $y'=2x\cos(3x)-3x^2\sin(3x)$. The factor $3$ comes from differentiating the inner input $3x$.
 
-      A common misconception is that one rule must handle the whole expression even when several structures are nested. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to choose and combine derivative rules, then show enough steps to make the choices clear. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A common AP pitfall is applying only the outermost rule and missing an inner composition. Identify each structure before calculating, and preserve the original factors in the product rule. Problems may ask you to choose an efficient valid method, not merely produce a derivative. The chain factor appears whenever a rule acts on an expression other than the variable itself. For $\sqrt{1+x^2}$, both the outer power and inner polynomial contribute a factor. A reliable choice is to mark products, quotients, and nested inputs before selecting and combining rules.
   example:
-    prompt: "Differentiate y=x^2 cos(3x)."
+    prompt: "Differentiate $y=x^2\\\\cos(3x)$, indicating why two rules are needed."
     solution: |-
-      This is a product of x^2 and cos(3x), and the cosine also has an inner function. The product rule gives y'=2x cos(3x)+x^2 times the derivative of cos(3x). By the chain rule that derivative is -sin(3x) times 3. Therefore y'=2x cos(3x)-3x^2 sin(3x). Naming the product and the nested input prevents either rule from being missed.
+      The expression is a product, and one factor is a composition. Apply the product rule: $y'=2x\cos(3x)+x^2\frac{d}{dx}[\cos(3x)]$. The Chain Rule gives $\frac{d}{dx}[\cos(3x)]=-3\sin(3x)$. Therefore $y'=2x\cos(3x)-3x^2\sin(3x)$. The product rule accounts for both changing factors, while the extra $3$ accounts for the inner input.
+
+      The cosine derivative contributes the negative sign, while the inner derivative contributes the factor three.
+
+      Combining the rules in this order keeps the derivative attached to the correct factor.

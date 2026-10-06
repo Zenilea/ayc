@@ -32,14 +32,14 @@ flashcards:
     back: "Continuity requires one common value approached from both sides for the new function value to match."
 lesson:
   explanation: |-
-      The main idea is straightforward: A removable discontinuity can be repaired when the two-sided limit exists and is finite: assign the function value to equal that limit. For a piecewise function, the pieces and boundary value must meet at the join. Track the input, output, and known information so you can choose the right statement and conditions.
+      A removable discontinuity can be fixed only when the two-sided limit exists and is finite. Set the function's value at the break equal to that limit. For a piecewise function joined at $x=c$, continuity requires the left-hand limit, right-hand limit, and defined value to agree.
 
-      Think of the idea this way: Filling a pothole makes a road smooth only if the pavement on both sides already approaches the same height. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=(x^2-4)/(x-2)$ when $x\ne2$, cancellation gives $x+2$ nearby, so the needed value is $f(2)=4$. If the one-sided limits disagree, no choice of a single value can make the function continuous.
 
-      A common misconception is that changing a function value can repair a jump or an unbounded break. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to choose a parameter or point value so the limit and function value agree. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      AP questions may ask for a parameter in a piecewise definition. Calculate the limits from both formulas at the boundary before solving for the parameter, then impose equality with the boundary value. Do not use cancellation to claim the original function already has a value at the excluded input; it supplies the limit used to define a repair. At the boundary, both one-sided limits and the assigned value must agree. Solving a parameter condition means equating the limit of the applicable piece with the assigned boundary value.
   example:
-    prompt: "Define f(x)=(x^2-4)/(x-2) for x not equal to 2. What value should f(2) have to make f continuous?"
+    prompt: "For $x\\ne2$, let $f(x)=\\frac{x^2-4}{x-2}$. Choose $f(2)$ so that $f$ is continuous at $2$."
     solution: |-
-      Factor x^2-4=(x-2)(x+2). For x not equal to 2, f(x)=x+2, so the limit as x approaches 2 is 4. To satisfy continuity, define f(2)=4. Then the function value exists, the limit exists, and both equal 4. This works because the discontinuity is removable: the nearby outputs have one finite shared limit. Assigning a value cannot repair unequal one-sided limits or unbounded behavior.
+      Factor $x^2-4=(x-2)(x+2)$. For $x\ne2$, the quotient equals $x+2$, so $\lim_{x\to2}f(x)=4$. Continuity requires the function value at the boundary to equal this limit. Therefore define $f(2)=4$. The value repairs the discontinuity because the two-sided limit exists and is finite. A jump would have unequal one-sided limits and could not be repaired by choosing just one function value.
+
+      One value cannot reconcile unequal one-sided limits.

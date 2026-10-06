@@ -32,14 +32,14 @@ flashcards:
     back: "The law’s conclusion depends on its conditions; without them it may not determine the limit."
 lesson:
   explanation: |-
-      The main idea is straightforward: Limit laws let you combine known limits for sums, products, differences, quotients, and compositions. For a quotient, the denominator's limit must be nonzero before the quotient law applies. Track the input, output, and known information so you can choose the right statement and conditions.
+      Limit laws allow limits of sums, differences, products, constant multiples, and compositions to be found from the limits of their parts. The quotient law also applies when the denominator's limit is nonzero. For continuous functions, direct substitution often supplies the needed component limits; one-sided limits follow the same laws on the chosen side.
 
-      Think of the idea this way: If two measured quantities each settle near a value, their sum and product settle according to ordinary arithmetic, provided the operation remains defined near the target. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For example, as $x\to2$, $(x^2+3x)/(x+4)$ approaches $(4+6)/(6)=5/3$. The denominator limit is $6$, so the quotient law is valid. A zero denominator limit removes that justification and signals that another method may be required.
 
-      A common misconception is that you can apply the quotient law even when the denominator approaches zero. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to evaluate a limit by substituting known component limits or by checking whether a law's condition holds. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A common error is to apply a law without checking its condition, especially division by a quantity approaching zero. AP questions may combine polynomial, trigonometric, exponential, or logarithmic limits, or ask you to identify why a law applies. State the component limits and the nonzero-denominator check when needed; an unexplained substituted answer can hide the key condition. Composition laws require the inner function to approach an input where the outer function's limit behavior is known.
   example:
-    prompt: "Evaluate lim as x approaches 2 of (x^2+3x)/(x+4) using limit laws."
+    prompt: "Evaluate $\\lim_{x\\to2}\\frac{x^2+3x}{x+4}$ using limit laws."
     solution: |-
-      Polynomials are continuous, so the numerator approaches 2^2+3(2)=10 and the denominator approaches 2+4=6. Since 6 is nonzero, the quotient law applies. The limit is 10/6=5/3. The nonzero denominator condition is important: if the denominator limit were zero, this law would not settle the limit and another method might be needed. The result is 5/3, with no units because the expression is purely mathematical.
+      Polynomials are continuous, so the numerator approaches $2^2+3(2)=10$ and the denominator approaches $2+4=6$. Because the denominator limit is not zero, the quotient law applies. Hence $\lim_{x\to2}\frac{x^2+3x}{x+4}=\frac{10}{6}=\frac53$. The nonzero condition matters: if the denominator approached zero, substitution and the quotient law would not determine the limit. Here all component limits exist and the denominator condition is satisfied.
+
+      The denominator remains nonzero for all inputs sufficiently near two.

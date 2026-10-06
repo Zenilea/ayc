@@ -32,14 +32,14 @@ flashcards:
     back: "It must answer the maximum or minimum question in the original context."
 lesson:
   explanation: |-
-      The main idea is straightforward: An optimization problem asks for the largest or smallest value of a target quantity under stated constraints. Express the target as a one-variable function on its allowed domain, then use derivatives and endpoints to find candidates. Track the input, output, and known information so you can choose the right statement and conditions.
+      Optimization finds the greatest or least value of a target quantity subject to constraints. Use a constraint to express that quantity as a one-variable function on its feasible domain. Critical numbers and endpoints are candidates; derivatives help classify them, but the candidate must also satisfy the original restrictions.
 
-      Think of the idea this way: Choosing the largest garden area with a fixed fence length means the dimensions cannot vary independently; the constraint lets you write area using one variable. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For a rectangle with perimeter 20 meters, $2x+2y=20$ gives $y=10-x$. Its area is $A(x)=x(10-x)$ for $0<x<10$. Then $A'(x)=10-2x=0$ at $x=5$, yielding a square.
 
-      A common misconception is that finding a critical point is enough without checking whether it fits the constraints. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to translate a context into a function, find candidate extrema, and report what the value means. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      The derivative equation alone does not establish the contextual answer: check the domain, endpoints if included, and whether the point is a max or min. AP prompts ask for modeling, calculation, and a sentence interpreting the optimized quantity with units. Define variables before eliminating one, and reject values that violate physical constraints. A physical constraint may restrict the variable further than the algebraic formula's domain. Units provide a final check: an area objective must end in square units, while side lengths remain in linear units.
   example:
-    prompt: "A rectangle has perimeter 20 m. Find the dimensions that maximize its area."
+    prompt: "A rectangle has perimeter $20$ meters. Find the dimensions that maximize its area."
     solution: |-
-      Let the sides be x and y meters. The constraint 2x+2y=20 gives y=10-x, so area is A(x)=x(10-x) for 0<x<10. Differentiate: A'(x)=10-2x, which is zero at x=5. Since A''(x)=-2<0, the area is maximized there. The dimensions are 5 m by 5 m, and the maximum area is 25 m^2. The positive-domain constraints are satisfied.
+      Let the side lengths be $x$ and $y$ meters. The constraint $2x+2y=20$ gives $y=10-x$, so $A(x)=x(10-x)$ for $0<x<10$. Differentiate: $A'(x)=10-2x$, which vanishes at $x=5$. Since $A''(x)=-2<0$, this is a maximum. Then $y=5$ meters as well, giving maximum area $25$ square meters. The dimensions satisfy the original perimeter and positivity constraints.
+
+      The dimensions are positive and their perimeter is exactly twenty meters.

@@ -33,14 +33,14 @@ flashcards:
     back: "The derivative is $\\frac{1}{1+x^2}$."
 lesson:
   explanation: |-
-      The main idea is straightforward: Inverse trigonometric functions return an angle from a trigonometric ratio on a restricted range. Their derivatives follow from the inverse-function rule and depend on the allowed domain. Track the input, output, and known information so you can choose the right statement and conditions.
+      Inverse trigonometric functions return an angle from a trigonometric value on a restricted angle range. Their derivatives include $(\arcsin x)'=1/\sqrt{1-x^2}$ for $|x|<1$ and $(\arctan x)'=1/(1+x^2)$ for all real $x$. For a composite input, multiply by its derivative.
 
-      Think of the idea this way: Arcsine answers the question, which angle has this sine? Near the edge of its input domain, a small change in sine can require a larger change in angle. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $y=\arctan(2x)$, the chain rule gives $y'=2/[1+(2x)^2]$. The factor $2$ comes from the inner input.
 
-      A common misconception is that the derivative of arcsin x is cos x. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate an inverse trigonometric expression, including an inner function when needed. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not confuse an inverse function with a reciprocal: $\arctan x$ is not $1/\tan x$. AP questions ask for these derivatives, often embedded in a composition, or for an explanation using the inverse-function rule. Respect the domain, especially for arcsine near $x=\pm1$, where the derivative formula is not finite. The arcsine formula requires inputs strictly between negative one and one for a finite derivative. For $y=\arcsin(g(x))$, the Chain Rule contributes a factor of $g'(x)$ when defined. At an endpoint of the arcsine domain, its slope becomes unbounded, so the derivative formula is not finite there. The arctangent derivative has no finite domain restriction because $1+x^2$ never vanishes.
   example:
-    prompt: "Differentiate y=arctan(2x)."
+    prompt: "Differentiate $y=\\\\arctan(2x)$ and state the domain of the derivative."
     solution: |-
-      For arctan(u), the derivative with respect to u is 1/(1+u^2). Here u=2x, so du/dx=2. The chain rule gives y'=2/[1+(2x)^2]=2/(1+4x^2). The denominator uses the square of the entire inner expression. This derivative is defined for every real x, consistent with arctan accepting any real input. This conclusion follows from the stated definition and conditions, so it answers the question rather than only reporting an intermediate calculation. Check the sign and units in context before moving on.
+      For $u=2x$, the derivative of $\arctan u$ with respect to $u$ is $1/(1+u^2)$ and $du/dx=2$. The Chain Rule gives $y'=2/(1+4x^2)$. The denominator is positive for every real $x$, so this derivative is defined on all real inputs. The factor of $2$ is required because the arctangent's input is $2x$, not simply $x$.
+
+      The denominator is positive and the numerator is constant for every real input.

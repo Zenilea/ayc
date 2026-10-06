@@ -32,14 +32,14 @@ flashcards:
     back: "It describes an approached value at an end of the domain; it does not by itself say the function cannot cross that line."
 lesson:
   explanation: |-
-      The main idea is straightforward: A limit at infinity describes a function's end behavior as x grows positively or negatively without bound. If the function approaches a finite number, that number is a horizontal asymptote. Track the input, output, and known information so you can choose the right statement and conditions.
+      A limit at infinity describes end behavior as $x$ grows without bound; it does not mean that $x$ approaches a real input. If $\lim_{x\to\infty}f(x)=L$ or $\lim_{x\to-\infty}f(x)=L$, then $y=L$ is a horizontal asymptote in that direction. A graph may cross a horizontal asymptote at finite inputs.
 
-      Think of the idea this way: From far away, small details matter less; comparing the largest powers in a rational function often reveals the height its graph approaches. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For a rational function with equal numerator and denominator degrees, the end limit is the ratio of leading coefficients. For example, $(3x^2+1)/(x^2-4)$ approaches $3$ as $x\to\infty$, so $y=3$ is a horizontal asymptote.
 
-      A common misconception is that a horizontal asymptote means the graph never crosses that height. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to evaluate end behavior and connect a finite limit at infinity to an asymptote. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Comparing degrees works only after considering the actual expression and direction; unequal degrees may give zero or unbounded behavior. AP problems ask you to evaluate end limits or compare relative growth. Divide by the highest power of $x$ to see which terms vanish, and do not claim the graph cannot intersect its asymptote. Dividing by the denominator's highest power makes every lower-degree term tend to zero and exposes the leading-term ratio. For a denominator degree larger than the numerator degree, the limit is zero.
   example:
-    prompt: "Evaluate lim as x approaches infinity of (3x^2+1)/(x^2-4) and state the horizontal asymptote."
+    prompt: "Evaluate $\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-4}$ and state the horizontal asymptote."
     solution: |-
-      Divide the numerator and denominator by x^2, the highest power: (3+1/x^2)/(1-4/x^2). As x grows without bound, both 1/x^2 and 4/x^2 approach zero. The quotient therefore approaches 3/1=3. The graph has horizontal asymptote y=3 as x approaches positive infinity. An asymptote describes limiting behavior; the graph may still cross that line at finite inputs.
+      Divide the numerator and denominator by $x^2$: $\frac{3+1/x^2}{1-4/x^2}$. As $x\to\infty$, both reciprocal-square terms approach zero, leaving $3/1=3$. Hence $\lim_{x\to\infty}\frac{3x^2+1}{x^2-4}=3$, and the graph has horizontal asymptote $y=3$ in the positive direction. The asymptote describes end behavior; it does not prohibit an intersection at a finite input.
+
+      The leading ratio is unchanged as $x$ tends to negative infinity because only even powers appear.

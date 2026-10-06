@@ -34,14 +34,16 @@ flashcards:
     back: "The derivative of $\\cos x$ is $-\\sin x$, with a negative sign."
 lesson:
   explanation: |-
-      The main idea is straightforward: The basic derivatives of sine, cosine, the exponential e^x, and the natural logarithm ln x are foundational rules. Their domains and signs still matter, especially for logarithms, which require positive inputs. Track the input, output, and known information so you can choose the right statement and conditions.
+      The basic derivatives are $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$, $(e^x)'=e^x$, and $(\ln x)'=1/x$ for $x>0$. The sine and cosine rules assume angles are measured in radians, as they are in calculus. The logarithm's domain restriction carries into the derivative.
 
-      Think of the idea this way: For e^x, the output's instantaneous growth rate matches its current size; sine and cosine trade roles as their waves change direction. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $h(x)=\sin x+e^x-\ln x$, termwise differentiation gives $h'(x)=\cos x+e^x-1/x$, with original domain $x>0$. Some limit quotients also match these derivative definitions.
 
-      A common misconception is that the derivative of cos x is positive sin x. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate these familiar functions or recognize a derivative limit in an expression. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      The minus sign in the cosine rule is easy to lose, and $(\ln x)'$ is not defined at $x=0$. AP prompts ask for derivatives, domains, or recognition of a derivative limit. Check the input domain before applying a rule and include a chain-rule factor if the trigonometric or exponential input is not just $x$. For radians, the sine and cosine derivative rules hold without an extra conversion factor. The logarithm rule is valid only for positive $x$ as written; derivatives of logarithms of absolute values have a different domain statement.
   example:
-    prompt: "Differentiate h(x)=sin(x)+e^x-ln(x) and state its domain."
+    prompt: "Differentiate $h(x)=\\\\sin x+e^x-\\\\ln x$ and state the domain on which the original function is defined."
     solution: |-
-      Differentiate each term: the derivative of sin(x) is cos(x), that of e^x is e^x, and that of -ln(x) is -1/x. So h'(x)=cos(x)+e^x-1/x. The original function requires x>0 because ln(x) is defined only for positive real inputs. Therefore the derivative formula applies on that domain. The negative sign on the cosine derivative rule does not apply here because the first term is sine.
+      Differentiate each term: $(\sin x)'=\cos x$, $(e^x)'=e^x$, and $(-\ln x)'=-1/x$. Thus $h'(x)=\cos x+e^x-1/x$. Since $\ln x$ requires $x>0$, the original function and derivative are considered on $(0,\infty)$. The cosine derivative's negative sign is irrelevant here because the original trigonometric term is sine. The logarithm also restricts the original function's domain.
+
+      For positive $x$, all four displayed terms are defined.
+
+      The domain follows from the original logarithm, not merely from inspecting the final derivative expression.

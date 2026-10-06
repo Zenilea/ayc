@@ -32,14 +32,16 @@ flashcards:
     back: "A power function $x^r$; sums and constant multiples extend it to polynomials built from powers."
 lesson:
   explanation: |-
-      The main idea is straightforward: The power rule differentiates x raised to a constant exponent r by bringing r down and reducing the exponent by one. Sum and constant multiple rules extend it to polynomials term by term. Track the input, output, and known information so you can choose the right statement and conditions.
+      The power rule states $\frac{d}{dx}x^r=rx^{r-1}$ for a constant exponent $r$ wherever the function is defined and differentiable. Combine it with constant-multiple and sum rules to differentiate polynomials term by term; a constant differentiates to zero.
 
-      Think of the idea this way: A derivative records the local slope contributed by each power; for a square, the slope grows in proportion to twice the input. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=4x^3-2x^2+5x-7$, the derivative is $12x^2-4x+5$. Each power contributes its coefficient times the old exponent, with the exponent reduced by one.
 
-      A common misconception is that the exponent stays unchanged after differentiating. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate a power or polynomial and interpret the resulting expression. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A common slip is forgetting to lower the exponent or differentiating a constant as itself. AP questions may ask for the derivative function, a value such as $f'(a)$, or a tangent slope. Preserve signs and coefficients term by term, and remember that the derivative's input is the same $x$ as in the original polynomial. For a negative exponent, the same power rule applies only where the original power function is defined. For noninteger $r$, the real domain of $x^r$ can restrict where the rule applies. The rule also covers negative integer powers on their domains, such as differentiating $x^{-2}$ for $x\ne0$.
   example:
-    prompt: "Differentiate f(x)=4x^3-2x^2+5x-7."
+    prompt: "Differentiate $f(x)=4x^3-2x^2+5x-7$."
     solution: |-
-      Apply the power rule to each term. The derivative of 4x^3 is 12x^2, the derivative of -2x^2 is -4x, and the derivative of 5x is 5. The constant -7 has derivative 0. Therefore f'(x)=12x^2-4x+5. The coefficient from each power multiplies its existing coefficient, and the exponent drops by one. This result gives the slope of the original polynomial at any input x.
+      Apply the power rule to each term: $\frac{d}{dx}(4x^3)=12x^2$, $\frac{d}{dx}(-2x^2)=-4x$, and $\frac{d}{dx}(5x)=5$. The constant term has derivative zero. Therefore $f'(x)=12x^2-4x+5$. The coefficient is multiplied by the exponent, and the exponent decreases by one; the minus sign on the quadratic term remains.
+
+      The result is a new function giving the original polynomial's slope at each input.
+
+      Checking at $x=1$ gives $f'(1)=12-4+5=13$, the slope of the polynomial at that input.

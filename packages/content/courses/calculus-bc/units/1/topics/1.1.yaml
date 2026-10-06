@@ -33,14 +33,14 @@ flashcards:
     back: "It may approach the instantaneous rate there, even though the average rate on the zero-width interval itself is undefined."
 lesson:
   explanation: |-
-      The main idea is straightforward: An instantaneous rate describes how quickly an output is changing at one input. We define it by looking at average rates over intervals that get closer to that input, then taking a limit. Track the input, output, and known information so you can choose the right statement and conditions.
+      An average rate of change is the change in a quantity divided by the change in its input over an interval. For position $s(t)$, it is $[s(t+h)-s(t)]/h$, measured in distance per time. An instantaneous rate is the limit of these average rates as the interval width $h$ approaches zero; the zero-width quotient itself is undefined.
 
-      Think of the idea this way: A car's average speed over a trip is distance divided by elapsed time; shrinking the time window around one moment reveals the car's speed at that moment. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For example, if $s(t)=t^2$, the average velocity from $t=2$ to $t=2+h$ is $[(2+h)^2-4]/h=4+h$. Letting $h$ approach zero gives $s'(2)=4$. Geometrically, each quotient is a secant-line slope, and its limit is the tangent-line slope.
 
-      A common misconception is that an instantaneous rate is just an average rate over a very short interval, since a short interval still has positive width. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to interpret a limit of secant slopes as a tangent slope or instantaneous rate. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A short interval only estimates the instantaneous rate; it does not equal the limit by definition. On the AP exam, expect a difference quotient, a table of shrinking intervals, or a graph of secants. Identify the input units and output units, and state the limiting rate with units such as meters per second. The quotient's units are output units divided by input units, and the derivative exists only when nearby secant slopes approach one finite value.
   example:
-    prompt: "A cyclist's position is given by s(t)=t^2 meters. Use average rates from t=2 to t=2+h to find the instantaneous velocity at t=2."
+    prompt: "A cyclist's position is $s(t)=t^2$ meters. Use the difference quotient to find the instantaneous velocity at $t=2$ seconds."
     solution: |-
-      The average velocity is [s(2+h)-s(2)]/h = [(2+h)^2-4]/h. Expand the numerator: 4+4h+h^2-4=4h+h^2, so the quotient is 4+h meters per second. As h approaches 0, this approaches 4 meters per second. Thus the instantaneous velocity at t=2 is 4 m/s. The limit uses nearby intervals; we never divide by a zero-width interval.
+      The average velocity from $2$ to $2+h$ is $\frac{s(2+h)-s(2)}{h}=\frac{(2+h)^2-4}{h}$. Expand and simplify: $\frac{4+4h+h^2-4}{h}=4+h$ meters per second, for $h\ne0$. Now take the limit as $h\to0$: $s'(2)=\lim_{h\to0}(4+h)=4$. The instantaneous velocity is $4$ meters per second. The average quotient is defined only for nonzero $h$; the limit describes what its values approach.
+
+      The units check is meters divided by seconds, and a nearby average is not itself the instantaneous rate.

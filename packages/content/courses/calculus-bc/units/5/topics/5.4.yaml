@@ -32,14 +32,16 @@ flashcards:
     back: "At critical points, where the derivative is zero or undefined."
 lesson:
   explanation: |-
-      The main idea is straightforward: The First Derivative Test classifies a critical point by checking how the derivative's sign changes across it. A positive-to-negative change gives a local maximum; negative-to-positive gives a local minimum. Track the input, output, and known information so you can choose the right statement and conditions.
+      The First Derivative Test classifies a critical number $c$ by the sign of $f'$ on either side. If $f'$ changes from positive to negative, $f$ rises then falls and has a local maximum. A negative-to-positive change gives a local minimum. If there is no sign change, this test gives no local extremum.
 
-      Think of the idea this way: A person walking uphill then downhill passes a local high point; downhill then uphill marks a local low point. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=x^2$, $f'(x)=2x$ is negative to the left of zero and positive to its right, so $x=0$ is a local minimum.
 
-      A common misconception is that a zero derivative by itself proves a local extremum. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to justify a local maximum or minimum by giving derivative signs on both sides. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A horizontal tangent alone does not prove an extremum; $x^3$ has $f'(0)=0$ but no sign change. AP prompts ask for justification, so show both signs or a sign chart and identify the resulting behavior. Critical numbers where the derivative is undefined may also be candidates if the function itself is defined there. A sign chart must test intervals on both sides, not just the derivative's value at the critical number. A critical point can be an endpoint of a restricted domain, but the usual two-sided First Derivative Test applies to interior points.
   example:
-    prompt: "Use the First Derivative Test to classify the critical point of f(x)=x^2 at x=0."
+    prompt: "Use the First Derivative Test to classify the critical number of $f(x)=x^2$ at $x=0$."
     solution: |-
-      The derivative is f'(x)=2x, so x=0 is a critical point. For x<0, f'(x)<0 and the function decreases toward 0. For x>0, f'(x)>0 and the function increases away from 0. The derivative changes from negative to positive, so the First Derivative Test classifies x=0 as a local minimum. The function value is f(0)=0.
+      Differentiate to get $f'(x)=2x$, so $x=0$ is critical. If $x<0$, then $f'(x)<0$ and the function decreases toward zero. If $x>0$, then $f'(x)>0$ and the function increases away from zero. The sign changes from negative to positive, so the First Derivative Test gives a local minimum at $x=0$, with value $f(0)=0$.
+
+      The function value at the critical number is zero.
+
+      The function decreases before the critical number and increases after it.

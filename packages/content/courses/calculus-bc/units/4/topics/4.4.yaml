@@ -32,14 +32,12 @@ flashcards:
     back: "Use the chain rule, and product or quotient rules when the relation calls for them."
 lesson:
   explanation: |-
-      The main idea is straightforward: Related rates connect quantities that change over time through an equation. Differentiate that relationship with respect to time, using the chain rule for every variable that depends on time. Track the input, output, and known information so you can choose the right statement and conditions.
+      Related rates connect quantities that change with time through an equation. Differentiate the relationship with respect to time before substituting the measurements at the instant. Every variable that depends on time needs a rate factor from the Chain Rule; for example, $A=\pi r^2$ gives $dA/dt=2\pi r\,dr/dt$.
 
-      Think of the idea this way: A circle's area and radius are linked; when the radius grows, the area rate depends on both the current radius and how quickly the radius is growing. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      The radius and area of a circle change together, much like a balloon's surface expanding as it inflates. The equation supplies the connection, while the known rate and current radius determine the other rate.
 
-      A common misconception is that differentiate with respect to the changing radius instead of time. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to set up related rates by differentiating a relationship before inserting instantaneous values. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not freeze variables by inserting the instant's values before differentiation. AP problems may involve geometry, moving objects, or fluid levels. Draw and label a diagram, write a constraint, differentiate in time, then substitute consistent instantaneous values. Keep units attached to rates and interpret a negative result as decrease in the chosen variable. Every rate in the differentiated equation is measured per the same time variable. If the geometry changes over time, all related rates in one equation must use the same time variable.
   example:
-    prompt: "A circle has area A=pi r^2. Write dA/dt in terms of r and dr/dt."
+    prompt: "A circle's area and radius satisfy $A=\\\\pi r^2$. Find $dA/dt$ in terms of $r$ and $dr/dt$."
     solution: |-
-      Differentiate both sides with respect to time t. Since r depends on t, the chain rule gives dA/dt=2 pi r dr/dt. The rate of area change is not simply 2 pi r; that is the derivative with respect to radius. Multiplication by dr/dt converts it to a rate per unit time. The relationship applies at any moment, with r and dr/dt evaluated at that moment when numerical values are supplied.
+      Both $A$ and $r$ depend on time. Differentiate $A=\pi r^2$ with respect to $t$: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}$ by the Chain Rule. The factor $dr/dt$ converts the derivative with respect to radius into a rate per unit time. For instance, if $r$ is in centimeters and $t$ in seconds, this expression has units of square centimeters per second. Substitute numerical values only after differentiating.

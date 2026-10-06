@@ -32,14 +32,12 @@ flashcards:
     back: "Context identifies which quantities the derivative compares and what its units mean."
 lesson:
   explanation: |-
-      The main idea is straightforward: Derivatives model rates beyond motion, including growth, cost, temperature, and fluid flow. A contextual derivative must be interpreted with the correct variables, units, sign, and meaning of the input value. Track the input, output, and known information so you can choose the right statement and conditions.
+      A derivative in a non-motion setting measures how a quantity such as cost, volume, or population changes with an input such as production, time, or concentration. Interpret $C'(q)$ as a local rate, with units of dollars per item when cost is dollars and production is items. Its sign says whether cost rises or falls as production changes.
 
-      Think of the idea this way: Marginal cost is the approximate added cost for one more item near a production level, similar to a local slope on a cost graph. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      If $C'(50)=12$, cost near 50 items changes by about $12\Delta q$ dollars for a small production change $\Delta q$. This is marginal cost, not the total cost at 50 items.
 
-      A common misconception is that a rate per item is the total cost. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to compute or interpret an applied rate of change and explain what its units mean. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      AP questions often ask for a derivative's meaning from a formula, table, or graph and require units plus contextual wording. Do not say the derivative is the total quantity, and do not extend a local approximation across a large change without justification. State the input level and distinguish exact instantaneous rate from an approximate change over a small interval. For a small input change, the derivative estimates the output change through $\Delta y\approx f'(a)\Delta x$.
   example:
-    prompt: "The cost C(q), in dollars, of producing q items has C'(50)=12. Interpret C'(50)."
+    prompt: "Cost $C(q)$ is in dollars and $q$ is the number of items. Interpret $C'(50)=12$."
     solution: |-
-      Near a production level of 50 items, total cost is increasing at about 12 dollars per additional item. The derivative's units are dollars per item because C is in dollars and q is in items. For a small increase of one item, the cost is approximately 12 dollars higher, but this is a local approximation, not a guarantee for large changes. The result describes the rate of cost change at q=50, not the cost itself.
+      At a production level of 50 items, cost is increasing at an instantaneous rate of 12 dollars per item. For a small increase $\Delta q$, the cost change is approximately $12\Delta q$ dollars. The derivative is not the cost at 50 items; it is the local rate at which that cost changes with production. Because $q$ is measured in items and $C$ in dollars, the derivative's units are dollars per item.

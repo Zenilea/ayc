@@ -32,14 +32,14 @@ flashcards:
     back: "The limit describes nearby behavior, while continuity also requires the function value to match it."
 lesson:
   explanation: |-
-      The main idea is straightforward: A discontinuity occurs when a function fails the requirements for continuity at an input. A removable break has a finite shared limit, a jump has unequal one-sided limits, and an infinite break has unbounded behavior. Track the input, output, and known information so you can choose the right statement and conditions.
+      A function is discontinuous at $c$ when continuity fails: $f(c)$ may be missing, the two-sided limit may fail to exist, or the limit may differ from $f(c)$. A removable discontinuity has a finite shared two-sided limit but a missing or mismatched point value. A jump has unequal finite one-sided limits; an infinite discontinuity has unbounded behavior near a vertical asymptote.
 
-      Think of the idea this way: A road can have a missing paving tile, a step between two heights, or a drop that descends without bound; the approaches on each side distinguish these patterns. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For example, if both one-sided limits at $2$ equal $3$ but $f(2)=7$, the break is removable: assigning $f(2)=3$ repairs continuity. If the sides instead approach $3$ and $5$, changing one point cannot repair the jump.
 
-      A common misconception is that every hole or break has the same type. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to classify a discontinuity by comparing one-sided limits and the function value. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not classify every hole or break as removable; compare the one-sided limits first. AP prompts ask you to name the type and support it with limit evidence, including the function value where relevant. A vertical asymptote is identified by unbounded one-sided behavior, whose signs can differ. To distinguish the types, first compare both one-sided limits, then compare their shared value with the function value.
   example:
-    prompt: "Suppose lim from the left as x approaches 2 of f(x)=3, lim from the right is 3, and f(2)=7. Classify the discontinuity."
+    prompt: "At $x=2$, suppose $\\lim_{x\\to2^-}f(x)=3$, $\\lim_{x\\to2^+}f(x)=3$, and $f(2)=7$. Classify the discontinuity and say how it could be repaired."
     solution: |-
-      The one-sided limits agree, so the two-sided limit exists and equals 3. But f(2)=7, which is not the limit. The function is therefore discontinuous at 2, and the break is removable: redefining f(2) as 3 would make it continuous if the nearby behavior stays the same. It is not a jump, because the one-sided limits agree, and it is not infinite, because the outputs remain bounded near 2.
+      The left- and right-hand limits agree, so $\lim_{x\to2}f(x)=3$. Since the defined value is $f(2)=7$, the function is not continuous there. This is a removable discontinuity: redefining $f(2)$ to be $3$ makes the point value match the existing limit. It is not a jump because the one-sided limits agree, and the finite limit rules out unbounded behavior at $2$.
+
+      Redefining only the point value repairs this removable break.

@@ -35,14 +35,14 @@ flashcards:
     back: "It can suggest the value approached near $c$, but an estimate alone does not establish the limit."
 lesson:
   explanation: |-
-      The main idea is straightforward: A limit describes the value a function's outputs approach as the input gets close to a target. The input need not equal the target, and the function may even be undefined there. Track the input, output, and known information so you can choose the right statement and conditions.
+      The statement $\lim_{x\to c}f(x)=L$ means that outputs can be made as close as desired to $L$ by taking inputs close enough to $c$, without requiring $x=c$. A two-sided limit exists only when the left-hand and right-hand limits both exist and equal the same finite value. The function value $f(c)$ may differ or may be missing.
 
-      Think of the idea this way: Walking toward a doorway describes your position as you approach it; the exact location assigned at the threshold does not change the direction from which you arrive. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For instance, $f(x)=(x^2-1)/(x-1)$ is undefined at $1$, but for nearby $x$ it simplifies to $x+1$. Therefore $\lim_{x\to1}f(x)=2$. The notation records nearby behavior, not substitution at the target.
 
-      A common misconception is that the limit must equal the function's value at the target. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to interpret limit notation, compare one-sided behavior, or estimate a value from a graph or table. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not conclude that a limit equals $f(c)$ unless continuity is established. AP questions ask you to interpret limit notation, distinguish one-sided from two-sided behavior, or estimate a limit from a representation. When the two one-sided limits disagree, or the values oscillate or grow without bound, the finite two-sided limit does not exist. One-sided notation such as $x\to c^-$ restricts inputs to the left, whereas $x\to c^+$ restricts them to the right.
   example:
-    prompt: "Let f(x)=(x^2-1)/(x-1) for x not equal to 1. State and evaluate the limit as x approaches 1."
+    prompt: "Let $f(x)=\\frac{x^2-1}{x-1}$ for $x\\ne1$. Evaluate $\\lim_{x\\to1}f(x)$ and explain why $f(1)$ is not needed."
     solution: |-
-      The notation lim as x approaches 1 of f(x) asks what outputs approach when inputs get close to 1, not what f(1) equals. For x not equal to 1, factor x^2-1=(x-1)(x+1), so f(x)=x+1 nearby. As x approaches 1, x+1 approaches 2. Therefore the limit is 2, even though the original formula is undefined at x=1. This is a two-sided limit because both sides approach the same value.
+      Factor the numerator: $x^2-1=(x-1)(x+1)$. For every $x\ne1$, cancellation gives $f(x)=x+1$. Thus, as $x$ approaches $1$, the outputs approach $1+1=2$, so $\lim_{x\to1}f(x)=2$. The original formula has no value at $x=1$, but a limit concerns nearby inputs. Cancellation is valid for those inputs and does not assign a value to the original function at $1$.
+
+      The graph could have a hole at $x=1$ without changing this limit.

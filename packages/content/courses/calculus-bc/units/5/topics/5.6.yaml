@@ -32,14 +32,16 @@ flashcards:
     back: "No. The concavity must change across the point."
 lesson:
   explanation: |-
-      The main idea is straightforward: Concavity describes how a graph bends. A positive second derivative means the first derivative is increasing and the graph is concave up; a negative second derivative means concave down. An inflection requires a change in concavity. Track the input, output, and known information so you can choose the right statement and conditions.
+      Concavity describes how a graph bends and is determined by the second derivative on intervals. If $f''(x)>0$, then $f'$ is increasing and the graph is concave up; if $f''(x)<0$, then $f'$ is decreasing and the graph is concave down. An inflection point occurs where concavity changes, not merely where $f''=0$.
 
-      Think of the idea this way: A bowl curves upward and a hilltop curves downward; the second derivative tracks how the slope changes as you move along the graph. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=x^3$, $f''(x)=6x$: negative for $x<0$ and positive for $x>0$. Concavity changes at $x=0$, so $(0,0)$ is an inflection point.
 
-      A common misconception is that f''(x)=0 alone guarantees an inflection point. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to use the second derivative to determine concavity and verify a concavity change. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A zero or undefined second derivative only gives a candidate. AP prompts ask for intervals of concavity or inflection points with justification. Make a sign chart for $f''$ and verify opposite signs across the candidate; include the point's coordinates when naming an inflection point. The function must be continuous at the proposed point for that point to be an inflection point on its graph. A candidate may occur where $f''$ is undefined as well as where it is zero. Concavity is an interval property, so test the sign of $f''$ on each region between its zeros and undefined inputs.
   example:
-    prompt: "Find the concavity intervals and inflection point of f(x)=x^3."
+    prompt: "Find the concavity intervals and inflection point of $f(x)=x^3$."
     solution: |-
-      The first derivative is f'(x)=3x^2 and the second derivative is f''(x)=6x. For x<0, f'' is negative, so f is concave down. For x>0, f'' is positive, so f is concave up. Concavity changes at x=0, making (0,f(0))=(0,0) an inflection point. Here f''(0)=0 helps locate a candidate, but the sign change is what justifies the inflection.
+      Compute $f'(x)=3x^2$ and $f''(x)=6x$. When $x<0$, $f''(x)<0$, so $f$ is concave down. When $x>0$, $f''(x)>0$, so it is concave up. The concavity changes at $x=0$; since $f(0)=0$, the inflection point is $(0,0)$. The zero of $f''$ locates the candidate, and the sign change verifies it.
+
+      The point lies on the graph because $f(0)=0$.
+
+      The graph passes continuously through the location where its bending changes.

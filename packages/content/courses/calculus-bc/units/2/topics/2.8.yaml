@@ -32,14 +32,14 @@ flashcards:
     back: "Differentiating both factors and multiplying their derivatives is not the product rule."
 lesson:
   explanation: |-
-      The main idea is straightforward: The product rule differentiates a product of two changing functions: differentiate the first while keeping the second, then add the first times the derivative of the second. Track the input, output, and known information so you can choose the right statement and conditions.
+      For differentiable factors $u$ and $v$, the product rule is $(uv)'=u'v+uv'$. Both contributions matter because either factor can change the product. This rule applies to products; it is not the product of the derivatives.
 
-      Think of the idea this way: For a rectangle whose length and width both change, the area changes from both dimensions, so tracking only one changing side misses part of the rate. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $y=x^2\sin x$, choose $u=x^2$ and $v=\sin x$. Then $y'=2x\sin x+x^2\cos x$. The two terms record the effect of changing the first factor and changing the second.
 
-      A common misconception is that the derivative of uv is simply u'v'. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to differentiate products without treating the factors as constants. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A frequent error is writing $u'v'$ or differentiating only one factor. AP questions may combine the product rule with the chain rule when one factor is nested. Mark the factors first, then compute each derivative while leaving the other factor unchanged in its corresponding term. If one factor is itself composite, apply the Chain Rule inside its term of the product-rule sum. For $x\sin(x^2)$, the product rule also needs the inner factor $2x$. Each product-rule term retains one original factor, which is why multiplying $u'$ by $v'$ gives the wrong result.
   example:
-    prompt: "Differentiate y=x^2 sin(x)."
+    prompt: "Differentiate $y=x^2\\\\sin x$ using the product rule."
     solution: |-
-      Set u=x^2 and v=sin(x). Then u'=2x and v'=cos(x). The product rule gives y'=u'v+uv'=(2x)sin(x)+x^2 cos(x). Both terms are needed because each factor changes with x. Multiplying the separate derivatives, 2x cos(x), would omit the ways changes in either factor affect the product. This conclusion follows from the stated definition and conditions, so it answers the question rather than only reporting an intermediate calculation. Check the sign and units in context before moving on.
+      Let $u=x^2$ and $v=\sin x$. Then $u'=2x$ and $v'=\cos x$. Apply $(uv)'=u'v+uv'$: $y'=2x\sin x+x^2\cos x$. Both terms are necessary because both factors vary with $x$. The product $u'v'$ would omit how each original factor scales the other's change. Evaluate each factor's derivative before combining the two terms. If evaluated at $x=1$, the slope is $2\sin(1)+\cos(1)$.
+
+      The first term comes from changing $x^2$; the second comes from changing sine.

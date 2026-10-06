@@ -32,14 +32,12 @@ flashcards:
     back: "They state what is changing and how much output changes per unit of input."
 lesson:
   explanation: |-
-      The main idea is straightforward: A derivative in context is the instantaneous rate at which a measured output changes as an input changes. Its units are output units divided by input units, and its sign describes direction of change. Track the input, output, and known information so you can choose the right statement and conditions.
+      A derivative in an application is the instantaneous rate of change of an output with respect to an input. Its units are output units divided by input units, and its sign indicates whether the output is increasing or decreasing as the input increases. The value $H'(4)=1.8$ for height in centimeters and time in days means height is rising at 1.8 centimeters per day at day four.
 
-      Think of the idea this way: If a tank's volume is measured in liters and time in minutes, its derivative is a flow rate in liters per minute. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For a small change $\Delta t$, the estimate $\Delta H\approx H'(4)\Delta t$ gives the local change. This approximation is useful only near the stated input.
 
-      A common misconception is that a derivative's units are the same as the original quantity. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to interpret a derivative with sign, units, and a sentence tied to the context. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not interpret a rate as the quantity itself or as a total change over a long interval. AP prompts ask you to translate a derivative value into context, often from a table or graph. Name the changing quantity, the instant or input, the direction, and the compound units; a bare number such as $1.8$ leaves the meaning ambiguous.
   example:
-    prompt: "A plant's height H(t), in centimeters, satisfies H'(4)=1.8 where t is in days. Interpret this value."
+    prompt: "A plant's height $H(t)$ is measured in centimeters and $t$ in days. Interpret $H'(4)=1.8$."
     solution: |-
-      At day 4, the plant's height is increasing at an instantaneous rate of 1.8 centimeters per day. The positive sign means height is rising at that moment. The units come from centimeters for H divided by days for t. This does not say the plant gained exactly 1.8 centimeters over all of day 4; it describes the rate at one instant. Keep the quantity and time attached to the number.
+      At $t=4$ days, the plant's height is increasing at an instantaneous rate of $1.8$ centimeters per day. The positive derivative indicates growth at that moment. The units come from centimeters divided by days. This does not mean the plant gained exactly $1.8$ centimeters over the entire fourth day; it is a rate at one input. For a small time change near day four, the height change is approximately $1.8\Delta t$ centimeters.

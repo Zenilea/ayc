@@ -33,14 +33,14 @@ flashcards:
     back: "An absolute extremum is largest or smallest on the whole interval or domain under consideration; a local one is compared with nearby values."
 lesson:
   explanation: |-
-      The main idea is straightforward: A critical point is an input in the domain where the derivative is zero or does not exist. On a closed interval, continuity guarantees absolute maximum and minimum values, while critical points alone need not be extrema. Track the input, output, and known information so you can choose the right statement and conditions.
+      The Extreme Value Theorem guarantees an absolute maximum and minimum when a function is continuous on a closed interval $[a,b]$. A critical number is an input in the domain where $f'(x)=0$ or $f'$ does not exist. Critical numbers can be extrema, but some, such as $x=0$ for $x^3$, are not.
 
-      Think of the idea this way: A hike's highest point may be a flat summit, a sharp corner, or an endpoint; critical points and boundaries are all candidates to examine. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      On a closed interval, check function values at interior critical numbers and both endpoints. For $f(x)=x^3$ on $[-1,1]$, the candidates are $-1,0,1$ and their values are $-1,0,1$; the endpoints give the absolute extrema.
 
-      A common misconception is that every critical point must be a local maximum or minimum. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to apply the Extreme Value Theorem's conditions and identify critical inputs. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not assume every critical point is a local extremum, or use the theorem when the interval is open or continuity fails. AP questions ask you to state the theorem's conclusion and identify candidates. The EVT guarantees existence, while comparing candidate values determines where the extrema occur. The derivative may be undefined only if the original function value still exists, as required for a critical number. Critical numbers must be in the function's domain; a hole is not a critical point because no function value exists there.
   example:
-    prompt: "For f(x)=x^3 on [-1,1], identify its critical point and its absolute extrema."
+    prompt: "For $f(x)=x^3$ on $[-1,1]$, identify its critical number and absolute extrema."
     solution: |-
-      The polynomial is continuous on the closed interval, so the Extreme Value Theorem guarantees an absolute maximum and minimum. Its derivative is f'(x)=3x^2, which is zero at x=0, the only interior critical point. Evaluate f at -1, 0, and 1: the values are -1, 0, and 1. Thus the absolute minimum is -1 at x=-1 and the absolute maximum is 1 at x=1. The critical point is not an extremum.
+      The function is continuous on the closed interval, so the Extreme Value Theorem guarantees an absolute maximum and minimum. Since $f'(x)=3x^2$, the interior critical number is $x=0$. Evaluate all candidates: $f(-1)=-1$, $f(0)=0$, and $f(1)=1$. Thus the absolute minimum is $-1$ at $x=-1$, and the absolute maximum is $1$ at $x=1$. The critical number itself is neither extremum.
+
+      The interval endpoints are included in the comparison.

@@ -32,14 +32,16 @@ flashcards:
     back: "Find the corresponding input $f^{-1}(x)$, evaluate $f' $ there, then take its reciprocal."
 lesson:
   explanation: |-
-      The main idea is straightforward: An inverse function reverses the input-output roles of a one-to-one function. Its derivative at an output is the reciprocal of the original derivative at the corresponding input, when that derivative is nonzero. Track the input, output, and known information so you can choose the right statement and conditions.
+      If a differentiable one-to-one function $f$ has an inverse and $f'(a)\ne0$, then $(f^{-1})'(f(a))=1/f'(a)$. Equivalently, $(f^{-1})'(x)=1/f'(f^{-1}(x))$. The input to the inverse is an output of the original function, so finding the corresponding original input is essential.
 
-      Think of the idea this way: If a machine converts input to output at a known local rate, reversing the machine swaps the roles of input and output, so the local rate is reciprocal. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      If $f(2)=5$ and $f'(2)=4$, then $(f^{-1})'(5)=1/4$. The inverse reverses the local input and output changes, so its slope is reciprocal.
 
-      A common misconception is that the inverse derivative is 1/f'(x) without first finding the matching original input. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to use the inverse-function derivative formula and locate the corresponding point. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not plug $5$ directly into $f'$ in this example; the matching original input is $2$. AP questions often give a point and derivative for $f$, then ask for the inverse derivative at the swapped coordinate. Verify the relevant derivative is nonzero before taking its reciprocal. The inverse derivative is undefined when the original local slope is zero, matching the inverse's vertical tangent. The formula follows by differentiating $f(f^{-1}(x))=x$ with the Chain Rule. The horizontal and vertical coordinates switch roles between a function point and its inverse point. When $f'(a)=0$, the inverse derivative formula cannot give a finite reciprocal slope.
   example:
-    prompt: "If f(2)=5 and f'(2)=4, find (f inverse)'(5)."
+    prompt: "Given $f(2)=5$ and $f'(2)=4$, find $(f^{-1})'(5)$."
     solution: |-
-      The inverse sends 5 back to 2, so the matching input is f inverse(5)=2. The formula is (f inverse)'(x)=1/f'(f inverse(x)). Therefore (f inverse)'(5)=1/f'(2)=1/4. The value 5 is the input to the inverse but corresponds to 2 in the original function. The original derivative is nonzero, so the reciprocal formula applies.
+      Because $f(2)=5$, the inverse satisfies $f^{-1}(5)=2$. Apply the inverse derivative formula: $(f^{-1})'(5)=1/f'(f^{-1}(5))=1/f'(2)=1/4$. The function's input-output pair reverses from $(2,5)$ to $(5,2)$, and the derivative is the reciprocal of the original slope. Since $f'(2)=4\ne0$, the formula applies. The reciprocal uses the slope at the matching original input.
+
+      The inverse input $5$ corresponds specifically to the original input $2$.
+
+      Geometrically, a slope of four for $f$ becomes a slope of one quarter for its inverse.

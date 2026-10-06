@@ -32,14 +32,14 @@ flashcards:
     back: "The tangent slope is inferred from a visual graph, whose scale and resolution limit precision."
 lesson:
   explanation: |-
-      The main idea is straightforward: A derivative can be estimated from a graph by reading the tangent slope or from a table by using nearby difference quotients. Such estimates depend on scale and available data. Track the input, output, and known information so you can choose the right statement and conditions.
+      A derivative read from a graph is the slope of the tangent at the requested point. From a table, estimate it with nearby secant slopes, preferably using inputs on either side: $[f(a+h)-f(a-h)]/(2h)$. The closer the inputs, the more local the estimate may be, but rounding and curvature affect accuracy.
 
-      Think of the idea this way: To estimate a road's slope at one location, compare nearby elevation changes over short distances; farther-apart measurements average over changing terrain. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      If $f(2.9)=8.41$ and $f(3.1)=9.61$, a centered estimate at $3$ is $(9.61-8.41)/(3.1-2.9)=6$. This approximates $f'(3)$.
 
-      A common misconception is that the slope between distant points is automatically the derivative at the center. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to estimate a derivative from a graph or numerical data and explain the approximation. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not report a secant slope as an exact derivative unless the function behavior justifies it. AP questions may ask you to estimate a tangent slope graphically or numerically and interpret the sign. Read axis scales carefully, use units of output per input, and distinguish a positive slope from a positive function value. A tangent drawn on a graph has slope rise over run, so respect the graph's horizontal and vertical scale. If the graph gives a tangent line directly, use two readable points on that line rather than nearby points on the curve.
   example:
-    prompt: "A table gives f(2.9)=8.41 and f(3.1)=9.61. Estimate f'(3) with a centered difference quotient."
+    prompt: "A table gives $f(2.9)=8.41$ and $f(3.1)=9.61$. Estimate $f'(3)$ with a centered difference quotient and explain its status."
     solution: |-
-      Use the nearby values on opposite sides of 3: [f(3.1)-f(2.9)]/(3.1-2.9)=(9.61-8.41)/0.2=1.20/0.2=6. Thus f'(3) is approximately 6. This centered secant slope estimates the tangent slope near the middle input. It is an estimate because the table does not show every nearby value or prove that the slopes have settled to an exact limit.
+      Use the two inputs equally spaced around $3$: $\frac{f(3.1)-f(2.9)}{3.1-2.9}=\frac{9.61-8.41}{0.2}=\frac{1.20}{0.2}=6$. Thus $f'(3)$ is approximately $6$. This is the slope of a secant through nearby table values and estimates the tangent slope. It is not an exact derivative unless additional information establishes that the secant slopes approach exactly that value.
+
+      The symmetric inputs center the secant at three, reducing bias from using only one side.

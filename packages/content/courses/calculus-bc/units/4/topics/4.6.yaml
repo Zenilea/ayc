@@ -32,14 +32,16 @@ flashcards:
     back: "The function value $f(a)$ and tangent slope $f'(a)$."
 lesson:
   explanation: |-
-      The main idea is straightforward: A linearization uses a function's tangent line near a known input to approximate nearby values. The estimate is strongest close to the tangency point; concavity indicates whether the tangent lies above or below the curve nearby. Track the input, output, and known information so you can choose the right statement and conditions.
+      A function differentiable at $a$ is locally approximated by its tangent line, called the linearization: $L(x)=f(a)+f'(a)(x-a)$. For inputs close to $a$, use $f(x)\approx L(x)$. The estimate improves as $x$ approaches $a$; concavity determines whether the tangent generally lies above or below the curve nearby.
 
-      Think of the idea this way: A small section of a curved road looks nearly straight when viewed close up, so its tangent line can estimate nearby positions. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=\sqrt{x}$ at $a=4$, $f(4)=2$ and $f'(4)=1/4$, so $L(x)=2+(x-4)/4$. This gives $\sqrt{4.1}\approx2.025$. Since $f''(x)<0$ near 4, the tangent line overestimates the function.
 
-      A common misconception is that the tangent-line estimate is exact far from the base point. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to build a local linear model and use it to approximate a nearby function value. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      A linearization is not an exact identity except at the base point for a nonlinear function. AP questions ask for a nearby estimate, differential, or error direction. Choose a nearby point with known function and derivative values, and do not use the approximation far from that point without evidence. Concave up curves lie above their tangent locally, while concave down curves lie below. The linearization error grows as you move away from $a$, so a nearby input is central to the method. This estimate uses the derivative at the base point, not at the nearby target input.
   example:
-    prompt: "Use linearization at x=4 to estimate sqrt(4.1)."
+    prompt: "Use the linearization of $f(x)=\\\\sqrt{x}$ at $a=4$ to estimate $\\\\sqrt{4.1}$ and state the error direction."
     solution: |-
-      Let f(x)=sqrt(x), choose a=4, and compute f(4)=2 and f'(x)=1/(2sqrt(x)), so f'(4)=1/4. The linearization is L(x)=2+(1/4)(x-4). Thus sqrt(4.1) is approximately L(4.1)=2+0.025=2.025. Since f''(x)=-1/(4x^(3/2)) is negative near 4, the graph is concave down and the tangent line slightly overestimates the function nearby.
+      Compute $f(4)=2$ and $f'(x)=1/(2\sqrt{x})$, so $f'(4)=1/4$. The linearization is $L(x)=2+\frac14(x-4)$. Then $\sqrt{4.1}\approx L(4.1)=2+\frac14(0.1)=2.025$. Since $f''(x)=-1/(4x^{3/2})<0$ near 4, the graph is concave down and the tangent line lies above it locally; the estimate is an overestimate.
+
+      The approximation is local, so the tangent slope is taken at four.
+
+      The actual value is slightly below $2.025$ because the square-root graph is concave down.

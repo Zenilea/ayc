@@ -32,14 +32,14 @@ flashcards:
     back: "Concave up near a horizontal tangent indicates a local minimum; concave down indicates a local maximum."
 lesson:
   explanation: |-
-      The main idea is straightforward: At a critical input c where f'(c)=0, the Second Derivative Test uses concavity: f''(c)>0 indicates a local minimum and f''(c)<0 a local maximum. If f''(c)=0, this test is inconclusive. Track the input, output, and known information so you can choose the right statement and conditions.
+      At an interior critical number $c$ with $f'(c)=0$, the Second Derivative Test says: if $f''(c)>0$, $f$ has a local minimum; if $f''(c)<0$, it has a local maximum. The test requires the second derivative to exist near $c$. If $f''(c)=0$ or is undefined, the test is inconclusive.
 
-      Think of the idea this way: A horizontal tangent at the bottom of a bowl has upward concavity, while one at the top of a hill has downward concavity. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+      For $f(x)=x^2-6x+5$, $f'(x)=2x-6$ gives $c=3$, and $f''(3)=2>0$, so there is a local minimum at $(3,-4)$.
 
-      A common misconception is that f''(c)=0 means there is no local extremum. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
-
-      On the AP exam, this topic tends to appear as a request to classify a critical point with the second derivative and recognize inconclusive cases. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+      Do not interpret an inconclusive result as evidence that no extremum exists. For $x^4$, both derivatives in the test vanish at zero, yet there is a minimum. AP questions ask for classification and often contrast this test with the First Derivative Test. Check $f'(c)=0$ and report inconclusive when its condition fails. When the test is inconclusive, use a first-derivative sign chart or another valid argument. The Second Derivative Test classifies a local extremum, not whether it is absolute on the entire domain. The First Derivative Test remains available when the second derivative is zero.
   example:
-    prompt: "Use the Second Derivative Test to classify the critical point of f(x)=x^2-6x+5."
+    prompt: "Use the Second Derivative Test to classify the critical point of $f(x)=x^2-6x+5$."
     solution: |-
-      Differentiate: f'(x)=2x-6, so the critical input is x=3. The second derivative is f''(x)=2, which is positive at 3. The Second Derivative Test therefore gives a local minimum at x=3. Its value is f(3)=9-18+5=-4, so the point is (3,-4). A zero second derivative would require another method rather than proving the absence of an extremum.
+      Differentiate: $f'(x)=2x-6$, so the critical number is $x=3$. The second derivative is $f''(x)=2$, hence $f''(3)>0$. The Second Derivative Test classifies $x=3$ as a local minimum. Its function value is $f(3)=9-18+5=-4$, so the point is $(3,-4)$. The test applies because the first derivative vanishes and the second derivative is positive there.
+
+      The function value confirms the location of the minimum on the graph.
