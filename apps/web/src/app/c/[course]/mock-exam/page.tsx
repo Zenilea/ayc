@@ -4,9 +4,11 @@ import { getCourse, type Course } from '@ayc/content';
 import { activeMockExam, ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
+  estimateApScore,
   loadMockBank,
   mockExamExpired,
   safeExamPayload,
+  scoreAnswers,
 } from '@/lib/mock-exam';
 import {
   MockExamLauncher,
@@ -44,6 +46,19 @@ function mockExamCrumbs(
           : 'Course challenge',
   });
   return items;
+}
+
+function historyHref(
+  course: string,
+  id: string,
+  submittedAt: Date | null,
+  kind: string,
+  unit: number | null,
+) {
+  if (submittedAt) return `/c/${course}/mock-exam/${id}`;
+  if (kind === 'unit') return `/c/${course}/mock-exam?kind=unit&unit=${unit}`;
+  if (kind === 'challenge') return `/c/${course}/mock-exam?kind=challenge`;
+  return `/c/${course}/mock-exam`;
 }
 
 export default async function MockExamPage({
@@ -94,6 +109,7 @@ export default async function MockExamPage({
             kind: active.kind as 'mock' | 'unit' | 'challenge',
             questions: safeExamPayload(active.questionIds, bank.byId),
             answers: active.answers,
+            answerSequences: active.answerSequences,
             flags: active.flags,
             deadlineAt: active.deadlineAt,
             startedAt: active.startedAt,
@@ -152,31 +168,59 @@ export default async function MockExamPage({
             Recent exams
           </h2>
           <ul className="divide-y divide-line rounded-panel border border-line bg-paper px-4">
-            {history.slice(0, 5).map((exam) => (
-              <li
-                key={exam.id}
-                className="flex min-h-12 flex-wrap items-center justify-between gap-2 py-3"
-              >
-                <span>
-                  {exam.kind === 'unit'
-                    ? `Unit ${exam.unit} test`
-                    : exam.kind === 'challenge'
-                      ? 'Course challenge'
-                      : 'Mock exam'}{' '}
-                  · {new Date(exam.startedAt).toLocaleDateString()}
-                </span>
-                <Link
-                  className="font-semibold underline"
-                  href={
-                    exam.submittedAt
-                      ? `/c/${slug}/mock-exam/${exam.id}`
-                      : `/c/${slug}/mock-exam${exam.kind === 'unit' ? `?kind=unit&unit=${exam.unit}` : exam.kind === 'challenge' ? '?kind=challenge' : ''}`
-                  }
+            {history.slice(0, 5).map((exam) => {
+              const score = exam.submittedAt
+                ? (exam.correct ??
+                  scoreAnswers(
+                    exam.questionIds,
+                    exam.answers,
+                    bank.byId,
+                    course,
+                  ).correct)
+                : null;
+              const estimate =
+                exam.kind === 'mock' && score !== null
+                  ? estimateApScore(course, score / exam.total)
+                  : null;
+              return (
+                <li
+                  key={exam.id}
+                  className="flex min-h-12 flex-wrap items-center justify-between gap-2 py-3"
                 >
-                  {exam.submittedAt ? 'View report' : 'Resume'}
-                </Link>
-              </li>
-            ))}
+                  <div>
+                    {exam.kind === 'unit'
+                      ? `Unit ${exam.unit} test`
+                      : exam.kind === 'challenge'
+                        ? 'Course challenge'
+                        : 'Mock exam'}{' '}
+                    <p className="mt-1 text-sm text-muted">
+                      {new Date(exam.startedAt).toLocaleDateString()}
+                      {score !== null && (
+                        <>
+                          {' '}
+                          · {score} of {exam.total} correct
+                        </>
+                      )}
+                      {estimate !== null && (
+                        <> · AP estimate {estimate} out of 5</>
+                      )}
+                    </p>
+                  </div>
+                  <Link
+                    className="font-semibold underline"
+                    href={historyHref(
+                      slug,
+                      exam.id,
+                      exam.submittedAt,
+                      exam.kind,
+                      exam.unit,
+                    )}
+                  >
+                    {exam.submittedAt ? 'View report' : 'Resume'}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

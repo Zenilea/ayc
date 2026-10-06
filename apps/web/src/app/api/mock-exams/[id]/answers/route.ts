@@ -18,7 +18,7 @@ export async function POST(
   );
   if (!parsed.success)
     return Response.json({ error: 'Invalid answer' }, { status: 400 });
-  const { questionId, answer } = parsed.data;
+  const { questionId, answer, sequence } = parsed.data;
   const user = await ensureUser(await identity(request));
   const exam = await mockExamById(user.id, id);
   if (!exam) return Response.json({ error: 'Exam not found' }, { status: 404 });
@@ -36,8 +36,14 @@ export async function POST(
     ?.options?.some((item) => item.key === answer);
   if (!option)
     return Response.json({ error: 'Invalid option' }, { status: 400 });
-  const saved = await saveMockExamAnswer(user.id, id, questionId, answer);
-  return saved
+  const saved = await saveMockExamAnswer(
+    user.id,
+    id,
+    questionId,
+    answer,
+    sequence,
+  );
+  return saved || sequence !== undefined
     ? Response.json({ ok: true })
     : Response.json({ error: 'Exam not found' }, { status: 404 });
 }

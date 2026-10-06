@@ -41,6 +41,13 @@ async function openPractice(
 ) {
   await gotoReady(page, url(topic));
   await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
+  console.info(
+    'fresh practice page height',
+    await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      height: document.documentElement.scrollHeight,
+    })),
+  );
 }
 
 test('a practice page renders the bank with eight multiple-choice and two free-response items', async ({
@@ -57,10 +64,11 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
     page.getByRole('heading', { name: 'Free response' }),
   ).toBeVisible();
   await expect(page.getByText('10 questions')).toBeVisible();
-  await expect(page.locator('input[type="radio"]')).toHaveCount(32);
+  await expect(page.locator('input[type="radio"]')).toHaveCount(4);
   await expect(
     page.locator('textarea[placeholder="Write your working here."]'),
-  ).toHaveCount(2);
+  ).toHaveCount(0);
+  await expect(page.getByText('Question 1 of 10')).toBeVisible();
   await expect(page.getByText('0 answered')).toBeVisible();
 });
 
@@ -89,9 +97,7 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${mcq.answer}"]`).check(),
   );
-  await expect(
-    firstItem.getByText('Correct. Read the notes above, then carry on.'),
-  ).toBeVisible();
+  await expect(firstItem.getByText('Correct.', { exact: true })).toBeVisible();
   await expect(firstItem.getByText(keyed)).toBeVisible();
 
   // Once answered, a reload may show that question's reveal, and only that one.
@@ -100,7 +106,7 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   expect(after).not.toContain(criterion);
 });
 
-test('picking a wrong answer reveals the key and every rationale', async ({
+test('picking a wrong answer reveals the key and offers every rationale', async ({
   page,
 }) => {
   await openPractice(page, '1.2');
@@ -121,7 +127,10 @@ test('picking a wrong answer reveals the key and every rationale', async ({
   ).toBeVisible();
   await expect(firstItem.getByText('Your answer')).toBeVisible();
   await expect(firstItem.getByText('Correct answer')).toBeVisible();
-  // Every option gets a rationale once the item is answered.
+  await expect(firstItem.locator('fieldset p')).toHaveCount(2);
+  await firstItem
+    .getByRole('button', { name: 'Show all explanations' })
+    .click();
   await expect(firstItem.locator('fieldset p')).toHaveCount(4);
   await expect(page.getByText('1 answered')).toBeVisible();
 });
@@ -131,15 +140,15 @@ test('an answer persists across a reload with its own choice and rationale', asy
 }) => {
   await openPractice(page, '1.3');
   const firstItem = page.locator('article').first();
-  await saveAfter(page, () => firstItem.getByRole('radio').first().check());
+  await saveAfter(page, () =>
+    firstItem.locator('input[type="radio"][value="A"]').check(),
+  );
   const savedKey = await firstItem
     .locator('input:checked')
     .getAttribute('value');
   expect(savedKey).toBeTruthy();
   await expect(
-    firstItem.getByText(
-      /^(Correct\. Read the notes|Not quite\. The answer is [A-D]\.)/,
-    ),
+    firstItem.getByText(/^(Correct\.|Not quite\. The answer is [A-D]\.)/),
   ).toBeVisible();
 
   await reloadReady(page);
@@ -152,7 +161,7 @@ test('an answer persists across a reload with its own choice and rationale', asy
   await expect(
     firstItem.locator(`input[type="radio"][value="${savedKey}"]`),
   ).toBeChecked();
-  await expect(firstItem.locator('fieldset p')).toHaveCount(4);
+  await expect(firstItem.locator('fieldset p')).toHaveCount(2);
   await expect(firstItem.getByRole('radio').nth(1)).toBeDisabled();
 });
 
@@ -160,6 +169,7 @@ test('a free-response answer can be checked against the rubric', async ({
   page,
 }) => {
   await openPractice(page, '1.4');
+  await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -187,6 +197,7 @@ test('check later saves a free-response answer without revealing the rubric', as
   page,
 }) => {
   await openPractice(page, '1.5');
+  await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -209,6 +220,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   page,
 }) => {
   await openPractice(page, '1.6');
+  await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -220,6 +232,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   );
 
   await reloadReady(page);
+  await page.getByRole('checkbox', { name: 'All questions' }).check();
   const reloaded = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -271,10 +284,10 @@ test('the topic call to action reports progress once a question is answered', as
   const topicUrl = '/c/psychology/u/2/t/2.4';
   await openPractice(page, '2.4');
   const firstItem = page.locator('article').first();
-  await saveAfter(page, () => firstItem.getByRole('radio').first().check());
-  await expect(
-    firstItem.getByText(/^(Correct\. Read the notes|Not quite\.)/),
-  ).toBeVisible();
+  await saveAfter(page, () =>
+    firstItem.locator('input[type="radio"][value="A"]').check(),
+  );
+  await expect(firstItem.getByText(/^(Correct\.|Not quite\.)/)).toBeVisible();
 
   await gotoReady(page, topicUrl);
   await expect(
@@ -349,7 +362,11 @@ test('the course page reports real progress instead of a hardcoded zero', async 
 
   await openPractice(page, '4.1');
   await saveAfter(page, () =>
-    page.locator('article').first().getByRole('radio').first().check(),
+    page
+      .locator('article')
+      .first()
+      .locator('input[type="radio"][value="A"]')
+      .check(),
   );
   await gotoReady(page, courseUrl);
 
@@ -370,7 +387,11 @@ test('the learning overview lists started courses and keeps the rest reachable',
 }) => {
   await openPractice(page, '4.2');
   await saveAfter(page, () =>
-    page.locator('article').first().getByRole('radio').first().check(),
+    page
+      .locator('article')
+      .first()
+      .locator('input[type="radio"][value="A"]')
+      .check(),
   );
 
   await gotoReady(page, '/me');
@@ -396,7 +417,11 @@ test('the home page offers a real place to resume instead of a promise', async (
 }) => {
   await openPractice(page, '4.3');
   await saveAfter(page, () =>
-    page.locator('article').first().getByRole('radio').first().check(),
+    page
+      .locator('article')
+      .first()
+      .locator('input[type="radio"][value="A"]')
+      .check(),
   );
 
   await gotoReady(page, '/');

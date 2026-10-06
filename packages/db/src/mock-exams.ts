@@ -99,18 +99,34 @@ export async function saveMockExamAnswer(
   id: string,
   questionId: string,
   answer: string,
+  sequenceOrDb?: number | AycDb,
   db?: AycDb,
 ) {
-  const database = db ?? (await getDb());
+  const sequence = typeof sequenceOrDb === 'number' ? sequenceOrDb : undefined;
+  const database =
+    (typeof sequenceOrDb === 'number' ? db : sequenceOrDb) ?? (await getDb());
   const patch = JSON.stringify({ [questionId]: answer });
+  const sequencePatch = JSON.stringify({ [questionId]: sequence });
   const [row] = await database
     .update(mockExams)
-    .set({ answers: sql`${mockExams.answers} || ${patch}::jsonb` })
+    .set({
+      answers: sql`${mockExams.answers} || ${patch}::jsonb`,
+      ...(sequence === undefined
+        ? {}
+        : {
+            answerSequences: sql`${mockExams.answerSequences} || ${sequencePatch}::jsonb`,
+          }),
+    })
     .where(
       and(
         eq(mockExams.id, id),
         eq(mockExams.userId, userId),
         isNull(mockExams.submittedAt),
+        ...(sequence === undefined
+          ? []
+          : [
+              sql`coalesce((${mockExams.answerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
+            ]),
       ),
     )
     .returning();

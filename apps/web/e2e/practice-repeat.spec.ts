@@ -20,7 +20,7 @@ test('practice can be repeated with shuffled options while saved attempts remain
     .allTextContents();
 
   await saveAfter(page, () =>
-    question.locator('input[type="radio"]').first().check(),
+    question.locator('input[type="radio"][value="A"]').check(),
   );
   const correctKey = await question
     .locator('label')
@@ -33,7 +33,9 @@ test('practice can be repeated with shuffled options while saved attempts remain
 
   await expect(page.getByText('0 answered')).toBeVisible();
   const repeatedQuestion = set.locator('article').first();
-  await expect(repeatedQuestion.getByRole('radio').first()).toBeEnabled();
+  await expect(
+    repeatedQuestion.locator('input[type="radio"][value="A"]'),
+  ).toBeEnabled();
   const repeatedOrder = await repeatedQuestion
     .locator('[data-option-letter]')
     .allTextContents();
@@ -95,8 +97,8 @@ test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
   await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
   const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
-  await set.getByLabel('One question at a time').check();
-  await set.getByLabel('1-4 answer shortcuts').check();
+  await expect(set.getByLabel('All questions')).not.toBeChecked();
+  await expect(set.getByLabel('Keyboard answer shortcuts')).toBeChecked();
 
   const saved = page.waitForResponse(
     (response) =>
@@ -104,6 +106,7 @@ test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
       response.request().method() === 'POST',
   );
   await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
   expect((await saved).status()).toBe(201);
   await expect(page.getByText('1 answered')).toBeVisible();
   await expect(set.getByText('Question 1 of 10')).toBeVisible();

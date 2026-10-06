@@ -42,6 +42,7 @@ async function started(user: string) {
       id: string;
       questions: { id: string; options: { key: string }[] }[];
       answers: Record<string, string>;
+      answerSequences: Record<string, number>;
       deadlineAt: string;
       serverNow: string;
     },
@@ -92,6 +93,42 @@ describe('mock exam routes', () => {
         0,
       ),
     ).toBe(1);
+  });
+
+  it('ignores an out-of-order stale answer save for the same question', async () => {
+    const user = email();
+    const { data } = await started(user);
+    const item = data.questions[0]!;
+    const newerKey = item.options[1]!.key;
+    const olderKey = item.options[0]!.key;
+    const params = { params: Promise.resolve({ id: data.id }) };
+
+    const newer = await answer(
+      request(`/api/mock-exams/${data.id}/answers`, user, {
+        questionId: item.id,
+        answer: newerKey,
+        sequence: 2,
+      }),
+      params,
+    );
+    const stale = await answer(
+      request(`/api/mock-exams/${data.id}/answers`, user, {
+        questionId: item.id,
+        answer: olderKey,
+        sequence: 1,
+      }),
+      params,
+    );
+
+    expect(newer.status).toBe(200);
+    expect(stale.status).toBe(200);
+    const owner = await ensureUser(user);
+    expect((await mockExamById(owner.id, data.id))?.answers[item.id]).toBe(
+      newerKey,
+    );
+    expect(
+      (await mockExamById(owner.id, data.id))?.answerSequences[item.id],
+    ).toBe(2);
   });
 
   it('recovers a score from a legacy submitted exam when retried', async () => {

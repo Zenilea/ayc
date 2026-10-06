@@ -22,6 +22,12 @@ export function shouldAutoSubmitMockExam(
   return deadlineAt !== null && remainingMs === 0;
 }
 
+export function beginMockExamSubmit(state: { current: boolean }): boolean {
+  if (state.current) return false;
+  state.current = true;
+  return true;
+}
+
 export function remainingMockTime(
   deadlineAt: Date | string | null,
   serverNow: Date | string,
@@ -32,6 +38,12 @@ export function remainingMockTime(
     0,
     new Date(deadlineAt).getTime() - new Date(serverNow).getTime() - elapsedMs,
   );
+}
+
+export function startMockExamClock(onElapsed: (milliseconds: number) => void) {
+  const started = performance.now();
+  const timer = setInterval(() => onElapsed(performance.now() - started), 1000);
+  return () => clearInterval(timer);
 }
 
 export function mockExamTimeWarning(

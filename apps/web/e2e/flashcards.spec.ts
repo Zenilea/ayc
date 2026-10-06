@@ -1,7 +1,18 @@
 import { expect, test } from '@playwright/test';
-import { gotoReady } from './helpers';
+import { gotoReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'flashcards@e2e.test' } });
+
+async function rateCard(
+  page: import('@playwright/test').Page,
+  rating: 'Still learning' | 'Got it',
+) {
+  await saveAfter(
+    page,
+    () => page.getByRole('button', { name: rating, exact: true }).click(),
+    { urlPattern: /\/api\/flashcards\/rate$/, status: 200 },
+  );
+}
 
 async function revealAfterHydration(
   page: import('@playwright/test').Page,
@@ -28,16 +39,16 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
   );
   const shortcutHint = page
     .getByRole('button', { name: /Still learning/ })
-    .locator('span');
+    .locator('kbd');
   await expect(shortcutHint).toHaveClass(/pointer-coarse:hidden/);
   await expect(shortcutHint).toBeVisible();
-  await page.getByRole('button', { name: 'Got it' }).click();
+  await rateCard(page, 'Got it');
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await page.getByRole('button', { name: 'Show answer' }).click();
-  await page.getByRole('button', { name: 'Still learning' }).click();
+  await rateCard(page, 'Still learning');
   for (let card = 3; card <= 6; card += 1) {
     await page.getByRole('button', { name: 'Show answer' }).click();
-    await page.getByRole('button', { name: 'Got it' }).click();
+    await rateCard(page, 'Got it');
   }
   await expect(
     page.getByRole('heading', { name: '5 got it, 1 still learning' }),
@@ -56,7 +67,10 @@ test('the Space and 2 keys flip and rate a card, and course page shows the due c
     'Carbon can form four covalent bonds, allowing stable chains and varied molecular structures.',
     () => page.keyboard.press('Space'),
   );
-  await page.keyboard.press('2');
+  await saveAfter(page, () => page.keyboard.press('2'), {
+    urlPattern: /\/api\/flashcards\/rate$/,
+    status: 200,
+  });
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await gotoReady(page, '/c/biology');
   await expect(page.getByRole('heading', { name: 'Flashcards' })).toBeVisible();

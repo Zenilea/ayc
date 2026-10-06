@@ -52,6 +52,9 @@ export function FlashcardStudy({
   const [saving, setSaving] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const transformTransition = reducedMotion
+    ? ''
+    : 'transition-transform duration-200';
   const current = deck[position];
   useEffect(() => setHydrated(true), []);
 
@@ -160,19 +163,25 @@ export function FlashcardStudy({
       </p>
       <div className="[perspective:1000px]">
         <div
-          className={`min-h-64 rounded-card border border-line bg-paper p-6 shadow-card ${reducedMotion ? '' : 'transition-transform duration-200'}`}
+          className={`min-h-64 rounded-card border border-line bg-paper p-6 shadow-card ${transformTransition}`}
           style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
           aria-live="polite"
         >
           <div
             style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
           >
-            <p className="mb-6 text-sm font-semibold text-muted">
-              {flipped ? 'Answer' : 'Prompt'}
-            </p>
+            <p className="mb-3 text-sm font-semibold text-muted">Prompt</p>
             <p className="text-xl font-semibold leading-8">
-              <Math>{flipped ? current.back : current.front}</Math>
+              <Math>{current.front}</Math>
             </p>
+            {flipped && (
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="mb-3 text-sm font-semibold text-muted">Answer</p>
+                <p className="text-xl font-semibold leading-8">
+                  <Math>{current.back}</Math>
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -195,25 +204,35 @@ export function FlashcardStudy({
             <Button
               type="button"
               disabled={saving}
+              aria-keyshortcuts="1"
               onClick={() => void rate('again')}
               variant="secondary"
               size="large"
               className="disabled:cursor-wait"
             >
-              Still learning{' '}
-              <span className="pointer-coarse:hidden text-muted">1</span>
+              Still learning
+              <kbd
+                aria-hidden="true"
+                className="pointer-coarse:hidden ml-2 rounded border border-line px-2 py-1 text-xs text-muted"
+              >
+                1
+              </kbd>
             </Button>
             <Button
               type="button"
               disabled={saving}
+              aria-keyshortcuts="2"
               onClick={() => void rate('good')}
               size="large"
               className="disabled:cursor-wait"
             >
-              Got it{' '}
-              <span className="pointer-coarse:hidden text-primary-foreground/75">
+              Got it
+              <kbd
+                aria-hidden="true"
+                className="pointer-coarse:hidden ml-2 rounded border border-line px-2 py-1 text-xs text-muted"
+              >
                 2
-              </span>
+              </kbd>
             </Button>
           </>
         )}

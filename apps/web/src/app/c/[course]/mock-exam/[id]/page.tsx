@@ -50,35 +50,51 @@ export default async function MockExamReportPage({
         ) - new Date(exam.startedAt).getTime(),
       )
     : null;
-  const byUnit = new Map<number, { correct: number; total: number }>();
+  const byUnit = new Map<
+    number,
+    { correct: number; total: number; answered: number }
+  >();
   for (const questionId of exam.questionIds) {
     const question = bank.byId.get(questionId);
     if (!question) continue;
     const unit = Number(question.topicId.split('.')[0]);
-    const score = byUnit.get(unit) ?? { correct: 0, total: 0 };
+    const score = byUnit.get(unit) ?? { correct: 0, total: 0, answered: 0 };
     score.total++;
-    if (exam.answers[questionId] === question.answer) score.correct++;
+    if (exam.answers[questionId] !== undefined) {
+      score.answered++;
+      if (exam.answers[questionId] === question.answer) score.correct++;
+    }
     byUnit.set(unit, score);
   }
   const units = [...byUnit]
     .map(([number, score]) => ({
       number,
       ...score,
-      percent: score.total
-        ? Math.round((score.correct * 100) / score.total)
+      percent: score.answered
+        ? Math.round((score.correct * 100) / score.answered)
         : 0,
       unitTitle:
         course.units.find((item) => item.number === number)?.title ??
         `Unit ${number}`,
     }))
-    .sort((a, b) => a.percent - b.percent || a.number - b.number);
-  const byTopic = new Map<string, { correct: number; total: number }>();
+    .sort((a, b) => a.number - b.number);
+  const byTopic = new Map<
+    string,
+    { correct: number; total: number; answered: number }
+  >();
   for (const questionId of exam.questionIds) {
     const question = bank.byId.get(questionId);
     if (!question) continue;
-    const score = byTopic.get(question.topicId) ?? { correct: 0, total: 0 };
+    const score = byTopic.get(question.topicId) ?? {
+      correct: 0,
+      total: 0,
+      answered: 0,
+    };
     score.total++;
-    if (exam.answers[questionId] === question.answer) score.correct++;
+    if (exam.answers[questionId] !== undefined) {
+      score.answered++;
+      if (exam.answers[questionId] === question.answer) score.correct++;
+    }
     byTopic.set(question.topicId, score);
   }
   const unitsWithQuestions = new Set(
@@ -95,7 +111,9 @@ export default async function MockExamReportPage({
     .map(([id, score]) => ({
       id,
       ...score,
-      percent: Math.round((score.correct * 100) / score.total),
+      percent: score.answered
+        ? Math.round((score.correct * 100) / score.answered)
+        : 0,
       topic: courseTopics.find((item) => item.id === id),
     }))
     .sort((a, b) => a.percent - b.percent || a.id.localeCompare(b.id));
@@ -105,7 +123,15 @@ export default async function MockExamReportPage({
       : exam.kind === 'challenge'
         ? 'Course challenge report'
         : 'Mock exam report';
-  const weakestTopic = topics[0];
+  const estimableTopics = topics.filter((topic) =>
+    hasEnoughQuestions(topic.answered),
+  );
+  const weakestTopic = [...estimableTopics].sort(
+    (a, b) => a.percent - b.percent || a.id.localeCompare(b.id),
+  )[0];
+  const mostAnsweredTopic = [...topics].sort(
+    (a, b) => b.answered - a.answered || a.id.localeCompare(b.id),
+  )[0];
   return (
     <article className={`course-${slug}`}>
       <Breadcrumbs
@@ -156,7 +182,14 @@ export default async function MockExamReportPage({
         <ul className="space-y-3">
           {exam.kind === 'unit'
             ? topics.map(
-                ({ id, topic, correct, total, percent: topicPercent }) => (
+                ({
+                  id,
+                  topic,
+                  correct,
+                  total,
+                  answered,
+                  percent: topicPercent,
+                }) => (
                   <li
                     key={id}
                     className="flex flex-wrap justify-between gap-2 rounded-panel border border-line bg-paper p-4"
@@ -167,16 +200,12 @@ export default async function MockExamReportPage({
                     >
                       {topic?.title ?? `Topic ${id}`}
                     </Link>
-                    {hasEnoughQuestions(total) ? (
-                      <span>
-                        {correct}/{total} · {topicPercent}%
-                      </span>
-                    ) : (
-                      <span className="text-sm text-muted">
-                        {total} {total === 1 ? 'question' : 'questions'} · too
-                        few to estimate
-                      </span>
-                    )}
+                    <span>
+                      {correct}/{total} correct
+                      {hasEnoughQuestions(answered)
+                        ? ` · ${topicPercent}% from ${answered} answers`
+                        : ` · ${answered} answered`}
+                    </span>
                   </li>
                 ),
               )
@@ -186,6 +215,7 @@ export default async function MockExamReportPage({
                   unitTitle,
                   correct,
                   total,
+                  answered,
                   percent: unitPercent,
                 }) => (
                   <li
@@ -198,16 +228,12 @@ export default async function MockExamReportPage({
                     >
                       Unit {number}: {unitTitle}
                     </Link>
-                    {hasEnoughQuestions(total) ? (
-                      <span>
-                        {correct}/{total} · {unitPercent}%
-                      </span>
-                    ) : (
-                      <span className="text-sm text-muted">
-                        {total} {total === 1 ? 'question' : 'questions'} · too
-                        few to estimate
-                      </span>
-                    )}
+                    <span>
+                      {correct}/{total} correct
+                      {hasEnoughQuestions(answered)
+                        ? ` · ${unitPercent}% from ${answered} answers`
+                        : ` · ${answered} answered`}
+                    </span>
                   </li>
                 ),
               )}
@@ -222,6 +248,13 @@ export default async function MockExamReportPage({
           </Button>
         </p>
       )}
+      {!weakestTopic && mostAnsweredTopic && (
+        <p className="mt-6 text-sm text-muted">
+          Answer {Math.max(1, 3 - mostAnsweredTopic.answered)} more questions in{' '}
+          {mostAnsweredTopic.topic?.title ?? `Topic ${mostAnsweredTopic.id}`} to
+          estimate a weakest topic.
+        </p>
+      )}
       <section className="mt-8">
         <h2 className="mb-4 font-display text-2xl font-extrabold">
           Question review
@@ -231,14 +264,18 @@ export default async function MockExamReportPage({
             const question = bank.byId.get(id);
             if (!question?.options) return null;
             const selected = exam.answers[id];
+            const resultTone =
+              selected === question.answer
+                ? 'text-[var(--color-success)]'
+                : selected
+                  ? 'text-[var(--color-not-yet)]'
+                  : 'text-muted';
             return (
               <li
                 key={id}
                 className="rounded-panel border border-line bg-paper p-5"
               >
-                <p
-                  className={`mb-2 font-semibold ${selected === question.answer ? 'text-[var(--color-success)]' : selected ? 'text-[var(--color-not-yet)]' : 'text-muted'}`}
-                >
+                <p className={`mb-2 font-semibold ${resultTone}`}>
                   Question {index + 1} ·{' '}
                   {selected === question.answer
                     ? 'Correct'

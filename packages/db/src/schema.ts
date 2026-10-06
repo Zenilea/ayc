@@ -263,6 +263,10 @@ export const mockExams = pgTable(
       .$type<Record<string, string>>()
       .notNull()
       .default({}),
+    answerSequences: jsonb('answer_sequences')
+      .$type<Record<string, number>>()
+      .notNull()
+      .default({}),
     flags: jsonb('flags').$type<string[]>().notNull().default([]),
     startedAt: timestamp('started_at', { withTimezone: true })
       .notNull()

@@ -10,10 +10,12 @@ import {
 } from './mock-exam';
 import {
   acceptsMockAnswer,
+  beginMockExamSubmit,
   mockExamExpired,
   mockExamTimeWarning,
   remainingMockTime,
   shouldAutoSubmitMockExam,
+  startMockExamClock,
 } from './mock-exam-time';
 
 const units: Unit[] = [
@@ -56,6 +58,42 @@ const scoreCourse: Course = {
 };
 
 describe('mock exam allocation and scoring', () => {
+  it('counts down on the clock and stops its interval when unmounted', () => {
+    vi.useFakeTimers();
+    const elapsed: number[] = [];
+    const stop = startMockExamClock((milliseconds) =>
+      elapsed.push(milliseconds),
+    );
+    vi.advanceTimersByTime(3000);
+    expect(elapsed).toEqual([1000, 2000, 3000]);
+    stop();
+    vi.advanceTimersByTime(2000);
+    expect(elapsed).toHaveLength(3);
+    vi.useRealTimers();
+  });
+  it('starts a timer-driven auto-submit once when the deadline reaches zero', () => {
+    vi.useFakeTimers();
+    const serverNow = new Date('2026-10-05T12:00:00.000Z');
+    vi.setSystemTime(serverNow);
+    const deadline = new Date(serverNow.getTime() + 2000).toISOString();
+    const submitState = { current: false };
+    const submit = vi.fn();
+    const stop = startMockExamClock((elapsed) => {
+      if (
+        shouldAutoSubmitMockExam(
+          deadline,
+          remainingMockTime(deadline, serverNow.toISOString(), elapsed),
+        ) &&
+        beginMockExamSubmit(submitState)
+      ) {
+        submit();
+      }
+    });
+    vi.advanceTimersByTime(5000);
+    stop();
+    expect(submit).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
   it('uses the midpoint of ranges, shares unweighted remainder and rounds allocations to count', () => {
     expect(unitWeights(units)).toEqual({ 1: 9.5, 2: 20, 3: 70.5 });
     const counts = allocateUnitCounts(units, 11);

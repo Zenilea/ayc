@@ -26,11 +26,8 @@ export function PracticeShell({
     return reveal ? { ...item, reveal } : item;
   });
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <section
-        aria-labelledby="practice-set-heading"
-        className="order-2 lg:order-1"
-      >
+    <div className="space-y-8">
+      <section aria-labelledby="practice-set-heading">
         <h2
           id="practice-set-heading"
           className="mb-4 font-display text-2xl font-extrabold"
@@ -52,7 +49,7 @@ export function PracticeShell({
         )}
       </section>
       <aside
-        className="order-1 h-fit rounded-card border border-line bg-paper p-6 shadow-card lg:order-2"
+        className="rounded-card border border-line bg-paper p-6 shadow-card"
         aria-labelledby="official-heading"
       >
         <h2 id="official-heading" className="font-display text-lg font-bold">

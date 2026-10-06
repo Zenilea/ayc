@@ -40,7 +40,7 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   ).toBeVisible();
 
   for (let i = 0; i < 2; i++) {
-    const optionA = page.getByRole('radio').first();
+    const optionA = page.locator('input[type="radio"][value="A"]');
     const answerSaved = page.waitForResponse(
       (response) =>
         response.url().endsWith('/answers') &&
@@ -72,9 +72,12 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   await expect(
     page.getByText(/Estimated AP score: [1-5] out of 5/),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'Practise your weakest topic' }),
-  ).toBeVisible();
+  const weakest = page.getByRole('link', {
+    name: 'Practise your weakest topic',
+  });
+  if (await weakest.count()) await expect(weakest).toBeVisible();
+  else
+    await expect(page.getByText(/Answer \d+ more questions in/)).toBeVisible();
   await expect(page.getByText(/Time used: (\d+ min )?\d+ s/)).toBeVisible();
   await expect(
     page.getByText(/Question 1 · (Correct|Incorrect|Unanswered)/),

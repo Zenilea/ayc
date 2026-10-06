@@ -69,12 +69,6 @@ export default async function PracticePage({
           another topic.
         </p>
       </header>
-      <PracticeShell
-        topic={topic}
-        course={course.slug}
-        questions={questions}
-        resumed={resumed}
-      />
       {nextTopic && (
         <p className="mt-6">
           <Link
@@ -85,6 +79,12 @@ export default async function PracticePage({
           </Link>
         </p>
       )}
+      <PracticeShell
+        topic={topic}
+        course={course.slug}
+        questions={questions}
+        resumed={resumed}
+      />
     </div>
   );
 }

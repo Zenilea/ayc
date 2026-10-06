@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+import { gotoReady, saveAfter } from './helpers';
+
+test.use({
+  extraHTTPHeaders: {
+    'x-ayc-dev-user': 'mock-exam-mobile@e2e.test',
+    'x-ayc-dev-mock-count': '4',
+  },
+});
+
+test('mobile mock exam answer, question grid, and submit stay reachable', async ({
+  page,
+}) => {
+  await gotoReady(page, '/c/biology/mock-exam');
+  await expect(
+    page.locator('[data-exam-launcher-hydrated="true"]'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: /Start half/ }).click();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  const footer = page.locator('.fixed.inset-x-0.bottom-0');
+  await expect(footer).toBeVisible();
+  await saveAfter(
+    page,
+    () => page.locator('input[type="radio"][value="A"]').check(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
+  );
+  await footer.getByRole('button', { name: 'Question list' }).click();
+  const grid = page.getByRole('dialog', { name: 'Question list' });
+  await expect(grid.getByRole('button', { name: /Question 4/ })).toBeVisible();
+  await grid.getByRole('button', { name: /Question 4/ }).click();
+  await expect(page.getByText('Question 4 of 4')).toBeVisible();
+  await footer.getByRole('button', { name: 'Submit' }).click();
+  const confirm = page.getByRole('dialog', { name: /Submit your exam/ });
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole('button', { name: 'Submit exam' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+});
+
+test('timed exam warns near the end and auto-submits once at zero', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await gotoReady(page, '/c/biology/mock-exam');
+  await page.getByRole('button', { name: /Start half/ }).click();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  const submitted: string[] = [];
+  page.on('response', (response) => {
+    if (
+      response.url().endsWith('/submit') &&
+      response.request().method() === 'POST'
+    ) {
+      submitted.push(response.url());
+    }
+  });
+
+  await page.clock.runFor(40 * 60 * 1000);
+  await expect(page.getByText('Five minutes remaining.')).toBeVisible();
+  await page.clock.runFor(4 * 60 * 1000);
+  await expect(page.getByText('One minute remaining.')).toBeVisible();
+  await page.clock.runFor(60 * 1000);
+  await expect(
+    page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+  expect(submitted).toHaveLength(1);
+});
