@@ -273,7 +273,7 @@
             "My result is Before: 9.0 J."
           ],
           "unacceptable": [
-            "Before: 18 J."
+            "Before: 18 J. I report initial kinetic energy as the change, so the result omits the final state."
           ]
         }
       },
@@ -285,7 +285,7 @@
             "My result is After: 1.0+8.0=9.0 J."
           ],
           "unacceptable": [
-            "After: 1.0+8.0=18 J."
+            "After: 1.0+8.0=18 J. I add the final kinetic-energy terms incorrectly, so the energy total is wrong."
           ]
         }
       },
@@ -331,7 +331,7 @@
             "Initial K=24+8=32 J, final K=1/2(4.0)(2.0)^2=8 J."
           ],
           "unacceptable": [
-            "Initial K=24+8=32 J, final K=1/2(4.0)(2.0)^2=16 J."
+            "Initial K=24+8=32 J, final K=1/2(4.0)(2.0)^2=16 J. I use the final speed as the energy lost, so the difference is not calculated."
           ]
         }
       },
@@ -343,7 +343,7 @@
             "My result is Loss is 24 J."
           ],
           "unacceptable": [
-            "Loss is 23 J."
+            "Loss is 23 J. I subtract the final kinetic energy incorrectly, so the calculated loss is not the initial-minus-final difference."
           ]
         }
       },
@@ -367,7 +367,7 @@
     "id": "physics-1-4.4-q11",
     "topicId": "4.4",
     "kind": "frq",
-    "stem": "A group investigates how collision time affects average force when momentum change is held approximately fixed. They have a cart, track, force sensor, motion sensor, and interchangeable bumpers. (a) State a prediction based on impulse and momentum. (b) Describe how to vary contact time and measure force and velocity change. (c) Name quantities to control. (d) The pairs $(\\Delta t,F_{avg})$ in seconds and newtons are $(0.020,30)$, $(0.040,15)$, $(0.060,10)$. Describe a graph that tests the prediction and give one limitation.",
+    "stem": "A group investigates how collision time affects average force when momentum change is held approximately fixed. They have a cart, track, force sensor, motion sensor, and interchangeable bumpers. (a) State a prediction based on impulse and momentum. (b) Describe how to vary contact time and measure force and velocity change. (c) Name quantities to control. (d) The following table lists the measured data.\n\n| Collision time $\\Delta t$ (s) | Average force $F_{avg}$ (N) |\n|---:|---:|\n| 0.020 | 30 |\n| 0.040 | 15 |\n| 0.060 | 10 |\n\nDescribe a linearized graph using these data, estimate its slope, interpret the slope, and state one limitation.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "experimental-design-analysis",
@@ -411,13 +411,13 @@
       },
       {
         "points": 2,
-        "criterion": "(d) Describes a graph showing average force decreases as collision duration increases while $F_{avg}\\Delta t$ remains about 0.60 N s; notes sensor sampling or trial variation.",
+        "criterion": "(d) Plots $F_{avg}$ versus $1/\\Delta t$; finds slope about $0.60$ N·s, consistent with fixed momentum change, and identifies a limitation such as sensor sampling.",
         "scoringNotes": {
           "acceptable": [
-            "The force-time areas should be similar while peak and average force fall as contact time grows; limited sensor sampling can miss a narrow peak."
+            "The points $(50,30)$, $(25,15)$, and $(16.7,10)$ form a line of slope about 0.60 N·s on a graph of force versus inverse time; sampling may miss a short impact."
           ],
           "unacceptable": [
-            "The impulse should double whenever contact time doubles, even if the velocity change stays fixed."
+            "I graph force against time and treat its slope as momentum change; the stated inverse relationship is not linear on those axes."
           ]
         }
       }
