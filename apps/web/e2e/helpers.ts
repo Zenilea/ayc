@@ -8,8 +8,14 @@ export async function expectMcqFeedback(
 ) {
   const optionLabel = (key: string) =>
     item.locator(`label:has(input[type="radio"][value="${key}"])`);
+  const expectOptionLetter = async (key: string) => {
+    await expect(optionLabel(key).locator('[data-option-letter]')).toHaveText(
+      /^[A-D]$/,
+    );
+  };
 
   if (pickedKey === answerKey) {
+    await expectOptionLetter(answerKey);
     await expect(
       optionLabel(answerKey).getByText('Your answer · Correct answer', {
         exact: true,
@@ -18,6 +24,8 @@ export async function expectMcqFeedback(
     return;
   }
 
+  await expectOptionLetter(answerKey);
+  await expectOptionLetter(pickedKey);
   await expect(
     optionLabel(answerKey).getByText('Correct answer', { exact: true }),
   ).toBeVisible();

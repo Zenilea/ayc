@@ -62,10 +62,12 @@ async function queuedCount(
   page: import('@playwright/test').Page,
 ): Promise<number> {
   const summary = page.getByRole('region', { name: 'Review options' });
-  const link = summary.getByRole('link', { name: /in your review queue/ });
-  const text = await link.innerText();
+  const queueCount = summary.getByRole('group', {
+    name: /in your review queue/,
+  });
+  const text = await queueCount.getAttribute('aria-label');
   return Number(
-    /(\d+) questions?\s+in\s+your review queue/.exec(text)?.[1] ?? '-1',
+    /^(\d+) questions? in your review queue$/.exec(text ?? '')?.[1] ?? '-1',
   );
 }
 
@@ -184,7 +186,7 @@ test.describe('answering a due card', () => {
     await saveAfter(page, () =>
       card.locator(`input[type="radio"][value="${question.answer}"]`).check(),
     );
-    await expect(card.getByText('Correct.', { exact: true })).toBeVisible();
+    await expectMcqFeedback(card, question.answer!, question.answer!);
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(
@@ -222,23 +224,12 @@ test.describe('a repeated miss', () => {
       'C',
       'D',
     ]);
-    const correctLetter = await card
-      .locator(
-        `label:has(input[value="${question.answer}"]) [data-option-letter]`,
-      )
-      .textContent();
+    const pickedKey = wrongLetter(question.answer!);
     await saveAfter(page, () =>
-      card
-        .locator(
-          `input[type="radio"][value="${wrongLetter(question.answer!)}"]`,
-        )
-        .check(),
+      card.locator(`input[type="radio"][value="${pickedKey}"]`).check(),
     );
-    await expect(
-      card.getByText(
-        new RegExp(`Not quite\\. The answer is ${correctLetter}\\.`),
-      ),
-    ).toBeVisible();
+    await expect(card.getByText(/^Not quite:/)).toBeVisible();
+    await expectMcqFeedback(card, pickedKey, question.answer!);
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(

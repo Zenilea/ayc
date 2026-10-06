@@ -35,6 +35,7 @@ test('practice can be repeated with shuffled options while saved attempts remain
     .getAttribute('value');
   expect(correctKey).toBeTruthy();
   await expect(page.getByText('1 answered')).toBeVisible();
+  await set.getByText('Practice options', { exact: true }).click();
   await page.getByRole('button', { name: 'Practise again' }).click();
 
   await expect(page.getByText('0 answered')).toBeVisible();

@@ -17,6 +17,14 @@ import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
 
+function missedCountLabel(count: number) {
+  return `${count} missed ${count === 1 ? 'question' : 'questions'} due`;
+}
+
+function queueCountLabel(count: number) {
+  return `${count} ${count === 1 ? 'question' : 'questions'} in your review queue`;
+}
+
 /**
  * The review queue. It holds only questions that need another look: ones answered
  * wrong, in practice or here. Due cards are answered inline, through the same
@@ -83,6 +91,8 @@ export default async function ReviewPage() {
     (total, item) => total + item.newCount,
     0,
   );
+  const dueLabel = missedCountLabel(counts.due);
+  const queueLabel = queueCountLabel(counts.total);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -100,15 +110,22 @@ export default async function ReviewPage() {
       >
         <Link
           href="/review"
+          aria-label={`${dueLabel}. ${queueLabel}`}
           className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
         >
-          <p className="font-display text-2xl font-extrabold">
-            {counts.due} missed {counts.due === 1 ? 'question' : 'questions'}
-            due
+          <p
+            role="group"
+            aria-label={dueLabel}
+            className="font-display text-2xl font-extrabold"
+          >
+            {dueLabel}
           </p>
-          <p className="mt-1 text-sm text-muted">
-            {counts.total} {counts.total === 1 ? 'question' : 'questions'} in
-            your review queue
+          <p
+            role="group"
+            aria-label={queueLabel}
+            className="mt-1 text-sm text-muted"
+          >
+            {queueLabel}
           </p>
         </Link>
         <Link

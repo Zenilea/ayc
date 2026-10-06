@@ -104,11 +104,12 @@ test.describe('as the owner', () => {
     await expect(page.getByRole('region', { name: 'Coming up' })).toContainText(
       'tomorrow',
     );
-    await expect(
-      page
-        .getByRole('region', { name: 'Review options' })
-        .getByRole('link', { name: /in your review queue/ }),
-    ).not.toContainText('0');
+    const queueCount = page
+      .getByRole('region', { name: 'Review options' })
+      .getByRole('group', { name: /in your review queue/ });
+    await expect(queueCount).toHaveAccessibleName(
+      /^[1-9]\d* questions? in your review queue$/,
+    );
     await expect(page.getByText('Your queue is empty')).toHaveCount(0);
 
     await gotoReady(page, '/');

@@ -64,12 +64,15 @@ test('a missed question can be retried from the notebook and drops off after a c
     .filter({ hasText: question.stem })
     .first();
   await expect(retry).toBeVisible();
-  const correctReveal = retry.getByText('Correct.', { exact: true });
+  const correctReveal = retry
+    .locator(`label:has(input[type="radio"][value="${question.answer}"])`)
+    .getByText('Your answer · Correct answer', { exact: true });
   await saveAfterReady(
     page,
     retry.locator(`input[type="radio"][value="${question.answer}"]`),
     correctReveal,
   );
+  await expectMcqFeedback(retry, question.answer!, question.answer!);
   await reloadReady(page);
   await expect(
     page.locator('article').filter({ hasText: question.stem }),

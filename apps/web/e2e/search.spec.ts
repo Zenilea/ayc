@@ -50,5 +50,10 @@ test('broad search starts compact and can expand each result group', async ({
   );
   expect(height).toBeLessThan(2500);
   await expand.click();
-  await expect(expand).toHaveText('Show fewer');
+  const collapse = lessons.getByRole('button', {
+    name: 'Show fewer',
+    exact: true,
+  });
+  await expect(collapse).toBeVisible();
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
 });
