@@ -255,7 +255,6 @@ export function geminiProvider(
             }
             if (event.call) {
               turn.toolCalls.push(event.call);
-              onEvent({ type: 'tool', name: event.call.name });
             }
             if (event.finishReason) finishReason = event.finishReason;
           }

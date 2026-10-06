@@ -178,7 +178,6 @@ export function siwcProvider(options: SiwcProviderOptions): TutorProvider {
             onEvent({ type: 'delta', text: event.text });
           } else if (event.kind === 'tool') {
             turn.toolCalls.push(event.call);
-            onEvent({ type: 'tool', name: event.call.name });
           } else if (event.kind === 'error') {
             failure = event.message;
             onEvent({ type: 'error', message: event.message });
@@ -227,7 +226,6 @@ export function mockProvider(
           onEvent({ type: 'delta', text: item.text });
         } else if (item.kind === 'tool') {
           turn.toolCalls.push(item.call);
-          onEvent({ type: 'tool', name: item.call.name });
         } else if (item.kind === 'error') {
           throw new Error(item.message);
         }

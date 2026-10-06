@@ -45,7 +45,8 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
   const results: LoopResult['toolCalls'] = [];
   let text = '';
   let executedCalls = 0;
-  let openQuestionId: string | null = null;
+  let openQuestionId: string | null =
+    input.toolContext.pendingQuestionId ?? null;
   const toolContext = {
     ...input.toolContext,
     requestState: { misconceptionWrites: 0 },

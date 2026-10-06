@@ -1,7 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
-import { ensureUser, getDb, openThread, schema } from '@ayc/db';
+import { ensureUser, getDb, openThread, schema, threadHistory } from '@ayc/db';
+import * as tutorProvider from '../src/lib/tutor/provider';
+import type {
+  Event,
+  ProviderRequest,
+  TutorProvider,
+} from '../src/lib/tutor/provider';
 
 const routeUser = 'tutor-route@e2e.test';
 const foreignUser = 'tutor-route-foreign@e2e.test';
@@ -36,6 +42,7 @@ const valid = {
 };
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   const db = await getDb();
   const users = (await db.select().from(schema.users)).filter((user) =>
     [routeUser, foreignUser].includes(user.email),
@@ -56,6 +63,223 @@ afterEach(async () => {
 });
 
 describe('POST /api/tutor/chat', () => {
+  it('remembers the quiz question and checks a clear answer before model generation', async () => {
+    const requests: ProviderRequest[] = [];
+    let questionId = '';
+    let storedCheck = '';
+    const provider: TutorProvider = {
+      name: 'mock',
+      stream: async (request, _onEvent: (event: Event) => void) => {
+        requests.push(request);
+        if (requests.length === 1) {
+          return {
+            text: '',
+            toolCalls: [
+              { id: 'next-question', name: 'next_question', arguments: '{}' },
+            ],
+          };
+        }
+        if (requests.length === 2) {
+          const output = request.input.find(
+            (item) => item.type === 'function_call_output',
+          )?.output;
+          questionId = (JSON.parse(String(output)) as { id: string }).id;
+          return {
+            text: 'Here is your practice question with its options.',
+            toolCalls: [],
+          };
+        }
+        if (requests.length === 3) {
+          return {
+            text: '',
+            toolCalls: [
+              {
+                id: 'duplicate-check',
+                name: 'check_answer',
+                arguments: JSON.stringify({ questionId, answer: 'B' }),
+              },
+            ],
+          };
+        }
+        storedCheck = String(
+          request.input.find((item) => item.type === 'function_call_output')
+            ?.output,
+        );
+        return {
+          text: 'I checked your answer against the key.',
+          toolCalls: [],
+        };
+      },
+    };
+    vi.spyOn(tutorProvider, 'providerFor').mockReturnValue(provider);
+
+    const firstEvents = await readEvents(
+      await POST(
+        post({
+          course: 'biology',
+          topicId: '1.1',
+          mode: 'quiz',
+          message:
+            'Quiz me with one of my own practice questions for this topic. Show the options.',
+        }),
+      ),
+    );
+    const threadId = (
+      firstEvents.find((event) => event.type === 'final') as {
+        threadId: string;
+      }
+    ).threadId;
+    expect(firstEvents.filter((event) => event.type === 'tool')).toEqual([
+      { type: 'tool', name: 'next_question' },
+    ]);
+    expect(questionId).toMatch(/^biology-1\.1-q\d+$/);
+
+    const secondEvents = await readEvents(
+      await POST(
+        post({
+          course: 'biology',
+          topicId: '1.1',
+          mode: 'quiz',
+          message: 'My answer is B.',
+          threadId,
+        }),
+      ),
+    );
+    expect(secondEvents.find((event) => event.type === 'final')).toMatchObject({
+      text: 'I checked your answer against the key.',
+      threadId,
+    });
+    expect(requests[2]!.system).toContain(
+      `Server-checked practice answer for question ${questionId}.`,
+    );
+    const checked = JSON.parse(storedCheck) as {
+      questionId: string;
+      answer: string;
+      correct: boolean;
+      rationale: string;
+    };
+    expect(checked).toMatchObject({ questionId, answer: expect.any(String) });
+    expect(checked.rationale).toBeTruthy();
+    expect(requests[2]!.system).toContain(`answer key is ${checked.answer}`);
+    expect(requests[2]!.system).toContain(
+      `Correct: ${checked.correct ? 'yes' : 'no'}.`,
+    );
+
+    const db = await getDb();
+    const user = await ensureUser(routeUser);
+    const attempts = (await db.select().from(schema.attempts)).filter(
+      (attempt) => attempt.userId === user.id,
+    );
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]).toMatchObject({
+      questionId,
+      source: 'tutor',
+      answer: { value: 'B' },
+    });
+    const assistantTurns = (await threadHistory(threadId)).filter(
+      (turn) => turn.role === 'assistant',
+    );
+    expect(assistantTurns[0]?.toolResults).toMatchObject({
+      calls: [{ name: 'next_question', questionId }],
+      pendingQuestionId: questionId,
+    });
+    expect(assistantTurns[1]?.toolResults).toMatchObject({
+      pendingQuestionId: null,
+    });
+  });
+
+  it('keeps a question pending and records no attempt for an unclear answer', async () => {
+    let requestCount = 0;
+    let questionId = '';
+    const provider: TutorProvider = {
+      name: 'mock',
+      stream: async (request) => {
+        requestCount += 1;
+        if (requestCount === 1) {
+          return {
+            text: '',
+            toolCalls: [
+              { id: 'next-question', name: 'next_question', arguments: '{}' },
+            ],
+          };
+        }
+        if (requestCount === 2) {
+          const output = request.input.find(
+            (item) => item.type === 'function_call_output',
+          )?.output;
+          questionId = (JSON.parse(String(output)) as { id: string }).id;
+          return { text: 'Choose an option.', toolCalls: [] };
+        }
+        expect(request.system).toContain(
+          `Pending practice question id: ${questionId}.`,
+        );
+        if (requestCount === 3) {
+          return {
+            text: '',
+            toolCalls: [
+              {
+                id: 'duplicate-next-question',
+                name: 'next_question',
+                arguments: '{}',
+              },
+            ],
+          };
+        }
+        return {
+          text: 'Take your time. Which option do you think?',
+          toolCalls: [],
+        };
+      },
+    };
+    vi.spyOn(tutorProvider, 'providerFor').mockReturnValue(provider);
+
+    const firstEvents = await readEvents(
+      await POST(
+        post({
+          course: 'biology',
+          topicId: '1.1',
+          mode: 'quiz',
+          message: 'Quiz me.',
+        }),
+      ),
+    );
+    const threadId = (
+      firstEvents.find((event) => event.type === 'final') as {
+        threadId: string;
+      }
+    ).threadId;
+    const secondEvents = await readEvents(
+      await POST(
+        post({
+          course: 'biology',
+          topicId: '1.1',
+          mode: 'quiz',
+          message: 'not sure',
+          threadId,
+        }),
+      ),
+    );
+    expect(secondEvents.find((event) => event.type === 'final')).toMatchObject({
+      text: 'Take your time. Which option do you think?',
+      threadId,
+    });
+    expect(requestCount).toBe(4);
+
+    const db = await getDb();
+    const user = await ensureUser(routeUser);
+    expect(
+      (await db.select().from(schema.attempts)).filter(
+        (attempt) => attempt.userId === user.id,
+      ),
+    ).toHaveLength(0);
+    const assistantTurns = (await threadHistory(threadId)).filter(
+      (turn) => turn.role === 'assistant',
+    );
+    expect(assistantTurns[1]?.toolResults).toMatchObject({
+      pendingQuestionId: questionId,
+    });
+  });
+
   it('streams a reply and records the conversation', async () => {
     const response = await POST(post(valid));
     expect(response.status).toBe(200);

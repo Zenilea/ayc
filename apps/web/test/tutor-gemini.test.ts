@@ -335,7 +335,6 @@ describe('Gemini Vertex AI provider', () => {
     ]);
     expect(events.filter((event) => event.type === 'tool')).toEqual([
       { type: 'tool', name: 'get_topic' },
-      { type: 'tool', name: 'get_topic' },
     ]);
     const studentEvents = events.filter(
       (event) => event.type === 'delta' || event.type === 'tool',

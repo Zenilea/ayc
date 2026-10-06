@@ -66,9 +66,9 @@ export async function recordMessage(
 }
 
 /**
- * Prior turns for a thread, oldest first, which is the order a model needs. Only
- * user and assistant text is returned: tool traffic is stored for the audit trail
- * but replaying it would need the exact tool schemas that produced it.
+ * Prior turns for a thread, oldest first, which is the order a model needs. Tool
+ * traffic stays out of the model history, but its metadata remains available to
+ * route logic such as carrying an open practice question across student turns.
  */
 export async function threadHistory(
   threadId: string,
@@ -79,6 +79,7 @@ export async function threadHistory(
     role: 'user' | 'assistant';
     content: string;
     createdAt: Date;
+    toolResults: unknown;
   }>
 > {
   const db = database ?? (await getDb());
@@ -86,6 +87,7 @@ export async function threadHistory(
     .select({
       role: tutorMessages.role,
       content: tutorMessages.content,
+      toolResults: tutorMessages.toolResults,
       createdAt: tutorMessages.createdAt,
     })
     .from(tutorMessages)
@@ -101,6 +103,7 @@ export async function threadHistory(
   return rows.slice(-limit).map((row) => ({
     role: row.role as 'user' | 'assistant',
     content: row.content,
+    toolResults: row.toolResults,
     createdAt: row.createdAt,
   }));
 }

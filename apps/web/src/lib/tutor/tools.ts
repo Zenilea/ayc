@@ -14,6 +14,8 @@ export type ToolContext = {
   course: string;
   topicId: string;
   latestUserMessage?: string;
+  pendingQuestionId?: string;
+  precheckedAnswer?: { questionId: string; answer: string; output: string };
   db?: AycDb;
   requestState?: { misconceptionWrites: number };
 };
@@ -37,7 +39,7 @@ function statedInLatestMessage(message: string, candidate: string) {
   const answer = normalize(candidate);
   return answer.length > 0 && stated.includes(answer);
 }
-function statedOptionKey(message: string, key: string) {
+export function statedOptionKey(message: string, key: string) {
   const escape = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const normalized = message.trim();
   if (new RegExp(`^${escape}[.!?]?$`, 'i').test(normalized)) return true;
@@ -230,6 +232,13 @@ export const TOOLS: ToolSpec[] = [
         return json({
           error: 'check_answer needs questionId and the student’s answer',
         });
+      const prechecked = context.precheckedAnswer;
+      if (
+        prechecked?.questionId === questionId &&
+        prechecked.answer.toLowerCase() === answer.toLowerCase()
+      ) {
+        return prechecked.output;
+      }
       const found = await questionFor(questionId, context);
       if ('error' in found) return json({ error: found.error });
       if (found.question.kind !== 'mcq')
