@@ -7,6 +7,7 @@ import {
   TopicSchema,
   QuestionSchema,
   assertUniqueFlashcardIds,
+  checkMultipleChoiceStyle,
   longestCorrectOptionShare,
   type Topic,
 } from '../src/schema.js';
@@ -22,6 +23,10 @@ const rows: {
   topics: number;
   questions: number;
   longestCorrectShare: string;
+  rationalePrefixFailures: number;
+  rationaleLowercaseStarts: number;
+  mixedCapitalization: number;
+  mixedTerminalPunctuation: number;
 }[] = [];
 
 function checkMathStrings(
@@ -123,6 +128,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
     }
     const lengthShare = longestCorrectOptionShare(courseQuestions);
+    const styleReport = checkMultipleChoiceStyle(courseQuestions);
     const sharePercent = lengthShare.share * 100;
     console.log(
       `${course.title}: correct answer is uniquely longest in ${lengthShare.longestCorrect}/${lengthShare.multipleChoice} multiple-choice questions (${sharePercent.toFixed(1)}%)`,
@@ -133,12 +139,28 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         `${course.slug}: correct answer length share exceeds decision 38 maximum of 30%`,
       );
     }
+    console.log(
+      `${course.title}: rationale prefix failures ${styleReport.rationalePrefixFailures}, lowercase starts ${styleReport.rationaleLowercaseStarts}, mixed capitalization ${styleReport.mixedCapitalization}, mixed terminal punctuation ${styleReport.mixedTerminalPunctuation}`,
+    );
+    if (styleReport.findings.length > 0) {
+      failed = true;
+      for (const finding of styleReport.findings) {
+        const option = finding.optionKey ? ` option ${finding.optionKey}` : '';
+        console.error(
+          `${course.slug}: ${finding.questionId}${option}: ${finding.rule}`,
+        );
+      }
+    }
     rows.push({
       course: course.title,
       units: course.units.length,
       topics,
       questions,
       longestCorrectShare: `${sharePercent.toFixed(1)}%`,
+      rationalePrefixFailures: styleReport.rationalePrefixFailures,
+      rationaleLowercaseStarts: styleReport.rationaleLowercaseStarts,
+      mixedCapitalization: styleReport.mixedCapitalization,
+      mixedTerminalPunctuation: styleReport.mixedTerminalPunctuation,
     });
   } catch (error) {
     failed = true;

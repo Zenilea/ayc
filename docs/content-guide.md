@@ -47,8 +47,20 @@ Run `pnpm content:check` from the repository root after editing content. It
 validates every course, topic, and question against the Zod schemas, strictly
 checks math delimiters and syntax, rejects en and em dashes in content strings, and prints each
 course's share of MCQs whose correct answer is strictly longer than every
-distractor. That share must be at most 30%, as set by decision 38. Fix issues
-at their source and rerun the check before committing.
+distractor. That share must be at most 30%, as set by decision 38.
+
+For each MCQ, the keyed option rationale must start with exactly `Correct: `;
+all other option rationales must start with exactly `Not quite: `. After that
+prefix, the first character must not be a lowercase letter unless the rationale
+starts with a single-letter variable followed by a non-letter, a `$` math
+segment, or a word with an internal capital such as `fMRI` or `pH`. Options
+should also use consistent capitalization at the start and consistent
+terminal punctuation: either every prose option ends in `.`, `?`, or `!`, or
+none do. Options starting with `$` math are ignored for these parallel option
+checks. The checker prints counts for these rules for each course and lists
+the failing question and option when it finds an issue.
+
+Fix issues at their source and rerun the check before committing.
 
 Video curation follows **discover → `/curate` → promote → commit**.
 `pnpm curate:videos -- --course <slug> [--unit n]` searches allowlisted
