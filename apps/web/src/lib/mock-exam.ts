@@ -166,6 +166,20 @@ export function pickByUnit(
   return shuffleOutput ? shuffled(output, random) : output;
 }
 
+function shuffleMcqQuestionUnits(
+  questions: Extract<Question, { kind: 'mcq' }>[],
+  random: () => number,
+): Extract<Question, { kind: 'mcq' }>[] {
+  const groups = new Map<string, Extract<Question, { kind: 'mcq' }>[]>();
+  for (const question of questions) {
+    const key = question.stimulusId
+      ? `stimulus:${question.stimulusId}`
+      : `question:${question.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+  return shuffled([...groups.values()], random).flat();
+}
+
 /** Keep shared stimulus groups intact while filling one timed MCQ part. */
 export function pickMcqPart(
   units: Unit[],
@@ -257,7 +271,7 @@ export function pickMcqPart(
       ...[...unseen, ...previouslySeen].slice(0, count - selected.length),
     );
   }
-  return shuffled(selected, random);
+  return shuffleMcqQuestionUnits(selected, random);
 }
 
 export function fillFrqSlots(
