@@ -227,7 +227,8 @@ export async function claimFrqMockGradeRetry(
         eq(mockExams.userId, userId),
         isNotNull(mockExams.submittedAt),
         sql`(
-          ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
+          ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] IS NULL
+          OR ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
           OR (
             ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'
             AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${new Date(now.getTime() - 180_000)}

@@ -9,6 +9,7 @@ import {
 } from '@ayc/db';
 import { getAllQuestions, getCourse } from '@ayc/content';
 import { randomUUID } from 'node:crypto';
+import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 
 const { mockedIdentity } = vi.hoisted(() => ({
   mockedIdentity: vi.fn(async () => 'mock-pages@e2e.test'),
@@ -58,7 +59,7 @@ function textOf(node: unknown): string {
 }
 function findElement(
   node: unknown,
-  type: string,
+  type: unknown,
   predicate: (element: ReactElement) => boolean = () => true,
 ): ReactElement | undefined {
   if (Array.isArray(node))
@@ -125,6 +126,38 @@ describe('expired mock exam page handling', () => {
     });
     expect(textOf(report).replace(/\s+/g, ' ')).toContain('1 of 1 correct');
     expect((await mockExamById(user.id, exam.id))?.correct).toBeNull();
+  });
+
+  it('renders a retry action when a submitted FRQ has no grade entry', async () => {
+    const questions = await getAllQuestions('biology');
+    const mcq = questions.find(
+      (item) => item.kind === 'mcq' && item.answer && item.options?.length,
+    )!;
+    const frq = questions.find(
+      (item) => item.kind === 'frq' && item.rubric?.length,
+    )!;
+    const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'full',
+      questionIds: [mcq.id],
+      frqQuestionIds: [frq.id],
+      minutes: null,
+    });
+    await claimMockExam(user.id, exam.id);
+    mockedIdentity.mockResolvedValue(user.email);
+
+    const report = await MockExamReportPage({
+      params: Promise.resolve({ course: 'biology', id: exam.id }),
+    });
+    const retry = findElement(report, MockExamGradeRetry);
+
+    expect(retry?.props).toMatchObject({
+      examId: exam.id,
+      questionId: frq.id,
+    });
+    expect(textOf(report).replace(/\s+/g, ' ')).toContain('Not graded yet');
   });
 
   it('keeps a submitted unit test out of the course mock exam history', async () => {

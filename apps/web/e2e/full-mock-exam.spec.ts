@@ -16,9 +16,7 @@ test('a full mock includes Section II grading in its composite estimate', async 
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   for (let index = 0; index < 3; index++) {
     await page.locator('input[type="radio"][value="A"]').check();
-    await page
-      .getByRole('button', { name: 'Next question', exact: true })
-      .click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await page.locator('input[type="radio"][value="A"]').check();
   await page

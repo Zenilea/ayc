@@ -9,6 +9,9 @@ import {
   saveMockExamScore,
   listMockExams,
   setMockExamFlag,
+  startFrqSection,
+  claimMockExam,
+  claimFrqMockGradeRetry,
 } from '../src/index.js';
 import { sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
@@ -165,6 +168,41 @@ describe('PGlite database', () => {
       false,
     );
     expect(updated?.flags).toEqual([]);
+  });
+
+  it('claims a submitted FRQ that has no grade entry yet', async () => {
+    const user = await ensureUser('missing-frq-grade@local');
+    const questionId = 'biology-frq-1';
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'half',
+      questionIds: ['biology-1.1-q01'],
+      frqQuestionIds: [questionId],
+      minutes: 30,
+    });
+    await startFrqSection(user.id, exam.id, 45);
+    await claimMockExam(user.id, exam.id);
+
+    const claimed = await claimFrqMockGradeRetry(
+      user.id,
+      exam.id,
+      questionId,
+      new Date('2026-10-05T12:00:00.000Z'),
+    );
+
+    expect(claimed?.frqGrades[questionId]).toMatchObject({
+      status: 'pending',
+      pendingAt: '2026-10-05T12:00:00.000Z',
+    });
+    expect(
+      await claimFrqMockGradeRetry(
+        user.id,
+        exam.id,
+        questionId,
+        new Date('2026-10-05T12:00:01.000Z'),
+      ),
+    ).toBeUndefined();
   });
 
   it('applies curation migration to a database already at migration 0001', async () => {

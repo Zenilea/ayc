@@ -334,7 +334,6 @@ export function MockExamTaker({
               variant="secondary"
               disabled={active === exam.questions.length - 1}
               onClick={() => setActive(active + 1)}
-              aria-label="Next question"
               className="disabled:text-muted"
             >
               Next

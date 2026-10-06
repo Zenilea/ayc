@@ -97,10 +97,7 @@ export function MockExamFrqSection({
           </Button>
         </div>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden">
-        <p className="text-sm font-semibold">
-          Section II · Question {index + 1} of {total}
-        </p>
+      <div className="fixed inset-x-0 bottom-0 z-20 flex justify-end border-t border-line bg-paper p-3 shadow-card lg:hidden">
         <Button onClick={onSubmit}>Submit exam</Button>
       </div>
       <dialog

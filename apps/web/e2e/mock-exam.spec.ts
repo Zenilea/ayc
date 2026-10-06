@@ -54,9 +54,7 @@ test('takes and reviews a short mock exam', async ({ page }) => {
       }),
     ).toBeVisible();
     if (i === 0)
-      await page
-        .getByRole('button', { name: 'Next question', exact: true })
-        .click();
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Submit Section I' }).click();
   const dialog = page.getByRole('dialog', { name: 'Submit Section I?' });

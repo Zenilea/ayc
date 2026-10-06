@@ -120,6 +120,22 @@ describe('mock exam grade routes', () => {
     expect(mocks.afterTasks).toHaveLength(0);
   });
 
+  it('allows retry when a submitted FRQ has no grade entry', async () => {
+    const { email, user, exam, question } = await makeExam();
+    await claimMockExam(user.id, exam.id);
+
+    const response = await retry(
+      request(`/api/mock-exams/${exam.id}/grade`, email, {
+        questionId: question.id,
+      }),
+      params(exam.id),
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ grading: true });
+    expect(mocks.afterTasks).toHaveLength(1);
+  });
+
   it('rejects a pending grade until it has been pending for three minutes', async () => {
     const { email, user, exam, question } = await makeExam('pending');
     await saveFrqMockGrade(user.id, exam.id, question.id, {
