@@ -131,34 +131,40 @@ export const TopicSchema = z
         });
     }
   });
-export const QuestionSchema = z.object({
+const QuestionBaseSchema = z.object({
   id: z.string().min(1),
   topicId: z.string().regex(/^\d+\.\d+$/),
-  kind: z.enum(['mcq', 'frq']),
   stem: z.string().min(1),
-  options: z
-    .array(
-      z.object({ key: z.string(), text: z.string(), rationale: z.string() }),
-    )
-    .optional(),
-  answer: z.string().optional(),
-  rubric: z
-    .array(
-      z.object({
-        points: z.number(),
-        criterion: z.string(),
-        scoringNotes: z
-          .object({
-            acceptable: z.array(z.string().min(1)),
-            unacceptable: z.array(z.string().min(1)),
-          })
-          .optional(),
-      }),
-    )
-    .optional(),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   source: z.enum(['generated', 'official-link']),
 });
+const McqOptionSchema = z.object({
+  key: z.string(),
+  text: z.string(),
+  rationale: z.string(),
+});
+const RubricCriterionSchema = z.object({
+  points: z.number(),
+  criterion: z.string(),
+  scoringNotes: z
+    .object({
+      acceptable: z.array(z.string().min(1)),
+      unacceptable: z.array(z.string().min(1)),
+    })
+    .optional(),
+});
+
+export const QuestionSchema = z.discriminatedUnion('kind', [
+  QuestionBaseSchema.extend({
+    kind: z.literal('mcq'),
+    options: z.array(McqOptionSchema).min(1),
+    answer: z.string().min(1),
+  }),
+  QuestionBaseSchema.extend({
+    kind: z.literal('frq'),
+    rubric: z.array(RubricCriterionSchema).min(1),
+  }),
+]);
 export type Course = z.infer<typeof CourseSchema>;
 export type Exam = z.infer<typeof ExamSchema>;
 export type MockExam = z.infer<typeof MockExamSchema>;
@@ -180,7 +186,7 @@ export function longestCorrectOptionShare(
     (question) => question.kind === 'mcq',
   );
   const longestCorrect = multipleChoice.filter((question) => {
-    const options = question.options ?? [];
+    const options = question.options;
     const correct = options.find((option) => option.key === question.answer);
     return (
       correct !== undefined &&
@@ -255,7 +261,7 @@ export function checkMultipleChoiceStyle(
   let mixedTerminalPunctuation = 0;
 
   for (const question of multipleChoice) {
-    const options = question.options ?? [];
+    const options = question.options;
     for (const option of options) {
       const expectedPrefix =
         option.key === question.answer ? 'Correct: ' : 'Not quite: ';

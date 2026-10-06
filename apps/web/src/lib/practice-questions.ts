@@ -15,10 +15,8 @@ export type McqPracticeQuestion = Omit<
  * Keeps only questions the practice page can actually mark, and strips everything
  * that would give the answer away. The client type has no `answer`, no per-option
  * rationale and no `rubric`; those travel only in the POST /api/attempts response
- * (see `revealFor`). The content schema makes `answer` and `rubric` optional, so a
- * multiple-choice item with no key or a free-response item with no rubric is dropped
- * here rather than rendered as a question the student cannot finish. `content:check`
- * already rejects those files, so this is a guard at the boundary, not a repair.
+ * (see `revealFor`). The content schema requires an answer key for MCQs and a rubric
+ * for FRQs, so every parsed question can be rendered and marked.
  */
 export function usableQuestions(questions: Question[]): PracticeQuestion[] {
   return questions.flatMap((question): PracticeQuestion[] => {
@@ -28,12 +26,6 @@ export function usableQuestions(questions: Question[]): PracticeQuestion[] {
       difficulty: question.difficulty,
     };
     if (question.kind === 'mcq') {
-      if (
-        !question.options ||
-        question.options.length === 0 ||
-        !question.answer
-      )
-        return [];
       return [
         {
           ...base,
@@ -42,7 +34,6 @@ export function usableQuestions(questions: Question[]): PracticeQuestion[] {
         },
       ];
     }
-    if (!question.rubric || question.rubric.length === 0) return [];
     return [{ ...base, kind: 'frq' }];
   });
 }
@@ -50,7 +41,7 @@ export function usableQuestions(questions: Question[]): PracticeQuestion[] {
 /**
  * The reveal for a saved attempt, built on the server from the bank. `correct` is the
  * server's own verdict for a multiple-choice answer. Returns null when the question
- * has nothing to reveal (no key, or no rubric).
+ * has not produced an MCQ verdict yet.
  */
 export function revealFor(
   question: Question,
@@ -59,7 +50,7 @@ export function revealFor(
   grade?: FrqGradeDisplay | null,
 ): Reveal | null {
   if (question.kind === 'mcq') {
-    if (!question.options || !question.answer || correct === null) return null;
+    if (correct === null) return null;
     return {
       kind: 'mcq',
       correct,
@@ -70,7 +61,6 @@ export function revealFor(
       ),
     };
   }
-  if (!question.rubric || question.rubric.length === 0) return null;
   return {
     kind: 'frq',
     ...(attemptId ? { attemptId } : {}),

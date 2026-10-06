@@ -1,14 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Course, Question, Unit } from '@ayc/content';
+import { unitOf, type Course, type Question, type Unit } from '@ayc/content';
 import {
   allocateUnitCounts,
   compositeApEstimate,
   devMockCount,
   mockExamSpec,
+  pickByUnit,
   scoreAnswers,
-  selectMockQuestions,
-  selectMockFrqs,
-  selectUnitQuestions,
   unitWeights,
 } from './mock-exam';
 import {
@@ -24,13 +22,29 @@ const units: Unit[] = [
   { number: 2, title: 'Two', examWeight: '20%' },
   { number: 3, title: 'Three' },
 ];
-const question = (id: string, topicId: string, answer = 'A'): Question => ({
+const question = (
+  id: string,
+  topicId: string,
+  answer = 'A',
+): Extract<Question, { kind: 'mcq' }> => ({
   id,
   topicId,
   kind: 'mcq',
   stem: id,
   options: [{ key: 'A', text: 'a', rationale: 'a' }],
   answer,
+  difficulty: 1,
+  source: 'generated',
+});
+const frq = (
+  id: string,
+  topicId: string,
+): Extract<Question, { kind: 'frq' }> => ({
+  id,
+  topicId,
+  kind: 'frq',
+  stem: id,
+  rubric: [{ points: 1, criterion: 'A' }],
   difficulty: 1,
   source: 'generated',
 });
@@ -80,34 +94,16 @@ describe('mock exam allocation and scoring', () => {
   });
   it('selects unseen FRQs across units using exam weights first', () => {
     const frqs: Question[] = [
-      {
-        ...question('seen-1', '1.1'),
-        kind: 'frq',
-        options: undefined,
-        answer: undefined,
-        rubric: [{ points: 1, criterion: 'A' }],
-      },
-      {
-        ...question('new-1', '1.2'),
-        kind: 'frq',
-        options: undefined,
-        answer: undefined,
-        rubric: [{ points: 1, criterion: 'A' }],
-      },
-      {
-        ...question('new-2', '2.1'),
-        kind: 'frq',
-        options: undefined,
-        answer: undefined,
-        rubric: [{ points: 1, criterion: 'A' }],
-      },
+      frq('seen-1', '1.1'),
+      frq('new-1', '1.2'),
+      frq('new-2', '2.1'),
     ];
-    const selected = selectMockFrqs(
+    const selected = pickByUnit(
       units.slice(0, 2),
       frqs,
       2,
       new Set(['seen-1']),
-      () => 0.5,
+      { random: () => 0.5 },
     );
     expect(selected.map((item) => item.id)).toHaveLength(2);
     expect(selected.map((item) => item.id)).not.toContain('seen-1');
@@ -154,12 +150,12 @@ describe('mock exam allocation and scoring', () => {
       question('e', '3.2'),
       question('f', '3.3'),
     ];
-    const selected = selectMockQuestions(
+    const selected = pickByUnit(
       units,
-      bank,
+      bank.filter((item) => item.kind === 'mcq'),
       4,
       new Set(['a']),
-      () => 0.8,
+      { random: () => 0.8 },
     );
     expect(new Set(selected.map((item) => item.id)).size).toBe(4);
     expect(selected.map((item) => item.id)).not.toContain('a');
@@ -174,16 +170,25 @@ describe('mock exam allocation and scoring', () => {
       question('f', '3.3'),
     ];
     expect(
-      selectUnitQuestions(units[0]!, bank, 2, new Set(['a']), () => 0.8).map(
-        (q) => q.topicId,
-      ),
+      pickByUnit(
+        [units[0]!],
+        bank.filter((item) => item.kind === 'mcq'),
+        2,
+        new Set(['a']),
+        { random: () => 0.8, shuffleOutput: false },
+      ).map((q) => q.topicId),
     ).toEqual(['1.2', '1.1']);
-    const challenge = selectMockQuestions(units, bank, 5, new Set(), () => 0.7);
+    const challenge = pickByUnit(
+      units,
+      bank.filter((item) => item.kind === 'mcq'),
+      5,
+      new Set(),
+      { random: () => 0.7 },
+    );
     const distribution = Object.fromEntries(
       units.map((unit) => [
         unit.number,
-        challenge.filter((q) => Number(q.topicId.split('.')[0]) === unit.number)
-          .length,
+        challenge.filter((q) => unitOf(q.topicId) === unit.number).length,
       ]),
     );
     expect(distribution).toEqual({ 1: 1, 2: 1, 3: 3 });

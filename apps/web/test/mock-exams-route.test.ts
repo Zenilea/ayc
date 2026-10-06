@@ -50,10 +50,16 @@ async function started(user: string) {
   const data = {
     id: payload.id,
     resumed: payload.resumed,
-    questions: (exam?.questionIds ?? []).map((id) => ({
-      id,
-      options: (bank?.byId.get(id)?.options ?? []).map(({ key }) => ({ key })),
-    })),
+    questions: (exam?.questionIds ?? []).map((id) => {
+      const question = bank?.byId.get(id);
+      return {
+        id,
+        options:
+          question?.kind === 'mcq'
+            ? question.options.map(({ key }) => ({ key }))
+            : [],
+      };
+    }),
     answers: exam?.answers ?? {},
     answerSequences: exam?.answerSequences ?? {},
     deadlineAt: exam?.deadlineAt?.toISOString() ?? '',
@@ -194,7 +200,7 @@ describe('mock exam routes', () => {
     const userEmail = email();
     const userRecord = await ensureUser(userEmail);
     const question = (await getQuestions('biology', '1.1')).find(
-      (item) => item.kind === 'mcq' && item.answer,
+      (item) => item.kind === 'mcq',
     )!;
     const exam = await createMockExam({
       userId: userRecord.id,
@@ -484,8 +490,8 @@ describe('mock exam routes', () => {
     expect(bank).toBeTruthy();
     if (!bank || !exam) return;
     const item = bank.byId.get(exam.questionIds[0]!);
-    expect(item?.options).toBeDefined();
-    if (!item?.options) return;
+    expect(item?.kind).toBe('mcq');
+    if (!item || item.kind !== 'mcq') return;
     expect(item.id.startsWith('biology-1.')).toBe(true);
     expect(exam.deadlineAt).toBeNull();
     await answer(

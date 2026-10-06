@@ -40,25 +40,16 @@ describe('usable questions for the practice page', () => {
     expect(usable[0]).toMatchObject({ kind: 'mcq', id: 'psychology-1.1-q01' });
   });
 
-  it('drops a multiple-choice item with no answer key rather than rendering an unmarkable question', () => {
+  it('renders a multiple-choice item with required answer fields', () => {
     const options = [{ key: 'A', text: 'One', rationale: 'Because.' }];
-    expect(
-      usableQuestions([{ ...base, kind: 'mcq', stem: 'Stem', options }]),
-    ).toEqual([]);
     expect(
       usableQuestions([
         { ...base, kind: 'mcq', stem: 'Stem', options, answer: 'A' },
       ]),
     ).toHaveLength(1);
-    expect(
-      usableQuestions([{ ...base, kind: 'mcq', stem: 'Stem', answer: 'A' }]),
-    ).toEqual([]);
   });
 
-  it('drops a free-response item with no rubric', () => {
-    expect(
-      usableQuestions([{ ...base, kind: 'frq', stem: 'Explain the process.' }]),
-    ).toEqual([]);
+  it('renders a free-response item with its required rubric', () => {
     const withRubric = usableQuestions([
       {
         ...base,
@@ -91,7 +82,14 @@ describe('usable questions for the practice page', () => {
         answer: 'B',
         options: [{ key: 'B', text: 't', rationale: 'r' }],
       },
-      { ...base, id: 'c', kind: 'mcq', stem: 's3' },
+      {
+        ...base,
+        id: 'c',
+        kind: 'mcq',
+        stem: 's3',
+        answer: 'A',
+        options: [{ key: 'A', text: 't', rationale: 'r' }],
+      },
       {
         ...base,
         id: 'd',
@@ -104,6 +102,7 @@ describe('usable questions for the practice page', () => {
     expect(usableQuestions(questions).map((q) => q.id)).toEqual([
       'a',
       'b',
+      'c',
       'd',
     ]);
   });

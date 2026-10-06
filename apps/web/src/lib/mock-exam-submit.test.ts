@@ -10,6 +10,7 @@ import {
 } from '@ayc/db';
 import { sql } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
+import type { Question } from '@ayc/content';
 import { loadMockBank } from './mock-exam';
 import { finishMockExam } from './mock-exam-submit';
 import * as reviewQueue from './review/queue';
@@ -23,10 +24,9 @@ describe('finishMockExam', () => {
 
     const questions = bank.all
       .filter(
-        (question) =>
+        (question): question is Extract<Question, { kind: 'mcq' }> =>
           question.kind === 'mcq' &&
-          question.answer &&
-          question.options?.some((option) => option.key === question.answer),
+          question.options.some((option) => option.key === question.answer),
       )
       .slice(0, 3);
     expect(questions).toHaveLength(3);
@@ -92,13 +92,12 @@ describe('finishMockExam', () => {
     expect(bank).toBeDefined();
     if (!bank) return;
     const question = bank.all.find(
-      (item) =>
+      (item): item is Extract<Question, { kind: 'mcq' }> =>
         item.kind === 'mcq' &&
-        item.answer &&
-        item.options?.some((option) => option.key === item.answer),
+        item.options.some((option) => option.key === item.answer),
     );
     expect(question).toBeDefined();
-    if (!question?.answer) return;
+    if (!question) return;
 
     const exam = await createMockExam({
       userId: user.id,
@@ -124,13 +123,11 @@ describe('finishMockExam', () => {
     expect(bank).toBeDefined();
     if (!bank) return;
     const question = bank.all.find(
-      (item) =>
+      (item): item is Extract<Question, { kind: 'mcq' }> =>
         item.kind === 'mcq' &&
-        item.answer &&
-        item.options?.some((option) => option.key !== item.answer),
+        item.options.some((option) => option.key !== item.answer),
     );
-    expect(question?.options).toBeDefined();
-    if (question?.kind !== 'mcq' || !question.options) return;
+    if (question?.kind !== 'mcq') return;
     const wrongAnswer = question.options.find(
       (option) => option.key !== question.answer,
     )?.key;

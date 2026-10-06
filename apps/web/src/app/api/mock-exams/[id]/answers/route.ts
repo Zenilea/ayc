@@ -63,7 +63,7 @@ export async function POST(
   }
   const option =
     question?.kind === 'mcq' &&
-    question.options?.some((item) => item.key === answer);
+    question.options.some((item) => item.key === answer);
   if (!option || exam.section !== 'mcq')
     return Response.json({ error: 'Invalid option' }, { status: 400 });
   const saved = await saveMockExamAnswer(

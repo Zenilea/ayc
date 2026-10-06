@@ -28,7 +28,7 @@ export async function gradeMockFrqs(
       const id = questionIds[next++];
       if (!id) continue;
       const question = bank.byId.get(id);
-      if (!question || question.kind !== 'frq' || !question.rubric) continue;
+      if (!question || question.kind !== 'frq') continue;
       const pending = exam.frqGrades[id];
       if (pending?.status !== 'pending') continue;
       const answer = exam.frqAnswers[id] ?? '';

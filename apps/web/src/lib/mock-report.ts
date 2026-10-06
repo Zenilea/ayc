@@ -1,3 +1,5 @@
+import { unitOf } from '@ayc/content';
+
 export const MIN_QUESTIONS_FOR_ACCURACY = 3;
 
 export function hasEnoughQuestions(total: number): boolean {
@@ -45,7 +47,7 @@ export function groupMockQuestionResults<T extends { topicId: string }>(
     const question = questionsById.get(questionId);
     if (!question) continue;
     const result = results[questionId];
-    const unit = Number(question.topicId.split('.')[0]);
+    const unit = unitOf(question.topicId);
     addResult(byUnit, unit, result);
     addResult(byTopic, question.topicId, result);
   }

@@ -15,9 +15,7 @@ describe('mock exam FRQ grading', () => {
   it('scores an empty response as zero without invoking the grader', async () => {
     const course = await getCourse('biology');
     const bank = course && (await getQuestionBank(course));
-    const question = bank?.all.find(
-      (item) => item.kind === 'frq' && item.rubric?.length,
-    );
+    const question = bank?.all.find((item) => item.kind === 'frq');
     expect(question).toBeTruthy();
     const user = await ensureUser(`mock-empty-${crypto.randomUUID()}@test`);
     const exam = await createMockExam({
@@ -50,9 +48,7 @@ describe('mock exam FRQ grading', () => {
   it('stores a failed grade and retries it successfully', async () => {
     const course = await getCourse('biology');
     const bank = course && (await getQuestionBank(course));
-    const question = bank?.all.find(
-      (item) => item.kind === 'frq' && item.rubric?.length,
-    );
+    const question = bank?.all.find((item) => item.kind === 'frq');
     expect(course && question).toBeTruthy();
     const user = await ensureUser(`mock-grade-${crypto.randomUUID()}@test`);
     const exam = await createMockExam({

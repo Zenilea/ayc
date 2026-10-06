@@ -37,11 +37,7 @@ export default async function ReviewPage() {
     cards.slice(0, 5).map(async (card) => {
       const question = await cardQuestion(card);
       let view: ReviewQuestion = null;
-      if (
-        question?.kind === 'mcq' &&
-        question.options?.length &&
-        question.answer
-      ) {
+      if (question?.kind === 'mcq') {
         view = {
           kind: 'mcq',
           item: {

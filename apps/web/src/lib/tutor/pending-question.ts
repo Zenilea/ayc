@@ -100,10 +100,11 @@ export async function precheckPendingAnswer(input: {
   const question = (await getQuestions(courseSlug, topicId)).find(
     (item) => item.id === pendingId && item.kind === 'mcq',
   );
-  const statedOptions = question?.options?.filter(({ key }) =>
-    statedOptionKey(message, key),
-  );
-  if (!question || statedOptions?.length !== 1)
+  const statedOptions =
+    question?.kind === 'mcq'
+      ? question.options.filter(({ key }) => statedOptionKey(message, key))
+      : undefined;
+  if (question?.kind !== 'mcq' || statedOptions?.length !== 1)
     return { precheckedAnswer: undefined, note: null };
 
   const answer = statedOptions[0]!.key;

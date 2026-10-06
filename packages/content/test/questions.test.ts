@@ -22,7 +22,7 @@ describe('question bank loader', () => {
       expect(question.source).toBe('generated');
       if (question.kind === 'mcq') {
         expect(question.options).toHaveLength(4);
-        expect(question.options?.map((o) => o.key)).toEqual([
+        expect(question.options.map((o) => o.key)).toEqual([
           'A',
           'B',
           'C',
@@ -30,9 +30,9 @@ describe('question bank loader', () => {
         ]);
         expect(['A', 'B', 'C', 'D']).toContain(question.answer);
       } else {
-        expect(question.options).toBeUndefined();
-        expect(question.rubric?.length).toBeGreaterThanOrEqual(3);
-        expect(question.rubric?.length).toBeLessThanOrEqual(5);
+        expect('options' in question).toBe(false);
+        expect(question.rubric.length).toBeGreaterThanOrEqual(3);
+        expect(question.rubric.length).toBeLessThanOrEqual(5);
       }
     }
   });

@@ -52,9 +52,7 @@ function request(path: string, email: string, body: unknown) {
 async function makeExam(status?: 'pending' | 'failed' | 'graded') {
   const course = await getCourse('biology');
   const bank = course && (await getQuestionBank(course));
-  const question = bank?.all.find(
-    (item) => item.kind === 'frq' && item.rubric?.length,
-  );
+  const question = bank?.all.find((item) => item.kind === 'frq');
   expect(question).toBeTruthy();
   const email = nextEmail();
   const user = await ensureUser(email);

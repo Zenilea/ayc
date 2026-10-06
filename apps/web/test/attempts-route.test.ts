@@ -72,9 +72,10 @@ describe('POST /api/attempts', () => {
     const question = (await getQuestions('psychology', '1.1')).find(
       (item) => item.id === valid.questionId,
     );
-    const expectedRationale = question?.options?.find(
-      (option) => option.key === 'A',
-    )?.rationale;
+    const expectedRationale =
+      question?.kind === 'mcq'
+        ? question.options.find((option) => option.key === 'A')?.rationale
+        : undefined;
     expect(expectedRationale).toBeTypeOf('string');
 
     const wrong = await (await POST(post({ ...valid, answer: 'C' }))).json();

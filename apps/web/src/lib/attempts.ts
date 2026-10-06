@@ -45,7 +45,7 @@ export async function recordAnswer(input: {
 
   let correct: boolean | null = null;
   if (question.kind === 'mcq') {
-    if (!question.options?.some((option) => option.key === input.answer)) {
+    if (!question.options.some((option) => option.key === input.answer)) {
       throw new AnswerRecordError('Answer must be one of the option keys', 400);
     }
     correct = input.answer === question.answer;

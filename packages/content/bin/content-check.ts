@@ -9,6 +9,7 @@ import {
   assertUniqueFlashcardIds,
   checkMultipleChoiceStyle,
   longestCorrectOptionShare,
+  type Question,
   type Topic,
 } from '../src/schema.js';
 import { findMathProblems } from '../src/math-lint.js';
@@ -113,13 +114,27 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       for (const file of (await readdir(qdir)).filter((f) =>
         f.endsWith('.json'),
       )) {
+        const questionFile = path.join(qdir, file);
         const parsed = JSON.parse(
-          await readFile(path.join(qdir, file), 'utf8'),
+          await readFile(questionFile, 'utf8'),
         ) as unknown;
         const values = Array.isArray(parsed) ? parsed : [parsed];
         for (const value of values) {
-          const question = QuestionSchema.parse(value);
-          checkMathStrings(value, path.join(qdir, file), question.id);
+          let question: Question;
+          try {
+            question = QuestionSchema.parse(value);
+          } catch (error) {
+            failed = true;
+            const itemId =
+              value && typeof value === 'object' && 'id' in value
+                ? ` (${String(value.id)})`
+                : '';
+            console.error(
+              `${path.relative(process.cwd(), questionFile)}${itemId}: invalid question: ${String(error)}`,
+            );
+            continue;
+          }
+          checkMathStrings(value, questionFile, question.id);
           courseQuestions.push(question);
           questions++;
         }

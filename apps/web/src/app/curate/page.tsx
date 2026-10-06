@@ -95,12 +95,14 @@ export default async function CuratePage({
               : String(flag.createdAt),
           stem: question?.stem ?? null,
           kind: question?.kind ?? null,
-          keyed: question?.kind === 'mcq' ? (question.answer ?? null) : null,
+          keyed: question?.kind === 'mcq' ? question.answer : null,
           options:
-            question?.options?.map((option) => ({
-              key: option.key,
-              text: option.text,
-            })) ?? null,
+            question?.kind === 'mcq'
+              ? question.options.map((option) => ({
+                  key: option.key,
+                  text: option.text,
+                }))
+              : null,
         };
       }),
   );

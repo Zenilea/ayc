@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCourse, getTopics } from '@ayc/content';
+import { getCourse, getCourseTopics, unitOf } from '@ayc/content';
 import {
   ensureUser,
   FRQ_MOCK_GRADE_STALE_AFTER_MS,
@@ -98,14 +98,7 @@ export default async function MockExamReportPage({
         `Unit ${number}`,
     }))
     .sort((a, b) => a.number - b.number);
-  const unitNumbers = new Set(
-    [...grouped.byTopic.keys()].map((topicId) => Number(topicId.split('.')[0])),
-  );
-  const courseTopics = (
-    await Promise.all(
-      [...unitNumbers].map((unitNumber) => getTopics(course, unitNumber)),
-    )
-  ).flat();
+  const courseTopics = await getCourseTopics(course);
   const topics = [...grouped.byTopic]
     .map(([id, score]) => ({
       id,
@@ -213,8 +206,10 @@ export default async function MockExamReportPage({
                           className="rounded-control bg-soft p-3"
                         >
                           <p className="font-semibold">
-                            {question?.rubric?.[criterionIndex]?.criterion}:{' '}
-                            {criterion.awarded} of {criterion.max} points
+                            {question?.kind === 'frq'
+                              ? question.rubric[criterionIndex]?.criterion
+                              : undefined}
+                            : {criterion.awarded} of {criterion.max} points
                           </p>
                           <p className="mt-1 text-sm text-muted">
                             {criterion.feedback}
@@ -309,7 +304,7 @@ export default async function MockExamReportPage({
       {weakestTopic && (
         <p className="mt-6">
           <Button
-            href={`/c/${slug}/u/${weakestTopic.id.split('.')[0]}/t/${weakestTopic.id}/practice`}
+            href={`/c/${slug}/u/${unitOf(weakestTopic.id)}/t/${weakestTopic.id}/practice`}
           >
             Practise your weakest topic
           </Button>
@@ -329,7 +324,7 @@ export default async function MockExamReportPage({
         <ol className="space-y-4">
           {exam.questionIds.map((id, index) => {
             const question = bank.byId.get(id);
-            if (!question?.options) return null;
+            if (!question || question.kind !== 'mcq') return null;
             const selected = exam.answers[id];
             const resultTone =
               selected === question.answer

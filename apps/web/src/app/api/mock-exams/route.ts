@@ -1,4 +1,5 @@
 import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
+import { unitOf } from '@ayc/content';
 import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
@@ -6,9 +7,7 @@ import {
   loadMockBank,
   mockExamExpired,
   mockExamSpec,
-  selectMockFrqs,
-  selectMockQuestions,
-  selectUnitQuestions,
+  pickByUnit,
   unseenQuestionIds,
 } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
@@ -58,13 +57,10 @@ export async function POST(request: Request) {
   const seen = await unseenQuestionIds(user.id, course, db);
   const spec = kind === 'mock' ? mockExamSpec(bank.course, length) : null;
   const normal = spec ? spec.mcqCount : kind === 'unit' ? 15 : 30;
+  const mcqs = bank.all.filter((question) => question.kind === 'mcq');
   const unitUsableCount = selectedUnit
-    ? bank.all.filter(
-        (q) =>
-          Number(q.topicId.split('.')[0]) === selectedUnit.number &&
-          q.kind === 'mcq' &&
-          q.answer &&
-          q.options?.length,
+    ? mcqs.filter(
+        (question) => unitOf(question.topicId) === selectedUnit.number,
       ).length
     : 0;
   if (selectedUnit && unitUsableCount < 5)
@@ -75,16 +71,30 @@ export async function POST(request: Request) {
   const count = selectedUnit
     ? Math.min(devMockCount(request, normal), unitUsableCount)
     : devMockCount(request, normal);
-  const questions = selectedUnit
-    ? selectUnitQuestions(selectedUnit, bank.all, count, seen)
-    : selectMockQuestions(bank.course.units, bank.all, count, seen);
+  const mcqPool = selectedUnit
+    ? mcqs.filter(
+        (question) => unitOf(question.topicId) === selectedUnit.number,
+      )
+    : mcqs;
+  const questions = pickByUnit(
+    selectedUnit ? [selectedUnit] : bank.course.units,
+    mcqPool,
+    count,
+    seen,
+    { shuffleOutput: !selectedUnit },
+  );
   if (questions.length !== count)
     return Response.json(
       { error: 'Not enough multiple-choice questions' },
       { status: 400 },
     );
   const frqs = spec
-    ? selectMockFrqs(bank.course.units, bank.all, spec.frqCount, seen)
+    ? pickByUnit(
+        bank.course.units,
+        bank.all.filter((question) => question.kind === 'frq'),
+        spec.frqCount,
+        seen,
+      )
     : [];
   const frqCount = spec?.frqCount ?? 0;
   if (kind === 'mock' && frqs.length !== frqCount)

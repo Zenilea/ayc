@@ -142,15 +142,22 @@ export const TOOLS: ToolSpec[] = [
         kind: question.kind,
         stem: question.stem,
         difficulty: question.difficulty,
-        options: question.options?.map(({ key, text }) => ({ key, text })),
+        ...(question.kind === 'mcq'
+          ? {
+              options: question.options.map(({ key, text }) => ({ key, text })),
+            }
+          : {}),
       };
       if (await hasAttempt(question.id, question.topicId, context)) {
-        result.answer = question.answer;
-        result.rationales = question.options?.map(({ key, rationale }) => ({
-          key,
-          rationale,
-        }));
-        result.rubric = question.rubric;
+        if (question.kind === 'mcq') {
+          result.answer = question.answer;
+          result.rationales = question.options.map(({ key, rationale }) => ({
+            key,
+            rationale,
+          }));
+        } else {
+          result.rubric = question.rubric;
+        }
       }
       return json(result);
     },
@@ -209,7 +216,7 @@ export const TOOLS: ToolSpec[] = [
         stem: question.stem,
         difficulty: question.difficulty,
         alreadyAnswered: seen.has(question.id),
-        options: question.options?.map(({ key, text }) => ({ key, text })),
+        options: question.options.map(({ key, text }) => ({ key, text })),
         hint: `Show this question and wait for the student’s answer. Do not call next_question again. When they answer, call check_answer with ${question.id} and their stated letter.`,
       });
     },
@@ -249,7 +256,8 @@ export const TOOLS: ToolSpec[] = [
       if ('error' in found) return json({ error: found.error });
       if (found.question.kind !== 'mcq')
         return json({ error: 'check_answer is for multiple-choice questions' });
-      const selectedOption = found.question.options?.find(
+      const question = found.question;
+      const selectedOption = found.question.options.find(
         (option) => option.key.toLowerCase() === answer.toLowerCase(),
       );
       if (
@@ -269,19 +277,19 @@ export const TOOLS: ToolSpec[] = [
         const result = await recordAnswer({
           userId: context.userId,
           course: context.course,
-          topicId: found.question.topicId,
+          topicId: question.topicId,
           questionId,
           answer,
           source: 'tutor',
           db: context.db,
         });
-        const keyedOption = found.question.options?.find(
-          (option) => option.key === found.question.answer,
+        const keyedOption = question.options.find(
+          (option) => option.key === question.answer,
         );
         return json({
           questionId,
           correct: result.correct,
-          answer: found.question.answer,
+          answer: question.answer,
           rationale: keyedOption?.rationale,
         });
       } catch (error) {
@@ -318,8 +326,6 @@ export const TOOLS: ToolSpec[] = [
       if ('error' in found) return json({ error: found.error });
       if (found.question.kind !== 'frq')
         return json({ error: 'grade_frq is for free-response questions' });
-      if (!found.question.rubric?.length)
-        return json({ error: 'That question has no rubric to score against.' });
       if (
         !statedInLatestMessage(context.latestUserMessage ?? '', studentAnswer)
       ) {

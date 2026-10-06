@@ -1,6 +1,7 @@
 import {
   getCourse,
   getQuestionBank,
+  unitOf,
   type Question,
   type Unit,
 } from '@ayc/content';
@@ -97,119 +98,51 @@ export function allocateUnitCounts(
   return Object.fromEntries(rows.map((row) => [row.number, row.n]));
 }
 
-export function selectMockQuestions(
+function shuffled<T>(values: T[], random: () => number): T[] {
+  return values.sort(() => random() - 0.5);
+}
+
+export function pickByUnit(
   units: Unit[],
-  questions: Question[],
+  pool: Question[],
   count: number,
   seen: Set<string>,
-  random = Math.random,
+  options: { random?: () => number; shuffleOutput?: boolean } = {},
 ): Question[] {
+  const random = options.random ?? Math.random;
+  const shuffleOutput = options.shuffleOutput ?? true;
   const allocation = allocateUnitCounts(units, count);
   const output: Question[] = [];
   for (const unit of units) {
-    const candidates = questions.filter(
-      (q) =>
-        Number(q.topicId.split('.')[0]) === unit.number &&
-        q.kind === 'mcq' &&
-        q.answer &&
-        q.options?.length,
+    const candidates = pool.filter(
+      (question) => unitOf(question.topicId) === unit.number,
     );
     const unseen = candidates.filter((q) => !seen.has(q.id));
-    const pool = [
-      ...unseen.sort(() => random() - 0.5),
-      ...candidates.filter((q) => seen.has(q.id)).sort(() => random() - 0.5),
+    const ordered = [
+      ...shuffled(unseen, random),
+      ...shuffled(
+        candidates.filter((question) => seen.has(question.id)),
+        random,
+      ),
     ];
-    output.push(...pool.slice(0, allocation[unit.number] ?? 0));
+    output.push(...ordered.slice(0, allocation[unit.number] ?? 0));
   }
   if (output.length < count) {
     const selected = new Set(output.map((question) => question.id));
-    const remaining = questions.filter(
-      (q) =>
-        q.kind === 'mcq' &&
-        q.answer &&
-        q.options?.length &&
-        !selected.has(q.id),
+    const remaining = pool.filter((question) => !selected.has(question.id));
+    const unseen = shuffled(
+      remaining.filter((question) => !seen.has(question.id)),
+      random,
     );
-    const unseen = remaining
-      .filter((q) => !seen.has(q.id))
-      .sort(() => random() - 0.5);
-    const seenQuestions = remaining
-      .filter((q) => seen.has(q.id))
-      .sort(() => random() - 0.5);
+    const seenQuestions = shuffled(
+      remaining.filter((question) => seen.has(question.id)),
+      random,
+    );
     output.push(
       ...[...unseen, ...seenQuestions].slice(0, count - output.length),
     );
   }
-  return output.sort(() => random() - 0.5);
-}
-
-export function selectUnitQuestions(
-  unit: Unit,
-  questions: Question[],
-  count: number,
-  seen: Set<string>,
-  random = Math.random,
-): Question[] {
-  const candidates = questions.filter(
-    (q) =>
-      Number(q.topicId.split('.')[0]) === unit.number &&
-      q.kind === 'mcq' &&
-      q.answer &&
-      q.options?.length,
-  );
-  const unseen = candidates
-    .filter((q) => !seen.has(q.id))
-    .sort(() => random() - 0.5);
-  const answered = candidates
-    .filter((q) => seen.has(q.id))
-    .sort(() => random() - 0.5);
-  return [...unseen, ...answered].slice(0, count);
-}
-
-export function selectMockFrqs(
-  units: Unit[],
-  questions: Question[],
-  count: number,
-  seen: Set<string>,
-  random = Math.random,
-): Question[] {
-  const allocation = allocateUnitCounts(units, count);
-  const chosen: Question[] = [];
-  for (const unit of units) {
-    const candidates = questions.filter(
-      (question) =>
-        question.kind === 'frq' &&
-        question.rubric?.length &&
-        Number(question.topicId.split('.')[0]) === unit.number,
-    );
-    const unseen = candidates.filter((question) => !seen.has(question.id));
-    const pool = [
-      ...unseen.sort(() => random() - 0.5),
-      ...candidates
-        .filter((question) => seen.has(question.id))
-        .sort(() => random() - 0.5),
-    ];
-    chosen.push(...pool.slice(0, allocation[unit.number] ?? 0));
-  }
-  if (chosen.length < count) {
-    const selected = new Set(chosen.map((question) => question.id));
-    const remaining = questions.filter(
-      (question) =>
-        question.kind === 'frq' &&
-        question.rubric?.length &&
-        !selected.has(question.id),
-    );
-    const unseen = remaining
-      .filter((question) => !seen.has(question.id))
-      .sort(() => random() - 0.5);
-    const seenQuestions = remaining
-      .filter((question) => seen.has(question.id))
-      .sort(() => random() - 0.5);
-    chosen.push(
-      ...[...unseen, ...seenQuestions].slice(0, count - chosen.length),
-    );
-  }
-  return chosen.sort(() => random() - 0.5);
+  return shuffleOutput ? shuffled(output, random) : output;
 }
 
 export function scoreAnswers(
@@ -227,7 +160,7 @@ export function scoreAnswers(
         id,
         {
           answered: answer !== undefined,
-          correct: question?.answer !== undefined && answer === question.answer,
+          correct: question?.kind === 'mcq' && answer === question.answer,
         },
       ];
     }),

@@ -7,7 +7,7 @@ import {
   saveMockExamAnswer,
   claimMockExam,
 } from '@ayc/db';
-import { getAllQuestions, getCourse } from '@ayc/content';
+import { getAllQuestions, getCourse, type Question } from '@ayc/content';
 import { randomUUID } from 'node:crypto';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 
@@ -28,7 +28,7 @@ async function createExpiredExam(offset: number) {
   const course = await getCourse('biology');
   const questions = await getAllQuestions(course!);
   const question = questions.filter(
-    (item) => item.kind === 'mcq' && item.answer && item.options?.length,
+    (item): item is Extract<Question, { kind: 'mcq' }> => item.kind === 'mcq',
   )[offset]!;
   const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
   const exam = await createMockExam({
@@ -108,7 +108,7 @@ describe('expired mock exam page handling', () => {
   it('renders a legacy score without writing it during report rendering', async () => {
     const course = await getCourse('biology');
     const question = (await getAllQuestions(course!)).find(
-      (item) => item.kind === 'mcq' && item.answer && item.options?.length,
+      (item): item is Extract<Question, { kind: 'mcq' }> => item.kind === 'mcq',
     )!;
     const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
     const exam = await createMockExam({
@@ -137,10 +137,10 @@ describe('expired mock exam page handling', () => {
   it('renders a retry action when a submitted FRQ has no grade entry', async () => {
     const questions = await getAllQuestions('biology');
     const mcq = questions.find(
-      (item) => item.kind === 'mcq' && item.answer && item.options?.length,
+      (item): item is Extract<Question, { kind: 'mcq' }> => item.kind === 'mcq',
     )!;
     const frq = questions.find(
-      (item) => item.kind === 'frq' && item.rubric?.length,
+      (item): item is Extract<Question, { kind: 'frq' }> => item.kind === 'frq',
     )!;
     const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
     const exam = await createMockExam({
@@ -170,7 +170,7 @@ describe('expired mock exam page handling', () => {
     mockedIdentity.mockResolvedValue('mock-history-kind@e2e.test');
     const user = await ensureUser('mock-history-kind@e2e.test');
     const question = (await getAllQuestions('biology')).find(
-      (item) => item.kind === 'mcq' && item.answer && item.options?.length,
+      (item): item is Extract<Question, { kind: 'mcq' }> => item.kind === 'mcq',
     )!;
     const unitTest = await createMockExam({
       userId: user.id,

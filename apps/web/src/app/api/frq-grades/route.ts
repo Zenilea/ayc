@@ -79,13 +79,13 @@ export async function POST(request: NextRequest) {
   const question = (await getQuestions(attempt.course, attempt.topicId)).find(
     (item) => item.id === attempt.questionId,
   );
-  const rubric = question?.kind === 'frq' ? question.rubric : undefined;
-  if (!question || question.kind !== 'frq' || !rubric?.length) {
+  if (!question || question.kind !== 'frq') {
     return Response.json(
       { error: 'That answer was not found.' },
       { status: 404 },
     );
   }
+  const rubric = question.rubric;
   return withUserGradeLock(user.id, async () => {
     const existing = await getFrqGrade(user.id, attemptId, db);
     if (existing)

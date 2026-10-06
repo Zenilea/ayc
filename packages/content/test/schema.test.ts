@@ -116,10 +116,45 @@ describe('content schemas', () => {
         topicId: '1.2',
         kind: 'mcq',
         stem: 'Which?',
+        options: [{ key: 'A', text: 'Answer', rationale: 'Correct: Right.' }],
+        answer: 'A',
         difficulty: 2,
         source: 'generated',
       }).success,
     ).toBe(true);
+    expect(
+      QuestionSchema.safeParse({
+        id: 'q2',
+        topicId: '1.2',
+        kind: 'frq',
+        stem: 'Explain.',
+        rubric: [{ points: 1, criterion: 'Evidence' }],
+        difficulty: 2,
+        source: 'generated',
+      }).success,
+    ).toBe(true);
+  });
+  it('requires the fields for the selected question kind', () => {
+    const base = {
+      id: 'q1',
+      topicId: '1.2',
+      stem: 'Which?',
+      difficulty: 2,
+      source: 'generated',
+    };
+    expect(QuestionSchema.safeParse({ ...base, kind: 'mcq' }).success).toBe(
+      false,
+    );
+    expect(
+      QuestionSchema.safeParse({
+        ...base,
+        kind: 'mcq',
+        options: [{ key: 'A', text: 'Answer', rationale: 'Correct: Right.' }],
+      }).success,
+    ).toBe(false);
+    expect(QuestionSchema.safeParse({ ...base, kind: 'frq' }).success).toBe(
+      false,
+    );
   });
   it('accepts the optional plain-text lesson and worked example shape', () => {
     const topic = {
