@@ -1,0 +1,195 @@
+---
+format_version: 1
+id: PLAN-0001
+status: active
+created: 2026-10-06
+updated: 2026-10-06
+current_item: W-001
+---
+
+# Close the review loop, then build the trustworthy bank, adaptive daily queue and exam-score layer
+
+## Goal
+
+Run the phases in order. Each phase is complete only when its items are done, its work is merged to main with gates and CI green, and a fresh harsh review of that phase scores every dimension 9 or more (ADR-0001):
+
+- Phase 0: W-001.
+- Phase A: W-002 to W-005.
+- Phase B: W-006 and W-007.
+- Phase C: W-008 to W-011.
+
+Plan-wide constraints:
+
+- Gemini only through Vertex on project claude-code-507316 with allowlisted IDs, server-side.
+- About $20 of Vertex credit.
+- Single user.
+- College Board May 2027 formats.
+- docs/design/tokens.md rules.
+- Committed migrations are never edited.
+- Deploys need owner approval.
+
+## Non-goals
+
+- A public launch, accounts for others, or payments.
+- Copying official College Board item text into the bank.
+- Deploying to production without fresh owner approval.
+
+## Work items
+
+### W-001 Review loop closes at 9 or more on every dimension
+
+Status: in_progress
+Depends on: []
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Round 7 fixes are on main, and the latest harsh review scores every dimension 9 or more.
+Acceptance: Gates pass from clean. CI is green on main. content:check reports 0 findings. The live grader eval result is recorded in docs/tutor.md. A fresh harsh Opus review rates every dimension 9 or more.
+Instructions: []
+Steps:
+1. [status: in_progress] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
+2. [status: todo] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
+Evidence: []
+
+### W-002 Answer keys are independently verified
+
+Status: todo
+Depends on: [W-001]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Every MCQ key and FRQ rubric answer has been checked by a blind solve from a second allowlisted Gemini model. Disagreements are quarantined from practice and mocks until resolved.
+Acceptance: A 100-item pilot that includes known wrong keys catches at least half of them, with a projected full-bank cost of $5 or less. If the pilot fails, the item stops with its evidence. The full run has no unresolved disagreement left in practice or mocks.
+Instructions: []
+Steps:
+1. [status: todo] Build the blind-solve script and run the 100-item pilot.
+2. [status: todo] If the pilot passes, run the full bank, then resolve or quarantine each disagreement.
+Evidence: []
+
+### W-003 Items carry learning-objective and blueprint tags with a coverage map
+
+Status: todo
+Depends on: [W-001]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Every item names its College Board learning objective and exam-blueprint slot. A coverage map per course shows gaps against the exam weights.
+Acceptance: content:check fails on a missing or unknown tag. The coverage page renders for all four courses. Tests cover the tag schema.
+Instructions: []
+Steps:
+1. [status: todo] Add tag schema, tags, the content:check rule and the coverage view.
+Evidence: []
+
+### W-004 Template-flagged items leave practice, and the student can flag a bad item
+
+Status: todo
+Depends on: [W-001]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: A keep list hides template-flagged or quarantined items from practice and mocks without deleting them. A one-tap control lets the student flag a confusing or wrong item. Flagged items are listed for review.
+Acceptance: Unit and e2e tests show hidden items never served. Mocks still meet the College Board counts. A flag round-trips to the review list.
+Instructions: []
+Steps:
+1. [status: todo] Implement the keep list, the flag control and the review list with tests.
+Evidence: []
+
+### W-005 The FRQ grader is validated against official scoring
+
+Status: todo
+Depends on: [W-001]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: The AI grader's agreement with released FRQs scored by College Board scoring guidelines is measured per course and recorded.
+Acceptance: docs/tutor.md reports per-row agreement on released FRQ samples in all four courses. Rows below 80% agreement have a recorded remedy or are marked untrusted for drills.
+Instructions: []
+Steps:
+1. [status: todo] Assemble released FRQ samples with official scores (stored privately, not in the bank), run the grader, and record agreement.
+Evidence: []
+
+### W-006 A per-skill mastery estimate predicts performance
+
+Status: todo
+Depends on: [W-002, W-003, W-004, W-005]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: An Elo-style per-skill mastery estimate with forgetting is updated from every answer, mistake and card review.
+Acceptance: On replayed answer history, it predicts the next answer better than per-unit accuracy. If it does not, the item stops with its evidence.
+Instructions: []
+Steps:
+1. [status: todo] Implement the estimate in the db and web layers, and run the replay comparison.
+Evidence: []
+
+### W-007 One capped Today queue replaces the scattered daily surfaces
+
+Status: todo
+Depends on: [W-006]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Home leads with one Today list of about 25 minutes: due cards; recent mistakes; the weakest skills; one FRQ when due. Sessions can be phone-sized at 5, 10 or 25 minutes. Plan, review and notebook move off the Home lead.
+Acceptance: e2e on desktop and Pixel 7 completes a session. The queue never starves FRQ practice for more than 7 days (unit test). Axe passes.
+Instructions: []
+Steps:
+1. [status: todo] Build the queue service, the Home layout and the session sizes with tests.
+Evidence: []
+
+### W-008 Mocks report a predicted 1-5 score band with a trend
+
+Status: todo
+Depends on: [W-007]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Each mock report shows a score band from College Board section weights and approximate cut ranges, with a trend to May 2027.
+Acceptance: The band is never a single number. Bands computed by hand for past mocks match. Band width is one AP point or less.
+Instructions: []
+Steps:
+1. [status: todo] Implement the band, the trend and the documented cut assumptions with tests.
+Evidence: []
+
+### W-009 Pacing is measured per question against section budgets
+
+Status: todo
+Depends on: [W-007]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Mocks and timed practice record time per question, flag overruns against the official section budget, and offer a timed-set drill.
+Acceptance: Unit tests for the budgets. e2e shows overruns on the report.
+Instructions: []
+Steps:
+1. [status: todo] Record timings, report overruns and add the timed-set drill.
+Evidence: []
+
+### W-010 Lost rubric rows drive single-row FRQ drills
+
+Status: todo
+Depends on: [W-005, W-007]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: A per-course tally shows which rubric-row types the student loses. Short single-row drills target them, graded only on rows W-005 marked trusted.
+Acceptance: The tally and drills render and grade in tests. Untrusted rows are excluded.
+Instructions: []
+Steps:
+1. [status: todo] Build the tally, the drill generator and the grading path.
+Evidence: []
+
+### W-011 Exam-tactics cards per course
+
+Status: todo
+Depends on: [W-007]
+Blocked by: []
+Decisions: [ADR-0001]
+Outcome: Each course has a short set of exam-day tactics cards in the review flow, matching College Board May 2027 rules.
+Acceptance: Cards pass content:check. They appear in review. Each rule cites its College Board source page.
+Instructions: []
+Steps:
+1. [status: todo] Author and wire the cards.
+Evidence: []
+
+### W-012 Items sourced from the owner's course materials
+
+Status: todo
+Depends on: [W-002]
+Blocked by: [EXT-OWNER-COURSE-PDFS]
+Decisions: [ADR-0001]
+Outcome: Lessons, cards and items generated only from cited chunks of the owner's PDFs, verified through the W-002 pipeline.
+Acceptance: In a blind owner rating, 20 sourced items beat 20 existing ones. Every sourced item cites its chunk.
+Instructions: [EXT-OWNER-COURSE-PDFS clears when the owner puts PDFs and notes in the vault Courses/ folders.]
+Steps:
+1. [status: todo] Ingest, chunk, generate per chunk and verify.
+Evidence: []
