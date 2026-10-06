@@ -38,7 +38,7 @@ Plan-wide constraints:
 
 ### W-001 Review loop closes at 9 or more on every dimension
 
-Status: todo
+Status: in_progress
 Depends on: []
 Blocked by: []
 Decisions: [ADR-0001]
@@ -46,7 +46,7 @@ Outcome: Round 7 fixes are on main, and the latest harsh review scores every dim
 Acceptance: Gates pass from clean. CI is green on main. content:check reports 0 findings. The live grader eval result is recorded in docs/tutor.md. A fresh harsh Opus review rates every dimension 9 or more.
 Instructions: []
 Steps:
-1. [status: todo] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
+1. [status: in_progress] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
 2. [status: todo] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
 Evidence: []
 
