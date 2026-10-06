@@ -21,9 +21,30 @@ describe('TutorMarkdown', () => {
 
   it('keeps model HTML as text rather than parsing it into markup', () => {
     const html = renderToStaticMarkup(
-      <TutorMarkdown text={'<img src=x onerror=alert(1)>'} />,
+      <TutorMarkdown
+        text={'<script>alert(1)</script>\n<img src=x onerror=alert(1)>'}
+      />,
     );
-    expect(html).toContain('&lt;img');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+    expect(html).not.toContain('<script');
     expect(html).not.toContain('<img');
+  });
+
+  it('renders blank-line-separated paragraphs as separate blocks', () => {
+    const html = renderToStaticMarkup(
+      <TutorMarkdown text={'First paragraph.\n\nSecond paragraph.'} />,
+    );
+    expect(html.match(/<p>/g)).toHaveLength(2);
+    expect(html).toContain('<p><span>First paragraph.</span></p>');
+    expect(html).toContain('<p><span>Second paragraph.</span></p>');
+  });
+
+  it('ends a list block at a blank line before a paragraph', () => {
+    const html = renderToStaticMarkup(
+      <TutorMarkdown text={'- First\n- Second\n\nAfter the list.'} />,
+    );
+    expect(html.indexOf('<ul')).toBeLessThan(html.indexOf('<p>'));
+    expect(html).toContain('<p><span>After the list.</span></p>');
   });
 });

@@ -13,5 +13,7 @@ export default defineConfig({
     include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
     // Route tests exercise the database, which must never be the real one.
     env: { AYC_DATA_DIR: 'memory' },
+    // Keep parallel PGlite startup within the web worker's five-second test budget.
+    maxWorkers: 4,
   },
 });

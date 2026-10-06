@@ -3,10 +3,16 @@ import { NextRequest } from 'next/server';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
 import { ensureUser, getDb, openThread, schema } from '@ayc/db';
 
+const routeUser = 'tutor-route@e2e.test';
+const foreignUser = 'tutor-route-foreign@e2e.test';
+
 function post(body: unknown) {
   return new NextRequest('http://127.0.0.1:8795/api/tutor/chat', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      'x-ayc-dev-user': routeUser,
+    },
     body: JSON.stringify(body),
   });
 }
@@ -31,11 +37,22 @@ const valid = {
 
 afterEach(async () => {
   const db = await getDb();
-  await db.delete(schema.tutorMessages);
-  await db.delete(schema.tutorThreads);
-  await db.delete(schema.misconceptions);
-  await db.delete(schema.reviewCards);
-  await db.delete(schema.users);
+  const users = (await db.select().from(schema.users)).filter((user) =>
+    [routeUser, foreignUser].includes(user.email),
+  );
+  const userIds = users.map((user) => `'${user.id}'`).join(', ');
+  if (userIds.length === 0) return;
+  for (const table of [
+    'frq_grades',
+    'attempts',
+    'topic_progress',
+    'review_cards',
+    'misconceptions',
+    'tutor_threads',
+  ]) {
+    await db.execute(`delete from ${table} where user_id in (${userIds})`);
+  }
+  await db.execute(`delete from users where id in (${userIds})`);
 });
 
 describe('POST /api/tutor/chat', () => {
@@ -55,7 +72,9 @@ describe('POST /api/tutor/chat', () => {
     expect(events.some((event) => event.type === 'tool')).toBe(true);
 
     const db = await getDb();
-    const messages = await db.select().from(schema.tutorMessages);
+    const messages = (await db.select().from(schema.tutorMessages)).filter(
+      (message) => message.threadId === final.threadId,
+    );
     expect(messages.filter((message) => message.role === 'user')).toHaveLength(
       1,
     );
@@ -80,12 +99,15 @@ describe('POST /api/tutor/chat', () => {
     ).toBe(threadId);
 
     const db = await getDb();
-    expect(await db.select().from(schema.tutorThreads)).toHaveLength(1);
-    expect(
-      (await db.select().from(schema.tutorMessages)).filter(
-        (m) => m.role === 'user',
-      ),
-    ).toHaveLength(2);
+    const user = await ensureUser(routeUser);
+    const threads = (await db.select().from(schema.tutorThreads)).filter(
+      (thread) => thread.userId === user.id,
+    );
+    expect(threads).toHaveLength(1);
+    const messages = (await db.select().from(schema.tutorMessages)).filter(
+      (message) => message.threadId === threadId,
+    );
+    expect(messages.filter((m) => m.role === 'user')).toHaveLength(2);
   });
 
   it('opens a new thread when threadId is null or empty', async () => {
@@ -99,7 +121,12 @@ describe('POST /api/tutor/chat', () => {
       ).toBeTruthy();
     }
     const db = await getDb();
-    expect(await db.select().from(schema.tutorThreads)).toHaveLength(2);
+    const user = await ensureUser(routeUser);
+    expect(
+      (await db.select().from(schema.tutorThreads)).filter(
+        (thread) => thread.userId === user.id,
+      ),
+    ).toHaveLength(2);
   });
 
   it('accepts every mode and rejects nothing that is a real mode', async () => {
@@ -121,7 +148,10 @@ describe('POST /api/tutor/chat', () => {
     expect(response.status).toBe(200);
     await response.text();
     const db = await getDb();
-    const [thread] = await db.select().from(schema.tutorThreads);
+    const user = await ensureUser(routeUser);
+    const [thread] = (await db.select().from(schema.tutorThreads)).filter(
+      (row) => row.userId === user.id,
+    );
     expect(thread!.mode).toBe('explain');
   });
 
@@ -147,7 +177,7 @@ describe('POST /api/tutor/chat', () => {
     expect(
       (await POST(post({ ...valid, threadId: 'not-a-uuid' }))).status,
     ).toBe(400);
-    const owner = await ensureUser('dev@local');
+    const owner = await ensureUser(routeUser);
     const ownThread = await openThread(owner.id, {
       course: 'biology',
       topicId: '1.1',
@@ -164,7 +194,7 @@ describe('POST /api/tutor/chat', () => {
     expect(
       (await POST(post({ ...valid, threadId: otherTopicThread.id }))).status,
     ).toBe(404);
-    const other = await ensureUser('other-user@local');
+    const other = await ensureUser(foreignUser);
     const foreignThread = await openThread(other.id, {
       course: 'psychology',
       topicId: '1.1',

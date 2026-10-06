@@ -81,6 +81,8 @@ export async function POST(request: NextRequest) {
   }
 
   const user = await ensureUser(await identity(request));
+  // Topics answered at least twice and scored below 70% are the ones worth naming.
+  // A single unlucky answer should not be presented to the student as a weakness.
   const weak = (await topicSummaries(user.id, courseSlug))
     .filter(
       (summary) =>
@@ -183,6 +185,7 @@ export async function POST(request: NextRequest) {
         );
       } catch (failure) {
         if (abort.signal.aborted) return;
+        // Providers redact upstream failures before they reach this route.
         const message =
           failure instanceof Error
             ? failure.message

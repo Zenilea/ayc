@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import { misconceptions, tutorMessages, tutorThreads } from './schema.js';
 
@@ -117,6 +117,44 @@ export async function recentThreads(
     .where(eq(tutorThreads.userId, userId))
     .orderBy(desc(tutorThreads.updatedAt))
     .limit(limit);
+}
+
+/** Recent thread summaries with the opening student message loaded in one query. */
+export async function recentThreadsWithTitles(
+  userId: string,
+  limit = 10,
+  database?: AycDb,
+) {
+  const db = database ?? (await getDb());
+  const result = await db.execute(sql`
+    select thread.id, thread.course, thread.topic_id, thread.mode,
+           thread.updated_at,
+           (select message.content
+              from ${tutorMessages} as message
+             where message.thread_id = thread.id
+               and message.role = 'user'
+             order by message.created_at asc, message.id asc
+             limit 1) as title
+      from ${tutorThreads} as thread
+     where thread.user_id = ${userId}
+     order by thread.updated_at desc
+     limit ${limit}
+  `);
+
+  return result.rows.map((row) => {
+    const record = row as Record<string, unknown>;
+    return {
+      id: String(record.id),
+      course: String(record.course),
+      topicId: String(record.topic_id),
+      mode: String(record.mode),
+      updatedAt: record.updated_at as Date,
+      title:
+        typeof record.title === 'string' && record.title.length > 0
+          ? record.title.slice(0, 72)
+          : 'New tutor chat',
+    };
+  });
 }
 
 /**

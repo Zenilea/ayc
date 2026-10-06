@@ -66,6 +66,7 @@ export function TutorMarkdown({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const blocks: Array<{ kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }> =
     [];
+  let previousWasBlank = true;
   for (const line of lines) {
     const bullet = /^\s*[-*+]\s+(.+)$/.exec(line);
     const numbered = /^\s*\d+[.)]\s+(.+)$/.exec(line);
@@ -77,12 +78,14 @@ export function TutorMarkdown({ text }: { text: string }) {
           ? 'paragraph'
           : null;
     const content = bullet?.[1] ?? numbered?.[1] ?? line;
-    if (!kind) continue;
+    if (!kind) {
+      previousWasBlank = true;
+      continue;
+    }
     const last = blocks.at(-1);
-    if (kind !== 'paragraph' && last?.kind === kind) last.lines.push(content);
-    else if (kind === 'paragraph' && last?.kind === kind)
-      last.lines.push(content);
+    if (!previousWasBlank && last?.kind === kind) last.lines.push(content);
     else blocks.push({ kind, lines: [content] });
+    previousWasBlank = false;
   }
 
   return (

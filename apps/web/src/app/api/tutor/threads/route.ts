@@ -1,7 +1,7 @@
 import {
   ensureUser,
   getUserThread,
-  recentThreads,
+  recentThreadsWithTitles,
   threadHistory,
 } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
@@ -21,20 +21,6 @@ export async function GET(request: NextRequest) {
     return Response.json({ thread, turns });
   }
 
-  const threads = await recentThreads(user.id, 20);
-  const items = await Promise.all(
-    threads.map(async (thread) => {
-      const turns = await threadHistory(thread.id, 100);
-      const firstStudentTurn = turns.find((turn) => turn.role === 'user');
-      return {
-        id: thread.id,
-        course: thread.course,
-        topicId: thread.topicId,
-        mode: thread.mode,
-        updatedAt: thread.updatedAt,
-        title: firstStudentTurn?.content.slice(0, 72) || 'New tutor chat',
-      };
-    }),
-  );
-  return Response.json({ threads: items });
+  const threads = await recentThreadsWithTitles(user.id, 20);
+  return Response.json({ threads });
 }

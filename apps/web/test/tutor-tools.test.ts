@@ -9,6 +9,7 @@ import {
 import type { ProviderRequest } from '../src/lib/tutor/provider';
 
 let userId = '';
+const testUserEmail = 'tutor-tools@e2e.test';
 const context = {
   get userId() {
     return userId;
@@ -21,16 +22,22 @@ const args = (questionId: string) => ({ questionId });
 
 afterEach(async () => {
   const db = await getDb();
-  await db.delete(schema.frqGrades);
-  await db.delete(schema.attempts);
-  await db.delete(schema.topicProgress);
-  await db.delete(schema.reviewCards);
-  await db.delete(schema.misconceptions);
-  await db.delete(schema.users);
+  if (!userId) return;
+  for (const table of [
+    'frq_grades',
+    'attempts',
+    'topic_progress',
+    'review_cards',
+    'misconceptions',
+  ]) {
+    await db.execute(`delete from ${table} where user_id = '${userId}'`);
+  }
+  await db.execute(`delete from users where id = '${userId}'`);
+  userId = '';
 });
 
 beforeEach(async () => {
-  userId = (await ensureUser('tutor-tools@local')).id;
+  userId = (await ensureUser(testUserEmail)).id;
 });
 
 describe('tutor answer tools', () => {
@@ -55,7 +62,9 @@ describe('tutor answer tools', () => {
     expect(after).not.toHaveProperty('rationales');
 
     const db = await getDb();
-    const attempts = await db.select().from(schema.attempts);
+    const attempts = (await db.select().from(schema.attempts)).filter(
+      (attempt) => attempt.userId === userId,
+    );
     expect(attempts).toHaveLength(1);
     expect(attempts[0]?.source).toBe('tutor');
   });
@@ -75,7 +84,9 @@ describe('tutor answer tools', () => {
     expect(result.grade.model).toBe('mock');
     expect(result.criteria[0]).toHaveProperty('criterion');
     const db = await getDb();
-    const rows = await db.select().from(schema.attempts);
+    const rows = (await db.select().from(schema.attempts)).filter(
+      (attempt) => attempt.userId === userId,
+    );
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
       questionId: 'psychology-1.1-q09',
@@ -83,7 +94,11 @@ describe('tutor answer tools', () => {
       answer: { value: 'A student response.' },
       source: 'tutor',
     });
-    expect(await db.select().from(schema.frqGrades)).toHaveLength(1);
+    expect(
+      (await db.select().from(schema.frqGrades)).filter(
+        (grade) => grade.userId === userId,
+      ),
+    ).toHaveLength(1);
   });
 
   it('does not let a tutor call record an answer absent from the latest user message', async () => {
@@ -95,7 +110,11 @@ describe('tutor answer tools', () => {
     );
     expect(result.error).toMatch(/latest student message does not state/);
     const db = await getDb();
-    expect(await db.select().from(schema.attempts)).toHaveLength(0);
+    expect(
+      (await db.select().from(schema.attempts)).filter(
+        (attempt) => attempt.userId === userId,
+      ),
+    ).toHaveLength(0);
   });
 
   it('rejects a question id from another course on every question tool', async () => {
@@ -229,7 +248,9 @@ describe('tutor loop limits and Responses round trips', () => {
       JSON.parse(await tool.run({ note: 'fourth' }, contextWithState)).error,
     ).toMatch(/limit reached/);
     const db = await getDb();
-    const notes = await db.select().from(schema.misconceptions);
+    const notes = (await db.select().from(schema.misconceptions)).filter(
+      (note) => note.userId === userId,
+    );
     expect(notes).toHaveLength(3);
     expect(notes.every((note) => note.note.length === 280)).toBe(true);
   });
