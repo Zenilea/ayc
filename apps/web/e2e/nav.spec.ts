@@ -25,7 +25,10 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
     }),
   ).toHaveCount(1);
   await expect(
-    page.getByRole('link', { name: 'AP Psychology flashcards', exact: true }),
+    page.getByRole('link', {
+      name: 'AP Psychology flashcards, 0 due',
+      exact: true,
+    }),
   ).toHaveCount(1);
   await expect(
     page.getByRole('link', {

@@ -90,7 +90,7 @@ test('mobile header keeps navigation and search on one row', async ({
   expect(rowCount).toBe(1);
 });
 
-test('a saved correct answer raises the course card mastery ring', async ({
+test('mastering a topic raises the course card mastery ring', async ({
   page,
 }) => {
   const raw = await readFile(
@@ -100,28 +100,36 @@ test('a saved correct answer raises the course card mastery ring', async ({
     ),
     'utf8',
   );
-  const question = (
+  const questions = (
     JSON.parse(raw) as {
       kind: string;
+      stem: string;
       answer?: string;
       options?: { key: string }[];
     }[]
-  ).find((item) => item.kind === 'mcq');
-  if (!question?.answer || !question.options)
-    throw new Error('Biology 1.1 needs a keyed MCQ for the mastery test.');
-  const correctIndex = question.options.findIndex(
-    (option) => option.key === question.answer,
+  ).filter(
+    (
+      item,
+    ): item is typeof item & { answer: string; options: { key: string }[] } =>
+      item.kind === 'mcq' && Boolean(item.answer && item.options),
   );
-  expect(correctIndex).toBeGreaterThanOrEqual(0);
+  if (questions.length === 0)
+    throw new Error('Biology 1.1 needs keyed MCQs for the mastery test.');
 
   await page.goto('/c/biology/u/1/t/1.1/practice');
-  const firstQuestion = page.locator('article').first();
-  await saveAfter(page, () =>
-    firstQuestion
-      .getByRole('radio')
-      .nth(correctIndex ?? 0)
-      .check(),
-  );
+  for (const question of questions) {
+    const article = page.locator('article').filter({ hasText: question.stem });
+    const correctIndex = question.options.findIndex(
+      (option) => option.key === question.answer,
+    );
+    expect(correctIndex).toBeGreaterThanOrEqual(0);
+    await saveAfter(page, () =>
+      article.getByRole('radio').nth(correctIndex).check(),
+    );
+    await expect(
+      article.getByText('Correct. Read the notes above, then carry on.'),
+    ).toBeVisible();
+  }
   await page.goto('/');
   await expect(
     page.getByRole('img', { name: /AP Biology mastery: [1-9]\d*%/ }),

@@ -159,6 +159,7 @@ export default async function HomePage() {
               key={course.slug}
               count={due}
               label={`${course.title} flashcards`}
+              accessibleName={`${course.title} flashcards, ${due} due`}
               href={`/c/${course.slug}/flashcards`}
             />
           ))}
@@ -240,15 +241,18 @@ export default async function HomePage() {
 function DueCard({
   count,
   label,
+  accessibleName,
   href,
 }: {
   count: number;
   label: string;
+  accessibleName?: string;
   href: string;
 }) {
   return (
     <Link
       href={href}
+      aria-label={accessibleName}
       className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
     >
       <p className="font-display text-2xl font-extrabold">{count}</p>
