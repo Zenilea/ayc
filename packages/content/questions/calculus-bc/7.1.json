@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "P'=0.04t",
-        "rationale": "Not quite: This choice makes the rate depend on time."
+        "rationale": "Not quite: At $t=0$ this gives $P\\prime=0$ for every plant size, because time replaces the current population."
       },
       {
         "key": "B",
@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "P'=P+0.04",
-        "rationale": "Not quite: This choice adds a constant amount to P."
+        "rationale": "Not quite: Adding 0.04 gives $P\\prime=P+0.04$, an absolute offset rather than a rate equal to 4% of $P$."
       },
       {
         "key": "D",
         "text": "P'=P/0.04",
-        "rationale": "Not quite: This choice divides by the proportionality constant."
+        "rationale": "Not quite: Dividing by 0.04 makes the rate $25P$, rather than $0.04P$."
       }
     ],
     "answer": "B",
@@ -45,17 +45,17 @@
       {
         "key": "B",
         "text": "M'=0.12M",
-        "rationale": "Not quite: This choice uses the growth sign."
+        "rationale": "Not quite: $M\\prime=+0.12M$ models growth; removal makes the proportional rate negative."
       },
       {
         "key": "C",
         "text": "M'=-0.12t",
-        "rationale": "Not quite: This choice makes rate depend on time."
+        "rationale": "Not quite: $-0.12t$ makes removal depend on elapsed time, not on how much drug remains."
       },
       {
         "key": "D",
         "text": "M'=M-0.12",
-        "rationale": "Not quite: This choice subtracts a constant amount."
+        "rationale": "Not quite: Subtracting 0.12 gives a fixed loss per time unit; the stated loss scales with $M$."
       }
     ],
     "answer": "A",
@@ -72,17 +72,17 @@
       {
         "key": "A",
         "text": "x''=cx",
-        "rationale": "Not quite: This choice makes acceleration proportional to position."
+        "rationale": "Not quite: $x\\prime\\prime=cx$ ties acceleration to position, while the statement makes it depend on velocity $x\\prime$."
       },
       {
         "key": "B",
         "text": "x'=cx",
-        "rationale": "Not quite: This choice models velocity instead of acceleration."
+        "rationale": "Not quite: $x\\prime=cx$ assigns the proportional relation to velocity, not acceleration."
       },
       {
         "key": "C",
         "text": "x''=c",
-        "rationale": "Not quite: This choice treats acceleration as constant."
+        "rationale": "Not quite: $x\\prime\\prime=c$ makes acceleration constant instead of proportional to velocity."
       },
       {
         "key": "D",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "M'=-0.3M",
-        "rationale": "Not quite: This choice uses linear dependence."
+        "rationale": "Not quite: $-0.3M$ uses the amount itself as the factor; the described removal scales with $\\sqrt M$."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "M'=-0.3t",
-        "rationale": "Not quite: This choice makes rate depend only on time."
+        "rationale": "Not quite: $-0.3t$ makes the rate depend on time rather than on the medication amount."
       }
     ],
     "answer": "C",
@@ -141,17 +141,17 @@
       {
         "key": "B",
         "text": "r'=2r",
-        "rationale": "Not quite: This choice adds proportional dependence."
+        "rationale": "Not quite: $r\\prime=2r$ makes the rate faster for a larger circle, but the stated rate stays at 2 cm/min."
       },
       {
         "key": "C",
         "text": "r'=r/2",
-        "rationale": "Not quite: This choice inverts the rate."
+        "rationale": "Not quite: $r/2$ changes with the radius and has units of length, not the constant rate 2 cm/min."
       },
       {
         "key": "D",
         "text": "r'=2t",
-        "rationale": "Not quite: This choice makes the rate increase with time."
+        "rationale": "Not quite: $2t$ makes the rate grow with elapsed time instead of remaining 2 cm/min."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "N'=k+N, N(0)=250",
-        "rationale": "Not quite: This choice adds k to N."
+        "rationale": "Not quite: $N\\prime=N+k$ adds a constant to the population; proportional growth requires multiplying $N$ by $k$."
       },
       {
         "key": "B",
         "text": "N'=kt, N(0)=250",
-        "rationale": "Not quite: This choice uses time as the driver."
+        "rationale": "Not quite: $N\\prime=kt$ is driven by time and does not scale with the current population."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "N'=kN+250",
-        "rationale": "Not quite: This choice puts initial population into the rate."
+        "rationale": "Not quite: Adding 250 to $N\\prime$ places the initial population in the rate equation instead of the initial condition."
       }
     ],
     "answer": "C",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$5\\ \\text{people/min}$",
-        "rationale": "Not quite: This choice reverses the flow difference, so it gets $23-18=5$ people/min; departures must be subtracted from arrivals."
+        "rationale": "Not quite: Reversing the subtraction gives $23-18=+5$ people/min; the queue loses 5 people/min."
       },
       {
         "key": "B",
@@ -232,17 +232,17 @@
       {
         "key": "A",
         "text": "y'=6t, y(0)=7",
-        "rationale": "Not quite: This choice differentiates the supplied rate."
+        "rationale": "Not quite: Differentiating the supplied rate $3t^2$ gives $6t$, but the model asks for $y\\prime$ itself."
       },
       {
         "key": "B",
         "text": "$y'=3t^2+7$",
-        "rationale": "Not quite: This choice inserts the starting value into the derivative."
+        "rationale": "Not quite: Adding 7 to $y\\prime$ treats the initial value as part of the rate; the rate remains $3t^2$."
       },
       {
         "key": "C",
         "text": "y'=7, $y(0)=3t^2$",
-        "rationale": "Not quite: This choice swaps y and its rate."
+        "rationale": "Not quite: This assigns 7 as the rate and $3t^2$ as the initial value, reversing the two facts."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing V'=0.03V-5.",
         "scoringNotes": {
           "acceptable": [
-            "With positive gain $0.03V$ and a 5 L/min drain, I model $V\\prime=0.03V-5$."
+            "The reservoir gains $0.03V$ L/min and loses 5 L/min, giving $V\\prime=0.03V-5$."
           ],
           "unacceptable": [
-            "I wrote $V\\prime=0.03V+5$, which treats drained water as entering the reservoir."
+            "$V\\prime=0.03V+5$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by identifying proportional gain and constant loss, both in L/min.",
         "scoringNotes": {
           "acceptable": [
-            "The first term is volume-proportional gain in L/min; the 5 is a constant loss in L/min."
+            "The $0.03V$ term varies with stored volume; the drain contributes a fixed 5 L/min loss."
           ],
           "unacceptable": [
-            "I assigned the fixed 5 to growth and made the loss depend on $V$; only the gain is stated proportional."
+            "The gain is fixed at 5 L/min and the loss is proportional to $V$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by computing 0.03(200)-5=1 L/min.",
         "scoringNotes": {
           "acceptable": [
-            "At $V=200$, $0.03(200)-5=6-5=1$ L/min."
+            "At 200 L, the gain is 6 L/min and the net rate is $6-5=1$ L/min."
           ],
           "unacceptable": [
-            "I calculated $6-5=2$ L/min; the subtraction is 1, so that rate is too large."
+            "The instantaneous rate at 200 L is 2 L/min."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by writing s'=k(s-10).",
         "scoringNotes": {
           "acceptable": [
-            "Displacement from the beacon is $s-10$, so the model is $s\\prime=k(s-10)$."
+            "The displacement from the beacon is $s-10$, so $s\\prime=k(s-10)$."
           ],
           "unacceptable": [
-            "I used $k(s+10)$, making the velocity nonzero at the beacon position."
+            "$s\\prime=k(s+10)$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by deriving s''=ks'.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating gives $s''=ks\\prime$, since $k$ is constant."
+            "Differentiating the constant multiple gives $s\\prime\\prime=ks\\prime$."
           ],
           "unacceptable": [
-            "I differentiated to $s''=k$ and dropped the factor $s\\prime$ from the chain rule."
+            "$s\\prime\\prime=k$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by concluding s'=0 when s=10.",
         "scoringNotes": {
           "acceptable": [
-            "At $s=10$, the displacement is zero and thus $s\\prime=0$."
+            "At $s=10$, the displacement term vanishes and the velocity is 0."
           ],
           "unacceptable": [
-            "I substituted $s=11$ and got $s\\prime=k$; the beacon is at 10, not 11."
+            "At $s=10$, the velocity is $k$."
           ]
         }
       }
