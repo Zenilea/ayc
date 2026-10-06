@@ -266,10 +266,10 @@
         "criterion": "Uses radius $x+2$ for the first rotation.",
         "scoringNotes": {
           "acceptable": [
-            "The first solid has radius $x+2$, matching the line height above the axis."
+            "The first solid has radius $x+2$ at each position."
           ],
           "unacceptable": [
-            "I added an extra unit and used $x+3$; the given line is $y=x+2$."
+            "The first solid has radius $x+3$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2(x+2)^2dx=56\\pi/3$."
+            "The radial square integrates to $56/3$, giving a volume of $56\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "I divided the exact integral by 4 and obtained $14\\pi$; the disk formula has no such divisor."
+            "The quantity is $14\\pi$ cubic units."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Uses squared radius $x+2$ for the second region.",
         "scoringNotes": {
           "acceptable": [
-            "For the second curve, radius $\\sqrt{x+2}$ squares to $x+2$."
+            "For the second curve, squaring radius $\\sqrt{x+2}$ gives $r^2=x+2$."
           ],
           "unacceptable": [
-            "I changed the radicand to $x+3$ even though the boundary is $\\sqrt{x+2}$."
+            "$r^2=x+3$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Squares the radius: $(\\sqrt{x+2})^2=x+2$, then obtains $\\pi\\int_0^2(x+2)dx=6\\pi$ and distinguishes squaring the function from its already-squared form.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2(x+2)dx=6\\pi$ because $[x^2/2+2x]_0^2=6$."
+            "$\\pi\\int_0^2(x+2)dx=6\\pi$, since $[x^2/2+2x]_0^2=6$."
           ],
           "unacceptable": [
-            "I added $2+4$ as 7 and gave $7\\pi$; the integral evaluates to 6."
+            "The second volume is $7\\pi$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Sets up the first disc integral with radius $2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "The first disk radius is the height $2-x$."
+            "The first disk radius is the vertical height $2-x$."
           ],
           "unacceptable": [
-            "I used $3-x$, shifting the stated line up by one."
+            "The radius is $3-x$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Evaluates the volume as $8\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2(2-x)^2dx=8\\pi/3$."
+            "The squared-radius integral is $8/3$; multiplying by $\\pi$ gives $8\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "I divided by 4 instead of 3 when integrating the square, giving $2\\pi$."
+            "The volume is $2\\pi$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses radius squared $2-x$ for the modified curve and obtains $2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For height $\\sqrt{2-x}$, $r^2=2-x$ and $\\pi\\int_0^2(2-x)dx=2\\pi$."
+            "For height $\\sqrt{2-x}$, the disk integrand uses $r^2=2-x$, giving volume $2\\pi$."
           ],
           "unacceptable": [
-            "I integrated $3-x$ and got $3\\pi$; the radicand starts at 2."
+            "The modified volume is $3\\pi$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains the changed function changes the squared radius integrand.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the new curve height changes the disk integrand from $(2-x)^2$ to $2-x$."
+            "Replacing the height by its square root changes the squared-radius integrand from $(2-x)^2$ to $2-x$."
           ],
           "unacceptable": [
-            "I kept the old squared radius after replacing the boundary by its square root."
+            "The disk integrand stays $(2-x)^2$ after the boundary is replaced by its square root."
           ]
         }
       }
