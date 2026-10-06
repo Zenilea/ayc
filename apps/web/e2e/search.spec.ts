@@ -25,9 +25,13 @@ test('search indexes question stems and keeps the query in the header', async ({
     name: 'Practice questions',
   });
   await expect(questionResults).toBeVisible();
-  await expect(
-    questionResults.getByRole('link', {
-      name: new RegExp(`AP Biology`),
-    }),
-  ).toHaveAttribute('href', `/c/biology/u/1/t/${question.topicId}`);
+  const questionLink = questionResults.getByRole('link', {
+    name: `${question.topicId} practice question`,
+    exact: true,
+  });
+  await expect(questionLink).toHaveAccessibleDescription(/^AP Biology\./);
+  await expect(questionLink).toHaveAttribute(
+    'href',
+    `/c/biology/u/1/t/${question.topicId}`,
+  );
 });
