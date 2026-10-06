@@ -53,6 +53,16 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Unacceptable scoring examples now show only the wrong answer, as a student would write it. They never include the correction, a reason, or a correct answer. Examples no longer narrate ("I used ...") or start lowercase. Every rubric row is labelled with the part it scores, and every part has a row.
+- Biology stimulus sets ask questions specific to each experiment instead of the same three questions. Psychology and Calculus BC explanations name the specific mistake behind each wrong choice, with the value checked. Physics 1 stimuli 1-3 are each one investigation. Wrong values in Physics 1 2.7 q01 and 8.4 q07 and Calculus BC 8.1 q05 and 8.5 q01 are corrected.
+- `content:check` catches a reworded template as well as the original wording. It compares sentence skeletons with nouns and numbers removed, and it flags:
+  - repeated rationale phrases and openings;
+  - first-person or lowercase scoring notes;
+  - unacceptable notes that contain the correction;
+  - pasted table headers;
+  - repeated criterion openings.
+    Its regression fixtures are copied from real defects.
+- The development grading stub's summary now matches the score it gives, and each row's feedback names its criterion.
 - Scoring notes in all four courses are rewritten per rubric row. Acceptable examples show a student's own work, and unacceptable examples are real mistakes with the wrong value worked out, instead of the criterion reworded. These notes are what the grader compares answers with.
 - Biology and Psychology stimulus sets no longer share option lists, explanation sentences or caption frames, and their explanations no longer repeat the study title, which also showed in mock reports. Biology 8.3 q10's rubric now matches its prompt.
 - Calculus BC 5.6 q04 has one defensible answer, and the explanations for 7.5 q03 and 8.9 q04 now give the right values.
