@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 
-const [baseUrl, devUser] = process.argv.slice(2);
-if (!baseUrl || !devUser) {
+// Production usage:
+// AUTH_MODE=tailscale AYC_OWNER_EMAIL=owner@e2e.test AYC_DATA_DIR=memory HOSTNAME=127.0.0.1 PORT=8797 node apps/web/.next/standalone/apps/web/server.js
+// Then run: node scripts/measure-latency.mjs http://127.0.0.1:8797 owner@e2e.test
+
+const [baseUrl, userEmail] = process.argv.slice(2);
+if (!baseUrl || !userEmail) {
   console.error(
-    'Usage: node scripts/measure-latency.mjs <base-url> <dev-user-header>',
+    'Usage: node scripts/measure-latency.mjs <base-url> <user-email>',
   );
   process.exit(2);
 }
@@ -11,7 +15,8 @@ if (!baseUrl || !devUser) {
 const root = new URL(baseUrl);
 const headers = {
   'content-type': 'application/json',
-  'x-ayc-dev-user': devUser,
+  'x-ayc-dev-user': userEmail,
+  'Tailscale-User-Login': userEmail,
 };
 const answerBody = {
   course: 'biology',
