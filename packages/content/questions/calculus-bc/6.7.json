@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: The integral of $x^{3}$ over this symmetric interval is zero."
+        "rationale": "Not quite: Counting the two lobes as unsigned areas gives 1, but the signed contributions cancel."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Gives antiderivative (2/3)x³−2x²+x.",
         "scoringNotes": {
           "acceptable": [
-            "Termwise integration gives $\\frac23x^3-2x^2+x+C$."
+            "$F(x)=\\frac23x^3-2x^2+x+C$ differentiates to the given integrand."
           ],
           "unacceptable": [
-            "I integrated $-4x$ as $-4x^2$ and wrote $\\frac23x^3-4x^2+x$; the power rule requires division by 2."
+            "$F(x)=\\frac23x^3-4x^2+x+C$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Substitutes upper endpoint 3 and lower endpoint 0 in upper-minus-lower order.",
         "scoringNotes": {
           "acceptable": [
-            "Using the antiderivative at the endpoints: $F(3)-F(0)$, not the reverse."
+            "For the definite integral the endpoint difference is $F(3)-F(0)$."
           ],
           "unacceptable": [
-            "I subtracted $F(3)$ from $F(0)$; that reverses the definite-integral sign."
+            "The endpoint order is $F(0)-F(3)$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Obtains 18−18+3=3.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint calculation is $18-18+3=3$."
+            "At 3, the terms are $18-18+3$, so the integral equals 3."
           ],
           "unacceptable": [
-            "I evaluated the final $+x$ term at 3 as 4, giving 4 instead of 3."
+            "The integral evaluates to 4."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Uses an antiderivative t³−3t².",
         "scoringNotes": {
           "acceptable": [
-            "An antiderivative is $t^3-3t^2$."
+            "$t^3-3t^2$ differentiates to $3t^2-6t$."
           ],
           "unacceptable": [
-            "I integrated $-6t$ as $-6t^2$ and got $t^3-6t^2$; the coefficient must be halved."
+            "$t^3-6t^2$ is an antiderivative."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Evaluates [t³−3t²]₀⁴=64−48=16.",
         "scoringNotes": {
           "acceptable": [
-            "The displacement is $[t^3-3t^2]_0^4=64-48=16$."
+            "The change in position is $[t^3-3t^2]_0^4=64-48=16$."
           ],
           "unacceptable": [
-            "I evaluated $4^3$ as 63, obtaining 15; the endpoint cube is 64."
+            "The displacement from 0 to 4 is 15 units."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "States net displacement is 16 distance units in the positive direction; integral is signed change, not necessarily total distance.",
         "scoringNotes": {
           "acceptable": [
-            "The positive value means net motion is 16 units in the positive direction; it need not equal total distance."
+            "A net displacement of 16 units is toward the positive direction; path length would require splitting at $t=2$."
           ],
           "unacceptable": [
-            "I called 16 the total distance without splitting where $3t^2-6t$ changes sign."
+            "The total distance is 16 units."
           ]
         }
       }
