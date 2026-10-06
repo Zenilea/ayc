@@ -344,4 +344,22 @@ describe('content quality rules', () => {
       ]),
     ).toHaveLength(1);
   });
+
+  it('ends integrands at single-letter and Greek-command differentials', () => {
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq('q1', '$\\int u^{5}\\,du=u^{6}/6+C$', options),
+      ]),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq('q1', '$\\int \\sin(t)+2\\,dt$', options),
+      ]),
+    ).toHaveLength(1);
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq('q1', '$\\int r^2\\,d\\theta$', options),
+      ]),
+    ).toHaveLength(0);
+  });
 });
