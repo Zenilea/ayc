@@ -10,7 +10,12 @@ import {
 } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { UnitPath } from '@/components/UnitPath';
-import { startedTopicCount, unitProgressFor } from '@/lib/progress';
+import {
+  courseMasteryPercent,
+  masteryExplanation,
+  startedTopicCount,
+  unitProgressFor,
+} from '@/lib/progress';
 import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExam';
 import { Button } from '@/components/ui/button';
@@ -28,8 +33,7 @@ export default async function CoursePage({
   if (!course) notFound();
   // Counted over topics that exist in the course, so the figure cannot pass 100%.
   const { started, total: topicTotal } = await startedTopicCount(course);
-  const explored =
-    topicTotal === 0 ? 0 : Math.round((started / topicTotal) * 100);
+  const mastery = await courseMasteryPercent(course);
   const user = await ensureUser(await identity());
   const foundActiveExam = await activeMockExam(user.id, slug);
   const activeExam =
@@ -64,31 +68,29 @@ export default async function CoursePage({
     <div className={`course-${course.slug}`}>
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
         <div className="h-2.5 bg-[var(--course-accent)]" />
-        <div className="px-5 py-7 sm:px-8 sm:py-9">
+        <div className="px-5 py-6 sm:px-8 sm:py-8">
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {course.title}
           </h1>
           <p className="mt-3 max-w-2xl leading-7 text-muted">
-            Take it one unit at a time. Every step is a chance to understand
-            something new.
+            Build understanding with short lessons, practice questions, and
+            review cards for each unit.
           </p>
         </div>
       </section>
-      <div className="mb-6 flex items-end justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="font-display text-2xl font-extrabold">
             Your unit path
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {course.units.length} units ·{' '}
+            {course.units.length} units · {mastery}% mastery ·{' '}
             {started === 0
               ? 'Start anywhere'
               : `${started} of ${topicTotal} topics started`}
           </p>
+          <p className="mt-1 text-xs text-muted">{masteryExplanation}</p>
         </div>
-        <span className="rounded-full bg-[var(--course-tint)] px-3 py-2 text-xs font-bold text-ink">
-          {explored}% explored
-        </span>
       </div>
       <UnitPath course={course} progress={await unitProgressFor(course)} />
       <section className="mt-8 rounded-panel border border-line bg-paper p-6 shadow-card sm:p-6">

@@ -3,17 +3,13 @@ import { getTopics, loadCourses } from '@ayc/content';
 import { ensureUser, progressFor, queueCounts, startedTopicIds } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { buildCourseSchedule, type PlanTopic } from '@/lib/plan';
+import { courseTopicProgress } from '@/lib/progress';
+import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
 
-type PlanItem = {
-  date: Date;
-  course: string;
-  title: string;
-  detail: string;
-  href: string;
-  kind: string;
-};
+type PlanItem = import('@/lib/plan').ScheduledPlanItem;
 
 export default async function PlanPage() {
   const [courses, user] = await Promise.all([
@@ -21,6 +17,11 @@ export default async function PlanPage() {
     ensureUser(await identity()),
   ]);
   const today = new Date();
+  const todayStart = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  );
   const week = new Date(today);
   week.setDate(today.getDate() + 7);
   const items: PlanItem[] = [];
@@ -30,72 +31,81 @@ export default async function PlanPage() {
   ]);
   if (queue.due > 0)
     items.push({
-      date: today,
+      date: todayStart,
       course: 'All courses',
       title: `Review ${queue.due} missed ${queue.due === 1 ? 'question' : 'questions'}`,
       detail: 'Questions ready now',
       href: '/review',
       kind: 'Review',
     });
-  for (const [index, course] of courses.entries()) {
-    const topics = (
-      await Promise.all(
-        course.units.map((unit) => getTopics(course, unit.number)),
-      )
-    ).flat();
-    const started = new Set(startedByCourse[index]);
-    const cards = topics.flatMap((topic) =>
-      (topic.flashcards ?? []).map((card) => card.id),
-    );
-    const progress = await progressFor(user.id, course.slug, cards);
-    const dueCardIds = new Set(
-      progress
-        .filter((card) => card.dueAt instanceof Date && card.dueAt <= today)
-        .map((card) => card.cardId),
-    );
-    const dueCount = dueCardIds.size;
-    if (dueCount > 0)
-      items.push({
-        date: today,
-        course: course.title,
-        title: `Review ${dueCount} flashcards`,
-        detail: 'Cards due today',
-        href: `/c/${course.slug}/flashcards`,
-        kind: 'Flashcards',
-      });
-    const unseen = topics.filter((topic) => !started.has(topic.id));
-    unseen.slice(0, 7).forEach((topic, day) => {
-      const date = new Date(today);
-      date.setDate(today.getDate() + day);
-      items.push({
-        date,
-        course: course.title,
-        title: topic.title,
-        detail: `Unit ${topic.id.split('.')[0]}`,
-        href: `/c/${course.slug}/u/${topic.id.split('.')[0]}/t/${topic.id}`,
-        kind: 'Learn',
-      });
-    });
-    const examDate = new Date(`${course.exam.date}T12:00:00`);
-    if (examDate > today)
-      items.push({
-        date: new Date(
-          today.getFullYear(),
-          today.getMonth(),
-          today.getDate() + 6,
+  const courseItems = await Promise.all(
+    courses.map(async (course, index) => {
+      const topics = (
+        await Promise.all(
+          course.units.map((unit) => getTopics(course, unit.number)),
+        )
+      ).flat();
+      const started = new Set(startedByCourse[index]);
+      const cards = topics.flatMap((topic) =>
+        (topic.flashcards ?? []).map((card) => ({
+          ...card,
+          topicId: topic.id,
+        })),
+      );
+      const [progress, topicProgress] = await Promise.all([
+        progressFor(
+          user.id,
+          course.slug,
+          cards.map((card) => card.id),
         ),
-        course: course.title,
-        title: 'Take a mock exam',
-        detail: 'Practice under timed conditions',
-        href: `/c/${course.slug}/mock-exam`,
-        kind: 'Mock exam',
+        courseTopicProgress(course),
+      ]);
+      const cardQueue = selectFlashcardQueue(cards, progress, started, today);
+      const masteryById = new Map(
+        topicProgress.map((topic) => [topic.topicId, topic.mastery]),
+      );
+      const planTopics: PlanTopic[] = topics.map((topic) => {
+        const unit = Number(topic.id.split('.')[0]);
+        return {
+          id: topic.id,
+          title: topic.title,
+          unit,
+          unitTitle:
+            course.units.find((item) => item.number === unit)?.title ?? '',
+          mastered: (masteryById.get(topic.id) ?? 0) >= 1,
+          started: started.has(topic.id),
+          mastery: masteryById.get(topic.id) ?? 0,
+        };
       });
-  }
+      const scheduled = buildCourseSchedule(
+        { slug: course.slug, title: course.title, examDate: course.exam.date },
+        planTopics,
+        today,
+      );
+      if (cardQueue.dueCount + cardQueue.newCount > 0)
+        scheduled.push({
+          date: new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate(),
+          ),
+          course: course.title,
+          title: `Review ${cardQueue.newCount} new, ${cardQueue.dueCount} due flashcards`,
+          detail: 'Study today’s new cards and scheduled reviews',
+          href: `/c/${course.slug}/flashcards`,
+          kind: 'Flashcards',
+        });
+      return scheduled;
+    }),
+  );
+  items.push(...courseItems.flat());
   const visible = items
     .filter((item) => item.date <= week)
     .sort(
       (a, b) =>
-        a.date.getTime() - b.date.getTime() || a.course.localeCompare(b.course),
+        a.date.getTime() - b.date.getTime() ||
+        a.course.localeCompare(b.course) ||
+        itemOrder(a.kind) - itemOrder(b.kind),
     );
   const todayItems = visible.filter((item) => sameDay(item.date, today));
   const weekItems = visible.filter((item) => !sameDay(item.date, today));
@@ -105,8 +115,8 @@ export default async function PlanPage() {
       <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Study plan</h1>
         <p className="mt-3 max-w-2xl leading-7 text-muted">
-          A short list of next steps across all your courses. Started topics
-          stay off the new-topic list.
+          New topics are paced to each exam date. Unfinished topics with low
+          mastery return for another look.
         </p>
       </header>
       <PlanSection
@@ -168,6 +178,11 @@ function PlanSection({
 function sameDay(a: Date, b: Date) {
   return a.toDateString() === b.toDateString();
 }
+
+function itemOrder(kind: PlanItem['kind']) {
+  return { Review: 0, Flashcards: 1, Learn: 2, 'Mock exam': 3 }[kind];
+}
+
 function humanDate(date: Date) {
   return new Intl.DateTimeFormat('en', {
     weekday: 'short',

@@ -72,7 +72,8 @@ test('the review queue starts empty', async ({ page }) => {
   // The count tiles always render; the empty state replaces the list when nothing is due.
   await expect(page.getByText('ready now').locator('..')).toContainText('0');
   expect(await queuedCount(page)).toBe(0);
-  await expect(page.getByText('Your queue is empty')).toBeVisible();
+  await expect(page.getByText('New flashcards are ready')).toBeVisible();
+  await expect(page.getByText(/20 new, 0 due/).first()).toBeVisible();
 });
 
 test('a question answered correctly never joins the queue', async ({
@@ -97,7 +98,7 @@ test('a missed question is scheduled for tomorrow, not shown as due now', async 
   await expect(
     page.getByText('The next question is due tomorrow.').first(),
   ).toBeVisible();
-  await expect(page.getByText('Nothing is due right now')).toBeVisible();
+  await expect(page.getByText('No missed questions are due yet')).toBeVisible();
   // Other specs may already have queued things, so assert the count went up by one.
   expect(await queuedCount(page)).toBeGreaterThanOrEqual(1);
 });
@@ -153,7 +154,9 @@ test.describe('answering a due card', () => {
     await answerFirst(page, '1.1', false);
 
     await gotoReady(page, '/review');
-    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+    await expect(
+      page.getByText('No missed questions are due yet'),
+    ).toBeVisible();
 
     await advance(page);
     await gotoReady(page, '/review');
@@ -177,7 +180,9 @@ test.describe('answering a due card', () => {
     ).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
-    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+    await expect(
+      page.getByText('No missed questions are due yet'),
+    ).toBeVisible();
     await expect(page.getByText('ready now').locator('..')).toContainText('0');
     // Still one card in total: answering reschedules it, it does not delete it.
     expect(await queuedCount(page)).toBe(1);
@@ -225,7 +230,9 @@ test.describe('a repeated miss', () => {
     ).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
-    await expect(page.getByText('Nothing is due right now')).toBeVisible();
+    await expect(
+      page.getByText('No missed questions are due yet'),
+    ).toBeVisible();
     // Two misses at the same question is still one card, back again tomorrow.
     expect(await queuedCount(page)).toBe(1);
     await expect(

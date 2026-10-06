@@ -7,6 +7,7 @@ import { ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { PracticeTestLauncher } from '@/components/MockExam';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { topicProgressFor } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,7 @@ export default async function UnitPage({
   const unit = course && (await getUnit(course, n));
   if (!course || !unit || !Number.isInteger(n)) notFound();
   const topics = await getTopics(course, n);
+  const progress = await topicProgressFor(course, topics);
   const user = await ensureUser(await identity());
   const exams = await listMockExams(user.id, slug);
   const lastTest = exams.find(
@@ -60,7 +62,12 @@ export default async function UnitPage({
           <p className="mt-1 text-muted">Choose a topic to get started.</p>
         </div>
         {topics.length > 0 ? (
-          <TopicList topics={topics} course={slug} unit={n} />
+          <TopicList
+            topics={topics}
+            course={slug}
+            unit={n}
+            progress={progress}
+          />
         ) : (
           <EmptyState title="Topics for this unit arrive soon">
             This unit is ready when you are. Check back soon for bite-sized

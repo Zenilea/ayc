@@ -356,7 +356,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
   await expect(
     page.getByText(/[1-9][0-9]* of 35 topics started/),
   ).toBeVisible();
-  await expect(page.getByText(/[1-9][0-9]*% explored/)).toBeVisible();
+  await expect(page.getByText(/[1-9][0-9]*% mastery/)).toBeVisible();
   expect(
     await page
       .getByText(/topics started|Start anywhere/)

@@ -33,12 +33,12 @@ export function CourseCard({
         />
         <div className="flex min-h-40 items-center justify-between gap-4 p-5 sm:p-6">
           <div>
-            <span className="mb-2 inline-flex rounded-full bg-soft px-3 py-1 text-xs font-bold text-muted">
-              {course.units.length} units
-            </span>
             <h2 className="font-display text-xl font-extrabold tracking-tight group-hover:underline sm:text-2xl">
               {course.title}
             </h2>
+            <p className="mt-1 text-sm text-muted">
+              {course.units.length} units
+            </p>
             <p className="mt-2 text-sm text-muted">
               {mastery}% mastery across the course
             </p>

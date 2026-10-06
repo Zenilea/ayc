@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getQuestions, getTopics, loadCourses } from '@ayc/content';
 import {
-  allCourseProgress,
   attemptedTopics,
   attemptsPerDay,
   ensureUser,
@@ -11,9 +10,9 @@ import {
   courseLatestAttempts,
   latestWrongAttempts,
 } from '@ayc/db';
-import { EmptyState } from '@/components/EmptyState';
 import { DailyGoal } from '@/components/DailyGoal';
 import { StreakCard } from '@/components/StreakCard';
+import { LearningProgress } from '@/components/LearningProgress';
 import { identity } from '@/lib/auth';
 import {
   accuracyByCourse,
@@ -22,7 +21,7 @@ import {
   activityWindow,
 } from '@/lib/insights';
 import { summarizeStreak } from '@/lib/streak';
-import { topicMastery } from '@/lib/progress';
+import { courseTopicProgress, topicMastery } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,19 +30,42 @@ export default async function MePage() {
     loadCourses(),
     ensureUser(await identity()),
   ]);
-  const [progress, days, savedAttempts, review, mistakes] = await Promise.all([
-    allCourseProgress(user.id),
+  const [days, savedAttempts, review, mistakes] = await Promise.all([
     attemptsPerDay(user.id),
     insightAttempts(user.id),
     queueCounts(user.id),
     latestWrongAttempts(user.id),
   ]);
-  const rows = courses.map((course) => ({
-    course,
-    ...(progress[course.slug] ?? { started: 0, mastered: 0 }),
-  }));
+  const topicProgressByCourse = await Promise.all(
+    courses.map(
+      async (course) =>
+        [course.slug, await courseTopicProgress(course)] as const,
+    ),
+  );
+  const topicProgress = new Map(topicProgressByCourse);
+  const rows = courses.map((course) => {
+    const topics = topicProgress.get(course.slug) ?? [];
+    return {
+      course,
+      started: topics.filter((topic) => topic.started).length,
+      mastery: topics.length
+        ? Math.round(
+            (topics.reduce((sum, topic) => sum + topic.mastery, 0) /
+              topics.length) *
+              100,
+          )
+        : 0,
+    };
+  });
   const started = rows.reduce((sum, row) => sum + row.started, 0);
-  const mastered = rows.reduce((sum, row) => sum + row.mastered, 0);
+  const courseCount = rows.filter((row) => row.started > 0).length;
+  const overallMastery = courseCount
+    ? Math.round(
+        rows
+          .filter((row) => row.started > 0)
+          .reduce((sum, row) => sum + row.mastery, 0) / courseCount,
+      )
+    : 0;
   const summary = summarizeStreak(days, localDayKey(new Date()));
   const window = activityWindow(days, new Date());
   const questionMeta = new Map<
@@ -166,107 +188,11 @@ export default async function MePage() {
         Mistakes to revisit ({mistakes.length})
       </Link>
 
-      {started === 0 ? (
-        <EmptyState title="Nothing started yet">
-          Choose any course and answer a question in a topic. This page will
-          keep track from there.
-        </EmptyState>
-      ) : (
-        <>
-          <section aria-labelledby="totals-heading" className="mb-8">
-            <h2 id="totals-heading" className="sr-only">
-              Your totals
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-panel border border-line bg-paper p-5">
-                <p className="font-display text-3xl font-extrabold">
-                  {started}
-                </p>
-                <p className="mt-1 text-sm text-muted">topics started</p>
-              </div>
-              <div className="rounded-panel border border-line bg-paper p-5">
-                <p className="font-display text-3xl font-extrabold">
-                  {mastered}
-                </p>
-                <p className="mt-1 text-sm text-muted">topics mastered</p>
-              </div>
-            </div>
-          </section>
-          <section aria-labelledby="courses-heading" className="mb-8">
-            <h2
-              id="courses-heading"
-              className="mb-3 font-display text-2xl font-extrabold"
-            >
-              By course
-            </h2>
-            <ul className="space-y-3">
-              {rows
-                .filter((row) => row.started > 0)
-                .map((row) => (
-                  <li
-                    key={row.course.slug}
-                    className={`course-${row.course.slug} rounded-panel border border-line bg-paper p-5`}
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-lg font-extrabold">
-                        {row.course.title}
-                      </h3>
-                      <p className="text-sm text-muted">
-                        {row.started} started · {row.mastered} mastered
-                      </p>
-                    </div>
-                    <div
-                      className="mt-3 h-2 w-full overflow-hidden rounded-full bg-soft"
-                      role="progressbar"
-                      aria-valuenow={row.mastered}
-                      aria-valuemin={0}
-                      aria-valuemax={row.started}
-                      aria-label={`${row.mastered} of ${row.started} started topics mastered in ${row.course.title}`}
-                    >
-                      <div
-                        className="h-full rounded-full bg-ink"
-                        style={{
-                          width: `${row.started ? (row.mastered / row.started) * 100 : 0}%`,
-                        }}
-                      />
-                    </div>
-                    <Link
-                      href={`/c/${row.course.slug}`}
-                      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2 hover:text-ink"
-                    >
-                      Open {row.course.title}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </section>
-          <section aria-labelledby="untouched-heading" className="mb-8">
-            <h2
-              id="untouched-heading"
-              className="mb-3 font-display text-2xl font-extrabold"
-            >
-              Not started
-            </h2>
-            <ul className="space-y-2">
-              {rows
-                .filter((row) => row.started === 0)
-                .map((row) => (
-                  <li key={row.course.slug}>
-                    <Link
-                      href={`/c/${row.course.slug}`}
-                      className="flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
-                    >
-                      {row.course.title}
-                      <span className="text-muted" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        </>
-      )}
+      <LearningProgress
+        rows={rows}
+        started={started}
+        overallMastery={overallMastery}
+      />
 
       <section aria-labelledby="accuracy-heading" className="mb-8">
         <h2

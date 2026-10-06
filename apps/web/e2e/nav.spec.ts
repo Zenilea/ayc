@@ -27,7 +27,7 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
   ).toHaveCount(1);
   await expect(
     page.getByRole('link', {
-      name: 'AP Psychology flashcards, 0 due',
+      name: 'AP Psychology flashcards, 20 new, 0 due',
       exact: true,
     }),
   ).toHaveCount(1);
@@ -101,6 +101,10 @@ test('all 31 course units have a welcoming unit page', async ({ page }) => {
     await expect(
       page.getByRole('link', { name: /^1\.1\b/ }).first(),
     ).toBeVisible();
+    if (slug === 'psychology')
+      await expect(
+        page.getByText('Not started · 0% mastery').first(),
+      ).toBeVisible();
   }
 });
 

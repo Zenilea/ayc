@@ -1,4 +1,4 @@
-import { getQuestions, getTopics, type Course } from '@ayc/content';
+import { getQuestions, getTopics, type Course, type Topic } from '@ayc/content';
 import {
   courseLatestAttempts,
   ensureUser,
@@ -35,6 +35,71 @@ export function unitMasteryPercent(topicMasteries: readonly number[]): number {
     topicMasteries.reduce((sum, value) => sum + value, 0) /
     topicMasteries.length;
   return Math.round(mean * 100);
+}
+
+export const masteryExplanation =
+  "Mastery: questions answered correctly out of the topic's question bank.";
+
+export type TopicProgress = {
+  topicId: string;
+  started: boolean;
+  mastery: number;
+};
+
+/** Resolve the shared topic mastery measure for each topic in one course. */
+export async function courseTopicProgress(
+  course: Course,
+  database?: AycDb,
+): Promise<TopicProgress[]> {
+  const topics = (
+    await Promise.all(
+      course.units.map((unit) => getTopics(course, unit.number)),
+    )
+  ).flat();
+  return topicProgressFor(course, topics, database);
+}
+
+/** Resolve the same mastery measure for a subset, such as one unit's topic list. */
+export async function topicProgressFor(
+  course: Course,
+  topics: readonly Topic[],
+  database?: AycDb,
+): Promise<TopicProgress[]> {
+  const user = await ensureUser(await identity());
+  const [startedIds, latest] = await Promise.all([
+    startedTopicIds(user.id, course.slug, database),
+    courseLatestAttempts(user.id, course.slug, database),
+  ]);
+  const correctByTopic = new Map<string, Set<string>>();
+  for (const attempt of latest) {
+    if (attempt.correct !== true) continue;
+    const ids = correctByTopic.get(attempt.topicId) ?? new Set<string>();
+    ids.add(attempt.questionId);
+    correctByTopic.set(attempt.topicId, ids);
+  }
+  const started = new Set(startedIds);
+  return Promise.all(
+    topics.map(async (topic) => {
+      const bank = (await getQuestions(course, topic.id))
+        .filter((question) => question.kind === 'mcq')
+        .map((question) => question.id);
+      return {
+        topicId: topic.id,
+        started: started.has(topic.id),
+        mastery: topicMastery(bank, correctByTopic.get(topic.id) ?? new Set()),
+      };
+    }),
+  );
+}
+
+/** Course mastery is the mean of the same per-topic percentage used by unit rings. */
+export async function courseMasteryPercent(
+  course: Course,
+  database?: AycDb,
+): Promise<number> {
+  const topics = await courseTopicProgress(course, database);
+  if (topics.length === 0) return 0;
+  return unitMasteryPercent(topics.map((topic) => topic.mastery));
 }
 
 /**

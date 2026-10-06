@@ -17,7 +17,9 @@ import { DailyGoal } from '@/components/DailyGoal';
 import { ExamCountdown } from '@/components/ExamCountdown';
 import { identity } from '@/lib/auth';
 import { summarizeStreak } from '@/lib/streak';
-import { unitProgressFor } from '@/lib/progress';
+import { courseMasteryPercent, courseTopicProgress } from '@/lib/progress';
+import { selectFlashcardQueue } from '@/lib/flashcards';
+import { buildCourseSchedule } from '@/lib/plan';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,57 +45,122 @@ export default async function HomePage() {
   const started = await Promise.all(
     courses.map((course) => startedTopicIds(user.id, course.slug)),
   );
-  const todayTopics = await Promise.all(
-    courses.map(async (course, index) => {
-      const seen = new Set(started[index]);
-      const topics = (
-        await Promise.all(
-          course.units.map((unit) => getTopics(course, unit.number)),
-        )
-      ).flat();
-      const topic = topics.find((item) => !seen.has(item.id));
-      return topic
-        ? { course, topic, unit: Number(topic.id.split('.')[0]) }
-        : null;
-    }),
+  const todayTopics = (
+    await Promise.all(
+      courses.map(async (course) => {
+        const topics = (
+          await Promise.all(
+            course.units.map((unit) => getTopics(course, unit.number)),
+          )
+        ).flat();
+        const progress = await courseTopicProgress(course);
+        const mastery = new Map(
+          progress.map((item) => [item.topicId, item.mastery]),
+        );
+        const topicStarted = new Map(
+          progress.map((item) => [item.topicId, item.started]),
+        );
+        const planItems = buildCourseSchedule(
+          {
+            slug: course.slug,
+            title: course.title,
+            examDate: course.exam.date,
+          },
+          topics.map((topic) => {
+            const unit = Number(topic.id.split('.')[0]);
+            return {
+              id: topic.id,
+              title: topic.title,
+              unit,
+              unitTitle:
+                course.units.find((item) => item.number === unit)?.title ?? '',
+              mastered: (mastery.get(topic.id) ?? 0) >= 1,
+              started: topicStarted.get(topic.id),
+              mastery: mastery.get(topic.id) ?? 0,
+            };
+          }),
+          now,
+        );
+        const planned = planItems.find(
+          (item) =>
+            item.kind === 'Learn' &&
+            item.date.toDateString() === now.toDateString(),
+        );
+        const topic = topics.find((item) => item.id === planned?.topicId);
+        return topic
+          ? { course, topic, unit: Number(topic.id.split('.')[0]) }
+          : null;
+      }),
+    )
+  ).sort((left, right) =>
+    (left?.course.title ?? '').localeCompare(right?.course.title ?? ''),
+  );
+  const firstTodayTopic = todayTopics.find(
+    (item): item is NonNullable<typeof item> => item !== null,
   );
   const flashcards = await Promise.all(
-    courses.map(async (course) => {
+    courses.map(async (course, index) => {
       const topics = (
         await Promise.all(
           course.units.map((unit) => getTopics(course, unit.number)),
         )
       ).flat();
-      const cards = topics.flatMap((topic) => topic.flashcards ?? []);
+      const cards = topics.flatMap((topic) =>
+        (topic.flashcards ?? []).map((card) => ({
+          ...card,
+          topicId: topic.id,
+        })),
+      );
       const saved = await progressFor(
         user.id,
         course.slug,
         cards.map((card) => card.id),
       );
-      const savedById = new Map(saved.map((row) => [row.cardId, row]));
+      const cardQueue = selectFlashcardQueue(
+        cards,
+        saved,
+        new Set(started[index]),
+        now,
+      );
       return {
         course,
-        due: cards.filter((card) => {
-          const row = savedById.get(card.id);
-          return row ? row.dueAt <= now : false;
-        }).length,
+        due: cardQueue.dueCount,
+        new: cardQueue.newCount,
       };
     }),
   );
+  const todayFlashcards = flashcards
+    .filter((item) => item.due + item.new > 0)
+    .sort((left, right) => left.course.title.localeCompare(right.course.title));
+  const nextFlashcardDeck = todayFlashcards[0];
+  const continueSuggestion =
+    queue.due > 0
+      ? {
+          title: `Review ${queue.due} missed ${queue.due === 1 ? 'question' : 'questions'}`,
+          course: 'All courses',
+          href: '/review',
+          action: 'Review now',
+        }
+      : nextFlashcardDeck
+        ? {
+            title: `Review ${nextFlashcardDeck.new} new, ${nextFlashcardDeck.due} due flashcards`,
+            course: nextFlashcardDeck.course.title,
+            href: `/c/${nextFlashcardDeck.course.slug}/flashcards`,
+            action: 'Open flashcards',
+          }
+        : firstTodayTopic
+          ? {
+              title: firstTodayTopic.topic.title,
+              course: firstTodayTopic.course.title,
+              href: `/c/${firstTodayTopic.course.slug}/u/${firstTodayTopic.unit}/t/${firstTodayTopic.topic.id}`,
+              action: 'Start today’s topic',
+            }
+          : null;
   const courseMastery = await Promise.all(
-    courses.map(async (course) => {
-      const units = await unitProgressFor(course);
-      const total = units.reduce((sum, unit) => sum + unit.total, 0);
-      return [
-        course.slug,
-        total
-          ? Math.round(
-              units.reduce((sum, unit) => sum + unit.value * unit.total, 0) /
-                total,
-            )
-          : 0,
-      ] as const;
-    }),
+    courses.map(
+      async (course) =>
+        [course.slug, await courseMasteryPercent(course)] as const,
+    ),
   );
   const mastery = new Map(courseMastery);
   return (
@@ -112,25 +179,30 @@ export default async function HomePage() {
           Continue where you left off
         </h2>
         <Card className="p-5 sm:p-6">
-          {latest ? (
+          {continueSuggestion || latest ? (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-sm text-muted">
-                  {courses.find((course) => course.slug === latest.course)
-                    ?.title ?? latest.course}
-                </p>
                 <p className="mt-1 font-display text-xl font-bold">
-                  {latestTopic?.title ?? `Topic ${latest.topicId}`}
+                  {continueSuggestion?.title ??
+                    latestTopic?.title ??
+                    `Topic ${latest?.topicId ?? ''}`}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {latestCourse?.title ?? latest.course} · answered{' '}
-                  {timeAgo(latest.lastAnsweredAt)}
+                  {continueSuggestion?.course ??
+                    (latest
+                      ? `Last studied ${timeAgo(latest.lastAnsweredAt)}`
+                      : '')}
                 </p>
               </div>
               <Button
-                href={`/c/${latest.course}/u/${latest.topicId.split('.')[0]}/t/${latest.topicId}/practice`}
+                href={
+                  continueSuggestion?.href ??
+                  (latest
+                    ? `/c/${latest.course}/u/${latest.topicId.split('.')[0]}/t/${latest.topicId}/practice`
+                    : '/plan')
+                }
               >
-                Keep practising
+                {continueSuggestion?.action ?? 'Keep practising'}
               </Button>
             </div>
           ) : (
@@ -149,21 +221,24 @@ export default async function HomePage() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <DueCard count={queue.due} label="missed questions" href="/review" />
-          <DueCard
-            count={mistakes.length}
-            label="mistake notebook"
-            href="/me/mistakes"
-          />
-          {flashcards.map(({ course, due }) => (
+          {flashcards.map(({ course, due, new: newCount }) => (
             <DueCard
               key={course.slug}
-              count={due}
+              count={`${newCount} new, ${due} due`}
               label={`${course.title} flashcards`}
-              accessibleName={`${course.title} flashcards, ${due} due`}
+              accessibleName={`${course.title} flashcards, ${newCount} new, ${due} due`}
               href={`/c/${course.slug}/flashcards`}
             />
           ))}
         </div>
+      </section>
+      <section aria-label="Mistake notebook">
+        <Link
+          href="/me/mistakes"
+          className="inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold hover:border-ink"
+        >
+          Mistake notebook ({mistakes.length})
+        </Link>
       </section>
       <section aria-labelledby="today-plan-heading">
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -185,16 +260,14 @@ export default async function HomePage() {
               detail="Short recall practice"
             />
           )}
-          {flashcards
-            .filter((item) => item.due > 0)
-            .map(({ course, due }) => (
-              <PlanItem
-                key={`cards/${course.slug}`}
-                href={`/c/${course.slug}/flashcards`}
-                title={`Review ${due} flashcards`}
-                detail={course.title}
-              />
-            ))}
+          {todayFlashcards.map(({ course, due, new: newCount }) => (
+            <PlanItem
+              key={`cards/${course.slug}`}
+              href={`/c/${course.slug}/flashcards`}
+              title={`Review ${newCount} new, ${due} due flashcards`}
+              detail={course.title}
+            />
+          ))}
           {todayTopics
             .filter((item): item is NonNullable<typeof item> => item !== null)
             .slice(0, 4)
@@ -217,6 +290,10 @@ export default async function HomePage() {
       </section>
       <DailyGoal summary={streak} />
       <ExamCountdown courses={courses} now={now} />
+      <p className="text-sm text-muted">
+        Mastery: questions answered correctly out of the topic&apos;s question
+        bank.
+      </p>
       <section id="courses" aria-labelledby="courses-heading">
         <h2
           id="courses-heading"
@@ -244,7 +321,7 @@ function DueCard({
   accessibleName,
   href,
 }: {
-  count: number;
+  count: number | string;
   label: string;
   accessibleName?: string;
   href: string;

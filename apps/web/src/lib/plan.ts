@@ -4,6 +4,7 @@ export type PlanTopic = {
   unit: number;
   unitTitle: string;
   mastered: boolean;
+  started?: boolean;
   mastery?: number;
 };
 
@@ -24,6 +25,105 @@ export function orderPlanTopics(topics: readonly PlanTopic[]): PlanTopic[] {
     (a, b) =>
       a.unit - b.unit || a.id.localeCompare(b.id, undefined, { numeric: true }),
   );
+}
+
+export type ScheduledPlanItem = {
+  date: Date;
+  course: string;
+  topicId?: string;
+  title: string;
+  detail: string;
+  href: string;
+  kind: 'Learn' | 'Mock exam' | 'Flashcards' | 'Review';
+};
+
+/** Place course work on paced days and mocks on dates that do not move on reload. */
+export function buildCourseSchedule(
+  course: { slug: string; title: string; examDate: string },
+  topics: readonly PlanTopic[],
+  today: Date,
+): ScheduledPlanItem[] {
+  const plan = makeCoursePlan(topics, course.examDate, today);
+  const scheduledTopics =
+    plan.status === 'review'
+      ? plan.weakest.map((topic) => ({ ...topic, suggestedDay: 0 }))
+      : includeWeakStartedTopics(topics, plan.suggested);
+  const items: ScheduledPlanItem[] = scheduledTopics.map((topic) => {
+    const date = calendarDay(today);
+    date.setDate(date.getDate() + topic.suggestedDay);
+    return {
+      date,
+      course: course.title,
+      topicId: topic.id,
+      title: topic.title,
+      detail: `Unit ${topic.unit}`,
+      href: `/c/${course.slug}/u/${topic.unit}/t/${topic.id}`,
+      kind: 'Learn' as const,
+    };
+  });
+  for (const date of mockExamDates(course.examDate, today)) {
+    items.push({
+      date,
+      course: course.title,
+      title: 'Take a mock exam',
+      detail: 'Practice under timed conditions',
+      href: `/c/${course.slug}/mock-exam`,
+      kind: 'Mock exam',
+    });
+  }
+  return items;
+}
+
+function includeWeakStartedTopics(
+  topics: readonly PlanTopic[],
+  paced: readonly PlannedTopic[],
+): PlannedTopic[] {
+  const combined = new Map(paced.map((topic) => [topic.id, topic]));
+  const weakStarted = topics
+    .filter((topic) => topic.started && !topic.mastered)
+    .sort((left, right) => (left.mastery ?? 0) - (right.mastery ?? 0));
+  for (const topic of weakStarted) {
+    if (!combined.has(topic.id))
+      combined.set(topic.id, { ...topic, suggestedDay: 0 });
+  }
+  return [...combined.values()].sort(
+    (left, right) =>
+      left.suggestedDay - right.suggestedDay ||
+      left.unit - right.unit ||
+      left.id.localeCompare(right.id, undefined, { numeric: true }),
+  );
+}
+
+/** A mock every 14 days, with a final session inside the 14-day review buffer. */
+export function mockExamDates(examDate: string, today: Date): Date[] {
+  const start = calendarDay(today);
+  const [year, month, day] = examDate.split('-').map(Number) as [
+    number,
+    number,
+    number,
+  ];
+  const exam = new Date(year, month - 1, day);
+  const finalReviewStart = new Date(exam);
+  finalReviewStart.setDate(finalReviewStart.getDate() - 14);
+  const finalMock = new Date(exam);
+  finalMock.setDate(finalMock.getDate() - 7);
+  const dates: Date[] = [];
+  for (const date = new Date(start); date < finalReviewStart;) {
+    date.setDate(date.getDate() + 14);
+    if (date < finalReviewStart) dates.push(new Date(date));
+  }
+  if (finalMock >= start && !dates.some((date) => sameDay(date, finalMock))) {
+    dates.push(finalMock);
+  }
+  return dates;
+}
+
+function calendarDay(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function sameDay(left: Date, right: Date) {
+  return left.toDateString() === right.toDateString();
 }
 
 /** Pure study schedule; `today` is explicit so callers and tests control the date. */

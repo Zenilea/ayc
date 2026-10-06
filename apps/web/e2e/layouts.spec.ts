@@ -135,3 +135,47 @@ test('mastering a topic raises the course card mastery ring', async ({
     page.getByRole('img', { name: /AP Biology mastery: [1-9]\d*%/ }),
   ).toBeVisible();
 });
+
+test('Home and the course page show the same mastery percentage', async ({
+  page,
+}) => {
+  await gotoReady(page, '/');
+  const courseCard = page
+    .getByRole('link', { name: /^AP Biology, \d+% mastery/ })
+    .first();
+  const homeLabel = await courseCard.getAttribute('aria-label');
+  const homeMastery = /, (\d+)% mastery/.exec(homeLabel ?? '')?.[1];
+  expect(homeMastery).toBeDefined();
+
+  await gotoReady(page, '/c/biology');
+  await expect(
+    page.getByText(new RegExp(`\\b${homeMastery}% mastery\\b`)).first(),
+  ).toBeVisible();
+});
+
+test.describe('Continue card', () => {
+  test.use({
+    extraHTTPHeaders: { 'x-ayc-dev-user': 'continue-plan@e2e.test' },
+  });
+
+  test('names one course and matches the first item in today’s plan', async ({
+    page,
+  }) => {
+    await gotoReady(page, '/');
+    const continueCard = page.getByRole('region', {
+      name: 'Continue where you left off',
+    });
+    const suggestion = (
+      await continueCard.locator('p').first().textContent()
+    )?.trim();
+    expect(suggestion).toBeTruthy();
+    const firstPlanItem = page
+      .getByRole('region', { name: 'Today’s plan' })
+      .getByRole('listitem')
+      .first();
+    await expect(firstPlanItem).toContainText(suggestion!);
+    await expect(continueCard).toContainText(
+      /AP (Biology|Physics 1|Calculus BC|Psychology)/,
+    );
+  });
+});

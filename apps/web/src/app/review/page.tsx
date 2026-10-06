@@ -5,6 +5,7 @@ import {
   nextDueAt,
   progressFor,
   queueCounts,
+  startedTopicIds,
 } from '@ayc/db';
 import Link from 'next/link';
 import { loadCourses, getTopics } from '@ayc/content';
@@ -13,6 +14,7 @@ import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
 import { cardQuestion } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { whenLabel } from '@/lib/when';
+import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,22 +63,36 @@ export default async function ReviewPage() {
           course.units.map((unit) => getTopics(course, unit.number)),
         )
       ).flat();
-      const cardIds = topics.flatMap((topic) =>
-        (topic.flashcards ?? []).map((card) => card.id),
+      const allCards = topics.flatMap((topic) =>
+        (topic.flashcards ?? []).map((card) => ({
+          ...card,
+          topicId: topic.id,
+        })),
       );
-      const progress = await progressFor(user.id, course.slug, cardIds);
-      const byId = new Map(progress.map((item) => [item.cardId, item]));
-      const now = new Date();
+      const [progress, started] = await Promise.all([
+        progressFor(
+          user.id,
+          course.slug,
+          allCards.map((card) => card.id),
+        ),
+        startedTopicIds(user.id, course.slug),
+      ]);
       return {
         course,
-        due: cardIds.filter((id) => {
-          const dueAt = byId.get(id)?.dueAt;
-          return dueAt !== undefined && dueAt <= now;
-        }).length,
+        ...selectFlashcardQueue(
+          allCards,
+          progress,
+          new Set(started),
+          new Date(),
+        ),
       };
     }),
   );
   const mistakes = await latestWrongAttempts(user.id);
+  const newFlashcards = flashcardCounts.reduce(
+    (total, item) => total + item.newCount,
+    0,
+  );
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -114,14 +130,16 @@ export default async function ReviewPage() {
             Browse missed questions by course and topic
           </p>
         </Link>
-        {flashcardCounts.map(({ course, due }) => (
+        {flashcardCounts.map(({ course, dueCount, newCount }) => (
           <Link
             key={course.slug}
             href={`/c/${course.slug}/flashcards`}
             className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
           >
-            <p className="font-display text-2xl font-extrabold">{due}</p>
-            <p className="font-semibold">{course.title} flashcards due</p>
+            <p className="font-display text-2xl font-extrabold">
+              {newCount} new, {dueCount} due
+            </p>
+            <p className="font-semibold">{course.title} flashcards</p>
             <p className="mt-1 text-sm text-muted">
               Open this course’s flashcard deck
             </p>
@@ -153,13 +171,17 @@ export default async function ReviewPage() {
         <EmptyState
           title={
             counts.total > 0
-              ? 'Nothing is due right now'
-              : 'Your queue is empty'
+              ? 'No missed questions are due yet'
+              : newFlashcards > 0
+                ? 'New flashcards are ready'
+                : 'Your queue is empty'
           }
         >
           {counts.total > 0
-            ? `The next question is due ${whenLabel(next)}. Nothing to do right now is a good sign.`
-            : 'Answer a practice question and anything you get wrong will turn up here to be looked at again.'}
+            ? `The next missed question is due ${whenLabel(next)}. You can study any new cards shown above while you wait.`
+            : newFlashcards > 0
+              ? `You have ${newFlashcards} new flashcards ready across your courses. Open a deck above to study them.`
+              : 'Answer a practice question and anything you get wrong will turn up here to be looked at again.'}
         </EmptyState>
       ) : (
         <>
