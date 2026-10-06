@@ -169,7 +169,7 @@
       {
         "key": "B",
         "text": "The net force is not zero, but the net torque is zero.",
-        "rationale": "Not quite: Equal and opposite forces sum to zero."
+        "rationale": "Not quite: The pair has zero net force, but its offset lines of action create a nonzero torque."
       },
       {
         "key": "C",
@@ -201,7 +201,7 @@
       {
         "key": "B",
         "text": "1.6 m from the pivot",
-        "rationale": "Not quite: This multiplies instead of balancing torques."
+        "rationale": "Not quite: $(2)(0.8)=1.6$ is the beam's torque in kg m; that value is not the hanging mass's distance."
       },
       {
         "key": "C",
@@ -262,10 +262,10 @@
         "criterion": "(a) $\\tau=(300)(1.2)=360$ N·m.",
         "scoringNotes": {
           "acceptable": [
-            "The child’s weight is about 300 N, so the leftward torque magnitude is $(300)(1.2)=360\\,\\text{N·m}$."
+            "$\\tau_L=(300\\,\\text{N})(1.2\\,\\text{m})=360\\,\\text{N·m}$."
           ],
           "unacceptable": [
-            "I use the child’s mass as a force and get $(30)(1.2)=36\\,\\text{N·m}$; torque needs weight in newtons."
+            "$\\tau_L=(30)(1.2)=36\\,\\text{N·m}$."
           ]
         }
       },
@@ -274,10 +274,10 @@
         "criterion": "(b) Sets $(400)x=360$.",
         "scoringNotes": {
           "acceptable": [
-            "Balancing moments gives $(400\\,\\text{N})x=360\\,\\text{N·m}$."
+            "$\\tau_R=\\tau_L$: $(400\\,\\text{N})x=360\\,\\text{N·m}$."
           ],
           "unacceptable": [
-            "I use 40 kg directly as force: $40x=360$, so I would report $x=9.0\\,\\text{m}$; first convert mass to weight."
+            "$40x=360$, so $x=9.0\\,\\text{m}$."
           ]
         }
       },
@@ -286,10 +286,10 @@
         "criterion": "(b) $x=0.90$ m.",
         "scoringNotes": {
           "acceptable": [
-            "The right child’s weight is 400 N, so $x=360/400=0.90\\,\\text{m}$."
+            "$x=\\frac{360\\,\\text{N·m}}{400\\,\\text{N}}=0.90\\,\\text{m}$."
           ],
           "unacceptable": [
-            "I divide by 40 kg instead of the 400 N weight and get $9.0\\,\\text{m}$, beyond the plank’s end."
+            "$x=\\frac{360}{40}=9.0\\,\\text{m}$."
           ]
         }
       },
@@ -298,10 +298,10 @@
         "criterion": "(c) The plank's weight acts at the pivot (its center), so its lever arm and torque are zero.",
         "scoringNotes": {
           "acceptable": [
-            "The plank’s center of mass is at the pivot, making its lever arm zero and its torque $0\\,\\text{N·m}$."
+            "$r_{plank}=0$ about the pivot, so $\\tau_{plank}=W r_{plank}=0\\,\\text{N·m}$."
           ],
           "unacceptable": [
-            "I place the plank’s 200 N weight at the end and assign it a 1.5 m arm, adding $300\\,\\text{N·m}$ of torque; its center is over the pivot."
+            "$\\tau_{plank}=(200\\,\\text{N})(1.5\\,\\text{m})=300\\,\\text{N·m}$."
           ]
         }
       }
@@ -320,10 +320,10 @@
         "criterion": "(a) Sets $T(3.0)=(40)(1.5)+(60)(2.0)$.",
         "scoringNotes": {
           "acceptable": [
-            "Taking torques about the hinge, $3.0T=(40)(1.5)+(60)(2.0)=180\\,\\text{N·m}$."
+            "$\\sum\\tau_h=0$: $(3.0)T-(40)(1.5)-(60)(2.0)=0$, so $(3.0)T=180\\,\\text{N·m}$."
           ],
           "unacceptable": [
-            "I put the beam’s 40 N weight at the far end and solve $3T=120+120$, getting $T=80\\,\\text{N}$; its weight acts at the center."
+            "$3T=(40)(3.0)+(60)(2.0)=240$, so $T=80\\,\\text{N}$."
           ]
         }
       },
@@ -332,10 +332,10 @@
         "criterion": "(a) $T=60$ N.",
         "scoringNotes": {
           "acceptable": [
-            "$T=180/3.0=60\\,\\text{N}$ upward at the rope."
+            "$T=\\frac{180\\,\\text{N·m}}{3.0\\,\\text{m}}=60\\,\\text{N}$ upward."
           ],
           "unacceptable": [
-            "I divide the 180 N·m torque by the block’s 2.0 m position and report $90\\,\\text{N}$; the balancing rope acts 3.0 m from the hinge."
+            "$T=\\frac{180\\,\\text{N·m}}{2.0\\,\\text{m}}=90\\,\\text{N}$."
           ]
         }
       },
@@ -344,10 +344,10 @@
         "criterion": "(b) Uses vertical force balance: $T+F=100$ N so $F=40$ N upward.",
         "scoringNotes": {
           "acceptable": [
-            "For vertical forces, $T+F_h=40+60=100\\,\\text{N}$, so $F_h=40\\,\\text{N}$ upward."
+            "$\\sum F_y=0$: $T+F_h-40-60=0$, giving $F_h=40\\,\\text{N}$ upward."
           ],
           "unacceptable": [
-            "I treat the 4.0 kg beam as 4.0 N, giving a total downward load of 64 N and hinge force $4\\,\\text{N}$; its weight is about 40 N."
+            "$T+F_h=60+4=64\\,\\text{N}$, so $F_h=4\\,\\text{N}$."
           ]
         }
       },
@@ -356,10 +356,10 @@
         "criterion": "(c) The hinge force has zero lever arm about the hinge, so it drops out of the torque equation.",
         "scoringNotes": {
           "acceptable": [
-            "About the hinge, the reaction acts at zero distance, so its torque is $0\\,\\text{N·m}$ and the rope can be found first."
+            "$\\tau_{hinge}=F_h(0)=0\\,\\text{N·m}$."
           ],
           "unacceptable": [
-            "I assign the hinge a 1.5 m lever arm and include it in torque; a force applied at the pivot has zero moment arm."
+            "$\\tau_{hinge}=F_h(1.5\\,\\text{m})$."
           ]
         }
       }

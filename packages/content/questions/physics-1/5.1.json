@@ -39,7 +39,7 @@
       {
         "key": "A",
         "text": "0.8 rad",
-        "rationale": "Not quite: 9 rad adds angular velocity and time; the angle is their product."
+        "rationale": "Not quite: $4/5=0.8$ rad/s; angular displacement comes from multiplying angular speed by time."
       },
       {
         "key": "B",
@@ -258,10 +258,10 @@
         "criterion": "(a) $\\omega=(3.0)(4.0)=12$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "After 4.0 s, the fan has gained $(3.0)(4.0)=12\\,\\text{rad/s}$, so $\\omega=12\\,\\text{rad/s}$."
+            "From rest, $\\omega_f=0+(3.0\\,\\text{rad/s}^2)(4.0\\,\\text{s})=12\\,\\text{rad/s}$."
           ],
           "unacceptable": [
-            "I multiply by the elapsed time twice and get $48\\,\\text{rad/s}$; constant angular acceleration adds $3.0\\,\\text{rad/s}$ each second."
+            "$\\omega_f=(3.0)(4.0)^2=48\\,\\text{rad/s}$."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) $\\theta=\\tfrac12(3.0)(4.0)^2=24$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "Starting from rest, the average angular speed is $6.0\\,\\text{rad/s}$; over 4.0 s that sweeps $24\\,\\text{rad}$."
+            "The fan's $\\omega$ rises linearly from 0 to 12 rad/s; its 4.0 s graph area is $24\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "I use the final speed for the whole interval: $(12)(4.0)=48\\,\\text{rad}$, overcounting the ramp-up."
+            "$\\theta=(12\\,\\text{rad/s})(4.0\\,\\text{s})=48\\,\\text{rad}$."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) Uses constant angular velocity for the remaining 5.0 s: $(12)(5.0)=60$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "After the speed-up, the fan covers $(12)(5.0)=60\\,\\text{rad}$ during the remaining five seconds."
+            "For 5.0 s at constant $12\\,\\text{rad/s}$, $\\Delta\\theta=(12)(5.0)=60\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "I keep applying the acceleration after the fan reaches 12 rad/s, predicting $12(5)+\\tfrac12(3)(5)^2=97.5\\,\\text{rad}$ for that interval."
+            "$\\Delta\\theta=(12)(5.0)+\\tfrac12(3.0)(5.0)^2=97.5\\,\\text{rad}$."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(c) Total is $24+60=84$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "The first part contributes 24 rad and the steady part 60 rad, for $84\\,\\text{rad}$ total."
+            "$\\theta_{0\\text{ to }9}=\\tfrac12(3.0)(4.0)^2+(12)(5.0)=24+60=84\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "I add the final angular speed, 12 rad/s, to 60 rad and report 72 rad; angular velocity is not an angular displacement."
+            "$60\\,\\text{rad}+12\\,\\text{rad/s}=72\\,\\text{rad}$."
           ]
         }
       }
@@ -316,10 +316,10 @@
         "criterion": "(a) $\\alpha=(0-20)/5.0=-4.0$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "The change is $0-20=-20\\,\\text{rad/s}$ over 5.0 s, so $\\alpha=-4.0\\,\\text{rad/s}^2$."
+            "$\\alpha=\\frac{0-20\\,\\text{rad/s}}{5.0\\,\\text{s}}=-4.0\\,\\text{rad/s}^2$."
           ],
           "unacceptable": [
-            "I use $20/5.0=+4.0\\,\\text{rad/s}^2$; the wheel is slowing, so acceleration points opposite its rotation."
+            "$\\alpha=\\frac{20\\,\\text{rad/s}}{5.0\\,\\text{s}}=+4.0\\,\\text{rad/s}^2$."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(b) $\\theta=\\tfrac12(20)(5.0)=50$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "Its average angular speed is 10 rad/s, giving $\\theta=(10)(5.0)=50\\,\\text{rad}$."
+            "The triangular area under the slowing wheel's $\\omega$-time graph is $\\tfrac12(5.0)(20)=50\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "I use the starting rate for all five seconds and get $(20)(5.0)=100\\,\\text{rad}$; the wheel slows to zero."
+            "A rectangle with height $20\\,\\text{rad/s}$ and width $5.0\\,\\text{s}$ encloses $100\\,\\text{rad}$."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) Revolutions $=50/2\\pi\\approx8.0$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing 50 rad by $2\\pi$ rad per turn gives $7.96$, or about 8.0 revolutions."
+            "$N=\\frac{50\\,\\text{rad}}{2\\pi\\,\\text{rad/rev}}=7.96\\,\\text{rev}\\approx8.0\\,\\text{rev}$."
           ],
           "unacceptable": [
-            "I treat one revolution as $\\pi$ rad and calculate $50/\\pi=15.9$ revolutions; a full turn is $2\\pi$ rad."
+            "$N=\\frac{50\\,\\text{rad}}{\\pi\\,\\text{rad/rev}}=15.9\\,\\text{rev}$."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(c) Straight line sloping down from 20 rad/s to 0 whose slope is $\\alpha$, with the area under it giving 50 rad.",
         "scoringNotes": {
           "acceptable": [
-            "The graph is a straight decline from 20 to 0 rad/s. Its slope is $-4.0\\,\\text{rad/s}^2$, and its triangular area is 50 rad."
+            "The falling line has slope $-4.0\\,\\text{rad/s}^2$, and its sweep over 5.0 s is $50\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "I use the rectangle under the starting rate and get $20(5)=100\\,\\text{rad}$; the rate falls throughout the interval."
+            "$\\theta=(20)(5.0)=100\\,\\text{rad}$ from the rectangle under the graph."
           ]
         }
       }
