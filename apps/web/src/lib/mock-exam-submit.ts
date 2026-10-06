@@ -19,16 +19,21 @@ export async function finishMockExam(userId: string, exam: ExamSubmission) {
       const claimed = await claimMockExam(userId, exam.id, tx);
       if (!claimed) {
         const saved = await mockExamById(userId, exam.id, tx);
-        if (!saved?.submittedAt || saved.correct === null)
-          return { error: 404 as const };
-        return {
-          score: scoreAnswers(
-            saved.questionIds,
-            saved.answers,
-            bank.byId,
-            bank.course,
-          ),
-        };
+        if (!saved?.submittedAt) return { error: 404 as const };
+        const score = scoreAnswers(
+          saved.questionIds,
+          saved.answers,
+          bank.byId,
+          bank.course,
+        );
+        if (saved.correct !== null) return { score };
+        const recovered = await saveMockExamScore(
+          userId,
+          exam.id,
+          score.correct,
+          tx,
+        );
+        return recovered ? { score } : { error: 404 as const };
       }
 
       for (const questionId of claimed.questionIds) {

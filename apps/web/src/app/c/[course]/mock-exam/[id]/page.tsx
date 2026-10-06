@@ -7,6 +7,7 @@ import {
   estimateApScore,
   loadMockBank,
   mockExamExpired,
+  scoreAnswers,
 } from '@/lib/mock-exam';
 
 export const dynamic = 'force-dynamic';
@@ -31,9 +32,11 @@ export default async function MockExamReportPage({
   if (!exam || exam.course !== slug || !exam.submittedAt) notFound();
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
-  if (exam.correct === null) notFound();
-  const percent = Math.round((exam.correct * 100) / exam.total);
-  const ratio = exam.correct / exam.total;
+  const correct =
+    exam.correct ??
+    scoreAnswers(exam.questionIds, exam.answers, bank.byId, course).correct;
+  const percent = Math.round((correct * 100) / exam.total);
+  const ratio = correct / exam.total;
   const estimate = estimateApScore(course, ratio);
   const elapsed = exam.deadlineAt
     ? Math.max(
@@ -101,7 +104,7 @@ export default async function MockExamReportPage({
       <h1 className="font-display text-3xl font-extrabold">{title}</h1>
       <section className="mt-5 rounded-panel border border-line bg-paper p-5 shadow-card">
         <p className="text-2xl font-extrabold">
-          {exam.correct} of {exam.total} correct · {percent}%
+          {correct} of {exam.total} correct · {percent}%
         </p>
         {exam.kind === 'mock' && (
           <>

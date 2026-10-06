@@ -38,6 +38,7 @@ async function createExpiredExam(offset: number) {
     minutes: 1,
   });
   await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!);
+  mockedIdentity.mockResolvedValue(user.email);
   vi.useFakeTimers();
   vi.setSystemTime(new Date(new Date(exam.deadlineAt!).getTime() + 30_001));
   return { user, exam };
@@ -103,7 +104,7 @@ describe('expired mock exam page handling', () => {
     });
   });
 
-  it('does not repair a legacy score while rendering its report', async () => {
+  it('renders a legacy score without writing it during report rendering', async () => {
     const course = await getCourse('biology');
     const question = (await getAllQuestions(course!)).find(
       (item) => item.kind === 'mcq' && item.answer && item.options?.length,
@@ -118,11 +119,11 @@ describe('expired mock exam page handling', () => {
     });
     await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!);
     await claimMockExam(user.id, exam.id);
-    await expect(
-      MockExamReportPage({
-        params: Promise.resolve({ course: 'biology', id: exam.id }),
-      }),
-    ).rejects.toThrow('notFound');
+    mockedIdentity.mockResolvedValue(user.email);
+    const report = await MockExamReportPage({
+      params: Promise.resolve({ course: 'biology', id: exam.id }),
+    });
+    expect(textOf(report).replace(/\s+/g, ' ')).toContain('1 of 1 correct');
     expect((await mockExamById(user.id, exam.id))?.correct).toBeNull();
   });
 

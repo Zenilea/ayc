@@ -1,8 +1,10 @@
 import {
   attemptsForQuestions,
+  claimMockExam,
   createMockExam,
   ensureUser,
   mockExamById,
+  saveMockExamAnswer,
   getDb,
 } from '@ayc/db';
 import { describe, expect, it } from 'vitest';
@@ -77,5 +79,35 @@ describe('finishMockExam', () => {
     expect(
       await attemptsForQuestions(user.id, exam.questionIds, db),
     ).toHaveLength(3);
+  });
+
+  it('recovers a claimed score on retry without recording duplicate attempts', async () => {
+    const user = await ensureUser(`mock-retry-${crypto.randomUUID()}@test`);
+    const bank = await loadMockBank('biology');
+    expect(bank).toBeDefined();
+    if (!bank) return;
+    const question = bank.all.find(
+      (item) =>
+        item.kind === 'mcq' &&
+        item.answer &&
+        item.options?.some((option) => option.key === item.answer),
+    );
+    expect(question).toBeDefined();
+    if (!question?.answer) return;
+
+    const exam = await createMockExam({
+      userId: user.id,
+      course: bank.course.slug,
+      length: 'full',
+      questionIds: [question.id],
+      minutes: null,
+    });
+    await saveMockExamAnswer(user.id, exam.id, question.id, question.answer);
+    await claimMockExam(user.id, exam.id);
+
+    const result = await finishMockExam(user.id, exam);
+    expect(result).toHaveProperty('score.correct', 1);
+    expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
+    expect(await attemptsForQuestions(user.id, [question.id])).toHaveLength(0);
   });
 });
