@@ -147,17 +147,23 @@ export function mockGrade({ rubric, answer }: GradeFrqInput): FrqGrade {
       awarded,
       max: item.points,
       feedback: awarded
-        ? 'Your answer includes a relevant idea from this criterion.'
-        : 'Add a specific idea from this criterion to strengthen your answer.',
+        ? `Your answer addresses this criterion: ${item.criterion}`
+        : `Add a specific idea for this criterion: ${item.criterion}`,
     };
   });
+  const total = criteria.reduce((sum, item) => sum + item.awarded, 0);
+  const max = rubric.reduce((sum, item) => sum + item.points, 0);
   return {
     criteria,
-    total: criteria.reduce((sum, item) => sum + item.awarded, 0),
-    max: rubric.reduce((sum, item) => sum + item.points, 0),
+    total,
+    max,
     summary:
-      'Add the rubric ideas your answer has not covered yet. ' +
-      'Use specific details to show how each idea supports your response.',
+      total === max
+        ? `Full credit: you earned all ${max} rubric points.`
+        : total === 0
+          ? 'No rubric points earned. Add a specific idea for each criterion.'
+          : `Partial credit: you earned ${total} of ${max} rubric points. ` +
+            'Add specific details for the remaining criteria.',
     model: 'mock',
   };
 }
