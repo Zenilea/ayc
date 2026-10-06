@@ -5,6 +5,7 @@ import {
   QuestionSchema,
   StimulusSchema,
   TopicSchema,
+  parseDay,
 } from '../src/schema.js';
 const exam = {
   date: '2027-05-03',
@@ -53,6 +54,12 @@ const course = {
   units: [],
 };
 describe('content schemas', () => {
+  it('parses calendar day components in one shared helper', () => {
+    expect(parseDay('2028-02-29')).toEqual([2028, 2, 29]);
+    expect(() => parseDay('2027-02-29')).toThrow(RangeError);
+    expect(() => parseDay('2027-2-09')).toThrow(RangeError);
+  });
+
   it('rejects a missing or malformed exam date', () => {
     expect(CourseSchema.safeParse({ ...course, exam: undefined }).success).toBe(
       false,

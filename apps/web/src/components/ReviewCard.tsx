@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useHydrated } from '@/lib/use-hydrated';
 import { McqItem } from './McqItem';
 import { shuffleOptions, type McqItemData } from '@/lib/practice-types';
 import { Button } from './ui/button';
@@ -43,8 +44,7 @@ export function ReviewCard({
   question: ReviewQuestion;
 }) {
   const [answered, setAnswered] = useState<boolean | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const hydrated = useHydrated();
   const topicHref = `/c/${card.course}/u/${card.unitNumber}/t/${card.topicId}/practice`;
 
   return (

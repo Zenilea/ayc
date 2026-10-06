@@ -2,6 +2,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 import { ensureUser, getDb, openThread, recordMessage } from '@ayc/db';
 import { GET } from '../src/app/api/tutor/threads/route';
+import {
+  tutorThreadResponseSchema,
+  tutorThreadsResponseSchema,
+} from '../src/lib/api-schemas';
 
 const ownerEmail = 'tutor-threads-route@e2e.test';
 const otherEmail = 'tutor-threads-route-other@e2e.test';
@@ -45,9 +49,9 @@ describe('GET /api/tutor/threads', () => {
       mode: 'quiz',
     });
 
-    const list = (await (await GET(request('/api/tutor/threads'))).json()) as {
-      threads: Array<{ id: string; title: string; course: string }>;
-    };
+    const list = tutorThreadsResponseSchema.parse(
+      await (await GET(request('/api/tutor/threads'))).json(),
+    );
     expect(list.threads).toEqual([
       expect.objectContaining({
         id: thread.id,
@@ -59,9 +63,7 @@ describe('GET /api/tutor/threads', () => {
     const detailResponse = await GET(
       request(`/api/tutor/threads?threadId=${thread.id}`),
     );
-    const detail = (await detailResponse.json()) as {
-      turns: Array<{ role: string; content: string }>;
-    };
+    const detail = tutorThreadResponseSchema.parse(await detailResponse.json());
     expect(detail.turns).toMatchObject([
       { role: 'user', content: 'Explain encoding.' },
       { role: 'assistant', content: 'Encoding stores information.' },

@@ -2,6 +2,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { z } from 'zod';
 import { TopicSchema, CourseSchema } from '../src/schema.js';
 import { approvedVideos, blockedVideoIds, enqueueVideo } from '@ayc/db';
 
@@ -13,7 +14,24 @@ type SearchItem = {
   id?: { videoId?: string; channelId?: string };
   snippet?: { channelTitle?: string };
 };
-type SearchResponse = { items?: SearchItem[] };
+const searchResponseSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        id: z
+          .object({
+            videoId: z.string().optional(),
+            channelId: z.string().optional(),
+          })
+          .optional(),
+        snippet: z.object({ channelTitle: z.string().optional() }).optional(),
+      }),
+    )
+    .optional(),
+});
+const channelResponseSchema = z.object({
+  items: z.array(z.object({ id: z.string().optional() })).optional(),
+});
 
 export function buildVideoQuery(
   courseTitle: string,
@@ -63,6 +81,7 @@ async function api<T>(
   params: Record<string, string>,
   key: string,
   fetcher: typeof fetch,
+  schema: z.ZodType<T>,
 ): Promise<T> {
   const url = new URL(`https://www.googleapis.com/youtube/v3/${endpoint}`);
   for (const [name, value] of Object.entries({ ...params, key }))
@@ -70,7 +89,7 @@ async function api<T>(
   const response = await fetcher(url);
   if (!response.ok)
     throw new Error(`YouTube API ${endpoint} returned ${response.status}`);
-  return response.json() as Promise<T>;
+  return schema.parse(await response.json());
 }
 
 export async function resolveChannels(
@@ -84,11 +103,12 @@ export async function resolveChannels(
       resolved.push(channel);
       continue;
     }
-    const search = await api<SearchResponse>(
+    const search = await api(
       'search',
       { part: 'snippet', type: 'channel', q: channel.name, maxResults: '5' },
       key,
       fetcher,
+      searchResponseSchema,
     );
     const exact =
       search.items?.find(
@@ -99,11 +119,12 @@ export async function resolveChannels(
       resolved.push(channel);
       continue;
     }
-    const details = await api<{ items?: Array<{ id?: string }> }>(
+    const details = await api(
       'channels',
       { part: 'snippet', id: channelId },
       key,
       fetcher,
+      channelResponseSchema,
     );
     resolved.push({
       ...channel,
@@ -190,7 +211,7 @@ export async function discover(options: {
         const searchQuery = channel
           ? query
           : `${query} ${allowed.map((entry) => entry.name).join(' OR ')}`;
-        const response = await api<SearchResponse>(
+        const response = await api(
           'search',
           {
             part: 'snippet',
@@ -204,6 +225,7 @@ export async function discover(options: {
           },
           key,
           options.fetcher ?? fetch,
+          searchResponseSchema,
         );
         calls++;
         items.push(...(response.items ?? []));

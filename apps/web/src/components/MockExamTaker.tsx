@@ -10,6 +10,8 @@ import {
 } from '@/components/PracticeItemShared';
 import { useRouter } from 'next/navigation';
 import { useSequencedSaves } from '@/lib/use-sequenced-saves';
+import { mockExamSubmitResponseSchema } from '@/lib/api-schemas';
+import { useHydrated } from '@/lib/use-hydrated';
 import {
   mockExamTimeWarning,
   remainingMockTime,
@@ -60,9 +62,9 @@ export function MockExamTaker({
   const [flags, setFlags] = useState<Set<string>>(() => new Set(exam.flags));
   const [clock, setClock] = useState({ deadlineAt: 0, elapsedMs: 0 });
   const [error, setError] = useState('');
-  const [announcement, setAnnouncement] = useState('');
-  const [timeWarning, setTimeWarning] = useState('');
-  const [hydrated, setHydrated] = useState(false);
+  const [announcement, setAnnouncement] = useState({ at: 0, text: '' });
+  const [timeWarning, setTimeWarning] = useState({ at: 0, text: '' });
+  const hydrated = useHydrated();
   const { saveAnswer, saveFlag, flush, isSaving, errorFor } = useSequencedSaves(
     exam.id,
     {
@@ -72,12 +74,17 @@ export function MockExamTaker({
   );
   const submitted = useRef(false);
   const announcedThresholds = useRef(new Set<number>());
+  const warningDeadline = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const question = exam.questions[active];
   const frqQuestion = exam.frqQuestions[activeFrq];
   const currentDeadline =
     exam.section === 'frq' ? exam.frqDeadlineAt : exam.deadlineAt;
   const deadlineAt = currentDeadline ? new Date(currentDeadline).getTime() : 0;
+  const currentAnnouncement =
+    announcement.at === deadlineAt ? announcement.text : '';
+  const currentTimeWarning =
+    timeWarning.at === deadlineAt ? timeWarning.text : '';
   const elapsedMs = clock.deadlineAt === deadlineAt ? clock.elapsedMs : 0;
   const remaining = currentDeadline
     ? remainingMockTime(currentDeadline, exam.serverNow, elapsedMs)
@@ -89,25 +96,14 @@ export function MockExamTaker({
     [remaining],
   );
   useEffect(() => {
-    return startMockExamClock((elapsedMs) =>
-      setClock({ deadlineAt, elapsedMs }),
-    );
-  }, [deadlineAt]);
-  useEffect(() => {
-    announcedThresholds.current.clear();
-    setTimeWarning('');
-    setAnnouncement('');
-  }, [deadlineAt]);
-  useEffect(() => setHydrated(true), []);
-  useEffect(() => {
     const warning = mockExamTimeWarning(remaining, announcedThresholds.current);
     if (!warning) return;
     warning.thresholds.forEach((threshold) =>
       announcedThresholds.current.add(threshold),
     );
-    setAnnouncement(warning.message);
-    setTimeWarning(warning.message);
-  }, [remaining]);
+    setAnnouncement({ at: deadlineAt, text: warning.message });
+    setTimeWarning({ at: deadlineAt, text: warning.message });
+  }, [deadlineAt, remaining]);
 
   const answer = (option: string) => {
     if (!question) return;
@@ -147,7 +143,7 @@ export function MockExamTaker({
         body: JSON.stringify({ section: exam.section }),
       });
       if (!response.ok) throw new Error('Submit request failed');
-      const result = await response.json();
+      const result = mockExamSubmitResponseSchema.parse(await response.json());
       if (result.section && !result.submitted) {
         submitted.current = false;
         router.refresh();
@@ -160,9 +156,21 @@ export function MockExamTaker({
     }
   }, [course, exam.id, exam.section, flush, router]);
 
-  useEffect(() => {
-    if (currentDeadline && remaining <= 0) void submit();
-  }, [remaining, currentDeadline, submit]);
+  useEffect(
+    () =>
+      startMockExamClock((elapsedMs) => {
+        if (warningDeadline.current !== deadlineAt) {
+          warningDeadline.current = deadlineAt;
+          announcedThresholds.current.clear();
+        }
+        setClock({ deadlineAt, elapsedMs });
+        const currentRemaining = currentDeadline
+          ? remainingMockTime(currentDeadline, exam.serverNow, elapsedMs)
+          : Number.POSITIVE_INFINITY;
+        if (currentDeadline && currentRemaining <= 0) void submit();
+      }),
+    [currentDeadline, deadlineAt, exam.serverNow, submit],
+  );
 
   const openSubmitDialog = () => dialog.current?.showModal();
   if (exam.section === 'frq') {
@@ -181,7 +189,9 @@ export function MockExamTaker({
         hydrated={hydrated}
         error={error || errorFor('answer', frqQuestion.id)}
         saving={isSaving('answer', frqQuestion.id)}
-        timeWarning={timeWarning && remaining > 0 ? timeWarning : ''}
+        timeWarning={
+          currentTimeWarning && remaining > 0 ? currentTimeWarning : ''
+        }
         onAnswerChange={(value) => {
           setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }));
           void saveAnswer(frqQuestion.id, value, 800);
@@ -227,11 +237,11 @@ export function MockExamTaker({
         {currentDeadline && (
           <>
             <p className="sr-only" role="status" aria-live="polite">
-              {announcement}
+              {currentAnnouncement}
             </p>
-            {timeWarning && remaining > 0 && (
+            {currentTimeWarning && remaining > 0 && (
               <p className="mb-4 rounded-control bg-soft p-3 text-sm font-semibold">
-                {timeWarning}
+                {currentTimeWarning}
               </p>
             )}
           </>

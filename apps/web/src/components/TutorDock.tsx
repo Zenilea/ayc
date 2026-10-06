@@ -49,7 +49,6 @@ export function TutorDock({
           <Button
             variant="quiet"
             type="button"
-            autoFocus
             onClick={() => dialog.current?.close()}
             size="icon"
             className="rounded-full text-xl"

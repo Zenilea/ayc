@@ -4,6 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MODE_LABELS, TUTOR_MODES, type TutorMode } from '@/lib/tutor/modes';
 import { readTutorStream, type TutorTurnView } from '@/lib/tutor/client-stream';
+import {
+  apiErrorResponseSchema,
+  tutorChatConfigResponseSchema,
+} from '@/lib/api-schemas';
 import { QuestionStem } from './PracticeItemShared';
 import { TutorMarkdown } from './TutorMarkdown';
 
@@ -48,13 +52,16 @@ export function TutorChat({
     const controller = new AbortController();
     void fetch('/api/tutor/chat', { signal: controller.signal })
       .then(async (response) => {
-        const body = (await response.json()) as {
-          providerInfo?: string | null;
-          error?: string;
-        };
-        if (!response.ok)
-          throw new Error(body.error ?? 'Tutor configuration error.');
-        setProviderInfo(body.providerInfo ?? null);
+        if (!response.ok) {
+          const parsed = apiErrorResponseSchema.safeParse(
+            await response.json(),
+          );
+          throw new Error(
+            parsed.success ? parsed.data.error : 'Tutor configuration error.',
+          );
+        }
+        const body = tutorChatConfigResponseSchema.parse(await response.json());
+        setProviderInfo(body.providerInfo);
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError')
@@ -86,11 +93,12 @@ export function TutorChat({
         body: JSON.stringify({ course, topicId, mode, message, threadId }),
       });
       if (!response.ok || !response.body) {
-        const body = (await response.json().catch(() => ({}))) as {
-          error?: string;
-        };
+        const body = apiErrorResponseSchema.safeParse(
+          await response.json().catch(() => null),
+        );
         throw new Error(
-          body.error ?? `The tutor could not answer (${response.status}).`,
+          (body.success ? body.data.error : undefined) ??
+            `The tutor could not answer (${response.status}).`,
         );
       }
       await readTutorStream(response.body, (event) => {
@@ -188,7 +196,8 @@ export function TutorChat({
         </section>
       )}
       <div
-        tabIndex={0}
+        role="log"
+        aria-live="polite"
         aria-label="Tutor conversation"
         className="mt-3 min-h-24 flex-1 space-y-4 overflow-y-auto"
       >

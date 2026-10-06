@@ -19,12 +19,18 @@ export function CardHeader({
     <div className={cn('mb-3 flex flex-col gap-1', className)} {...props} />
   );
 }
-export function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
+export function CardTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'h3'>) {
   return (
     <h3
       className={cn('text-xl font-semibold tracking-tight', className)}
       {...props}
-    />
+    >
+      {children}
+    </h3>
   );
 }
 export function CardDescription({

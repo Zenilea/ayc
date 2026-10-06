@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { TutorChat } from '@/components/TutorChat';
+import {
+  tutorThreadResponseSchema,
+  tutorThreadsResponseSchema,
+} from '@/lib/api-schemas';
 
 export type TutorTopicChoice = {
   id: string;
@@ -43,13 +47,25 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
   const refreshThreads = useCallback(async () => {
     const response = await fetch('/api/tutor/threads');
     if (!response.ok) return;
-    const body = (await response.json()) as { threads?: ThreadChoice[] };
-    setThreads(body.threads ?? []);
+    const body = tutorThreadsResponseSchema.parse(await response.json());
+    setThreads(body.threads);
   }, []);
 
   useEffect(() => {
-    void refreshThreads();
-  }, [refreshThreads]);
+    let disposed = false;
+    void fetch('/api/tutor/threads')
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return tutorThreadsResponseSchema.parse(await response.json());
+      })
+      .then((body) => {
+        if (body && !disposed) setThreads(body.threads);
+      })
+      .catch(() => undefined);
+    return () => {
+      disposed = true;
+    };
+  }, []);
 
   function resetConversation() {
     setSelected(null);
@@ -76,7 +92,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
         `/api/tutor/threads?threadId=${encodeURIComponent(thread.id)}`,
       );
       if (!response.ok) return;
-      const data = (await response.json()) as ThreadData;
+      const data = tutorThreadResponseSchema.parse(await response.json());
       setCourseSlug(data.thread.course);
       setTopicId(data.thread.topicId);
       setSelected(data);

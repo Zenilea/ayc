@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { SearchKind, SearchResult } from '@/lib/search';
+import type { SearchKind, SearchResult } from '@/lib/search-types';
 
 const INITIAL_RESULTS = 3;
 

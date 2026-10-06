@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { TutorMarkdown } from './TutorMarkdown';
 import type { Reveal } from '@/lib/practice-types';
+import { attemptResponseSchema } from '@/lib/api-schemas';
 export type Located<T> = T & {
   course: string;
   topicId: string;
@@ -27,13 +28,8 @@ export async function saveAttempt(
       keepalive: true,
     });
     if (!response.ok) return null;
-    const data = (await response.json()) as {
-      reveal?: Reveal;
-      attemptId?: string;
-    };
-    return data.reveal
-      ? { reveal: data.reveal, attemptId: data.attemptId }
-      : null;
+    const data = attemptResponseSchema.parse(await response.json());
+    return { reveal: data.reveal, attemptId: data.attemptId };
   } catch {
     return null;
   }

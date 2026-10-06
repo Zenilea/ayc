@@ -1,7 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { useHydrated } from '@/lib/use-hydrated';
+import {
+  apiErrorResponseSchema,
+  mockExamStartResponseSchema,
+} from '@/lib/api-schemas';
 
 export function PracticeTestLauncher({
   course,
@@ -17,8 +22,7 @@ export function PracticeTestLauncher({
   count: number;
 }) {
   const [error, setError] = useState('');
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const hydrated = useHydrated();
   const start = async () => {
     setError('');
     const response = await fetch('/api/mock-exams', {
@@ -30,9 +34,13 @@ export function PracticeTestLauncher({
         ...(unit === undefined ? {} : { unit }),
       }),
     });
-    const data = await response.json();
-    if (!response.ok)
-      return setError(data.error ?? 'Could not start this test.');
+    if (!response.ok) {
+      const data = apiErrorResponseSchema.safeParse(await response.json());
+      return setError(
+        data.success ? data.data.error : 'Could not start this test.',
+      );
+    }
+    mockExamStartResponseSchema.parse(await response.json());
     if (kind === 'unit')
       window.location.href = `/c/${course}/mock-exam?kind=unit&unit=${unit}`;
     else window.location.href = `/c/${course}/mock-exam?kind=challenge`;
@@ -69,8 +77,7 @@ export function MockExamLauncher({
   sourceUrl: string;
 }) {
   const [error, setError] = useState('');
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const hydrated = useHydrated();
   const start = async (length: 'full' | 'half') => {
     setError('');
     const response = await fetch('/api/mock-exams', {
@@ -78,9 +85,13 @@ export function MockExamLauncher({
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ course, length }),
     });
-    const data = await response.json();
-    if (!response.ok)
-      return setError(data.error ?? 'Could not start this exam.');
+    if (!response.ok) {
+      const data = apiErrorResponseSchema.safeParse(await response.json());
+      return setError(
+        data.success ? data.data.error : 'Could not start this exam.',
+      );
+    }
+    mockExamStartResponseSchema.parse(await response.json());
     window.location.reload();
   };
   return (

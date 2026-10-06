@@ -1,4 +1,5 @@
 import { resolveGeminiConfig, type ProviderChoice } from '../tutor/provider';
+import { z } from '@ayc/content';
 import { GEMINI_MODELS } from '../tutor/gemini';
 import {
   quotaProject,
@@ -311,11 +312,22 @@ export async function gradeFrq(
     } catch {
       throw new GraderOutputError();
     }
-    const candidates = (
-      payload as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: unknown }> } }>;
-      }
-    )?.candidates;
+    const providerResponseSchema = z.object({
+      candidates: z
+        .array(
+          z.object({
+            content: z
+              .object({
+                parts: z.array(z.object({ text: z.unknown() })).optional(),
+              })
+              .optional(),
+          }),
+        )
+        .optional(),
+    });
+    const parsedResponse = providerResponseSchema.safeParse(payload);
+    if (!parsedResponse.success) throw new GraderOutputError();
+    const candidates = parsedResponse.data.candidates;
     const text = candidates?.[0]?.content?.parts?.find(
       (part) => typeof part.text === 'string',
     )?.text;

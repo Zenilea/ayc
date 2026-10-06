@@ -66,7 +66,6 @@ export function FlagForm({
             setError('');
           }}
           rows={2}
-          autoFocus
           placeholder="What looks wrong with this question?"
           className="w-full rounded-control border border-line bg-paper px-3 py-2 text-xs leading-5"
         />

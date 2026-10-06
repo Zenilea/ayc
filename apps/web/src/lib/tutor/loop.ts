@@ -1,9 +1,5 @@
-import {
-  findTool,
-  parseToolArguments,
-  toolSchemas,
-  type ToolContext,
-} from './tools';
+import { findTool, parseToolArguments, toolSchemas } from './tool-registry';
+import type { ToolContext } from './tool-types';
 import type { Event, ProviderTurn, TutorProvider } from './provider';
 
 /**

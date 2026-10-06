@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { NextRequest } from 'next/server';
 import { POST } from '../src/app/api/backup/route';
+import { backupResponseSchema } from '../src/lib/api-schemas';
 
 const tempDirs: string[] = [];
 
@@ -64,11 +65,7 @@ describe('POST /api/backup', () => {
       }),
     );
     expect(response.status).toBe(201);
-    const body = (await response.json()) as {
-      ok: boolean;
-      name: string;
-      retained: number;
-    };
+    const body = backupResponseSchema.parse(await response.json());
     expect(body.ok).toBe(true);
     expect(body.name).toMatch(
       /^ayc-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z\.tar\.gz$/,

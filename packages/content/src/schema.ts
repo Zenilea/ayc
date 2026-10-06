@@ -10,22 +10,35 @@ export const UnitSchema = z.object({
     })
     .refine((range) => range.min <= range.max),
 });
+/** Parse a real YYYY-MM-DD date without allowing Date to roll invalid days over. */
+export function parseDay(value: string): [number, number, number] {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) throw new RangeError('Expected a YYYY-MM-DD date');
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) {
+    throw new RangeError('Expected a real calendar date');
+  }
+  return [year, month, day];
+}
+
 /** A real calendar date written YYYY-MM-DD; "2027-02-30" must fail rather than roll over. */
 const isoDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD')
   .refine((value) => {
-    const [year, month, day] = value.split('-').map(Number) as [
-      number,
-      number,
-      number,
-    ];
-    const parsed = new Date(Date.UTC(year, month - 1, day));
-    return (
-      parsed.getUTCFullYear() === year &&
-      parsed.getUTCMonth() === month - 1 &&
-      parsed.getUTCDate() === day
-    );
+    try {
+      parseDay(value);
+      return true;
+    } catch {
+      return false;
+    }
   }, 'Not a real calendar date');
 export const ExamSchema = z.object({
   date: isoDate,

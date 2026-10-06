@@ -54,7 +54,6 @@ vi.mock('@ayc/content', async (importOriginal) => {
 });
 
 import {
-  claimMockExam,
   createMockExam,
   ensureUser,
   mockExamById,
@@ -67,6 +66,8 @@ import { POST as answer } from '../src/app/api/mock-exams/[id]/answers/route';
 import { POST as flag } from '../src/app/api/mock-exams/[id]/flags/route';
 import { POST as submit } from '../src/app/api/mock-exams/[id]/submit/route';
 import { POST as startRoute } from '../src/app/api/mock-exams/route';
+import { mockExamStartResponseSchema } from '../src/lib/api-schemas';
+import { markMockExamSubmitted } from './helpers/mock-exams';
 
 let sequence = 0;
 const email = () => `mock-route-${++sequence}@e2e.test`;
@@ -90,11 +91,7 @@ async function started(user: string) {
       true,
     ),
   );
-  const payload = (await response.json()) as {
-    id: string;
-    resumed: boolean;
-    error?: string;
-  };
+  const payload = mockExamStartResponseSchema.parse(await response.json());
   const owner = await ensureUser(user);
   const exam = await mockExamById(owner.id, payload.id);
   const course = await getCourse('biology');
@@ -268,7 +265,7 @@ describe('mock exam routes', () => {
       question.answer!,
       1,
     );
-    await claimMockExam(userRecord.id, exam.id);
+    await markMockExamSubmitted(userRecord.id, exam.id);
 
     const response = await submit(
       request(`/api/mock-exams/${exam.id}/submit`, userEmail, {}),
@@ -533,7 +530,7 @@ describe('mock exam routes', () => {
         true,
       ),
     );
-    const payload = (await first.json()) as { id: string; resumed: boolean };
+    const payload = mockExamStartResponseSchema.parse(await first.json());
     expect(first.status).toBe(201);
     expect(payload.resumed).toBe(false);
     const owner = await ensureUser(user);
@@ -562,7 +559,9 @@ describe('mock exam routes', () => {
         true,
       ),
     );
-    const resumed = (await resumedResponse.json()) as typeof payload;
+    const resumed = mockExamStartResponseSchema.parse(
+      await resumedResponse.json(),
+    );
     expect(resumedResponse.status).toBe(200);
     expect(resumed.id).toBe(payload.id);
     expect(resumed.resumed).toBe(true);

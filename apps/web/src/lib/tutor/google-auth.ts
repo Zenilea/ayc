@@ -1,4 +1,5 @@
 import { createSign } from 'node:crypto';
+import { z } from '@ayc/content';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -90,7 +91,10 @@ function serviceAccountAssertion(
   return `${unsigned}.${signer.sign(credentials.private_key).toString('base64url')}`;
 }
 
-type TokenResponse = { access_token?: unknown; expires_in?: unknown };
+const tokenResponseSchema = z.object({
+  access_token: z.string().optional(),
+  expires_in: z.number().optional(),
+});
 type TokenValue = { value: string; expiresAt: number };
 
 export class GoogleAccessTokenProvider {
@@ -146,7 +150,7 @@ export class GoogleAccessTokenProvider {
         body: form.toString(),
       });
       if (!response.ok) throw new Error('token exchange failed');
-      const result = (await response.json()) as TokenResponse;
+      const result = tokenResponseSchema.parse(await response.json());
       if (
         typeof result.access_token !== 'string' ||
         typeof result.expires_in !== 'number'

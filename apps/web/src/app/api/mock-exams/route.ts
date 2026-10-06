@@ -16,7 +16,10 @@ import {
 import { finishMockExam } from '@/lib/mock-exam-submit';
 import { advanceExpiredSection } from '@/lib/mock-exam-sections';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
-import { mockExamCreateRequestSchema } from '@/lib/api-schemas';
+import {
+  mockExamCreateRequestSchema,
+  mockExamStartResponseSchema,
+} from '@/lib/api-schemas';
 
 export async function POST(request: Request) {
   if (!isAuthorized(request))
@@ -61,7 +64,10 @@ export async function POST(request: Request) {
     }
     current = await activeMockExam(user.id, course, db, scope);
   }
-  if (current) return Response.json({ id: current.id, resumed: true });
+  if (current)
+    return Response.json(
+      mockExamStartResponseSchema.parse({ id: current.id, resumed: true }),
+    );
   const seen = await unseenQuestionIds(user.id, course, db);
   const spec = kind === 'mock' ? mockExamSpec(bank.course, length) : null;
   const normal = spec ? spec.mcqCount : kind === 'unit' ? 15 : 30;
@@ -167,5 +173,8 @@ export async function POST(request: Request) {
     frqQuestionIds: frqs.map((question) => question.id),
     examPlan,
   });
-  return Response.json({ id: exam.id, resumed: false }, { status: 201 });
+  return Response.json(
+    mockExamStartResponseSchema.parse({ id: exam.id, resumed: false }),
+    { status: 201 },
+  );
 }

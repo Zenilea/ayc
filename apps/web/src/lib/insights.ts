@@ -87,7 +87,9 @@ export function activityWindow(
   return Array.from({ length: 14 }, (_, index) => {
     const date = new Date(end);
     date.setDate(end.getDate() - (13 - index));
-    const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const monthDay = String(date.getDate()).padStart(2, '0');
+    const day = `${date.getFullYear()}-${month}-${monthDay}`;
     return {
       day,
       label: date.toLocaleDateString('en-US', {

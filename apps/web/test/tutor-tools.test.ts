@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ensureUser, getDb, schema } from '@ayc/db';
 import { getQuestions } from '@ayc/content';
-import { findTool, toolSchemas } from '../src/lib/tutor/tools';
+import { findTool, toolSchemas } from '../src/lib/tutor/tool-registry';
 import {
   MAX_TOOL_CALLS_PER_REQUEST,
   MAX_TOOL_CALLS_PER_TURN,

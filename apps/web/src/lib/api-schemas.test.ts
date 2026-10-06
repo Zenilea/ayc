@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   attemptRequestSchema,
+  attemptResponseSchema,
   emptyRequestSchema,
   mockExamCreateRequestSchema,
   mockAnswerRequestSchema,
@@ -9,6 +10,30 @@ import {
 } from './api-schemas';
 
 describe('shared API request schemas', () => {
+  it('rejects malformed attempt responses before client state uses them', () => {
+    expect(
+      attemptResponseSchema.safeParse({
+        ok: true,
+        status: 'in_progress',
+        review: 'created',
+        correct: true,
+        attemptId: '82d0052e-0fb3-48ca-bbc2-6488e9cdbb96',
+        reveal: {
+          kind: 'mcq',
+          correct: true,
+          answer: 'A',
+          rationales: { A: 'The correct explanation.' },
+        },
+      }).success,
+    ).toBe(true);
+    expect(
+      attemptResponseSchema.safeParse({
+        ok: true,
+        reveal: { kind: 'mcq', correct: true },
+      }).success,
+    ).toBe(false);
+  });
+
   it('validates attempt payloads without accepting unknown answer shapes', () => {
     expect(
       attemptRequestSchema.safeParse({

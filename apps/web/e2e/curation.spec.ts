@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady } from './helpers';
+import { z } from 'zod';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'curation@e2e.test' } });
@@ -14,7 +15,9 @@ test('owner can approve a candidate and flag it from its topic page', async ({
     headers: { 'content-type': 'application/json' },
   });
   expect(seeded.ok()).toBeTruthy();
-  const candidate = (await seeded.json()) as { youtubeId: string };
+  const candidate = z
+    .object({ youtubeId: z.string() })
+    .parse(await seeded.json());
   await gotoReady(page, '/curate');
   await expect(
     page.getByRole('heading', { name: 'Curate videos' }),

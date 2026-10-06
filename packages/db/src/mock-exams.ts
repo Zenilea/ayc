@@ -250,6 +250,7 @@ export async function claimFrqMockGradeRetry(
   const patch = JSON.stringify({
     [questionId]: { status: 'pending', pendingAt: now.toISOString() },
   });
+  const staleBefore = new Date(now.getTime() - FRQ_MOCK_GRADE_STALE_AFTER_MS);
   const [row] = await database
     .update(mockExams)
     .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
@@ -263,7 +264,7 @@ export async function claimFrqMockGradeRetry(
           OR ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
           OR (
             ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'
-            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${new Date(now.getTime() - FRQ_MOCK_GRADE_STALE_AFTER_MS)}
+            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${staleBefore}
           )
         )`,
       ),
@@ -330,23 +331,6 @@ export async function setMockExamFlag(
     .returning();
   return row;
 }
-/** Atomically claims an open exam before its answers are recorded as attempts. */
-export async function claimMockExam(userId: string, id: string, db?: AycDb) {
-  const database = db ?? (await getDb());
-  const [row] = await database
-    .update(mockExams)
-    .set({ submittedAt: new Date() })
-    .where(
-      and(
-        eq(mockExams.id, id),
-        eq(mockExams.userId, userId),
-        isNull(mockExams.submittedAt),
-      ),
-    )
-    .returning();
-  return row;
-}
-
 export async function lockOpenMockExam(userId: string, id: string, db: AycDb) {
   const [row] = await db
     .select()

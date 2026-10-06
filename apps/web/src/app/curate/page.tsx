@@ -143,7 +143,12 @@ export default async function CuratePage({
           <Link
             key={course.slug}
             href={`/curate?course=${course.slug}`}
-            className={`rounded-full px-4 py-2 text-sm ${filter === course.slug ? 'bg-primary text-primary-foreground' : 'bg-soft'}`}
+            className={[
+              'rounded-full px-4 py-2 text-sm',
+              filter === course.slug
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-soft',
+            ].join(' ')}
           >
             {course.title}
           </Link>

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
+import { tutorChatConfigResponseSchema } from '../src/lib/api-schemas';
 import { ensureUser, getDb, openThread, schema, threadHistory } from '@ayc/db';
 import * as tutorProvider from '../src/lib/tutor/provider';
 import type {
@@ -482,10 +483,9 @@ describe('POST /api/tutor/chat', () => {
 
 describe('GET /api/tutor/chat', () => {
   it('reports the provider without revealing any secret', async () => {
-    const body = (await (await GET(post({}))).json()) as Record<
-      string,
-      unknown
-    >;
+    const body = tutorChatConfigResponseSchema.parse(
+      await (await GET(post({}))).json(),
+    );
     expect(body.provider).toBe('mock');
     expect(body.providerInfo).toBeNull();
     expect(JSON.stringify(body)).not.toMatch(/secret|token/i);

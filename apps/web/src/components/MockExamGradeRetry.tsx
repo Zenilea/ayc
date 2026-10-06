@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { apiErrorResponseSchema } from '@/lib/api-schemas';
 
 export function MockExamGradeRetry({
   examId,
@@ -23,8 +24,10 @@ export function MockExamGradeRetry({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ questionId }),
       });
-      const result = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(result.error ?? 'Retry failed');
+      if (!response.ok) {
+        const result = apiErrorResponseSchema.safeParse(await response.json());
+        throw new Error(result.success ? result.data.error : 'Retry failed');
+      }
       router.refresh();
     } catch (retryError) {
       setError(

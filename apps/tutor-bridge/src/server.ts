@@ -18,6 +18,14 @@ import {
   stateMatches,
   type Pkce,
 } from './siwc.js';
+import {
+  allowedHost,
+  isLoopback,
+  readBody,
+  sendJson,
+  sendText,
+} from './server-utilities.js';
+export { allowedHost, close, isLoopback, listen } from './server-utilities.js';
 
 export const RESPONSES_URL = 'https://api.openai.com/v1/responses';
 export const SECRET_HEADER = 'x-ayc-bridge-secret';
@@ -50,55 +58,6 @@ function sendSseError(res: http.ServerResponse, message: string): void {
  * Loopback only. The socket peer is checked rather than a header, because a header
  * claiming loopback is exactly what an off-host caller would send.
  */
-export function isLoopback(remoteAddress: string | undefined): boolean {
-  if (!remoteAddress) return false;
-  const address = remoteAddress.startsWith('::ffff:')
-    ? remoteAddress.slice(7)
-    : remoteAddress;
-  return (
-    address === '127.0.0.1' || address === '::1' || address.startsWith('127.')
-  );
-}
-
-function sendJson(
-  res: http.ServerResponse,
-  status: number,
-  body: unknown,
-): void {
-  const payload = JSON.stringify(body);
-  res.writeHead(status, {
-    'content-type': 'application/json',
-    'content-length': Buffer.byteLength(payload),
-  });
-  res.end(payload);
-}
-
-function sendText(
-  res: http.ServerResponse,
-  status: number,
-  body: string,
-): void {
-  res.writeHead(status, { 'content-type': 'text/plain; charset=utf-8' });
-  res.end(body);
-}
-
-async function readBody(
-  request: http.IncomingMessage,
-  limitBytes = 1_000_000,
-): Promise<string> {
-  const chunks: Buffer[] = [];
-  let total = 0;
-  for await (const chunk of request) {
-    const buffer = Buffer.isBuffer(chunk)
-      ? chunk
-      : Buffer.from(chunk as string);
-    total += buffer.length;
-    if (total > limitBytes) throw new Error('Request body too large');
-    chunks.push(buffer);
-  }
-  return Buffer.concat(chunks).toString('utf8');
-}
-
 export type BridgeDeps = {
   config?: BridgeConfig;
   /** Injected so tests never reach the network. */
@@ -407,48 +366,4 @@ export function createBridge(deps: BridgeDeps = {}) {
   return { server, loginServer, config, handleRequest };
 }
 
-export function allowedHost(header: string | undefined): boolean {
-  if (!header) return false;
-  let hostname: string;
-  try {
-    const parsed = new URL(`http://${header}`);
-    if (
-      parsed.username ||
-      parsed.password ||
-      parsed.pathname !== '/' ||
-      parsed.search ||
-      parsed.hash
-    )
-      return false;
-    hostname = parsed.hostname.toLowerCase();
-  } catch {
-    return false;
-  }
-  hostname = hostname.replace(/^\[|\]$/g, '');
-  return (
-    hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1'
-  );
-}
-
 export type Bridge = ReturnType<typeof createBridge>;
-
-export function listen(bridge: Bridge): Promise<void> {
-  return new Promise((resolve, reject) => {
-    bridge.server.once('error', reject);
-    bridge.server.listen(bridge.config.apiPort, bridge.config.host, () => {
-      bridge.loginServer.once('error', reject);
-      bridge.loginServer.listen(
-        bridge.config.loginPort,
-        bridge.config.host,
-        () => resolve(),
-      );
-    });
-  });
-}
-
-export async function close(bridge: Bridge): Promise<void> {
-  await Promise.all([
-    new Promise<void>((resolve) => bridge.server.close(() => resolve())),
-    new Promise<void>((resolve) => bridge.loginServer.close(() => resolve())),
-  ]);
-}

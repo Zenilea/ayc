@@ -20,7 +20,6 @@ vi.mock('@/lib/mock-exam-grading', () => ({
 }));
 
 import {
-  claimMockExam,
   claimFrqMockGradeRetry,
   createMockExam,
   ensureUser,
@@ -33,6 +32,7 @@ import {
 import { getCourse, getQuestionBank } from '@ayc/content';
 import { POST as submit } from '../src/app/api/mock-exams/[id]/submit/route';
 import { POST as retry } from '../src/app/api/mock-exams/[id]/grade/route';
+import { markMockExamSubmitted } from './helpers/mock-exams';
 
 let counter = 0;
 const nextEmail = () => `mock-grade-route-${++counter}@e2e.test`;
@@ -141,7 +141,7 @@ describe('mock exam grade routes', () => {
 
   it('allows retry when a submitted FRQ has no grade entry', async () => {
     const { email, user, exam, question } = await makeExam();
-    await claimMockExam(user.id, exam.id);
+    await markMockExamSubmitted(user.id, exam.id);
 
     const response = await retry(
       request(`/api/mock-exams/${exam.id}/grade`, email, {

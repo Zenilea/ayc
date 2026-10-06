@@ -98,7 +98,9 @@ export function QueueControls({
             <div className="aspect-video overflow-hidden rounded-panel bg-ink">
               <iframe
                 className="size-full"
-                src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(candidate.youtubeId)}?start=${candidate.startSeconds}`}
+                src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+                  candidate.youtubeId,
+                )}?start=${candidate.startSeconds}`}
                 title={candidate.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 referrerPolicy="strict-origin-when-cross-origin"

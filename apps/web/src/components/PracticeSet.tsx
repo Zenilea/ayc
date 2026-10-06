@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useHydrated } from '@/lib/use-hydrated';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import {
@@ -58,8 +59,7 @@ export function PracticeSet({
   const [oneAtATime, setOneAtATime] = useState(true);
   const [keyboardShortcuts, setKeyboardShortcuts] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  const hydrated = useHydrated();
   const countReport = useCallback(
     () => setFlagCount((current) => current + 1),
     [],

@@ -1,3 +1,5 @@
+import { videoMetadataResponseSchema } from './api-schemas';
+
 export type VideoMetadata = { title: string; channel: string };
 
 const CACHE_TTL = 24 * 60 * 60 * 1000;
@@ -14,10 +16,7 @@ async function fetchMetadata(youtubeId: string): Promise<VideoMetadata> {
       `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${youtubeId}`)}&format=json`,
     );
     if (!response.ok) return { title: 'Video', channel: 'Video' };
-    const data = (await response.json()) as {
-      title?: string;
-      author_name?: string;
-    };
+    const data = videoMetadataResponseSchema.parse(await response.json());
     if (!data.title || !data.author_name)
       return { title: 'Video', channel: 'Video' };
     return { title: data.title, channel: data.author_name };

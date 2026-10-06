@@ -2,7 +2,7 @@ import { ensureUser } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { AnswerRecordError, recordAnswer } from '@/lib/attempts';
 import { NextRequest } from 'next/server';
-import { attemptRequestSchema } from '@/lib/api-schemas';
+import { attemptRequestSchema, attemptResponseSchema } from '@/lib/api-schemas';
 
 /** Records one answer; correctness is derived from the published question bank. */
 export async function POST(request: NextRequest) {
@@ -26,14 +26,14 @@ export async function POST(request: NextRequest) {
       answer: value.answer,
     });
     return Response.json(
-      {
+      attemptResponseSchema.parse({
         ok: true,
         attemptId: result.attempt.id,
         status: result.progress?.status ?? 'not_started',
         review: result.review,
         correct: result.correct,
         reveal: result.reveal,
-      },
+      }),
       { status: 201 },
     );
   } catch (error) {

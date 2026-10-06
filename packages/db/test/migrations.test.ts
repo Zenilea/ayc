@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
+import * as appDb from '../src/index.js';
 
 const migrationsFolder = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -13,6 +14,117 @@ const migrationsFolder = path.join(
 );
 
 describe('migrations applied to a fresh database', () => {
+  it('rehearses every migration after 0005 with populated student records', async () => {
+    const client = new PGlite();
+    const database = drizzle(client, { schema: appDb.schema });
+    const temporary = await mkdtemp(path.join(os.tmpdir(), 'ayc-upgrade-'));
+    const journalPath = path.join(migrationsFolder, 'meta/_journal.json');
+    const journal = JSON.parse(await readFile(journalPath, 'utf8')) as {
+      entries: unknown[];
+    };
+
+    async function migrateThrough(entryCount: number) {
+      const folder = path.join(temporary, `through-${entryCount}`);
+      await cp(migrationsFolder, folder, { recursive: true });
+      const slicedJournal = {
+        ...journal,
+        entries: journal.entries.slice(0, entryCount),
+      };
+      await writeFile(
+        path.join(folder, 'meta/_journal.json'),
+        JSON.stringify(slicedJournal),
+      );
+      await migrate(database, { migrationsFolder: folder });
+    }
+
+    try {
+      await migrateThrough(5);
+      const [user] = (
+        await client.query<{ id: string }>(
+          `insert into users (email) values ('upgrade-rehearsal@test') returning id`,
+        )
+      ).rows;
+      const userId = user!.id;
+      await client.query(
+        `insert into attempts (user_id, course, topic_id, question_id, answer, correct)
+         values ($1, 'biology', '1.1', 'biology-1.1-q01', '"B"', false)`,
+        [userId],
+      );
+      await client.query(
+        `insert into topic_progress (user_id, course, topic_id, status)
+         values ($1, 'biology', '1.1', 'in_progress')`,
+        [userId],
+      );
+      await client.query(
+        `insert into review_cards (user_id, course, topic_id, question_id, state, due_at)
+         values ($1, 'biology', '1.1', 'biology-1.1-q01', 'learning', now())`,
+        [userId],
+      );
+
+      await migrateThrough(6);
+      await client.query(
+        `insert into mock_exams (user_id, course, length, question_ids, total, deadline_at, submitted_at)
+         values
+           ($1, 'biology', 'half', '["biology-1.1-q01"]', 1, now() + interval '1 hour', null),
+           ($1, 'biology', 'half', '["biology-1.1-q02"]', 1, now() - interval '1 hour', now())`,
+        [userId],
+      );
+      const exams = await client.query<{
+        id: string;
+        submitted_at: Date | null;
+      }>(
+        `select id, submitted_at from mock_exams order by submitted_at nulls first`,
+      );
+      const openExamId = exams.rows[0]!.id;
+      const submittedExamId = exams.rows[1]!.id;
+
+      await migrateThrough(8);
+      await client.query(
+        `insert into flashcard_progress (user_id, course, card_id, box, due_at, reviewed_at)
+         values ($1, 'biology', 'bio-card-1', 2, now(), now())`,
+        [userId],
+      );
+      await migrateThrough(journal.entries.length);
+
+      expect(
+        await appDb.attemptsForQuestions(userId, ['biology-1.1-q01'], database),
+      ).toHaveLength(1);
+      expect(await appDb.courseProgress(userId, 'biology', database)).toEqual({
+        started: 1,
+        mastered: 0,
+      });
+      expect(
+        await appDb.dueReviewCards(userId, new Date(), 10, database),
+      ).toHaveLength(1);
+      expect(
+        await appDb.progressFor(userId, 'biology', ['bio-card-1'], database),
+      ).toHaveLength(1);
+      expect(
+        await appDb.dueCards(userId, 'biology', new Date(), 10, database),
+      ).toHaveLength(1);
+      expect(
+        await appDb.activeMockExam(userId, 'biology', database),
+      ).toMatchObject({
+        id: openExamId,
+        submittedAt: null,
+        questionIds: ['biology-1.1-q01'],
+      });
+      expect(
+        await appDb.mockExamById(userId, submittedExamId, database),
+      ).toMatchObject({
+        id: submittedExamId,
+        submittedAt: expect.any(Date),
+        questionIds: ['biology-1.1-q02'],
+      });
+      expect(
+        await appDb.listMockExams(userId, 'biology', database),
+      ).toHaveLength(2);
+    } finally {
+      await client.close();
+      await rm(temporary, { recursive: true, force: true });
+    }
+  });
+
   it('keeps an open 0014 mock usable after adding per-part state', async () => {
     const client = new PGlite();
     const temporary = await mkdtemp(path.join(os.tmpdir(), 'ayc-migrations-'));

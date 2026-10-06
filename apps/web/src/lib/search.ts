@@ -6,25 +6,9 @@ import {
   type Course,
   type Topic,
 } from '@ayc/content';
+import type { SearchEntry, SearchResult } from './search-types';
 
-export type SearchKind =
-  'course' | 'unit' | 'topic' | 'lesson' | 'flashcard' | 'question';
-
-export type SearchEntry = {
-  courseSlug: string;
-  courseTitle: string;
-  unitTitle?: string;
-  title: string;
-  kind: SearchKind;
-  text: string[];
-  cardTexts?: string[];
-  href: string;
-};
-export type SearchResult = SearchEntry & {
-  score: number;
-  matchingText: string;
-  matchingCount?: number;
-};
+export type { SearchEntry, SearchKind, SearchResult } from './search-types';
 
 function termsOf(query: string): string[] {
   return query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);

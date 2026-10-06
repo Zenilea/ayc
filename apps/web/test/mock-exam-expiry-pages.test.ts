@@ -5,11 +5,11 @@ import {
   ensureUser,
   mockExamById,
   saveMockExamAnswer,
-  claimMockExam,
 } from '@ayc/db';
 import { getAllQuestions, getCourse, type Question } from '@ayc/content';
 import { randomUUID } from 'node:crypto';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
+import { markMockExamSubmitted } from './helpers/mock-exams';
 
 const { mockedIdentity } = vi.hoisted(() => ({
   mockedIdentity: vi.fn(async () => 'mock-pages@e2e.test'),
@@ -125,7 +125,7 @@ describe('expired mock exam page handling', () => {
       question.answer!,
       1,
     );
-    await claimMockExam(user.id, exam.id);
+    await markMockExamSubmitted(user.id, exam.id);
     mockedIdentity.mockResolvedValue(user.email);
     const report = await MockExamReportPage({
       params: Promise.resolve({ course: 'biology', id: exam.id }),
@@ -151,7 +151,7 @@ describe('expired mock exam page handling', () => {
       frqQuestionIds: [frq.id],
       minutes: null,
     });
-    await claimMockExam(user.id, exam.id);
+    await markMockExamSubmitted(user.id, exam.id);
     mockedIdentity.mockResolvedValue(user.email);
 
     const report = await MockExamReportPage({
@@ -181,7 +181,7 @@ describe('expired mock exam page handling', () => {
       questionIds: [question.id],
       minutes: null,
     });
-    await claimMockExam(user.id, unitTest.id);
+    await markMockExamSubmitted(user.id, unitTest.id);
     const page = await CoursePage({
       params: Promise.resolve({ course: 'biology' }),
     });

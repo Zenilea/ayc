@@ -14,6 +14,7 @@ import {
   type SaveState,
 } from './PracticeItemShared';
 import { FlagForm } from './FlagForm';
+import { frqGradeResponseSchema } from '@/lib/api-schemas';
 import type {
   FrqGradeDisplay,
   FrqResumedAnswer,
@@ -87,11 +88,7 @@ export function FrqItem({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ attemptId }),
       });
-      const data = (await response.json()) as {
-        grade?: FrqGradeDisplay;
-        answerTruncated?: boolean;
-        error?: string;
-      };
+      const data = frqGradeResponseSchema.parse(await response.json());
       if (!response.ok || !data.grade) {
         setGradeProblem(
           data.error ?? 'The grader could not grade this answer. Try again.',

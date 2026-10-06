@@ -1,22 +1,13 @@
-import type { Exam } from '@ayc/content';
+import { parseDay, type Exam } from '@ayc/content';
 
 export type Countdown = {
   state: 'future' | 'tomorrow' | 'today' | 'past';
   days: number;
 };
 
-function parts(date: string): [number, number, number] {
-  const [year, month, day] = date.split('-').map(Number) as [
-    number,
-    number,
-    number,
-  ];
-  return [year, month, day];
-}
-
 /** Whole calendar days from the local date of `now` to the exam date, DST-proof. */
 export function daysToExam(examDate: string, now: Date = new Date()): number {
-  const [year, month, day] = parts(examDate);
+  const [year, month, day] = parseDay(examDate);
   const exam = Date.UTC(year, month - 1, day);
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((exam - today) / 86_400_000);
@@ -32,7 +23,7 @@ export function countdown(examDate: string, now: Date = new Date()): Countdown {
 
 /** "Mon, May 3 2027, afternoon", formatted from the date parts so no zone applies. */
 export function examWhen(exam: Exam): string {
-  const [year, month, day] = parts(exam.date);
+  const [year, month, day] = parseDay(exam.date);
   const date = new Date(Date.UTC(year, month - 1, day));
   const weekday = date.toLocaleDateString('en-US', {
     weekday: 'short',

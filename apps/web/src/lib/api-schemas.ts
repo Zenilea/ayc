@@ -1,6 +1,98 @@
-import { z } from '@ayc/content';
+import { z } from 'zod';
 
 export const uuidSchema = z.string().uuid();
+const rubricCriterionSchema = z.object({
+  points: z.number(),
+  criterion: z.string(),
+});
+const frqGradeSchema = z.object({
+  criteria: z.array(
+    z.object({ awarded: z.number(), max: z.number(), feedback: z.string() }),
+  ),
+  total: z.number(),
+  max: z.number(),
+  summary: z.string(),
+  model: z.string().optional(),
+});
+const revealSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('mcq'),
+    correct: z.boolean(),
+    answer: z.string(),
+    rationales: z.record(z.string(), z.string()),
+    attemptId: uuidSchema.optional(),
+  }),
+  z.object({
+    kind: z.literal('frq'),
+    rubric: z.array(rubricCriterionSchema),
+    attemptId: uuidSchema.optional(),
+    grade: frqGradeSchema.nullable().optional(),
+    answerTruncated: z.boolean().optional(),
+  }),
+]);
+const threadChoiceSchema = z.object({
+  id: uuidSchema,
+  course: z.string(),
+  topicId: z.string(),
+  title: z.string(),
+  updatedAt: z
+    .union([z.string(), z.date()])
+    .transform((value) =>
+      value instanceof Date ? value.toISOString() : value,
+    ),
+});
+
+/** Validated public response bodies shared by API producers and browser clients. */
+export const apiErrorResponseSchema = z.object({ error: z.string() });
+export const tutorChatConfigResponseSchema = z.object({
+  provider: z.enum(['mock', 'gemini', 'siwc']),
+  bridgeConfigured: z.boolean(),
+  providerInfo: z.string().nullable(),
+});
+export const tutorThreadsResponseSchema = z.object({
+  threads: z.array(threadChoiceSchema),
+});
+export const tutorThreadResponseSchema = z.object({
+  thread: z.object({
+    id: uuidSchema,
+    course: z.string(),
+    topicId: z.string(),
+    mode: z.string(),
+  }),
+  turns: z.array(
+    z.object({ role: z.enum(['user', 'assistant']), content: z.string() }),
+  ),
+});
+export const attemptResponseSchema = z.object({
+  ok: z.literal(true),
+  status: z.enum(['not_started', 'in_progress', 'mastered']),
+  review: z.enum(['created', 'scheduled', 'ignored']),
+  correct: z.boolean().nullable(),
+  reveal: revealSchema,
+  attemptId: uuidSchema,
+});
+export const frqGradeResponseSchema = z.object({
+  grade: frqGradeSchema.optional(),
+  answerTruncated: z.boolean().optional(),
+  error: z.string().optional(),
+});
+export const mockExamStartResponseSchema = z.object({
+  id: uuidSchema,
+  resumed: z.boolean(),
+});
+export const mockExamSubmitResponseSchema = z.object({
+  submitted: z.boolean().optional(),
+  section: z.string().optional(),
+});
+export const videoMetadataResponseSchema = z.object({
+  title: z.string().optional(),
+  author_name: z.string().optional(),
+});
+export const backupResponseSchema = z.object({
+  ok: z.boolean(),
+  name: z.string(),
+  retained: z.number(),
+});
 const courseSchema = z.string().regex(/^[a-z0-9-]+$/);
 const topicSchema = z.string().regex(/^\d+\.\d+$/);
 const questionIdSchema = z.string().regex(/^[a-z0-9-]+-\d+\.\d+-q\d+$/);

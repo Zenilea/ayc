@@ -6,6 +6,8 @@
  * forgiven day adds nothing. Days are compared as calendar dates (UTC arithmetic on
  * the date parts), never as 24-hour multiples, so DST cannot shift anything.
  */
+import { parseDay } from '@ayc/content';
+
 export const DAILY_GOAL = 10;
 
 export type StreakSummary = {
@@ -18,11 +20,7 @@ export type StreakSummary = {
 };
 
 function dayNumber(key: string): number {
-  const [year, month, day] = key.split('-').map(Number) as [
-    number,
-    number,
-    number,
-  ];
+  const [year, month, day] = parseDay(key);
   return Math.round(Date.UTC(year, month - 1, day) / 86_400_000);
 }
 

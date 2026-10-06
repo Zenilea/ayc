@@ -10,7 +10,10 @@ import {
   topicSummaries,
 } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
-import { tutorChatRequestSchema } from '@/lib/api-schemas';
+import {
+  tutorChatConfigResponseSchema,
+  tutorChatRequestSchema,
+} from '@/lib/api-schemas';
 import { describeContext, systemPrompt } from '@/lib/tutor/prompt';
 import {
   ProviderConfigurationError,
@@ -285,11 +288,13 @@ export async function GET(request: NextRequest) {
           : choice.kind === 'gemini'
             ? 'Running on Gemini through your Google Cloud project'
             : 'Mock provider, deterministic replies';
-    return Response.json({
-      provider: choice.kind,
-      bridgeConfigured: choice.kind === 'siwc',
-      providerInfo,
-    });
+    return Response.json(
+      tutorChatConfigResponseSchema.parse({
+        provider: choice.kind,
+        bridgeConfigured: choice.kind === 'siwc',
+        providerInfo,
+      }),
+    );
   } catch (failure) {
     return Response.json({ error: providerError(failure) }, { status: 503 });
   }

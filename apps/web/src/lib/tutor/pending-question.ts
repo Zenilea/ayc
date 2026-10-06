@@ -1,5 +1,7 @@
 import { getQuestions, z } from '@ayc/content';
-import { findTool, statedOptionKey, type ToolContext } from './tools';
+import { findTool } from './tool-registry';
+import { statedOptionKey } from './tool-helpers';
+import type { ToolContext } from './tool-types';
 
 const pendingMetadataSchema = z
   .object({ pendingQuestionId: z.string().min(1).nullable() })

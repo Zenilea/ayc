@@ -70,6 +70,34 @@ export type TokenResponse = {
   expires_in?: number;
   id_token?: string;
 };
+const tokenResponseSchema = {
+  parse(value: unknown): TokenResponse {
+    if (typeof value !== 'object' || value === null || Array.isArray(value))
+      throw new TypeError('Invalid OAuth token response');
+    const response = value as Record<string, unknown>;
+    for (const field of ['access_token', 'refresh_token', 'id_token']) {
+      if (response[field] !== undefined && typeof response[field] !== 'string')
+        throw new TypeError('Invalid OAuth token response');
+    }
+    if (
+      response.expires_in !== undefined &&
+      typeof response.expires_in !== 'number'
+    ) {
+      throw new TypeError('Invalid OAuth token response');
+    }
+    const accessToken = response.access_token;
+    const refreshToken = response.refresh_token;
+    const expiresIn = response.expires_in;
+    const idToken = response.id_token;
+    return {
+      access_token: typeof accessToken === 'string' ? accessToken : undefined,
+      refresh_token:
+        typeof refreshToken === 'string' ? refreshToken : undefined,
+      expires_in: typeof expiresIn === 'number' ? expiresIn : undefined,
+      id_token: typeof idToken === 'string' ? idToken : undefined,
+    };
+  },
+};
 
 export function toStoredToken(response: TokenResponse): StoredToken {
   if (!response.access_token)
@@ -92,7 +120,7 @@ async function postToken(
   });
   if (!response.ok)
     throw new Error(`Token endpoint refused the exchange: ${response.status}`);
-  return (await response.json()) as TokenResponse;
+  return tokenResponseSchema.parse(await response.json());
 }
 
 export async function exchangeCode(input: {

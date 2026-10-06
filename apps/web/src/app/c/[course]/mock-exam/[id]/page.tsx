@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { getCourse, getCourseTopics, unitOf } from '@ayc/content';
+import { getCourse, getCourseTopics } from '@ayc/content';
 import {
   ensureUser,
   FRQ_MOCK_GRADE_STALE_AFTER_MS,
@@ -14,13 +13,11 @@ import {
 } from '@/lib/mock-exam';
 import { uuidSchema } from '@/lib/api-schemas';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { Button } from '@/components/ui/button';
+import { MockExamAccuracy } from '@/components/MockExamAccuracy';
+import { MockExamQuestionReview } from '@/components/MockExamQuestionReview';
+import { QuestionStem } from '@/components/PracticeItemShared';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 import { MockExamGradeProgress } from '@/components/MockExamGradeProgress';
-import {
-  QuestionStem,
-  QuestionStimulus,
-} from '@/components/PracticeItemShared';
 import {
   formatDuration,
   groupMockQuestionResults,
@@ -59,6 +56,8 @@ export default async function MockExamReportPage({
     return { questionId, question, grade };
   });
   const frqComplete = frqRows.every((row) => row.grade?.status === 'graded');
+  // This server rendered report needs one request time to classify stale grades.
+  // eslint-disable-next-line react-hooks/purity -- The report must compare pending grades with the current time.
   const reportNow = Date.now();
   const pendingGrades = frqRows.flatMap(({ grade }) =>
     grade?.status === 'pending' ? [grade.pendingAt] : [],
@@ -320,149 +319,22 @@ export default async function MockExamReportPage({
           </ol>
         </section>
       )}
-      <section className="mt-8">
-        <h2 className="mb-4 font-display text-2xl font-extrabold">
-          Accuracy by {exam.kind === 'unit' ? 'topic' : 'unit'}
-        </h2>
-        <ul className="space-y-3">
-          {exam.kind === 'unit'
-            ? topics.map(
-                ({
-                  id,
-                  topic,
-                  correct,
-                  total,
-                  answered,
-                  percent: topicPercent,
-                }) => (
-                  <li
-                    key={id}
-                    className="flex flex-wrap justify-between gap-2 rounded-panel border border-line bg-paper p-4"
-                  >
-                    <Link
-                      href={`/c/${slug}/u/${exam.unit}/t/${id}`}
-                      className="font-semibold underline"
-                    >
-                      {topic?.title ?? `Topic ${id}`}
-                    </Link>
-                    <span>
-                      {correct}/{total} correct
-                      {hasEnoughQuestions(answered)
-                        ? ` · ${topicPercent}% from ${answered} answers`
-                        : ` · ${answered} answered`}
-                    </span>
-                  </li>
-                ),
-              )
-            : units.map(
-                ({
-                  number,
-                  unitTitle,
-                  correct,
-                  total,
-                  answered,
-                  percent: unitPercent,
-                }) => (
-                  <li
-                    key={number}
-                    className="flex flex-wrap justify-between gap-2 rounded-panel border border-line bg-paper p-4"
-                  >
-                    <Link
-                      href={`/c/${slug}/u/${number}`}
-                      className="font-semibold underline"
-                    >
-                      Unit {number}: {unitTitle}
-                    </Link>
-                    <span>
-                      {correct}/{total} correct
-                      {hasEnoughQuestions(answered)
-                        ? ` · ${unitPercent}% from ${answered} answers`
-                        : ` · ${answered} answered`}
-                    </span>
-                  </li>
-                ),
-              )}
-        </ul>
-      </section>
-      {weakestTopic && (
-        <p className="mt-6">
-          <Button
-            href={`/c/${slug}/u/${unitOf(weakestTopic.id)}/t/${weakestTopic.id}/practice`}
-          >
-            Practise your weakest topic
-          </Button>
-        </p>
-      )}
-      {!weakestTopic && mostAnsweredTopic && (
-        <p className="mt-6 text-sm text-muted">
-          {answeredCount === 0
-            ? 'You have not answered any questions yet. No topic comparison is available.'
-            : `Answer ${Math.max(1, 3 - mostAnsweredTopic.answered)} more questions in ${mostAnsweredTopic.topic?.title ?? `Topic ${mostAnsweredTopic.id}`} to estimate a weakest topic.`}
-        </p>
-      )}
-      <section className="mt-8">
-        <h2 className="mb-4 font-display text-2xl font-extrabold">
-          Question review
-        </h2>
-        <ol className="space-y-4">
-          {exam.questionIds.map((id, index) => {
-            const question = bank.byId.get(id);
-            if (!question || question.kind !== 'mcq') return null;
-            const selected = exam.answers[id];
-            const resultTone =
-              selected === question.answer
-                ? 'text-[var(--color-success)]'
-                : selected
-                  ? 'text-[var(--color-not-yet)]'
-                  : 'text-muted';
-            return (
-              <li
-                key={id}
-                className="rounded-panel border border-line bg-paper p-5"
-              >
-                <p className={`mb-2 font-semibold ${resultTone}`}>
-                  Question {index + 1} ·{' '}
-                  {selected === question.answer
-                    ? 'Correct'
-                    : selected
-                      ? 'Incorrect'
-                      : 'Unanswered'}
-                </p>
-                <QuestionStimulus
-                  stimulus={bank.stimuli.find(
-                    (item) => item.id === question.stimulusId,
-                  )}
-                />
-                <div className="font-semibold">
-                  <QuestionStem stem={question.stem} />
-                </div>
-                <p className="mt-3">
-                  Your answer:{' '}
-                  {selected
-                    ? `${selected}. ${question.options.find((option) => option.key === selected)?.text}`
-                    : 'Unanswered'}
-                </p>
-                <p className="mt-1">
-                  Answer: {question.answer}.{' '}
-                  {
-                    question.options.find(
-                      (option) => option.key === question.answer,
-                    )?.text
-                  }
-                </p>
-                <ul className="mt-3 space-y-2 text-sm text-muted">
-                  {question.options.map((option) => (
-                    <li key={option.key}>
-                      <span className="font-semibold">{option.key}:</span>{' '}
-                      {option.rationale}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      <MockExamAccuracy
+        slug={slug}
+        kind={exam.kind}
+        unit={exam.unit}
+        units={units}
+        topics={topics}
+        weakestTopic={weakestTopic}
+        mostAnsweredTopic={mostAnsweredTopic}
+        answeredCount={answeredCount}
+      />
+      <MockExamQuestionReview
+        questionIds={exam.questionIds}
+        answers={exam.answers}
+        byId={bank.byId}
+        stimuli={bank.stimuli}
+      />
     </article>
   );
 }

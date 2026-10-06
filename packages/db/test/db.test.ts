@@ -11,12 +11,11 @@ import {
   listMockExams,
   setMockExamFlag,
   startFrqSection,
-  claimMockExam,
   claimFrqMockGradeRetry,
   finishLockedMockExam,
   saveFrqMockGrade,
 } from '../src/index.js';
-import { sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -214,6 +213,7 @@ describe('PGlite database', () => {
   });
 
   it('claims a submitted FRQ that has no grade entry yet', async () => {
+    const db = await getDb();
     const user = await ensureUser('missing-frq-grade@local');
     const questionId = 'biology-frq-1';
     const exam = await createMockExam({
@@ -226,7 +226,10 @@ describe('PGlite database', () => {
       frqMinutes: 45,
     });
     await startFrqSection(user.id, exam.id);
-    await claimMockExam(user.id, exam.id);
+    await db
+      .update(schema.mockExams)
+      .set({ submittedAt: new Date() })
+      .where(eq(schema.mockExams.id, exam.id));
 
     const claimed = await claimFrqMockGradeRetry(
       user.id,

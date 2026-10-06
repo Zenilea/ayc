@@ -1,6 +1,5 @@
 import {
   attemptsForQuestions,
-  claimMockExam,
   createMockExam,
   courseProgress,
   ensureUser,
@@ -14,6 +13,7 @@ import type { Question } from '@ayc/content';
 import { loadMockBank } from './mock-exam';
 import { finishMockExam } from './mock-exam-submit';
 import * as reviewQueue from './review/queue';
+import { markMockExamSubmitted } from '../../test/helpers/mock-exams';
 
 describe('finishMockExam', () => {
   it('rolls back the claim and every attempt after a bad answer, then retries safely', async () => {
@@ -107,7 +107,7 @@ describe('finishMockExam', () => {
       minutes: null,
     });
     await saveMockExamAnswer(user.id, exam.id, question.id, question.answer, 1);
-    await claimMockExam(user.id, exam.id);
+    await markMockExamSubmitted(user.id, exam.id);
 
     const result = await finishMockExam(user.id, exam);
     expect(result).toHaveProperty('score.correct', 1);

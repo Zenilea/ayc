@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Math } from './Math';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
+import { useHydrated } from '@/lib/use-hydrated';
 import { Button } from './ui/button';
 
 export type StudyCard = { id: string; front: string; back: string };
@@ -50,14 +51,12 @@ export function FlashcardStudy({
   const [again, setAgain] = useState<StudyCard[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHydrated();
   const reducedMotion = usePrefersReducedMotion();
   const transformTransition = reducedMotion
     ? ''
     : 'transition-transform duration-200';
   const current = deck[position];
-  useEffect(() => setHydrated(true), []);
-
   const flip = useCallback(() => {
     if (current && !saving) setFlipped((value) => !value);
   }, [current, saving]);

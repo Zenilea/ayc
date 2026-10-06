@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Math } from './Math';
 import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
 import {
@@ -54,33 +54,39 @@ export function McqItem({
   const [showAllExplanations, setShowAllExplanations] = useState(false);
   const [keyboardChoice, setKeyboardChoice] = useState<string | null>(null);
 
-  async function save(key: string) {
-    setSaveState('saving');
-    const result = await saveAttempt({
-      course: question.course,
-      topicId: question.topicId,
-      questionId: question.id,
-      answer: key,
-    });
-    if (result?.reveal.kind === 'mcq') {
-      setReveal(result.reveal);
-      setSaveState('saved');
-      onAnswered(question.id, {
-        kind: 'mcq',
-        correct: result.reveal.correct,
+  const save = useCallback(
+    async (key: string) => {
+      setSaveState('saving');
+      const result = await saveAttempt({
+        course: question.course,
+        topicId: question.topicId,
+        questionId: question.id,
+        answer: key,
       });
-    } else {
-      setSaveState('failed');
-    }
-  }
+      if (result?.reveal.kind === 'mcq') {
+        setReveal(result.reveal);
+        setSaveState('saved');
+        onAnswered(question.id, {
+          kind: 'mcq',
+          correct: result.reveal.correct,
+        });
+      } else {
+        setSaveState('failed');
+      }
+    },
+    [onAnswered, question.course, question.id, question.topicId],
+  );
 
-  function choose(key: string) {
-    if (picked) return;
-    // The pick stays on screen even if the save fails, so the student is never made to
-    // answer twice and the retry re-sends this same answer. Feedback waits for the server.
-    setPicked(key);
-    void save(key);
-  }
+  const choose = useCallback(
+    (key: string) => {
+      if (picked) return;
+      // The pick stays on screen even if the save fails, so the student is never made to
+      // answer twice and the retry re-sends this same answer. Feedback waits for the server.
+      setPicked(key);
+      void save(key);
+    },
+    [picked, save],
+  );
 
   useEffect(() => {
     if (!keyboardShortcuts || picked !== null || saveState === 'saving') return;
@@ -122,6 +128,7 @@ export function McqItem({
     picked,
     question.options,
     saveState,
+    choose,
   ]);
 
   return (

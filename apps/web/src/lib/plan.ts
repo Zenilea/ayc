@@ -1,3 +1,5 @@
+import { parseDay } from '@ayc/content';
+
 export type PlanTopic = {
   id: string;
   title: string;
@@ -146,11 +148,7 @@ function includeWeakStartedTopics(
 /** Anchor mocks to exam day so reloading on a later date never moves them. */
 export function mockExamDates(examDate: string, today: Date): Date[] {
   const start = calendarDay(today);
-  const [year, month, day] = examDate.split('-').map(Number) as [
-    number,
-    number,
-    number,
-  ];
+  const [year, month, day] = parseDay(examDate);
   const exam = new Date(year, month - 1, day);
   const dates: Date[] = [];
   const date = new Date(exam);

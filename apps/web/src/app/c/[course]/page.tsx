@@ -120,7 +120,12 @@ export default async function CoursePage({
                   {new Date(exam.startedAt).toLocaleDateString()} ·{' '}
                   {exam.length} ·{' '}
                   {exam.submittedAt
-                    ? `${exam.correct}/${exam.total} (${Math.round(((exam.correct ?? 0) * 100) / exam.total)}%, estimate ${estimateApScore(course, (exam.correct ?? 0) / exam.total)})`
+                    ? `${exam.correct}/${exam.total} (${Math.round(
+                        ((exam.correct ?? 0) * 100) / exam.total,
+                      )}%, estimate ${estimateApScore(
+                        course,
+                        (exam.correct ?? 0) / exam.total,
+                      )})`
                     : 'In progress'}
                 </span>
                 <Link

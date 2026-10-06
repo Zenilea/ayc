@@ -11,8 +11,13 @@ export function findHtmlTagsOutsideMath(text: string): string[] {
 
 const visualNoun = /\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b/i;
 const shownVisual = /\b(?:shown|pictured)\b/i;
-const positionedVisual =
-  /\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b(?:\s+(?:is|was|are|were|shown|pictured))?\s+(?:below|above)\b|\b(?:below|above)\s+(?:the\s+)?(?:graph|figure|diagram|image|picture|plot|chart|map)\b/i;
+const positionedVisual = new RegExp(
+  [
+    String.raw`\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b(?:\s+(?:is|was|are|were|shown|pictured))?\s+(?:below|above)\b`,
+    String.raw`\b(?:below|above)\s+(?:the\s+)?(?:graph|figure|diagram|image|picture|plot|chart|map)\b`,
+  ].join('|'),
+  'i',
+);
 const explicitVisualReference =
   /\bshown\s+(?:below|above)\b|\b(?:in|see)\s+the\s+(?:figure|graph)\b/gi;
 const mathAxisPosition =
