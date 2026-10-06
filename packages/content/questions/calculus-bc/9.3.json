@@ -266,10 +266,10 @@
         "criterion": "Computes rates $2t$ and 2.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $2t$."
+            "$dx/dt=2t$ and $dy/dt=2$."
           ],
           "unacceptable": [
-            "For $x=t^2$, I changed a factor and got $3t$."
+            "I differentiated $t^2$ as $3t$, raising the power rather than lowering it."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Sets up $\\int_0^2\\sqrt{4t^2+4}dt$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $\\int_0^2\\sqrt{4t^2+4}dt$."
+            "The speed is $\\sqrt{(2t)^2+2^2}=\\sqrt{4t^2+4}$, integrated from 0 to 2."
           ],
           "unacceptable": [
-            "For $x=t^2$, I changed a factor and got $\\int_0^2\\sqrt{4t^25}dt$."
+            "I multiplied the velocity components and used $4t^2+4$ without taking their norm’s square root."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the definite integral correctly.",
         "scoringNotes": {
           "acceptable": [
-            "The length integral is $2\\sqrt{5}+\\operatorname{arsinh}(2)$."
+            "$\\int_0^2\\sqrt{4t^2+4}dt=2\\sqrt5+\\operatorname{asinh}(2)$."
           ],
           "unacceptable": [
-            "I used the endpoint chord length instead of integrating speed."
+            "I used the chord $\\sqrt{4^2+4^2}=4\\sqrt2$ as path length; the curve length integrates speed."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Identifies integrand as speed and computes displacement from endpoint coordinates.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, integrand as speed and computes displacement from endpoint coordinates."
+            "At the endpoints $(0,0)$ and $(4,4)$ the straight displacement is $4\\sqrt2$, while the integrand is speed."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for integrand as speed and computes displacement from endpoint coordinates."
+            "I called speed the endpoint change; the endpoint vector is $(4,4)$, whose magnitude is $4\\sqrt2$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Finds speed 3.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, speed 3."
+            "$v(t)=\\langle-3\\sin t,3\\cos t\\rangle$ has norm 3."
           ],
           "unacceptable": [
-            "I wrote speed 4."
+            "I added component magnitudes and got a changing value; $\\sqrt{9\\sin^2t+9\\cos^2t}=3$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Integrates to obtain path length $3\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=3\\cos t$, I got $3\\pi$."
+            "Constant speed 3 over $0\\le t\\le\\pi$ gives path length $3\\pi$."
           ],
           "unacceptable": [
-            "The integral gives displacement 3 pi, which I reported as the path length."
+            "The endpoint chord is 6, not the traveled semicircular arc; integrating speed gives $3\\pi$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses endpoints $(3,0)$ and $(-3,0)$ for displacement 6.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=3\\cos t$, I got $(3,0)$; $(-3,0)$."
+            "The endpoints are $(3,0)$ and $(-3,0)$, so displacement magnitude is 6."
           ],
           "unacceptable": [
-            "I read the endpoint at $t=\\pi$ as $(-3,1)$, so the displacement endpoint is incorrect."
+            "At $t=\\pi$, sine is zero, so the endpoint is $(-3,0)$, not $(-3,1)$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Distinguishes accumulated path length from straight-line displacement.",
         "scoringNotes": {
           "acceptable": [
-            "Distance adds the entire curved path; displacement is the straight endpoint change."
+            "The arc accumulates motion along a semicircle, while displacement is the straight 6-unit chord."
           ],
           "unacceptable": [
-            "The endpoint change is the entire curved path."
+            "I equated the chord with the whole curved path; the semicircular arc is longer."
           ]
         }
       }

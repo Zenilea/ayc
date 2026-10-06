@@ -266,10 +266,10 @@
         "criterion": "Differentiates to velocity $\\langle2t,3t^2\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x(t)=t^2$, I got $\\langle2t,3t^2\\rangle$."
+            "$x\\prime=2t$ and $y\\prime=3t^2$, so $v=\\langle2t,3t^2\\rangle$."
           ],
           "unacceptable": [
-            "For $x(t)=t^2$, I changed a factor and got $\\langle2t,3t^3\\rangle$."
+            "I differentiated $t^3$ as $3t^3$; the power decreases to $t^2$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Finds acceleration $\\langle2,6t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x(t)=t^2$, I got $\\langle2,6t\\rangle$."
+            "Differentiating again gives $a=\\langle2,6t\\rangle$."
           ],
           "unacceptable": [
-            "For $x(t)=t^2$, I changed a factor and got $\\langle2,7t\\rangle$."
+            "I differentiated $3t^2$ to $7t$; the coefficient is $3\\cdot2=6$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates velocity and speed $\\sqrt{13}$ at t=1.",
         "scoringNotes": {
           "acceptable": [
-            "For $x(t)=t^2$, I got $\\sqrt{13}$."
+            "At t=1, $v=\\langle2,3\\rangle$ and speed $\\sqrt{13}$."
           ],
           "unacceptable": [
-            "For $x(t)=t^2$, I changed a factor and got $\\sqrt{14}$."
+            "I squared the components and got 14; $2^2+3^2=13$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Sets distance integral to $\\int_0^2\\sqrt{4t^2+9t^4}dt$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x(t)=t^2$, I got $\\int_0^2\\sqrt{4t^2+9t^4}dt$."
+            "Integrating speed gives $\\int_0^2\\sqrt{(2t)^2+(3t^2)^2}dt=\\int_0^2\\sqrt{4t^2+9t^4}dt$."
           ],
           "unacceptable": [
-            "For $x(t)=t^2$, I changed a factor and got $\\int_0^2\\sqrt{4t^2+9t^5}dt$."
+            "I used $9t^5$ under the radical, though the y velocity $3t^2$ squares to $9t^4$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Integrates components to displacement $\\langle4,0\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\langle4,0\\rangle$."
+            "Component integrals give $\\int_0^2 2t dt=4$ and $\\int_0^2(1-t)dt=0$, hence displacement $(4,0)$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\langle4,1\\rangle$."
+            "I got a vertical change of 1 by evaluating only the starting vertical velocity; its signed integral is zero."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Sets speed integral $\\int_0^2\\sqrt{4t^2+(1-t)^2}dt$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\int_0^2\\sqrt{4t^2+(1-t)^2}dt$."
+            "Speed is $\\sqrt{(2t)^2+(1-t)^2}$, so distance is its integral from 0 to 2."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\int_0^2\\sqrt{4t^2+(1-t)^3}dt$."
+            "I cubed the second velocity component inside the norm; speed squares both components."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Explains displacement is net vector change while distance accumulates speed.",
         "scoringNotes": {
           "acceptable": [
-            "Displacement equals net vector change while distance accumulates speed."
+            "Displacement is the net vector $(4,0)$; path length adds the norm of velocity at every instant."
           ],
           "unacceptable": [
-            "I wrote displacement unequals net vector change while distance accumulates speed."
+            "I used the signed vertical velocity to cancel horizontal travel; distance accumulates speed and cannot cancel."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Computes acceleration $\\langle2,-1\\rangle$ or otherwise correctly interprets changing velocity.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\langle2,-1\\rangle$."
+            "$a(t)=v\\prime(t)=\\langle2,-1\\rangle$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\langle2,0\\rangle$."
+            "The second velocity component differentiates to -1, not zero."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Gives $\\mathbf r(t)=\\langle1+t^2,-1+3t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating components and applying the start gives $(1+t^2,-1+3t)$."
+            "Integrating and applying $r(0)=(1,-1)$ gives $r(t)=\\langle1+t^2,-1+3t\\rangle$."
           ],
           "unacceptable": [
-            "The first coordinate is $1+2t$ after integrating $2t$."
+            "I integrated $2t$ to $2t$ and got first coordinate $1+2t$; its antiderivative is $t^2$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Evaluates $\\mathbf r(2)=\\langle5,5\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "At two seconds the coordinates are $(5,5)$ m."
+            "At two seconds, the coordinates are $(1+4,-1+6)=(5,5)$ m."
           ],
           "unacceptable": [
-            "The endpoint is $(4,6)$ because I omitted the initial first coordinate."
+            "I omitted the initial x-coordinate and reported x=4 instead of 5."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Computes speed $\\sqrt{(2)^2+3^2}=\\sqrt{13}$ meters per second.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=1$, velocity is $(2,3)$, so speed is $\\sqrt{13}$."
+            "At t=1 velocity is $(2,3)$ m/s, whose norm is $\\sqrt{13}$ m/s."
           ],
           "unacceptable": [
-            "The speed is $2+3=5$ m/s."
+            "I added 2 and 3 to get 5 m/s; speed is $\\sqrt{2^2+3^2}$."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Sets up $\\int_0^2\\sqrt{4t^2+9}\\,dt$ and explains that it accumulates path length.",
         "scoringNotes": {
           "acceptable": [
-            "Distance is the integral of speed; endpoint displacement only measures the chord."
+            "$\\int_0^2\\sqrt{4t^2+9}dt$ accumulates speed along the path; the endpoint vector measures only the chord."
           ],
           "unacceptable": [
-            "The distance integral is $\\int_0^2\\sqrt{4t^2-9}\\,dt$."
+            "I subtracted the constant 9 under the radical; squared velocity components add."
           ]
         }
       }

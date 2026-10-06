@@ -266,10 +266,10 @@
         "criterion": "Integrates both velocity components to form a position antiderivative.",
         "scoringNotes": {
           "acceptable": [
-            "I integrate $v_x(t)$ for $x(t)$ and $v_y(t)$ for $y(t)$."
+            "Integrating separately gives $x=t^2+C_x$ and $y=t^3+C_y$."
           ],
           "unacceptable": [
-            "I integrate only the speed to get the position vector."
+            "I integrated speed to define both coordinates; each position component comes from its matching velocity component."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Uses the initial vector to determine both constants of integration.",
         "scoringNotes": {
           "acceptable": [
-            "I substitute both initial coordinates to solve for $C_x$ and $C_y$."
+            "$x(0)=1$ gives $C_x=1$ and $y(0)=-2$ gives $C_y=-2$."
           ],
           "unacceptable": [
-            "I use the initial x-coordinate for both constants."
+            "I assigned both constants from x(0)=1, contradicting the given y(0)=-2."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Obtains $\\mathbf r(2)=\\langle5,6\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(2)=\\langle5,6\\rangle$."
+            "At t=2, $r(2)=\\langle4+1,8-2\\rangle=\\langle5,6\\rangle$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle5,7\\rangle$."
+            "I integrated $3t^2$ as $t^3+1$ and obtained y=7; applying y(0)=-2 gives y=6."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains each component constant is fixed by its corresponding initial coordinate.",
         "scoringNotes": {
           "acceptable": [
-            "The x-coordinate fixes $C_x$ and the y-coordinate fixes $C_y$."
+            "The x starting coordinate fixes $C_x$ and the y starting coordinate fixes $C_y$."
           ],
           "unacceptable": [
-            "I set both constants equal to the initial x-coordinate."
+            "I reused the x offset for y, so the position would start at $(1,1)$ instead of $(1,-2)$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Integrates componentwise to $\\langle e^t, t^2-t\\rangle$ plus constants.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e^t, t^2-t\\rangle$."
+            "Component antiderivatives are $e^t+C_x$ and $t^2-t+C_y$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e^t, t^3-t\\rangle$."
+            "I integrated $2t-1$ as $t^3-t$; differentiating gives $3t^2-1$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Applies initial data to obtain constants $-1$ and 3.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $-1$."
+            "$x(0)=0$ gives $C_x=-1$; $y(0)=3$ gives $C_y=3$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $0$."
+            "I chose $C_x=0$, which makes x(0)=1 rather than the specified 0."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Finds displacement $\\langle e-1,0\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e-1,0\\rangle$."
+            "Integrating velocity from 0 to 1 gives displacement $\\langle e-1,0\\rangle$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e-1,1\\rangle$."
+            "I integrated $2t-1$ to 1 instead of 0, forgetting $[t^2-t]_0^1=0$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Adds displacement to initial position to obtain $\\langle e-1,3\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e-1,3\\rangle$."
+            "Adding that change to $(0,3)$ gives position $\\langle e-1,3\\rangle$ at t=1."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e-1,4\\rangle$."
+            "I added one to the y coordinate and got 4; the y displacement over this interval is zero."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Finds $\\mathbf r(1)\\approx\\langle1.747,-0.540\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the components and adding the start gives $(1.747,-0.540)$ m."
+            "Numerical component integrals give $\\int_0^1e^{-t^2}dt\\approx0.747$ and $\\int_0^1\\sin tdt\\approx0.460$; adding $(1,-1)$ gives $(1.747,-0.540)$ m."
           ],
           "unacceptable": [
-            "I forget the initial position and report $(0.747,0.460)$ m."
+            "I reported only the integrated changes $(0.747,0.460)$ as position, leaving out the starting coordinates."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Gives displacement $\\langle0.747,0.460\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "Final minus initial is $(1.747-1,-0.540+1)=(0.747,0.460)$."
+            "Final minus initial is $(1.747-1,-0.540-(-1))=(0.747,0.460)$ m."
           ],
           "unacceptable": [
-            "The displacement is the final position $(1.747,-0.540)$. "
+            "I called the endpoint $(1.747,-0.540)$ the displacement; subtracting the start gives $(0.747,0.460)$."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Integrates $\\sqrt{e^{-2t^2}+\\sin^2t}$ from 0 to 1 and gets $0.932$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "The speed is the norm of velocity; its integral is 0.932 m."
+            "Speed is $\\sqrt{e^{-2t^2}+\\sin^2t}$; numerical integration over one second gives 0.932 m."
           ],
           "unacceptable": [
-            "I integrate the sum of component velocities and get 0.747 m."
+            "I integrated the x component alone and got about 0.747 m, omitting the y contribution to speed."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Distinguishes path length from straight-line displacement and gives consistent meter units.",
         "scoringNotes": {
           "acceptable": [
-            "The curved path is longer than the chord between endpoints."
+            "The path bends between endpoints, so its 0.932-m length exceeds the approximately 0.877-m chord."
           ],
           "unacceptable": [
-            "They are equal because both use the same time interval."
+            "I said equal time intervals force path length to equal displacement; distance follows the curve, displacement connects endpoints."
           ]
         }
       }
