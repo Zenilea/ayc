@@ -414,13 +414,13 @@
     "options": [
       {
         "key": "A",
-        "text": "0.548",
-        "rationale": "Not quite: At $x=0.548$ the two model outputs differ; their positive nonzero crossing is $x=1.097$."
+        "text": "1.579",
+        "rationale": "Not quite: Using $0.60x$ instead of $0.675x$ gives the positive crossing $x\\approx1.579$."
       },
       {
         "key": "B",
-        "text": "-1.097",
-        "rationale": "Not quite: The prompt asks for a positive input, and this value is negative."
+        "text": "0.964",
+        "rationale": "Not quite: Treating $0.675x$ as the constant $0.675$ gives $\\ln(1+x)=0.675$, so $x\\approx0.964$."
       },
       {
         "key": "C",
@@ -429,8 +429,8 @@
       },
       {
         "key": "D",
-        "text": "1.204",
-        "rationale": "Not quite: At $x=1.204$ the two model outputs differ; their positive nonzero crossing is $x=1.097$."
+        "text": "1.242",
+        "rationale": "Not quite: Truncating the slope to $0.65$ gives the positive crossing $x\\approx1.242$."
       }
     ],
     "answer": "C",
@@ -447,23 +447,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.616",
-        "rationale": "Not quite: At $x=0.616$ the two model outputs differ; their positive nonzero crossing is $x=0.984$."
+        "text": "1.355",
+        "rationale": "Not quite: Using slope $0.69$ instead of $0.79$ gives the positive crossing $x\\approx1.355$."
       },
       {
         "key": "B",
-        "text": "-0.984",
-        "rationale": "Not quite: The prompt asks for a positive input, and this value is negative."
+        "text": "1.009",
+        "rationale": "Not quite: Treating $0.79x$ as the constant $0.79$ gives $\\arctan x=0.79$, so $x\\approx1.009$."
       },
       {
         "key": "C",
-        "text": "0.968",
-        "rationale": "Not quite: At $x=0.968$ the two model outputs differ; their positive nonzero crossing is $x=0.984$."
+        "text": "0.638",
+        "rationale": "Not quite: Using slope $0.89$ instead of $0.79$ gives the positive crossing $x\\approx0.638$."
       },
       {
         "key": "D",
         "text": "0.984",
-        "rationale": "Correct: Solving the two model equations gives the positive nonzero intersection $x=0.984$."
+        "rationale": "Correct: Solving $\\arctan(x)=0.79x$ gives the positive nonzero crossing $x\\approx0.984$."
       }
     ],
     "answer": "D",
@@ -480,13 +480,13 @@
     "options": [
       {
         "key": "A",
-        "text": "0.770 sq units",
-        "rationale": "Not quite: This treats the ground height as constant instead of integrating its changing distance above the waterline."
+        "text": "0.510 sq units",
+        "rationale": "Not quite: Integrating the ground profile $u(x)$ without subtracting the waterline gives $0.510$."
       },
       {
         "key": "B",
-        "text": "0.342 sq units",
-        "rationale": "Not quite: This uses the waterline height in place of the ground-minus-waterline difference."
+        "text": "0.406 sq units",
+        "rationale": "Not quite: Stopping the gap integral at $x=1$ instead of the crossing gives $0.406$."
       },
       {
         "key": "C",
@@ -495,8 +495,8 @@
       },
       {
         "key": "D",
-        "text": "0.726 sq units",
-        "rationale": "Not quite: This uses the full interval endpoint rather than the positive crossing as the upper limit."
+        "text": "0.273 sq units",
+        "rationale": "Not quite: One trapezoid using the interval endpoints gives $0.273$."
       }
     ],
     "answer": "C",
@@ -513,18 +513,18 @@
     "options": [
       {
         "key": "A",
-        "text": "0.730 sq units",
-        "rationale": "Not quite: This uses the response value at the crossing as if it were constant over the interval."
+        "text": "0.556 sq units",
+        "rationale": "Not quite: Treating the threshold as a rectangle over the crossing interval gives $0.556$."
       },
       {
         "key": "B",
-        "text": "0.383 sq units",
-        "rationale": "Not quite: This subtracts the threshold from the response in the wrong order and uses the wrong crossing."
+        "text": "0.208 sq units",
+        "rationale": "Not quite: Integrating the response curve without subtracting it from the threshold gives $0.208$."
       },
       {
         "key": "C",
-        "text": "0.574 sq units",
-        "rationale": "Not quite: This integrates the response curve without subtracting its threshold."
+        "text": "-0.348 sq units",
+        "rationale": "Not quite: Reversing the subtraction integrates response minus threshold and gives $-0.348$."
       },
       {
         "key": "D",
