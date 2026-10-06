@@ -53,6 +53,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Scoring notes in all four courses are rewritten per rubric row. Acceptable examples show a student's own work, and unacceptable examples are real mistakes with the wrong value worked out, instead of the criterion reworded. These notes are what the grader compares answers with.
+- Biology and Psychology stimulus sets no longer share option lists, explanation sentences or caption frames, and their explanations no longer repeat the study title, which also showed in mock reports. Biology 8.3 q10's rubric now matches its prompt.
+- Calculus BC 5.6 q04 has one defensible answer, and the explanations for 7.5 q03 and 8.9 q04 now give the right values.
+- The tutor no longer refunds a grade it has already saved. The study plan labels revisited topics and keeps new topics in unit order. On a phone, Home is shorter, course titles wrap cleanly, and focusing an answer choice in a mock scrolls the whole choice clear of the controls.
 - A full mock no longer loses its next part: moving on from the last question of a part used to open the next part at a question number it does not have. A part that expired while you were away no longer restarts its timer when you return.
 - Grading that fails in the tutor no longer uses up the daily grading budget, and a failed mock grade always ends as failed instead of staying pending.
 - Mocks always include their course's minimum number of stimulus sets.
