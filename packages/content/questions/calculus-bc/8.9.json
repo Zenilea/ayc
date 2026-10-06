@@ -13,17 +13,17 @@
       {
         "key": "B",
         "text": "$14\\pi/3$",
-        "rationale": "Not quite: This uses the wrong antiderivative for $(x+1)^2$."
+        "rationale": "Not quite: Expanding $(x+1)^2$ as $x^2+1$ drops the $2x$ term; then $\\pi\\int_0^2(x^2+1)dx=14\\pi/3$."
       },
       {
         "key": "C",
-        "text": "$19\\pi/3$",
-        "rationale": "Not quite: This omits the factor $\\pi$ and halves the integral."
+        "text": "$4\\pi$",
+        "rationale": "Not quite: Integrating the radius instead of disk area gives $\\pi\\int_0^2(x+1)dx=4\\pi$."
       },
       {
         "key": "D",
         "text": "$18\\pi$",
-        "rationale": "Not quite: This uses the endpoint radius throughout."
+        "rationale": "Not quite: Using the endpoint radius for every slice ignores that the radius changes with $x$ across the solid."
       }
     ],
     "answer": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$16\\pi$",
-        "rationale": "Not quite: This uses the terminal disc area over the entire length."
+        "rationale": "Not quite: The terminal disk area describes one cross section; multiplying it by the length treats every disk as equally large."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$4\\pi$",
-        "rationale": "Not quite: This uses the largest radius 2 for every slice."
+        "rationale": "Not quite: The radius reaches $2$ at one end only; assigning that largest radius to every slice overestimates the volume."
       }
     ],
     "answer": "B",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$\\pi/4$",
-        "rationale": "Not quite: This uses the wrong power rule denominator."
+        "rationale": "Not quite: The antiderivative of $x^4$ divides by $5$; using a different denominator does not integrate the power correctly."
       },
       {
         "key": "B",
@@ -281,7 +281,7 @@
             "The radial square integrates to $56/3$, giving a volume of $56\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "The quantity is $14\\pi$ cubic units."
+            "Using the starting radius 2 for the full length gives $8\\pi$ cubic units."
           ]
         }
       },
@@ -302,7 +302,7 @@
         "criterion": "(c) Explains that the two volume integrands differ because the second curve's squared radius is $x+2$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2(x+2)dx=6\\pi$, since $[x^2/2+2x]_0^2=6$."
+            "The first solid has area factor $(x+2)^2$ in each disk, while the modified radius gives area factor $x+2$."
           ],
           "unacceptable": [
             "The second volume is $7\\pi$."
@@ -348,7 +348,7 @@
         "criterion": "(b) Squares the modified radius $\\sqrt{2-x}$ to obtain the disk integral and volume $2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-          "Each cross section has area $\\pi(2-x)$; adding these slices from 0 to 2 gives $2\\pi$."
+            "Each cross section has area $\\pi(2-x)$; adding these slices from 0 to 2 gives $2\\pi$."
           ],
           "unacceptable": [
             "The modified volume is $3\\pi$."
@@ -360,7 +360,7 @@
         "criterion": "(c) Explains that replacing the height by its square root changes the squared-radius integrand.",
         "scoringNotes": {
           "acceptable": [
-          "For the original curve, $r^2=(2-x)^2$; for the modified curve, $r^2=2-x$."
+            "For the original curve, $r^2=(2-x)^2$; for the modified curve, $r^2=2-x$."
           ],
           "unacceptable": [
             "The disk integrand stays $(2-x)^2$ after the boundary is replaced by its square root."
@@ -379,8 +379,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$5\\pi/3$",
-        "rationale": "Not quite: The disk radius is 1+x, whose square includes a 2x term."
+        "text": "$4\\pi/3$",
+        "rationale": "Not quite: Expanding $(1+x)^2$ as $1+x^2$ drops the $2x$ term, so $\\pi\\int_0^1(1+x^2)dx=4\\pi/3$."
       },
       {
         "key": "B",
@@ -389,13 +389,13 @@
       },
       {
         "key": "C",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: This uses the endpoint disk area as a constant across the interval."
+        "text": "$4\\pi$",
+        "rationale": "Not quite: Holding the endpoint radius $2$ across the full unit length gives a cylinder of volume $\\pi(2)^2(1)=4\\pi$."
       },
       {
         "key": "D",
-        "text": "$3\\pi$",
-        "rationale": "Not quite: This integrates the radius rather than the disk area pi(1+x)^2."
+        "text": "$3\\pi/2$",
+        "rationale": "Not quite: Integrating the radius rather than the disk area gives $\\pi\\int_0^1(1+x)dx=3\\pi/2$."
       }
     ],
     "answer": "B",
@@ -413,7 +413,7 @@
       {
         "key": "A",
         "text": "$2\\pi$",
-        "rationale": "Not quite: This omits the square on the radius in the disk-area formula."
+        "rationale": "Not quite: Disk area is $\\pi r^2$; using $r$ without squaring leaves out the way area scales with radius."
       },
       {
         "key": "B",
