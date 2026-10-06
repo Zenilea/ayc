@@ -74,30 +74,30 @@ test('each timed section warns near zero and auto-submits once', async ({
     }
   });
 
-  await page.clock.runFor(40 * 60 * 1000);
+  await page.clock.fastForward(40 * 60 * 1000);
   await expect(
     page.getByText('Five minutes remaining.', { exact: true }).last(),
   ).toBeVisible();
-  await page.clock.runFor(4 * 60 * 1000);
+  await page.clock.fastForward(4 * 60 * 1000);
   await expect(
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
-  await page.clock.runFor(60 * 1000);
+  await page.clock.fastForward(60 * 1000);
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   expect(submitted).toHaveLength(1);
-  await page.clock.runFor(40 * 60 * 1000);
+  await page.clock.fastForward(40 * 60 * 1000);
   await expect(
     page.getByText('Five minutes remaining.', { exact: true }).last(),
   ).toBeVisible();
-  await page.clock.runFor(4 * 60 * 1000);
+  await page.clock.fastForward(4 * 60 * 1000);
   await expect(
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
-  await page.clock.runFor(60 * 1000);
+  await page.clock.fastForward(60 * 1000);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
   expect(submitted).toHaveLength(2);
-  await page.clock.runFor(5_000);
+  await page.clock.fastForward(5_000);
   expect(submitted).toHaveLength(2);
 });
