@@ -1,5 +1,5 @@
 import { ensureUser, rateCard } from '@ayc/db';
-import { getCourse, getTopics } from '@ayc/content';
+import { getCourse, getCourseTopics } from '@ayc/content';
 import { identity, isAuthorized } from '@/lib/auth';
 import { NextRequest } from 'next/server';
 import { flashcardRateRequestSchema } from '@/lib/api-schemas';
@@ -27,15 +27,11 @@ export async function POST(request: NextRequest) {
   const course = await getCourse(value.course);
   if (!course)
     return Response.json({ error: 'Unknown course' }, { status: 400 });
-  const topics = await Promise.all(
-    course.units.map((unit) => getTopics(course, unit.number)),
-  );
+  const topics = await getCourseTopics(course);
   if (
-    !topics
-      .flat()
-      .some((topic) =>
-        topic.flashcards?.some((card) => card.id === value.cardId),
-      )
+    !topics.some((topic) =>
+      topic.flashcards?.some((card) => card.id === value.cardId),
+    )
   ) {
     return Response.json({ error: 'Unknown card' }, { status: 400 });
   }

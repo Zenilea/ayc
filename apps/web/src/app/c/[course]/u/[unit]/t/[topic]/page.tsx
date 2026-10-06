@@ -1,6 +1,12 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCourse, getQuestionCounts, getTopic, getUnit } from '@ayc/content';
+import {
+  getCourse,
+  getQuestionCounts,
+  getTopic,
+  getUnit,
+  unitOf,
+} from '@ayc/content';
 import { ensureUser, topicSummaries } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { Math } from '@/components/Math';
@@ -28,8 +34,7 @@ export default async function TopicPage({
   const course = await getCourse(slug);
   const unit = course && (await getUnit(course, Number(rawUnit)));
   const topic = course && (await getTopicWithOverlay(slug, id));
-  if (!course || !unit || !topic || Number(id.split('.')[0]) !== unit.number)
-    notFound();
+  if (!course || !unit || !topic || unitOf(id) !== unit.number) notFound();
   const videos = await Promise.all(
     topic.videos.map(async (video) => ({
       ...video,

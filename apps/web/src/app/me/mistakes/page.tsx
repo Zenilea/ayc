@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getQuestionBank, getTopics, loadCourses } from '@ayc/content';
+import {
+  getCourseTopics,
+  getQuestionBank,
+  loadCourses,
+  unitOf,
+} from '@ayc/content';
 import { ensureUser, latestWrongAttempts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { PracticeSet } from '@/components/PracticeSet';
@@ -49,15 +54,7 @@ export default async function MistakesPage({
     ),
     Promise.all(
       attemptCourses.map(
-        async (course) =>
-          [
-            course.slug,
-            (
-              await Promise.all(
-                course.units.map((unit) => getTopics(course, unit.number)),
-              )
-            ).flat(),
-          ] as const,
+        async (course) => [course.slug, await getCourseTopics(course)] as const,
       ),
     ),
   ]);
@@ -85,7 +82,7 @@ export default async function MistakesPage({
     if (!source || source.topicId !== attempt.topicId) continue;
     const topic = topics.get(course.slug)?.get(attempt.topicId);
     if (!topic) continue;
-    const unit = Number(attempt.topicId.split('.')[0]);
+    const unit = unitOf(attempt.topicId);
     const courseUnit = course.units.find((item) => item.number === unit);
     if (!courseUnit || source.kind !== 'mcq') continue;
     const safe = usableQuestions([source]);
@@ -217,6 +214,7 @@ export default async function MistakesPage({
                           questions={topic.questions}
                           course={group.course}
                           topicId={topic.topicId}
+                          unitNumber={topic.unit}
                         />
                       </details>
                     ))}

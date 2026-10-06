@@ -11,6 +11,7 @@ export type ReviewCardData = {
   id: string;
   course: string;
   topicId: string;
+  unitNumber: number;
   state: string;
   reps: number;
   lapses: number;
@@ -44,7 +45,7 @@ export function ReviewCard({
   const [answered, setAnswered] = useState<boolean | null>(null);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
-  const topicHref = `/c/${card.course}/u/${card.topicId.split('.')[0]}/t/${card.topicId}/practice`;
+  const topicHref = `/c/${card.course}/u/${card.unitNumber}/t/${card.topicId}/practice`;
 
   return (
     <li
@@ -71,6 +72,7 @@ export function ReviewCard({
               options: shuffleOptions(question.item.options, card.id),
               course: card.course,
               topicId: card.topicId,
+              unitNumber: card.unitNumber,
             }}
             onAnswered={(_id, outcome) => setAnswered(outcome.correct)}
             onReported={() => undefined}

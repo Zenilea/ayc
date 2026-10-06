@@ -1,6 +1,7 @@
 'use server';
 
 import { decide } from '@ayc/db';
+import { unitOf } from '@ayc/content';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { NextRequest } from 'next/server';
@@ -37,5 +38,5 @@ export async function addManualVideo(formData: FormData) {
   if (row.status !== 'approved') await decide(row.id, 'approved', by);
   const { course, topicId } = row;
   revalidatePath('/curate');
-  revalidatePath(`/c/${course}/u/${topicId.split('.')[0]}/t/${topicId}`);
+  revalidatePath(`/c/${course}/u/${unitOf(topicId)}/t/${topicId}`);
 }

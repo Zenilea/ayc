@@ -258,6 +258,7 @@ export function McqItem({
           <TutorQuestionLink
             course={question.course}
             topicId={question.topicId}
+            unitNumber={question.unitNumber}
             questionId={question.id}
             stem={question.stem}
           />

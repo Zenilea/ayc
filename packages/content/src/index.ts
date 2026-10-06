@@ -139,15 +139,31 @@ export async function getUnit(course: string | Course, n: number) {
   return record?.units.find((unit) => unit.number === n);
 }
 
+/** Load every topic in curriculum order for one course. */
+export async function getCourseTopics(
+  course: string | Course,
+): Promise<Topic[]> {
+  const record = typeof course === 'string' ? await getCourse(course) : course;
+  if (!record) return [];
+  const topicsByUnit = await Promise.all(
+    record.units.map((unit) => getTopics(record, unit.number)),
+  );
+  return topicsByUnit.flat();
+}
+
+/** Return the unit number encoded in a validated topic id, such as `4.3`. */
+export function unitOf(topicId: string): number {
+  if (!/^\d+\.\d+$/.test(topicId)) return Number.NaN;
+  return Number(topicId.slice(0, topicId.indexOf('.')));
+}
+
 export async function getTopic(
   course: string | Course,
   id: string,
 ): Promise<Topic | undefined> {
   const record = typeof course === 'string' ? await getCourse(course) : course;
   if (!record || !/^\d+\.\d+$/.test(id)) return undefined;
-  return (await getTopics(record, Number(id.split('.')[0]))).find(
-    (topic) => topic.id === id,
-  );
+  return (await getTopics(record, unitOf(id))).find((topic) => topic.id === id);
 }
 
 export async function getTopics(

@@ -8,7 +8,7 @@ import {
   startedTopicIds,
 } from '@ayc/db';
 import Link from 'next/link';
-import { loadCourses, getTopics } from '@ayc/content';
+import { getCourseTopics, loadCourses, unitOf } from '@ayc/content';
 import { EmptyState } from '@/components/EmptyState';
 import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
 import { cardQuestion } from '@/lib/review/queue';
@@ -58,11 +58,7 @@ export default async function ReviewPage() {
   );
   const flashcardCounts = await Promise.all(
     courses.map(async (course) => {
-      const topics = (
-        await Promise.all(
-          course.units.map((unit) => getTopics(course, unit.number)),
-        )
-      ).flat();
+      const topics = await getCourseTopics(course);
       const allCards = topics.flatMap((topic) =>
         (topic.flashcards ?? []).map((card) => ({
           ...card,
@@ -202,6 +198,7 @@ export default async function ReviewPage() {
                     id: card.id,
                     course: card.course,
                     topicId: card.topicId,
+                    unitNumber: unitOf(card.topicId),
                     state: card.state,
                     reps: card.reps,
                     lapses: card.lapses,

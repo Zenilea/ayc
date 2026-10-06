@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getCourse, getTopic, getUnit } from '@ayc/content';
+import { getCourse, getTopic, getUnit, unitOf } from '@ayc/content';
 import { FlashcardStudy } from '@/components/FlashcardStudy';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
@@ -14,8 +14,7 @@ export default async function TopicFlashcardsPage({
   const course = await getCourse(slug);
   const unit = course && (await getUnit(course, Number(rawUnit)));
   const topic = course && (await getTopic(course, id));
-  if (!course || !unit || !topic || Number(id.split('.')[0]) !== unit.number)
-    notFound();
+  if (!course || !unit || !topic || unitOf(id) !== unit.number) notFound();
   const cards = topic.flashcards ?? [];
   if (cards.length === 0) notFound();
   return (

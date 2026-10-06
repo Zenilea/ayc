@@ -1,6 +1,6 @@
 import {
+  getCourseTopics,
   getQuestionBank,
-  getTopics,
   loadCourses,
   type Course,
   type Topic,
@@ -8,9 +8,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@ayc/content', () => ({
+  getCourseTopics: vi.fn(),
   getQuestionBank: vi.fn(),
-  getTopics: vi.fn(),
   loadCourses: vi.fn(),
+  unitOf: vi.fn(() => 1),
 }));
 
 const course = {
@@ -40,7 +41,7 @@ function topic(id: string, title: string): Topic {
 
 function mockContent(content: { topics: Topic[] }) {
   vi.mocked(loadCourses).mockResolvedValue([course]);
-  vi.mocked(getTopics).mockImplementation(async () => content.topics);
+  vi.mocked(getCourseTopics).mockImplementation(async () => content.topics);
   vi.mocked(getQuestionBank).mockResolvedValue(undefined);
 }
 

@@ -11,6 +11,7 @@ export type QueueCard = {
   startSeconds: number;
   course: string;
   topicId: string;
+  unitNumber: number;
   unitTitle: string;
   topicTitle: string;
 };
@@ -74,7 +75,7 @@ export function QueueControls({
             candidates[index - 1]?.course !== candidate.course ||
             candidates[index - 1]?.unitTitle !== candidate.unitTitle) && (
             <h4 className="mb-3 text-sm font-semibold text-muted">
-              Unit {candidate.topicId.split('.')[0]} · {candidate.unitTitle}
+              Unit {candidate.unitNumber} · {candidate.unitTitle}
             </h4>
           )}
           <article
@@ -86,8 +87,8 @@ export function QueueControls({
           >
             <div className="mb-3">
               <p className="text-xs font-semibold text-muted">
-                {candidate.course} · Unit {candidate.topicId.split('.')[0]} ·
-                Topic {candidate.topicId}
+                {candidate.course} · Unit {candidate.unitNumber} · Topic{' '}
+                {candidate.topicId}
               </p>
               <h3 className="font-display text-xl font-extrabold">
                 {candidate.topicTitle}

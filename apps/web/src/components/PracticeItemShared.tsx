@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Math } from './Math';
 import type { Reveal } from '@/lib/practice-types';
-export type Located<T> = T & { course: string; topicId: string };
+export type Located<T> = T & {
+  course: string;
+  topicId: string;
+  unitNumber: number;
+};
 export type SaveState = 'saving' | 'saved' | 'failed';
 
 /**
@@ -38,15 +42,16 @@ export async function saveAttempt(
 export function TutorQuestionLink({
   course,
   topicId,
+  unitNumber,
   questionId,
   stem,
 }: {
   course: string;
   topicId: string;
+  unitNumber: number;
   questionId: string;
   stem: string;
 }) {
-  const unit = topicId.split('.')[0];
   const params = new URLSearchParams({
     questionId,
     questionExcerpt: stem.slice(0, 180),
@@ -54,7 +59,7 @@ export function TutorQuestionLink({
   return (
     <Link
       className="text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink"
-      href={`/c/${course}/u/${unit}/t/${topicId}?${params}`}
+      href={`/c/${course}/u/${unitNumber}/t/${topicId}?${params}`}
     >
       Ask the tutor about this
     </Link>

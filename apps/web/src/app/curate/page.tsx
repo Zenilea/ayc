@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { getQuestions, getTopics, loadCourses } from '@ayc/content';
+import {
+  getCourseTopics,
+  getQuestions,
+  loadCourses,
+  unitOf,
+} from '@ayc/content';
 import { listQueue, openQuestionFlags } from '@ayc/db';
 import { getVideoMetadata } from '@/lib/video-metadata';
 import { EmptyState } from '@/components/EmptyState';
@@ -21,12 +26,7 @@ export default async function CuratePage({
   const courseRows = await Promise.all(
     courses.map(async (course) => ({
       course,
-      topics: await Promise.all(
-        course.units.map(async (unit) => ({
-          unit,
-          topics: await getTopics(course, unit.number),
-        })),
-      ),
+      topics: await getCourseTopics(course),
     })),
   );
   const pending = queue
@@ -43,12 +43,11 @@ export default async function CuratePage({
     pending.map(async (item) => {
       const course = courses.find((entry) => entry.slug === item.course)!;
       const unit = course.units.find(
-        (entry) => entry.number === Number(item.topicId.split('.')[0]),
+        (entry) => entry.number === unitOf(item.topicId),
       );
       const topic = courseRows
         .find((entry) => entry.course.slug === item.course)
-        ?.topics.flatMap((group) => group.topics)
-        .find((entry) => entry.id === item.topicId);
+        ?.topics.find((entry) => entry.id === item.topicId);
       const metadata = await getVideoMetadata(item.payload.youtubeId);
       return {
         id: item.id,
@@ -58,7 +57,8 @@ export default async function CuratePage({
         startSeconds: item.payload.startSeconds ?? 0,
         course: item.course,
         topicId: item.topicId,
-        unitTitle: unit?.title ?? `Unit ${item.topicId.split('.')[0]}`,
+        unitNumber: unitOf(item.topicId),
+        unitTitle: unit?.title ?? `Unit ${unitOf(item.topicId)}`,
         topicTitle: topic?.title ?? item.topicId,
       };
     }),
@@ -173,13 +173,11 @@ export default async function CuratePage({
           courses={courseRows.map(({ course, topics }) => ({
             slug: course.slug,
             title: course.title,
-            topics: topics.flatMap(({ unit, topics: unitTopics }) =>
-              unitTopics.map((topic) => ({
-                id: topic.id,
-                title: topic.title,
-                unit: unit.number,
-              })),
-            ),
+            topics: topics.map((topic) => ({
+              id: topic.id,
+              title: topic.title,
+              unit: unitOf(topic.id),
+            })),
           }))}
         />
       </section>

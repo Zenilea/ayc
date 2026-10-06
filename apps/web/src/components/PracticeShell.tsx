@@ -7,11 +7,13 @@ import { PracticeSet } from './PracticeSet';
 export function PracticeShell({
   topic,
   course,
+  unitNumber,
   questions,
   resumed,
 }: {
   topic: Topic;
   course: string;
+  unitNumber: number;
   questions: Question[];
   resumed: ResumedAnswer[];
 }) {
@@ -35,6 +37,7 @@ export function PracticeShell({
             questions={usable}
             course={course}
             topicId={topic.id}
+            unitNumber={unitNumber}
             resumed={resumed}
           />
         )}

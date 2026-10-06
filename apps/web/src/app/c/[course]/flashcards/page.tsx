@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getCourse, getTopics } from '@ayc/content';
+import { getCourse, getCourseTopics } from '@ayc/content';
 import { ensureUser, progressFor, startedTopicIds } from '@ayc/db';
 import { FlashcardStudy } from '@/components/FlashcardStudy';
 import { EmptyState } from '@/components/EmptyState';
@@ -17,11 +17,7 @@ export default async function CourseFlashcardsPage({
   const { course: slug } = await params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  const topics = (
-    await Promise.all(
-      course.units.map((unit) => getTopics(course, unit.number)),
-    )
-  ).flat();
+  const topics = await getCourseTopics(course);
   const all = topics.flatMap((topic) =>
     (topic.flashcards ?? []).map((card) => ({ ...card, topicId: topic.id })),
   );

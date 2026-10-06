@@ -30,11 +30,13 @@ export function PracticeSet({
   questions,
   course,
   topicId,
+  unitNumber,
   resumed = [],
 }: {
   questions: PracticeQuestion[];
   course: string;
   topicId: string;
+  unitNumber: number;
   resumed?: ResumedAnswer[];
 }) {
   const byId = useMemo(
@@ -196,6 +198,7 @@ export function PracticeSet({
                         ),
                   course,
                   topicId,
+                  unitNumber,
                 }}
                 resumed={resumedMcq(roundResume.get(question.id))}
                 keyboardShortcuts={oneAtATime && keyboardShortcuts}
@@ -221,7 +224,7 @@ export function PracticeSet({
             {visibleFrq.map((question) => (
               <FrqItem
                 key={`${question.id}-${round}`}
-                question={{ ...question, course, topicId }}
+                question={{ ...question, course, topicId, unitNumber }}
                 resumed={resumedFrq(roundResume.get(question.id))}
                 onAnswered={(id) =>
                   setAnswered((current) => ({

@@ -1,4 +1,4 @@
-import { getCourse, getTopic, getUnit } from '@ayc/content';
+import { getCourse, getTopic, getUnit, unitOf } from '@ayc/content';
 import {
   ensureUser,
   getUserThread,
@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
       pendingId,
       toolContext,
     });
-  const unitNumber = Number(topicId.split('.')[0]);
+  const unitNumber = unitOf(topicId);
   const system = systemPrompt({
     mode,
     context: describeContext({

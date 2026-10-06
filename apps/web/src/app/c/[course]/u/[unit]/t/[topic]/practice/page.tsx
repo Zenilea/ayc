@@ -6,6 +6,7 @@ import {
   getTopic,
   getTopics,
   getUnit,
+  unitOf,
 } from '@ayc/content';
 import { ensureUser, getFrqGrade, latestAttempts } from '@ayc/db';
 import { identity } from '@/lib/auth';
@@ -25,8 +26,7 @@ export default async function PracticePage({
   const course = await getCourse(slug);
   const unit = course && (await getUnit(course, Number(rawUnit)));
   const topic = course && (await getTopic(course, id));
-  if (!course || !unit || !topic || Number(id.split('.')[0]) !== unit.number)
-    notFound();
+  if (!course || !unit || !topic || unitOf(id) !== unit.number) notFound();
   const questions = await getQuestions(course, topic.id);
   const unitTopics = await getTopics(course, unit.number);
   const topicIndex = unitTopics.findIndex((item) => item.id === topic.id);
@@ -105,6 +105,7 @@ export default async function PracticePage({
       <PracticeShell
         topic={topic}
         course={course.slug}
+        unitNumber={unit.number}
         questions={questions}
         resumed={resumed}
       />

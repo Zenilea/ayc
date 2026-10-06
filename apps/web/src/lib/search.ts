@@ -1,7 +1,8 @@
 import {
+  getCourseTopics,
   getQuestionBank,
-  getTopics,
   loadCourses,
+  unitOf,
   type Course,
   type Topic,
 } from '@ayc/content';
@@ -86,15 +87,13 @@ export function searchEntries(
 }
 
 function topicPath(course: Course, topic: Topic) {
-  const unit = topic.id.split('.')[0];
+  const unit = unitOf(topic.id);
   return `/c/${course.slug}/u/${unit}/t/${topic.id}`;
 }
 
 function topicEntries(course: Course, topic: Topic): SearchEntry[] {
   const href = topicPath(course, topic);
-  const unit = course.units.find(
-    (item) => item.number === Number(topic.id.split('.')[0]),
-  );
+  const unit = course.units.find((item) => item.number === unitOf(topic.id));
   const context = [course.title, unit?.title ?? ''];
   const entries: SearchEntry[] = [
     {
@@ -138,11 +137,10 @@ async function buildIndex(): Promise<SearchEntry[]> {
   const courses = await loadCourses();
   const courseEntries = await Promise.all(
     courses.map(async (course) => {
-      const [topicLists, bank] = await Promise.all([
-        Promise.all(course.units.map((unit) => getTopics(course, unit.number))),
+      const [topics, bank] = await Promise.all([
+        getCourseTopics(course),
         getQuestionBank(course),
       ]);
-      const topics = topicLists.flat();
       const entries: SearchEntry[] = [
         {
           courseSlug: course.slug,
@@ -171,7 +169,7 @@ async function buildIndex(): Promise<SearchEntry[]> {
           title: `${question.topicId} practice question`,
           kind: 'question',
           text: [question.stem],
-          href: `/c/${course.slug}/u/${question.topicId.split('.')[0]}/t/${question.topicId}`,
+          href: `/c/${course.slug}/u/${unitOf(question.topicId)}/t/${question.topicId}`,
         });
       }
       return entries;

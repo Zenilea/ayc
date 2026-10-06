@@ -1,4 +1,10 @@
-import { getCourse, getQuestions, getTopic, getTopics } from '@ayc/content';
+import {
+  getCourse,
+  getCourseTopics,
+  getQuestions,
+  getTopic,
+  unitOf,
+} from '@ayc/content';
 import {
   countFrqGradesSince,
   latestAttempts,
@@ -419,13 +425,13 @@ export const TOOLS: ToolSpec[] = [
     run: async (_args, context) => {
       const course = await getCourse(context.course);
       if (!course) return json({ error: `Unknown course ${context.course}` });
-      const units = await Promise.all(
-        course.units.map(async (unit) => ({
-          number: unit.number,
-          title: unit.title,
-          topicCount: (await getTopics(course, unit.number)).length,
-        })),
-      );
+      const topics = await getCourseTopics(course);
+      const units = course.units.map((unit) => ({
+        number: unit.number,
+        title: unit.title,
+        topicCount: topics.filter((topic) => unitOf(topic.id) === unit.number)
+          .length,
+      }));
       return json({ course: course.title, units });
     },
   },
