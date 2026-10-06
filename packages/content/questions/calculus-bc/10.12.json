@@ -533,27 +533,27 @@
     "id": "calculus-bc-10.12-q16",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "Where does the cubic Taylor estimate for this response first differ from the model by the stated tolerance?",
+    "stem": "Use the Lagrange remainder theorem to estimate the error bound for the degree-3 approximation at $x=0.8$.",
     "options": [
       {
         "key": "A",
-        "text": "0.353",
-        "rationale": "Not quite: At $x=0.353$, the remainder is only $0.00303$, below the target $0.006$."
+        "text": "$0.017$",
+        "rationale": "Not quite: This uses $M=1$ instead of the maximum fourth derivative $e^{0.8}$. The resulting bound is $0.017$."
       },
       {
         "key": "B",
-        "text": "0.483",
-        "rationale": "Not quite: At $x=0.483$, the remainder is $0.00985$, above the target $0.006$, so the first crossing has already passed."
+        "text": "$0.152$",
+        "rationale": "Not quite: This divides by $3!$ rather than $4!$ in the degree-3 remainder bound."
       },
       {
         "key": "C",
-        "text": "0.543",
-        "rationale": "Not quite: At $x=0.543$, the remainder is $0.01521$, above the target $0.006$, so the first crossing has already passed."
+        "text": "$0.912$",
+        "rationale": "Not quite: This omits the factorial denominator from the Lagrange remainder bound."
       },
       {
         "key": "D",
-        "text": "0.423",
-        "rationale": "Correct: At $x=0.423$, the calculator gives an absolute remainder of $0.00600$, which rounds to the target $0.006$."
+        "text": "$0.038$",
+        "rationale": "Correct: Here $M=e^{0.8}$, so $M\\frac{0.8^4}{4!}=0.037983$, which rounds to $0.038$."
       }
     ],
     "answer": "D",
@@ -566,27 +566,27 @@
     "id": "calculus-bc-10.12-q17",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "Find the positive perturbation at which the given polynomial approximation first has the listed absolute error.",
+    "stem": "For the degree-2 approximation, what upper bound does the Lagrange remainder theorem give at the stated input?",
     "options": [
       {
         "key": "A",
-        "text": "0.719",
-        "rationale": "Correct: At $x=0.719$, the calculator gives an absolute remainder of $0.00700$, which rounds to the target $0.007$."
+        "text": "$0.130$",
+        "rationale": "Correct: On $[0,0.73]$, $|f^{(3)}(x)|\\le2$, so the bound is $2\\frac{0.73^3}{3!}=0.129672$, or $0.130$."
       },
       {
         "key": "B",
-        "text": "0.649",
-        "rationale": "Not quite: At $x=0.649$, the remainder is only $0.00480$, below the target $0.007$."
+        "text": "$0.065$",
+        "rationale": "Not quite: This uses $M=1$ instead of the maximum value $M=2$ for $|f^{(3)}|$."
       },
       {
         "key": "C",
-        "text": "0.779",
-        "rationale": "Not quite: At $x=0.779$, the remainder is $0.00940$, above the target $0.007$, so the first crossing has already passed."
+        "text": "$0.389$",
+        "rationale": "Not quite: This divides by $2!$ instead of $3!$ for a degree-2 polynomial."
       },
       {
         "key": "D",
-        "text": "0.839",
-        "rationale": "Not quite: At $x=0.839$, the remainder is $0.01232$, above the target $0.007$, so the first crossing has already passed."
+        "text": "$0.778$",
+        "rationale": "Not quite: This omits the $3!$ denominator in the remainder bound."
       }
     ],
     "answer": "A",
@@ -599,27 +599,27 @@
     "id": "calculus-bc-10.12-q18",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "At what angle does the cubic approximation first reach the error threshold given above?",
+    "stem": "What Lagrange upper bound for the absolute error follows at the stated input?",
     "options": [
       {
         "key": "A",
-        "text": "0.476",
-        "rationale": "Not quite: At $x=0.476$, the remainder is only $0.00421$, below the target $0.008$."
+        "text": "$0.017$",
+        "rationale": "Not quite: This substitutes $M=1$ for the maximum fifth derivative magnitude, $\\sin(1.15)$."
       },
       {
         "key": "B",
-        "text": "0.546",
-        "rationale": "Correct: At $x=0.546$, the calculator gives an absolute remainder of $0.00802$, which rounds to the target $0.008$."
+        "text": "$0.015$",
+        "rationale": "Correct: Since $|f^{(5)}(x)|=|\\sin x|\\le\\sin(1.15)$ on the interval, the bound is $\\sin(1.15)\\frac{1.15^5}{5!}=0.015299$, or $0.015$."
       },
       {
         "key": "C",
-        "text": "0.606",
-        "rationale": "Not quite: At $x=0.606$, the remainder is $0.01300$, above the target $0.008$, so the first crossing has already passed."
+        "text": "$0.076$",
+        "rationale": "Not quite: This divides by $4!$ instead of $5!$ for the degree-4 remainder."
       },
       {
         "key": "D",
-        "text": "0.666",
-        "rationale": "Not quite: At $x=0.666$, the remainder is $0.02001$, above the target $0.008$, so the first crossing has already passed."
+        "text": "$0.013$",
+        "rationale": "Not quite: This uses the fourth power of the input distance instead of the fifth, while retaining $5!$."
       }
     ],
     "answer": "B",
@@ -632,27 +632,27 @@
     "id": "calculus-bc-10.12-q19",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "How far from the center can the input move before the approximation error reaches the specified limit?",
+    "stem": "What is the least degree $n$ for which the Lagrange bound guarantees the required accuracy?",
     "options": [
       {
         "key": "A",
-        "text": "0.201",
-        "rationale": "Not quite: At $x=0.201$, the remainder is only $0.00041$, below the target $0.002$."
+        "text": "$8$",
+        "rationale": "Not quite: For degree $8$, the bound is $0.63^9=0.015634$, which exceeds $0.01$."
       },
       {
         "key": "B",
-        "text": "0.331",
-        "rationale": "Not quite: At $x=0.331$, the remainder is $0.00594$, above the target $0.002$, so the first crossing has already passed."
+        "text": "$10$",
+        "rationale": "Not quite: Degree $10$ meets the tolerance, but degree $9$ already does."
       },
       {
         "key": "C",
-        "text": "0.271",
-        "rationale": "Correct: At $x=0.271$, the calculator gives an absolute remainder of $0.00201$, which rounds to the target $0.002$."
+        "text": "$9$",
+        "rationale": "Correct: The derivative maximum gives the bound $0.63^{n+1}$. Degree $9$ gives $0.009849$, while degree $8$ gives $0.015634$."
       },
       {
         "key": "D",
-        "text": "0.391",
-        "rationale": "Not quite: At $x=0.391$, the remainder is $0.01501$, above the target $0.002$, so the first crossing has already passed."
+        "text": "$7$",
+        "rationale": "Not quite: For degree $7$, the bound is $0.63^8=0.024815$, above the tolerance."
       }
     ],
     "answer": "C",
@@ -665,27 +665,27 @@
     "id": "calculus-bc-10.12-q20",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "Use the calculator to find the earliest positive input where the approximation misses the decay model by the amount stated above.",
+    "stem": "Which conclusion about the requested tolerance is justified by the Lagrange remainder bound?",
     "options": [
       {
         "key": "A",
-        "text": "0.767",
-        "rationale": "Not quite: At $x=0.767$, the remainder is only $0.00196$, below the target $0.003$."
+        "text": "The bound is $0.015$, so the error is guaranteed below $0.060$.",
+        "rationale": "Not quite: This uses $M=1$ instead of the maximum third derivative magnitude $M=2$."
       },
       {
         "key": "B",
-        "text": "0.897",
-        "rationale": "Not quite: At $x=0.897$, the remainder is $0.00420$, above the target $0.003$, so the first crossing has already passed."
+        "text": "The bound is $0.101$, so the error is not certified below $0.060$.",
+        "rationale": "Not quite: This uses $0.55^2$ rather than $0.55^3$ in the degree-2 remainder."
       },
       {
         "key": "C",
-        "text": "0.957",
-        "rationale": "Not quite: At $x=0.957$, the remainder is $0.00575$, above the target $0.003$, so the first crossing has already passed."
+        "text": "The bound is $0.111$, so the error is not certified below $0.060$.",
+        "rationale": "Not quite: This divides by $3$ instead of $3!$ in the degree-2 remainder bound."
       },
       {
         "key": "D",
-        "text": "0.837",
-        "rationale": "Correct: At $x=0.837$, the calculator gives an absolute remainder of $0.00300$, which rounds to the target $0.003$."
+        "text": "The bound is $0.055$, so the error is guaranteed below $0.060$.",
+        "rationale": "Correct: The maximum third derivative magnitude is $2$, giving $2\\frac{0.55^3}{3!}=0.055458$, which is below $0.060$."
       }
     ],
     "answer": "D",
@@ -698,27 +698,27 @@
     "id": "calculus-bc-10.12-q21",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For the polynomial approximation defined above, determine the first positive input whose absolute error reaches the given tolerance.",
+    "stem": "Using calculator-evaluated derivative maxima, select the ordered pair of Lagrange upper bounds for the degree-2 and degree-4 approximations at $x=0.7$, rounded to the nearest thousandth.",
     "options": [
       {
         "key": "A",
-        "text": "0.599",
-        "rationale": "Correct: At $x=0.599$, the calculator gives an absolute remainder of $0.00400$, which rounds to the target $0.004$."
+        "text": "$(0.451,0.044)$",
+        "rationale": "Correct: The derivative maxima are $8\\sin(1.4)$ and $32\\sin(1.4)$, giving bounds $0.450679$ and $0.044167$."
       },
       {
         "key": "B",
-        "text": "0.529",
-        "rationale": "Not quite: At $x=0.529$, the remainder is only $0.00191$, below the target $0.004$."
+        "text": "$(0.044,0.451)$",
+        "rationale": "Not quite: This reverses the requested order of the degree-2 and degree-4 bounds."
       },
       {
         "key": "C",
-        "text": "0.659",
-        "rationale": "Not quite: At $x=0.659$, the remainder is $0.00706$, above the target $0.004$, so the first crossing has already passed."
+        "text": "$(0.451,0.022)$",
+        "rationale": "Not quite: This halves the degree-4 bound by using $16\\sin(1.4)$ instead of the maximum derivative magnitude $32\\sin(1.4)$."
       },
       {
         "key": "D",
-        "text": "0.719",
-        "rationale": "Not quite: At $x=0.719$, the remainder is $0.01184$, above the target $0.004$, so the first crossing has already passed."
+        "text": "$(0.901,0.044)$",
+        "rationale": "Not quite: This doubles the degree-2 bound, effectively using twice its derivative maximum."
       }
     ],
     "answer": "A",
@@ -726,104 +726,5 @@
     "source": "generated",
     "calculator": "required",
     "stimulusId": "calculus-bc-s77"
-  },
-  {
-    "id": "calculus-bc-10.12-q22",
-    "topicId": "10.12",
-    "kind": "mcq",
-    "stem": "Which positive input makes the fourth-degree Taylor estimate miss this sensor model by the stated amount?",
-    "options": [
-      {
-        "key": "A",
-        "text": "0.442",
-        "rationale": "Not quite: At $x=0.442$, the remainder is only $0.00217$, below the target $0.005$."
-      },
-      {
-        "key": "B",
-        "text": "0.512",
-        "rationale": "Correct: At $x=0.512$, the calculator gives an absolute remainder of $0.00503$, which rounds to the target $0.005$."
-      },
-      {
-        "key": "C",
-        "text": "0.572",
-        "rationale": "Not quite: At $x=0.572$, the remainder is $0.00940$, above the target $0.005$, so the first crossing has already passed."
-      },
-      {
-        "key": "D",
-        "text": "0.632",
-        "rationale": "Not quite: At $x=0.632$, the remainder is $0.01641$, above the target $0.005$, so the first crossing has already passed."
-      }
-    ],
-    "answer": "B",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "required",
-    "stimulusId": "calculus-bc-s78"
-  },
-  {
-    "id": "calculus-bc-10.12-q23",
-    "topicId": "10.12",
-    "kind": "mcq",
-    "stem": "Find the first positive input at which the cubic approximation error reaches the allowed tolerance.",
-    "options": [
-      {
-        "key": "A",
-        "text": "0.275",
-        "rationale": "Not quite: At $x=0.275$, the remainder is only $0.00260$, below the target $0.006$."
-      },
-      {
-        "key": "B",
-        "text": "0.405",
-        "rationale": "Not quite: At $x=0.405$, the remainder is $0.01084$, above the target $0.006$, so the first crossing has already passed."
-      },
-      {
-        "key": "C",
-        "text": "0.345",
-        "rationale": "Correct: At $x=0.345$, the calculator gives an absolute remainder of $0.00602$, which rounds to the target $0.006$."
-      },
-      {
-        "key": "D",
-        "text": "0.465",
-        "rationale": "Not quite: At $x=0.465$, the remainder is $0.01792$, above the target $0.006$, so the first crossing has already passed."
-      }
-    ],
-    "answer": "C",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "required",
-    "stimulusId": "calculus-bc-s79"
-  },
-  {
-    "id": "calculus-bc-10.12-q24",
-    "topicId": "10.12",
-    "kind": "mcq",
-    "stem": "At what positive input does the third-degree polynomial first differ from this response by the stated tolerance?",
-    "options": [
-      {
-        "key": "A",
-        "text": "0.195",
-        "rationale": "Not quite: At $x=0.195$, the remainder is only $0.00163$, below the target $0.007$."
-      },
-      {
-        "key": "B",
-        "text": "0.325",
-        "rationale": "Not quite: At $x=0.325$, the remainder is $0.01792$, above the target $0.007$, so the first crossing has already passed."
-      },
-      {
-        "key": "C",
-        "text": "0.385",
-        "rationale": "Not quite: At $x=0.385$, the remainder is $0.03836$, above the target $0.007$, so the first crossing has already passed."
-      },
-      {
-        "key": "D",
-        "text": "0.265",
-        "rationale": "Correct: At $x=0.265$, the calculator gives an absolute remainder of $0.00698$, which rounds to the target $0.007$."
-      }
-    ],
-    "answer": "D",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "required",
-    "stimulusId": "calculus-bc-s80"
   }
 ]

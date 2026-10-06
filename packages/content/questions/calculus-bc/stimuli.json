@@ -131,12 +131,12 @@
   },
   {
     "id": "calculus-bc-s57",
-    "title": "Euler method for a nonlinear initial-value problem",
+    "title": "Nonlinear Euler estimate",
     "body": "For the initial-value problem $y'=t^2+0.5y$, the initial value is $y(0)=1$. Use eight forward Euler steps of width $0.1$ to approximate $y(0.8)$."
   },
   {
     "id": "calculus-bc-s58",
-    "title": "Euler method for a trigonometric initial-value problem",
+    "title": "Oscillatory Euler estimate",
     "body": "For the initial-value problem $y'=\\sin t+0.2y^2$, the initial value is $y(0)=1$. Use eight forward Euler steps of width $0.15$ to approximate $y(1.2)$."
   },
   {
@@ -171,63 +171,63 @@
   },
   {
     "id": "calculus-bc-s69",
-    "title": "A guitarist calibrates a string model with a Maclaurin approximation.",
+    "title": "Guitar string calibration",
     "body": "A guitar-string response is approximated near its resting input. The response is $f(x)=\\sin x$. Its cubic Maclaurin polynomial is $P_3(x)=x-\\frac{x^3}{3!}$. The magnitude of the remainder to test is $0.003$."
   },
   {
     "id": "calculus-bc-s70",
-    "title": "An optical alignment model uses a fourth-degree approximation to cosine near its center.",
+    "title": "Optical alignment sensor",
     "body": "An optical alignment sensor uses a cosine model near its reference angle. The response is $f(x)=\\cos x$. Its fourth-degree Maclaurin polynomial is $P_4(x)=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}$. The error tolerance is $0.004$."
   },
   {
     "id": "calculus-bc-s71",
-    "title": "A sensor response is modeled by an exponential near its zero setting.",
+    "title": "Exponential sensor response",
     "body": "An exponential sensor response is approximated around its zero setting. The response is $f(x)=e^x$. Its fourth-degree Maclaurin polynomial is $P_4(x)=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\frac{x^4}{4!}$. The allowed absolute error is $0.005$."
   },
   {
     "id": "calculus-bc-s72",
-    "title": "A logarithmic calibration curve is approximated near its reference reading.",
-    "body": "A logarithmic calibration curve is approximated near its reference reading. The response is $f(x)=\\ln(1+x)$. The cubic Maclaurin polynomial is $P_3(x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}$. The tolerance is $0.006$."
+    "title": "Exponential amplifier response",
+    "body": "A laboratory amplifier has local response $f(x)=e^x$ near its reference input. Its degree-3 Maclaurin polynomial is $P_3(x)=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}$. Use the interval $0\\le x\\le0.8$."
   },
   {
     "id": "calculus-bc-s73",
-    "title": "A square-root response describes a measured intensity after a small perturbation.",
-    "body": "A square-root intensity model is approximated after a small perturbation. The response is $f(x)=\\sqrt{1+x}$. Its cubic Maclaurin polynomial is $P_3(x)=1+\\frac{x}{2}-\\frac{x^2}{8}+\\frac{x^3}{16}$. The allowed error is $0.007$."
+    "title": "Logarithmic calibration curve",
+    "body": "A calibration curve follows $f(x)=\\ln(1+x)$ near $x=0$. Its degree-2 Maclaurin polynomial is $P_2(x)=x-\\frac{x^2}{2}$. The estimate is made at $x=0.73$."
   },
   {
     "id": "calculus-bc-s74",
-    "title": "A lens model uses an arctangent response for small positive angles.",
-    "body": "A lens uses an arctangent response for small positive angles. The response is $f(x)=\\arctan x$. Its cubic Maclaurin polynomial is $P_3(x)=x-\\frac{x^3}{3}$. The error threshold is $0.008$."
+    "title": "Optical alignment response",
+    "body": "A lens alignment model is $f(x)=\\cos x$. Its degree-4 Maclaurin polynomial is $P_4(x)=1-\\frac{x^2}{2}+\\frac{x^4}{24}$. The estimate is made at $x=1.15$."
   },
   {
     "id": "calculus-bc-s75",
-    "title": "A feedback model has response $1/(1-x)$ and uses its fourth-degree series near zero.",
-    "body": "A feedback system uses a geometric response near its stable setting. The response is $f(x)=\\frac{1}{1-x}$. Its fourth-degree Maclaurin polynomial is $P_4(x)=1+x+x^2+x^3+x^4$. The tolerance is $0.002$."
+    "title": "Geometric attenuation model",
+    "body": "A geometric attenuation response is $f(x)=\\frac{1}{1+x}$ for $0\\le x\\le0.63$. The Maclaurin polynomial has degree $n$ and is centered at $x=0$. The required absolute error is at most $0.01$."
   },
   {
     "id": "calculus-bc-s76",
-    "title": "A decay process is represented by $e^{-x}$ and approximated by a fourth-degree Maclaurin polynomial.",
-    "body": "A decay monitor uses an exponential model for a brief exposure. The response is $f(x)=e^{-x}$. Its fourth-degree Maclaurin polynomial is $P_4(x)=1-x+\\frac{x^2}{2!}-\\frac{x^3}{3!}+\\frac{x^4}{4!}$. The allowed absolute error is $0.003$."
+    "title": "Camera angle response",
+    "body": "A camera calibration uses the response $f(x)=\\arctan x$. Its degree-2 Maclaurin polynomial is $P_2(x)=x-\\frac{x^3}{3}$. The estimate is made at $x=0.55$."
   },
   {
     "id": "calculus-bc-s77",
-    "title": "A vibration model depends on the doubled-angle response $\\cos(2x)$.",
-    "body": "A vibration monitor uses a doubled-angle cosine response. The response is $f(x)=\\cos(2x)$. Its fourth-degree Maclaurin polynomial is $P_4(x)=1-2x^2+\\frac{2}{3}x^4$. The tolerance is $0.004$."
+    "title": "Vibration response model",
+    "body": "A vibration model uses $f(x)=\\cos(2x)$ on $0\\le x\\le0.7$. Compare the degree-2 and degree-4 Maclaurin polynomials centered at $x=0$."
   },
   {
     "id": "calculus-bc-s78",
-    "title": "A logarithmic sensor follows $\\ln(1+x^2)$ near its baseline.",
-    "body": "A logarithmic sensor follows a curved response near its baseline. The response is $f(x)=\\ln(1+x^2)$. Its fourth-degree Maclaurin polynomial is $P_4(x)=x^2-\\frac{x^4}{2}$. The absolute-error target is $0.005$."
+    "title": "Optical sensor response",
+    "body": "An optical sensor response is $f(x)=e^{-x}\\sin(2x)$ for $0\\le x\\le0.5$."
   },
   {
     "id": "calculus-bc-s79",
-    "title": "A geometric measurement is converted through the response $\\sqrt{1+2x}$.",
-    "body": "A geometric range sensor uses a square-root response to its input. The response is $f(x)=\\sqrt{1+2x}$. Its cubic Maclaurin polynomial is $P_3(x)=1+x-\\frac{x^2}{2}+\\frac{x^3}{2}$. The allowed error is $0.006$."
+    "title": "Particle velocity profile",
+    "body": "A particle moves along a straight track with velocity $v(t)=\\sin(t^2)-0.3$ meters per second for $0\\le t\\le3$."
   },
   {
     "id": "calculus-bc-s80",
-    "title": "Navigation bearing conversion",
-    "body": "A navigation instrument uses a nonlinear bearing conversion. The response is $f(x)=\\arctan(2x)$. Its cubic Maclaurin polynomial is $P_3(x)=2x-\\frac{8x^3}{3}$. The error tolerance is $0.007$."
+    "title": "Parametric cable path",
+    "body": "A cable centerline is modeled by $x(t)=t+0.2\\sin(3t)$ and $y(t)=\\ln(1+t^2)$ for $0\\le t\\le1$."
   },
   {
     "id": "calculus-bc-s81",
