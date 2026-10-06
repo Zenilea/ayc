@@ -62,12 +62,42 @@ function Inline({ text }: { text: string }) {
 }
 
 /** Renders plain paragraphs, emphasis, inline code, math, and simple lists as React text. */
+function pipeCells(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function isTableDivider(line: string): boolean {
+  const cells = pipeCells(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
 export function TutorMarkdown({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
-  const blocks: Array<{ kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }> =
-    [];
+  const blocks: Array<
+    | { kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }
+    | { kind: 'table'; rows: string[][] }
+  > = [];
   let previousWasBlank = true;
-  for (const line of lines) {
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index]!;
+    const nextLine = lines[index + 1];
+    if (line.includes('|') && nextLine && isTableDivider(nextLine)) {
+      const rows = [pipeCells(line)];
+      index += 2;
+      while (index < lines.length && lines[index]!.includes('|')) {
+        rows.push(pipeCells(lines[index]!));
+        index++;
+      }
+      index--;
+      blocks.push({ kind: 'table', rows });
+      previousWasBlank = true;
+      continue;
+    }
     const bullet = /^\s*[-*+]\s+(.+)$/.exec(line);
     const numbered = /^\s*\d+[.)]\s+(.+)$/.exec(line);
     const kind = bullet
@@ -91,6 +121,42 @@ export function TutorMarkdown({ text }: { text: string }) {
   return (
     <div className="space-y-3 leading-7">
       {blocks.map((block, index) => {
+        if (block.kind === 'table') {
+          const [headers = [], ...rows] = block.rows;
+          return (
+            <div key={index} className="overflow-x-auto">
+              <table className="min-w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line">
+                    {headers.map((cell, cellIndex) => (
+                      <th
+                        key={cellIndex}
+                        scope="col"
+                        className="px-3 py-2 font-semibold"
+                      >
+                        <Inline text={cell} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, rowIndex) => (
+                    <tr
+                      key={rowIndex}
+                      className="border-b border-line last:border-0"
+                    >
+                      {headers.map((_, cellIndex) => (
+                        <td key={cellIndex} className="px-3 py-2">
+                          <Inline text={row[cellIndex] ?? ''} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
         if (block.kind === 'ul' || block.kind === 'ol') {
           const List = block.kind === 'ul' ? 'ul' : 'ol';
           return (

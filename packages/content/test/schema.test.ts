@@ -3,6 +3,7 @@ import {
   assertUniqueFlashcardIds,
   CourseSchema,
   QuestionSchema,
+  StimulusSchema,
   TopicSchema,
 } from '../src/schema.js';
 const exam = {
@@ -12,10 +13,28 @@ const exam = {
     'https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates',
 };
 const mockExam = {
-  mcqCount: 60,
-  minutes: 90,
-  mcqWeight: 0.5,
-  frq: { count: 6, minutes: 90, weight: 0.5 },
+  sectionI: {
+    weight: 0.5,
+    parts: [
+      {
+        id: 'section-i',
+        kind: 'multiple-choice',
+        questionCount: 60,
+        minutes: 90,
+      },
+    ],
+  },
+  sectionII: {
+    weight: 0.5,
+    parts: [
+      {
+        id: 'section-ii',
+        kind: 'free-response',
+        minutes: 90,
+        slots: [{ frqType: 'interpret-experimental', points: 9 }],
+      },
+    ],
+  },
   sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam',
   scoreBands: [
     { minRatio: 0, score: 1 },
@@ -72,7 +91,9 @@ describe('content schemas', () => {
         accent: 'green',
         exam,
         mockExam,
-        units: [{ number: 1, title: 'Chemistry' }],
+        units: [
+          { number: 1, title: 'Chemistry', examWeight: { min: 1, max: 2 } },
+        ],
       }).success,
     ).toBe(true);
     expect(
@@ -88,9 +109,14 @@ describe('content schemas', () => {
   });
   it('rejects invalid mock exam formats', () => {
     for (const invalid of [
-      { ...mockExam, mcqCount: 0 },
-      { ...mockExam, minutes: -1 },
-      { ...mockExam, frq: { ...mockExam.frq, weight: 0.4 } },
+      { ...mockExam, sectionI: { ...mockExam.sectionI, weight: 0.4 } },
+      {
+        ...mockExam,
+        sectionI: {
+          ...mockExam.sectionI,
+          parts: [{ ...mockExam.sectionI.parts[0], questionCount: 0 }],
+        },
+      },
       { ...mockExam, sourceUrl: 'not-a-url' },
     ]) {
       expect(
@@ -116,7 +142,10 @@ describe('content schemas', () => {
         topicId: '1.2',
         kind: 'mcq',
         stem: 'Which?',
-        options: [{ key: 'A', text: 'Answer', rationale: 'Correct: Right.' }],
+        options: [
+          { key: 'A', text: 'Answer', rationale: 'Correct: Right.' },
+          { key: 'B', text: 'Other', rationale: 'Not quite: No.' },
+        ],
         answer: 'A',
         difficulty: 2,
         source: 'generated',
@@ -149,10 +178,72 @@ describe('content schemas', () => {
       QuestionSchema.safeParse({
         ...base,
         kind: 'mcq',
-        options: [{ key: 'A', text: 'Answer', rationale: 'Correct: Right.' }],
+        options: [
+          { key: 'A', text: 'Answer', rationale: 'Correct: Right.' },
+          { key: 'B', text: 'Other', rationale: 'Not quite: No.' },
+        ],
       }).success,
     ).toBe(false);
     expect(QuestionSchema.safeParse({ ...base, kind: 'frq' }).success).toBe(
+      false,
+    );
+  });
+  it('enforces keyed answers and the typed FRQ scoring contract', () => {
+    const mcq = {
+      id: 'q1',
+      topicId: '1.2',
+      kind: 'mcq',
+      stem: 'Which?',
+      difficulty: 2,
+      source: 'generated',
+      answer: 'C',
+      options: [
+        { key: 'A', text: 'A', rationale: 'Not quite: No.' },
+        { key: 'B', text: 'B', rationale: 'Not quite: No.' },
+      ],
+    };
+    expect(QuestionSchema.safeParse(mcq).success).toBe(false);
+    const typed = {
+      id: 'q2',
+      topicId: '1.2',
+      kind: 'frq',
+      stem: 'Do (a) this, then (b) that.',
+      difficulty: 2,
+      source: 'generated',
+      frqType: 'article-analysis',
+      rubric: [
+        {
+          points: 7,
+          criterion: 'Analyze the study',
+          scoringNotes: {
+            acceptable: ['Names the method.'],
+            unacceptable: ['Names no method.'],
+          },
+        },
+      ],
+    };
+    expect(QuestionSchema.safeParse(typed).success).toBe(true);
+    expect(
+      QuestionSchema.safeParse({
+        ...typed,
+        rubric: [{ ...typed.rubric[0], points: 6 }],
+      }).success,
+    ).toBe(false);
+    expect(
+      QuestionSchema.safeParse({
+        ...typed,
+        rubric: [{ points: 7, criterion: 'Analyze the study' }],
+      }).success,
+    ).toBe(false);
+  });
+  it('accepts a stimulus fixture and rejects malformed stimulus records', () => {
+    const stimulus = {
+      id: 'biology-s01',
+      title: 'Population data',
+      body: 'The table shows the population over time.\n\n| Year | Count |\n| --- | ---: |\n| 1 | 12 |',
+    };
+    expect(StimulusSchema.safeParse(stimulus).success).toBe(true);
+    expect(StimulusSchema.safeParse({ ...stimulus, id: '' }).success).toBe(
       false,
     );
   });

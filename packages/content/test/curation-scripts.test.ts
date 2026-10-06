@@ -113,7 +113,7 @@ describe('video curation scripts', () => {
         await mkdir(path.join(dir, 'units/1/topics'), { recursive: true });
         await writeFile(
           path.join(dir, 'course.yaml'),
-          `slug: ${slug}\ntitle: ${slug}\naccent: teal\nexam:\n  date: "2027-05-03"\n  session: morning\n  sourceUrl: https://example.com\nmockExam:\n  mcqCount: 60\n  minutes: 90\n  mcqWeight: 0.5\n  frq:\n    count: 6\n    minutes: 90\n    weight: 0.5\n  sourceUrl: https://example.com/mock\n  scoreBands:\n    - { minRatio: 0, score: 1 }\n    - { minRatio: 0.3, score: 2 }\n    - { minRatio: 0.45, score: 3 }\n    - { minRatio: 0.6, score: 4 }\n    - { minRatio: 0.75, score: 5 }\nunits:\n  - number: 1\n    title: Unit one\n`,
+          `slug: ${slug}\ntitle: ${slug}\naccent: teal\nexam:\n  date: "2027-05-03"\n  session: morning\n  sourceUrl: https://example.com\nmockExam:\n  sectionI:\n    weight: 0.5\n    parts:\n      - { id: section-i, kind: multiple-choice, questionCount: 60, minutes: 90 }\n  sectionII:\n    weight: 0.5\n    parts:\n      - id: section-ii\n        kind: free-response\n        minutes: 90\n        slots:\n          - { frqType: analyze-data, points: 4 }\n  sourceUrl: https://example.com/mock\n  scoreBands:\n    - { minRatio: 0, score: 1 }\n    - { minRatio: 0.3, score: 2 }\n    - { minRatio: 0.45, score: 3 }\n    - { minRatio: 0.6, score: 4 }\n    - { minRatio: 0.75, score: 5 }\nunits:\n  - number: 1\n    title: Unit one\n    examWeight: { min: 1, max: 2 }\n`,
         );
         await writeFile(
           path.join(dir, 'units/1/topics/1.1.yaml'),

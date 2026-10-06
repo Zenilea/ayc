@@ -7,13 +7,26 @@ exam:
   session: afternoon
   sourceUrl: "https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates"
 mockExam:
-  mcqCount: 60
-  minutes: 90
-  mcqWeight: 0.500
-  frq:
-    count: 6
-    minutes: 90
+  sectionI:
     weight: 0.5
+    parts:
+      - id: section-i
+        kind: multiple-choice
+        questionCount: 60
+        minutes: 90
+  sectionII:
+    weight: 0.5
+    parts:
+      - id: section-ii
+        kind: free-response
+        minutes: 90
+        slots:
+          - { frqType: interpret-experimental, points: 9 }
+          - { frqType: interpret-experimental-graphing, points: 9 }
+          - { frqType: scientific-investigation, points: 4 }
+          - { frqType: conceptual-analysis, points: 4 }
+          - { frqType: analyze-model, points: 4 }
+          - { frqType: analyze-data, points: 4 }
   sourceUrl: "https://apcentral.collegeboard.org/courses/ap-biology/exam"
   scoreBands:
     - { minRatio: 0, score: 1 }
@@ -24,25 +37,25 @@ mockExam:
 units:
   - number: 1
     title: "Chemistry of Life"
-    examWeight: "8-11%"
+    examWeight: { min: 8, max: 11 }
   - number: 2
     title: "Cell Structure and Function"
-    examWeight: "10-13%"
+    examWeight: { min: 10, max: 13 }
   - number: 3
     title: "Cellular Energetics"
-    examWeight: "12-16%"
+    examWeight: { min: 12, max: 16 }
   - number: 4
     title: "Cell Communication and Cell Cycle"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }
   - number: 5
     title: "Heredity"
-    examWeight: "8-11%"
+    examWeight: { min: 8, max: 11 }
   - number: 6
     title: "Gene Expression and Regulation"
-    examWeight: "12-16%"
+    examWeight: { min: 12, max: 16 }
   - number: 7
     title: "Natural Selection"
-    examWeight: "13-20%"
+    examWeight: { min: 13, max: 20 }
   - number: 8
     title: "Ecology"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }

@@ -5,6 +5,7 @@ import {
   ensureUser,
   schema,
   createMockExam,
+  advanceMockExamPart,
   activeMockExam,
   saveMockExamScore,
   listMockExams,
@@ -170,6 +171,45 @@ describe('PGlite database', () => {
       false,
     );
     expect(updated?.flags).toEqual([]);
+  });
+
+  it('advances one persisted mock part at a time and starts its deadline', async () => {
+    const user = await ensureUser('mock-parts@local');
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'calculus-bc',
+      length: 'half',
+      questionIds: ['calculus-bc-6.1-q01', 'calculus-bc-6.1-q02'],
+      frqQuestionIds: ['calculus-bc-6.1-q03'],
+      minutes: 31,
+      examPlan: [
+        {
+          section: 'mcq',
+          id: 'part-a',
+          minutes: 31,
+          questionIds: ['calculus-bc-6.1-q01'],
+        },
+        {
+          section: 'mcq',
+          id: 'part-b',
+          minutes: 19,
+          questionIds: ['calculus-bc-6.1-q02'],
+        },
+        {
+          section: 'frq',
+          id: 'part-a',
+          minutes: 15,
+          questionIds: ['calculus-bc-6.1-q03'],
+        },
+      ],
+    });
+    const next = await advanceMockExamPart(exam);
+    expect(next).toMatchObject({ partIndex: 1, section: 'mcq' });
+    expect(next?.deadlineAt?.getTime()).toBeGreaterThan(Date.now());
+    const frq = await advanceMockExamPart(next!);
+    expect(frq).toMatchObject({ partIndex: 2, section: 'frq' });
+    expect(frq?.frqDeadlineAt).toBeInstanceOf(Date);
+    expect(await advanceMockExamPart(frq!)).toBeUndefined();
   });
 
   it('claims a submitted FRQ that has no grade entry yet', async () => {

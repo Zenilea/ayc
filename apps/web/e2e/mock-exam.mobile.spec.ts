@@ -19,6 +19,15 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   const footer = page.locator('.fixed.inset-x-0.bottom-0');
   await expect(footer).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const timer = page
+    .getByRole('region', { name: 'Exam controls' })
+    .getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toBeVisible();
+  const timerBox = await timer.boundingBox();
+  expect(timerBox).not.toBeNull();
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  expect(timerBox!.y + timerBox!.height).toBeLessThanOrEqual(viewportHeight);
   await saveAfter(
     page,
     () => page.locator('input[type="radio"][value="A"]').check(),

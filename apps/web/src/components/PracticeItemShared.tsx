@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Math } from './Math';
+import { TutorMarkdown } from './TutorMarkdown';
 import type { Reveal } from '@/lib/practice-types';
 export type Located<T> = T & {
   course: string;
@@ -104,6 +105,23 @@ export function renderFrqStem(stem: string) {
         ))}
       </ol>
     </>
+  );
+}
+
+export function QuestionStimulus({
+  stimulus,
+}: {
+  stimulus?: { title: string; body: string };
+}) {
+  if (!stimulus) return null;
+  return (
+    <section
+      className="mb-4 rounded-control bg-soft p-4"
+      aria-label="Question stimulus"
+    >
+      <h3 className="mb-2 font-semibold">{stimulus.title}</h3>
+      <TutorMarkdown text={stimulus.body} />
+    </section>
   );
 }
 

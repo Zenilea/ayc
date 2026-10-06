@@ -33,7 +33,9 @@ export async function POST(
   if (!acceptsMockAnswer(exam.deadlineAt)) {
     return Response.json({ error: 'Exam is closed' }, { status: 400 });
   }
-  if (!exam.questionIds.includes(questionId))
+  const activeQuestionIds =
+    exam.examPlan?.[exam.partIndex]?.questionIds ?? exam.questionIds;
+  if (!activeQuestionIds.includes(questionId))
     return Response.json({ error: 'Unknown question' }, { status: 400 });
 
   const saved = await setMockExamFlag(user.id, id, questionId, flagged);

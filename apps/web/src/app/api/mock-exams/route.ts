@@ -8,6 +8,9 @@ import {
   mockExamExpired,
   mockExamSpec,
   pickByUnit,
+  pickMcqPart,
+  fillFrqSlots,
+  seededRandom,
   unseenQuestionIds,
 } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
@@ -44,7 +47,12 @@ export async function POST(request: Request) {
       ? current.frqDeadlineAt
       : (current?.deadlineAt ?? null);
   if (current && mockExamExpired(currentDeadline)) {
-    if (current.kind === 'mock' && current.section === 'mcq') {
+    if (
+      current.kind === 'mock' &&
+      (current.examPlan
+        ? current.partIndex + 1 < current.examPlan.length
+        : current.section === 'mcq')
+    ) {
       await advanceExpiredSection(current);
     } else {
       const result = await finishMockExam(user.id, current);
@@ -70,39 +78,83 @@ export async function POST(request: Request) {
     );
   const count = selectedUnit
     ? Math.min(devMockCount(request, normal), unitUsableCount)
-    : devMockCount(request, normal);
+    : spec && spec.sectionI.length > 1
+      ? normal
+      : devMockCount(request, normal);
   const mcqPool = selectedUnit
     ? mcqs.filter(
         (question) => unitOf(question.topicId) === selectedUnit.number,
       )
     : mcqs;
-  const questions = pickByUnit(
-    selectedUnit ? [selectedUnit] : bank.course.units,
-    mcqPool,
-    count,
-    seen,
-    { shuffleOutput: !selectedUnit },
-  );
+  const random = seededRandom(`${user.id}:${Date.now()}:${course}`);
+  const mcqPartQuestions =
+    spec && !selectedUnit
+      ? spec.sectionI.map((part) =>
+          part.kind === 'multiple-choice'
+            ? pickMcqPart(
+                bank.course.units,
+                mcqPool.filter((question) => question.kind === 'mcq'),
+                spec.sectionI.length === 1 ? count : (part.questionCount ?? 0),
+                part.calculator,
+                seen,
+                random,
+              )
+            : [],
+        )
+      : [];
+  const questions =
+    spec && !selectedUnit
+      ? mcqPartQuestions.flat()
+      : pickByUnit(
+          selectedUnit ? [selectedUnit] : bank.course.units,
+          mcqPool,
+          count,
+          seen,
+          { shuffleOutput: !selectedUnit },
+        );
   if (questions.length !== count)
     return Response.json(
       { error: 'Not enough multiple-choice questions' },
       { status: 400 },
     );
-  const frqs = spec
-    ? pickByUnit(
-        bank.course.units,
-        bank.all.filter((question) => question.kind === 'frq'),
-        spec.frqCount,
-        seen,
-      )
+  const usedFrqs = new Set(seen);
+  const frqPartQuestions = spec
+    ? spec.sectionII.map((part) => {
+        const selected =
+          fillFrqSlots(
+            part.slots,
+            bank.all.filter((question) => question.kind === 'frq'),
+            usedFrqs,
+            random,
+          ) ?? [];
+        selected.forEach((question) => usedFrqs.add(question.id));
+        return selected;
+      })
     : [];
+  const frqs = frqPartQuestions.flat();
   const frqCount = spec?.frqCount ?? 0;
   if (kind === 'mock' && frqs.length !== frqCount)
     return Response.json(
       { error: 'Not enough free-response questions' },
       { status: 400 },
     );
-  const minutes = spec?.mcqMinutes ?? null;
+  const examPlan = spec
+    ? [
+        ...spec.sectionI.map((part, index) => ({
+          section: 'mcq' as const,
+          id: part.id,
+          minutes: part.minutes,
+          questionIds: mcqPartQuestions[index]!.map((question) => question.id),
+        })),
+        ...spec.sectionII.map((part, index) => ({
+          section: 'frq' as const,
+          id: part.id,
+          minutes: part.minutes,
+          questionIds: frqPartQuestions[index]!.map((question) => question.id),
+        })),
+      ]
+    : undefined;
+  const minutes = spec?.sectionI[0]?.minutes ?? null;
   const exam = await createMockExam({
     userId: user.id,
     course,
@@ -111,8 +163,9 @@ export async function POST(request: Request) {
     length: kind === 'mock' ? length : 'full',
     questionIds: questions.map((q) => q.id),
     minutes,
-    frqMinutes: spec?.frqMinutes ?? null,
+    frqMinutes: spec?.sectionII[0]?.minutes ?? null,
     frqQuestionIds: frqs.map((question) => question.id),
+    examPlan,
   });
   return Response.json({ id: exam.id, resumed: false }, { status: 201 });
 }

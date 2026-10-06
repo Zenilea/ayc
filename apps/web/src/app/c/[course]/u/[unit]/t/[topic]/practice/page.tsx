@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import {
   getCourse,
   getQuestions,
+  getStimuli,
   getTopic,
   getTopics,
   getUnit,
@@ -28,6 +29,7 @@ export default async function PracticePage({
   const topic = course && (await getTopic(course, id));
   if (!course || !unit || !topic || unitOf(id) !== unit.number) notFound();
   const questions = await getQuestions(course, topic.id);
+  const stimuli = await getStimuli(course);
   const unitTopics = await getTopics(course, unit.number);
   const topicIndex = unitTopics.findIndex((item) => item.id === topic.id);
   const nextTopic = unitTopics[topicIndex + 1];
@@ -107,6 +109,7 @@ export default async function PracticePage({
         course={course.slug}
         unitNumber={unit.number}
         questions={questions}
+        stimuli={stimuli}
         resumed={resumed}
       />
     </div>

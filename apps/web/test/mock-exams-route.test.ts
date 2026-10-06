@@ -5,6 +5,54 @@ vi.mock('next/server', async (importOriginal) => {
   return { ...actual, after: vi.fn() };
 });
 
+vi.mock('@ayc/content', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ayc/content')>();
+  return {
+    ...actual,
+    getQuestionBank: async (course: string | import('@ayc/content').Course) => {
+      const bank = await actual.getQuestionBank(course);
+      if (
+        !bank ||
+        (typeof course === 'string' ? course : course.slug) !== 'biology'
+      )
+        return bank;
+      const fixtureTypes = [
+        ['interpret-experimental', 9],
+        ['interpret-experimental-graphing', 9],
+        ['scientific-investigation', 4],
+        ['conceptual-analysis', 4],
+        ['analyze-model', 4],
+        ['analyze-data', 4],
+      ] as const;
+      const fixtures = fixtureTypes.map(([frqType, points], index) => ({
+        id: `biology-1.1-q${String(index + 90).padStart(2, '0')}`,
+        topicId: '1.1',
+        kind: 'frq' as const,
+        frqType,
+        stem: 'Practice question (a) describe the evidence.',
+        rubric: [
+          {
+            points,
+            criterion: 'Describe the evidence',
+            scoringNotes: {
+              acceptable: ['Uses relevant evidence.'],
+              unacceptable: ['Gives no evidence.'],
+            },
+          },
+        ],
+        difficulty: 2 as const,
+        source: 'generated' as const,
+      }));
+      const all = [...bank.all, ...fixtures];
+      return {
+        all,
+        byId: new Map(all.map((question) => [question.id, question])),
+        stimuli: bank.stimuli,
+      };
+    },
+  };
+});
+
 import {
   claimMockExam,
   createMockExam,
@@ -190,7 +238,7 @@ describe('mock exam routes', () => {
       }),
       { params: Promise.resolve({ id: data.id }) },
     );
-    expect(frqSave.status).toBe(200);
+    expect(frqSave.status, await frqSave.clone().text()).toBe(200);
     expect(
       (await mockExamById(owner.id, data.id))?.frqAnswers[frqId],
     ).toContain('relevant process');

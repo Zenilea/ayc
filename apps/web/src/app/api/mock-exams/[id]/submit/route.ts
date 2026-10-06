@@ -5,6 +5,7 @@ import { finishMockExam } from '@/lib/mock-exam-submit';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
 import { advanceExpiredSection } from '@/lib/mock-exam-sections';
 import { mockExamSubmitRequestSchema, uuidSchema } from '@/lib/api-schemas';
+import { advanceMockExamPart } from '@ayc/db';
 
 export async function POST(
   request: Request,
@@ -31,6 +32,29 @@ export async function POST(
       { error: 'Exam section has changed' },
       { status: 409 },
     );
+  if (exam.kind === 'mock' && exam.examPlan) {
+    if (exam.partIndex + 1 < exam.examPlan.length) {
+      const next = await advanceMockExamPart(exam);
+      if (next)
+        return Response.json({
+          ok: true,
+          section: next.section,
+          partIndex: next.partIndex,
+          deadlineAt:
+            next.section === 'frq' ? next.frqDeadlineAt : next.deadlineAt,
+        });
+      const latest = await mockExamById(user.id, id);
+      if (latest && latest.partIndex > exam.partIndex)
+        return Response.json({
+          ok: true,
+          section: latest.section,
+          partIndex: latest.partIndex,
+          deadlineAt:
+            latest.section === 'frq' ? latest.frqDeadlineAt : latest.deadlineAt,
+        });
+      return Response.json({ error: 'Exam part changed' }, { status: 409 });
+    }
+  }
   if (exam.kind === 'mock' && exam.section === 'mcq') {
     const advanced = await advanceExpiredSection(exam, true);
     const updated =

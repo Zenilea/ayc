@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Math } from './Math';
+import { QuestionStimulus } from './PracticeItemShared';
 import {
   displayedOptionLetter,
   translateOptionReferences,
@@ -139,6 +140,7 @@ export function McqItem({
           onReported={onReported}
         />
       </div>
+      <QuestionStimulus stimulus={question.stimulus} />
       <p
         id={`${question.id}-stem`}
         className="mb-4 text-base font-semibold leading-7"

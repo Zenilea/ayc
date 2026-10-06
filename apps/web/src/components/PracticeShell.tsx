@@ -9,15 +9,17 @@ export function PracticeShell({
   course,
   unitNumber,
   questions,
+  stimuli,
   resumed,
 }: {
   topic: Topic;
   course: string;
   unitNumber: number;
   questions: Question[];
+  stimuli: { id: string; title: string; body: string }[];
   resumed: ResumedAnswer[];
 }) {
-  const usable = usableQuestions(questions);
+  const usable = usableQuestions(questions, stimuli);
   return (
     <div className="space-y-8">
       <section aria-labelledby="practice-set-heading">

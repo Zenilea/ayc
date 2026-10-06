@@ -3,6 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { TutorMarkdown } from './TutorMarkdown';
 
 describe('TutorMarkdown', () => {
+  it('renders GFM tables with accessible column headers and inline math', () => {
+    const html = renderToStaticMarkup(
+      <TutorMarkdown
+        text={'| Time | Count |\n| --- | ---: |\n| $t=1$ | 12 |'}
+      />,
+    );
+    expect(html).toContain('<table');
+    expect(html).toContain('scope="col"');
+    expect(html).toContain('Time');
+    expect(html).toContain('Count');
+    expect(html).toContain('12');
+  });
   it('renders the supported safe subset and preserves math for the Math component', () => {
     const html = renderToStaticMarkup(
       <TutorMarkdown

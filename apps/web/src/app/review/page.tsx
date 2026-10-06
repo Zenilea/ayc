@@ -45,6 +45,7 @@ export default async function ReviewPage() {
             stem: question.stem,
             difficulty: question.difficulty,
             kind: 'mcq',
+            ...(question.stimulus ? { stimulus: question.stimulus } : {}),
             options: question.options.map(({ key, text }) => ({ key, text })),
           },
         };

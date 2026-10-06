@@ -12,6 +12,7 @@ type BaseItem = {
   id: string;
   stem: string;
   difficulty: number;
+  stimulus?: { title: string; body: string };
 };
 
 export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[] };

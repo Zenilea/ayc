@@ -6,6 +6,7 @@ import {
   CourseSchema,
   TopicSchema,
   QuestionSchema,
+  StimulusSchema,
   assertUniqueFlashcardIds,
   checkMultipleChoiceStyle,
   longestCorrectOptionShare,
@@ -108,7 +109,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     }
     assertUniqueFlashcardIds(courseTopics);
     let questions = 0;
-    const courseQuestions = [];
+    const courseQuestions: Question[] = [];
     const qdir = path.join(questionsRoot, course.slug);
     try {
       for (const file of (await readdir(qdir)).filter((f) =>
@@ -165,6 +166,211 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
           `${course.slug}: ${finding.questionId}${option}: ${finding.rule}`,
         );
       }
+    }
+    const stimulusFile = path.join(qdir, 'stimuli.json');
+    let stimuli: { id: string; title: string; body: string }[] = [];
+    try {
+      const value: unknown = JSON.parse(await readFile(stimulusFile, 'utf8'));
+      if (!Array.isArray(value))
+        throw new Error('stimuli.json must contain an array');
+      stimuli = value.map((item) => StimulusSchema.parse(item));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        failed = true;
+        console.error(
+          `${course.slug}: invalid stimuli catalog: ${String(error)}`,
+        );
+      }
+    }
+    const stimulusIds = new Set(stimuli.map((stimulus) => stimulus.id));
+    const stimulusById = new Map(
+      stimuli.map((stimulus) => [stimulus.id, stimulus]),
+    );
+    const usedStimuli = new Set<string>();
+    const stimulusGroups = new Map<string, Question[]>();
+    let missingCalculatorFlags = 0;
+    let missingFictionalPsychSummaries = 0;
+    for (const question of courseQuestions) {
+      if (question.stimulusId) {
+        usedStimuli.add(question.stimulusId);
+        if (question.kind === 'mcq') {
+          stimulusGroups.set(question.stimulusId, [
+            ...(stimulusGroups.get(question.stimulusId) ?? []),
+            question,
+          ]);
+        }
+      }
+      if (
+        question.kind === 'frq' &&
+        question.frqType &&
+        !course.mockExam.sectionII.parts.some(
+          (part) =>
+            part.kind === 'free-response' &&
+            part.slots.some((slot) => slot.frqType === question.frqType),
+        )
+      ) {
+        failed = true;
+        console.error(
+          `${course.slug}: FRQ ${question.id} uses type ${question.frqType} outside its exam format`,
+        );
+      }
+      if (question.kind === 'mcq') {
+        const calculatorValid =
+          course.slug === 'calculus-bc'
+            ? question.calculator === 'none' ||
+              question.calculator === 'required'
+            : question.calculator === undefined;
+        if (!calculatorValid) missingCalculatorFlags++;
+      } else if (
+        question.kind === 'frq' &&
+        (question.frqType === 'article-analysis' ||
+          question.frqType === 'evidence-based') &&
+        !/practice summary of a fictional study/i.test(
+          `${question.stem}\n${stimulusById.get(question.stimulusId ?? '')?.body ?? ''}`,
+        )
+      ) {
+        missingFictionalPsychSummaries++;
+      }
+    }
+    for (const id of stimulusIds) {
+      if (!id.startsWith(`${course.slug}-`)) {
+        failed = true;
+        console.error(
+          `${course.slug}: stimulus ${id} must use its course slug`,
+        );
+      }
+      if (!usedStimuli.has(id)) {
+        failed = true;
+        console.error(`${course.slug}: unused stimulus ${id}`);
+      }
+    }
+    for (const id of usedStimuli) {
+      if (!stimulusIds.has(id)) {
+        failed = true;
+        console.error(`${course.slug}: unknown stimulus ${id}`);
+      }
+    }
+    for (const [id, group] of stimulusGroups) {
+      const invalidSet =
+        course.slug === 'calculus-bc'
+          ? group.length > 1
+          : group.length < 2 || group.length > 5;
+      if (invalidSet) {
+        failed = true;
+        console.error(
+          `${course.slug}: stimulus set ${id} has ${group.length} items; sets must contain 2-5 items (singletons are Calculus-only)`,
+        );
+      }
+    }
+    const partSlots = course.mockExam.sectionII.parts.flatMap((part) =>
+      part.kind === 'free-response' ? part.slots : [],
+    );
+    const shortages = new Map<string, number>();
+    for (const slot of partSlots) {
+      const available = courseQuestions.filter(
+        (question) =>
+          question.kind === 'frq' &&
+          question.frqType === slot.frqType &&
+          question.rubric.reduce((sum, item) => sum + item.points, 0) ===
+            slot.points,
+      ).length;
+      shortages.set(
+        slot.frqType,
+        Math.max(
+          shortages.get(slot.frqType) ?? 0,
+          partSlots.filter((item) => item.frqType === slot.frqType).length -
+            available,
+        ),
+      );
+    }
+    const fullMcqParts = course.mockExam.sectionI.parts.filter(
+      (part) => part.kind === 'multiple-choice',
+    );
+    const requiredFlags = fullMcqParts
+      .filter((part) => part.calculator)
+      .map((part) => part.calculator);
+    const calculatorShortage = requiredFlags.some(
+      (flag) =>
+        courseQuestions.filter(
+          (question) => question.kind === 'mcq' && question.calculator === flag,
+        ).length <
+        fullMcqParts
+          .filter((part) => part.calculator === flag)
+          .reduce((sum, part) => sum + part.questionCount, 0),
+    );
+    const typedShortage = [...shortages.values()].some(
+      (shortage) => shortage > 0,
+    );
+    const fullMcqCount = fullMcqParts.reduce(
+      (sum, part) => sum + part.questionCount,
+      0,
+    );
+    const requiredSetCount =
+      {
+        biology: 4,
+        'physics-1': 3,
+        psychology: 4,
+        'calculus-bc': 0,
+      }[course.slug] ?? 0;
+    const stimulusSets = [...stimulusGroups.values()].filter(
+      (group) => group.length > 1,
+    );
+    const stimulusSetShortage = stimulusSets.length < requiredSetCount;
+    const minimumSetItems = stimulusSets
+      .slice(0, requiredSetCount)
+      .reduce((sum, group) => sum + group.length, 0);
+    const discreteNeed = fullMcqCount - minimumSetItems;
+    const discreteCount = courseQuestions.filter(
+      (question) => question.kind === 'mcq' && !question.stimulusId,
+    ).length;
+    const discreteShortage = discreteCount < discreteNeed;
+    const mockFactors = [
+      ...partSlots.map((slot) => {
+        const available = courseQuestions.filter(
+          (question) =>
+            question.kind === 'frq' && question.frqType === slot.frqType,
+        ).length;
+        const needed = partSlots.filter(
+          (item) => item.frqType === slot.frqType,
+        ).length;
+        return needed
+          ? Math.floor(available / needed)
+          : Number.MAX_SAFE_INTEGER;
+      }),
+      ...[...new Set(requiredFlags)].map((flag) => {
+        const available = courseQuestions.filter(
+          (question) => question.kind === 'mcq' && question.calculator === flag,
+        ).length;
+        const needed = fullMcqParts
+          .filter((part) => part.calculator === flag)
+          .reduce((sum, part) => sum + part.questionCount, 0);
+        return Math.floor(available / needed);
+      }),
+      Math.floor(discreteCount / Math.max(1, discreteNeed)),
+      requiredSetCount
+        ? Math.floor(stimulusSets.length / requiredSetCount)
+        : Number.MAX_SAFE_INTEGER,
+    ];
+    const distinctMocks = Math.min(...mockFactors);
+    console.log(
+      `${course.title}: bank supports ${distinctMocks} distinct full mocks`,
+    );
+    if (
+      typedShortage ||
+      calculatorShortage ||
+      discreteShortage ||
+      stimulusSetShortage
+    ) {
+      // TODO(content workstreams BIO/CALC/PHYS/PSYCH): add typed FRQs, calculator flags and stimulus sets before this becomes blocking.
+      console.warn(
+        `${course.slug}: mock bank capacity incomplete: typed FRQ shortage ${typedShortage}, missing calculator flags ${missingCalculatorFlags}, calculator split shortage ${calculatorShortage}, stimulus-set shortage ${stimulusSetShortage}, discrete-item shortage ${discreteShortage}`,
+      );
+    }
+    if (missingFictionalPsychSummaries > 0) {
+      // TODO(content workstream PSYCH): write source summaries as fictional practice studies.
+      console.warn(
+        `${course.slug}: ${missingFictionalPsychSummaries} typed FRQs need the fictional-study notice`,
+      );
     }
     rows.push({
       course: course.title,

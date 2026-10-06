@@ -7,13 +7,22 @@ exam:
   session: afternoon
   sourceUrl: "https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates"
 mockExam:
-  mcqCount: 75
-  minutes: 90
-  mcqWeight: 0.667
-  frq:
-    count: 2
-    minutes: 70
+  sectionI:
+    weight: 0.667
+    parts:
+      - id: section-i
+        kind: multiple-choice
+        questionCount: 75
+        minutes: 90
+  sectionII:
     weight: 0.333
+    parts:
+      - id: section-ii
+        kind: free-response
+        minutes: 70
+        slots:
+          - { frqType: article-analysis, points: 7 }
+          - { frqType: evidence-based, points: 7 }
   sourceUrl: "https://apcentral.collegeboard.org/courses/ap-psychology/exam"
   scoreBands:
     - { minRatio: 0, score: 1 }
@@ -24,16 +33,16 @@ mockExam:
 units:
   - number: 1
     title: "Biological Bases of Behavior"
-    examWeight: "15-25%"
+    examWeight: { min: 15, max: 25 }
   - number: 2
     title: "Cognition"
-    examWeight: "15-25%"
+    examWeight: { min: 15, max: 25 }
   - number: 3
     title: "Development and Learning"
-    examWeight: "15-25%"
+    examWeight: { min: 15, max: 25 }
   - number: 4
     title: "Social Psychology and Personality"
-    examWeight: "15-25%"
+    examWeight: { min: 15, max: 25 }
   - number: 5
     title: "Mental and Physical Health"
-    examWeight: "15-25%"
+    examWeight: { min: 15, max: 25 }

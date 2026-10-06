@@ -1,4 +1,4 @@
-import { getQuestions } from '@ayc/content';
+import { getQuestions, getStimuli, type Question } from '@ayc/content';
 import { ensureCard, findCard, saveSchedule, type AycDb } from '@ayc/db';
 import { schedule, type Card, type Rating } from './scheduler';
 
@@ -75,7 +75,16 @@ export async function cardQuestion(card: {
   course: string;
   topicId: string;
   questionId: string;
-}) {
+}): Promise<
+  (Question & { stimulus?: { title: string; body: string } }) | null
+> {
   const questions = await getQuestions(card.course, card.topicId);
-  return questions.find((question) => question.id === card.questionId) ?? null;
+  const question = questions.find((item) => item.id === card.questionId);
+  if (!question) return null;
+  const stimulus = (await getStimuli(card.course)).find(
+    (item) => item.id === question.stimulusId,
+  );
+  return stimulus
+    ? { ...question, stimulus: { title: stimulus.title, body: stimulus.body } }
+    : question;
 }

@@ -3,7 +3,12 @@ import { z } from 'zod';
 export const UnitSchema = z.object({
   number: z.number().int().positive(),
   title: z.string().min(1),
-  examWeight: z.string().optional(),
+  examWeight: z
+    .object({
+      min: z.number().min(0).max(100),
+      max: z.number().min(0).max(100),
+    })
+    .refine((range) => range.min <= range.max),
 });
 /** A real calendar date written YYYY-MM-DD; "2027-02-30" must fail rather than roll over. */
 const isoDate = z
@@ -27,16 +32,49 @@ export const ExamSchema = z.object({
   session: z.enum(['morning', 'afternoon']),
   sourceUrl: z.string().url(),
 });
+const FrqTypeSchema = z.enum([
+  'interpret-experimental',
+  'interpret-experimental-graphing',
+  'scientific-investigation',
+  'conceptual-analysis',
+  'analyze-model',
+  'analyze-data',
+  'mathematical-routines',
+  'translation-between-representations',
+  'experimental-design-analysis',
+  'qualitative-quantitative-translation',
+  'calculator-active',
+  'no-calculator',
+  'article-analysis',
+  'evidence-based',
+]);
+const FrqSlotSchema = z.object({
+  frqType: FrqTypeSchema,
+  points: z.number().int().positive(),
+});
+const ExamPartSchema = z.discriminatedUnion('kind', [
+  z.object({
+    id: z.string().min(1),
+    kind: z.literal('multiple-choice'),
+    questionCount: z.number().int().positive(),
+    minutes: z.number().int().positive(),
+    calculator: z.enum(['none', 'required']).optional(),
+  }),
+  z.object({
+    id: z.string().min(1),
+    kind: z.literal('free-response'),
+    minutes: z.number().int().positive(),
+    slots: z.array(FrqSlotSchema).min(1),
+  }),
+]);
+const ExamSectionSchema = z.object({
+  weight: z.number().positive().max(1),
+  parts: z.array(ExamPartSchema).min(1),
+});
 export const MockExamSchema = z
   .object({
-    mcqCount: z.number().int().positive(),
-    minutes: z.number().int().positive(),
-    mcqWeight: z.number().positive().max(1),
-    frq: z.object({
-      count: z.number().int().positive(),
-      minutes: z.number().int().positive(),
-      weight: z.number().positive().max(1),
-    }),
+    sectionI: ExamSectionSchema,
+    sectionII: ExamSectionSchema,
     sourceUrl: z.string().url(),
     scoreBands: z
       .array(
@@ -72,22 +110,101 @@ export const MockExamSchema = z
       }),
   })
   .superRefine((exam, ctx) => {
-    if (Math.abs(exam.mcqWeight + exam.frq.weight - 1) > 0.0001) {
+    if (Math.abs(exam.sectionI.weight + exam.sectionII.weight - 1) > 0.0001) {
       ctx.addIssue({
         code: 'custom',
-        path: ['frq', 'weight'],
-        message: 'MCQ and FRQ weights must sum to 1',
+        path: ['sectionII', 'weight'],
+        message: 'Section weights must sum to 1',
       });
     }
   });
-export const CourseSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9-]+$/),
-  title: z.string().min(1),
-  accent: z.enum(['teal', 'green', 'indigo', 'coral']),
-  exam: ExamSchema,
-  mockExam: MockExamSchema,
-  units: z.array(UnitSchema),
-});
+export const CourseSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string().min(1),
+    accent: z.enum(['teal', 'green', 'indigo', 'coral']),
+    exam: ExamSchema,
+    mockExam: MockExamSchema,
+    units: z.array(UnitSchema),
+  })
+  .superRefine((course, ctx) => {
+    const frqTypesByCourse: Record<string, string[]> = {
+      biology: [
+        'interpret-experimental',
+        'interpret-experimental-graphing',
+        'scientific-investigation',
+        'conceptual-analysis',
+        'analyze-model',
+        'analyze-data',
+      ],
+      'physics-1': [
+        'mathematical-routines',
+        'translation-between-representations',
+        'experimental-design-analysis',
+        'qualitative-quantitative-translation',
+      ],
+      'calculus-bc': ['calculator-active', 'no-calculator'],
+      psychology: ['article-analysis', 'evidence-based'],
+    };
+    course.mockExam.sectionI.parts.forEach((part, index) => {
+      if (part.kind !== 'multiple-choice') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mockExam', 'sectionI', 'parts', index, 'kind'],
+          message: 'Section I must contain multiple-choice parts',
+        });
+      }
+      if (
+        course.slug === 'calculus-bc' &&
+        part.kind === 'multiple-choice' &&
+        !part.calculator
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mockExam', 'sectionI', 'parts', index, 'calculator'],
+          message: 'Calculus BC parts require an explicit calculator rule',
+        });
+      }
+      if (
+        course.slug !== 'calculus-bc' &&
+        part.kind === 'multiple-choice' &&
+        part.calculator
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mockExam', 'sectionI', 'parts', index, 'calculator'],
+          message: 'Only Calculus BC parts use calculator flags',
+        });
+      }
+    });
+    course.mockExam.sectionII.parts.forEach((part, index) => {
+      if (part.kind !== 'free-response') {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mockExam', 'sectionII', 'parts', index, 'kind'],
+          message: 'Section II must contain free-response parts',
+        });
+        return;
+      }
+      part.slots.forEach((slot, slotIndex) => {
+        if (!frqTypesByCourse[course.slug]?.includes(slot.frqType)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [
+              'mockExam',
+              'sectionII',
+              'parts',
+              index,
+              'slots',
+              slotIndex,
+              'frqType',
+            ],
+            message: `FRQ type ${slot.frqType} does not belong to ${course.slug}`,
+          });
+        }
+      });
+    });
+  });
 const FlashcardSchema = z.object({
   id: z.string().regex(/^\d+\.\d+-[a-z0-9]+$/),
   front: z.string().min(1).max(200),
@@ -137,6 +254,10 @@ const QuestionBaseSchema = z.object({
   stem: z.string().min(1),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   source: z.enum(['generated', 'official-link']),
+  stimulusId: z
+    .string()
+    .regex(/^[a-z0-9-]+-s\d+$/)
+    .optional(),
 });
 const McqOptionSchema = z.object({
   key: z.string(),
@@ -144,197 +265,115 @@ const McqOptionSchema = z.object({
   rationale: z.string(),
 });
 const RubricCriterionSchema = z.object({
-  points: z.number(),
+  points: z.number().int().positive(),
   criterion: z.string(),
   scoringNotes: z
     .object({
-      acceptable: z.array(z.string().min(1)),
-      unacceptable: z.array(z.string().min(1)),
+      acceptable: z.array(z.string().min(1)).min(1),
+      unacceptable: z.array(z.string().min(1)).min(1),
     })
     .optional(),
 });
+const frqPoints: Record<string, number> = {
+  'interpret-experimental': 9,
+  'interpret-experimental-graphing': 9,
+  'scientific-investigation': 4,
+  'conceptual-analysis': 4,
+  'analyze-model': 4,
+  'analyze-data': 4,
+  'mathematical-routines': 10,
+  'translation-between-representations': 12,
+  'experimental-design-analysis': 10,
+  'qualitative-quantitative-translation': 8,
+  'calculator-active': 9,
+  'no-calculator': 9,
+  'article-analysis': 7,
+  'evidence-based': 7,
+};
 
 export const QuestionSchema = z.discriminatedUnion('kind', [
   QuestionBaseSchema.extend({
     kind: z.literal('mcq'),
-    options: z.array(McqOptionSchema).min(1),
+    options: z.array(McqOptionSchema).min(2),
     answer: z.string().min(1),
+    calculator: z.enum(['none', 'required']).optional(),
+  }).superRefine((question, ctx) => {
+    const keys = question.options.map((option) => option.key);
+    if (new Set(keys).size !== keys.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['options'],
+        message: 'Multiple-choice option keys must be unique',
+      });
+    }
+    if (!question.options.some((option) => option.key === question.answer))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer'],
+        message: 'Answer must match an option key',
+      });
   }),
   QuestionBaseSchema.extend({
     kind: z.literal('frq'),
     rubric: z.array(RubricCriterionSchema).min(1),
+    frqType: z
+      .enum([
+        'interpret-experimental',
+        'interpret-experimental-graphing',
+        'scientific-investigation',
+        'conceptual-analysis',
+        'analyze-model',
+        'analyze-data',
+        'mathematical-routines',
+        'translation-between-representations',
+        'experimental-design-analysis',
+        'qualitative-quantitative-translation',
+        'calculator-active',
+        'no-calculator',
+        'article-analysis',
+        'evidence-based',
+      ])
+      .optional(),
+  }).superRefine((question, ctx) => {
+    if (!question.frqType) return;
+    if (!/\(a\)[\s\S]*\(b\)/i.test(question.stem)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['stem'],
+        message: 'Typed FRQ stems must include labelled parts (a) and (b)',
+      });
+    }
+    const points = frqPoints[question.frqType];
+    if (
+      question.rubric.reduce((sum, criterion) => sum + criterion.points, 0) !==
+      points
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['rubric'],
+        message: `Rubric points must sum to ${points} for ${question.frqType}`,
+      });
+    question.rubric.forEach((criterion, index) => {
+      if (!criterion.scoringNotes)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['rubric', index, 'scoringNotes'],
+          message: 'Typed FRQs require scoring notes for every criterion',
+        });
+    });
   }),
 ]);
+export const StimulusSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+-s\d+$/),
+  title: z.string().min(1),
+  body: z.string().min(1),
+});
 export type Course = z.infer<typeof CourseSchema>;
 export type Exam = z.infer<typeof ExamSchema>;
 export type MockExam = z.infer<typeof MockExamSchema>;
 export type Unit = z.infer<typeof UnitSchema>;
 export type Topic = z.infer<typeof TopicSchema>;
 export type Question = z.infer<typeof QuestionSchema>;
+export type Stimulus = z.infer<typeof StimulusSchema>;
 
-export type LongestCorrectOptionShare = {
-  longestCorrect: number;
-  multipleChoice: number;
-  share: number;
-};
-
-/** Measures how often the keyed answer is uniquely longer than every distractor. */
-export function longestCorrectOptionShare(
-  questions: Question[],
-): LongestCorrectOptionShare {
-  const multipleChoice = questions.filter(
-    (question) => question.kind === 'mcq',
-  );
-  const longestCorrect = multipleChoice.filter((question) => {
-    const options = question.options;
-    const correct = options.find((option) => option.key === question.answer);
-    return (
-      correct !== undefined &&
-      options.every(
-        (option) =>
-          option === correct || option.text.length < correct.text.length,
-      )
-    );
-  }).length;
-  return {
-    longestCorrect,
-    multipleChoice: multipleChoice.length,
-    share: multipleChoice.length ? longestCorrect / multipleChoice.length : 0,
-  };
-}
-
-export type MultipleChoiceStyleFinding = {
-  questionId: string;
-  optionKey?: string;
-  rule:
-    | 'rationale-prefix'
-    | 'rationale-lowercase'
-    | 'option-capitalization'
-    | 'option-punctuation';
-};
-
-export type MultipleChoiceStyleReport = {
-  multipleChoice: number;
-  rationalePrefixFailures: number;
-  rationaleLowercaseStarts: number;
-  mixedCapitalization: number;
-  mixedTerminalPunctuation: number;
-  findings: MultipleChoiceStyleFinding[];
-};
-
-function isAllowedRationaleStart(text: string): boolean {
-  if (text.startsWith('$')) return true;
-  const characters = Array.from(text);
-  const first = characters[0];
-  if (!first || !/^\p{Ll}$/u.test(first)) return true;
-
-  const word = text.match(/^\p{L}+/u)?.[0] ?? '';
-  const internalCapital = Array.from(word).some(
-    (character, index) => index > 0 && /^\p{Lu}$/u.test(character),
-  );
-  const singleVariable =
-    characters.length > 1 && !/^\p{L}$/u.test(characters[1]!);
-  return internalCapital || singleVariable;
-}
-
-function isCapitalizedOrLowercase(
-  text: string,
-): 'capitalized' | 'lowercase' | null {
-  const firstLetter = text.match(/\p{L}/u)?.[0];
-  if (!firstLetter) return null;
-  if (/^\p{Lu}$/u.test(firstLetter)) return 'capitalized';
-  if (/^\p{Ll}$/u.test(firstLetter)) return 'lowercase';
-  return null;
-}
-
-/** Enforces consistent answer feedback and parallel option presentation in MCQs. */
-export function checkMultipleChoiceStyle(
-  questions: Question[],
-): MultipleChoiceStyleReport {
-  const multipleChoice = questions.filter(
-    (question) => question.kind === 'mcq',
-  );
-  const findings: MultipleChoiceStyleFinding[] = [];
-  let rationalePrefixFailures = 0;
-  let rationaleLowercaseStarts = 0;
-  let mixedCapitalization = 0;
-  let mixedTerminalPunctuation = 0;
-
-  for (const question of multipleChoice) {
-    const options = question.options;
-    for (const option of options) {
-      const expectedPrefix =
-        option.key === question.answer ? 'Correct: ' : 'Not quite: ';
-      if (!option.rationale.startsWith(expectedPrefix)) {
-        rationalePrefixFailures++;
-        findings.push({
-          questionId: question.id,
-          optionKey: option.key,
-          rule: 'rationale-prefix',
-        });
-        continue;
-      }
-      if (
-        isAllowedRationaleStart(option.rationale.slice(expectedPrefix.length))
-      )
-        continue;
-      rationaleLowercaseStarts++;
-      findings.push({
-        questionId: question.id,
-        optionKey: option.key,
-        rule: 'rationale-lowercase',
-      });
-    }
-
-    const proseOptions = options.filter(
-      (option) => !option.text.trimStart().startsWith('$'),
-    );
-    const cases = new Set(
-      proseOptions
-        .map((option) => isCapitalizedOrLowercase(option.text))
-        .filter((value) => value !== null),
-    );
-    if (cases.size > 1) {
-      mixedCapitalization++;
-      findings.push({
-        questionId: question.id,
-        rule: 'option-capitalization',
-      });
-    }
-
-    const punctuation = new Set(
-      proseOptions.map((option) => /[.!?]$/.test(option.text.trimEnd())),
-    );
-    if (punctuation.size > 1) {
-      mixedTerminalPunctuation++;
-      findings.push({
-        questionId: question.id,
-        rule: 'option-punctuation',
-      });
-    }
-  }
-
-  return {
-    multipleChoice: multipleChoice.length,
-    rationalePrefixFailures,
-    rationaleLowercaseStarts,
-    mixedCapitalization,
-    mixedTerminalPunctuation,
-    findings,
-  };
-}
-
-/** Checks the course-wide part of the flashcard ID contract after topic parsing. */
-export function assertUniqueFlashcardIds(topics: Topic[]): void {
-  const ids = new Set<string>();
-  for (const topic of topics)
-    for (const card of topic.flashcards ?? []) {
-      if (!card.id.startsWith(`${topic.id}-`))
-        throw new Error(
-          `Flashcard id ${card.id} must start with topic ${topic.id}`,
-        );
-      if (ids.has(card.id))
-        throw new Error(`Duplicate flashcard id ${card.id}`);
-      ids.add(card.id);
-    }
-}
+export * from './quality-checks';

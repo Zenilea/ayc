@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MockExamNavigation } from '@/components/MockExamNavigation';
 import { MockExamFrqSection } from '@/components/MockExamFrqSection';
+import {
+  QuestionStimulus,
+  renderFrqStem,
+} from '@/components/PracticeItemShared';
 import { useRouter } from 'next/navigation';
 import { useSequencedSaves } from '@/lib/use-sequenced-saves';
 import {
@@ -18,6 +22,7 @@ type Question = {
   difficulty: 1 | 2 | 3;
   kind: 'mcq';
   options: { key: string; text: string }[];
+  stimulus?: { title: string; body: string };
 };
 type ExamState = {
   id: string;
@@ -34,6 +39,10 @@ type ExamState = {
   deadlineAt: string | Date | null;
   startedAt: string | Date;
   serverNow: string | Date;
+  partLabel?: string;
+  hasNextPart?: boolean;
+  hasNextInSection?: boolean;
+  nextPartLabel?: string;
 };
 
 export function MockExamTaker({
@@ -72,7 +81,7 @@ export function MockExamTaker({
   const remaining = currentDeadline
     ? remainingMockTime(currentDeadline, exam.serverNow, elapsedMs)
     : Number.POSITIVE_INFINITY;
-  const unanswered = exam.questions.length - Object.keys(answers).length;
+  const unanswered = exam.questions.filter((item) => !answers[item.id]).length;
   const label = useMemo(
     () =>
       `${Math.floor(remaining / 60000)}:${String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0')}`,
@@ -138,7 +147,7 @@ export function MockExamTaker({
       });
       if (!response.ok) throw new Error('Submit request failed');
       const result = await response.json();
-      if (result.section === 'frq') {
+      if (result.section && !result.submitted) {
         submitted.current = false;
         router.refresh();
         return;
@@ -160,10 +169,13 @@ export function MockExamTaker({
     return (
       <MockExamFrqSection
         question={frqQuestion}
+        hasNextPart={exam.hasNextInSection ?? false}
+        continueLabel={`Continue to ${exam.nextPartLabel ?? 'the next part'}`}
         answer={frqAnswers[frqQuestion.id] ?? ''}
         index={activeFrq}
         total={exam.frqQuestions.length}
         timeLeft={label}
+        partLabel={exam.partLabel ?? 'Section II'}
         hasDeadline={Boolean(currentDeadline)}
         hydrated={hydrated}
         error={error || errorFor('answer', frqQuestion.id)}
@@ -187,18 +199,26 @@ export function MockExamTaker({
       data-exam-hydrated={hydrated ? 'true' : 'false'}
       className="grid gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-0"
     >
-      <section className="rounded-panel border border-line bg-paper p-6 shadow-card">
+      <section
+        aria-label={exam.partLabel ?? 'Section I'}
+        className="rounded-panel border border-line bg-paper p-6 shadow-card"
+      >
         {exam.kind === 'mock' && (
           <p className="mb-2 text-sm font-semibold">
-            Section I · Multiple choice
+            {exam.partLabel ?? 'Section I · Multiple choice'}
           </p>
         )}
-        <div className="sticky top-16 z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper py-3">
+        <div className="sticky top-28 z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper py-3">
           <p className="font-semibold">
             Question {active + 1} of {exam.questions.length}
           </p>
           {currentDeadline && (
-            <p aria-live="off" className="text-muted">
+            <p
+              role="timer"
+              aria-label="Time remaining"
+              aria-live="off"
+              className="hidden text-muted lg:block"
+            >
               Time left: {label}
             </p>
           )}
@@ -215,9 +235,10 @@ export function MockExamTaker({
             )}
           </>
         )}
+        <QuestionStimulus stimulus={question.stimulus} />
         <fieldset className="space-y-3">
           <legend className="mb-6 text-xl font-semibold leading-8">
-            {question.stem}
+            {renderFrqStem(question.stem)}
           </legend>
           {question.options.map((option) => {
             const selected = answers[question.id] === option.key;
@@ -296,6 +317,13 @@ export function MockExamTaker({
         kind={exam.kind}
         onSelect={setActive}
         onSubmit={openSubmitDialog}
+        timeLeft={label}
+        hasDeadline={Boolean(currentDeadline)}
+        submitLabel={
+          exam.hasNextInSection
+            ? `Continue to ${exam.nextPartLabel ?? 'the next part'}`
+            : undefined
+        }
       />
       <dialog
         ref={dialog}
@@ -303,15 +331,21 @@ export function MockExamTaker({
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
       >
         <h2 id="submit-title" className="font-display text-2xl font-extrabold">
-          {exam.kind === 'mock' && exam.section === 'mcq'
-            ? 'Submit Section I?'
-            : `Submit your ${exam.kind === 'challenge' ? 'challenge' : 'test'}?`}
+          {exam.kind === 'mock' && exam.hasNextInSection
+            ? `Continue from ${exam.partLabel ?? 'this part'}?`
+            : exam.kind === 'mock' && exam.section === 'mcq'
+              ? 'Submit Section I?'
+              : `Submit your ${exam.kind === 'challenge' ? 'challenge' : 'test'}?`}
         </h2>
         <p className="mt-3 leading-7 text-muted">
           {unanswered === 0
             ? 'You have answered every question.'
             : `${unanswered} ${unanswered === 1 ? 'question is' : 'questions are'} unanswered.`}{' '}
-          You cannot change answers after submitting.
+          {exam.kind === 'mock' && exam.hasNextPart
+            ? 'This part locks when you continue. You cannot change its answers afterward.'
+            : exam.kind === 'mock' && exam.section === 'mcq'
+              ? 'This part locks when you continue. You cannot change its answers afterward.'
+              : 'You cannot change answers after submitting.'}
         </p>
         <div className="mt-6 flex justify-end gap-3">
           <Button
@@ -322,11 +356,13 @@ export function MockExamTaker({
             Keep working
           </Button>
           <Button type="button" onClick={() => void submit()}>
-            {exam.kind === 'mock' && exam.section === 'mcq'
-              ? 'Continue to Section II'
-              : exam.kind === 'mock'
-                ? 'Submit exam'
-                : `Submit ${exam.kind === 'challenge' ? 'challenge' : 'test'}`}
+            {exam.kind === 'mock' && exam.hasNextInSection
+              ? `Continue to ${exam.nextPartLabel ?? 'the next part'}`
+              : exam.kind === 'mock' && exam.section === 'mcq'
+                ? 'Continue to Section II'
+                : exam.kind === 'mock'
+                  ? 'Submit exam'
+                  : `Submit ${exam.kind === 'challenge' ? 'challenge' : 'test'}`}
           </Button>
         </div>
       </dialog>

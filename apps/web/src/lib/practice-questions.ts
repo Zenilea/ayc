@@ -18,12 +18,17 @@ export type McqPracticeQuestion = Omit<
  * (see `revealFor`). The content schema requires an answer key for MCQs and a rubric
  * for FRQs, so every parsed question can be rendered and marked.
  */
-export function usableQuestions(questions: Question[]): PracticeQuestion[] {
+export function usableQuestions(
+  questions: Question[],
+  stimuli: { id: string; title: string; body: string }[] = [],
+): PracticeQuestion[] {
   return questions.flatMap((question): PracticeQuestion[] => {
+    const stimulus = stimuli.find((item) => item.id === question.stimulusId);
     const base = {
       id: question.id,
       stem: question.stem,
       difficulty: question.difficulty,
+      ...(stimulus ? { stimulus } : {}),
     };
     if (question.kind === 'mcq') {
       return [

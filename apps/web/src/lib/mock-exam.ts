@@ -20,19 +20,46 @@ export {
 
 export function mockExamSpec(course: Course, length: MockExamLength) {
   const half = length === 'half';
-  const mcqCount = half
-    ? Math.ceil(course.mockExam.mcqCount / 2)
-    : course.mockExam.mcqCount;
-  const mcqMinutes = half
-    ? Math.ceil(course.mockExam.minutes / 2)
-    : course.mockExam.minutes;
-  const frqCount = half
-    ? Math.ceil(course.mockExam.frq.count / 2)
-    : course.mockExam.frq.count;
-  const frqMinutes = half
-    ? Math.ceil(course.mockExam.frq.minutes / 2)
-    : course.mockExam.frq.minutes;
+  const sectionI = course.mockExam.sectionI.parts.map((part) => ({
+    ...part,
+    section: 'mcq' as const,
+    questionCount:
+      part.kind === 'multiple-choice'
+        ? half
+          ? Math.ceil(part.questionCount / 2)
+          : part.questionCount
+        : undefined,
+    minutes: half ? Math.ceil(part.minutes / 2) : part.minutes,
+  }));
+  const allSlots = course.mockExam.sectionII.parts.flatMap((part) =>
+    part.kind === 'free-response' ? part.slots : [],
+  );
+  const allPoints = allSlots.reduce((sum, slot) => sum + slot.points, 0);
+  const sectionMinutes = course.mockExam.sectionII.parts.reduce(
+    (sum, part) => sum + part.minutes,
+    0,
+  );
+  const sectionII = course.mockExam.sectionII.parts.flatMap((part) => {
+    if (part.kind !== 'free-response') return [];
+    if (!half) return [{ ...part, section: 'frq' as const }];
+    const slots = part.slots.slice(0, Math.ceil(part.slots.length / 2));
+    const chosenPoints = slots.reduce((sum, slot) => sum + slot.points, 0);
+    const minutes =
+      course.slug === 'calculus-bc'
+        ? Math.ceil(part.minutes / 2)
+        : Math.ceil((sectionMinutes * chosenPoints) / allPoints);
+    return [{ ...part, section: 'frq' as const, slots, minutes }];
+  });
+  const mcqCount = sectionI.reduce(
+    (sum, part) => sum + (part.questionCount ?? 0),
+    0,
+  );
+  const mcqMinutes = sectionI.reduce((sum, part) => sum + part.minutes, 0);
+  const frqCount = sectionII.reduce((sum, part) => sum + part.slots.length, 0);
+  const frqMinutes = sectionII.reduce((sum, part) => sum + part.minutes, 0);
   return {
+    sectionI,
+    sectionII,
     mcqCount,
     mcqMinutes,
     frqCount,
@@ -42,40 +69,13 @@ export function mockExamSpec(course: Course, length: MockExamLength) {
 }
 
 export function unitWeights(units: Unit[]): Record<number, number> {
-  const parsed = units.map((unit) => {
-    const match = unit.examWeight?.match(
-      /(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%?/,
-    );
-    return {
-      number: unit.number,
-      weight: match
-        ? (Number(match[1]) + Number(match[2] ?? match[1])) / 2
-        : null,
-    };
-  });
-  const fixed = parsed.filter((item) => item.weight !== null);
-  const missing = parsed.filter((item) => item.weight === null);
-  const sum = fixed.reduce((total, item) => total + item.weight!, 0);
-  if (missing.length === 0) {
-    const denominator = sum || parsed.length;
-    return Object.fromEntries(
-      parsed.map((item) => [
-        item.number,
-        sum ? (item.weight! * 100) / denominator : 100 / denominator,
-      ]),
-    );
-  }
-  const scale = sum > 100 ? 100 / sum : 1;
-  const remaining = Math.max(0, 100 - sum * scale);
+  const midpoints = units.map((unit) => ({
+    number: unit.number,
+    weight: (unit.examWeight.min + unit.examWeight.max) / 2,
+  }));
+  const sum = midpoints.reduce((total, item) => total + item.weight, 0);
   return Object.fromEntries(
-    parsed.map((item) => [
-      item.number,
-      item.weight === null
-        ? missing.length
-          ? remaining / missing.length
-          : 0
-        : item.weight * scale,
-    ]),
+    midpoints.map((item) => [item.number, (item.weight * 100) / sum]),
   );
 }
 
@@ -98,8 +98,31 @@ export function allocateUnitCounts(
   return Object.fromEntries(rows.map((row) => [row.number, row.n]));
 }
 
-function shuffled<T>(values: T[], random: () => number): T[] {
-  return values.sort(() => random() - 0.5);
+export function shuffled<T>(
+  values: T[],
+  random: () => number = Math.random,
+): T[] {
+  const result = [...values];
+  for (let index = result.length - 1; index > 0; index--) {
+    const target = Math.floor(random() * (index + 1));
+    [result[index], result[target]] = [result[target]!, result[index]!];
+  }
+  return result;
+}
+
+/** Build a repeatable stream for one exam selection from a stable seed. */
+export function seededRandom(seed: string): () => number {
+  let state = 2166136261;
+  for (const character of seed) {
+    state = Math.imul(state ^ character.charCodeAt(0), 16777619);
+  }
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 export function pickByUnit(
@@ -143,6 +166,123 @@ export function pickByUnit(
     );
   }
   return shuffleOutput ? shuffled(output, random) : output;
+}
+
+/** Keep shared stimulus groups intact while filling one timed MCQ part. */
+export function pickMcqPart(
+  units: Unit[],
+  pool: Extract<Question, { kind: 'mcq' }>[],
+  count: number,
+  calculator: 'none' | 'required' | undefined,
+  seen: Set<string>,
+  random: () => number = Math.random,
+): Extract<Question, { kind: 'mcq' }>[] {
+  const eligible = calculator
+    ? pool.filter((question) => question.calculator === calculator)
+    : pool;
+  const groups = new Map<string, typeof eligible>();
+  for (const question of eligible) {
+    const key = question.stimulusId ?? `discrete:${question.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+  const sets = [...groups.values()].filter((group) => group.length > 1);
+  const discrete = [...groups.values()]
+    .filter((group) => group.length === 1)
+    .flat();
+  const allocation = allocateUnitCounts(units, count);
+  const selected: typeof eligible = [];
+  for (const unit of units) {
+    const target = allocation[unit.number] ?? 0;
+    const candidates = shuffled(
+      sets.filter((group) => unitOf(group[0]!.topicId) === unit.number),
+      random,
+    );
+    for (const group of candidates) {
+      const unitSelected = selected.filter(
+        (question) => unitOf(question.topicId) === unit.number,
+      ).length;
+      if (
+        selected.length + group.length <= count &&
+        unitSelected < target &&
+        (!group.some((question) => seen.has(question.id)) ||
+          !discrete.some((question) => !seen.has(question.id)))
+      )
+        selected.push(...group);
+    }
+  }
+  const selectedIds = new Set(selected.map((question) => question.id));
+  for (const unit of units) {
+    const unitSelected = selected.filter(
+      (question) => unitOf(question.topicId) === unit.number,
+    ).length;
+    const needed = Math.max(0, (allocation[unit.number] ?? 0) - unitSelected);
+    const candidates = discrete.filter(
+      (question) =>
+        unitOf(question.topicId) === unit.number &&
+        !selectedIds.has(question.id),
+    );
+    const unseen = shuffled(
+      candidates.filter((question) => !seen.has(question.id)),
+      random,
+    );
+    const previouslySeen = shuffled(
+      candidates.filter((question) => seen.has(question.id)),
+      random,
+    );
+    for (const question of [...unseen, ...previouslySeen].slice(0, needed)) {
+      selected.push(question);
+      selectedIds.add(question.id);
+    }
+  }
+  if (selected.length < count) {
+    const remaining = discrete.filter(
+      (question) => !selectedIds.has(question.id),
+    );
+    const unseen = shuffled(
+      remaining.filter((question) => !seen.has(question.id)),
+      random,
+    );
+    const previouslySeen = shuffled(
+      remaining.filter((question) => seen.has(question.id)),
+      random,
+    );
+    selected.push(
+      ...[...unseen, ...previouslySeen].slice(0, count - selected.length),
+    );
+  }
+  return shuffled(selected, random);
+}
+
+export function fillFrqSlots(
+  slots: { frqType: string; points: number }[],
+  pool: Extract<Question, { kind: 'frq' }>[],
+  seen: Set<string>,
+  random: () => number = Math.random,
+): Extract<Question, { kind: 'frq' }>[] | undefined {
+  const selected: Extract<Question, { kind: 'frq' }>[] = [];
+  const used = new Set<string>();
+  for (const slot of slots) {
+    const candidates = pool.filter(
+      (question) =>
+        question.frqType === slot.frqType &&
+        question.rubric.reduce((sum, item) => sum + item.points, 0) ===
+          slot.points &&
+        !used.has(question.id),
+    );
+    const unseen = shuffled(
+      candidates.filter((question) => !seen.has(question.id)),
+      random,
+    );
+    const fallback = shuffled(
+      candidates.filter((question) => seen.has(question.id)),
+      random,
+    );
+    const question = unseen[0] ?? fallback[0];
+    if (!question) return undefined;
+    selected.push(question);
+    used.add(question.id);
+  }
+  return selected;
 }
 
 export function scoreAnswers(
@@ -195,8 +335,8 @@ export function compositeApEstimate(
 ): number {
   return estimateApScore(
     course,
-    course.mockExam.mcqWeight * mcqRatio +
-      course.mockExam.frq.weight * frqRatio,
+    course.mockExam.sectionI.weight * mcqRatio +
+      course.mockExam.sectionII.weight * frqRatio,
   );
 }
 
@@ -224,14 +364,26 @@ export async function unseenQuestionIds(
 export function safeExamPayload(
   questionIds: string[],
   byId: Map<string, Question>,
-): McqPracticeQuestion[] {
+  stimuli: { id: string; title: string; body: string }[] = [],
+): (McqPracticeQuestion & { stimulus?: { title: string; body: string } })[] {
   const questions = questionIds.flatMap((id) => {
     const question = byId.get(id);
     return question ? [question] : [];
   });
-  return usableQuestions(questions).filter(
-    (question): question is McqPracticeQuestion => question.kind === 'mcq',
-  );
+  return usableQuestions(questions)
+    .filter(
+      (question): question is McqPracticeQuestion => question.kind === 'mcq',
+    )
+    .map((question) => {
+      const original = questions.find((item) => item.id === question.id);
+      const stimulus = stimuli.find((item) => item.id === original?.stimulusId);
+      return stimulus
+        ? {
+            ...question,
+            stimulus: { title: stimulus.title, body: stimulus.body },
+          }
+        : question;
+    });
 }
 
 export function safeFrqPayload(

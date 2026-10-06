@@ -33,6 +33,9 @@ export function MockExamNavigation({
   kind,
   onSelect,
   onSubmit,
+  timeLeft,
+  hasDeadline,
+  submitLabel: customSubmitLabel,
 }: {
   questions: Question[];
   answers: Record<string, string>;
@@ -41,13 +44,20 @@ export function MockExamNavigation({
   kind: 'mock' | 'unit' | 'challenge' | undefined;
   onSelect: (index: number) => void;
   onSubmit: () => void;
+  timeLeft?: string;
+  hasDeadline?: boolean;
+  submitLabel?: string;
 }) {
   const gridDialog = useRef<HTMLDialogElement>(null);
   const count = Object.keys(answers).length;
-  const submitLabel = kind === 'mock' ? 'Submit Section I' : 'Submit';
+  const submitLabel =
+    customSubmitLabel ?? (kind === 'mock' ? 'Submit Section I' : 'Submit');
   return (
     <>
-      <aside className="hidden h-fit rounded-panel border border-line bg-paper p-6 shadow-card lg:block">
+      <aside
+        aria-label="Question navigation"
+        className="hidden h-fit rounded-panel border border-line bg-paper p-6 shadow-card lg:block"
+      >
         <h2 className="mb-4 font-display text-xl font-extrabold">
           Question grid
         </h2>
@@ -84,9 +94,19 @@ export function MockExamNavigation({
             : `Submit ${kind === 'challenge' ? 'challenge' : 'test'}`}
         </Button>
       </aside>
-      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden">
+      <div
+        role="region"
+        aria-label="Exam controls"
+        className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden"
+      >
         <p className="text-sm font-semibold">
-          {count} of {questions.length} answered
+          {hasDeadline ? (
+            <span role="timer" aria-label="Time remaining">
+              {timeLeft}
+            </span>
+          ) : (
+            `${count} of ${questions.length} answered`
+          )}
         </p>
         <div className="flex gap-2">
           <Button

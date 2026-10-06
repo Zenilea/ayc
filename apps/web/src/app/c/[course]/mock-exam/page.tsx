@@ -24,6 +24,29 @@ export const dynamic = 'force-dynamic';
 
 type MockExamKind = 'mock' | 'unit' | 'challenge';
 
+function examPartLabel(
+  parts: Array<{
+    id: string;
+    calculator?: 'none' | 'required';
+    slots?: { frqType: string }[];
+  }>,
+  index: number,
+  section: string,
+) {
+  const part = parts[index];
+  if (!part || !/^part-[a-z]$/.test(part.id)) return section;
+  const letter = part.id.slice(-1).toUpperCase();
+  const calculator =
+    part.calculator === 'none' ||
+    part.slots?.some((slot) => slot.frqType === 'no-calculator')
+      ? ': no calculator'
+      : part.calculator === 'required' ||
+          part.slots?.some((slot) => slot.frqType === 'calculator-active')
+        ? ': calculator required'
+        : '';
+  return `${section}, Part ${letter}${calculator}`;
+}
+
 function mockExamCrumbs(
   course: Course,
   kind: MockExamKind,
@@ -98,6 +121,25 @@ export default async function MockExamPage({
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
   if (active) {
+    const activePlanPart = active.examPlan?.[active.partIndex];
+    const activeQuestionIds = activePlanPart?.questionIds ?? active.questionIds;
+    const activeFrqIds = activePlanPart?.questionIds ?? active.frqQuestionIds;
+    const sectionParts =
+      active.section === 'frq'
+        ? course.mockExam.sectionII.parts
+        : course.mockExam.sectionI.parts;
+    const sectionPartIndex =
+      active.section === 'frq'
+        ? Math.max(0, active.partIndex - course.mockExam.sectionI.parts.length)
+        : active.partIndex;
+    const nextPlanPart = active.examPlan?.[active.partIndex + 1];
+    const nextSectionPartIndex =
+      active.section === 'frq'
+        ? Math.max(
+            0,
+            active.partIndex + 1 - course.mockExam.sectionI.parts.length,
+          )
+        : active.partIndex + 1;
     return (
       <div className={`course-${slug}`}>
         <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
@@ -113,8 +155,12 @@ export default async function MockExamPage({
           exam={{
             id: active.id,
             kind: active.kind,
-            questions: safeExamPayload(active.questionIds, bank.byId),
-            frqQuestions: safeFrqPayload(active.frqQuestionIds, bank.byId),
+            questions: safeExamPayload(
+              activeQuestionIds,
+              bank.byId,
+              bank.stimuli,
+            ),
+            frqQuestions: safeFrqPayload(activeFrqIds, bank.byId),
             section: active.section === 'frq' ? 'frq' : 'mcq',
             frqAnswers: active.frqAnswers,
             frqAnswerSequences: active.frqAnswerSequences,
@@ -125,6 +171,25 @@ export default async function MockExamPage({
             deadlineAt: active.deadlineAt,
             startedAt: active.startedAt,
             serverNow: new Date().toISOString(),
+            partLabel:
+              active.section === 'frq'
+                ? examPartLabel(sectionParts, sectionPartIndex, 'Section II')
+                : examPartLabel(sectionParts, sectionPartIndex, 'Section I'),
+            hasNextPart: Boolean(nextPlanPart),
+            hasNextInSection: nextPlanPart?.section === active.section,
+            nextPartLabel: nextPlanPart
+              ? nextPlanPart.section === 'frq'
+                ? examPartLabel(
+                    course.mockExam.sectionII.parts,
+                    nextSectionPartIndex,
+                    'Section II',
+                  )
+                : examPartLabel(
+                    course.mockExam.sectionI.parts,
+                    nextSectionPartIndex,
+                    'Section I',
+                  )
+              : undefined,
           }}
         />
       </div>

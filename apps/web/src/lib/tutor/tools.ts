@@ -2,6 +2,7 @@ import {
   getCourse,
   getCourseTopics,
   getQuestions,
+  getStimuli,
   getTopic,
   unitOf,
 } from '@ayc/content';
@@ -76,8 +77,13 @@ async function questionFor(questionId: string, context: ToolContext) {
   const question = (await getQuestions(context.course, match[2]!)).find(
     (item) => item.id === questionId,
   );
+  const stimulus = question?.stimulusId
+    ? (await getStimuli(context.course)).find(
+        (item) => item.id === question.stimulusId,
+      )
+    : undefined;
   return question
-    ? ({ question } as const)
+    ? ({ question, ...(stimulus ? { stimulus } : {}) } as const)
     : ({ error: `No question ${questionId}` } as const);
 }
 
@@ -142,6 +148,7 @@ export const TOOLS: ToolSpec[] = [
         kind: question.kind,
         stem: question.stem,
         difficulty: question.difficulty,
+        ...(found.stimulus ? { stimulus: found.stimulus } : {}),
         ...(question.kind === 'mcq'
           ? {
               options: question.options.map(({ key, text }) => ({ key, text })),
@@ -211,9 +218,15 @@ export const TOOLS: ToolSpec[] = [
         unseen[0] ??
         atDifficulty[0] ??
         multipleChoice[0]!;
+      const stimulus = question.stimulusId
+        ? (await getStimuli(course)).find(
+            (item) => item.id === question.stimulusId,
+          )
+        : undefined;
       return json({
         id: question.id,
         stem: question.stem,
+        ...(stimulus ? { stimulus } : {}),
         difficulty: question.difficulty,
         alreadyAnswered: seen.has(question.id),
         options: question.options.map(({ key, text }) => ({ key, text })),

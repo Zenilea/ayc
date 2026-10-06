@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import {
   mockExams,
@@ -75,6 +75,7 @@ export async function createMockExam(
     kind?: MockExamKind;
     unit?: number | null;
     frqQuestionIds?: string[];
+    examPlan?: NonNullable<import('./schema.js').MockExam['examPlan']>;
   },
   db?: AycDb,
 ) {
@@ -93,6 +94,7 @@ export async function createMockExam(
       answers: {},
       section: 'mcq',
       frqQuestionIds: input.frqQuestionIds ?? [],
+      examPlan: input.examPlan ?? null,
       frqAnswers: {},
       frqAnswerSequences: {},
       frqGrades: {},
@@ -106,6 +108,38 @@ export async function createMockExam(
     })
     .returning();
   return row!;
+}
+
+/** Atomically lock the current part and start the next part's own timer. */
+export async function advanceMockExamPart(
+  exam: import('./schema.js').MockExam,
+  db?: AycDb,
+) {
+  const plan = exam.examPlan;
+  if (!plan || exam.partIndex + 1 >= plan.length) return undefined;
+  const database = db ?? (await getDb());
+  const nextIndex = exam.partIndex + 1;
+  const next = plan[nextIndex]!;
+  const deadline = new Date(Date.now() + next.minutes * 60_000);
+  const [row] = await database
+    .update(mockExams)
+    .set({
+      partIndex: nextIndex,
+      section: next.section,
+      ...(next.section === 'mcq'
+        ? { deadlineAt: deadline }
+        : { frqDeadlineAt: deadline }),
+    })
+    .where(
+      and(
+        eq(mockExams.id, exam.id),
+        eq(mockExams.userId, exam.userId),
+        eq(mockExams.partIndex, exam.partIndex),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
+  return row;
 }
 
 /** Lock Section I and start Section II once, even when timer and click race. */
@@ -166,6 +200,10 @@ export async function saveFrqMockAnswer(
         eq(mockExams.id, id),
         eq(mockExams.userId, userId),
         eq(mockExams.section, 'frq'),
+        or(
+          isNull(mockExams.examPlan),
+          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds') @> ${JSON.stringify([questionId])}::jsonb`,
+        ),
         isNull(mockExams.submittedAt),
         sql`coalesce((${mockExams.frqAnswerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
       ),
@@ -255,6 +293,10 @@ export async function saveMockExamAnswer(
         eq(mockExams.id, id),
         eq(mockExams.userId, userId),
         eq(mockExams.section, 'mcq'),
+        or(
+          isNull(mockExams.examPlan),
+          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds') @> ${JSON.stringify([questionId])}::jsonb`,
+        ),
         isNull(mockExams.submittedAt),
         sql`coalesce((${mockExams.answerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
       ),

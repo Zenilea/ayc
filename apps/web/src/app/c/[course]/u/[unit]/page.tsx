@@ -49,7 +49,7 @@ export default async function UnitPage({
           </div>
           {unit.examWeight && (
             <span className="w-fit rounded-full bg-[var(--course-tint)] px-4 py-2 text-sm font-bold text-ink">
-              Exam weight {unit.examWeight}
+              Exam weight {unit.examWeight.min}-{unit.examWeight.max}%
             </span>
           )}
         </div>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Math } from './Math';
 import {
+  QuestionStimulus,
   RetrySave,
   saveAttempt,
   TutorQuestionLink,
@@ -130,6 +131,7 @@ export function FrqItem({
           onReported={onReported}
         />
       </div>
+      <QuestionStimulus stimulus={question.stimulus} />
       <p
         id={`${question.id}-stem`}
         className="mb-4 text-base font-semibold leading-7"

@@ -1,11 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
-import { unitOf, type Course, type Question, type Unit } from '@ayc/content';
+import {
+  getCourse,
+  unitOf,
+  type Course,
+  type Question,
+  type Unit,
+} from '@ayc/content';
 import {
   allocateUnitCounts,
   compositeApEstimate,
   devMockCount,
   mockExamSpec,
+  pickMcqPart,
   pickByUnit,
+  fillFrqSlots,
+  seededRandom,
+  shuffled,
   scoreAnswers,
   unitWeights,
 } from './mock-exam';
@@ -18,9 +28,9 @@ import {
 } from './mock-exam-time';
 
 const units: Unit[] = [
-  { number: 1, title: 'One', examWeight: '8–11%' },
-  { number: 2, title: 'Two', examWeight: '20%' },
-  { number: 3, title: 'Three' },
+  { number: 1, title: 'One', examWeight: { min: 8, max: 11 } },
+  { number: 2, title: 'Two', examWeight: { min: 20, max: 20 } },
+  { number: 3, title: 'Three', examWeight: { min: 70.5, max: 70.5 } },
 ];
 const question = (
   id: string,
@@ -58,10 +68,26 @@ const scoreCourse: Course = {
     sourceUrl: 'https://example.com',
   },
   mockExam: {
-    mcqCount: 60,
-    minutes: 90,
-    mcqWeight: 0.5,
-    frq: { count: 2, minutes: 70, weight: 0.5 },
+    sectionI: {
+      weight: 0.5,
+      parts: [
+        { id: 'mcq', kind: 'multiple-choice', questionCount: 60, minutes: 90 },
+      ],
+    },
+    sectionII: {
+      weight: 0.5,
+      parts: [
+        {
+          id: 'frq',
+          kind: 'free-response',
+          minutes: 70,
+          slots: [
+            { frqType: 'article-analysis', points: 7 },
+            { frqType: 'evidence-based', points: 7 },
+          ],
+        },
+      ],
+    },
     sourceUrl: 'https://example.com',
     scoreBands: [
       { minRatio: 0, score: 1 },
@@ -79,18 +105,125 @@ describe('mock exam allocation and scoring', () => {
     const full = mockExamSpec(scoreCourse, 'full');
     const half = mockExamSpec(scoreCourse, 'half');
     expect(full).toMatchObject({
-      mcqCount: scoreCourse.mockExam.mcqCount,
-      mcqMinutes: scoreCourse.mockExam.minutes,
-      frqCount: scoreCourse.mockExam.frq.count,
-      frqMinutes: scoreCourse.mockExam.frq.minutes,
-      totalMinutes:
-        scoreCourse.mockExam.minutes + scoreCourse.mockExam.frq.minutes,
+      mcqCount: 60,
+      mcqMinutes: 90,
+      frqCount: 2,
+      frqMinutes: 70,
+      totalMinutes: 160,
     });
     expect(half).toMatchObject({
-      mcqCount: Math.ceil(scoreCourse.mockExam.mcqCount / 2),
-      frqCount: Math.ceil(scoreCourse.mockExam.frq.count / 2),
-      frqMinutes: Math.ceil(scoreCourse.mockExam.frq.minutes / 2),
+      mcqCount: 30,
+      frqCount: 1,
+      frqMinutes: 35,
     });
+  });
+  it('applies the half-length rule independently to Calculus timed parts', async () => {
+    const calculus = await getCourse('calculus-bc');
+    expect(calculus).toBeDefined();
+    const half = mockExamSpec(calculus!, 'half');
+    expect(
+      half.sectionI.map((part) => [part.questionCount, part.minutes]),
+    ).toEqual([
+      [15, 31],
+      [7, 19],
+    ]);
+    expect(
+      half.sectionII.map((part) => [part.slots.length, part.minutes]),
+    ).toEqual([
+      [1, 15],
+      [2, 30],
+    ]);
+  });
+  it('keeps stimulus sets whole and splits calculator-required parts', () => {
+    const pool: Extract<Question, { kind: 'mcq' }>[] = [
+      { ...question('set-a1', '1.1'), stimulusId: 'bio-s01' },
+      { ...question('set-a2', '1.1'), id: 'set-a2', stimulusId: 'bio-s01' },
+      { ...question('set-b1', '2.1'), stimulusId: 'bio-s02' },
+      { ...question('set-b2', '2.1'), id: 'set-b2', stimulusId: 'bio-s02' },
+      { ...question('discrete', '1.1'), id: 'discrete' },
+    ];
+    const selected = pickMcqPart(
+      units.slice(0, 2),
+      pool,
+      3,
+      undefined,
+      new Set(),
+      () => 0.4,
+    );
+    const ids = new Set(selected.map((item) => item.id));
+    expect(ids.has('set-a1')).toBe(ids.has('set-a2'));
+    expect(ids.has('set-b1')).toBe(ids.has('set-b2'));
+    const calcPool = [
+      { ...question('none-a', '1.1'), calculator: 'none' as const },
+      { ...question('required-a', '1.1'), calculator: 'required' as const },
+    ];
+    expect(
+      pickMcqPart(units, calcPool, 1, 'none', new Set()).map((item) => item.id),
+    ).toEqual(['none-a']);
+    expect(
+      pickMcqPart(units, calcPool, 1, 'required', new Set()).map(
+        (item) => item.id,
+      ),
+    ).toEqual(['required-a']);
+  });
+  it('allocates discrete questions by numeric unit-weight midpoints', () => {
+    const pool = Array.from({ length: 30 }, (_, index) =>
+      question(`discrete-${index}`, `${(index % 3) + 1}.1`),
+    );
+    const selected = pickMcqPart(
+      units,
+      pool,
+      10,
+      undefined,
+      new Set(),
+      () => 0.6,
+    );
+    const counts = Object.fromEntries(
+      units.map((unit) => [
+        unit.number,
+        selected.filter((item) => unitOf(item.topicId) === unit.number).length,
+      ]),
+    );
+    expect(counts).toEqual(allocateUnitCounts(units, 10));
+  });
+  it('fills FRQ slots in order from matching typed and scored items', () => {
+    const pool: Extract<Question, { kind: 'frq' }>[] = [
+      {
+        ...frq('article', '1.1'),
+        frqType: 'article-analysis',
+        rubric: [{ points: 7, criterion: 'A' }],
+      },
+      {
+        ...frq('evidence', '1.1'),
+        frqType: 'evidence-based',
+        rubric: [{ points: 7, criterion: 'B' }],
+      },
+    ];
+    const selected = fillFrqSlots(
+      [
+        { frqType: 'article-analysis', points: 7 },
+        { frqType: 'evidence-based', points: 7 },
+      ],
+      pool,
+      new Set(),
+      () => 0.2,
+    );
+    expect(selected?.map((item) => item.id)).toEqual(['article', 'evidence']);
+    expect(
+      fillFrqSlots([{ frqType: 'missing', points: 7 }], pool, new Set()),
+    ).toBeUndefined();
+  });
+  it('uses seeded Fisher-Yates shuffling with even three-item permutations', () => {
+    const frequencies = new Map<string, number>();
+    for (let index = 0; index < 10_000; index++) {
+      const result = shuffled([1, 2, 3], seededRandom(`shuffle-${index}`)).join(
+        '',
+      );
+      frequencies.set(result, (frequencies.get(result) ?? 0) + 1);
+    }
+    expect(frequencies.size).toBe(6);
+    for (const count of frequencies.values())
+      expect(count).toBeGreaterThan(1_500);
   });
   it('selects unseen FRQs across units using exam weights first', () => {
     const frqs: Question[] = [
@@ -115,8 +248,8 @@ describe('mock exam allocation and scoring', () => {
       ...scoreCourse,
       mockExam: {
         ...scoreCourse.mockExam,
-        mcqWeight: 0.667,
-        frq: { count: 2, minutes: 70, weight: 0.333 },
+        sectionI: { weight: 0.667, parts: scoreCourse.mockExam.sectionI.parts },
+        sectionII: { ...scoreCourse.mockExam.sectionII, weight: 0.333 },
       },
     };
     expect(compositeApEstimate(psychology, 1, 0)).toBe(4);

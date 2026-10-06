@@ -6,6 +6,9 @@ import type { RefObject } from 'react';
 
 export function MockExamFrqSection({
   question,
+  partLabel,
+  hasNextPart,
+  continueLabel,
   answer,
   index,
   total,
@@ -23,6 +26,9 @@ export function MockExamFrqSection({
   dialog,
 }: {
   question: { id: string; stem: string };
+  partLabel: string;
+  hasNextPart: boolean;
+  continueLabel: string;
   answer: string;
   index: number;
   total: number;
@@ -41,14 +47,17 @@ export function MockExamFrqSection({
 }) {
   return (
     <section
+      aria-label={partLabel}
       className="rounded-panel border border-line bg-paper p-6 pb-24 shadow-card lg:pb-6"
       data-exam-hydrated={hydrated ? 'true' : 'false'}
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line py-3">
         <p className="font-semibold">
-          Section II · Question {index + 1} of {total}
+          {partLabel} · Question {index + 1} of {total}
         </p>
-        {hasDeadline && <p className="text-muted">Time left: {timeLeft}</p>}
+        {hasDeadline && (
+          <p className="hidden text-muted lg:block">Time left: {timeLeft}</p>
+        )}
       </div>
       {timeWarning && (
         <p
@@ -95,7 +104,8 @@ export function MockExamFrqSection({
           </Button>
         </div>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-20 flex justify-end border-t border-line bg-paper p-3 shadow-card lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-line bg-paper p-3 shadow-card lg:hidden">
+        {hasDeadline && <p className="font-semibold">Time left: {timeLeft}</p>}
         <Button onClick={onSubmit}>Submit exam</Button>
       </div>
       <dialog
@@ -107,10 +117,11 @@ export function MockExamFrqSection({
           id="submit-frq-title"
           className="font-display text-2xl font-extrabold"
         >
-          Submit Section II?
+          {hasNextPart ? `Continue from ${partLabel}?` : 'Submit Section II?'}
         </h2>
         <p className="mt-3 leading-7 text-muted">
-          You cannot change your responses after submitting.
+          This part locks when you submit it. You cannot change responses
+          afterward.
         </p>
         <div className="mt-6 flex justify-end gap-3">
           <Button
@@ -121,7 +132,7 @@ export function MockExamFrqSection({
             Keep working
           </Button>
           <Button type="button" onClick={onConfirmSubmit}>
-            Submit exam
+            {hasNextPart ? continueLabel : 'Submit exam'}
           </Button>
         </div>
       </dialog>

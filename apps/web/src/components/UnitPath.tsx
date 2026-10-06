@@ -48,7 +48,7 @@ export function UnitPath({
               </span>
               {unit.examWeight && (
                 <span className="hidden rounded-full bg-soft px-3 py-2 text-xs font-semibold text-muted sm:inline-flex">
-                  {unit.examWeight}
+                  {unit.examWeight.min}-{unit.examWeight.max}%
                 </span>
               )}
               <ProgressRing

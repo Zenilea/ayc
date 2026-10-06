@@ -282,6 +282,13 @@ export const mockExams = pgTable(
       .notNull()
       .default({}),
     section: text('section').$type<'mcq' | 'frq'>().notNull().default('mcq'),
+    partIndex: integer('part_index').notNull().default(0),
+    examPlan: jsonb('exam_plan').$type<Array<{
+      section: 'mcq' | 'frq';
+      id: string;
+      minutes: number;
+      questionIds: string[];
+    }> | null>(),
     frqQuestionIds: jsonb('frq_question_ids')
       .$type<string[]>()
       .notNull()

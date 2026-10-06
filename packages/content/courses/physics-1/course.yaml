@@ -7,13 +7,25 @@ exam:
   session: afternoon
   sourceUrl: "https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates"
 mockExam:
-  mcqCount: 40
-  minutes: 80
-  mcqWeight: 0.500
-  frq:
-    count: 4
-    minutes: 100
+  sectionI:
     weight: 0.5
+    parts:
+      - id: section-i
+        kind: multiple-choice
+        questionCount: 42
+        minutes: 85
+  sectionII:
+    weight: 0.5
+    parts:
+      - id: section-ii
+        kind: free-response
+        minutes: 95
+        slots:
+          # Points follow the 2025 course framework; AP Central lists types but not points.
+          - { frqType: mathematical-routines, points: 10 }
+          - { frqType: translation-between-representations, points: 12 }
+          - { frqType: experimental-design-analysis, points: 10 }
+          - { frqType: qualitative-quantitative-translation, points: 8 }
   sourceUrl: "https://apcentral.collegeboard.org/courses/ap-physics-1/exam"
   scoreBands:
     - { minRatio: 0, score: 1 }
@@ -24,25 +36,25 @@ mockExam:
 units:
   - number: 1
     title: "Kinematics"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }
   - number: 2
     title: "Force and Translational Dynamics"
-    examWeight: "18-23%"
+    examWeight: { min: 18, max: 23 }
   - number: 3
     title: "Work, Energy, and Power"
-    examWeight: "18-23%"
+    examWeight: { min: 18, max: 23 }
   - number: 4
     title: "Linear Momentum"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }
   - number: 5
     title: "Torque and Rotational Dynamics"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }
   - number: 6
     title: "Energy and Momentum of Rotating Systems"
-    examWeight: "5-8%"
+    examWeight: { min: 5, max: 8 }
   - number: 7
     title: "Oscillations"
-    examWeight: "5-8%"
+    examWeight: { min: 5, max: 8 }
   - number: 8
     title: "Fluids"
-    examWeight: "10-15%"
+    examWeight: { min: 10, max: 15 }

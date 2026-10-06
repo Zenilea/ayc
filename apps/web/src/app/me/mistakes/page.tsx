@@ -85,7 +85,10 @@ export default async function MistakesPage({
     const unit = unitOf(attempt.topicId);
     const courseUnit = course.units.find((item) => item.number === unit);
     if (!courseUnit || source.kind !== 'mcq') continue;
-    const safe = usableQuestions([source]);
+    const safe = usableQuestions(
+      [source],
+      banks.get(course.slug)?.stimuli ?? [],
+    );
     if (safe.length === 0) continue;
     const key = `${course.slug}/${topic.id}`;
     const group = groups.get(key) ?? {

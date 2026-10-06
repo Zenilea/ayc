@@ -5,9 +5,11 @@ import {
   CourseSchema,
   TopicSchema,
   QuestionSchema,
+  StimulusSchema,
   type Course,
   type Topic,
   type Question,
+  type Stimulus,
 } from './schema';
 
 export * from './schema';
@@ -199,8 +201,8 @@ async function questionFiles(course: Course) {
   const directory = path.join(questionsRoot, course.slug);
   const listQuestions = async () => {
     try {
-      return (await readdir(directory)).filter((file) =>
-        file.endsWith('.json'),
+      return (await readdir(directory)).filter(
+        (file) => file.endsWith('.json') && file !== 'stimuli.json',
       );
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
@@ -208,7 +210,10 @@ async function questionFiles(course: Course) {
     }
   };
   const files = await listOnce(`question-files:${directory}`, listQuestions);
-  const paths = files.map((file) => path.join(directory, file));
+  const paths = [
+    ...files.map((file) => path.join(directory, file)),
+    path.join(directory, 'stimuli.json'),
+  ];
   const stamps = await Promise.all(paths.map(stampOf));
   return {
     directory,
@@ -233,7 +238,27 @@ export async function getQuestionBank(course: string | Course) {
     return {
       all,
       byId: new Map(all.map((question) => [question.id, question])),
+      stimuli: await getStimuli(record),
     };
+  });
+}
+
+/** Load the course stimulus catalog separately from topic question files. */
+export async function getStimuli(course: string | Course): Promise<Stimulus[]> {
+  const record = typeof course === 'string' ? await getCourse(course) : course;
+  if (!record) return [];
+  const file = path.join(questionsRoot, record.slug, 'stimuli.json');
+  const stamp = await stampOf(file);
+  return cached(file, stamp, async () => {
+    try {
+      const values: unknown = JSON.parse(await readFile(file, 'utf8'));
+      if (!Array.isArray(values))
+        throw new Error('stimuli.json must contain an array');
+      return values.map((value) => StimulusSchema.parse(value));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+      throw error;
+    }
   });
 }
 

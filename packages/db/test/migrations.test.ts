@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import path from 'node:path';
+import { mkdtemp, readFile, rm, writeFile, cp } from 'node:fs/promises';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
@@ -11,6 +13,61 @@ const migrationsFolder = path.join(
 );
 
 describe('migrations applied to a fresh database', () => {
+  it('keeps an open 0014 mock usable after adding per-part state', async () => {
+    const client = new PGlite();
+    const temporary = await mkdtemp(path.join(os.tmpdir(), 'ayc-migrations-'));
+    try {
+      const journalPath = path.join(migrationsFolder, 'meta/_journal.json');
+      const journal = JSON.parse(await readFile(journalPath, 'utf8')) as {
+        entries: unknown[];
+      };
+      const beforeParts = path.join(temporary, 'before-parts');
+      await cp(migrationsFolder, beforeParts, { recursive: true });
+      const priorJournal = {
+        ...journal,
+        entries: journal.entries.slice(0, 14),
+      };
+      await writeFile(
+        path.join(beforeParts, 'meta/_journal.json'),
+        JSON.stringify(priorJournal),
+      );
+      await migrate(drizzle(client), { migrationsFolder: beforeParts });
+      const [user] = await client
+        .query<{ id: string }>(
+          `insert into users (email) values ('open-mock@test') returning id`,
+        )
+        .then((result) => result.rows);
+      await client.query(
+        `insert into mock_exams (user_id, course, length, question_ids, total, deadline_at)
+         values ($1, 'calculus-bc', 'full', '["calc-q1"]', 1, now() + interval '1 hour')`,
+        [user!.id],
+      );
+      await migrate(drizzle(client), { migrationsFolder });
+      const openExam = await client.query<{
+        question_ids: string[];
+        section: string;
+        part_index: number;
+        exam_plan: unknown;
+        submitted_at: Date | null;
+      }>(
+        `select question_ids, section, part_index, exam_plan, submitted_at from mock_exams`,
+      );
+      expect(openExam.rows[0]).toMatchObject({
+        question_ids: ['calc-q1'],
+        section: 'mcq',
+        part_index: 0,
+        exam_plan: null,
+        submitted_at: null,
+      });
+      await client.query(`update mock_exams set submitted_at = now()`);
+      expect(
+        (await client.query(`select submitted_at from mock_exams`)).rows[0],
+      ).toHaveProperty('submitted_at');
+    } finally {
+      await client.close();
+      await rm(temporary, { recursive: true, force: true });
+    }
+  });
   it('creates unique, user-owned FRQ grades with a user/time index', async () => {
     const client = new PGlite();
     try {
