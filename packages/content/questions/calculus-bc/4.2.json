@@ -417,27 +417,27 @@
     "id": "calculus-bc-4.2-q14",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "How many times does the particle change direction during the interval?",
+    "stem": "Using the velocity model above, estimate the particle’s net displacement on $0\\le t\\le2.4$. Use a graphing calculator.",
     "options": [
       {
         "key": "A",
-        "text": "1 time",
-        "rationale": "Not quite: The velocity has additional zeros after the first one as $t^2$ spans more than one oscillation."
+        "text": "1.234 meters",
+        "rationale": "Not quite: This integrates speed $|v(t)|$ to find total distance, giving $1.234$ meters."
       },
       {
         "key": "B",
-        "text": "2 times",
-        "rationale": "Not quite: This misses the later zero near $t=2.567$."
+        "text": "0.458 meters",
+        "rationale": "Not quite: This omits the constant $-0.3$ velocity term and integrates only $\\sin(t^2)$, giving $0.458$ meters."
       },
       {
         "key": "C",
-        "text": "3 times",
-        "rationale": "Correct: Numerical zeros occur near $t=0.552$, $1.684$, and $2.567$, and the velocity changes sign at each."
+        "text": "-0.262 meters",
+        "rationale": "Correct: Numerical integration of $v(t)=\\sin(t^2)-0.3$ on $[0,2.4]$ gives $-0.262$ meters."
       },
       {
         "key": "D",
-        "text": "4 times",
-        "rationale": "Not quite: A fourth crossing would occur after $t=3$, outside the stated interval."
+        "text": "-0.126 meters",
+        "rationale": "Not quite: This integrates over the full stimulus interval $[0,3]$ instead of the requested interval, giving $-0.126$ meters."
       }
     ],
     "answer": "C",
@@ -454,13 +454,13 @@
     "options": [
       {
         "key": "A",
-        "text": "-4.014",
-        "rationale": "Not quite: This underestimates the cart's speed magnitude at $t=0.9$."
+        "text": "-2.712",
+        "rationale": "Not quite: Omitting the derivative of $2e^{-t^2}$ leaves $3\\cos(3t)=-2.712$."
       },
       {
         "key": "B",
-        "text": "-4.614",
-        "rationale": "Not quite: This overestimates the cart's speed magnitude at $t=0.9$."
+        "text": "-3.513",
+        "rationale": "Not quite: Using $-2t e^{-t^2}$ instead of $-4t e^{-t^2}$ misses the factor from differentiating the exponential."
       },
       {
         "key": "C",
@@ -469,8 +469,8 @@
       },
       {
         "key": "D",
-        "text": "4.314",
-        "rationale": "Not quite: The cart position is decreasing at $0.9$, so velocity must be negative."
+        "text": "-2.506",
+        "rationale": "Not quite: Omitting the inner factor $3$ from differentiating $\\sin(3t)$ gives $-2.506$."
       }
     ],
     "answer": "C",
@@ -486,18 +486,18 @@
     "options": [
       {
         "key": "A",
-        "text": "-0.564",
-        "rationale": "Not quite: This uses the rate from the exponential factor but misses the changing sine term."
+        "text": "-0.157",
+        "rationale": "Not quite: Omitting the derivative of $\\sin(2t)$ leaves $0.8e^{-t}\\cos(2t)=-0.157$."
       },
       {
         "key": "B",
-        "text": "0.221",
-        "rationale": "Not quite: Drone altitude is decreasing at $t=1.1$, so a positive velocity has the wrong sign."
+        "text": "0.264",
+        "rationale": "Not quite: Reversing the sign of the full derivative gives $0.264$."
       },
       {
         "key": "C",
-        "text": "-0.864",
-        "rationale": "Not quite: This uses an inaccurate derivative estimate for the stated altitude model."
+        "text": "-0.186",
+        "rationale": "Not quite: Omitting the inner factor $2$ from differentiating $\\sin(2t)$ gives $-0.186$."
       },
       {
         "key": "D",
