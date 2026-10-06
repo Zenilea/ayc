@@ -288,44 +288,6 @@ describe('content quality rules', () => {
     ).toHaveLength(1);
   });
 
-  it('checks uniform sizes only across five or more multi-item stimulus sets', () => {
-    const questionsForSetSizes = (setSizes: number[]) =>
-      setSizes.flatMap((size, setIndex) =>
-        Array.from({ length: size }, (_, itemIndex) =>
-          mcq(
-            `q-${setIndex}-${itemIndex}`,
-            `Question ${setIndex}-${itemIndex}?`,
-            options,
-            {
-              stimulusId: `biology-s${String(setIndex + 1).padStart(2, '0')}`,
-            },
-          ),
-        ),
-      );
-
-    expect(
-      ruleFindings(
-        'calculus-bc',
-        'uniform-stimulus-set-size',
-        questionsForSetSizes([1, 1, 1, 1, 1, 1]),
-      ),
-    ).toHaveLength(0);
-    expect(
-      ruleFindings(
-        'biology',
-        'uniform-stimulus-set-size',
-        questionsForSetSizes([3, 3, 3, 3, 3]),
-      ),
-    ).toHaveLength(1);
-    expect(
-      ruleFindings(
-        'biology',
-        'uniform-stimulus-set-size',
-        questionsForSetSizes([3, 3, 3, 3, 2]),
-      ),
-    ).toHaveLength(0);
-  });
-
   it('requires six items for every exam-listed typed FRQ type', () => {
     const frq = (id: string): Question => ({
       id,

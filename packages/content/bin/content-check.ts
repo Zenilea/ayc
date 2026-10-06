@@ -45,6 +45,8 @@ const qualityRuleNames: ContentQualityRule[] = [
   'key-position',
   'copied-scoring-note',
   'reused-note-clause',
+  'stimulus-first-sentence-reuse',
+  'label-table-stimulus',
   'stimulus-repetition',
   'stimulus-share',
   'uniform-stimulus-set-size',
@@ -234,9 +236,20 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       console.log(`${course.slug}: ${rule}: ${ruleFindings.length} violations`);
       for (const finding of ruleFindings) {
         failed = true;
-        const itemIds = finding.questionIds?.join(', ') ?? finding.questionId;
+        const subjects = [
+          finding.questionIds?.length
+            ? `questions ${finding.questionIds.join(', ')}`
+            : finding.questionId
+              ? `question ${finding.questionId}`
+              : undefined,
+          finding.stimulusIds?.length
+            ? `stimuli ${finding.stimulusIds.join(', ')}`
+            : undefined,
+        ]
+          .filter((subject) => subject !== undefined)
+          .join('; ');
         console.error(
-          `${course.slug}: ${itemIds}: ${finding.message} [${finding.rule}]`,
+          `${course.slug}: ${subjects}: ${finding.message} [${finding.rule}]`,
         );
       }
     }
