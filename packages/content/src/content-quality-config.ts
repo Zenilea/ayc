@@ -58,8 +58,6 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   noteCorrection: { minimumJaccard: 0.5 },
   slotIntent: {
     maximumStimulusSets: 4,
-    minimumFrameTokens: 2,
-    minimumSkeletonSimilarity: 0.8,
   },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },

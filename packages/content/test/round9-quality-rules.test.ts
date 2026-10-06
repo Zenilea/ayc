@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { Question } from '../src/schema.js';
+import type { Question, Stimulus } from '../src/schema.js';
 import { checkMcqReuseQuality } from '../src/mcq-reuse-rules.js';
 import { checkSlotIntentQuality } from '../src/slot-intent-rules.js';
 
@@ -30,27 +31,56 @@ function mcq(
   };
 }
 
+type HistoricalSlotFixture = {
+  stimuli: Stimulus[];
+  groups: {
+    physicsScalarRead: Question[];
+    physicsGraphSelection: Question[];
+    biologyProcedureTest: Question[];
+  };
+};
+
+const historicalSlotFixture = JSON.parse(
+  readFileSync(
+    new URL('./fixtures/slot-intent-regression.json', import.meta.url),
+    'utf8',
+  ),
+) as HistoricalSlotFixture;
+
 describe('round 9 quality rules', () => {
-  it('finds a repeated linked intent without relying on plateau words', () => {
-    const lookupSlot = Array.from({ length: 5 }, (_, index) =>
-      mcq(
-        `lookup-${index}`,
-        `Using the table, what is the response at a concentration of ${index + 1} units?`,
-        [
-          `The recorded response is ${index + 2} units.`,
-          'The response is zero at every concentration.',
-          'The response is twice the listed concentration.',
-          'The table gives no response measurement.',
-        ],
-        `biology-s${index + 1}`,
+  it('finds real Physics and Biology task slots from the historical bank', () => {
+    const physicsQuestions = [
+      ...historicalSlotFixture.groups.physicsScalarRead,
+      ...historicalSlotFixture.groups.physicsGraphSelection,
+    ];
+    const physicsFindings = checkSlotIntentQuality(
+      'physics-1',
+      physicsQuestions,
+      historicalSlotFixture.stimuli,
+    );
+    expect(physicsFindings).toHaveLength(2);
+    expect(physicsFindings[0]?.questionIds).toEqual(
+      expect.arrayContaining(
+        historicalSlotFixture.groups.physicsScalarRead.map(({ id }) => id),
       ),
     );
-    expect(checkSlotIntentQuality('biology', lookupSlot)).toEqual([
-      expect.objectContaining({
-        rule: 'slot-intent',
-        stimulusIds: expect.arrayContaining(['biology-s1', 'biology-s5']),
-      }),
-    ]);
+    expect(physicsFindings[1]?.questionIds).toEqual(
+      expect.arrayContaining(
+        historicalSlotFixture.groups.physicsGraphSelection.map(({ id }) => id),
+      ),
+    );
+
+    const biologyFindings = checkSlotIntentQuality(
+      'biology',
+      historicalSlotFixture.groups.biologyProcedureTest,
+      historicalSlotFixture.stimuli,
+    );
+    expect(biologyFindings).toHaveLength(1);
+    expect(biologyFindings[0]?.questionIds).toEqual(
+      expect.arrayContaining(
+        historicalSlotFixture.groups.biologyProcedureTest.map(({ id }) => id),
+      ),
+    );
   });
 
   it('keeps varied linked questions separate even when their stems share a frame', () => {
@@ -111,7 +141,20 @@ describe('round 9 quality rules', () => {
         'biology-varied-5',
       ),
     ];
-    expect(checkSlotIntentQuality('biology', variedQuestions)).toHaveLength(0);
+    const variedStimuli: Stimulus[] = variedQuestions.flatMap((question) =>
+      question.stimulusId
+        ? [
+            {
+              id: question.stimulusId,
+              title: `Study ${question.stimulusId}`,
+              body: 'Each independent sample was measured once under its assigned condition.',
+            },
+          ]
+        : [],
+    );
+    expect(
+      checkSlotIntentQuality('biology', variedQuestions, variedStimuli),
+    ).toHaveLength(0);
   });
 
   it('groups MCQs that rephrase the same four option ideas', () => {
