@@ -119,6 +119,15 @@ function proseTokens(text: string): string[] {
   return contentWordTokens(text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' '));
 }
 
+function variantComparisonTokens(text: string): string[] {
+  const prose = text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' ');
+  const withoutMeasurements = prose.replace(
+    /[+-]?\d+(?:\.\d+)?\s*(?:m\s*\/\s*s|m\/s\^2|kg|cm|mm|km|mol|ml|m|s|g|n|j|w|hz|l)?/giu,
+    '#',
+  );
+  return contentWordTokens(withoutMeasurements);
+}
+
 function jaccard(left: Set<string>, right: Set<string>): number {
   const union = new Set([...left, ...right]);
   if (!union.size) return 0;
@@ -161,7 +170,6 @@ function differsOnlyByKnownVariants(
   const baseLeft = withoutVariants(left).sort();
   const baseRight = withoutVariants(right).sort();
   return (
-    baseLeft.length > 0 &&
     JSON.stringify(baseLeft) === JSON.stringify(baseRight) &&
     leftText.toLowerCase().trim() !== rightText.toLowerCase().trim()
   );
@@ -185,8 +193,8 @@ function nearDuplicateFindings(
           Math.max(firstTokens.length, secondTokens.length) <
             threshold.minimumWords ||
           differsOnlyByKnownVariants(
-            firstTokens,
-            secondTokens,
+            variantComparisonTokens(first.text),
+            variantComparisonTokens(second.text),
             first.text,
             second.text,
           )

@@ -212,6 +212,15 @@ describe('round 8 content quality rules', () => {
     ).toHaveLength(0);
   });
 
+  it('does not call alternatives that differ only in numeric measurements duplicates', () => {
+    const question = mcq(
+      'physics-numeric-alternatives',
+      'Which measurement describes the cart pair?',
+      ['The pair moves at 4 m/s and 4 m/s.', 'The pair moves at 4 m/s and 0.'],
+    );
+    expect(checkMcqItemQuality('physics-1', [question])).toHaveLength(0);
+  });
+
   it('flags unacceptable notes that repeat an acceptable note', () => {
     const question: Question = {
       id: 'physics-1-2.5-q14',
