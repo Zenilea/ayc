@@ -278,7 +278,7 @@
         "criterion": "Forms product coefficients by matching powers rather than copying a single factor.",
         "scoringNotes": {
           "acceptable": [
-            "Product coefficients by matching powers rather than copying a single factor."
+            "In my work, product coefficients by matching powers rather than copying a single factor."
           ],
           "unacceptable": [
             "I wrote I gave no reason for product coefficients by matching powers rather than copying a single factor."
@@ -302,7 +302,7 @@
         "criterion": "Presents a polynomial that agrees with the collected coefficients.",
         "scoringNotes": {
           "acceptable": [
-            "A polynomial that agrees with the collected coefficients."
+            "I use polynomial that agrees with the collected coefficients."
           ],
           "unacceptable": [
             "I wrote I gave no reason for a polynomial that agrees with the collected coefficients."
@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.14-q11",
     "topicId": "10.14",
     "kind": "frq",
-    "stem": "A periodic signal near time $x=0$ is modeled by the product $g(x)=e^x\\cos x$. Its local polynomial is used to approximate the signal near the start of a measurement. (a) Write the Maclaurin expansions of both factors through degree 4. (b) Multiply and collect terms through degree 4. (c) Give the first four nonzero terms of $g$. (d) Use the result to state the coefficients of $x^3$ and $x^4$, showing the contributions that produce them.",
+    "stem": "Near $x=0$, consider the product $g(x)=e^x\\cos x$. (a) Write the Maclaurin expansions of both factors through degree 4. (b) Find the coefficient of $x^2$ in the product and show why it cancels. (c) Find the coefficient of $x^3$ in the product. (d) Write the degree-4 Maclaurin polynomial for $g$.",
     "rubric": [
       {
         "points": 2,
@@ -391,37 +391,37 @@
       },
       {
         "points": 2,
-        "criterion": "(b) Collects the product as $1+x+0x^2-\\frac13x^3-\\frac16x^4$.",
+        "criterion": "(b) Shows that the coefficient of $x^2$ is $1/2-1/2=0$.",
         "scoringNotes": {
           "acceptable": [
-            "Multiplying gives $1+x-x^3/3-x^4/6+O(x^5)$."
+            "The two $x^2$ contributions are $x^2/2$ from $e^x$ and $-x^2/2$ from $\\cos x$, so they cancel."
           ],
           "unacceptable": [
-            "The product has an $x^2$ coefficient of $1/2$."
+            "I used only the $x^2/2$ term from the exponential, so the coefficient is $1/2$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) States $1+x-\\frac13x^3-\\frac16x^4$ as the first four nonzero terms.",
+        "criterion": "(c) Finds the coefficient of $x^3$ as $1/6-1/2=-1/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The nonzero terms through degree 4 are $1+x-x^3/3-x^4/6$."
+            "The cubic terms come from $x^3/6$ and $x(-x^2/2)$, giving $-x^3/3$."
           ],
           "unacceptable": [
-            "I include $x^2/2$ as a nonzero term."
+            "I multiplied the linear term only by the positive $x^2/2$ contribution and got $2x^3/3$."
           ]
         }
       },
       {
         "points": 3,
-        "criterion": "(d) Finds $[x^3]g=1/6-1/2=-1/3$ and $[x^4]g=1/24-1/4+1/24=-1/6$.",
+        "criterion": "(d) Gives $P_4(x)=1+x-\\frac13x^3-\\frac16x^4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x^4$, $1/24-(1/2)(1/2)+1/24=-1/6$."
+            "The polynomial through degree 4 is $1+x-\\frac13x^3-\\frac16x^4$."
           ],
           "unacceptable": [
-            "For $x^3$, only $e^x$ contributes, giving $1/6$."
+            "I kept an $x^2/2$ term after collecting the product and wrote $1+x+\\frac12x^2-\\frac13x^3-\\frac16x^4$."
           ]
         }
       }

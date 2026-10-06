@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.3-q01",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table gives f(1)=4 and f(3)=8. Estimate f′(2) with the symmetric secant.",
+    "stem": "A table gives f(1)=4 and f(3)=8. Estimate $f'(2)$ with the symmetric secant.",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-2.3-q04",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A described tangent line at x=2 rises 3 units for a 2-unit move right. Estimate f′(2).",
+    "stem": "A described tangent line at x=2 rises 3 units for a 2-unit move right. Estimate $f'(2).$",
     "options": [
       {
         "key": "A",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-2.3-q09",
     "topicId": "2.3",
     "kind": "frq",
-    "stem": "A table gives f(1)=3, f(2)=8, f(3)=15. (a) Estimate f′(2) with a backward difference. (b) Estimate it with a forward difference. (c) Give a symmetric secant estimate and explain why it is an estimate.",
+    "stem": "A table gives f(1)=3, f(2)=8, f(3)=15. (a) Estimate $f'(2)$ with a backward difference. (b) Estimate it with a forward difference. (c) Give a symmetric secant estimate and explain why it is an estimate.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Computes (8-3)/(2-1)=5.",
         "scoringNotes": {
           "acceptable": [
-            "(8-3)/(2-1)=5."
+            "In my work, (8-3)/(2-1)=5."
           ],
           "unacceptable": [
             "I wrote (8-3)/(2-1)=6."
@@ -278,7 +278,7 @@
         "criterion": "(b) Computes (15-8)/(3-2)=7.",
         "scoringNotes": {
           "acceptable": [
-            "(15-8)/(3-2)=7."
+            "In my work, (15-8)/(3-2)=7."
           ],
           "unacceptable": [
             "I wrote (15-8)/(3-2)=8."
@@ -290,7 +290,7 @@
         "criterion": "(c) Averages the secant slopes to get 6 and identifies it as an estimate of local slope.",
         "scoringNotes": {
           "acceptable": [
-            "Averages the secant slopes to get 6 and identifies it as an estimate of local slope."
+            "In my work, averages the secant slopes to get 6 and identifies it as an estimate of local slope."
           ],
           "unacceptable": [
             "I wrote Averages the secant slopes to get 7 and identifies it as an estimate of local slope."
@@ -305,14 +305,14 @@
     "id": "calculus-bc-2.3-q10",
     "topicId": "2.3",
     "kind": "frq",
-    "stem": "A curve has f(1)=2, f(3)=10, f(5)=34. (a) Estimate f′(3) with a symmetric secant. (b) Find the left and right secant slopes. (c) Explain what they suggest about the local slope.",
+    "stem": "A curve has f(1)=2, f(3)=10, f(5)=34. (a) Estimate $f'(3)$ with a symmetric secant. (b) Find the left and right secant slopes. (c) Explain what they suggest about the local slope.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Computes (34-2)/(5-1)=8.",
         "scoringNotes": {
           "acceptable": [
-            "(34-2)/(5-1)=8."
+            "In my work, (34-2)/(5-1)=8."
           ],
           "unacceptable": [
             "I wrote (34-2)/(5-1)=9."
@@ -324,7 +324,7 @@
         "criterion": "(b) Computes left slope 4 and right slope 12.",
         "scoringNotes": {
           "acceptable": [
-            "Left slope 4 and right slope 12."
+            "In my work, left slope 4 and right slope 12."
           ],
           "unacceptable": [
             "I wrote left slope 4 and right slope 13."
@@ -348,36 +348,102 @@
     "source": "generated"
   },
   {
-    "id": "calculus-bc-2.3-q11",
+    "id": "calculus-bc-2.3-q12",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Let $f(x)=\\frac{1}{1+x^3}$ on $[0,1.375]$. Use a graphing calculator to evaluate $\\int_{0}^{1.375}f(x)\\,dx$ and round to the nearest thousandth.",
+    "stem": "Use a numerical derivative to estimate the curve slope at the first marked input. Round to the nearest thousandth.",
     "options": [
       {
         "key": "A",
-        "text": "1.206",
-        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+        "text": "0.096",
+        "rationale": "Correct: A symmetric numerical derivative at that marked input gives 0.096."
       },
       {
         "key": "B",
-        "text": "0.710",
-        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+        "text": "-0.096",
+        "rationale": "Not quite: This reverses the direction of the local change."
       },
       {
         "key": "C",
-        "text": "0.978",
-        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+        "text": "0.172",
+        "rationale": "Not quite: This scales the slope instead of estimating the instantaneous rate of change."
       },
       {
         "key": "D",
-        "text": "0.338",
-        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+        "text": "0.406",
+        "rationale": "Not quite: This adds a fixed offset to the slope."
       }
     ],
-    "answer": "C",
-    "difficulty": 3,
+    "answer": "A",
+    "difficulty": 2,
     "source": "generated",
     "calculator": "required",
-    "stimulusId": "calculus-bc-s06"
+    "stimulusId": "calculus-bc-s21"
+  },
+  {
+    "id": "calculus-bc-2.3-q13",
+    "topicId": "2.3",
+    "kind": "mcq",
+    "stem": "Use a numerical derivative from the displayed curve at its marked input. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-2.244",
+        "rationale": "Correct: A numerical derivative at the marked input gives -2.244."
+      },
+      {
+        "key": "B",
+        "text": "2.244",
+        "rationale": "Not quite: This reverses the direction of the local change."
+      },
+      {
+        "key": "C",
+        "text": "-3.234",
+        "rationale": "Not quite: This differentiates the exponential as if its exponent were $-x^2$ instead of $-x^2/3$."
+      },
+      {
+        "key": "D",
+        "text": "-1.749",
+        "rationale": "Not quite: This drops the exponential contribution to the slope."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required",
+    "stimulusId": "calculus-bc-s25"
+  },
+  {
+    "id": "calculus-bc-2.3-q14",
+    "topicId": "2.3",
+    "kind": "mcq",
+    "stem": "Use a numerical derivative from the displayed curve at its marked input. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-0.174",
+        "rationale": "Correct: A numerical derivative at the marked input gives -0.174."
+      },
+      {
+        "key": "B",
+        "text": "0.174",
+        "rationale": "Not quite: This reverses the direction of the local change."
+      },
+      {
+        "key": "C",
+        "text": "0.181",
+        "rationale": "Not quite: This omits the exponential contribution to the derivative."
+      },
+      {
+        "key": "D",
+        "text": "0.136",
+        "rationale": "Not quite: This adds a fixed offset instead of estimating the local slope."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required",
+    "stimulusId": "calculus-bc-s09"
   }
 ]
