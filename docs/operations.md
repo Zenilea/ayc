@@ -171,6 +171,15 @@ To run the grader evaluation against Vertex AI, follow the ADC setup in
 AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
 ```
 
+To audit the first acceptable and unacceptable scoring note for every fully
+annotated FRQ, use the same Vertex AI setup and run this from `packages/content`:
+
+```sh
+AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/note-audit.ts
+```
+
+Use `--dry-run` to inspect assembled answers without grader calls.
+
 ## Ports
 
 | Port        | Service                        | Binding/publication                                     |
