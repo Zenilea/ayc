@@ -258,10 +258,10 @@
         "criterion": "(a) $I=(1.0)(0.5)^2+(2.0)(1.0)^2+(3.0)(1.5)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The particle sum is $I=mr_1^2+mr_2^2+mr_3^2=9.0$ kg·m$^2$."
+            "Adding each point mass times its squared radius gives $I=(1.0)(0.50)^2+(2.0)(1.0)^2+(3.0)(1.5)^2$."
           ],
           "unacceptable": [
-            "I=(1.0)(0.5)^2+(2.0)(1.0)^2+(3.0)(3)^2. I use the center distance for every particle rather than each stated radius, so the inertia sum is wrong."
+            "I add mass times radius instead of radius squared: $0.50+2.0+4.5=7.0\\,\\text{kg·m}$, which is not rotational inertia."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(a) $I=0.25+2.0+6.75=9.0$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "My result is I=0.25+2.0+6.75=9.0 kg·m²."
+            "The three terms are 0.25, 2.0, and 6.75, totaling $9.0\\,\\text{kg·m}^2$."
           ],
           "unacceptable": [
-            "I=0.25+2.0+6.75=18 kg·m². I multiply one particle contribution incorrectly, so the moment-of-inertia total is overstated."
+            "I square each mass rather than each radius and get $1(0.5)^2+4(1)^2+9(1.5)^2=22.25\\,\\text{kg·m}^2$."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(b) $I=0.25+2.0+0.75=3.0$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "My result is I=0.25+2.0+0.75=3.0 kg·m²."
+            "After moving the 3.0 kg mass, its term is $3.0(0.50)^2=0.75$, so the total is $3.0\\,\\text{kg·m}^2$."
           ],
           "unacceptable": [
-            "I=0.25+2.0+0.75=6 kg·m². I omit the square on one radius, so that particle’s inertia contribution is too small."
+            "I keep the moved mass at 1.5 m and leave the total at $9.0\\,\\text{kg·m}^2$; the radius in $mr^2$ changed."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(c) Explains $I$ depends on distance from the axis (squared), not just total mass.",
         "scoringNotes": {
           "acceptable": [
-            "My result is I depends on distance from the axis (squared), not just total mass."
+            "The same 3.0 kg contributes 6.75 at 1.5 m but only 0.75 at 0.50 m; distance enters squared."
           ],
           "unacceptable": [
-            "I does not depend on distance from the axis (squared), not just total mass."
+            "I say only total mass matters and predict no change, $I=9.0\\,\\text{kg·m}^2$, even though the mass moved closer to the axis."
           ]
         }
       }
@@ -316,10 +316,10 @@
         "criterion": "(a) $I_{cm}=\\tfrac{1}{12}(3.0)(1.2)^2=0.36$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "My result is I_{cm}=tfrac{1}{12}(3.0)(1.2)^2=0.36 kg·m²."
+            "Using the given center-axis formula gives $I_{cm}=\\tfrac1{12}(3.0)(1.2)^2=0.36\\,\\text{kg·m}^2$."
           ],
           "unacceptable": [
-            "I_{cm}=tfrac{1}{12}(3.0)(1.2)^2=0.72 kg·m². I substitute the wrong rod length into the center-of-mass inertia formula, so the result is wrong."
+            "I omit the one-twelfth and calculate $(3.0)(1.2)^2=4.32\\,\\text{kg·m}^2$, twelve times too large."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(b) Uses $I=I_{cm}+Md^2$ with $d=0.60$ m.",
         "scoringNotes": {
           "acceptable": [
-            "My result is I=I_{cm}+Md^2 with d=0.60 m."
+            "The end axis is parallel and 0.60 m from the center axis, so I use $I=I_{cm}+Md^2$."
           ],
           "unacceptable": [
-            "I=I_{cm}+Md^2 with d=1.2 m. I use the full object length as the axis offset, so the parallel-axis term is overstated."
+            "I use $d=1.2\\,\\text{m}$ instead of the center-to-end distance 0.60 m; the added term would be $4.32\\,\\text{kg·m}^2$."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) $I=0.36+(3.0)(0.60)^2=1.44$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "My result is I=0.36+(3.0)(0.60)^2=1.44 kg·m²."
+            "The shift adds $(3.0)(0.60)^2=1.08$, giving $I_{end}=1.44\\,\\text{kg·m}^2$."
           ],
           "unacceptable": [
-            "I=0.36+(3.0)(0.60)^2=2.88 kg·m². I add the offset term to the wrong center inertia, so the total rotational inertia is incorrect."
+            "I subtract the parallel-axis term and get $0.36-1.08=-0.72\\,\\text{kg·m}^2$; moving the axis away adds inertia."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(c) Compares the values using $1.44/0.36=4$, and explains that the positive $Md^2$ term makes the inertia about the end axis larger.",
         "scoringNotes": {
           "acceptable": [
-            "My result is The values using 1.44/0.36=4, and explains that the positive Md^2 term makes the inertia about the end axis larger."
+            "$1.44/0.36=4$, and the positive $Md^2$ contribution makes the end-axis value larger."
           ],
           "unacceptable": [
-            "The values using 1.44/0.36=8, and explains that the positive Md^2 term makes the inertia about the end axis larger."
+            "I compare the values as $0.36/1.44=0.25$ and conclude the end axis has one-quarter the inertia; the added term increases it."
           ]
         }
       }
