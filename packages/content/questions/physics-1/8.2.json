@@ -251,104 +251,118 @@
     "id": "physics-1-8.2-q09",
     "topicId": "8.2",
     "kind": "frq",
-    "stem": "A cylindrical tank holds fresh water ($1000\\,\\text{kg/m}^3$) to a depth of $4.0\\,\\text{m}$. The pressure at the water surface and on the outside of a horizontal bottom panel is atmospheric pressure, $1.0\\times10^5\\,\\text{Pa}$. Use $g=10\\,\\text{m/s}^2$. (a) Calculate the gauge pressure at the bottom. (b) Calculate the absolute pressure at the bottom. (c) A panel of area $0.50\\,\\text{m}^2$ is at the bottom. Calculate the net force on the panel due to the pressures on both sides, including its magnitude and direction.",
+    "stem": "Water of density $1000\\,\\text{kg/m}^3$ is at rest in a tank open to the atmosphere. (a) Describe pressure forces on a small horizontal sensor at depth $h$, distinguishing absolute and gauge pressure. (b) Translate the fluid model into an equation for gauge pressure as a function of depth and describe its graph. (c) Find the absolute pressure at $h=4.0\\,\\text{m}$ when atmospheric pressure is $1.0\\times10^5\\,\\text{Pa}$. (d) Explain why equal-depth points have equal pressure even if the tank has a different shape.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Calculates gauge pressure as $P_{gauge}=\\rho gh=(1000)(10)(4.0)=4.0\\times10^4\\,\\text{Pa}$.",
+        "points": 3,
+        "criterion": "(a) Distinguishes equal atmospheric pressure on both sides at the surface from the depth-dependent pressure difference.",
         "scoringNotes": {
           "acceptable": [
-            "$P_g=(1000)(10)(4.0)=4.0\\times10^4\\,\\text{Pa}$."
+            "Gauge pressure is the extra downward-fluid effect; absolute pressure also includes the same atmospheric baseline present at the surface."
           ],
           "unacceptable": [
-            "$P_g=(1000)(10)(40)=4.0\\times10^5\\,\\text{Pa}$."
+            "Gauge pressure includes atmospheric pressure while absolute pressure excludes it."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(b) Calculates absolute pressure as $P_{abs}=P_{atm}+P_{gauge}=1.0\\times10^5+4.0\\times10^4=1.4\\times10^5\\,\\text{Pa}$.",
+        "points": 3,
+        "criterion": "(b) Gives $P_g=\\rho gh$ and describes a straight line through the origin with slope $\\rho g$.",
         "scoringNotes": {
           "acceptable": [
-            "$P_{abs}=1.0\\times10^5+4.0\\times10^4=1.4\\times10^5\\,\\text{Pa}$."
+            "For a stationary fluid, pressure grows as $P_g=\\rho gh$; the graph against depth is linear with slope $10{,}000\\,\\text{Pa/m}$."
           ],
           "unacceptable": [
-            "$P_{abs}=4.0\\times10^4\\,\\text{Pa}$."
+            "Pressure follows $P_g=\\rho g/h$ and falls with depth."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(c) Finds the pressure difference across the panel, $1.4\\times10^5-1.0\\times10^5=4.0\\times10^4\\,\\text{Pa}$, and calculates $F_{net}=(4.0\\times10^4)(0.50)=2.0\\times10^4\\,\\text{N}$ downward.",
+        "points": 3,
+        "criterion": "(c) Finds $P_{abs}=1.4\\times10^5\\,\\text{Pa}$ at 4.0 m.",
         "scoringNotes": {
           "acceptable": [
-            "The atmospheric pressure acts on both panel faces, leaving $\\Delta P=4.0\\times10^4\\,\\text{Pa}$ and $F=(4.0\\times10^4)(0.50)=2.0\\times10^4\\,\\text{N}$."
+            "The water adds $1000(10)(4)=40{,}000$ Pa to atmospheric pressure, yielding $1.4\\times10^5$ Pa."
           ],
           "unacceptable": [
-            "$F=(1.4\\times10^5)(0.50)=7.0\\times10^4\\,\\text{N}$ downward."
-          ]
-        }
-      }
-    ],
-    "difficulty": 2,
-    "source": "generated"
-  },
-  {
-    "id": "physics-1-8.2-q10",
-    "topicId": "8.2",
-    "kind": "frq",
-    "stem": "The gauge pressure at the bottom of an open tank of oil (density $800\\,\\text{kg/m}^3$) is $2.4\\times10^4\\,\\text{Pa}$. Use $g=10\\,\\text{m/s}^2$. (a) Calculate the depth of the oil. (b) Calculate the depth of water ($1000\\,\\text{kg/m}^3$) that produces the same gauge pressure. (c) Explain how a fluid at rest creates pressure and why its pressure at a point acts equally in all directions.",
-    "rubric": [
-      {
-        "points": 1,
-        "criterion": "(a) Calculates that $P_{gauge}=\\rho gh$ gives an oil depth of $h=2.4\\times10^4/(800\\cdot10)=3.0\\,\\text{m}$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The oil column must be $3.0\\,\\text{m}$ deep to supply the stated gauge pressure."
-          ],
-          "unacceptable": [
-            "$h=(2.4\\times10^4)(800)(10)=1.92\\times10^8\\,\\text{m}$."
+            "The absolute pressure is $4.0\\times10^4$ Pa because atmospheric pressure is not included."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(b) Calculates that the same gauge-pressure relationship gives a water depth of $h=2.4\\times10^4/(1000\\cdot10)=2.4\\,\\text{m}$.",
+        "points": 3,
+        "criterion": "(d) Explains that hydrostatic pressure depends on vertical depth, density, and gravity, not container shape.",
         "scoringNotes": {
           "acceptable": [
-            "A $2.4\\,\\text{m}$ water column supplies the same gauge pressure as the oil column."
+            "At the same depth in connected stationary water, the weight of fluid above per area is the same regardless of the vessel walls."
           ],
           "unacceptable": [
-            "The water depth is 3.75 m because its greater density requires a deeper column."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains that the weight of fluid above contributes to pressure, which is transmitted through interactions among fluid particles.",
-        "scoringNotes": {
-          "acceptable": [
-            "The weight of the fluid above creates pressure throughout the liquid."
-          ],
-          "unacceptable": [
-            "Pressure comes only from fluid striking the tank bottom."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains that pressure at a point in a resting fluid is equal in every direction because an imbalance would cause fluid motion.",
-        "scoringNotes": {
-          "acceptable": [
-            "At rest, fluid pressure is equal in every direction; a directional imbalance would make the fluid move."
-          ],
-          "unacceptable": [
-            "The pressure can be greater sideways while the fluid remains at rest."
+            "A wider tank always gives greater pressure at the same depth."
           ]
         }
       }
     ],
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "frqType": "translation-between-representations"
+  },
+  {
+    "id": "physics-1-8.2-q10",
+    "topicId": "8.2",
+    "kind": "frq",
+    "stem": "Students measure how gauge pressure in a liquid changes with depth using a pressure sensor and a clear tank. (a) Predict the relation and identify variables. (b) Describe a procedure that records multiple depths while controlling liquid and sensor orientation. (c) Analyze the measurements below using a linearized graph, estimate the slope, and identify the questionable point.\n\n| $h$ (m) | $P_g$ (kPa) |\n|---:|---:|\n| 0.20 | 2.0 |\n| 0.40 | 4.1 |\n| 0.60 | 5.8 |\n| 0.80 | 10.5 |\n| 1.00 | 9.9 |\n\n(d) State what the slope represents and one experimental limitation.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Predicts gauge pressure increases linearly with depth and identifies depth and pressure.",
+        "scoringNotes": {
+          "acceptable": [
+            "In the same stationary liquid, deeper sensor positions should have greater gauge pressure in direct proportion to depth."
+          ],
+          "unacceptable": [
+            "Pressure is predicted to be independent of depth."
+          ]
+        }
+      },
+      {
+        "points": 3,
+        "criterion": "(b) Describes zeroing the sensor at the surface, measuring several depths in the same liquid, and keeping the sensor level.",
+        "scoringNotes": {
+          "acceptable": [
+            "Zero the gauge at the free surface, lower it to marked depths without tilting, and record repeated readings in the same liquid."
+          ],
+          "unacceptable": [
+            "Switch liquids between depth readings without recording their densities."
+          ]
+        }
+      },
+      {
+        "points": 3,
+        "criterion": "(c) Plots $P_g$ against $h$, estimates a slope near $10\\,\\text{kPa/m}$, and identifies the 0.80 m reading as anomalously high.",
+        "scoringNotes": {
+          "acceptable": [
+            "The points near 0.2, 0.4, 0.6, and 1.0 m rise about 10 kPa per meter; 10.5 kPa at 0.80 m is well above that trend."
+          ],
+          "unacceptable": [
+            "The slope is about 10 kPa and all points follow the trend, including 10.5 kPa at 0.80 m."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(d) Interprets slope as $\\rho g$ and names sensor calibration, meniscus/depth reading, or temperature as a limitation.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $P_g=\\rho gh$, slope is fluid weight density; a pressure-sensor zero offset could bias the graph."
+          ],
+          "unacceptable": [
+            "The graph slope gives atmospheric pressure and is unaffected by fluid density."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "experimental-design-analysis"
   }
 ]

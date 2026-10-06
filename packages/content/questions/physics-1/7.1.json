@@ -301,47 +301,60 @@
     "id": "physics-1-7.1-q10",
     "topicId": "7.1",
     "kind": "frq",
-    "stem": "A student measures the net force on an oscillating block at several displacements from equilibrium: $1.2\\,\\text{N}$ at $0.020\\,\\text{m}$, $2.4\\,\\text{N}$ at $0.040\\,\\text{m}$, $3.6\\,\\text{N}$ at $0.060\\,\\text{m}$, and $4.8\\,\\text{N}$ at $0.080\\,\\text{m}$, each directed toward equilibrium. (a) Determine the effective spring constant. (b) Explain how the data support the claim that the motion is SHM. (c) Predict the magnitude and direction of the force when the block is $0.10\\,\\text{m}$ on the opposite side of equilibrium.",
+    "stem": "A class tests whether the restoring force of an oscillator is proportional to displacement from equilibrium. They can use a spring, mass, force sensor, and ruler. (a) State a prediction and identify independent and dependent variables. (b) Describe how to collect force readings on both sides of equilibrium while controlling one relevant variable. (c) Analyze the signed data below with an appropriate graph, estimate the spring constant, and identify the suspect reading.\n\n| $x$ (m) | $F$ (N) |\n|---:|---:|\n| -0.08 | 6.3 |\n| -0.04 | 3.1 |\n| 0.04 | -3.2 |\n| 0.08 | -6.4 |\n| 0.12 | -3.0 |\n\n(d) Explain how the graph tests the model and name one limitation.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Calculates that the effective spring constant is $k=F/x=1.2/0.020=60\\,\\text{N/m}$, consistent across the data.",
+        "points": 2,
+        "criterion": "(a) Predicts a linear restoring-force relation with force opposite displacement and identifies $x$ and signed $F$.",
         "scoringNotes": {
           "acceptable": [
-            "$k=\\frac{1.2\\,\\text{N}}{0.020\\,\\text{m}}=60\\,\\text{N/m}$."
+            "The spring force should reverse direction across equilibrium and grow in magnitude with the displacement."
           ],
           "unacceptable": [
-            "$k=\\frac{0.020\\,\\text{m}}{1.2\\,\\text{N}}=0.0167\\,\\text{m/N}$."
+            "The force should point away from equilibrium on both sides."
+          ]
+        }
+      },
+      {
+        "points": 3,
+        "criterion": "(b) Describes measuring signed spring force at marked displacements with the same spring and equilibrium reference.",
+        "scoringNotes": {
+          "acceptable": [
+            "Move the mass slowly to measured offsets on either side, record the sensor signed force, and avoid changing the spring or zero point."
+          ],
+          "unacceptable": [
+            "Use a different spring for every displacement so the force values spread out."
+          ]
+        }
+      },
+      {
+        "points": 3,
+        "criterion": "(c) Plots $F$ against $x$, estimates slope near $-80\\,\\text{N/m}$, and flags $(0.12,-3.0)$ N as inconsistent.",
+        "scoringNotes": {
+          "acceptable": [
+            "The first four force-to-position ratios are near $-80\\,\\text{N/m}$; the last point should be near -9.6 N, so it is anomalous."
+          ],
+          "unacceptable": [
+            "A fit through the origin gives a positive slope of $80\\,\\text{N/m}$ and the last reading agrees."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Explains that force is proportional to displacement and directed toward equilibrium, matching $F=-kx$ for simple harmonic motion.",
+        "criterion": "(d) Explains that a straight negative-slope graph supports $F=-kx$ and names sensor zero or friction as a limitation.",
         "scoringNotes": {
           "acceptable": [
-            "$x:0.020\\to0.040\\,\\text{m}$ and $|F|:1.2\\to2.4\\,\\text{N}$; each force points toward equilibrium."
+            "A line with negative slope is evidence for proportional restoring force; sensor calibration or motion while reading could shift points."
           ],
           "unacceptable": [
-            "The spring force is constant at $1.2\\,\\text{N}$ for every displacement."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Predicts that the force magnitude is $(60)(0.10)=6.0\\,\\text{N}$ and it points toward equilibrium, opposite the displacement.",
-        "scoringNotes": {
-          "acceptable": [
-            "$F=-kx=-(-0.10)(60)=+6.0\\,\\text{N}$ on the opposite side."
-          ],
-          "unacceptable": [
-            "The force remains directed away from equilibrium with magnitude $6.0\\,\\text{N}$."
+            "A horizontal force-displacement line would confirm $F=-kx$."
           ]
         }
       }
     ],
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "frqType": "experimental-design-analysis"
   },
   {
     "id": "physics-1-7.1-q11",
