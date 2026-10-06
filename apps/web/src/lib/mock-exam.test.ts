@@ -134,6 +134,12 @@ describe('mock exam allocation and scoring', () => {
       [2, 30],
     ]);
   });
+  it('halves the time of a half-length FRQ part independently of selected slot points', async () => {
+    const biology = await getCourse('biology');
+    expect(biology).toBeDefined();
+    const half = mockExamSpec(biology!, 'half');
+    expect(half.sectionII.map((part) => part.minutes)).toEqual([45]);
+  });
   it('keeps stimulus sets whole and splits calculator-required parts', () => {
     const pool: Extract<Question, { kind: 'mcq' }>[] = [
       { ...question('set-a1', '1.1'), stimulusId: 'bio-s01' },

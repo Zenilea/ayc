@@ -58,7 +58,7 @@ export function MockExamTaker({
   const [activeFrq, setActiveFrq] = useState(0);
   const [active, setActive] = useState(0);
   const [flags, setFlags] = useState<Set<string>>(() => new Set(exam.flags));
-  const [clock, setClock] = useState({ section: exam.section, elapsedMs: 0 });
+  const [clock, setClock] = useState({ deadlineAt: 0, elapsedMs: 0 });
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const [timeWarning, setTimeWarning] = useState('');
@@ -77,7 +77,8 @@ export function MockExamTaker({
   const frqQuestion = exam.frqQuestions[activeFrq];
   const currentDeadline =
     exam.section === 'frq' ? exam.frqDeadlineAt : exam.deadlineAt;
-  const elapsedMs = clock.section === exam.section ? clock.elapsedMs : 0;
+  const deadlineAt = currentDeadline ? new Date(currentDeadline).getTime() : 0;
+  const elapsedMs = clock.deadlineAt === deadlineAt ? clock.elapsedMs : 0;
   const remaining = currentDeadline
     ? remainingMockTime(currentDeadline, exam.serverNow, elapsedMs)
     : Number.POSITIVE_INFINITY;
@@ -89,14 +90,14 @@ export function MockExamTaker({
   );
   useEffect(() => {
     return startMockExamClock((elapsedMs) =>
-      setClock({ section: exam.section, elapsedMs }),
+      setClock({ deadlineAt, elapsedMs }),
     );
-  }, [exam.section]);
+  }, [deadlineAt]);
   useEffect(() => {
     announcedThresholds.current.clear();
     setTimeWarning('');
     setAnnouncement('');
-  }, [exam.section]);
+  }, [deadlineAt]);
   useEffect(() => setHydrated(true), []);
   useEffect(() => {
     const warning = mockExamTimeWarning(remaining, announcedThresholds.current);

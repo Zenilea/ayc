@@ -31,23 +31,11 @@ export function mockExamSpec(course: Course, length: MockExamLength) {
         : undefined,
     minutes: half ? Math.ceil(part.minutes / 2) : part.minutes,
   }));
-  const allSlots = course.mockExam.sectionII.parts.flatMap((part) =>
-    part.kind === 'free-response' ? part.slots : [],
-  );
-  const allPoints = allSlots.reduce((sum, slot) => sum + slot.points, 0);
-  const sectionMinutes = course.mockExam.sectionII.parts.reduce(
-    (sum, part) => sum + part.minutes,
-    0,
-  );
   const sectionII = course.mockExam.sectionII.parts.flatMap((part) => {
     if (part.kind !== 'free-response') return [];
     if (!half) return [{ ...part, section: 'frq' as const }];
     const slots = part.slots.slice(0, Math.ceil(part.slots.length / 2));
-    const chosenPoints = slots.reduce((sum, slot) => sum + slot.points, 0);
-    const minutes =
-      course.slug === 'calculus-bc'
-        ? Math.ceil(part.minutes / 2)
-        : Math.ceil((sectionMinutes * chosenPoints) / allPoints);
+    const minutes = Math.ceil(part.minutes / 2);
     return [{ ...part, section: 'frq' as const, slots, minutes }];
   });
   const mcqCount = sectionI.reduce(
