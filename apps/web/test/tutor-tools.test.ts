@@ -134,9 +134,9 @@ describe('tutor answer tools', () => {
 
   it('directs next_question to check_answer only after asking for the student answer', async () => {
     const next = JSON.parse(await findTool('next_question')!.run({}, context));
-    expect(next.hint).toMatch(
-      /ask the student for their answer, then call check_answer/i,
-    );
+    expect(next.hint).toMatch(/show this question and wait/i);
+    expect(next.hint).toMatch(/do not call next_question again/i);
+    expect(next.hint).toMatch(/call check_answer with/i);
     expect(next.hint).toContain(next.id);
     expect(next).not.toHaveProperty('answer');
     expect(next).not.toHaveProperty('rationales');
@@ -147,6 +147,88 @@ describe('tutor answer tools', () => {
     expect(toolSchemas().every((tool) => tool.type === 'function')).toBe(true);
     expect(findTool('check_answer')!.description).toMatch(/actually stated/);
     expect(findTool('grade_frq')!.description).toMatch(/actually stated/);
+  });
+
+  it('uses one fetched question, then checks the student’s stated answer', async () => {
+    let modelTurn = 0;
+    let questionId = '';
+    let checkResult: Record<string, unknown> | undefined;
+    const provider = {
+      name: 'mock' as const,
+      stream: async (request: ProviderRequest) => {
+        modelTurn += 1;
+        if (modelTurn === 1) {
+          return {
+            text: '',
+            toolCalls: [
+              { id: 'next-one', name: 'next_question', arguments: '{}' },
+              { id: 'next-two', name: 'next_question', arguments: '{}' },
+            ],
+          };
+        }
+        if (modelTurn === 2) {
+          const output = request.input.find(
+            (item) => item.type === 'function_call_output',
+          )?.output;
+          const question = JSON.parse(String(output)) as { id: string };
+          questionId = question.id;
+          return { text: 'Here is your question.', toolCalls: [] };
+        }
+        if (modelTurn === 3) {
+          return {
+            text: '',
+            toolCalls: [
+              {
+                id: 'check-answer',
+                name: 'check_answer',
+                arguments: JSON.stringify({ questionId, answer: 'B' }),
+              },
+            ],
+          };
+        }
+        const output = request.input.find(
+          (item) => item.type === 'function_call_output',
+        )?.output;
+        checkResult = JSON.parse(String(output)) as Record<string, unknown>;
+        return { text: 'I checked the answer and rationale.', toolCalls: [] };
+      },
+    };
+
+    const quiz = await runTutorLoop({
+      provider,
+      system: 'quiz prompt',
+      history: [],
+      message: 'Quiz me.',
+      toolContext: { ...context, latestUserMessage: 'Quiz me.' },
+    });
+    expect(
+      quiz.toolCalls.filter((call) => call.name === 'next_question'),
+    ).toHaveLength(2);
+    expect(quiz.toolCalls[0]?.ok).toBe(true);
+    expect(quiz.toolCalls[1]?.output).toContain('already open');
+    expect(questionId).toMatch(/^psychology-1\.1-q\d+$/);
+
+    const answer = await runTutorLoop({
+      provider,
+      system: 'quiz prompt',
+      history: [{ role: 'assistant', content: 'Here is your question.' }],
+      message: 'My answer is B.',
+      toolContext: { ...context, latestUserMessage: 'My answer is B.' },
+    });
+    expect(answer.toolCalls.map((call) => call.name)).toEqual(['check_answer']);
+    expect(answer.toolCalls[0]?.ok).toBe(true);
+    expect(checkResult).toMatchObject({
+      questionId,
+      answer: expect.any(String),
+    });
+    expect(checkResult?.rationale).toEqual(expect.any(String));
+    expect(answer.text).toBe('I checked the answer and rationale.');
+
+    const attempts = (
+      await (await getDb()).select().from(schema.attempts)
+    ).filter((attempt) => attempt.userId === userId);
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]).toMatchObject({ questionId, answer: { value: 'B' } });
   });
 });
 

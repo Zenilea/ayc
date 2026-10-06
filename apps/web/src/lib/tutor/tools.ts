@@ -150,7 +150,7 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'next_question',
     description:
-      'Get an unanswered practice question from the current course and ask the student to answer it.',
+      'Get one unanswered practice question from the current course, show it, and wait for the student’s answer. Do not call again before they answer.',
     parameters: {
       type: 'object',
       properties: {
@@ -202,7 +202,7 @@ export const TOOLS: ToolSpec[] = [
         difficulty: question.difficulty,
         alreadyAnswered: seen.has(question.id),
         options: question.options?.map(({ key, text }) => ({ key, text })),
-        hint: `Ask the student for their answer, then call check_answer with that answer for ${question.id}.`,
+        hint: `Show this question and wait for the student’s answer. Do not call next_question again. When they answer, call check_answer with ${question.id} and their stated letter.`,
       });
     },
   },

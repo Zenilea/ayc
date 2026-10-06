@@ -45,6 +45,7 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
   const results: LoopResult['toolCalls'] = [];
   let text = '';
   let executedCalls = 0;
+  let openQuestionId: string | null = null;
   const toolContext = {
     ...input.toolContext,
     requestState: { misconceptionWrites: 0 },
@@ -109,12 +110,20 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
         executedCalls >= MAX_TOOL_CALLS_PER_REQUEST
       ) {
         output = JSON.stringify({ error: 'tool call limit reached' });
+      } else if (call.name === 'next_question' && openQuestionId !== null) {
+        output = JSON.stringify({
+          error: `Question ${openQuestionId} is already open. Show it and wait for the student’s answer.`,
+        });
       } else {
         executedCalls += 1;
         // Unknown tools are returned as results so the model can correct itself.
         output = tool
           ? await tool.run(args, toolContext)
           : JSON.stringify({ error: `There is no tool called ${call.name}.` });
+        if (call.name === 'next_question' && tool) {
+          const question = JSON.parse(output) as { id?: unknown };
+          if (typeof question.id === 'string') openQuestionId = question.id;
+        }
       }
 
       results.push({
