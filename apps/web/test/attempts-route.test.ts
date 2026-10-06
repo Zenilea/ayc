@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server';
 import { POST } from '../src/app/api/attempts/route';
 import { POST as flagPost } from '../src/app/api/flags/route';
 import { getDb, schema } from '@ayc/db';
+import { getQuestions } from '@ayc/content';
 
 function post(body: unknown) {
   return new NextRequest('http://127.0.0.1:8790/api/attempts', {
@@ -68,6 +69,14 @@ describe('POST /api/attempts', () => {
   });
 
   it('returns the reveal for a multiple-choice answer: verdict, key and rationales', async () => {
+    const question = (await getQuestions('psychology', '1.1')).find(
+      (item) => item.id === valid.questionId,
+    );
+    const expectedRationale = question?.options?.find(
+      (option) => option.key === 'A',
+    )?.rationale;
+    expect(expectedRationale).toBeTypeOf('string');
+
     const wrong = await (await POST(post({ ...valid, answer: 'C' }))).json();
     expect(wrong.correct).toBe(false);
     expect(wrong.reveal).toMatchObject({
@@ -81,9 +90,7 @@ describe('POST /api/attempts', () => {
       'C',
       'D',
     ]);
-    expect(wrong.reveal.rationales.A).toBe(
-      'Yes: shared genes despite different environments point to a genetic influence.',
-    );
+    expect(wrong.reveal.rationales.A).toBe(expectedRationale);
 
     const right = await (
       await POST(

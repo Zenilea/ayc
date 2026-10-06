@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ensureUser, getDb, schema } from '@ayc/db';
+import { getQuestions } from '@ayc/content';
 import { findTool, toolSchemas } from '../src/lib/tutor/tools';
 import {
   MAX_TOOL_CALLS_PER_REQUEST,
@@ -43,6 +44,14 @@ beforeEach(async () => {
 describe('tutor answer tools', () => {
   it('keeps tutor tool attempts out of practice reveals', async () => {
     const questionId = 'psychology-1.1-q01';
+    const question = (await getQuestions('psychology', '1.1')).find(
+      (item) => item.id === questionId,
+    );
+    const expectedRationale = question?.options?.find(
+      (option) => option.key === 'A',
+    )?.rationale;
+    expect(expectedRationale).toBeTypeOf('string');
+
     const getQuestion = findTool('get_question')!;
     const before = JSON.parse(await getQuestion.run(args(questionId), context));
     expect(before).not.toHaveProperty('answer');
@@ -56,7 +65,7 @@ describe('tutor answer tools', () => {
       ),
     );
     expect(checked).toMatchObject({ correct: true, answer: 'A' });
-    expect(checked.rationale).toContain('shared genes');
+    expect(checked.rationale).toBe(expectedRationale);
     const after = JSON.parse(await getQuestion.run(args(questionId), context));
     expect(after).not.toHaveProperty('answer');
     expect(after).not.toHaveProperty('rationales');
