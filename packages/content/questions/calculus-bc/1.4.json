@@ -266,10 +266,10 @@
         "criterion": "(a) Estimates $\\lim_{x\\to4}f(x)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f$, I got $\\lim_{x\\to4}f(x)=6$."
+            "The outputs 5.9, 5.99, 6.01, and 6.1 are centered near $6$ as their inputs approach $4$."
           ],
           "unacceptable": [
-            "For $f$, I changed a factor and got $\\lim_{x\\to4}f(x)=7$."
+            "I used the input value $4$ as the predicted output, giving a limit of $4$ instead of reading the nearby outputs."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Uses $f(3.9)=5.9$ and $f(3.99)=5.99$ below 4, and $f(4.01)=6.01$ and $f(4.1)=6.1$ above 4, to support values approaching 6 from both sides.",
         "scoringNotes": {
           "acceptable": [
-            "For $f$, I got $f(3.9)=5.9$; $f(3.99)=5.99$; $f(4.01)=6.01$; $f(4.1)=6.1$."
+            "Below 4 the listed outputs are $5.9,5.99$; above 4 they are $6.01,6.1$, placing both sides near $6$."
           ],
           "unacceptable": [
-            "For $f$, I changed a factor and got $f(3.9)=5.9$; $f(3.99)=5.99$; $f(4.01)=6.01$; $f(4.1)=7.1$."
+            "I paired $f(3.99)=5.99$ with the left and $f(4.01)=6.01$ with the right but then claimed the left values approach $5$; 5.99 is near 6."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Explains that finitely many samples do not establish behavior for every input sufficiently close to 4.",
         "scoringNotes": {
           "acceptable": [
-            "A finite table cannot prove what happens at every nearby input."
+            "A finite table can miss behavior at unlisted inputs, so it suggests a limit rather than proving it."
           ],
           "unacceptable": [
-            "The listed samples prove the behavior for every nearby input."
+            "I claimed these four evaluations guarantee every sufficiently close input has output near 6, which the table does not establish."
           ]
         }
       }
@@ -313,10 +313,10 @@
         "criterion": "(a) Gives left limit 1 and right limit 4.",
         "scoringNotes": {
           "acceptable": [
-            "Left limit: $1$; right limit: $4$."
+            "Approaching 2 from smaller inputs gives height 1; approaching from larger inputs gives height 4."
           ],
           "unacceptable": [
-            "Left limit: $4$; right limit: $1$."
+            "I switched the sides and assigned 4 to the left and 1 to the right."
           ]
         }
       },
@@ -325,10 +325,10 @@
         "criterion": "(b) Says the two-sided limit does not exist because they differ.",
         "scoringNotes": {
           "acceptable": [
-            "I conclude the two-sided limit does not exist because they differ."
+            "The two branches settle at different heights, so there is no common two-sided limiting value."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for Says the two-sided limit does not exist because they differ."
+            "I claimed the two-sided value is 2.5 from $(1+4)/2$; a limit cannot average unequal one-sided values."
           ]
         }
       },
@@ -337,10 +337,10 @@
         "criterion": "(c) States a two-sided limit requires equal one-sided limits, not their average.",
         "scoringNotes": {
           "acceptable": [
-            "The left and right limits have to match."
+            "A single two-sided value must be shared by both sides; the midpoint 2.5 is not approached by either branch."
           ],
           "unacceptable": [
-            "I averaged the two one-sided limits."
+            "I averaged the estimates to $2.5$ and called that the limit, even though the left stays near 1 and the right near 4."
           ]
         }
       }
