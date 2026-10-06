@@ -9,10 +9,11 @@ function mcq(
   options: string[],
   stimulusId?: string,
   rationales?: string[],
+  topicId = '1.1',
 ): Question {
   return {
     id,
-    topicId: '1.1',
+    topicId,
     kind: 'mcq',
     stem,
     difficulty: 2,
@@ -127,6 +128,9 @@ describe('round 9 quality rules', () => {
         sharedIdeas.map((idea) =>
           idea.replace('the population', `the group ${index + 1}`),
         ),
+        undefined,
+        undefined,
+        `${index + 1}.1`,
       ),
     );
     const findings = checkMcqReuseQuality('psychology', questions);
@@ -174,6 +178,74 @@ describe('round 9 quality rules', () => {
     ).toHaveLength(0);
   });
 
+  it('masks stem words and requires repeated options across three topics', () => {
+    const sameTopicQuestions = Array.from({ length: 4 }, (_, index) =>
+      mcq(
+        `same-topic-${index}`,
+        `Which explanation best fits study ${index}?`,
+        [
+          'One sample may not represent people outside the study.',
+          'Random assignment makes the sample representative of the population.',
+          'A larger sample from the same pool improves precision.',
+          'The result applies to people who were not studied.',
+        ],
+        undefined,
+        undefined,
+        index < 2 ? '1.1' : '1.2',
+      ),
+    );
+    expect(
+      checkMcqReuseQuality('psychology', sameTopicQuestions).filter(
+        (finding) => finding.rule === 'repeated-option-ideas',
+      ),
+    ).toHaveLength(0);
+
+    const maskedStemWords = Array.from({ length: 5 }, (_, index) => {
+      const words = [
+        'cedar amber',
+        'birch cobalt',
+        'maple silver',
+        'willow copper',
+      ];
+      return mcq(
+        `masked-${index}`,
+        `How do genes, twins, and environment interact in study ${index}?`,
+        words.map(
+          (uniqueWords) => `Genes, twins, and environment: ${uniqueWords}.`,
+        ),
+        undefined,
+        undefined,
+        `${index + 1}.1`,
+      );
+    });
+    expect(
+      checkMcqReuseQuality('psychology', maskedStemWords).filter(
+        (finding) => finding.rule === 'repeated-option-ideas',
+      ),
+    ).toHaveLength(0);
+
+    const sharedAcrossTopics = Array.from({ length: 5 }, (_, index) =>
+      mcq(
+        `shared-${index}`,
+        `How should researchers interpret study ${index}?`,
+        [
+          'One sample may not represent people outside the study.',
+          'Random assignment makes the sample representative of the population.',
+          'A larger sample from the same pool improves precision.',
+          'The result applies to people who were not studied.',
+        ],
+        undefined,
+        undefined,
+        `${index + 1}.1`,
+      ),
+    );
+    expect(
+      checkMcqReuseQuality('psychology', sharedAcrossTopics).find(
+        (finding) => finding.rule === 'repeated-option-ideas',
+      )?.questionIds,
+    ).toHaveLength(5);
+  });
+
   it('finds repeated non-linked stem frames and common rationale openers', () => {
     const questions = Array.from({ length: 4 }, (_, index) =>
       mcq(
@@ -206,5 +278,54 @@ describe('round 9 quality rules', () => {
         (finding) => finding.rule === 'rationale-opener-share',
       )?.message,
     ).toContain('this is the');
+  });
+
+  it('sets the stem-frame minimum to two percent of non-linked MCQs', () => {
+    const fillers = Array.from({ length: 197 }, (_, index) =>
+      mcq(
+        `filler-${index}`,
+        `A distinct question concerns topic ${index} and its separate concept.`,
+        [
+          'A correct option with enough words.',
+          'Another plausible option.',
+          'A third possible response.',
+          'A fourth possible response.',
+        ],
+      ),
+    );
+    const frameItems = Array.from({ length: 5 }, (_, index) =>
+      mcq(
+        `frame-${index}`,
+        'Which conclusion best explains the findings from this study?',
+        [
+          'The treatment caused the measured effect.',
+          'An outside factor caused the result.',
+          'The study measured a different outcome.',
+          'The evidence does not support a conclusion.',
+        ],
+      ),
+    );
+    const fiveItemBank = checkMcqReuseQuality('psychology', [
+      ...fillers,
+      ...frameItems,
+    ]);
+    expect(
+      fiveItemBank.some(
+        (finding) =>
+          finding.rule === 'repeated-non-linked-stem-frame' &&
+          finding.questionIds?.filter((id) => id.startsWith('frame-'))
+            .length === 5,
+      ),
+    ).toBe(true);
+    expect(
+      checkMcqReuseQuality('psychology', [
+        ...fillers,
+        ...frameItems.slice(0, 4),
+      ]).some(
+        (finding) =>
+          finding.rule === 'repeated-non-linked-stem-frame' &&
+          finding.questionIds?.some((id) => id.startsWith('frame-')),
+      ),
+    ).toBe(false);
   });
 });

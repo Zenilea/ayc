@@ -36,12 +36,16 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   repeatedOptionIdeas: {
     minimumSharedOptions: 3,
     minimumJaccard: 0.15,
-    minimumJaccardByCourse: { psychology: 0.05 },
+    minimumSmallClusterJaccard: 0.25,
     minimumQuestions: 4,
+    minimumNeighborCount: 3,
+    minimumNeighborShare: 0.2,
+    minimumTopics: 3,
     minimumOptionWords: 4,
   },
   repeatedNonLinkedStemFrame: {
     minimumQuestions: 4,
+    minimumCourseShare: 0.02,
     minimumFrameTokens: 3,
     minimumSkeletonSimilarity: 0.55,
   },
@@ -55,7 +59,7 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   slotIntent: {
     maximumStimulusSets: 4,
     minimumFrameTokens: 2,
-    minimumSkeletonSimilarity: 0.2,
+    minimumSkeletonSimilarity: 0.8,
   },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
