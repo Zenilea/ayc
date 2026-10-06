@@ -348,39 +348,6 @@
     "source": "generated"
   },
   {
-    "id": "calculus-bc-2.3-q12",
-    "topicId": "2.3",
-    "kind": "mcq",
-    "stem": "The table above gives three readings of the humidity response. Use a centered difference to estimate its instantaneous rate at $x=0.4$.",
-    "options": [
-      {
-        "key": "A",
-        "text": "0.096",
-        "rationale": "Correct: The centered quotient is $(62.0396-62.0204)/(0.50-0.30)=0.096$."
-      },
-      {
-        "key": "B",
-        "text": "-0.096",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
-      },
-      {
-        "key": "C",
-        "text": "0.396",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $0.096$."
-      },
-      {
-        "key": "D",
-        "text": "-0.204",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $0.096$."
-      }
-    ],
-    "answer": "A",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "required",
-    "stimulusId": "calculus-bc-s21"
-  },
-  {
     "id": "calculus-bc-2.3-q13",
     "topicId": "2.3",
     "kind": "mcq",
@@ -388,29 +355,29 @@
     "options": [
       {
         "key": "A",
-        "text": "-2.244",
-        "rationale": "Correct: The centered quotient is $(17.8056-18.2544)/(1.30-1.10)=-2.244$."
+        "text": "-2.200",
+        "rationale": "Correct: The centered quotient is (17.81-18.25)/0.2, or -2.200 newtons per speed unit."
       },
       {
         "key": "B",
-        "text": "2.244",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
+        "text": "2.200",
+        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the lift rate."
       },
       {
         "key": "C",
-        "text": "-1.944",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $-2.244$."
+        "text": "-1.900",
+        "rationale": "Not quite: This uses a derivative magnitude that is 0.300 too small for the table."
       },
       {
         "key": "D",
-        "text": "-2.544",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $-2.244$."
+        "text": "-2.500",
+        "rationale": "Not quite: This subtracts the table values across the full span without dividing by 0.2."
       }
     ],
     "answer": "A",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s25"
   },
   {
@@ -421,29 +388,93 @@
     "options": [
       {
         "key": "A",
-        "text": "-0.174",
-        "rationale": "Correct: The centered quotient is $(4.3126-4.3474)/(0.70-0.50)=-0.174$."
+        "text": "-0.170",
+        "rationale": "Correct: The centered difference is (4.313-4.347)/0.2, giving -0.170 response units per input."
       },
       {
         "key": "B",
-        "text": "0.174",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
+        "text": "0.170",
+        "rationale": "Not quite: This reports the rate magnitude but reverses the sign of the measured change."
       },
       {
         "key": "C",
-        "text": "0.126",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $-0.174$."
+        "text": "0.130",
+        "rationale": "Not quite: This uses the two readings on one side instead of the centered pair."
       },
       {
         "key": "D",
-        "text": "-0.474",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $-0.174$."
+        "text": "-0.470",
+        "rationale": "Not quite: This divides the measured change by the wrong input interval."
       }
     ],
     "answer": "A",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s09"
+  },
+  {
+    "id": "calculus-bc-2.3-q15",
+    "topicId": "2.3",
+    "kind": "mcq",
+    "stem": "For $L(x)=18e^{-0.2x}+2\\sin(x^2)$, use a graphing calculator to estimate $L\\prime(1.2)$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-2.206",
+        "rationale": "Correct: Numerical differentiation of $L(x)$ at $1.2$ gives $-2.206$ response units per input unit."
+      },
+      {
+        "key": "B",
+        "text": "-1.906",
+        "rationale": "Not quite: The lift model is decreasing at $1.2$, so a positive slope has the wrong direction."
+      },
+      {
+        "key": "C",
+        "text": "2.206",
+        "rationale": "Not quite: This keeps the derivative magnitude but loses the negative contribution from the exponential term."
+      },
+      {
+        "key": "D",
+        "text": "-2.506",
+        "rationale": "Not quite: This overstates the rate of decrease for the stated input and model."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-2.3-q16",
+    "topicId": "2.3",
+    "kind": "mcq",
+    "stem": "For $R(x)=4e^{-0.3x}+\\sin(x^2)$, use a graphing calculator to estimate $R\\prime(0.6)$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.121",
+        "rationale": "Correct: Numerical differentiation of $R(x)$ at $0.6$ gives a positive slope of $0.121$."
+      },
+      {
+        "key": "B",
+        "text": "-0.179",
+        "rationale": "Not quite: The response is increasing at $0.6$; this reverses its local direction."
+      },
+      {
+        "key": "C",
+        "text": "0.421",
+        "rationale": "Not quite: This is the change in the sine term alone and omits the exponential contribution."
+      },
+      {
+        "key": "D",
+        "text": "-0.479",
+        "rationale": "Not quite: This uses the rate at a different input instead of evaluating at $x=0.6$."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

@@ -348,39 +348,6 @@
     "source": "generated"
   },
   {
-    "id": "calculus-bc-3.5-q12",
-    "topicId": "3.5",
-    "kind": "mcq",
-    "stem": "For the response shown in the table, estimate the derivative at the middle input using the centered difference quotient.",
-    "options": [
-      {
-        "key": "A",
-        "text": "0.174",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
-      },
-      {
-        "key": "B",
-        "text": "-0.174",
-        "rationale": "Correct: The centered quotient is $(12.0126-12.0474)/(0.70-0.50)=-0.174$."
-      },
-      {
-        "key": "C",
-        "text": "0.126",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $-0.174$."
-      },
-      {
-        "key": "D",
-        "text": "-0.474",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $-0.174$."
-      }
-    ],
-    "answer": "B",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "required",
-    "stimulusId": "calculus-bc-s22"
-  },
-  {
     "id": "calculus-bc-3.5-q13",
     "topicId": "3.5",
     "kind": "mcq",
@@ -388,29 +355,29 @@
     "options": [
       {
         "key": "A",
-        "text": "0.010",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
+        "text": "1.000",
+        "rationale": "Not quite: This reverses the subtraction order for pressure at the two neighboring settings."
       },
       {
         "key": "B",
-        "text": "-0.010",
-        "rationale": "Correct: The centered quotient is $(205.029-205.031)/(0.60-0.40)=-0.010$."
+        "text": "-1.000",
+        "rationale": "Correct: The centered quotient is (204.9-205.1)/0.2, or -1.000 kilopascals per input unit."
       },
       {
         "key": "C",
-        "text": "0.290",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $-0.010$."
+        "text": "-0.500",
+        "rationale": "Not quite: This halves the centered rate by dividing by the wrong input width."
       },
       {
         "key": "D",
-        "text": "-0.310",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $-0.010$."
+        "text": "-1.500",
+        "rationale": "Not quite: This uses a one-sided interval instead of the readings on both sides of 0.5."
       }
     ],
     "answer": "B",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s26"
   },
   {
@@ -421,29 +388,93 @@
     "options": [
       {
         "key": "A",
-        "text": "1.669",
-        "rationale": "Not quite: This reverses the subtraction order and changes the sign of the estimated rate."
+        "text": "1.700",
+        "rationale": "Not quite: This reverses the decrease shown by the panel readings around x=1.3."
       },
       {
         "key": "B",
-        "text": "-1.669",
-        "rationale": "Correct: The centered quotient is $(43.8631-44.1969)/(1.40-1.20)=-1.669$."
+        "text": "-1.700",
+        "rationale": "Correct: The centered quotient is (43.86-44.20)/0.2, or -1.700 watts per input unit."
       },
       {
         "key": "C",
-        "text": "-1.369",
-        "rationale": "Not quite: This is a forward difference from the center; the centered estimate is $-1.669$."
+        "text": "-1.400",
+        "rationale": "Not quite: This uses only one neighboring panel reading rather than both sides."
       },
       {
         "key": "D",
-        "text": "-1.969",
-        "rationale": "Not quite: This is a backward difference from the center; the centered estimate is $-1.669$."
+        "text": "-2.000",
+        "rationale": "Not quite: This divides the output change by a smaller input width than the table gives."
       }
     ],
     "answer": "B",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s30"
+  },
+  {
+    "id": "calculus-bc-3.5-q15",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Pressure is modeled by $P(x)=205+2e^{-x}\\sin(3x)$. Use a graphing calculator to estimate $P\\prime(0.5)$, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.953",
+        "rationale": "Not quite: Pressure is falling at $x=0.5$, so a positive rate has the wrong sign."
+      },
+      {
+        "key": "B",
+        "text": "-0.953",
+        "rationale": "Correct: Numerical differentiation of $P(x)$ at $0.5$ gives $-0.953$ pressure units per input unit."
+      },
+      {
+        "key": "C",
+        "text": "-0.653",
+        "rationale": "Not quite: This omits the derivative contribution from the exponential factor in $P(x)$."
+      },
+      {
+        "key": "D",
+        "text": "-1.253",
+        "rationale": "Not quite: This overestimates the decline by using a different input in the numerical derivative."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-3.5-q16",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Panel output is modeled by $W(x)=44+3e^{-0.2x}\\cos(x^2)$. Estimate $W\\prime(1.3)$ with a graphing calculator, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-5.617",
+        "rationale": "Not quite: The panel model is decreasing at $1.3$, so a positive slope has the wrong sign."
+      },
+      {
+        "key": "B",
+        "text": "-5.917",
+        "rationale": "Correct: Numerical differentiation of $W(x)$ at $1.3$ gives $-5.917$ watts per input unit."
+      },
+      {
+        "key": "C",
+        "text": "5.917",
+        "rationale": "Not quite: This reports the magnitude of the rate but reverses the direction of change."
+      },
+      {
+        "key": "D",
+        "text": "-6.217",
+        "rationale": "Not quite: This derivative estimate is too negative for the stated function at $x=1.3$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

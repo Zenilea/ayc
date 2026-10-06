@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "A model uses the degree-4 Maclaurin polynomial $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ to approximate $e^x$ for $x\\ge0$. (a) Use a graphing calculator to find, to three decimal places, the largest $x$ in $[0,2]$ for which $e^x-P_4(x)=0.005$. (b) State the interval on which the approximation error is less than $0.005$. (c) Report the error at $x=1$ to three decimal places. (d) Explain how the calculator evidence identifies the boundary and interval.",
+    "stem": "A model uses the degree-4 Maclaurin polynomial $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ to approximate $e^x$ for $x\\ge0$. (a) Use a graphing calculator to find, to three decimal places, the largest $x$ in $[0,2]$ for which $e^x-P_4(x)=0.005$. (b) State the interval on which the approximation error is less than $0.005$. (c) Report the error at $x=1$ to three decimal places. (d) Use the Lagrange remainder theorem to decide whether the degree-4 polynomial guarantees error below $0.005$ at $x=0.7$.",
     "rubric": [
       {
         "points": 2,
@@ -415,13 +415,13 @@
       },
       {
         "points": 3,
-        "criterion": "(d) Uses a graph of $e^x-P_4(x)$ and a numerical equation solve to identify the first crossing.",
+        "criterion": "(d) Gives $e^{0.7}(0.7)^5/5!<0.005$ and concludes that the bound certifies the requested accuracy.",
         "scoringNotes": {
           "acceptable": [
-            "I graphed the error with $y=0.005$; it crosses at 0.876 and is smaller to the left."
+            "Since the fifth derivative is $e^x$, the remainder is at most $e^{0.7}(0.7)^5/120$, about $0.0028$, so the error is certified."
           ],
           "unacceptable": [
-            "I used a differential-equation solver to locate the crossing."
+            "I used the actual remainder at 0.7 as an upper bound because it was easier to evaluate than the derivative maximum."
           ]
         }
       }
@@ -439,22 +439,22 @@
       {
         "key": "A",
         "text": "0.818",
-        "rationale": "Correct: At $x=0.818$, the calculator gives an absolute remainder of $0.00300$, which rounds to the target $0.003$."
+        "rationale": "Correct: For the sine polynomial, the absolute remainder first reaches 0.003 near x=0.818."
       },
       {
         "key": "B",
         "text": "0.748",
-        "rationale": "Not quite: At $x=0.748$, the remainder is only $0.00193$, below the target $0.003$."
+        "rationale": "Not quite: At x=0.748, the sine remainder is about 0.00193, below the 0.003 target."
       },
       {
         "key": "C",
         "text": "0.878",
-        "rationale": "Not quite: At $x=0.878$, the remainder is $0.00427$, above the target $0.003$, so the first crossing has already passed."
+        "rationale": "Not quite: At x=0.878, the sine remainder is about 0.00427, past the first 0.003 crossing."
       },
       {
         "key": "D",
         "text": "0.938",
-        "rationale": "Not quite: At $x=0.938$, the remainder is $0.00593$, above the target $0.003$, so the first crossing has already passed."
+        "rationale": "Not quite: At x=0.938, the sine remainder is about 0.00593, past the first 0.003 crossing."
       }
     ],
     "answer": "A",
@@ -472,22 +472,22 @@
       {
         "key": "A",
         "text": "1.128",
-        "rationale": "Not quite: At $x=1.128$, the remainder is only $0.00280$, below the target $0.004$."
+        "rationale": "Not quite: At angle 1.128, the cosine remainder is about 0.00280, below the 0.004 target."
       },
       {
         "key": "B",
         "text": "1.198",
-        "rationale": "Correct: At $x=1.198$, the calculator gives an absolute remainder of $0.00400$, which rounds to the target $0.004$."
+        "rationale": "Correct: The cosine polynomial error reaches 0.004 at approximately 1.198 radians."
       },
       {
         "key": "C",
         "text": "1.258",
-        "rationale": "Not quite: At $x=1.258$, the remainder is $0.00535$, above the target $0.004$, so the first crossing has already passed."
+        "rationale": "Not quite: At angle 1.258, the cosine remainder is about 0.00535, beyond the first crossing."
       },
       {
         "key": "D",
         "text": "1.318",
-        "rationale": "Not quite: At $x=1.318$, the remainder is $0.00706$, above the target $0.004$, so the first crossing has already passed."
+        "rationale": "Not quite: At angle 1.318, the cosine remainder is about 0.00706, beyond the first crossing."
       }
     ],
     "answer": "B",
@@ -505,22 +505,22 @@
       {
         "key": "A",
         "text": "0.806",
-        "rationale": "Not quite: At $x=0.806$, the remainder is only $0.00326$, below the target $0.005$."
+        "rationale": "Not quite: At x=0.806, the exponential remainder is about 0.00326, below the 0.005 target."
       },
       {
         "key": "B",
         "text": "0.936",
-        "rationale": "Not quite: At $x=0.936$, the remainder is $0.00706$, above the target $0.005$, so the first crossing has already passed."
+        "rationale": "Not quite: At x=0.936, the exponential remainder is about 0.00706, past the first crossing."
       },
       {
         "key": "C",
         "text": "0.876",
-        "rationale": "Correct: At $x=0.876$, the calculator gives an absolute remainder of $0.00501$, which rounds to the target $0.005$."
+        "rationale": "Correct: For the exponential polynomial, the remainder reaches 0.005 near x=0.876."
       },
       {
         "key": "D",
         "text": "0.996",
-        "rationale": "Not quite: At $x=0.996$, the remainder is $0.00974$, above the target $0.005$, so the first crossing has already passed."
+        "rationale": "Not quite: At x=0.996, the exponential remainder is about 0.00974, past the first crossing."
       }
     ],
     "answer": "C",

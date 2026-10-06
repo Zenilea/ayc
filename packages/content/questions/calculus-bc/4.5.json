@@ -414,29 +414,29 @@
     "options": [
       {
         "key": "A",
-        "text": "23.704 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: This reverses the sign of the measured radius change."
+        "text": "23.819",
+        "rationale": "Not quite: This reverses the radius change and therefore predicts increasing balloon volume."
       },
       {
         "key": "B",
-        "text": "-11.852 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: The sphere-volume rate includes the factor $4\\pi r^2$."
+        "text": "-11.910",
+        "rationale": "Not quite: This applies the volume factor but divides the centered radius change by two."
       },
       {
         "key": "C",
-        "text": "-23.704 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Correct: The centered radius rate is combined with $V\\prime=4\\pi r^2r\\prime$, giving $-23.704$ cubic meters per minute."
+        "text": "-23.818 $\\mathrm{m}^3/\\mathrm{min}$",
+        "rationale": "Correct: The centered radius rate is -1.040; multiplying by $4\\pi(1.350)^2$ gives -23.818 cubic meters per minute."
       },
       {
         "key": "D",
-        "text": "-35.556 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: Differentiating $V=\\frac43\\pi r^3$ gives $4\\pi r^2r\\prime$, not this rate."
+        "text": "-35.729",
+        "rationale": "Not quite: This applies a radius rate that is too large for the 0.1-minute centered interval."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s23"
   },
   {
@@ -447,29 +447,93 @@
     "options": [
       {
         "key": "A",
-        "text": "28.930 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: This reverses the sign of the measured radius change."
+        "text": "28.953",
+        "rationale": "Not quite: This reverses the measured radius decrease and predicts growing bubble volume."
       },
       {
         "key": "B",
-        "text": "-14.465 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: The sphere-volume rate includes the factor $4\\pi r^2$."
+        "text": "-14.476",
+        "rationale": "Not quite: This halves the chain-rule result by losing the radius factor."
       },
       {
         "key": "C",
-        "text": "-28.930 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Correct: The centered radius rate is combined with $V\\prime=4\\pi r^2r\\prime$, giving $-28.930$ cubic meters per minute."
+        "text": "-28.953",
+        "rationale": "Correct: The centered radius rate is -1.600; 4pi(1.200)^2 times that rate is -28.953."
       },
       {
         "key": "D",
-        "text": "-43.395 $\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: Differentiating $V=\\frac43\\pi r^3$ gives $4\\pi r^2r\\prime$, not this rate."
+        "text": "-43.430",
+        "rationale": "Not quite: This uses a radius rate larger than the centered table difference supports."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s27"
+  },
+  {
+    "id": "calculus-bc-4.5-q14",
+    "topicId": "4.5",
+    "kind": "mcq",
+    "stem": "A balloon radius is $r(t)=1.35+0.2e^{-t}\\sin(2t)$ meters, and $V=\\frac43\\pi r^3$. Estimate $V\\prime(0.8)$ with a graphing calculator, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "2.477",
+        "rationale": "Not quite: The balloon radius is shrinking at $t=0.8$, so its volume rate is negative."
+      },
+      {
+        "key": "B",
+        "text": "-2.177",
+        "rationale": "Not quite: This loses one factor of the radius when differentiating the sphere volume."
+      },
+      {
+        "key": "C",
+        "text": "-2.477",
+        "rationale": "Correct: Applying $V\\prime=4\\pi r^2r\\prime$ to the balloon model gives $V\\prime(0.8)=-2.477$."
+      },
+      {
+        "key": "D",
+        "text": "-2.777",
+        "rationale": "Not quite: This rate is too negative for the stated balloon radius and time."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-4.5-q15",
+    "topicId": "4.5",
+    "kind": "mcq",
+    "stem": "A shrinking bubble radius is $r(t)=1.2+0.15e^{-t}\\cos(2t)$ meters, and $V=\\frac43\\pi r^3$. Estimate $V\\prime(0.9)$ with a graphing calculator, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.855",
+        "rationale": "Not quite: The shrinking bubble has negative volume rate at $t=0.9$."
+      },
+      {
+        "key": "B",
+        "text": "-1.555",
+        "rationale": "Not quite: This drops the radius-squared factor in the derivative of $4\\pi r^3/3$."
+      },
+      {
+        "key": "C",
+        "text": "-1.855",
+        "rationale": "Correct: Applying $V\\prime=4\\pi r^2r\\prime$ to the bubble model gives $V\\prime(0.9)=-1.855$."
+      },
+      {
+        "key": "D",
+        "text": "-2.155",
+        "rationale": "Not quite: This overstates the rate of volume loss for the given radius model."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

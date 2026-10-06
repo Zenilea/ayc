@@ -355,29 +355,29 @@
     "options": [
       {
         "key": "A",
-        "text": "$2.216$; concave up",
-        "rationale": "Not quite: Reversing the sign of the second difference gives the wrong concavity."
+        "text": "2.200; concave up",
+        "rationale": "Not quite: The positive value would make the response concave up, opposite the table curvature."
       },
       {
         "key": "B",
-        "text": "$-4.432$; concave down",
-        "rationale": "Not quite: This doubles the curvature estimate; the centered second difference is not doubled."
+        "text": "-4.400; concave down",
+        "rationale": "Not quite: This doubles the second-difference result by using the wrong denominator."
       },
       {
         "key": "C",
-        "text": "$-0.022$; concave down",
-        "rationale": "Not quite: This omits division by the square of the input spacing, so it is not a second derivative estimate."
+        "text": "-0.022; concave down",
+        "rationale": "Not quite: This reports the numerator of the second difference before dividing by 0.01."
       },
       {
         "key": "D",
-        "text": "$-2.216$; concave down",
-        "rationale": "Correct: The centered second difference is $-2.216$, so the response is concave down at the selected input."
+        "text": "-2.200; concave down",
+        "rationale": "Correct: The centered second difference is (5.988-12+5.990)/0.01=-2.200, so the curve is concave down."
       }
     ],
     "answer": "D",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s24"
   },
   {
@@ -388,29 +388,93 @@
     "options": [
       {
         "key": "A",
-        "text": "$2.454$; concave up",
-        "rationale": "Not quite: Reversing the sign of the second difference gives the wrong concavity."
+        "text": "2.500; concave up",
+        "rationale": "Not quite: A positive second derivative would indicate concave up, contrary to the neighboring readings."
       },
       {
         "key": "B",
-        "text": "$-4.908$; concave down",
-        "rationale": "Not quite: This doubles the curvature estimate; the centered second difference is not doubled."
+        "text": "-5.000; concave down",
+        "rationale": "Not quite: This doubles the second-difference estimate by using half the required denominator."
       },
       {
         "key": "C",
-        "text": "$-0.025$; concave down",
-        "rationale": "Not quite: This omits division by the square of the input spacing, so it is not a second derivative estimate."
+        "text": "-0.025; concave down",
+        "rationale": "Not quite: This gives only the numerator before dividing by the square of the spacing."
       },
       {
         "key": "D",
-        "text": "$-2.454$; concave down",
-        "rationale": "Correct: The centered second difference is $-2.454$, so the response is concave down at the selected input."
+        "text": "-2.500; concave down",
+        "rationale": "Correct: The centered second difference is (2.487-5+2.488)/0.01=-2.500, so the curve is concave down."
       }
     ],
     "answer": "D",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s28"
+  },
+  {
+    "id": "calculus-bc-5.9-q14",
+    "topicId": "5.9",
+    "kind": "mcq",
+    "stem": "For $f(x)=6+0.4e^{-x}\\sin(x^2)$, use a graphing calculator to estimate $f\\prime\\prime(1)$ and identify concavity. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.530; concave up",
+        "rationale": "Not quite: A positive second derivative would make this response concave up."
+      },
+      {
+        "key": "B",
+        "text": "-0.530; concave down",
+        "rationale": "Correct: Numerical differentiation gives $f\\prime\\prime(1)=-0.530$, so the response is concave down."
+      },
+      {
+        "key": "C",
+        "text": "-0.230; concave down",
+        "rationale": "Not quite: This leaves out the changing rate of the derivative near $x=1$."
+      },
+      {
+        "key": "D",
+        "text": "-0.830; concave down",
+        "rationale": "Not quite: This is too negative for the second derivative of the stated model at $x=1$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-5.9-q15",
+    "topicId": "5.9",
+    "kind": "mcq",
+    "stem": "For $g(x)=2.5+0.3e^{-x}\\cos(x^2)$, use a graphing calculator to estimate $g\\prime\\prime(0.9)$ and identify concavity. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.047; concave up",
+        "rationale": "Not quite: The positive value would classify the reaction response as concave up."
+      },
+      {
+        "key": "B",
+        "text": "-0.047; concave down",
+        "rationale": "Correct: Numerical differentiation gives $g\\prime\\prime(0.9)=-0.047$, so the response is concave down."
+      },
+      {
+        "key": "C",
+        "text": "-0.347; concave down",
+        "rationale": "Not quite: This makes the local curvature much stronger than the model shows."
+      },
+      {
+        "key": "D",
+        "text": "-0.647; concave down",
+        "rationale": "Not quite: This uses a second-derivative value that is too negative at $x=0.9$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

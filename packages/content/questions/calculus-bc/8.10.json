@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$9\\pi$",
-        "rationale": "Not quite: This choice omits the interval length."
+        "rationale": "Not quite: This treats the washer area as a single cross section instead of extending it across three units."
       }
     ],
     "answer": "C",
@@ -266,7 +266,7 @@
         "criterion": "Identifies both washer radii for part (a): outer radius $R=x+3$ and inner radius $r=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+1$, I got $R=x+3$; $r=2$."
+            "I measured both radii from y=-2, so the outer one is x+3 and the inner one is 2."
           ],
           "unacceptable": [
             "For $y=x+1$, I changed a factor and got $R=x+3$; $r=3$."
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the washer integral $\\pi\\int_0^2[(x+3)^2-2^2]dx=\\frac{74\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+1$, I got $\\pi\\int_0^2[(x+3)^2-2^2]dx=\\frac{74\\pi}{3}$."
+            "The squared radii leave 74pi/3 after integrating across the two-unit interval."
           ],
           "unacceptable": [
-            "For $y=x+1$, I changed a factor and got $\\pi\\int_0^2[(x+3)^2-2^2]dx=\\frac{74\\pi}{4}$."
+            "I kept the stated limits but evaluated the washer integral as 74pi/4."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the disk volume in part (b) as $\\pi\\int_0^2(x+1)^2dx=\\frac{26\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+1$, I got $\\pi\\int_0^2(x+1)^2dx=\\frac{26\\pi}{3}$."
+            "With the axis at zero, my disk radius is x+1 and the resulting volume is 26pi/3."
           ],
           "unacceptable": [
-            "For $y=x+1$, I changed a factor and got $\\pi\\int_0^2(x+1)^2dx=\\frac{26\\pi}{4}$."
+            "I treated the second rotation as a washer and subtracted an inner circle, producing 26pi/4."
           ]
         }
       },
@@ -375,66 +375,66 @@
     "id": "calculus-bc-8.10-q11",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "What is the duct volume, to the nearest thousandth of a cubic unit?",
+    "stem": "Determine the cylinder volume represented above.",
     "options": [
       {
         "key": "A",
-        "text": "1.363",
-        "rationale": "Correct: Cylindrical shells give $2\\pi\\int_a^b x f(x)\\,dx$."
+        "text": "$\\pi$",
+        "rationale": "Correct: Rotating the unit square gives a cylinder with radius and height one, volume pi."
       },
       {
         "key": "B",
-        "text": "3.146",
-        "rationale": "Not quite: Omits the shell radius $x$. That setup gives $3.146$, while the correct numerical result is $1.363$."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This doubles the cylindrical volume by counting the same shell twice."
       },
       {
         "key": "C",
-        "text": "0.681",
-        "rationale": "Not quite: Omits the factor of $2$ in the cylindrical-shell formula. That setup gives $0.681$, while the correct numerical result is $1.363$."
+        "text": "$4\\pi/3$",
+        "rationale": "Not quite: The region is a cylinder, so its volume is base area times height."
       },
       {
         "key": "D",
-        "text": "0.834",
-        "rationale": "Not quite: Uses a disk formula instead of cylindrical shells. That setup gives $0.834$, while the correct numerical result is $1.363$."
+        "text": "$2\\pi/3$",
+        "rationale": "Not quite: A unit-radius, unit-height cylinder has volume pi, not two-thirds pi."
       }
     ],
     "answer": "A",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s89"
   },
   {
     "id": "calculus-bc-8.10-q12",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "Use cylindrical shells to calculate the diffuser volume to the nearest thousandth.",
+    "stem": "Evaluate the shell volume for this rotated region.",
     "options": [
       {
         "key": "A",
-        "text": "3.364",
-        "rationale": "Not quite: Omits the shell radius $x$. That setup gives $3.364$, while the correct numerical result is $1.372$."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This uses a constant shell height of two instead of height 2-x."
       },
       {
         "key": "B",
-        "text": "1.372",
-        "rationale": "Correct: Cylindrical shells give $2\\pi\\int_a^b x f(x)\\,dx$."
+        "text": "$4\\pi/3$",
+        "rationale": "Correct: Shells give 2pi times the integral of x(2-x), equal to 4pi/3."
       },
       {
         "key": "C",
-        "text": "0.686",
-        "rationale": "Not quite: Omits the factor of $2$ in the cylindrical-shell formula. That setup gives $0.686$, while the correct numerical result is $1.372$."
+        "text": "$5\\pi/3$",
+        "rationale": "Not quite: This keeps only the 2x term and omits the negative x-squared term."
       },
       {
         "key": "D",
-        "text": "1.127",
-        "rationale": "Not quite: Uses a disk formula instead of cylindrical shells. That setup gives $1.127$, while the correct numerical result is $1.372$."
+        "text": "$7\\pi/3$",
+        "rationale": "Not quite: This integrates shell height without multiplying by the shell radius x."
       }
     ],
     "answer": "B",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s90"
   }
 ]
