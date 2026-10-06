@@ -194,10 +194,18 @@ test('a free-response answer can be checked against the rubric', async ({
   await openPractice(page, '1.4');
   await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
-  const frq = page
-    .locator('article')
-    .filter({ has: page.locator('textarea') })
+  const freeResponse = page.getByRole('region', { name: 'Free response' });
+  const frq = freeResponse.getByRole('article').first();
+  const firstPartText = frq
+    .getByRole('list')
+    .first()
+    .getByRole('listitem')
+    .first()
+    .locator('p')
+    .first()
+    .locator('span')
     .first();
+  await expect(firstPartText).toContainText(/^\(a\)\s+\S/);
   await expect(
     frq.getByRole('button', { name: 'Check my answer' }),
   ).toBeDisabled();

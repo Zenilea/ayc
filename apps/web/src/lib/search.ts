@@ -48,9 +48,14 @@ export function searchEntries(
       const matchingCount = entry.cardTexts?.filter((cardText) =>
         terms.every((term) => cardText.toLocaleLowerCase().includes(term)),
       ).length;
+      const resultTitle =
+        entry.kind === 'question'
+          ? questionStemTitle(entry.text[0] ?? entry.title)
+          : entry.title;
       return [
         {
           ...entry,
+          title: resultTitle,
           score: titleHits,
           matchingText: matchingSnippet(entry, terms),
           ...(entry.cardTexts
@@ -68,6 +73,29 @@ export function searchEntries(
         a.title.localeCompare(b.title),
     );
   return ranked;
+}
+
+/** Keep the first authored stem line intact, including any inline math. */
+export function questionStemTitle(stem: string, limit = 90): string {
+  const firstLine = stem.split(/\r?\n/, 1)[0]?.trim() ?? '';
+  if (firstLine.length <= limit) return firstLine;
+
+  let title = '';
+  const tokens = firstLine.match(/\$[^$]+\$|[^$]+/g) ?? [];
+  for (const token of tokens) {
+    if (title.length + token.length <= limit) {
+      title += token;
+      continue;
+    }
+    if (!token.startsWith('$')) {
+      const available = limit - title.length;
+      const candidate = token.slice(0, available);
+      const boundary = candidate.lastIndexOf(' ');
+      title += boundary > 0 ? candidate.slice(0, boundary) : candidate;
+    }
+    break;
+  }
+  return `${title.trimEnd()}…`;
 }
 
 function topicPath(course: Course, topic: Topic) {
@@ -135,6 +163,12 @@ async function buildIndex(): Promise<SearchEntry[]> {
           href: `/c/${course.slug}`,
         },
       ];
+      const unitTitles = new Map(
+        course.units.map((unit) => [unit.number, unit.title]),
+      );
+      const topicTitles = new Map(
+        topics.map((topic) => [topic.id, topic.title]),
+      );
       for (const unit of course.units) {
         entries.push({
           courseSlug: course.slug,
@@ -150,6 +184,8 @@ async function buildIndex(): Promise<SearchEntry[]> {
         entries.push({
           courseSlug: course.slug,
           courseTitle: course.title,
+          unitTitle: unitTitles.get(unitOf(question.topicId)),
+          topicTitle: topicTitles.get(question.topicId),
           title: `${question.topicId} practice question`,
           kind: 'question',
           text: [question.stem],

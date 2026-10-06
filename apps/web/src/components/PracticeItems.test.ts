@@ -13,7 +13,7 @@ describe('practice item rendering helpers', () => {
     expect(practiceOptionIndex('5')).toBeNull();
   });
 
-  it('renders FRQ lead-ins as a paragraph and parts as an ordered list', () => {
+  it('renders each FRQ part label inline at the start of its text', () => {
     const result = renderFrqStem(
       'Use $f(x)$ to answer the questions. (a) Find $f(2)$. (b) Explain your result.',
     ) as ReactElement<{ children: ReactNode[] }>;
@@ -21,9 +21,9 @@ describe('practice item rendering helpers', () => {
 
     expect(lead).toMatchObject({ type: 'div' });
     expect(list).toMatchObject({ type: 'ol' });
-    expect(
-      (list as ReactElement<{ children: ReactNode[] }>).props.children,
-    ).toHaveLength(2);
+    const html = renderToStaticMarkup(result);
+    expect(html).toContain('<p><span>(a) Find ');
+    expect(html).toContain('<p><span>(b) Explain ');
   });
 
   it('renders a question stem with a table, bold text, and inline math', () => {

@@ -5,12 +5,14 @@ import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import {
   buildCourseSchedule,
+  fitPlanItemsToDailyBudget,
   FLASHCARDS_PER_ESTIMATE,
   groupPlanItemsByDate,
   MINUTES_PER_REVIEW_QUESTION,
   MINUTES_PER_TEN_FLASHCARDS,
 } from '@/lib/plan';
 import { loadStudyState } from '@/lib/study-state';
+import { pluralize } from '@/lib/plural';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,15 +37,7 @@ export default async function PlanPage() {
     Promise.all(
       courses.map(async (course) => {
         const study = await loadStudyState(user, course, today);
-        const scheduled = buildCourseSchedule(
-          {
-            slug: course.slug,
-            title: course.title,
-            examDate: course.exam.date,
-          },
-          study.topics,
-          today,
-        );
+        const scheduled = buildCourseSchedule(course, study.topics, today);
         const cardQueue = study.flashcardQueue;
         if (cardQueue.dueCount + cardQueue.newCount > 0)
           scheduled.push({
@@ -53,7 +47,7 @@ export default async function PlanPage() {
               today.getDate(),
             ),
             course: course.title,
-            title: `Review ${cardQueue.newCount} new, ${cardQueue.dueCount} due flashcards`,
+            title: `Review ${pluralize(cardQueue.newCount, 'new card')}, ${pluralize(cardQueue.dueCount, 'due card')}`,
             detail: 'Study today’s new cards and scheduled reviews',
             href: `/c/${course.slug}/flashcards`,
             kind: 'Flashcards',
@@ -62,6 +56,10 @@ export default async function PlanPage() {
                 FLASHCARDS_PER_ESTIMATE) *
                 MINUTES_PER_TEN_FLASHCARDS,
             ),
+            flashcardCounts: {
+              new: cardQueue.newCount,
+              due: cardQueue.dueCount,
+            },
           });
         return scheduled;
       }),
@@ -71,14 +69,15 @@ export default async function PlanPage() {
     items.push({
       date: todayStart,
       course: 'All courses',
-      title: `Review ${queue.due} missed ${queue.due === 1 ? 'question' : 'questions'}`,
+      title: `Review ${pluralize(queue.due, 'missed question')}`,
       detail: 'Questions ready now',
       href: '/review',
       kind: 'Review',
       estimatedMinutes: queue.due * MINUTES_PER_REVIEW_QUESTION,
+      reviewQuestionCount: queue.due,
     });
   items.push(...courseItems.flat());
-  const visible = items
+  const visible = fitPlanItemsToDailyBudget(items)
     .filter((item) => item.date <= week)
     .sort(
       (a, b) =>

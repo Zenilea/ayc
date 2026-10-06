@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { SearchKind, SearchResult } from '@/lib/search-types';
+import { matchingCardsLabel } from '@/lib/plural';
 
 const INITIAL_RESULTS = 3;
 
@@ -17,6 +18,7 @@ export type SearchResultGroupView = {
       | 'kind'
       | 'matchingCount'
       | 'matchingText'
+      | 'topicTitle'
       | 'title'
       | 'unitTitle'
     >
@@ -67,7 +69,7 @@ export function SearchResultGroups({
                       <span id={`${id}-title`} className="font-semibold">
                         {result.title}
                         {result.kind === 'flashcard' && (
-                          <>: {result.matchingCount} matching cards</>
+                          <>: {matchingCardsLabel(result.matchingCount ?? 0)}</>
                         )}
                       </span>
                       <span
@@ -76,6 +78,7 @@ export function SearchResultGroups({
                       >
                         {result.courseTitle}
                         {result.unitTitle && `, ${result.unitTitle}`}.{' '}
+                        {result.topicTitle && `${result.topicTitle}. `}
                         {result.matchingText}
                       </span>
                     </Link>

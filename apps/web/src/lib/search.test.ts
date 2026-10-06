@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { searchEntries, type SearchEntry } from './search';
+import { questionStemTitle, searchEntries, type SearchEntry } from './search';
 
 const entries: SearchEntry[] = [
   {
@@ -65,5 +65,32 @@ describe('site search', () => {
     const result = searchEntries(entries, 'retrieval')[0];
     expect(result?.title).toBe('Consolidation');
     expect(result?.matchingText).toBe('Memory retrieval');
+  });
+
+  it('uses the question stem as the result title and preserves inline math', () => {
+    const question: SearchEntry = {
+      courseSlug: 'calculus-bc',
+      courseTitle: 'AP Calculus BC',
+      topicTitle: 'Interpreting the Derivative',
+      title: '1.2 practice question',
+      kind: 'question',
+      text: [
+        'Find the value of $f(2)$ using the definition of the derivative.\nPart (a) Explain.',
+      ],
+      href: '/question',
+    };
+    expect(searchEntries([question], 'derivative')[0]?.title).toBe(
+      'Find the value of $f(2)$ using the definition of the derivative.',
+    );
+    expect(searchEntries([question], 'derivative')[0]?.topicTitle).toBe(
+      'Interpreting the Derivative',
+    );
+    const longTitle = questionStemTitle(
+      'Explain the relationship between this model and the measured value $f(2)=4$, then discuss the result.',
+    );
+    expect(longTitle.length).toBeLessThanOrEqual(91);
+    expect(longTitle.match(/\$/g)?.length ?? 0).toBe(2);
+    expect(longTitle).toContain('$f(2)=4$');
+    expect(longTitle.endsWith('…')).toBe(true);
   });
 });

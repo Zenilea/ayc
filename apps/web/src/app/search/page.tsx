@@ -27,6 +27,7 @@ function presentGroups(groups: SearchGroup[]): SearchResultGroupView[] {
         kind: resultKind,
         matchingCount,
         matchingText,
+        topicTitle,
         title: resultTitle,
         unitTitle,
       }) => ({
@@ -35,6 +36,7 @@ function presentGroups(groups: SearchGroup[]): SearchResultGroupView[] {
         kind: resultKind,
         matchingCount,
         matchingText,
+        topicTitle,
         title: resultTitle,
         unitTitle,
       }),

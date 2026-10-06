@@ -25,11 +25,13 @@ test('search indexes question stems and keeps the query in the header', async ({
     name: 'Practice questions',
   });
   await expect(questionResults).toBeVisible();
-  const questionLink = questionResults.getByRole('link', {
-    name: `${question.topicId} practice question`,
-    exact: true,
-  });
-  await expect(questionLink).toHaveAccessibleDescription(/^AP Biology\./);
+  const questionLink = questionResults.getByRole('link').first();
+  await expect(questionLink).toHaveAccessibleName(
+    question.stem.split(/\r?\n/, 1)[0]!.trim(),
+  );
+  await expect(questionLink).toHaveAccessibleDescription(
+    /^AP Biology, .+\. .+\./,
+  );
   await expect(questionLink).toHaveAttribute(
     'href',
     `/c/biology/u/1/t/${question.topicId}`,
@@ -41,6 +43,9 @@ test('broad search starts compact and can expand each result group', async ({
 }) => {
   await gotoReady(page, '/search?q=enzyme');
   const lessons = page.getByRole('region', { name: 'Lessons' });
+  const flashcards = page.getByRole('region', { name: 'Flashcards' });
+  await expect(flashcards).toContainText('1 matching card');
+  await expect(flashcards).not.toContainText('1 matching cards');
   await expect(lessons.getByRole('heading')).toContainText(/\(\d+\)/);
   const expand = lessons.getByRole('button', { name: /^Show all \d+$/ });
   await expect(expand).toBeVisible();

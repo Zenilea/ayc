@@ -142,3 +142,26 @@ test('each timed section warns near zero and auto-submits once', async ({
   await page.clock.fastForward(5_000);
   expect(submitted).toHaveLength(2);
 });
+
+test('the sticky question bar does not cover a stimulus heading', async ({
+  page,
+}) => {
+  await gotoReady(page, '/c/biology/mock-exam');
+  await page.getByRole('button', { name: 'Start half-length exam' }).click();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  const stimulus = page
+    .getByRole('region', { name: 'Question stimulus' })
+    .first();
+  const heading = stimulus.getByRole('heading');
+  await expect(heading).toBeVisible();
+  await heading.scrollIntoViewIfNeeded();
+  const examRegion = page.getByRole('region').filter({ has: stimulus });
+  const stickyBar = examRegion.getByText(/^Question \d+ of \d+$/).locator('..');
+  const headingBox = await heading.boundingBox();
+  const stickyBox = await stickyBar.boundingBox();
+  expect(headingBox).not.toBeNull();
+  expect(stickyBox).not.toBeNull();
+  expect(headingBox!.y).toBeGreaterThanOrEqual(
+    stickyBox!.y + stickyBox!.height,
+  );
+});

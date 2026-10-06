@@ -1,4 +1,7 @@
 import { parseDay } from '@ayc/content';
+import type { Course } from '@ayc/content';
+import { mockExamSpec } from './mock-exam';
+import { pluralize } from './plural';
 
 export type PlanTopic = {
   id: string;
@@ -11,9 +14,9 @@ export type PlanTopic = {
 
 export type PlannedTopic = PlanTopic & { suggestedDay: number };
 export const MAX_TOPICS_PER_COURSE_PER_DAY = 2;
+export const DAILY_MINUTES_BUDGET = 90;
 export const MINUTES_PER_TOPIC = 20;
 export const MINUTES_PER_TEN_FLASHCARDS = 8;
-export const MINUTES_PER_MOCK_EXAM = 90;
 export const MINUTES_PER_REVIEW_QUESTION = 4;
 export const FLASHCARDS_PER_ESTIMATE = 10;
 export type CoursePlan = {
@@ -43,6 +46,8 @@ export type ScheduledPlanItem = {
   href: string;
   kind: 'Learn' | 'Mock exam' | 'Flashcards' | 'Review';
   estimatedMinutes: number;
+  reviewQuestionCount?: number;
+  flashcardCounts?: { new: number; due: number };
 };
 
 export function groupPlanItemsByDate(items: readonly ScheduledPlanItem[]) {
@@ -64,11 +69,11 @@ export function groupPlanItemsByDate(items: readonly ScheduledPlanItem[]) {
 
 /** Place course work on paced days and mocks on dates that do not move on reload. */
 export function buildCourseSchedule(
-  course: { slug: string; title: string; examDate: string },
+  course: Course,
   topics: readonly PlanTopic[],
   today: Date,
 ): ScheduledPlanItem[] {
-  const plan = makeCoursePlan(topics, course.examDate, today);
+  const plan = makeCoursePlan(topics, course.exam.date, today);
   const scheduledTopics = spreadTopicsAcrossDays(
     plan.status === 'review'
       ? plan.weakest.map((topic) => ({ ...topic, suggestedDay: 0 }))
@@ -88,7 +93,14 @@ export function buildCourseSchedule(
       estimatedMinutes: MINUTES_PER_TOPIC,
     };
   });
-  for (const date of mockExamDates(course.examDate, today)) {
+  const dates = mockExamDates(course.exam.date, today);
+  const [examYear, examMonth, examDay] = parseDay(course.exam.date);
+  const exam = new Date(examYear, examMonth - 1, examDay);
+  for (const date of dates) {
+    const daysUntilExam = Math.round(
+      (exam.getTime() - date.getTime()) / 86_400_000,
+    );
+    const length = daysUntilExam <= 30 ? 'full' : 'half';
     items.push({
       date,
       course: course.title,
@@ -96,10 +108,117 @@ export function buildCourseSchedule(
       detail: 'Practice under timed conditions',
       href: `/c/${course.slug}/mock-exam`,
       kind: 'Mock exam',
-      estimatedMinutes: MINUTES_PER_MOCK_EXAM,
+      estimatedMinutes: mockExamSpec(course, length).totalMinutes,
     });
   }
   return items;
+}
+
+/** Keep fixed mock dates and move other work forward until each day fits. */
+export function fitPlanItemsToDailyBudget(
+  items: readonly ScheduledPlanItem[],
+): ScheduledPlanItem[] {
+  const ordered = items
+    .flatMap(splitOversizedItem)
+    .sort(
+      (a, b) =>
+        a.date.getTime() - b.date.getTime() ||
+        itemPriority(a.kind) - itemPriority(b.kind) ||
+        a.course.localeCompare(b.course),
+    );
+  const minutesByDay = new Map<string, number>();
+  const mocks = ordered.filter((item) => item.kind === 'Mock exam');
+  const output: ScheduledPlanItem[] = [...mocks];
+  for (const mock of mocks) {
+    const key = dayKey(mock.date);
+    minutesByDay.set(key, (minutesByDay.get(key) ?? 0) + mock.estimatedMinutes);
+  }
+
+  for (const item of ordered.filter((entry) => entry.kind !== 'Mock exam')) {
+    const date = calendarDay(item.date);
+    while (
+      (minutesByDay.get(dayKey(date)) ?? 0) + item.estimatedMinutes >
+      DAILY_MINUTES_BUDGET
+    ) {
+      date.setDate(date.getDate() + 1);
+    }
+    const key = dayKey(date);
+    minutesByDay.set(key, (minutesByDay.get(key) ?? 0) + item.estimatedMinutes);
+    output.push({ ...item, date });
+  }
+  return output.sort(
+    (a, b) =>
+      a.date.getTime() - b.date.getTime() ||
+      itemPriority(a.kind) - itemPriority(b.kind) ||
+      a.course.localeCompare(b.course),
+  );
+}
+
+function splitOversizedItem(item: ScheduledPlanItem): ScheduledPlanItem[] {
+  if (
+    item.kind === 'Mock exam' ||
+    item.estimatedMinutes <= DAILY_MINUTES_BUDGET
+  )
+    return [item];
+  if (item.kind === 'Review') return splitReviewItem(item);
+  if (item.kind === 'Flashcards') return splitFlashcardItem(item);
+  return [item];
+}
+
+function splitReviewItem(item: ScheduledPlanItem): ScheduledPlanItem[] {
+  const count = item.reviewQuestionCount;
+  if (!count) return [item];
+  const questionsPerSession = Math.floor(
+    DAILY_MINUTES_BUDGET / MINUTES_PER_REVIEW_QUESTION,
+  );
+  let remaining = count;
+  const sessions: ScheduledPlanItem[] = [];
+  while (remaining > 0) {
+    const questions = Math.min(remaining, questionsPerSession);
+    sessions.push({
+      ...item,
+      title: `Review ${pluralize(questions, 'missed question')}`,
+      estimatedMinutes: questions * MINUTES_PER_REVIEW_QUESTION,
+      reviewQuestionCount: questions,
+    });
+    remaining -= questions;
+  }
+  return sessions;
+}
+
+function splitFlashcardItem(item: ScheduledPlanItem): ScheduledPlanItem[] {
+  if (!item.flashcardCounts) return [item];
+  let newCount = item.flashcardCounts.new;
+  let dueCount = item.flashcardCounts.due;
+  const cardsPerSession = Math.floor(
+    (DAILY_MINUTES_BUDGET * FLASHCARDS_PER_ESTIMATE) /
+      MINUTES_PER_TEN_FLASHCARDS,
+  );
+  const sessions: ScheduledPlanItem[] = [];
+  while (newCount + dueCount > 0) {
+    const due = Math.min(dueCount, cardsPerSession);
+    const fresh = Math.min(newCount, cardsPerSession - due);
+    const total = due + fresh;
+    sessions.push({
+      ...item,
+      title: `Review ${pluralize(fresh, 'new card')}, ${pluralize(due, 'due card')}`,
+      estimatedMinutes: Math.ceil(
+        (total / FLASHCARDS_PER_ESTIMATE) * MINUTES_PER_TEN_FLASHCARDS,
+      ),
+      flashcardCounts: { new: fresh, due },
+    });
+    dueCount -= due;
+    newCount -= fresh;
+  }
+  return sessions;
+}
+
+function dayKey(date: Date) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+}
+
+function itemPriority(kind: ScheduledPlanItem['kind']) {
+  return { Review: 0, Flashcards: 1, Learn: 2, 'Mock exam': 3 }[kind];
 }
 
 function spreadTopicsAcrossDays(topics: readonly PlannedTopic[]) {
