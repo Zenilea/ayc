@@ -8,17 +8,23 @@ keyIdeas:
   - "It approximates a solution curve or a point on it."
 lesson:
   explanation: |-
-    Euler’s method estimates a solution by taking a horizontal step and using the derivative at the current point as a tangent-line slope. Update with $y_{n+1}=y_n+h f(x_n,y_n)$, where $h$ is the step size. Repeated steps approximate a solution curve, but the result is not generally exact.
+    Euler’s method estimates a solution to $y'=F(x,y)$ by repeatedly following the tangent slope over a small step. Starting from $(x_n,y_n)$ with step size $h$, compute $y_{n+1}=y_n+hF(x_n,y_n)$ and advance to $x_{n+1}=x_n+h$. The derivative is evaluated at the current point, not the endpoint that has not yet been estimated. Repeating the update approximates the curve rather than producing its exact formula.
 
-    For each step, calculate the slope at the current pair $(x_n,y_n)$ and use $x_{n+1}=x_n+h$, $y_{n+1}=y_n+h f(x_n,y_n)$. With $y\prime=x+y$ from $(0,1)$ and $h=0.2$, the first update gives $y_1=1+0.2(1)=1.2$. A new slope is needed before the next step. For example: At $(0,1)$ the slope is $f(0,1)=1$. The update gives $y_1=1+0.2(1)=1.2$, while $x_1=0+0.2=0.2$. The next slope uses the updated coordinates. The next slope uses the updated coordinates.
+    For $y'=x+y$, starting at $(0,1)$ with $h=0.1$, the first slope is $1$, so the next estimate is $1+0.1(1)=1.1$ at $x=0.1$. The next step must use the updated point: its slope is $0.1+1.1=1.2$. Thus after a second step, the estimate is $1.22$ at $x=0.2$.
 
-    Follow a curved path with short straight steps, turning according to the direction where you currently stand. Use the slope at the current point for each step, and track the input and output values separately.
+    Rounding too early can change later steps, so keep extra digits until the final answer. A frequent AP error is using the wrong point to evaluate a slope or advancing $x$ by a step different from the one used in the update. Questions usually specify a starting value, step size, and number of iterations, then ask for an approximate solution value.
 
-    AP work often asks for a table of Euler estimates over several steps and specifies the step size.
+    A useful table keeps each row's current x value, current y estimate, slope, and next estimate. The update is a tangent-line step, so a smaller step often improves the approximation, though Euler's method does not guarantee an error direction without additional information.
   example:
-    prompt: "Take one Euler step of size 0.2 for $y\\prime=x+y$ from $(0,1)$."
+    prompt: "Use two Euler steps of size $0.2$ to approximate $y(0.4)$ for $y'=x-y$, given $y(0)=1$."
     solution: |-
-      At $(0,1)$ the slope is $f(0,1)=1$. The update gives $y_1=1+0.2(1)=1.2$, while $x_1=0+0.2=0.2$. Thus $y(0.2)\approx1.2$. This uses the starting tangent line to estimate the solution and should be reported as an approximation, not an exact value. For each step, calculate the slope at the current pair $(x_n,y_n)$ and use $x_{n+1}=x_n+h$, $y_{n+1}=y_n+h f(x_n,y_n)$. With $y\prime=x+y$ from $(0,1)$ and $h=0.2$, the first update gives $y_1=1+0.2(1)=1.2$. A new slope is needed before the next step.
+      At $(0,1)$ the slope is $0-1=-1$. With $h=0.2$, the next value is $y_1=1+0.2(-1)=0.8$ at $x_1=0.2$.
+
+      At $(0.2,0.8)$ the slope is $0.2-0.8=-0.6$. The second update gives $y_2=0.8+0.2(-0.6)=0.68$ at $x_2=0.4$.
+
+      Each new slope is evaluated at the newly estimated point, not at the original initial condition. The second update uses the negative slope from the point at x equals 0.2.
+
+      Euler’s method estimates $y(0.4)$ as $0.68$.
 videos: []
 practice:
   official:

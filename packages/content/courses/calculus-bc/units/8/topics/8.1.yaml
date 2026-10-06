@@ -8,17 +8,25 @@ keyIdeas:
   - "It is the constant height of a rectangle whose area equals the integral over the interval."
 lesson:
   explanation: |-
-    The average value of $f$ on $[a,b]$ is the constant height whose rectangle has the same signed area as the graph: $\frac{1}{b-a}\int_a^b f(x)\,dx$. It is not generally the mean of endpoint values. If the input and output have units, the average has the output units.
+    The average value of a continuous function on $[a,b]$ is the constant height that would produce the same signed integral over that interval. Its formula is $f_{avg}=\frac{1}{b-a}\int_a^b f(x)\,dx$. The denominator is the interval length, so the result has the same units as the function. This is an integral average, not necessarily the value at the midpoint and not the average of just the endpoint values.
 
-    The mean value theorem for integrals guarantees some input $c$ has $f(c)=f_{avg}$ when $f$ is continuous. For $f(x)=x^2$ on $[0,3]$, the average is 3, and $c=\sqrt3$ gives that height. The rectangle with base length $b-a$ and height $f_{avg}$ matches the integral area. For example: Use the average value formula: $f_{avg}=\frac{1}{3-0}\int_0^3x^2\,dx$. An antiderivative is $x^3/3$, so the integral is $9$.
+    For $f(x)=x^2$ on $[0,3]$, the integral is $[x^3/3]_0^3=9$, and dividing by length $3$ gives $f_{avg}=3$. A continuous function reaches its average value somewhere in the interval by the Mean Value Theorem for Integrals, though the point may not be easy to find. If the function takes negative values, its signed contributions reduce the average.
 
-    Imagine replacing a rolling landscape with one level field that holds the same total amount over the same width. Do not divide the integral by the function value or by an endpoint. Divide by the interval length.
+    A common error is dividing by an endpoint instead of the interval width, especially when $a$ is not zero. Preserve the units and explain what the computed height represents in context. AP questions often ask for the average rate or temperature over a period, or ask for a value $c$ where $f(c)$ equals the average.
 
-    AP questions may ask for the average value and an input where the function reaches that value.
+    If the function is continuous, the Mean Value Theorem for Integrals guarantees at least one input where its value equals this average height. A graph may cross that height several times, so the theorem promises existence rather than a unique location.
   example:
-    prompt: "Find the average value of $f(x)=x^2$ on $[0,3]$."
+    prompt: "Find the average value of $f(x)=2x+1$ on $[1,4]$."
     solution: |-
-      Use the average value formula: $f_{avg}=\frac{1}{3-0}\int_0^3x^2\,dx$. An antiderivative is $x^3/3$, so the integral is $9$. Divide by the interval length 3 to get $f_{avg}=3$. This means a rectangle of width 3 and height 3 has the same area as the region under $x^2$ on this interval. For $f(x)=x^2$ on $[0,3]$, the average is 3, and $c=\sqrt3$ gives that height. The rectangle with base length $b-a$ and height $f_{avg}$ matches the integral area.
+      The average value is the integral divided by interval length: $f_{avg}=\frac{1}{4-1}\int_1^4(2x+1)\,dx$.
+
+      An antiderivative is $x^2+x$. The integral equals $(16+4)-(1+1)=18$, so $f_{avg}=18/3=6$.
+
+      The integral accumulates a total of eighteen function-units across an interval three units wide. Dividing those quantities leaves the function's original units for the mean height.
+
+      This is the rectangle height whose area equals the signed area under the line across the interval. The value lies between the function's endpoint values.
+
+      The average value on $[1,4]$ is $6$.
 videos: []
 practice:
   official:

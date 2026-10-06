@@ -8,17 +8,25 @@ keyIdeas:
   - "The tangent vector gives direction of motion."
 lesson:
   explanation: |-
-    A vector-valued function lists multiple coordinate functions, such as $\mathbf r(t)=\langle x(t),y(t)\rangle$. Differentiate each component to get the velocity vector. Its direction is tangent to the path and points in the direction of motion; its magnitude is speed.
+    A vector-valued function assigns a vector to each input, often representing a particle's position: $\mathbf r(t)=\lang\le x(t),y(t)\rang\le$. Its derivative is taken component by component, $\mathbf r'(t)=\lang\le x'(t),y'(t)\rang\le$. This velocity vector points in the direction of motion, and its magnitude is speed. Differentiating again gives acceleration, which tracks how velocity changes.
 
-    Differentiate each coordinate to get $\mathbf r\prime(t)=\langle x\prime(t),y\prime(t)\rangle$. This tangent vector points in the direction of motion; its magnitude is speed. If each coordinate has units of distance and $t$ is time, each component has units of distance per time. For example: Differentiate component by component: $\mathbf v(t)=\langle2t,2\rangle$. At $t=2$, velocity is $\langle4,2\rangle$ coordinate units per unit time.
+    For $\mathbf r(t)=\lang\le t^2,3t\rang\le$, velocity is $\mathbf v(t)=\lang\le2t,3\rang\le$. At $t=1$ it points in direction $\lang\le2,3\rang\le$, while the speed is $\sqrt{13}$. The vector tells direction and component rates; its magnitude alone discards direction.
 
-    The position vector points from the origin to the moving point. Its derivative points in the direction the point is currently moving. The derivative vector is not the position vector. It represents rates of coordinate change, with units per unit time.
+    Do not differentiate the magnitude when the question asks for the velocity vector. Keep position, velocity, and acceleration components labeled and include units when motion is contextual. AP questions commonly ask for a vector derivative, speed at a time, or the direction of a tangent to the particle's path.
 
-    An AP item may distinguish position, velocity vector, and scalar speed at the same time.
+    Componentwise differentiation preserves direction information that would be lost by differentiating speed alone. The velocity vector is also the derivative of the position path, so its entries are the instantaneous rates of change of each coordinate.
+
+    The tangent line to the path points along the velocity vector when that vector is nonzero. If both velocity components vanish at a time, the derivative vector does not identify a direction there and the path may need separate analysis.
   example:
-    prompt: "For $\\mathbf r(t)=\\langle t^2,2t+1\\rangle$, find velocity and speed at $t=2$."
+    prompt: "For $\\mathbf r(t)=lang\\le t^2,2t^3\\rang\\le$, find velocity and speed at $t=1$."
     solution: |-
-      Differentiate component by component: $\mathbf v(t)=\langle2t,2\rangle$. At $t=2$, velocity is $\langle4,2\rangle$ coordinate units per unit time. Speed is its magnitude, $\sqrt{4^2+2^2}=\sqrt{20}=2\sqrt5$ units per unit time. The velocity vector gives direction and rate; speed is a nonnegative scalar. This tangent vector points in the direction of motion; its magnitude is speed. If each coordinate has units of distance and $t$ is time, each component has units of distance per time.
+      Differentiate each component: $\mathbf v(t)=\lang\le2t,6t^2\rang\le$. At $t=1$, the velocity is $\lang\le2,6\rang\le$.
+
+      Speed is the magnitude of velocity: $|\mathbf v(1)|=\sqrt{2^2+6^2}=\sqrt{40}=2\sqrt{10}$.
+
+      Both velocity entries use the same time input, and the speed calculation squares each component before adding. The radical is simplified by extracting the common factor four.
+
+      The velocity is $\lang\le2,6\rang\le$ units per time, and speed is $2\sqrt{10}$ units per time.
 videos: []
 practice:
   official:

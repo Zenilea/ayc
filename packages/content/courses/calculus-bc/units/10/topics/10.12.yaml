@@ -8,17 +8,27 @@ keyIdeas:
   - "In some cases the alternating series error bound also works."
 lesson:
   explanation: |-
-    The Lagrange error bound limits how far a Taylor polynomial can be from its function on an interval. For degree $n$ centered at $a$, if $|f^{(n+1)}(x)|\le M$ between $a$ and the input, then $|R_n(x)|\le M|x-a|^{n+1}/(n+1)!$. Find a valid maximum derivative bound before substituting.
+    The Lagrange error bound estimates the maximum difference between a function and its degree-$n$ Taylor polynomial. If $|f^{(n+1)}(x)|\le M$ throughout the interval between the center $a$ and the input $x$, then $|R_n(x)|\le M|x-a|^{n+1}/(n+1)!$. The bound needs a valid maximum for the next derivative across the whole interval, not only its value at the endpoint. Smaller distance from the center and a larger degree usually tighten the estimate.
 
-    For degree $n$, the bound uses the $(n+1)$st derivative, maximized on the entire segment joining $a$ and $x$. If $|f^{(n+1)}|\le M$, then $|R_n(x)|\le M|x-a|^{n+1}/(n+1)!$. A smaller interval or smaller derivative bound tightens the guarantee. For example: For degree 1, the Lagrange bound uses the second derivative. Since $f\prime\prime(x)=e^x$, on $[0,0.5]$ we can use $M=e^{0.5}$.
+    For $e^x$ centered at zero and $x=0.1$, every derivative is $e^x$. On $[0,0.1]$, one may take $M=e^{0.1}$, giving $|R_2(0.1)|\le e^{0.1}(0.1)^3/3!$. A simpler larger bound is acceptable if it truly bounds the derivative.
 
-    The bound treats the largest possible next-derivative size as if it persisted across the whole approximation interval. Use the next derivative, not the last derivative included in the polynomial, and make sure $M$ bounds it on the full interval.
+    Do not use the nth derivative when the formula requires the next derivative, and include the factorial. AP questions ask you to justify an error threshold or choose a degree that guarantees a specified precision; clearly identify the interval and bound used for $M$.
 
-    Show how you selected $M$ and substitute the degree and distance from the center accurately.
+    Because the selected bound is larger than every third derivative value on the interval, it guarantees the inequality for the remainder. A numerical approximation should report the bound as a maximum error.
+
+    The bound is guaranteed but can overestimate the true error substantially. Any convenient M is valid if it bounds the next derivative everywhere on the segment between center and approximation point.
   example:
-    prompt: "Use a degree-1 Maclaurin polynomial for $e^x$ to bound the error at $x=0.5$."
+    prompt: "Use the Lagrange bound to bound the error of the degree-two Maclaurin polynomial for $e^x$ at $x=0.2$."
     solution: |-
-      For degree 1, the Lagrange bound uses the second derivative. Since $f\prime\prime(x)=e^x$, on $[0,0.5]$ we can use $M=e^{0.5}$. Therefore $|R_1(0.5)|\le e^{0.5}(0.5)^2/2! = e^{0.5}/8$, about 0.206. This is a guaranteed maximum error, not an estimate of the actual signed error. For degree $n$, the bound uses the $(n+1)$st derivative, maximized on the entire segment joining $a$ and $x$. If $|f^{(n+1)}|\le M$, then $|R_n(x)|\le M|x-a|^{n+1}/(n+1)!$. A smaller interval or smaller derivative bound tightens the guarantee.
+      The remainder bound is $|R_2(0.2)|\le M(0.2)^3/3!$. The third derivative of $e^x$ is $e^x$, whose maximum on $[0,0.2]$ is $e^{0.2}$.
+
+      Therefore $|R_2(0.2)|\le e^{0.2}(0.008)/6\approx0.00163$.
+
+      The interval from zero to 0.2 contains the approximation point and center, and the third derivative reaches its largest value at the right endpoint. The factorial is six.
+
+      The computed bound is less than two thousandths, so it certifies the requested approximation accuracy. The inequality is an upper limit, not the actual signed remainder.
+
+      The approximation error is at most about $0.00163$.
 videos: []
 practice:
   official:

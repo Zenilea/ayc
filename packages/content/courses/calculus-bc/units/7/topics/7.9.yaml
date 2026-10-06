@@ -9,17 +9,23 @@ keyIdeas:
   - "Growth is fastest at half the carrying capacity."
 lesson:
   explanation: |-
-    A logistic model describes growth that slows toward carrying capacity $K$: $P\prime=kP(1-P/K)$ for positive $k$. When a population is small, growth is nearly proportional to its size; near $K$, the remaining gap shrinks. The growth rate is greatest at half the carrying capacity.
+    The logistic model describes growth that slows as a population approaches a limiting carrying capacity $K$. Its differential equation is $dP/dt=kP(1-P/K)$, where $k>0$ is the intrinsic growth constant. The two factors represent dependence on current population and on the remaining fraction of capacity. Equilibria occur at $P=0$ and $P=K$; for a population between these values, the rate is positive.
 
-    In $P\prime=kP(1-P/K)$, $P=0$ and $P=K$ are equilibria. The sign is positive for $0<P<K$ and negative for $P>K$. The rate is a downward-opening quadratic in $P$, maximized at $P=K/2$. Near capacity the factor $1-P/K$ approaches zero, slowing growth. For example: The carrying capacity is 1000. The rate expression is a quadratic in $P$ with zeros at 0 and 1000, so its maximum occurs halfway between them, at $P=500$.
+    The growth rate is a quadratic in $P$, maximized at $P=K/2$. If $K=1000$, the population grows fastest at $500$, because there is then both a substantial population and substantial room remaining. As $P$ nears capacity, the factor $1-P/K$ shrinks toward zero, so the solution levels off rather than growing without bound.
 
-    A room fills quickly while many seats are free, then additions slow as it nears capacity. Growth is not fastest at carrying capacity, where the rate is zero; it is fastest halfway to capacity.
+    Do not say that the population stops at half capacity; that is where growth is fastest. The capacity is the long-term limiting level, not a rate. AP questions tend to ask about equilibria, increasing or decreasing behavior, the point of maximum growth, and interpretation of parameters in context.
 
-    An AP application may ask for equilibria, fastest-growth population, or a contextual interpretation of carrying capacity.
+    Below the carrying capacity, both factors in the model are positive; above it, the capacity-gap factor is negative and the population decreases toward the stable equilibrium. The zero-population equilibrium is unstable for positive intrinsic growth.
   example:
-    prompt: "A population follows $P\\prime=0.2P(1-P/1000)$. At what population is its growth rate greatest?"
+    prompt: "For $dP/dt=0.2P(1-P/800)$, find the carrying capacity and the population at which growth is fastest."
     solution: |-
-      The carrying capacity is 1000. The rate expression is a quadratic in $P$ with zeros at 0 and 1000, so its maximum occurs halfway between them, at $P=500$. At capacity, the rate would be zero. The answer identifies the population at which growth is fastest, not the population's limiting value. The rate is a downward-opening quadratic in $P$, maximized at $P=K/2$. Near capacity the factor $1-P/K$ approaches zero, slowing growth.
+      Compare the equation with the logistic form $dP/dt=kP(1-P/K)$. The denominator inside the second factor identifies $K=800$.
+
+      The growth rate reaches its maximum halfway to capacity, at $P=K/2=400$. This is the population where growth is fastest, not the eventual limiting population.
+
+      The parameter 0.2 changes the height of the rate curve but not the population value where its peak occurs. Half the capacity balances the two population-dependent factors.
+
+      The carrying capacity is $800$, and maximum growth occurs at $400$.
 videos: []
 practice:
   official:

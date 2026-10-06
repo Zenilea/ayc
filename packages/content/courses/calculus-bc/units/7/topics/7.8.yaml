@@ -10,17 +10,25 @@ keyIdeas:
   - "Applications include motion along a line and exponential growth and decay."
 lesson:
   explanation: |-
-    When the rate is proportional to the current quantity, the model is $dy/dt=ky$, with solution $y=y_0e^{kt}$. Positive $k$ gives growth and negative $k$ gives decay. Interpret $k$ and $t$ units so the exponent is dimensionless.
+    An exponential differential equation models a quantity whose instantaneous rate is proportional to its current amount. The equation is $dy/dt=ky$, with constant $k$, and separation gives $y=Ce^{kt}$. An initial value $y(0)=y_0$ fixes $C=y_0$. Positive $k$ describes growth and negative $k$ describes decay; $k$ has units of inverse time so that $kt$ is dimensionless.
 
-    Solving $y\prime=ky$ by separation gives $\ln|y|=kt+C$, hence $y=y_0e^{kt}$. The constant $k$ is the relative growth or decay rate; its units are inverse time. A doubling time $T$ for growth satisfies $2=e^{kT}$, so $T=\ln2/k$. For example: The model is $P\prime=0.3P$ and $P(0)=200$, so $P(t)=200e^{0.3t}$. At 2 hours, $P(2)=200e^{0.6}\approx364.4$ cells. When k is negative, the exponential model decreases toward zero rather than growing. Doubling time is positive when the growth rate is positive.
+    If a population of $200$ cells grows at $3$ percent per hour, then $dP/dt=0.03P$ and $P(t)=200e^{0.03t}$. The model uses continuous proportional growth, so the rate is based on the current population at every instant. In one-dimensional motion, the same differential equation can describe velocity proportional to velocity, though direction and signs must be interpreted in context.
 
-    A balance earning a fixed percentage on its current amount grows by a changing number of units over time. A constant proportional rate means a constant relative rate, not a constant amount added per time unit.
+    Do not mistake a constant amount added per unit time for a proportional rate. Also distinguish the coefficient $k$ from a percent written as a whole number: $3\%$ is $0.03$. AP questions often ask you to form and solve an exponential model, estimate a future quantity, or interpret the sign and units of the growth or decay constant.
 
-    Context questions may ask you to interpret $k$, calculate a later amount, or compare growth rates.
+    The constant k is a continuous rate per unit time, not the fraction added once at the end of each interval. If the context supplies a doubling time or half-life instead, use that information to determine k before writing the exponential function.
   example:
-    prompt: "A culture starts with 200 cells and grows proportionally with $k=0.3$ per hour. Find the model and amount after 2 hours."
+    prompt: "A culture begins with $500$ cells and grows continuously at $4%$ per hour. Find the model and the population after five hours."
     solution: |-
-      The model is $P\prime=0.3P$ and $P(0)=200$, so $P(t)=200e^{0.3t}$. At 2 hours, $P(2)=200e^{0.6}\approx364.4$ cells. The exponent is dimensionless because 0.3 has units per hour and time is in hours. The model predicts about 364 cells after two hours. Solving $y\prime=ky$ by separation gives $\ln|y|=kt+C$, hence $y=y_0e^{kt}$. The constant $k$ is the relative growth or decay rate; its units are inverse time. A doubling time $T$ for growth satisfies $2=e^{kT}$, so $T=\ln2/k$.
+      Continuous proportional growth gives $dP/dt=0.04P$. The solution has form $P=Ce^{0.04t}$, and $P(0)=500$ makes $C=500$.
+
+      Thus $P(t)=500e^{0.04t}$. At five hours, $P(5)=500e^{0.2}\approx610.7$.
+
+      The exponent is dimensionless because the hourly rate is multiplied by elapsed hours. The decimal approximation is rounded to a whole cell only after evaluating the continuous model.
+
+      The exponential solution has positive growth because its coefficient in the exponent is positive. The estimate represents a continuous model rather than a whole-number recurrence.
+
+      The model predicts about $611$ cells after five hours.
 videos: []
 practice:
   official:

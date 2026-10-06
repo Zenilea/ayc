@@ -10,17 +10,23 @@ keyIdeas:
   - "Definite integrals express accumulation in many contexts."
 lesson:
   explanation: |-
-    An integral of a rate over an interval gives net change in the quantity being measured. If the initial value is known, add that net change to find the later value. Units multiply: for example, gallons per minute times minutes gives gallons. An accumulation function packages this calculation for a variable endpoint.
+    A definite integral accumulates a rate over an interval to produce net change in the quantity being measured. If $Q'(t)=r(t)$, then $Q(b)-Q(a)=\int_a^b r(t)dt$. The integrand's units are “quantity per input unit,” and multiplication by the input differential leaves units of quantity. The result is net change, so negative rates subtract. To recover a final amount, use the initial amount as well.
 
-    If $Q\prime(t)=r(t)$, then $Q(b)=Q(a)+\int_a^b r(t)dt$. A negative rate over part of the interval subtracts from the quantity, even if the final amount remains positive. Match the rate units to the variable: liters per day integrated over days gives liters. For example: The net change is the integral of the rate: $\int_0^4(5-t)dt=[5t-t^2/2]_0^4=20-8=12$ million liters. Add this change to the initial 40 million liters.
+    Suppose salt enters a tank at rate $r(t)$ grams per minute. Then $\int_0^{10}r(t)dt$ is the net grams added over ten minutes, while the tank's final salt amount is its initial grams plus that integral, provided the model's rate is net inflow. For a table, approximate or evaluate the signed accumulation using the supplied interval information; do not treat rate values as amounts by themselves.
 
-    A water meter’s rate reading becomes a total by accumulating each small rate over its time interval. The integral of a rate is generally net change, not the final amount. Include the starting amount when the question asks for a final value.
+    A common contextual error is labeling the integral with the rate's units rather than the accumulated quantity's units. State what is being accumulated and whether the prompt asks for net change or final total. AP questions typically ask for interpretation of a rate integral, an amount after accumulation, or units and signs in an applied context.
 
-    Applied questions often provide a starting amount and ask for net change or the final accumulated amount.
+    The accumulation variable must match the rate's denominator. Integrating dollars per item with respect to items produces dollars, whereas integrating dollars per hour with respect to items would have no matching contextual meaning.
   example:
-    prompt: "A reservoir contains 40 million liters. Its net inflow rate is $r(t)=5-t$ million liters per day for $0\\le t\\le4$. Find its amount after 4 days."
+    prompt: "A machine's output rate is $r(t)=6-2t$ items per hour for $0\\le t\\le2$. How many net items are produced during the interval?"
     solution: |-
-      The net change is the integral of the rate: $\int_0^4(5-t)dt=[5t-t^2/2]_0^4=20-8=12$ million liters. Add this change to the initial 40 million liters. The amount after four days is $40+12=52$ million liters. The negative part of the rate, if present, would subtract from the amount through signed accumulation. A negative rate over part of the interval subtracts from the quantity, even if the final amount remains positive. Match the rate units to the variable: liters per day integrated over days gives liters.
+      The net production is the integral of the rate over time: $\int_0^2(6-2t)dt=[6t-t^2]_0^2$.
+
+      Evaluating gives $12-4=8$. The rate remains nonnegative on this interval, so the net production is also the number of items added.
+
+      The rate remains nonnegative until the ending time, so no produced items need to be subtracted. The units of the integral are items per hour times hours.
+
+      The machine produces a net $8$ items in two hours.
 videos: []
 practice:
   official:

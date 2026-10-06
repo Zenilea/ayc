@@ -8,17 +8,25 @@ keyIdeas:
   - "First find $\\frac{dy}{dx}$, then differentiate it with respect to t."
 lesson:
   explanation: |-
-    To find the second derivative of a parametric curve, first calculate $dy/dx=(dy/dt)/(dx/dt)$. Then differentiate that slope with respect to $t$ and divide by $dx/dt$ again: $d^2y/dx^2=(d/dt(dy/dx))/(dx/dt)$. This converts a parameter rate into change per unit $x$.
+    For a parametric curve, the first derivative $dy/dx$ is already a function of the parameter $t$. To find the second derivative with respect to $x$, differentiate that slope with respect to $t$ and divide by $dx/dt$: $d^2y/dx^2=[d/dt(dy/dx)]/(dx/dt)$. This second division applies the chain rule because $d/dx=(1/(dx/dt))d/dt$, where $dx/dt\ne0$.
 
-    Apply $d/dx=(1/(dx/dt))d/dt$ to the first derivative. If $dy/dx=3t/2$ and $dx/dt=2t$, then $d^2y/dx^2=(3/2)/(2t)=3/(4t)$ for $t\ne0$. The extra division converts change per parameter into change per unit $x$. For example: First, $dx/dt=2t$ and $dy/dt=3t^2$, so $dy/dx=3t/2$. Differentiate this with respect to $t$ to get $3/2$. A zero horizontal rate makes the second-derivative formula undefined. A zero horizontal rate makes the second-derivative formula undefined.
+    Take $x=t^2$ and $y=t^3$. The slope is $(3t^2)/(2t)=3t/2$ for $t\ne0$. Differentiating that with respect to $t$ gives $3/2$, and dividing by $dx/dt=2t$ produces $d^2y/dx^2=3/(4t)$. At $t=1$, the curve is concave up because this value is positive.
 
-    The first derivative is slope along the path. To see how that slope changes as $x$ changes, divide its time-change by the horizontal time-rate. Do not stop after differentiating the first slope with respect to $t$. Divide by $dx/dt$ to obtain derivative with respect to $x$.
+    Do not stop after differentiating the first derivative with respect to $t$; that is not yet the second derivative with respect to $x$. Also check where the denominator vanishes before interpreting concavity. AP questions often ask for a second derivative at a parameter or use its sign to classify concavity.
 
-    A typical AP question asks for concavity at a parameter value after finding the first derivative.
+    At a horizontal tangent the first derivative is zero, and a sign change in the second derivative can indicate an inflection point. Evaluate the formula only where its denominator is nonzero.
+
+    A positive second derivative means the tangent slope is increasing as x increases locally; a negative value means it is decreasing. This interpretation assumes the parameterization moves with dx over dt nonzero, so the curve is locally expressible as y in terms of x.
   example:
-    prompt: "For $x=t^2$ and $y=t^3$, find $d^2y/dx^2$ at $t=1$."
+    prompt: "For $x=t+1$ and $y=t^3$, find $d^2y/dx^2$ at $t=2$."
     solution: |-
-      First, $dx/dt=2t$ and $dy/dt=3t^2$, so $dy/dx=3t/2$. Differentiate this with respect to $t$ to get $3/2$. Divide by $dx/dt=2t$: $d^2y/dx^2=3/(4t)$. At $t=1$, the second derivative is $3/4$. The final division changes the rate from per unit $t$ to per unit $x$. Apply $d/dx=(1/(dx/dt))d/dt$ to the first derivative. If $dy/dx=3t/2$ and $dx/dt=2t$, then $d^2y/dx^2=(3/2)/(2t)=3/(4t)$ for $t\ne0$. The extra division converts change per parameter into change per unit $x$.
+      First compute the slope: $(dy/dt)/(dx/dt)=3t^2/1=3t^2$. Differentiate this expression with respect to $t$, obtaining $6t$.
+
+      Divide by $dx/dt=1$, so $d^2y/dx^2=6t$. At $t=2$ the second derivative is $12$.
+
+      Since x changes at one unit per parameter unit, dividing by dx over dt leaves the second derivative unchanged from its parameter derivative. Its positive value indicates increasing tangent slope.
+
+      The parametric curve has second derivative $12$ at the requested parameter.
 videos: []
 practice:
   official:

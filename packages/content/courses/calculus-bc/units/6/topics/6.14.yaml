@@ -8,17 +8,23 @@ keyIdeas:
   - "Choosing a technique depends on the integrand's form."
 lesson:
   explanation: |-
-    Choose an integration method by inspecting the integrand. Basic rules fit familiar powers, substitution fits an inner expression with its derivative, rearrangement reveals hidden standard forms, parts helps with products, and partial fractions helps with factored rational functions. Differentiate a proposed antiderivative to check it.
+    Antidifferentiation is a choice of method guided by the shape of the integrand. First simplify algebraically and look for a basic power, exponential, trigonometric, or logarithmic rule. A composite function paired with its inside derivative suggests substitution. A product may fit integration by parts when differentiating one factor simplifies it. A rational function may need long division or partial fractions; a quadratic denominator may benefit from completing the square. An improper endpoint requires a limit even after finding an antiderivative.
 
-    Look for structure before choosing a method: an inner function with its derivative suggests substitution; a product suggests parts; a proper rational function with linear factors suggests partial fractions. A polynomial quotient may need division, while a quadratic denominator may need completing the square. After integrating, differentiate to see whether the original integrand returns. For example: The inner expression in cosine is $x^2$, and its derivative $2x$ is a factor in the integrand. Set $u=x^2$, so $du=2x dx$.
+    For $\int 2x\cos(x^2)\,dx$, substitution $u=x^2$ immediately produces $int\cos u\,du$. By contrast, $\int x e^x dx$ is a product where parts lowers the polynomial degree. The first plausible technique is not always the shortest: inspect whether the resulting integral is simpler and whether all factors and bounds have been accounted for.
 
-    A mechanic chooses a tool after inspecting the fastener; the expression structure suggests the method. Do not force a memorized technique. The method should simplify the work and its result should pass a derivative check.
+    A frequent error is forcing substitution when the needed derivative factor is absent, or applying parts without simplifying the product. Before committing, identify the structural clue and test the transformed integrand. AP questions often present integrals requiring a method choice, then assess both the setup and the antiderivative.
 
-    Selection questions may ask you to justify which technique makes a given integrand manageable.
+    Once a method produces a simpler integral, continue until the original variable and bounds are restored. A sensible method also respects the domain: logarithms, square roots, and denominators can restrict where a proposed antiderivative is valid.
   example:
-    prompt: "Evaluate $\\int2x\\cos(x^2)dx$ and explain the method."
+    prompt: "Evaluate $\\int x/(x^2+4)\\\\,dx$. State the method that makes the integral direct."
     solution: |-
-      The inner expression in cosine is $x^2$, and its derivative $2x$ is a factor in the integrand. Set $u=x^2$, so $du=2x dx$. The integral becomes $\int\cos udu=\sin u+C=\sin(x^2)+C$. This substitution reverses the chain rule. Differentiation gives $2x\cos(x^2)$, the original integrand. A polynomial quotient may need division, while a quadratic denominator may need completing the square. After integrating, differentiate to see whether the original integrand returns.
+      The denominator has derivative $2x$, a constant multiple of the numerator, so use substitution. Let $u=x^2+4$; then $du=2x\,dx$.
+
+      The integral becomes $\frac12\int du/u=\frac12\ln|u|+C$. Since $x^2+4$ is always positive, the absolute value can be removed after substituting back.
+
+      The denominator is strictly positive for real x, so no absolute value is needed in the logarithm after substitution. Differentiation of the result returns the original numerator over its denominator.
+
+      The result is $\frac12\ln(x^2+4)+C$.
 videos: []
 practice:
   official:

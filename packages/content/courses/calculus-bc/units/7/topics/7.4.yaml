@@ -8,17 +8,21 @@ keyIdeas:
   - "Slope fields show behavior of solutions, such as increasing, decreasing, or equilibrium."
 lesson:
   explanation: |-
-    Slope fields show qualitative behavior. Positive slopes mean a solution increases as the independent variable increases; negative slopes mean it decreases. Constant solutions occur where the differential equation gives zero slope for every point on that horizontal level. Use the sign of the derivative to reason between such levels.
+    A slope field lets you reason about entire solution curves from local slopes. A solution follows the direction markers at every point it reaches. If $y'=F(x,y)$ is positive in a region, solutions rise as $x$ increases there; where it is negative, they fall. An equilibrium solution is a constant value $y=c$ for which $F(x,c)=0$ throughout the relevant interval. Such a line has zero slope everywhere and can separate regions of increasing or decreasing behavior.
 
-    A solution curve follows local slopes as $x$ changes. An equilibrium is a constant solution, which must make the right side zero for every point on that level. For an autonomous equation such as $y\prime=y(2-y)$, a sign chart between equilibria shows increasing or decreasing behavior and which equilibria nearby solutions approach. For example: The derivative is zero at $y=0$ and $y=2$, so these are equilibrium solutions. When $0<y<2$, both factors are positive and solutions increase.
+    For an autonomous equation $y'=y(2-y)$, the equilibrium values are $y=0$ and $y=2$. Between them, the right side is positive, so solutions increase; above $2$, it is negative, so solutions decrease. This sign analysis predicts long-term direction without requiring an explicit formula. An initial point selects the local solution path in the field.
 
-    Each segment gives a solution curve its local direction, like a trail map of slopes. One horizontal segment is not a constant solution. An equilibrium must have zero derivative along the entire level.
-
-    Expect qualitative claims about monotonicity, equilibrium behavior, and whether a solution can cross a level.
+    A sketch may look plausible but violate the assigned slopes, especially near equilibrium levels. Check signs in regions and remember that a solution cannot turn where its slope remains strictly positive or strictly negative. AP questions ask you to compare candidate solution curves, describe increase or decrease, and identify equilibrium behavior from a slope field.
   example:
-    prompt: "For $y\\prime=y(2-y)$, find equilibria and intervals where solutions increase."
+    prompt: "For $y'=y(3-y)$, identify the equilibrium solutions and determine whether solutions increase or decrease when $0<y<3$."
     solution: |-
-      The derivative is zero at $y=0$ and $y=2$, so these are equilibrium solutions. When $0<y<2$, both factors are positive and solutions increase. When $y>2$, the first factor is positive and the second is negative, so solutions decrease. This sign analysis explains the slope-field pattern on each region. For an autonomous equation such as $y\prime=y(2-y)$, a sign chart between equilibria shows increasing or decreasing behavior and which equilibria nearby solutions approach.
+      A constant solution requires $y'=0$. Solving $y(3-y)=0$ gives the equilibria $y=0$ and $y=3$.
+
+      When $0<y<3$, both factors $y$ and $3-y$ are positive, so the derivative is positive. A solution in that strip rises as the independent variable increases.
+
+      The derivative sign can be read from the product without solving the differential equation. Both equilibrium levels make the right side zero at every input, so each constant function is a solution.
+
+      The equilibrium functions are $y=0$ and $y=3$, and solutions between them increase.
 videos: []
 practice:
   official:

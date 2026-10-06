@@ -8,17 +8,25 @@ keyIdeas:
   - "The alternating harmonic series is a standard example."
 lesson:
   explanation: |-
-    An alternating series changes sign on successive terms, often through a factor $(-1)^n$. The alternating series test guarantees convergence when the positive term magnitudes decrease (eventually) and approach zero. The alternating harmonic series is a standard example. If the conditions fail, the test cannot establish convergence.
+    An alternating series changes sign from term to term, often written $\sum(-1)^{n}b_n$ with $b_n\ge0$. The alternating series test guarantees convergence if the magnitudes eventually decrease, $b_{n+1}\le b_n$, and approach zero. Both conditions are required. The test proves convergence, but the sum may not have a simple closed form. If the magnitudes do not decrease, this test cannot be applied even if the signs alternate.
 
-    Write an alternating series as $\sum(-1)^nb_n$ with $b_n\ge0$. Check that $b_n$ eventually decreases and $b_n\to0$. The alternating test then gives convergence, while the positive-term series $\sum b_n$ decides whether convergence is absolute or conditional. For example: The term magnitudes are $b_n=1/n$. They decrease as $n$ increases and have limit zero. Monotonicity can be checked by comparing consecutive term magnitudes. Monotonicity can be checked by comparing consecutive term magnitudes.
+    The alternating harmonic series $\sum_{n=1}^\infty(-1)^{n+1}/n$ converges because $1/n$ decreases to zero. Its absolute-value series is harmonic and diverges, so the convergence is conditional rather than absolute. Terms cancel enough to settle, though their magnitudes alone would accumulate without bound.
 
-    Successive positive and negative terms cancel in pairs, leaving a remainder that shrinks as the terms get smaller. Alternating signs alone do not guarantee convergence. Check decreasing magnitudes and a zero limit.
+    Do not treat alternating signs as an automatic guarantee; verify the monotonicity and zero limit of magnitudes. AP prompts often ask whether a series converges and require justification using both alternating-test conditions, sometimes distinguishing conditional from absolute convergence.
 
-    Some AP questions combine the convergence test with an error bound for a partial sum.
+    Once the alternating test proves convergence, a separate test on the absolute values distinguishes conditional from absolute convergence. The alternating test by itself makes no claim of absolute convergence.
+
+    The decreasing condition concerns the positive magnitudes, not the signed terms themselves. A finite number of early terms can violate the pattern without affecting the test, provided the required behavior holds eventually.
   example:
-    prompt: "Determine whether $\\sum_{n=1}^{\\infty}(-1)^{n+1}/n$ converges."
+    prompt: "Determine whether $\\sum_{n=1}^\\infty(-1)^{n+1}/\\sqrt n$ converges."
     solution: |-
-      The term magnitudes are $b_n=1/n$. They decrease as $n$ increases and have limit zero. Thus the alternating series test shows that $\sum(-1)^{n+1}/n$ converges. The positive harmonic series diverges, so this example also shows how alternating signs can create convergence through cancellation. The test proves convergence but does not say the convergence is absolute. The alternating test then gives convergence, while the positive-term series $\sum b_n$ decides whether convergence is absolute or conditional.
+      The magnitudes are $b_n=1/\sqrt n$. They decrease as $n$ increases and approach zero.
+
+      The signs alternate, so the alternating series test applies and guarantees convergence. Its absolute-value series is $\sum1/\sqrt n$, a p-series with $p=1/2$, which diverges.
+
+      The first term has a negative sign under this indexing, but changing finitely many initial signs does not affect the test. Magnitudes still decrease to zero.
+
+      The given series converges conditionally.
 videos: []
 practice:
   official:

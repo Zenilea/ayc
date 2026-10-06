@@ -9,17 +9,27 @@ keyIdeas:
   - "The Maclaurin series for $\\sin x$, $\\cos x$, $e^x$, and $\\frac{1}{1-x}$ are building blocks for others."
 lesson:
   explanation: |-
-    A Taylor series extends the Taylor-polynomial pattern to infinitely many derivative terms. A Maclaurin series is centered at zero. Known series for $e^x$, sine, cosine, and the geometric function $1/(1-x)$ can be substituted into or transformed to represent related functions, while respecting where each series converges.
+    A Taylor series is an infinite version of the Taylor polynomials, with coefficients determined by derivatives at a center. A Maclaurin series is centered at zero. Familiar building blocks include $e^x=\sum x^n/n!$, $\sin x=\sum(-1)^n x^{2n+1}/(2n+1)!$, and $1/(1-x)=\sum x^n$ for $|x|<1$. These are function representations only where the series converges to the function.
 
-    Common Maclaurin building blocks include $e^x=\sum x^n/n!$, $\sin x=\sum(-1)^nx^{2n+1}/(2n+1)!$, $\cos x=\sum(-1)^nx^{2n}/(2n)!$, and $1/(1-x)=\sum x^n$ for $|x|<1$. Substitution changes the input; convergence conditions still matter. For example: The Maclaurin series is $e^u=\sum_{n=0}^{\infty}u^n/n!$. Substitute $u=2x$: $e^{2x}=1+2x+(2x)^2/2!+(2x)^3/3!+\cdots$. The sine series begins with alternating odd powers: x, then -x cubed over 3 factorial, then x to the fifth over 5 factorial. The sine series begins with alternating odd powers: x, then -x cubed over 3 factorial, then x to the fifth over 5 factorial.
+    Substitution can create a new series: replacing $x$ with $-x^2$ in the exponential series gives $e^{-x^2}=1-x^2+x^4/2!-x^6/3!+\cdots$. Powers and factorials reveal which terms appear and how signs alternate. A Taylor polynomial is a finite truncation; the full series requires convergence and equality to the function.
 
-    Taylor polynomials are snapshots of increasing detail; the infinite series is the limit of those snapshots when it represents the function. A formal series is not automatically equal to its function everywhere. Check convergence and the function’s domain.
+    Do not assume a known series remains valid for every substituted value; carry its convergence condition through the substitution. AP questions often ask for the first several nonzero terms, a coefficient, or a local approximation built from a familiar series.
 
-    AP questions ask you to construct terms from a known series and state where equality holds.
+    The signs alternate because cosine's even derivatives alternate between positive and negative values at zero. Terms with odd powers vanish, which is why only even powers appear.
+
+    Even and odd functions have series with matching parity: cosine uses even powers, sine uses odd powers. Substitution preserves the pattern but changes coefficients, so simplify each power rather than copying the original coefficient list.
   example:
-    prompt: "Use the Maclaurin series for $e^x$ to write the first four nonzero terms for $e^{2x}$."
+    prompt: "Write the first four nonzero terms of the Maclaurin series for $\\cos(2x)$."
     solution: |-
-      The Maclaurin series is $e^u=\sum_{n=0}^{\infty}u^n/n!$. Substitute $u=2x$: $e^{2x}=1+2x+(2x)^2/2!+(2x)^3/3!+\cdots$. Simplifying gives $1+2x+2x^2+\frac43x^3+\cdots$. The exponential series converges for every real input, so this representation is valid for every real $x$. Common Maclaurin building blocks include $e^x=\sum x^n/n!$, $\sin x=\sum(-1)^nx^{2n+1}/(2n+1)!$, $\cos x=\sum(-1)^nx^{2n}/(2n)!$, and $1/(1-x)=\sum x^n$ for $|x|<1$. Substitution changes the input; convergence conditions still matter. AP questions ask you to construct terms from a known series and state where equality holds.
+      Start with $\cos u=1-u^2/2!+u^4/4!-u^6/6!+\cdots$. Substitute $u=2x$ in every term.
+
+      The result begins $1-(2x)^2/2!+(2x)^4/4!-(2x)^6/6!$. Simplifying coefficients gives $1-2x^2+(2/3)x^4-(4/45)x^6$.
+
+      The cosine series has alternating even powers, so the substitution doubles each coefficient by the corresponding power of two. The omitted fifth term is the next nonzero contribution.
+
+      The next nonzero term after those shown has degree eight and positive sign. The displayed four terms stop at degree six because zero odd-power coefficients do not count.
+
+      These are the first four nonzero terms.
 videos: []
 practice:
   official:

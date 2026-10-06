@@ -8,17 +8,27 @@ keyIdeas:
   - "An initial position fixes the constants."
 lesson:
   explanation: |-
-    Integrating a vector-valued rate means integrating each component separately. The result is a family of position vectors with a constant in each coordinate. An initial position determines those constants and therefore selects one particular path. Differentiate the result to check the given velocity.
+    Integrating a vector-valued rate means integrating each component separately. If position satisfies $\mathbf r'(t)=\mathbf v(t)=\lang\le v_x(t),v_y(t)\rang\le$, then displacement from $a$ to $b$ is $\int_a^b\mathbf v(t)dt=\lang\le\int_a^b v_x(t)dt,\int_a^b v_y(t)dt\rang\le$. For an indefinite integral, include a constant in each component; an initial position determines both constants.
 
-    Integrating velocity componentwise gives position plus one constant per coordinate. For example, $\mathbf v=\langle2t,3\rangle$ gives $\mathbf r=\langle t^2+C_1,3t+C_2\rangle$. Substitute the initial vector to determine both constants; differentiating checks the rate vector. For example: Integrate each component: $x(t)=t^2+C_1$ and $y(t)=3t+C_2$. At $t=0$, the initial coordinates give $C_1=1$ and $C_2=-2$. Each independently integrated coordinate needs its own constant. Each independently integrated coordinate needs its own constant.
+    Suppose velocity is $\lang\le2t,3\rang\le$. A position function is $\lang\le t^2+C_1,3t+C_2\rang\le$. If the particle begins at $(1,-2)$ when $t=0$, then $C_1=1$ and $C_2=-2$. The integration constants are coordinates, not one shared scalar added identically to both entries.
 
-    If east-west and north-south motions are tracked separately, accumulate each coordinate’s rate to recover location. An initial position is a vector, so use it to fix every component constant. Do not integrate only the speed if position is requested.
+    A classic error is integrating only one component or forgetting an initial coordinate while solving for constants. Distinguish displacement from final position by adding the starting position when appropriate. AP problems give a velocity or derivative vector plus an initial point and ask for position at a later time.
 
-    Free-response questions may provide an initial position and ask for a particular vector function.
+    The integrated vector gives a family of paths that differ by a constant translation. Initial position fixes that translation, while the rate vector determines the shape and timing of the motion.
+
+    Each integration constant corresponds to one coordinate of the initial position. Checking the resulting position at the specified initial time confirms the constants and catches a sign error in an integrated component.
   example:
-    prompt: "A particle has velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ and position $\\mathbf r(0)=\\langle1,-2\\rangle$. Find $\\mathbf r(t)$."
+    prompt: "A particle has velocity $\\mathbf v(t)=lang\\le 4t,2\\rang\\le$ and position $\\mathbf r(0)=lang\\le3,-1\\rang\\le$. Find its position at $t=2$."
     solution: |-
-      Integrate each component: $x(t)=t^2+C_1$ and $y(t)=3t+C_2$. At $t=0$, the initial coordinates give $C_1=1$ and $C_2=-2$. Thus $\mathbf r(t)=\langle t^2+1,3t-2\rangle$. Differentiating returns $\langle2t,3\rangle$, and substituting $t=0$ gives the stated initial position. Integrating velocity componentwise gives position plus one constant per coordinate. For example, $\mathbf v=\langle2t,3\rangle$ gives $\mathbf r=\langle t^2+C_1,3t+C_2\rangle$. Substitute the initial vector to determine both constants; differentiating checks the rate vector.
+      Integrate the velocity components: $\mathbf r(t)=\lang\le2t^2+C_1,2t+C_2\rang\le$.
+
+      Use $\mathbf r(0)=\lang\le3,-1\rang\le$ to obtain $C_1=3$ and $C_2=-1$. Thus $\mathbf r(t)=\lang\le2t^2+3,2t-1\rang\le$.
+
+      The initial vector fixes the two constants independently. Substituting time zero into the resulting position recovers the prescribed coordinates.
+
+      The first component gains eight units over the two time units, while the second gains four. Adding these changes to the initial coordinates gives the final point.
+
+      At $t=2$, the particle is at $\lang\le11,3\rang\le$.
 videos: []
 practice:
   official:

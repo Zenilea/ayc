@@ -9,17 +9,23 @@ keyIdeas:
   - "Differentiating or integrating term by term keeps the same radius."
 lesson:
   explanation: |-
-    A power series centered at $c$ converges for inputs within a radius $R$, diverges outside, and may behave differently at the endpoints. The ratio test often finds $R$. Test each endpoint in the original series separately. Differentiating or integrating term by term keeps the same radius, although endpoint convergence can change.
+    A power series centered at $a$ has form $\sum c_n(x-a)^n$. The ratio test usually determines a radius $R$: the series converges when $|x-a|<R$ and diverges when $|x-a|>R$. At the endpoints $x=a\pm R$, the ratio test commonly gives a limit of one, so test each endpoint separately with another method. The interval of convergence includes exactly the interior and any endpoints that converge.
 
-    The ratio test typically yields $|x-c|<R$ for absolute convergence and divergence when $|x-c|>R$. Substitute each boundary value into the original series: one may converge while the other diverges. Termwise differentiation or integration preserves the radius but can change endpoint behavior. For example: The ratio test gives $|x|<1$, so the radius is 1. At $x=1$, the series is harmonic and diverges.
+    For $\sum (x-2)^n/n$, the ratio test gives convergence when $|x-2|<1$, so $R=1$. At $x=1$, terms are $(-1)^n/n$, which converge conditionally; at $x=3$, terms are $1/n$, which diverge. Thus the interval is $[1,3)$. Differentiating or integrating a power series preserves its radius, though endpoint behavior can change.
 
-    The radius is like the reach of a signal from its center. The boundary points need their own checks. Do not include or exclude endpoints based only on the ratio test. Its boundary result is often inconclusive.
+    A common error is reporting only the radius and forgetting endpoint tests. Use the original series at each boundary, not the ratio test result from the interior. AP problems ask for radius and interval, and may ask about term-by-term derivatives or integrals.
 
-    A complete interval answer includes separate endpoint conclusions, not just the radius.
+    Endpoint tests use the series after substituting the exact endpoint, including its alternating signs. One endpoint may converge while the other diverges, producing an interval that is closed on one side and open on the other.
   example:
-    prompt: "Find the interval of convergence of $\\sum_{n=1}^{\\infty}x^n/n$."
+    prompt: "Find the radius and interval of convergence of $\\sum_{n=1}^\\infty (x+1)^n/n$."
     solution: |-
-      The ratio test gives $|x|<1$, so the radius is 1. At $x=1$, the series is harmonic and diverges. At $x=-1$, it is the alternating harmonic series, which converges. Therefore the interval of convergence is $[-1,1)$. The endpoints must be checked in the original series because the ratio test does not settle them. Substitute each boundary value into the original series: one may converge while the other diverges. Termwise differentiation or integration preserves the radius but can change endpoint behavior.
+      Apply the ratio test to the term $a_n=(x+1)^n/n$. The successive-term ratio approaches $|x+1|$, so convergence requires $|x+1|<1$ and the radius is $1$.
+
+      The interior is $-2<x<0$. At $x=-2$, the series becomes alternating harmonic and converges; at $x=0$, it becomes harmonic and diverges.
+
+      The ratio test gives the open interior around the center before endpoint substitution. The left endpoint is alternating, while the right becomes a positive harmonic series.
+
+      The interval of convergence is $[-2,0)$.
 videos: []
 practice:
   official:

@@ -8,17 +8,23 @@ keyIdeas:
   - "A p-series $\\sum \\frac{1}{n^p}$ converges when $p>1$."
 lesson:
   explanation: |-
-    A p-series has terms $1/n^p$. It converges when $p>1$ and diverges when $p\le1$. The harmonic series is the boundary case $p=1$ and diverges, even though its terms approach zero. This familiar family is a useful benchmark for comparing more complicated positive series.
+    The harmonic series is $\sum_{n=1}^\infty1/n$ and diverges, even though its terms approach zero. A p-series has form $\sum_{n=1}^\infty1/n^p$. It converges exactly when $p>1$ and diverges when $p\le1$. This threshold follows by comparing the series with the improper integral of $x^{-p}$, whose tail is finite only for exponents above one.
 
-    For $p=1$, $\sum1/n$ is harmonic and diverges; for $p>1$, the p-series converges; for $p<1$, it diverges. These facts can be justified with the integral test. A series such as $\sum1/n^{2/3}$ has terms tending to zero but still diverges. For example: This is a p-series with $p=3/2$. Since $3/2>1$, the p-series rule says it converges.
+    For $\sum 1/n^{3/2}$, the exponent is $3/2>1$, so it converges. For $\sum 1/\sqrt n$, rewrite as $\sum1/n^{1/2}$; its exponent is below one, so it diverges. A coefficient such as $7$ does not change convergence, because multiplying every term by a fixed nonzero constant does not change whether partial sums remain finite.
 
-    If each term is a share of a unit, the harmonic series keeps adding enough total to grow without bound, despite shrinking shares. Do not assume a faster-looking denominator guarantees convergence; identify the power and compare it with the threshold 1.
+    Do not mistake the harmonic benchmark for a convergent series just because terms shrink. Identify the power after simplifying the term and compare its exponent to one. AP questions often ask for quick classification or use a p-series as a benchmark in a comparison test.
 
-    Questions often ask you to classify a p-series or recognize one inside a comparison.
+    For a p-series with coefficient c, convergence is unchanged when c is finite and nonzero. If the exponent is exactly one, the harmonic case diverges; the boundary belongs on the divergent side of the criterion.
   example:
-    prompt: "Determine whether $\\sum_{n=1}^{\\infty}1/n^{3/2}$ converges."
+    prompt: "Classify $\\sum_{n=1}^\\infty 4/n^{5/4}$ and justify the result."
     solution: |-
-      This is a p-series with $p=3/2$. Since $3/2>1$, the p-series rule says it converges. The terms do approach zero, but that fact alone would not decide the question; the exponent threshold is what gives the result. By contrast, at $p=1$ the harmonic series diverges. These facts can be justified with the integral test. A series such as $\sum1/n^{2/3}$ has terms tending to zero but still diverges.
+      The constant factor $4$ does not affect convergence. The remaining terms form a p-series with exponent $p=5/4$.
+
+      Because $5/4>1$, the p-series criterion gives convergence. The term is positive, so no cancellation issue changes that classification.
+
+      The exponent comparison alone decides the p-series behavior after removing the nonzero constant multiple. No estimate of its numerical sum is needed.
+
+      The series converges.
 videos: []
 practice:
   official:

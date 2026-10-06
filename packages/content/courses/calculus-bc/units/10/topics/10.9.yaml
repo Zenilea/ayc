@@ -8,17 +8,25 @@ keyIdeas:
   - "Absolutely convergent series can be rearranged without changing the sum."
 lesson:
   explanation: |-
-    A series converges absolutely if the series of absolute values converges. It converges conditionally if the original series converges but its absolute-value series diverges. Absolute convergence always implies convergence and allows rearrangement without changing the sum. To classify a series, test absolute convergence first, then ordinary convergence.
+    A series is absolutely convergent when the series of absolute values $\sum|a_n|$ converges. Absolute convergence guarantees convergence of the original series, regardless of signs. A series is conditionally convergent when it converges but its absolute-value series diverges. Alternation can create conditional convergence because positive and negative terms cancel, even though their magnitudes accumulate without bound.
 
-    Absolute convergence tests $\sum|a_n|$; ordinary convergence tests $\sum a_n$. If the absolute-value series converges, the original converges absolutely. If it diverges, an alternating or other test may still prove conditional convergence. For $(-1)^{n+1}/n$, the original converges but its absolute series is harmonic. For example: The absolute-value series is $\sum1/n^2$, a p-series with $p=2>1$, so it converges. Therefore the original alternating series converges absolutely.
+    For $\sum(-1)^{n+1}/n$, the alternating series test gives convergence, while $\sum1/n$ diverges. Therefore it is conditionally convergent. By contrast, $\sum(-1)^n/n^2$ is absolutely convergent because the absolute values form a convergent p-series. Absolute convergence is stronger and permits rearrangement without changing the sum.
 
-    Absolute convergence means the total size remains finite even if every term is made positive. Conditional convergence depends on cancellation. A convergent alternating series is not automatically absolutely convergent. Check its absolute-value series separately.
+    Do not infer absolute convergence from a convergent alternating-series test. First test the absolute-value series; if that diverges, return to the signed series and apply an appropriate test. AP questions commonly ask for one of the three classifications: absolute, conditional, or divergent.
 
-    Classification questions require both the absolute-value test and, when needed, a test on the original series.
+    If absolute convergence fails, examine the original signs and structure. Alternating signs can still produce convergence, but cancellation must be established rather than assumed.
+
+    A divergent absolute-value series does not by itself prove that the original series converges conditionally. You must separately establish convergence of the signed series, for example with the alternating series test when its conditions hold.
   example:
-    prompt: "Classify $\\sum_{n=1}^{\\infty}(-1)^{n+1}/n^2$."
+    prompt: "Classify $\\sum_{n=1}^\\infty(-1)^{n+1}/n^2$."
     solution: |-
-      The absolute-value series is $\sum1/n^2$, a p-series with $p=2>1$, so it converges. Therefore the original alternating series converges absolutely. There is no need to rely on cancellation for convergence. This differs from the alternating harmonic series, whose absolute-value series diverges. If the absolute-value series converges, the original converges absolutely. If it diverges, an alternating or other test may still prove conditional convergence. For $(-1)^{n+1}/n$, the original converges but its absolute series is harmonic.
+      Take absolute values. The resulting series is $\sum1/n^2$, a p-series with $p=2>1$, so it converges.
+
+      Convergence of the absolute-value series guarantees convergence of the original signed series. The classification is therefore absolute convergence, which is stronger than conditional convergence.
+
+      The absolute-value test succeeds directly, so there is no need to rely on alternating cancellation. The original series inherits convergence from absolute convergence.
+
+      The series converges absolutely.
 videos: []
 practice:
   official:

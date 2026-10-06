@@ -8,17 +8,23 @@ keyIdeas:
   - "Differentiation methods extend to parametric functions."
 lesson:
   explanation: |-
-    A parametric curve gives both coordinates as functions of a third variable, often time: $x=x(t)$ and $y=y(t)$. When $dx/dt\ne0$, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)$. This is the chain rule because both coordinates change as the parameter changes.
+    A parametric curve describes both coordinates using a third variable $t$: $x=x(t)$ and $y=y(t)$. As $t$ changes, the point $(x(t),y(t))$ traces the curve. When $dx/dt\ne0$, the chain rule gives the tangent slope $dy/dx=(dy/dt)/(dx/dt)$. This ratio compares vertical change to horizontal change, even though neither coordinate is written explicitly as a function of the other.
 
-    The chain rule gives $dy/dt=(dy/dx)(dx/dt)$, so divide by $dx/dt$ when it is nonzero. A horizontal tangent has $dy/dt=0$ but nonzero $dx/dt$; a vertical tangent can occur when $dx/dt=0$ and $dy/dt\ne0$. Parametric equations may trace the same point more than once. For example: Differentiate each coordinate with respect to $t$: $dx/dt=2t$ and $dy/dt=3$. At $t=2$, these are 4 and 3. A zero denominator requires separate tangent analysis. A zero denominator requires separate tangent analysis.
+    If $x=t^2+1$ and $y=t^3$, then $dx/dt=2t$ and $dy/dt=3t^2$. At $t=1$, the slope is $3/2$. The coordinate at that parameter is $(2,1)$, which locates the tangent line. If $dx/dt=0$ while $dy/dt\ne0$, the tangent may be vertical and the ratio is undefined; if both derivatives vanish, further analysis is needed.
 
-    A moving point leaves a path. Its vertical speed divided by horizontal speed gives the path’s local slope. The ratio is undefined when horizontal velocity is zero. A vertical tangent can occur there, so check the denominator.
+    A frequent error is reversing the ratio or substituting a coordinate where the parameter is required. Keep derivative units consistent: both derivatives are per unit $t$, so their quotient is vertical units per horizontal unit. AP questions ask for tangent slopes, tangent lines, or parameter values where a tangent is horizontal or vertical.
 
-    Exam questions often ask for slope at a parameter value, not at a stated coordinate.
+    The parameter specifies location along the curve, so the requested point should be found by substituting t into both coordinate functions. If the parameter is restricted, only the portion traced over that range belongs to the motion or curve described.
   example:
-    prompt: "For $x=t^2+1$ and $y=3t-1$, find $dy/dx$ at $t=2$."
+    prompt: "For $x=t^2+2$ and $y=t^3-t$, find the slope of the curve at $t=2$."
     solution: |-
-      Differentiate each coordinate with respect to $t$: $dx/dt=2t$ and $dy/dt=3$. At $t=2$, these are 4 and 3. Since $dx/dt$ is nonzero, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)=3/4$. The parameter value gives the point $(5,5)$, but the requested slope comes from the coordinate rates. A horizontal tangent has $dy/dt=0$ but nonzero $dx/dt$; a vertical tangent can occur when $dx/dt=0$ and $dy/dt\ne0$. Parametric equations may trace the same point more than once.
+      Differentiate with respect to the parameter: $dx/dt=2t$ and $dy/dt=3t^2-1$. At $t=2$, these values are $4$ and $11$.
+
+      Since $dx/dt$ is nonzero, divide: $dy/dx=11/4$. The point is $(x(2),y(2))=(6,6)$.
+
+      The quotient is valid because the horizontal rate at the specified parameter is nonzero. The coordinate evaluation locates the point but does not alter the derivative ratio.
+
+      The tangent slope at $(6,6)$ is $11/4$.
 videos: []
 practice:
   official:

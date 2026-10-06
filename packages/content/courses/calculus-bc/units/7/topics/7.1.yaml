@@ -8,17 +8,21 @@ keyIdeas:
   - "Statements about rates of change can be written as differential equations."
 lesson:
   explanation: |-
-    A differential equation relates an unknown function to one or more derivatives. To model a situation, name the changing quantity and independent variable, then translate rate statements into derivatives. “Rate proportional to amount” means the rate equals a constant times the amount.
+    A differential equation relates an unknown function to one or more of its derivatives. In an applied model, translate each verbal rate statement into a derivative with the correct independent variable. A rate per hour is $dy/dt$; a rate per unit distance is $dy/dx$. If a quantity increases at a constant rate of $6$ units per hour, write $dy/dt=6$. If its rate is proportional to its current amount, write $dy/dt=ky$, where $k$ is the proportionality constant.
 
-    Translate the dependent quantity into a function, then write its rate as a derivative with respect to the named independent variable. “Increasing at 4 units per second” means $dy/dt=4$; “proportional to its square” means $dy/dt=ky^2$. Include a negative sign for decay or motion opposite the positive direction. For example: A decrease means the derivative is negative when the amount is positive. Proportionality means its magnitude is $kA$, so $dA/dt=-kA$ with $k>0$.
+    The variables carry meaning, so label them before writing an equation. Suppose a population grows at a rate proportional to its size $P$ and the proportionality constant is $0.2$ per year. Then $dP/dt=0.2P$. A statement that a tank drains at $3$ liters per minute instead gives $dV/dt=-3$, because the volume is falling. The sign is part of the model, not a later correction.
 
-    A differential equation gives a local direction rule for how a quantity changes over time. If $P$ is a population, its growth rate is $dP/dt$, not $P$ itself.
-
-    AP modeling prompts reward a differential equation whose variables and signs match the words in context.
+    A classic mistake is confusing a quantity with its rate or omitting units from the rate constant. Distinguish “increases by a fixed amount” from “increases by a fixed percentage,” since the first is constant rate and the second depends on current size. AP prompts commonly ask you to form an equation from a context and explain what each derivative or parameter represents.
   example:
-    prompt: "Medication amount $A$ decreases at a rate proportional to the amount present. Write a model using positive constant $k$."
+    prompt: "A quantity $Q$ decreases at a rate proportional to its current value, with proportionality constant $0.15$ per minute. Write the differential equation and state the sign of its constant."
     solution: |-
-      A decrease means the derivative is negative when the amount is positive. Proportionality means its magnitude is $kA$, so $dA/dt=-kA$ with $k>0$. The negative sign records decay. This rate equation describes the relationship, while an initial condition such as $A(0)=A_0$ would be needed to identify a particular solution. Translate the dependent quantity into a function, then write its rate as a derivative with respect to the named independent variable. “Increasing at 4 units per second” means $dy/dt=4$; “proportional to its square” means $dy/dt=ky^2$. Include a negative sign for decay or motion opposite the positive direction.
+      “Proportional to its current value” means the rate magnitude is a constant multiple of $Q$. Decrease makes the rate negative, so write $dQ/dt=-kQ$ for a positive constant $k$.
+
+      The given rate constant is $0.15$ per minute, so the equation is $dQ/dt=-0.15Q$. Its units ensure that multiplying by $Q$ produces units of quantity per minute.
+
+      The coefficient carries inverse-minute units, so multiplying it by Q gives units of quantity per minute. The minus sign expresses decrease even though the proportionality constant itself is reported as positive.
+
+      The model uses a negative coefficient because $Q$ is decreasing.
 videos: []
 practice:
   official:

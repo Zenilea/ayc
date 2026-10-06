@@ -8,17 +8,23 @@ keyIdeas:
   - "Regions can be split into several integrals or use an absolute value."
 lesson:
   explanation: |-
-    For curves written as functions of $x$, a vertical slice has height equal to top function minus bottom function. Integrate this nonnegative height across the horizontal interval to find area. Solve for intersections to get bounds, and split the integral wherever the identity of the upper curve changes.
+    For two curves written as functions of $x$, the area between them from $x=a$ to $x=b$ is the integral of top minus bottom: $A=\int_a^b[f(x)-g(x)]dx$, provided $f(x)\ge g(x)$ across the interval. A vertical slice has height equal to their difference and width $dx$. The intersection points often determine bounds, but they must be found from $f(x)=g(x)$.
 
-    Solve $f(x)=g(x)$ to find candidate boundaries, then test which graph is above on each interval. The area is $\int_a^b(\text{top}-\text{bottom})dx$. For $2x$ and $x^2$ on $[0,2]$, this is $\int_0^2(2x-x^2)dx=4/3$. Every slice height should be nonnegative. For example: Set the curves equal: $2x=x^2$, so $x=0$ or $x=2$. Between these values, $2x$ is above $x^2$.
+    For $y=4-x^2$ and $y=0$ between $x=-2$ and $x=2$, the upper curve is the parabola, so $A=\int_{-2}^2(4-x^2)dx=32/3$. If the curves exchange vertical order, split at their crossing or use an absolute difference with care. The area is geometric and nonnegative even though a signed integral can be negative under a reversed ordering.
 
-    Imagine cutting the region into thin vertical strips. Each strip is a rectangle whose height is the gap between the curves. Subtracting in the wrong order can make a region’s area negative. Check which function is on top in each part.
+    A typical mistake is subtracting in a fixed order without checking which graph is on top. Draw or test a point in each interval, then label the slice height before integrating. AP items often ask for exact bounded area, set up an area integral from a graph, or interpret the result in a physical context.
 
-    Expect an intersection calculation before the area integral, sometimes with a graph or table to identify the upper curve.
+    If the upper and lower curves meet at the endpoints, those intersections bound the enclosed region. If the prompt gives bounds instead, confirm that the full region between them is intended and check whether another intersection divides it.
   example:
-    prompt: "Find the area enclosed by $y=2x$ and $y=x^2$ from their intersections."
+    prompt: "Find the area enclosed by $y=x+2$ and $y=x^2$ from their intersections."
     solution: |-
-      Set the curves equal: $2x=x^2$, so $x=0$ or $x=2$. Between these values, $2x$ is above $x^2$. The area is $\int_0^2(2x-x^2)dx=[x^2-x^3/3]_0^2=4-8/3=4/3$. The integrand is top minus bottom, so each slice contributes a nonnegative height. Solve $f(x)=g(x)$ to find candidate boundaries, then test which graph is above on each interval. The area is $\int_a^b(\text{top}-\text{bottom})dx$. For $2x$ and $x^2$ on $[0,2]$, this is $\int_0^2(2x-x^2)dx=4/3$. Every slice height should be nonnegative.
+      Solve $x+2=x^2$, giving $x=-1$ and $x=2$. At $x=0$, the line has value $2$ and the parabola has value $0$, so the line is above.
+
+      The area is $\int_{-1}^2(x+2-x^2)dx$. An antiderivative is $x^2/2+2x-x^3/3$; evaluating gives $9/2$.
+
+      The two intersection coordinates define the full horizontal width of the enclosed lens. The integrand is nonnegative between them because the line stays above the parabola there.
+
+      The enclosed area is $9/2$ square units.
 videos: []
 practice:
   official:

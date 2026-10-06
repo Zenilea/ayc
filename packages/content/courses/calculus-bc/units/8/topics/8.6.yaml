@@ -8,17 +8,23 @@ keyIdeas:
   - "Sum the integrals, or integrate the absolute value of the difference."
 lesson:
   explanation: |-
-    When curves intersect more than twice, the upper and lower curve can switch at intersections. Find all intersection inputs, split the interval there, and integrate top minus bottom on each piece. Equivalently, integrate the absolute value of the difference, though splitting often makes the reasoning clearer.
+    If two curves intersect more than twice, their vertical or horizontal order can change across the region. Find every relevant intersection by solving the equality, then divide the interval at those points. On each subinterval identify the upper curve and lower curve, or right curve and left curve, and integrate the nonnegative slice length. Adding the pieces gives the full area. Equivalently, a single integral of the absolute difference is possible, but splitting often makes the setup clearer.
 
-    Find every crossing by solving $f(x)=g(x)$, then test the ordering on each resulting interval. The total area is the sum of positive integrals of the difference in the correct order, equivalently $\int|f-g|dx$. A missed crossing can cause cancellation and produce net signed area rather than geometric area. For example: The curves intersect where $x=x^3$, so $x=-1,0,1$. On $[-1,0]$, $x^3$ is above $x$; on $[0,1]$, $x$ is above $x^3$.
+    For $y=x$ and $y=x^3$ on $[-1,1]$, intersections satisfy $x=x^3$, giving $-1,0,1$. On $[-1,0]$, the cubic is above the line; on $[0,1]$, the line is above the cubic. Symmetry gives area $2\int_0^1(x-x^3)dx=1/2$. Missing the crossing at zero would cause signed cancellation rather than geometric area.
 
-    A fence line can cross another boundary several times. Each crossing marks where the inside region changes which curve forms its roof. Do not use one subtraction order across an interval if the curves switch order.
+    A classic AP pitfall is using one subtraction order over an interval where the curves switch positions. Check a sample point between every pair of consecutive intersections. Questions commonly present three or more crossings and ask for the total bounded area, so identify which enclosed regions are included before summing.
 
-    An AP graph question may require several integrals because the upper curve changes at an intersection.
+    The total area is the sum of the areas of the separate lobes, not the signed integral of one fixed difference across all crossings. Symmetry can halve the work only after the graph and interval show matching reflected regions.
   example:
-    prompt: "Find the area between $y=x$ and $y=x^3$ on $[-1,1]$."
+    prompt: "Find the total area between $y=x$ and $y=x^3$ on $[-1,1]$."
     solution: |-
-      The curves intersect where $x=x^3$, so $x=-1,0,1$. On $[-1,0]$, $x^3$ is above $x$; on $[0,1]$, $x$ is above $x^3$. The area is $\int_{-1}^0(x^3-x)dx+\int_0^1(x-x^3)dx$. Each integral equals $1/4$, so the total area is $1/2$. Splitting at the crossing keeps each height positive. The total area is the sum of positive integrals of the difference in the correct order, equivalently $\int|f-g|dx$. A missed crossing can cause cancellation and produce net signed area rather than geometric area.
+      The graphs meet where $x=x^3$, or $x(x-1)(x+1)=0$. The intersections divide the interval at $-1,0,1$.
+
+      On $(0,1)$ the line is above the cubic. By symmetry the area on both halves is $2\int_0^1(x-x^3)dx=2(1/2-1/4)=1/2$.
+
+      On the negative half, the cubic lies above the line, and on the positive half the line lies above the cubic. Symmetry makes the two lobe areas equal.
+
+      The total area is $1/2$ square unit.
 videos: []
 practice:
   official:

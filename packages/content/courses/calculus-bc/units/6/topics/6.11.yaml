@@ -8,17 +8,23 @@ keyIdeas:
   - "The formula is $\\int u\\,dv = uv - \\int v\\,du$."
 lesson:
   explanation: |-
-    Integration by parts reverses the product rule: $\int u\,dv=uv-\int v\,du$. Choose $u$ to become simpler when differentiated and $dv$ to be straightforward to integrate. For a definite integral, evaluate the boundary term at both limits.
+    Integration by parts comes from rearranging the product rule $(uv)'=u'v+uv'$. In integral notation, $\int u\,dv=uv-\int v\,du$. Choose one factor as $u$ because it becomes simpler when differentiated, and let the remaining factor form $dv$ because it is straightforward to integrate. Then calculate $du$ and $v$ before substituting. For a definite integral, evaluate the boundary product and the remaining integral at the same limits.
 
-    Take $u$ from the factor that simplifies when differentiated and $dv$ from a factor with an easy antiderivative. In $\int xe^x dx$, choose $u=x$, $dv=e^xdx$, giving $xe^x-\int e^xdx=e^x(x-1)+C$. For a definite integral, the $uv$ term is evaluated at both endpoints before the remaining integral is subtracted. For example: Choose $u=x$ and $dv=e^xdx$, giving $du=dx$ and $v=e^x$. Then the integral is $[xe^x]_0^1-\int_0^1e^xdx$. This choice reduces the product to a basic exponential integral. This choice reduces the product to a basic exponential integral.
+    For $\int x e^x\,dx$, let $u=x$ and $dv=e^x dx$. Then $du=dx$, $v=e^x$, and one application gives $xe^x-\int e^x dx=e^x(x-1)+C$. The rule reduces a product integral to a simpler one; a poor choice can make the remaining integral harder instead.
 
-    The product rule divides a derivative into two pieces; integration by parts shifts differentiation from one factor to another. The subtraction sign matters. Choose factors so the new integral is simpler.
+    A classic pitfall is forgetting the minus sign before the new integral or selecting $dv$ whose antiderivative is no easier than the original factor. Verify by differentiating the result. AP problems commonly use a polynomial times an exponential or trigonometric function, and sometimes require repeated parts for a polynomial of degree two or more.
 
-    AP prompts ask you to evaluate an integral and show the selected $u$ and $dv$.
+    The notation dv is a piece of the integrand together with dx, and v is its antiderivative. For a definite integral, the product uv is evaluated at both endpoints before subtracting the remaining integral, so boundary terms cannot be omitted.
   example:
-    prompt: "Evaluate $\\int_0^1xe^x dx$."
+    prompt: "Evaluate $\\int_0^1 x\\cos x\\\\,dx$."
     solution: |-
-      Choose $u=x$ and $dv=e^xdx$, giving $du=dx$ and $v=e^x$. Then the integral is $[xe^x]_0^1-\int_0^1e^xdx$. The boundary term is $e$, and the remaining integral is $e-1$, so the answer is 1. The antiderivative $xe^x-e^x$ differentiates to $xe^x$, confirming the work. In $\int xe^x dx$, choose $u=x$, $dv=e^xdx$, giving $xe^x-\int e^xdx=e^x(x-1)+C$. For a definite integral, the $uv$ term is evaluated at both endpoints before the remaining integral is subtracted.
+      Set $u=x$ and $dv=\cos x\,dx$. Then $du=dx$ and $v=\sin x$. Integration by parts gives $[x\sin x]_0^1-\int_0^1\sin x\,dx$.
+
+      The boundary term is $\sin 1$. Since an antiderivative of $\sin x$ is $-\cos x$, the remaining integral is $[-\cos x]_0^1=1-\cos 1$.
+
+      The boundary product at zero vanishes, leaving the value at one. The remaining sine integral is subtracted, so its endpoint evaluation must retain the negative sign from the antiderivative of sine.
+
+      Subtracting yields $\sin 1-(1-\cos 1)=\sin 1+\cos 1-1$.
 videos: []
 practice:
   official:

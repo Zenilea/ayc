@@ -8,17 +8,23 @@ keyIdeas:
   - "The limit comparison test compares the ratio of terms in the limit."
 lesson:
   explanation: |-
-    Comparison tests transfer behavior from a known positive series. If $0\le a_n\le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges. If $0\le b_n\le a_n$ and $\sum b_n$ diverges, then $\sum a_n$ diverges. Limit comparison uses a finite positive ratio limit to show matching behavior.
+    Comparison tests classify a positive-term series by relating its terms to a known series. For direct comparison, if $0\le a_n\le b_n$ eventually and $\sum b_n$ converges, then $\sum a_n$ converges. If $0\le b_n\le a_n$ eventually and $\sum b_n$ diverges, then $\sum a_n$ diverges. Limit comparison is useful when terms have similar scale: for positive $a_n,b_n$, a finite positive limit of $a_n/b_n$ means both series share convergence behavior.
 
-    Direct comparison needs termwise inequalities for nonnegative terms. Limit comparison is useful when $a_n/b_n\to L$ for $0<L<\infty$, because both series then have the same behavior. Choose a benchmark with the dominant power of $n$; lower-order constants usually do not change that comparison. For example: For every $n\ge1$, $0<1/(n^2+1)\le1/n^2$. The comparison series $\sum1/n^2$ is a convergent p-series with $p=2$.
+    For $a_n=1/(n^2+3)$, compare with $1/n^2$. Since $a_n\le1/n^2$ and the p-series converges, the given series converges. For a rational expression with leading quadratic terms, limit comparison often reveals the same $1/n^2$ scale.
 
-    If a smaller stream has no more water than a stream with finite total, its total must also be finite. The inequality must face the right direction for the conclusion. Use nonnegative terms for these direct comparisons.
+    Use direct comparison in the direction that supports the conclusion; a smaller divergent series proves nothing about a larger one. Limit comparison requires positive terms and a limit strictly between zero and infinity. AP items ask you to select a benchmark and state the inequality or limit that justifies the classification.
 
-    Show the benchmark and the inequality or ratio limit that transfers its convergence result.
+    For limit comparison, a positive finite ratio limit means each sequence is eventually bounded above and below by constant multiples of the other. That two-sided relationship explains why their partial sums share convergence behavior.
   example:
-    prompt: "Use comparison to determine whether $\\sum_{n=1}^{\\infty}1/(n^2+1)$ converges."
+    prompt: "Use limit comparison to classify $\\sum_{n=1}^\\infty (3n+1)/(n^3+2)$."
     solution: |-
-      For every $n\ge1$, $0<1/(n^2+1)\le1/n^2$. The comparison series $\sum1/n^2$ is a convergent p-series with $p=2$. Since the target terms are nonnegative and no larger, the direct comparison test shows $\sum1/(n^2+1)$ converges. The inequality provides the needed bridge to a known result. Limit comparison is useful when $a_n/b_n\to L$ for $0<L<\infty$, because both series then have the same behavior. Choose a benchmark with the dominant power of $n$; lower-order constants usually do not change that comparison.
+      Compare with $b_n=1/n^2$, a convergent p-series. Both sequences are positive. The ratio is $a_n/b_n=n^2(3n+1)/(n^3+2)$.
+
+      Divide numerator and denominator by $n^3$: the ratio approaches $3$. This is finite and positive, so the limit comparison test gives the same behavior as $\sum1/n^2$.
+
+      The ratio limit is positive and finite, which is the exact hypothesis needed for limit comparison. The benchmark series converges because its exponent is two.
+
+      The series converges.
 videos: []
 practice:
   official:

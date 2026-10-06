@@ -8,17 +8,25 @@ keyIdeas:
   - "Use the square or rectangle area formula for $A(x)$."
 lesson:
   explanation: |-
-    squares and rectangles: A solid with known cross sections can be measured by summing thin slabs. If the cross-sectional area perpendicular to the $x$-axis is $A(x)$, its volume is $\int_a^b A(x)dx$. Find the side or base length from the region first, then use the square or rectangle area formula.
+    A solid with known cross sections can be measured by slicing perpendicular to an axis. If each slice at $x$ has area $A(x)$, then the volume is $V=\int_a^b A(x)dx$. For a square cross section whose side is the base segment in the region, $A(x)=s(x)^2$. For a rectangle, multiply the base by the specified height or by the stated multiple of the base. The base length comes from the distance between the bounding curves.
 
-    For each $x$, first measure the side length from the base region. A square with side $s$ has area $s^2$; a rectangle with sides $s$ and $cs$ has area $cs^2$. Then integrate $A(x)$ over the base interval. If slices are perpendicular to the $y$-axis instead, use horizontal lengths and integrate with respect to $y$. For example: At a fixed $x$, the square’s side is the vertical base length $x-0=x$. Its area is $A(x)=x^2$.
+    If the base at position $x$ runs from $y=0$ to $y=\sqrt{x}$ and the cross section is a square, then $s(x)=\sqrt{x}$ and $V=\int_0^4x\,dx=8$. The square's area uses the full side squared, not just the base segment. If slices are horizontal, express the cross-sectional area in terms of $y$ and integrate with $dy$ instead.
 
-    A loaf cut into thin slices has volume equal to the accumulated areas of its slices times their small thicknesses. The base length is not automatically the cross-sectional area. Apply the stated shape formula before integrating.
+    A common error is using the base length itself as area or confusing the direction of the base with the slicing direction. Include units cubed after integrating area over length. AP questions specify the shape and base; translate that geometry into $A(x)$ before evaluating the volume integral.
 
-    Questions give the cross-section shape and ask you to build its area function before integrating volume.
+    When the rectangle height is a multiple of the base, state that relation before computing its area. Squaring applies only to a square; a rectangular slice uses the product of its two side lengths.
   example:
-    prompt: "The base of a solid is $0\\le y\\le x$ for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. Find the volume."
+    prompt: "A solid has square cross sections perpendicular to the $x$-axis. Each square's side is the distance between $y=4$ and $y=x$ on $0\\le x\\le2$. Find the volume."
     solution: |-
-      At a fixed $x$, the square’s side is the vertical base length $x-0=x$. Its area is $A(x)=x^2$. Integrate these areas across the base: $V=\int_0^2x^2dx=[x^3/3]_0^2=8/3$. The result is in cubic units if $x$ and $y$ are measured in length units. A square with side $s$ has area $s^2$; a rectangle with sides $s$ and $cs$ has area $cs^2$. Then integrate $A(x)$ over the base interval. If slices are perpendicular to the $y$-axis instead, use horizontal lengths and integrate with respect to $y$.
+      The side length is $s(x)=4-x$. A square cross section therefore has area $A(x)=(4-x)^2$.
+
+      Integrate along the interval: $V=\int_0^2(4-x)^2dx=\int_0^2(16-8x+x^2)dx$. This equals $[16x-4x^2+x^3/3]_0^2=32-16+8/3=56/3$.
+
+      The distance between the curves is positive throughout the interval, so it is a valid square side. Integrating area over the horizontal length yields cubic units.
+
+      The antiderivative evaluates to a positive quantity, as volume must. The slices narrow from side length four to side length two across the interval.
+
+      The volume is $56/3$ cubic units.
 videos: []
 practice:
   official:

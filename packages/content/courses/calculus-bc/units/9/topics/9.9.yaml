@@ -8,17 +8,23 @@ keyIdeas:
   - "Intersections determine the limits."
 lesson:
   explanation: |-
-    For the area between polar curves, compare their distances from the origin over the angle interval. The outer curve sets the larger radius and the inner curve the smaller. A thin ring sector has area $\frac12(R^2-r^2)d\theta$, so integrate that difference between intersection angles.
+    The area between two polar curves is found by comparing their distances from the pole along each ray. On an angular interval where one curve is always farther out, the area is $\frac12\int(r_{outer}^2-r_{inner}^2)d\theta$. Intersections occur where the radii represent the same point on the ray; solve for angles and check whether the curves also meet at the pole. The interval must describe the specific region once.
 
-    First solve $r_1(\theta)=r_2(\theta)$ to find boundary angles. On each interval, test which radius is outer, then integrate half the difference of their squares. If the curves swap order, split the interval. Radii are distances from the pole, so squared radius determines sector area. For example: The outer radius is 2 and the inner radius is 1 throughout the interval. The area is $\frac12\int_0^{\pi/2}(2^2-1^2)d\theta=\frac32[\theta]_0^{\pi/2}=3\pi/4$.
+    For $r=2$ and $r=1$ over $0\le\theta\le2\pi$, the outer circle has radius $2$ and inner circle radius $1$. The annular area is $\frac12\int_0^{2\pi}(4-1)d\theta=3\pi$. With more complicated curves, their radial order can switch at intersection angles, requiring a split.
 
-    Each angle contributes a wedge-shaped ring. Remove the smaller swept sector from the larger one. A larger radius is not necessarily the curve with the larger formula at every angle. Check the interval and which curve is outer.
+    Do not subtract the radii before squaring, and do not assume “outer” means the function with the larger formula at every angle. Test a point in each interval between intersections. AP questions focus on setting correct intersection bounds and subtracting the inner squared radius from the outer squared radius.
 
-    The AP setup often depends on identifying intersections and the outer curve over the requested interval.
+    If the curves switch radial order, solve their equality and split at each switch. Polar points can have more than one coordinate representation, so verify that a candidate intersection lies on the ray and interval for the region being measured.
   example:
-    prompt: "Between $\\theta=0$ and $\\theta=\\pi/2$, find the area inside $r=2$ and outside $r=1$."
+    prompt: "Find the area inside $r=2$ and outside $r=2\\sin\\theta$ for $0\\le\\theta\\le\\pi/2$."
     solution: |-
-      The outer radius is 2 and the inner radius is 1 throughout the interval. The area is $\frac12\int_0^{\pi/2}(2^2-1^2)d\theta=\frac32[\theta]_0^{\pi/2}=3\pi/4$. Both curves are centered polar radii for this sector, and the interval covers a quarter turn. The squared radii measure sector area, so subtract them before integrating. If the curves swap order, split the interval. Radii are distances from the pole, so squared radius determines sector area.
+      On this interval, the constant radius $2$ is at least $2\sin\theta$, so it is the outer curve. The inner curve meets it only at $\theta=\pi/2$ on the stated range.
+
+      The area is $\frac12\int_0^{\pi/2}[4-4\sin^2\theta]d\theta=2\int_0^{\pi/2}\cos^2\theta,d\theta$.
+
+      The inner curve never exceeds the constant radius on the first-quadrant interval. The square-root sector calculation is unnecessary because the polar area formula uses squared radii directly.
+
+      Because that cosine-squared integral is $\pi/4$, the requested area is $\pi/2$ square units.
 videos: []
 practice:
   official:

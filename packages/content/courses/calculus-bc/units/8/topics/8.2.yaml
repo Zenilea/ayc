@@ -8,17 +8,23 @@ keyIdeas:
   - "The integral of speed gives total distance traveled."
 lesson:
   explanation: |-
-    For motion along a line, velocity is the derivative of position, and acceleration is the derivative of velocity. Integrating velocity gives displacement, which is signed; integrating speed gives total distance, which cannot cancel when direction changes. Add the initial position to displacement to recover final position.
+    In rectilinear motion, position $s(t)$ describes location, velocity $v(t)=s'(t)$ describes signed rate of motion, and speed is $|v(t)|$. Acceleration is $a(t)=v'(t)$. Integrating velocity over a time interval gives displacement, the change in position; integrating speed gives total distance traveled. These quantities differ whenever velocity changes sign because opposite directions cancel in displacement but not in distance.
 
-    Displacement is $\int v(t)dt$, while distance is $\int|v(t)|dt$. Find zeros of velocity and split there before removing signs. Speed is $|v|$; acceleration is $v\prime$. If $s(t)$ is position, then $s(b)=s(a)+\int_a^b v(t)dt$. Keep meters, meters per second, and meters per second squared distinct. For example: Displacement is $\int_0^4(t-2)\,dt=[t^2/2-2t]_0^4=0$ meters. Velocity is negative until $t=2$ and positive after, so total distance is $|\int_0^2(t-2)dt|+\int_2^4(t-2)dt=2+2=4$ meters.
+    If a particle has velocity $v(t)=t-2$ on $0\le t\le4$, then displacement is $\int_0^4(t-2)dt=0$. It moves left before $t=2$ and right afterward. Distance is $\int_0^2(2-t)dt+\int_2^4(t-2)dt=2+2=4$ units. The zero net displacement does not mean the particle stayed still.
 
-    Velocity is like a signed bank account of motion: forward travel adds displacement, backward travel subtracts it. Distance counts every step. A negative velocity does not mean negative distance. Split where velocity changes sign when finding total distance.
+    Find zeros of velocity to divide intervals before calculating distance, and use an initial position only when the question asks for position rather than displacement. A classic pitfall is reporting the integral of velocity as total distance. AP questions often provide a velocity graph or formula and ask for displacement, distance, or position at a later time.
 
-    Particle-motion questions commonly separate net displacement, total distance, and position at a specified time.
+    When velocity is continuous and changes direction, solve v(t)=0 and split the distance integral at every relevant zero. An isolated zero with no sign change is still a useful split point, but absolute value makes the distance contribution nonnegative on both sides.
   example:
-    prompt: "A particle has velocity $v(t)=t-2$ meters per second on $0\\le t\\le4$ and starts at position 5 meters. Find displacement, distance, and final position."
+    prompt: "A particle has velocity $v(t)=2t-3$ meters per second for $0\\le t\\le3$. Find its displacement and total distance traveled."
     solution: |-
-      Displacement is $\int_0^4(t-2)\,dt=[t^2/2-2t]_0^4=0$ meters. Velocity is negative until $t=2$ and positive after, so total distance is $|\int_0^2(t-2)dt|+\int_2^4(t-2)dt=2+2=4$ meters. Final position is initial position plus displacement: $5+0=5$ meters. Distance does not cancel across the direction change. Find zeros of velocity and split there before removing signs. Speed is $|v|$; acceleration is $v\prime$. If $s(t)$ is position, then $s(b)=s(a)+\int_a^b v(t)dt$. Keep meters, meters per second, and meters per second squared distinct.
+      Displacement is $\int_0^3(2t-3)dt=[t^2-3t]_0^3=0$ meters.
+
+      Velocity changes sign when $2t-3=0$, so $t=1.5$. On the first interval it is negative; the distance there is $\int_0^{1.5}(3-2t)dt=2.25$ meters. The later positive motion contributes $\int_{1.5}^3(2t-3)dt=2.25$ meters.
+
+      The negative and positive velocity portions have equal signed integrals, so their net displacement cancels. Distance adds the magnitudes of both motions instead of allowing cancellation.
+
+      Total distance is $4.5$ meters, while displacement is $0$ meters.
 videos: []
 practice:
   official:

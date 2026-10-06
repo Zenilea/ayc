@@ -8,17 +8,25 @@ keyIdeas:
   - "Each piece can then be integrated with basic techniques."
 lesson:
   explanation: |-
-    Partial fractions decompose a proper rational function into simpler fractions whose denominators are distinct linear factors. Find the constants by combining fractions and matching coefficients or convenient values. Each resulting term often integrates to a logarithm.
+    Partial fractions rewrite a proper rational function as a sum of simpler fractions whose denominators are factors of the original denominator. When the denominator factors into distinct linear factors, assign one constant numerator to each factor. Multiply through by the full denominator, then solve for the constants using convenient roots or matching coefficients. Integrate each resulting term, usually with logarithms.
 
-    For distinct linear factors, write one constant numerator over each factor, solve for those constants, then integrate each logarithmic term. For example, $1/(x(x+1))=1/x-1/(x+1)$, so an antiderivative is $\ln|x|-\ln|x+1|+C$. Include absolute values unless the domain guarantees positive arguments. For example: Factor $x^2-1=(x-1)(x+1)$. Write $1/((x-1)(x+1))=\frac{1}{2(x-1)}-\frac{1}{2(x+1)}$. Equating coefficients checks that every power matches on both sides. Differentiating the logarithms also returns the original fraction. The constants can also be found by clearing denominators and comparing coefficients. Matching coefficients checks the decomposition.
+    For $\frac{3x+5}{(x+1)(x+2)}$, write $A/(x+1)+B/(x+2)$. Multiplication gives $3x+5=A(x+2)+B(x+1)$; setting $x=-1$ gives $A=2$, while $x=-2$ gives $B=1$. Thus the integral is $2\ln|x+1|+\ln|x+2|+C$. If the rational function is not proper, divide first. Repeated linear factors require terms for every power, such as $A/(x+1)+B/(x+1)^2$.
 
-    A complicated fraction can be separated into simpler channels, each handled on its own. If the numerator degree is at least the denominator degree, do division before decomposition.
+    A common error is to factor incorrectly or omit a term associated with a repeated factor. Confirm the decomposition by recombining before integrating, and keep absolute values around linear logarithm arguments. AP questions usually specify a rational expression with linear factors and expect decomposition, coefficient solving, and an exact antiderivative.
 
-    Expect factorization, decomposition, integration, and an algebra check by recombining the fractions.
+    Distinct linear factors give a system with as many constants as factors. Substituting a root is efficient because it removes one or more terms, but coefficient matching is also reliable. The resulting logarithms inherit exclusions where the original denominator is zero.
   example:
-    prompt: "Evaluate $\\int 1/(x^2-1)dx$ for $x>1$."
+    prompt: "Find $\\int (5x+7)/((x+1)(x+3))\\\\,dx$."
     solution: |-
-      Factor $x^2-1=(x-1)(x+1)$. Write $1/((x-1)(x+1))=\frac{1}{2(x-1)}-\frac{1}{2(x+1)}$. Integrating gives $\frac12\ln|x-1|-\frac12\ln|x+1|+C$. Since $x>1$, both logarithm arguments are positive. Differentiating recombines the terms to $1/(x^2-1)$, so the decomposition and antiderivative are correct. For distinct linear factors, write one constant numerator over each factor, solve for those constants, then integrate each logarithmic term. For example, $1/(x(x+1))=1/x-1/(x+1)$, so an antiderivative is $\ln|x|-\ln|x+1|+C$. Include absolute values unless the domain guarantees positive arguments.
+      Set $(5x+7)/((x+1)(x+3))=A/(x+1)+B/(x+3)$. Clearing denominators gives $5x+7=A(x+3)+B(x+1)$.
+
+      At $x=-1$, $2=2A$, so $A=1$. At $x=-3$, $-8=-2B$, so $B=4$. The integrand is $1/(x+1)+4/(x+3)$.
+
+      Substituting each denominator root isolates one coefficient, avoiding simultaneous equations. Differentiating the final logarithms recovers the two partial fractions and hence the original rational function.
+
+      Each logarithm differentiates to its corresponding constant over a linear factor. The poles at negative one and negative three remain outside the domain of the original integrand.
+
+      Integrating gives $\ln|x+1|+4\ln|x+3|+C$.
 videos: []
 practice:
   official:

@@ -8,17 +8,23 @@ keyIdeas:
   - "Integrate outer minus inner radius squared over the interval."
 lesson:
   explanation: |-
-    A washer is a circular slice with a hole. Its area is $\pi(R^2-r^2)$, where $R$ is the outer radius and $r$ the inner radius, both measured from the axis of rotation. Integrate washer areas across the interval. Use the same variable and slice orientation consistently.
+    A washer is a circular cross section with a hole in the middle. If the outer radius is $R$ and inner radius is $r$, its area is $\pi(R^2-r^2)$, so the volume is the integral of this area over slices perpendicular to the rotation axis. For rotation around the $x$-axis using vertical slices, radii are vertical distances from the axis to the bounding curves. Around the $y$-axis, horizontal slices may be more direct.
 
-    A hole creates a washer: outer radius $R$ reaches the farther boundary and inner radius $r$ reaches the nearer one. Its area is $\pi(R^2-r^2)$, with each radius measured from the axis. For a region between $y=2$ and $y=x$ rotated around the $x$-axis, $R=2$ and $r=x$. For example: Each vertical slice makes a washer with outer radius $R=2$ and inner radius $r=x$. Its area is $\pi(4-x^2)$.
+    Revolving the region between $y=2$ and $y=x$ on $0\le x\le1$ around the $x$-axis gives outer radius $2$ and inner radius $x$. Thus $V=\pi\int_0^1(4-x^2)dx=11\pi/3$. The radii are distances; the labels outer and inner refer to farther and nearer boundaries from the axis.
 
-    A washer resembles a flat ring. The hole’s area must be removed from the area of the outer circle. Subtract squared radii, not radii: $R^2-r^2$, then multiply by $\pi$.
+    Do not subtract radii before squaring. The hole removes area $\pi r^2$, not a ring with area based on $R-r$. Determine the boundary distances on a sketch before writing the integral. AP questions often ask you to identify both radii and evaluate an exact washer volume.
 
-    AP questions test identifying both radii, especially when a curve is also one boundary of the region.
+    A washer radius is measured along a slice perpendicular to the axis. Depending on the axis and region, writing the boundaries as functions of y may reduce a difficult setup to one integral with no split.
   example:
-    prompt: "The region between $y=2$ and $y=x$ for $0\\le x\\le2$ is revolved around the $x$-axis. Find the volume."
+    prompt: "The region between $y=2$ and $y=x$ on $0\\le x\\le1$ is revolved about the $x$-axis. Find the volume."
     solution: |-
-      Each vertical slice makes a washer with outer radius $R=2$ and inner radius $r=x$. Its area is $\pi(4-x^2)$. Therefore $V=\pi\int_0^2(4-x^2)dx=\pi[4x-x^3/3]_0^2=\pi(8-8/3)=16\pi/3$. The inner circle is removed because the region does not fill the space from the axis to radius 2. A hole creates a washer: outer radius $R$ reaches the farther boundary and inner radius $r$ reaches the nearer one. Its area is $\pi(R^2-r^2)$, with each radius measured from the axis. For a region between $y=2$ and $y=x$ rotated around the $x$-axis, $R=2$ and $r=x$.
+      The slice reaches from the axis to $y=2$, so the outer radius is $R=2$. The curve $y=x$ bounds the hole, giving inner radius $r=x$.
+
+      The washer area is $\pi(2^2-x^2)$. Integrating gives $V=\pi\int_0^1(4-x^2)dx=\pi(4-1/3)=11\pi/3$.
+
+      The inner radius reaches the curve and the outer radius reaches the horizontal line. Their squared difference is positive over the full interval.
+
+      The volume is $11\pi/3$ cubic units.
 videos: []
 practice:
   official:

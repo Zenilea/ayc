@@ -8,19 +8,21 @@ keyIdeas:
   - "Monotonicity or concavity can show whether an estimate is high or low."
 lesson:
   explanation: |-
-    A Riemann sum estimates an integral by adding sampled heights times subinterval widths. Left, right, and midpoint sums choose different sample points; a trapezoidal sum connects endpoint heights. Nonuniform partitions use a separate width for each interval. Monotonicity and concavity can indicate whether estimates are high or low.
+    A Riemann sum estimates the signed area of a rate or function by replacing the graph on each subinterval with a rectangle. Partition $[a,b]$ into widths $\Delta x_i$ and choose a sample point $x_i^*$ in each piece; the sum is $\sum f(x_i^*)\Delta x_i$. Left and right sums use endpoint values, midpoint sums use interval centers, and a trapezoidal sum connects adjacent endpoint heights. Unequal partitions require the actual width of each rectangle, not one shared width.
 
-    On equal widths, a left sum uses $f(x_0),\ldots,f(x_{n-1})$ and a right sum uses $f(x_1),\ldots,f(x_n)$, each multiplied by $\Delta x$. The midpoint rule samples centers; the trapezoidal rule averages endpoint heights. Increasing functions make left sums low and right sums high. Concave up curves make trapezoids high. For example: The function values are $f(0)=0$, $f(1)=1$, and $f(2)=4$. Each interval has width 1.
+    For $f(x)=x^2$ on $[0,2]$ with two equal pieces, the left sum is $0(1)+1(1)=1$, while the right sum is $1(1)+4(1)=5$. Since $f$ is increasing, the left estimate lies below the integral and the right estimate above it. Midpoint and trapezoidal estimates can be assessed using concavity: for a concave-up graph, midpoint rectangles tend to underestimate and trapezoids tend to overestimate.
 
-    Estimating a curved garden with narrow strips usually traces its boundary more closely than a few wide strips. Do not use one common width for unequal intervals. Concavity indicates error direction for trapezoids, not exactness.
-
-    A table question often asks for an estimate and whether it is an overestimate or underestimate.
+    Do not call an estimate exact unless the chosen geometry truly matches the graph. Make a table of interval endpoints, sample heights, and widths when the partition is nonuniform. On AP questions, you may need to calculate an estimate from tabular data and justify whether it is high or low using monotonicity or concavity.
   example:
-    prompt: "Use the trapezoidal rule with points 0, 1, 2 to estimate $\\int_0^2x^2dx$."
+    prompt: "Use a right Riemann sum with four equal subintervals to estimate $\\int_0^2 x^2\\\\,dx$."
     solution: |-
-      The function values are $f(0)=0$, $f(1)=1$, and $f(2)=4$. Each interval has width 1. The two trapezoid areas are $
-      rac12(0+1)(1)=0.5$ and $
-      rac12(1+4)(1)=2.5$. Their sum is 3. Because $x^2$ is concave up, the trapezoidal estimate is an overestimate on these intervals. The midpoint rule samples centers; the trapezoidal rule averages endpoint heights. Increasing functions make left sums low and right sums high. Concave up curves make trapezoids high.
+      The width is $\Delta x=(2-0)/4=0.5$. The right endpoints are $0.5,1,1.5,2$, where the function values are $0.25,1,2.25,4$.
+
+      Multiply each height by the width: $R_4=0.5(0.25+1+2.25+4)=3.75$. Because $x^2$ is increasing on this interval, each right-endpoint rectangle is at least as tall as the graph on its subinterval.
+
+      The four rectangles each cover half a unit of width, which is why every sampled height is multiplied by the same factor. The integral itself is $8/3$, so this right-endpoint estimate sits above the exact value.
+
+      The right sum estimate is $3.75$ square units, an overestimate.
 videos: []
 practice:
   official:

@@ -8,17 +8,23 @@ keyIdeas:
   - "Volume is $\\pi\\int_a^b [R(x)]^2\\,dx$ for rotation about the x-axis."
 lesson:
   explanation: |-
-    Revolving a region around an axis forms circular slices called discs when the region touches the axis. A disc of radius $R$ has area $\pi R^2$, so volume is the integral of these areas. The radius is measured perpendicular to the axis and expressed using the curve and variable of integration.
+    Revolving a region around an axis creates circular cross sections perpendicular to that axis. With the disc method, each slice is solid, so its area is $\pi r^2$ and the volume is the integral of these areas. When revolving a region under $y=f(x)$ around the $x$-axis, the radius is the vertical distance $|f(x)|$ from the curve to the axis. If the curve stays above the axis, this is simply $f(x)$ and $V=\pi\int_a^b f(x)^2dx$.
 
-    Use slices perpendicular to the axis of rotation. When revolving around the $x$-axis, a vertical slice at $x$ has radius equal to its $y$-distance from that axis; the disc area is $\pi R(x)^2$. Rotation about the $y$-axis often favors horizontal slices and integration with respect to $y$. For example: A slice perpendicular to the $x$-axis is a disc with radius $R(x)=x$. Its area is $\pi x^2$.
+    For $y=\sqrt{x}$ from $x=0$ to $4$, revolving around the $x$-axis gives $V=\pi\int_0^4x\,dx=8\pi$. A vertical axis may require horizontal slices and integration with respect to $y$, especially if the region is described more simply using $x$ as a function of $y$.
 
-    Stacking coins of changing radius creates a solid whose volume is the sum of their circular face areas times thickness. The radius is squared inside the area formula. Do not integrate radius alone.
+    Do not confuse the radius with the cross-sectional diameter, and remember to square the radius before integrating. If the curve crosses the axis, the radius is a distance and cannot be negative. AP prompts often ask for a volume setup, exact evaluation, or a reasoned choice between slices parallel and perpendicular to the axis.
 
-    You may be asked to choose the variable and justify the radius from a sketch.
+    For rotation about the y-axis, horizontal slices make discs when the region extends from the axis to a curve. Express the radius as a function of y and include dy; a vertical slice would be parallel to that axis instead of perpendicular.
   example:
-    prompt: "Revolve the region under $y=x$ from $x=0$ to $x=2$ about the $x$-axis. Find the volume."
+    prompt: "Find the volume formed by revolving the region under $y=x$ on $0\\le x\\le2$ around the $x$-axis."
     solution: |-
-      A slice perpendicular to the $x$-axis is a disc with radius $R(x)=x$. Its area is $\pi x^2$. Thus $V=\int_0^2\pi x^2dx=\pi[x^3/3]_0^2=8\pi/3$ cubic units. The region touches the axis, so there is no hole and no inner radius to subtract. When revolving around the $x$-axis, a vertical slice at $x$ has radius equal to its $y$-distance from that axis; the disc area is $\pi R(x)^2$. Rotation about the $y$-axis often favors horizontal slices and integration with respect to $y$.
+      At each $x$, the radius is the distance from the curve to the axis, $r=x$. Each cross section is a disc with area $\pi x^2$.
+
+      The volume is $V=\pi\int_0^2x^2dx=\pi[x^3/3]_0^2=8\pi/3$.
+
+      Every slice is perpendicular to the axis and has radius x. Squaring the radius makes the area proportional to x squared, then the definite integral adds those disc areas.
+
+      The volume is $8\pi/3$ cubic units.
 videos: []
 practice:
   official:

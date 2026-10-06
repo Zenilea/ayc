@@ -9,17 +9,23 @@ keyIdeas:
   - "Not every function has a closed-form antiderivative."
 lesson:
   explanation: |-
-    An indefinite integral describes all antiderivatives: $\int f(x)dx=F(x)+C$ when $F\prime=f$. Reverse familiar differentiation rules, including the power rule, but treat $x^{-1}$ separately. Not every function has an elementary antiderivative.
+    An indefinite integral names the family of all antiderivatives of a function. Since differentiating a constant gives zero, the notation $\int f(x)\,dx=F(x)+C$ includes an arbitrary constant $C$ whenever $F'=f$. Basic integral rules reverse familiar derivative rules: powers use $\int x^n dx=x^{n+1}/(n+1)+C$ for $n\ne-1$, and $\int 1/x\,dx=\ln|x|+C$ on intervals that do not cross zero. Constant multiples and sums can be integrated term by term.
 
-    Reverse the power rule as $\int x^n dx=x^{n+1}/(n+1)+C$ for $n\ne-1$, and use $\int 1/x dx=\ln|x|+C$. Constant multiples and sums integrate term by term. For instance, $\int(4x^3-2)dx=x^4-2x+C$. Differentiation checks every term and the arbitrary constant. For example: Integrate term by term. An antiderivative of $6x^2$ is $2x^3$, of $-4x$ is $-2x^2$, and of 3 is $3x$. The logarithm is the special case where raising the power would divide by zero, so use its separate antiderivative rule. Do not substitute n=-1 into the power formula; it would have a zero denominator.
+    For $\int(6x^2-4)\,dx$, integrate each term to get $2x^3-4x+C$; differentiating confirms $6x^2-4$. The absolute value in the logarithm allows either positive or negative inputs on a connected interval avoiding zero. Some functions, such as $e^{-x^2}$, do not have elementary closed-form antiderivatives, so a definite integral may need another representation or numerical approximation.
 
-    Differentiation removes constants, so antidifferentiation restores a family of vertical shifts. Include $+C$. The power rule does not apply in its usual form to $x^{-1}$.
+    Omitting $C$ loses the full family for an indefinite integral, while adding it to a definite integral is unnecessary. Check a proposed answer by differentiating it and watch special exponents such as $-1$. AP questions ask for antiderivatives, constants selected by conditions, or recognition that a basic-rule form is not elementary.
 
-    Expect polynomial and standard-function integrals, often with a request to verify an antiderivative.
+    The differential dx identifies the variable being integrated and helps distinguish formulas when another variable appears. For instance, integrating with respect to t treats any independent x factor as constant. A derivative check catches missing coefficients and incorrect logarithm rules.
   example:
-    prompt: "Find $\\int(6x^2-4x+3)dx$."
+    prompt: "Find the general antiderivative of $4x^3+2/x$."
     solution: |-
-      Integrate term by term. An antiderivative of $6x^2$ is $2x^3$, of $-4x$ is $-2x^2$, and of 3 is $3x$. Therefore the answer is $2x^3-2x^2+3x+C$. Differentiate this expression to check: the result is $6x^2-4x+3$, the original integrand. Reverse the power rule as $\int x^n dx=x^{n+1}/(n+1)+C$ for $n\ne-1$, and use $\int 1/x dx=\ln|x|+C$. Constant multiples and sums integrate term by term. For instance, $\int(4x^3-2)dx=x^4-2x+C$. Differentiation checks every term and the arbitrary constant.
+      Integrate the polynomial term with the power rule: $\int4x^3\,dx=x^4$. The second term is a constant multiple of $1/x$, whose antiderivative is logarithmic.
+
+      Combining the terms gives $x^4+2\ln|x|+C$. Differentiation returns $4x^3+2/x$ on any interval that avoids zero.
+
+      The derivative of the logarithmic term is $2/x$, and the derivative of the fourth-power term is $4x^3$. Thus both pieces are accounted for on any interval that stays away from zero.
+
+      The general antiderivative is $x^4+2\ln|x|+C$.
 videos: []
 practice:
   official:

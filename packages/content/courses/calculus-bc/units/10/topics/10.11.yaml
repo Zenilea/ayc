@@ -9,17 +9,27 @@ keyIdeas:
   - "Higher-degree polynomials often approximate the function better over some interval."
 lesson:
   explanation: |-
-    A Taylor polynomial of degree $n$ centered at $a$ uses derivatives at $a$: the coefficient of $(x-a)^k$ is $f^{(k)}(a)/k!$. It matches the function’s derivatives through degree $n$ at the center and can approximate nearby values. A Maclaurin polynomial is centered at zero.
+    A Taylor polynomial approximates a function near a center $x=a$ by matching its derivatives there. The degree-$n$ polynomial is $T_n(x)=\sum_{k=0}^n[f^{(k)}(a)/k!](x-a)^k$. Its constant term matches the function value, its linear coefficient matches slope, and each higher coefficient matches the corresponding derivative divided by a factorial. When $a=0$, it is called a Maclaurin polynomial.
 
-    Compute derivatives through degree $n$ at the center and form $P_n(x)=\sum_{k=0}^n f^{(k)}(a)(x-a)^k/k!$. A constant term is $f(a)$, and each factorial is $k!$. For $e^x$ at zero, $P_2=1+x+x^2/2$. The approximation is local and often improves as $x$ approaches $a$. For example: For $e^x$, the function and its first two derivatives all equal 1 at 0. The polynomial is $P_2(x)=1+x+x^2/2! =1+x+x^2/2$.
+    For $e^x$ centered at zero, every derivative equals $e^x$, so $T_3(x)=1+x+x^2/2+x^3/6$. At $x=0.2$, substitution gives an approximation near $e^{0.2}$. More terms often improve approximation near the center, though the error depends on the function and distance from $a$.
 
-    The polynomial copies the function’s local position, slope, curvature, and higher derivative information at the center. The factorial divides each derivative value. Omitting it gives incorrect coefficients, and a good local approximation need not stay good far away.
+    Do not use derivatives at the center but powers of $x$ when the center is nonzero; the correct powers are $(x-a)^k$. A common arithmetic error is forgetting $k!$. AP questions ask you to build a polynomial from derivative data or use it to estimate a nearby function value.
 
-    You may be given a derivative table and asked to build a polynomial or estimate a nearby value.
+    The quadratic term uses the second derivative divided by two factorial, and the cubic term uses the third derivative divided by six. Each coefficient is fixed by matching one derivative at the center.
+
+    For a nonzero center, evaluate every derivative at a and use powers of x minus a. The polynomial agrees with the function's derivatives through the chosen degree at that center, which explains why it is locally useful.
   example:
-    prompt: "Find the degree-2 Taylor polynomial for $f(x)=e^x$ centered at $a=0$, then approximate $e^{0.2}$."
+    prompt: "Find the degree-three Taylor polynomial for $f(x)=\\ln x$ centered at $a=1$."
     solution: |-
-      For $e^x$, the function and its first two derivatives all equal 1 at 0. The polynomial is $P_2(x)=1+x+x^2/2! =1+x+x^2/2$. At $x=0.2$, $P_2(0.2)=1+0.2+0.04/2=1.22$. This is a local approximation around zero; additional terms can improve accuracy near the center. Compute derivatives through degree $n$ at the center and form $P_n(x)=\sum_{k=0}^n f^{(k)}(a)(x-a)^k/k!$. A constant term is $f(a)$, and each factorial is $k!$. For $e^x$ at zero, $P_2=1+x+x^2/2$. The approximation is local and often improves as $x$ approaches $a$.
+      Evaluate derivatives at the center: $f(1)=0$, $f'(1)=1$, $f''(1)=-1$, and $f'''(1)=2$.
+
+      Substitute into the Taylor formula: $T_3(x)=0+(x-1)-(x-1)^2/2+2(x-1)^3/6$.
+
+      The cubic coefficient is the third derivative divided by three factorial, giving one third. The constant term is zero because the logarithm of one is zero.
+
+      The polynomial equals zero at the center, matching the function value there. Its first derivative at the center is one, as required by the Taylor construction.
+
+      Thus $T_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3$.
 videos: []
 practice:
   official:

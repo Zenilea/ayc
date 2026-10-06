@@ -8,17 +8,25 @@ keyIdeas:
   - "The series and integral converge or diverge together when conditions hold."
 lesson:
   explanation: |-
-    The integral test links a series to an improper integral when its terms come from a positive, continuous, decreasing function on a tail of the interval. Under those conditions, the series and integral either both converge or both diverge. The integral’s finite or infinite limit decides the result.
+    The integral test links a positive series to the area under a related function. If $f(n)=a_n$, where $f$ is positive, continuous, and decreasing for all $x\ge N$, then $\sum_{n=N}^\infty a_n$ and $\int_N^\infty f(x)dx$ either both converge or both diverge. Initial finite terms do not affect convergence. The function conditions matter: a convenient integral is not enough if the sequence is not eventually decreasing or positive.
 
-    Choose $f(x)$ so $f(n)=a_n$, then verify it is positive, continuous, and decreasing for all sufficiently large $x$. Compare $\sum a_n$ with $\int f(x)dx$; finitely many initial terms do not affect convergence. An infinite area means divergence, while a finite area means convergence. For example: Let $f(x)=1/x^2$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies.
+    For $\sum 1/n^2$, choose $f(x)=1/x^2$. It is positive, continuous, and decreasing for $x\ge1$, and $\int_1^\infty x^{-2}dx=1$ is finite. Therefore the series converges. The test establishes convergence but does not claim the integral equals the series sum.
 
-    Compare the rectangles representing series terms with the area under a smooth decreasing curve. Do not use the test before checking positivity, continuity, and eventual decrease. Similar-looking expressions alone are not enough.
+    Do not confuse the comparison of convergence behavior with equality of values. Check all three conditions and express an improper integral as a limit if evaluating it. AP questions often ask for convergence classification and a justification that names the conditions and the corresponding integral.
 
-    AP work should state the three conditions before applying the test and evaluating the improper integral.
+    The integral and series need not have equal numerical values; the test compares only whether each has a finite limit. A function may be decreasing only after some point, because any finite starting segment has no effect on convergence.
   example:
-    prompt: "Use the integral test to decide whether $\\sum_{n=1}^{\\infty}1/n^2$ converges."
+    prompt: "Use the integral test to decide whether $\\sum_{n=1}^\\infty 1/n^3$ converges."
     solution: |-
-      Let $f(x)=1/x^2$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies. Evaluate $\int_1^\infty x^{-2}dx=\lim_{b\to\infty}[-1/x]_1^b=1$. The improper integral converges, therefore the series $\sum 1/n^2$ converges as well. State the conditions so the comparison is justified. Choose $f(x)$ so $f(n)=a_n$, then verify it is positive, continuous, and decreasing for all sufficiently large $x$. Compare $\sum a_n$ with $\int f(x)dx$; finitely many initial terms do not affect convergence. An infinite area means divergence, while a finite area means convergence.
+      Let $f(x)=x^{-3}$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies.
+
+      Evaluate $\int_1^\infty x^{-3}dx=\lim_{b\to\infty}[-1/(2x^2)]_1^b=1/2$. This finite improper integral means the series converges.
+
+      The antiderivative is evaluated first at the variable upper endpoint and then at one. The remaining reciprocal-square term tends to zero, leaving a finite limit.
+
+      The function satisfies each hypothesis on the entire interval beginning at one. The finite initial value of the improper integral establishes the series classification.
+
+      Thus $\sum 1/n^3$ converges by the integral test.
 videos: []
 practice:
   official:

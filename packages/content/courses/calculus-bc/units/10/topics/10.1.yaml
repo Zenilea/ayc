@@ -8,17 +8,25 @@ keyIdeas:
   - "A series converges to S exactly when its partial sums approach S."
 lesson:
   explanation: |-
-    A sequence is an ordered list of terms. Its nth partial sum adds the first n terms of a series. The infinite series converges to a number exactly when the sequence of partial sums approaches that finite number. Studying the partial sums explains why terms alone do not tell the whole story.
+    An infinite series is studied through its partial sums, not by trying to add infinitely many terms at once. For terms $a_n$, the $N$th partial sum is $S_N=\sum_{n=1}^N a_n$. The series converges to $S$ exactly when the sequence $S_N$ approaches the finite number $S$ as $N$ increases. If partial sums grow without bound, oscillate, or approach no single finite value, the series diverges.
 
-    For a series $\sum a_n$, define partial sums $S_N=\sum_{n=1}^N a_n$. Convergence means the sequence $S_N$ has a finite limit; the series sum is that limit. If two subsequences of partial sums approach different values, the series cannot converge. For example: The first four terms are $1/2,1/4,1/8,1/16$. Thus $S_1=1/2$, $S_2=3/4$, $S_3=7/8$, and $S_4=15/16$.
+    For the alternating terms $1,-1,1,-1,\ldots$, partial sums are $1,0,1,0,\ldots$ and do not settle to one value. In contrast, positive terms can produce partial sums that approach a finite ceiling. The series is the limit of those sums, while its terms describe individual increments.
 
-    Imagine adding deposits to a running balance. The series converges if that balance settles toward a finite total. Terms getting small does not by itself guarantee convergence. The accumulated partial sums must approach a limit.
+    A classic misconception is that terms becoming small guarantees convergence. It is necessary that $a_n\to0$, but that condition alone is not sufficient. AP questions may give a formula, table, or graph of partial sums and ask for convergence and the limiting sum; explain what the accumulated sequence does.
 
-    A question may ask whether plotted or tabulated partial sums support convergence and what value they approach.
+    A partial sum can overshoot and later return, so a few terms alone do not establish convergence. A proof concerns the behavior for arbitrarily large N, while a finite table can only suggest a limiting value.
   example:
-    prompt: "Find the first four partial sums of $\\sum_{n=1}^{\\infty}1/2^n$, and predict its sum."
+    prompt: "For the series $\\sum_{n=1}^\\infty 1/(n(n+1))$, find its first three partial sums and the limiting sum."
     solution: |-
-      The first four terms are $1/2,1/4,1/8,1/16$. Thus $S_1=1/2$, $S_2=3/4$, $S_3=7/8$, and $S_4=15/16$. These partial sums approach 1 as more positive terms are added. The geometric series formula confirms the limit: its first term is $1/2$ and ratio is $1/2$, so its sum is $(1/2)/(1-1/2)=1$. Convergence means the sequence $S_N$ has a finite limit; the series sum is that limit. If two subsequences of partial sums approach different values, the series cannot converge.
+      Use partial fractions: $1/(n(n+1))=1/n-1/(n+1)$. The first three sums telescope: $S_1=1/2$, $S_2=1/2+1/6=2/3$, and $S_3=3/4$.
+
+      In general, $S_N=1-1/(N+1)$. As $N$ approaches infinity, the subtracted term approaches zero.
+
+      The telescoping terms cancel in consecutive pairs, leaving only the first term and a final uncanceled negative term. Its limit gives the infinite sum.
+
+      The first three values rise toward the limiting value while the remaining tail shrinks. The explicit partial-sum formula supplies the proof beyond those initial terms.
+
+      The series converges to $1$.
 videos: []
 practice:
   official:

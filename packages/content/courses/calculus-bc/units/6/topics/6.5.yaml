@@ -8,17 +8,21 @@ keyIdeas:
   - "Where $f$ is positive $g$ increases; where $f$ crosses zero $g$ may have an extremum."
 lesson:
   explanation: |-
-    For $G(x)=\int_a^x f(t)dt$, the Fundamental Theorem gives $G\prime(x)=f(x)$. Thus the integrand's sign reveals where accumulation rises or falls, and its signed area reveals changes in $G$. A zero of $f$ is a possible extremum only when its sign changes.
+    Suppose $G(x)=\int_a^x f(t)\,dt$. The Fundamental Theorem gives $G'(x)=f(x)$, so the graph of the integrand directly describes how the accumulation function moves. Where $f$ is positive, $G$ increases; where $f$ is negative, $G$ decreases. A zero of $f$ where its sign changes can give a local maximum or minimum of $G$. A zero without a sign change usually gives a horizontal tangent without an extremum.
 
-    A graph of $f$ gives the first derivative of its accumulation function $G$. Where $f$ rises through zero, $G$ changes from decreasing to increasing and has a local minimum; where it falls through zero, $G$ has a local maximum. The sign of $f\prime$ also tells whether $G$ is concave up or down. For example: Since $G\prime=f$, the function $G$ increases on $(0,2)$ and decreases on $(2,4)$. Its derivative changes from positive to negative at 2, so $G$ has a local maximum there.
+    The value of $G(x)$ is accumulated signed area from $a$ to $x$, while the slope of $G$ is the single height $f(x)$. For example, if $f$ crosses from positive to negative at $x=c$, then $G$ changes from increasing to decreasing and has a local maximum at $c$. The size of $G(c)$ still depends on all earlier signed area, not just the crossing point.
 
-    Think of $f$ as the slope of a trail whose elevation is $G$: positive slopes climb and negative slopes descend. A zero by itself does not guarantee a maximum or minimum; check for a sign switch.
-
-    AP questions use graphs or tables to ask where an accumulation function increases, has extrema, or is concave up.
+    Do not confuse a high point of $f$ with an extremum of $G$: a high point of $f$ identifies a large slope of $G$. Read sign intervals from the graph and accumulate areas separately when asked for values. AP questions commonly ask where an accumulation function increases, decreases, or has extrema, and may also ask for a value using geometric area.
   example:
-    prompt: "Suppose $G(x)=\\int_0^x f(t)dt$, with $f>0$ on $(0,2)$ and $f<0$ on $(2,4)$. Describe $G$ at 2."
+    prompt: "Let $G(x)=\\int_0^x f(t)\\\\,dt$. The graph of $f$ is positive on $(0,2)$ and negative on $(2,5)$. Classify $G$ at $x=2$."
     solution: |-
-      Since $G\prime=f$, the function $G$ increases on $(0,2)$ and decreases on $(2,4)$. Its derivative changes from positive to negative at 2, so $G$ has a local maximum there. This identifies the type and location, not the maximum value. To find that value, calculate the signed area accumulated from 0 to 2. Where $f$ rises through zero, $G$ changes from decreasing to increasing and has a local minimum; where it falls through zero, $G$ has a local maximum. The sign of $f\prime$ also tells whether $G$ is concave up or down.
+      By the Fundamental Theorem, $G'(x)=f(x)$. Thus $G$ increases immediately to the left of $2$ because $f>0$ there.
+
+      Just to the right of $2$, $f<0$, so $G$ decreases. The derivative changes from positive to negative at $2$, giving a local maximum of $G$ at that point.
+
+      The sign change determines the change in monotonicity, while the actual height of G at that point would require accumulated area from zero. No value of that accumulated area is needed to classify the extremum.
+
+      Therefore, $G$ has a local maximum at $x=2$.
 videos: []
 practice:
   official:

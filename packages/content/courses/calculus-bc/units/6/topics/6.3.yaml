@@ -9,17 +9,23 @@ keyIdeas:
   - "$\\int_a^b f(x)\\,dx$ is the limit of Riemann sums as subinterval widths approach 0."
 lesson:
   explanation: |-
-    A definite integral is the limit of sums of sampled function values times widths as the largest width approaches zero. Sigma notation records repeated addition. To translate a sum into an integral, identify the interval, sample inputs, function values, and width in each term.
+    A Riemann sum records how a definite integral is built from many narrow rectangles. A partition divides $[a,b]$ into widths $\Delta x_i$, and a sample point $x_i^*$ selects the height $f(x_i^*)$. Adding the products $f(x_i^*)\Delta x_i$ gives an approximation. As the largest width approaches zero, these sums approach the definite integral when the function is integrable on the interval.
 
-    For $[a,b]$ split into $n$ equal pieces, $\Delta x=(b-a)/n$ and a right sample is $x_i=a+i\Delta x$. Thus $\sum f(a+i(b-a)/n)(b-a)/n$ represents $\int_a^b f(x)dx$ in the limit. For nonuniform partitions, each summand keeps its own width. The sample location may vary without changing the limit for continuous functions. For example: The width is $2/n$, and the sample input $2i/n$ is the right endpoint of the ith subinterval on $[0,2]$. The function being sampled is $f(x)=1+x^2$.
+    For an equal partition of $[a,b]$ into $n$ parts, $\Delta x=(b-a)/n$. Right endpoints are $x_i=a+i\Delta x$, so a limit such as $\lim_{n\to\infty}\sum_{i=1}^n f(a+i(b-a)/n)(b-a)/n$ represents $\int_a^b f(x)\,dx$. The factor $(b-a)/n$ is essential: it is the width attached to every sampled height. A definite integral is the limiting signed accumulation, not just a list of function values.
 
-    Each summand is a tiny rectangle in a mosaic; the limit of the sum gives signed area. A finite Riemann sum is an approximation. The integral is the limiting value, not any one fixed sum.
+    Summation notation can hide the interval and sample rule, so identify both before translating. A frequent mistake is to omit the width factor or shift the index and accidentally use left instead of right endpoints. AP questions ask you to convert a limit into integral notation, interpret an integral as a limit, or identify what a displayed sum approximates.
 
-    A free-response question may ask you to identify a limit as an integral or construct the limit from bounds and a function.
+    The sample rule determines which points appear in the sum: left endpoints use the start of each subinterval, while right endpoints use its end. In summation notation, an index shift can change that choice even when the interval and width stay the same.
   example:
-    prompt: "Write $\\lim_{n\to\\infty}\\sum_{i=1}^n(1+(2i/n)^2)(2/n)$ as an integral."
+    prompt: "Write $\\int_1^4 (x+2)\\\\,dx$ as a right-endpoint Riemann sum limit using $n$ equal subintervals."
     solution: |-
-      The width is $2/n$, and the sample input $2i/n$ is the right endpoint of the ith subinterval on $[0,2]$. The function being sampled is $f(x)=1+x^2$. As $n$ grows, the largest width tends to zero, so the limit is $\int_0^2(1+x^2)dx$. The endpoint choice gives the same limit because the function is continuous. For nonuniform partitions, each summand keeps its own width. The sample location may vary without changing the limit for continuous functions.
+      The interval has length $4-1=3$, so each subinterval has width $\Delta x=3/n$. Its $i$th right endpoint is $x_i=1+3i/n$.
+
+      At that point, the height is $f(x_i)=3+3i/n$. The sum of height times width is therefore $\sum_{i=1}^n(3+3i/n)(3/n)$.
+
+      The index starts at one because the right endpoint of the first subinterval is one width beyond the left boundary. Each summand is a sampled height times a width, so its limit has the dimensions of area.
+
+      Thus the requested limit is $\lim_{n\to\infty}\sum_{i=1}^n(3+3i/n)(3/n)$.
 videos: []
 practice:
   official:

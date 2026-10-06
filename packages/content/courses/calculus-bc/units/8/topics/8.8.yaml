@@ -8,17 +8,25 @@ keyIdeas:
   - "Triangle and semicircle area formulas give $A(x)$."
 lesson:
   explanation: |-
-    triangles and semicircles: For cross-sectional solids, first express the given base length as a function of position. Then apply the shape’s area formula: a triangle uses one half base times height, while a semicircle with diameter $d$ has area $\pi d^2/8$. Integrate the area across the interval to accumulate volume.
+    Cross-sectional volume uses the same slicing principle for shapes other than squares. Find the base segment length $b(x)$ from the region, translate that length into the cross-sectional area formula, and integrate $A(x)$ over the interval. An equilateral triangle with side $b$ has area $\sqrt3 b^2/4$. A semicircle whose diameter is $b$ has radius $b/2$ and area $\pi b^2/8$. The distinction between radius and diameter matters.
 
-    If a triangle has base $b$ and height $h$, its area is $bh/2$; an equilateral triangle with side $b$ has area $\sqrt3b^2/4$. A semicircle whose diameter is $d$ has area $\pi d^2/8$. Identify which length the base region supplies before writing $A(x)$. For example: At position $x$, the diameter is $d=x$, so the semicircle area is $A(x)=\frac12\pi(d/2)^2=\pi x^2/8$. Integrate: $V=\int_0^2\pi x^2/8\,dx=\pi/8[ x^3/3]_0^2=\pi/3$.
+    If the diameter of each semicircular cross section is $2\sqrt{x}$, then $A(x)=\pi(\sqrt{x})^2/2=\pi x/2$. Over $0\le x\le4$, the volume is $\int_0^4\pi x/2\,dx=4\pi$. First identify whether the given segment is a side, a height, or a diameter before substituting into a formula.
 
-    Every cross section is a thin slice. Its shape determines its area, just as the silhouette determines each slice of a loaf. For semicircles, the given base may be the diameter, not the radius. Convert before squaring.
+    A frequent mistake is using $\pi b^2/4$ for a semicircle when $b$ is its diameter; that expression is the full circle area. Sketch one slice and label its dimensions. AP questions ask you to build an area function from the specified cross section and integrate it with correct units.
 
-    AP prompts often specify a shape whose area depends on a chord or diameter from the base region.
+    An equilateral triangle's height is not its side length, and a semicircle's diameter is not its radius. Converting the region's base segment into the correct geometric dimension is the key step before forming the integral.
   example:
-    prompt: "The base region has vertical length $x$ for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are semicircles with that length as diameter. Find the volume."
+    prompt: "Cross sections perpendicular to the $x$-axis are semicircles with diameter $\\sqrt{x}$ over $0\\le x\\le4$. Find the volume."
     solution: |-
-      At position $x$, the diameter is $d=x$, so the semicircle area is $A(x)=\frac12\pi(d/2)^2=\pi x^2/8$. Integrate: $V=\int_0^2\pi x^2/8\,dx=\pi/8[ x^3/3]_0^2=\pi/3$. The diameter-to-radius conversion is essential. Volume is measured in cubic units. If a triangle has base $b$ and height $h$, its area is $bh/2$; an equilateral triangle with side $b$ has area $\sqrt3b^2/4$. A semicircle whose diameter is $d$ has area $\pi d^2/8$. Identify which length the base region supplies before writing $A(x)$.
+      The diameter is $d(x)=\sqrt{x}$, so the radius is $r(x)=\sqrt{x}/2$. A semicircle has area $A(x)=\frac12\pi r^2=\pi x/8$.
+
+      Integrate: $V=\int_0^4\pi x/8\,dx=(\pi/8)[x^2/2]_0^4=\pi$.
+
+      The semicircle radius is half the stated diameter, so its area is one half of pi times one quarter of x. This gives the factor pi over eight before integration.
+
+      At x equals zero the cross section collapses to a point, and at x equals four its diameter is two. The area function accounts for that changing size.
+
+      The solid has volume $\pi$ cubic units.
 videos: []
 practice:
   official:

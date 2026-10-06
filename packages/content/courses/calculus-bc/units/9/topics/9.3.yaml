@@ -8,17 +8,25 @@ keyIdeas:
   - "This is the parametric version of the arc length formula."
 lesson:
   explanation: |-
-    For a parametric path, a tiny piece has length approximately the square root of the sum of the squared coordinate changes. Over parameter interval $[a,b]$, this gives $\int_a^b\sqrt{(dx/dt)^2+(dy/dt)^2}dt$. The expression under the integral is speed, and the integral accumulates distance along the curve.
+    A parametric curve has arc length determined by its instantaneous horizontal and vertical rates. Over a small parameter change $dt$, the displacement components are $(dx/dt)dt$ and $(dy/dt)dt$. Their distance is $ds=\sqrt{(dx/dt)^2+(dy/dt)^2}dt$, so the length from $t=a$ to $t=b$ is the integral of that speed. This is the same Pythagorean idea as the graph formula, but it works directly from the parameterization.
 
-    The integrand $\sqrt{(x\prime)^2+(y\prime)^2}$ is speed along the path by the Pythagorean theorem. Integrate it with respect to the parameter over the interval that traces the requested portion once. A repeated trace counts its length again, so pay attention to the parameter endpoints. For example: The component rates are $dx/dt=3$ and $dy/dt=4$. The speed is $\sqrt{3^2+4^2}=5$ units per unit $t$.
+    For $x=3t$ and $y=4t$ from $t=0$ to $2$, the component rates are $3$ and $4$, giving constant speed $5$. The length is $\int_0^2 5dt=10$. If the parameter moves backward along a curve, the squared rates still produce nonnegative distance.
 
-    For each instant, combine horizontal and vertical speeds with the Pythagorean theorem to get the speed along the path. Do not use net displacement for curve length. The path can bend or reverse while its endpoint difference stays small.
+    A common error is integrating $dx/dt+dy/dt$ or forgetting the square root. Confirm that both coordinate derivatives use the same parameter and that the bounds describe the intended traversal. AP problems ask for the length over a parameter interval, sometimes requiring simplification of a radical speed function.
 
-    You may need to identify the parameter interval as well as evaluate the length integral.
+    The integrand is the magnitude of the velocity vector with t as the input, so it is never negative. If a segment is traced more than once, the formula counts each traversal, which matters when the parameterization loops back.
   example:
-    prompt: "A particle follows $x=3t$, $y=4t$ for $0\\le t\\le2$. Find the path length."
+    prompt: "Find the arc length of $x=2t$, $y=t^2$ for $0\\le t\\le1$."
     solution: |-
-      The component rates are $dx/dt=3$ and $dy/dt=4$. The speed is $\sqrt{3^2+4^2}=5$ units per unit $t$. Integrate over the interval: $L=\int_0^2 5dt=10$ units. The particle moves along a straight line at constant speed, but the formula also accumulates length for curved paths. Integrate it with respect to the parameter over the interval that traces the requested portion once. A repeated trace counts its length again, so pay attention to the parameter endpoints.
+      Differentiate the coordinates: $dx/dt=2$ and $dy/dt=2t$. The speed along the curve is $\sqrt{4+4t^2}=2\sqrt{1+t^2}$.
+
+      Therefore $L=\int_0^1 2\sqrt{1+t^2}\,dt$. An antiderivative is $t\sqrt{1+t^2}+\ln(t+\sqrt{1+t^2})$.
+
+      The squared coordinate rates add to four plus four t squared. The parameter interval is traversed once, so integrating speed counts the path length without duplication.
+
+      The integral is nonnegative over the full interval, so its value is a distance rather than a signed displacement. Both coordinate changes contribute through their squared rates.
+
+      Evaluating gives $\sqrt2+\ln(1+\sqrt2)$ units.
 videos: []
 practice:
   official:

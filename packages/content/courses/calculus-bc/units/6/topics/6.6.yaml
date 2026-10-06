@@ -9,17 +9,23 @@ keyIdeas:
   - "Integrals extend to functions with removable or jump discontinuities."
 lesson:
   explanation: |-
-    Definite integrals are linear, can be split across adjacent intervals, and change sign when their bounds are reversed. Familiar graph shapes can be integrated with signed geometry. A bounded function with finitely many removable or jump discontinuities can still be integrated.
+    A definite integral is signed accumulation, so algebraic properties let you rearrange intervals and integrands before calculating. Linearity gives $\int_a^b(cf+g)=c\int_a^b f+\int_a^b g$. Reversing bounds changes the sign, and splitting at $c$ gives $\int_a^b f=\int_a^c f+\int_c^b f$. These rules apply when the relevant integrals exist. Geometry can evaluate an integral when the graph forms familiar shapes, but regions below the axis contribute negative values.
 
-    Use $\int_a^b(f+g)=\int_a^bf+\int_a^bg$, constant multiples, and $\int_a^b f=-\int_b^a f$ to rearrange known values. Geometry works only after assigning sign: a semicircle below the axis contributes negative area. A bounded jump discontinuity still has an integral, though the graph may need splitting. For example: Join the adjacent intervals: $\int_0^7f(x)dx=5-2=3$. Factor out 2 to obtain $\int_0^7 2f(x)dx=6$. Add signed areas, not absolute region sizes, when the integral is requested. Add signed areas, not absolute region sizes, when the integral is requested.
+    If $\int_1^5 f(x)\,dx=7$ and $\int_3^5 f(x)\,dx=2$, then $\int_1^3 f(x)\,dx=7-2=5$. This subtraction follows from splitting the larger interval at $3$. A hole or jump at one isolated point does not affect the value of a bounded integral when the function remains integrable around it; an unbounded singularity requires a separate improper-integral limit.
 
-    Treat an integral like a signed-area balance sheet that can be grouped, scaled, or reversed. Geometric area is nonnegative, but a definite integral is signed; reversing bounds flips its sign.
+    A common pitfall is to treat every shaded geometric area as positive, even when the graph lies below the axis. Sketch the signed regions and label given integrals before combining them. AP prompts often provide several integral values and ask for an unknown interval, or provide a graph whose triangles and semicircles must be combined with signs.
 
-    Questions may combine an area sketch with one or more known integral values.
+    For a graph made of a triangle above the axis and a triangle below it, calculate each ordinary area first, then assign the lower triangle a negative sign. Splitting at a point is valid because the adjacent intervals share that point without overlap of width.
   example:
-    prompt: "Given $\\int_0^3f(x)dx=5$ and $\\int_3^7f(x)dx=-2$, find $\\int_7^0 2f(x)dx$."
+    prompt: "Given $\\int_0^6 f(x)\\\\,dx=9$ and $\\int_2^6 f(x)\\\\,dx=4$, find $\\int_0^2(3f(x)-1)\\\\,dx$."
     solution: |-
-      Join the adjacent intervals: $\int_0^7f(x)dx=5-2=3$. Factor out 2 to obtain $\int_0^7 2f(x)dx=6$. The requested limits are reversed, so $\int_7^0 2f(x)dx=-6$. The negative sign comes from orientation of the bounds; it does not require the function to be below the axis everywhere. Geometry works only after assigning sign: a semicircle below the axis contributes negative area. A bounded jump discontinuity still has an integral, though the graph may need splitting.
+      First split the given integral at $2$. The missing portion is $\int_0^2 f(x)\,dx=9-4=5$.
+
+      Apply linearity over the interval of length $2$: $\int_0^2(3f(x)-1)\,dx=3(5)-\int_0^2 1\,dx=15-2=13$.
+
+      The integral over zero to two is obtained by subtracting the known later interval from the full interval. The constant term contributes its own rectangular signed area over a width of two.
+
+      The requested integral equals $13$.
 videos: []
 practice:
   official:

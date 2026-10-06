@@ -8,17 +8,27 @@ keyIdeas:
   - "$\\frac{dy}{dx}$ is found from $\\frac{dy/d\\theta}{dx/d\\theta}$."
 lesson:
   explanation: |-
-    In polar form, a point is described by its distance $r$ from the origin and angle $\theta$ from the positive horizontal axis. Convert with $x=r\cos\theta$ and $y=r\sin\theta$. For a polar curve $r=f(\theta)$, differentiate these coordinates with respect to $\theta$ and use $dy/dx=(dy/d\theta)/(dx/d\theta)$ when the denominator is nonzero.
+    Polar coordinates locate a point by its signed distance $r$ from the origin and angle $\theta$ from the positive horizontal axis. A polar curve $r=f(\theta)$ can be written in rectangular components $x=r\cos\theta$ and $y=r\sin\theta$. Differentiate both coordinates with respect to $\theta$, then use the chain rule: $dy/dx=(dy/d\theta)/(dx/d\theta)$ when $dx/d\theta\ne0$.
 
-    Use $x=r\cos\theta$ and $y=r\sin\theta$, then differentiate each with respect to $\theta$. For $r=f(\theta)$, $dx/d\theta=r\prime\cos\theta-r\sin\theta$ and $dy/d\theta=r\prime\sin\theta+r\cos\theta$. Their ratio gives tangent slope when the denominator is nonzero. For example: Since $x=2\theta\cos\theta$ and $y=2\theta\sin\theta$, differentiate: $dx/d\theta=2\cos\theta-2\theta\sin\theta$ and $dy/d\theta=2\sin\theta+2\theta\cos\theta$. At $\theta=\pi/2$, these are $-\pi$ and 2. The slope ratio requires a nonzero horizontal rate. The slope ratio requires a nonzero horizontal rate.
+    For $r=2$, the curve is a circle. At $\theta=\pi/4$, $dx/d\theta=-2\sin\theta$ and $dy/d\theta=2\cos\theta$, so the slope is $-1$. The radius is constant, yet the point moves around the curve as the angle changes. A zero denominator may indicate a vertical tangent, subject to the numerator and local behavior.
 
-    The angle chooses a direction from the origin, and the radius chooses how far to travel along it. A polar radius can be negative, which places the point in the direction opposite the stated angle. Check the coordinate equations and denominator.
+    Do not treat $dr/d\theta$ as the slope; it is change in radius per angle. Apply product rule to $r\sin\theta$ and $r\cos\theta$. AP questions ask for tangent slopes or horizontal and vertical tangents on a polar curve at a specified angle.
 
-    AP questions may ask for a polar curve tangent slope or locate where a tangent is horizontal.
+    The polar slope is a rectangular tangent slope even though its derivatives are taken with respect to angle. The quotient removes the common parameter change and compares vertical motion with horizontal motion.
+
+    For a horizontal tangent, set dy over d theta equal to zero while dx over d theta is nonzero. For a vertical tangent, the reverse condition applies; if both vanish, a zero-over-zero ratio does not settle the tangent direction.
   example:
-    prompt: "For $r=2\\theta$, find $dy/dx$ at $\\theta=\\pi/2$."
+    prompt: "For $r=1+\\cos\\theta$, find $dy/dx$ at $\\theta=\\pi/2$."
     solution: |-
-      Since $x=2\theta\cos\theta$ and $y=2\theta\sin\theta$, differentiate: $dx/d\theta=2\cos\theta-2\theta\sin\theta$ and $dy/d\theta=2\sin\theta+2\theta\cos\theta$. At $\theta=\pi/2$, these are $-\pi$ and 2. Thus $dy/dx=2/(-\pi)=-2/\pi$. The denominator is nonzero, so the tangent slope is defined. Use $x=r\cos\theta$ and $y=r\sin\theta$, then differentiate each with respect to $\theta$. For $r=f(\theta)$, $dx/d\theta=r\prime\cos\theta-r\sin\theta$ and $dy/d\theta=r\prime\sin\theta+r\cos\theta$. Their ratio gives tangent slope when the denominator is nonzero. AP questions may ask for a polar curve tangent slope or locate where a tangent is horizontal.
+      Write $x=r\cos\theta$ and $y=r\sin\theta$. Since $dr/d\theta=-\sin\theta$, the derivatives are $dx/d\theta=-\sin\theta\cos\theta-r\sin\theta$ and $dy/d\theta=-\sin^2\theta+r\cos\theta$.
+
+      At $\theta=\pi/2$, $r=1$, so $dx/d\theta=-1$ and $dy/d\theta=-1$. Their ratio is $1$.
+
+      Both parameter derivatives are evaluated at the same angle before taking their quotient. The nonzero horizontal derivative ensures that this finite ratio is a valid tangent slope.
+
+      The radius and its derivative are both evaluated at the stated angle before the coordinate rates are combined. The ratio is independent of how quickly the parameter is changing.
+
+      The tangent slope at the specified angle is $1$.
 videos: []
 practice:
   official:

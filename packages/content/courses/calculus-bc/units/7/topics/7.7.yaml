@@ -8,17 +8,23 @@ keyIdeas:
   - "Solutions may have domain restrictions."
 lesson:
   explanation: |-
-    An initial condition gives a solution value at a specified input. First obtain the family of solutions, then substitute the condition to determine its constant and select one particular solution. The selected solution is restricted to an interval where its expressions and the original equation are defined.
+    An initial condition specifies the value of a solution at one input, selecting one member of a family of solutions. Solve the separable equation first with its integration constant, then substitute the given point to determine that constant. If logarithms appear, exponentiation may introduce a domain restriction, and the solution must remain on an interval where the differential equation is defined.
 
-    After obtaining a general family, substitute the initial point into that family to solve for its constant. For $y\prime=2x$, $y=x^2+C$; condition $y(1)=4$ gives $C=3$. Check both the differential equation and the initial value. If solving required division or logarithms, state the interval where the resulting particular solution is valid. For example: Integrating gives $y=x^2+C$. Substitute the initial value: $4=1+C$, so $C=3$.
+    Take $dy/dx=2xy$ with $y(0)=3$. Separation gives $\ln|y|=x^2+C$, so $y=Ke^{x^2}$. Applying the condition yields $3=K$, hence $y=3e^{x^2}$. The initial value chooses a particular curve from infinitely many possible curves. If solving requires division by an expression in $y$, check whether its zero values produce additional equilibrium solutions.
 
-    A family of curves is a stack; the initial point picks the curve that passes through it. Use the given condition to find the constant, then verify both the equation and starting value.
+    Do not substitute the condition before finishing the integration in a way that loses the constant, and do not confuse the input coordinate with the output value. AP questions commonly ask for an explicit particular solution, a value at another input, or a domain based on the original model. Verify both the equation and initial value when practical.
 
-    AP questions often distinguish a general solution from the particular solution selected by initial data.
+    The particular solution must pass through the initial point in the input-output plane. A model can have more than one interval of validity if its equation is undefined at a boundary, so report only the branch consistent with the initial condition and context.
   example:
-    prompt: "Find the solution to $dy/dx=2x$ satisfying $y(1)=4$."
+    prompt: "Solve $dy/dx=-3y$ given $y(0)=8$."
     solution: |-
-      Integrating gives $y=x^2+C$. Substitute the initial value: $4=1+C$, so $C=3$. The particular solution is $y=x^2+3$. Its derivative is $2x$, and its value at $x=1$ is 4, so it satisfies both the differential equation and initial condition. For $y\prime=2x$, $y=x^2+C$; condition $y(1)=4$ gives $C=3$. Check both the differential equation and the initial value. If solving required division or logarithms, state the interval where the resulting particular solution is valid.
+      Separate and integrate: $dy/y=-3\,dx$, so $\ln|y|=-3x+C$. Exponentiation gives $y=Ke^{-3x}$, with the sign included in $K$.
+
+      Use the initial condition: $8=K e^0$, so $K=8$. Therefore the particular solution is $y=8e^{-3x}$.
+
+      The exponential factor equals one at the initial input, so the initial value directly sets the leading coefficient. The resulting function remains positive for every real x.
+
+      At $x=1$, for instance, this model gives $8e^{-3}$; the requested solution function is $8e^{-3x}$.
 videos: []
 practice:
   official:

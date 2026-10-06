@@ -8,17 +8,23 @@ keyIdeas:
   - "This bound applies only when the alternating series test conditions hold."
 lesson:
   explanation: |-
-    For a convergent alternating series with decreasing term magnitudes approaching zero, the alternating-series error after a partial sum is no larger than the first omitted term. If you want a guaranteed tolerance, choose enough terms so that this next magnitude is below the tolerance. The bound applies only when the test conditions hold.
+    For a convergent alternating series with decreasing term magnitudes approaching zero, the alternating series error bound limits the error after a partial sum. If $S_N$ uses the first $N$ terms, then $|S-S_N|\le b_{N+1}$, the magnitude of the first omitted term. The true sum lies between two consecutive partial sums, so the next term controls how far the approximation can be off. This bound depends on the alternating-series conditions, not merely on signs.
 
-    After summing through $N$, the first omitted magnitude is $b_{N+1}$. To guarantee error below $\epsilon$, solve $b_{N+1}<\epsilon$ and choose an integer $N$ satisfying it. The estimate bounds the distance between the true sum and partial sum; it is not a signed correction to add. For example: The magnitudes $1/n^2$ decrease to zero, so the alternating-series error bound applies. After $N$ terms, the error is at most the first omitted term, $1/(N+1)^2$.
+    For the alternating harmonic series, stopping after four terms gives an error no larger than the fifth magnitude, $1/5$. Taking more terms makes this guarantee smaller because the omitted terms decrease. The bound says “at most”; the actual error may be much less.
 
-    The unadded tail is trapped between the current partial sum and the next one, so its size is at most the next step. Use the first omitted term, not the last included one, and confirm the alternating-series conditions.
+    Do not use the first omitted term bound unless the magnitudes decrease to zero and the signs alternate. Also count carefully: after $N$ included terms, use term $N+1$, not term $N$. AP questions ask for a partial-sum approximation, its maximum error, or the minimum number of terms needed for a requested tolerance.
 
-    AP questions may ask for a term count that guarantees a stated decimal accuracy.
+    If the requested tolerance is strict, solve the inequality with a strict sign and check the smallest integer number of terms. Equality with the tolerance does not guarantee an error strictly below it.
   example:
-    prompt: "For $\\sum_{n=1}^{\\infty}(-1)^{n+1}/n^2$, how many terms guarantee error below $0.01$?"
+    prompt: "For $\\sum_{n=1}^\\infty(-1)^{n+1}/n^2$, how many terms ensure an error less than $0.01$?"
     solution: |-
-      The magnitudes $1/n^2$ decrease to zero, so the alternating-series error bound applies. After $N$ terms, the error is at most the first omitted term, $1/(N+1)^2$. Require $1/(N+1)^2<0.01$, which means $(N+1)^2>100$, so $N+1>10$. The smallest integer choice is $N=10$. Then the error is at most $1/121<0.01$. The estimate bounds the distance between the true sum and partial sum; it is not a signed correction to add.
+      The magnitudes $1/n^2$ decrease to zero, so the alternating series error bound applies. After $N$ terms, the error is at most the first omitted magnitude, $1/(N+1)^2$.
+
+      Require $1/(N+1)^2<0.01$. This gives $(N+1)^2>100$, hence $N+1>10$ and the least integer choice is $N=10$.
+
+      Nine terms would leave a bound equal to one hundredth, which does not meet the strict requirement. Ten terms make the first omitted denominator eleven squared.
+
+      Ten terms guarantee error less than $0.01$.
 videos: []
 practice:
   official:

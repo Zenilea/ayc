@@ -8,17 +8,23 @@ keyIdeas:
   - "A differential equation can have infinitely many solutions."
 lesson:
   explanation: |-
-    To verify a proposed solution, differentiate it as needed, substitute the function and derivatives into the equation, and check that equality holds on its domain. An equation may have a family of solutions, so one verified function need not be unique.
+    A solution to a differential equation is a function that satisfies the equation throughout its domain. To verify a proposed function, differentiate it as many times as needed, substitute the function and its derivatives into the equation, and simplify both sides. For a first-order equation, only the function and first derivative may be required. If an initial condition is included, check that value separately after verifying the equation.
 
-    A proposed function is verified by computing the derivative(s) appearing in the equation, substituting them and the function, then simplifying both sides. If the claim includes an initial condition, check it separately after checking the equation. Verification establishes that the candidate works, while uniqueness requires additional conditions or a theorem. For example: Differentiate: $y\prime=6e^{2x}$. Substitute the proposed function into the right side: $2y=6e^{2x}$. A candidate’s derivatives must satisfy the equation throughout its domain. A candidate’s derivatives must satisfy the equation throughout its domain.
+    Consider $y=3e^{2x}$. Its derivative is $y'=6e^{2x}=2y$, so it solves $y'=2y$. Every function $Ce^{2x}$ solves the same equation because the derivative remains twice the function; the initial value chooses one value of $C$. Verification establishes that the candidate works, but it does not by itself prove that no other solutions exist.
 
-    Test a proposed solution in the original rule rather than judging by appearance. Matching an initial value alone does not prove that a function satisfies the differential equation.
+    A common error is substituting $y$ without first differentiating, or checking the differential equation but forgetting the initial condition. State any domain restriction if the candidate or equation is undefined somewhere. AP questions often give an explicit function and ask whether it solves an equation, sometimes with an initial value to test as well.
 
-    Questions may ask whether a given function solves an equation and satisfies an initial value.
+    For a second-order equation, compute the second derivative as well and substitute every required quantity. Equality should hold for all inputs in the stated interval, not merely at one convenient point; a single point only checks an initial condition.
   example:
-    prompt: "Does $y=3e^{2x}$ solve $y\\prime=2y$?"
+    prompt: "Verify whether $y=x^2+1$ solves $y'=2x$ with initial condition $y(0)=1$."
     solution: |-
-      Differentiate: $y\prime=6e^{2x}$. Substitute the proposed function into the right side: $2y=6e^{2x}$. The two sides agree for every real $x$, so the function is a solution. This verifies one member; indeed $Ce^{2x}$ also solves the equation for any constant $C$. If the claim includes an initial condition, check it separately after checking the equation. Verification establishes that the candidate works, while uniqueness requires additional conditions or a theorem.
+      Differentiate the proposed function: $y'=2x$. This equals the right side of the differential equation at every real $x$, so the equation is satisfied.
+
+      Now check the initial condition. Substitution gives $y(0)=0^2+1=1$, as required.
+
+      The derivative identity holds for every real x, not just at the initial point. Evaluating the proposed function at zero independently verifies the specified starting value.
+
+      The function satisfies both the differential equation and the initial condition.
 videos: []
 practice:
   official:

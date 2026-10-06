@@ -8,17 +8,23 @@ keyIdeas:
   - "Then integrate $\\pi(R^2-r^2)$."
 lesson:
   explanation: |-
-    For washers around a shifted axis, measure both radii from that axis to the bounding curves. The outer radius reaches the farther curve; the inner radius reaches the nearer curve. Use $\pi(R^2-r^2)$ for each cross-sectional area, then integrate across slices perpendicular to the axis.
+    A shifted-axis washer uses the same cross-sectional area rule as an axis-centered washer, but its radii are distances to the new axis. For rotation around $y=c$, a vertical slice bounded by $y=f(x)$ and $y=g(x)$ has radii $|f(x)-c|$ and $|g(x)-c|$. Identify which boundary is farther from the axis for the outer radius $R$ and which is nearer for the inner radius $r$. Then integrate $\pi(R^2-r^2)$ over the interval.
 
-    With shifted axes, compute distance from the rotation line to each boundary. For example, around $y=2$, boundaries $y=0$ and $y=x$ give radii $R=2$ and $r=2-x$ on $[0,1]$. Keep the farther curve as outer radius even if it is not the function with the larger value. For example: The axis is above the region. The farther boundary $y=0$ is 2 units from the axis, so $R=2$.
+    When a region lies below $y=2$, the boundary at $y=0$ is farther from that axis than a curve at $y=x$ for $0\le x\le1$. Their distances are $2$ and $2-x$, respectively. The squared-distance subtraction remains positive because the first boundary is farther away. A quick sketch prevents confusing vertical order with radial order.
 
-    For each thin slice, imagine drawing two radii from the rotation line. The ring occupies the space between them. “Outer” and “inner” refer to distance from the axis, not necessarily the larger and smaller function values.
+    A classic mistake is naming the numerically higher graph as the outer radius without measuring from the axis. Use nonnegative distances and check that the hole area does not exceed the outer disc area. AP questions commonly use rotation lines above or below the region and ask for setup plus an exact volume.
 
-    The washer setup changes through its radii, not its area rule, when the axis moves.
+    Because both radii are distances, squaring removes any sign but does not decide which one is outer. Label the farther distance R first; then R squared minus r squared must represent nonnegative cross-sectional area.
   example:
-    prompt: "The region between $y=0$ and $y=x$ on $0\\le x\\le1$ is revolved about $y=2$. Set up and evaluate the volume."
+    prompt: "The region between $y=0$ and $y=x$ on $0\\le x\\le1$ is revolved about $y=2$. Find its volume."
     solution: |-
-      The axis is above the region. The farther boundary $y=0$ is 2 units from the axis, so $R=2$. The nearer boundary $y=x$ is $2-x$ units away, so $r=2-x$. Then $V=\pi\int_0^1[4-(2-x)^2]dx=\pi\int_0^1(4x-x^2)dx=5\pi/3$. These are distances to the axis, which keeps both radii positive. For example, around $y=2$, boundaries $y=0$ and $y=x$ give radii $R=2$ and $r=2-x$ on $[0,1]$. Keep the farther curve as outer radius even if it is not the function with the larger value.
+      Measure each boundary from the axis $y=2$. The lower boundary $y=0$ is two units away, so $R=2$; the upper boundary $y=x$ is $2-x$ units away, so $r=2-x$.
+
+      The washer integral is $V=\pi\int_0^1[4-(2-x)^2]dx=\pi\int_0^1(4x-x^2)dx$. Evaluation gives $\pi(2-1/3)=5\pi/3$.
+
+      Expanding the inner square gives four minus four x plus x squared; subtracting leaves four x minus x squared. This integrand is nonnegative on the interval.
+
+      The volume is $5\pi/3$ cubic units.
 videos: []
 practice:
   official:

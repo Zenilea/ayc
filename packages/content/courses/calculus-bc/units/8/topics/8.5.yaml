@@ -8,17 +8,25 @@ keyIdeas:
   - "Subtract the left curve from the right curve."
 lesson:
   explanation: |-
-    When curves are naturally written as $x$ in terms of $y$, use horizontal slices. Each slice’s length is rightmost $x$ minus leftmost $x$, and area accumulates with respect to $y$. Find intersection values of $y$ for the bounds, then verify which curve is left and right across the region.
+    When curves are naturally described as $x$ in terms of $y$, horizontal slices can make area simpler. At each height, the slice runs from the left curve $x=L(y)$ to the right curve $x=R(y)$, so its width is $R(y)-L(y)$. Integrate that width with respect to $y$: $A=\int_c^d[R(y)-L(y)]dy$. The bounds are vertical coordinates, often found where the curves intersect.
 
-    A horizontal slice has width $x_{right}(y)-x_{left}(y)$, integrated with respect to $y$. If a curve is supplied as $y=f(x)$, solve for $x$ carefully and consider branches. Intersections establish vertical bounds for the $y$ integral; if left and right boundaries change, split the region. For example: For $0<y<1$, $y$ is greater than $y^2$, so the line $x=y$ is the right boundary and $x=y^2$ is left. The area is $\int_0^1(y-y^2)dy=[y^2/2-y^3/3]_0^1=1/2-1/3=1/6$.
+    For $x=y$ and $x=y^2$ on $0\le y\le1$, the line lies to the right because $y\ge y^2$. Thus the area is $\int_0^1(y-y^2)dy=1/6$. Integrating horizontally avoids solving each curve for $y$ and can turn a region with one horizontal width into a clean single integral.
 
-    A horizontal strip measures the region’s width. Stacking those widths from bottom to top builds its area. With respect to $y$, subtract left from right. Reusing top minus bottom can reverse the geometry.
+    Do not use upper minus lower for a horizontal slice: the relevant ordering is right minus left. A sketch or test height helps establish the order, especially if curves cross more than once. AP questions may phrase curves as $x=f(y)$ directly or expect you to choose horizontal slices because they simplify the bounds and integrand.
 
-    A common setup task asks why integration with respect to $y$ is simpler for the region shown.
+    A horizontal slice has a small thickness dy, so its area contribution is width times dy. The final area units are square units even though the integral uses a horizontal width and a vertical differential.
   example:
-    prompt: "Find the area between $x=y$ and $x=y^2$ for $0\\le y\\le1$."
+    prompt: "Find the area enclosed by $x=2y$ and $x=y^2$ for $0\\le y\\le2$."
     solution: |-
-      For $0<y<1$, $y$ is greater than $y^2$, so the line $x=y$ is the right boundary and $x=y^2$ is left. The area is $\int_0^1(y-y^2)dy=[y^2/2-y^3/3]_0^1=1/2-1/3=1/6$. The horizontal slice width is right minus left, and integrating with respect to $y$ adds those widths. If a curve is supplied as $y=f(x)$, solve for $x$ carefully and consider branches. Intersections establish vertical bounds for the $y$ integral; if left and right boundaries change, split the region.
+      At $y=1$, $2y=2$ and $y^2=1$, so $x=2y$ is the right boundary throughout the interval. The left boundary is $x=y^2$.
+
+      Integrate width with respect to height: $A=\int_0^2(2y-y^2)dy=[y^2-y^3/3]_0^2=4-8/3=4/3$.
+
+      The limits are y-coordinates, so dy matches the direction in which the horizontal strips are stacked. The right-minus-left width stays nonnegative on the whole interval.
+
+      The intersection values are already the given y-bounds, and the right boundary stays farther right across them. No additional split is needed.
+
+      The enclosed area is $4/3$ square units.
 videos: []
 practice:
   official:

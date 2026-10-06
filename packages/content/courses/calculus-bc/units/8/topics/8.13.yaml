@@ -8,17 +8,25 @@ keyIdeas:
   - "The curve must be smooth."
 lesson:
   explanation: |-
-    Arc length measures the distance along a smooth curve rather than the straight-line distance between endpoints. For $y=f(x)$, a tiny segment has length approximately $\sqrt{(dx)^2+(dy)^2}$, leading to $\int_a^b\sqrt{1+[f\prime(x)]^2}dx$. For motion, total distance instead accumulates speed over time.
+    Arc length measures distance along a smooth curve, not the straight-line distance between its endpoints. For a differentiable graph $y=f(x)$ on $[a,b]$, a tiny change has horizontal component $dx$ and vertical component approximately $dy=f'(x)dx$. The Pythagorean theorem gives the small length $ds=\sqrt{1+[f'(x)]^2}dx$, leading to $L=\int_a^b\sqrt{1+[f'(x)]^2}dx$. Smoothness ensures the derivative and integral behave appropriately across the interval.
 
-    For a smooth graph, derive $y\prime$ and substitute into $L=\int_a^b\sqrt{1+(y\prime)^2}dx$. A constant slope $m$ gives length $(b-a)\sqrt{1+m^2}$. The integrand is the factor by which slope stretches each horizontal increment. For motion, distance uses the integral of speed over time. For example: Here $y\prime=2$, so the arc length is $\int_0^3\sqrt{1+2^2}dx=\int_0^3\sqrt5\,dx=3\sqrt5$. The straight line’s constant slope makes the integrand constant.
+    For $y=2x$ on $0\le x\le3$, the derivative is $2$, so $L=\int_0^3\sqrt5\,dx=3\sqrt5$. This matches the exact straight-line distance between $(0,0)$ and $(3,6)$, a useful check for a line. Curved graphs accumulate many short slanted segments, so their arc length exceeds the chord between endpoints.
 
-    Short straight pieces laid along a curve approximate its length. The slope makes each piece longer than its horizontal width. Do not confuse displacement, the endpoint change, with distance along the path. A smooth curve is required for the standard formula.
+    Do not integrate $1+|f'(x)|$; the horizontal and vertical changes combine by a square root of squares. Distance traveled along a motion path uses speed and time instead. AP questions ask you to set up or evaluate curve length, often for a derivative whose square simplifies.
 
-    Questions may provide $y\prime$ directly or ask for distance along a parametric motion path.
+    The derivative's square can simplify to a perfect square or a sum with a known antiderivative. Check endpoint units and whether the curve is smooth throughout; a cusp or vertical tangent may require splitting or a different parameterization.
   example:
-    prompt: "Find the arc length of $y=2x$ from $x=0$ to $x=3$."
+    prompt: "Find the arc length of $y=\\frac{2}{3}x^{3/2}$ from $x=0$ to $x=3$."
     solution: |-
-      Here $y\prime=2$, so the arc length is $\int_0^3\sqrt{1+2^2}dx=\int_0^3\sqrt5\,dx=3\sqrt5$. The straight line’s constant slope makes the integrand constant. The result is the distance along the line, which is greater than its horizontal change of 3 units. For a smooth graph, derive $y\prime$ and substitute into $L=\int_a^b\sqrt{1+(y\prime)^2}dx$. A constant slope $m$ gives length $(b-a)\sqrt{1+m^2}$. The integrand is the factor by which slope stretches each horizontal increment. For motion, distance uses the integral of speed over time.
+      Differentiate: $y'=\sqrt{x}$. The arc length is $L=\int_0^3\sqrt{1+x}\,dx$.
+
+      An antiderivative is $\frac23(1+x)^{3/2}$. Therefore $L=\frac23(4^{3/2}-1)=\frac23(8-1)=14/3$.
+
+      The derivative makes the radical equal to the square root of one plus x. The antiderivative evaluation uses the upper value four and lower value one inside the transformed power.
+
+      The transformed upper argument is four and the lower argument is one. Their three-halves powers are eight and one, respectively, which gives the stated exact length.
+
+      The curve has length $14/3$ units.
 videos: []
 practice:
   official:

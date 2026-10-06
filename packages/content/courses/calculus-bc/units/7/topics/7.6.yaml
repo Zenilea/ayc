@@ -8,17 +8,25 @@ keyIdeas:
   - "Antidifferentiation gives a general solution containing a constant."
 lesson:
   explanation: |-
-    A separable equation can be rearranged to put dependent-variable factors with $dy$ and independent-variable factors with $dx$. Integrate both sides to get a family of solutions. Check the result by differentiation and consider solutions lost if you divide by an expression that might be zero.
+    A separable differential equation can be rearranged so that expressions involving $y$ multiply $dy$ on one side and expressions involving $x$ multiply $dx$ on the other. Integrating both sides then gives an implicit or explicit family of solutions. For $dy/dx=g(x)h(y)$, the formal separation is $dy/h(y)=g(x)\,dx$, followed by integration. Values where $h(y)=0$ must be checked separately because dividing by $h(y)$ can discard constant solutions.
 
-    Separate $y$ and $x$ factors, integrate each side, and solve for $y$ only when possible. For $y\prime=xy$, $dy/y=x dx$ leads to $\ln|y|=x^2/2+C$, then $y=Ce^{x^2/2}$. Check constant solutions before dividing by a factor that could be zero, and retain domain restrictions from logarithms. For example: The constant solution $y=0$ satisfies the equation. For nonzero $y$, separate: $dy/y=x dx$. The logarithm step assumes the solution stays nonzero on the interval. The logarithm step assumes the solution stays nonzero on the interval.
+    For $dy/dx=xy$, separate as $dy/y=x\,dx$. Integrating gives $\ln|y|=x^2/2+C$, and exponentiating yields $y=Ce^{x^2/2}$, where the constant can absorb either sign. The zero solution is included when $C=0$, even though division by $y$ temporarily excluded it.
 
-    Sort the two variables into separate sides before integrating. Dividing by $y$ may hide the constant solution $y=0$; test excluded cases in the original equation.
+    Keep the variables attached to their differentials and include an integration constant after integrating. A classic mistake is to forget solutions lost by dividing by a factor that can be zero. On AP questions, expect a general solution, often implicit, and be prepared to check that it satisfies the original equation.
 
-    An AP solution should show separation, both antiderivatives, and the family constant.
+    After exponentiating, an implicit logarithmic relation can sometimes be left implicit if it is valid and clear. If division excluded a constant solution, substitute that candidate into the original equation rather than assuming the exponential family has captured it.
   example:
-    prompt: "Solve $dy/dx=xy$ for its general solutions."
+    prompt: "Find the general solution to $dy/dx=2xy$."
     solution: |-
-      The constant solution $y=0$ satisfies the equation. For nonzero $y$, separate: $dy/y=x dx$. Integrating gives $\ln|y|=x^2/2+C$. Exponentiating produces $y=Ce^{x^2/2}$ for nonzero $C$. Allowing $C=0$ includes the constant solution as well. Differentiating this family verifies the equation. Separate $y$ and $x$ factors, integrate each side, and solve for $y$ only when possible. For $y\prime=xy$, $dy/y=x dx$ leads to $\ln|y|=x^2/2+C$, then $y=Ce^{x^2/2}$. Check constant solutions before dividing by a factor that could be zero, and retain domain restrictions from logarithms.
+      Separate the variables: $dy/y=2x\,dx$. Integrating gives $\ln|y|=x^2+C$.
+
+      Exponentiate both sides to get $|y|=e^C e^{x^2}$. Absorb the sign and positive factor into an arbitrary constant $C$, giving $y=Ce^{x^2}$.
+
+      Exponentiating converts the logarithmic relation to an exponential family. Substitution into the differential equation confirms that differentiating this family multiplies it by 2x.
+
+      The constant family includes the zero function, which also satisfies the equation directly. Every nonzero member has the same derivative-to-value ratio.
+
+      This family, including $C=0$, is the general solution.
 videos: []
 practice:
   official:

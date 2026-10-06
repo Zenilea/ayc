@@ -8,17 +8,23 @@ keyIdeas:
   - "If $f$ is continuous, $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$."
 lesson:
   explanation: |-
-    An accumulation function assigns each input the net area accumulated from a fixed starting point. For continuous $f$, the Fundamental Theorem gives $G\prime(x)=f(x)$ when $G(x)=\int_a^x f(t)dt$. The integration variable is a placeholder, while the upper limit controls the output.
+    An accumulation function stores the signed area collected from a fixed starting point to a moving endpoint. For a continuous rate $f$, define $G(x)=\int_a^x f(t)\,dt$. The Fundamental Theorem of Calculus says $G'(x)=f(x)$: the rate of change of accumulated area at $x$ is the current height of the integrand. The variable $t$ is a dummy variable of integration, while $x$ determines where accumulation stops.
 
-    The integration variable is a dummy variable, so $t$ may be replaced by any unused letter. If the upper limit is a function $h(x)$, the chain rule version is $\frac{d}{dx}\int_a^{h(x)}f(t)dt=f(h(x))h\prime(x)$. Continuity of $f$ near the changing bound justifies the direct evaluation. For example: The integrand $t^2+2$ is continuous. By the Fundamental Theorem, $G\prime(x)=x^2+2$. For a squared upper bound, the chain rule contributes its derivative as an extra factor. For a squared upper bound, the chain rule contributes its derivative as an extra factor.
+    For instance, if $G(x)=\int_2^x (t^2+1)\,dt$, then $G'(x)=x^2+1$, and $G(2)=0$ because no interval has yet accumulated. This theorem gives a derivative without first evaluating the integral. If instead the upper endpoint is a function $h(x)$, the chain rule adds a factor: $\frac{d}{dx}\int_a^{h(x)}f(t)\,dt=f(h(x))h'(x)$ when $f$ is continuous.
 
-    A trip meter accumulates the current rate as time moves forward; its instantaneous change equals the current rate. The derivative is the integrand evaluated at the upper limit, not the accumulated value itself.
+    Keep the integration variable and outside variable distinct until applying the theorem. A common error is to forget the chain-rule factor for a changing endpoint or to treat a lower endpoint as fixed when it depends on $x$. AP items often ask for a derivative or tangent line to an accumulation function defined by an integral, sometimes with a composite endpoint.
 
-    Questions commonly give an integral-defined function and ask for its derivative or tangent slope.
+    The lower endpoint can also move. In that case, its contribution is subtracted and multiplied by the derivative of that endpoint: for H(x)=integral from x to 3 of f(t)dt, H prime equals negative f(x). This sign follows from reversing the limits.
   example:
-    prompt: "Let $G(x)=\\int_1^x(t^2+2)dt$. Find $G\\prime(3)$."
+    prompt: "Let $G(x)=\\int_1^{x^2}(t^3+2)\\\\,dt$. Find $G'(2)$."
     solution: |-
-      The integrand $t^2+2$ is continuous. By the Fundamental Theorem, $G\prime(x)=x^2+2$. Substitute $x=3$ to get $G\prime(3)=9+2=11$. The variable $t$ is only a placeholder inside the integral. The changing input is $x$, so the derivative is the integrand evaluated at 3. The integration variable is a dummy variable, so $t$ may be replaced by any unused letter. If the upper limit is a function $h(x)$, the chain rule version is $\frac{d}{dx}\int_a^{h(x)}f(t)dt=f(h(x))h\prime(x)$. Continuity of $f$ near the changing bound justifies the direct evaluation.
+      The upper limit depends on $x$, so use the Fundamental Theorem together with the chain rule. The derivative is $G'(x)=((x^2)^3+2)(2x)$.
+
+      At $x=2$, the integrand evaluated at the endpoint is $2^6+2=66$, and the endpoint derivative is $4$. Thus $G'(2)=66(4)=264$.
+
+      The inner expression must be evaluated at the entire upper endpoint before multiplying by its derivative. This is the chain rule contribution from the changing limit, not a second integral calculation.
+
+      The requested derivative is $264$.
 videos: []
 practice:
   official:

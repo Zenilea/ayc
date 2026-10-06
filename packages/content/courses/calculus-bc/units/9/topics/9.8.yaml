@@ -8,17 +8,23 @@ keyIdeas:
   - "The idea of finding area extends from rectangular to polar coordinates."
 lesson:
   explanation: |-
-    Polar area comes from thin sectors. A sector with radius $r$ and small angle $d\theta$ has area about $\frac12r^2d\theta$, so a region traced from $\alpha$ to $\beta$ has area $\frac12\int_\alpha^\beta r^2d\theta$. Choose bounds that trace the region exactly once.
+    A polar curve gives distance from the origin as a function of angle. A thin sector between $\theta$ and $\theta+d\theta$ has area approximately $\frac12 r^2d\theta$, leading to the polar area formula $A=\frac12\int_\alpha^\beta r^2d\theta$. Choose bounds that trace the desired region exactly once. If the radius is negative, the plotted point lies in the opposite direction, so inspect the curve to ensure the angular interval describes the intended region.
 
-    The sector formula $A=\frac12r^2\theta$ explains the integral $\frac12\int r^2d\theta$. Find angles where the curve reaches the pole or intersects itself, then choose bounds that trace just the intended region. A full circle swept more than once must not be counted twice. For example: Use $A=\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta)^2d\theta=2\int_{-\pi/2}^{\pi/2}\cos^2\theta d\theta$. Since $\int\cos^2\theta d\theta=\theta/2+\sin(2\theta)/4$, evaluating gives $2(\pi/2)=\pi$. Use radian measure because the sector-area formula is derived for radians. With theta in radians, a circle sector uses half the radius squared times its angle.
+    For the circle $r=2$ traced once from $0$ to $2\pi$, area is $\frac12\int_0^{2\pi}4d\theta=4\pi$, matching the familiar circle formula. A loop or petal may be traced over a shorter interval, often between consecutive zeros of $r$.
 
-    Like slices for a circle, narrow wedges fit together to fill the polar region. Do not use $\int r\,d\theta$ for area. The squared radius and factor of one half come from sector area.
+    The common mistake is using $\pi r^2$ directly with polar bounds or doubling an interval that already traces both sides. Sketch zeros and symmetry before integrating. AP questions ask for the area of a polar loop, a sector-like region, or a region bounded by one polar curve over specified angular limits.
 
-    A typical question asks for one loop, so selecting correct angular bounds is central.
+    The factor one half is already built into the polar sector formula. A region swept through a full angle can still have repeated tracing, so use the smallest interval that covers the intended loop exactly once.
   example:
-    prompt: "Find the area of one loop traced by $r=2\\cos\\theta$ for $-\\pi/2\\le\\theta\\le\\pi/2$."
+    prompt: "Find the area inside one loop of $r=2\\sin\\theta$ for $0\\le\\theta\\le\\pi$."
     solution: |-
-      Use $A=\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta)^2d\theta=2\int_{-\pi/2}^{\pi/2}\cos^2\theta d\theta$. Since $\int\cos^2\theta d\theta=\theta/2+\sin(2\theta)/4$, evaluating gives $2(\pi/2)=\pi$. The chosen interval traces the circle once, so its area is $\pi$ square units. The sector formula $A=\frac12r^2\theta$ explains the integral $\frac12\int r^2d\theta$. Find angles where the curve reaches the pole or intersects itself, then choose bounds that trace just the intended region. A full circle swept more than once must not be counted twice.
+      The curve meets the pole at both endpoints, and this interval traces its upper circular loop once. Apply the polar area formula: $A=\frac12\int_0^\pi(2\sin\theta)^2d\theta=2\int_0^\pi\sin^2\theta,d\theta$.
+
+      Since the integral of $\sin^2\theta$ over $[0,\pi]$ is $\pi/2$, the area is $\pi$.
+
+      Squaring the radius produces four sine-squared, and the one-half sector factor leaves two times the integral. The loop is traced once between consecutive pole crossings.
+
+      The loop encloses $\pi$ square units.
 videos: []
 practice:
   official:

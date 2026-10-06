@@ -8,17 +8,27 @@ keyIdeas:
   - "The integral of the velocity vector gives displacement; the integral of speed gives distance traveled."
 lesson:
   explanation: |-
-    For planar motion, the derivative of position is velocity and the derivative of velocity is acceleration. Speed is the magnitude of velocity. Integrating the velocity vector gives displacement, while integrating its magnitude gives total distance. Component calculations preserve direction and make units visible.
+    For planar motion, position $\mathbf r(t)=\lang\le x(t),y(t)\rang\le$ locates the particle. Velocity $\mathbf v(t)=\mathbf r'(t)$ gives component rates and direction; speed is $|\mathbf v(t)|=\sqrt{x'(t)^2+y'(t)^2}$; acceleration is $\mathbf a(t)=\mathbf v'(t)$. Integrating velocity over time gives displacement, while integrating speed gives total distance traveled along the path.
 
-    Velocity is $\mathbf r\prime(t)$, acceleration is $\mathbf v\prime(t)$, and speed is $\sqrt{v_x^2+v_y^2}$. Displacement is the componentwise velocity integral, while distance is the speed integral. For a path that reverses, displacement vectors may cancel but distance continues accumulating. For example: Displacement is the componentwise integral: $\int_0^1\langle1,2t\rangle dt=\langle1,1\rangle$ meters. At $t=1$, velocity is $\langle1,2\rangle$ meters per second, so speed is $\sqrt{1^2+2^2}=\sqrt5$ meters per second.
+    If $\mathbf v(t)=\lang\le t,2t\rang\le$ for $0\le t\le1$, displacement is $\lang\le1/2,1\rang\le$. Speed is $\sqrt5t$ on this interval, so distance is $\sqrt5/2$. The displacement magnitude is also $\sqrt5/2$ here because the velocity direction stays fixed; curved paths generally have greater traveled distance than the magnitude of net displacement.
 
-    Two perpendicular motion components combine like the legs of a right triangle for speed, while distance adds the length of each small movement. The magnitude of the net displacement is not necessarily the total distance if the particle changes direction.
+    Do not confuse a vector displacement with scalar distance or use the magnitude of the integral when the question asks for path length. AP questions often ask for position from velocity and initial data, instantaneous speed, or accumulated distance with units and interpretation.
 
-    Expect separate requests for vector displacement, scalar speed, and total distance.
+    If velocity changes direction, distance remains positive because the component rates are squared inside the speed. Position at a later time requires integrating each component and then adding the starting location.
+
+    Distance is the integral of the speed magnitude, which may require a nontrivial integral even when both displacement components are simple. The magnitude of displacement gives only the straight-line separation from start to finish.
   example:
-    prompt: "A particle has velocity $\\mathbf v(t)=\\langle1,2t\\rangle$ meters per second for $0\\le t\\le1$. Find its displacement vector and speed at $t=1$."
+    prompt: "A particle has velocity $\\mathbf v(t)=lang\\le1,2t\\rang\\le$ on $0\\le t\\le2$. Find its displacement and total distance traveled."
     solution: |-
-      Displacement is the componentwise integral: $\int_0^1\langle1,2t\rangle dt=\langle1,1\rangle$ meters. At $t=1$, velocity is $\langle1,2\rangle$ meters per second, so speed is $\sqrt{1^2+2^2}=\sqrt5$ meters per second. Displacement is a vector; speed is the nonnegative magnitude of the instantaneous velocity. Velocity is $\mathbf r\prime(t)$, acceleration is $\mathbf v\prime(t)$, and speed is $\sqrt{v_x^2+v_y^2}$. Displacement is the componentwise velocity integral, while distance is the speed integral. For a path that reverses, displacement vectors may cancel but distance continues accumulating.
+      Integrating each component gives displacement $\int_0^2\mathbf v(t)dt=\lang\le2,4\rang\le$.
+
+      The speed is $\sqrt{1+4t^2}$, so distance is $\int_0^2\sqrt{1+4t^2}\,dt$. Using $u=2t$, this equals $\frac12\int_0^4\sqrt{1+u^2}\,du$.
+
+      The speed stays positive over the interval, and its antiderivative is evaluated at the two time limits. Displacement remains a vector because its direction components are retained.
+
+      The exact expression is positive and measures the curved path length. The displacement vector instead records the net change in horizontal and vertical coordinates.
+
+      Evaluation gives $\sqrt{17}+\frac14\ln(4+\sqrt{17})$ units of distance; displacement is $\lang\le2,4\rang\le$ units.
 videos: []
 practice:
   official:

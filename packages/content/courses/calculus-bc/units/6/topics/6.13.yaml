@@ -8,17 +8,23 @@ keyIdeas:
   - "Improper integrals are evaluated as limits of definite integrals."
 lesson:
   explanation: |-
-    An improper integral has an infinite bound or an unbounded integrand. Define it as a limit of proper integrals. A finite limit means convergence; an infinite or nonexistent limit means divergence. For an interior discontinuity, split the integral and check both one-sided limits.
+    An improper integral has either an infinite interval or an integrand that becomes unbounded at an endpoint or inside the interval. It is defined through a limit, not by substituting infinity into an antiderivative. For an infinite upper bound, $\int_a^\infty f(x)\,dx$ means $\lim_{b\to\infty}\int_a^b f(x)\,dx$. The integral converges if this limit is finite; otherwise it diverges. If a vertical asymptote occurs at an endpoint, approach it from within the interval. A singularity inside requires splitting the integral there and checking both one-sided limits.
 
-    For an infinite endpoint, define $\int_a^\infty f(x)dx=\lim_{b\to\infty}\int_a^b f(x)dx$. At a vertical asymptote $c$, split into one-sided limits at $c$; both must converge for the integral to converge. For instance, $\int_1^\infty x^{-p}dx$ converges exactly when $p>1$. For example: Replace infinity with $b$ and take a limit: $\lim_{b	o\infty}\int_1^b x^{-2}dx$. An antiderivative is $-1/x$, so this becomes $\lim_{b	o\infty}(1-1/b)=1$. At an interior asymptote, keep the two one-sided limits separate. At an interior asymptote, keep the two one-sided limits separate.
+    For $p>1$, $\int_1^\infty x^{-p}\,dx=\lim_{b\to\infty}[(x^{1-p})/(1-p)]_1^b=1/(p-1)$; when $p=1$, the logarithm grows without bound. Every improper piece must converge for the full integral to converge.
 
-    Approach an open endpoint more and more closely without treating it as an ordinary input. Do not substitute infinity as a number or integrate straight through a vertical asymptote.
+    Do not cancel divergent pieces from opposite sides or treat an infinite bound as an ordinary number. State the limiting process before evaluating, especially when the antiderivative has a singular endpoint. AP questions ask you to classify convergence or divergence and support the result with a limit calculation.
 
-    AP questions require a limit and a conclusion of convergence or divergence, not a formal plug-in of infinity.
+    For a singularity at c inside the interval, write separate limits from the left and right. The improper integral exists only if both one-sided integrals converge; cancellation between opposite infinities does not define the usual integral.
   example:
-    prompt: "Determine whether $\\int_1^\\infty1/x^2dx$ converges and find its value if it does."
+    prompt: "Determine whether $\\int_1^\\infty 1/x^2\\\\,dx$ converges, and evaluate it if it does."
     solution: |-
-      Replace infinity with $b$ and take a limit: $\lim_{b	o\infty}\int_1^b x^{-2}dx$. An antiderivative is $-1/x$, so this becomes $\lim_{b	o\infty}(1-1/b)=1$. The finite limit shows convergence, and the value is 1. The infinite bound is handled through a limit rather than direct substitution. At a vertical asymptote $c$, split into one-sided limits at $c$; both must converge for the integral to converge. For instance, $\int_1^\infty x^{-p}dx$ converges exactly when $p>1$.
+      Replace the infinite endpoint by a variable bound: $\int_1^\infty x^{-2}\,dx=\lim_{b\to\infty}\int_1^b x^{-2}\,dx$.
+
+      An antiderivative is $-1/x$, so the truncated value is $1-1/b$. Its limit as $b$ grows without bound is $1$.
+
+      The limit is taken after evaluating the finite integral, and the term one over b vanishes as b grows. This finite endpoint limit is the criterion for convergence in this case.
+
+      The improper integral converges to $1$.
 videos: []
 practice:
   official:

@@ -8,17 +8,25 @@ keyIdeas:
   - "If the terms do approach 0, the test is inconclusive."
 lesson:
   explanation: |-
-    The nth term test for divergence checks the limit of the individual terms. If $a_n$ does not approach zero, then the partial sums cannot settle, so the series diverges. If $a_n$ does approach zero, the test gives no conclusion; another test is needed to decide convergence.
+    The nth-term test gives a quick way to prove divergence. If a series $\sum a_n$ converges, its terms must approach zero, because $a_n=S_n-S_{n-1}$ and both partial sums approach the same limit. Therefore, if $\lim_{n\to\infty}a_n$ is nonzero, infinite, or does not exist, the series diverges. When the term limit is zero, the test says nothing about convergence; another method is needed.
 
-    The necessary condition for convergence is $\lim a_n=0$. If this limit is nonzero, infinite, or nonexistent, divergence follows immediately. If it is zero, compare with a known series or use another convergence test; the harmonic series demonstrates why the zero limit alone is insufficient. For example: The individual term limit is $\lim_{n\to\infty}n/(n+1)=1$, not zero. A convergent series must have terms approaching zero, so this series diverges by the nth term test.
+    For $\sum n/(n+1)$, the terms approach $1$, not zero, so the series diverges immediately. By contrast, the harmonic terms $1/n$ approach zero, yet their series diverges, showing why the converse claim is false. The test concerns the limit of the term itself, not the value of a partial sum.
 
-    A growing pile cannot settle if every new addition remains large. But tiny additions can still add up forever. A zero term limit is necessary but not sufficient for convergence. Never report convergence from this test alone.
+    A frequent error is declaring a series convergent because its terms tend to zero. Write “inconclusive” when the limit is zero, then select a suitable comparison, integral, alternating, or ratio test. AP questions often include a deceptively simple term limit and ask what conclusion it permits.
 
-    A multiple-choice distractor often claims convergence merely because the terms approach zero.
+    The necessary condition follows by subtracting consecutive partial sums: a sub n equals S sub n minus S sub n minus one. When both partial sums approach the same finite limit, their difference must approach zero.
   example:
-    prompt: "Use the nth term test to determine whether $\\sum_{n=1}^{\\infty} n/(n+1)$ converges."
+    prompt: "Use the nth-term test to classify $\\sum_{n=1}^\\infty (2n+1)/(n+3)$."
     solution: |-
-      The individual term limit is $\lim_{n\to\infty}n/(n+1)=1$, not zero. A convergent series must have terms approaching zero, so this series diverges by the nth term test. This test can establish divergence here because the necessary condition fails. If the term limit had been zero, the test would have been inconclusive. If it is zero, compare with a known series or use another convergence test; the harmonic series demonstrates why the zero limit alone is insufficient.
+      Compute the term limit: $\lim_{n\to\infty}(2n+1)/(n+3)=2$, by comparing leading coefficients.
+
+      A convergent series must have terms approaching zero. Since these terms approach $2$, the necessary condition fails.
+
+      The term limit is computed from the highest-degree coefficients. Since it is not zero, the series fails a necessary condition regardless of any cancellation pattern.
+
+      The nth term test proves divergence without determining how the partial sums behave in detail. A nonzero term limit is already enough to rule out convergence.
+
+      The series diverges by the nth-term test.
 videos: []
 practice:
   official:

@@ -8,17 +8,21 @@ keyIdeas:
   - "Slope fields show the behavior of solutions to first-order equations."
 lesson:
   explanation: |-
-    A slope field places a short segment at selected points, with slope given by the differential equation there. Calculate the slope at grid points, then draw segments with matching steepness and direction. Solution curves follow these local directions and should not cross where the equation assigns a unique slope.
+    A slope field is a grid of short line segments showing the derivative prescribed by a first-order differential equation at selected points. For $y'=F(x,y)$, calculate $F(x,y)$ at each grid point and draw a segment with that slope. Points with the same slope form isoclines; a row or curve of zero slopes often signals where solution curves have horizontal tangents. A solution curve should follow the nearby segment directions as it passes through the field.
 
-    At each grid point, evaluate the right side of $y\prime=f(x,y)$; that number is the segment slope. A zero makes a horizontal segment, a positive value tilts upward, and a negative value tilts downward. Equal slopes along a row or column reveal structure in the equation and help you trace solution curves. For example: Substitute into $y\prime=x-y$. At $(0,0)$ the slope is 0, so the segment is horizontal.
+    For the equation $y'=x-y$, the point $(1,1)$ has slope $0$, while $(1,0)$ has slope $1$. At $(0,1)$ the slope is $-1$. These values help establish the local direction without solving the equation. A steep positive segment means rapid increase with respect to $x$, while a negative segment means decrease.
 
-    Picture tiny arrows painted on a map, guiding the direction of a path at every location. For an equation such as $y\prime=x-y$, slope depends on both coordinates, not just $y$.
-
-    An AP item may ask for selected segment slopes and a solution curve through an initial point.
+    Do not connect segments into one guessed curve before checking their slopes at each position. The field gives local information, so solution curves cannot cross at a point where a unique slope is assigned. AP tasks may ask for a slope field from an equation, identify which sketch matches, or draw a solution through an initial point.
   example:
-    prompt: "For $y\\prime=x-y$, find slopes at $(0,0)$, $(0,2)$, and $(2,0)$."
+    prompt: "For $y'=y-x$, give the slope at $(0,2)$, $(1,1)$, and $(2,0)$, and describe the segment direction at each point."
     solution: |-
-      Substitute into $y\prime=x-y$. At $(0,0)$ the slope is 0, so the segment is horizontal. At $(0,2)$ the slope is -2, a downward segment. At $(2,0)$ the slope is 2, an upward segment. These local directions help sketch curves but do not alone determine their full paths. A zero makes a horizontal segment, a positive value tilts upward, and a negative value tilts downward. Equal slopes along a row or column reveal structure in the equation and help you trace solution curves.
+      Evaluate $y-x$ at each coordinate. At $(0,2)$ the slope is $2$, so draw a steep rising segment. At $(1,1)$ it is $0$, giving a horizontal mark.
+
+      At $(2,0)$ the slope is $-2$, so the segment falls steeply from left to right. These are local directions only; they do not specify the entire solution curve.
+
+      A slope is read as rise over run from left to right. The last negative value therefore means the short segment descends, while the middle zero value is level.
+
+      The three slopes are $2$, $0$, and $-2$, respectively.
 videos: []
 practice:
   official:

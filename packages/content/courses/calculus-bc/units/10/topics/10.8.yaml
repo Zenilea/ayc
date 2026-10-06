@@ -8,17 +8,25 @@ keyIdeas:
   - "A limit below 1 gives convergence, above 1 divergence; equal to 1 is inconclusive."
 lesson:
   explanation: |-
-    The ratio test studies $L=\lim_{n\to\infty}|a_{n+1}/a_n|$. If $L<1$, the series converges absolutely; if $L>1$ or is infinite, it diverges. When $L=1$, the test is inconclusive. It is especially helpful when factorials, powers, or products simplify in consecutive-term ratios.
+    The ratio test examines how quickly successive term magnitudes change. For a series with nonzero terms, compute $L=\lim_{n\to\infty}|a_{n+1}/a_n|$. If $L<1$, terms eventually shrink geometrically enough for absolute convergence. If $L>1$ or is infinite, terms do not approach zero, so the series diverges. If $L=1$, the test is inconclusive and another test is required.
 
-    For factorial terms, cancel before taking the limit: with $a_n=2^n/n!$, $a_{n+1}/a_n=2/(n+1)\to0$. A limit below 1 gives absolute convergence; a limit above 1 or infinity gives divergence. A limit of exactly 1 tells you nothing. For example: Let $a_n=2^n/n!$. Then $|a_{n+1}/a_n|=[2^{n+1}/(n+1)!]/[2^n/n!]=2/(n+1)$. A ratio below one makes later magnitudes shrink like a geometric sequence, which explains absolute convergence. A ratio below one makes later magnitudes shrink like a geometric sequence, which explains absolute convergence.
+    For $a_n=3^n/n!$, the ratio is $3/(n+1)$, which approaches zero. Since zero is below one, the series converges absolutely. Factorials often make the ratio test effective because $(n+1)!$ simplifies against $n!$.
 
-    The ratio measures how much of each term remains in the next one. A lasting fraction below 1 signals rapid shrinkage. If the ratio limit is 1, neither convergence nor divergence follows from this test.
+    A classic mistake is treating a ratio limit of one as evidence of divergence or convergence; it gives no conclusion. Keep absolute values around the ratio and simplify before taking the limit. AP questions ask for the ratio limit and classification, often with factorials, exponentials, or powers raised to $n$.
 
-    The ratio test is especially efficient when the next term differs by a simple factor.
+    For a ratio limit below one, the comparison eventually behaves like a geometric series with ratio less than one. This is why the conclusion is absolute convergence, including for signed terms.
+
+    For a power series, the ratio often contains the variable distance from the center and produces a condition of the form absolute value less than a number. That number is the radius; endpoints remain a separate question.
   example:
-    prompt: "Use the ratio test on $\\sum_{n=1}^{\\infty}2^n/n!$."
+    prompt: "Apply the ratio test to classify $\\sum_{n=1}^\\infty n/4^n$."
     solution: |-
-      Let $a_n=2^n/n!$. Then $|a_{n+1}/a_n|=[2^{n+1}/(n+1)!]/[2^n/n!]=2/(n+1)$. Its limit is 0, which is less than 1. Therefore the ratio test shows the series converges absolutely. The factorial simplifies through $(n+1)!=(n+1)n!$, which is why this test is convenient here. For factorial terms, cancel before taking the limit: with $a_n=2^n/n!$, $a_{n+1}/a_n=2/(n+1)\to0$. A limit below 1 gives absolute convergence; a limit above 1 or infinity gives divergence. A limit of exactly 1 tells you nothing.
+      Let $a_n=n/4^n$. The ratio of successive magnitudes is $|a_{n+1}/a_n|=((n+1)/4^{n+1})/(n/4^n)=((n+1)/n)/4$.
+
+      As $n$ grows, $(n+1)/n$ approaches $1$, so the ratio limit is $1/4$. This is less than one, and the ratio test proves absolute convergence.
+
+      The ratio approaches one quarter because the factor involving n approaches one. A limit strictly below one gives absolute convergence even though all terms here are positive.
+
+      The series converges absolutely.
 videos: []
 practice:
   official:
