@@ -167,8 +167,8 @@
       },
       {
         "key": "B",
-        "text": "make carrying capacity infinite",
-        "rationale": "Not quite: Disease mortality constrains population size."
+        "text": "disease has no effect on carrying capacity because it is density independent",
+        "rationale": "Not quite: Disease transmission often increases with density and can lower sustainable population size."
       },
       {
         "key": "C",
@@ -258,7 +258,7 @@
         "criterion": "Identifies early exponential growth.",
         "scoringNotes": {
           "acceptable": [
-            "Early exponential growth."
+            "The early counts multiply by roughly the same factor over equal time intervals."
           ],
           "unacceptable": [
             "For the sample example, energy cycles through the food web and is reused by producers."
@@ -270,7 +270,7 @@
         "criterion": "Explains sugar depletion limits growth.",
         "scoringNotes": {
           "acceptable": [
-            "Sugar depletion limits growth."
+            "With less sugar available, fewer cells can keep dividing at the earlier pace."
           ],
           "unacceptable": [
             "For the sample example, energy cycles through the food web and is reused by producers."
@@ -328,7 +328,7 @@
         "criterion": "Explains scarce sites increase competition or limit reproduction.",
         "scoringNotes": {
           "acceptable": [
-            "Scarce sites increase competition or limit reproduction."
+            "With too few nesting places, pairs compete and some may fail to reproduce."
           ],
           "unacceptable": [
             "For the bird population has example, energy cycles through the food web and is reused by producers."
@@ -554,54 +554,172 @@
     "id": "biology-8.3-q16",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A bird population gains individuals through births and immigration and loses individuals through deaths and emigration. In one year, researchers record 35 births, 12 deaths, 4 immigrants, and 9 emigrants. (a) Identify the two processes that add individuals. (b) Describe the direction of the net population change. (c) Calculate the net change. (d) Explain why this one-year change does not identify the population’s carrying capacity.",
+    "stem": "Researchers tracked a bird population at four wetlands over one year. Counts include individuals present at the start and end of the year; births, deaths, immigration, and emigration were recorded during the interval.\n\n| Wetland | Starting count | Births | Deaths | Immigrants | Emigrants | Ending count |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| A | 120 | 35 | 12 | 4 | 9 | 138 |\n| B | 95 | 18 | 20 | 7 | 3 | 97 |\n| C | 160 | 22 | 16 | 3 | 11 | 158 |\n| D | 80 | 14 | 5 | 8 | 2 | 95 |\n\n(a) Identify the wetland with the greatest number of births. (b) Identify the wetland where the population decreased. (c) Calculate the net change at Wetland A from its recorded flows. (d) Explain why these one-year observations do not establish the carrying capacity of any wetland.",
     "frqType": "analyze-data",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies births and immigration as processes that add individuals.",
+        "criterion": "(a) Identifies Wetland A as having the greatest number of births.",
         "scoringNotes": {
           "acceptable": [
-            "Births and immigration add birds."
+            "Wetland A recorded 35 births, more than the other sites."
           ],
           "unacceptable": [
-            "Deaths and emigration add birds to the population."
+            "Wetland D had the most births because it ended with the fewest birds."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Describes the population as increasing because additions exceed losses.",
+        "criterion": "(b) Identifies Wetland C as the site where population size decreased.",
         "scoringNotes": {
           "acceptable": [
-            "The population increases because 39 additions exceed 21 losses."
+            "The count at C fell from 160 to 158."
           ],
           "unacceptable": [
-            "The population decreases because 21 losses exceed 39 additions."
+            "Wetland B decreased because it had more deaths than births."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Calculates a net increase of 18 birds: 35 − 12 + 4 − 9.",
+        "criterion": "(c) Calculates a net increase of 18 birds at Wetland A.",
         "scoringNotes": {
           "acceptable": [
-            "35 − 12 + 4 − 9 = 18 more birds."
+            "The recorded flows give 35 + 4 − 12 − 9 = 18 additional birds."
           ],
           "unacceptable": [
-            "35 + 12 + 4 + 9 = 60 birds added."
+            "Wetland A gained 60 because all four flows should be added."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that carrying capacity depends on long-term resource limits, not one year’s net change.",
+        "criterion": "(d) Explains that a single annual interval does not reveal a long-term population limit set by resources.",
         "scoringNotes": {
           "acceptable": [
-            "One year’s growth does not show the long-term limit set by resources."
+            "Carrying capacity needs longer-term evidence about the resources that can support the population."
           ],
           "unacceptable": [
-            "Carrying capacity is the number of births measured in that year."
+            "The ending count is the carrying capacity because it was measured last."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "biology-8.3-q17",
+    "topicId": "8.3",
+    "kind": "frq",
+    "stem": "A field team investigates whether nesting-box availability affects the number of young fledged by a cavity-nesting bird species. Boxes can be installed at randomly selected forest plots, and fledglings can be counted at the end of the season. (a) Identify the independent and dependent variables. (b) Describe an appropriate comparison group and one variable to hold constant. (c) Predict the effect of adding boxes if nest sites are limiting. (d) Explain why plots should be assigned to treatments randomly.",
+    "frqType": "scientific-investigation",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "(a) Identifies box availability or density as the manipulated variable and fledgling count as the response.",
+        "scoringNotes": {
+          "acceptable": [
+            "Change the number of boxes and record how many young leave nests."
+          ],
+          "unacceptable": [
+            "Use fledgling count as the factor assigned to each plot."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Describes plots without added boxes as a control and names a relevant fixed condition.",
+        "scoringNotes": {
+          "acceptable": [
+            "Keep plot area similar while comparing with plots that receive no new boxes."
+          ],
+          "unacceptable": [
+            "Compare forests of different sizes and do not record their original nest supply."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Predicts more fledglings in plots receiving added boxes if nesting sites limit reproduction.",
+        "scoringNotes": {
+          "acceptable": [
+            "If nest cavities are scarce, providing more should allow additional pairs to raise young."
+          ],
+          "unacceptable": [
+            "Additional boxes should reduce fledgling counts because the birds have more choices."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains random assignment reduces systematic preexisting differences between treatment groups.",
+        "scoringNotes": {
+          "acceptable": [
+            "Random placement makes it less likely that one group starts with more suitable habitat."
+          ],
+          "unacceptable": [
+            "Random assignment guarantees that every plot has identical trees and food."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "biology-8.3-q18",
+    "topicId": "8.3",
+    "kind": "frq",
+    "stem": "A population of pond snails is monitored for one season. Researchers record births and losses in three enclosures with equal starting populations.\n\n| Enclosure | Start | Births | Deaths | End |\n| --- | ---: | ---: | ---: | ---: |\n| X | 80 | 24 | 12 | 92 |\n| Y | 80 | 16 | 20 | 76 |\n| Z | 80 | 20 | 20 | 80 |\n\n(a) Identify the enclosure with the greatest ending population. (b) Describe the size change in enclosure Z. (c) Calculate the net change in enclosure Y. (d) Explain why equal starting populations do not guarantee equal population sizes after the season.",
+    "frqType": "analyze-data",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "(a) Identifies enclosure X as having the greatest ending count.",
+        "scoringNotes": {
+          "acceptable": [
+            "X ends with 92 snails, more than Y or Z."
+          ],
+          "unacceptable": [
+            "Enclosure Y is largest because its death count is greatest."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) States that enclosure Z has no net change in population size.",
+        "scoringNotes": {
+          "acceptable": [
+            "Births and deaths there are both 20, leaving the count at 80."
+          ],
+          "unacceptable": [
+            "Z increases by 40 because births and deaths are both added."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates a decrease of 4 snails in enclosure Y.",
+        "scoringNotes": {
+          "acceptable": [
+            "Sixteen births offset only part of the 20 deaths, so the net is −4."
+          ],
+          "unacceptable": [
+            "Y gains 36 because 16 + 20 = 36."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that differences in births and deaths alter population size after the common starting point.",
+        "scoringNotes": {
+          "acceptable": [
+            "The groups experience different demographic outcomes during the season."
+          ],
+          "unacceptable": [
+            "Starting with equal counts forces their ending sizes to remain equal."
           ]
         }
       }
