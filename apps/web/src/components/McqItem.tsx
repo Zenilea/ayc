@@ -17,11 +17,10 @@ import {
 import { FlagForm } from './FlagForm';
 import {
   practiceOptionIndex,
-  shuffleOptions,
   type McqItemData,
   type McqReveal,
-  type ResumedAnswer,
-} from './practice-types';
+  type McqResumedAnswer,
+} from '@/lib/practice-types';
 
 /**
  * One multiple-choice item: pick an option, then see why the keyed one is right and
@@ -34,34 +33,25 @@ export function McqItem({
   onAnswered,
   onReported,
   keyboardShortcuts = false,
-  shuffleOnMount = false,
 }: {
   question: Located<McqItemData>;
-  resumed?: ResumedAnswer;
-  onAnswered: (id: string, correct: boolean) => void;
+  resumed?: McqResumedAnswer;
+  onAnswered: (id: string, outcome: { kind: 'mcq'; correct: boolean }) => void;
   onReported: () => void;
   keyboardShortcuts?: boolean;
-  shuffleOnMount?: boolean;
 }) {
   // A previously recorded answer is restored on load, so a reload does not silently
   // mark the item unanswered and let the student re-answer what they already did.
-  const restored =
-    resumed && resumed.correct !== null && resumed.reveal ? resumed : undefined;
   const [picked, setPicked] = useState<string | null>(
-    restored ? restored.answer : null,
+    resumed ? resumed.answer : null,
   );
   const [reveal, setReveal] = useState<McqReveal | null>(
-    restored?.reveal?.kind === 'mcq' ? restored.reveal : null,
+    resumed?.reveal ?? null,
   );
   const [saveState, setSaveState] = useState<SaveState>('saved');
-  const [displayOptions, setDisplayOptions] = useState(question.options);
+  const displayOptions = question.options;
   const [showAllExplanations, setShowAllExplanations] = useState(false);
   const [keyboardChoice, setKeyboardChoice] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!shuffleOnMount) return;
-    setDisplayOptions((current) => shuffleOptions(current));
-  }, [question.id, shuffleOnMount]);
 
   async function save(key: string) {
     setSaveState('saving');
@@ -74,7 +64,10 @@ export function McqItem({
     if (result?.reveal.kind === 'mcq') {
       setReveal(result.reveal);
       setSaveState('saved');
-      onAnswered(question.id, result.reveal.correct);
+      onAnswered(question.id, {
+        kind: 'mcq',
+        correct: result.reveal.correct,
+      });
     } else {
       setSaveState('failed');
     }

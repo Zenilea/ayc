@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { McqItem, type McqItemData } from './PracticeSet';
+import { McqItem } from './McqItem';
+import { shuffleOptions, type McqItemData } from '@/lib/practice-types';
 import { Button } from './ui/button';
 
 export type ReviewCardData = {
@@ -67,12 +68,12 @@ export function ReviewCard({
           <McqItem
             question={{
               ...question.item,
+              options: shuffleOptions(question.item.options, card.id),
               course: card.course,
               topicId: card.topicId,
             }}
-            onAnswered={(_id, correct) => setAnswered(correct)}
+            onAnswered={(_id, outcome) => setAnswered(outcome.correct)}
             onReported={() => undefined}
-            shuffleOnMount
           />
           {answered !== null && (
             <div className="mt-3 flex flex-wrap items-center gap-3">

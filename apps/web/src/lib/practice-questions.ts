@@ -3,7 +3,7 @@ import type {
   FrqGradeDisplay,
   PracticeQuestion,
   Reveal,
-} from '@/components/PracticeSet';
+} from '@/lib/practice-types';
 
 export type McqPracticeQuestion = Omit<
   Extract<PracticeQuestion, { kind: 'mcq' }>,

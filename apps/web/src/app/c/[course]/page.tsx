@@ -17,7 +17,7 @@ import {
   unitProgressFor,
 } from '@/lib/progress';
 import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
-import { PracticeTestLauncher } from '@/components/MockExam';
+import { PracticeTestLauncher } from '@/components/MockExamLauncher';
 import { Button } from '@/components/ui/button';
 import { selectFlashcardQueue } from '@/lib/flashcards';
 import { Breadcrumbs } from '@/components/Breadcrumbs';

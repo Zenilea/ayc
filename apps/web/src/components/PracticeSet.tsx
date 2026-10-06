@@ -2,53 +2,28 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import {
+  answerOutcomeFromResume,
+  shuffleOptions,
+  type FrqResumedAnswer,
+  type McqResumedAnswer,
+  type PracticeAnswerOutcome,
+  type PracticeQuestion,
+  type ResumedAnswer,
+  type McqItemData,
+  type FrqItemData,
+} from '@/lib/practice-types';
 import { McqItem } from './McqItem';
 import { FrqItem } from './FrqItem';
-import type {
-  PracticeQuestion,
-  ResumedAnswer,
-  McqItemData,
-  FrqItemData,
-} from './practice-types';
-export { McqItem } from './McqItem';
-export { shuffleOptions } from './practice-types';
-export type {
-  FrqGradeDisplay,
-  FrqItemData,
-  McqItemData,
-  PracticeQuestion,
-  ResumedAnswer,
-  Reveal,
-} from './practice-types';
 
-function optionRank(questionId: string, round: number, key: string): number {
-  const source = `${questionId}:${round}:${key}`;
-  let hash = 2166136261;
-  for (let index = 0; index < source.length; index++) {
-    hash = globalThis.Math.imul(hash ^ source.charCodeAt(index), 16777619);
-  }
-  return hash >>> 0;
+function resumedMcq(answer?: ResumedAnswer): McqResumedAnswer | undefined {
+  if (answer?.reveal.kind !== 'mcq') return undefined;
+  return { ...answer, reveal: answer.reveal };
 }
 
-function shuffleForRound(question: McqItemData, round: number): McqItemData {
-  if (round === 0) return question;
-  const options = [...question.options].sort(
-    (left, right) =>
-      optionRank(question.id, round, left.key) -
-      optionRank(question.id, round, right.key),
-  );
-  if (
-    options.every(
-      (option, index) => option.key === question.options[index]?.key,
-    )
-  ) {
-    const first = options.shift();
-    if (first) options.push(first);
-  }
-  return {
-    ...question,
-    options,
-  };
+function resumedFrq(answer?: ResumedAnswer): FrqResumedAnswer | undefined {
+  if (answer?.reveal.kind !== 'frq') return undefined;
+  return { ...answer, reveal: answer.reveal };
 }
 
 export function PracticeSet({
@@ -66,11 +41,13 @@ export function PracticeSet({
     () => new Map(resumed.map((item) => [item.questionId, item])),
     [resumed],
   );
-  const [answered, setAnswered] = useState<Record<string, boolean | null>>(
+  const [answered, setAnswered] = useState<
+    Record<string, PracticeAnswerOutcome>
+  >(
     // Seeded from the server so the counter matches what is already on record.
     () =>
       Object.fromEntries(
-        resumed.map((item) => [item.questionId, item.correct]),
+        resumed.map((item) => [item.questionId, answerOutcomeFromResume(item)]),
       ),
   );
   const [flagCount, setFlagCount] = useState(0);
@@ -95,10 +72,10 @@ export function PracticeSet({
   );
   const done = Object.keys(answered).length;
   const correct = Object.values(answered).filter(
-    (value) => value === true,
+    (value) => value.kind === 'mcq' && value.correct,
   ).length;
   const gradable = Object.values(answered).filter(
-    (value) => value !== null && value !== undefined,
+    (value) => value.kind === 'mcq',
   ).length;
   const currentQuestion = questions[activeIndex];
   const visible = (id: string) => !oneAtATime || currentQuestion?.id === id;
@@ -209,14 +186,21 @@ export function PracticeSet({
               <McqItem
                 key={`${question.id}-${round}`}
                 question={{
-                  ...shuffleForRound(question, round),
+                  ...question,
+                  options:
+                    round === 0
+                      ? question.options
+                      : shuffleOptions(
+                          question.options,
+                          `${question.id}:${round}`,
+                        ),
                   course,
                   topicId,
                 }}
-                resumed={roundResume.get(question.id)}
+                resumed={resumedMcq(roundResume.get(question.id))}
                 keyboardShortcuts={oneAtATime && keyboardShortcuts}
-                onAnswered={(id, correct) =>
-                  setAnswered((current) => ({ ...current, [id]: correct }))
+                onAnswered={(id, outcome) =>
+                  setAnswered((current) => ({ ...current, [id]: outcome }))
                 }
                 onReported={countReport}
               />
@@ -238,9 +222,12 @@ export function PracticeSet({
               <FrqItem
                 key={`${question.id}-${round}`}
                 question={{ ...question, course, topicId }}
-                resumed={roundResume.get(question.id)}
-                onAnswered={(id, correct) =>
-                  setAnswered((current) => ({ ...current, [id]: correct }))
+                resumed={resumedFrq(roundResume.get(question.id))}
+                onAnswered={(id) =>
+                  setAnswered((current) => ({
+                    ...current,
+                    [id]: { kind: 'frq' },
+                  }))
                 }
                 onReported={countReport}
               />

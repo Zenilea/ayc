@@ -12,9 +12,9 @@ import {
 } from '@/lib/mock-exam';
 import {
   MockExamLauncher,
-  MockExamTaker,
   PracticeTestLauncher,
-} from '@/components/MockExam';
+} from '@/components/MockExamLauncher';
+import { MockExamTaker } from '@/components/MockExamTaker';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';

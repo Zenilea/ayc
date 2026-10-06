@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { TopicList } from '@/components/TopicList';
 import { ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
-import { PracticeTestLauncher } from '@/components/MockExam';
+import { PracticeTestLauncher } from '@/components/MockExamLauncher';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { topicProgressFor } from '@/lib/progress';
 

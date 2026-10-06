@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Math } from './Math';
-import type { Reveal } from './practice-types';
+import type { Reveal } from '@/lib/practice-types';
 export type Located<T> = T & { course: string; topicId: string };
 export type SaveState = 'saving' | 'saved' | 'failed';
 

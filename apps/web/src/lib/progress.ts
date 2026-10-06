@@ -6,7 +6,14 @@ import {
   type AycDb,
 } from '@ayc/db';
 import { identity } from './auth';
-import type { UnitProgress } from '@/components/UnitPath';
+
+/** `value` is mastery (0 to 100); `started` counts topics with any answer. */
+export type UnitProgress = {
+  unit: number;
+  started: number;
+  total: number;
+  value: number;
+};
 
 /**
  * Topic mastery: distinct multiple-choice questions whose latest attempt is correct,

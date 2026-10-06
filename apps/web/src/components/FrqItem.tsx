@@ -15,10 +15,10 @@ import {
 import { FlagForm } from './FlagForm';
 import type {
   FrqGradeDisplay,
+  FrqResumedAnswer,
   FrqItemData,
-  ResumedAnswer,
   RubricCriterion,
-} from './practice-types';
+} from '@/lib/practice-types';
 
 /** A free-response item with rubric review and an optional AI grade for a saved answer. */
 export function FrqItem({
@@ -28,31 +28,29 @@ export function FrqItem({
   onReported,
 }: {
   question: Located<FrqItemData>;
-  resumed?: ResumedAnswer;
-  onAnswered: (id: string, correct: boolean | null) => void;
+  resumed?: FrqResumedAnswer;
+  onAnswered: (id: string) => void;
   onReported: () => void;
 }) {
   const [draft, setDraft] = useState(resumed?.answer ?? '');
   // A completed AI grade restores with its rubric; saved drafts stay closed until checked.
-  const [revealed, setRevealed] = useState(Boolean(resumed?.grade));
+  const [revealed, setRevealed] = useState(Boolean(resumed?.reveal.grade));
   const [saveState, setSaveState] = useState<SaveState | null>(
     resumed ? 'saved' : null,
   );
   const [rubric, setRubric] = useState<RubricCriterion[] | null>(
-    resumed?.reveal?.kind === 'frq' ? resumed.reveal.rubric : null,
+    resumed?.reveal.rubric ?? null,
   );
   const [attemptId, setAttemptId] = useState<string | undefined>(
-    resumed?.attemptId ??
-      (resumed?.reveal?.kind === 'frq' ? resumed.reveal.attemptId : undefined),
+    resumed?.reveal.attemptId,
   );
   const [grade, setGrade] = useState<FrqGradeDisplay | null>(
-    resumed?.grade ??
-      (resumed?.reveal?.kind === 'frq' ? (resumed.reveal.grade ?? null) : null),
+    resumed?.reveal.grade ?? null,
   );
   const [grading, setGrading] = useState(false);
   const [gradeProblem, setGradeProblem] = useState('');
   const [answerTruncated, setAnswerTruncated] = useState(
-    Boolean(resumed?.answerTruncated),
+    Boolean(resumed?.reveal.answerTruncated),
   );
   // The text that was actually sent, so a retry re-sends it even if the box was edited since.
   const [sent, setSent] = useState(resumed?.answer ?? '');
@@ -72,7 +70,7 @@ export function FrqItem({
       setAnswerTruncated(false);
       setGradeProblem('');
       setSaveState('saved');
-      onAnswered(question.id, null);
+      onAnswered(question.id);
     } else {
       setSaveState('failed');
     }

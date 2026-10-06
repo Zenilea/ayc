@@ -1,14 +1,7 @@
 import Link from 'next/link';
 import type { Course } from '@ayc/content';
+import type { UnitProgress } from '@/lib/progress';
 import { ProgressRing } from './ProgressRing';
-
-/** `value` is mastery (0 to 100); `started` is the secondary count of topics with any answer. */
-export type UnitProgress = {
-  unit: number;
-  started: number;
-  total: number;
-  value: number;
-};
 
 export function UnitPath({
   course,

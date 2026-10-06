@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
+import { practiceOptionIndex } from '@/lib/practice-types';
 import { renderFrqStem } from './PracticeItemShared';
-import { practiceOptionIndex } from './practice-types';
 
 describe('practice item rendering helpers', () => {
   it('maps number and letter keys to visible option positions', () => {

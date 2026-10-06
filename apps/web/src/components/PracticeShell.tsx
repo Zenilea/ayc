@@ -1,7 +1,8 @@
 import type { Question, Topic } from '@ayc/content';
-import { revealFor, usableQuestions } from '@/lib/practice-questions';
+import { usableQuestions } from '@/lib/practice-questions';
+import type { ResumedAnswer } from '@/lib/practice-types';
 import { EmptyState } from './EmptyState';
-import { PracticeSet, type ResumedAnswer } from './PracticeSet';
+import { PracticeSet } from './PracticeSet';
 
 export function PracticeShell({
   topic,
@@ -15,16 +16,6 @@ export function PracticeShell({
   resumed: ResumedAnswer[];
 }) {
   const usable = usableQuestions(questions);
-  // A question that already has an attempt may show its key again: the reveal is
-  // built here, on the server, only for those.
-  const byId = new Map(questions.map((question) => [question.id, question]));
-  const revealed = resumed.map((item): ResumedAnswer => {
-    const source = byId.get(item.questionId);
-    const reveal = source
-      ? revealFor(source, item.correct, item.attemptId, item.grade)
-      : null;
-    return reveal ? { ...item, reveal } : item;
-  });
   return (
     <div className="space-y-8">
       <section aria-labelledby="practice-set-heading">
@@ -44,7 +35,7 @@ export function PracticeShell({
             questions={usable}
             course={course}
             topicId={topic.id}
-            resumed={revealed}
+            resumed={resumed}
           />
         )}
       </section>

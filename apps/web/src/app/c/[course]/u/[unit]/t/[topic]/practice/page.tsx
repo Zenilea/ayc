@@ -9,6 +9,8 @@ import {
 } from '@ayc/content';
 import { ensureUser, getFrqGrade, latestAttempts } from '@ayc/db';
 import { identity } from '@/lib/auth';
+import { revealFor } from '@/lib/practice-questions';
+import type { ResumedAnswer } from '@/lib/practice-types';
 import { PracticeShell } from '@/components/PracticeShell';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
@@ -33,7 +35,7 @@ export default async function PracticePage({
   // instead of resetting the set to blank.
   const user = await ensureUser(await identity());
   const attempts = await latestAttempts(user.id, course.slug, topic.id);
-  const resumed = await Promise.all(
+  const attemptsWithGrade = await Promise.all(
     attempts.map(async (attempt) => ({
       ...attempt,
       grade:
@@ -42,6 +44,27 @@ export default async function PracticePage({
           : null,
       answerTruncated: attempt.answer.length > 8000,
     })),
+  );
+  const questionById = new Map(
+    questions.map((question) => [question.id, question]),
+  );
+  const resumed: ResumedAnswer[] = attemptsWithGrade.flatMap(
+    (attempt): ResumedAnswer[] => {
+      const question = questionById.get(attempt.questionId);
+      const reveal = question
+        ? revealFor(question, attempt.correct, attempt.attemptId, attempt.grade)
+        : null;
+      if (!reveal) return [];
+      const answer = { questionId: attempt.questionId, answer: attempt.answer };
+      if (reveal.kind === 'frq')
+        return [
+          {
+            ...answer,
+            reveal: { ...reveal, answerTruncated: attempt.answerTruncated },
+          },
+        ];
+      return [{ ...answer, reveal }];
+    },
   );
   return (
     <div className={`course-${course.slug} mx-auto max-w-5xl`}>
