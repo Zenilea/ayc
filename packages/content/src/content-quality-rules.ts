@@ -225,9 +225,17 @@ function typedFrqFindings(input: QualityInput): ContentQualityFinding[] {
   return findings;
 }
 
+function mathSpans(text: string): string[] {
+  return [...text.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$]*?)\$/g)].map(
+    (match) => match[1] ?? match[2] ?? '',
+  );
+}
+
 const mathOutside = (text: string) =>
   text.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
-const unicodeMathSymbols = /[∫∑√∞≤≥≠\u2070-\u209F\u1D2C-\u1D6A]/u;
+const unicodeMathSymbolsOutside = /[∫∑√∞≤≥≠]/u;
+const unicodeSuperSubscripts =
+  /[\u00B2\u00B3\u00B9\u2070-\u209F\u1D2C-\u1DBF]/u;
 
 function mathFormattingFindings(
   course: string,
@@ -244,7 +252,8 @@ function mathFormattingFindings(
       fields.some((text) => {
         const outside = mathOutside(text);
         return (
-          unicodeMathSymbols.test(outside) ||
+          unicodeMathSymbolsOutside.test(outside) ||
+          mathSpans(text).some((span) => unicodeSuperSubscripts.test(span)) ||
           /[\p{L}\p{N}_]\s*\^\s*[\p{L}\p{N}_]/u.test(outside)
         );
       })
@@ -273,12 +282,46 @@ function topLevelTermCount(expression: string): number {
   return terms;
 }
 
+function topLevelEqualsIndex(expression: string): number {
+  let depth = 0;
+  for (let index = 0; index < expression.length; index++) {
+    const character = expression[index];
+    if (character === '(' || character === '{' || character === '[') depth++;
+    else if (character === ')' || character === '}' || character === ']')
+      depth--;
+    else if (character === '=' && depth === 0) return index;
+  }
+  return -1;
+}
+
 const greekDifferentialCommands = [
   'alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta',
   'iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma',
   'tau|upsilon|phi|varphi|chi|psi|omega',
   'Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega',
 ].join('|');
+
+const integralStarts = /\\int\b/g;
+
+function containsAmbiguousIntegrand(span: string): boolean {
+  const differential = new RegExp(
+    '(?:\\\\,\\s*)?d\\s*(?:[A-Za-z]|\\\\(?:' +
+      greekDifferentialCommands +
+      '))(?![A-Za-z])',
+  );
+  for (const match of span.matchAll(integralStarts)) {
+    const rest = span.slice(match.index! + match[0].length);
+    const equals = topLevelEqualsIndex(rest);
+    const possibleIntegrand = equals < 0 ? rest : rest.slice(0, equals);
+    const differentialMatch = differential.exec(possibleIntegrand);
+    if (!differentialMatch) continue;
+    const integrand = possibleIntegrand
+      .slice(0, differentialMatch.index)
+      .trim();
+    if (topLevelTermCount(integrand) >= 2) return true;
+  }
+  return false;
+}
 
 function ambiguousIntegrandFindings(
   course: string,
@@ -287,28 +330,22 @@ function ambiguousIntegrandFindings(
   if (course !== 'calculus-bc') return [];
   const findings: ContentQualityFinding[] = [];
   for (const question of mcqs(questions)) {
-    const mathText = [
+    const fields = [
       question.stem,
       ...question.options.flatMap((option) => [option.text, option.rationale]),
-    ].join(' ');
-    const integrals = new RegExp(
-      '\\\\int\\s*([\\s\\S]*?)(?:\\\\,\\s*)?d(?:[A-Za-z]|\\\\(?:' +
-        greekDifferentialCommands +
-        '))(?![A-Za-z])',
-      'g',
-    );
-    for (const match of mathText.matchAll(integrals)) {
-      const integrand = match[1]?.trim() ?? '';
-      if (topLevelTermCount(integrand) < 2) continue;
-      findings.push({
-        rule: 'ambiguous-integrand',
-        course,
-        questionId: question.id,
-        message:
-          'group the full integrand in parentheses or braces before the differential',
-      });
-      break;
+    ];
+    if (
+      !fields.some((field) => mathSpans(field).some(containsAmbiguousIntegrand))
+    ) {
+      continue;
     }
+    findings.push({
+      rule: 'ambiguous-integrand',
+      course,
+      questionId: question.id,
+      message:
+        'group the full integrand in parentheses or braces before the differential',
+    });
   }
   return findings;
 }
