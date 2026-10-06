@@ -126,6 +126,7 @@ export function fitPlanItemsToDailyBudget(
         itemPriority(a.kind) - itemPriority(b.kind) ||
         a.course.localeCompare(b.course),
     );
+  const paced = roundRobinByCourse(ordered);
   const minutesByDay = new Map<string, number>();
   const mocks = ordered.filter((item) => item.kind === 'Mock exam');
   const output: ScheduledPlanItem[] = [...mocks];
@@ -134,7 +135,7 @@ export function fitPlanItemsToDailyBudget(
     minutesByDay.set(key, (minutesByDay.get(key) ?? 0) + mock.estimatedMinutes);
   }
 
-  for (const item of ordered.filter((entry) => entry.kind !== 'Mock exam')) {
+  for (const item of paced.filter((entry) => entry.kind !== 'Mock exam')) {
     const date = calendarDay(item.date);
     while (
       (minutesByDay.get(dayKey(date)) ?? 0) + item.estimatedMinutes >
@@ -146,12 +147,44 @@ export function fitPlanItemsToDailyBudget(
     minutesByDay.set(key, (minutesByDay.get(key) ?? 0) + item.estimatedMinutes);
     output.push({ ...item, date });
   }
-  return output.sort(
-    (a, b) =>
-      a.date.getTime() - b.date.getTime() ||
-      itemPriority(a.kind) - itemPriority(b.kind) ||
-      a.course.localeCompare(b.course),
-  );
+  return output.sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
+function roundRobinByCourse(items: readonly ScheduledPlanItem[]) {
+  const itemsByDay = new Map<string, ScheduledPlanItem[]>();
+  for (const item of items) {
+    const key = dayKey(item.date);
+    const dayItems = itemsByDay.get(key) ?? [];
+    dayItems.push(item);
+    itemsByDay.set(key, dayItems);
+  }
+  return [...itemsByDay.values()].flatMap(roundRobinDay);
+}
+
+function roundRobinDay(items: readonly ScheduledPlanItem[]) {
+  const byCourse = new Map<string, ScheduledPlanItem[]>();
+  for (const item of items) {
+    if (item.kind === 'Mock exam') continue;
+    const courseItems = byCourse.get(item.course) ?? [];
+    courseItems.push(item);
+    byCourse.set(item.course, courseItems);
+  }
+  const queues = [...byCourse.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([, courseItems]) => courseItems);
+  const output: ScheduledPlanItem[] = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const queue of queues) {
+      const item = queue.shift();
+      if (item) {
+        output.push(item);
+        added = true;
+      }
+    }
+  }
+  return output;
 }
 
 /** Build the shared schedule so the plan page and Home use identical pacing. */
@@ -265,7 +298,7 @@ function dayKey(date: Date) {
 }
 
 function itemPriority(kind: ScheduledPlanItem['kind']) {
-  return { Review: 0, Flashcards: 1, Learn: 2, 'Mock exam': 3 }[kind];
+  return { Review: 0, Learn: 1, Flashcards: 2, 'Mock exam': 3 }[kind];
 }
 
 function spreadTopicsAcrossDays(topics: readonly PlannedTopic[]) {

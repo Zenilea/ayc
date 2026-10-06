@@ -184,9 +184,12 @@ describe('study plan page schedule', () => {
     expect(fitted.find((item) => item.kind === 'Mock exam')?.date).toEqual(
       mock.date,
     );
-    expect(
-      fitted.find((item) => item.title === 'First topic')?.date.getTime(),
-    ).toBeGreaterThan(overflowDate.getTime());
+    expect(fitted.find((item) => item.title === 'First topic')?.date).toEqual(
+      overflowDate,
+    );
+    expect(fitted.find((item) => item.title === 'Flashcards')?.date).toEqual(
+      new Date(2026, 9, 6),
+    );
   });
 
   it('uses the full Psychology duration from the exam specification', async () => {

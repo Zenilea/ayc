@@ -45,8 +45,9 @@ const topics: PlanTopic[] = [
 ];
 
 describe('study plan', () => {
-  it('paces shared course work within the daily minute budget', async () => {
+  it('round-robins course topics onto a normal day within its minute budget', async () => {
     const courses = await loadCourses();
+    const today = new Date(2026, 9, 6);
     const schedule = buildStudySchedule(
       courses.map((course) => ({
         course,
@@ -63,11 +64,22 @@ describe('study plan', () => {
         flashcards: { newCount: 20, dueCount: 0 },
       })),
       0,
-      new Date(2026, 9, 5),
+      today,
     );
 
     const days = groupPlanItemsByDate(schedule);
     expect(schedule.filter((item) => item.kind === 'Learn')).toHaveLength(4);
+    const normalDay = days.find(
+      (day) => day.date.toDateString() === today.toDateString(),
+    );
+    expect(
+      normalDay?.items
+        .filter((item) => item.kind === 'Learn')
+        .map((item) => item.course),
+    ).toEqual(courses.map((course) => course.title).sort());
+    expect(normalDay?.estimatedMinutes).toBeLessThanOrEqual(
+      DAILY_MINUTES_BUDGET,
+    );
     expect(
       days.every(
         (day) =>

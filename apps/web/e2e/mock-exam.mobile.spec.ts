@@ -149,9 +149,37 @@ test('the sticky question bar does not cover a stimulus heading', async ({
   await gotoReady(page, '/c/biology/mock-exam');
   await page.getByRole('button', { name: 'Start half-length exam' }).click();
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
-  const stimulus = page
-    .getByRole('region', { name: 'Question stimulus' })
-    .first();
+  const controls = page.getByRole('region', { name: 'Exam controls' });
+  const stimulus = page.getByRole('region', { name: 'Question stimulus' });
+  const questionListButton = controls.getByRole('button', {
+    name: 'Question list',
+    exact: true,
+  });
+  let stimulusFound = (await stimulus.count()) > 0;
+  if (!stimulusFound) {
+    await questionListButton.click();
+    const questionList = page.getByRole('dialog', { name: 'Question list' });
+    const questionButtons = questionList.getByRole('button', {
+      name: /^Question \d+/,
+    });
+    const questionCount = await questionButtons.count();
+    for (let index = 0; index < questionCount && !stimulusFound; index += 1) {
+      const button = questionButtons.nth(index);
+      const name = await button.getAttribute('aria-label');
+      expect(name).toBeTruthy();
+      await questionList
+        .getByRole('button', { name: name!, exact: true })
+        .click();
+      await expect(
+        page.getByText(new RegExp(`^Question ${index + 1} of \\d+$`)),
+      ).toBeVisible();
+      stimulusFound = (await stimulus.count()) > 0;
+      if (!stimulusFound && index < questionCount - 1) {
+        await questionListButton.click();
+      }
+    }
+  }
+  expect(stimulusFound).toBe(true);
   const heading = stimulus.getByRole('heading');
   await expect(heading).toBeVisible();
   await heading.scrollIntoViewIfNeeded();
