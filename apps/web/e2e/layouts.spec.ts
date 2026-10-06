@@ -29,10 +29,29 @@ test('biology 1.1 has a lesson and a concealed worked solution', async ({
   page,
 }) => {
   await gotoReady(page, '/c/biology/u/1/t/1.1');
+  const objectives = page.getByRole('heading', { name: 'What you’ll learn' });
   await expect(page.getByRole('heading', { name: 'Lesson' })).toBeVisible();
+  await expect(objectives).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Worked example' }),
   ).toBeVisible();
+  const practice = page.getByRole('link', { name: 'Practice this topic' });
+  await expect(practice).toBeVisible();
+  const positions = await Promise.all(
+    [objectives, page.getByRole('heading', { name: 'Lesson' }), practice].map(
+      async (element) => (await element.boundingBox())!.y,
+    ),
+  );
+  expect(positions[0]).toBeLessThan(positions[1]!);
+  expect(positions[1]).toBeLessThan(positions[2]!);
+  expect(positions[2]).toBeLessThan(1000);
+  const flashcards = page.getByRole('link', { name: /Flashcards \(/ });
+  const practiceBox = (await practice.boundingBox())!;
+  const flashcardBox = (await flashcards.boundingBox())!;
+  expect(Math.abs(practiceBox.y - flashcardBox.y)).toBeLessThan(20);
+  await expect(
+    page.locator('details').filter({ has: page.locator('#key-ideas-heading') }),
+  ).not.toHaveAttribute('open', '');
   const solutionParagraphs = page.locator('details').locator('p');
   await expect(solutionParagraphs.first()).toBeHidden();
   await page.getByText('Show solution').click();
@@ -71,7 +90,7 @@ test('unknown pages use the branded recovery page', async ({ page }) => {
   );
 });
 
-test('mobile header keeps navigation and search on one row', async ({
+test('mobile header fits navigation and a usable search into two rows', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -87,7 +106,16 @@ test('mobile header keeps navigation and search on one row', async ({
       );
       return new Set(tops).size;
     });
-  expect(rowCount).toBe(1);
+  expect(rowCount).toBe(2);
+  const search = page.getByRole('searchbox', {
+    name: 'Search courses and topics',
+  });
+  expect((await search.boundingBox())?.width).toBeGreaterThanOrEqual(200);
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation.getByRole('link', { name: 'Tutor' })).toBeVisible();
+  await expect(
+    navigation.getByRole('link', { name: 'Me', exact: true }),
+  ).toBeVisible();
 });
 
 test('mastering a topic raises the course card mastery ring', async ({

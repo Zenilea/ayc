@@ -9,18 +9,21 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         {items.map((item, index) => (
           <li
             key={`${item.label}-${index}`}
-            className="flex items-center gap-2"
+            className="flex min-w-0 items-center gap-2"
           >
             {index > 0 && <span aria-hidden="true">›</span>}
             {item.href ? (
               <Link
-                className="min-h-11 py-3 font-semibold underline underline-offset-2 hover:text-ink"
+                className="min-h-11 max-w-56 truncate py-3 font-semibold underline underline-offset-2 hover:text-ink sm:max-w-72"
                 href={item.href}
               >
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="font-semibold text-ink">
+              <span
+                aria-current="page"
+                className="max-w-56 truncate font-semibold text-ink sm:max-w-72"
+              >
                 {item.label}
               </span>
             )}

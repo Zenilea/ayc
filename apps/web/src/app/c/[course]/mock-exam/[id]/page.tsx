@@ -110,7 +110,19 @@ export default async function MockExamReportPage({
     <article className={`course-${slug}`}>
       <Breadcrumbs
         items={[
+          { label: 'Courses', href: '/' },
           { label: course.title, href: `/c/${slug}` },
+          ...(exam.kind === 'unit'
+            ? [
+                {
+                  label: `Unit ${exam.unit}: ${
+                    course.units.find((unit) => unit.number === exam.unit)
+                      ?.title ?? ''
+                  }`,
+                  href: `/c/${slug}/u/${exam.unit}`,
+                },
+              ]
+            : []),
           { label: 'Exam report' },
         ]}
       />

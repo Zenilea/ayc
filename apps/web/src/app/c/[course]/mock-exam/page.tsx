@@ -51,7 +51,19 @@ export default async function MockExamPage({
       <div className={`course-${slug}`}>
         <Breadcrumbs
           items={[
+            { label: 'Courses', href: '/' },
             { label: course.title, href: `/c/${slug}` },
+            ...(kind === 'unit' && unitNumber
+              ? [
+                  {
+                    label: `Unit ${unitNumber}: ${
+                      course.units.find((unit) => unit.number === unitNumber)
+                        ?.title ?? ''
+                    }`,
+                    href: `/c/${slug}/u/${unitNumber}`,
+                  },
+                ]
+              : []),
             {
               label:
                 kind === 'mock'
@@ -90,8 +102,19 @@ export default async function MockExamPage({
       <div className={`course-${slug}`}>
         <Breadcrumbs
           items={[
-            { label: 'Today', href: '/' },
+            { label: 'Courses', href: '/' },
             { label: course.title, href: `/c/${slug}` },
+            ...(kind === 'unit' && unitNumber
+              ? [
+                  {
+                    label: `Unit ${unitNumber}: ${
+                      course.units.find((unit) => unit.number === unitNumber)
+                        ?.title ?? ''
+                    }`,
+                    href: `/c/${slug}/u/${unitNumber}`,
+                  },
+                ]
+              : []),
             {
               label:
                 kind === 'unit'
@@ -127,6 +150,7 @@ export default async function MockExamPage({
     <div className={`course-${slug}`}>
       <Breadcrumbs
         items={[
+          { label: 'Courses', href: '/' },
           { label: course.title, href: `/c/${slug}` },
           { label: 'Mock exam' },
         ]}

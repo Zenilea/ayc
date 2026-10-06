@@ -9,13 +9,28 @@ export default async function SearchPage({
 }) {
   const query = (await searchParams).q?.trim() ?? '';
   const results = query ? searchEntries(await getSearchIndex(), query) : [];
-  const groups = [...new Set(results.map((result) => result.courseSlug))].map(
-    (slug) => ({
-      slug,
-      title: results.find((result) => result.courseSlug === slug)!.courseTitle,
-      results: results.filter((result) => result.courseSlug === slug),
-    }),
-  );
+  const kinds = [
+    'topic',
+    'lesson',
+    'flashcard',
+    'question',
+    'unit',
+    'course',
+  ] as const;
+  const groups = kinds
+    .map((kind) => ({
+      kind,
+      title: {
+        topic: 'Topics',
+        lesson: 'Lessons',
+        flashcard: 'Flashcards',
+        question: 'Practice questions',
+        unit: 'Units',
+        course: 'Courses',
+      }[kind],
+      results: results.filter((result) => result.kind === kind),
+    }))
+    .filter((group) => group.results.length > 0);
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -38,25 +53,26 @@ export default async function SearchPage({
       ) : (
         <div className="space-y-8">
           {groups.map((group) => (
-            <section
-              key={group.slug}
-              className={`course-${group.slug}`}
-              aria-labelledby={`results-${group.slug}`}
-            >
+            <section key={group.kind} aria-labelledby={`results-${group.kind}`}>
               <h2
-                id={`results-${group.slug}`}
+                id={`results-${group.kind}`}
                 className="mb-3 font-display text-2xl font-extrabold"
               >
                 {group.title}
               </h2>
               <ul className="space-y-2">
                 {group.results.map((result) => (
-                  <li key={`${result.kind}:${result.href}`}>
+                  <li
+                    key={`${result.kind}:${result.href}:${result.matchingText}`}
+                  >
                     <Link
                       href={result.href}
                       className="block min-h-12 rounded-panel border border-line bg-paper p-4 hover:border-ink"
                     >
                       <span className="font-semibold">{result.title}</span>
+                      <span className="ml-2 text-sm text-muted">
+                        {result.courseTitle}
+                      </span>
                       <span className="mt-1 block text-sm leading-6 text-muted">
                         {result.matchingText}
                       </span>

@@ -20,6 +20,7 @@ import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExam';
 import { Button } from '@/components/ui/button';
 import { selectFlashcardQueue } from '@/lib/flashcards';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,6 +67,9 @@ export default async function CoursePage({
   const queue = selectFlashcardQueue(allCards, progress, new Set(startedIds));
   return (
     <div className={`course-${course.slug}`}>
+      <Breadcrumbs
+        items={[{ label: 'Courses', href: '/' }, { label: course.title }]}
+      />
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
         <div className="h-2.5 bg-[var(--course-accent)]" />
         <div className="px-5 py-6 sm:px-8 sm:py-8">

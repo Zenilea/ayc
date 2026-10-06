@@ -1,14 +1,23 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getCourse, getQuestions, getTopic, loadCourses } from '@ayc/content';
+import { getQuestionBank, getTopics, loadCourses } from '@ayc/content';
 import { ensureUser, latestWrongAttempts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { PracticeSet } from '@/components/PracticeSet';
 import { usableQuestions } from '@/lib/practice-questions';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { sortMistakeGroups } from '@/lib/mistakes';
 
 export const dynamic = 'force-dynamic';
+
+function mistakePageHref(course: string | undefined, page: number) {
+  const params = new URLSearchParams({
+    ...(course ? { course } : {}),
+    page: String(page),
+  });
+  return `/me/mistakes?${params}`;
+}
 
 export default async function MistakesPage({
   searchParams,
@@ -28,6 +37,37 @@ export default async function MistakesPage({
     (attempt) => !query.course || attempt.course === query.course,
   );
   const courseMap = new Map(courses.map((course) => [course.slug, course]));
+  const neededCourses = new Set(wrong.map((attempt) => attempt.course));
+  const attemptCourses = courses.filter((course) =>
+    neededCourses.has(course.slug),
+  );
+  const [bankEntries, topicEntries] = await Promise.all([
+    Promise.all(
+      attemptCourses.map(
+        async (course) => [course.slug, await getQuestionBank(course)] as const,
+      ),
+    ),
+    Promise.all(
+      attemptCourses.map(
+        async (course) =>
+          [
+            course.slug,
+            (
+              await Promise.all(
+                course.units.map((unit) => getTopics(course, unit.number)),
+              )
+            ).flat(),
+          ] as const,
+      ),
+    ),
+  ]);
+  const banks = new Map(bankEntries.filter((entry) => entry[1]));
+  const topics = new Map(
+    topicEntries.map(([slug, items]) => [
+      slug,
+      new Map(items.map((topic) => [topic.id, topic])),
+    ]),
+  );
   const groups = new Map<
     string,
     {
@@ -36,38 +76,32 @@ export default async function MistakesPage({
       topicId: string;
       title: string;
       questions: ReturnType<typeof usableQuestions>;
-      latest: Date;
     }
   >();
   for (const attempt of wrong) {
-    const course =
-      courseMap.get(attempt.course) ?? (await getCourse(attempt.course));
+    const course = courseMap.get(attempt.course);
     if (!course) continue;
-    const topic = await getTopic(course, attempt.topicId);
+    const source = banks.get(course.slug)?.byId.get(attempt.questionId);
+    if (!source || source.topicId !== attempt.topicId) continue;
+    const topic = topics.get(course.slug)?.get(attempt.topicId);
     if (!topic) continue;
-    const source = (await getQuestions(course, topic.id)).find(
-      (question) =>
-        question.id === attempt.questionId && question.kind === 'mcq',
-    );
-    if (!source) continue;
+    const unit = Number(attempt.topicId.split('.')[0]);
+    const courseUnit = course.units.find((item) => item.number === unit);
+    if (!courseUnit || source.kind !== 'mcq') continue;
     const safe = usableQuestions([source]);
     if (safe.length === 0) continue;
     const key = `${course.slug}/${topic.id}`;
     const group = groups.get(key) ?? {
       course: course.slug,
-      unit: Number(topic.id.split('.')[0]),
-      topicId: topic.id,
+      unit,
+      topicId: attempt.topicId,
       title: topic.title,
       questions: [],
-      latest: attempt.createdAt,
     };
     group.questions.push(...safe);
-    if (attempt.createdAt > group.latest) group.latest = attempt.createdAt;
     groups.set(key, group);
   }
-  const ordered = [...groups.values()].sort(
-    (a, b) => b.latest.getTime() - a.latest.getTime(),
-  );
+  const ordered = sortMistakeGroups([...groups.values()]);
   const unitGroups = new Map<
     string,
     { course: string; unit: number; title: string; topics: typeof ordered }
@@ -102,7 +136,8 @@ export default async function MistakesPage({
           Mistakes to revisit
         </h1>
         <p className="mt-3 leading-7 text-muted">
-          Questions you most recently missed, ready for another try.
+          Grouped by course, unit, and topic. Questions you missed are ready for
+          another try.
         </p>
       </header>
       <form
@@ -203,7 +238,7 @@ export default async function MistakesPage({
             {page > 1 && (
               <Link
                 className="inline-flex min-h-11 items-center rounded-control border border-line px-4 font-semibold"
-                href={`/me/mistakes?${new URLSearchParams({ ...(query.course ? { course: query.course } : {}), page: String(page - 1) })}`}
+                href={mistakePageHref(query.course, page - 1)}
               >
                 Previous
               </Link>
@@ -211,7 +246,7 @@ export default async function MistakesPage({
             {page < pageCount && (
               <Link
                 className="inline-flex min-h-11 items-center rounded-control border border-line px-4 font-semibold"
-                href={`/me/mistakes?${new URLSearchParams({ ...(query.course ? { course: query.course } : {}), page: String(page + 1) })}`}
+                href={mistakePageHref(query.course, page + 1)}
               >
                 Next
               </Link>

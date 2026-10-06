@@ -60,4 +60,10 @@ describe('site search', () => {
       '/consolidation',
     ]);
   });
+
+  it('uses matching body text for snippets instead of repeating the title', () => {
+    const result = searchEntries(entries, 'retrieval')[0];
+    expect(result?.title).toBe('Consolidation');
+    expect(result?.matchingText).toBe('Memory retrieval');
+  });
 });

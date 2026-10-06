@@ -38,6 +38,7 @@ export default async function CourseFlashcardsPage({
     <div className={`course-${course.slug} mx-auto max-w-3xl`}>
       <Breadcrumbs
         items={[
+          { label: 'Courses', href: '/' },
           { label: course.title, href: `/c/${slug}` },
           { label: 'Flashcards' },
         ]}

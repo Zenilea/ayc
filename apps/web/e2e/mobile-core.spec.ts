@@ -10,6 +10,21 @@ test('mobile core flows cover home, learning, practice, exams, review, and tutor
   await expect(
     page.getByRole('heading', { name: 'Today', exact: true }),
   ).toBeVisible();
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation.getByRole('link', { name: 'Tutor' })).toBeVisible();
+  await expect(
+    navigation.getByRole('link', { name: 'Me', exact: true }),
+  ).toBeVisible();
+  const search = page.getByRole('searchbox', {
+    name: 'Search courses and topics',
+  });
+  await expect(search).toBeVisible();
+  const searchBox = await search.boundingBox();
+  const navBox = await navigation.boundingBox();
+  const headerBox = await page.locator('header').first().boundingBox();
+  expect(searchBox?.width).toBeGreaterThanOrEqual(200);
+  expect(searchBox!.y).toBeGreaterThan(navBox!.y);
+  expect(headerBox!.height).toBeLessThanOrEqual(150);
 
   await gotoReady(page, '/c/biology');
   await expect(page.getByRole('heading', { name: 'AP Biology' })).toBeVisible();

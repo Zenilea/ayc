@@ -48,6 +48,9 @@ test('walks from home through psychology to practice', async ({ page }) => {
     });
   await expect(psychologyCard).toHaveCount(1);
   await psychologyCard.click();
+  await expect(
+    page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('Courses'),
+  ).toBeVisible();
   await page
     .getByRole('link', { name: /Unit 1 Biological Bases of Behavior/ })
     .click();
@@ -55,7 +58,9 @@ test('walks from home through psychology to practice', async ({ page }) => {
     .getByRole('link', { name: /1\.1 Interaction of Heredity and Environment/ })
     .click();
   await expect(
-    page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('1.1'),
+    page
+      .getByRole('navigation', { name: 'Breadcrumb' })
+      .getByText('1.1 Interaction of Heredity and Environment'),
   ).toHaveAttribute('aria-current', 'page');
   await expect(page.getByText('No video picked yet')).toBeVisible();
   await expect(

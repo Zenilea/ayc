@@ -51,7 +51,9 @@ export default async function TopicPage({
         course={slug}
         courseTitle={course.title}
         unit={unit.number}
+        unitTitle={unit.title}
         topic={topic.id}
+        topicTitle={topic.title}
       />
       <header className="mb-8">
         <p className="mb-2 text-sm font-semibold text-muted">
@@ -62,6 +64,30 @@ export default async function TopicPage({
         </h1>
       </header>
       <div className="space-y-6">
+        <section
+          className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
+          aria-labelledby="objectives-heading"
+        >
+          <h2
+            id="objectives-heading"
+            className="mb-4 font-display text-xl font-extrabold"
+          >
+            What you’ll learn
+          </h2>
+          <ul className="space-y-3">
+            {topic.objectives.map((objective) => (
+              <li key={objective} className="flex gap-3 leading-7">
+                <span
+                  className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--course-tint)] text-sm font-bold text-ink"
+                  aria-hidden="true"
+                >
+                  ✓
+                </span>
+                <span>{objective}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
         {topic.lesson && (
           <section
             className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
@@ -90,29 +116,31 @@ export default async function TopicPage({
             </div>
           </section>
         )}
-        <section
-          className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
-          aria-labelledby="objectives-heading"
-        >
-          <h2
-            id="objectives-heading"
-            className="mb-4 font-display text-xl font-extrabold"
-          >
-            What you’ll learn
-          </h2>
-          <ul className="space-y-3">
-            {topic.objectives.map((objective) => (
-              <li key={objective} className="flex gap-3 leading-7">
-                <span
-                  className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--course-tint)] text-sm font-bold text-ink"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
-                <span>{objective}</span>
-              </li>
-            ))}
-          </ul>
+        <PracticeCta
+          course={slug}
+          unit={unit.number}
+          topicId={topic.id}
+          total={questionCount}
+          summary={summary}
+          flashcardHref={`/c/${slug}/u/${unit.number}/t/${topic.id}/flashcards`}
+          flashcardCount={flashcardCount}
+        />
+        <section aria-labelledby="key-ideas-heading">
+          <details className="rounded-panel border border-line bg-paper p-5">
+            <summary
+              id="key-ideas-heading"
+              className="min-h-11 cursor-pointer py-2 font-display text-xl font-extrabold"
+            >
+              Key ideas
+            </summary>
+            <ul className="mt-3 list-disc space-y-2 pl-6 leading-7">
+              {topic.keyIdeas.map((idea, index) => (
+                <li key={`${idea}-${index}`}>
+                  <Math>{idea}</Math>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
         <section aria-labelledby="lesson-video-heading">
           <h2
@@ -127,46 +155,30 @@ export default async function TopicPage({
             <EmptyState title="No video picked yet" compact />
           )}
         </section>
-        <section aria-labelledby="key-ideas-heading">
-          <h2
-            id="key-ideas-heading"
-            className="mb-3 font-display text-2xl font-extrabold"
-          >
-            Key ideas
-          </h2>
-          <div className="space-y-3">
-            {topic.keyIdeas.map((idea, index) => (
-              <article
-                key={`${idea}-${index}`}
-                className="rounded-panel border border-line bg-paper p-6 shadow-card"
-              >
-                <span className="mb-2 inline-block text-xs font-bold text-muted">
-                  Idea {index + 1}
-                </span>
-                <p className="leading-7">
-                  <Math>{idea}</Math>
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-        {flashcardCount > 0 && (
-          <section className="rounded-panel border border-line bg-paper p-6 shadow-card">
-            <Link
-              href={`/c/${slug}/u/${unit.number}/t/${topic.id}/flashcards`}
-              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2 hover:text-ink"
+        {topic.practice.official.length > 0 && (
+          <section aria-labelledby="official-practice-heading">
+            <h2
+              id="official-practice-heading"
+              className="mb-3 font-display text-xl font-extrabold"
             >
-              Flashcards ({flashcardCount})
-            </Link>
+              Official practice
+            </h2>
+            <ul className="space-y-2">
+              {topic.practice.official.map((item) => (
+                <li key={item.url}>
+                  <Link
+                    href={item.url}
+                    className="font-semibold underline underline-offset-2"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
-        <PracticeCta
-          course={slug}
-          unit={unit.number}
-          topicId={topic.id}
-          total={questionCount}
-          summary={summary}
-        />
       </div>
       <TutorDock
         course={slug}

@@ -32,8 +32,9 @@ export default async function UnitPage({
     <div className={`course-${course.slug}`}>
       <Breadcrumbs
         items={[
+          { label: 'Courses', href: '/' },
           { label: course.title, href: `/c/${slug}` },
-          { label: `Unit ${unit.number}` },
+          { label: `Unit ${unit.number}: ${unit.title}` },
         ]}
       />
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">

@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import type { Course } from '@ayc/content';
 import { HydrationMarker } from './HydrationMarker';
+import { HeaderSearch } from './HeaderSearch';
 
 export function AppShell({
   courses,
@@ -20,7 +20,7 @@ export function AppShell({
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex min-h-14 max-w-6xl flex-nowrap items-center gap-1 px-2 sm:min-h-16 sm:justify-between sm:gap-3 sm:px-6">
+        <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-1 px-2 py-1 sm:min-h-16 sm:flex-nowrap sm:justify-between sm:gap-3 sm:px-6 sm:py-0">
           <Link
             href="/"
             className="font-display flex min-h-11 shrink-0 items-center gap-1 rounded-control text-xl font-extrabold tracking-tight sm:gap-2 sm:text-2xl"
@@ -55,14 +55,12 @@ export function AppShell({
               </div>
             </details>
             <Link
-              aria-label="Review queue"
               className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/review"
             >
               Review
             </Link>
             <Link
-              aria-label="My learning"
               className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/me"
             >
@@ -70,36 +68,21 @@ export function AppShell({
               <span className="hidden sm:inline">My learning</span>
             </Link>
             <Link
-              aria-label="Study plan"
               className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/plan"
             >
               Plan
             </Link>
-          </nav>
-          <form
-            action="/search"
-            role="search"
-            className="flex min-h-11 min-w-0 flex-1 gap-1 sm:max-w-64 sm:gap-2"
-          >
-            <label className="sr-only" htmlFor="site-search">
-              Search courses and topics
-            </label>
-            <input
-              id="site-search"
-              name="q"
-              type="search"
-              placeholder="Search"
-              className="min-w-0 flex-1 rounded-control border border-line bg-paper px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3 sm:text-sm"
-            />
-            <Button
-              variant="secondary"
-              className="min-h-11 rounded-control border border-line bg-paper px-2 text-xs font-semibold hover:border-ink sm:px-3 sm:text-sm"
-              type="submit"
+            <Link
+              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
+              href="/tutor"
             >
-              Go
-            </Button>
-          </form>
+              Tutor
+            </Link>
+          </nav>
+          <div className="order-3 basis-full sm:order-none sm:basis-auto">
+            <HeaderSearch />
+          </div>
         </div>
       </header>
       <main
@@ -108,7 +91,7 @@ export function AppShell({
       >
         {children}
       </main>
-      <footer className="border-t border-line px-4 py-7 text-center text-xs leading-5 text-muted">
+      <footer className="border-t border-line px-4 py-6 text-center text-xs leading-5 text-muted">
         AP® is a trademark registered by the College Board, which is not
         affiliated with, and does not endorse, this site.
       </footer>

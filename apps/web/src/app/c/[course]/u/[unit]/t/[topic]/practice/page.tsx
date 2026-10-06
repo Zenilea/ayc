@@ -47,10 +47,14 @@ export default async function PracticePage({
     <div className={`course-${course.slug} mx-auto max-w-5xl`}>
       <Breadcrumbs
         items={[
+          { label: 'Courses', href: '/' },
           { label: course.title, href: `/c/${slug}` },
-          { label: `Unit ${unit.number}`, href: `/c/${slug}/u/${unit.number}` },
           {
-            label: topic.id,
+            label: `Unit ${unit.number}: ${unit.title}`,
+            href: `/c/${slug}/u/${unit.number}`,
+          },
+          {
+            label: `${topic.id} ${topic.title}`,
             href: `/c/${slug}/u/${unit.number}/t/${topic.id}`,
           },
           { label: 'Practice' },

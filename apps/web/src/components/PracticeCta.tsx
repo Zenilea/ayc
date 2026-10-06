@@ -1,4 +1,5 @@
 import type { TopicSummary } from '@ayc/db';
+import Link from 'next/link';
 import { Button } from './ui/button';
 
 /**
@@ -17,12 +18,16 @@ export function PracticeCta({
   topicId,
   total,
   summary,
+  flashcardHref,
+  flashcardCount,
 }: {
   course: string;
   unit: number;
   topicId: string;
   total: number;
   summary?: TopicSummary;
+  flashcardHref?: string;
+  flashcardCount?: number;
 }) {
   const answered = summary?.answered ?? 0;
   const correct = summary?.correct ?? 0;
@@ -67,15 +72,25 @@ export function PracticeCta({
           </div>
         )}
       </div>
-      <Button
-        href={`/c/${course}/u/${unit}/t/${topicId}/practice`}
-        className="min-h-12 shrink-0"
-      >
-        {started ? 'Keep practising' : 'Practice this topic'}
-        <span className="ml-2" aria-hidden="true">
-          →
-        </span>
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          href={`/c/${course}/u/${unit}/t/${topicId}/practice`}
+          className="min-h-12 shrink-0"
+        >
+          {started ? 'Keep practising' : 'Practice this topic'}
+          <span className="ml-2" aria-hidden="true">
+            →
+          </span>
+        </Button>
+        {flashcardHref && (flashcardCount ?? 0) > 0 && (
+          <Link
+            href={flashcardHref}
+            className="inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold underline underline-offset-2"
+          >
+            Flashcards ({flashcardCount})
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
