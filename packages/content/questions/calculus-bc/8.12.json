@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$13\\pi$",
-        "rationale": "Not quite: This choice uses outer radius 3 without removing the hole."
+        "text": "$18\\pi$",
+        "rationale": "Not quite: Filling the hole with radius 3 over length 2 gives $\\pi(3)^2(2)=18\\pi$."
       },
       {
         "key": "B",
@@ -49,13 +49,13 @@
       },
       {
         "key": "C",
-        "text": "$14\\pi$",
-        "rationale": "Not quite: This choice uses the endpoint washer area across the interval."
+        "text": "$8\\pi$",
+        "rationale": "Not quite: At $x=2$, the washer radii are 3 and 1, so one endpoint slice has area $8\\pi$."
       },
       {
         "key": "D",
         "text": "$8\\pi/3$",
-        "rationale": "Not quite: This choice uses x as radius from the shifted axis."
+        "rationale": "Not quite: Measuring radius as $x$ gives $\\pi\\int_0^2x^2dx=8\\pi/3$; the rotation axis is $y=3$."
       }
     ],
     "answer": "B",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$4\\pi/3$",
-        "rationale": "Not quite: Measures radii from y=0."
+        "text": "$11\\pi/3$",
+        "rationale": "Not quite: Rotating about $y=0$ instead gives $\\pi\\int_0^1(4-x^2)dx=11\\pi/3$."
       },
       {
         "key": "B",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "$9\\pi$",
-        "rationale": "Not quite: This choice omits the inner radius."
+        "text": "$19\\pi/3$",
+        "rationale": "Not quite: Omitting the inner disk gives $\\pi\\int_0^1(3-x)^2dx=19\\pi/3$."
       },
       {
         "key": "D",
-        "text": "$\\pi$",
-        "rationale": "Not quite: Subtracts radii instead of their squares."
+        "text": "$3\\pi/2$",
+        "rationale": "Not quite: Subtracting radii before integrating gives $\\pi\\int_0^1(2-x)dx=3\\pi/2$."
       }
     ],
     "answer": "B",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$16\\pi$",
-        "rationale": "Not quite: This choice reports area rather than volume."
+        "rationale": "Not quite: $16\\pi$ is the washer cross-sectional area; multiplying by interval length 2 gives volume $32\\pi$."
       },
       {
         "key": "D",
         "text": "$50\\pi$",
-        "rationale": "Not quite: This choice uses the outer disc only."
+        "rationale": "Not quite: Outer disks alone give $\\pi(5^2)(2)=50\\pi$; the radius-3 inner disks must be removed."
       }
     ],
     "answer": "A",
@@ -199,13 +199,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$4\\pi/3$",
-        "rationale": "Not quite: Subtracts radii, not their squares."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: Subtracting radii before squaring gives $\\pi\\int_0^2x dx=2\\pi$."
       },
       {
         "key": "B",
         "text": "$8\\pi$",
-        "rationale": "Not quite: This choice uses full discs without a hole."
+        "rationale": "Not quite: Full disks of radius 2 across length 2 give $8\\pi$; subtract the central holes to obtain $16\\pi/3$."
       },
       {
         "key": "C",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$4\\pi$",
-        "rationale": "Not quite: This choice uses endpoint washer area as constant."
+        "rationale": "Not quite: The endpoint washer at $x=2$ has area $4\\pi$; one slice does not account for the full interval."
       }
     ],
     "answer": "C",
@@ -236,8 +236,8 @@
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: Using $(R-r)^2$ gives $\\pi(4-2)^2=4\\pi$ per unit; the correct slice area is $\\pi(16-4)=12\\pi$."
+        "text": "$8\\pi$",
+        "rationale": "Not quite: Using $(R-r)^2$ gives $4\\pi$ per unit, or $8\\pi$ over length 2."
       },
       {
         "key": "C",
@@ -266,10 +266,10 @@
         "criterion": "Sets radii 3 and 3−x about y=3.",
         "scoringNotes": {
           "acceptable": [
-            "From axis y=3, distances to y=0 and y=x are 3 and $3-x$."
+            "From $y=3$, the distances to $y=0$ and $y=x$ are 3 and $3-x$."
           ],
           "unacceptable": [
-            "I measured from y=4, shifting both radii one unit from the specified axis."
+            "The distances are measured from $y=4$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the washer integral as $28π/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2[9-(3-x)^2]dx=28\\pi/3$."
+            "The washer factor integrates to $28/3$, giving a volume of $28\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "I divided the washer result by 4 and got $7\\pi/3$; disk/washer areas do not use that factor."
+            "Dividing the washer volume by 4 gives $7\\pi/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the disk integral about y=0 as 8π/3.",
         "scoringNotes": {
           "acceptable": [
-            "About y=0 the disk radius is x, so $\\pi\\int_0^2x^2dx=8\\pi/3$."
+            "About $y=0$, disks have radius $x$ and volume $\\pi\\int_0^2x^2dx=8\\pi/3$."
           ],
           "unacceptable": [
-            "I divided by 4 and reported $2\\pi/3$; a full disk uses $\\pi r^2$."
+            "The disk volume about $y=0$ is $2\\pi/3$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains the axis lies outside the region in part (a), leaving a central hole.",
         "scoringNotes": {
           "acceptable": [
-            "The axis y=3 is above the region, leaving a core from the axis to the nearer boundary."
+            "Axis $y=3$ lies above the region, so each slice leaves a central hole."
           ],
           "unacceptable": [
-            "The axis lies outside this region, so the cross sections cannot fill the center as disks."
+            "Rotation about $y=3$ produces disks that reach the axis."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Measures axis distances 4 and 2 for y=5.",
         "scoringNotes": {
           "acceptable": [
-            "Axis y=5 is 4 units from y=1 and 2 units from y=3."
+            "From $y=5$, the rectangle edges at 1 and 3 are 4 and 2 units away."
           ],
           "unacceptable": [
-            "I used y=6 and got distances 5 and 3, each one too large."
+            "The axis is $y=6$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Obtains 24π using washer area times length 2.",
         "scoringNotes": {
           "acceptable": [
-            "Across the width of two, I subtract washer areas: $2\\pi(4^2-2^2)=24\\pi$ cubic units."
+            "The washer volume is $2\\pi(4^2-2^2)=24\\pi$."
           ],
           "unacceptable": [
-            "I used rectangle height 3 as the axis length and got $36\\pi$; its x-length is 2."
+            "The accumulated washer volume is $36\\pi$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Obtains 16π using radii 3 and 1 about y=0.",
         "scoringNotes": {
           "acceptable": [
-            "From y=0, radii 3 and 1 yield $2\\pi(9-1)=16\\pi$."
+            "About zero, radii 3 and 1 give $2\\pi(9-1)=16\\pi$."
           ],
           "unacceptable": [
-            "I measured from y=1 and used radii 2 and 0; the axis is y=0."
+            "The inner radius about zero is 0."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains that both radii are distances from the axis of rotation.",
         "scoringNotes": {
           "acceptable": [
-            "Each radius is a perpendicular distance from the selected horizontal axis."
+            "Each radius is the perpendicular distance from the rotation axis to one rectangle edge."
           ],
           "unacceptable": [
-            "I reused the measurements from y=5 after changing the axis; distances must be recomputed."
+            "The radii remain 4 and 2 after the axis changes to zero."
           ]
         }
       }
