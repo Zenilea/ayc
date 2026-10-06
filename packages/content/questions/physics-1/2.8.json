@@ -277,7 +277,7 @@
             "My result is Stretch = 14/200 = 0.070 m."
           ],
           "unacceptable": [
-            "Stretch = 14/200 = 0.14 m."
+            "Stretch = 14/200 = 0.14 m. I divide spring force by the wrong extension, so the resulting displacement is too large."
           ]
         }
       },
@@ -356,10 +356,10 @@
         "criterion": "(c) States that at x = 0 the net force is zero, so the acceleration is zero.",
         "scoringNotes": {
           "acceptable": [
-            "My result is 0."
+            "At equilibrium the net force is 0 N, so acceleration is 0 m/s$^2$."
           ],
           "unacceptable": [
-            "1."
+            "1. I give a ratio without converting the spring displacement into the correct units."
           ]
         }
       },
@@ -383,7 +383,7 @@
     "id": "physics-1-2.8-q11",
     "topicId": "2.8",
     "kind": "frq",
-    "stem": "A student claims that an ideal spring exerts a force in the same direction as the block’s displacement from equilibrium. The spring is on a frictionless horizontal track, with equilibrium at $x=0$ and right positive. At $x=+0.12\\,\\text{m}$ the measured spring force is $-6.0\\,\\text{N}$. (a) State whether the claim is consistent with the observation and explain the force direction qualitatively. (b) Determine the spring constant, including units. (c) Predict the force at $x=-0.080\\,\\text{m}$. (d) Describe how a force-versus-position graph tests the claim and is consistent with your calculation.",
+    "stem": "A student claims that an ideal spring's force points in the same direction as displacement from equilibrium. On a frictionless horizontal track, right is positive and equilibrium is $x=0$. A measurement gives force $-6.0$ N at $x=+0.12$ m. (a) Before using equations, state whether the observation supports the claim and explain the direction of the force relative to equilibrium. (b) Starting from the ideal spring model that force is proportional to displacement and directed toward equilibrium, derive the signed relation between $F$ and $x$, then use the observation to determine the spring constant with units. (c) Use the derived relation to predict the force at $x=-0.080$ m. (d) Describe how a force-versus-position graph supports or contradicts the claim and check that its slope agrees with your calculated spring constant.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "qualitative-quantitative-translation",
@@ -391,10 +391,10 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Rejects the claim: the observed force points opposite the positive displacement, toward equilibrium.",
+        "criterion": "(a) Rejects the claim qualitatively: at positive displacement the observed force points left, toward equilibrium.",
         "scoringNotes": {
           "acceptable": [
-            "The block is right of equilibrium but the spring pulls left, so this observation contradicts the student’s claim."
+            "At positive x the measured force points left, so it opposes displacement and contradicts the student’s claim."
           ],
           "unacceptable": [
             "The force and displacement both point right at the measured position, so the claim is supported."
@@ -403,22 +403,22 @@
       },
       {
         "points": 2,
-        "criterion": "(b) Uses $|F|=k|x|$ to obtain $k=50\\,\\text{N/m}$.",
+        "criterion": "(b) Derives $F=-kx$ and calculates $k=|F/x|=50$ N/m.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing 6.0 N by 0.12 m gives a stiffness of 50 N/m."
+            "For an ideal restoring spring, $F$ is opposite and proportional to $x$, so $F=-kx$; $k=6.0/0.12=50$ N/m."
           ],
           "unacceptable": [
-            "Dividing 6.0 N by 0.12 m gives 50 N; the spring constant is a force."
+            "I write $F=+kx$ because force follows displacement; this misses the restoring direction and gives the wrong slope."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Uses $F=-kx$ to predict $F=+4.0\\,\\text{N}$ at $x=-0.080\\,\\text{m}$.",
+        "criterion": "(c) Uses $F=-kx$ to predict $F=+4.0$ N at $x=-0.080$ m.",
         "scoringNotes": {
           "acceptable": [
-            "A leftward displacement gives a rightward restoring force of 4.0 N."
+            "At $x=-0.080$ m, $F=- (50)(-0.080)=+4.0$ N, directed right toward equilibrium."
           ],
           "unacceptable": [
             "At negative displacement, the spring force is -4.0 N and points left."
@@ -427,10 +427,10 @@
       },
       {
         "points": 2,
-        "criterion": "(d) Describes a line through the origin with slope $-50\\,\\text{N/m}$; its negative slope shows force opposes displacement and agrees with both observations.",
+        "criterion": "(d) Describes a line through the origin with slope $-50$ N/m; its negative slope shows force opposes displacement and agrees with both observations.",
         "scoringNotes": {
           "acceptable": [
-            "The graph falls 50 N for each 1 m increase in x and passes through the origin, matching the two restoring-force directions."
+            "The graph is a line through the origin with slope $-50$ N/m; its negative slope agrees with restoring force at both measured positions."
           ],
           "unacceptable": [
             "The graph rises through the origin, so positive displacement produces positive spring force."

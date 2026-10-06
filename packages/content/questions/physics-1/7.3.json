@@ -261,7 +261,7 @@
             "My result is The amplitude is 0.12 m."
           ],
           "unacceptable": [
-            "The amplitude is 0.24 m."
+            "The amplitude is 0.24 m. I double the cosine coefficient instead of reading the amplitude, so the stated maximum displacement is wrong."
           ]
         }
       },
@@ -273,7 +273,7 @@
             "My result is T = 1/f = 0.50 s."
           ],
           "unacceptable": [
-            "T = 1/f = 1 s."
+            "T = 1/f = 1 s. I confuse frequency with period instead of taking its reciprocal, so the cycle time is wrong."
           ]
         }
       },
@@ -367,7 +367,7 @@
     "id": "physics-1-7.3-q11",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "A block in simple harmonic motion has displacement $x=0.10\\cos(4\\pi t)$ m, where $t$ is in seconds. (a) Identify amplitude and angular frequency. (b) Determine the period. (c) State the displacement and velocity at $t=0.125$ s. (d) Determine the acceleration at that time and relate its direction to displacement.",
+    "stem": "A student claims that doubling the amplitude of an ideal mass-spring oscillator doubles its maximum speed. The oscillator has mass 0.50 kg and spring constant 8.0 N/m. (a) Before using equations, explain qualitatively whether the claim is reasonable by considering how the spring's stored energy changes when amplitude doubles. (b) Starting from conservation of mechanical energy at an endpoint and at equilibrium, derive an expression for maximum speed in terms of amplitude, mass, and spring constant. (c) Use the expression to calculate the maximum speeds for amplitudes 0.10 m and 0.20 m. (d) Explain how the derived relationship supports or contradicts the student's claim, including what happens to the maximum kinetic energy.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "qualitative-quantitative-translation",
@@ -375,49 +375,49 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Identifies amplitude $0.10$ m and angular frequency $4\\pi$ rad/s.",
+        "criterion": "(a) Reasons qualitatively that doubling amplitude quadruples spring energy, so the maximum speed should double if mass is unchanged.",
         "scoringNotes": {
           "acceptable": [
-            "The coefficient gives an amplitude of 0.10 m, and the cosine argument shows $\\omega=4\\pi\\,\\text{rad/s}$."
+            "Doubling the stretch stores four times as much spring energy; with the same oscillator mass, that energy can produce twice the peak speed."
           ],
           "unacceptable": [
-            "The coefficient is the frequency, so the amplitude is $4\\pi$ m."
+            "The speed stays fixed because the mass is unchanged; this ignores the extra spring energy stored at larger amplitude."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Finds $T=2\\pi/(4\\pi)=0.50$ s.",
+        "criterion": "(b) Derives $\\frac12kA^2=\\frac12mv_{max}^2$ and $v_{max}=A\\sqrt{k/m}$.",
         "scoringNotes": {
           "acceptable": [
-            "One cycle takes $2\\pi/(4\\pi)=0.50$ s."
+            "At an endpoint the energy is $\\frac12kA^2$ and at equilibrium it is $\\frac12mv_{max}^2$, so $v_{max}=A\\sqrt{k/m}$."
           ],
           "unacceptable": [
-            "The period is $4\\pi/(2\\pi)=2.0$ s."
+            "The period is $4\\pi/(2\\pi)=2.0$ s. I use angular frequency as the period numerator, so the reciprocal relation is reversed."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Finds $x=0$ and velocity negative with magnitude $A\\omega=0.40\\pi$ m/s.",
+        "criterion": "(c) Calculates $v_{max}=0.40$ m/s for 0.10 m and $0.80$ m/s for 0.20 m.",
         "scoringNotes": {
           "acceptable": [
-            "At 0.125 s the phase is $\\pi/2$, so position is zero and the derivative gives velocity $-0.40\\pi\\,\\text{m/s}$."
+            "For 0.10 m, $v_{max}=0.10\\sqrt{8.0/0.50}=0.40$ m/s; for 0.20 m it is 0.80 m/s."
           ],
           "unacceptable": [
-            "The block is at maximum positive displacement at one quarter of a cycle."
+            "I get 0.16 m/s at 0.10 m by using $kA/m$ as speed; that expression has acceleration units."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(d) Finds $a=-\\omega^2x=0$ at that instant and notes acceleration is opposite displacement whenever displacement is nonzero.",
+        "criterion": "(d) Concludes the derived equation supports the claim: maximum speed doubles while maximum kinetic energy quadruples.",
         "scoringNotes": {
           "acceptable": [
-            "Since $a=-\\omega^2x$, acceleration is zero at this crossing; away from equilibrium it points opposite the displacement."
+            "The equation is linear in amplitude, so doubling amplitude doubles peak speed; the fourfold spring energy becomes fourfold peak kinetic energy."
           ],
           "unacceptable": [
-            "At the equilibrium crossing, acceleration is largest because the speed is greatest."
+            "I say the claim fails because kinetic energy only doubles; this conflicts with the squared amplitude in the energy relation."
           ]
         }
       }

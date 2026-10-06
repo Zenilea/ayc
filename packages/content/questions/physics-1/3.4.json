@@ -265,7 +265,7 @@
             "mgh=1/2mv^2; v=sqrt{2(10)(0.80)}=4.0 m/s."
           ],
           "unacceptable": [
-            "mgh=1/2mv^2; v=sqrt{2(10)(0.80)}=8 m/s."
+            "mgh=1/2mv^2; v=sqrt{2(10)(0.80)}=8 m/s. I use the wrong gravitational-work arithmetic, so the energy supplied is not consistent with the given mass and height."
           ]
         }
       },
@@ -274,10 +274,10 @@
         "criterion": "(b) Sets $g(0.80)=\\tfrac12(2.0)^2+gh$ to get $h=0.60$ m.",
         "scoringNotes": {
           "acceptable": [
-            "g(0.80)=1/2(2.0)^2+gh; h=0.60 m."
+            "$g(0.80)=\\frac12(2.0)^2+gh$ gives $h=0.60$ m."
           ],
           "unacceptable": [
-            "g(0.80)=1/2(2.0)^2+gh; h=1.2 m."
+            "g(0.80)=1/2(2.0)^2+gh; h=1.2 m. I subtract the final gravitational energy with the wrong sign, so the remaining height is incorrect."
           ]
         }
       },
@@ -289,7 +289,7 @@
             "My result is No, the speed is unchanged."
           ],
           "unacceptable": [
-            "No, the speed is not unchanged."
+            "No, the speed is not unchanged. I claim the speed is unchanged despite the extra drop, so this misses the added gravitational energy."
           ]
         }
       },
@@ -301,7 +301,7 @@
             "My result is Mass cancels from the energy equation."
           ],
           "unacceptable": [
-            "Mass adds from the energy equation."
+            "Mass adds from the energy equation. I treat mass as an added energy term instead of a factor that cancels, so this reasoning is invalid."
           ]
         }
       }
@@ -323,7 +323,7 @@
             "U_s=1/2(800)(0.10)^2=4.0 J."
           ],
           "unacceptable": [
-            "U_s=1/2(800)(0.10)^2=8 J."
+            "U_s=1/2(800)(0.10)^2=8 J. I square the compression with a decimal-place error, so the spring energy is miscalculated."
           ]
         }
       },
@@ -335,7 +335,7 @@
             "In my response, friction dissipates (10)(0.10)=1.0 J."
           ],
           "unacceptable": [
-            "Friction dissipates (10)(0.10)=2 J."
+            "Friction dissipates (10)(0.10)=2 J. I count dissipated work as energy added to the motion, so the remaining energy is too large."
           ]
         }
       },
@@ -359,7 +359,7 @@
             "3.0text{ J}=(10)d; d=0.30 m."
           ],
           "unacceptable": [
-            "3.0text{ J}=(10)d; d=0.6 m."
+            "3.0text{ J}=(10)d; d=0.6 m. I substitute the wrong energy into the friction-work relation, so the stopping distance is wrong."
           ]
         }
       }
@@ -371,28 +371,28 @@
     "id": "physics-1-3.4-q11",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "Which energy relation predicts the bottom speed from the release height?",
+    "stem": "For the 0.80 m release-height trial in the stimulus, which comparison of gravitational and kinetic energy per unit mass is supported by the measured bottom speed?",
     "stimulusId": "physics-1-s04",
     "options": [
       {
         "key": "A",
-        "text": "$mgh=\\tfrac12mv^2$",
-        "rationale": "Correct: The loss in gravitational potential energy becomes translational kinetic energy."
+        "text": "Both are 8.0 J/kg, consistent with the smooth-ramp model.",
+        "rationale": "Correct: The table gives $gh=(10)(0.80)=8.0$ J/kg and $v^2/2=(4.0)^2/2=8.0$ J/kg."
       },
       {
         "key": "B",
-        "text": " $mgh=mv^2$",
-        "rationale": "Not quite: This relation omits the one-half in kinetic energy."
+        "text": "Gravitational energy is 8.0 J/kg and kinetic energy is 16 J/kg.",
+        "rationale": "Not quite: This omits the one-half in kinetic energy, so $v^2$ is used instead of $v^2/2$."
       },
       {
         "key": "C",
-        "text": "$mgh=\\tfrac12mv$",
-        "rationale": "Not quite: Kinetic energy depends on speed squared, not speed."
+        "text": "Gravitational energy is 0.80 J/kg and kinetic energy is 4.0 J/kg.",
+        "rationale": "Not quite: This uses height and speed themselves as energies instead of multiplying by $g$ and squaring speed."
       },
       {
         "key": "D",
-        "text": "$mgh=mv$",
-        "rationale": "Not quite: This equation does not equate quantities with the same units."
+        "text": "Gravitational energy is 8.0 J/kg and kinetic energy is 4.0 J/kg.",
+        "rationale": "Not quite: This uses $v^2/4$ instead of $v^2/2$, giving half the kinetic energy per unit mass."
       }
     ],
     "answer": "A",
@@ -403,23 +403,23 @@
     "id": "physics-1-3.4-q12",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "What bottom speed should result from a release height of 1.25 m?",
+    "stem": "Using the smooth-ramp model supported by the stimulus data and $g=10\\,\\text{m/s}^2$, what bottom speed is predicted for a 1.25 m release height?",
     "stimulusId": "physics-1-s04",
     "options": [
       {
         "key": "A",
         "text": "3.5 m/s",
-        "rationale": "Not quite: Using $v=\\sqrt{2gh}$ gives $v=5.0$ m/s."
+        "rationale": "Not quite: This uses $v=\\sqrt{gh}$ and omits the factor of two in the energy relation."
       },
       {
         "key": "B",
         "text": "5.0 m/s",
-        "rationale": "Correct: This omits the factor of two in $v^2=2gh$."
+        "rationale": "Correct: The smooth-ramp model gives $v=\\sqrt{2gh}=\\sqrt{2(10)(1.25)}=5.0$ m/s."
       },
       {
         "key": "C",
-        "text": "6.3 m/s",
-        "rationale": "Not quite: This is the bottom speed for a 2.0 m drop, not the stated 1.25 m drop."
+        "text": "4.0 m/s",
+        "rationale": "Not quite: This uses the 0.80 m height from a different stimulus trial instead of the stated 1.25 m."
       },
       {
         "key": "D",
@@ -467,7 +467,7 @@
     "id": "physics-1-3.4-q14",
     "topicId": "3.4",
     "kind": "frq",
-    "stem": "A $0.80\\,\\text{kg}$ cart is released from rest at height $h$ above the bottom of a smooth track. Treat it as a point mass and use $g=10\\,\\text{m/s}^2$. (a) Starting with conservation of mechanical energy, derive an expression for bottom speed in terms of $g$ and $h$. (b) Calculate the release energy and bottom speed for $h=1.8\\,\\text{m}$. (c) Determine the speed when the cart is 0.80 m above the bottom and explain how the remaining drop enters your calculation. (d) State a condition required for the model.",
+    "stem": "A $0.80\\,\\text{kg}$ cart is released from rest at height $h$ above the bottom of a smooth track. Treat it as a point mass and use $g=10\\,\\text{m/s}^2$. (a) Starting with conservation of mechanical energy, derive an expression for bottom speed in terms of $g$ and $h$. (b) Calculate the release energy and bottom speed for $h=1.8\\,\\text{m}$. (c) Determine the speed when the cart is 0.80 m above the bottom and explain how the remaining drop enters your calculation. (d) Explain why the derived bottom speed does not depend on cart mass, and state a condition needed for the model.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "mathematical-routines",
@@ -490,7 +490,7 @@
         "criterion": "(b) Uses conservation of mechanical energy to obtain $v=6.0$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "From $mgh=\\tfrac12mv^2$, mass cancels and $v=\\sqrt{2gh}$."
+            "Using $mgh=\\frac12mv^2$ with $h=1.8$ m gives $v=\\sqrt{2gh}=6.0$ m/s."
           ],
           "unacceptable": [
             "I use $v=2gh$ because I omit the square root."
@@ -511,13 +511,13 @@
       },
       {
         "points": 2,
-        "criterion": "(d) States that friction and air resistance are negligible, or that no nonconservative work removes mechanical energy.",
+        "criterion": "(d) Explains that mass cancels from the energy equation, so equal release heights give equal speeds for any cart mass; assumes negligible nonconservative work.",
         "scoringNotes": {
           "acceptable": [
-            "A smooth track makes frictional work negligible, so mechanical energy is conserved over the motion."
+            "Mass cancels from $mgh=\\frac12mv^2$, so the same height gives the same speed for a different cart mass; the smooth track makes frictional work negligible."
           ],
           "unacceptable": [
-            "The calculation requires friction to add energy continuously to the cart."
+            "A heavier cart reaches a greater speed because its gravitational energy is larger; this ignores that its kinetic energy also scales with mass."
           ]
         }
       }
