@@ -54,7 +54,7 @@ test('takes a unit test and sees its topic report on the unit page', async ({
   await expect(
     page.getByRole('heading', { name: 'Accuracy by topic' }),
   ).toBeVisible();
-  await expect(page.getByText(/too few to estimate/).first()).toBeVisible();
+  await expect(page.getByText(/Answer 1 more questions? in/)).toBeVisible();
   await expect(page.getByText(/Estimated AP score/)).toHaveCount(0);
   await gotoReady(page, '/c/biology/u/1');
   await expect(page.getByText(/Last unit test: \d+ of 4/)).toBeVisible();

@@ -60,9 +60,6 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
   await expect(
     page.getByRole('heading', { name: 'Multiple choice' }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Free response' }),
-  ).toBeVisible();
   await expect(page.getByText('10 questions')).toBeVisible();
   await expect(page.locator('input[type="radio"]')).toHaveCount(4);
   await expect(
@@ -70,6 +67,19 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
   ).toHaveCount(0);
   await expect(page.getByText('Question 1 of 10')).toBeVisible();
   await expect(page.getByText('0 answered')).toBeVisible();
+
+  await page.getByRole('checkbox', { name: 'All questions' }).check();
+  const practiceSet = page.getByRole('region', { name: 'Your practice set' });
+  const mcq = practiceSet.getByRole('region', { name: 'Multiple choice' });
+  const frq = practiceSet.getByRole('region', { name: 'Free response' });
+  await expect(
+    mcq.getByRole('heading', { name: 'Multiple choice' }),
+  ).toBeVisible();
+  await expect(
+    frq.getByRole('heading', { name: 'Free response' }),
+  ).toBeVisible();
+  await expect(mcq.locator('article')).toHaveCount(8);
+  await expect(frq.locator('article')).toHaveCount(2);
 });
 
 test('no key, rationale or rubric is in the page before answering, and the rationale appears after', async ({

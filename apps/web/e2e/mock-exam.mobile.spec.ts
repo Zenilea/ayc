@@ -56,9 +56,13 @@ test('timed exam warns near the end and auto-submits once at zero', async ({
   });
 
   await page.clock.runFor(40 * 60 * 1000);
-  await expect(page.getByText('Five minutes remaining.')).toBeVisible();
+  await expect(
+    page.getByText('Five minutes remaining.', { exact: true }).last(),
+  ).toBeVisible();
   await page.clock.runFor(4 * 60 * 1000);
-  await expect(page.getByText('One minute remaining.')).toBeVisible();
+  await expect(
+    page.getByText('One minute remaining.', { exact: true }).last(),
+  ).toBeVisible();
   await page.clock.runFor(60 * 1000);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),

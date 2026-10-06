@@ -49,9 +49,7 @@ async function answerFirst(
   );
   await expect(
     item.getByText(
-      right
-        ? 'Correct. Read the notes above, then carry on.'
-        : new RegExp(`Not quite\\. The answer is ${key}\\.`),
+      right ? 'Correct.' : new RegExp(`Not quite\\. The answer is ${key}\\.`),
     ),
   ).toBeVisible();
 }
@@ -175,9 +173,7 @@ test.describe('answering a due card', () => {
     await saveAfter(page, () =>
       card.locator(`input[type="radio"][value="${question.answer}"]`).check(),
     );
-    await expect(
-      card.getByText('Correct. Read the notes above, then carry on.'),
-    ).toBeVisible();
+    await expect(card.getByText('Correct.', { exact: true })).toBeVisible();
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(
@@ -287,17 +283,13 @@ test.describe('a failed save', () => {
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
-    await expect(
-      item.getByText('Correct. Read the notes above, then carry on.'),
-    ).toHaveCount(0);
+    await expect(item.getByText('Correct.', { exact: true })).toHaveCount(0);
     await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
-    await expect(
-      item.getByText('Correct. Read the notes above, then carry on.'),
-    ).toBeVisible();
+    await expect(item.getByText('Correct.', { exact: true })).toBeVisible();
     await expect(item.locator('fieldset p')).toHaveCount(4);
     await expect(item.getByText('Not saved.')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toBeVisible();

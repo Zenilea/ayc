@@ -45,7 +45,7 @@ test('a missed question can be retried from the notebook and drops off after a c
     .filter({ hasText: question.stem })
     .first();
   const wrongReveal = practiceQuestion.getByText(
-    `Not quite. The answer is ${question.answer}. Read the notes above, then try the next one.`,
+    `Not quite. The answer is ${question.answer}.`,
     { exact: true },
   );
   await saveAfterReady(
@@ -59,10 +59,7 @@ test('a missed question can be retried from the notebook and drops off after a c
     .filter({ hasText: question.stem })
     .first();
   await expect(retry).toBeVisible();
-  const correctReveal = retry.getByText(
-    'Correct. Read the notes above, then carry on.',
-    { exact: true },
-  );
+  const correctReveal = retry.getByText('Correct.', { exact: true });
   await saveAfterReady(
     page,
     retry.locator(`input[type="radio"][value="${question.answer}"]`),

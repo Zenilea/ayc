@@ -145,18 +145,27 @@ test('mastering a topic raises the course card mastery ring', async ({
     throw new Error('Biology 1.1 needs keyed MCQs for the mastery test.');
 
   await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
-  for (const question of questions) {
-    const article = page.locator('article').filter({ hasText: question.stem });
-    const correctIndex = question.options.findIndex(
-      (option) => option.key === question.answer,
-    );
-    expect(correctIndex).toBeGreaterThanOrEqual(0);
-    await saveAfter(page, () =>
-      article.getByRole('radio').nth(correctIndex).check(),
-    );
+  const practiceSet = page.getByRole('region', { name: 'Your practice set' });
+  for (const [index, question] of questions.entries()) {
     await expect(
-      article.getByText('Correct. Read the notes above, then carry on.'),
+      practiceSet.getByText(`Question ${index + 1} of 10`, { exact: true }),
     ).toBeVisible();
+    const article = practiceSet
+      .getByRole('region', { name: 'Multiple choice' })
+      .locator('article');
+    expect(
+      question.options.some((option) => option.key === question.answer),
+    ).toBe(true);
+    await saveAfter(page, () =>
+      article
+        .locator(`input[type="radio"][value="${question.answer}"]`)
+        .check(),
+    );
+    await expect(article.getByText('Correct.', { exact: true })).toBeVisible();
+    if (index < questions.length - 1)
+      await practiceSet
+        .getByRole('button', { name: 'Next', exact: true })
+        .click();
   }
   await gotoReady(page, '/');
   await expect(

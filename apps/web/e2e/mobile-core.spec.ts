@@ -56,7 +56,7 @@ test('mobile core flows cover home, learning, practice, exams, review, and tutor
   await page.getByRole('button', { name: /Start half/ }).click();
   expect((await started).status()).toBe(201);
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
-  await page.getByRole('button', { name: 'Submit exam' }).first().click();
+  await page.getByRole('button', { name: 'Submit', exact: true }).click();
   await page
     .getByRole('dialog')
     .getByRole('button', { name: 'Submit exam' })
