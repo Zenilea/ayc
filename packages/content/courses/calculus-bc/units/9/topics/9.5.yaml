@@ -8,15 +8,17 @@ keyIdeas:
   - "An initial position fixes the constants."
 lesson:
   explanation: |-
-    Start with the key idea: Integrating a vector-valued rate means integrating each component separately. The result is a family of position vectors with a constant in each coordinate. An initial position determines those constants and therefore selects one particular path. Differentiate the result to check the given velocity. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    Integrating a vector-valued rate means integrating each component separately. The result is a family of position vectors with a constant in each coordinate. An initial position determines those constants and therefore selects one particular path. Differentiate the result to check the given velocity.
 
-    A useful picture is this: If east-west and north-south motions are tracked separately, accumulate each coordinate’s rate to recover location. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Integrating velocity componentwise gives position plus one constant per coordinate. For example, $\mathbf v=\langle2t,3\rangle$ gives $\mathbf r=\langle t^2+C_1,3t+C_2\rangle$. Substitute the initial vector to determine both constants; differentiating checks the rate vector. For example: Integrate each component: $x(t)=t^2+C_1$ and $y(t)=3t+C_2$. At $t=0$, the initial coordinates give $C_1=1$ and $C_2=-2$. Each independently integrated coordinate needs its own constant. Each independently integrated coordinate needs its own constant.
 
-    One mistake to watch for: An initial position is a vector, so use it to fix every component constant. Do not integrate only the speed if position is requested. On the AP exam, a typical task is to find a particular solution from a rate vector and initial conditions. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    If east-west and north-south motions are tracked separately, accumulate each coordinate’s rate to recover location. An initial position is a vector, so use it to fix every component constant. Do not integrate only the speed if position is requested.
+
+    Free-response questions may provide an initial position and ask for a particular vector function.
   example:
     prompt: "A particle has velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ and position $\\mathbf r(0)=\\langle1,-2\\rangle$. Find $\\mathbf r(t)$."
     solution: |-
-      Integrate each component: $x(t)=t^2+C_1$ and $y(t)=3t+C_2$. At $t=0$, the initial coordinates give $C_1=1$ and $C_2=-2$. Thus $\mathbf r(t)=\langle t^2+1,3t-2\rangle$. Differentiating returns $\langle2t,3\rangle$, and substituting $t=0$ gives the stated initial position. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Integrate each component: $x(t)=t^2+C_1$ and $y(t)=3t+C_2$. At $t=0$, the initial coordinates give $C_1=1$ and $C_2=-2$. Thus $\mathbf r(t)=\langle t^2+1,3t-2\rangle$. Differentiating returns $\langle2t,3\rangle$, and substituting $t=0$ gives the stated initial position. Integrating velocity componentwise gives position plus one constant per coordinate. For example, $\mathbf v=\langle2t,3\rangle$ gives $\mathbf r=\langle t^2+C_1,3t+C_2\rangle$. Substitute the initial vector to determine both constants; differentiating checks the rate vector.
 videos: []
 practice:
   official:

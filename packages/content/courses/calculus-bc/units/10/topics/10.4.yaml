@@ -8,15 +8,17 @@ keyIdeas:
   - "The series and integral converge or diverge together when conditions hold."
 lesson:
   explanation: |-
-    Start with the key idea: The integral test links a series to an improper integral when its terms come from a positive, continuous, decreasing function on a tail of the interval. Under those conditions, the series and integral either both converge or both diverge. The integral’s finite or infinite limit decides the result. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    The integral test links a series to an improper integral when its terms come from a positive, continuous, decreasing function on a tail of the interval. Under those conditions, the series and integral either both converge or both diverge. The integral’s finite or infinite limit decides the result.
 
-    A useful picture is this: Compare the rectangles representing series terms with the area under a smooth decreasing curve. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Choose $f(x)$ so $f(n)=a_n$, then verify it is positive, continuous, and decreasing for all sufficiently large $x$. Compare $\sum a_n$ with $\int f(x)dx$; finitely many initial terms do not affect convergence. An infinite area means divergence, while a finite area means convergence. For example: Let $f(x)=1/x^2$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies.
 
-    One mistake to watch for: Do not use the test before checking positivity, continuity, and eventual decrease. Similar-looking expressions alone are not enough. On the AP exam, a typical task is to apply the integral test to decide convergence. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Compare the rectangles representing series terms with the area under a smooth decreasing curve. Do not use the test before checking positivity, continuity, and eventual decrease. Similar-looking expressions alone are not enough.
+
+    AP work should state the three conditions before applying the test and evaluating the improper integral.
   example:
     prompt: "Use the integral test to decide whether $\\sum_{n=1}^{\\infty}1/n^2$ converges."
     solution: |-
-      Let $f(x)=1/x^2$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies. Evaluate $\int_1^\infty x^{-2}dx=\lim_{b\to\infty}[-1/x]_1^b=1$. The improper integral converges, therefore the series $\sum 1/n^2$ converges as well. State the conditions so the comparison is justified. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Let $f(x)=1/x^2$. For $x\ge1$, it is positive, continuous, and decreasing, so the integral test applies. Evaluate $\int_1^\infty x^{-2}dx=\lim_{b\to\infty}[-1/x]_1^b=1$. The improper integral converges, therefore the series $\sum 1/n^2$ converges as well. State the conditions so the comparison is justified. Choose $f(x)$ so $f(n)=a_n$, then verify it is positive, continuous, and decreasing for all sufficiently large $x$. Compare $\sum a_n$ with $\int f(x)dx$; finitely many initial terms do not affect convergence. An infinite area means divergence, while a finite area means convergence.
 videos: []
 practice:
   official:

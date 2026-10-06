@@ -8,15 +8,17 @@ keyIdeas:
   - "Slope fields show the behavior of solutions to first-order equations."
 lesson:
   explanation: |-
-    Start with the key idea: A slope field places a short segment at selected points, with slope given by the differential equation there. Calculate the slope at grid points, then draw segments with matching steepness and direction. Solution curves follow these local directions and should not cross where the equation assigns a unique slope. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    A slope field places a short segment at selected points, with slope given by the differential equation there. Calculate the slope at grid points, then draw segments with matching steepness and direction. Solution curves follow these local directions and should not cross where the equation assigns a unique slope.
 
-    A useful picture is this: Picture tiny arrows painted on a map, guiding the direction of a path at every location. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    At each grid point, evaluate the right side of $y\prime=f(x,y)$; that number is the segment slope. A zero makes a horizontal segment, a positive value tilts upward, and a negative value tilts downward. Equal slopes along a row or column reveal structure in the equation and help you trace solution curves. For example: Substitute into $y\prime=x-y$. At $(0,0)$ the slope is 0, so the segment is horizontal.
 
-    One mistake to watch for: For an equation such as $y\prime=x-y$, slope depends on both coordinates, not just $y$. On the AP exam, a typical task is to sketch slope fields and use them to estimate solutions. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Picture tiny arrows painted on a map, guiding the direction of a path at every location. For an equation such as $y\prime=x-y$, slope depends on both coordinates, not just $y$.
+
+    An AP item may ask for selected segment slopes and a solution curve through an initial point.
   example:
     prompt: "For $y\\prime=x-y$, find slopes at $(0,0)$, $(0,2)$, and $(2,0)$."
     solution: |-
-      Substitute into $y\prime=x-y$. At $(0,0)$ the slope is 0, so the segment is horizontal. At $(0,2)$ the slope is -2, a downward segment. At $(2,0)$ the slope is 2, an upward segment. These local directions help sketch curves but do not alone determine their full paths. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Substitute into $y\prime=x-y$. At $(0,0)$ the slope is 0, so the segment is horizontal. At $(0,2)$ the slope is -2, a downward segment. At $(2,0)$ the slope is 2, an upward segment. These local directions help sketch curves but do not alone determine their full paths. A zero makes a horizontal segment, a positive value tilts upward, and a negative value tilts downward. Equal slopes along a row or column reveal structure in the equation and help you trace solution curves.
 videos: []
 practice:
   official:

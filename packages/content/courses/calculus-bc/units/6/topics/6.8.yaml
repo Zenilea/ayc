@@ -9,15 +9,17 @@ keyIdeas:
   - "Not every function has a closed-form antiderivative."
 lesson:
   explanation: |-
-    Start with the key idea: An indefinite integral describes all antiderivatives: $\int f(x)dx=F(x)+C$ when $F\prime=f$. Reverse familiar differentiation rules, including the power rule, but treat $x^{-1}$ separately. Not every function has an elementary antiderivative. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    An indefinite integral describes all antiderivatives: $\int f(x)dx=F(x)+C$ when $F\prime=f$. Reverse familiar differentiation rules, including the power rule, but treat $x^{-1}$ separately. Not every function has an elementary antiderivative.
 
-    A useful picture is this: Differentiation removes constants, so antidifferentiation restores a family of vertical shifts. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Reverse the power rule as $\int x^n dx=x^{n+1}/(n+1)+C$ for $n\ne-1$, and use $\int 1/x dx=\ln|x|+C$. Constant multiples and sums integrate term by term. For instance, $\int(4x^3-2)dx=x^4-2x+C$. Differentiation checks every term and the arbitrary constant. For example: Integrate term by term. An antiderivative of $6x^2$ is $2x^3$, of $-4x$ is $-2x^2$, and of 3 is $3x$. The logarithm is the special case where raising the power would divide by zero, so use its separate antiderivative rule. Do not substitute n=-1 into the power formula; it would have a zero denominator.
 
-    One mistake to watch for: Include $+C$. The power rule does not apply in its usual form to $x^{-1}$. On the AP exam, a typical task is to find antiderivatives and indefinite integrals using known derivatives. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Differentiation removes constants, so antidifferentiation restores a family of vertical shifts. Include $+C$. The power rule does not apply in its usual form to $x^{-1}$.
+
+    Expect polynomial and standard-function integrals, often with a request to verify an antiderivative.
   example:
     prompt: "Find $\\int(6x^2-4x+3)dx$."
     solution: |-
-      Integrate term by term. An antiderivative of $6x^2$ is $2x^3$, of $-4x$ is $-2x^2$, and of 3 is $3x$. Therefore the answer is $2x^3-2x^2+3x+C$. Differentiate this expression to check: the result is $6x^2-4x+3$, the original integrand. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Integrate term by term. An antiderivative of $6x^2$ is $2x^3$, of $-4x$ is $-2x^2$, and of 3 is $3x$. Therefore the answer is $2x^3-2x^2+3x+C$. Differentiate this expression to check: the result is $6x^2-4x+3$, the original integrand. Reverse the power rule as $\int x^n dx=x^{n+1}/(n+1)+C$ for $n\ne-1$, and use $\int 1/x dx=\ln|x|+C$. Constant multiples and sums integrate term by term. For instance, $\int(4x^3-2)dx=x^4-2x+C$. Differentiation checks every term and the arbitrary constant.
 videos: []
 practice:
   official:

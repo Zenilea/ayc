@@ -8,15 +8,17 @@ keyIdeas:
   - "The limit comparison test compares the ratio of terms in the limit."
 lesson:
   explanation: |-
-    Start with the key idea: Comparison tests transfer behavior from a known positive series. If $0\le a_n\le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges. If $0\le b_n\le a_n$ and $\sum b_n$ diverges, then $\sum a_n$ diverges. Limit comparison uses a finite positive ratio limit to show matching behavior. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    Comparison tests transfer behavior from a known positive series. If $0\le a_n\le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges. If $0\le b_n\le a_n$ and $\sum b_n$ diverges, then $\sum a_n$ diverges. Limit comparison uses a finite positive ratio limit to show matching behavior.
 
-    A useful picture is this: If a smaller stream has no more water than a stream with finite total, its total must also be finite. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Direct comparison needs termwise inequalities for nonnegative terms. Limit comparison is useful when $a_n/b_n\to L$ for $0<L<\infty$, because both series then have the same behavior. Choose a benchmark with the dominant power of $n$; lower-order constants usually do not change that comparison. For example: For every $n\ge1$, $0<1/(n^2+1)\le1/n^2$. The comparison series $\sum1/n^2$ is a convergent p-series with $p=2$.
 
-    One mistake to watch for: The inequality must face the right direction for the conclusion. Use nonnegative terms for these direct comparisons. On the AP exam, a typical task is to use direct and limit comparison tests to judge convergence. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    If a smaller stream has no more water than a stream with finite total, its total must also be finite. The inequality must face the right direction for the conclusion. Use nonnegative terms for these direct comparisons.
+
+    Show the benchmark and the inequality or ratio limit that transfers its convergence result.
   example:
     prompt: "Use comparison to determine whether $\\sum_{n=1}^{\\infty}1/(n^2+1)$ converges."
     solution: |-
-      For every $n\ge1$, $0<1/(n^2+1)\le1/n^2$. The comparison series $\sum1/n^2$ is a convergent p-series with $p=2$. Since the target terms are nonnegative and no larger, the direct comparison test shows $\sum1/(n^2+1)$ converges. The inequality provides the needed bridge to a known result. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      For every $n\ge1$, $0<1/(n^2+1)\le1/n^2$. The comparison series $\sum1/n^2$ is a convergent p-series with $p=2$. Since the target terms are nonnegative and no larger, the direct comparison test shows $\sum1/(n^2+1)$ converges. The inequality provides the needed bridge to a known result. Limit comparison is useful when $a_n/b_n\to L$ for $0<L<\infty$, because both series then have the same behavior. Choose a benchmark with the dominant power of $n$; lower-order constants usually do not change that comparison.
 videos: []
 practice:
   official:

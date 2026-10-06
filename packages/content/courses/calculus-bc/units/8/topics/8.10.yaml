@@ -8,15 +8,17 @@ keyIdeas:
   - "The disc method still applies with the shifted radius."
 lesson:
   explanation: |-
-    Start with the key idea: For a disc formed by rotation about a shifted horizontal or vertical line, the method stays the same, but the radius is the distance from the curve to the axis. Write that distance carefully using subtraction and square it in $\pi R^2$. Choose slices perpendicular to the rotation axis. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    For a disc formed by rotation about a shifted horizontal or vertical line, the method stays the same, but the radius is the distance from the curve to the axis. Write that distance carefully using subtraction and square it in $\pi R^2$. Choose slices perpendicular to the rotation axis.
 
-    A useful picture is this: Moving the axis is like shifting the center of every circular slice. The disc formula stays fixed; only each radius changes. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    For an axis $y=c$, a vertical slice that touches the axis forms a disc with radius $|c-f(x)|$. For the region between $y=x$ and $y=2$ on $[0,2]$, rotation about $y=2$ gives $V=\pi\int_0^2(2-x)^2dx=8\pi/3$. Measure distance to the line of rotation. For example: Each vertical slice touches the axis $y=2$, so it rotates into a disc with radius $2-x$. Its area is $\pi(2-x)^2$.
 
-    One mistake to watch for: The function value itself may not be the radius. Measure from the curve to the new axis, such as $y=1$. On the AP exam, a typical task is to find volumes of solids revolved about horizontal or vertical lines other than the axes. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Moving the axis is like shifting the center of every circular slice. The disc formula stays fixed; only each radius changes. The function value itself may not be the radius. Measure from the curve to the new axis, such as $y=1$.
+
+    The exam may shift the axis and ask for a radius expression before you set up the disc integral.
   example:
     prompt: "The region between $y=x$ and $y=2$ on $0\\le x\\le2$ is revolved about $y=2$. Find the volume."
     solution: |-
-      Each vertical slice touches the axis $y=2$, so it rotates into a disc with radius $2-x$. Its area is $\pi(2-x)^2$. The volume is $\pi\int_0^2(2-x)^2dx=\pi[ -(2-x)^3/3 ]_0^2=8\pi/3$. This uses the distance from the curve to the shifted axis, not the function value alone.
+      Each vertical slice touches the axis $y=2$, so it rotates into a disc with radius $2-x$. Its area is $\pi(2-x)^2$. The volume is $\pi\int_0^2(2-x)^2dx=\pi[ -(2-x)^3/3 ]_0^2=8\pi/3$. This uses the distance from the curve to the shifted axis, not the function value alone. For an axis $y=c$, a vertical slice that touches the axis forms a disc with radius $|c-f(x)|$. For the region between $y=x$ and $y=2$ on $[0,2]$, rotation about $y=2$ gives $V=\pi\int_0^2(2-x)^2dx=8\pi/3$. Measure distance to the line of rotation.
 videos: []
 practice:
   official:

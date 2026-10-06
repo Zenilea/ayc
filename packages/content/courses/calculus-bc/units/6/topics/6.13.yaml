@@ -8,15 +8,17 @@ keyIdeas:
   - "Improper integrals are evaluated as limits of definite integrals."
 lesson:
   explanation: |-
-    Start with the key idea: An improper integral has an infinite bound or an unbounded integrand. Define it as a limit of proper integrals. A finite limit means convergence; an infinite or nonexistent limit means divergence. For an interior discontinuity, split the integral and check both one-sided limits. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    An improper integral has an infinite bound or an unbounded integrand. Define it as a limit of proper integrals. A finite limit means convergence; an infinite or nonexistent limit means divergence. For an interior discontinuity, split the integral and check both one-sided limits.
 
-    A useful picture is this: Approach an open endpoint more and more closely without treating it as an ordinary input. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    For an infinite endpoint, define $\int_a^\infty f(x)dx=\lim_{b\to\infty}\int_a^b f(x)dx$. At a vertical asymptote $c$, split into one-sided limits at $c$; both must converge for the integral to converge. For instance, $\int_1^\infty x^{-p}dx$ converges exactly when $p>1$. For example: Replace infinity with $b$ and take a limit: $\lim_{b	o\infty}\int_1^b x^{-2}dx$. An antiderivative is $-1/x$, so this becomes $\lim_{b	o\infty}(1-1/b)=1$. At an interior asymptote, keep the two one-sided limits separate. At an interior asymptote, keep the two one-sided limits separate.
 
-    One mistake to watch for: Do not substitute infinity as a number or integrate straight through a vertical asymptote. On the AP exam, a typical task is to evaluate improper integrals or show they diverge. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Approach an open endpoint more and more closely without treating it as an ordinary input. Do not substitute infinity as a number or integrate straight through a vertical asymptote.
+
+    AP questions require a limit and a conclusion of convergence or divergence, not a formal plug-in of infinity.
   example:
     prompt: "Determine whether $\\int_1^\\infty1/x^2dx$ converges and find its value if it does."
     solution: |-
-      Replace infinity with $b$ and take a limit: $\lim_{b	o\infty}\int_1^b x^{-2}dx$. An antiderivative is $-1/x$, so this becomes $\lim_{b	o\infty}(1-1/b)=1$. The finite limit shows convergence, and the value is 1. The infinite bound is handled through a limit rather than direct substitution. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Replace infinity with $b$ and take a limit: $\lim_{b	o\infty}\int_1^b x^{-2}dx$. An antiderivative is $-1/x$, so this becomes $\lim_{b	o\infty}(1-1/b)=1$. The finite limit shows convergence, and the value is 1. The infinite bound is handled through a limit rather than direct substitution. At a vertical asymptote $c$, split into one-sided limits at $c$; both must converge for the integral to converge. For instance, $\int_1^\infty x^{-p}dx$ converges exactly when $p>1$.
 videos: []
 practice:
   official:

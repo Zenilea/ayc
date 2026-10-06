@@ -8,15 +8,17 @@ keyIdeas:
   - "Long division and completing the square are common rearrangements."
 lesson:
   explanation: |-
-    Start with the key idea: Algebra can expose a familiar integration form. Long division rewrites an improper rational function as a polynomial plus a proper fraction. Completing the square rewrites a quadratic denominator to reveal logarithmic or inverse-tangent forms. Check that the rewrite is equivalent before integrating. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    Algebra can expose a familiar integration form. Long division rewrites an improper rational function as a polynomial plus a proper fraction. Completing the square rewrites a quadratic denominator to reveal logarithmic or inverse-tangent forms. Check that the rewrite is equivalent before integrating.
 
-    A useful picture is this: Rearranging a crowded desk does not change its contents, but it makes the useful parts easier to see. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Long division is needed when the numerator degree is at least the denominator degree; it produces a polynomial plus a proper fraction. Completing the square uses $x^2+bx+c=(x+b/2)^2+c-b^2/4$, which can reveal forms such as $1/(u^2+a^2)$. For example, $x^2+4x+8=(x+2)^2+4$. For example: Rewrite the integrand by dividing each numerator term by $x$: $(x^2+1)/x=x+1/x$. Integrate to get $x^2/2+\ln x+C$, using $x>0$ for the logarithm form.
 
-    One mistake to watch for: Do not split a quotient into separate integrals of numerator and denominator. Rewrite the entire rational expression first. On the AP exam, a typical task is to integrate by first rewriting integrands using long division or completing the square. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Rearranging a crowded desk does not change its contents, but it makes the useful parts easier to see. Do not split a quotient into separate integrals of numerator and denominator. Rewrite the entire rational expression first.
+
+    A typical question expects an algebraic rewrite first, followed by a standard antiderivative rule.
   example:
     prompt: "Evaluate $\\int(x^2+1)/x dx$ for $x>0$."
     solution: |-
-      Rewrite the integrand by dividing each numerator term by $x$: $(x^2+1)/x=x+1/x$. Integrate to get $x^2/2+\ln x+C$, using $x>0$ for the logarithm form. Differentiating returns $x+1/x$, which equals the original expression, so the algebraic rewrite and antiderivative check. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Rewrite the integrand by dividing each numerator term by $x$: $(x^2+1)/x=x+1/x$. Integrate to get $x^2/2+\ln x+C$, using $x>0$ for the logarithm form. Differentiating returns $x+1/x$, which equals the original expression, so the algebraic rewrite and antiderivative check. Long division is needed when the numerator degree is at least the denominator degree; it produces a polynomial plus a proper fraction. Completing the square uses $x^2+bx+c=(x+b/2)^2+c-b^2/4$, which can reveal forms such as $1/(u^2+a^2)$. For example, $x^2+4x+8=(x+2)^2+4$.
 videos: []
 practice:
   official:

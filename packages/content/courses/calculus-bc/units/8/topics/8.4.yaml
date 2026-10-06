@@ -8,15 +8,17 @@ keyIdeas:
   - "Regions can be split into several integrals or use an absolute value."
 lesson:
   explanation: |-
-    Start with the key idea: For curves written as functions of $x$, a vertical slice has height equal to top function minus bottom function. Integrate this nonnegative height across the horizontal interval to find area. Solve for intersections to get bounds, and split the integral wherever the identity of the upper curve changes. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    For curves written as functions of $x$, a vertical slice has height equal to top function minus bottom function. Integrate this nonnegative height across the horizontal interval to find area. Solve for intersections to get bounds, and split the integral wherever the identity of the upper curve changes.
 
-    A useful picture is this: Imagine cutting the region into thin vertical strips. Each strip is a rectangle whose height is the gap between the curves. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Solve $f(x)=g(x)$ to find candidate boundaries, then test which graph is above on each interval. The area is $\int_a^b(\text{top}-\text{bottom})dx$. For $2x$ and $x^2$ on $[0,2]$, this is $\int_0^2(2x-x^2)dx=4/3$. Every slice height should be nonnegative. For example: Set the curves equal: $2x=x^2$, so $x=0$ or $x=2$. Between these values, $2x$ is above $x^2$.
 
-    One mistake to watch for: Subtracting in the wrong order can make a region’s area negative. Check which function is on top in each part. On the AP exam, a typical task is to calculate areas between curves given as functions of x. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Imagine cutting the region into thin vertical strips. Each strip is a rectangle whose height is the gap between the curves. Subtracting in the wrong order can make a region’s area negative. Check which function is on top in each part.
+
+    Expect an intersection calculation before the area integral, sometimes with a graph or table to identify the upper curve.
   example:
     prompt: "Find the area enclosed by $y=2x$ and $y=x^2$ from their intersections."
     solution: |-
-      Set the curves equal: $2x=x^2$, so $x=0$ or $x=2$. Between these values, $2x$ is above $x^2$. The area is $\int_0^2(2x-x^2)dx=[x^2-x^3/3]_0^2=4-8/3=4/3$. The integrand is top minus bottom, so each slice contributes a nonnegative height. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Set the curves equal: $2x=x^2$, so $x=0$ or $x=2$. Between these values, $2x$ is above $x^2$. The area is $\int_0^2(2x-x^2)dx=[x^2-x^3/3]_0^2=4-8/3=4/3$. The integrand is top minus bottom, so each slice contributes a nonnegative height. Solve $f(x)=g(x)$ to find candidate boundaries, then test which graph is above on each interval. The area is $\int_a^b(\text{top}-\text{bottom})dx$. For $2x$ and $x^2$ on $[0,2]$, this is $\int_0^2(2x-x^2)dx=4/3$. Every slice height should be nonnegative.
 videos: []
 practice:
   official:

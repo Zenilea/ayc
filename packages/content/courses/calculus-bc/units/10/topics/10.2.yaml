@@ -8,15 +8,17 @@ keyIdeas:
   - "If $|r|<1$, $\\sum_{n=0}^{\\infty} ar^n = \\frac{a}{1-r}$."
 lesson:
   explanation: |-
-    Start with the key idea: A geometric series has a fixed ratio $r$ between consecutive terms. Starting with $a$, its finite partial sums approach $a/(1-r)$ when $|r|<1$. If $|r|\ge1$ and $a\ne0$, terms do not approach zero, so the series diverges. Identify both the first term and ratio before using the formula. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    A geometric series has a fixed ratio $r$ between consecutive terms. Starting with $a$, its finite partial sums approach $a/(1-r)$ when $|r|<1$. If $|r|\ge1$ and $a\ne0$, terms do not approach zero, so the series diverges. Identify both the first term and ratio before using the formula.
 
-    A useful picture is this: Repeatedly keeping the same fraction of what remains creates a geometric series, like successive halvings of a task. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    A finite geometric partial sum is $a(1-r^{N+1})/(1-r)$ for $r\ne1$. When $|r|<1$, the power term tends to zero and the limit is $a/(1-r)$. For $r=-1/2$, alternating signs do not prevent convergence because magnitudes shrink. For example: The first term is $a=6$ and common ratio is $r=3/6=1/2$. Since $|r|<1$, the infinite series converges. If r equals 1, each term remains a and partial sums grow without bound. If r equals 1, each term remains a and partial sums grow without bound.
 
-    One mistake to watch for: The sum formula applies only when the common ratio has absolute value less than 1. On the AP exam, a typical task is to determine convergence of geometric series and find their sums. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Repeatedly keeping the same fraction of what remains creates a geometric series, like successive halvings of a task. The sum formula applies only when the common ratio has absolute value less than 1.
+
+    Questions test both the convergence condition and the value of an infinite geometric sum.
   example:
     prompt: "Find the sum of $6+3+1.5+\\cdots$."
     solution: |-
-      The first term is $a=6$ and common ratio is $r=3/6=1/2$. Since $|r|<1$, the infinite series converges. Its sum is $a/(1-r)=6/(1-1/2)=6/(1/2)=12$. The ratio condition matters because it ensures the terms shrink and the partial sums approach a finite limit. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      The first term is $a=6$ and common ratio is $r=3/6=1/2$. Since $|r|<1$, the infinite series converges. Its sum is $a/(1-r)=6/(1-1/2)=6/(1/2)=12$. The ratio condition matters because it ensures the terms shrink and the partial sums approach a finite limit. A finite geometric partial sum is $a(1-r^{N+1})/(1-r)$ for $r\ne1$. When $|r|<1$, the power term tends to zero and the limit is $a/(1-r)$. For $r=-1/2$, alternating signs do not prevent convergence because magnitudes shrink.
 videos: []
 practice:
   official:

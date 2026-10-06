@@ -8,15 +8,17 @@ keyIdeas:
   - "First find $\\frac{dy}{dx}$, then differentiate it with respect to t."
 lesson:
   explanation: |-
-    Start with the key idea: To find the second derivative of a parametric curve, first calculate $dy/dx=(dy/dt)/(dx/dt)$. Then differentiate that slope with respect to $t$ and divide by $dx/dt$ again: $d^2y/dx^2=(d/dt(dy/dx))/(dx/dt)$. This converts a parameter rate into change per unit $x$. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    To find the second derivative of a parametric curve, first calculate $dy/dx=(dy/dt)/(dx/dt)$. Then differentiate that slope with respect to $t$ and divide by $dx/dt$ again: $d^2y/dx^2=(d/dt(dy/dx))/(dx/dt)$. This converts a parameter rate into change per unit $x$.
 
-    A useful picture is this: The first derivative is slope along the path. To see how that slope changes as $x$ changes, divide its time-change by the horizontal time-rate. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Apply $d/dx=(1/(dx/dt))d/dt$ to the first derivative. If $dy/dx=3t/2$ and $dx/dt=2t$, then $d^2y/dx^2=(3/2)/(2t)=3/(4t)$ for $t\ne0$. The extra division converts change per parameter into change per unit $x$. For example: First, $dx/dt=2t$ and $dy/dt=3t^2$, so $dy/dx=3t/2$. Differentiate this with respect to $t$ to get $3/2$. A zero horizontal rate makes the second-derivative formula undefined. A zero horizontal rate makes the second-derivative formula undefined.
 
-    One mistake to watch for: Do not stop after differentiating the first slope with respect to $t$. Divide by $dx/dt$ to obtain derivative with respect to $x$. On the AP exam, a typical task is to compute second derivatives of parametric functions. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    The first derivative is slope along the path. To see how that slope changes as $x$ changes, divide its time-change by the horizontal time-rate. Do not stop after differentiating the first slope with respect to $t$. Divide by $dx/dt$ to obtain derivative with respect to $x$.
+
+    A typical AP question asks for concavity at a parameter value after finding the first derivative.
   example:
     prompt: "For $x=t^2$ and $y=t^3$, find $d^2y/dx^2$ at $t=1$."
     solution: |-
-      First, $dx/dt=2t$ and $dy/dt=3t^2$, so $dy/dx=3t/2$. Differentiate this with respect to $t$ to get $3/2$. Divide by $dx/dt=2t$: $d^2y/dx^2=3/(4t)$. At $t=1$, the second derivative is $3/4$. The final division changes the rate from per unit $t$ to per unit $x$. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      First, $dx/dt=2t$ and $dy/dt=3t^2$, so $dy/dx=3t/2$. Differentiate this with respect to $t$ to get $3/2$. Divide by $dx/dt=2t$: $d^2y/dx^2=3/(4t)$. At $t=1$, the second derivative is $3/4$. The final division changes the rate from per unit $t$ to per unit $x$. Apply $d/dx=(1/(dx/dt))d/dt$ to the first derivative. If $dy/dx=3t/2$ and $dx/dt=2t$, then $d^2y/dx^2=(3/2)/(2t)=3/(4t)$ for $t\ne0$. The extra division converts change per parameter into change per unit $x$.
 videos: []
 practice:
   official:

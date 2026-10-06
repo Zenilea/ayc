@@ -8,15 +8,17 @@ keyIdeas:
   - "Differentiation methods extend to parametric functions."
 lesson:
   explanation: |-
-    Start with the key idea: A parametric curve gives both coordinates as functions of a third variable, often time: $x=x(t)$ and $y=y(t)$. When $dx/dt\ne0$, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)$. This is the chain rule because both coordinates change as the parameter changes. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    A parametric curve gives both coordinates as functions of a third variable, often time: $x=x(t)$ and $y=y(t)$. When $dx/dt\ne0$, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)$. This is the chain rule because both coordinates change as the parameter changes.
 
-    A useful picture is this: A moving point leaves a path. Its vertical speed divided by horizontal speed gives the path’s local slope. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    The chain rule gives $dy/dt=(dy/dx)(dx/dt)$, so divide by $dx/dt$ when it is nonzero. A horizontal tangent has $dy/dt=0$ but nonzero $dx/dt$; a vertical tangent can occur when $dx/dt=0$ and $dy/dt\ne0$. Parametric equations may trace the same point more than once. For example: Differentiate each coordinate with respect to $t$: $dx/dt=2t$ and $dy/dt=3$. At $t=2$, these are 4 and 3. A zero denominator requires separate tangent analysis. A zero denominator requires separate tangent analysis.
 
-    One mistake to watch for: The ratio is undefined when horizontal velocity is zero. A vertical tangent can occur there, so check the denominator. On the AP exam, a typical task is to find derivatives of parametrically defined functions. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    A moving point leaves a path. Its vertical speed divided by horizontal speed gives the path’s local slope. The ratio is undefined when horizontal velocity is zero. A vertical tangent can occur there, so check the denominator.
+
+    Exam questions often ask for slope at a parameter value, not at a stated coordinate.
   example:
     prompt: "For $x=t^2+1$ and $y=3t-1$, find $dy/dx$ at $t=2$."
     solution: |-
-      Differentiate each coordinate with respect to $t$: $dx/dt=2t$ and $dy/dt=3$. At $t=2$, these are 4 and 3. Since $dx/dt$ is nonzero, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)=3/4$. The parameter value gives the point $(5,5)$, but the requested slope comes from the coordinate rates. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Differentiate each coordinate with respect to $t$: $dx/dt=2t$ and $dy/dt=3$. At $t=2$, these are 4 and 3. Since $dx/dt$ is nonzero, the tangent slope is $dy/dx=(dy/dt)/(dx/dt)=3/4$. The parameter value gives the point $(5,5)$, but the requested slope comes from the coordinate rates. A horizontal tangent has $dy/dt=0$ but nonzero $dx/dt$; a vertical tangent can occur when $dx/dt=0$ and $dy/dt\ne0$. Parametric equations may trace the same point more than once.
 videos: []
 practice:
   official:

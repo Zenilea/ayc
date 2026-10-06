@@ -8,15 +8,17 @@ keyIdeas:
   - "The integral of speed gives total distance traveled."
 lesson:
   explanation: |-
-    Start with the key idea: For motion along a line, velocity is the derivative of position, and acceleration is the derivative of velocity. Integrating velocity gives displacement, which is signed; integrating speed gives total distance, which cannot cancel when direction changes. Add the initial position to displacement to recover final position. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    For motion along a line, velocity is the derivative of position, and acceleration is the derivative of velocity. Integrating velocity gives displacement, which is signed; integrating speed gives total distance, which cannot cancel when direction changes. Add the initial position to displacement to recover final position.
 
-    A useful picture is this: Velocity is like a signed bank account of motion: forward travel adds displacement, backward travel subtracts it. Distance counts every step. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    Displacement is $\int v(t)dt$, while distance is $\int|v(t)|dt$. Find zeros of velocity and split there before removing signs. Speed is $|v|$; acceleration is $v\prime$. If $s(t)$ is position, then $s(b)=s(a)+\int_a^b v(t)dt$. Keep meters, meters per second, and meters per second squared distinct. For example: Displacement is $\int_0^4(t-2)\,dt=[t^2/2-2t]_0^4=0$ meters. Velocity is negative until $t=2$ and positive after, so total distance is $|\int_0^2(t-2)dt|+\int_2^4(t-2)dt=2+2=4$ meters.
 
-    One mistake to watch for: A negative velocity does not mean negative distance. Split where velocity changes sign when finding total distance. On the AP exam, a typical task is to find position and rates in rectilinear motion using definite integrals. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Velocity is like a signed bank account of motion: forward travel adds displacement, backward travel subtracts it. Distance counts every step. A negative velocity does not mean negative distance. Split where velocity changes sign when finding total distance.
+
+    Particle-motion questions commonly separate net displacement, total distance, and position at a specified time.
   example:
     prompt: "A particle has velocity $v(t)=t-2$ meters per second on $0\\le t\\le4$ and starts at position 5 meters. Find displacement, distance, and final position."
     solution: |-
-      Displacement is $\int_0^4(t-2)\,dt=[t^2/2-2t]_0^4=0$ meters. Velocity is negative until $t=2$ and positive after, so total distance is $|\int_0^2(t-2)dt|+\int_2^4(t-2)dt=2+2=4$ meters. Final position is initial position plus displacement: $5+0=5$ meters. Distance does not cancel across the direction change.
+      Displacement is $\int_0^4(t-2)\,dt=[t^2/2-2t]_0^4=0$ meters. Velocity is negative until $t=2$ and positive after, so total distance is $|\int_0^2(t-2)dt|+\int_2^4(t-2)dt=2+2=4$ meters. Final position is initial position plus displacement: $5+0=5$ meters. Distance does not cancel across the direction change. Find zeros of velocity and split there before removing signs. Speed is $|v|$; acceleration is $v\prime$. If $s(t)$ is position, then $s(b)=s(a)+\int_a^b v(t)dt$. Keep meters, meters per second, and meters per second squared distinct.
 videos: []
 practice:
   official:

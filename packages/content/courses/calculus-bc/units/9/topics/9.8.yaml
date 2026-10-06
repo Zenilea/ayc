@@ -8,15 +8,17 @@ keyIdeas:
   - "The idea of finding area extends from rectangular to polar coordinates."
 lesson:
   explanation: |-
-    Start with the key idea: Polar area comes from thin sectors. A sector with radius $r$ and small angle $d\theta$ has area about $\frac12r^2d\theta$, so a region traced from $\alpha$ to $\beta$ has area $\frac12\int_\alpha^\beta r^2d\theta$. Choose bounds that trace the region exactly once. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    Polar area comes from thin sectors. A sector with radius $r$ and small angle $d\theta$ has area about $\frac12r^2d\theta$, so a region traced from $\alpha$ to $\beta$ has area $\frac12\int_\alpha^\beta r^2d\theta$. Choose bounds that trace the region exactly once.
 
-    A useful picture is this: Like slices for a circle, narrow wedges fit together to fill the polar region. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    The sector formula $A=\frac12r^2\theta$ explains the integral $\frac12\int r^2d\theta$. Find angles where the curve reaches the pole or intersects itself, then choose bounds that trace just the intended region. A full circle swept more than once must not be counted twice. For example: Use $A=\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta)^2d\theta=2\int_{-\pi/2}^{\pi/2}\cos^2\theta d\theta$. Since $\int\cos^2\theta d\theta=\theta/2+\sin(2\theta)/4$, evaluating gives $2(\pi/2)=\pi$. Use radian measure because the sector-area formula is derived for radians. With theta in radians, a circle sector uses half the radius squared times its angle.
 
-    One mistake to watch for: Do not use $\int r\,d\theta$ for area. The squared radius and factor of one half come from sector area. On the AP exam, a typical task is to find areas of regions bounded by a polar curve using integrals. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Like slices for a circle, narrow wedges fit together to fill the polar region. Do not use $\int r\,d\theta$ for area. The squared radius and factor of one half come from sector area.
+
+    A typical question asks for one loop, so selecting correct angular bounds is central.
   example:
     prompt: "Find the area of one loop traced by $r=2\\cos\\theta$ for $-\\pi/2\\le\\theta\\le\\pi/2$."
     solution: |-
-      Use $A=\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta)^2d\theta=2\int_{-\pi/2}^{\pi/2}\cos^2\theta d\theta$. Since $\int\cos^2\theta d\theta=\theta/2+\sin(2\theta)/4$, evaluating gives $2(\pi/2)=\pi$. The chosen interval traces the circle once, so its area is $\pi$ square units. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      Use $A=\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta)^2d\theta=2\int_{-\pi/2}^{\pi/2}\cos^2\theta d\theta$. Since $\int\cos^2\theta d\theta=\theta/2+\sin(2\theta)/4$, evaluating gives $2(\pi/2)=\pi$. The chosen interval traces the circle once, so its area is $\pi$ square units. The sector formula $A=\frac12r^2\theta$ explains the integral $\frac12\int r^2d\theta$. Find angles where the curve reaches the pole or intersects itself, then choose bounds that trace just the intended region. A full circle swept more than once must not be counted twice.
 videos: []
 practice:
   official:

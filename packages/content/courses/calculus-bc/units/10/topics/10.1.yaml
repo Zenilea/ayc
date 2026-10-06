@@ -8,15 +8,17 @@ keyIdeas:
   - "A series converges to S exactly when its partial sums approach S."
 lesson:
   explanation: |-
-    Start with the key idea: A sequence is an ordered list of terms. Its nth partial sum adds the first n terms of a series. The infinite series converges to a number exactly when the sequence of partial sums approaches that finite number. Studying the partial sums explains why terms alone do not tell the whole story. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    A sequence is an ordered list of terms. Its nth partial sum adds the first n terms of a series. The infinite series converges to a number exactly when the sequence of partial sums approaches that finite number. Studying the partial sums explains why terms alone do not tell the whole story.
 
-    A useful picture is this: Imagine adding deposits to a running balance. The series converges if that balance settles toward a finite total. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    For a series $\sum a_n$, define partial sums $S_N=\sum_{n=1}^N a_n$. Convergence means the sequence $S_N$ has a finite limit; the series sum is that limit. If two subsequences of partial sums approach different values, the series cannot converge. For example: The first four terms are $1/2,1/4,1/8,1/16$. Thus $S_1=1/2$, $S_2=3/4$, $S_3=7/8$, and $S_4=15/16$.
 
-    One mistake to watch for: Terms getting small does not by itself guarantee convergence. The accumulated partial sums must approach a limit. On the AP exam, a typical task is to decide whether a series converges or diverges based on partial sums. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    Imagine adding deposits to a running balance. The series converges if that balance settles toward a finite total. Terms getting small does not by itself guarantee convergence. The accumulated partial sums must approach a limit.
+
+    A question may ask whether plotted or tabulated partial sums support convergence and what value they approach.
   example:
     prompt: "Find the first four partial sums of $\\sum_{n=1}^{\\infty}1/2^n$, and predict its sum."
     solution: |-
-      The first four terms are $1/2,1/4,1/8,1/16$. Thus $S_1=1/2$, $S_2=3/4$, $S_3=7/8$, and $S_4=15/16$. These partial sums approach 1 as more positive terms are added. The geometric series formula confirms the limit: its first term is $1/2$ and ratio is $1/2$, so its sum is $(1/2)/(1-1/2)=1$.
+      The first four terms are $1/2,1/4,1/8,1/16$. Thus $S_1=1/2$, $S_2=3/4$, $S_3=7/8$, and $S_4=15/16$. These partial sums approach 1 as more positive terms are added. The geometric series formula confirms the limit: its first term is $1/2$ and ratio is $1/2$, so its sum is $(1/2)/(1-1/2)=1$. Convergence means the sequence $S_N$ has a finite limit; the series sum is that limit. If two subsequences of partial sums approach different values, the series cannot converge.
 videos: []
 practice:
   official:

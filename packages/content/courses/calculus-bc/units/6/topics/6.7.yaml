@@ -8,15 +8,17 @@ keyIdeas:
   - "An antiderivative of $f$ is a function whose derivative is $f$."
 lesson:
   explanation: |-
-    Start with the key idea: An antiderivative $F$ of $f$ has derivative $f$. If $f$ is continuous, the evaluation form of the Fundamental Theorem says $\int_a^b f(x)dx=F(b)-F(a)$. The difference gives signed accumulation over the interval. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+    An antiderivative $F$ of $f$ has derivative $f$. If $f$ is continuous, the evaluation form of the Fundamental Theorem says $\int_a^b f(x)dx=F(b)-F(a)$. The difference gives signed accumulation over the interval.
 
-    A useful picture is this: If $F$ tracks a quantity whose rate is $f$, then the integral gives how much that quantity changed. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+    The hypotheses matter: if $f$ is continuous on $[a,b]$ and $F\prime=f$, then $\int_a^bf=F(b)-F(a)$. For example, $\int_0^2 3x^2dx=[x^3]_0^2=8$. A definite integral is signed net area; it can be negative even though ordinary geometric area is nonnegative. For example: An antiderivative is $F(x)=x^2+x$, since its derivative is $2x+1$. The Fundamental Theorem gives $F(3)-F(1)=(9+3)-(1+1)=12-2=10$. Choosing a different antiderivative shifts both endpoint values by the same constant, so their difference stays unchanged. This is the net change.
 
-    One mistake to watch for: Evaluate upper limit minus lower limit. A constant of integration cancels and is not needed. On the AP exam, a typical task is to evaluate definite integrals analytically using antiderivatives. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+    If $F$ tracks a quantity whose rate is $f$, then the integral gives how much that quantity changed. Evaluate upper limit minus lower limit. A constant of integration cancels and is not needed.
+
+    A common AP prompt gives an antiderivative or asks for an integral value from endpoint data.
   example:
     prompt: "Evaluate $\\int_1^3(2x+1)dx$."
     solution: |-
-      An antiderivative is $F(x)=x^2+x$, since its derivative is $2x+1$. The Fundamental Theorem gives $F(3)-F(1)=(9+3)-(1+1)=12-2=10$. This is the signed area on the interval. No arbitrary constant is needed for a definite integral because the same constant would occur at both endpoints and cancel. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
+      An antiderivative is $F(x)=x^2+x$, since its derivative is $2x+1$. The Fundamental Theorem gives $F(3)-F(1)=(9+3)-(1+1)=12-2=10$. This is the signed area on the interval. No arbitrary constant is needed for a definite integral because the same constant would occur at both endpoints and cancel. The hypotheses matter: if $f$ is continuous on $[a,b]$ and $F\prime=f$, then $\int_a^bf=F(b)-F(a)$. For example, $\int_0^2 3x^2dx=[x^3]_0^2=8$. A definite integral is signed net area; it can be negative even though ordinary geometric area is nonnegative.
 videos: []
 practice:
   official:
