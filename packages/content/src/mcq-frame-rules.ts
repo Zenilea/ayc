@@ -153,13 +153,20 @@ function optionSetFindings(
   minimumQuestions: number,
   description: string,
 ): ContentQualityFinding[] {
-  return completeQuestionGroups(neighbors, minimumQuestions).map((ids) => ({
-    rule: 'identical-option-set',
-    course,
-    questionId: ids[0]!,
-    questionIds: ids,
-    message: `${description} match across ${ids.length} MCQs`,
-  }));
+  return completeQuestionGroups(neighbors, minimumQuestions).flatMap((ids) => {
+    const questionId = ids[0];
+    return questionId
+      ? [
+          {
+            rule: 'identical-option-set' as const,
+            course,
+            questionId,
+            questionIds: ids,
+            message: `${description} match across ${ids.length} MCQs`,
+          },
+        ]
+      : [];
+  });
 }
 
 function skeletonSimilarity(left: string[], right: string[]): number {
@@ -194,17 +201,20 @@ function sharedOptionFrames(
   const leftOrder = left
     .map((_, index) => index)
     .sort((a, b) => {
-      const leftWords = left[a]!.skeleton.filter(
+      const leftOption = left[a];
+      const rightOption = left[b];
+      if (!leftOption || !rightOption) return a - b;
+      const leftCount = leftOption.skeleton.filter(
         (token) => token !== '_',
       ).length;
-      const rightWords = left[b]!.skeleton.filter(
+      const rightCount = rightOption.skeleton.filter(
         (token) => token !== '_',
       ).length;
-      return rightWords - leftWords;
+      return rightCount - leftCount;
     });
   const matchedByRight = new Map<number, number>();
   const assign = (leftIndex: number, seen: Set<number>): boolean => {
-    for (const candidate of candidates[leftIndex]!) {
+    for (const candidate of candidates[leftIndex] ?? []) {
       if (seen.has(candidate.rightIndex)) continue;
       seen.add(candidate.rightIndex);
       const previous = matchedByRight.get(candidate.rightIndex);
@@ -217,10 +227,13 @@ function sharedOptionFrames(
   };
   for (const leftIndex of leftOrder) assign(leftIndex, new Set());
   const matches = [...matchedByRight.values()];
-  const substantialMatches = matches.filter(
-    (index) =>
-      left[index]!.skeleton.filter((token) => token !== '_').length >= 2,
-  );
+  const substantialMatches = matches.filter((index) => {
+    const option = left[index];
+    return (
+      option !== undefined &&
+      option.skeleton.filter((token) => token !== '_').length >= 2
+    );
+  });
   return substantialMatches.length >= 2 ? matches.length : 0;
 }
 

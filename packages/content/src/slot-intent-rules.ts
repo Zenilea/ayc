@@ -3,146 +3,208 @@ import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
 import type { Question } from './schema';
 
-type Mcq = Extract<Question, { kind: 'mcq' }>;
-const CAUSAL_KEY_TOKENS = new Set([
-  'can',
-  'support',
-  'breaks',
-  'increase',
-  'increases',
-  'until',
-  'limits',
-  'limiting',
-  'capacity',
-  'saturation',
-  'uses',
-  'build',
-  'permit',
-  'raise',
-  'another',
-  'resource',
-  'component',
-]);
+type IntentDocument = {
+  id: string;
+  stimulusId: string;
+  stem: string;
+  key: string;
+  options: string;
+};
 
-function intentClass(stem: string, key: string): string | undefined {
-  // The frame helper slots changing topic nouns; this groups the repeated
-  // plateau question and causal key pattern across different Biology topics.
-  const stemTokens = new Set(stem.split(' '));
-  const directionalChange = ['rose', 'increased', 'increases', 'rising'].some(
-    (token) => stemTokens.has(token),
-  );
-  const plateauFrame =
-    [
-      'plateau',
-      'maximum',
-      'approached',
-      'approach',
-      'leveling',
-      'leveled',
-      'level',
-    ].some((token) => stemTokens.has(token)) ||
-    (stemTokens.has('changed') && stemTokens.has('little')) ||
-    (directionalChange &&
-      (stemTokens.has('then') ||
-        (stemTokens.has('changed') && stemTokens.has('but'))));
-  const explanationFrame =
-    /\b(?:explanation|explains|explain|fits|consistent|process|property|accounts|consequence|role|action)\b/u.test(
-      stem,
+function linkedIntentDocuments(questions: Question[]): IntentDocument[] {
+  return questions.flatMap((question) => {
+    if (question.kind !== 'mcq' || !question.stimulusId) return [];
+    const answer = question.options.find(
+      (option) => option.key === question.answer,
     );
-  const causalKey = key
-    .split(' ')
-    .some((token) => CAUSAL_KEY_TOKENS.has(token));
-  if (plateauFrame && explanationFrame && causalKey) {
-    return 'plateau-response with a mechanistic explanation';
-  }
-  return undefined;
+    if (!answer) return [];
+    return [
+      {
+        id: question.id,
+        stimulusId: question.stimulusId,
+        stem: question.stem,
+        key: answer.text,
+        options: question.options
+          .map((option) => option.text)
+          .sort((left, right) => left.localeCompare(right))
+          .join(' '),
+      },
+    ];
+  });
 }
 
-/** Find a recurring question purpose inside more stimulus sets than allowed. */
+function stimulusCorpora(
+  documents: IntentDocument[],
+  field: 'stem' | 'key' | 'options',
+): string[] {
+  const byStimulus = new Map<string, string[]>();
+  for (const document of documents) {
+    const values = byStimulus.get(document.stimulusId) ?? [];
+    values.push(document[field]);
+    byStimulus.set(document.stimulusId, values);
+  }
+  return [...byStimulus.values()].map((values) => values.join(' '));
+}
+
+function fieldSkeletons(
+  documents: IntentDocument[],
+  field: 'stem' | 'key' | 'options',
+): Map<string, string> {
+  const skeletons = frameSkeletons(
+    documents.map(({ id, [field]: text }) => ({ id, text })),
+    stimulusCorpora(documents, field),
+  );
+  return new Map(
+    skeletons.map(({ id, skeleton }) => [id, skeletonKey(skeleton)]),
+  );
+}
+
+function substantialFrame(frame: string): boolean {
+  const count = frame.split(' ').filter((token) => token !== '_').length;
+  return count >= CONTENT_QUALITY_THRESHOLDS.slotIntent.minimumFrameTokens;
+}
+
+type IntentSignature = {
+  id: string;
+  stimulusId: string;
+  frames: [string, string, string];
+};
+
+function intentSignatures(documents: IntentDocument[]): IntentSignature[] {
+  const skeletons = {
+    stem: fieldSkeletons(documents, 'stem'),
+    key: fieldSkeletons(documents, 'key'),
+    options: fieldSkeletons(documents, 'options'),
+  };
+  const signatures: IntentSignature[] = [];
+  for (const document of documents) {
+    const stemFrame = skeletons.stem.get(document.id);
+    const keyFrame = skeletons.key.get(document.id);
+    const optionFrame = skeletons.options.get(document.id);
+    if (
+      !stemFrame ||
+      !keyFrame ||
+      !optionFrame ||
+      !substantialFrame(stemFrame) ||
+      !substantialFrame(keyFrame) ||
+      !substantialFrame(optionFrame)
+    )
+      continue;
+    signatures.push({
+      id: document.id,
+      stimulusId: document.stimulusId,
+      frames: [stemFrame, keyFrame, optionFrame],
+    });
+  }
+  return signatures;
+}
+
+function frameSimilarity(left: string, right: string): number {
+  const leftTokens = new Set(left.split(' ').filter((token) => token !== '_'));
+  const rightTokens = new Set(
+    right.split(' ').filter((token) => token !== '_'),
+  );
+  const union = new Set([...leftTokens, ...rightTokens]);
+  if (union.size === 0) return 0;
+  let shared = 0;
+  for (const token of leftTokens) if (rightTokens.has(token)) shared++;
+  return shared / union.size;
+}
+
+function sameIntent(left: IntentSignature, right: IntentSignature): boolean {
+  const threshold =
+    CONTENT_QUALITY_THRESHOLDS.slotIntent.minimumSkeletonSimilarity;
+  const similarities = left.frames.map((frame, index) => {
+    const other = right.frames[index];
+    return other === undefined ? 0 : frameSimilarity(frame, other);
+  });
+  return (
+    similarities.reduce((sum, similarity) => sum + similarity, 0) /
+      similarities.length >=
+    threshold
+  );
+}
+
+function intentClusters(signatures: IntentSignature[]): IntentSignature[][] {
+  const neighbors = new Map(
+    signatures.map((signature) => [signature.id, new Set<string>()]),
+  );
+  const byId = new Map(
+    signatures.map((signature) => [signature.id, signature]),
+  );
+  for (let left = 0; left < signatures.length; left++) {
+    const leftSignature = signatures[left];
+    if (!leftSignature) continue;
+    for (let right = left + 1; right < signatures.length; right++) {
+      const rightSignature = signatures[right];
+      if (!rightSignature || !sameIntent(leftSignature, rightSignature))
+        continue;
+      neighbors.get(leftSignature.id)?.add(rightSignature.id);
+      neighbors.get(rightSignature.id)?.add(leftSignature.id);
+    }
+  }
+  return connectedGroups(neighbors, 2).flatMap((ids) => {
+    const group = ids.flatMap((id) => {
+      const signature = byId.get(id);
+      return signature ? [signature] : [];
+    });
+    return group.length > 0 ? [group] : [];
+  });
+}
+
+function connectedGroups(
+  neighbors: Map<string, Set<string>>,
+  minimumSize: number,
+): string[][] {
+  const visited = new Set<string>();
+  const groups: string[][] = [];
+  for (const seed of [...neighbors.keys()].sort()) {
+    if (visited.has(seed)) continue;
+    const group: string[] = [];
+    const pending = [seed];
+    while (pending.length > 0) {
+      const id = pending.pop();
+      if (!id || visited.has(id)) continue;
+      visited.add(id);
+      group.push(id);
+      pending.push(...(neighbors.get(id) ?? []));
+    }
+    if (group.length < minimumSize) continue;
+    group.sort();
+    groups.push(group);
+  }
+  return groups;
+}
+
+/** Find one stem, key, and option-set intent reused across many stimulus sets. */
 export function checkSlotIntentQuality(
   course: string,
   questions: Question[],
 ): ContentQualityFinding[] {
-  const linked = questions.filter(
-    (question): question is Mcq =>
-      question.kind === 'mcq' && typeof question.stimulusId === 'string',
-  );
-  const keyedQuestions = linked.flatMap((question) => {
-    const key = question.options.find(
-      (option) => option.key === question.answer,
-    );
-    const stimulusId = question.stimulusId;
-    if (!key || !stimulusId) return [];
-    return [
-      {
-        id: question.id,
-        stem: question.stem,
-        key: key.text,
-        stimulusId,
-      },
-    ];
-  });
-  const setTexts = (field: 'stem' | 'key'): string[] => {
-    const byStimulus = new Map<string, string[]>();
-    for (const question of keyedQuestions) {
-      byStimulus.set(question.stimulusId, [
-        ...(byStimulus.get(question.stimulusId) ?? []),
-        question[field],
-      ]);
-    }
-    return [...byStimulus.values()].map((texts) => texts.join(' '));
-  };
-  const frameThreshold =
-    CONTENT_QUALITY_THRESHOLDS.slotIntent.minimumFrameTokens;
-  const stemSkeletons = new Map(
-    frameSkeletons(
-      keyedQuestions.map(({ id, stem }) => ({ id, text: stem })),
-      setTexts('stem'),
-    ).map((document) => [document.id, skeletonKey(document.skeleton)]),
-  );
-  const keySkeletons = new Map(
-    frameSkeletons(
-      keyedQuestions.map(({ id, key }) => ({ id, text: key })),
-      setTexts('key'),
-    ).map((document) => [document.id, skeletonKey(document.skeleton)]),
-  );
-  const intents = new Map<string, Map<string, Set<string>>>();
-  for (const document of keyedQuestions) {
-    const stem = stemSkeletons.get(document.id);
-    const key = keySkeletons.get(document.id);
-    if (stem === undefined || key === undefined) continue;
-    if (
-      stem.split(' ').filter((token) => token !== '_').length <
-        frameThreshold ||
-      key.split(' ').filter((token) => token !== '_').length < frameThreshold
-    )
-      continue;
-    const intent = intentClass(stem, key);
-    if (!intent) continue;
-    const sets = intents.get(intent) ?? new Map<string, Set<string>>();
-    const ids = sets.get(document.stimulusId) ?? new Set<string>();
-    ids.add(document.id);
-    sets.set(document.stimulusId, ids);
-    intents.set(intent, sets);
-  }
-
+  const documents = linkedIntentDocuments(questions);
   const limit = CONTENT_QUALITY_THRESHOLDS.slotIntent.maximumStimulusSets;
-  return [...intents]
-    .filter(([, sets]) => sets.size > limit)
-    .map(([intent, sets]) => {
-      const ids = [...sets.values()]
-        .flatMap((questionsInSet) => [...questionsInSet])
-        .sort();
-      const stimulusIds = [...sets.keys()].sort();
-      return {
-        rule: 'slot-intent' as const,
-        course,
-        questionId: ids[0],
-        questionIds: ids,
-        stimulusIds,
-        message:
-          `same stem-and-key intent appears in ${stimulusIds.length} stimulus sets ` +
-          `(limit ${limit}): ${intent}`,
-      };
+  const findings: ContentQualityFinding[] = [];
+  for (const matches of intentClusters(intentSignatures(documents))) {
+    const sets = new Map<string, string[]>();
+    for (const match of matches) {
+      const ids = sets.get(match.stimulusId) ?? [];
+      ids.push(match.id);
+      sets.set(match.stimulusId, ids);
+    }
+    if (sets.size <= limit) continue;
+    const questionIds = [...sets.values()].flat().sort();
+    const stimulusIds = [...sets.keys()].sort();
+    const [stemFrame, keyFrame, optionFrame] = matches[0]?.frames ?? [];
+    findings.push({
+      rule: 'slot-intent',
+      course,
+      questionId: questionIds[0],
+      questionIds,
+      stimulusIds,
+      message:
+        `same stem, key, and option-set intent appears in ${stimulusIds.length} ` +
+        `stimulus sets (limit ${limit}); sample frames: ${stemFrame} | ${keyFrame} | ${optionFrame}`,
     });
+  }
+  return findings;
 }
