@@ -4,7 +4,8 @@ const bridge = createBridge();
 await listen(bridge);
 
 console.log(
-  `tutor bridge listening on http://${bridge.config.host}:${bridge.config.apiPort} (provider: ${bridge.config.provider})`,
+  `tutor bridge listening on http://${bridge.config.host}:${bridge.config.apiPort} ` +
+    `(provider: ${bridge.config.provider})`,
 );
 if (bridge.config.provider === 'siwc') {
   console.log(

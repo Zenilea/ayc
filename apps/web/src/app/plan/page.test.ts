@@ -9,6 +9,7 @@ import {
   MAX_TOPICS_PER_COURSE_PER_DAY,
   MINUTES_PER_TOPIC,
   mockExamDates,
+  planItemTitle,
 } from '@/lib/plan';
 
 async function courseBySlug(slug: string) {
@@ -18,6 +19,12 @@ async function courseBySlug(slug: string) {
 }
 
 describe('study plan page schedule', () => {
+  it('uses a visible revisit label in the plan item name', () => {
+    expect(
+      planItemTitle({ title: 'Applying the Power Rule', isRevisit: true }),
+    ).toBe('Revisit: Applying the Power Rule');
+  });
+
   it('paces work, keeps weak started topics, and schedules spec-length mocks', async () => {
     const today = new Date(2026, 9, 5);
     const biology = await courseBySlug('biology');

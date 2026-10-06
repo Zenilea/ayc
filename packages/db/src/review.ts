@@ -174,7 +174,8 @@ export async function queueCounts(
   const [row] = await db
     .select({
       total: sql<number>`count(*)::int`,
-      due: sql<number>`count(*) filter (where ${reviewCards.reps} = 0 or ${reviewCards.dueAt} is null or ${reviewCards.dueAt} <= ${now})::int`,
+      due: sql<number>`count(*) filter (where ${reviewCards.reps} = 0 or
+        ${reviewCards.dueAt} is null or ${reviewCards.dueAt} <= ${now})::int`,
     })
     .from(reviewCards)
     .where(eq(reviewCards.userId, userId));

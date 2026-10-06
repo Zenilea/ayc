@@ -24,7 +24,11 @@ export function ExamCountdown({
         {ordered.map((course) => (
           <li
             key={course.slug}
-            className={`course-${course.slug} rounded-panel border border-line bg-paper p-3 text-xs font-semibold sm:p-4 sm:text-sm`}
+            className={[
+              `course-${course.slug}`,
+              'rounded-panel border border-line bg-paper p-3',
+              'text-xs font-semibold sm:p-4 sm:text-sm',
+            ].join(' ')}
           >
             {examLine(course.title, course.exam, now)}
           </li>

@@ -33,7 +33,8 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'get_question',
     description:
-      'Read a question in the current course. Keyed answer, rationales, and rubric are included only after the student has attempted it.',
+      'Read a question in the current course. Keyed answer, rationales, and ' +
+      'rubric are included only after the student has attempted it.',
     parameters: {
       type: 'object',
       properties: {
@@ -81,7 +82,8 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'next_question',
     description:
-      'Get one unanswered practice question from the current course, show it, and wait for the student’s answer. Do not call again before they answer.',
+      'Get one unanswered practice question from the current course, show it, ' +
+      'and wait for the student’s answer. Do not call again before they answer.',
     parameters: {
       type: 'object',
       properties: {
@@ -150,7 +152,8 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'check_answer',
     description:
-      'Check and record an MCQ answer. Call only with an answer the student actually stated, never a guessed or model-supplied answer.',
+      'Check and record an MCQ answer. Call only with an answer the student ' +
+      'actually stated, never a guessed or model-supplied answer.',
     parameters: {
       type: 'object',
       properties: {
@@ -226,7 +229,9 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'grade_frq',
     description:
-      'Grade a student free response with the shared grader, save the attempt and grade, then return each scored rubric criterion. Call only with text the student actually stated or wrote; never pass your own wording as theirs.',
+      'Grade a student free response with the shared grader, save the attempt ' +
+      'and grade, then return each scored rubric criterion. Call only with ' +
+      'text the student actually stated or wrote; never pass your own wording as theirs.',
     parameters: {
       type: 'object',
       properties: {
@@ -300,6 +305,7 @@ export const TOOLS: ToolSpec[] = [
           },
           context.db,
         );
+        reservedAt = undefined;
         return json({
           questionId,
           totalPoints: savedGrade.max,

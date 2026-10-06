@@ -234,7 +234,12 @@ export function geminiProvider(
           options.location === 'global'
             ? 'https://aiplatform.googleapis.com'
             : `https://${options.location}-aiplatform.googleapis.com`;
-        const url = `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(options.location)}/publishers/google/models/${encodeURIComponent(options.model)}:streamGenerateContent?alt=sse`;
+        const url = [
+          `${host}/v1/projects/${encodeURIComponent(project)}`,
+          `/locations/${encodeURIComponent(options.location)}`,
+          `/publishers/google/models/${encodeURIComponent(options.model)}`,
+          ':streamGenerateContent?alt=sse',
+        ].join('');
         const response = await fetchImpl(url, {
           method: 'POST',
           headers: vertexHeaders(token, project),

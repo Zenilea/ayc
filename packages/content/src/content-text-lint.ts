@@ -13,7 +13,8 @@ const visualNoun = /\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b/i;
 const shownVisual = /\b(?:shown|pictured)\b/i;
 const positionedVisual = new RegExp(
   [
-    String.raw`\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b(?:\s+(?:is|was|are|were|shown|pictured))?\s+(?:below|above)\b`,
+    String.raw`\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b` +
+      String.raw`(?:\s+(?:is|was|are|were|shown|pictured))?\s+(?:below|above)\b`,
     String.raw`\b(?:below|above)\s+(?:the\s+)?(?:graph|figure|diagram|image|picture|plot|chart|map)\b`,
   ].join('|'),
   'i',

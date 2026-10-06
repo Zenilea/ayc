@@ -90,7 +90,10 @@ export function VideoTabs({
             </a>
           </div>
           <a
-            className="inline-flex min-h-11 items-center rounded-control bg-soft px-4 text-sm font-semibold hover:bg-line"
+            className={[
+              'inline-flex min-h-11 items-center rounded-control bg-soft px-4 text-sm',
+              'font-semibold hover:bg-line',
+            ].join(' ')}
             href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}&t=${start}s`}
             target="_blank"
             rel="noreferrer"

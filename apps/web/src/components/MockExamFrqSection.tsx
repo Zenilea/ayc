@@ -104,14 +104,22 @@ export function MockExamFrqSection({
           </Button>
         </div>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-line bg-paper p-3 shadow-card lg:hidden">
+      <div
+        className={[
+          'fixed inset-x-0 bottom-0 z-20 flex items-center justify-between',
+          'border-t border-line bg-paper p-3 shadow-card lg:hidden',
+        ].join(' ')}
+      >
         {hasDeadline && <p className="font-semibold">Time left: {timeLeft}</p>}
         <Button onClick={onSubmit}>Submit exam</Button>
       </div>
       <dialog
         ref={dialog}
         aria-labelledby="submit-frq-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
+        className={[
+          'm-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line',
+          'bg-paper p-6 shadow-card backdrop:bg-ink/30',
+        ].join(' ')}
       >
         <h2
           id="submit-frq-title"

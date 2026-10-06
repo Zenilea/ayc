@@ -25,10 +25,11 @@ export function statedOptionKey(message: string, key: string) {
   const escape = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const normalized = message.trim();
   if (new RegExp(`^${escape}[.!?]?$`, 'i').test(normalized)) return true;
-  return new RegExp(
-    `(?:\\b(?:answer|option|choice)\\s*(?:is|:)?\\s*${escape}\\b|\\b(?:choose|chose|pick|picked|select|selected)\\s+${escape}\\b)`,
-    'i',
-  ).test(message);
+  const answerPhrase = String.raw`\b(?:answer|option|choice)\s*(?:is|:)?\s*${escape}\b`;
+  const selectionPhrase = String.raw`\b(?:choose|chose|pick|picked|select|selected)\s+${escape}\b`;
+  return new RegExp(`(?:${answerPhrase}|${selectionPhrase})`, 'i').test(
+    message,
+  );
 }
 
 export const noArguments = {

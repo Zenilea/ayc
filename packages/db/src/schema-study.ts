@@ -91,7 +91,8 @@ export const mockExams = pgTable(
     ),
     check(
       'mock_exams_kind_unit_check',
-      sql`(${table.kind} = 'unit' and ${table.unit} is not null) or (${table.kind} <> 'unit' and ${table.unit} is null)`,
+      sql`(${table.kind} = 'unit' and ${table.unit} is not null) or
+        (${table.kind} <> 'unit' and ${table.unit} is null)`,
     ),
     index('mock_exams_user_course_started_idx').on(
       table.userId,

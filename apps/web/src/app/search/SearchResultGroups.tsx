@@ -92,7 +92,10 @@ export function SearchResultGroups({
             {group.results.length > INITIAL_RESULTS && (
               <button
                 type="button"
-                className="mt-3 min-h-11 rounded-control px-3 text-sm font-semibold underline underline-offset-2 hover:text-ink"
+                className={[
+                  'mt-3 min-h-11 rounded-control px-3 text-sm font-semibold underline',
+                  'underline-offset-2 hover:text-ink',
+                ].join(' ')}
                 aria-expanded={isExpanded}
                 onClick={() => toggle(group.kind)}
               >

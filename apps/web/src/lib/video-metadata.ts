@@ -13,7 +13,9 @@ async function fetchMetadata(youtubeId: string): Promise<VideoMetadata> {
     return { title: 'Video', channel: 'Video' };
   try {
     const response = await fetch(
-      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${youtubeId}`)}&format=json`,
+      'https://www.youtube.com/oembed?url=' +
+        encodeURIComponent(`https://www.youtube.com/watch?v=${youtubeId}`) +
+        '&format=json',
     );
     if (!response.ok) return { title: 'Video', channel: 'Video' };
     const data = videoMetadataResponseSchema.parse(await response.json());

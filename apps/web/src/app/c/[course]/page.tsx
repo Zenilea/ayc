@@ -159,7 +159,10 @@ export default async function CoursePage({
           </p>
           <Link
             href={`/c/${course.slug}/flashcards`}
-            className="mt-3 inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+            className={[
+              'mt-3 inline-flex min-h-11 items-center rounded-control border',
+              'border-line px-4 text-sm font-semibold hover:border-ink',
+            ].join(' ')}
           >
             Study flashcards
           </Link>

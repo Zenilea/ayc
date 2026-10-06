@@ -143,7 +143,10 @@ export function FlashcardStudy({
           )}
           <Link
             href={backHref}
-            className="inline-flex min-h-12 items-center rounded-control border border-line px-5 font-semibold hover:border-ink"
+            className={[
+              'inline-flex min-h-12 items-center rounded-control border border-line',
+              'px-5 font-semibold hover:border-ink',
+            ].join(' ')}
           >
             {backLabel}
           </Link>

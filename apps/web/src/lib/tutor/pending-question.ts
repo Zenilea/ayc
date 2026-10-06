@@ -163,5 +163,9 @@ export function nextPendingQuestionId(
 
 /** Add a compact reminder so later model turns can refer to the same question. */
 export function pendingQuestionNote(pendingId: string): string {
-  return `Pending practice question id: ${pendingId}. Keep this question open and do not fetch another. If the student has not clearly selected an option, ask.`;
+  return [
+    `Pending practice question id: ${pendingId}.`,
+    'Keep this question open and do not fetch another.',
+    'If the student has not clearly selected an option, ask.',
+  ].join(' ');
 }

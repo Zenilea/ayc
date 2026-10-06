@@ -215,38 +215,45 @@ export default async function HomePage() {
           />
         </div>
       </section>
-      <section aria-labelledby="today-plan-heading">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2
-            id="today-plan-heading"
-            className="font-display text-2xl font-extrabold"
-          >
-            Today’s plan
-          </h2>
-          <Link className="text-sm font-semibold underline" href="/plan">
-            See this week
-          </Link>
+      <details className="rounded-panel border border-line bg-paper p-4">
+        <summary className="min-h-11 cursor-pointer font-display text-lg font-extrabold">
+          More for today
+        </summary>
+        <div className="mt-4 space-y-6">
+          <section aria-labelledby="today-plan-heading">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2
+                id="today-plan-heading"
+                className="font-display text-2xl font-extrabold"
+              >
+                Today’s plan
+              </h2>
+              <Link className="text-sm font-semibold underline" href="/plan">
+                See this week
+              </Link>
+            </div>
+            <ul className="space-y-2">
+              {todayItems.slice(0, 4).map((item) => (
+                <PlanItem
+                  key={`${item.kind}/${item.course}/${item.title}`}
+                  href={item.href}
+                  title={item.title}
+                  detail={item.course}
+                />
+              ))}
+              {todayItems.length === 0 && (
+                <PlanItem
+                  href="/plan"
+                  title="Take a practice exam"
+                  detail="You have started every topic"
+                />
+              )}
+            </ul>
+          </section>
+          <DailyGoal summary={streak} />
+          <ExamCountdown courses={courses} now={now} />
         </div>
-        <ul className="space-y-2">
-          {todayItems.slice(0, 4).map((item) => (
-            <PlanItem
-              key={`${item.kind}/${item.course}/${item.title}`}
-              href={item.href}
-              title={item.title}
-              detail={item.course}
-            />
-          ))}
-          {todayItems.length === 0 && (
-            <PlanItem
-              href="/plan"
-              title="Take a practice exam"
-              detail="You have started every topic"
-            />
-          )}
-        </ul>
-      </section>
-      <DailyGoal summary={streak} />
-      <ExamCountdown courses={courses} now={now} />
+      </details>
       <section id="courses" aria-labelledby="courses-heading">
         <h2
           id="courses-heading"
