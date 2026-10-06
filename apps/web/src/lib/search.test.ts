@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { searchEntries, type SearchEntry } from './search';
+import { searchUrl } from './search-url';
 
 const entries: SearchEntry[] = [
   {
@@ -37,6 +38,13 @@ const entries: SearchEntry[] = [
 ];
 
 describe('site search', () => {
+  it('encodes the current query when building its destination', () => {
+    expect(searchUrl(' Interaction of Heredity and Environment ')).toBe(
+      '/search?q=Interaction%20of%20Heredity%20and%20Environment',
+    );
+    expect(searchUrl('   ')).toBe('/search');
+  });
+
   it('matches every query term without case sensitivity', () => {
     expect(
       new Set(

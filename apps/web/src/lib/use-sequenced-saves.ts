@@ -16,6 +16,7 @@ export function useSequencedSaves(
   );
 
   useEffect(() => () => manager.dispose(), [manager]);
+  const flush = useCallback(() => manager.flush(), [manager]);
 
   const saveAnswer = useCallback(
     (questionId: string, answer: string, debounceMs = 0) =>
@@ -41,7 +42,7 @@ export function useSequencedSaves(
   return {
     saveAnswer,
     saveFlag,
-    flush: () => manager.flush(),
+    flush,
     isSaving,
     errorFor,
   };
