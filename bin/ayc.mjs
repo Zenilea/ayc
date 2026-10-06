@@ -380,7 +380,8 @@ async function restore(args) {
           .some((line) => line && !line.startsWith('COMMAND'))
       ) {
         throw new Error(
-          `A process has files open under ${target}; stop ai.ayc.web (and any other process using this database) before restoring.`,
+          `A process has files open under ${target}; stop ai.ayc.web (and any ` +
+            'other process using this database) before restoring.',
         );
       }
     }

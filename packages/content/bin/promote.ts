@@ -80,7 +80,8 @@ export async function promote(
   }
   log(
     changed.length
-      ? `${options.dryRun ? 'Would promote' : 'Promoted'} ${count} video(s) in ${changed.length} file(s):\n${changed.join('\n')}`
+      ? `${options.dryRun ? 'Would promote' : 'Promoted'} ${count} video(s) ` +
+          `in ${changed.length} file(s):\n${changed.join('\n')}`
       : 'No content files changed.',
   );
   return { files: changed, videos: count };
