@@ -195,13 +195,17 @@ test.describe('stimulus heading spacing', () => {
     const stickyBar = examRegion
       .getByText(/^Question \d+ of \d+$/)
       .locator('..');
-    const headingBox = await heading.boundingBox();
-    const stickyBox = await stickyBar.boundingBox();
-    expect(headingBox).not.toBeNull();
-    expect(stickyBox).not.toBeNull();
-    expect(headingBox!.y).toBeGreaterThanOrEqual(
-      stickyBox!.y + stickyBox!.height,
-    );
+    await expect
+      .poll(async () => {
+        const headingBox = await heading.boundingBox();
+        const stickyBox = await stickyBar.boundingBox();
+        return Boolean(
+          headingBox &&
+          stickyBox &&
+          headingBox.y >= stickyBox.y + stickyBox.height,
+        );
+      })
+      .toBe(true);
   });
 });
 
@@ -237,13 +241,123 @@ test.describe('sticky option clearance', () => {
     await expect(lastRadio).toBeFocused();
     await expect(lastOption).toBeInViewport();
 
-    const optionBox = await lastOption.boundingBox();
     const controls = page.getByRole('region', { name: 'Exam controls' });
-    const controlsBox = await controls.boundingBox();
-    expect(optionBox).not.toBeNull();
-    expect(controlsBox).not.toBeNull();
-    expect(optionBox!.y + optionBox!.height).toBeLessThanOrEqual(
-      controlsBox!.y,
+    await expect
+      .poll(async () => {
+        const optionBox = await lastOption.boundingBox();
+        const controlsBox = await controls.boundingBox();
+        return Boolean(
+          optionBox &&
+          controlsBox &&
+          optionBox.y + optionBox.height <= controlsBox.y,
+        );
+      })
+      .toBe(true);
+  });
+});
+
+test.describe('mobile table stimulus containment', () => {
+  test.use({
+    extraHTTPHeaders: {
+      'x-ayc-dev-user': 'mock-exam-mobile-table@e2e.test',
+      'x-ayc-dev-mock-count': '99',
+    },
+  });
+
+  test('the table scrolls inside the question and focused options clear the controls', async ({
+    page,
+  }) => {
+    await gotoReady(page, '/c/biology/mock-exam?kind=unit&unit=1');
+    await page.getByRole('button', { name: 'Start unit test' }).click();
+    await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+
+    const controls = page.getByRole('region', { name: 'Exam controls' });
+    const questionListButton = controls.getByRole('button', {
+      name: 'Question list',
+      exact: true,
+    });
+    const exam = page.getByRole('region', { name: 'Section I' });
+    let stimulus = exam.getByRole('region', { name: 'Question stimulus' });
+    let wrapper = stimulus.getByRole('region', { name: 'Scrollable table' });
+    await questionListButton.click();
+    const questionList = page.getByRole('dialog', { name: 'Question list' });
+    const questionButtons = questionList.getByRole('button', {
+      name: /^Question \d+,/,
+    });
+    const questionCount = await questionButtons.count();
+    const firstQuestionLabel = await questionButtons
+      .first()
+      .getAttribute('aria-label');
+    if (!firstQuestionLabel)
+      throw new Error('Question navigation button needs a label.');
+    await questionList
+      .getByRole('button', { name: firstQuestionLabel, exact: true })
+      .click();
+
+    for (
+      let index = 1;
+      index < questionCount && (await wrapper.count()) === 0;
+      index++
+    ) {
+      await questionListButton.click();
+      const button = questionButtons.nth(index);
+      const label = await button.getAttribute('aria-label');
+      if (!label) throw new Error('Question navigation button needs a label.');
+      await questionList
+        .getByRole('button', { name: label, exact: true })
+        .click();
+      stimulus = exam.getByRole('region', { name: 'Question stimulus' });
+      wrapper = stimulus.getByRole('region', { name: 'Scrollable table' });
+    }
+
+    await expect(wrapper).toBeVisible();
+    await expect(wrapper.getByRole('table')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        wrapper.evaluate(
+          (element) => element.scrollWidth > element.clientWidth,
+        ),
+      )
+      .toBe(true);
+
+    const lastRadio = exam.getByRole('radio').last();
+    const storedKey = await lastRadio.getAttribute('value');
+    if (!storedKey)
+      throw new Error('Multiple-choice options need stored keys.');
+    const lastOption = exam.locator(
+      `label:has(input[type="radio"][value="${storedKey}"])`,
     );
+    await lastRadio.focus();
+    await expect(lastRadio).toBeFocused();
+    await expect(lastOption).toBeInViewport();
+    await expect
+      .poll(async () => {
+        const optionBox = await lastOption.boundingBox();
+        const controlsBox = await controls.boundingBox();
+        return Boolean(
+          optionBox &&
+          controlsBox &&
+          optionBox.y + optionBox.height <= controlsBox.y,
+        );
+      })
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(true);
   });
 });

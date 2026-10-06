@@ -54,6 +54,15 @@ test('Pixel 7 can reach a wide stimulus table wrapper by keyboard', async ({
   await expect(
     stimulus.getByRole('region', { name: 'Deterministic wide stimulus table' }),
   ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true);
   await expectAccessible(
     page,
     testInfo.project.name,
