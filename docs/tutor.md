@@ -79,10 +79,10 @@ criterion. Run it against Vertex from `packages/content` with the same ADC setup
 web server. It exits unsuccessfully when exact criterion agreement is below 85% by
 default. `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
 
-Last run 2026-10-06, after the round 7 scoring-note rewrite (unacceptable examples hold only the
-wrong answer), on `gemini-3.8-flash` through Vertex AI: 69 of 70 criteria scored exactly (98.6%),
-and 70 of 70 within one point. Earlier runs on the same date gave 70 of 70 exactly (round 4) and
-69 of 70 (round 6). CI cannot run it, because CI has no Google Cloud credentials, so it is run by
+Last run 2026-10-06, after the round 8 scoring-note fixes, on `gemini-3.8-flash` through Vertex
+AI: 69 of 70 criteria scored exactly (98.6%), and 70 of 70 within one point. Earlier runs on the
+same date gave 70 of 70 exactly (round 4), 69 of 70 (round 6) and 69 of 70 after the round 7
+rewrite, in which unacceptable examples were cut to only the wrong answer. CI cannot run it, because CI has no Google Cloud credentials, so it is run by
 hand after rubric or prompt changes.
 
 ```sh

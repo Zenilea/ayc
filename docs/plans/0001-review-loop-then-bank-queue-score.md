@@ -48,7 +48,7 @@ Instructions: []
 Steps:
 1. [status: done] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
 2. [status: in_progress] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
-Evidence: [Round 7 merged as e0435e5; gates from clean on r7-int passed (unit 49/64/92/385, content:check 0 findings, e2e 95/95, axe 27 pages 0 violations); CI run 37526870243 success; grader eval 69/70 exact, 70/70 within one (docs/tutor.md). Round 8 review /tmp/ayc-review/round8.md: BLOCK, overall 6, sample 14/30 defective; round 8 fixes running.]
+Evidence: [Round 7 merged as e0435e5 with gates from clean on r7-int (unit 49/64/92/385; content:check 0 findings; e2e 95/95; axe 27 pages 0 violations), CI run 37526870243 success on e0435e5, grader eval after round 7 69/70 exact and 70/70 within one (docs/tutor.md), Round 8 review /tmp/ayc-review/round8.md BLOCK (overall 6; sample 14/30 defective), Round 8 merged as 65aa81e with gates from clean on r8-int (unit 49/64/104/390; content:check 0 enforcing findings; e2e 95/95; axe 21 states 0 violations), grader eval after round 8 unchanged at 69/70 exact, CI run 37535422233 failed: Pixel 7 axe scrollable-region-focusable in the mock report on wide stimulus tables, Round 9 review /tmp/ayc-review/round9.md BLOCK (scores 5 to 8; sample 12/30 defective); round 9 fixes running]
 
 ### W-002 Answer keys are independently verified
 
