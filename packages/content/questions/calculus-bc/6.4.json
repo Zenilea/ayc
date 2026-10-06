@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.4-q07",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "g(x)=$\\int_{0}^{x}teᵗdt$; find $g'(x).$",
+    "stem": "Let $g(x)=\\int_0^x te^t\\,dt$. Find $g'(x)$.",
     "options": [
       {
         "key": "A",
-        "text": "$xe^{x}$",
-        "rationale": "Correct: FTC returns the integrand evaluated at t=x."
+        "text": "$xe^x$",
+        "rationale": "Correct: The Fundamental Theorem of Calculus gives $g'(x)=xe^x$."
       },
       {
         "key": "B",
-        "text": "$e^{x}+xe^{x}$",
+        "text": "$e^x+xe^x$",
         "rationale": "Not quite: This differentiates the integrand rather than the accumulation."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{x}teᵗdt$",
-        "rationale": "Not quite: This restates g, not $g'.$"
+        "text": "$\\int_0^x te^t\\,dt$",
+        "rationale": "Not quite: This restates $g(x)$, not $g'(x)$."
       },
       {
         "key": "D",
-        "text": "$-xe^{x}$",
-        "rationale": "Not quite: There is no negative sign for a variable upper endpoint."
+        "text": "$-xe^x$",
+        "rationale": "Not quite: A variable upper endpoint contributes no negative sign."
       }
     ],
     "answer": "A",
@@ -308,40 +308,40 @@
     "stem": "Let $F(x)=\\int_x^{2x}(t^2+1)\\,dt$ for $x>0$. (a) Differentiate using variable bounds. (b) Simplify. (c) Determine monotonicity and critical points.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "Uses F′=2[(2x)²+1]−(x²+1).",
+        "criterion": "Uses $F'(x)=2[(2x)^2+1]-(x^2+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, f′=2[(2x)²+1]−(x²+1)."
+            "In my work, $F'(x)=2[(2x)^2+1]-(x^2+1)$."
           ],
           "unacceptable": [
-            "I wrote F′=2[(2x)²+1]−(x²2)."
+            "I used $x^2+2$ instead of $x^2+1$ at the lower bound."
           ]
-        }
+        },
+        "points": 1
       },
       {
-        "points": 1,
-        "criterion": "Simplifies to 7x²+1.",
+        "criterion": "Simplifies to $7x^2+1$.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, $7x²+1$."
+            "My simplification is $7x^2+1$."
           ],
           "unacceptable": [
-            "$7x^2+2$."
+            "$7x^2+2$; I combined the constant terms incorrectly."
           ]
-        }
+        },
+        "points": 1
       },
       {
-        "points": 2,
-        "criterion": "Concludes F′>0 for x>0, so F is increasing and has no critical points.",
+        "criterion": "Concludes $F'(x)>0$ for $x>0$, so $F$ is increasing and has no critical points.",
         "scoringNotes": {
           "acceptable": [
-            "F′>0 for x>0, so F equals increasing and has no critical points."
+            "Since $F'(x)$ never vanishes for $x>0$, $F$ has no interior critical point and keeps increasing."
           ],
           "unacceptable": [
-            "I wrote F′>0 for x>1, so F equals increasing and has no critical points."
+            "I found $F'(x)=0$ at $x=1$, so I called that point critical."
           ]
-        }
+        },
+        "points": 2
       }
     ],
     "difficulty": 3,
