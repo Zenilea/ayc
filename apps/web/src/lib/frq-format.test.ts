@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   criterionFeedbackForAnswer,
   formatCriterionResult,
+  formatPointScore,
 } from './frq-format';
 
 describe('formatCriterionResult', () => {
@@ -23,19 +24,25 @@ describe('formatCriterionResult', () => {
 });
 
 describe('criterionFeedbackForAnswer', () => {
-  it('hides repeated no-answer feedback already shown in the report', () => {
+  it('hides feedback for an explicitly unanswered response', () => {
     expect(
-      criterionFeedbackForAnswer('', 'No answer was submitted.'),
+      criterionFeedbackForAnswer('unanswered', 'No answer was submitted.'),
     ).toBeNull();
-    expect(criterionFeedbackForAnswer('   ', 'No answer submitted')).toBeNull();
+    expect(
+      criterionFeedbackForAnswer('unanswered', 'Add a specific idea.'),
+    ).toBeNull();
   });
 
-  it('keeps useful feedback for an empty answer and feedback for a submitted answer', () => {
-    expect(criterionFeedbackForAnswer('', 'Add a specific idea.')).toBe(
-      'Add a specific idea.',
-    );
-    expect(criterionFeedbackForAnswer('Response', 'Good explanation.')).toBe(
+  it('keeps grader feedback for a submitted response', () => {
+    expect(criterionFeedbackForAnswer('submitted', 'Good explanation.')).toBe(
       'Good explanation.',
     );
+  });
+});
+
+describe('formatPointScore', () => {
+  it('formats point totals with the right plural form', () => {
+    expect(formatPointScore(1, 1)).toBe('1 of 1 point');
+    expect(formatPointScore(2, 3)).toBe('2 of 3 points');
   });
 });

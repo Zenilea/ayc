@@ -4,6 +4,7 @@ import {
   groupMockQuestionResults,
   hasEnoughQuestions,
   mcqPartScoreCopy,
+  mockPartTitle,
 } from './mock-report';
 
 describe('mock exam report helpers', () => {
@@ -21,6 +22,12 @@ describe('mock exam report helpers', () => {
   it('reports unanswered part coverage without implying a score', () => {
     expect(mcqPartScoreCopy(0, 15, 0)).toBe('0 of 15 answered');
     expect(mcqPartScoreCopy(3, 15, 2)).toBe('3 of 15 answered, 2 correct');
+  });
+
+  it('formats part titles from the full plan identifier', () => {
+    expect(mockPartTitle('part-a')).toBe('Part A');
+    expect(mockPartTitle('part-long-label')).toBe('Part LONG-LABEL');
+    expect(mockPartTitle('section-i')).toBeNull();
   });
 
   it('groups one scored question set by unit and topic', () => {

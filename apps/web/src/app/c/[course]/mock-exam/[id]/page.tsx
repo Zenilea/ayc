@@ -23,10 +23,12 @@ import {
   groupMockQuestionResults,
   hasEnoughQuestions,
   mcqPartScoreCopy,
+  mockPartTitle,
 } from '@/lib/mock-report';
 import {
   criterionFeedbackForAnswer,
   formatCriterionResult,
+  formatPointScore,
 } from '@/lib/frq-format';
 
 export const dynamic = 'force-dynamic';
@@ -80,11 +82,8 @@ export default async function MockExamReportPage({
     0,
   );
   const partResults = exam.examPlan.map((part) => {
-    const title = part.id.startsWith('part-')
-      ? `Part ${part.id.slice(-1).toUpperCase()}`
-      : part.id === 'section-i'
-        ? 'Section I'
-        : 'Section II';
+    const title = mockPartTitle(part.id);
+    const sectionTitle = part.section === 'mcq' ? 'Section I' : 'Section II';
     if (part.section === 'mcq') {
       const score = scoreAnswers(
         part.questionIds,
@@ -96,7 +95,7 @@ export default async function MockExamReportPage({
         (result) => result.answered,
       ).length;
       return {
-        label: `Section I · ${title}`,
+        label: title ? `${sectionTitle} · ${title}` : sectionTitle,
         score: mcqPartScoreCopy(answered, score.total, score.correct),
       };
     }
@@ -107,10 +106,10 @@ export default async function MockExamReportPage({
     const points = grades.reduce((sum, grade) => sum + grade.total, 0);
     const max = grades.reduce((sum, grade) => sum + grade.max, 0);
     return {
-      label: `Section II · ${title}`,
+      label: title ? `${sectionTitle} · ${title}` : sectionTitle,
       score:
         grades.length === part.questionIds.length
-          ? `${points} of ${max} points`
+          ? formatPointScore(points, max)
           : `${grades.length} of ${part.questionIds.length} responses graded`,
     };
   });
@@ -260,7 +259,7 @@ export default async function MockExamReportPage({
           </h2>
           <p className="mb-4 font-semibold">
             {frqComplete
-              ? `${frqPoints} of ${frqTotal} points`
+              ? formatPointScore(frqPoints, frqTotal)
               : answeredCount === 0
                 ? 'FRQ grading is in progress. No score estimate is available yet.'
                 : 'MCQ-only estimate until grading is complete'}
@@ -283,7 +282,7 @@ export default async function MockExamReportPage({
                 {grade?.status === 'graded' ? (
                   <>
                     <p className="mt-4 font-semibold">
-                      {grade.total} of {grade.max} points
+                      {formatPointScore(grade.total, grade.max)}
                     </p>
                     <ul className="mt-3 space-y-3">
                       {grade.criteria.map((criterion, criterionIndex) => {
@@ -296,7 +295,10 @@ export default async function MockExamReportPage({
                           criterion.max,
                         );
                         const feedback = criterionFeedbackForAnswer(
-                          exam.frqAnswers[questionId] ?? '',
+                          grade.answerStatus ??
+                            (exam.frqAnswers[questionId]?.trim()
+                              ? 'submitted'
+                              : 'unanswered'),
                           criterion.feedback,
                         );
                         return (

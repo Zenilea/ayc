@@ -80,7 +80,8 @@ export function TutorMarkdown({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const blocks: Array<
     | { kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }
-    | { kind: 'table'; rows: string[][] }
+    | { kind: 'heading'; level: number; text: string }
+    | { kind: 'table'; rows: string[][]; label?: string }
   > = [];
   let previousWasBlank = true;
   for (let index = 0; index < lines.length; index++) {
@@ -94,7 +95,23 @@ export function TutorMarkdown({ text }: { text: string }) {
         index++;
       }
       index--;
-      blocks.push({ kind: 'table', rows });
+      const precedingBlock = blocks.at(-1);
+      blocks.push({
+        kind: 'table',
+        rows,
+        label:
+          precedingBlock?.kind === 'heading' ? precedingBlock.text : undefined,
+      });
+      previousWasBlank = true;
+      continue;
+    }
+    const heading = /^(#{1,6})\s+(.+)$/.exec(line.trim());
+    if (heading) {
+      blocks.push({
+        kind: 'heading',
+        level: heading[1]!.length,
+        text: heading[2]!,
+      });
       previousWasBlank = true;
       continue;
     }
@@ -121,10 +138,26 @@ export function TutorMarkdown({ text }: { text: string }) {
   return (
     <div className="space-y-3 leading-7">
       {blocks.map((block, index) => {
+        if (block.kind === 'heading') {
+          const Heading =
+            `h${block.level}` as keyof React.JSX.IntrinsicElements;
+          return (
+            <Heading key={index} className="font-semibold leading-6">
+              <Inline text={block.text} />
+            </Heading>
+          );
+        }
         if (block.kind === 'table') {
           const [headers = [], ...rows] = block.rows;
           return (
-            <div key={index} className="overflow-x-auto">
+            <div
+              key={index}
+              className="overflow-x-auto focus-visible:outline-3 focus-visible:outline-offset-2"
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable tables must be keyboard reachable.
+              tabIndex={0}
+              role="region"
+              aria-label={block.label ?? 'Scrollable table'}
+            >
               <table className="min-w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-line">

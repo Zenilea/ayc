@@ -73,6 +73,14 @@ export function MockExamQuestionReview({
                     <span className="font-semibold">
                       {String.fromCharCode(65 + optionIndex)}:
                     </span>{' '}
+                    <span className="font-semibold">{option.text}</span>
+                    {' · '}
+                    {option.key === selected && (
+                      <span className="font-semibold">Your answer. </span>
+                    )}
+                    {option.key === question.answer && (
+                      <span className="font-semibold">Correct answer. </span>
+                    )}
                     {option.rationale}
                   </li>
                 ))}

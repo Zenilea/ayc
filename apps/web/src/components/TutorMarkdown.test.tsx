@@ -15,6 +15,24 @@ describe('TutorMarkdown', () => {
     expect(html).toContain('Count');
     expect(html).toContain('12');
   });
+
+  it('makes tables keyboard reachable and names them from a heading when present', () => {
+    const headedTable = renderToStaticMarkup(
+      <TutorMarkdown
+        text={'## Trial results\n\n| Time | Count |\n| --- | --- |\n| 1 | 12 |'}
+      />,
+    );
+    const genericTable = renderToStaticMarkup(
+      <TutorMarkdown text={'| Time | Count |\n| --- | --- |\n| 1 | 12 |'} />,
+    );
+
+    expect(headedTable).toContain('tabindex="0"');
+    expect(headedTable).toContain('role="region"');
+    expect(headedTable).toContain('aria-label="Trial results"');
+    expect(headedTable).toContain('<h2');
+    expect(headedTable).toContain('focus-visible:outline-3');
+    expect(genericTable).toContain('aria-label="Scrollable table"');
+  });
   it('renders the supported safe subset and preserves math for the Math component', () => {
     const html = renderToStaticMarkup(
       <TutorMarkdown

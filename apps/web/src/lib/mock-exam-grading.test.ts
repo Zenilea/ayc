@@ -46,6 +46,11 @@ describe('mock exam FRQ grading', () => {
     ).toMatchObject({
       status: 'graded',
       total: 0,
+      answerStatus: 'unanswered',
+      summary: '',
+      criteria: expect.arrayContaining([
+        expect.objectContaining({ feedback: '' }),
+      ]),
     });
   });
 

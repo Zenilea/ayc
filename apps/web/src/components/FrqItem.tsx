@@ -15,7 +15,7 @@ import {
 } from './PracticeItemShared';
 import { FlagForm } from './FlagForm';
 import { frqGradeResponseSchema } from '@/lib/api-schemas';
-import { formatCriterionResult } from '@/lib/frq-format';
+import { formatCriterionResult, formatPointScore } from '@/lib/frq-format';
 import type {
   FrqGradeDisplay,
   FrqResumedAnswer,
@@ -178,21 +178,25 @@ export function FrqItem({
       )}
       {revealed && rubric !== null && saveState === 'saved' && (
         <div className="mt-4 rounded-control bg-soft p-4">
-          <h3 className="mb-2 text-sm font-bold">
-            What a full-credit answer shows
-          </h3>
-          <ul className="space-y-2">
-            {rubric.map((criterion, index) => (
-              <li key={index} className="flex gap-2 text-sm leading-6">
-                <span className="shrink-0 font-bold">
-                  {criterion.points} pt
-                </span>
-                <span>
-                  <Math>{criterion.criterion}</Math>
-                </span>
-              </li>
-            ))}
-          </ul>
+          {!grade && (
+            <>
+              <h3 className="mb-2 text-sm font-bold">
+                What a full-credit answer shows
+              </h3>
+              <ul className="space-y-2">
+                {rubric.map((criterion, index) => (
+                  <li key={index} className="flex gap-2 text-sm leading-6">
+                    <span className="shrink-0 font-bold">
+                      {criterion.points} pt
+                    </span>
+                    <span>
+                      <Math>{criterion.criterion}</Math>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {grade ? (
             <section
               className="mt-6 border-t border-line pt-4"
@@ -208,8 +212,7 @@ export function FrqItem({
                 data-testid="ai-grade-total"
                 className="mt-1 text-sm font-bold"
               >
-                {grade.total} of {grade.max}{' '}
-                {grade.max === 1 ? 'point' : 'points'}
+                {formatPointScore(grade.total, grade.max)}
               </p>
               <ul className="mt-3 space-y-3">
                 {grade.criteria.map((criterion, index) => {
