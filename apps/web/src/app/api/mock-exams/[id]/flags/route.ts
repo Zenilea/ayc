@@ -1,7 +1,6 @@
 import { ensureUser, mockExamById, setMockExamFlag } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { acceptsMockAnswer } from '@/lib/mock-exam-time';
-import { finishMockExam } from '@/lib/mock-exam-submit';
 import { mockExamFlagRequestSchema, uuidSchema } from '@/lib/api-schemas';
 
 export async function POST(
@@ -29,8 +28,9 @@ export async function POST(
   if (!exam) return Response.json({ error: 'Exam not found' }, { status: 404 });
   if (exam.submittedAt)
     return Response.json({ error: 'Exam is closed' }, { status: 400 });
+  if (exam.kind === 'mock' && exam.section !== 'mcq')
+    return Response.json({ error: 'Section I is closed' }, { status: 400 });
   if (!acceptsMockAnswer(exam.deadlineAt)) {
-    await finishMockExam(user.id, exam);
     return Response.json({ error: 'Exam is closed' }, { status: 400 });
   }
   if (!exam.questionIds.includes(questionId))

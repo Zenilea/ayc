@@ -5,12 +5,14 @@ import { ensureUser, mockExamById } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
   estimateApScore,
+  compositeApEstimate,
   loadMockBank,
   mockExamExpired,
   scoreAnswers,
 } from '@/lib/mock-exam';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Button } from '@/components/ui/button';
+import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 import { formatDuration, hasEnoughQuestions } from '@/lib/mock-report';
 
 export const dynamic = 'force-dynamic';
@@ -41,6 +43,21 @@ export default async function MockExamReportPage({
   const percent = Math.round((correct * 100) / exam.total);
   const ratio = correct / exam.total;
   const estimate = estimateApScore(course, ratio);
+  const frqRows = exam.frqQuestionIds.map((questionId) => {
+    const question = bank.byId.get(questionId);
+    const grade = exam.frqGrades[questionId];
+    return { questionId, question, grade };
+  });
+  const frqComplete = frqRows.every((row) => row.grade?.status === 'graded');
+  const frqPoints = frqRows.reduce(
+    (sum, row) => sum + (row.grade?.total ?? 0),
+    0,
+  );
+  const frqTotal = frqRows.reduce((sum, row) => sum + (row.grade?.max ?? 0), 0);
+  const compositeEstimate =
+    frqComplete && frqTotal > 0
+      ? compositeApEstimate(course, ratio, frqPoints / frqTotal)
+      : estimate;
   const elapsed = exam.deadlineAt
     ? Math.max(
         0,
@@ -157,15 +174,17 @@ export default async function MockExamReportPage({
       </h1>
       <section className="mt-6 rounded-panel border border-line bg-paper p-6 shadow-card">
         <p className="text-2xl font-extrabold">
+          {exam.kind === 'mock' ? 'Section I: ' : ''}
           {correct} of {exam.total} correct · {percent}%
         </p>
         {exam.kind === 'mock' && (
           <>
-            <p className="mt-2">Estimated AP score: {estimate} out of 5</p>
+            <p className="mt-2">
+              {frqComplete ? 'Composite AP estimate' : 'MCQ-only AP estimate'}:{' '}
+              {compositeEstimate} out of 5
+            </p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              This is an estimate from the multiple-choice section only. Free
-              response is not included, and College Board scaling changes by
-              year.
+              College Board scaling changes by year.
             </p>
           </>
         )}
@@ -175,6 +194,69 @@ export default async function MockExamReportPage({
           </p>
         )}
       </section>
+      {exam.kind === 'mock' && (
+        <section className="mt-8" aria-labelledby="frq-results-heading">
+          <h2
+            id="frq-results-heading"
+            className="mb-4 font-display text-2xl font-extrabold"
+          >
+            Section II results
+          </h2>
+          <p className="mb-4 font-semibold">
+            {frqComplete
+              ? `${frqPoints} of ${frqTotal} points`
+              : 'MCQ-only estimate until grading is complete'}
+          </p>
+          <ol className="space-y-4">
+            {frqRows.map(({ questionId, question, grade }, index) => (
+              <li
+                key={questionId}
+                className="rounded-panel border border-line bg-paper p-5"
+              >
+                <h3 className="font-semibold">FRQ {index + 1}</h3>
+                {question && <p className="mt-2">{question.stem}</p>}
+                <p className="mt-3 whitespace-pre-wrap text-sm">
+                  {exam.frqAnswers[questionId] || 'No response submitted.'}
+                </p>
+                {grade?.status === 'graded' ? (
+                  <>
+                    <p className="mt-4 font-semibold">
+                      {grade.total} of {grade.max} points
+                    </p>
+                    <ul className="mt-3 space-y-3">
+                      {grade.criteria?.map((criterion, criterionIndex) => (
+                        <li
+                          key={criterionIndex}
+                          className="rounded-control bg-soft p-3"
+                        >
+                          <p className="font-semibold">
+                            {question?.rubric?.[criterionIndex]?.criterion}:{' '}
+                            {criterion.awarded} of {criterion.max} points
+                          </p>
+                          <p className="mt-1 text-sm text-muted">
+                            {criterion.feedback}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                    {grade.summary && (
+                      <p className="mt-3 text-sm text-muted">{grade.summary}</p>
+                    )}
+                  </>
+                ) : (
+                  <div className="mt-4">
+                    <p className="mb-3">Not graded yet</p>
+                    <MockExamGradeRetry
+                      examId={exam.id}
+                      questionId={questionId}
+                    />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="mb-4 font-display text-2xl font-extrabold">
           Accuracy by {exam.kind === 'unit' ? 'topic' : 'unit'}

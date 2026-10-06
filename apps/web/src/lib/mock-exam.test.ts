@@ -2,9 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Course, Question, Unit } from '@ayc/content';
 import {
   allocateUnitCounts,
+  compositeApEstimate,
   devMockCount,
   scoreAnswers,
   selectMockQuestions,
+  selectMockFrqs,
   selectUnitQuestions,
   unitWeights,
 } from './mock-exam';
@@ -45,6 +47,8 @@ const scoreCourse: Course = {
   mockExam: {
     mcqCount: 60,
     minutes: 90,
+    mcqWeight: 0.5,
+    frq: { count: 2, minutes: 70, weight: 0.5 },
     sourceUrl: 'https://example.com',
     scoreBands: [
       { minRatio: 0, score: 1 },
@@ -58,6 +62,54 @@ const scoreCourse: Course = {
 };
 
 describe('mock exam allocation and scoring', () => {
+  it('selects unseen FRQs across units using exam weights first', () => {
+    const frqs: Question[] = [
+      {
+        ...question('seen-1', '1.1'),
+        kind: 'frq',
+        options: undefined,
+        answer: undefined,
+        rubric: [{ points: 1, criterion: 'A' }],
+      },
+      {
+        ...question('new-1', '1.2'),
+        kind: 'frq',
+        options: undefined,
+        answer: undefined,
+        rubric: [{ points: 1, criterion: 'A' }],
+      },
+      {
+        ...question('new-2', '2.1'),
+        kind: 'frq',
+        options: undefined,
+        answer: undefined,
+        rubric: [{ points: 1, criterion: 'A' }],
+      },
+    ];
+    const selected = selectMockFrqs(
+      units.slice(0, 2),
+      frqs,
+      2,
+      new Set(['seen-1']),
+      () => 0.5,
+    );
+    expect(selected.map((item) => item.id)).toHaveLength(2);
+    expect(selected.map((item) => item.id)).not.toContain('seen-1');
+    expect(selected.map((item) => item.id)).toContain('new-1');
+  });
+
+  it('weights Psychology at two thirds MCQ and one third FRQ', () => {
+    const psychology = {
+      ...scoreCourse,
+      mockExam: {
+        ...scoreCourse.mockExam,
+        mcqWeight: 0.667,
+        frq: { count: 2, minutes: 70, weight: 0.333 },
+      },
+    };
+    expect(compositeApEstimate(psychology, 1, 0)).toBe(4);
+    expect(compositeApEstimate(psychology, 0, 1)).toBe(2);
+  });
   it('counts down on the clock and stops its interval when unmounted', () => {
     vi.useFakeTimers();
     const elapsed: number[] = [];
@@ -92,6 +144,27 @@ describe('mock exam allocation and scoring', () => {
     vi.advanceTimersByTime(5000);
     stop();
     expect(submit).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+  it('uses a fresh Section II deadline and auto-submits once at its expiry', () => {
+    vi.useFakeTimers();
+    const sectionOneDeadline = new Date('2026-10-05T12:00:00Z');
+    vi.setSystemTime(sectionOneDeadline);
+    vi.advanceTimersByTime(90 * 60 * 1000);
+    const sectionTwoDeadline = new Date(Date.now() + 70 * 60 * 1000);
+    const submitState = { current: false };
+    vi.advanceTimersByTime(69 * 60 * 1000);
+    expect(remainingMockTime(sectionTwoDeadline, new Date(Date.now()))).toBe(
+      60 * 1000,
+    );
+    vi.advanceTimersByTime(60 * 1000);
+    const remaining = remainingMockTime(
+      sectionTwoDeadline,
+      new Date(Date.now()),
+    );
+    expect(shouldAutoSubmitMockExam(sectionTwoDeadline, remaining)).toBe(true);
+    expect(beginMockExamSubmit(submitState)).toBe(true);
+    expect(beginMockExamSubmit(submitState)).toBe(false);
     vi.useRealTimers();
   });
   it('uses the midpoint of ranges, shares unweighted remainder and rounds allocations to count', () => {

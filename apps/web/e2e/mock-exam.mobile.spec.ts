@@ -15,7 +15,7 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   await expect(
     page.locator('[data-exam-launcher-hydrated="true"]'),
   ).toBeVisible();
-  await page.getByRole('button', { name: /Start half/ }).click();
+  await page.getByRole('button', { name: 'Start half-length exam' }).click();
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   const footer = page.locator('.fixed.inset-x-0.bottom-0');
   await expect(footer).toBeVisible();
@@ -29,12 +29,28 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   await expect(grid.getByRole('button', { name: /Question 4/ })).toBeVisible();
   await grid.getByRole('button', { name: /Question 4/ }).click();
   await expect(page.getByText('Question 4 of 4')).toBeVisible();
-  await footer.getByRole('button', { name: 'Submit' }).click();
-  const confirm = page.getByRole('dialog', { name: /Submit your exam/ });
+  await footer.getByRole('button', { name: 'Submit Section I' }).click();
+  const confirm = page.getByRole('dialog', { name: 'Submit Section I?' });
   await expect(confirm).toBeVisible();
-  await confirm.getByRole('button', { name: 'Submit exam' }).click();
+  await confirm.getByRole('button', { name: 'Continue to Section II' }).click();
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  await saveAfter(
+    page,
+    async () => {
+      const response = page.getByLabel('Your response');
+      await response.fill(
+        'The structure explains the relevant process and its effect.',
+      );
+      await response.press('Tab');
+    },
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
+  );
+  await page.getByRole('button', { name: 'Submit Section II' }).click();
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();
 });
 
@@ -43,7 +59,7 @@ test('timed exam warns near the end and auto-submits once at zero', async ({
 }) => {
   await page.clock.install();
   await gotoReady(page, '/c/biology/mock-exam');
-  await page.getByRole('button', { name: /Start half/ }).click();
+  await page.getByRole('button', { name: 'Start half-length exam' }).click();
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   const submitted: string[] = [];
   page.on('response', (response) => {
@@ -64,8 +80,11 @@ test('timed exam warns near the end and auto-submits once at zero', async ({
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
   await page.clock.runFor(60 * 1000);
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  expect(submitted).toHaveLength(1);
+  await page.clock.runFor(45 * 60 * 1000);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
-  expect(submitted).toHaveLength(1);
+  expect(submitted).toHaveLength(2);
 });

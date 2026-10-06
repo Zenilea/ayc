@@ -51,11 +51,17 @@ export const mockExamCreateRequestSchema = z
 
 export const mockAnswerRequestSchema = z.object({
   questionId: questionIdSchema,
-  answer: z.string().regex(/^[A-Za-z0-9]{1,8}$/),
+  answer: z.string().max(20_000),
   sequence: z.number().int().nonnegative().max(2_147_483_647).optional(),
 });
 export const mockExamFlagRequestSchema = z
   .object({ questionId: questionIdSchema, flagged: z.boolean() })
+  .strict();
+export const mockExamSubmitRequestSchema = z
+  .object({ section: z.enum(['mcq', 'frq']).optional() })
+  .strict();
+export const mockExamGradeRetryRequestSchema = z
+  .object({ questionId: z.string().min(1).max(200) })
   .strict();
 export const emptyRequestSchema = z.object({}).strict();
 export const frqGradeRequestSchema = z.object({ attemptId: uuidSchema });

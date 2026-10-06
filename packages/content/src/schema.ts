@@ -27,43 +27,59 @@ export const ExamSchema = z.object({
   session: z.enum(['morning', 'afternoon']),
   sourceUrl: z.string().url(),
 });
-export const MockExamSchema = z.object({
-  mcqCount: z.number().int().positive(),
-  minutes: z.number().int().positive(),
-  sourceUrl: z.string().url(),
-  scoreBands: z
-    .array(
-      z.object({
-        minRatio: z.number().min(0).max(1),
-        score: z.number().int().min(1).max(5),
-      }),
-    )
-    .length(5)
-    .superRefine((bands, ctx) => {
-      if (bands[0]?.minRatio !== 0 || bands[0]?.score !== 1) {
-        ctx.addIssue({
-          code: 'custom',
-          message: 'Score bands must start at score 1 and ratio 0',
-        });
-      }
-      for (let index = 1; index < bands.length; index++) {
-        const current = bands[index];
-        const previous = bands[index - 1];
-        if (
-          !current ||
-          !previous ||
-          current.score !== previous.score + 1 ||
-          current.minRatio <= previous.minRatio
-        ) {
+export const MockExamSchema = z
+  .object({
+    mcqCount: z.number().int().positive(),
+    minutes: z.number().int().positive(),
+    mcqWeight: z.number().positive().max(1),
+    frq: z.object({
+      count: z.number().int().positive(),
+      minutes: z.number().int().positive(),
+      weight: z.number().positive().max(1),
+    }),
+    sourceUrl: z.string().url(),
+    scoreBands: z
+      .array(
+        z.object({
+          minRatio: z.number().min(0).max(1),
+          score: z.number().int().min(1).max(5),
+        }),
+      )
+      .length(5)
+      .superRefine((bands, ctx) => {
+        if (bands[0]?.minRatio !== 0 || bands[0]?.score !== 1) {
           ctx.addIssue({
             code: 'custom',
-            path: [index],
-            message: 'Score bands must have increasing thresholds and scores',
+            message: 'Score bands must start at score 1 and ratio 0',
           });
         }
-      }
-    }),
-});
+        for (let index = 1; index < bands.length; index++) {
+          const current = bands[index];
+          const previous = bands[index - 1];
+          if (
+            !current ||
+            !previous ||
+            current.score !== previous.score + 1 ||
+            current.minRatio <= previous.minRatio
+          ) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [index],
+              message: 'Score bands must have increasing thresholds and scores',
+            });
+          }
+        }
+      }),
+  })
+  .superRefine((exam, ctx) => {
+    if (Math.abs(exam.mcqWeight + exam.frq.weight - 1) > 0.0001) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['frq', 'weight'],
+        message: 'MCQ and FRQ weights must sum to 1',
+      });
+    }
+  });
 export const CourseSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),

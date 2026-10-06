@@ -11,7 +11,12 @@ values (`teal`, `green`, `indigo`, or `coral`). `exam` contains the real AP exam
 `date` in `YYYY-MM-DD` form, `session` (`morning` or `afternoon`), and
 `sourceUrl`. `mockExam` contains `mcqCount`, `minutes`, `sourceUrl`, and five
 ordered `scoreBands`. Score bands start at score 1 and ratio 0, then increase
-through scores 2 to 5. Each unit has a positive `number`, `title`, and optional
+through scores 2 to 5. `mockExam.mcqWeight` and `mockExam.frq.weight` describe
+each section's share of the composite AP estimate and must sum to 1. Its `frq`
+block gives the Section II question count and minutes. Current formats are
+Biology and Calculus BC: 6 FRQs in 90 minutes at 50% weight; Physics 1: 4 FRQs
+in 100 minutes at 50%; Psychology: 2 FRQs in 70 minutes at 33.3%, with MCQ at
+66.7%. Each unit has a positive `number`, `title`, and optional
 `examWeight` string such as `8-11%`. Use a plain hyphen for a range.
 
 ## Topics

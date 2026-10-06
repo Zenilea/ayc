@@ -49,6 +49,21 @@ async function started(user: string) {
   };
 }
 
+async function submitAllSections(user: string, id: string) {
+  const params = { params: Promise.resolve({ id }) };
+  const first = await submit(
+    request(`/api/mock-exams/${id}/submit`, user, { section: 'mcq' }),
+    params,
+  );
+  expect(first.status).toBe(200);
+  const second = await submit(
+    request(`/api/mock-exams/${id}/submit`, user, { section: 'frq' }),
+    params,
+  );
+  expect(second.status).toBe(200);
+  return second;
+}
+
 describe('mock exam routes', () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -78,10 +93,7 @@ describe('mock exam routes', () => {
     expect(resumedWithAnswer.data.answers[item.id]).toBe(item.options[0]!.key);
     expect(resumedWithAnswer.data.deadlineAt).toBe(first.data.deadlineAt);
     expect(Date.parse(resumedWithAnswer.data.serverNow)).toBeGreaterThan(0);
-    const submitted = await submit(
-      request(`/api/mock-exams/${first.data.id}/submit`, user, {}),
-      { params: Promise.resolve({ id: first.data.id }) },
-    );
+    const submitted = await submitAllSections(user, first.data.id);
     expect(submitted.status).toBe(200);
     const userRecord = await ensureUser(user);
     const row = await mockExamById(userRecord.id, first.data.id);
@@ -129,6 +141,43 @@ describe('mock exam routes', () => {
     expect(
       (await mockExamById(owner.id, data.id))?.answerSequences[item.id],
     ).toBe(2);
+  });
+
+  it('locks Section I after transition and accepts sequenced Section II text', async () => {
+    const user = email();
+    const { data } = await started(user);
+    const mcq = data.questions[0]!;
+    const firstSection = await submit(
+      request(`/api/mock-exams/${data.id}/submit`, user, { section: 'mcq' }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(firstSection.status).toBe(200);
+    expect(await firstSection.json()).toMatchObject({ section: 'frq' });
+    const lateMcq = await answer(
+      request(`/api/mock-exams/${data.id}/answers`, user, {
+        questionId: mcq.id,
+        answer: mcq.options[0]!.key,
+        sequence: 3,
+      }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(lateMcq.status).toBe(400);
+
+    const owner = await ensureUser(user);
+    const exam = await mockExamById(owner.id, data.id);
+    const frqId = exam!.frqQuestionIds[0]!;
+    const frqSave = await answer(
+      request(`/api/mock-exams/${data.id}/answers`, user, {
+        questionId: frqId,
+        answer: 'The response explains the relevant process.',
+        sequence: 1,
+      }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(frqSave.status).toBe(200);
+    expect(
+      (await mockExamById(owner.id, data.id))?.frqAnswers[frqId],
+    ).toContain('relevant process');
   });
 
   it('recovers a score from a legacy submitted exam when retried', async () => {
@@ -207,10 +256,7 @@ describe('mock exam routes', () => {
 
     const owner = await ensureUser(user);
     expect((await mockExamById(owner.id, data.id))?.flags).toEqual([item.id]);
-    const submitted = await submit(
-      request(`/api/mock-exams/${data.id}/submit`, user, {}),
-      { params: Promise.resolve({ id: data.id }) },
-    );
+    const submitted = await submitAllSections(user, data.id);
     expect(submitted.status).toBe(200);
 
     const lateFlag = await flag(
@@ -276,10 +322,7 @@ describe('mock exam routes', () => {
     expect(success.status).toBe(200);
     expect(await success.json()).toEqual({ flags: [item.id] });
 
-    const closed = await submit(
-      request(`/api/mock-exams/${data.id}/submit`, owner, {}),
-      params(data.id),
-    );
+    const closed = await submitAllSections(owner, data.id);
     expect(closed.status).toBe(200);
     const closedFlag = await flag(
       request(`/api/mock-exams/${data.id}/flags`, owner, {
@@ -303,6 +346,10 @@ describe('mock exam routes', () => {
       { params: Promise.resolve({ id: data.id }) },
     );
     expect(saved.status).toBe(200);
+    await submit(
+      request(`/api/mock-exams/${data.id}/submit`, user, { section: 'mcq' }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
     const submitBoth = () =>
       submit(request(`/api/mock-exams/${data.id}/submit`, user, {}), {
         params: Promise.resolve({ id: data.id }),
@@ -318,7 +365,7 @@ describe('mock exam routes', () => {
     ).toBe(1);
   });
 
-  it('finalizes an expired exam during start and starts a fresh one', async () => {
+  it('starts Section II when Section I expires during start', async () => {
     const user = email();
     const { data } = await started(user);
     const saved = await answer(
@@ -336,17 +383,15 @@ describe('mock exam routes', () => {
       new Date(new Date(oldExam!.deadlineAt!).getTime() + 30_001),
     );
     const next = await started(user);
-    expect(next.response.status).toBe(201);
-    expect(next.data.id).not.toBe(data.id);
-    expect(
-      (await mockExamById(userRecord.id, data.id))?.submittedAt,
-    ).toBeTruthy();
+    expect(next.response.status).toBe(200);
+    expect(next.data.id).toBe(data.id);
+    expect((await mockExamById(userRecord.id, data.id))?.section).toBe('frq');
     expect(
       (await topicSummaries(userRecord.id, 'biology')).reduce(
         (sum, topic) => sum + topic.answered,
         0,
       ),
-    ).toBe(1);
+    ).toBe(0);
   });
 
   it('rejects malformed submit requests and invalid exam ids', async () => {

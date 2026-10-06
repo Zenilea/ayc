@@ -1,10 +1,18 @@
-import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
+import {
+  ensureUser,
+  activeMockExam,
+  createMockExam,
+  getDb,
+  startFrqSection,
+} from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
   devMockCount,
   loadMockBank,
   mockExamExpired,
   safeExamPayload,
+  safeFrqPayload,
+  selectMockFrqs,
   selectMockQuestions,
   selectUnitQuestions,
   unseenQuestionIds,
@@ -36,8 +44,22 @@ export async function POST(request: Request) {
     ...(selectedUnit ? { unit: selectedUnit.number } : {}),
   };
   let current = await activeMockExam(user.id, course, db, scope);
-  if (current && mockExamExpired(current.deadlineAt)) {
-    await finishMockExam(user.id, current);
+  const currentDeadline =
+    current?.section === 'frq'
+      ? current.frqDeadlineAt
+      : (current?.deadlineAt ?? null);
+  if (current && mockExamExpired(currentDeadline)) {
+    if (current.kind === 'mock' && current.section === 'mcq') {
+      await startFrqSection(
+        user.id,
+        current.id,
+        current.length === 'half'
+          ? Math.ceil(bank.course.mockExam.frq.minutes / 2)
+          : bank.course.mockExam.frq.minutes,
+      );
+    } else {
+      await finishMockExam(user.id, current);
+    }
     current = await activeMockExam(user.id, course, db, scope);
   }
   if (current)
@@ -45,6 +67,11 @@ export async function POST(request: Request) {
       id: current.id,
       resumed: true,
       questions: safeExamPayload(current.questionIds, bank.byId),
+      frqQuestions: safeFrqPayload(current.frqQuestionIds, bank.byId),
+      section: current.section,
+      frqAnswers: current.frqAnswers,
+      frqAnswerSequences: current.frqAnswerSequences,
+      frqDeadlineAt: current.frqDeadlineAt,
       answers: current.answers,
       answerSequences: current.answerSequences,
       deadlineAt: current.deadlineAt,
@@ -85,6 +112,26 @@ export async function POST(request: Request) {
       { error: 'Not enough multiple-choice questions' },
       { status: 400 },
     );
+  const frqs =
+    kind === 'mock'
+      ? selectMockFrqs(
+          bank.course.units,
+          bank.all,
+          length === 'half'
+            ? Math.ceil(bank.course.mockExam.frq.count / 2)
+            : bank.course.mockExam.frq.count,
+          seen,
+        )
+      : [];
+  const frqCount =
+    length === 'half'
+      ? Math.ceil(bank.course.mockExam.frq.count / 2)
+      : bank.course.mockExam.frq.count;
+  if (kind === 'mock' && frqs.length !== frqCount)
+    return Response.json(
+      { error: 'Not enough free-response questions' },
+      { status: 400 },
+    );
   const minutes =
     kind === 'mock'
       ? length === 'half'
@@ -99,12 +146,18 @@ export async function POST(request: Request) {
     length: kind === 'mock' ? length : 'full',
     questionIds: questions.map((q) => q.id),
     minutes,
+    frqQuestionIds: frqs.map((question) => question.id),
   });
   return Response.json(
     {
       id: exam.id,
       resumed: false,
       questions: safeExamPayload(exam.questionIds, bank.byId),
+      frqQuestions: safeFrqPayload(exam.frqQuestionIds, bank.byId),
+      section: exam.section,
+      frqAnswers: exam.frqAnswers,
+      frqAnswerSequences: exam.frqAnswerSequences,
+      frqDeadlineAt: exam.frqDeadlineAt,
       answers: exam.answers,
       answerSequences: exam.answerSequences,
       deadlineAt: exam.deadlineAt,

@@ -57,14 +57,14 @@ export function PracticeTestLauncher({
 
 export function MockExamLauncher({
   course,
-  title,
   counts,
+  frqCounts,
   minutes,
   sourceUrl,
 }: {
   course: string;
-  title: string;
   counts: { full: number; half: number };
+  frqCounts: { full: number; half: number };
   minutes: { full: number; half: number };
   sourceUrl: string;
 }) {
@@ -88,10 +88,11 @@ export function MockExamLauncher({
       className="mb-8 rounded-panel border border-line bg-paper p-6 shadow-card"
       data-exam-launcher-hydrated={hydrated ? 'true' : 'false'}
     >
-      <h2 className="font-display text-2xl font-extrabold">Mock exam</h2>
+      <h2 className="font-display text-2xl font-extrabold">
+        Full-length mock: Section I + Section II
+      </h2>
       <p className="mt-2 max-w-2xl leading-7 text-muted">
-        Practice the multiple-choice section for {title}. Choose a full or
-        half-length session. Exam format:{' '}
+        Choose a full or half-length session. Exam format:{' '}
         <a
           className="underline"
           href={sourceUrl}
@@ -112,8 +113,9 @@ export function MockExamLauncher({
             variant={length === 'full' ? 'primary' : 'secondary'}
             aria-label={`Start ${length === 'full' ? 'full-length' : 'half-length'} exam`}
           >
-            Start {length === 'full' ? 'full-length' : 'half-length'} exam (
-            {counts[length]} questions, {minutes[length]} minutes)
+            {length === 'full' ? 'Full-length mock' : 'Half-length mock'} (
+            {counts[length]} MCQs + {frqCounts[length]} FRQs, {minutes[length]}{' '}
+            minutes)
           </Button>
         ))}
       </div>

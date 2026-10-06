@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { MockExamNavigation } from '@/components/MockExamNavigation';
+import { MockExamFrqSection } from '@/components/MockExamFrqSection';
 import { useRouter } from 'next/navigation';
 import {
   mockExamTimeWarning,
@@ -22,6 +24,11 @@ type ExamState = {
   id: string;
   kind?: 'mock' | 'unit' | 'challenge';
   questions: Question[];
+  frqQuestions: { id: string; stem: string; difficulty: 1 | 2 | 3 }[];
+  section: 'mcq' | 'frq';
+  frqAnswers: Record<string, string>;
+  frqAnswerSequences: Record<string, number>;
+  frqDeadlineAt: string | Date | null;
   answers: Record<string, string>;
   answerSequences: Record<string, number>;
   flags: string[];
@@ -29,26 +36,6 @@ type ExamState = {
   startedAt: string | Date;
   serverNow: string | Date;
 };
-
-function questionStatusLabel(
-  number: number,
-  flagged: boolean,
-  answered: boolean,
-) {
-  return `Question ${number}${flagged ? ', flagged' : ''}${answered ? ', answered' : ', unanswered'}`;
-}
-
-function gridQuestionClass(
-  questionId: string,
-  answers: Record<string, string>,
-  flags: Set<string>,
-) {
-  return [
-    'w-full text-sm',
-    answers[questionId] ? 'bg-[var(--course-tint)]' : '',
-    flags.has(questionId) ? 'font-extrabold underline' : '',
-  ].join(' ');
-}
 
 export function MockExamTaker({
   course,
@@ -59,24 +46,32 @@ export function MockExamTaker({
 }) {
   const router = useRouter();
   const [answers, setAnswers] = useState(exam.answers);
+  const [frqAnswers, setFrqAnswers] = useState(exam.frqAnswers);
+  const [activeFrq, setActiveFrq] = useState(0);
   const [active, setActive] = useState(0);
   const [flags, setFlags] = useState<Set<string>>(() => new Set(exam.flags));
   const [savingFlag, setSavingFlag] = useState(false);
-  const [elapsedMs, setElapsedMs] = useState(0);
+  const [clock, setClock] = useState({ section: exam.section, elapsedMs: 0 });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const [timeWarning, setTimeWarning] = useState('');
   const [hydrated, setHydrated] = useState(false);
   const pendingSaves = useRef<Promise<void>[]>([]);
-  const answerSequences = useRef<Record<string, number>>(exam.answerSequences);
+  const answerSequences = useRef<Record<string, number>>({
+    ...exam.answerSequences,
+    ...exam.frqAnswerSequences,
+  });
   const submitted = useRef(false);
   const announcedThresholds = useRef(new Set<number>());
   const dialog = useRef<HTMLDialogElement>(null);
-  const gridDialog = useRef<HTMLDialogElement>(null);
   const question = exam.questions[active];
-  const remaining = exam.deadlineAt
-    ? remainingMockTime(exam.deadlineAt, exam.serverNow, elapsedMs)
+  const frqQuestion = exam.frqQuestions[activeFrq];
+  const currentDeadline =
+    exam.section === 'frq' ? exam.frqDeadlineAt : exam.deadlineAt;
+  const elapsedMs = clock.section === exam.section ? clock.elapsedMs : 0;
+  const remaining = currentDeadline
+    ? remainingMockTime(currentDeadline, exam.serverNow, elapsedMs)
     : Number.POSITIVE_INFINITY;
   const unanswered = exam.questions.length - Object.keys(answers).length;
   const label = useMemo(
@@ -85,8 +80,15 @@ export function MockExamTaker({
     [remaining],
   );
   useEffect(() => {
-    return startMockExamClock(setElapsedMs);
-  }, []);
+    return startMockExamClock((elapsedMs) =>
+      setClock({ section: exam.section, elapsedMs }),
+    );
+  }, [exam.section]);
+  useEffect(() => {
+    announcedThresholds.current.clear();
+    setTimeWarning('');
+    setAnnouncement('');
+  }, [exam.section]);
   useEffect(() => setHydrated(true), []);
   useEffect(() => {
     const warning = mockExamTimeWarning(remaining, announcedThresholds.current);
@@ -136,6 +138,34 @@ export function MockExamTaker({
     });
   };
 
+  const saveFrqAnswer = (value: string) => {
+    if (!frqQuestion) return;
+    setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }));
+    const sequence = (answerSequences.current[frqQuestion.id] ?? 0) + 1;
+    answerSequences.current[frqQuestion.id] = sequence;
+    const pending = fetch(`/api/mock-exams/${exam.id}/answers`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        questionId: frqQuestion.id,
+        answer: value,
+        sequence,
+      }),
+    })
+      .then((response) => {
+        if (!response.ok)
+          setError('Your response could not be saved. Try again.');
+      })
+      .catch(() => setError('Your response could not be saved. Try again.'));
+    const save = pending.then(() => undefined);
+    pendingSaves.current.push(save);
+    void pending.finally(() => {
+      pendingSaves.current = pendingSaves.current.filter(
+        (item) => item !== save,
+      );
+    });
+  };
+
   const toggleFlag = async () => {
     if (!question || savingFlag) return;
     const flagged = !flags.has(question.id);
@@ -171,21 +201,49 @@ export function MockExamTaker({
       const response = await fetch(`/api/mock-exams/${exam.id}/submit`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({}),
+        body: JSON.stringify({ section: exam.section }),
       });
       if (!response.ok) throw new Error('Submit request failed');
+      const result = await response.json();
+      if (result.section === 'frq') {
+        submitted.current = false;
+        router.refresh();
+        return;
+      }
       router.push(`/c/${course}/mock-exam/${exam.id}`);
     } catch {
       submitted.current = false;
       setError('The exam could not be submitted. Try again.');
     }
-  }, [course, exam.id, router]);
+  }, [course, exam.id, exam.section, router]);
 
   useEffect(() => {
-    if (shouldAutoSubmitMockExam(exam.deadlineAt, remaining)) void submit();
-  }, [remaining, exam.deadlineAt, submit]);
+    if (shouldAutoSubmitMockExam(currentDeadline, remaining)) void submit();
+  }, [remaining, currentDeadline, submit]);
 
   const openSubmitDialog = () => dialog.current?.showModal();
+  if (exam.section === 'frq') {
+    if (!frqQuestion) return <p>No free-response questions are available.</p>;
+    return (
+      <MockExamFrqSection
+        question={frqQuestion}
+        answer={frqAnswers[frqQuestion.id] ?? ''}
+        index={activeFrq}
+        total={exam.frqQuestions.length}
+        timeLeft={label}
+        hasDeadline={Boolean(currentDeadline)}
+        hydrated={hydrated}
+        error={error}
+        onAnswerChange={(value) =>
+          setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }))
+        }
+        onAnswerBlur={saveFrqAnswer}
+        onPrevious={() => setActiveFrq(activeFrq - 1)}
+        onNext={() => setActiveFrq(activeFrq + 1)}
+        onSubmit={() => void submit()}
+      />
+    );
+  }
   if (!question) return <p>No questions are available for this exam.</p>;
   return (
     <div
@@ -193,17 +251,22 @@ export function MockExamTaker({
       className="grid gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-0"
     >
       <section className="rounded-panel border border-line bg-paper p-6 shadow-card">
+        {exam.kind === 'mock' && (
+          <p className="mb-2 text-sm font-semibold">
+            Section I · Multiple choice
+          </p>
+        )}
         <div className="sticky top-16 z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper py-3">
           <p className="font-semibold">
             Question {active + 1} of {exam.questions.length}
           </p>
-          {exam.deadlineAt && (
+          {currentDeadline && (
             <p aria-live="off" className="text-muted">
               Time left: {label}
             </p>
           )}
         </div>
-        {exam.deadlineAt && (
+        {currentDeadline && (
           <>
             <p className="sr-only" role="status" aria-live="polite">
               {announcement}
@@ -282,99 +345,24 @@ export function MockExamTaker({
           </p>
         )}
       </section>
-      <aside className="hidden h-fit rounded-panel border border-line bg-paper p-6 shadow-card lg:block">
-        <h2 className="mb-4 font-display text-xl font-extrabold">
-          Question grid
-        </h2>
-        <div className="grid grid-cols-5 gap-2">
-          {exam.questions.map((item, i) => (
-            <Button
-              variant={answers[item.id] ? 'quiet' : 'secondary'}
-              size="icon"
-              key={item.id}
-              aria-label={questionStatusLabel(
-                i + 1,
-                flags.has(item.id),
-                Boolean(answers[item.id]),
-              )}
-              aria-current={active === i ? 'step' : undefined}
-              onClick={() => setActive(i)}
-              className={gridQuestionClass(item.id, answers, flags)}
-            >
-              {i + 1}
-            </Button>
-          ))}
-        </div>
-        <p className="mt-4 text-sm text-muted">
-          {Object.keys(answers).length} answered · {flags.size} flagged
-        </p>
-        <Button
-          type="button"
-          onClick={openSubmitDialog}
-          size="large"
-          className="mt-6 w-full"
-        >
-          Submit {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}
-        </Button>
-      </aside>
-      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden">
-        <p className="text-sm font-semibold">
-          {Object.keys(answers).length} of {exam.questions.length} answered
-        </p>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => gridDialog.current?.showModal()}
-          >
-            Question list
-          </Button>
-          <Button type="button" onClick={openSubmitDialog}>
-            Submit
-          </Button>
-        </div>
-      </div>
-      <dialog
-        ref={gridDialog}
-        aria-labelledby="mobile-grid-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
-      >
-        <h2
-          id="mobile-grid-title"
-          className="mb-4 font-display text-xl font-extrabold"
-        >
-          Question list
-        </h2>
-        <div className="grid grid-cols-5 gap-2">
-          {exam.questions.map((item, index) => (
-            <Button
-              type="button"
-              key={item.id}
-              variant={answers[item.id] ? 'quiet' : 'secondary'}
-              size="icon"
-              aria-label={questionStatusLabel(
-                index + 1,
-                flags.has(item.id),
-                Boolean(answers[item.id]),
-              )}
-              aria-current={active === index ? 'step' : undefined}
-              onClick={() => {
-                setActive(index);
-                gridDialog.current?.close();
-              }}
-            >
-              {index + 1}
-            </Button>
-          ))}
-        </div>
-      </dialog>
+      <MockExamNavigation
+        questions={exam.questions}
+        answers={answers}
+        flags={flags}
+        active={active}
+        kind={exam.kind}
+        onSelect={setActive}
+        onSubmit={openSubmitDialog}
+      />
       <dialog
         ref={dialog}
         aria-labelledby="submit-title"
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
       >
         <h2 id="submit-title" className="font-display text-2xl font-extrabold">
-          Submit your {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}?
+          {exam.kind === 'mock'
+            ? 'Submit Section I?'
+            : `Submit your ${exam.kind === 'challenge' ? 'challenge' : 'test'}?`}
         </h2>
         <p className="mt-3 leading-7 text-muted">
           {unanswered === 0
@@ -391,7 +379,9 @@ export function MockExamTaker({
             Keep working
           </Button>
           <Button type="button" onClick={() => void submit()}>
-            Submit {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}
+            {exam.kind === 'mock'
+              ? 'Continue to Section II'
+              : `Submit ${exam.kind === 'challenge' ? 'challenge' : 'test'}`}
           </Button>
         </div>
       </dialog>

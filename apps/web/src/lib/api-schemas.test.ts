@@ -63,7 +63,7 @@ describe('shared API request schemas', () => {
     expect(
       mockAnswerRequestSchema.safeParse({
         questionId: 'biology-1.1-q01',
-        answer: 'toolonganswer',
+        answer: 'a'.repeat(20_001),
       }).success,
     ).toBe(false);
   });

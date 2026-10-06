@@ -4,10 +4,11 @@ import { getCourse, type Course } from '@ayc/content';
 import { activeMockExam, ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
+  compositeApEstimate,
   estimateApScore,
   loadMockBank,
-  mockExamExpired,
   safeExamPayload,
+  safeFrqPayload,
   scoreAnswers,
 } from '@/lib/mock-exam';
 import {
@@ -91,7 +92,7 @@ export default async function MockExamPage({
   });
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
-  if (active && !mockExamExpired(active.deadlineAt)) {
+  if (active) {
     return (
       <div className={`course-${slug}`}>
         <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
@@ -108,6 +109,11 @@ export default async function MockExamPage({
             id: active.id,
             kind: active.kind as 'mock' | 'unit' | 'challenge',
             questions: safeExamPayload(active.questionIds, bank.byId),
+            frqQuestions: safeFrqPayload(active.frqQuestionIds, bank.byId),
+            section: active.section === 'frq' ? 'frq' : 'mcq',
+            frqAnswers: active.frqAnswers,
+            frqAnswerSequences: active.frqAnswerSequences,
+            frqDeadlineAt: active.frqDeadlineAt,
             answers: active.answers,
             answerSequences: active.answerSequences,
             flags: active.flags,
@@ -143,8 +149,14 @@ export default async function MockExamPage({
     half: Math.ceil(course.mockExam.mcqCount / 2),
   };
   const minutes = {
-    full: course.mockExam.minutes,
-    half: Math.ceil(course.mockExam.minutes / 2),
+    full: course.mockExam.minutes + course.mockExam.frq.minutes,
+    half:
+      Math.ceil(course.mockExam.minutes / 2) +
+      Math.ceil(course.mockExam.frq.minutes / 2),
+  };
+  const frqCounts = {
+    full: course.mockExam.frq.count,
+    half: Math.ceil(course.mockExam.frq.count / 2),
   };
   return (
     <div className={`course-${slug}`}>
@@ -154,8 +166,8 @@ export default async function MockExamPage({
       </h1>
       <MockExamLauncher
         course={slug}
-        title={course.title}
         counts={counts}
+        frqCounts={frqCounts}
         minutes={minutes}
         sourceUrl={course.mockExam.sourceUrl}
       />
@@ -178,9 +190,29 @@ export default async function MockExamPage({
                     course,
                   ).correct)
                 : null;
+              const gradedFrqs = exam.frqQuestionIds
+                .map((id) => exam.frqGrades[id])
+                .filter((grade) => grade?.status === 'graded');
+              const frqMax = gradedFrqs.reduce(
+                (sum, grade) => sum + (grade.max ?? 0),
+                0,
+              );
+              const frqPoints = gradedFrqs.reduce(
+                (sum, grade) => sum + (grade.total ?? 0),
+                0,
+              );
+              const allFrqsGraded =
+                exam.frqQuestionIds.length > 0 &&
+                gradedFrqs.length === exam.frqQuestionIds.length;
               const estimate =
                 exam.kind === 'mock' && score !== null
-                  ? estimateApScore(course, score / exam.total)
+                  ? allFrqsGraded && frqMax > 0
+                    ? compositeApEstimate(
+                        course,
+                        score / exam.total,
+                        frqPoints / frqMax,
+                      )
+                    : estimateApScore(course, score / exam.total)
                   : null;
               return (
                 <li
@@ -192,7 +224,7 @@ export default async function MockExamPage({
                       ? `Unit ${exam.unit} test`
                       : exam.kind === 'challenge'
                         ? 'Course challenge'
-                        : 'Mock exam'}{' '}
+                        : `${exam.length === 'full' ? 'Full-length' : 'Half-length'} mock: Section I + Section II`}{' '}
                     <p className="mt-1 text-sm text-muted">
                       {new Date(exam.startedAt).toLocaleDateString()}
                       {score !== null && (
@@ -202,7 +234,11 @@ export default async function MockExamPage({
                         </>
                       )}
                       {estimate !== null && (
-                        <> · AP estimate {estimate} out of 5</>
+                        <>
+                          {' '}
+                          · {allFrqsGraded ? 'Composite' : 'MCQ-only'} AP
+                          estimate {estimate} out of 5
+                        </>
                       )}
                     </p>
                   </div>

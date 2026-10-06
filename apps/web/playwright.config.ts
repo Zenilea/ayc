@@ -11,6 +11,7 @@ const devServer = {
     PORT: '8795',
     AYC_DATA_DIR: 'memory',
     AYC_DISABLE_EXTERNAL_METADATA: '1',
+    AYC_GRADER_PROVIDER: 'mock',
   },
   timeout: 120_000,
 };

@@ -267,6 +267,41 @@ export const mockExams = pgTable(
       .$type<Record<string, number>>()
       .notNull()
       .default({}),
+    section: text('section').notNull().default('mcq'),
+    frqQuestionIds: jsonb('frq_question_ids')
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    frqAnswers: jsonb('frq_answers')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default({}),
+    frqAnswerSequences: jsonb('frq_answer_sequences')
+      .$type<Record<string, number>>()
+      .notNull()
+      .default({}),
+    frqDeadlineAt: timestamp('frq_deadline_at', { withTimezone: true }),
+    frqGrades: jsonb('frq_grades')
+      .$type<
+        Record<
+          string,
+          {
+            status: 'graded' | 'failed';
+            criteria?: Array<{
+              awarded: number;
+              max: number;
+              feedback: string;
+            }>;
+            total?: number;
+            max?: number;
+            summary?: string;
+            model?: string;
+            error?: string;
+          }
+        >
+      >()
+      .notNull()
+      .default({}),
     flags: jsonb('flags').$type<string[]>().notNull().default([]),
     startedAt: timestamp('started_at', { withTimezone: true })
       .notNull()
@@ -301,6 +336,7 @@ export const mockExams = pgTable(
       .where(sql`${table.submittedAt} is null`),
   ],
 );
+export type MockExam = typeof mockExams.$inferSelect;
 export const frqGrades = pgTable(
   'frq_grades',
   {

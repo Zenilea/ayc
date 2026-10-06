@@ -68,6 +68,7 @@ export async function createMockExam(
     minutes: number | null;
     kind?: MockExamKind;
     unit?: number | null;
+    frqQuestionIds?: string[];
   },
   db?: AycDb,
 ) {
@@ -84,6 +85,11 @@ export async function createMockExam(
       length: input.length,
       questionIds: input.questionIds,
       answers: {},
+      section: 'mcq',
+      frqQuestionIds: input.frqQuestionIds ?? [],
+      frqAnswers: {},
+      frqAnswerSequences: {},
+      frqGrades: {},
       total: input.questionIds.length,
       startedAt,
       deadlineAt:
@@ -93,6 +99,80 @@ export async function createMockExam(
     })
     .returning();
   return row!;
+}
+
+/** Lock Section I and start Section II once, even when timer and click race. */
+export async function startFrqSection(
+  userId: string,
+  id: string,
+  minutes: number,
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const [row] = await database
+    .update(mockExams)
+    .set({
+      section: 'frq',
+      frqDeadlineAt: new Date(Date.now() + minutes * 60_000),
+    })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        eq(mockExams.kind, 'mock'),
+        eq(mockExams.section, 'mcq'),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
+  return row;
+}
+
+export async function saveFrqMockAnswer(
+  userId: string,
+  id: string,
+  questionId: string,
+  answer: string,
+  sequence: number,
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const patch = JSON.stringify({ [questionId]: answer });
+  const sequencePatch = JSON.stringify({ [questionId]: sequence });
+  const [row] = await database
+    .update(mockExams)
+    .set({
+      frqAnswers: sql`${mockExams.frqAnswers} || ${patch}::jsonb`,
+      frqAnswerSequences: sql`${mockExams.frqAnswerSequences} || ${sequencePatch}::jsonb`,
+    })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        eq(mockExams.section, 'frq'),
+        isNull(mockExams.submittedAt),
+        sql`coalesce((${mockExams.frqAnswerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
+      ),
+    )
+    .returning();
+  return row;
+}
+
+export async function saveFrqMockGrade(
+  userId: string,
+  id: string,
+  questionId: string,
+  grade: (typeof mockExams.$inferSelect)['frqGrades'][string],
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const patch = JSON.stringify({ [questionId]: grade });
+  const [row] = await database
+    .update(mockExams)
+    .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
+    .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
+    .returning();
+  return row;
 }
 export async function saveMockExamAnswer(
   userId: string,
@@ -121,6 +201,7 @@ export async function saveMockExamAnswer(
       and(
         eq(mockExams.id, id),
         eq(mockExams.userId, userId),
+        eq(mockExams.section, 'mcq'),
         isNull(mockExams.submittedAt),
         ...(sequence === undefined
           ? []

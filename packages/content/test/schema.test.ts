@@ -14,6 +14,8 @@ const exam = {
 const mockExam = {
   mcqCount: 60,
   minutes: 90,
+  mcqWeight: 0.5,
+  frq: { count: 6, minutes: 90, weight: 0.5 },
   sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam',
   scoreBands: [
     { minRatio: 0, score: 1 },
@@ -88,6 +90,7 @@ describe('content schemas', () => {
     for (const invalid of [
       { ...mockExam, mcqCount: 0 },
       { ...mockExam, minutes: -1 },
+      { ...mockExam, frq: { ...mockExam.frq, weight: 0.4 } },
       { ...mockExam, sourceUrl: 'not-a-url' },
     ]) {
       expect(

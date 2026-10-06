@@ -141,6 +141,52 @@ export function selectUnitQuestions(
   return [...unseen, ...answered].slice(0, count);
 }
 
+export function selectMockFrqs(
+  units: Unit[],
+  questions: Question[],
+  count: number,
+  seen: Set<string>,
+  random = Math.random,
+): Question[] {
+  const allocation = allocateUnitCounts(units, count);
+  const chosen: Question[] = [];
+  for (const unit of units) {
+    const candidates = questions.filter(
+      (question) =>
+        question.kind === 'frq' &&
+        question.rubric?.length &&
+        Number(question.topicId.split('.')[0]) === unit.number,
+    );
+    const unseen = candidates.filter((question) => !seen.has(question.id));
+    const pool = [
+      ...unseen.sort(() => random() - 0.5),
+      ...candidates
+        .filter((question) => seen.has(question.id))
+        .sort(() => random() - 0.5),
+    ];
+    chosen.push(...pool.slice(0, allocation[unit.number] ?? 0));
+  }
+  if (chosen.length < count) {
+    const selected = new Set(chosen.map((question) => question.id));
+    const remaining = questions.filter(
+      (question) =>
+        question.kind === 'frq' &&
+        question.rubric?.length &&
+        !selected.has(question.id),
+    );
+    const unseen = remaining
+      .filter((question) => !seen.has(question.id))
+      .sort(() => random() - 0.5);
+    const seenQuestions = remaining
+      .filter((question) => seen.has(question.id))
+      .sort(() => random() - 0.5);
+    chosen.push(
+      ...[...unseen, ...seenQuestions].slice(0, count - chosen.length),
+    );
+  }
+  return chosen.sort(() => random() - 0.5);
+}
+
 export function scoreAnswers(
   questionIds: string[],
   answers: Record<string, string>,
@@ -172,6 +218,18 @@ export function estimateApScore(
     [...course.mockExam.scoreBands]
       .reverse()
       .find((band) => normalized >= band.minRatio)?.score ?? 1
+  );
+}
+
+export function compositeApEstimate(
+  course: import('@ayc/content').Course,
+  mcqRatio: number,
+  frqRatio: number,
+): number {
+  return estimateApScore(
+    course,
+    course.mockExam.mcqWeight * mcqRatio +
+      course.mockExam.frq.weight * frqRatio,
   );
 }
 
@@ -207,4 +265,22 @@ export function safeExamPayload(
   return usableQuestions(questions).filter(
     (question): question is McqPracticeQuestion => question.kind === 'mcq',
   );
+}
+
+export function safeFrqPayload(
+  questionIds: string[],
+  byId: Map<string, Question>,
+) {
+  return questionIds.flatMap((id) => {
+    const question = byId.get(id);
+    return question?.kind === 'frq'
+      ? [
+          {
+            id: question.id,
+            stem: question.stem,
+            difficulty: question.difficulty,
+          },
+        ]
+      : [];
+  });
 }
