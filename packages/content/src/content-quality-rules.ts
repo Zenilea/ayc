@@ -5,6 +5,7 @@ import { checkStimulusQuality } from './stimulus-quality-rules';
 import { checkContentPatternQuality } from './content-pattern-rules';
 import { checkScoringNoteTemplateQuality } from './scoring-note-template-rules';
 import { checkMcqStimulusTemplateQuality } from './mcq-stimulus-template-rules';
+import { checkCriterionFrameQuality } from './criterion-frame-rules';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -371,6 +372,7 @@ export function checkContentQuality(
     ...checkStimulusQuality(course, input.questions, input.stimuli),
     ...checkContentPatternQuality(course, input.questions, input.stimuli),
     ...checkScoringNoteTemplateQuality(course, input.questions, input.stimuli),
+    ...checkCriterionFrameQuality(course, input.questions),
     ...checkMcqStimulusTemplateQuality(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),

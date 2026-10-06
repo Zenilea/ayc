@@ -41,6 +41,11 @@ function normalize(text: string): string {
   return realContentWords(text).join(' ');
 }
 
+function normalizeDuplicateNote(text: string): string {
+  // Duplicate identity keeps formulas; prose similarity intentionally strips them.
+  return text.toLowerCase().trim().replace(/\s+/gu, ' ');
+}
+
 function similarityTokens(text: string, context: string[]): string[] {
   return stripContextTokens(realContentWords(text).join(' '), context).filter(
     (token) => isRealContentWord(token) && !NOTE_ECHO_STOP_WORDS.has(token),
@@ -236,7 +241,9 @@ function duplicateNoteItemFindings(
         [
           ...(row.scoringNotes?.acceptable ?? []),
           ...(row.scoringNotes?.unacceptable ?? []),
-        ].map(normalize),
+        ]
+          .map(normalizeDuplicateNote)
+          .filter((note) => note.length > 0),
       );
       for (const note of unique)
         rows.set(note, [...(rows.get(note) ?? []), index + 1]);
@@ -260,10 +267,11 @@ function duplicateNoteCourseFindings(
 ): ContentQualityFinding[] {
   const seen = new Map<string, Set<string>>();
   for (const note of notes(questions)) {
-    const key = normalize(note.text);
+    const key = normalizeDuplicateNote(note.text);
     if (
+      key.length === 0 ||
       key.split(' ').length <
-      CONTENT_QUALITY_THRESHOLDS.duplicateNoteAcrossItems.minimumWords
+        CONTENT_QUALITY_THRESHOLDS.duplicateNoteAcrossItems.minimumWords
     )
       continue;
     seen.set(key, (seen.get(key) ?? new Set()).add(note.question.id));

@@ -73,6 +73,7 @@ const qualityRuleNames: ContentQualityRule[] = [
   'note-correction',
   'note-case',
   'header-paste',
+  'criterion-frame',
 ];
 
 function checkMathStrings(

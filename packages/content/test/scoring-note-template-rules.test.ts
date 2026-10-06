@@ -250,4 +250,25 @@ describe('scoring note template rules 16-19', () => {
       ),
     ).toBe(false);
   });
+
+  it('keeps distinct math-only notes distinct for duplicate detection', () => {
+    const mathRows = [
+      scoring('First criterion.', '$\\sqrt{5+4}=\\sqrt5+2$.', 'x=0'),
+      scoring('Second criterion.', '$25-(-1)=24$.', 'y=0'),
+    ];
+    const itemFindings = findings('calculus-bc', [
+      frq('calculus-bc-1.5-q10', 'Evaluate the expression.', mathRows),
+      frq('calculus-bc-1.5-q11', 'Evaluate another expression.', [
+        scoring('Third criterion.', '$2+2=4$.', '$z=0$'),
+      ]),
+    ]);
+    expect(
+      itemFindings.filter((entry) => entry.rule === 'duplicate-note-in-item'),
+    ).toHaveLength(0);
+    expect(
+      itemFindings.filter(
+        (entry) => entry.rule === 'duplicate-note-across-items',
+      ),
+    ).toHaveLength(0);
+  });
 });
