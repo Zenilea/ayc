@@ -4,6 +4,9 @@ import { gotoReady, reloadReady, saveAfter } from './helpers';
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'frq-grading@e2e.test' } });
 
 async function expectGrade(frq: import('@playwright/test').Locator) {
+  await expect(
+    frq.getByRole('heading', { name: 'What a full-credit answer shows' }),
+  ).toHaveCount(0);
   const grade = frq.getByRole('region', { name: 'AI grade' });
   await expect(grade.getByTestId('ai-grade-total')).toHaveText(
     /\d+ of \d+ points/,

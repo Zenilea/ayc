@@ -56,12 +56,13 @@ export async function gradeMockFrqs(
       criteria: question.rubric.map((criterion) => ({
         awarded: 0,
         max: criterion.points,
-        feedback: 'No answer was submitted for this question.',
+        feedback: '',
       })),
       total: 0,
       max: question.rubric.reduce((sum, item) => sum + item.points, 0),
-      summary: 'No answer was submitted for this question.',
+      summary: '',
       model: 'none',
+      answerStatus: 'unanswered',
     });
   }
   if (candidates.length === 0) return;

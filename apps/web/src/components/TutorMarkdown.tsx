@@ -76,11 +76,19 @@ function isTableDivider(line: string): boolean {
   return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
+function markdownHeadingLevel(markerCount: number): 3 | 4 | 5 | 6 {
+  if (markerCount === 1) return 3;
+  if (markerCount === 2) return 4;
+  if (markerCount === 3) return 5;
+  return 6;
+}
+
 export function TutorMarkdown({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const blocks: Array<
     | { kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }
-    | { kind: 'table'; rows: string[][] }
+    | { kind: 'heading'; level: number; text: string }
+    | { kind: 'table'; rows: string[][]; label?: string }
   > = [];
   let previousWasBlank = true;
   for (let index = 0; index < lines.length; index++) {
@@ -94,7 +102,25 @@ export function TutorMarkdown({ text }: { text: string }) {
         index++;
       }
       index--;
-      blocks.push({ kind: 'table', rows });
+      const precedingBlock = blocks.at(-1);
+      blocks.push({
+        kind: 'table',
+        rows,
+        label:
+          precedingBlock?.kind === 'heading' ? precedingBlock.text : undefined,
+      });
+      previousWasBlank = true;
+      continue;
+    }
+    const heading = /^(?<markers>#{1,6})\s+(?<text>.+)$/.exec(line.trim());
+    const markers = heading?.groups?.markers;
+    const headingText = heading?.groups?.text;
+    if (markers && headingText) {
+      blocks.push({
+        kind: 'heading',
+        level: markdownHeadingLevel(markers.length),
+        text: headingText,
+      });
       previousWasBlank = true;
       continue;
     }
@@ -121,10 +147,26 @@ export function TutorMarkdown({ text }: { text: string }) {
   return (
     <div className="space-y-3 leading-7">
       {blocks.map((block, index) => {
+        if (block.kind === 'heading') {
+          const Heading =
+            `h${block.level}` as keyof React.JSX.IntrinsicElements;
+          return (
+            <Heading key={index} className="font-semibold leading-6">
+              <Inline text={block.text} />
+            </Heading>
+          );
+        }
         if (block.kind === 'table') {
           const [headers = [], ...rows] = block.rows;
           return (
-            <div key={index} className="overflow-x-auto">
+            <div
+              key={index}
+              className="overflow-x-auto focus-visible:outline-3 focus-visible:outline-offset-2"
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable tables must be keyboard reachable.
+              tabIndex={0}
+              role="region"
+              aria-label={block.label ?? 'Scrollable table'}
+            >
               <table className="min-w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-line">

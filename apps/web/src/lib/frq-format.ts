@@ -5,15 +5,17 @@ export function formatCriterionResult(
 ) {
   return {
     heading: criterion.trim().replace(/[.:]+$/, ''),
-    score: `${awarded} of ${max} ${max === 1 ? 'point' : 'points'}`,
+    score: formatPointScore(awarded, max),
   };
 }
 
-export function criterionFeedbackForAnswer(answer: string, feedback: string) {
-  if (
-    !answer.trim() &&
-    /^no answer (?:was )?submitted\b/i.test(feedback.trim())
-  )
-    return null;
-  return feedback;
+export function formatPointScore(points: number, maximum: number): string {
+  return `${points} of ${maximum} ${maximum === 1 ? 'point' : 'points'}`;
+}
+
+export function criterionFeedbackForAnswer(
+  answerStatus: 'submitted' | 'unanswered',
+  feedback: string,
+): string | null {
+  return answerStatus === 'unanswered' || !feedback.trim() ? null : feedback;
 }

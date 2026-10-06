@@ -156,8 +156,11 @@ pnpm --filter @ayc/web exec playwright test --project=dev e2e/accessibility.spec
 pnpm --filter @ayc/web exec playwright test --project=mobile e2e/accessibility.mobile.spec.ts
 ```
 
-They check 16 shared routes plus saved practice and mock-exam states against WCAG 2 A and AA.
-Each sweep writes its JSON summary to `apps/web/test-results/axe-summary.json`.
+They check the shared routes plus saved practice and mock-exam states against
+WCAG 2 A and AA. The Pixel 7 sweep also checks a deterministic wide stimulus
+table. Each run records the project and state in
+`apps/web/test-results/axe-summary.json`; running both commands accumulates
+desktop and Pixel 7 results in that file.
 
 To measure answer and mock-submit latency, follow the setup in
 [`performance.md`](performance.md#reproduce), then run

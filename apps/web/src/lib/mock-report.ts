@@ -24,6 +24,12 @@ export function mcqPartScoreCopy(
   return `${answered} of ${total} answered, ${correct} correct`;
 }
 
+export function mockPartTitle(id: string): string | null {
+  const part = /^part-(.+)$/.exec(id)?.[1];
+  if (part) return `Part ${part.toUpperCase()}`;
+  return null;
+}
+
 type QuestionResult = { answered: boolean; correct: boolean };
 type Accuracy = { correct: number; total: number; answered: number };
 
