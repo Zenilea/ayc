@@ -266,10 +266,10 @@
         "criterion": "Uses radius $x+2$ for the first rotation.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+2$, I got $x+2$."
+            "The first solid has radius $x+2$, matching the line height above the axis."
           ],
           "unacceptable": [
-            "For $y=x+2$, I changed a factor and got $x+3$."
+            "I added an extra unit and used $x+3$; the given line is $y=x+2$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the squared radius x+2 from zero to two gives 56pi/3."
+            "$\\pi\\int_0^2(x+2)^2dx=56\\pi/3$."
           ],
           "unacceptable": [
-            "For $y=x+2$, I changed a factor and got $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{4}$."
+            "I divided the exact integral by 4 and obtained $14\\pi$; the disk formula has no such divisor."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Uses squared radius $x+2$ for the second region.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+2$, I got $x+2$."
+            "For the second curve, radius $\\sqrt{x+2}$ squares to $x+2$."
           ],
           "unacceptable": [
-            "For $y=x+2$, I changed a factor and got $x+3$."
+            "I changed the radicand to $x+3$ even though the boundary is $\\sqrt{x+2}$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Squares the radius: $(\\sqrt{x+2})^2=x+2$, then obtains $\\pi\\int_0^2(x+2)dx=6\\pi$ and distinguishes squaring the function from its already-squared form.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+2$, I got $(\\sqrt{x+2})^2=x+2$; $\\pi\\int_0^2(x+2)dx=6\\pi$."
+            "$\\pi\\int_0^2(x+2)dx=6\\pi$ because $[x^2/2+2x]_0^2=6$."
           ],
           "unacceptable": [
-            "For $y=x+2$, I changed a factor and got $(\\sqrt{x+2})^2=x+2$; $\\pi\\int_0^2(x+2)dx=7\\pi$."
+            "I added $2+4$ as 7 and gave $7\\pi$; the integral evaluates to 6."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Sets up the first disc integral with radius $2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=0$, I got $2-x$."
+            "The first disk radius is the height $2-x$."
           ],
           "unacceptable": [
-            "For $y=0$, I changed a factor and got $3-x$."
+            "I used $3-x$, shifting the stated line up by one."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Evaluates the volume as $8\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=0$, I got $8\\pi/3$."
+            "$\\pi\\int_0^2(2-x)^2dx=8\\pi/3$."
           ],
           "unacceptable": [
-            "For $y=0$, I changed a factor and got $8\\pi/4$."
+            "I divided by 4 instead of 3 when integrating the square, giving $2\\pi$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses radius squared $2-x$ for the modified curve and obtains $2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=0$, I got $2-x$; $2\\pi$."
+            "For height $\\sqrt{2-x}$, $r^2=2-x$ and $\\pi\\int_0^2(2-x)dx=2\\pi$."
           ],
           "unacceptable": [
-            "For $y=0$, I changed a factor and got $2-x$; $3\\pi$."
+            "I integrated $3-x$ and got $3\\pi$; the radicand starts at 2."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains the changed function changes the squared radius integrand.",
         "scoringNotes": {
           "acceptable": [
-            "The washer integrand is the square of the new radius."
+            "Squaring the new curve height changes the disk integrand from $(2-x)^2$ to $2-x$."
           ],
           "unacceptable": [
-            "Changing the boundary does not change the squared radius."
+            "I kept the old squared radius after replacing the boundary by its square root."
           ]
         }
       }
