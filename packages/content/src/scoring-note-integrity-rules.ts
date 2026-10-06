@@ -1,6 +1,6 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
-import { contentWordTokens } from './linked-stem-quality-rules';
+import { realContentWords } from './content-real-words';
 import type { Question } from './schema';
 
 type Note = {
@@ -66,7 +66,7 @@ function notes(questions: Question[]): Note[] {
 
 function normalize(text: string): string[] {
   // Function words add overlap without showing that a note repeats a scoring idea.
-  return contentWordTokens(text)
+  return realContentWords(text)
     .filter((token) => !NOTE_JACCARD_STOP_WORDS.has(token))
     .map((token) => {
       if (token.length >= 6 && token.endsWith('ing')) return token.slice(0, -3);
@@ -124,6 +124,13 @@ function noteFrameFindings(
 }
 
 function jaccard(leftText: string, rightText: string): number {
+  const minimumWords =
+    CONTENT_QUALITY_THRESHOLDS.noteSimilarity.minimumRealWords;
+  if (
+    realContentWords(leftText).length < minimumWords ||
+    realContentWords(rightText).length < minimumWords
+  )
+    return 0;
   const left = new Set(normalize(leftText));
   const right = new Set(normalize(rightText));
   const union = new Set([...left, ...right]);
@@ -131,26 +138,58 @@ function jaccard(leftText: string, rightText: string): number {
   return [...left].filter((token) => right.has(token)).length / union.size;
 }
 
+function hasOpposingMagnitude(text: string, comparison: string): boolean {
+  // Reciprocal claims share domain nouns but do not act as corrective echoes.
+  const normalizedText = ` ${realContentWords(text).join(' ')} `;
+  const normalizedComparison = ` ${realContentWords(comparison).join(' ')} `;
+  const oppositePairs = [
+    ['one quarter', 'four times'],
+    ['one quarter', 'larger'],
+    ['one quarter', 'greater'],
+  ];
+  return oppositePairs.some(
+    ([left, right]) =>
+      (normalizedText.includes(` ${left} `) &&
+        normalizedComparison.includes(` ${right} `)) ||
+      (normalizedText.includes(` ${right} `) &&
+        normalizedComparison.includes(` ${left} `)),
+  );
+}
+
 function correctionFindings(
   course: string,
   allNotes: Note[],
 ): ContentQualityFinding[] {
-  const correctionLanguage =
-    /\b(?:correct|should|instead|actually|the right)\b/i;
+  const correctionLanguage = new RegExp(
+    `\\b(?:${[
+      'the correct',
+      'should be',
+      'should have',
+      'instead of',
+      'actually',
+      'the right answer',
+    ].join('|')})\\b`,
+    'i',
+  );
   const followUpLanguage = /\b(?:only|rather than|may be|can be followed)\b/i;
+  const minimumWords =
+    CONTENT_QUALITY_THRESHOLDS.noteSimilarity.minimumRealWords;
   return allNotes.flatMap((note) => {
     if (note.kind !== 'unacceptable') return [];
-    const clauses = note.text.split(/[.;]/u).slice(1);
+    const clauses = note.text.split(/;|(?<!\d)\.(?!\d)/u).slice(1);
     const comparedTexts = [note.criterion, ...note.acceptable];
-    const hasAppendedCorrection = clauses.some(
-      (clause) =>
+    const hasAppendedCorrection = clauses.some((clause) => {
+      if (realContentWords(clause).length < minimumWords) return false;
+      return (
         followUpLanguage.test(clause) ||
         comparedTexts.some(
           (text) =>
+            !hasOpposingMagnitude(clause, text) &&
             jaccard(clause, text) >=
-            CONTENT_QUALITY_THRESHOLDS.noteCorrection.minimumJaccard,
-        ),
-    );
+              CONTENT_QUALITY_THRESHOLDS.noteCorrection.minimumJaccard,
+        )
+      );
+    });
     if (!correctionLanguage.test(note.text) && !hasAppendedCorrection)
       return [];
     return [

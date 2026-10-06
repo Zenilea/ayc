@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Question, Stimulus } from '../src/schema.js';
+import { realContentWords } from '../src/content-real-words.js';
 import { frameSkeletons } from '../src/frame-skeleton.js';
 import { checkHeaderPasteQuality } from '../src/header-paste-rules.js';
 import { checkLinkedStemQuality } from '../src/linked-stem-quality-rules.js';
@@ -52,6 +53,29 @@ function mcq(id: string, stem: string, rationale: string): Question {
   };
 }
 
+function copies(question: Question, count: number, prefix: string): Question[] {
+  return Array.from({ length: count }, (_, index) => ({
+    ...question,
+    id: `${prefix}-${index + 1}`,
+  }));
+}
+
+function replaceOptionTopic(
+  question: Question,
+  id: string,
+  topic: string,
+): Question {
+  if (question.kind !== 'mcq') return question;
+  return {
+    ...question,
+    id,
+    options: question.options.map((option) => ({
+      ...option,
+      text: option.text.replace(/glucose released/giu, topic),
+    })),
+  };
+}
+
 describe('round 7 content frame regressions', () => {
   it('builds course-frequency skeletons with collapsed content slots', () => {
     const documents = Array.from({ length: 10 }, (_, index) => ({
@@ -66,7 +90,43 @@ describe('round 7 content frame regressions', () => {
 
   it('groups reworded option sets and rationale frames in current Biology items', () => {
     const biology = fixtures.biology!;
-    const findings = checkMcqFrameQuality('biology', biology.questions);
+    const sourceOptionSet = biology.questions.find(
+      (question) => question.id === 'biology-1.3-q03',
+    )!;
+    const optionSetCopies = [
+      sourceOptionSet,
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-1',
+        'oxygen produced',
+      ),
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-2',
+        'protein accumulated',
+      ),
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-3',
+        'cell growth measured',
+      ),
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-4',
+        'enzyme activity recorded',
+      ),
+    ];
+    const rationaleSource = biology.questions.find(
+      (question) => question.id === 'biology-1.3-q02',
+    )!;
+    const rationaleCopies = [
+      rationaleSource,
+      ...copies(rationaleSource, 2, 'biology-rationale-copy'),
+    ];
+    const findings = checkMcqFrameQuality('biology', [
+      ...optionSetCopies,
+      ...rationaleCopies,
+    ]);
     expect(
       findings.some(
         (finding) =>
@@ -81,24 +141,50 @@ describe('round 7 content frame regressions', () => {
           finding.questionIds?.includes('biology-1.3-q02'),
       ),
     ).toBe(true);
-    expect(
-      findings.some(
-        (finding) =>
-          finding.rule === 'rationale-phrase-frame' &&
-          finding.message.includes('the sds summarize spread around'),
-      ),
-    ).toBe(true);
-    expect(
-      findings.some(
-        (finding) =>
-          finding.rule === 'rationale-phrase-frame' &&
-          finding.message.includes('replicate scatter affects confidence in'),
-      ),
-    ).toBe(true);
-    const psychologyFindings = checkMcqFrameQuality(
-      'psychology',
-      fixtures.psychology!.questions,
+    const biologyPhraseSources = [
+      'biology-1.4-q01',
+      'biology-1.4-q02',
+      'biology-1.4-q03',
+    ].map((id) => biology.questions.find((question) => question.id === id)!);
+    const biologyPhraseQuestions = biologyPhraseSources.flatMap((question) =>
+      copies(question, 8, `${question.id}-phrase-copy`),
     );
+    const biologyPhraseFindings = checkMcqFrameQuality(
+      'biology',
+      biologyPhraseQuestions,
+    );
+    for (const phrase of [
+      'the sds summarize spread around',
+      'replicate scatter affects confidence in',
+      'the assigned levels of',
+      'this doubles the endpoint difference',
+      'this reverses the subtraction order',
+    ]) {
+      expect(
+        biologyPhraseFindings.some(
+          (finding) =>
+            finding.rule === 'rationale-phrase-frame' &&
+            finding.message.includes(phrase),
+        ),
+        phrase,
+      ).toBe(true);
+    }
+    const psychologyFindings = checkMcqFrameQuality('psychology', [
+      ...fixtures.psychology!.questions.filter((question) =>
+        [
+          'psychology-1.4-q13',
+          'psychology-2.3-q16',
+          'psychology-2.6-q14',
+        ].includes(question.id),
+      ),
+      ...copies(
+        fixtures.psychology!.questions.find(
+          (question) => question.id === 'psychology-1.4-q13',
+        )!,
+        5,
+        'psychology-phrase-copy',
+      ),
+    ]);
     expect(
       psychologyFindings.some(
         (finding) =>
@@ -108,7 +194,13 @@ describe('round 7 content frame regressions', () => {
     ).toBe(true);
     const calculusFindings = checkMcqFrameQuality(
       'calculus-bc',
-      fixtures['calculus-bc']!.questions,
+      copies(
+        fixtures['calculus-bc']!.questions.find(
+          (question) => question.id === 'calculus-bc-8.1-q08',
+        )!,
+        8,
+        'calculus-phrase-copy',
+      ),
     );
     expect(
       calculusFindings.some(
@@ -139,6 +231,28 @@ describe('round 7 content frame regressions', () => {
       findings.filter((finding) => finding.rule === 'rationale-phrase-frame'),
     ).toHaveLength(0);
 
+    const mathPhrases = Array.from({ length: 8 }, (_, index) =>
+      mcq(
+        `math-phrase-${index}`,
+        `Evaluate expression ${index}.`,
+        [
+          '$1 2 3 4 5$',
+          '$\\pi \\int_0^1 x\\,dx$',
+          '$\\frac{1}{2}x^2$',
+          '$x\\,dx=\\pi$',
+          'The interval gives \\langle 1, 2 \\rangle.',
+        ][index % 5]!,
+      ),
+    );
+    expect(
+      realContentWords('pi int 1 x dx \\frac{1}{2} \\langle 3 \\rangle', 2),
+    ).toEqual([]);
+    expect(
+      checkMcqFrameQuality('calculus-bc', mathPhrases).filter(
+        (finding) => finding.rule === 'rationale-phrase-frame',
+      ),
+    ).toHaveLength(0);
+
     const formulaQuestions = Array.from({ length: 4 }, (_, index) => ({
       ...mcq(
         `formula-${index}`,
@@ -165,11 +279,57 @@ describe('round 7 content frame regressions', () => {
     ).toHaveLength(0);
   });
 
+  it('requires five reworded option sets but three exact option sets', () => {
+    const source = fixtures.biology!.questions.find(
+      (question) => question.id === 'biology-1.3-q03',
+    )!;
+    const fourSkeletonSets = [
+      source,
+      ...['oxygen produced', 'protein accumulated', 'cell growth measured'].map(
+        (topic, index) =>
+          replaceOptionTopic(source, `skeleton-four-${index}`, topic),
+      ),
+    ];
+    expect(
+      checkMcqFrameQuality('biology', fourSkeletonSets).some(
+        (finding) => finding.rule === 'identical-option-set',
+      ),
+    ).toBe(false);
+
+    const fiveSkeletonSets = [
+      ...fourSkeletonSets,
+      replaceOptionTopic(source, 'skeleton-five', 'enzyme activity recorded'),
+    ];
+    expect(
+      checkMcqFrameQuality('biology', fiveSkeletonSets).some(
+        (finding) => finding.rule === 'identical-option-set',
+      ),
+    ).toBe(true);
+
+    expect(
+      checkMcqFrameQuality('biology', [
+        source,
+        ...copies(source, 2, 'exact-option-copy'),
+      ]).some((finding) => finding.rule === 'identical-option-set'),
+    ).toBe(true);
+  });
+
   it('finds the ordered stimulus set intent sequence in Biology fixtures', () => {
     const biology = fixtures.biology!;
+    const sequenceQuestionIds = [
+      'biology-1.3-q01',
+      'biology-1.3-q02',
+      'biology-1.3-q03',
+      'biology-1.4-q01',
+      'biology-1.4-q02',
+      'biology-1.4-q03',
+    ];
+    const sequenceQuestions = biology.questions.filter((question) =>
+      sequenceQuestionIds.includes(question.id),
+    );
     const findings = checkLinkedStemQuality(
       'biology',
-      biology.questions,
+      sequenceQuestions,
       biology.stimuli,
     );
     expect(
@@ -201,12 +361,13 @@ describe('round 7 content frame regressions', () => {
 
   it('catches unit-bearing table headers pasted into linked Biology text', () => {
     const biology = fixtures.biology!;
+    const headerQuestions = biology.questions.filter(
+      (question) => question.id === 'biology-3.2-q01',
+    );
     expect(
-      checkHeaderPasteQuality(
-        'biology',
-        biology.questions,
-        biology.stimuli,
-      ).some((finding) => finding.rule === 'header-paste'),
+      checkHeaderPasteQuality('biology', headerQuestions, biology.stimuli).some(
+        (finding) => finding.rule === 'header-paste',
+      ),
     ).toBe(true);
     const cleanStimulus: Stimulus = {
       id: 'biology-s-clean',
