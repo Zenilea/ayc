@@ -266,10 +266,10 @@
         "criterion": "Uses $f(1)=0$ and $f'(1)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\ln x$, I got $f(1)=0$; $f'(1)=1$."
+            "$\\ln1=0$ and $(\\ln x)\\prime|_{x=1}=1$."
           ],
           "unacceptable": [
-            "For $f(x)=\\ln x$, I changed a factor and got $f(1)=0$; $f'(1)=2$."
+            "$f(1)=1$ because the center is one."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Uses $f''(1)=-1$ with the Taylor factor $1/2!$ to form $P_2=(x-1)-(x-1)^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\ln x$, I got $f''(1)=-1$; $1/2!$; $P_2=(x-1)-(x-1)^2/2$."
+            "$f(x)=-1/x^2$, so at 1 the quadratic contribution is $-(x-1)^2/2$."
           ],
           "unacceptable": [
-            "For $f(x)=\\ln x$, I changed a factor and got $f''(1)=-1$; $1/2!$; $P_2=(x-1)-(x-1)^2/3$."
+            "I divided the second derivative by 3, making the quadratic term $-(x-1)^2/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Substitutes $x-1=0.08$ to obtain the estimate $0.08-0.08^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\ln x$, I got $x-1=0.08$; $0.08-0.08^2/2$."
+            "With $h=.08$, $P_2=.08-.0032=.0768$."
           ],
           "unacceptable": [
-            "For $f(x)=\\ln x$, I changed a factor and got $x-1=0.08$; $0.08-0.08^2/3$."
+            "Using $h=.08$ but adding the square gives $.0832$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Connects the polynomial coefficients to derivative values at the center.",
         "scoringNotes": {
           "acceptable": [
-            "The coefficient of $(x-a)^k$ is $f^{(k)}(a)/k!$."
+            "The $h^2$ coefficient is $f(1)/2!=-1/2$."
           ],
           "unacceptable": [
-            "I use $f^{(k)}(a)$ without dividing by $k!$."
+            "I used $f(1)=-1$ directly, giving coefficient $-1$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Finds $f(0)=1$ and $f'(0)=1/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{1+x}$, I got $f(0)=1$; $f'(0)=1/2$."
+            "$f(0)=1$ and $f\\prime(0)=1/2$, so the constant and linear terms are $1+x/2$."
           ],
           "unacceptable": [
-            "I divided the quadratic coefficient by 3!, giving -1/18."
+            "$f\\prime(0)=1$, so my linear term is $x$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Finds $f''(0)=-1/4$ and includes its coefficient $f''(0)/2!=-1/8$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{1+x}$, I got $f''(0)=-1/4$; $f''(0)/2!=-1/8$."
+            "$f\\prime\\prime(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
           ],
           "unacceptable": [
-            "I used the second derivative itself as the coefficient of $x^2$, giving $-x^2/4$."
+            "I placed $-1/4$ directly on $x^2$ without the Taylor factor."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Evaluates $1+0.04/2-(0.04)^2/8$ for the estimate.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{1+x}$, I got $1+0.04/2-(0.04)^2/8$."
+            "$1+.02-.0002=1.0198$."
           ],
           "unacceptable": [
-            "I used a positive quadratic term, $1+0.04/2+(0.04)^2/8$, despite the negative second derivative."
+            "I made the curvature term positive and obtained $1.0202$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Identifies the second derivative at the center, divided by $2!$, as the quadratic coefficient.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{1+x}$, I got $2!$."
+            "The $x^2$ coefficient is $f\\prime\\prime(0)/2!=-1/8$."
           ],
           "unacceptable": [
-            "I put $-1/4$ directly into the quadratic term without dividing by $2!$."
+            "$f\\prime\\prime(0)=-1/4$ directly gives the mistaken $1.0196$ estimate at $.04$."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Gives $P_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$P_3=h-h^2/2+h^3/3$ for $h=x-1$."
+            "With $h=x-1$, the derivatives of log give $h-h^2/2+h^3/3$."
           ],
           "unacceptable": [
-            "The quadratic term is positive: $h+h^2/2+h^3/3$."
+            "I gave the quadratic term a positive sign: $h+h^2/2+h^3/3$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Evaluates $P_3(1.2)=137/750$.",
         "scoringNotes": {
           "acceptable": [
-            "At $h=1/5$, I get $1/5-1/50+1/375=137/750$."
+            "At $h=1/5$: $1/5-1/50+1/375=(150-15+2)/750=137/750$."
           ],
           "unacceptable": [
-            "I substituted $h=1/10$ and got $0.0953$."
+            "Using $h=1/10$ gives $.1-.005+.000333\\ldots=.0953$, for the wrong displacement."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Identifies the next term as $-(x-1)^4/4$, equal to $-1/2500$ at $x=1.2$.",
         "scoringNotes": {
           "acceptable": [
-            "The next term is $-(1/5)^4/4=-1/2500$."
+            "The next contribution is $-(1/5)^4/4=-1/2500$."
           ],
           "unacceptable": [
-            "The next term is positive $1/2500$."
+            "I omitted division by 4 and got $-(1/5)^4=-1/625$."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) States the error is at most $1/2500$ because later alternating terms decrease in magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "The next term bounds the error: $|\\ln(1.2)-137/750|\\le1/2500$."
+            "Tail magnitudes decrease, so $|\\ln(1.2)-137/750|\\le1/2500$."
           ],
           "unacceptable": [
-            "The error bound is $1/625$, without the factor of 4."
+            "I reported $1/625$, forgetting the fourth-power term is divided by 4."
           ]
         }
       }

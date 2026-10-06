@@ -266,10 +266,10 @@
         "criterion": "Forms $|a_{n+1}/a_n|=4/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty 4^n/(n!)$, I got $|a_{n+1}/a_n|=4/(n+1)$."
+            "$a_{n+1}/a_n=4^{n+1}/(n+1)!\\cdot n!/4^n=4/(n+1)$."
           ],
           "unacceptable": [
-            "For $\\sum_{n=1}^\\infty 4^n/(n!)$, I changed a factor and got $|a_{n+1}/a_n|=4/(n+2)$."
+            "I canceled factorials in the wrong direction and got $4/(n+2)$. "
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Finds the ratio limit is 0.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio limit equals 0."
+            "$4/(n+1)\\to0$."
           ],
           "unacceptable": [
-            "I wrote the ratio limit equals 1."
+            "The ratio tends to 4 because I forgot the denominator still contains n."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Compares the limit with 1 using the ratio-test criterion.",
         "scoringNotes": {
           "acceptable": [
-            "My limit with 1 using the ratio-test criterion."
+            "The ratio limit 0 is less than 1, the convergence case."
           ],
           "unacceptable": [
-            "I wrote the limit with 2 using the ratio-test criterion."
+            "The ratio limit is below 1, so the divergence case applies."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Concludes convergence.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, convergence."
+            "The ratio test gives convergence."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for convergence."
+            "The terms grow without bound, so the ratio test says convergence."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Computes $a_{n+1}/a_n=(n+1)^2/6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $a_n=(n!)^2/6^n$, I got $a_{n+1}/a_n=(n+1)^2/6$."
+            "$a_{n+1}/a_n=((n+1)!)^2/6^{n+1}\\cdot6^n/(n!)^2=(n+1)^2/6$."
           ],
           "unacceptable": [
-            "For $a_n=(n!)^2/6^n$, I changed a factor and got $a_{n+1}/a_n=(n+1)^2/7$."
+            "I kept one factorial factor and got $(n+1)/6$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Recognizes the ratio tends to infinity and hence is eventually greater than 1.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio tends to infinity and hence equals eventually greater than 1."
+            "As $n$ grows, $(n+1)^2/6$ eventually exceeds every fixed bound."
           ],
           "unacceptable": [
-            "I wrote the ratio tends to infinity and hence equals eventually greater than 2."
+            "The ratio tends to 0 after canceling the factorials."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Applies the ratio test divergence case.",
         "scoringNotes": {
           "acceptable": [
-            "My ratio test divergence case."
+            "A ratio eventually above 1 gives divergence by the ratio test."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for the ratio test divergence case."
+            "The divergence case requires a ratio below 1."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Concludes divergence and relates the ratio to nondecaying term magnitudes.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, divergence and relates the ratio to nondecaying term magnitudes."
+            "Each sufficiently late term is larger than its predecessor, so terms cannot tend to zero."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for divergence and relates the ratio to nondecaying term magnitudes."
+            "A growing term ratio proves the terms shrink to zero."
           ]
         }
       }

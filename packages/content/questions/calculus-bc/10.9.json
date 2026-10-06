@@ -266,10 +266,10 @@
         "criterion": "Verifies the magnitudes $1/n^{3/4}$ decrease to zero and applies the alternating series test.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty(-1)^{n-1}/n^{3/4}$, I got $1/n^{3/4}$."
+            "$b_n=n^{-3/4}$ decreases and tends to 0, so the alternating sum converges."
           ],
           "unacceptable": [
-            "For $\\sum_{n=1}^\\infty(-1)^{n-1}/n^{3/4}$, I changed a factor and got $1/n^{3/5}$."
+            "$n^{-3/4}$ increases and has no finite limit."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Identifies the absolute-value series as a p-series with $p=3/4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty(-1)^{n-1}/n^{3/4}$, I got $p=3/4$."
+            "After signs are removed, this is a p-series with $p=3/4$."
           ],
           "unacceptable": [
-            "For $\\sum_{n=1}^\\infty(-1)^{n-1}/n^{3/4}$, I changed a factor and got $p=3/5$."
+            "Removing signs changes the exponent to $4/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Concludes that the absolute-value series diverges.",
         "scoringNotes": {
           "acceptable": [
-            "The absolute values form a divergent series."
+            "Since $3/4\\le1$, the absolute-value p-series diverges."
           ],
           "unacceptable": [
-            "The absolute-value series converges."
+            "The absolute series converges because its terms tend to zero."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Combines the results to classify the original series as conditionally convergent.",
         "scoringNotes": {
           "acceptable": [
-            "The original series converges, but its absolute-value series diverges."
+            "The signed sum converges while the absolute sum does not: conditional convergence."
           ],
           "unacceptable": [
-            "Both the series and its absolute-value series converge."
+            "Alternating convergence means the absolute-value series also converges."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Establishes alternating convergence because magnitudes eventually decrease to zero.",
         "scoringNotes": {
           "acceptable": [
-            "The terms alternate, decrease eventually, and approach zero."
+            "For $b_n=(2n+1)/(n^2+2)$, the terms approach zero and decrease eventually."
           ],
           "unacceptable": [
-            "The terms alternate, but their magnitudes do not approach zero."
+            "The numerator grows faster than the quadratic denominator."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Computes the limit comparison ratio to $1/n$ as 2.",
         "scoringNotes": {
           "acceptable": [
-            "For $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$, I got $1/n$."
+            "$b_n/(1/n)=n(2n+1)/(n^2+2)\\to2$."
           ],
           "unacceptable": [
-            "For $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$, I changed a factor and got $2/n$."
+            "Dividing by $1/n$ gives limit 1 after dropping the leading 2."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Concludes the absolute-value series diverges with the harmonic benchmark.",
         "scoringNotes": {
           "acceptable": [
-            "The absolute values form a divergent series."
+            "The positive limit 2 compares absolute terms to the divergent harmonic series."
           ],
           "unacceptable": [
-            "The absolute-value series converges."
+            "A finite limit comparison to a divergent series proves convergence."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Classifies $U$ as conditionally convergent.",
         "scoringNotes": {
           "acceptable": [
-            "For $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$, I got $U$."
+            "The alternating series converges, but not absolutely, so it is conditional."
           ],
           "unacceptable": [
-            "For $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$, I changed a factor and got $-U$."
+            "It converges absolutely because its signed terms alternate."
           ]
         }
       }
