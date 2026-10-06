@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Differences in helicase sequence among inhibitor doses",
-        "rationale": "Not quite: The vehicle does not compare helicase sequences; it supplies the no-inhibitor condition."
+        "text": "Differences in starting cell density across cultures.",
+        "rationale": "Not quite: A vehicle-only culture does not by itself control for unequal starting cell numbers."
       },
       {
         "key": "B",
-        "text": "The amount of newly copied DNA made by human cells",
-        "rationale": "Not quite: The experiment measures bacterial cultures, not human cells."
+        "text": "Variation in the growth medium between treatment groups.",
+        "rationale": "Not quite: A vehicle condition controls the solvent and handling used for the inhibitor groups, not every medium difference."
       },
       {
         "key": "C",
-        "text": "The expected amount of DNA if replication did not occur",
-        "rationale": "Not quite: A vehicle culture can replicate DNA; it does not remove the replication machinery."
+        "text": "Variation in helicase abundance among cultures.",
+        "rationale": "Not quite: The vehicle condition does not measure helicase abundance."
       },
       {
         "key": "D",
-        "text": "Solvent and handling effects in cultures without inhibitor",
-        "rationale": "Correct: Vehicle-treated bacteria undergo the procedure without the active compound, providing a baseline for the dose groups."
+        "text": "Solvent and handling effects in cultures without active inhibitor.",
+        "rationale": "Correct: Vehicle-treated bacteria undergo the same solvent exposure and handling without the active compound."
       }
     ],
     "answer": "D",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Measure culture turbidity after replication",
-        "rationale": "Not quite: Turbidity reflects culture density, not helicase unwinding activity."
+        "text": "Measure helicase protein abundance in treated cells.",
+        "rationale": "Not quite: Abundance does not show whether the enzyme can unwind DNA."
       },
       {
         "key": "B",
-        "text": "Assay DNA unwinding with and without inhibitor",
+        "text": "Assay DNA unwinding with and without inhibitor.",
         "rationale": "Correct: A helicase unwinding assay tests the proposed molecular activity directly."
       },
       {
         "key": "C",
-        "text": "Measure protein synthesis in an unrelated bacterial strain",
-        "rationale": "Not quite: This does not measure helicase activity in the treated cultures."
+        "text": "Measure DNA-polymerase activity in the treated cultures.",
+        "rationale": "Not quite: Polymerase activity is downstream of helicase and would not directly assay unwinding."
       },
       {
         "key": "D",
-        "text": "Count the number of cultures prepared at each inhibitor dose",
-        "rationale": "Not quite: Replicate count provides sample size but no evidence about enzyme function."
+        "text": "Compare total cell counts across inhibitor doses.",
+        "rationale": "Not quite: Cell counts measure culture growth, not the helicase reaction itself."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "biology-6.2-q04",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Across the tested inhibitor doses, how did mean new-DNA abundance change?",
+    "stem": "At 1.0 µM inhibitor, the mean is 2.2 ± 0.4 relative units, where ±0.4 is the SE. What does the SE describe?",
     "options": [
       {
         "key": "A",
-        "text": "It rose from 2.2 to 10.2 relative units.",
-        "rationale": "Not quite: 10.2 is the vehicle mean and 2.2 is the mean at 1.0 µM, so the observed direction is downward."
+        "text": "Every culture’s value lies within 0.4 units of 2.2.",
+        "rationale": "Not quite: SE is not the range of individual culture values."
       },
       {
         "key": "B",
-        "text": "It fell at each successive inhibitor dose, from 10.2 to 2.2 relative units.",
-        "rationale": "Correct: Each increase in inhibitor concentration corresponds to a lower mean, declining from 10.2 in vehicle to 2.2 at 1.0 µM."
+        "text": "Uncertainty in the estimated mean, not the spread of individual culture values.",
+        "rationale": "Correct: The standard error summarizes precision of the mean estimate; it does not give the observed minimum and maximum."
       },
       {
         "key": "C",
-        "text": "It stayed at 10.2 relative units at every dose.",
-        "rationale": "Not quite: The table reports progressively lower means as inhibitor concentration increases."
+        "text": "The inhibitor reduces new DNA by exactly 0.4 units in each culture.",
+        "rationale": "Not quite: The SE describes uncertainty in the group mean, not an individual treatment effect."
       },
       {
         "key": "D",
-        "text": "It fell only at 0.1 µM and then returned to 10.2.",
-        "rationale": "Not quite: The means continue to decline at 0.5, 0.8, and 1.0 µM rather than returning to baseline."
+        "text": "The difference from the vehicle group is statistically significant.",
+        "rationale": "Not quite: An SE value alone is not a statistical test of the difference from vehicle."
       }
     ],
     "answer": "B",
@@ -359,28 +359,28 @@
     "id": "biology-6.2-q11",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Which condition produced the greatest operon transcript abundance?",
+    "stem": "How many times the no-lactose, glucose-present level was the transcript abundance with lactose and no glucose?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
-        "text": "No lactose and glucose present",
-        "rationale": "Not quite: This treatment had transcript abundance 1."
+        "text": "12 times",
+        "rationale": "Not quite: 12 is the measured abundance with both lactose and glucose present, not the comparison requested."
       },
       {
         "key": "B",
-        "text": "No lactose and no glucose",
-        "rationale": "Not quite: This treatment also had transcript abundance 1."
+        "text": "40 times",
+        "rationale": "Not quite: Subtracting the baseline value of 1 from 41 gives a difference of 40, while the question asks for a ratio."
       },
       {
         "key": "C",
-        "text": "Lactose and glucose present",
-        "rationale": "Not quite: This treatment had abundance 12, below the lactose/no-glucose treatment."
+        "text": "42 times",
+        "rationale": "Not quite: Adding 41 and the baseline 1 does not calculate how many times as high the abundance is."
       },
       {
         "key": "D",
-        "text": "Lactose and no glucose",
-        "rationale": "Correct: This treatment had the highest measured abundance, 41."
+        "text": "41 times",
+        "rationale": "Correct: The abundance is 41 with lactose and no glucose, compared with 1 in the no-lactose, glucose-present condition."
       }
     ],
     "answer": "D",
