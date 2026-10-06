@@ -69,7 +69,7 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   );
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible({ timeout: 60_000 });
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();
@@ -134,7 +134,7 @@ test('each timed section warns near zero and auto-submits once', async ({
   });
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible({ timeout: 60_000 });
+  ).toBeVisible();
   await expect(
     page.getByText('Draft saved at timeout.', { exact: true }),
   ).toBeVisible();
@@ -226,7 +226,8 @@ test.describe('sticky option clearance', () => {
     const lastOption = page.locator(
       `label:has(input[type="radio"][value="${storedKey}"])`,
     );
-    await lastOption.scrollIntoViewIfNeeded();
+    await lastRadio.focus();
+    await expect(lastRadio).toBeFocused();
     await expect(lastOption).toBeInViewport();
 
     const optionBox = await lastOption.boundingBox();

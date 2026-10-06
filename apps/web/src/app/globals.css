@@ -39,6 +39,7 @@
   --course-biology-tint: var(--color-course-biology-tint);
   --course-calculus-bc-tint: var(--color-course-calculus-tint);
   --course-psychology-tint: var(--color-course-psychology-tint);
+  --mock-exam-mobile-controls-height: 6rem;
 }
 
 @layer base {
@@ -74,9 +75,13 @@
 
 @layer components {
   @media (max-width: 1023px) {
-    /* Keep the final mock exam answer above its fixed mobile controls. */
+    /* Keep keyboard focus and browser scrolls above the fixed exam controls. */
+    html:has([data-exam-hydrated='true']) {
+      scroll-padding-bottom: var(--mock-exam-mobile-controls-height);
+    }
+
     [data-exam-hydrated='true'].grid {
-      padding-bottom: 6rem;
+      padding-bottom: var(--mock-exam-mobile-controls-height);
     }
   }
 
