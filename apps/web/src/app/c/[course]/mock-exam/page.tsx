@@ -156,6 +156,7 @@ export default async function MockExamPage({
               : `${course.title} course challenge`}
         </h1>
         <MockExamTaker
+          key={`${active.id}:${active.partIndex}`}
           course={slug}
           exam={{
             id: active.id,

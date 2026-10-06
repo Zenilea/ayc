@@ -103,3 +103,133 @@ test.describe('timer expiry', () => {
     ).toHaveCount(0);
   });
 });
+
+test.describe('full mock MCQ part changes', () => {
+  test.use({
+    extraHTTPHeaders: {
+      'x-ayc-dev-user': 'calculus-mock-mcq-reset@e2e.test',
+      'x-ayc-dev-mock-count': '20',
+    },
+  });
+
+  test('starts Part B at question one after submitting the last Part A question', async ({
+    page,
+  }) => {
+    await startFullCalculusMock(page);
+
+    const partA = page.getByRole('region', {
+      name: 'Section I, Part A: no calculator',
+    });
+    const questionGrid = page.getByRole('complementary', {
+      name: 'Question navigation',
+    });
+    const unansweredQuestions = questionGrid.getByRole('button', {
+      name: /^Question \d+, unanswered$/,
+    });
+    const lastQuestionName = await unansweredQuestions
+      .last()
+      .getAttribute('aria-label');
+    expect(lastQuestionName).toMatch(/^Question \d+, unanswered$/);
+    const lastQuestionNumber = Number(
+      lastQuestionName?.match(/Question (\d+)/)?.[1],
+    );
+    await questionGrid
+      .getByRole('button', { name: lastQuestionName!, exact: true })
+      .click();
+    await expect(
+      partA.getByText(
+        `Question ${lastQuestionNumber} of ${lastQuestionNumber}`,
+        { exact: true },
+      ),
+    ).toBeVisible();
+
+    await submitCurrentPart(
+      page,
+      'Continue to Section I, Part B: calculator required',
+      'mcq',
+    );
+    const partB = page.getByRole('region', {
+      name: 'Section I, Part B: calculator required',
+    });
+    await expect(partB.getByText('Question 1 of 6')).toBeVisible();
+    await expect(partB.getByRole('radio').first()).toBeVisible();
+  });
+});
+
+test.describe('full mock FRQ part changes', () => {
+  test.use({
+    extraHTTPHeaders: {
+      'x-ayc-dev-user': 'calculus-mock-frq-reset@e2e.test',
+      'x-ayc-dev-mock-count': '20',
+    },
+  });
+
+  test('starts Part B at question one after submitting the last Part A question', async ({
+    page,
+  }) => {
+    await startFullCalculusMock(page);
+    await submitCurrentPart(
+      page,
+      'Continue to Section I, Part B: calculator required',
+      'mcq',
+    );
+    await submitCurrentPart(
+      page,
+      'Continue to Section II, Part A: calculator required',
+      'mcq',
+    );
+    const frqPartA = page.getByRole('region', {
+      name: 'Section II, Part A: calculator required',
+    });
+    await frqPartA.getByRole('button', { name: 'Next FRQ' }).click();
+    await expect(
+      frqPartA.getByText(
+        'Section II, Part A: calculator required · Question 2 of 2',
+      ),
+    ).toBeVisible();
+    await submitCurrentPart(
+      page,
+      'Continue to Section II, Part B: no calculator',
+      'frq',
+    );
+
+    const frqPartB = page.getByRole('region', {
+      name: 'Section II, Part B: no calculator',
+    });
+    await expect(
+      frqPartB.getByText('Section II, Part B: no calculator · Question 1 of 4'),
+    ).toBeVisible();
+    await expect(frqPartB.getByLabel('Your response')).toBeVisible();
+  });
+});
+
+async function startFullCalculusMock(page: import('@playwright/test').Page) {
+  await gotoReady(page, '/c/calculus-bc/mock-exam');
+  await page.getByRole('button', { name: 'Start full-length exam' }).click();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+}
+
+async function submitCurrentPart(
+  page: import('@playwright/test').Page,
+  label: string,
+  section: 'mcq' | 'frq',
+) {
+  const submitButton =
+    section === 'mcq'
+      ? page
+          .getByRole('complementary', { name: 'Question navigation' })
+          .getByRole('button', { name: 'Submit Section I', exact: true })
+      : page
+          .getByRole('region', {
+            name: 'Section II, Part A: calculator required',
+          })
+          .getByRole('button', { name: 'Submit exam', exact: true })
+          .first();
+  await submitButton.click();
+  const dialog = page.getByRole('dialog');
+  await saveAfter(
+    page,
+    () => dialog.getByRole('button', { name: label, exact: true }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
+}

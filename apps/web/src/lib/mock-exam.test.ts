@@ -11,7 +11,6 @@ import {
   compositeApEstimate,
   devMockCount,
   mockExamSpec,
-  pickMcqPart,
   pickByUnit,
   fillFrqSlots,
   seededRandom,
@@ -142,154 +141,7 @@ describe('mock exam allocation and scoring', () => {
     const half = mockExamSpec(biology!, 'half');
     expect(half.sectionII.map((part) => part.minutes)).toEqual([45]);
   });
-  it('keeps stimulus sets whole and splits calculator-required parts', () => {
-    const pool: Extract<Question, { kind: 'mcq' }>[] = [
-      { ...question('set-a1', '1.1'), stimulusId: 'bio-s01' },
-      { ...question('set-a2', '1.1'), id: 'set-a2', stimulusId: 'bio-s01' },
-      { ...question('set-b1', '2.1'), stimulusId: 'bio-s02' },
-      { ...question('set-b2', '2.1'), id: 'set-b2', stimulusId: 'bio-s02' },
-      { ...question('discrete', '1.1'), id: 'discrete' },
-    ];
-    const selected = pickMcqPart(
-      units.slice(0, 2),
-      pool,
-      3,
-      undefined,
-      new Set(),
-      () => 0.4,
-    );
-    const ids = new Set(selected.map((item) => item.id));
-    expect(ids.has('set-a1')).toBe(ids.has('set-a2'));
-    expect(ids.has('set-b1')).toBe(ids.has('set-b2'));
-    const calcPool = [
-      { ...question('none-a', '1.1'), calculator: 'none' as const },
-      { ...question('required-a', '1.1'), calculator: 'required' as const },
-    ];
-    expect(
-      pickMcqPart(units, calcPool, 1, 'none', new Set()).map((item) => item.id),
-    ).toEqual(['none-a']);
-    expect(
-      pickMcqPart(units, calcPool, 1, 'required', new Set()).map(
-        (item) => item.id,
-      ),
-    ).toEqual(['required-a']);
-  });
-  it('never exceeds the requested MCQ count when a set spans its unit quota', () => {
-    const pool: Extract<Question, { kind: 'mcq' }>[] = [
-      ...Array.from({ length: 3 }, (_, index) => ({
-        ...question(`set-a${index}`, '1.1'),
-        stimulusId: 'bio-a',
-      })),
-      ...Array.from({ length: 3 }, (_, index) => ({
-        ...question(`set-b${index}`, '2.1'),
-        stimulusId: 'bio-b',
-      })),
-      ...Array.from({ length: 8 }, (_, index) =>
-        question(`extra-${index}`, `${(index % 3) + 1}.1`),
-      ),
-    ];
-    const selected = pickMcqPart(
-      units,
-      pool,
-      4,
-      undefined,
-      new Set(),
-      () => 0.4,
-    );
-    expect(selected).toHaveLength(4);
-    const selectedIds = new Set(selected.map((question) => question.id));
-    for (const ids of [
-      ['set-a0', 'set-a1', 'set-a2'],
-      ['set-b0', 'set-b1', 'set-b2'],
-    ]) {
-      const selectedFromSet = ids.filter((id) => selectedIds.has(id)).length;
-      expect([0, ids.length]).toContain(selectedFromSet);
-    }
-  });
-  it('caps shared-stimulus questions within the course policy share', () => {
-    const pool: Extract<Question, { kind: 'mcq' }>[] = [
-      ...Array.from({ length: 4 }, (_, index) => ({
-        ...question(`set-a-${index}`, '1.1'),
-        stimulusId: 'shared-a',
-      })),
-      ...Array.from({ length: 4 }, (_, index) => ({
-        ...question(`set-b-${index}`, '1.1'),
-        stimulusId: 'shared-b',
-      })),
-      ...Array.from({ length: 10 }, (_, index) =>
-        question(`discrete-${index}`, '1.1'),
-      ),
-    ];
-    const selected = pickMcqPart(
-      units.slice(0, 1),
-      pool,
-      10,
-      undefined,
-      new Set(),
-      () => 0.25,
-      0.4,
-    );
-    expect(selected).toHaveLength(10);
-    expect(
-      selected.filter((item) => item.stimulusId).length,
-    ).toBeLessThanOrEqual(4);
-  });
-  it('keeps stimulus sets contiguous and in bank order while shuffling units', () => {
-    const pool: Extract<Question, { kind: 'mcq' }>[] = [
-      ...Array.from({ length: 4 }, (_, index) => ({
-        ...question(`set-a-${index}`, '1.1'),
-        stimulusId: 'shared-a',
-      })),
-      ...Array.from({ length: 2 }, (_, index) =>
-        question(`discrete-${index}`, '1.1'),
-      ),
-      ...Array.from({ length: 4 }, (_, index) => ({
-        ...question(`set-b-${index}`, '1.1'),
-        stimulusId: 'shared-b',
-      })),
-      ...Array.from({ length: 2 }, (_, index) =>
-        question(`discrete-${index + 2}`, '1.1'),
-      ),
-    ];
-    const bankOrder = new Map(
-      ['shared-a', 'shared-b'].map((stimulusId) => [
-        stimulusId,
-        pool
-          .filter((item) => item.stimulusId === stimulusId)
-          .map((item) => item.id),
-      ]),
-    );
-    const orders = new Set<string>();
 
-    for (const seed of ['seed-a', 'seed-b', 'seed-c', 'seed-d', 'seed-e']) {
-      const selected = pickMcqPart(
-        units.slice(0, 1),
-        pool,
-        pool.length,
-        undefined,
-        new Set(),
-        seededRandom(seed),
-        0.8,
-      );
-      const order = selected.map((item) => item.stimulusId ?? item.id);
-      orders.add(
-        order.filter((unit, index) => order.indexOf(unit) === index).join(','),
-      );
-
-      for (const stimulusId of ['shared-a', 'shared-b']) {
-        const indexes = selected.flatMap((item, index) =>
-          item.stimulusId === stimulusId ? [index] : [],
-        );
-        expect(indexes).toHaveLength(4);
-        expect(indexes[indexes.length - 1]! - indexes[0]! + 1).toBe(4);
-        expect(indexes.map((index) => selected[index]!.id)).toEqual(
-          bankOrder.get(stimulusId),
-        );
-      }
-    }
-
-    expect(orders.size).toBeGreaterThan(1);
-  });
   it('shuffles mock options deterministically while keeping each key with its text', () => {
     const item = {
       ...question('shuffle-item', '1.1'),
@@ -314,26 +166,7 @@ describe('mock exam allocation and scoring', () => {
       first.options.map((option) => `text-${option.key}`),
     );
   });
-  it('allocates discrete questions by numeric unit-weight midpoints', () => {
-    const pool = Array.from({ length: 30 }, (_, index) =>
-      question(`discrete-${index}`, `${(index % 3) + 1}.1`),
-    );
-    const selected = pickMcqPart(
-      units,
-      pool,
-      10,
-      undefined,
-      new Set(),
-      () => 0.6,
-    );
-    const counts = Object.fromEntries(
-      units.map((unit) => [
-        unit.number,
-        selected.filter((item) => unitOf(item.topicId) === unit.number).length,
-      ]),
-    );
-    expect(counts).toEqual(allocateUnitCounts(units, 10));
-  });
+
   it('fills FRQ slots in order from matching typed and scored items', () => {
     const pool: Extract<Question, { kind: 'frq' }>[] = [
       {

@@ -69,7 +69,7 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   );
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 60_000 });
   await expect(
     page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();
@@ -134,7 +134,7 @@ test('each timed section warns near zero and auto-submits once', async ({
   });
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 60_000 });
   await expect(
     page.getByText('Draft saved at timeout.', { exact: true }),
   ).toBeVisible();

@@ -5,6 +5,7 @@ import {
   emptyRequestSchema,
   mockExamCreateRequestSchema,
   mockAnswerRequestSchema,
+  mockExamSubmitResponseSchema,
   tutorChatRequestSchema,
   uuidSchema,
 } from './api-schemas';
@@ -99,6 +100,36 @@ describe('shared API request schemas', () => {
         questionId: 'biology-1.1-q01',
         answer: 'A',
       }).success,
+    ).toBe(false);
+  });
+
+  it('accepts only complete mock submit response variants', () => {
+    expect(
+      mockExamSubmitResponseSchema.safeParse({
+        status: 'advanced',
+        ok: true,
+        submitted: false,
+        section: 'mcq',
+        partIndex: 1,
+        deadlineAt: '2026-10-06T12:00:00.000Z',
+      }).success,
+    ).toBe(true);
+    expect(
+      mockExamSubmitResponseSchema.safeParse({
+        status: 'submitted',
+        ok: true,
+        submitted: true,
+      }).success,
+    ).toBe(true);
+    expect(
+      mockExamSubmitResponseSchema.safeParse({
+        status: 'error',
+        ok: false,
+        error: 'Exam part has changed',
+      }).success,
+    ).toBe(true);
+    expect(
+      mockExamSubmitResponseSchema.safeParse({ section: 'mcq' }).success,
     ).toBe(false);
   });
 
