@@ -28,7 +28,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q04",
@@ -116,12 +119,13 @@
       {
         "key": "D",
         "text": "$\\langle e-1,3\\rangle$",
-        "rationale": "Correct: Integrate components from 0 to 1 to obtain displacement $\\langle e-1,2\\rangle$."
+        "rationale": "Correct: The displacement is $\\langle e-1,2\\rangle$; adding $\\mathbf r(0)=\\langle0,1\\rangle$ gives $\\mathbf r(1)=\\langle e-1,3\\rangle$."
       }
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.5-q09",
@@ -255,19 +263,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Integrates both velocity components to form a position antiderivative."
+        "criterion": "Integrates both velocity components to form a position antiderivative.",
+        "scoringNotes": {
+          "acceptable": [
+            "I integrate $v_x(t)$ for $x(t)$ and $v_y(t)$ for $y(t)$."
+          ],
+          "unacceptable": [
+            "I integrate only the speed to get the position vector."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Uses the initial vector to determine both constants of integration."
+        "criterion": "Uses the initial vector to determine both constants of integration.",
+        "scoringNotes": {
+          "acceptable": [
+            "I substitute both initial coordinates to solve for $C_x$ and $C_y$."
+          ],
+          "unacceptable": [
+            "I use the initial x-coordinate for both constants."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Obtains $\\mathbf r(2)=\\langle5,6\\rangle$."
+        "criterion": "Obtains $\\mathbf r(2)=\\langle5,6\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(2)=\\langle5,6\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle5,7\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains each component constant is fixed by its corresponding initial coordinate."
+        "criterion": "Explains each component constant is fixed by its corresponding initial coordinate.",
+        "scoringNotes": {
+          "acceptable": [
+            "The x-coordinate fixes $C_x$ and the y-coordinate fixes $C_y$."
+          ],
+          "unacceptable": [
+            "I set both constants equal to the initial x-coordinate."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,22 +321,157 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Integrates componentwise to $\\langle e^t, t^2-t\\rangle$ plus constants."
+        "criterion": "Integrates componentwise to $\\langle e^t, t^2-t\\rangle$ plus constants.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e^t, t^2-t\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e^t, t^3-t\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Applies initial data to obtain constants $-1$ and 3."
+        "criterion": "Applies initial data to obtain constants $-1$ and 3.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $-1$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $0$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Finds displacement $\\langle e-1,0\\rangle$."
+        "criterion": "Finds displacement $\\langle e-1,0\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e-1,0\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e-1,1\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Adds displacement to initial position to obtain $\\langle e-1,3\\rangle$."
+        "criterion": "Adds displacement to initial position to obtain $\\langle e-1,3\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I got $\\langle e-1,3\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$, I changed a factor and got $\\langle e-1,4\\rangle$."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-9.5-q11",
+    "topicId": "9.5",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.470}^{1.240}\\frac{1}{1+x^2}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.453",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.538",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.374",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.185",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-9.5-q12",
+    "topicId": "9.5",
+    "kind": "frq",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$ and initial position $\\mathbf r(0)=\\langle1,-2\\rangle$ for $0\\le t\\le2$. (a) Find $\\mathbf r(2)$ numerically. (b) Find the particle's speed at $t=1$. (c) Find the total distance traveled on $[0,2]$.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Writes $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^2\\mathbf v(t)\\,dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^2\\mathbf v(t)\\,dt$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^3\\mathbf v(t)\\,dt$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Evaluates both component integrals numerically and reports the position.",
+        "scoringNotes": {
+          "acceptable": [
+            "I report both calculator integrals as the two position coordinates."
+          ],
+          "unacceptable": [
+            "I report only the first component integral."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds speed as $\\sqrt{e^{-2}+\\cos^2(1)}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\sqrt{e^{-2}+\\cos^2(1)}$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\sqrt{e^{-2}+\\cos^2(2)}$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Sets distance as $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^2)}\\,dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^2)}\\,dt$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^3)}\\,dt$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Evaluates distance numerically and reports units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Distance numerically and reports units."
+          ],
+          "unacceptable": [
+            "I wrote I gave no reason for distance numerically and reports units."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "calculator-active"
   }
 ]

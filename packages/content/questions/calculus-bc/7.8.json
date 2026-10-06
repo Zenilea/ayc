@@ -28,7 +28,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q04",
@@ -110,8 +113,8 @@
       },
       {
         "key": "C",
-        "text": "-ln(4)/4",
-        "rationale": "Not quite: This choice miscomputes logarithmic ratio."
+        "text": "$-\\ln(4)/2$",
+        "rationale": "Not quite: This divides $\\ln(1/4)$ by 2 instead of by the elapsed time 4."
       },
       {
         "key": "D",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.8-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by writing dP/dt=0.15P and P(0)=200."
+        "criterion": "Earn the point by writing dP/dt=0.15P and P(0)=200.",
+        "scoringNotes": {
+          "acceptable": [
+            "Writing dP/dt=0.15P and P(0)=200."
+          ],
+          "unacceptable": [
+            "I wrote writing dP/dt=0.15P and P(0)=201."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by giving P(t)=200e^(0.15t)."
+        "criterion": "Earn the point by giving P(t)=200e^(0.15t).",
+        "scoringNotes": {
+          "acceptable": [
+            "Giving P(t)=200e^(0.15t)."
+          ],
+          "unacceptable": [
+            "I wrote giving P(t)=200e^(1.15t)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by evaluating P(4)=200e^0.6, about 364 cells."
+        "criterion": "Earn the point by evaluating P(4)=200e^0.6, about 364 cells.",
+        "scoringNotes": {
+          "acceptable": [
+            "Evaluating P(4)=200e^0.6, about 364 cells."
+          ],
+          "unacceptable": [
+            "I wrote evaluating P(4)=200e^0.6, about 365 cells."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,113 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3."
+        "criterion": "Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3.",
+        "scoringNotes": {
+          "acceptable": [
+            "Using 60=120e^(3k) to obtain k=-ln(2)/3."
+          ],
+          "unacceptable": [
+            "I wrote using 60=120e^(3k) to obtain k=-ln(2)/4."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by giving A(t)=120e^(-t ln(2)/3)."
+        "criterion": "Earn the point by giving A(t)=120e^(-t ln(2)/3).",
+        "scoringNotes": {
+          "acceptable": [
+            "Giving A(t)=120e^(-t ln(2)/3)."
+          ],
+          "unacceptable": [
+            "I wrote giving A(t)=120e^(-t ln(2)/4)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by solving for t=9 hours and interpreting this as three successive half-lives."
+        "criterion": "Earn the point by solving for t=9 hours and interpreting this as three successive half-lives.",
+        "scoringNotes": {
+          "acceptable": [
+            "Solving for t=9 hours and interpreting this as three successive half-lives."
+          ],
+          "unacceptable": [
+            "I wrote solving for t=10 hours and interpreting this as three successive half-lives."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-7.8-q11",
+    "topicId": "7.8",
+    "kind": "frq",
+    "stem": "A quantity satisfies $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$ and $y(0)=40$. (a) Use Euler's method with step size 1 to approximate $y(2)$. (b) Use a graphing calculator's differential-equation solver to approximate $y(2)$. (c) Compare the two values.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Uses Euler update $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$. ",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$."
+          ],
+          "unacceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^3)$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Carries out two steps from $y_0=40$ with step size 1.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_0=40$."
+          ],
+          "unacceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_0=41$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Reports Euler estimate $y(2)\\approx55.976$. ",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)\\approx55.976$."
+          ],
+          "unacceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(2)\\approx56.976$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Uses a graphing calculator's numerical differential-equation solver to estimate $y(2)$. ",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)$."
+          ],
+          "unacceptable": [
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(3)$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Compares values and notes Euler gives an approximation.",
+        "scoringNotes": {
+          "acceptable": [
+            "The step-by-step Euler value is an estimate, so I compare it with the exact value."
+          ],
+          "unacceptable": [
+            "Euler’s estimate is exact regardless of step size."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "calculator-active"
   }
 ]

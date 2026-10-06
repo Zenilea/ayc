@@ -28,7 +28,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.6-q09",
@@ -255,19 +263,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Differentiates to velocity $\\langle2t,3t^2\\rangle$."
+        "criterion": "Differentiates to velocity $\\langle2t,3t^2\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x(t)=t^2$, I got $\\langle2t,3t^2\\rangle$."
+          ],
+          "unacceptable": [
+            "For $x(t)=t^2$, I changed a factor and got $\\langle2t,3t^3\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Finds acceleration $\\langle2,6t\\rangle$."
+        "criterion": "Finds acceleration $\\langle2,6t\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x(t)=t^2$, I got $\\langle2,6t\\rangle$."
+          ],
+          "unacceptable": [
+            "For $x(t)=t^2$, I changed a factor and got $\\langle2,7t\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates velocity and speed $\\sqrt{13}$ at t=1."
+        "criterion": "Evaluates velocity and speed $\\sqrt{13}$ at t=1.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x(t)=t^2$, I got $\\sqrt{13}$."
+          ],
+          "unacceptable": [
+            "For $x(t)=t^2$, I changed a factor and got $\\sqrt{14}$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Sets distance integral to $\\int_0^2\\sqrt{4t^2+9t^4}dt$."
+        "criterion": "Sets distance integral to $\\int_0^2\\sqrt{4t^2+9t^4}dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x(t)=t^2$, I got $\\int_0^2\\sqrt{4t^2+9t^4}dt$."
+          ],
+          "unacceptable": [
+            "For $x(t)=t^2$, I changed a factor and got $\\int_0^2\\sqrt{4t^2+9t^5}dt$."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,22 +321,157 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Integrates components to displacement $\\langle4,0\\rangle$."
+        "criterion": "Integrates components to displacement $\\langle4,0\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\langle4,0\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\langle4,1\\rangle$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Sets speed integral $\\int_0^2\\sqrt{4t^2+(1-t)^2}dt$."
+        "criterion": "Sets speed integral $\\int_0^2\\sqrt{4t^2+(1-t)^2}dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\int_0^2\\sqrt{4t^2+(1-t)^2}dt$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\int_0^2\\sqrt{4t^2+(1-t)^3}dt$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains displacement is net vector change while distance accumulates speed."
+        "criterion": "Explains displacement is net vector change while distance accumulates speed.",
+        "scoringNotes": {
+          "acceptable": [
+            "Displacement equals net vector change while distance accumulates speed."
+          ],
+          "unacceptable": [
+            "I wrote displacement unequals net vector change while distance accumulates speed."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Computes acceleration $\\langle2,-1\\rangle$ or otherwise correctly interprets changing velocity."
+        "criterion": "Computes acceleration $\\langle2,-1\\rangle$ or otherwise correctly interprets changing velocity.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I got $\\langle2,-1\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,1-t\\rangle$, I changed a factor and got $\\langle2,0\\rangle$."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-9.6-q11",
+    "topicId": "9.6",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.960}^{1.410}e^{x^2/3}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.727",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.665",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.796",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.396",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-9.6-q12",
+    "topicId": "9.6",
+    "kind": "frq",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle2t,3t^2\\rangle$ and initial position $\\mathbf r(0)=\\langle1,-2\\rangle$. (a) Find $\\mathbf r(t)$. (b) Find $\\mathbf r(2)$. (c) Find the speed at $t=1$.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Integrates each velocity component.",
+        "scoringNotes": {
+          "acceptable": [
+            "I integrate $v_x$ and $v_y$ separately."
+          ],
+          "unacceptable": [
+            "I integrate only the speed."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Uses initial position to obtain $\\mathbf r(t)=\\langle t^2+1,t^3-2\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(t)=\\langle t^2+1,t^3-2\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(t)=\\langle t^2+1,t^3-1\\rangle$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) Finds $\\mathbf r(2)=\\langle5,6\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(2)=\\langle5,6\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle5,7\\rangle$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Finds $\\mathbf v(1)=\\langle2,3\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf v(1)=\\langle2,3\\rangle$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf v(1)=\\langle2,4\\rangle$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Computes speed $\\sqrt{13}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\sqrt{13}$."
+          ],
+          "unacceptable": [
+            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\sqrt{14}$."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "no-calculator"
   }
 ]

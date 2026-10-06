@@ -28,7 +28,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-3.5-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies the quotient rule for the ratio."
+        "criterion": "Identifies the quotient rule for the ratio.",
+        "scoringNotes": {
+          "acceptable": [
+            "I used $(u/v)'=(u'v-uv')/v^2$."
+          ],
+          "unacceptable": [
+            "I used the product rule on the numerator and denominator."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Finds $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$ or an equivalent expression."
+        "criterion": "Finds $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$ or an equivalent expression.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I got $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I changed a factor and got $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{3x}}$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Identifies the chain rule with power rule for differentiating $(x^2+1)^3$."
+        "criterion": "Identifies the chain rule with power rule for differentiating $(x^2+1)^3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I got $(x^2+1)^3$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I changed a factor and got $(x^2+1)^4$."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,15 +309,39 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "Finds $y'=2x\\ln(3x+1)+3x^2/(3x+1)$ using product and chain rules."
+        "criterion": "Finds $y'=2x\\ln(3x+1)+3x^2/(3x+1)$ using product and chain rules.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $y=x^2\\ln(3x+1)$, I got $y'=2x\\ln(3x+1)+3x^2/(3x+1)$."
+          ],
+          "unacceptable": [
+            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $y'=2x\\ln(3x+1)+3x^2/(3x+2)$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates $y'(0)=0$."
+        "criterion": "Evaluates $y'(0)=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $y=x^2\\ln(3x+1)$, I got $y'(0)=0$."
+          ],
+          "unacceptable": [
+            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $y'(0)=1$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains that the factors require product rule and the logarithm argument $3x+1$ requires chain rule."
+        "criterion": "Explains that the factors require product rule and the logarithm argument $3x+1$ requires chain rule.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $y=x^2\\ln(3x+1)$, I got $3x+1$."
+          ],
+          "unacceptable": [
+            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $3x+2$."
+          ]
+        }
       }
     ],
     "difficulty": 3,

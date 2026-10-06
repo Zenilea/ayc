@@ -28,7 +28,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q07",
@@ -208,13 +214,14 @@
       },
       {
         "key": "D",
-        "text": "$\\ln 1+1=1$",
-        "rationale": "Not quite: This is the same value as the correct answer; avoid duplicate correct choice."
+        "text": "$2$",
+        "rationale": "Not quite: This choice differentiates $x^2$ but omits the product-rule contribution from $\\ln x$."
       }
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.8-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses the product rule to obtain $F'(x)=2xe^x+(x^2+1)e^x$."
+        "criterion": "Uses the product rule to obtain $F'(x)=2xe^x+(x^2+1)e^x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=(x^2+1)e^x$, I got $F'(x)=2xe^x+(x^2+1)e^x$."
+          ],
+          "unacceptable": [
+            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $F'(x)=2xe^x+(x^22)e^x$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates $F'(0)=1$."
+        "criterion": "Evaluates $F'(0)=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=(x^2+1)e^x$, I got $F'(0)=1$."
+          ],
+          "unacceptable": [
+            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $F'(0)=2$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Identifies that the first term vanishes at 0 while $(x^2+1)(e^x)'$ contributes 1."
+        "criterion": "Identifies that the first term vanishes at 0 while $(x^2+1)(e^x)'$ contributes 1.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=(x^2+1)e^x$, I got $(x^2+1)(e^x)'$."
+          ],
+          "unacceptable": [
+            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $(x^22)(e^x)'$."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,15 +309,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule."
+        "criterion": "Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $S(t)=t^2\\cos t$, I got $S'(t)=2t\\cos t-t^2\\sin t$."
+          ],
+          "unacceptable": [
+            "For $S(t)=t^2\\cos t$, I changed a factor and got $S'(t)=2t\\cos t-t^3\\sin t$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Finds $S'(\\pi)=-2\\pi$."
+        "criterion": "Finds $S'(\\pi)=-2\\pi$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $S(t)=t^2\\cos t$, I got $S'(\\pi)=-2\\pi$."
+          ],
+          "unacceptable": [
+            "For $S(t)=t^2\\cos t$, I changed a factor and got $S'(\\pi)=-1\\pi$."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Evaluates the terms as $2\\pi\\cos\\pi=-2\\pi$ and $-\\pi^2\\sin\\pi=0$."
+        "criterion": "Evaluates the terms as $2\\pi\\cos\\pi=-2\\pi$ and $-\\pi^2\\sin\\pi=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $S(t)=t^2\\cos t$, I got $2\\pi\\cos\\pi=-2\\pi$; $-\\pi^2\\sin\\pi=0$."
+          ],
+          "unacceptable": [
+            "For $S(t)=t^2\\cos t$, I changed a factor and got $2\\pi\\cos\\pi=-2\\pi$; $-\\pi^2\\sin\\pi=1$."
+          ]
+        }
       }
     ],
     "difficulty": 3,

@@ -28,7 +28,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.6-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by writing dy/y=x dx."
+        "criterion": "Earn the point by writing dy/y=x dx.",
+        "scoringNotes": {
+          "acceptable": [
+            "$\\frac{dy}{y}=x\\,dx$."
+          ],
+          "unacceptable": [
+            "I use $dy=x\\,dx$ without dividing by $y$."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Earn the point by integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/2)."
+        "criterion": "Earn the point by integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/2).",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/2)."
+          ],
+          "unacceptable": [
+            "I wrote integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/3)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by noting division excludes y=0 even though zero is also a solution of the original equation."
+        "criterion": "Earn the point by noting division excludes y=0 even though zero is also a solution of the original equation.",
+        "scoringNotes": {
+          "acceptable": [
+            "Noting division leaves out y=0 even though zero equals also a solution of the original equation."
+          ],
+          "unacceptable": [
+            "I wrote noting division leaves out y=1 even though zero equals also a solution of the original equation."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,113 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by deriving y dy=x dx and y²/2=x²/2+C."
+        "criterion": "Earn the point by deriving y dy=x dx and y²/2=x²/2+C.",
+        "scoringNotes": {
+          "acceptable": [
+            "Deriving y dy=x dx and y²/2=x²/2+C."
+          ],
+          "unacceptable": [
+            "I wrote deriving y dy=x dx and y²/2=x²/3+C."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by using y(0)=2 to get y²=x²+4."
+        "criterion": "Earn the point by using y(0)=2 to get y²=x²+4.",
+        "scoringNotes": {
+          "acceptable": [
+            "Using y(0)=2 to get y²=x²+4."
+          ],
+          "unacceptable": [
+            "I wrote using y(0)=2 to get y²=x²5."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by choosing y=sqrt(x²+4) on the interval containing zero."
+        "criterion": "Earn the point by choosing y=sqrt(x²+4) on the interval containing zero.",
+        "scoringNotes": {
+          "acceptable": [
+            "Choosing y=sqrt(x²+4) on the interval containing zero."
+          ],
+          "unacceptable": [
+            "I wrote choosing y=sqrt(x²5) on the interval containing zero."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-7.6-q11",
+    "topicId": "7.6",
+    "kind": "frq",
+    "stem": "Solve $dy/dx=2xy$ with $y(0)=3$. (a) Separate variables. (b) Solve for $y$. (c) Verify the solution.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Separates as $dy/y=2x\\,dx$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=2xy$, I got $dy/y=2x\\,dx$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=2xy$, I changed a factor and got $dy/y=3x\\,dx$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Integrates to obtain $\\ln|y|=x^2+C$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=2xy$, I got $\\ln|y|=x^2+C$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=2xy$, I changed a factor and got $\\ln|y|=x^3+C$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) Uses initial condition to obtain $y=3e^{x^2}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=2xy$, I got $y=3e^{x^2}$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=2xy$, I changed a factor and got $y=3e^{x^3}$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Differentiates the solution.",
+        "scoringNotes": {
+          "acceptable": [
+            "Substituting the proposed $y$ into $y' = 2xy$ gives equal sides."
+          ],
+          "unacceptable": [
+            "The proposed function does not satisfy the differential equation."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Shows $y'=2xy$ and $y(0)=3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=2xy$, I got $y'=2xy$; $y(0)=3$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=2xy$, I changed a factor and got $y'=2xy$; $y(0)=4$."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "no-calculator"
   }
 ]

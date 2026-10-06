@@ -28,7 +28,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.2-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by finding y'=2Ce^(2x)."
+        "criterion": "Earn the point by finding y'=2Ce^(2x).",
+        "scoringNotes": {
+          "acceptable": [
+            "Finding y'=2Ce^(2x)."
+          ],
+          "unacceptable": [
+            "I wrote finding y'=2Ce^(3x)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by simplifying 2y-3 to 2Ce^(2x)."
+        "criterion": "Earn the point by simplifying 2y-3 to 2Ce^(2x).",
+        "scoringNotes": {
+          "acceptable": [
+            "Simplifying 2y-3 to 2Ce^(2x)."
+          ],
+          "unacceptable": [
+            "I wrote simplifying 2y-3 to 2Ce^(3x)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by concluding the equality holds for every C."
+        "criterion": "Earn the point by concluding the equality holds for every C.",
+        "scoringNotes": {
+          "acceptable": [
+            "Any real value of $C$ works."
+          ],
+          "unacceptable": [
+            "Only $C=0$ works."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,74 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by finding y'=2e^x-1."
+        "criterion": "Earn the point by finding y'=2e^x-1.",
+        "scoringNotes": {
+          "acceptable": [
+            "Finding y'=2e^x-1."
+          ],
+          "unacceptable": [
+            "I wrote finding y'=2e^x-2."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by simplifying x+y to 2e^x-1."
+        "criterion": "Earn the point by simplifying x+y to 2e^x-1.",
+        "scoringNotes": {
+          "acceptable": [
+            "Simplifying x+y to 2e^x-1."
+          ],
+          "unacceptable": [
+            "I wrote simplifying x+y to 2e^x-2."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by concluding the expressions agree for all real x."
+        "criterion": "Earn the point by concluding the expressions agree for all real x.",
+        "scoringNotes": {
+          "acceptable": [
+            "Yes, the equation holds for every real $x$."
+          ],
+          "unacceptable": [
+            "It holds only at one value of $x$."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-7.2-q11",
+    "topicId": "7.2",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.540}^{1.310}\\frac{1}{2+\\cos x}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.299",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.283",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.318",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.158",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

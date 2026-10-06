@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.3-q01",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=3t$, $y=4t$, $0\\le t\\le2$, find curve length. The curve is traced over the entire parameter interval shown.",
+    "stem": "For $x=3t$, $y=4t$, $0\\le t\\le2$, find curve length. Use the curve over the full stated parameter interval.",
     "options": [
       {
         "key": "A",
@@ -28,13 +28,14 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q02",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=2t$, $y=t$, $0\\le t\\le3$, find length. The curve is traced over the entire parameter interval shown.",
+    "stem": "For $x=2t$, $y=t$, $0\\le t\\le3$, find length. Use the curve over the full stated parameter interval.",
     "options": [
       {
         "key": "A",
@@ -59,13 +60,14 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q03",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=0$, $0\\le t\\le2$, find length. The curve is traced over the entire parameter interval shown.",
+    "stem": "For $x=t^2$, $y=0$, $0\\le t\\le2$, find length. Use the curve over the full stated parameter interval.",
     "options": [
       {
         "key": "A",
@@ -90,7 +92,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q05",
@@ -152,13 +156,14 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q06",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=5t$, $y=12t$, $0\\le t\\le1$, find length. The curve is traced over the entire parameter interval shown.",
+    "stem": "For $x=5t$, $y=12t$, $0\\le t\\le1$, find length. Use the curve over the full stated parameter interval.",
     "options": [
       {
         "key": "A",
@@ -183,7 +188,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q07",
@@ -214,13 +220,14 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q08",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^2$, $0\\le t\\le1$, find length. The curve is traced over the entire parameter interval shown.",
+    "stem": "For $x=t^2$, $y=t^2$, $0\\le t\\le1$, find length. Use the curve over the full stated parameter interval.",
     "options": [
       {
         "key": "A",
@@ -245,7 +252,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-9.3-q09",
@@ -255,19 +263,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Computes rates $2t$ and 2."
+        "criterion": "Computes rates $2t$ and 2.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x=t^2$, I got $2t$."
+          ],
+          "unacceptable": [
+            "For $x=t^2$, I changed a factor and got $3t$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Sets up $\\int_0^2\\sqrt{4t^2+4}dt$."
+        "criterion": "Sets up $\\int_0^2\\sqrt{4t^2+4}dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x=t^2$, I got $\\int_0^2\\sqrt{4t^2+4}dt$."
+          ],
+          "unacceptable": [
+            "For $x=t^2$, I changed a factor and got $\\int_0^2\\sqrt{4t^25}dt$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates the definite integral correctly."
+        "criterion": "Evaluates the definite integral correctly.",
+        "scoringNotes": {
+          "acceptable": [
+            "The length integral is $2\\sqrt{5}+\\operatorname{arsinh}(2)$."
+          ],
+          "unacceptable": [
+            "I used the endpoint chord length instead of integrating speed."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Identifies integrand as speed and computes displacement from endpoint coordinates."
+        "criterion": "Identifies integrand as speed and computes displacement from endpoint coordinates.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrand as speed and computes displacement from endpoint coordinates."
+          ],
+          "unacceptable": [
+            "I wrote I gave no reason for integrand as speed and computes displacement from endpoint coordinates."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,22 +321,86 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds speed 3."
+        "criterion": "Finds speed 3.",
+        "scoringNotes": {
+          "acceptable": [
+            "Speed 3."
+          ],
+          "unacceptable": [
+            "I wrote speed 4."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Integrates to obtain path length $3\\pi$."
+        "criterion": "Integrates to obtain path length $3\\pi$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x=3\\cos t$, I got $3\\pi$."
+          ],
+          "unacceptable": [
+            "For $x=3\\cos t$, I changed a factor and got $4\\pi$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Uses endpoints $(3,0)$ and $(-3,0)$ for displacement 6."
+        "criterion": "Uses endpoints $(3,0)$ and $(-3,0)$ for displacement 6.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $x=3\\cos t$, I got $(3,0)$; $(-3,0)$."
+          ],
+          "unacceptable": [
+            "For $x=3\\cos t$, I changed a factor and got $(3,0)$; $(-3,1)$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Distinguishes accumulated path length from straight-line displacement."
+        "criterion": "Distinguishes accumulated path length from straight-line displacement.",
+        "scoringNotes": {
+          "acceptable": [
+            "Distance adds the entire curved path; displacement is the straight endpoint change."
+          ],
+          "unacceptable": [
+            "The endpoint change is the entire curved path."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-9.3-q11",
+    "topicId": "9.3",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.470}^{1.080}\\sqrt{2+\\cos(x^2)}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.016",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "1.039",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.984",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.495",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

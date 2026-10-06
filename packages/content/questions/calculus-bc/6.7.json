@@ -28,7 +28,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.7-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Gives antiderivative (2/3)x³−2x²+x."
+        "criterion": "Gives antiderivative (2/3)x³−2x²+x.",
+        "scoringNotes": {
+          "acceptable": [
+            "Antiderivative (2/3)x³−2x²+x."
+          ],
+          "unacceptable": [
+            "I wrote antiderivative (2/3)x³−3x²+x."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Substitutes upper endpoint 3 and lower endpoint 0 in upper-minus-lower order."
+        "criterion": "Substitutes upper endpoint 3 and lower endpoint 0 in upper-minus-lower order.",
+        "scoringNotes": {
+          "acceptable": [
+            "Upper endpoint 3 and lower endpoint 0 in upper-minus-lower order."
+          ],
+          "unacceptable": [
+            "I wrote upper endpoint 3 and lower endpoint 1 in upper-minus-lower order."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Obtains 18−18+3=3."
+        "criterion": "Obtains 18−18+3=3.",
+        "scoringNotes": {
+          "acceptable": [
+            "18−18+3=3."
+          ],
+          "unacceptable": [
+            "I wrote 18−18+3=4."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,74 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses an antiderivative t³−3t²."
+        "criterion": "Uses an antiderivative t³−3t².",
+        "scoringNotes": {
+          "acceptable": [
+            "An antiderivative t³−3t²."
+          ],
+          "unacceptable": [
+            "I wrote an antiderivative t³−4t²."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates [t³−3t²]₀⁴=64−48=16."
+        "criterion": "Evaluates [t³−3t²]₀⁴=64−48=16.",
+        "scoringNotes": {
+          "acceptable": [
+            "[t³−3t²]₀⁴=64−48=16."
+          ],
+          "unacceptable": [
+            "I wrote [t³−3t²]₀⁴=64−48=17."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "States net displacement is 16 distance units in the positive direction; integral is signed change, not necessarily total distance."
+        "criterion": "States net displacement is 16 distance units in the positive direction; integral is signed change, not necessarily total distance.",
+        "scoringNotes": {
+          "acceptable": [
+            "Net displacement equals 16 distance units in the positive direction; integral equals signed change, not necessarily total distance."
+          ],
+          "unacceptable": [
+            "I wrote net displacement equals 16 distance units in the negative direction; integral equals signed change, not necessarily total distance."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-6.7-q11",
+    "topicId": "6.7",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.820}^{1.510}\\sin(x^2)+2\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.988",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "1.932",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "1.979",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "1.014",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

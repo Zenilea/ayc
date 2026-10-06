@@ -28,7 +28,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.4-q09",
@@ -255,19 +263,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies f(x)=x^−2 as positive, continuous, and decreasing."
+        "criterion": "Identifies f(x)=x^−2 as positive, continuous, and decreasing.",
+        "scoringNotes": {
+          "acceptable": [
+            "F(x)=x^−2 as positive, continuous, and decreasing."
+          ],
+          "unacceptable": [
+            "I wrote f(x)=x^−2 as negative, continuous, and decreasing."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Computes integral from 1 to infinity as 1."
+        "criterion": "Computes integral from 1 to infinity as 1.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integral from 1 to infinity as 1."
+          ],
+          "unacceptable": [
+            "I wrote integral from 1 to infinity as 2."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Concludes the series converges."
+        "criterion": "Concludes the series converges.",
+        "scoringNotes": {
+          "acceptable": [
+            "The series approaches a finite sum."
+          ],
+          "unacceptable": [
+            "I wrote the series approaches a infinite sum."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains the test compares convergence and does not equate values."
+        "criterion": "Explains the test compares convergence and does not equate values.",
+        "scoringNotes": {
+          "acceptable": [
+            "The test compares convergence and does not equate values."
+          ],
+          "unacceptable": [
+            "I wrote I gave no reason for the test compares convergence and does not equate values."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,22 +321,86 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies positive continuous decreasing f(x)=1/(x ln x) for x>1."
+        "criterion": "Identifies positive continuous decreasing f(x)=1/(x ln x) for x>1.",
+        "scoringNotes": {
+          "acceptable": [
+            "$f(x)=1/(x\\ln x)$ is positive, continuous, and decreasing for $x>1$."
+          ],
+          "unacceptable": [
+            "The function is increasing for $x>1$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Uses antiderivative ln(ln x) and shows divergence."
+        "criterion": "Uses antiderivative ln(ln x) and shows divergence.",
+        "scoringNotes": {
+          "acceptable": [
+            "$\\ln(\\ln x)$ grows without bound, so the integral diverges."
+          ],
+          "unacceptable": [
+            "The antiderivative approaches a finite limit."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Concludes series divergence."
+        "criterion": "Concludes series divergence.",
+        "scoringNotes": {
+          "acceptable": [
+            "The series diverges."
+          ],
+          "unacceptable": [
+            "The series converges."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Connects conclusion to matching convergence behavior."
+        "criterion": "Connects conclusion to matching convergence behavior.",
+        "scoringNotes": {
+          "acceptable": [
+            "The comparison test matches convergence behavior; it does not equate sums."
+          ],
+          "unacceptable": [
+            "Matching terms force the two series to have the same sum."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.4-q11",
+    "topicId": "10.4",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.190}^{0.960}e^{-\\sin^2 x}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.572",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.658",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.483",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.239",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

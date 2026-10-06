@@ -255,19 +255,51 @@
   "rubric": [
    {
     "points": 1,
-    "criterion": "(a) $(2.0)(4.0)=(8.0)v$ gives $v=1.0$ m/s east."
+    "criterion": "(a) $(2.0)(4.0)=(8.0)v$ gives $v=1.0$ m/s east.",
+    "scoringNotes": {
+     "acceptable": [
+      "(2.0)(4.0)=(8.0)v gives v=1.0 m/s east."
+     ],
+     "unacceptable": [
+      "(2.0)(4.0)=(8.0)v gives v=2 m/s east."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(b) Chooses the two-cart system and states internal collision forces cancel with no net external force."
+    "criterion": "(b) Chooses the two-cart system and states internal collision forces cancel with no net external force.",
+    "scoringNotes": {
+     "acceptable": [
+      "For both carts together, collision forces are internal and cancel."
+     ],
+     "unacceptable": [
+      "For both carts together, collision forces are internal and add."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) Computes $K_i=16$ J and $K_f=4.0$ J."
+    "criterion": "(c) Computes $K_i=16$ J and $K_f=4.0$ J.",
+    "scoringNotes": {
+     "acceptable": [
+      "K_i=16 J and K_f=4.0 J."
+     ],
+     "unacceptable": [
+      "K_i=16 J and K_f=8 J."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) States kinetic energy is not conserved while momentum is."
+    "criterion": "(c) States kinetic energy is not conserved while momentum is.",
+    "scoringNotes": {
+     "acceptable": [
+      "Kinetic energy is not conserved while momentum is."
+     ],
+     "unacceptable": [
+      "Kinetic energy is not not conserved while momentum is."
+     ]
+    }
    }
   ],
   "difficulty": 2,
@@ -281,22 +313,210 @@
   "rubric": [
    {
     "points": 1,
-    "criterion": "(a) $0=(1.0)v+(3.0)(2.0)$ gives $v=-6.0$ m/s, left."
+    "criterion": "(a) $0=(1.0)v+(3.0)(2.0)$ gives $v=-6.0$ m/s, left.",
+    "scoringNotes": {
+     "acceptable": [
+      "0=(1.0)v+(3.0)(2.0) gives v=-6.0 m/s, left."
+     ],
+     "unacceptable": [
+      "0=(1.0)v+(3.0)(2.0) gives v=6 m/s, left."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(b) Total momentum is zero both before and after, since net external force is zero."
+    "criterion": "(b) Total momentum is zero both before and after, since net external force is zero.",
+    "scoringNotes": {
+     "acceptable": [
+      "Total momentum is zero both before and after, since net external force is zero."
+     ],
+     "unacceptable": [
+      "Total momentum is nonzero both before and after, since net external force is zero."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) $K=\\tfrac12(1.0)(6.0)^2+\\tfrac12(3.0)(2.0)^2=24$ J."
+    "criterion": "(c) $K=\\tfrac12(1.0)(6.0)^2+\\tfrac12(3.0)(2.0)^2=24$ J.",
+    "scoringNotes": {
+     "acceptable": [
+      "K=1/2(1.0)(6.0)^2+1/2(3.0)(2.0)^2=24 J."
+     ],
+     "unacceptable": [
+      "K=1/2(1.0)(6.0)^2+1/2(3.0)(2.0)^2=23 J."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) Identifies the compressed spring's elastic potential energy."
+    "criterion": "(c) Identifies the compressed spring's elastic potential energy.",
+    "scoringNotes": {
+     "acceptable": [
+      "The compressed spring's elastic potential energy."
+     ],
+     "unacceptable": [
+      "The compressed spring stores kinetic energy."
+     ]
+    }
    }
   ],
   "difficulty": 3,
   "source": "generated"
+ },
+ {
+  "id": "physics-1-4.3-q11",
+  "topicId": "4.3",
+  "kind": "mcq",
+  "stem": "What is the total momentum of the two-cart system just before impact?",
+  "stimulusId": "physics-1-s05",
+  "options": [
+   {
+    "key": "A",
+    "text": "0.50 kg m/s east",
+    "rationale": "Not quite: This counts only half the momentum of the moving cart; $p=(0.50)(2.0)=1.0$ kg m/s east."
+   },
+   {
+    "key": "B",
+    "text": "1.0 kg m/s east",
+    "rationale": "Correct: Cart A’s momentum is 1.0 kg m/s east; this is the initial system momentum."
+   },
+   {
+    "key": "C",
+    "text": "2.0 kg m/s east",
+    "rationale": "Not quite: The total momentum is 1.0 kg m/s east; the cart’s mass is not its momentum."
+   },
+   {
+    "key": "D",
+    "text": "2.0 kg m/s west",
+    "rationale": "Not quite: Cart B begins at rest and cannot make the initial momentum west."
+   }
+  ],
+  "answer": "B",
+  "difficulty": 2,
+  "source": "generated"
+ },
+ {
+  "id": "physics-1-4.3-q12",
+  "topicId": "4.3",
+  "kind": "mcq",
+  "stem": "What is the velocity of the stuck-together carts immediately after impact?",
+  "stimulusId": "physics-1-s05",
+  "options": [
+   {
+    "key": "A",
+    "text": "0.50 m/s east",
+    "rationale": "Not quite: Conservation gives $v=(1.0)/(1.0)=1.0$ m/s east."
+   },
+   {
+    "key": "B",
+    "text": "1.0 m/s east",
+    "rationale": "Correct: The total momentum 1.0 kg m/s is divided by total mass 1.0 kg."
+   },
+   {
+    "key": "C",
+    "text": "2.0 m/s east",
+    "rationale": "Not quite: This is cart A’s initial velocity, not the combined carts’ velocity."
+   },
+   {
+    "key": "D",
+    "text": "4.0 m/s east",
+    "rationale": "Not quite: This doubles the initial velocity despite the combined mass."
+   }
+  ],
+  "answer": "B",
+  "difficulty": 2,
+  "source": "generated"
+ },
+ {
+  "id": "physics-1-4.3-q13",
+  "topicId": "4.3",
+  "kind": "mcq",
+  "stem": "Which quantity is conserved during this collision?",
+  "stimulusId": "physics-1-s05",
+  "options": [
+   {
+    "key": "A",
+    "text": "The momentum of each cart separately",
+    "rationale": "Not quite: The individual cart momenta change as they interact."
+   },
+   {
+    "key": "B",
+    "text": "The total kinetic energy of the carts",
+    "rationale": "Not quite: Because they stick, kinetic energy is not conserved in the collision."
+   },
+   {
+    "key": "C",
+    "text": "The total linear momentum of the two-cart system",
+    "rationale": "Correct: Negligible external horizontal force makes system momentum conserved."
+   },
+   {
+    "key": "D",
+    "text": "The velocity of cart A",
+    "rationale": "Not quite: The carts share a final velocity, so cart A’s velocity changes."
+   }
+  ],
+  "answer": "C",
+  "difficulty": 2,
+  "source": "generated"
+ },
+ {
+  "id": "physics-1-4.3-q14",
+  "topicId": "4.3",
+  "kind": "frq",
+  "stem": "Two carts move along a straight track, with east positive. Cart A has mass 1.0 kg and velocity +4.0 m/s; cart B has mass 3.0 kg and velocity -1.0 m/s. They collide and stick together. (a) Represent the initial momentum of each cart and the total system momentum. (b) Translate the collision into a momentum-conservation equation. (c) Find the final velocity and state its direction. (d) Compare initial and final kinetic energy, and identify the collision type.",
+  "difficulty": 3,
+  "source": "generated",
+  "frqType": "translation-between-representations",
+  "points": 12,
+  "rubric": [
+   {
+    "points": 3,
+    "criterion": "(a) Gives $p_A=+4.0$, $p_B=-3.0$, and total $+1.0$ kg m/s.",
+    "scoringNotes": {
+     "acceptable": [
+      "p_A=+4.0, p_B=-3.0, and total +1.0 kg m/s."
+     ],
+     "unacceptable": [
+      "p_A=+4.0, p_B=-3.0, and total 2 kg m/s."
+     ]
+    }
+   },
+   {
+    "points": 3,
+    "criterion": "(b) Writes $(1.0)(4.0)+(3.0)(-1.0)=(4.0)v_f$.",
+    "scoringNotes": {
+     "acceptable": [
+      "(1.0)(4.0)+(3.0)(-1.0)=(4.0)v_f."
+     ],
+     "unacceptable": [
+      "(1.0)(4.0)+(3.0)(-1.0)=(8)v_f."
+     ]
+    }
+   },
+   {
+    "points": 3,
+    "criterion": "(c) Obtains $v_f=+0.25$ m/s, east.",
+    "scoringNotes": {
+     "acceptable": [
+      "+0.25 m/s."
+     ],
+     "unacceptable": [
+      "0.5 m/s."
+     ]
+    }
+   },
+   {
+    "points": 3,
+    "criterion": "(d) Finds initial kinetic energy 9.5 J and final 0.125 J, and identifies the collision as perfectly inelastic.",
+    "scoringNotes": {
+     "acceptable": [
+      "initial kinetic energy 9.5 J and final 0.125 J, and identifies the collision as perfectly inelastic."
+     ],
+     "unacceptable": [
+      "initial kinetic energy 9.5 J and final 0.25 J, and identifies the collision as perfectly inelastic."
+     ]
+    }
+   }
+  ]
  }
 ]

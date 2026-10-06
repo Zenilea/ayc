@@ -28,7 +28,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-2.10-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds $f'(x)=\\sec^2x+2\\sec x\\tan x$."
+        "criterion": "Finds $f'(x)=\\sec^2x+2\\sec x\\tan x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I got $f'(x)=\\sec^2x+2\\sec x\\tan x$."
+          ],
+          "unacceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I changed a factor and got $f'(x)=\\sec^2x+3\\sec x\\tan x$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Evaluates $f'(0)=1$."
+        "criterion": "Evaluates $f'(0)=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I got $f'(0)=1$."
+          ],
+          "unacceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I changed a factor and got $f'(0)=2$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Notes $\\cos0=1\\ne0$, so both tangent and secant and their derivatives are defined at 0."
+        "criterion": "Notes $\\cos0=1\\ne0$, so both tangent and secant and their derivatives are defined at 0.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I got $\\cos0=1\\ne0$."
+          ],
+          "unacceptable": [
+            "For $f(x)=\\tan x+2\\sec x$, I changed a factor and got $\\cos0=2\\ne0$."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,15 +309,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Writes $r'(x)=\\frac{(-\\sin x)(\\sin x)-(\\cos x)(\\cos x)}{\\sin^2x}$."
+        "criterion": "Writes $r'(x)=\\frac{(-\\sin x)(\\sin x)-(\\cos x)(\\cos x)}{\\sin^2x}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $r(x)=\\cot x$, I got $r'(x)=\\frac{(-\\sin x)(\\sin x)-(\\cos x)(\\cos x)}{\\sin^2x}$."
+          ],
+          "unacceptable": [
+            "For $r(x)=\\cot x$, I changed a factor and got $r'(x)=\\frac{(-\\sin x)(\\sin x)-(\\cos x)(\\cos x)}{\\sin^3x}$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Uses $\\sin^2x+\\cos^2x=1$ to obtain $r'(x)=-\\csc^2x$."
+        "criterion": "Uses $\\sin^2x+\\cos^2x=1$ to obtain $r'(x)=-\\csc^2x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $r(x)=\\cot x$, I got $\\sin^2x+\\cos^2x=1$; $r'(x)=-\\csc^2x$."
+          ],
+          "unacceptable": [
+            "For $r(x)=\\cot x$, I changed a factor and got $\\sin^2x+\\cos^2x=1$; $r'(x)=-\\csc^3x$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States the derivative is defined where $\\sin x\\ne0$."
+        "criterion": "States the derivative is defined where $\\sin x\\ne0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $r(x)=\\cot x$, I got $\\sin x\\ne0$."
+          ],
+          "unacceptable": [
+            "For $r(x)=\\cot x$, I changed a factor and got $-\\sin x\\ne0$."
+          ]
+        }
       }
     ],
     "difficulty": 3,

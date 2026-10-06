@@ -74,18 +74,18 @@
    },
    {
     "key": "B",
-    "text": "On the ring's circumference at the point nearest the table edge.",
-    "rationale": "Not quite: No point on the ring is singled out by symmetry."
+    "text": "On the circumference at the point closest to the table edge.",
+    "rationale": "Not quite: A uniform ring’s mass is distributed symmetrically, so no point on its circumference is the center of mass."
    },
    {
     "key": "C",
-    "text": "At the ring's bottom point because of gravity.",
-    "rationale": "Not quite: Gravity does not shift the center of mass; it is determined by the mass distribution."
+    "text": "At the lowest point of the ring, because gravity pulls the ring downward.",
+    "rationale": "Not quite: Gravity acts on all parts of the uniform ring; it does not shift its center of mass to the lowest point."
    },
    {
     "key": "D",
-    "text": "The ring has no center of mass because it is hollow.",
-    "rationale": "Not quite: Every system has a center of mass."
+    "text": "At the location of the most massive part of the ring, even if the ring is uniform.",
+    "rationale": "Not quite: A uniform ring has mass distributed evenly around its circumference."
    }
   ],
   "answer": "A",
@@ -255,19 +255,51 @@
   "rubric": [
    {
     "points": 1,
-    "criterion": "(a) x_cm = (2*0 + 4*3 + 4*0)/10 = 1.2 m."
+    "criterion": "(a) x_cm = (2*0 + 4*3 + 4*0)/10 = 1.2 m.",
+    "scoringNotes": {
+     "acceptable": [
+      "x_cm = (2*0 + 4*3 + 4*0)/10 = 1.2 m."
+     ],
+     "unacceptable": [
+      "x_cm = (2*0 + 4*3 + 4*0)/10 = 2.4 m."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(b) y_cm = (2*0 + 4*0 + 4*5)/10 = 2.0 m."
+    "criterion": "(b) y_cm = (2*0 + 4*0 + 4*5)/10 = 2.0 m.",
+    "scoringNotes": {
+     "acceptable": [
+      "y_cm = (2*0 + 4*0 + 4*5)/10 = 2.0 m."
+     ],
+     "unacceptable": [
+      "y_cm = (2*0 + 4*0 + 4*5)/10 = 4 m."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) States the center of mass need not coincide with any block (it is a weighted average position)."
+    "criterion": "(c) States the center of mass need not coincide with any block (it is a weighted average position).",
+    "scoringNotes": {
+     "acceptable": [
+      "The center of mass can lie between the blocks (it is found by weighting each position by its mass)."
+     ],
+     "unacceptable": [
+      "The center of mass must be at the location of one of the blocks."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) Gives a valid situation, such as describing the translational motion of the whole frame when internal details do not matter."
+    "criterion": "(c) Gives a valid situation, such as describing the translational motion of the whole frame when internal details do not matter.",
+    "scoringNotes": {
+     "acceptable": [
+      "I would track the whole system’s center of mass when internal motion is irrelevant."
+     ],
+     "unacceptable": [
+      "I would track the whole system’s center of mass when external motion is irrelevant."
+     ]
+    }
    }
   ],
   "difficulty": 2,
@@ -281,23 +313,63 @@
   "rubric": [
    {
     "points": 1,
-    "criterion": "(a) Identifies the spring force as internal and gravity or the normal force from the track as external."
+    "criterion": "(a) Identifies the spring force as internal and gravity or the normal force from the track as external.",
+    "scoringNotes": {
+     "acceptable": [
+      "The spring force is internal; gravity and the track force are external."
+     ],
+     "unacceptable": [
+      "The spring force is external; gravity and the track force are external."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(a) States that only external forces affect the system's center of mass motion."
+    "criterion": "(a) States that only external forces affect the system's center of mass motion.",
+    "scoringNotes": {
+     "acceptable": [
+      "Only external forces change the system's center of mass motion."
+     ],
+     "unacceptable": [
+      "Only internal forces change the system's center of mass motion."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(b) States the center of mass stays at rest."
+    "criterion": "(b) States the center of mass stays at rest.",
+    "scoringNotes": {
+     "acceptable": [
+      "The center of mass remains at rest."
+     ],
+     "unacceptable": [
+      "The center of mass does not remain at rest."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(b) Justifies using zero net external force (gravity and normal force cancel)."
+    "criterion": "(b) Justifies using zero net external force (gravity and normal force cancel).",
+    "scoringNotes": {
+     "acceptable": [
+      "Using zero net external force (gravity and normal force cancel)."
+     ],
+     "unacceptable": [
+      "Using nonzero net external force (gravity and normal force cancel)."
+     ]
+    }
    },
    {
     "points": 1,
-    "criterion": "(c) Explains the spring is now outside the system, so its force is external and gives the left cart a nonzero net external force, so its velocity changes."
+    "criterion": "(c) Explains the spring is now outside the system, so its force is external and gives the left cart a nonzero net external force, so its velocity changes.",
+    "scoringNotes": {
+     "acceptable": [
+      "The spring is now outside the system, so its force is external and gives the left cart a nonzero net external force, so its velocity changes."
+     ],
+     "unacceptable": [
+      "The spring is now outside the system, so its force is external and gives the right cart a nonzero net external force, so its velocity changes."
+     ]
+    }
    }
   ],
   "difficulty": 3,

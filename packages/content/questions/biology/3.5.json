@@ -43,8 +43,8 @@
       },
       {
         "key": "B",
-        "text": "Oxygen becomes the source of phosphate added to ADP.",
-        "rationale": "Not quite: Oxygen is the final electron acceptor; it does not donate phosphate to ADP."
+        "text": "ATP production rises because protons enter the matrix more rapidly.",
+        "rationale": "Not quite: Proton leakage dissipates the gradient, reducing the driving force for ATP synthase."
       },
       {
         "key": "C",
@@ -136,8 +136,8 @@
       },
       {
         "key": "B",
-        "text": "NADH is rapidly converted into oxygen by ATP synthase.",
-        "rationale": "Not quite: ATP synthase uses proton flow to make ATP; it does not convert NADH into oxygen."
+        "text": "ATP synthase directly oxidizes NADH to regenerate NAD⁺.",
+        "rationale": "Not quite: The electron transport chain oxidizes NADH; ATP synthase uses the proton gradient to make ATP."
       },
       {
         "key": "C",
@@ -146,8 +146,8 @@
       },
       {
         "key": "D",
-        "text": "Glycolysis immediately produces unlimited ATP without NAD+.",
-        "rationale": "Not quite: Glycolysis requires NAD+ at the oxidation step and cannot run indefinitely without regeneration."
+        "text": "Glycolysis continues at its usual rate even if NAD⁺ is not regenerated.",
+        "rationale": "Not quite: Glycolysis requires NAD⁺ and slows when cells cannot regenerate it."
       }
     ],
     "answer": "A",
@@ -177,8 +177,8 @@
       },
       {
         "key": "D",
-        "text": "Pyruvate diffuses through ATP synthase and is converted to ATP.",
-        "rationale": "Not quite: Pyruvate is a respiratory substrate, not the molecule passed through ATP synthase."
+        "text": "ATP synthase transfers electrons from NADH directly to oxygen.",
+        "rationale": "Not quite: The electron transport chain transfers electrons to oxygen; ATP synthase uses proton flow to produce ATP."
       }
     ],
     "answer": "C",
@@ -255,19 +255,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Predicts reduced proton pumping and a weaker proton gradient."
+        "criterion": "Predicts reduced proton pumping and a weaker proton gradient.",
+        "scoringNotes": {
+          "acceptable": [
+            "With less electron flow, fewer protons are moved across the membrane."
+          ],
+          "unacceptable": [
+            "For the cell is treated example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains that reduced proton flow through ATP synthase lowers oxidative ATP production."
+        "criterion": "Explains that reduced proton flow through ATP synthase lowers oxidative ATP production.",
+        "scoringNotes": {
+          "acceptable": [
+            "Loss of ATP synthase lowers oxidative ATP production."
+          ],
+          "unacceptable": [
+            "Electrons flow through ATP synthase and become ATP."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States that glycolysis needs NAD+."
+        "criterion": "States that glycolysis needs NAD+.",
+        "scoringNotes": {
+          "acceptable": [
+            "Glycolysis needs NAD+."
+          ],
+          "unacceptable": [
+            "For the cell is treated example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Explains fermentation regenerates NAD+ from NADH without oxygen."
+        "criterion": "Explains fermentation regenerates NAD+ from NADH without oxygen.",
+        "scoringNotes": {
+          "acceptable": [
+            "Fermentation oxidizes NADH to regenerate NAD+."
+          ],
+          "unacceptable": [
+            "In the cell is treated experiment, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,19 +313,298 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies glycolysis as the cytosolic stage that produces pyruvate."
+        "criterion": "Identifies glycolysis as the cytosolic stage that produces pyruvate.",
+        "scoringNotes": {
+          "acceptable": [
+            "Glycolysis is the cytosolic stage that produces pyruvate."
+          ],
+          "unacceptable": [
+            "For the researcher measures products example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States oxygen accepts electrons at the end of the electron transport chain and forms water."
+        "criterion": "States oxygen accepts electrons at the end of the electron transport chain and forms water.",
+        "scoringNotes": {
+          "acceptable": [
+            "Oxygen serves as the final electron acceptor in the mitochondrial electron transport chain."
+          ],
+          "unacceptable": [
+            "The result proves the electron transport chain is operating normally."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States fermentation yields much less ATP per glucose than aerobic respiration."
+        "criterion": "States fermentation yields much less ATP per glucose than aerobic respiration.",
+        "scoringNotes": {
+          "acceptable": [
+            "Fermentation produces only a small ATP yield compared with aerobic respiration."
+          ],
+          "unacceptable": [
+            "For the researcher measures products example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Links aerobic ATP yield to oxidative phosphorylation using the proton gradient and ATP synthase."
+        "criterion": "Links aerobic ATP yield to oxidative phosphorylation using the proton gradient and ATP synthase.",
+        "scoringNotes": {
+          "acceptable": [
+            "A proton gradient across the inner membrane powers chemiosmosis through ATP synthase."
+          ],
+          "unacceptable": [
+            "Fermentation produces more ATP than oxidative phosphorylation."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated"
+  },
+  {
+    "id": "biology-3.5-q11",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Which treatment had the greatest ATP production?",
+    "stimulusId": "biology-s04",
+    "options": [
+      {
+        "key": "A",
+        "text": "No oxygen",
+        "rationale": "Not quite: ATP production was lowest when oxygen was absent."
+      },
+      {
+        "key": "B",
+        "text": "Low oxygen",
+        "rationale": "Not quite: ATP production was higher than without oxygen but below the high-oxygen treatment."
+      },
+      {
+        "key": "C",
+        "text": "High oxygen",
+        "rationale": "Correct: The high-oxygen treatment produced 8.7 relative units of ATP per minute."
+      },
+      {
+        "key": "D",
+        "text": "All treatments were equal",
+        "rationale": "Not quite: The three measured ATP production rates differ."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "biology-3.5-q12",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Which process most directly explains the oxygen-dependent increase in ATP production?",
+    "stimulusId": "biology-s04",
+    "options": [
+      {
+        "key": "A",
+        "text": "Oxidative phosphorylation",
+        "rationale": "Correct: Oxygen serves as the final electron acceptor in the mitochondrial electron transport chain."
+      },
+      {
+        "key": "B",
+        "text": "Glycolysis",
+        "rationale": "Not quite: Glycolysis does not require oxygen and occurs outside mitochondria."
+      },
+      {
+        "key": "C",
+        "text": "Carbon fixation",
+        "rationale": "Not quite: Carbon fixation occurs in chloroplasts and does not explain oxygen-dependent mitochondrial ATP production."
+      },
+      {
+        "key": "D",
+        "text": "Fermentation",
+        "rationale": "Not quite: Fermentation regenerates NAD⁺ without oxygen but does not account for the increased mitochondrial yield."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "biology-3.5-q13",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Why is ATP production not zero in the no-oxygen treatment?",
+    "stimulusId": "biology-s04",
+    "options": [
+      {
+        "key": "A",
+        "text": "Oxygen is not needed for any cellular ATP production",
+        "rationale": "Not quite: The much lower rate with no oxygen shows that oxygen availability matters here."
+      },
+      {
+        "key": "B",
+        "text": "Mitochondria make oxygen when ATP is low",
+        "rationale": "Not quite: Mitochondria do not produce oxygen as a response to low ATP."
+      },
+      {
+        "key": "C",
+        "text": "The result proves the electron transport chain is operating normally",
+        "rationale": "Not quite: A small residual rate does not demonstrate normal oxidative phosphorylation."
+      },
+      {
+        "key": "D",
+        "text": "Some ATP can be produced by substrate-level phosphorylation",
+        "rationale": "Correct: Glycolysis and other substrate-level reactions can produce small amounts of ATP without oxygen."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "biology-3.5-q14",
+    "topicId": "3.5",
+    "kind": "mcq",
+    "stem": "Which follow-up would best determine whether oxygen affects ATP production independently of pyruvate amount?",
+    "stimulusId": "biology-s04",
+    "options": [
+      {
+        "key": "A",
+        "text": "Increase pyruvate only in the high-oxygen treatment",
+        "rationale": "Not quite: Changing pyruvate in one treatment would confound oxygen with substrate amount."
+      },
+      {
+        "key": "B",
+        "text": "Repeat each oxygen treatment with the same pyruvate concentration and more replicates",
+        "rationale": "Correct: Keeping substrate constant while replicating each oxygen level tests the oxygen effect more reliably."
+      },
+      {
+        "key": "C",
+        "text": "Remove ADP from all treatments",
+        "rationale": "Not quite: Without ADP, the experiment cannot compare ATP production under the original conditions."
+      },
+      {
+        "key": "D",
+        "text": "Measure oxygen once in a different organism",
+        "rationale": "Not quite: A single measurement in another organism would not test ATP production in these mitochondria."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "biology-3.5-q15",
+    "topicId": "3.5",
+    "kind": "frq",
+    "stem": "A student measures oxygen consumption by germinating seeds at 10°C, 20°C, 30°C, and 40°C. Rates are 0.8, 1.7, 3.1, and 2.0 mL O₂/hour. (a) Describe a graph with temperature and oxygen consumption on labeled axes. (b) Plot or describe the four values. (c) Identify the temperature with the greatest rate. (d) Describe the pattern above 30°C. (e) Explain how oxygen consumption relates to cellular respiration.",
+    "frqType": "interpret-experimental-graphing",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "Labels temperature in °C on the horizontal axis.",
+        "scoringNotes": {
+          "acceptable": [
+            "Put temperature (°C) along the x-axis."
+          ],
+          "unacceptable": [
+            "For the student measures oxygen example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Labels oxygen consumption in mL O₂/hour on the vertical axis.",
+        "scoringNotes": {
+          "acceptable": [
+            "Put oxygen used per hour (mL O₂/hour) on the y-axis."
+          ],
+          "unacceptable": [
+            "For the student measures oxygen example, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Uses a vertical scale that includes values from 0 to at least 3.1 mL/hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "A vertical scale that includes values from 0 to at least 3.1 mL/hour."
+          ],
+          "unacceptable": [
+            "In the student measures oxygen experiment, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Plots or accurately locates the 10°C rate at 0.8 mL/hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 10°C rate at 0.8 mL/hour."
+          ],
+          "unacceptable": [
+            "In the student measures oxygen experiment, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Plots or accurately locates the 20°C rate at 1.7 mL/hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 20°C rate at 1.7 mL/hour."
+          ],
+          "unacceptable": [
+            "In this case, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Plots or accurately locates the 30°C rate at 3.1 mL/hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 30°C rate at 3.1 mL/hour."
+          ],
+          "unacceptable": [
+            "In this case, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Plots or accurately locates the 40°C rate at 2.0 mL/hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 40°C rate at 2.0 mL/hour."
+          ],
+          "unacceptable": [
+            "Here, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States that the measured rate decreases from 30°C to 40°C.",
+        "scoringNotes": {
+          "acceptable": [
+            "The measured rate decreases from 30°C to 40°C."
+          ],
+          "unacceptable": [
+            "Here, oxygen released in photosynthesis comes from carbon dioxide."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that oxygen is consumed as a final electron acceptor in aerobic respiration.",
+        "scoringNotes": {
+          "acceptable": [
+            "Aerobic respiration uses oxygen at the end of the electron transport chain."
+          ],
+          "unacceptable": [
+            "Oxygen is replaced by glucose as the final electron acceptor."
+          ]
+        }
       }
     ],
     "difficulty": 3,

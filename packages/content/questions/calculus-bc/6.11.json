@@ -28,7 +28,8 @@
     ],
     "answer": "B",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.11-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by choosing $u=t$ and $dv=e^t dt$ (or an equivalent valid assignment)."
+        "criterion": "Earn the point by choosing $u=t$ and $dv=e^t dt$ (or an equivalent valid assignment).",
+        "scoringNotes": {
+          "acceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I got $u=t$; $dv=e^t dt$."
+          ],
+          "unacceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I changed a factor and got $-u=t$; $dv=e^t dt$."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Earn the point by finding $J=[(t-1)e^t]_0^2=e^2+1$."
+        "criterion": "Earn the point by finding $J=[(t-1)e^t]_0^2=e^2+1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I got $J=[(t-1)e^t]_0^2=e^2+1$."
+          ],
+          "unacceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I changed a factor and got $J=[(t-1)e^t]_0^2=e^22$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by correctly concluding $J>e^2$ since the exact result exceeds $e^2$."
+        "criterion": "Earn the point by correctly concluding $J>e^2$ since the exact result exceeds $e^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I got $J>e^2$; $e^2$."
+          ],
+          "unacceptable": [
+            "For $J=\\int_0^2 t e^t dt$, I changed a factor and got $J>e^2$; $e^3$."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,15 +309,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by using $u=x$, $dv=\\cos xdx$ and writing the resulting boundary term and residual integral."
+        "criterion": "Earn the point by using $u=x$, $dv=\\cos xdx$ and writing the resulting boundary term and residual integral.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $K=\\int_0^{\\pi} x\\cos x dx$, I got $u=x$; $dv=\\cos xdx$."
+          ],
+          "unacceptable": [
+            "For $K=\\int_0^{\\pi} x\\cos x dx$, I changed a factor and got $-u=x$; $dv=\\cos xdx$."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Earn the point by evaluating $[x\\sin x+\\cos x]_0^\\pi=-2$."
+        "criterion": "Earn the point by evaluating $[x\\sin x+\\cos x]_0^\\pi=-2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $K=\\int_0^{\\pi} x\\cos x dx$, I got $[x\\sin x+\\cos x]_0^\\pi=-2$."
+          ],
+          "unacceptable": [
+            "For $K=\\int_0^{\\pi} x\\cos x dx$, I changed a factor and got $[x\\sin x+\\cos x]_0^\\pi=-1$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by explaining that the signed contributions yield a negative net integral (consistent with K=-2)."
+        "criterion": "Earn the point by explaining that the signed contributions yield a negative net integral (consistent with K=-2).",
+        "scoringNotes": {
+          "acceptable": [
+            "Explaining that the signed contributions yield a negative net integral (consistent with K=-2)."
+          ],
+          "unacceptable": [
+            "I wrote explaining that the signed contributions yield a positive net integral (consistent with K=-2)."
+          ]
+        }
       }
     ],
     "difficulty": 3,

@@ -28,7 +28,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-6.4-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds G′=x²−4x=x(x−4)."
+        "criterion": "Finds G′=x²−4x=x(x−4).",
+        "scoringNotes": {
+          "acceptable": [
+            "G′=x²−4x=x(x−4)."
+          ],
+          "unacceptable": [
+            "I wrote G′=x²−4x=x(x−5)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States G decreases on (0,4) and increases on (4,5)."
+        "criterion": "States G decreases on (0,4) and increases on (4,5).",
+        "scoringNotes": {
+          "acceptable": [
+            "G goes down on (0,4) and goes up on (4,5)."
+          ],
+          "unacceptable": [
+            "I wrote G goes down on (0,4) and goes up on (4,6)."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "(c) Checks endpoints and critical point: G(0)=5/3, G(4)=−9, G(5)=−20/3; absolute maximum is 5/3 at x=0 and absolute minimum is −9 at x=4."
+        "criterion": "(c) Checks endpoints and critical point: G(0)=5/3, G(4)=−9, G(5)=−20/3; absolute maximum is 5/3 at x=0 and absolute minimum is −9 at x=4.",
+        "scoringNotes": {
+          "acceptable": [
+            "Endpoints and critical point: G(0)=5/3, G(4)=−9, G(5)=−20/3; absolute maximum equals 5/3 at x=0 and absolute minimum equals −9 at x=4."
+          ],
+          "unacceptable": [
+            "I wrote endpoints and critical point: G(0)=5/3, G(4)=−9, G(5)=−20/3; absolute minimum equals 5/3 at x=0 and absolute minimum equals −9 at x=4."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,145 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses F′=2[(2x)²+1]−(x²+1)."
+        "criterion": "Uses F′=2[(2x)²+1]−(x²+1).",
+        "scoringNotes": {
+          "acceptable": [
+            "F′=2[(2x)²+1]−(x²+1)."
+          ],
+          "unacceptable": [
+            "I wrote F′=2[(2x)²+1]−(x²2)."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Simplifies to 7x²+1."
+        "criterion": "Simplifies to 7x²+1.",
+        "scoringNotes": {
+          "acceptable": [
+            "$7x²+1$."
+          ],
+          "unacceptable": [
+            "$7x^2+2$."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Concludes F′>0 for x>0, so F is increasing and has no critical points."
+        "criterion": "Concludes F′>0 for x>0, so F is increasing and has no critical points.",
+        "scoringNotes": {
+          "acceptable": [
+            "F′>0 for x>0, so F equals increasing and has no critical points."
+          ],
+          "unacceptable": [
+            "I wrote F′>0 for x>1, so F equals increasing and has no critical points."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-6.4-q11",
+    "topicId": "6.4",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.330}^{0.780}\\sqrt{1+x^6}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.462",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.453",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.477",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.236",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-6.4-q12",
+    "topicId": "6.4",
+    "kind": "frq",
+    "stem": "Let $F(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $F'(x)$. (b) Find where $F$ increases and decreases. (c) Find the absolute extrema of $F$ on $[0,5]$.",
+    "rubric": [
+      {
+        "points": 2,
+        "criterion": "(a) Uses the Fundamental Theorem to obtain $F'(x)=x^2-4x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F'(x)=x^2-4x$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $F'(x)=x^2-3x$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Finds critical values $x=0,4$ in the interval and tests signs.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $x=0,4$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $x=0,5$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) States decrease on $(0,4)$ and increase on $(4,5)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $(0,4)$; $(4,5)$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $(0,4)$; $(4,6)$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Evaluates $F$ at endpoints and critical points.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $-F$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies absolute minimum $F(4)=-9$ and maximum $F(0)=5/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F(4)=-9$; $F(0)=5/3$."
+          ],
+          "unacceptable": [
+            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $F(4)=-9$; $F(0)=5/4$."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "no-calculator"
   }
 ]

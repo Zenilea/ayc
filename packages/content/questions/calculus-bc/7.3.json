@@ -28,7 +28,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "D",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-7.3-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "Earn the point by reporting slopes 0, 1, -1, and 0 in order."
+        "criterion": "Earn the point by reporting slopes 0, 1, -1, and 0 in order.",
+        "scoringNotes": {
+          "acceptable": [
+            "Reporting slopes 0, 1, -1, and 0 in order."
+          ],
+          "unacceptable": [
+            "I wrote reporting slopes 0, 1, -1, and 1 in order."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by identifying x=y as the zero-slope line."
+        "criterion": "Earn the point by identifying x=y as the zero-slope line.",
+        "scoringNotes": {
+          "acceptable": [
+            "The zero-slope line is $y=x$."
+          ],
+          "unacceptable": [
+            "The zero-slope line is $y=-x$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by correctly representing the segments as horizontal, rising, falling, and horizontal, respectively; accept either a sketch or a verbal description."
+        "criterion": "Earn the point by correctly representing the segments as horizontal, rising, falling, and horizontal, respectively; accept either a sketch or a verbal description.",
+        "scoringNotes": {
+          "acceptable": [
+            "From left to right: flat, up, down, flat."
+          ],
+          "unacceptable": [
+            "From left to right: flat, down, up, flat."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,145 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "Earn the point by computing slopes -3, 1, 0, and -3."
+        "criterion": "Earn the point by computing slopes -3, 1, 0, and -3.",
+        "scoringNotes": {
+          "acceptable": [
+            "Computing slopes -3, 1, 0, and -3."
+          ],
+          "unacceptable": [
+            "I wrote computing slopes -3, 1, 0, and -2."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Earn the point by identifying y=0 and y=2 as equilibria."
+        "criterion": "Earn the point by identifying y=0 and y=2 as equilibria.",
+        "scoringNotes": {
+          "acceptable": [
+            "Identifying y=0 and y=2 as equilibria."
+          ],
+          "unacceptable": [
+            "I wrote identifying y=0 and y=3 as equilibria."
+          ]
+        }
       },
       {
         "points": 2,
-        "criterion": "Earn the point by describing downward motion for y<0, upward for 0<y<2, and downward for y>2."
+        "criterion": "Earn the point by describing downward motion for y<0, upward for 0<y<2, and downward for y>2.",
+        "scoringNotes": {
+          "acceptable": [
+            "Describing downward motion for y<0, upward for 0<y<2, and downward for y>2."
+          ],
+          "unacceptable": [
+            "I wrote describing downward motion for y<0, upward for 0<y<2, and downward for y>3."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-7.3-q11",
+    "topicId": "7.3",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.050}^{0.500}e^{-x^2}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.411",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.433",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.384",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.193",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-7.3-q12",
+    "topicId": "7.3",
+    "kind": "frq",
+    "stem": "Consider $dy/dx=x-y$ with initial condition $y(0)=1$. (a) Find the slope at $(0,1)$. (b) Use Euler's method with step size 0.5 to estimate $y(1)$. (c) State one limitation of this estimate.",
+    "rubric": [
+      {
+        "points": 1,
+        "criterion": "(a) Evaluates initial slope as $-1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=x-y$, I got $-1$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=x-y$, I changed a factor and got $0$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Uses Euler update $y_{n+1}=y_n+0.5(x_n-y_n)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=x-y$, I got $y_{n+1}=y_n+0.5(x_n-y_n)$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=x-y$, I changed a factor and got $y_{n+1}=y_n+1.5(x_n-y_n)$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) First step gives $y(0.5)=0.5$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=x-y$, I got $y(0.5)=0.5$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=x-y$, I changed a factor and got $y(0.5)=1.5$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "Second step gives $y(1)=0.5$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $dy/dx=x-y$, I got $y(1)=0.5$."
+          ],
+          "unacceptable": [
+            "For $dy/dx=x-y$, I changed a factor and got $y(1)=1.5$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "States that Euler's method approximates and depends on step size.",
+        "scoringNotes": {
+          "acceptable": [
+            "A smaller step can change the estimate and its error."
+          ],
+          "unacceptable": [
+            "Euler gives the exact value for any step size."
+          ]
+        }
+      }
+    ],
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "no-calculator"
   }
 ]

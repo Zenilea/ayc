@@ -28,7 +28,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "A",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "D",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "C",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-10.6-q09",
@@ -255,19 +263,51 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Selects $\\sum 1/n^2$ as the comparison based on leading powers."
+        "criterion": "Selects $\\sum 1/n^2$ as the comparison based on leading powers.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I got $\\sum 1/n^2$."
+          ],
+          "unacceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I changed a factor and got $\\sum 1/n^3$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Computes $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=3$."
+        "criterion": "Computes $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I got $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=3$."
+          ],
+          "unacceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I changed a factor and got $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=4$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Uses the finite positive limit to transfer convergence from $\\sum1/n^2$."
+        "criterion": "Uses the finite positive limit to transfer convergence from $\\sum1/n^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I got $\\sum1/n^2$."
+          ],
+          "unacceptable": [
+            "For $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$, I changed a factor and got $\\sum1/n^3$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "States that the original series converges."
+        "criterion": "States that the original series converges.",
+        "scoringNotes": {
+          "acceptable": [
+            "The original series approaches a finite sum."
+          ],
+          "unacceptable": [
+            "I wrote the original series approaches a infinite sum."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -281,22 +321,86 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Establishes $0<1/(n^2+4n)\\le1/n^2$ for positive integers."
+        "criterion": "Establishes $0<1/(n^2+4n)\\le1/n^2$ for positive integers.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\sum_{n=1}^\\infty 1/(n^2+4n)$, I got $0<1/(n^2+4n)\\le1/n^2$."
+          ],
+          "unacceptable": [
+            "For $\\sum_{n=1}^\\infty 1/(n^2+4n)$, I changed a factor and got $0<1/(n^2+4n)\\le1/n^3$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Identifies $\\sum1/n^2$ as a convergent p-series."
+        "criterion": "Identifies $\\sum1/n^2$ as a convergent p-series.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $\\sum_{n=1}^\\infty 1/(n^2+4n)$, I got $\\sum1/n^2$."
+          ],
+          "unacceptable": [
+            "For $\\sum_{n=1}^\\infty 1/(n^2+4n)$, I changed a factor and got $\\sum1/n^3$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Applies the direct comparison theorem in the upper-bound direction."
+        "criterion": "Applies the direct comparison theorem in the upper-bound direction.",
+        "scoringNotes": {
+          "acceptable": [
+            "I use $0\\le a_n\\le b_n$ with a convergent upper series."
+          ],
+          "unacceptable": [
+            "I use a convergent lower bound to prove convergence."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "Concludes the given positive series converges."
+        "criterion": "Concludes the given positive series converges.",
+        "scoringNotes": {
+          "acceptable": [
+            "The given positive series approaches a finite sum."
+          ],
+          "unacceptable": [
+            "I wrote the given negative series approaches a finite sum."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-10.6-q11",
+    "topicId": "10.6",
+    "kind": "mcq",
+    "stem": "Use a graphing calculator to evaluate $\\int_{0.190}^{0.720}e^{-x^2/2}\\,dx$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "0.473",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "B",
+        "text": "0.499",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "0.443",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "D",
+        "text": "0.223",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required"
   }
 ]
