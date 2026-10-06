@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "Integration by parts with $u=2x$",
-        "rationale": "Not quite: this results from parts ignores the inner derivative match."
+        "rationale": "Not quite: The factor $2x$ matches $du$ for $u=x^2$, so integration by parts adds an unnecessary step."
       },
       {
         "key": "B",
@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "Partial fractions",
-        "rationale": "Not quite: this results from partial fractions require a rational function."
+        "rationale": "Not quite: Partial fractions apply to rational functions, while this integrand contains a trigonometric factor."
       },
       {
         "key": "D",
         "text": "Polynomial long division",
-        "rationale": "Not quite: this results from division is for rational expressions needing a quotient."
+        "rationale": "Not quite: Polynomial division needs a polynomial quotient, but the cosine factor is not part of a rational function."
       }
     ],
     "answer": "B",
@@ -39,17 +39,17 @@
       {
         "key": "A",
         "text": "Substitute $u=x^2$",
-        "rationale": "Not quite: this results from substitution has no matching derivative."
+        "rationale": "Not quite: With $u=x^2$, the remaining $e^x$ is not expressed in terms of $u$; parts directly lowers the polynomial degree."
       },
       {
         "key": "B",
         "text": "Complete the square",
-        "rationale": "Not quite: this results from completing a square does not simplify this product."
+        "rationale": "Not quite: Completing a square does not simplify the product $xe^x$; integration by parts lowers the power of $x$."
       },
       {
         "key": "C",
         "text": "Use partial fractions",
-        "rationale": "Not quite: this results from the integrand is not a rational function."
+        "rationale": "Not quite: Partial fractions require a rational function, but $e^x$ is not rational."
       },
       {
         "key": "D",
@@ -75,17 +75,17 @@
       {
         "key": "B",
         "text": "Use partial fractions before division",
-        "rationale": "Not quite: this results from partial fractions require a proper rational function first."
+        "rationale": "Not quite: The numerator degree is larger, so divide first; partial fractions apply after the quotient is proper."
       },
       {
         "key": "C",
         "text": "Use integration by parts",
-        "rationale": "Not quite: this results from parts adds complexity here."
+        "rationale": "Not quite: Integration by parts keeps the rational quotient intact, while division simplifies it immediately."
       },
       {
         "key": "D",
         "text": "Set $u=x^2+1$",
-        "rationale": "Not quite: this results from the proposed substitution leaves an unmatched denominator."
+        "rationale": "Not quite: The differential $du=2x\\,dx$ does not match the numerator, so this substitution leaves the denominator unsimplified."
       }
     ],
     "answer": "A",
@@ -101,12 +101,12 @@
       {
         "key": "A",
         "text": "Integration by parts",
-        "rationale": "Not quite: this results from parts does not simplify a reciprocal quadratic."
+        "rationale": "Not quite: Integration by parts does not simplify this reciprocal quadratic; its denominator matches the arctangent form."
       },
       {
         "key": "B",
         "text": "Linear partial fractions over real linear factors",
-        "rationale": "Not quite: this results from this irreducible quadratic has no real linear factorization."
+        "rationale": "Not quite: The denominator $x^2+4$ has no real linear factors, so linear partial fractions do not apply."
       },
       {
         "key": "C",
@@ -116,7 +116,7 @@
       {
         "key": "D",
         "text": "Substitution $u=x^2$",
-        "rationale": "Not quite: this results from the substitution leaves $du=2x dx$ without an x factor."
+        "rationale": "Not quite: The differential $du=2x\\,dx$ introduces a factor of $x$ that is absent from the integrand."
       }
     ],
     "answer": "C",
@@ -132,17 +132,17 @@
       {
         "key": "A",
         "text": "Complete the square",
-        "rationale": "Not quite: this results from there is no irreducible quadratic to complete."
+        "rationale": "Not quite: The denominator already factors into distinct linear factors, so there is no irreducible quadratic to complete."
       },
       {
         "key": "B",
         "text": "Integration by parts",
-        "rationale": "Not quite: this results from parts is unnecessary for this rational form."
+        "rationale": "Not quite: Integration by parts adds unnecessary work to a proper rational function with linear factors."
       },
       {
         "key": "C",
         "text": "Long division",
-        "rationale": "Not quite: this results from division is unnecessary because the numerator degree is lower."
+        "rationale": "Not quite: The numerator degree is lower than the denominator degree, so long division is unnecessary."
       },
       {
         "key": "D",
@@ -163,7 +163,7 @@
       {
         "key": "A",
         "text": "Substitute infinity directly into an antiderivative",
-        "rationale": "Not quite: this results from infinity is not a real endpoint for direct substitution."
+        "rationale": "Not quite: Infinity is not a real endpoint for direct substitution; define the integral by a limit."
       },
       {
         "key": "B",
@@ -173,12 +173,12 @@
       {
         "key": "C",
         "text": "Apply integration by parts",
-        "rationale": "Not quite: this results from parts is not the defining step."
+        "rationale": "Not quite: Integration by parts does not handle the infinite bound; the integral must be defined by a limit."
       },
       {
         "key": "D",
         "text": "Treat it as a finite interval from 1 to 0",
-        "rationale": "Not quite: this results from replaced the infinite endpoint with zero."
+        "rationale": "Not quite: This choice replaces the infinite endpoint with zero."
       }
     ],
     "answer": "B",
@@ -194,12 +194,12 @@
       {
         "key": "A",
         "text": "Substitution $u=\\ln x$ alone",
-        "rationale": "Not quite: this results from substitution alone leaves an unmatched x factor."
+        "rationale": "Not quite: With $u=\\ln x$, substitution leaves an unmatched $x$ factor; parts uses the derivative $1/x$."
       },
       {
         "key": "B",
         "text": "Partial fractions",
-        "rationale": "Not quite: this results from the integrand is not rational."
+        "rationale": "Not quite: Partial fractions apply to rational functions, not an integrand containing $\\ln x$."
       },
       {
         "key": "C",
@@ -209,7 +209,7 @@
       {
         "key": "D",
         "text": "Complete the square",
-        "rationale": "Not quite: this results from there is no quadratic denominator."
+        "rationale": "Not quite: Completing the square applies to a quadratic denominator, but this integrand contains a logarithm."
       }
     ],
     "answer": "C",
@@ -230,17 +230,17 @@
       {
         "key": "B",
         "text": "Long divide the numerator by the denominator",
-        "rationale": "Not quite: this results from division has no polynomial quotient to extract."
+        "rationale": "Not quite: The numerator degree is lower than the denominator degree, so long division has no polynomial term to extract."
       },
       {
         "key": "C",
         "text": "Complete the square",
-        "rationale": "Not quite: this results from the denominator is not an irreducible quadratic."
+        "rationale": "Not quite: The denominator factors into real linear factors, so there is no irreducible quadratic to complete."
       },
       {
         "key": "D",
         "text": "Integration by parts",
-        "rationale": "Not quite: this results from parts does not exploit the factorization."
+        "rationale": "Not quite: The factored denominator points to partial fractions; integration by parts would complicate this rational form."
       }
     ],
     "answer": "A",

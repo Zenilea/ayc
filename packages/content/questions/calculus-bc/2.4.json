@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "left 1; right 1; derivative 1",
-        "rationale": "This treats $|h|$ as $h$ for negative increments."
+        "rationale": "Not quite: This treats $|h|$ as $h$ for negative increments."
       },
       {
         "key": "B",
         "text": "left -1; right -1; derivative -1",
-        "rationale": "This treats $|h|$ as $-h$ for positive increments."
+        "rationale": "Not quite: This treats $|h|$ as $-h$ for positive increments."
       },
       {
         "key": "C",
         "text": "left -1; right 1; derivative absent",
-        "rationale": "$f(2)=1$ and $[f(2+h)-f(2)]/h=|h|/h$; it tends to -1 from left and 1 from right, so the derivative fails."
+        "rationale": "Correct: $f(2)=1$ and $[f(2+h)-f(2)]/h=|h|/h$; it tends to -1 from left and 1 from right, so the derivative fails."
       },
       {
         "key": "D",
         "text": "left 0; right 0; derivative 0",
-        "rationale": "This mistakes the corner minimum for a horizontal tangent."
+        "rationale": "Not quite: This mistakes the corner minimum for a horizontal tangent."
       }
     ],
     "answer": "C",
@@ -39,22 +39,22 @@
       {
         "key": "A",
         "text": "left 2; right 2; derivative 2",
-        "rationale": "This extends the left slope into the right branch."
+        "rationale": "Not quite: This extends the left slope into the right branch."
       },
       {
         "key": "B",
         "text": "left 1; right 1; derivative 1",
-        "rationale": "This extends the right slope into the left branch."
+        "rationale": "Not quite: This extends the right slope into the left branch."
       },
       {
         "key": "C",
         "text": "left 0; right 0; derivative 0",
-        "rationale": "Meeting values do not force a horizontal tangent."
+        "rationale": "Not quite: Meeting values do not force a horizontal tangent."
       },
       {
         "key": "D",
         "text": "left 2; right 1; no derivative at 1",
-        "rationale": "$g(1)=5$ and both pieces meet at 5; difference quotients from the left and right give slopes 2 and 1, so $g\\prime(1)$ fails."
+        "rationale": "Correct: $g(1)=5$ and both pieces meet at 5; difference quotients from the left and right give slopes 2 and 1, so $g\\prime(1)$ fails."
       }
     ],
     "answer": "D",
@@ -70,22 +70,22 @@
       {
         "key": "A",
         "text": "left 3; right 3; derivative 3",
-        "rationale": "This applies the right formula on negative inputs."
+        "rationale": "Not quite: This applies the right formula on negative inputs."
       },
       {
         "key": "B",
         "text": "left 0; right 0; derivative 0",
-        "rationale": "This applies the left formula on positive inputs."
+        "rationale": "Not quite: This applies the left formula on positive inputs."
       },
       {
         "key": "C",
         "text": "left 0; right -3; no derivative",
-        "rationale": "This introduces a minus sign absent from the right branch."
+        "rationale": "Not quite: This introduces a minus sign absent from the right branch."
       },
       {
         "key": "D",
         "text": "left 0; right 3; no derivative at 0",
-        "rationale": "$u(0)=0$; for negative increments the quotient is $h^2/h=h\\to0$, while for positive increments it is $3h/h=3$."
+        "rationale": "Correct: $u(0)=0$; for negative increments the quotient is $h^2/h=h\\to0$, while for positive increments it is $3h/h=3$."
       }
     ],
     "answer": "D",
@@ -101,22 +101,22 @@
       {
         "key": "A",
         "text": "left $+\\infty$; right $+\\infty$",
-        "rationale": "This ignores the negative denominator for left increments."
+        "rationale": "Not quite: This ignores the negative denominator for left increments."
       },
       {
         "key": "B",
         "text": "left 0; right 0",
-        "rationale": "The quotient magnitude is $|h|^{-1/3}$, which grows rather than shrinks."
+        "rationale": "Not quite: The quotient magnitude is $|h|^{-1/3}$, which grows rather than shrinks."
       },
       {
         "key": "C",
         "text": "left $-\\infty$; right $+\\infty$; derivative absent",
-        "rationale": "The quotient is $|h|^{2/3}/h$; it equals $-|h|^{-1/3}$ on the left and $h^{-1/3}$ on the right."
+        "rationale": "Correct: The quotient is $|h|^{2/3}/h$; it equals $-|h|^{-1/3}$ on the left and $h^{-1/3}$ on the right."
       },
       {
         "key": "D",
         "text": "left -1; right 1",
-        "rationale": "These are slopes of $|x|$, not of the cusp power $|x|^{2/3}$."
+        "rationale": "Not quite: These are slopes of $|x|$, not of the cusp power $|x|^{2/3}$."
       }
     ],
     "answer": "C",
@@ -132,22 +132,22 @@
       {
         "key": "A",
         "text": "left 1; right 1; derivative 1",
-        "rationale": "This differentiates the nearby line but ignores the assigned value 9."
+        "rationale": "Not quite: This differentiates the nearby line but ignores the assigned value 9."
       },
       {
         "key": "B",
         "text": "left $+\\infty$; right $-\\infty$; no derivative",
-        "rationale": "$[R(3+h)-R(3)]/h=[(5+h)-9]/h=1-4/h$; left $h<0$ gives $+\\infty$, right $h>0$ gives $-\\infty$."
+        "rationale": "Correct: $[R(3+h)-R(3)]/h=[(5+h)-9]/h=1-4/h$; left $h<0$ gives $+\\infty$, right $h>0$ gives $-\\infty$."
       },
       {
         "key": "C",
         "text": "left $-\\infty$; right $+\\infty$",
-        "rationale": "This reverses the sign of $-4/h$ on each side."
+        "rationale": "Not quite: This reverses the sign of $-4/h$ on each side."
       },
       {
         "key": "D",
         "text": "left 0; right 0; derivative 0",
-        "rationale": "An isolated value mismatch does not create a horizontal tangent."
+        "rationale": "Not quite: An isolated value mismatch does not create a horizontal tangent."
       }
     ],
     "answer": "B",
@@ -163,22 +163,22 @@
       {
         "key": "A",
         "text": "left 2; right 4; no derivative",
-        "rationale": "This omits the derivative 2 of the linear term on the left."
+        "rationale": "Not quite: This omits the derivative 2 of the linear term on the left."
       },
       {
         "key": "B",
         "text": "left 4; right 4; derivative 4",
-        "rationale": "$F(1)=3$ and both expressions approach 3; left quotient from $x^2+2x$ tends to $2(1)+2=4$, and right quotient from $4x-1$ equals 4."
+        "rationale": "Correct: $F(1)=3$ and both expressions approach 3; left quotient from $x^2+2x$ tends to $2(1)+2=4$, and right quotient from $4x-1$ equals 4."
       },
       {
         "key": "C",
         "text": "left 4; right -4; no derivative",
-        "rationale": "This changes the sign of the right linear slope."
+        "rationale": "Not quite: This changes the sign of the right linear slope."
       },
       {
         "key": "D",
         "text": "left 3; right 3; derivative 3",
-        "rationale": "This uses the function value at 1 as the slope."
+        "rationale": "Not quite: This uses the function value at 1 as the slope."
       }
     ],
     "answer": "B",
@@ -194,7 +194,7 @@
       {
         "key": "A",
         "text": "it does not exist",
-        "rationale": "The left and right slopes are -1 and 1, so the corner makes the derivative fail to exist."
+        "rationale": "Correct: The left and right slopes are -1 and 1, so the corner makes the derivative fail to exist."
       },
       {
         "key": "B",
@@ -225,22 +225,22 @@
       {
         "key": "A",
         "text": "left -2; right -2; derivative -2",
-        "rationale": "$Q(-1)=1$; the left difference quotient for $x^2$ tends to $2(-1)=-2$, and the right linear quotient equals -2."
+        "rationale": "Correct: $Q(-1)=1$; the left difference quotient for $x^2$ tends to $2(-1)=-2$, and the right linear quotient equals -2."
       },
       {
         "key": "B",
         "text": "left 2; right -2; no derivative",
-        "rationale": "This loses the negative input sign in $2(-1)$."
+        "rationale": "Not quite: This loses the negative input sign in $2(-1)$."
       },
       {
         "key": "C",
         "text": "left -2; right 2; no derivative",
-        "rationale": "This reverses the right branch slope -2."
+        "rationale": "Not quite: This reverses the right branch slope -2."
       },
       {
         "key": "D",
         "text": "left 1; right 1; derivative 1",
-        "rationale": "This substitutes the shared function height for both slopes."
+        "rationale": "Not quite: This substitutes the shared function height for both slopes."
       }
     ],
     "answer": "A",
