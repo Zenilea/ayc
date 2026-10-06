@@ -56,6 +56,7 @@ const qualityRuleNames: ContentQualityRule[] = [
   'ambiguous-integrand',
   'repeated-rationale',
   'repeated-linked-stem',
+  'repeated-stimulus-sequence',
   'table-skeleton',
   'excess-precision',
   'copied-scoring-note-sentence',

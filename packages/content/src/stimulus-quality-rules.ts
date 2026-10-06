@@ -1,6 +1,7 @@
 import type { Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
+import { checkLinkedStemQuality } from './linked-stem-quality-rules';
 
 function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
   return questions.filter((question) => question.kind === 'mcq');
@@ -106,36 +107,6 @@ function linkedStimulusFindings(
     });
   }
   return findings;
-}
-
-function repeatedLinkedStemFindings(
-  course: string,
-  questions: Question[],
-): ContentQualityFinding[] {
-  const groups = new Map<string, Set<string>>();
-  for (const question of mcqs(questions)) {
-    if (!question.stimulusId) continue;
-    const stem = normalizeText(question.stem);
-    const ids = groups.get(stem) ?? new Set<string>();
-    ids.add(question.id);
-    groups.set(stem, ids);
-  }
-  return [...groups]
-    .filter(
-      ([, ids]) =>
-        ids.size >=
-        CONTENT_QUALITY_THRESHOLDS.repeatedLinkedStem.minimumQuestions,
-    )
-    .map(([stem, questionIds]) => {
-      const ids = [...questionIds].sort();
-      return {
-        rule: 'repeated-linked-stem',
-        course,
-        questionId: ids[0]!,
-        questionIds: ids,
-        message: `normalized stimulus-linked stem appears in ${ids.length} MCQs: "${stem}"`,
-      };
-    });
 }
 
 function openingSentenceForReuse(body: string): string {
@@ -375,7 +346,7 @@ export function checkStimulusQuality(
 ): ContentQualityFinding[] {
   return [
     ...linkedStimulusFindings(course, questions, stimuli),
-    ...repeatedLinkedStemFindings(course, questions),
+    ...checkLinkedStemQuality(course, questions, stimuli),
     ...firstSentenceReuseFindings(course, stimuli),
     ...labelTableStimulusFindings(course, questions, stimuli),
     ...tableSkeletonFindings(course, stimuli),
