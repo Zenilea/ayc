@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$2\\sqrt3$",
-        "rationale": "Not quite: This uses the endpoint area throughout the interval."
+        "rationale": "Not quite: The terminal cross-sectional area applies at one endpoint; the requested volume accumulates changing areas over the whole interval."
       }
     ],
     "answer": "C",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$\\pi/2$",
-        "rationale": "Not quite: This uses the endpoint area as a constant."
+        "rationale": "Not quite: Using the final square’s area for every slice ignores the changing side length along the solid."
       },
       {
         "key": "C",
@@ -77,12 +77,12 @@
       {
         "key": "B",
         "text": "$27/2$",
-        "rationale": "Not quite: This uses the endpoint square area over the whole interval."
+        "rationale": "Not quite: The square area at the endpoint is not constant over the interval of cross sections."
       },
       {
         "key": "C",
         "text": "$9$",
-        "rationale": "Not quite: This omits the one-half factor for a right triangle."
+        "rationale": "Not quite: A right-triangle cross section has area one-half base times height; omitting that factor doubles the area."
       },
       {
         "key": "D",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$20\\sqrt3$",
-        "rationale": "Not quite: This omits the division by 4 in the area formula."
+        "rationale": "Not quite: For a square with diagonal $d$, the area is $d^2/2$; dividing by $4$ treats the diagonal as a side length."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$7\\pi/3$",
-        "rationale": "Not quite: This uses the diameter as the radius."
+        "rationale": "Not quite: The semicircle radius is half the stated diameter, so substituting the diameter as $r$ quadruples the cross-sectional area."
       }
     ],
     "answer": "A",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$16/3$",
-        "rationale": "Not quite: This omits the one-fourth area factor."
+        "rationale": "Not quite: A square with diagonal $d$ has area $d^2/2$; the factor is one-half, not one-fourth."
       },
       {
         "key": "D",
@@ -269,7 +269,7 @@
             "For side $2-x$, an equilateral slice has area $\\sqrt3(2-x)^2/4$."
           ],
           "unacceptable": [
-            "An equilateral slice has area $\\sqrt3(2-x)^2/5$."
+            "The area of each triangular slice is $\\frac{\\sqrt3}{4}(2-x)$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The volume is $\\frac{\\sqrt3}{4}\\int_0^2(2-x)^2dx=2\\sqrt3/3$."
           ],
           "unacceptable": [
-            "The integral $\\int_0^2(2-x)^2dx$ equals 2."
+            "Using square cross sections gives $8/3$ cubic units."
           ]
         }
       },
@@ -421,7 +421,7 @@
             "The curved solid has volume 4.116 cubic units; the unit-height cylinder has volume $\\pi\\approx3.142$ cubic units."
           ],
           "unacceptable": [
-            "The curved solid has volume $2\\pi$ cubic units."
+            "The curve falls below height 1 on part of the interval, so its solid has less volume than the cylinder."
           ]
         }
       }

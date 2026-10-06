@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$\\cos x$",
-        "rationale": "Not quite: This omits the lower-limit negative sign."
+        "rationale": "Not quite: Evaluating an antiderivative at the lower endpoint requires subtracting $F(a)$ from $F(b)$; dropping that minus sign changes the value."
       },
       {
         "key": "C",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "$f(2x)-f(x)$",
-        "rationale": "Not quite: This omits the chain-rule factor 2 for upper bound 2x."
+        "rationale": "Not quite: With upper bound $2x$, the chain rule contributes the factor $2$ multiplying the integrand evaluated at $2x$."
       },
       {
         "key": "B",
@@ -358,10 +358,10 @@
         "criterion": "(a) Uses the sign of $f\\prime$ to give increase on $(-3,-1)$ and $(2,5)$ and decrease on $(-1,2)$.",
         "scoringNotes": {
           "acceptable": [
-            "$v(t)=0$ when $e^{-t^2}=0.2$, giving $t=\\sqrt{\\ln 5}\\approx1.269$ s in the interval."
+            "$f$ rises on the intervals where the described slope $f\\prime$ is positive, namely from $-3$ to $-1$ and from $2$ to $5$. It falls between those zeros."
           ],
           "unacceptable": [
-            "The direction change occurs at $t=\\ln(0.2)$ s."
+            "The function increases throughout $(-3,5)$."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Identifies a local maximum at $x=-1$ and local minimum at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "$x(2)=1+\\int_0^2(e^{-t^2}-0.2)\\,dt\\approx1.482$ m."
+            "$f\\prime$ switches from positive to negative at $x=-1$ and from negative to positive at $x=2$, so the first point is a local maximum and the second a local minimum."
           ],
           "unacceptable": [
-            "$x(2)\\approx0.482$ m."
+            "There are no local extrema because the derivative is never zero."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) States concave down on $(-3,0)$ and concave up on $(0,5)$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $|v(t)|$ on the two sides of $t=1.269$ gives about 0.654 m of travel."
+            "The slope $f\\prime$ decreases until $x=0$ and increases afterward, so the graph of $f$ bends downward before 0 and upward after 0."
           ],
           "unacceptable": [
-            "The total distance traveled is about 0.482 m."
+            "The graph changes concavity at $x=2$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Notes continuity of $f\\prime$ and its endpoint values $-2$ at 0 and 2 at 5; IVT gives a point in $(2,5)$ with value 1.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=2$, $v(2)=e^{-4}-0.2<0$, so the probe is moving left."
+            "Because $f\\prime$ is continuous and goes from 0 at $x=2$ to 2 at $x=5$, it must equal 1 at some point between those inputs."
           ],
           "unacceptable": [
-            "The probe finishes moving to the right."
+            "$c=0$."
           ]
         }
       }

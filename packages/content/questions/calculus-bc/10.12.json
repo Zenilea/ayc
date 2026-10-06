@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": " $|R_2|\\le(0.2)^2/2$.",
-        "rationale": "Not quite: This uses the degree-2 term rather than the remainder order 3."
+        "rationale": "Not quite: The degree-two Taylor term is included in the polynomial; its first possible error term has order three."
       },
       {
         "key": "B",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": " $|R_2|\\le(0.4)^2/2$.",
-        "rationale": "Not quite: This is the degree-2 term scale, not the degree-2 remainder bound."
+        "rationale": "Not quite: A degree-two term estimates the polynomial itself; a remainder bound must use the next derivative and a third power of distance."
       },
       {
         "key": "C",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": " $|R_2|\\le(3/8)(0.1)^2/2$.",
-        "rationale": "Not quite: This uses the polynomial degree term instead of the remainder order."
+        "rationale": "Not quite: The polynomial’s last retained degree is not the exponent used for the first omitted term in the error estimate."
       },
       {
         "key": "B",
@@ -619,7 +619,7 @@
       {
         "key": "D",
         "text": "$0.013$",
-        "rationale": "Not quite: This uses the fourth power of the input distance instead of the fifth, while retaining $5!$."
+        "rationale": "Not quite: The remainder order is five, so its distance factor is $|x-a|^5$; a fourth power paired with $5!$ is inconsistent."
       }
     ],
     "answer": "B",
