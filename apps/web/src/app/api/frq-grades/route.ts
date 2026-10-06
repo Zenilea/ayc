@@ -5,6 +5,7 @@ import {
   getFrqGrade,
   AI_BUDGET_LIMIT_MESSAGES,
   reserveAiBudget,
+  refundAiBudget,
   saveFrqGrade,
 } from '@ayc/db';
 import { getQuestions } from '@ayc/content';
@@ -113,6 +114,7 @@ export async function POST(request: NextRequest) {
       );
       return Response.json({ grade: saved, answerTruncated }, { status: 201 });
     } catch (error) {
+      await refundAiBudget(user.id, 'grade', 1, new Date(), db);
       if (error instanceof GraderConfigurationError) {
         return Response.json({ error: error.message }, { status: 503 });
       }
