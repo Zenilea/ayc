@@ -62,6 +62,7 @@ describe('FRQ grading', () => {
 
       expect(grade.total).toBe(3);
       expect(grade.summary).toContain('Full credit');
+      expect(grade.summary).toContain('all 3 rubric points');
       expect(grade.criteria[0]!.feedback).toContain('Explain memory encoding');
       expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
       expect(grade.criteria[0]!.feedback).not.toBe(grade.criteria[1]!.feedback);
