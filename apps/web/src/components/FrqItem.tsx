@@ -15,6 +15,7 @@ import {
 } from './PracticeItemShared';
 import { FlagForm } from './FlagForm';
 import { frqGradeResponseSchema } from '@/lib/api-schemas';
+import { formatCriterionResult } from '@/lib/frq-format';
 import type {
   FrqGradeDisplay,
   FrqResumedAnswer,
@@ -129,12 +130,12 @@ export function FrqItem({
         />
       </div>
       <QuestionStimulus stimulus={question.stimulus} />
-      <p
+      <div
         id={`${question.id}-stem`}
         className="mb-4 text-base font-semibold leading-7"
       >
         {renderFrqStem(question.stem)}
-      </p>
+      </div>
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">Your answer</span>
         <textarea
@@ -211,24 +212,23 @@ export function FrqItem({
                 {grade.max === 1 ? 'point' : 'points'}
               </p>
               <ul className="mt-3 space-y-3">
-                {grade.criteria.map((criterion, index) => (
-                  <li
-                    key={index}
-                    className="grid gap-2 text-sm leading-6 sm:grid-cols-[minmax(0,1fr)_auto]"
-                  >
-                    <p className="font-semibold">
-                      {(rubric?.[index]?.criterion ?? 'Criterion').replace(
-                        /[.:]+$/,
-                        '',
-                      )}
-                    </p>
-                    <p className="font-semibold">
-                      {criterion.awarded} of {criterion.max}{' '}
-                      {criterion.max === 1 ? 'point' : 'points'}
-                    </p>
-                    <p>{criterion.feedback}</p>
-                  </li>
-                ))}
+                {grade.criteria.map((criterion, index) => {
+                  const result = formatCriterionResult(
+                    rubric?.[index]?.criterion ?? 'Criterion',
+                    criterion.awarded,
+                    criterion.max,
+                  );
+                  return (
+                    <li
+                      key={index}
+                      className="grid gap-2 text-sm leading-6 sm:grid-cols-[minmax(0,1fr)_auto]"
+                    >
+                      <p className="font-semibold">{result.heading}</p>
+                      <p className="font-semibold">{result.score}</p>
+                      <p>{criterion.feedback}</p>
+                    </li>
+                  );
+                })}
               </ul>
               <p className="mt-3 text-sm leading-6">{grade.summary}</p>
               {answerTruncated && (

@@ -21,7 +21,9 @@ describe('SSE parsing', () => {
     const chunk = [
       'event: response.output_text.delta\ndata: {"type":"response.output_text.delta","delta":"Hi "}\n\n',
       'event: response.output_text.delta\ndata: {"type":"response.output_text.delta","delta":"there"}\n\n',
-      'event: response.output_item.done\ndata: {"type":"response.output_item.done","item":{"type":"function_call","call_id":"c1","name":"get_topic","arguments":"{\\"a\\":1}"}}\n\n',
+      'event: response.output_item.done\n' +
+        'data: {"type":"response.output_item.done","item":{"type":"function_call",' +
+        '"call_id":"c1","name":"get_topic","arguments":"{\\"a\\":1}"}}\n\n',
       'event: response.completed\ndata: {"type":"response.completed"}\n\n',
     ].join('');
     const parsed = parseSseChunk(chunk);
@@ -177,8 +179,13 @@ describe('the bridge provider', () => {
   });
 
   it('reassembles deltas split across chunk boundaries', async () => {
-    const body =
-      'event: response.output_text.delta\ndata: {"type":"response.output_text.delta","delta":"Hello "}\n\nevent: response.output_text.delta\ndata: {"type":"response.output_text.delta","delta":"world"}\n\nevent: response.completed\ndata: {"type":"response.completed"}\n\n';
+    const body = [
+      'event: response.output_text.delta\ndata: {"type":"response.output_text.delta",',
+      '"delta":"Hello "}\n\n',
+      'event: response.output_text.delta\ndata: {"type":"response.output_text.delta",',
+      '"delta":"world"}\n\n',
+      'event: response.completed\ndata: {"type":"response.completed"}\n\n',
+    ].join('');
     const stream = new Response(body).body!;
     const fetchImpl = vi.fn(
       async () => new Response(stream, { status: 200 }),

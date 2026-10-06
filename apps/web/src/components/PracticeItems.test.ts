@@ -42,7 +42,8 @@ describe('practice item rendering helpers', () => {
   it('keeps markers inside tables and math out of FRQ part splitting', () => {
     const html = renderToStaticMarkup(
       renderFrqStem(
-        'Use **the table** and $g((a))$.\n\n| Label | Value |\n| --- | --- |\n| (a) | 2 |\n\n(a) Find $f(2)$. (b) Explain the result.',
+        'Use **the table** and $g((a))$.\n\n| Label | Value |\n| --- | --- |\n' +
+          '| (a) | 2 |\n\n(a) Find $f(2)$. (b) Explain the result.',
       ),
     );
 

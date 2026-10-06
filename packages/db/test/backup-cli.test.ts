@@ -100,9 +100,21 @@ describe('ayc restore CLI', () => {
     await writeFile(
       seedScript,
       `
-      import { getDb, ensureUser, recordAttempt, closeDb } from ${JSON.stringify(path.join(repoRoot, 'packages/db/dist/index.js'))};
+      import {
+        getDb,
+        ensureUser,
+        recordAttempt,
+        closeDb,
+      } from ${JSON.stringify(path.join(repoRoot, 'packages/db/dist/index.js'))};
       const user = await ensureUser('restore-test@local');
-      await recordAttempt({ userId: user.id, course: 'biology', topicId: '1.1', questionId: 'biology-1.1-q01', answer: 'C', correct: true });
+      await recordAttempt({
+        userId: user.id,
+        course: 'biology',
+        topicId: '1.1',
+        questionId: 'biology-1.1-q01',
+        answer: 'C',
+        correct: true,
+      });
       await closeDb();
       console.log('seeded');
     `,
