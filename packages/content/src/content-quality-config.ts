@@ -1,7 +1,8 @@
 export const CONTENT_QUALITY_THRESHOLDS = {
   longestCorrectOptionShare: 0.25,
   repeatedRationale: { minimumWords: 6, minimumQuestions: 3 },
-  repeatedLinkedStem: { minimumQuestions: 3 },
+  repeatedLinkedStem: { minimumQuestions: 3, minimumSkeletonTokens: 3 },
+  repeatedStimulusSequence: { minimumSets: 2 },
   tableSkeleton: { minimumStimuli: 3 },
   excessPrecision: { minimumSignificantDigits: 6 },
   copiedScoringNoteSentence: { minimumWords: 8, minimumQuestions: 2 },
@@ -38,6 +39,7 @@ export type ContentQualityRule =
   | 'ambiguous-integrand'
   | 'repeated-rationale'
   | 'repeated-linked-stem'
+  | 'repeated-stimulus-sequence'
   | 'table-skeleton'
   | 'excess-precision'
   | 'copied-scoring-note-sentence';

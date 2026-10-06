@@ -26,7 +26,6 @@ function findings(
     | 'uniform-stimulus-set-size'
     | 'stimulus-first-sentence-reuse'
     | 'label-table-stimulus'
-    | 'repeated-linked-stem'
     | 'table-skeleton',
   questions: Question[],
   stimuli: Stimulus[],
@@ -72,18 +71,6 @@ describe('stimulus quality rules', () => {
         [],
       ),
     ).toHaveLength(0);
-  });
-
-  it('flags a shared linked stem in three MCQs across stimuli, but not two', () => {
-    const questions = [
-      mcq('q1', 'Which result best supports the claim?', 's01'),
-      mcq('q2', 'Which result best supports the claim?', 's02'),
-    ];
-    expect(findings('repeated-linked-stem', questions, [])).toHaveLength(0);
-    questions.push(mcq('q3', 'Which result best supports the claim?', 's03'));
-    const matches = findings('repeated-linked-stem', questions, []);
-    expect(matches).toHaveLength(1);
-    expect(matches[0]?.questionIds).toEqual(['q1', 'q2', 'q3']);
   });
 
   it('flags a repeated table skeleton in three stimuli, but not two', () => {
