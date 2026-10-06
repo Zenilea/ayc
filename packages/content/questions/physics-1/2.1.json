@@ -255,25 +255,25 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) x_cm = (2*0 + 4*3 + 4*0)/10 = 1.2 m.",
+        "criterion": "(a) $x_{cm}=(2\\cdot0+4\\cdot3+4\\cdot0)/10=1.2\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
-            "My result is x_cm = (2*0 + 4*3 + 4*0)/10 = 1.2 m."
+            "The total mass is $10.0\\,\\text{kg}$; $x_{cm}=[2(0)+4(3.0)+4(0)]/10=1.2\\,\\text{m}$."
           ],
           "unacceptable": [
-            "x_cm = (2*0 + 4*3 + 4*0)/10 = 2.4 m."
+            "I average the three x positions without weighting and get $1.0\\,\\text{m}$; the 4 kg block at 3 m counts twice as much as the 2 kg block."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) y_cm = (2*0 + 4*0 + 4*5)/10 = 2.0 m.",
+        "criterion": "(b) $y_{cm}=(2\\cdot0+4\\cdot0+4\\cdot5)/10=2.0\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
-            "My result is y_cm = (2*0 + 4*0 + 4*5)/10 = 2.0 m."
+            "Only the block at $y=5.0\\,\\text{m}$ contributes: $y_{cm}=4(5.0)/10=2.0\\,\\text{m}$."
           ],
           "unacceptable": [
-            "y_cm = (2*0 + 4*0 + 4*5)/10 = 4 m."
+            "I divide the weighted y sum by 4 kg and get $5.0\\,\\text{m}$; the center of mass denominator must be the total 10 kg."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) States the center of mass need not coincide with any block (it is a weighted average position).",
         "scoringNotes": {
           "acceptable": [
-            "The center of mass can lie between the blocks (it is found by weighting each position by its mass)."
+            "The weighted position can fall between the block locations; it need not coincide with any one block."
           ],
           "unacceptable": [
-            "The center of mass must be at the location of one of the blocks."
+            "I require the center of mass to sit on one of the blocks; a weighted average of positions can fall in empty space."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(c) Gives a valid situation, such as describing the translational motion of the whole frame when internal details do not matter.",
         "scoringNotes": {
           "acceptable": [
-            "I would track the whole system’s center of mass when internal motion is irrelevant."
+            "For predicting the frame’s translation under external forces, I can track its center of mass without following each block separately."
           ],
           "unacceptable": [
-            "I would track the whole system’s center of mass when external motion is irrelevant."
+            "I use one center-of-mass point to describe the blocks’ internal motion; that hides how the three blocks move relative to the frame."
           ]
         }
       }
@@ -316,10 +316,10 @@
         "criterion": "(a) Identifies the spring force as internal and gravity or the normal force from the track as external.",
         "scoringNotes": {
           "acceptable": [
-            "The spring force is internal; gravity and the track force are external."
+            "The compressed spring pushes each cart internally; Earth’s gravity and the track’s normal force are external to the carts-plus-spring system."
           ],
           "unacceptable": [
-            "The spring force is external; gravity and the track force are external."
+            "I call the spring force external while the spring is inside the chosen carts-plus-spring boundary; forces between included parts are internal."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(a) States that only external forces affect the system's center of mass motion.",
         "scoringNotes": {
           "acceptable": [
-            "Only external forces change the system's center of mass motion."
+            "Only the net external force can change this system’s center-of-mass motion."
           ],
           "unacceptable": [
-            "Only internal forces change the system's center of mass motion."
+            "I count the equal-and-opposite spring forces as changing the whole system momentum; they cancel within the selected boundary."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) States the center of mass stays at rest.",
         "scoringNotes": {
           "acceptable": [
-            "The center of mass remains at rest."
+            "Gravity and the track normal cancel vertically, leaving zero net external horizontal force, so the center of mass stays at rest."
           ],
           "unacceptable": [
-            "The center of mass does not remain at rest."
+            "I say the center of mass moves left because the left cart moves left; the right cart’s motion balances it for equal masses."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(b) Justifies using zero net external force (gravity and normal force cancel).",
         "scoringNotes": {
           "acceptable": [
-            "My result is Using zero net external force (gravity and normal force cancel)."
+            "The upward normal and downward weight cancel, so the system has no net external force and its center of mass remains stationary."
           ],
           "unacceptable": [
-            "Using nonzero net external force (gravity and normal force cancel)."
+            "I include the spring’s internal push in the external-force sum; it does not accelerate the center of mass of carts plus spring."
           ]
         }
       },
@@ -364,10 +364,10 @@
         "criterion": "(c) Explains the spring is now outside the system, so its force is external and gives the left cart a nonzero net external force, so its velocity changes.",
         "scoringNotes": {
           "acceptable": [
-            "My result is The spring is now outside the system, so its force is external and gives the left cart a nonzero net external force, so its velocity changes."
+            "Once the spring is outside the left-cart system, it exerts an external force on that cart and changes its velocity."
           ],
           "unacceptable": [
-            "The spring is now outside the system, so its force is external and gives the right cart a nonzero net external force, so its velocity changes."
+            "I keep the spring force internal after excluding the spring from the boundary; it is external to the left-cart-only system."
           ]
         }
       }
