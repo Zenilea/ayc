@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ensureUser, mockExamById, topicSummaries } from '@ayc/db';
+import {
+  claimMockExam,
+  createMockExam,
+  ensureUser,
+  mockExamById,
+  saveMockExamAnswer,
+  topicSummaries,
+} from '@ayc/db';
+import { getQuestions } from '@ayc/content';
 import { POST as start } from '../src/app/api/mock-exams/route';
 import { POST as answer } from '../src/app/api/mock-exams/[id]/answers/route';
 import { POST as submit } from '../src/app/api/mock-exams/[id]/submit/route';
@@ -83,6 +91,37 @@ describe('mock exam routes', () => {
         0,
       ),
     ).toBe(1);
+  });
+
+  it('recovers a score from a legacy submitted exam when retried', async () => {
+    const userEmail = email();
+    const userRecord = await ensureUser(userEmail);
+    const question = (await getQuestions('biology', '1.1')).find(
+      (item) => item.kind === 'mcq' && item.answer,
+    )!;
+    const exam = await createMockExam({
+      userId: userRecord.id,
+      course: 'biology',
+      length: 'half',
+      questionIds: [question.id],
+      minutes: null,
+    });
+    await saveMockExamAnswer(
+      userRecord.id,
+      exam.id,
+      question.id,
+      question.answer!,
+    );
+    await claimMockExam(userRecord.id, exam.id);
+
+    const response = await submit(
+      request(`/api/mock-exams/${exam.id}/submit`, userEmail, {}),
+      { params: Promise.resolve({ id: exam.id }) },
+    );
+
+    expect(response.status).toBe(200);
+    expect((await mockExamById(userRecord.id, exam.id))?.correct).toBe(1);
+    expect(await topicSummaries(userRecord.id, 'biology')).toEqual([]);
   });
 
   it('hides another user’s exam and refuses answers after the deadline grace period', async () => {

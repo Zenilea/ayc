@@ -20,7 +20,8 @@ export async function POST(
   const user = await ensureUser(await identity(request));
   const exam = await mockExamById(user.id, id);
   if (!exam) return Response.json({ error: 'Exam not found' }, { status: 404 });
-  if (exam.submittedAt) return Response.json({ ok: true, submitted: true });
+  if (exam.submittedAt && exam.correct !== null)
+    return Response.json({ ok: true, submitted: true });
   const result = await finishMockExam(user.id, exam);
   if ('error' in result)
     return Response.json(
