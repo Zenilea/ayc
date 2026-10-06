@@ -32,3 +32,14 @@ flashcards:
   - id: "8.4-check"
     front: "What happens to fluid speed when flow passes through a smaller cross-section?"
     back: "For incompressible flow, speed increases so mass flow rate stays constant under $A_1 v_1 = A_2 v_2$."
+lesson:
+  explanation: |-
+    Conservation laws explain how fluid speed and pressure change as fluid flows. For steady incompressible flow, mass flow rate is conserved, giving the continuity equation $A_1v_1=A_2v_2$. A fluid moves faster through a narrower cross-section because the same volume must pass each section per second. This relation assumes density stays constant and flow is steady.
+
+    Bernoulli's equation relates pressure, speed, and height along a streamline for ideal steady flow: $P+\tfrac12\rho v^2+\rho gy=$ constant. A pressure difference can drive fluid flow, and changes in speed or height accompany changes in pressure. Torricelli's theorem, $v=\sqrt{2gh}$, estimates the speed of fluid leaving a hole a depth $h$ below a large open surface under ideal assumptions.
+
+    A garden hose's narrow nozzle sends water out faster because its area is smaller. A common misconception is that faster flow always means greater pressure; for ideal horizontal flow, Bernoulli predicts lower pressure where speed is higher. AP questions tend to ask you to apply continuity, compare pressure along a streamline, or derive a flow speed from height.
+  example:
+    prompt: "Water flows steadily through a horizontal pipe that narrows from area 4.0 cm² to 1.0 cm². If its speed in the wider section is 0.50 m/s, find its speed in the narrow section."
+    solution: |-
+      For steady incompressible flow, use $A_1v_1=A_2v_2$. Thus $v_2=A_1v_1/A_2=(4.0\ \text{cm}^2)(0.50\ \text{m/s})/(1.0\ \text{cm}^2)=2.0\ \text{m/s}$. The area units cancel because both measurements use cm². The speed rises by a factor of four as area falls by a factor of four, keeping the volume flow rate constant. This result assumes steady incompressible flow and no leak between sections. It gives the local speed, while the product of area and speed stays constant.

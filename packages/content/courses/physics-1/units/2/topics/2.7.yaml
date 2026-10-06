@@ -32,3 +32,14 @@ flashcards:
   - id: "2.7-check"
     front: "How do the static and kinetic coefficients usually compare for the same surfaces?"
     back: "The static friction coefficient is typically larger than the kinetic friction coefficient."
+lesson:
+  explanation: |-
+    Friction is a contact force parallel to the surfaces that resists their relative sliding or tendency to slide. Kinetic friction acts when surfaces slide, with magnitude $F_k=\mu_kN$ in the ideal model. Here $N$ is the normal force and $\mu_k$ depends on the pair of surfaces. Static friction acts before slipping and adjusts to match the needed force, up to $F_s\leq\mu_sN$. Its value is not automatically the maximum.
+
+    Find the normal force from forces perpendicular to the surface, then determine which friction model applies. On a level surface with no other vertical forces, $N=mg$. For an object at rest, static friction can exactly balance a small horizontal pull. Once the pull exceeds its maximum, sliding begins; kinetic friction then acts. The ideal model treats friction as independent of apparent contact area.
+
+    A book stays put on a tilted desk because static friction can adapt to the needed amount. A common misconception is that static friction always equals $\mu_sN$; it only reaches that value at impending slip. AP questions tend to ask whether an object slips, compare static and kinetic friction, or connect friction to acceleration.
+  example:
+    prompt: "A 10 kg crate rests on a level floor where $\\mu_s=0.40$. What is the maximum horizontal pull it can withstand without sliding? Use $g=10\\ \\text{m/s}^2$."
+    solution: |-
+      With no vertical acceleration, the normal force is $N=mg=(10\ \text{kg})(10\ \text{m/s}^2)=100\ \text{N}$. The maximum static friction is $F_{s,max}=\mu_sN=(0.40)(100\ \text{N})=40\ \text{N}$. Static friction can balance pulls up to 40 N. At exactly 40 N the crate is on the verge of slipping; a larger pull exceeds the static limit. The maximum pull has force units, newtons. A smaller pull is balanced by a smaller value of static friction.

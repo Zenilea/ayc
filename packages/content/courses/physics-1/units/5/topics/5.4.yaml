@@ -32,3 +32,14 @@ flashcards:
   - id: "5.4-check"
     front: "Why does moving mass farther from an axis increase rotational inertia?"
     back: "Each contribution depends on distance squared, as in $I = mr^2$."
+lesson:
+  explanation: |-
+    Rotational inertia $I$ measures how strongly a system resists angular acceleration about a selected axis. It depends on both the amount of mass and how far that mass lies from the axis. For point masses, $I=\sum m_ir_i^2$; moving mass farther away increases inertia because distance is squared. The rotational inertias of parts add when they rotate about the same axis. Its SI unit is $\text{kg}\,\text{m}^2$.
+
+    The same object can have different rotational inertia about different axes. For a rigid object, the parallel axis theorem gives $I=I_{cm}+Md^2$, where $d$ is the distance between a center-of-mass axis and a parallel axis. The center-of-mass axis has the least inertia among parallel axes. More rotational inertia means more torque is needed for the same angular acceleration.
+
+    A figure skater extending arms moves mass farther from the spin axis and increases rotational inertia. A common misconception is that inertia depends only on total mass. AP questions tend to compare mass distributions or use point masses and the parallel axis theorem to find $I$.
+  example:
+    prompt: "Two point masses, 2.0 kg at radius 0.50 m and 1.0 kg at radius 1.0 m, rotate about the same axis. Find their total rotational inertia."
+    solution: |-
+      For point masses, add each contribution $mr^2$. The first contributes $(2.0\ \text{kg})(0.50\ \text{m})^2=0.50\ \text{kg}\,\text{m}^2$. The second contributes $(1.0\ \text{kg})(1.0\ \text{m})^2=1.0\ \text{kg}\,\text{m}^2$. Thus $I=0.50+1.0=1.5\ \text{kg}\,\text{m}^2$. The second mass contributes more despite being smaller because it is farther from the axis. Rotational inertia is not determined by total mass alone. Moving the first mass outward would increase its contribution according to the square of its radius.

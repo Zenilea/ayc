@@ -31,3 +31,14 @@ flashcards:
   - id: "5.6-check"
     front: "What does zero net torque imply about angular acceleration?"
     back: "It is zero, so angular velocity stays constant."
+lesson:
+  explanation: |-
+    For a rigid object rotating about a fixed axis, Newton's second law for rotation is $\sum\tau=I\alpha$. Net torque causes angular acceleration; rotational inertia measures resistance to that change. The angular acceleration points in the direction of net torque under the chosen sign convention. When net torque is zero, angular velocity remains constant. This equation is the rotational counterpart of $\sum F=ma$.
+
+    Draw a force diagram, choose an axis, compute each force's torque with its sign, and use the rotational equation. If the object also translates, analyze its center-of-mass motion separately with $\sum F=ma$. For rolling or other constrained motion, the two equations may be linked by a geometric relationship. Check that all torques use the same axis and units.
+
+    A stronger push on a door creates more angular acceleration, while a heavier door or mass farther from the hinge resists it. A common misconception is that torque alone determines angular acceleration; $I$ matters too. AP questions tend to ask for angular acceleration or an unknown torque from a rotational free-body diagram.
+  example:
+    prompt: "A disk has rotational inertia 2.0 kg m² and experiences net torque 6.0 N m. Find its angular acceleration."
+    solution: |-
+      Apply $\sum\tau=I\alpha$. Therefore $\alpha=\sum\tau/I=(6.0\ \text{N}\,\text{m})/(2.0\ \text{kg}\,\text{m}^2)=3.0\ \text{rad/s}^2$. The angular acceleration points in the direction of the net torque. A greater rotational inertia under the same torque would produce a smaller angular acceleration. Units simplify to inverse seconds squared, conventionally written radians per second squared. The rotational inertia is constant for this disk, so the net torque produces a constant angular acceleration in this fixed-axis model.

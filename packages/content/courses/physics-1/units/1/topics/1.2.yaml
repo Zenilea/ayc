@@ -33,3 +33,16 @@ flashcards:
   - id: "1.2-check"
     front: "What do averages over shorter time intervals approach?"
     back: "As an interval becomes very short, average velocity or acceleration approaches its instantaneous value."
+lesson:
+  explanation: |-
+    Model an object as a point when its size and rotation do not matter to the motion question. Its position $x$ is measured from an origin. Displacement is the change in position, $\Delta x=x_f-x_i$, so it includes direction. Average velocity is displacement divided by elapsed time, $\bar v=\Delta x/\Delta t$. Average acceleration is the change in velocity divided by elapsed time, $\bar a=\Delta v/\Delta t$. Velocity and acceleration are vectors, even when motion stays on one line.
+
+    An object accelerates whenever its velocity changes. That can mean speeding up, slowing down, or changing direction at the same speed. The sign of acceleration alone does not tell you whether speed rises: compare the directions of velocity and acceleration. If they point the same way, speed increases; if opposite, speed decreases. Units help keep the quantities distinct: velocity uses meters per second and acceleration uses meters per second squared.
+
+    Imagine a car moving east while braking. Its velocity points east, but its acceleration points west, so its speed decreases. A common misconception is that acceleration means “going faster”; turning at steady speed also changes velocity. AP questions tend to ask you to calculate average velocity or acceleration from before-and-after information and interpret signs or motion descriptions.
+  example:
+    prompt: "A cart moves from $x_i=2.0\\ \\text{m}$ to $x_f=14.0\\ \\text{m}$ in 4.0 s. It then reverses direction and reaches velocity $-3.0\\ \\text{m/s}$ after starting that interval at $+5.0\\ \\text{m/s}$. Find its average velocity for the first interval and average acceleration for the second interval if it lasts 2.0 s."
+    solution: |-
+      For the first interval, displacement is $\Delta x=14.0-2.0=12.0\ \text{m}$. Divide by 4.0 s: $\bar v=12.0/4.0=+3.0\ \text{m/s}$. The positive sign indicates motion in the positive direction.
+
+      For the second interval, change in velocity is $\Delta v=-3.0-(+5.0)=-8.0\ \text{m/s}$. Divide by 2.0 s: $\bar a=-8.0/2.0=-4.0\ \text{m/s}^2$. The acceleration points opposite the positive direction. The units follow from velocity divided by time. This average applies to each interval separately.

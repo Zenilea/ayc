@@ -33,3 +33,14 @@ flashcards:
   - id: "6.5-check"
     front: "Why include both translational and rotational kinetic energy for rolling?"
     back: "The system moves forward and rotates, so it has both forms of kinetic energy."
+lesson:
+  explanation: |-
+    A rolling object can translate as its center of mass moves and rotate about that center. Its total kinetic energy is $K=\tfrac12Mv_{cm}^2+\tfrac12I_{cm}\omega^2$. For rolling without slipping on a stationary surface, $v_{cm}=R\omega$, linking translation and rotation. Static friction can provide torque without dissipating mechanical energy at the contact point in ideal rolling.
+
+    If the object slips, the speed and angular speed are not linked by $v=R\omega$. Kinetic friction acts against relative sliding and transforms mechanical energy into thermal energy. Separate the translational and rotational parts, then use the rolling constraint only when no slipping occurs. Different shapes with the same mass and radius can roll differently because their rotational inertias differ.
+
+    A bicycle tire rolling without skidding has a point of contact momentarily at rest relative to the ground. A common misconception is that rolling friction always removes energy; ideal static friction in pure rolling need not. AP questions tend to ask for the energy or motion of rolling objects and distinguish rolling from slipping.
+  example:
+    prompt: "A solid cylinder of mass 2.0 kg and radius 0.20 m rolls without slipping at 3.0 m/s. Its rotational inertia is $I=\\tfrac12MR^2$. Find its total kinetic energy."
+    solution: |-
+      Translational energy is $K_{trans}=\tfrac12Mv^2=\tfrac12(2.0\ \text{kg})(3.0\ \text{m/s})^2=9.0\ \text{J}$. First find $I=\tfrac12(2.0\ \text{kg})(0.20\ \text{m})^2=0.040\ \text{kg}\,\text{m}^2$. No slipping gives $\omega=v/R=(3.0\ \text{m/s})/(0.20\ \text{m})=15\ \text{rad/s}$. Then $K_{rot}=\tfrac12I\omega^2=\tfrac12(0.040\ \text{kg}\,\text{m}^2)(15\ \text{rad/s})^2=4.5\ \text{J}$. Total energy is $13.5\ \text{J}$. Both terms matter because the cylinder’s center moves while each part also rotates about that center. The no-slip constraint links the speeds but leaves both energy contributions present. Each energy term describes different motion, so both contribute to the total.

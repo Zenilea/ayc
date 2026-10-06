@@ -31,3 +31,14 @@ flashcards:
   - id: "7.3-check"
     front: "What can be read from an SHM position-time graph?"
     back: "The amplitude, period, and how displacement changes over the cycle."
+lesson:
+  explanation: |-
+    In simple harmonic motion, displacement changes sinusoidally with time. A common model is $x=A\cos(\omega t+\phi)$, where amplitude $A$ is the maximum displacement, angular frequency $\omega=2\pi f$, and phase $\phi$ sets the starting point in the cycle. Velocity is greatest in magnitude at equilibrium and zero at the turning points. Acceleration points toward equilibrium and is greatest in magnitude at the turning points.
+
+    Position, velocity, and acceleration graphs are shifted relative to one another. Since velocity is the rate of change of position, it is zero where position reaches an extreme. Since acceleration is proportional to negative displacement, acceleration and position have opposite signs. In ideal SHM, changing amplitude changes the maximum speed and acceleration but not period.
+
+    A pendulum's position and velocity take turns reaching their largest values during a cycle. A common misconception is that velocity peaks where displacement peaks; at a turning point, the oscillator momentarily stops. AP questions often ask you to interpret phase, sketch graphs, or determine signs and extrema at a stated time or position.
+  example:
+    prompt: "An oscillator follows $x=0.20\\cos(\\pi t)$ m. Find its amplitude, angular frequency, and velocity at $t=0.50$ s."
+    solution: |-
+      Compare with $x=A\cos(\omega t)$: amplitude is $A=0.20\ \text{m}$ and angular frequency is $\omega=\pi\ \text{rad/s}$. Velocity is $v=dx/dt=-A\omega\sin(\omega t)$. At $t=0.50\ \text{s}$, $\omega t=\pi/2$, so $v=-(0.20)(\pi)(1)=-0.63\ \text{m/s}$ to two significant figures. The negative sign means it is moving toward negative displacement. The derivative introduces radians per second, and the sine factor is dimensionless. The oscillator is moving left at this instant, toward equilibrium.

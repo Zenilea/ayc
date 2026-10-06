@@ -32,3 +32,14 @@ flashcards:
   - id: "6.4-check"
     front: "Why can angular momentum remain constant during internal interactions?"
     back: "With zero net external torque, internal interactions do not change the system's total angular momentum."
+lesson:
+  explanation: |-
+    A system's angular momentum stays constant when its net external torque about the chosen axis is zero: $L_i=L_f$. Angular momentum can be transferred between parts of the system by internal interactions, but those transfers cancel in the total. If an external torque acts, it changes the system's total angular momentum. Always state the axis because angular momentum and torque are defined relative to it.
+
+    For a rotating rigid object with $L=I\omega$, conservation gives $I_i\omega_i=I_f\omega_f$ when external torque is negligible. If the rotational inertia decreases, angular speed increases to keep angular momentum constant. If the system expands its mass outward, the rotation slows. Energy need not stay constant during this process because internal work can change rotational kinetic energy.
+
+    A skater pulling in their arms spins faster as their rotational inertia decreases. A common misconception is that faster spin means angular momentum increased; it can instead reflect mass moving closer to the axis. AP questions often ask you to predict angular speed after a shape or mass distribution changes.
+  example:
+    prompt: "A skater has rotational inertia 4.0 kg m² and angular speed 2.0 rad/s, then pulls in their arms so $I=2.0$ kg m². Find the new angular speed if external torque is negligible."
+    solution: |-
+      Conserve angular momentum: $I_i\omega_i=I_f\omega_f$. Thus $(4.0\ \text{kg}\,\text{m}^2)(2.0\ \text{rad/s})=(2.0\ \text{kg}\,\text{m}^2)\omega_f$. Solving gives $\omega_f=8.0\ \text{rad/s}$. The rotational inertia is halved, so angular speed doubles. The result assumes negligible external torque about the spin axis; angular momentum remains 8.0 kg m²/s. The skater’s angular speed increases because the same angular momentum is carried by a smaller rotational inertia. This does not imply that energy is conserved.

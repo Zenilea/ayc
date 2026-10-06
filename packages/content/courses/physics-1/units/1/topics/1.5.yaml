@@ -32,3 +32,14 @@ flashcards:
   - id: "1.5-check"
     front: "Why can projectile motion be split into two independent parts?"
     back: "The horizontal and vertical components are perpendicular and can be analyzed separately while sharing the same time."
+lesson:
+  explanation: |-
+    A vector in two dimensions has horizontal and vertical components. Choose perpendicular $x$ and $y$ axes, then use trigonometry to split a vector of magnitude $A$ at angle $\theta$ from the positive horizontal axis: $A_x=A\cos\theta$ and $A_y=A\sin\theta$. The components add back to the original vector. Keep track of signs from the quadrant; sine and cosine give components, not new magnitudes.
+
+    For projectile motion, analyze horizontal and vertical motion separately but use the same time. Ignoring air resistance, horizontal acceleration is zero and vertical acceleration is downward at about $10\ \text{m/s}^2$. The horizontal velocity stays constant, while gravity changes the vertical velocity. A projectile launched upward and returning to its launch height has symmetric vertical motion, though its horizontal position continues changing.
+
+    Think of a ball rolling off a table: it keeps moving forward while falling, so its path curves. A common misconception is that forward motion causes the fall; gravity changes only the vertical component. AP questions tend to ask you to resolve vectors or combine component equations to find a projectile's time, range, or velocity.
+  example:
+    prompt: "A ball rolls horizontally from a 1.25 m high table at 4.0 m/s. Using $g=10\\ \\text{m/s}^2$, find its time to fall and horizontal range."
+    solution: |-
+      Set the launch point as $y=0$ with upward positive, so the floor is at $-1.25\ \text{m}$ and $a_y=-10\ \text{m/s}^2$. Use $\Delta y=v_{0y}t+\tfrac12a_yt^2$: $-1.25=0-5t^2$, giving $t^2=0.25\ \text{s}^2$ and $t=0.50\ \text{s}$. Take the positive time. Horizontally, $a_x=0$, so $\Delta x=v_xt=(4.0\ \text{m/s})(0.50\ \text{s})=2.0\ \text{m}$. It lands 2.0 m from the table edge. With no horizontal acceleration, the ball keeps moving forward until it reaches the ground.

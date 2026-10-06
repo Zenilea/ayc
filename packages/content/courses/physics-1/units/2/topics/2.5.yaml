@@ -30,3 +30,14 @@ flashcards:
   - id: "2.5-check"
     front: "What determines acceleration in a force analysis?"
     back: "The vector sum of the external forces and the system's mass, through $\\sum F = ma$."
+lesson:
+  explanation: |-
+    Newton's second law relates the net external force on a system to its acceleration: $\sum \vec F=m\vec a$. The net force is the vector sum of all external forces, not one selected force. For a fixed mass, acceleration points in the direction of the net force; increasing the net force increases acceleration, while increasing mass for the same force decreases it. Components are useful when forces point in different directions.
+
+    Start with a free-body diagram, choose axes, and write $\sum F_x=ma_x$ and $\sum F_y=ma_y$. If the object accelerates vertically, its normal force need not equal its weight. For a multi-object system, internal forces cancel in the total, and only the net external force changes center-of-mass motion. Units provide a check: a newton is a kilogram meter per second squared.
+
+    Pushing an empty shopping cart and a loaded one with the same force illustrates the role of mass: the lighter cart accelerates more. A common misconception is that the largest individual force sets acceleration; the net force does. AP questions tend to ask you to infer acceleration from a force diagram or determine an unknown force from motion.
+  example:
+    prompt: "A 4.0 kg sled is pulled horizontally with 18 N while friction exerts 6.0 N backward. Find its acceleration."
+    solution: |-
+      Take the pull direction as positive. The net horizontal force is $\sum F_x=18\ \text{N}-6.0\ \text{N}=12\ \text{N}$. Apply Newton's second law: $a=\sum F_x/m=12\ \text{N}/4.0\ \text{kg}=3.0\ \text{m/s}^2$. The acceleration is forward, in the direction of the net force. Vertically, normal force and weight balance, so there is no vertical acceleration. The units $\text{N}/\text{kg}$ equal $\text{m/s}^2$. This is the sled’s net acceleration in the horizontal direction.
