@@ -61,24 +61,34 @@ export default async function SearchPage({
                 {group.title}
               </h2>
               <ul className="space-y-2">
-                {group.results.map((result) => (
-                  <li
-                    key={`${result.kind}:${result.href}:${result.matchingText}`}
-                  >
-                    <Link
-                      href={result.href}
-                      className="block min-h-12 rounded-panel border border-line bg-paper p-4 hover:border-ink"
-                    >
-                      <span className="font-semibold">{result.title}</span>
-                      <span className="ml-2 text-sm text-muted">
-                        {result.courseTitle}
-                      </span>
-                      <span className="mt-1 block text-sm leading-6 text-muted">
-                        {result.matchingText}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {group.results.map((result, index) => {
+                  const id = `search-${group.kind}-${index}`;
+                  return (
+                    <li key={`${result.kind}:${result.href}:${index}`}>
+                      <Link
+                        href={result.href}
+                        aria-labelledby={`${id}-title`}
+                        aria-describedby={`${id}-details`}
+                        className="block min-h-12 rounded-panel border border-line bg-paper p-4 hover:border-ink"
+                      >
+                        <span id={`${id}-title`} className="font-semibold">
+                          {result.title}
+                          {result.kind === 'flashcard' && (
+                            <>: {result.matchingCount} matching cards</>
+                          )}
+                        </span>
+                        <span
+                          id={`${id}-details`}
+                          className="mt-1 block text-sm leading-6 text-muted"
+                        >
+                          {result.courseTitle}
+                          {result.unitTitle && `, ${result.unitTitle}`}.{' '}
+                          {result.matchingText}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}

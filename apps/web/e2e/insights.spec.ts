@@ -30,6 +30,9 @@ test('an answer appears in insights, the four-course plan, and topic search', as
   await page.getByRole('button', { name: 'Go' }).click();
   await expect(page).toHaveURL(/\/search\?q=/);
   await expect(
-    page.getByRole('link', { name: /Interaction of Heredity and Environment/ }),
+    page.getByRole('region', { name: 'Topics' }).getByRole('link', {
+      name: 'Interaction of Heredity and Environment',
+      exact: true,
+    }),
   ).toBeVisible();
 });

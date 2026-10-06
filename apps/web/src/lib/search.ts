@@ -12,14 +12,17 @@ export type SearchKind =
 export type SearchEntry = {
   courseSlug: string;
   courseTitle: string;
+  unitTitle?: string;
   title: string;
   kind: SearchKind;
   text: string[];
+  cardTexts?: string[];
   href: string;
 };
 export type SearchResult = SearchEntry & {
   score: number;
   matchingText: string;
+  matchingCount?: number;
 };
 
 function termsOf(query: string): string[] {
@@ -49,7 +52,7 @@ export function searchEntries(
 ): SearchResult[] {
   const terms = termsOf(query);
   if (!terms.length) return [];
-  return entries
+  const ranked = entries
     .flatMap((entry) => {
       const searchable = [entry.title, ...entry.text]
         .join(' ')
@@ -57,11 +60,19 @@ export function searchEntries(
       if (!terms.every((term) => searchable.includes(term))) return [];
       const title = entry.title.toLocaleLowerCase();
       const titleHits = terms.filter((term) => title.includes(term)).length;
+      const matchingCount = entry.cardTexts?.filter((cardText) =>
+        terms.every((term) => cardText.toLocaleLowerCase().includes(term)),
+      ).length;
       return [
         {
           ...entry,
           score: titleHits,
           matchingText: matchingSnippet(entry, terms),
+          ...(entry.cardTexts
+            ? {
+                matchingCount: matchingCount || entry.cardTexts.length,
+              }
+            : {}),
         },
       ];
     })
@@ -71,6 +82,14 @@ export function searchEntries(
         a.courseTitle.localeCompare(b.courseTitle) ||
         a.title.localeCompare(b.title),
     );
+  const seenDecks = new Set<string>();
+  return ranked.filter((result) => {
+    if (result.kind !== 'lesson' && result.kind !== 'flashcard') return true;
+    const key = `${result.kind}:${result.courseSlug}:${result.href}`;
+    if (seenDecks.has(key)) return false;
+    seenDecks.add(key);
+    return true;
+  });
 }
 
 function topicPath(course: Course, topic: Topic) {
@@ -88,6 +107,7 @@ function topicEntries(course: Course, topic: Topic): SearchEntry[] {
     {
       courseSlug: course.slug,
       courseTitle: course.title,
+      unitTitle: unit?.title,
       title: topic.title,
       kind: 'topic',
       text: [...context, ...topic.objectives, ...topic.keyIdeas],
@@ -98,19 +118,23 @@ function topicEntries(course: Course, topic: Topic): SearchEntry[] {
     entries.push({
       courseSlug: course.slug,
       courseTitle: course.title,
-      title: `${topic.id} ${topic.title} lesson`,
+      unitTitle: unit?.title,
+      title: `${topic.title} lesson`,
       kind: 'lesson',
       text: [...context, topic.lesson.explanation, topic.lesson.example.prompt],
       href,
     });
   }
-  for (const card of topic.flashcards ?? []) {
+  const cards = topic.flashcards ?? [];
+  if (cards.length > 0) {
     entries.push({
       courseSlug: course.slug,
       courseTitle: course.title,
-      title: `${topic.id} ${topic.title} flashcard`,
+      unitTitle: unit?.title,
+      title: `${topic.title} flashcards`,
       kind: 'flashcard',
-      text: [...context, card.front],
+      text: [...cards.map((card) => card.front), ...context],
+      cardTexts: cards.map((card) => card.front),
       href: `${href}/flashcards`,
     });
   }
