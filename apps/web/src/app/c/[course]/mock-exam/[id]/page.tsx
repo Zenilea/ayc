@@ -304,7 +304,11 @@ export default async function MockExamReportPage({
                   <p className="mt-4">Grading Section II...</p>
                 ) : (
                   <div className="mt-4">
-                    <p className="mb-3">Not graded yet</p>
+                    <p className="mb-3">
+                      {grade?.status === 'failed'
+                        ? grade.error
+                        : 'Not graded yet'}
+                    </p>
                     <MockExamGradeRetry
                       examId={exam.id}
                       questionId={questionId}

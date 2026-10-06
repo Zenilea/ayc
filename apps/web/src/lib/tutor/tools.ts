@@ -7,9 +7,9 @@ import {
   unitOf,
 } from '@ayc/content';
 import {
-  countFrqGradesSince,
   latestAttempts,
   logMisconception,
+  reserveAiBudget,
   saveFrqGrade,
   type AycDb,
 } from '@ayc/db';
@@ -349,15 +349,16 @@ export const TOOLS: ToolSpec[] = [
       }
       try {
         if (
-          (await countFrqGradesSince(
+          !(await reserveAiBudget(
             context.userId,
-            new Date(Date.now() - 24 * 60 * 60 * 1000),
+            'grade',
+            1,
+            new Date(),
             context.db,
-          )) >= 40
+          ))
         ) {
           return json({
-            error:
-              'The daily limit of 40 AI grades has been reached. Try again tomorrow.',
+            error: 'Daily grading limit reached. Retry tomorrow.',
           });
         }
         const grade = await gradeFrq({

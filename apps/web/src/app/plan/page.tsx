@@ -3,7 +3,13 @@ import { loadCourses } from '@ayc/content';
 import { ensureUser, queueCounts } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { buildCourseSchedule } from '@/lib/plan';
+import {
+  buildCourseSchedule,
+  FLASHCARDS_PER_ESTIMATE,
+  groupPlanItemsByDate,
+  MINUTES_PER_REVIEW_QUESTION,
+  MINUTES_PER_TEN_FLASHCARDS,
+} from '@/lib/plan';
 import { loadStudyState } from '@/lib/study-state';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +57,11 @@ export default async function PlanPage() {
             detail: 'Study today’s new cards and scheduled reviews',
             href: `/c/${course.slug}/flashcards`,
             kind: 'Flashcards',
+            estimatedMinutes: Math.ceil(
+              ((cardQueue.dueCount + cardQueue.newCount) /
+                FLASHCARDS_PER_ESTIMATE) *
+                MINUTES_PER_TEN_FLASHCARDS,
+            ),
           });
         return scheduled;
       }),
@@ -64,6 +75,7 @@ export default async function PlanPage() {
       detail: 'Questions ready now',
       href: '/review',
       kind: 'Review',
+      estimatedMinutes: queue.due * MINUTES_PER_REVIEW_QUESTION,
     });
   items.push(...courseItems.flat());
   const visible = items
@@ -113,26 +125,47 @@ function PlanSection({
     <section className="mb-8" aria-label={title}>
       <h2 className="mb-4 font-display text-2xl font-extrabold">{title}</h2>
       {items.length ? (
-        <ul className="space-y-2">
-          {items.map((item, index) => (
-            <li key={`${item.kind}/${item.course}/${item.title}/${index}`}>
-              <Link
-                href={item.href}
-                className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-3 hover:border-ink"
-              >
-                <span>
-                  <span className="font-semibold">{item.title}</span>
-                  <span className="mt-1 block text-sm text-muted">
-                    {item.course} · {item.detail}
-                  </span>
-                </span>
-                <span className="text-sm font-semibold text-muted">
-                  {item.kind} · {humanDate(item.date)}
-                </span>
-              </Link>
-            </li>
+        <div className="space-y-6">
+          {groupPlanItemsByDate(items).map((day) => (
+            <section
+              key={day.date.toISOString()}
+              aria-label={humanDate(day.date)}
+            >
+              {title !== 'Today' && (
+                <h3 className="mb-2 font-semibold">
+                  {humanDate(day.date)} · {day.estimatedMinutes} min
+                </h3>
+              )}
+              {title === 'Today' && (
+                <p className="mb-2 text-sm text-muted">
+                  Estimated study time: {day.estimatedMinutes} min
+                </p>
+              )}
+              <ul className="space-y-2">
+                {day.items.map((item, index) => (
+                  <li
+                    key={`${item.kind}/${item.course}/${item.title}/${index}`}
+                  >
+                    <Link
+                      href={item.href}
+                      className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-3 hover:border-ink"
+                    >
+                      <span>
+                        <span className="font-semibold">{item.title}</span>
+                        <span className="mt-1 block text-sm text-muted">
+                          {item.course} · {item.detail}
+                        </span>
+                      </span>
+                      <span className="text-sm font-semibold text-muted">
+                        {item.kind} · {item.estimatedMinutes} min
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       ) : (
         <p className="rounded-panel border border-line bg-paper p-4 text-muted">
           {empty}

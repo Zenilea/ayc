@@ -1,8 +1,10 @@
-import { saveFrqMockGrade, type MockExam } from '@ayc/db';
+import { reserveAiBudget, saveFrqMockGrade, type MockExam } from '@ayc/db';
 import { gradeFrq, type FrqGrade, type GradeFrqInput } from '@/lib/grading';
 import { loadMockBank } from '@/lib/mock-exam';
 
 const MAX_GRADING_CONCURRENCY = 2;
+export const DAILY_GRADING_LIMIT_MESSAGE =
+  'Daily grading limit reached. Retry tomorrow.';
 
 function gradingErrorMessage(error: unknown, answer: string): string {
   const message = error instanceof Error ? error.message : 'Unknown error';
@@ -18,6 +20,7 @@ export async function gradeMockFrqs(
   exam: MockExam,
   onlyId?: string,
   grader: (input: GradeFrqInput) => Promise<FrqGrade> = gradeFrq,
+  now = new Date(),
 ) {
   const bank = await loadMockBank(exam.course);
   if (!bank) return;
@@ -44,6 +47,13 @@ export async function gradeMockFrqs(
           max: question.rubric.reduce((sum, item) => sum + item.points, 0),
           summary: 'No answer was submitted for this question.',
           model: 'none',
+        });
+        continue;
+      }
+      if (!(await reserveAiBudget(exam.userId, 'grade', 1, now))) {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
+          status: 'failed',
+          error: DAILY_GRADING_LIMIT_MESSAGE,
         });
         continue;
       }

@@ -28,6 +28,27 @@ export const users = pgTable('users', {
     .notNull()
     .defaultNow(),
 });
+export const aiUsageBudgets = pgTable(
+  'ai_usage_budgets',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    windowStartedAt: timestamp('window_started_at', {
+      withTimezone: true,
+    }).notNull(),
+    used: integer('used').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.kind] }),
+    check(
+      'ai_usage_budgets_kind_check',
+      sql`${table.kind} in ('grade', 'tutor')`,
+    ),
+    check('ai_usage_budgets_used_check', sql`${table.used} >= 0`),
+  ],
+);
 export const topicProgress = pgTable(
   'topic_progress',
   {

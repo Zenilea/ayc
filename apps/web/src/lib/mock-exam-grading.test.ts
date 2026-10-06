@@ -3,6 +3,7 @@ import {
   createMockExam,
   claimFrqMockGradeRetry,
   ensureUser,
+  reserveAiBudget,
   mockExamById,
   saveFrqMockAnswer,
   startFrqSection,
@@ -114,5 +115,94 @@ describe('mock exam FRQ grading', () => {
       model: 'stub',
       total: 0,
     });
+  });
+
+  it('grades only the mock responses that fit and retries the rest next day', async () => {
+    const course = await getCourse('biology');
+    const bank = course && (await getQuestionBank(course));
+    const questions = bank?.all
+      .filter((item) => item.kind === 'frq')
+      .slice(0, 6);
+    expect(questions).toHaveLength(6);
+    const user = await ensureUser(`mock-budget-${crypto.randomUUID()}@test`);
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'full',
+      questionIds: [],
+      frqQuestionIds: questions!.map((question) => question.id),
+      minutes: null,
+      frqMinutes: 90,
+    });
+    await startFrqSection(user.id, exam.id);
+    for (const [index, question] of questions!.entries()) {
+      await saveFrqMockAnswer(
+        user.id,
+        exam.id,
+        question.id,
+        `Response ${index + 1}.`,
+        index + 1,
+      );
+    }
+    await finishMockExam(user.id, exam);
+    const now = new Date('2026-10-06T12:00:00.000Z');
+    const previousWindow = new Date(now.getTime() - 1_000);
+    expect(await reserveAiBudget(user.id, 'grade', 38, previousWindow)).toBe(
+      true,
+    );
+
+    const grader = vi.fn(async () => ({
+      criteria: [],
+      total: 0,
+      max: 0,
+      summary: 'Add a detail.',
+      model: 'test',
+    }));
+    await gradeMockFrqs(
+      (await mockExamById(user.id, exam.id))!,
+      undefined,
+      grader,
+      now,
+    );
+    const graded = (await mockExamById(user.id, exam.id))!;
+    expect(grader).toHaveBeenCalledTimes(2);
+    expect(
+      Object.values(graded.frqGrades).filter(
+        (grade) => grade.status === 'graded',
+      ),
+    ).toHaveLength(2);
+    expect(
+      Object.values(graded.frqGrades).filter(
+        (grade) => grade.status === 'failed',
+      ),
+    ).toHaveLength(4);
+    expect(
+      Object.values(graded.frqGrades)
+        .filter((grade) => grade.status === 'failed')
+        .every(
+          (grade) =>
+            grade.status === 'failed' &&
+            grade.error === 'Daily grading limit reached. Retry tomorrow.',
+        ),
+    ).toBe(true);
+
+    const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000 + 1);
+    for (const question of questions!) {
+      if (graded.frqGrades[question.id]?.status !== 'failed') continue;
+      const retry = await claimFrqMockGradeRetry(
+        user.id,
+        exam.id,
+        question.id,
+        tomorrow,
+      );
+      await gradeMockFrqs(retry!, question.id, grader, tomorrow);
+    }
+    const retried = (await mockExamById(user.id, exam.id))!;
+    expect(
+      Object.values(retried.frqGrades).every(
+        (grade) => grade.status === 'graded',
+      ),
+    ).toBe(true);
+    expect(grader).toHaveBeenCalledTimes(6);
   });
 });

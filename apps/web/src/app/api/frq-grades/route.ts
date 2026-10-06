@@ -1,9 +1,9 @@
 import {
-  countFrqGradesSince,
   ensureUser,
   getAttemptForUser,
   getDb,
   getFrqGrade,
+  reserveAiBudget,
   saveFrqGrade,
 } from '@ayc/db';
 import { getQuestions } from '@ayc/content';
@@ -17,7 +17,6 @@ import {
 import { NextRequest } from 'next/server';
 import { frqGradeRequestSchema } from '@/lib/api-schemas';
 
-const DAILY_CAP = 40;
 const ANSWER_LIMIT = 8000;
 const userGradeLocks = new Map<string, Promise<void>>();
 
@@ -93,18 +92,9 @@ export async function POST(request: NextRequest) {
         { grade: existing, answerTruncated: answer.length > ANSWER_LIMIT },
         { status: 200 },
       );
-    if (
-      (await countFrqGradesSince(
-        user.id,
-        new Date(Date.now() - 24 * 60 * 60 * 1000),
-        db,
-      )) >= DAILY_CAP
-    ) {
+    if (!(await reserveAiBudget(user.id, 'grade', 1, new Date(), db))) {
       return Response.json(
-        {
-          error:
-            'You have reached today’s limit of 40 AI grades. Try again tomorrow.',
-        },
+        { error: 'Daily grading limit reached. Retry tomorrow.' },
         { status: 429 },
       );
     }

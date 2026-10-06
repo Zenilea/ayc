@@ -39,6 +39,7 @@ describe('PGlite database', () => {
       sql`select tablename from pg_tables where schemaname = 'public'`,
     );
     expect(tables.rows.map((row) => row.tablename).sort()).toEqual([
+      'ai_usage_budgets',
       'attempts',
       'content_flags',
       'curation_queue',

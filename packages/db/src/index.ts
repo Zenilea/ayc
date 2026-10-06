@@ -205,4 +205,5 @@ export * from './review.js';
 export * from './activity.js';
 export * from './mock-exams.js';
 export * from './grades.js';
+export * from './ai-budget.js';
 export * from './flashcards.js';

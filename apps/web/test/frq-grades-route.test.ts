@@ -4,6 +4,7 @@ import {
   ensureUser,
   getDb,
   recordAttempt,
+  reserveAiBudget,
   saveFrqGrade,
   schema,
 } from '@ayc/db';
@@ -116,27 +117,12 @@ describe('POST /api/frq-grades', () => {
 
   it('enforces the rolling daily cap', async () => {
     const user = await ensureUser('dev@local');
-    for (let index = 0; index < 40; index += 1) {
-      const attempt = await recordAttempt({
-        userId: user.id,
-        course: 'psychology',
-        topicId: '1.1',
-        questionId: frqId,
-        answer: 'Answer',
-      });
-      await saveFrqGrade({
-        attemptId: attempt.id,
-        userId: user.id,
-        model: 'mock',
-        criteria: [],
-        total: 0,
-        max: 0,
-        summary: '',
-      });
-    }
+    expect(await reserveAiBudget(user.id, 'grade', 40)).toBe(true);
     const current = await myAttempt();
     const response = await POST(post(current.id));
     expect(response.status).toBe(429);
-    expect((await response.json()).error).toContain('40 AI grades');
+    expect((await response.json()).error).toBe(
+      'Daily grading limit reached. Retry tomorrow.',
+    );
   });
 });

@@ -3,6 +3,7 @@ import {
   ensureUser,
   getUserThread,
   openThread,
+  reserveAiBudget,
   recordMessage,
   threadHistory,
   touchThread,
@@ -144,6 +145,13 @@ export async function POST(request: NextRequest) {
   ]
     .filter(Boolean)
     .join('\n\n');
+
+  if (!(await reserveAiBudget(user.id, 'tutor'))) {
+    return Response.json(
+      { error: 'Daily tutor limit reached. Retry tomorrow.' },
+      { status: 429 },
+    );
+  }
 
   const abort = new AbortController();
   const abortRequest = () => abort.abort(request.signal.reason);

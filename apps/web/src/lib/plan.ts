@@ -8,6 +8,12 @@ export type PlanTopic = {
 };
 
 export type PlannedTopic = PlanTopic & { suggestedDay: number };
+export const MAX_TOPICS_PER_COURSE_PER_DAY = 2;
+export const MINUTES_PER_TOPIC = 20;
+export const MINUTES_PER_TEN_FLASHCARDS = 8;
+export const MINUTES_PER_MOCK_EXAM = 90;
+export const MINUTES_PER_REVIEW_QUESTION = 4;
+export const FLASHCARDS_PER_ESTIMATE = 10;
 export type CoursePlan = {
   daysLeft: number;
   mastered: number;
@@ -34,7 +40,25 @@ export type ScheduledPlanItem = {
   detail: string;
   href: string;
   kind: 'Learn' | 'Mock exam' | 'Flashcards' | 'Review';
+  estimatedMinutes: number;
 };
+
+export function groupPlanItemsByDate(items: readonly ScheduledPlanItem[]) {
+  const days = new Map<string, { date: Date; items: ScheduledPlanItem[] }>();
+  for (const item of items) {
+    const key = `${item.date.getFullYear()}-${item.date.getMonth()}-${item.date.getDate()}`;
+    const day = days.get(key) ?? { date: item.date, items: [] };
+    day.items.push(item);
+    days.set(key, day);
+  }
+  return [...days.values()].map((day) => ({
+    ...day,
+    estimatedMinutes: day.items.reduce(
+      (total, item) => total + item.estimatedMinutes,
+      0,
+    ),
+  }));
+}
 
 /** Place course work on paced days and mocks on dates that do not move on reload. */
 export function buildCourseSchedule(
@@ -43,10 +67,11 @@ export function buildCourseSchedule(
   today: Date,
 ): ScheduledPlanItem[] {
   const plan = makeCoursePlan(topics, course.examDate, today);
-  const scheduledTopics =
+  const scheduledTopics = spreadTopicsAcrossDays(
     plan.status === 'review'
       ? plan.weakest.map((topic) => ({ ...topic, suggestedDay: 0 }))
-      : includeWeakStartedTopics(topics, plan.suggested);
+      : includeWeakStartedTopics(topics, plan.suggested),
+  );
   const items: ScheduledPlanItem[] = scheduledTopics.map((topic) => {
     const date = calendarDay(today);
     date.setDate(date.getDate() + topic.suggestedDay);
@@ -58,6 +83,7 @@ export function buildCourseSchedule(
       detail: `Unit ${topic.unit}`,
       href: `/c/${course.slug}/u/${topic.unit}/t/${topic.id}`,
       kind: 'Learn' as const,
+      estimatedMinutes: MINUTES_PER_TOPIC,
     };
   });
   for (const date of mockExamDates(course.examDate, today)) {
@@ -68,9 +94,33 @@ export function buildCourseSchedule(
       detail: 'Practice under timed conditions',
       href: `/c/${course.slug}/mock-exam`,
       kind: 'Mock exam',
+      estimatedMinutes: MINUTES_PER_MOCK_EXAM,
     });
   }
   return items;
+}
+
+function spreadTopicsAcrossDays(topics: readonly PlannedTopic[]) {
+  const dailyCounts = new Map<number, number>();
+  return [...topics]
+    .sort(
+      (a, b) =>
+        a.suggestedDay - b.suggestedDay ||
+        Number(b.started) - Number(a.started) ||
+        a.mastery - b.mastery ||
+        a.unit - b.unit ||
+        a.id.localeCompare(b.id, undefined, { numeric: true }),
+    )
+    .map((topic) => {
+      let suggestedDay = topic.suggestedDay;
+      while (
+        (dailyCounts.get(suggestedDay) ?? 0) >= MAX_TOPICS_PER_COURSE_PER_DAY
+      ) {
+        suggestedDay += 1;
+      }
+      dailyCounts.set(suggestedDay, (dailyCounts.get(suggestedDay) ?? 0) + 1);
+      return { ...topic, suggestedDay };
+    });
 }
 
 function includeWeakStartedTopics(
@@ -93,7 +143,7 @@ function includeWeakStartedTopics(
   );
 }
 
-/** A mock every 14 days, with a final session inside the 14-day review buffer. */
+/** Anchor mocks to exam day so reloading on a later date never moves them. */
 export function mockExamDates(examDate: string, today: Date): Date[] {
   const start = calendarDay(today);
   const [year, month, day] = examDate.split('-').map(Number) as [
@@ -102,27 +152,18 @@ export function mockExamDates(examDate: string, today: Date): Date[] {
     number,
   ];
   const exam = new Date(year, month - 1, day);
-  const finalReviewStart = new Date(exam);
-  finalReviewStart.setDate(finalReviewStart.getDate() - 14);
-  const finalMock = new Date(exam);
-  finalMock.setDate(finalMock.getDate() - 7);
   const dates: Date[] = [];
-  for (const date = new Date(start); date < finalReviewStart;) {
-    date.setDate(date.getDate() + 14);
-    if (date < finalReviewStart) dates.push(new Date(date));
+  const date = new Date(exam);
+  date.setDate(date.getDate() - 7);
+  while (date >= start) {
+    dates.push(new Date(date));
+    date.setDate(date.getDate() - 14);
   }
-  if (finalMock >= start && !dates.some((date) => sameDay(date, finalMock))) {
-    dates.push(finalMock);
-  }
-  return dates;
+  return dates.sort((a, b) => a.getTime() - b.getTime());
 }
 
 function calendarDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function sameDay(left: Date, right: Date) {
-  return left.toDateString() === right.toDateString();
 }
 
 /** Pure study schedule; `today` is explicit so callers and tests control the date. */
