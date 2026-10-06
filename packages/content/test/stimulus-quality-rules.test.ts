@@ -104,6 +104,22 @@ describe('stimulus quality rules', () => {
     ]);
   });
 
+  it('ignores repeated tables whose first column contains only numeric data', () => {
+    const makeStimulus = (id: string): Stimulus => ({
+      id,
+      title: id,
+      body: '| Measurement | Result |\n| --- | --- |\n| 0.0 | 2 |\n| 1.0 | 3 |\n| 2.0 | 4 |\n| 4.0 | 5 |',
+    });
+    const stimuli = [
+      makeStimulus('physics-1-s01'),
+      makeStimulus('physics-1-s03'),
+      makeStimulus('physics-1-s06'),
+    ];
+    expect(findings('table-skeleton', [], stimuli, 'physics-1')).toHaveLength(
+      0,
+    );
+  });
+
   it('flags treatment-template labels regardless of repetition count', () => {
     const stimulus: Stimulus = {
       id: 'biology-s40',

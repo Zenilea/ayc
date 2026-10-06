@@ -222,7 +222,13 @@ function tableSkeletonFindings(
   for (const stimulus of stimuli) {
     for (const rows of tableBodies(stimulus.body)) {
       const cells = firstColumnBody(rows);
-      if (!cells.length || cells.some((cell) => !cell)) continue;
+      if (
+        !cells.length ||
+        cells.some((cell) => !cell) ||
+        !cells.some((cell) => /\p{L}/u.test(cell))
+      ) {
+        continue;
+      }
       const skeleton = JSON.stringify(cells);
       const ids = skeletons.get(skeleton) ?? new Set<string>();
       ids.add(stimulus.id);
