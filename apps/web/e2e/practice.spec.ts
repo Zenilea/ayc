@@ -2,7 +2,12 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'practice@e2e.test' } });
@@ -108,11 +113,7 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${mcq.answer}"]`).check(),
   );
-  await expect(
-    page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByText('Your answer · Correct answer', { exact: true }),
-  ).toBeVisible();
+  await expectMcqFeedback(firstItem, mcq.answer!, mcq.answer!);
   await expect(firstItem.getByText(keyed)).toBeVisible();
 
   // Once answered, a reload may show that question's reveal, and only that one.
@@ -137,13 +138,10 @@ test('picking a wrong answer reveals the key and offers every rationale', async 
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${wrongKey}"]`).check(),
   );
+  await expectMcqFeedback(firstItem, wrongKey, key);
   await expect(
-    page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByRole('button', { name: 'Show all explanations' }),
+    firstItem.getByRole('button', { name: 'Show all explanations' }),
   ).toBeVisible();
-  await expect(firstItem.getByText('Your answer')).toBeVisible();
-  await expect(firstItem.getByText('Correct answer')).toBeVisible();
   await expect(firstItem.locator('fieldset p')).toHaveCount(2);
   await firstItem
     .getByRole('button', { name: 'Show all explanations' })
@@ -164,11 +162,10 @@ test('an answer persists across a reload with its own choice and rationale', asy
     .locator('input:checked')
     .getAttribute('value');
   expect(savedKey).toBeTruthy();
-  await expect(
-    page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByRole('button', { name: 'Show all explanations' }),
-  ).toBeVisible();
+  const answerKey = (await bank('1.3')).find(
+    (item) => item.kind === 'mcq',
+  )!.answer!;
+  await expectMcqFeedback(firstItem, savedKey!, answerKey);
 
   await reloadReady(page);
   await expect(page.getByText('1 answered')).toBeVisible();
@@ -180,6 +177,7 @@ test('an answer persists across a reload with its own choice and rationale', asy
   await expect(
     firstItem.locator(`input[type="radio"][value="${savedKey}"]`),
   ).toBeChecked();
+  await expectMcqFeedback(firstItem, savedKey!, answerKey);
   await expect(firstItem.locator('fieldset p')).toHaveCount(2);
   await expect(firstItem.getByRole('radio').nth(1)).toBeDisabled();
 });
@@ -307,14 +305,13 @@ test('the topic call to action reports progress once a question is answered', as
   const topicUrl = '/c/psychology/u/2/t/2.4';
   await openPractice(page, '2.4');
   const firstItem = page.locator('article').first();
+  const answerKey = (await bank('2.4')).find(
+    (item) => item.kind === 'mcq',
+  )!.answer!;
   await saveAfter(page, () =>
     firstItem.locator('input[type="radio"][value="A"]').check(),
   );
-  await expect(
-    page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByRole('button', { name: 'Show all explanations' }),
-  ).toBeVisible();
+  await expectMcqFeedback(firstItem, 'A', answerKey);
 
   await gotoReady(page, topicUrl);
   await expect(

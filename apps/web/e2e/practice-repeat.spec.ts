@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 test.use({
   extraHTTPHeaders: { 'x-ayc-dev-user': 'practice-repeat@e2e.test' },
@@ -34,6 +39,8 @@ test('practice can be repeated with shuffled options while saved attempts remain
 
   await expect(page.getByText('0 answered')).toBeVisible();
   const repeatedQuestion = multipleChoice.getByRole('article').first();
+  const repeatedQuestionId =
+    await repeatedQuestion.getAttribute('aria-labelledby');
   await expect(
     repeatedQuestion.locator('input[type="radio"][value="A"]'),
   ).toBeEnabled();
@@ -50,10 +57,10 @@ test('practice can be repeated with shuffled options while saved attempts remain
   const wrongOption = repeatedQuestion
     .locator(`input[type="radio"]:not([value="${correctKey}"])`)
     .first();
+  const wrongKey = await wrongOption.getAttribute('value');
+  expect(wrongKey).toBeTruthy();
   await saveAfter(page, () => wrongOption.check());
-  await expect(
-    multipleChoice.getByText('Correct answer', { exact: true }),
-  ).toBeVisible();
+  await expectMcqFeedback(repeatedQuestion, wrongKey!, correctKey!);
   const savedOption = await repeatedQuestion
     .locator('input:checked')
     .getAttribute('value');
@@ -66,13 +73,14 @@ test('practice can be repeated with shuffled options while saved attempts remain
     page.locator('article').first().locator('[data-option-letter]'),
   ).toHaveText(['A', 'B', 'C', 'D']);
   await expect(
-    page.locator('article').first().locator(`input[value="${savedOption}"]`),
-  ).toBeChecked();
-  await expect(
     page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByText('Correct answer', { exact: true }),
-  ).toBeVisible();
+      .locator(`article[aria-labelledby="${repeatedQuestionId}"]`)
+      .locator(`input[type="radio"][value="${savedOption}"]`),
+  ).toBeChecked();
+  const restoredQuestion = multipleChoice.locator(
+    `article[aria-labelledby="${repeatedQuestionId}"]`,
+  );
+  await expectMcqFeedback(restoredQuestion, savedOption!, correctKey!);
 });
 
 test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({

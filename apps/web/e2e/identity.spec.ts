@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Runs only in the `tailscale` project: the production build with AUTH_MODE=tailscale. The
 // owner is identified purely by the Tailscale-User-Login header, which is how production works.
@@ -37,11 +42,7 @@ async function missFirst(page: import('@playwright/test').Page, topic: string) {
   await saveAfter(page, () =>
     item.locator(`input[type="radio"][value="${wrong}"]`).check(),
   );
-  await expect(
-    page
-      .getByRole('region', { name: 'Multiple choice' })
-      .getByText('Correct answer', { exact: true }),
-  ).toBeVisible();
+  await expectMcqFeedback(item, wrong, key);
 }
 
 test.describe('without the owner header', () => {

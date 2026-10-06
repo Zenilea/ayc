@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { gotoReady, saveAfter } from './helpers';
+import { expectMcqFeedback, gotoReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'layouts@e2e.test' } });
 
@@ -161,9 +161,7 @@ test('mastering a topic raises the course card mastery ring', async ({
         .locator(`input[type="radio"][value="${question.answer}"]`)
         .check(),
     );
-    await expect(
-      article.getByText('Your answer · Correct answer', { exact: true }),
-    ).toBeVisible();
+    await expectMcqFeedback(article, question.answer, question.answer);
     if (index < questions.length - 1)
       await practiceSet
         .getByRole('button', { name: 'Next', exact: true })

@@ -2,7 +2,12 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
@@ -49,12 +54,7 @@ async function answerFirst(
   await saveAfter(page, () =>
     item.locator(`input[type="radio"][value="${pick}"]`).check(),
   );
-  await expect(
-    multipleChoice.getByText(
-      right ? 'Your answer · Correct answer' : 'Correct answer',
-      { exact: true },
-    ),
-  ).toBeVisible();
+  await expectMcqFeedback(item, pick, key);
 }
 
 /** Reads the single review queue count from the summary. */
@@ -298,15 +298,20 @@ test.describe('a failed save', () => {
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
-    await expect(item.getByText('Your answer')).toHaveCount(0);
-    await expect(item.getByText('Correct answer')).toHaveCount(0);
+    await expect(
+      item.locator('label:has(input[type="radio"])').getByText('Your answer'),
+    ).toHaveCount(0);
+    await expect(
+      item
+        .locator('label:has(input[type="radio"])')
+        .getByText('Correct answer'),
+    ).toHaveCount(0);
     await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
-    await expect(item.getByText('Your answer')).toBeVisible();
-    await expect(item.getByText('Correct answer')).toBeVisible();
+    await expectMcqFeedback(item, picked, key);
     const chosenRationale = question.options!.find(
       (option) => option.key === picked,
     )!.rationale;

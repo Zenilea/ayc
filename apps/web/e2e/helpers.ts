@@ -1,4 +1,30 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+
+/** Verifies answer feedback on the option rows identified by their stored keys. */
+export async function expectMcqFeedback(
+  item: Locator,
+  pickedKey: string,
+  answerKey: string,
+) {
+  const optionLabel = (key: string) =>
+    item.locator(`label:has(input[type="radio"][value="${key}"])`);
+
+  if (pickedKey === answerKey) {
+    await expect(
+      optionLabel(answerKey).getByText('Your answer · Correct answer', {
+        exact: true,
+      }),
+    ).toBeVisible();
+    return;
+  }
+
+  await expect(
+    optionLabel(answerKey).getByText('Correct answer', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    optionLabel(pickedKey).getByText('Your answer', { exact: true }),
+  ).toBeVisible();
+}
 
 export async function gotoReady(page: Page, path: string) {
   const response = await page.goto(path);
