@@ -440,7 +440,9 @@ describe('mock provider', () => {
     );
     expect(second.status).toBe(200);
     expect(second.text).toContain('response.output_text.delta');
-    expect(second.text).toContain('topic 1.1');
+    expect(second.text).toContain(
+      'Mock tutor reply. I checked the study materials.',
+    );
   });
 
   it('is deterministic, so a test can assert on exact text', async () => {

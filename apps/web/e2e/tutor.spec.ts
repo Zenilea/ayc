@@ -26,7 +26,7 @@ async function openDock(page: import('@playwright/test').Page) {
 
 async function ask(page: import('@playwright/test').Page, message: string) {
   await page.getByLabel('Ask the tutor').fill(message);
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(page.getByText('Tutor', { exact: true }).last()).toBeVisible();
 }
 
@@ -62,7 +62,7 @@ test('a reply streams in and names the tools it used', async ({ page }) => {
   await page
     .getByLabel('Ask the tutor')
     .fill('Explain the somatic system to me.');
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
 
   const conversation = page.getByLabel('Tutor conversation');
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
@@ -111,7 +111,7 @@ test('the send button stays disabled until there is something to send', async ({
   page,
 }) => {
   await openDock(page);
-  const send = page.getByRole('button', { name: 'Send' });
+  const send = page.getByRole('button', { name: 'Send', exact: true });
   await expect(send).toBeDisabled();
   await page.getByLabel('Ask the tutor').fill('   ');
   await expect(send).toBeDisabled();
@@ -157,7 +157,7 @@ test('the tutor page has a course and topic picker with saved thread history', a
   await expect(picker).toBeVisible();
   await expect(picker.locator('option')).not.toHaveCount(0);
   await page.getByLabel('Ask the tutor').fill('Explain this topic.');
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('heading', { name: 'Your chats' })).toBeVisible();
   await expect(
@@ -165,7 +165,7 @@ test('the tutor page has a course and topic picker with saved thread history', a
   ).toBeVisible();
   await page.getByRole('button', { name: 'New chat' }).click();
   await page.getByLabel('Ask the tutor').fill('Explain this topic again.');
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   await expect(
     page.getByRole('button', { name: /Explain this topic/ }),
@@ -177,7 +177,7 @@ test('the tutor dock has no serious or critical axe violations', async ({
 }) => {
   await openDock(page);
   await page.getByLabel('Ask the tutor').fill('Explain this topic.');
-  await page.getByRole('button', { name: 'Send' }).click();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   const results = await new AxeBuilder({ page }).analyze();
   const seriousOrCritical = results.violations.filter((violation) =>

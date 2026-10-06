@@ -1,4 +1,4 @@
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ensureUser,
@@ -106,16 +106,25 @@ describe('tutor threads and history', () => {
       role: 'assistant',
       content: 'An assistant message is not the title.',
     });
-    await recordMessage({
+    const openingQuestion = await recordMessage({
       threadId: thread.id,
       role: 'user',
       content: 'The opening question.',
     });
-    await recordMessage({
+    const laterQuestion = await recordMessage({
       threadId: thread.id,
       role: 'user',
       content: 'A later question.',
     });
+    const db = await getDb();
+    await db
+      .update(schema.tutorMessages)
+      .set({ createdAt: new Date('2026-01-01T00:00:00.001Z') })
+      .where(eq(schema.tutorMessages.id, openingQuestion.id));
+    await db
+      .update(schema.tutorMessages)
+      .set({ createdAt: new Date('2026-01-01T00:00:00.002Z') })
+      .where(eq(schema.tutorMessages.id, laterQuestion.id));
     await openThread(other.id, {
       course: 'psychology',
       topicId: '1.1',
