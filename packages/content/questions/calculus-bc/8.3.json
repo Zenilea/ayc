@@ -383,65 +383,53 @@
     "id": "calculus-bc-8.3-q12",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "The region bounded by $y=e^{-x^2}$, the x-axis, $x=0$, and $x=2$ is revolved about the x-axis. (a) Write an integral for the volume. (b) Use a graphing calculator to approximate the volume. (c) Explain why the disk method applies.",
+    "stem": "A solid has base $0\\le x\\le1$ under $y=e^{-x^2}$. Cross sections perpendicular to the $x$-axis are semicircles whose diameters run from the curve to the $x$-axis. (a) Write the cross-sectional area $A(x)$ in terms of the diameter. (b) Set up the volume integral. (c) Use a numerical definite integral to find the volume to three decimal places. (d) Find the volume if every diameter is doubled, to three decimal places, and explain the scale factor.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Writes $V=\\pi\\int_0^2(e^{-x^2})^2\\,dx$.",
+        "criterion": "(a) Uses diameter $d=e^{-x^2}$ and semicircle area $A=\\pi d^2/8$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=e^{-x^2}$, I got $V=\\pi\\int_0^2(e^{-x^2})^2\\,dx$."
+            "A semicircle with diameter $d$ has area $\\pi d^2/8$, with $d=e^{-x^2}$."
           ],
           "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $V=\\pi\\int_0^2(e^{-x^2})^3\\,dx$."
+            "I use $\\pi d^2/4$, the area of a full circle."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Uses a graphing calculator to evaluate the integral numerically.",
+        "criterion": "(b) Sets up $V=\\frac\\pi8\\int_0^1e^{-2x^2}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "A graphing calculator to evaluate the integral numerically."
+            "Squaring the diameter gives $V=\\int_0^1(\\pi/8)e^{-2x^2}dx$."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for a graphing calculator to evaluate the integral numerically."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Reports the volume to three decimal places with cubic units.",
-        "scoringNotes": {
-          "acceptable": [
-            "The volume to three decimal places with cubic units."
-          ],
-          "unacceptable": [
-            "I wrote I gave no reason for the volume to three decimal places with cubic units."
+            "I integrate $e^{-x^2}$ without squaring the diameter."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "Identifies each cross section perpendicular to the x-axis as a disk.",
+        "criterion": "(c) Evaluates the integral as $V\\approx0.235$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "Each slice is a disk perpendicular to the x-axis."
+            "The numerical definite integral is 0.235 cubic units."
           ],
           "unacceptable": [
-            "Each slice is a washer with a hole."
+            "My result is 0.470 cubic units."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Uses radius $e^{-x^2}$, so its area is $\\pi(e^{-x^2})^2$.",
+        "points": 3,
+        "criterion": "(d) Gives $4V\\approx0.940$ cubic units because cross-sectional area scales with diameter squared.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=e^{-x^2}$, I got $e^{-x^2}$; $\\pi(e^{-x^2})^2$."
+            "Doubling each diameter quadruples area and volume, so the new volume is 0.940."
           ],
           "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $e^{-x^2}$; $\\pi(e^{-x^2})^3$."
+            "Doubling the diameter doubles volume to 0.470."
           ]
         }
       }

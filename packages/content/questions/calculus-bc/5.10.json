@@ -351,71 +351,59 @@
     "id": "calculus-bc-5.10-q11",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "A particle moves with velocity $v(t)=t^2-4t+3$ for $0\\le t\\le4$ and starts at position 0. (a) Find when it changes direction. (b) Find displacement. (c) Find total distance.",
+    "stem": "A test cart moves along a straight track with velocity $v(t)=\\sin(t^2)-0.2$ meters per second, where $t$ is in seconds and $0\\le t\\le2$. At $t=0$, its position is 0 meters. (a) Use a graph or numerical equation solve to find each time its direction changes, to three decimal places. (b) Find its displacement on $[0,2]$ to three decimal places. (c) Find its total distance on the interval to three decimal places. (d) Explain why displacement and distance differ and include units.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Factors velocity as $(t-1)(t-3)$.",
+        "criterion": "(a) Solves $\\sin(t^2)-0.2=0$ and reports $t\\approx0.449$ and $t\\approx1.715$ seconds.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=t^2-4t+3$, I got $(t-1)(t-3)$."
+            "The zeros in the interval are 0.449 s and 1.715 s."
           ],
           "unacceptable": [
-            "For $v(t)=t^2-4t+3$, I changed a factor and got $(t-1)(t-4)$."
+            "I solve $\\sin t=0.2$, giving about 0.201 s."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Identifies direction changes at $t=1$ and $t=3$.",
+        "criterion": "(b) Evaluates $\\int_0^2v(t)\\,dt\\approx0.405$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=t^2-4t+3$, I got $t=1$; $t=3$."
+            "The signed integral gives displacement $0.405$ m."
           ],
           "unacceptable": [
-            "For $v(t)=t^2-4t+3$, I changed a factor and got $t=1$; $t=4$."
+            "The displacement is $0.807$ m because I added absolute areas."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Computes displacement $\\int_0^4v(t)\\,dt$.",
+        "criterion": "(c) Splits at both zeros and integrates $|v|$, obtaining $0.807$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=t^2-4t+3$, I got $\\int_0^4v(t)\\,dt$."
+            "Adding the three absolute pieces gives $0.807$ m."
           ],
           "unacceptable": [
-            "For $v(t)=t^2-4t+3$, I changed a factor and got $\\int_0^5v(t)\\,dt$."
+            "I keep the middle negative piece signed and get $0.405$ m."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Splits total distance integral at both zeros and uses absolute values.",
+        "points": 3,
+        "criterion": "(d) Distinguishes signed net change from path length and labels both in meters.",
         "scoringNotes": {
           "acceptable": [
-            "I split $\\int|v(t)|dt$ at both zeros of $v$."
+            "Displacement keeps direction; distance adds all travel, so both are measured in meters."
           ],
           "unacceptable": [
-            "I integrate $v(t)$ without splitting or taking absolute values."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Obtains total distance $4$ units.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $v(t)=t^2-4t+3$, I got $4$."
-          ],
-          "unacceptable": [
-            "For $v(t)=t^2-4t+3$, I changed a factor and got $5$."
+            "Distance is measured in meters per second."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "no-calculator"
+    "frqType": "calculator-active"
   }
 ]

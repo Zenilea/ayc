@@ -375,65 +375,53 @@
     "id": "calculus-bc-10.15-q11",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "The geometric series $1/(1-x)=\\sum_{n=0}^\\infty x^n$ holds for $|x|<1$. (a) Integrate term by term to find a series for $-\\ln(1-x)$. (b) Give its first four nonzero terms. (c) State the interval of convergence.",
+    "stem": "For $|x|<1$, the geometric series gives $1/(1+x^2)=\\sum_{n=0}^{\\infty}(-1)^n x^{2n}$. This expansion can approximate angles through the inverse tangent function. (a) Integrate term by term from 0 to $x$ to obtain a series for $\\arctan x$. (b) Write the first four nonzero terms. (c) Find the interval of convergence by checking the endpoints. (d) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
     "rubric": [
       {
+        "points": 2,
+        "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Each $x^{2n}$ integrates to $x^{2n+1}/(2n+1)$."
+          ],
+          "unacceptable": [
+            "Integration leaves the powers $x^{2n}$ unchanged."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The first four terms are $x-x^3/3+x^5/5-x^7/7$."
+          ],
+          "unacceptable": [
+            "The second term is positive $x^3/3$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) Includes both endpoints, giving $[-1,1]$ by alternating convergence.",
+        "scoringNotes": {
+          "acceptable": [
+            "At each endpoint the series is an alternating reciprocal odd-power series, so both converge."
+          ],
+          "unacceptable": [
+            "At $x=1$ it becomes the divergent harmonic series."
+          ]
+        }
+      },
+      {
         "points": 3,
-        "criterion": "(a) Integrates each term to obtain $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
+        "criterion": "(d) Gives error at most $(1/2)^9/9=1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I got $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$."
+            "The first omitted term has magnitude $(1/2)^9/9=1/4608$."
           ],
           "unacceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I changed a factor and got $\\sum_{n=0}^\\infty x^{n+1}/(n+2)$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Lists $x+x^2/2+x^3/3+x^4/4$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I got $x+x^2/2+x^3/3+x^4/4$."
-          ],
-          "unacceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I changed a factor and got $x+x^2/2+x^3/3+x^4/5$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Identifies radius 1.",
-        "scoringNotes": {
-          "acceptable": [
-            "Radius 1."
-          ],
-          "unacceptable": [
-            "I wrote radius 2."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Tests $x=1$ and finds divergence.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I got $x=1$."
-          ],
-          "unacceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I changed a factor and got $x=2$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Tests $x=-1$ and finds conditional convergence.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I got $x=-1$."
-          ],
-          "unacceptable": [
-            "For $1/(1-x)=\\sum_{n=0}^\\infty x^n$, I changed a factor and got $x=0$."
+            "I use the next denominator 11, so the bound is $1/5632$."
           ]
         }
       }

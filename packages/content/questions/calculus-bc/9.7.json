@@ -407,65 +407,53 @@
     "id": "calculus-bc-9.7-q12",
     "topicId": "9.7",
     "kind": "frq",
-    "stem": "A particle follows $x=2\\cos t$, $y=2\\sin t$ for $0<t<\\pi/2$. (a) Find velocity components. (b) Find speed. (c) Find the acceleration vector at $t=\\pi/4$.",
+    "stem": "A tracking system records the position of a point on a rotating arm as $\\mathbf r(t)=\\langle t^2,2t-t^2\\rangle$ meters for $0\\le t\\le2$ seconds. The point begins at the pivot and follows the prescribed path. (a) Find its position at $t=1$ and its displacement from the start. (b) Find velocity and acceleration at $t=1$, then use their dot product to decide whether its speed is increasing or decreasing. (c) Find its speed at $t=1$ and set up the exact total distance over $[0,2]$. (d) Determine whether the point ever stops, using the velocity components.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Differentiates to get $x'=-2\\sin t$ and $y'=2\\cos t$.",
+        "criterion": "(a) Finds $\\mathbf r(1)=\\langle1,1\\rangle$ meters and displacement $\\langle1,1\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=2\\cos t$, I got $x'=-2\\sin t$; $y'=2\\cos t$."
+            "At one second the tip is $(1,1)$ m, one meter east and one north of its start."
           ],
           "unacceptable": [
-            "For $x=2\\cos t$, I changed a factor and got $x'=-2\\sin t$; $y'=3\\cos t$."
+            "I report the position at $t=2$, $(4,0)$ m."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Computes speed $\\sqrt{4\\sin^2t+4\\cos^2t}=2$.",
+        "criterion": "(b) Finds $\\mathbf v(1)=\\langle2,0\\rangle$, $\\mathbf a(1)=\\langle2,-2\\rangle$, and $\\mathbf v\\cdot\\mathbf a=4>0$, so speed increases.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=2\\cos t$, I got $\\sqrt{4\\sin^2t+4\\cos^2t}=2$."
+            "The dot product is $2(2)+0(-2)=4$, so the speed is increasing."
           ],
           "unacceptable": [
-            "For $x=2\\cos t$, I changed a factor and got $\\sqrt{4\\sin^2t+4\\cos^2t}=3$."
+            "The dot product is zero because the vertical velocity is zero."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Finds acceleration components $x''=-2\\cos t$, $y''=-2\\sin t$.",
+        "criterion": "(c) Finds speed 2 meters per second and sets up $\\int_0^2\\sqrt{4t^2+(2-2t)^2}\\,dt$ for total distance.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=2\\cos t$, I got $x''=-2\\cos t$; $y''=-2\\sin t$."
+            "At $t=1$ speed is 2 m/s, and distance is the integral of $\\sqrt{4t^2+4(1-t)^2}$."
           ],
           "unacceptable": [
-            "For $x=2\\cos t$, I changed a factor and got $x''=-2\\cos t$; $y''=-1\\sin t$."
+            "I integrate $|2t|$ alone and ignore the vertical component."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Evaluates at $t=\\pi/4$.",
+        "points": 3,
+        "criterion": "(d) Shows the components $2t$ and $2-2t$ cannot vanish simultaneously, so the point never stops.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=2\\cos t$, I got $t=\\pi/4$."
+            "At $t=0$ the second component is 2, and when it becomes zero at 1 the first is 2."
           ],
           "unacceptable": [
-            "For $x=2\\cos t$, I changed a factor and got $t=\\pi/5$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Reports $\\mathbf a(\\pi/4)=\\langle-\\sqrt2,-\\sqrt2\\rangle$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $x=2\\cos t$, I got $\\mathbf a(\\pi/4)=\\langle-\\sqrt2,-\\sqrt2\\rangle$."
-          ],
-          "unacceptable": [
-            "For $x=2\\cos t$, I changed a factor and got $\\mathbf a(\\pi/5)=\\langle-\\sqrt2,-\\sqrt2\\rangle$."
+            "It stops at $t=1$ because its vertical component is zero."
           ]
         }
       }

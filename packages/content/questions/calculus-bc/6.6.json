@@ -383,65 +383,53 @@
     "id": "calculus-bc-6.6-q12",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "A reservoir receives water at rate $R(t)=3+2\\sin(t^2)$ liters per minute and loses water at rate $L(t)=0.4t$ liters per minute. At $t=0$, it contains 20 liters. (a) Write an expression for the amount at time $t$. (b) Use a graphing calculator to find the amount at $t=4$. (c) Find when the amount is greatest on $[0,4]$.",
+    "stem": "A reservoir contains 40 liters at time 0. Water enters at $R(t)=5+\\sin(t^2)$ liters per minute and leaves at $L(t)=4+0.4t$ liters per minute for $0\\le t\\le2$. Let $A(t)$ be the amount of water. (a) Write $A(t)$ as an accumulation integral. (b) Use a numerical integral to find $A(2)$ to three decimal places. (c) Use a numerical equation solve to find when $A$ is greatest on $[0,2]$, to three decimal places. (d) Report that maximum amount to three decimal places and justify the location using $A\\prime=R-L$.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Writes $A(t)=20+\\int_0^t(3+2\\sin(u^2)-0.4u)\\,du$.",
+        "criterion": "(a) Gives $A(t)=40+\\int_0^t(1+\\sin(u^2)-0.4u)\\,du$.",
         "scoringNotes": {
           "acceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I got $A(t)=20+\\int_0^t(3+2\\sin(u^2)-0.4u)\\,du$."
+            "Net flow is $R-L$, so I add its integral to 40."
           ],
           "unacceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I changed a factor and got $A(t)=20+\\int_0^t(3+2\\sin(u^2)0.6u)\\,du$."
+            "I integrate $R+L$ because both are water rates."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Uses a numerical integral to find $A(4)$ with units.",
+        "criterion": "(b) Evaluates $A(2)\\approx42.005$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I got $A(4)$."
+            "The accumulated amount at 2 is 42.005 L."
           ],
           "unacceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I changed a factor and got $A(5)$."
+            "I omit the starting 40 and report 2.005 L."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Finds critical times by solving $3+2\\sin(t^2)-0.4t=0$ on $[0,4]$.",
+        "criterion": "(c) Solves $1+\\sin(t^2)-0.4t=0$ and reports $t\\approx1.846$ minutes.",
         "scoringNotes": {
           "acceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I got $3+2\\sin(t^2)-0.4t=0$; $[0,4]$."
+            "The net rate changes from positive to negative at 1.846 min."
           ],
           "unacceptable": [
-            "For $R(t)=3+2\\sin(t^2)$, I changed a factor and got $3+2\\sin(t^2)-0.4t=0$; $[0,5]$."
+            "The maximum occurs at 2 because the interval ends there."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Compares amount at endpoints and critical times.",
+        "points": 3,
+        "criterion": "(d) Finds $A(1.846)\\approx42.050$ liters and justifies a maximum by the positive-to-negative net-rate change.",
         "scoringNotes": {
           "acceptable": [
-            "I compare $A(0)$, $A(4)$, and each interior critical value."
+            "At the critical time the amount is 42.050 L; inflow exceeds outflow before and is smaller after."
           ],
           "unacceptable": [
-            "I compare only the two endpoint amounts."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Identifies the greatest amount and corresponding time.",
-        "scoringNotes": {
-          "acceptable": [
-            "The maximum is the largest of those endpoint and critical-time values."
-          ],
-          "unacceptable": [
-            "I choose the earliest critical time without comparing amounts."
+            "The net flow changes negative to positive, so the amount is largest there."
           ]
         }
       }

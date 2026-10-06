@@ -407,65 +407,53 @@
     "id": "calculus-bc-10.10-q12",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the first four terms. (a) State a theorem that guarantees convergence. (b) Give an error bound for $S_4$. (c) Give an interval containing $S$.",
+    "stem": "A laboratory records a quantity whose normalized change is represented by $S=\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$. Let $S_5$ denote the sum of the first five terms. (a) Find $S_5$ and explain why the series converges. (b) Give the alternating-series error bound for $S_5$. (c) Locate $S$ in an interval using the sign of the first omitted term. (d) State whether the series converges absolutely or conditionally, with a test.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Identifies the alternating series error theorem and decreasing terms tending to zero.",
+        "criterion": "(a) Computes $S_5=47/60$ and verifies that the magnitudes $1/n$ decrease to zero.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating series error theorem and decreasing terms tending to zero."
+            "$1-1/2+1/3-1/4+1/5=47/60$, and $1/n$ decreases to 0."
           ],
           "unacceptable": [
-            "I wrote the alternating series error theorem and increasing terms tending to zero."
+            "The terms alternate, so the series converges by the nth-term test."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Identifies first omitted magnitude $1/25$.",
+        "criterion": "(b) Uses the alternating-series estimate to give $|S-S_5|\\le1/6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I got $1/25$."
+            "The next term has size $1/6$, so the error is at most $1/6$."
           ],
           "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I changed a factor and got $1/26$."
+            "The error is at most $1/36$, using the square of the next denominator."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) States $|S-S_4|\\le1/25$.",
+        "criterion": "(c) Uses the negative sixth term to place $S$ in $[37/60,47/60]$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I got $|S-S_4|\\le1/25$."
+            "The sixth partial sum is $37/60$, so $37/60\\le S\\le47/60$."
           ],
           "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I changed a factor and got $|S-S_4|\\le1/26$."
+            "Since the next term is negative, $S$ is above $S_5$."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Uses the alternating remainder sign to place $S$ below $S_4$.",
+        "points": 3,
+        "criterion": "(d) Identifies conditional convergence because the absolute series is harmonic and diverges.",
         "scoringNotes": {
           "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I got $S$; $S_4$."
+            "Without the signs it is $\\sum 1/n$, which diverges, so the original converges conditionally."
           ],
           "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I changed a factor and got $S$; $S_5$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Gives $S_4-1/25\\le S\\le S_4$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I got $S_4-1/25\\le S\\le S_4$."
-          ],
-          "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, I changed a factor and got $S_4-1/25\\le S\\le S_5$."
+            "The absolute series converges because $1/n$ tends to zero."
           ]
         }
       }

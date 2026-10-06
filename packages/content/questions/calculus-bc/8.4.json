@@ -383,65 +383,53 @@
     "id": "calculus-bc-8.4-q12",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "The region bounded by $y=x$ and $y=x^2$ on $[0,1]$ is revolved about the x-axis. (a) Set up a washer integral. (b) Evaluate the volume. (c) Identify the outer and inner radii.",
+    "stem": "A planar region lies between the polar curves $r=2$ and $r=1+\\cos\\theta$ for $0\\le\\theta\\le\\pi/2$. Both curves are measured from the pole, and the requested region is the part between them over this angular interval. (a) Identify the outer and inner radii on this interval. (b) Set up the area between the curves. (c) Evaluate the exact area. (d) Give the area in square units and explain why the radii do not switch order.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Identifies outer radius $x$ and inner radius $x^2$.",
+        "criterion": "(a) Identifies $2$ as outer and $1+\\cos\\theta$ as inner on $[0,\\pi/2]$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $x$; $x^2$."
+            "Since $1+\\cos\\theta$ runs from 2 to 1, it never exceeds the outer radius 2."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $x$; $x^3$."
+            "The cardioid radius is outer because it is curved."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Writes $V=\\pi\\int_0^1(x^2-x^4)\\,dx$.",
+        "criterion": "(b) Sets up $A=\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]d\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $V=\\pi\\int_0^1(x^2-x^4)\\,dx$."
+            "Area is half the integral of $r_{out}^2-r_{in}^2$."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $V=\\pi\\int_0^1(x^2-x^5)\\,dx$."
+            "I subtract the radii before squaring."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Integrates correctly.",
+        "criterion": "(c) Evaluates to $A=5\\pi/8-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The evaluated volume is $2\\pi/15$."
+            "Expanding and integrating gives $5\\pi/8-1$."
           ],
           "unacceptable": [
-            "The evaluated volume is $2\\pi/5$."
+            "The exact area is $5\\pi/8+1$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Obtains $V=2\\pi/15$.",
+        "points": 3,
+        "criterion": "(d) Labels the result in square units and notes $2-(1+\\cos\\theta)=1-\\cos\\theta\\ge0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $V=2\\pi/15$."
+            "The gap is $1-\\cos\\theta$, nonnegative throughout, so the radii keep this order."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $V=2\\pi/16$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Includes cubic units.",
-        "scoringNotes": {
-          "acceptable": [
-            "Cubic units."
-          ],
-          "unacceptable": [
-            "I wrote I gave no reason for cubic units."
+            "At $\\theta=0$, the inner radius is 2 and the outer radius is 1."
           ]
         }
       }

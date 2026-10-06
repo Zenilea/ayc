@@ -407,65 +407,53 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$. (a) Use a graphing calculator to find the largest positive $x$ for which $|e^x-P_4(x)|<0.01$. (b) State the equation solved at the boundary. (c) Explain how you verify the inequality interval.",
+    "stem": "A model uses the degree-4 Maclaurin polynomial $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ to approximate $e^x$ for $x\\ge0$. (a) Use a graphing calculator to find, to three decimal places, the largest $x$ in $[0,2]$ for which $e^x-P_4(x)=0.005$. (b) State the interval on which the approximation error is less than $0.005$. (c) Report the error at $x=1$ to three decimal places. (d) Explain how the calculator evidence identifies the boundary and interval.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Sets the boundary equation $e^x-P_4(x)=0.01$ for positive $x$.",
+        "criterion": "(a) Solves the boundary equation and reports $x\\approx0.876$.",
         "scoringNotes": {
           "acceptable": [
-            "For $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$, I got $e^x-P_4(x)=0.01$; $x$."
+            "The graphs meet the error level at $x=0.876$."
           ],
           "unacceptable": [
-            "For $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$, I changed a factor and got $e^x-P_4(x)=1.01$; $x$."
+            "I solved $P_4(x)=0.005$ and got $0.005$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Uses a graphing calculator root or intersection feature to locate the boundary.",
+        "criterion": "(b) Gives $0\\le x<0.876$ for error below $0.005$.",
         "scoringNotes": {
           "acceptable": [
-            "I solve $e^x-P_4(x)=0.01$ with the calculator root tool."
+            "The error stays below the line until $x=0.876$, so $[0,0.876)$."
           ],
           "unacceptable": [
-            "I solve $P_4(x)=0.01$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Reports the positive boundary to three decimals.",
-        "scoringNotes": {
-          "acceptable": [
-            "$x\\approx1.000$."
-          ],
-          "unacceptable": [
-            "$x\\approx0.100$."
+            "The interval is $(0.876,2]$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "Checks the error is below 0.01 between zero and the boundary.",
+        "criterion": "(c) Evaluates $e-P_4(1)\\approx0.010$.",
         "scoringNotes": {
           "acceptable": [
-            "The error equals below 0.01 between zero and the boundary."
+            "At 1, the truncation error is 0.009948, which rounds to 0.010."
           ],
           "unacceptable": [
-            "I wrote the error equals below 1.01 between zero and the boundary."
+            "At 1, I get $P_4(1)-e=0.009$ as the signed error."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Explains the error is zero at zero and reaches 0.01 at the reported endpoint.",
+        "points": 3,
+        "criterion": "(d) Uses a graph of $e^x-P_4(x)$ and a numerical equation solve to identify the first crossing.",
         "scoringNotes": {
           "acceptable": [
-            "The error equals zero at zero and reaches 0.01 at the reported endpoint."
+            "I graphed the error with $y=0.005$; it crosses at 0.876 and is smaller to the left."
           ],
           "unacceptable": [
-            "I wrote the error equals zero at zero and reaches 1.01 at the reported endpoint."
+            "I used a differential-equation solver to locate the crossing."
           ]
         }
       }

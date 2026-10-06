@@ -375,65 +375,53 @@
     "id": "calculus-bc-8.8-q11",
     "topicId": "8.8",
     "kind": "frq",
-    "stem": "The base of a solid is the region under $y=e^{-x^2}$ from $x=0$ to $x=1$. Cross sections perpendicular to the x-axis are squares. (a) Write an integral for the volume. (b) Approximate it with a graphing calculator. (c) State the side length of a cross section at $x=0$.",
+    "stem": "A base region is bounded by $y=\\sqrt{1+\\sin(x^2)}$, the $x$-axis, and $x=0$ and $x=1$. It is revolved about the $x$-axis to form a solid. (a) Explain why disks apply and identify the disk radius. (b) Set up the volume integral. (c) Use a numerical definite integral to find the volume to three decimal places. (d) Compare it with the volume obtained by revolving the rectangle of height 1 over the same interval, giving both volumes to three decimals.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Identifies square side length $s(x)=e^{-x^2}$. ",
+        "criterion": "(a) Identifies radius $y=\\sqrt{1+\\sin(x^2)}$ because the region touches the axis of rotation.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=e^{-x^2}$, I got $s(x)=e^{-x^2}$."
+            "Each perpendicular slice is a disk with radius equal to the curve height."
           ],
           "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $s(x)=e^{-x^3}$."
+            "The radius is the diameter $2y$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Writes $V=\\int_0^1e^{-2x^2}\\,dx$. ",
+        "criterion": "(b) Sets up $V=\\pi\\int_0^1(1+\\sin(x^2))dx$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=e^{-x^2}$, I got $V=\\int_0^1e^{-2x^2}\\,dx$."
+            "Squaring the disk radius gives the integrand $\\pi(1+\\sin(x^2))$."
           ],
           "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $V=\\int_0^1e^{-2x^3}\\,dx$."
+            "I integrate $\\pi\\sqrt{1+\\sin(x^2)}$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Uses a graphing calculator to evaluate the non-elementary integral numerically, obtaining approximately $0.598$. ",
+        "criterion": "(c) Reports $V\\approx4.116$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=e^{-x^2}$, I got $0.598$."
+            "Numerical integration gives 4.116 cubic units."
           ],
           "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $1.5979999999999999$."
+            "I get 3.142 cubic units."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Reports the volume with cubic units. ",
+        "points": 3,
+        "criterion": "(d) Gives rectangle volume $\\pi\\approx3.142$ and states the curved solid is larger.",
         "scoringNotes": {
           "acceptable": [
-            "The volume with cubic units."
+            "The rectangle makes a cylinder of volume $\\pi$; 4.116 is larger."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for the volume with cubic units."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "States $s(0)=1$. ",
-        "scoringNotes": {
-          "acceptable": [
-            "For $y=e^{-x^2}$, I got $s(0)=1$."
-          ],
-          "unacceptable": [
-            "For $y=e^{-x^2}$, I changed a factor and got $s(0)=2$."
+            "The rectangle volume is $2\\pi$ because its diameter is 2."
           ]
         }
       }

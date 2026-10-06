@@ -383,65 +383,53 @@
     "id": "calculus-bc-7.3-q12",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "Consider $dy/dx=x-y$ with initial condition $y(0)=1$. (a) Find the slope at $(0,1)$. (b) Use Euler's method with step size 0.5 to estimate $y(1)$. (c) State one limitation of this estimate.",
+    "stem": "A solution follows $y\\prime=x-y$ with $y(0)=1$. The slope at any point $(x,y)$ is $x-y$, so slopes are zero on $y=x$, positive below that line, and negative above it. (a) Find the initial slope and tangent-line approximation at $x=0.2$. (b) Use Euler's method with step size $0.5$ for two steps to estimate $y(1)$. (c) Repeat Euler's method with step size $0.25$ for four steps. (d) Compare the estimates and state which is closer to the exact value $y(1)=1/e$.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Evaluates initial slope as $-1$.",
+        "points": 2,
+        "criterion": "(a) Finds slope  -1 at $(0,1)$ and tangent estimate $y(0.2)\\approx0.8$.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=x-y$, I got $-1$."
+            "At the start $y\\prime=-1$, so the tangent line gives $1-0.2=0.8$."
           ],
           "unacceptable": [
-            "For $dy/dx=x-y$, I changed a factor and got $0$."
+            "The slope is 1 because $x-y=1-0$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Uses Euler update $y_{n+1}=y_n+0.5(x_n-y_n)$.",
+        "criterion": "(b) Performs two Euler updates of size 0.5 to obtain $y(1)=0.5$.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=x-y$, I got $y_{n+1}=y_n+0.5(x_n-y_n)$."
+            "The updates give $y_1=0.5$ and $y_2=0.5$."
           ],
           "unacceptable": [
-            "For $dy/dx=x-y$, I changed a factor and got $y_{n+1}=y_n+1.5(x_n-y_n)$."
+            "The two-step estimate is 0.75."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) First step gives $y(0.5)=0.5$.",
+        "criterion": "(c) Performs four updates of size 0.25 to obtain $y(1)=0.6328125$.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=x-y$, I got $y(0.5)=0.5$."
+            "My four values end at $y_4=0.6328125$."
           ],
           "unacceptable": [
-            "For $dy/dx=x-y$, I changed a factor and got $y(0.5)=1.5$."
+            "I used four steps of 0.5 and got 0.3164."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Second step gives $y(1)=0.5$.",
+        "points": 3,
+        "criterion": "(d) Identifies the exact solution value $y(1)=2/e$ and says the four-step estimate is closer than the two-step estimate.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=x-y$, I got $y(1)=0.5$."
+            "Solving gives $y=x-1+2e^{-x}$, so $y(1)=2/e\\approx0.736$; 0.6328 is closer."
           ],
           "unacceptable": [
-            "For $dy/dx=x-y$, I changed a factor and got $y(1)=1.5$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "States that Euler's method approximates and depends on step size.",
-        "scoringNotes": {
-          "acceptable": [
-            "A smaller step can change the estimate and its error."
-          ],
-          "unacceptable": [
-            "Euler gives the exact value for any step size."
+            "The exact value is $1/e\\approx0.368$, making 0.5 closer."
           ]
         }
       }

@@ -351,71 +351,59 @@
     "id": "calculus-bc-7.8-q11",
     "topicId": "7.8",
     "kind": "frq",
-    "stem": "A quantity satisfies $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$ and $y(0)=40$. (a) Use Euler's method with step size 1 to approximate $y(2)$. (b) Use a graphing calculator's differential-equation solver to approximate $y(2)$. (c) Compare the two values.",
+    "stem": "A water treatment plant measures flow into and out of a tank at integer times. The tank holds 80 liters at $t=0$; rates are liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 6 | 7 | 6 | 5 | 5 |\n| Outflow $O(t)$ | 2 | 2 | 3 | 3 | 4 |\n\nA tank sensor confirms the amount is 92.5 liters at $t=4$. (a) Find the net rates. (b) Estimate the net volume change with the trapezoidal rule. (c) Estimate the amount at $t=4$ and the average net rate. (d) Assuming continuous accumulation, justify that the tank contains 90 liters at some time.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Uses Euler update $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$. ",
+        "criterion": "(a) Computes net rates $4,5,3,2,1$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$."
+            "Inflow minus outflow gives 4, 5, 3, 2, 1."
           ],
           "unacceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^3)$."
+            "At $t=2$, net flow is $6-2=4$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Carries out two steps from $y_0=40$ with step size 1.",
+        "criterion": "(b) Uses trapezoids to estimate net change as $12.5$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_0=40$."
+            "The interval areas add to $4.5+4+2.5+1.5=12.5$ L."
           ],
           "unacceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_0=41$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Reports Euler estimate $y(2)\\approx55.976$. ",
-        "scoringNotes": {
-          "acceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)\\approx55.976$."
-          ],
-          "unacceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(2)\\approx56.976$."
+            "A right Riemann sum gives 11 L."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "Uses a graphing calculator's numerical differential-equation solver to estimate $y(2)$. ",
+        "criterion": "(c) Gets 92.5 liters and average net rate $12.5/4=3.125$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)$."
+            "The estimate is $80+12.5=92.5$ L, or 3.125 L/min on average."
           ],
           "unacceptable": [
-            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(3)$."
+            "I divide by five times and get 2.5 L/min."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Compares values and notes Euler gives an approximation.",
+        "points": 3,
+        "criterion": "(d) Applies the IVT because a continuous amount rises from 80 to about 92.5, so it equals 90.",
         "scoringNotes": {
           "acceptable": [
-            "The step-by-step Euler value is an estimate, so I compare it with the exact value."
+            "Ninety is between the starting and estimated ending amounts; continuity gives an intermediate time."
           ],
           "unacceptable": [
-            "Euler’s estimate is exact regardless of step size."
+            "The tank must contain 90 L because its net rate is positive at every time."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "calculator-active"
+    "frqType": "no-calculator"
   }
 ]

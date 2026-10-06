@@ -407,65 +407,53 @@
     "id": "calculus-bc-9.6-q12",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "A particle has velocity $\\mathbf v(t)=\\langle2t,3t^2\\rangle$ and initial position $\\mathbf r(0)=\\langle1,-2\\rangle$. (a) Find $\\mathbf r(t)$. (b) Find $\\mathbf r(2)$. (c) Find the speed at $t=1$.",
+    "stem": "A drone moves in the plane with velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ meters per second for $0\\le t\\le2$, starting at $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. The coordinates are measured east and north from a fixed landing pad. (a) Integrate each component to find the position vector. (b) Find its exact position at $t=2$. (c) Find its speed at $t=1$. (d) Set up the total-distance integral on $[0,2]$ and explain why displacement magnitude is not the distance.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Integrates each velocity component.",
+        "criterion": "(a) Gives $\\mathbf r(t)=\\langle1+t^2,-1+3t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "I integrate $v_x$ and $v_y$ separately."
+            "Integrating components and applying the start gives $(1+t^2,-1+3t)$."
           ],
           "unacceptable": [
-            "I integrate only the speed."
+            "The first coordinate is $1+2t$ after integrating $2t$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Uses initial position to obtain $\\mathbf r(t)=\\langle t^2+1,t^3-2\\rangle$.",
+        "criterion": "(b) Evaluates $\\mathbf r(2)=\\langle5,5\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(t)=\\langle t^2+1,t^3-2\\rangle$."
+            "At two seconds the coordinates are $(5,5)$ m."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(t)=\\langle t^2+1,t^3-1\\rangle$."
+            "The endpoint is $(4,6)$ because I omitted the initial first coordinate."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Finds $\\mathbf r(2)=\\langle5,6\\rangle$.",
+        "criterion": "(c) Computes speed $\\sqrt{(2)^2+3^2}=\\sqrt{13}$ meters per second.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf r(2)=\\langle5,6\\rangle$."
+            "At $t=1$, velocity is $(2,3)$, so speed is $\\sqrt{13}$."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle5,7\\rangle$."
+            "The speed is $2+3=5$ m/s."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Finds $\\mathbf v(1)=\\langle2,3\\rangle$.",
+        "points": 3,
+        "criterion": "(d) Sets up $\\int_0^2\\sqrt{4t^2+9}\\,dt$ and explains that it accumulates path length.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\mathbf v(1)=\\langle2,3\\rangle$."
+            "Distance is the integral of speed; endpoint displacement only measures the chord."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\mathbf v(1)=\\langle2,4\\rangle$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Computes speed $\\sqrt{13}$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I got $\\sqrt{13}$."
-          ],
-          "unacceptable": [
-            "For $\\mathbf v(t)=\\langle2t,3t^2\\rangle$, I changed a factor and got $\\sqrt{14}$."
+            "The distance integral is $\\int_0^2\\sqrt{4t^2-9}\\,dt$."
           ]
         }
       }

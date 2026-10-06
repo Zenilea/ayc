@@ -375,65 +375,53 @@
     "id": "calculus-bc-8.7-q11",
     "topicId": "8.7",
     "kind": "frq",
-    "stem": "A region under $y=\\sqrt{x}$ from $x=0$ to $x=4$ is revolved about the y-axis. (a) Set up a cylindrical-shell integral. (b) Evaluate the volume. (c) State the shell radius and height.",
+    "stem": "The base of a solid is the region under $y=2-x$ above the $x$-axis for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares, so each square has a side along the vertical segment in the base. (a) State the side length of a cross section at $x$. (b) Find its area function. (c) Set up and evaluate the exact volume integral. (d) State the units if lengths are measured in centimeters and explain why the volume is positive.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Identifies shell radius $x$ and height $\\sqrt{x}$.",
+        "criterion": "(a) Gives square side length $s(x)=2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=\\sqrt{x}$, I got $x$; $\\sqrt{x}$."
+            "The vertical base segment has length $2-x$, so that is the square side."
           ],
           "unacceptable": [
-            "For $y=\\sqrt{x}$, I changed a factor and got $-x$; $\\sqrt{x}$."
+            "The square side is $x$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Writes $V=2\\pi\\int_0^4x\\sqrt{x}\\,dx$.",
+        "criterion": "(b) Finds $A(x)=(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=\\sqrt{x}$, I got $V=2\\pi\\int_0^4x\\sqrt{x}\\,dx$."
+            "A square gives area $(2-x)^2$."
           ],
           "unacceptable": [
-            "For $y=\\sqrt{x}$, I changed a factor and got $V=2\\pi\\int_0^5x\\sqrt{x}\\,dx$."
+            "I use twice the side, $2(2-x)$, for area."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Evaluates the integral using the power rule.",
+        "criterion": "(c) Evaluates $\\int_0^2(2-x)^2dx=8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The power-rule antiderivative is $2x^{5/2}/5$."
+            "Antidifferentiating gives $8/3$ cubic units."
           ],
           "unacceptable": [
-            "I used $x^{3/2}$ as the antiderivative."
+            "The integral is $4/3$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Obtains $V=128\\pi/5$.",
+        "points": 3,
+        "criterion": "(d) Reports $8/3$ cubic centimeters and notes square areas are nonnegative on the base.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=\\sqrt{x}$, I got $V=128\\pi/5$."
+            "The volume is $8/3$ cm$^3$; each cross-section area is nonnegative."
           ],
           "unacceptable": [
-            "For $y=\\sqrt{x}$, I changed a factor and got $V=128\\pi/6$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Includes cubic units.",
-        "scoringNotes": {
-          "acceptable": [
-            "Cubic units."
-          ],
-          "unacceptable": [
-            "I wrote I gave no reason for cubic units."
+            "The result is $8/3$ cm$^2$ because the base is two-dimensional."
           ]
         }
       }
