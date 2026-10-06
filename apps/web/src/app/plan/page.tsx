@@ -3,16 +3,8 @@ import { loadCourses } from '@ayc/content';
 import { ensureUser, queueCounts } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import {
-  buildCourseSchedule,
-  fitPlanItemsToDailyBudget,
-  FLASHCARDS_PER_ESTIMATE,
-  groupPlanItemsByDate,
-  MINUTES_PER_REVIEW_QUESTION,
-  MINUTES_PER_TEN_FLASHCARDS,
-} from '@/lib/plan';
+import { buildStudySchedule, groupPlanItemsByDate } from '@/lib/plan';
 import { loadStudyState } from '@/lib/study-state';
-import { pluralize } from '@/lib/plural';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,67 +16,27 @@ export default async function PlanPage() {
     ensureUser(await identity()),
   ]);
   const today = new Date();
-  const todayStart = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate(),
-  );
   const week = new Date(today);
   week.setDate(today.getDate() + 7);
-  const items: PlanItem[] = [];
-  const [queue, courseItems] = await Promise.all([
+  const [queue, courseSchedules] = await Promise.all([
     queueCounts(user.id, today),
     Promise.all(
       courses.map(async (course) => {
         const study = await loadStudyState(user, course, today);
-        const scheduled = buildCourseSchedule(course, study.topics, today);
-        const cardQueue = study.flashcardQueue;
-        if (cardQueue.dueCount + cardQueue.newCount > 0)
-          scheduled.push({
-            date: new Date(
-              today.getFullYear(),
-              today.getMonth(),
-              today.getDate(),
-            ),
-            course: course.title,
-            title: `Review ${pluralize(cardQueue.newCount, 'new card')}, ${pluralize(cardQueue.dueCount, 'due card')}`,
-            detail: 'Study today’s new cards and scheduled reviews',
-            href: `/c/${course.slug}/flashcards`,
-            kind: 'Flashcards',
-            estimatedMinutes: Math.ceil(
-              ((cardQueue.dueCount + cardQueue.newCount) /
-                FLASHCARDS_PER_ESTIMATE) *
-                MINUTES_PER_TEN_FLASHCARDS,
-            ),
-            flashcardCounts: {
-              new: cardQueue.newCount,
-              due: cardQueue.dueCount,
-            },
-          });
-        return scheduled;
+        return {
+          course,
+          topics: study.topics,
+          flashcards: {
+            newCount: study.flashcardQueue.newCount,
+            dueCount: study.flashcardQueue.dueCount,
+          },
+        };
       }),
     ),
   ]);
-  if (queue.due > 0)
-    items.push({
-      date: todayStart,
-      course: 'All courses',
-      title: `Review ${pluralize(queue.due, 'missed question')}`,
-      detail: 'Questions ready now',
-      href: '/review',
-      kind: 'Review',
-      estimatedMinutes: queue.due * MINUTES_PER_REVIEW_QUESTION,
-      reviewQuestionCount: queue.due,
-    });
-  items.push(...courseItems.flat());
-  const visible = fitPlanItemsToDailyBudget(items)
-    .filter((item) => item.date <= week)
-    .sort(
-      (a, b) =>
-        a.date.getTime() - b.date.getTime() ||
-        a.course.localeCompare(b.course) ||
-        itemOrder(a.kind) - itemOrder(b.kind),
-    );
+  const visible = buildStudySchedule(courseSchedules, queue.due, today).filter(
+    (item) => item.date <= week,
+  );
   const todayItems = visible.filter((item) => sameDay(item.date, today));
   const weekItems = visible.filter((item) => !sameDay(item.date, today));
   return (
@@ -176,10 +128,6 @@ function PlanSection({
 
 function sameDay(a: Date, b: Date) {
   return a.toDateString() === b.toDateString();
-}
-
-function itemOrder(kind: PlanItem['kind']) {
-  return { Review: 0, Flashcards: 1, Learn: 2, 'Mock exam': 3 }[kind];
 }
 
 function humanDate(date: Date) {

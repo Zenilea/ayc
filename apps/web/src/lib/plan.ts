@@ -154,6 +154,53 @@ export function fitPlanItemsToDailyBudget(
   );
 }
 
+/** Build the shared schedule so the plan page and Home use identical pacing. */
+export function buildStudySchedule(
+  courses: readonly {
+    course: Course;
+    topics: readonly PlanTopic[];
+    flashcards: { newCount: number; dueCount: number };
+  }[],
+  missedQuestionCount: number,
+  today: Date,
+): ScheduledPlanItem[] {
+  const items = courses.flatMap(({ course, topics, flashcards }) => {
+    const scheduled = buildCourseSchedule(course, topics, today);
+    const cardCount = flashcards.newCount + flashcards.dueCount;
+    if (cardCount > 0) {
+      scheduled.push({
+        date: calendarDay(today),
+        course: course.title,
+        title: `Review ${pluralize(flashcards.newCount, 'new card')}, ${pluralize(flashcards.dueCount, 'due card')}`,
+        detail: 'Study today’s new cards and scheduled reviews',
+        href: `/c/${course.slug}/flashcards`,
+        kind: 'Flashcards',
+        estimatedMinutes: Math.ceil(
+          (cardCount / FLASHCARDS_PER_ESTIMATE) * MINUTES_PER_TEN_FLASHCARDS,
+        ),
+        flashcardCounts: {
+          new: flashcards.newCount,
+          due: flashcards.dueCount,
+        },
+      });
+    }
+    return scheduled;
+  });
+  if (missedQuestionCount > 0) {
+    items.push({
+      date: calendarDay(today),
+      course: 'All courses',
+      title: `Review ${pluralize(missedQuestionCount, 'missed question')}`,
+      detail: 'Questions ready now',
+      href: '/review',
+      kind: 'Review',
+      estimatedMinutes: missedQuestionCount * MINUTES_PER_REVIEW_QUESTION,
+      reviewQuestionCount: missedQuestionCount,
+    });
+  }
+  return fitPlanItemsToDailyBudget(items);
+}
+
 function splitOversizedItem(item: ScheduledPlanItem): ScheduledPlanItem[] {
   if (
     item.kind === 'Mock exam' ||

@@ -21,7 +21,7 @@ export type SearchResultGroupView = {
       | 'topicTitle'
       | 'title'
       | 'unitTitle'
-    >
+    > & { accessibleTitle?: string }
   >;
 };
 
@@ -62,7 +62,10 @@ export function SearchResultGroups({
                   <li key={`${result.kind}:${result.href}:${index}`}>
                     <Link
                       href={result.href}
-                      aria-labelledby={`${id}-title`}
+                      aria-label={result.accessibleTitle}
+                      aria-labelledby={
+                        result.accessibleTitle ? undefined : `${id}-title`
+                      }
                       aria-describedby={`${id}-details`}
                       className="block min-h-12 rounded-panel border border-line bg-paper p-4 hover:border-ink"
                     >

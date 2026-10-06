@@ -188,11 +188,12 @@ test.describe('answering a due card', () => {
     await expect(
       page.getByText('No missed questions are due yet'),
     ).toBeVisible();
+    await expect(page.getByText(/0 missed questions due/)).toHaveCount(0);
     await expect(
       page
         .getByRole('region', { name: 'Review options' })
-        .getByRole('link', { name: /0 missed questions due/ }),
-    ).toBeVisible();
+        .getByRole('link', { name: /Mistake notebook/ }),
+    ).toHaveAttribute('href', '/me/mistakes');
     // Still one card in total: answering reschedules it, it does not delete it.
     expect(await queuedCount(page)).toBe(1);
   });

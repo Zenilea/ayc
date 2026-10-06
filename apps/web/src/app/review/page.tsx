@@ -118,7 +118,11 @@ export default async function ReviewPage() {
             {counts.due > 0 && (
               <p className="font-display text-2xl font-extrabold">{dueLabel}</p>
             )}
-            <p className={`${counts.due > 0 ? 'mt-1 ' : ''}text-sm text-muted`}>
+            <p
+              role="group"
+              aria-label={queueLabel}
+              className={`${counts.due > 0 ? 'mt-1 ' : ''}text-sm text-muted`}
+            >
               {queueLabel}
             </p>
           </Link>

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { makeCoursePlan, orderPlanTopics, type PlanTopic } from './plan';
+import { loadCourses } from '@ayc/content';
+import {
+  buildStudySchedule,
+  DAILY_MINUTES_BUDGET,
+  groupPlanItemsByDate,
+  makeCoursePlan,
+  orderPlanTopics,
+  type PlanTopic,
+} from './plan';
 
 const topics: PlanTopic[] = [
   {
@@ -37,6 +45,39 @@ const topics: PlanTopic[] = [
 ];
 
 describe('study plan', () => {
+  it('paces shared course work within the daily minute budget', async () => {
+    const courses = await loadCourses();
+    const schedule = buildStudySchedule(
+      courses.map((course) => ({
+        course,
+        topics: [
+          {
+            id: '1.1',
+            title: `${course.title} first topic`,
+            unit: 1,
+            unitTitle: 'Unit 1',
+            started: false,
+            mastery: 0,
+          },
+        ],
+        flashcards: { newCount: 20, dueCount: 0 },
+      })),
+      0,
+      new Date(2026, 9, 5),
+    );
+
+    const days = groupPlanItemsByDate(schedule);
+    expect(schedule.filter((item) => item.kind === 'Learn')).toHaveLength(4);
+    expect(
+      days.every(
+        (day) =>
+          day.items.some((item) => item.kind === 'Mock exam') ||
+          day.estimatedMinutes <= DAILY_MINUTES_BUDGET,
+      ),
+    ).toBe(true);
+    expect(days.length).toBeGreaterThan(1);
+  });
+
   it('orders topics by curriculum unit, then numeric topic id', () => {
     const shuffled: PlanTopic[] = [
       {

@@ -16,7 +16,7 @@ import { ExamCountdown } from '@/components/ExamCountdown';
 import { identity } from '@/lib/auth';
 import { summarizeStreak } from '@/lib/streak';
 import { courseMasteryPercent } from '@/lib/progress';
-import { buildCourseSchedule } from '@/lib/plan';
+import { buildStudySchedule } from '@/lib/plan';
 import { loadStudyState } from '@/lib/study-state';
 import { pluralize } from '@/lib/plural';
 
@@ -46,26 +46,6 @@ export default async function HomePage() {
           (topic) => topic.id === latest.topicId,
         )
       : undefined;
-  const todayTopics = (
-    await Promise.all(
-      courses.map(async (course, index) => {
-        const study = studyStates[index]!;
-        const planItems = buildCourseSchedule(course, study.topics, now);
-        const planned = planItems.find(
-          (item) =>
-            item.kind === 'Learn' &&
-            item.date.toDateString() === now.toDateString(),
-        );
-        const topic = study.topics.find((item) => item.id === planned?.topicId);
-        return topic ? { course, topic, unit: topic.unit } : null;
-      }),
-    )
-  ).sort((left, right) =>
-    (left?.course.title ?? '').localeCompare(right?.course.title ?? ''),
-  );
-  const firstTodayTopic = todayTopics.find(
-    (item): item is NonNullable<typeof item> => item !== null,
-  );
   const flashcards = courses.map((course, index) => ({
     course,
     due: studyStates[index]!.flashcardQueue.dueCount,
@@ -75,15 +55,46 @@ export default async function HomePage() {
     .filter((item) => item.due + item.new > 0)
     .sort((left, right) => left.course.title.localeCompare(right.course.title));
   const nextFlashcardDeck = todayFlashcards[0];
+  const planItems = buildStudySchedule(
+    courses.map((course, index) => ({
+      course,
+      topics: studyStates[index]!.topics,
+      flashcards: {
+        newCount: studyStates[index]!.flashcardQueue.newCount,
+        dueCount: studyStates[index]!.flashcardQueue.dueCount,
+      },
+    })),
+    queue.due,
+    now,
+  );
+  const todayItems = planItems.filter(
+    (item) =>
+      item.date.toDateString() === now.toDateString() &&
+      item.kind !== 'Flashcards',
+  );
+  const firstTodayItem = todayItems[0];
+  const firstTodayCourse = courses.find(
+    (course) => course.title === firstTodayItem?.course,
+  );
+  const firstTodayTopic = firstTodayItem?.topicId
+    ? {
+        course: firstTodayCourse,
+        topic: studyStates[courses.indexOf(firstTodayCourse!)]?.topics.find(
+          (topic) => topic.id === firstTodayItem.topicId,
+        ),
+        unit: unitOf(firstTodayItem.topicId),
+      }
+    : null;
   const continueSuggestion =
-    queue.due > 0
+    firstTodayItem?.kind === 'Review' || firstTodayItem?.kind === 'Mock exam'
       ? {
-          title: `Review ${pluralize(queue.due, 'missed question')}`,
-          course: 'All courses',
-          href: '/review',
-          action: 'Review now',
+          title: firstTodayItem.title,
+          course: firstTodayItem.course,
+          href: firstTodayItem.href,
+          action:
+            firstTodayItem.kind === 'Review' ? 'Review now' : 'Start mock exam',
         }
-      : firstTodayTopic
+      : firstTodayTopic?.topic && firstTodayTopic.course
         ? {
             title: firstTodayTopic.topic.title,
             course: firstTodayTopic.course.title,
@@ -103,14 +114,9 @@ export default async function HomePage() {
     : null;
   const resumedTopicHref = resumeHref?.replace(/\/practice$/, '');
   const resumeTitle = latestTopic?.title ?? `Topic ${latest?.topicId ?? ''}`;
-  const visibleTodayTopics = todayTopics.filter(
-    (item): item is NonNullable<typeof item> =>
-      item !== null &&
-      resumedTopicHref !==
-        `/c/${item.course.slug}/u/${item.unit}/t/${item.topic.id}` &&
-      continueSuggestion?.href !==
-        `/c/${item.course.slug}/u/${item.unit}/t/${item.topic.id}`,
-  );
+  const hasDifferentPlanSuggestion =
+    Boolean(latest && continueSuggestion) &&
+    continueSuggestion?.href !== resumedTopicHref;
   const courseMastery = courses.map(
     (course, index) =>
       [
@@ -165,6 +171,17 @@ export default async function HomePage() {
                   </Button>
                 </div>
               ) : null}
+              {hasDifferentPlanSuggestion && continueSuggestion && (
+                <p className="border-t border-line pt-3 text-sm text-muted">
+                  Next in your plan:{' '}
+                  <Link
+                    href={continueSuggestion.href}
+                    className="font-semibold text-ink underline underline-offset-2"
+                  >
+                    {continueSuggestion.title}
+                  </Link>
+                </p>
+              )}
             </div>
           ) : (
             <p className="text-muted">
@@ -208,15 +225,15 @@ export default async function HomePage() {
           </Link>
         </div>
         <ul className="space-y-2">
-          {visibleTodayTopics.slice(0, 4).map(({ course, topic, unit }) => (
+          {todayItems.slice(0, 4).map((item) => (
             <PlanItem
-              key={`${course.slug}/${topic.id}`}
-              href={`/c/${course.slug}/u/${unit}/t/${topic.id}`}
-              title={topic.title}
-              detail={course.title}
+              key={`${item.kind}/${item.course}/${item.title}`}
+              href={item.href}
+              title={item.title}
+              detail={item.course}
             />
           ))}
-          {todayTopics.every((item) => item === null) && (
+          {todayItems.length === 0 && (
             <PlanItem
               href="/plan"
               title="Take a practice exam"
@@ -286,6 +303,7 @@ function FlashcardSummary({
           <li key={course.slug}>
             <Link
               href={`/c/${course.slug}/flashcards`}
+              aria-label={`${course.title} flashcards, ${pluralize(newCount, 'new card')}, ${pluralize(due, 'due card')}`}
               className="font-semibold underline underline-offset-2"
             >
               {course.title}
