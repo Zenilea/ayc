@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$8\\pi/3$",
-        "rationale": "Not quite: This choice uses $x$ as the radius from the x-axis instead of the distance $x+1$ from the rotation axis."
+        "rationale": "Not quite: Measuring from the x-axis gives radius $x$ and disk volume $\\pi\\int_0^2x^2dx=8\\pi/3$; the axis is $y=-1$, so the outer radius is $x+1$."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$2\\pi$",
-        "rationale": "Not quite: This choice integrates a radius instead of the washer cross-sectional area."
+        "rationale": "Not quite: Integrating the radius difference $R-r=x$ gives $\\pi\\int_0^2x dx=2\\pi$; volume requires the washer area $R^2-r^2$."
       }
     ],
     "answer": "A",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$12\\pi$",
-        "rationale": "Not quite: This choice uses rectangle height 2 instead of distance 5 from axis."
+        "rationale": "Not quite: Treating the rectangle height 2 as a full-disk radius gives $\\pi(2)^2(3)=12\\pi$; distances from $y=5$ are 5 and 3."
       },
       {
         "key": "B",
@@ -49,8 +49,8 @@
       },
       {
         "key": "C",
-        "text": "$15\\pi$",
-        "rationale": "Not quite: This choice uses $r^2/2$ instead of disc area."
+        "text": "$24\\pi$",
+        "rationale": "Not quite: Halving each washer area gives $\\frac12\\pi(25-9)(3)=24\\pi$."
       },
       {
         "key": "D",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$12\\pi$",
-        "rationale": "Not quite: Measures radius 2 from the x-axis instead of using the distance to the axis of rotation."
+        "rationale": "Not quite: Using the height 2 as radius gives $\\pi(2)^2(3)=12\\pi$; measured from $y=5$, the radii are 5 and 3."
       },
       {
         "key": "B",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$2\\pi$",
-        "rationale": "Not quite: This choice integrates radius rather than its square."
+        "rationale": "Not quite: Integrating the radius difference $R-r=1+x$ gives $\\pi\\int_0^1(1+x)dx=3\\pi/2$; washers use $R^2-r^2$."
       },
       {
         "key": "C",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$56\\pi/3$",
-        "rationale": "Not quite: This choice uses $x+2$, measured from $y=0$, as the radius."
+        "rationale": "Not quite: Measuring radius from $y=0$ gives $x+2$, so $\\pi\\int_0^2(x+2)^2dx=56\\pi/3$; the shifted axis changes the radii."
       },
       {
         "key": "D",
         "text": "$72\\pi$",
-        "rationale": "Not quite: Holds the starting outer radius 4 constant across the interval."
+        "rationale": "Not quite: Holding the largest outer radius 6 and filling the hole over length 2 gives $\\pi(6)^2(2)=72\\pi$."
       }
     ],
     "answer": "B",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$56\\pi/3$",
-        "rationale": "Not quite: This choice uses $4-x$, measured from the x-axis, as the radius."
+        "rationale": "Not quite: Using $4-x$ as the radius from the x-axis gives $\\pi\\int_0^2(4-x)^2dx=56\\pi/3$; from $y=-2$ the outer radius is $6-x$."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$10\\pi$",
-        "rationale": "Not quite: This choice integrates a radius rather than the washer area."
+        "rationale": "Not quite: Integrating only the outer radius gives $\\pi\\int_0^2(6-x)dx=10\\pi$; volume uses the washer area."
       }
     ],
     "answer": "C",
@@ -236,13 +236,13 @@
       },
       {
         "key": "B",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This choice uses outer radius 3 across the interval."
+        "text": "$9\\pi$",
+        "rationale": "Not quite: Holding the maximum outer radius 3 across length 1 gives $9\\pi$."
       },
       {
         "key": "C",
         "text": "$7\\pi/3$",
-        "rationale": "Not quite: Does not subtract the inner radius squared."
+        "rationale": "Not quite: Using the radial gap as a radius gives $\\pi\\int_0^1[(x+2)-1]^2dx=7\\pi/3$; subtract the squared inner radius from the squared outer radius."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Identifies both washer radii for part (a): outer radius $R=x+3$ and inner radius $r=2$.",
         "scoringNotes": {
           "acceptable": [
-            "From y=-2 to boundaries y=x+1 and y=0, the radii are $x+3$ and 2."
+            "From $y=-2$, the top boundary $y=x+1$ is $x+3$ units away and the lower edge $y=0$ is 2 units away."
           ],
           "unacceptable": [
-            "I used inner radius 3, measuring to y=1 even though the lower boundary is y=0."
+            "The washer inner edge is 3 units from the axis."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the washer integral $\\pi\\int_0^2[(x+3)^2-2^2]dx=\\frac{74\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\pi\\int_0^2[(x+3)^2-4]dx=74\\pi/3$."
+            "The endpoint antiderivative difference is $74/3$, yielding $74\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "I divided the washer integral by 4 and got $37\\pi/6$; the squared radii already define the cross-sectional area."
+            "Dividing the washer integral by 4 gives $37\\pi/6$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the disk volume in part (b) as $\\pi\\int_0^2(x+1)^2dx=\\frac{26\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "About y=0 the radius is $x+1$, giving $\\pi\\int_0^2(x+1)^2dx=26\\pi/3$."
+            "About $y=0$, the radius is $x+1$, so $\\pi\\int_0^2(x+1)^2dx=26\\pi/3$."
           ],
           "unacceptable": [
-            "I subtracted an inner circle when the rotation axis is the region boundary; those sections are disks."
+            "The rotation about $y=0$ leaves a central hole."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains radii are distances from the selected axis to the curve or near edge.",
         "scoringNotes": {
           "acceptable": [
-            "Each radius is the perpendicular distance from the selected axis to a boundary."
+            "Each radius is the perpendicular distance from the chosen axis to a boundary of the region."
           ],
           "unacceptable": [
-            "I reused y=-2 distances after moving the axis to zero; the radii must be remeasured."
+            "The radii from $y=-2$ remain unchanged after the axis moves to zero."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Measures radii 4 and 2 from $y=5$.",
         "scoringNotes": {
           "acceptable": [
-            "From y=5, the boundaries y=1 and y=3 are 4 and 2 units away."
+            "The distances from $y=5$ to $y=1$ and $y=3$ are 4 and 2."
           ],
           "unacceptable": [
-            "I measured the lower edge distance as 6; $|5-1|=4$."
+            "The lower-edge distance from $y=5$ is 6."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Uses washer area $\\pi(16-4)$ over length 2 to obtain $24\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "Washer area is $\\pi(16-4)=12\\pi$ per unit length, hence $24\\pi$ over length 2."
+            "The washer area is $12\\pi$ per unit, so the two-unit length gives $24\\pi$."
           ],
           "unacceptable": [
-            "I computed $2(12\\pi)=25\\pi$; the exact product is $24\\pi$."
+            "The total washer volume is $25\\pi$ cubic units."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses radii 3 and 1 about $y=0$ to obtain $16\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "About y=0, radii 3 and 1 give $2\\pi(9-1)=16\\pi$."
+            "From $y=0$, the radii are 3 and 1, giving $2\\pi(9-1)=16\\pi$."
           ],
           "unacceptable": [
-            "I kept radii 4 and 2 from the previous axis; from zero they are 3 and 1."
+            "The washer volume about $y=0$ is $24\\pi$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains that axis-to-boundary distances set outer and inner radii.",
         "scoringNotes": {
           "acceptable": [
-            "The inner and outer radii are perpendicular distances from whichever axis is used."
+            "The outer and inner radii are measured perpendicularly from the selected axis."
           ],
           "unacceptable": [
-            "I copied the y=5 distances after changing to y=0; both distances change."
+            "The radii remain 4 and 2 after the axis moves to $y=0$."
           ]
         }
       }

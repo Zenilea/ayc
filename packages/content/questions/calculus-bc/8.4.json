@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "8/3",
-        "rationale": "Not quite: This choice overlooks the quadratic area."
+        "rationale": "Not quite: The area under the line is 6 and the area under $x^2$ is $8/3$; subtracting gives $10/3$, so 8/3 leaves out the line."
       },
       {
         "key": "B",
         "text": "10/3",
-        "rationale": "Correct: On [0,2], x+2 is above $x^{2},$ so the area is the integral of $x+2-x^{2},$ which equals 10/3."
+        "rationale": "Correct: On [0,2], the line is above the parabola; $\\int_0^2(x+2-x^2)dx=10/3$."
       },
       {
         "key": "C",
         "text": "0",
-        "rationale": "Not quite: This choice assumes contact at one endpoint makes area zero."
+        "rationale": "Not quite: The curves do not coincide across the interval; their vertical gap is positive except at the right endpoint, so the area is $10/3$."
       },
       {
         "key": "D",
         "text": "2",
-        "rationale": "Not quite: 2 is only the interval length; area requires integrating the difference between the two curves."
+        "rationale": "Not quite: The interval width is 2; the area is the integral of the changing gap $x+2-x^2$, which is $10/3$."
       }
     ],
     "answer": "B",
@@ -40,22 +40,22 @@
       {
         "key": "A",
         "text": "16",
-        "rationale": "Not quite: This choice uses rectangle only."
+        "rationale": "Not quite: The rectangle under $y=4$ has area 16; subtracting the parabola area $16/3$ leaves $32/3$."
       },
       {
         "key": "B",
         "text": "8/3",
-        "rationale": "Not quite: 8/3 divides the area by the interval length; the question asks for area, not average value."
+        "rationale": "Not quite: Dividing the correct area $32/3$ by width 4 gives average gap $8/3$; the question asks for the total area."
       },
       {
         "key": "C",
         "text": "16/3",
-        "rationale": "Not quite: Integrating $4-x^2$ only on $[0,2]$ gives $16/3$; symmetry doubles that half-area to $32/3$."
+        "rationale": "Not quite: The integral $16/3$ covers only [0,2]; symmetry doubles that half-region to $32/3$."
       },
       {
         "key": "D",
         "text": "32/3",
-        "rationale": "Correct: The area is the integral of $4-x^{2}$ from -2 to 2, which equals 32/3."
+        "rationale": "Correct: $\\int_{-2}^2(4-x^2)dx=16-16/3=32/3$. "
       }
     ],
     "answer": "D",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "1/2",
-        "rationale": "Not quite: This choice omits constant gap."
+        "rationale": "Not quite: $1/2$ is the area under the lower line $y=x$ alone; the full gap is $x+1$, whose integral is $3/2$."
       },
       {
         "key": "B",
         "text": "1",
-        "rationale": "Not quite: This choice integrates only x."
+        "rationale": "Not quite: Integrating only the constant gap 1 gives area 1; the additional triangular gap from $y=2x+1$ over $y=x$ contributes $1/2$."
       },
       {
         "key": "C",
         "text": "3/2",
-        "rationale": "Correct: The gap is x+1; its integral on [0,1] is 3/2."
+        "rationale": "Correct: The curves differ by $x+1$, and $\\int_0^1(x+1)dx=3/2$."
       },
       {
         "key": "D",
         "text": "2",
-        "rationale": "Not quite: This choice uses endpoint height."
+        "rationale": "Not quite: The endpoint gap is 2 at $x=1$; integrating the gap from 0 to 1 gives area $3/2$."
       }
     ],
     "answer": "C",
@@ -104,22 +104,22 @@
       {
         "key": "A",
         "text": "9/2",
-        "rationale": "Correct: Integrate $3x-x^{2}$ from 0 to 3 to get 9/2."
+        "rationale": "Correct: $\\int_0^3(3x-x^2)dx=9/2$."
       },
       {
         "key": "B",
-        "text": "9",
-        "rationale": "Not quite: This choice uses a triangle with wrong height."
+        "text": "27/2",
+        "rationale": "Not quite: Integrating the line alone gives $\\int_0^3 3x\\,dx=27/2$; subtracting the parabola area 9 leaves $9/2$."
       },
       {
         "key": "C",
         "text": "3/2",
-        "rationale": "Not quite: This choice omits quadratic term."
+        "rationale": "Not quite: Integrating only $x^2$ gives 9; the area is the line-minus-parabola difference, $9-9/2=9/2$."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice assumes shared endpoints imply zero."
+        "rationale": "Not quite: The curves meet at the endpoints, but the gap is positive between them; its area is $9/2$."
       }
     ],
     "answer": "A",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Correct: The vertical gap is 2-x; its integral is 2."
+        "rationale": "Correct: The gap $2-x$ has area $\\int_0^2(2-x)dx=2$."
       },
       {
         "key": "B",
         "text": "4",
-        "rationale": "Not quite: This choice uses rectangle without subtraction."
+        "rationale": "Not quite: The rectangle under $y=2$ has area 4; subtracting the area under $y=x$, which is 2, leaves 2."
       },
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: This choice halves the correct area."
+        "rationale": "Not quite: The triangle under $y=x$ has area 2; half of that is 1, but the enclosed gap also has area 2."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice assumes an endpoint intersection means no area."
+        "rationale": "Not quite: The curves meet only at $x=2$; the positive gap on [0,2) integrates to area 2."
       }
     ],
     "answer": "A",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Not quite: This choice uses full rectangle."
+        "rationale": "Not quite: The top rectangle has area 2; subtracting $\\int_{-1}^1x^2dx=2/3$ gives the gap area $4/3$."
       },
       {
         "key": "B",
         "text": "2/3",
-        "rationale": "Not quite: The integral of $x^2$ on $[-1,1]$ is $2/3$, but the area includes the top curve $y=1$: $2-2/3=4/3$."
+        "rationale": "Not quite: $2/3$ is the area under the lower parabola; the region between it and $y=1$ has area $2-2/3=4/3$."
       },
       {
         "key": "C",
         "text": "4/3",
-        "rationale": "Correct: The integral of $1-x^{2}$ is 2-2/3=4/3."
+        "rationale": "Correct: $\\int_{-1}^1(1-x^2)dx=2-2/3=4/3$."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice assumes symmetric contributions cancel."
+        "rationale": "Not quite: Symmetric portions lie above the x-axis and add; they do not cancel as signed areas, so the gap area is $4/3$."
       }
     ],
     "answer": "C",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "8",
-        "rationale": "Not quite: The top boundary is 5-x, so its area must be reduced by the lower height 1."
+        "rationale": "Not quite: $\\int_0^2(5-x)dx=8$ is the area under the upper curve; subtracting the lower rectangle of area 2 leaves 6."
       },
       {
         "key": "B",
         "text": "6",
-        "rationale": "Correct: Integrating the vertical gap 4-x from zero to two gives area 6."
+        "rationale": "Correct: The gap is $5-x-1=4-x$, and $\\int_0^2(4-x)dx=6$."
       },
       {
         "key": "C",
         "text": "4",
-        "rationale": "Not quite: The value 4 is the gap at one endpoint, not its accumulated area."
+        "rationale": "Not quite: The left-end gap is 4 units high; integrating its decline from 4 to 2 across width 2 gives area 6."
       },
       {
         "key": "D",
         "text": "3",
-        "rationale": "Not quite: This is the average gap; area also includes the interval width."
+        "rationale": "Not quite: The average gap is 3; multiplying by width 2 gives area 6."
       }
     ],
     "answer": "B",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "12",
-        "rationale": "Not quite: This choice includes common baseline."
+        "text": "15",
+        "rationale": "Not quite: The integral under $y=2x+2$ is 15; subtracting the baseline rectangle of area 6 leaves 9."
       },
       {
         "key": "B",
         "text": "6",
-        "rationale": "Not quite: This choice uses endpoint height."
+        "rationale": "Not quite: The endpoint gap at $x=3$ is 6; integrating the increasing gap $2x$ over width 3 gives 9."
       },
       {
         "key": "C",
         "text": "3",
-        "rationale": "Not quite: This choice uses interval length."
+        "rationale": "Not quite: The interval width is 3, while $\\int_0^3 2x\\,dx=9$ is the area."
       },
       {
         "key": "D",
         "text": "9",
-        "rationale": "Correct: The vertical gap is 2x; its integral is 9."
+        "rationale": "Correct: The curves differ by $2x$, whose integral from 0 to 3 is 9."
       }
     ],
     "answer": "D",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by identifying 6-x as above x² on [0,2].",
         "scoringNotes": {
           "acceptable": [
-            "At x=0 and x=2 the line meets or exceeds the parabola; for interior points on $[0,2]$, $6-x>x^2$."
+            "For $0\\le x\\le2$, $6-x\\ge x^2$; equality holds at $x=2$."
           ],
           "unacceptable": [
-            "I included x=3 as an endpoint although the vertical boundary is x=2."
+            "The line $6-x$ falls below $x^2$ at $x=1$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by evaluating integral 0 to 2 of (6-x-x²) as 22/3.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^2(6-x-x^2)dx=12-2-8/3=22/3$ square meters."
+            "$\\int_0^2[(6-x)-x^2]dx=12-2-8/3=22/3$ m²."
           ],
           "unacceptable": [
-            "I omitted the lower curve and integrated $6-x$, getting 10 square meters."
+            "Integrating only $6-x$ over [0,2] gives 10 m²."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by reporting square meters.",
         "scoringNotes": {
           "acceptable": [
-            "Area uses meter times meter, so the units are square meters."
+            "The area is measured in m² because each coordinate is in meters."
           ],
           "unacceptable": [
-            "I labeled an area in cubic meters, which measures volume."
+            "The area is measured in m³."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by solving 4-x²=0 to find the intersections x=-2 and x=2.",
         "scoringNotes": {
           "acceptable": [
-            "$4-x^2=0$ means $x^2=4$, giving both crossings $-2$ and 2."
+            "$4-x^2=0$ gives $x^2=4$, so the crossings are $x=-2$ and $x=2$."
           ],
           "unacceptable": [
-            "I kept only the positive root and used 2 for both bounds, omitting half the region."
+            "The only reported crossing is $x=2$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn 1 point for using the intersection bounds -2 and 2, and 1 point for setting up the upper-minus-lower integral ∫₋₂²(4-x²) dx.",
         "scoringNotes": {
           "acceptable": [
-            "The parabola lies above the axis between the crossings, so use $\\int_{-2}^2(4-x^2)dx$."
+            "The area setup is $\\int_{-2}^2(4-x^2)dx$ square units."
           ],
           "unacceptable": [
-            "I used $5-x^2$ as the top curve, adding one unit of height across the whole base."
+            "Integrating $5-x^2$ from -2 to 2 gives the stated setup."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by evaluating the area as 32/3 square units.",
         "scoringNotes": {
           "acceptable": [
-            "By symmetry, $2\\int_0^2(4-x^2)dx=32/3$ square units."
+            "Two equal halves each contribute $16/3$ square units, so the region totals $32/3$ square units."
           ],
           "unacceptable": [
-            "Reversing upper and lower gives $-32/3$; area is positive and uses upper minus lower."
+            "Reversing the bounds gives an area of $-32/3$ square units."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Identifies $2$ as outer and $1+\\cos\\theta$ as inner on $[0,\\pi/2]$.",
         "scoringNotes": {
           "acceptable": [
-            "$1+\\cos\\theta$ drops from 2 to 1, so it never exceeds the fixed radius 2."
+            "On $[0,\\pi/2]$, $1+\\cos\\theta$ ranges from 2 down to 1, so radius 2 is outer."
           ],
           "unacceptable": [
-            "I chose the cardioid as outer because it is curved; at $\\pi/2$ its radius is 1 while the other is 2."
+            "The cardioid radius is larger than 2 throughout the interval."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Sets up $A=\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]d\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "Washer area is $\\frac12(2^2-(1+\\cos\\theta)^2)d\\theta$."
+            "The polar area integral is $\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]d\\theta$."
           ],
           "unacceptable": [
-            "I squared the radial difference instead of subtracting squared radii."
+            "Squaring the radial gap gives the setup $\\frac12\\int_0^{\\pi/2}(1-\\cos\\theta)^2d\\theta$."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Evaluates to $A=5\\pi/8-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Expansion gives $\\frac12\\int_0^{\\pi/2}(3-2\\cos\\theta-\\cos^2\\theta)d\\theta=5\\pi/8-1$."
+            "Expanding and integrating gives $\\frac12\\int_0^{\\pi/2}(3-2\\cos\\theta-\\cos^2\\theta)d\\theta=5\\pi/8-1$."
           ],
           "unacceptable": [
-            "I made the cross term positive and got $5\\pi/8+1$; the inner-radius square is subtracted."
+            "Changing the cross term to positive gives $5\\pi/8+1$ square units."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Labels the result in square units and notes $2-(1+\\cos\\theta)=1-\\cos\\theta\\ge0$.",
         "scoringNotes": {
           "acceptable": [
-            "The radii gap $1-\\cos\\theta$ is nonnegative, and the result is in square units."
+            "The difference $2-(1+\\cos\\theta)=1-\\cos\\theta$ is nonnegative, and area is in square units."
           ],
           "unacceptable": [
-            "At $\\theta=0$ the radii are both 2, so the inner radius is not larger there."
+            "After $\\theta=0$, the cardioid radius exceeds the circle radius."
           ]
         }
       }
@@ -415,22 +415,22 @@
       {
         "key": "A",
         "text": "1.579",
-        "rationale": "Not quite: Using $0.60x$ instead of $0.675x$ gives the positive crossing $x\\approx1.579$."
+        "rationale": "Not quite: Substituting slope 0.60 for 0.675 in the model equation gives a positive crossing near 1.579; the stated models cross near 1.097."
       },
       {
         "key": "B",
         "text": "0.964",
-        "rationale": "Not quite: Treating $0.675x$ as the constant $0.675$ gives $\\ln(1+x)=0.675$, so $x\\approx0.964$."
+        "rationale": "Not quite: Dropping the factor of $x$ gives $\\ln(1+x)=0.675$, or $x=e^{0.675}-1\\approx0.964$; the stated curves cross near 1.097."
       },
       {
         "key": "C",
         "text": "1.097",
-        "rationale": "Correct: Solving the two model equations gives the positive nonzero intersection $x=1.097$."
+        "rationale": "Correct: Solving $\\ln(1+x)=0.675x$ for its positive nonzero root gives $x\\approx1.097$."
       },
       {
         "key": "D",
         "text": "1.242",
-        "rationale": "Not quite: Truncating the slope to $0.65$ gives the positive crossing $x\\approx1.242$."
+        "rationale": "Not quite: Using 0.65 instead of the stated slope 0.675 gives a crossing near 1.242; the given models meet near 1.097."
       }
     ],
     "answer": "C",
@@ -448,22 +448,22 @@
       {
         "key": "A",
         "text": "1.355",
-        "rationale": "Not quite: Using slope $0.69$ instead of $0.79$ gives the positive crossing $x\\approx1.355$."
+        "rationale": "Not quite: Replacing the stated slope 0.79 with 0.69 moves the nonzero crossing to about 1.355; the given curves meet near 0.984."
       },
       {
         "key": "B",
         "text": "1.009",
-        "rationale": "Not quite: Treating $0.79x$ as the constant $0.79$ gives $\\arctan x=0.79$, so $x\\approx1.009$."
+        "rationale": "Not quite: Dropping the factor $x$ gives $\\arctan x=0.79$, so $x=\\tan(0.79)\\approx1.009$; the actual nonzero crossing is about 0.984."
       },
       {
         "key": "C",
         "text": "0.638",
-        "rationale": "Not quite: Using slope $0.89$ instead of $0.79$ gives the positive crossing $x\\approx0.638$."
+        "rationale": "Not quite: Replacing slope 0.79 by 0.89 gives a crossing near 0.638; the displayed models cross near 0.984."
       },
       {
         "key": "D",
         "text": "0.984",
-        "rationale": "Correct: Solving $\\arctan(x)=0.79x$ gives the positive nonzero crossing $x\\approx0.984$."
+        "rationale": "Correct: The positive nonzero solution of $\\arctan(x)=0.79x$ is approximately 0.984."
       }
     ],
     "answer": "D",
@@ -480,23 +480,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.510 sq units",
-        "rationale": "Not quite: Integrating the ground profile $u(x)$ without subtracting the waterline gives $0.510$."
+        "text": "0.510 square meters",
+        "rationale": "Not quite: Integrating $u(x)$ alone to the crossing gives about 0.510 m²; the requested gap area also subtracts the waterline."
       },
       {
         "key": "B",
-        "text": "0.406 sq units",
-        "rationale": "Not quite: Stopping the gap integral at $x=1$ instead of the crossing gives $0.406$."
+        "text": "0.406 square meters",
+        "rationale": "Not quite: Ending the ground-minus-waterline integral at $x=1$ gives about 0.406 m²; the positive crossing is farther along."
       },
       {
         "key": "C",
-        "text": "0.428 sq units",
-        "rationale": "Correct: Numerical integration of the positive ground-minus-waterline difference to its crossing gives 0.428."
+        "text": "0.428 square meters",
+        "rationale": "Correct: Integrating $u(x)-v(x)$ from 0 to the positive crossing gives about 0.428 m²."
       },
       {
         "key": "D",
-        "text": "0.273 sq units",
-        "rationale": "Not quite: One trapezoid using the interval endpoints gives $0.273$."
+        "text": "0.273 square meters",
+        "rationale": "Not quite: A single endpoint trapezoid estimates the region at 0.273 m²; it misses the curved profile between sampled endpoints."
       }
     ],
     "answer": "C",
@@ -513,23 +513,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.556 sq units",
-        "rationale": "Not quite: Treating the threshold as a rectangle over the crossing interval gives $0.556$."
+        "text": "0.556 normalized response-input units",
+        "rationale": "Not quite: The crossing is about $x=0.900$, so the threshold rectangle has area $0.6175(0.900)\\approx0.556$; subtracting the response area gives 0.348."
       },
       {
         "key": "B",
-        "text": "0.208 sq units",
-        "rationale": "Not quite: Integrating the response curve without subtracting it from the threshold gives $0.208$."
+        "text": "0.208 normalized response-input units",
+        "rationale": "Not quite: Integrating the response curve alone gives about 0.208; the requested area is threshold minus response through the crossing, about 0.348."
       },
       {
         "key": "C",
-        "text": "-0.348 sq units",
-        "rationale": "Not quite: Reversing the subtraction integrates response minus threshold and gives $-0.348$."
+        "text": "-0.348 normalized response-input units",
+        "rationale": "Not quite: Reversing the gap to response minus threshold produces -0.348; area uses the positive threshold-minus-response difference."
       },
       {
         "key": "D",
-        "text": "0.348 sq units",
-        "rationale": "Correct: Integrating threshold minus response from zero to the crossing gives 0.348 square units."
+        "text": "0.348 normalized response-input units",
+        "rationale": "Correct: Integrating threshold minus response from zero to its crossing gives area 0.348 normalized response-input units."
       }
     ],
     "answer": "D",

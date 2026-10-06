@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "4",
-        "rationale": "Correct: $A(2)=[t^{3}-t^{2}]$ from 0 to 2=8-4=4."
+        "rationale": "Correct: $A(2)=[t^3-t^2]_0^2=8-4=4$."
       },
       {
         "key": "B",
         "text": "8",
-        "rationale": "Not quite: This choice overlooks the negative term."
+        "rationale": "Not quite: Omitting $-2t$ gives $\\int_0^2 3t^2dt=8$; the negative term contributes -4, so $A(2)=4$."
       },
       {
         "key": "C",
         "text": "2",
-        "rationale": "Not quite: This choice uses the bound as the answer."
+        "rationale": "Not quite: Substituting the upper bound 2 without evaluating the accumulated integral gives 2; the endpoint difference is 4."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice assumes accumulation returns to zero."
+        "rationale": "Not quite: The integral accumulates to 4, not 0; the integrand changes sign but its positive contribution is larger."
       }
     ],
     "answer": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "35 liters",
-        "rationale": "Not quite: This choice adds endpoint rates."
+        "text": "20 liters",
+        "rationale": "Not quite: Adding the endpoint-rate numbers, $7+13=20$, does not integrate the rate over the three-minute interval; the accumulation is 30 L."
       },
       {
         "key": "B",
         "text": "30 liters",
-        "rationale": "Correct: $[5t+t^{2}]$ from 1 to 4 is 36-6=30 liters."
+        "rationale": "Correct: $[5t+t^2]_1^4=(20+16)-(5+1)=30$ L."
       },
       {
         "key": "C",
-        "text": "25 liters",
-        "rationale": "Not quite: This choice uses only the changing term."
+        "text": "15 liters",
+        "rationale": "Not quite: Integrating only the changing term gives $\\int_1^4 2t\\,dt=15$ L; the constant 5 L/min also contributes."
       },
       {
         "key": "D",
         "text": "7 liters",
-        "rationale": "Not quite: This choice reports the final rate."
+        "rationale": "Not quite: The initial rate $r(1)=7$ L/min is one instantaneous reading, not the amount accumulated over three minutes."
       }
     ],
     "answer": "B",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "18 units",
-        "rationale": "Not quite: This choice holds initial rate constant."
+        "rationale": "Not quite: The declining term contributes $\\int_0^6t\\,dt=18$ units; omitting the initial-rate contribution 24 leaves the wrong net change."
       },
       {
         "key": "B",
         "text": "6 units",
-        "rationale": "Correct: $[4t-t^{2}/2]$ from 0 to 6 is 24-18=6."
+        "rationale": "Correct: $\\int_0^6(4-t)dt=24-18=6$ units."
       },
       {
         "key": "C",
         "text": "-6 units",
-        "rationale": "Not quite: The integral is $[4t-t^2/2]_0^6=24-18=6$; reversing the endpoint subtraction gives $-6$."
+        "rationale": "Not quite: The endpoint subtraction is $[4t-t^2/2]_0^6=24-18=6$; reversing those terms gives -6."
       },
       {
         "key": "D",
         "text": "24 units",
-        "rationale": "Not quite: This choice ignores declining term."
+        "rationale": "Not quite: $24$ is the area from holding the initial rate 4 for six hours; subtracting the $18$-unit decline gives net change 6."
       }
     ],
     "answer": "B",
@@ -104,22 +104,22 @@
       {
         "key": "A",
         "text": "1",
-        "rationale": "Not quite: This choice uses cosine."
+        "rationale": "Not quite: $\\cos(\\pi)=-1$ is the cosine value; the derivative is $\\sin(\\pi)=0$."
       },
       {
         "key": "B",
         "text": "-1",
-        "rationale": "Not quite: This choice uses negative sine."
+        "rationale": "Not quite: $-1$ is not $\\sin(\\pi)$; the accumulation function has derivative equal to the integrand, whose value is 0 at $\\pi$."
       },
       {
         "key": "C",
         "text": "pi",
-        "rationale": "Not quite: This choice confuses input with accumulated area."
+        "rationale": "Not quite: The input $\\pi$ is not the derivative value; the Fundamental Theorem gives $F\\prime(\\pi)=\\sin(\\pi)=0$."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Correct: The Fundamental Theorem gives F derivative=sin(x), and sin(pi)=0."
+        "rationale": "Correct: Differentiating the accumulation function gives $F\\prime(x)=\\sin x$, so $F\\prime(\\pi)=0$."
       }
     ],
     "answer": "D",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "500 people",
-        "rationale": "Not quite: This choice holds initial rate constant."
+        "rationale": "Not quite: Holding the initial rate 100 people/year for five years gives 500; the rate decreases by 20 each year, reducing the integral to 250."
       },
       {
         "key": "B",
         "text": "-250 people",
-        "rationale": "Not quite: This choice reverses the signs."
+        "rationale": "Not quite: The total rate integral is $500-250=250$ people; changing the sign of the declining term would produce 750, not -250."
       },
       {
         "key": "C",
         "text": "250 people",
-        "rationale": "Correct: Integral is 500-250=250 people."
+        "rationale": "Correct: $\\int_0^5(100-20t)dt=500-250=250$ people."
       },
       {
         "key": "D",
         "text": "50 people",
-        "rationale": "Not quite: This choice averages rate without duration."
+        "rationale": "Not quite: $100-20(2.5)=50$ people/year is the midpoint rate; multiplying that average rate by 5 years gives 250 people."
       }
     ],
     "answer": "C",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "22/3",
-        "rationale": "Correct: An antiderivative is $t^{3}/3+t;$ the endpoint difference is 12-14/3=22/3."
+        "rationale": "Correct: $[t^3/3+t]_2^3=(9+3)-(8/3+2)=22/3$."
       },
       {
         "key": "B",
-        "text": "10",
-        "rationale": "Not quite: This choice evaluates only at upper bound."
+        "text": "12",
+        "rationale": "Not quite: The antiderivative at the upper bound is 12; subtracting its lower-bound value $14/3$ gives $22/3$."
       },
       {
         "key": "C",
-        "text": "13/3",
-        "rationale": "Not quite: This choice subtracts in wrong order."
+        "text": "-22/3",
+        "rationale": "Not quite: Subtracting the upper antiderivative value from the lower gives $14/3-12=-22/3$, the reverse of the requested accumulation."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: This choice uses interval length as accumulation."
+        "text": "1",
+        "rationale": "Not quite: The interval length is $3-2=1$; the accumulated integral of $t^2+1$ over that interval is $22/3$."
       }
     ],
     "answer": "A",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "16 liters",
-        "rationale": "Not quite: This choice uses absolute value for outflow."
+        "rationale": "Not quite: Counting the outflow as positive gives $4(3)+2(2)=16$ L; the -2 L/min rate removes 4 L, leaving 8 L net."
       },
       {
         "key": "B",
         "text": "12 liters",
-        "rationale": "Not quite: This choice ignores second interval."
+        "rationale": "Not quite: The first interval contributes $4(3)=12$ L, but the next two minutes remove 4 L, so net change is 8 L."
       },
       {
         "key": "C",
         "text": "4 liters",
-        "rationale": "Not quite: This choice uses one duration for both."
+        "rationale": "Not quite: The second rate lasts 2 minutes, not 1; net change is $4(3)-2(2)=8$ L."
       },
       {
         "key": "D",
         "text": "8 liters",
-        "rationale": "Correct: Net is 4(3)+(-2)(2)=8 liters."
+        "rationale": "Correct: The inflow adds 12 L and the outflow removes 4 L, for a net increase of 8 L."
       }
     ],
     "answer": "D",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "6",
-        "rationale": "Not quite: This choice omits constant term."
+        "rationale": "Not quite: At $t=3$, the constant term contributes 1, so $H\\prime(3)=2(3)+1=7$, not 6."
       },
       {
         "key": "B",
         "text": "10",
-        "rationale": "Not quite: This choice reports only 2t."
+        "rationale": "Not quite: The term $2t$ equals 6 at $t=3$; adding the constant contribution 1 gives instantaneous rate 7."
       },
       {
         "key": "C",
         "text": "7",
-        "rationale": "Correct: The Fundamental Theorem gives H derivative at 3 equal to 2(3)+1=7."
+        "rationale": "Correct: By the Fundamental Theorem, $H\\prime(3)=2(3)+1=7$."
       },
       {
         "key": "D",
         "text": "16",
-        "rationale": "Not quite: This choice reports accumulated H(3)."
+        "rationale": "Not quite: $H(3)=\\int_0^3(2u+1)du=12$ is the accumulated value; the instantaneous rate is the integrand at 3, or 7."
       }
     ],
     "answer": "C",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing net rate (12+3t)-4=8+3t.",
         "scoringNotes": {
           "acceptable": [
-            "Net flow is $(12+3t)-4=8+3t$ liters/hour."
+            "Net flow is $(12+3t)-4=8+3t$ L/h."
           ],
           "unacceptable": [
-            "I combined the constants and wrote $8+3=11$ liters/hour, losing the time-dependent term."
+            "Combining 12 and 3 as constants gives a stated net rate of 15 L/h."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by integrating from 0 to 4 to obtain 56 liters.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^4(8+3t)dt=32+24=56$ liters."
+            "$\\int_0^4(8+3t)dt=32+24=56$ L."
           ],
           "unacceptable": [
-            "I got 25 liters from $\\int_0^4 3t dt$; that term is $3(4^2)/2=24$ liters."
+            "Integrating only $3t$ gives 24 L over the four-hour interval."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by stating the level rises because net change is positive.",
         "scoringNotes": {
           "acceptable": [
-            "A positive 56-liter accumulation means the pond level rises overall."
+            "A net gain of 56 L means the pond level rises over the interval."
           ],
           "unacceptable": [
-            "I interpreted positive accumulation as water leaving the pond; the sign indicates a gain."
+            "A net gain of 56 L means the pond level falls."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by evaluating integral 0 to 4 of (6-2t) as 8 mg/L.",
         "scoringNotes": {
           "acceptable": [
-            "$[6t-t^2]_0^4=24-16=8$ mg/L."
+            "The constant-rate contribution is 24 mg/L and the declining term removes 16 mg/L, leaving 8 mg/L."
           ],
           "unacceptable": [
-            "I used the ending rate $-2$ for all four hours and got $-8$ mg/L; the rate varies over the interval."
+            "Holding the ending rate of -2 mg/L per hour for four hours gives a change of -8 mg/L."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by solving 6-2t=0 to find t=3 hours.",
         "scoringNotes": {
           "acceptable": [
-            "$6-2t=0$ gives $t=3$ hours."
+            "The rate reaches zero at the end of hour 3."
           ],
           "unacceptable": [
-            "At $t=4$ the rate is $6-8=-2$, so 4 is not the zero."
+            "The rate changes sign at hour 4."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by explaining concentration accumulates while rate is positive and decreases after t=3.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is positive before hour 3 and negative afterward, so concentration rises then falls."
+            "The concentration rises while $6-2t$ is positive, then falls once the rate is negative after hour 3."
           ],
           "unacceptable": [
-            "I said concentration keeps rising after hour 3 because its value is positive; its rate is negative then."
+            "The concentration rises after hour 3."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Uses diameter $d=e^{-x^2}$ and semicircle area $A=\\pi d^2/8$.",
         "scoringNotes": {
           "acceptable": [
-            "$A=\\frac12\\pi(d/2)^2=\\pi d^2/8$, where $d=e^{-x^2}$."
+            "With diameter $d=e^{-x^2}$, a semicircle has $A=\\frac12\\pi(d/2)^2=\\pi d^2/8$."
           ],
           "unacceptable": [
-            "I used $\\pi d^2/4$, the full-disk area; a semicircle is half the disk."
+            "Using $\\pi d^2/4$ gives the full-circle area for each cross section."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Sets up $V=\\frac\\pi8\\int_0^1e^{-2x^2}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring d gives $V=\\frac\\pi8\\int_0^1e^{-2x^2}dx$."
+            "Squaring the diameter gives $V=\\frac\\pi8\\int_0^1e^{-2x^2}dx$."
           ],
           "unacceptable": [
-            "I left the exponent as $-x^2$ after squaring the diameter; $(e^{-x^2})^2=e^{-2x^2}$."
+            "Using $e^{-x^2}$ as the squared diameter leaves out one factor of $e^{-x^2}$."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Evaluates the integral as $V\\approx0.235$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "Numerical integration gives about 0.235 cubic units."
+            "Numerical integration gives $V\\approx0.235$ cubic units."
           ],
           "unacceptable": [
-            "Using the full-circle factor gives about 0.470 cubic units, twice the semicircle total."
+            "The full-circle factor gives a volume of about 0.470 cubic units."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Gives $4V\\approx0.940$ cubic units because cross-sectional area scales with diameter squared.",
         "scoringNotes": {
           "acceptable": [
-            "Doubling every diameter multiplies area by 4, so the volume is about $4(0.235)=0.940$ cubic units."
+            "Doubling each diameter multiplies its semicircle area by 4, giving volume $4(0.235)\\approx0.940$ cubic units."
           ],
           "unacceptable": [
-            "I doubled the volume to 0.470; each cross-sectional area scales with the square of its diameter."
+            "Doubling the diameter gives a volume of about 0.470 cubic units."
           ]
         }
       }

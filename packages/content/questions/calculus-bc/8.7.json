@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "$10$",
-        "rationale": "Not quite: This uses $3-x^2$ instead of squaring the side length."
+        "text": "10/3",
+        "rationale": "Not quite: Using $3-x^2$ instead of $(3-x)^2$ gives $\\int_0^2(3-x^2)dx=10/3$."
       }
     ],
     "answer": "A",
@@ -49,8 +49,8 @@
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: This integrates the base $x$ instead of the rectangular area."
+        "text": "9/2",
+        "rationale": "Not quite: Integrating the base alone gives $\\int_0^3x dx=9/2$; volume uses rectangular area $2x^2$."
       },
       {
         "key": "D",
@@ -76,8 +76,8 @@
       },
       {
         "key": "B",
-        "text": "$3$",
-        "rationale": "Not quite: This drops the $4x$ term when expanding the square."
+        "text": "7/3",
+        "rationale": "Not quite: Dropping the cross term $4x$ leaves $\\int_0^1(4x^2+1)dx=7/3$."
       },
       {
         "key": "C",
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$26/3$",
-        "rationale": "Not quite: This integrates $x+(x+2)$, adding side lengths instead of multiplying for area."
+        "text": "26/3",
+        "rationale": "Not quite: Integrating only the base-square term gives $\\int_1^3x^2dx=26/3$; the rectangle area also includes $2x$."
       },
       {
         "key": "B",
-        "text": "$48$",
-        "rationale": "Not quite: This substitutes the upper endpoint into the area and multiplies by 2."
+        "text": "30",
+        "rationale": "Not quite: At $x=3$, the slice area is 15; holding it over length 2 gives 30."
       },
       {
         "key": "C",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "$20/3$",
-        "rationale": "Not quite: This reverses the endpoint subtraction in the definite integral."
+        "text": "-50/3",
+        "rationale": "Not quite: Reversing the endpoint subtraction gives $-50/3$, while the requested accumulated volume is positive."
       }
     ],
     "answer": "C",
@@ -172,8 +172,8 @@
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Not quite: This subtracts endpoint areas rather than integrating the positive area function."
+        "text": "0",
+        "rationale": "Not quite: Subtracting the endpoint areas, $3(0)-3(2)$, does not measure volume; the positive area function integrates to 6."
       },
       {
         "key": "C",
@@ -266,10 +266,10 @@
         "criterion": "Identifies the slice side as the distance between the two stated curves.",
         "scoringNotes": {
           "acceptable": [
-            "The vertical segment goes from 0 to y=x, so its length and square side are x."
+            "The vertical segment from $y=0$ to $y=x$ has length $x$, so each square side is $x$."
           ],
           "unacceptable": [
-            "I used $\\sqrt{x}$ as height; the stated upper curve is y=x."
+            "The square side is $\\sqrt{x}$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Sets up and evaluates the first area integral to obtain $8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^2x^2dx=8/3$ cubic units."
+            "The square areas accumulate to $[x^3/3]_0^2=8/3$ cubic units."
           ],
           "unacceptable": [
-            "I integrated the side x instead of the area $x^2$, giving 2."
+            "Integrating the side gives $\\int_0^2x dx=2$ cubic units."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Sets up the second integral using area $(2x)^2$ and obtains $32/3$.",
         "scoringNotes": {
           "acceptable": [
-            "With side 2x, area is $4x^2$ and volume is $\\int_0^2 4x^2dx=32/3$."
+            "For side $2x$, the area is $4x^2$ and volume is $\\int_0^2 4x^2dx=32/3$."
           ],
           "unacceptable": [
-            "I dropped the factor 4 when squaring 2x and got $8/3$ again."
+            "For side $2x$, the volume is $8/3$ cubic units."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains that doubling each side multiplies each area, and hence volume, by 4.",
         "scoringNotes": {
           "acceptable": [
-            "Scaling each side by 2 multiplies each square area and total volume by 4."
+            "Doubling each square side multiplies every cross-sectional area and the volume by 4."
           ],
           "unacceptable": [
-            "I used a factor of 2 for volume; square cross sections scale with side squared."
+            "Doubling each side multiplies the volume by 2."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Uses base length $2-x$ for each slice.",
         "scoringNotes": {
           "acceptable": [
-            "The slice base is the vertical width $2-x$."
+            "At position $x$, the vertical base segment has length $2-x$."
           ],
           "unacceptable": [
-            "I used the whole triangular base area as a slice length rather than the local vertical width."
+            "The full triangular base area is used as the slice length."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Integrates $3(2-x)^2$ on $[0,2]$ and obtains $8$.",
         "scoringNotes": {
           "acceptable": [
-            "Area is $3(2-x)^2$; its integral is $3(8/3)=8$."
+            "The area is $3(2-x)^2$, so $\\int_0^2 3(2-x)^2dx=8$."
           ],
           "unacceptable": [
-            "I integrated just the width, getting 2, without multiplying base by the stated height."
+            "Integrating only the width gives a volume of 2 cubic units."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Integrates $2(2-x)^2$ on $[0,2]$ and obtains $16/3$.",
         "scoringNotes": {
           "acceptable": [
-            "With height twice the base the area is $2(2-x)^2$, whose integral is $16/3$."
+            "With height twice the base, $\\int_0^2 2(2-x)^2dx=16/3$."
           ],
           "unacceptable": [
-            "I got $8/3$ by dividing the first volume by 3; the new coefficient is 2, so the volume is $16/3$."
+            "The second volume is $8/3$ cubic units."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "States and supports the ratio $3:2$ from the cross-sectional area factors.",
         "scoringNotes": {
           "acceptable": [
-            "The cross-sectional factors are 3 and 2, so the volume ratio is $3:2$."
+            "Since the slice area coefficients are 3 and 2, the volumes are in the ratio $3:2$."
           ],
           "unacceptable": [
-            "I used factor 3 for both solids; the second height is two times its base."
+            "The two solid volumes have ratio $1:1$."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Gives square side length $s(x)=2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "The vertical base segment has length $2-x$, making that the square side."
+            "At each $x$, the vertical segment between $y=0$ and $y=2-x$ has length $2-x$."
           ],
           "unacceptable": [
-            "I used x as the side even though x is horizontal location, not vertical width."
+            "The square side is $x$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Finds $A(x)=(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Square area is $(2-x)^2$."
+            "A square with side $2-x$ has area $(2-x)^2$."
           ],
           "unacceptable": [
-            "I used $2(2-x)$ as area, which is perimeter rather than side squared."
+            "The slice area is $2(2-x)$ square units."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Evaluates $\\int_0^2(2-x)^2dx=8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^2(2-x)^2dx=8/3$ cubic units."
+            "Using antiderivative $-(2-x)^3/3$ gives an endpoint change of $8/3$ cubic units."
           ],
           "unacceptable": [
-            "I evaluated the integral as $4/3$; expanding gives $4-4x+x^2$, whose integral is $8/3$."
+            "The volume integral evaluates to $4/3$ cubic units."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Reports $8/3$ cubic centimeters and notes square areas are nonnegative on the base.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $8/3$ cm$^3$; all square areas are nonnegative."
+            "The volume is $8/3$ cm$^3$, and every square area is nonnegative on $[0,2]$."
           ],
           "unacceptable": [
-            "I labeled volume in cm$^2$; integrating area across a length adds a third dimension."
+            "The volume is $8/3$ cm$^2$."
           ]
         }
       }
