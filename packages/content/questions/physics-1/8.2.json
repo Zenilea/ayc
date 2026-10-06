@@ -70,21 +70,21 @@
       {
         "key": "A",
         "text": "subtracting the atmospheric pressure from the gauge pressure.",
-        "rationale": "Not quite: That would give a negative value for typical situations."
+        "rationale": "Not quite: Gauge pressure already omits atmospheric pressure. Subtracting it again makes the result about two atmospheric pressures below the tank's absolute pressure."
       },
       {
         "key": "B",
         "text": "multiplying the gauge pressure by the atmospheric pressure.",
-        "rationale": "Not quite: The pressures add."
+        "rationale": "Not quite: Multiplying two pressures gives pressure-squared units, not the absolute pressure in the tank."
       },
       {
         "key": "C",
         "text": "dividing the gauge pressure by the atmospheric pressure.",
-        "rationale": "Not quite: The pressures add."
+        "rationale": "Not quite: Dividing the readings gives a dimensionless ratio; absolute pressure is a sum of pressures."
       },
       {
         "key": "D",
-        "text": "adding the reference (atmospheric) pressure to the gauge pressure.",
+        "text": "adding atmospheric pressure to the gauge pressure.",
         "rationale": "Correct: $P=P_0+P_{gauge}$."
       }
     ],
@@ -301,7 +301,7 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses $P_{gauge}=\\rho gh$ and calculates $h=2.4\\times10^4/(800\\cdot10)=3.0\\,\\text{m}$.",
+        "criterion": "(a) Calculates that $P_{gauge}=\\rho gh$ gives an oil depth of $h=2.4\\times10^4/(800\\cdot10)=3.0\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
             "The oil column must be $3.0\\,\\text{m}$ deep to supply the stated gauge pressure."
@@ -313,13 +313,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses the same gauge-pressure relationship for water and calculates $h=2.4\\times10^4/(1000\\cdot10)=2.4\\,\\text{m}$.",
+        "criterion": "(b) Calculates that the same gauge-pressure relationship gives a water depth of $h=2.4\\times10^4/(1000\\cdot10)=2.4\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
             "A $2.4\\,\\text{m}$ water column supplies the same gauge pressure as the oil column."
           ],
           "unacceptable": [
-            "$h=3.0\\,\\text{m}$."
+            "The water depth is 3.75 m because its greater density requires a deeper column."
           ]
         }
       },
@@ -337,7 +337,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States that for a fluid at rest, pressure at a point is equal in every direction because unequal directional pressure would cause fluid motion.",
+        "criterion": "(c) Explains that pressure at a point in a resting fluid is equal in every direction because an imbalance would cause fluid motion.",
         "scoringNotes": {
           "acceptable": [
             "At rest, fluid pressure is equal in every direction; a directional imbalance would make the fluid move."
