@@ -156,6 +156,14 @@ export default async function HomePage() {
               action: 'Start today’s topic',
             }
           : null;
+  const resumeHref = latest
+    ? `/c/${latest.course}/u/${latest.topicId.split('.')[0]}/t/${latest.topicId}/practice`
+    : null;
+  const resumeTitle = latestTopic?.title ?? `Topic ${latest?.topicId ?? ''}`;
+  const planHref = continueSuggestion?.href.replace(/\/practice$/, '');
+  const resumeTopicHref = resumeHref?.replace(/\/practice$/, '');
+  const hasDifferentPlanSuggestion =
+    Boolean(latest && continueSuggestion) && planHref !== resumeTopicHref;
   const courseMastery = await Promise.all(
     courses.map(
       async (course) =>
@@ -179,31 +187,47 @@ export default async function HomePage() {
           Continue where you left off
         </h2>
         <Card className="p-5 sm:p-6">
-          {continueSuggestion || latest ? (
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="mt-1 font-display text-xl font-bold">
-                  {continueSuggestion?.title ??
-                    latestTopic?.title ??
-                    `Topic ${latest?.topicId ?? ''}`}
+          {latest || continueSuggestion ? (
+            <div className="space-y-4">
+              {latest ? (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="mt-1 font-display text-xl font-bold">
+                      {resumeTitle}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">
+                      {latestCourse?.title ?? latest.course} · answered{' '}
+                      {timeAgo(latest.lastAnsweredAt)}
+                    </p>
+                  </div>
+                  <Button href={resumeHref ?? '/plan'}>Keep practising</Button>
+                </div>
+              ) : continueSuggestion ? (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="mt-1 font-display text-xl font-bold">
+                      {continueSuggestion.title}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">
+                      {continueSuggestion.course}
+                    </p>
+                  </div>
+                  <Button href={continueSuggestion.href}>
+                    {continueSuggestion.action}
+                  </Button>
+                </div>
+              ) : null}
+              {hasDifferentPlanSuggestion && continueSuggestion && (
+                <p className="border-t border-line pt-3 text-sm text-muted">
+                  Next in your plan:{' '}
+                  <Link
+                    href={continueSuggestion.href}
+                    className="font-semibold text-ink underline underline-offset-2"
+                  >
+                    {continueSuggestion.title}
+                  </Link>
                 </p>
-                <p className="mt-1 text-sm text-muted">
-                  {continueSuggestion?.course ??
-                    (latest
-                      ? `Last studied ${timeAgo(latest.lastAnsweredAt)}`
-                      : '')}
-                </p>
-              </div>
-              <Button
-                href={
-                  continueSuggestion?.href ??
-                  (latest
-                    ? `/c/${latest.course}/u/${latest.topicId.split('.')[0]}/t/${latest.topicId}/practice`
-                    : '/plan')
-                }
-              >
-                {continueSuggestion?.action ?? 'Keep practising'}
-              </Button>
+              )}
             </div>
           ) : (
             <p className="text-muted">

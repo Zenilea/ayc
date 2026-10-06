@@ -56,10 +56,17 @@ test('screenshot pages have no serious or critical axe violations', async ({
   ).toEqual([]);
 
   await page.getByRole('button', { name: 'Submit exam' }).first().click();
+  const submitted = page.waitForResponse(
+    (response) =>
+      response.url().includes('/api/mock-exams/') &&
+      response.url().endsWith('/submit') &&
+      response.request().method() === 'POST',
+  );
   await page
     .getByRole('dialog')
     .getByRole('button', { name: 'Submit exam' })
     .click();
+  expect((await submitted).status()).toBe(200);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();

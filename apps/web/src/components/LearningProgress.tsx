@@ -31,19 +31,13 @@ export function LearningProgress({
         <h2 id="totals-heading" className="sr-only">
           Your totals
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-panel border border-line bg-paper p-5">
-            <p className="font-display text-3xl font-extrabold">{started}</p>
-            <p className="mt-1 text-sm text-muted">topics started</p>
-          </div>
-          <div className="rounded-panel border border-line bg-paper p-5">
-            <p className="font-display text-3xl font-extrabold">
-              {overallMastery}%
-            </p>
-            <p className="mt-1 text-sm text-muted">
-              mastery across started courses
-            </p>
-          </div>
+        <div className="rounded-panel border border-line bg-paper p-5">
+          <p className="font-display text-3xl font-extrabold">
+            {overallMastery}%
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            mastery across started courses
+          </p>
         </div>
         <p className="mt-3 text-sm text-muted">{masteryExplanation}</p>
       </section>

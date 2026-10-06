@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { useRouter } from 'next/navigation';
 import {
   mockExamTimeWarning,
   remainingMockTime,
@@ -155,7 +154,6 @@ export function MockExamTaker({
   course: string;
   exam: ExamState;
 }) {
-  const router = useRouter();
   const [answers, setAnswers] = useState(exam.answers);
   const [active, setActive] = useState(0);
   const [flags, setFlags] = useState<Set<string>>(() => new Set(exam.flags));
@@ -268,12 +266,12 @@ export function MockExamTaker({
         body: JSON.stringify({}),
       });
       if (!response.ok) throw new Error('Submit request failed');
-      router.push(`/c/${course}/mock-exam/${exam.id}`);
+      window.location.assign(`/c/${course}/mock-exam/${exam.id}`);
     } catch {
       submitted.current = false;
       setError('The exam could not be submitted. Try again.');
     }
-  }, [course, exam.id, router]);
+  }, [course, exam.id]);
 
   useEffect(() => {
     if (shouldAutoSubmitMockExam(exam.deadlineAt, remaining)) void submit();

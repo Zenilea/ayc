@@ -410,6 +410,8 @@ test('the home page offers a real place to resume instead of a promise', async (
     resume.getByRole('link', { name: /Keep practising/ }),
   ).toHaveAttribute('href', '/c/psychology/u/4/t/4.3/practice');
   await expect(resume.getByText(/answered just now/)).toBeVisible();
+  await expect(resume.getByText(/Next in your plan:/)).toBeVisible();
+  await expect(resume.getByRole('link')).toHaveCount(2);
   await expect(
     page.getByText('Start anywhere; AYC will remember where you left off'),
   ).toHaveCount(0);
