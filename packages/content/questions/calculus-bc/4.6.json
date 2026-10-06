@@ -266,10 +266,10 @@
         "criterion": "Finds $f(4)=3$ and $f'(4)=1/6$, so $L(x)=3+(x-4)/6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I got $f(4)=3$; $f'(4)=1/6$; $L(x)=3+(x-4)/6$."
+            "At 4, $f=3$ and $f'=1/(2\\sqrt9)=1/6$, giving tangent approximation $L(x)=3+(x-4)/6$."
           ],
           "unacceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I changed a factor and got $f(4)=3$; $f'(4)=1/6$; $L(x)=3+(x-4)/7$."
+            "I used $f'(4)=1/3$ by forgetting the 2 in the square-root derivative, making the tangent too steep."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Estimates $f(3.9)\\approx L(3.9)=3-1/60=2.9833$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I got $f(3.9)\\approx L(3.9)=3-1/60=2.9833$."
+            "At 3.9, $L=3-0.1/6=3-1/60\\approx2.9833$."
           ],
           "unacceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I changed a factor and got $f(3.9)\\approx L(3.9)=3-1/60=3.9833$."
+            "I used $x-4=+0.1$ and got $3+1/60\\approx3.0167$; the input 3.9 is 0.1 below 4."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Notes $f''(x)<0$ for x>-5, so the function is concave down and the tangent line overestimates nearby values.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I got $f''(x)<0$."
+            "The second derivative is negative, so the graph bends below its tangent line near 4; the line estimates above it."
           ],
           "unacceptable": [
-            "For $f(x)=\\sqrt{x+5}$, I changed a factor and got $f''(x)<1$."
+            "I called the tangent an underestimate because the graph is concave down; concavity places the tangent above nearby points."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Finds $g(1)=2$ and $g'(1)=1$, giving $L(x)=2+(x-1)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1/x$, I got $g(1)=2$; $g'(1)=1$; $L(x)=2+(x-1)$."
+            "At 1, $g=2$ and $g'=2x-x^{-2}=1$, so the linearization is $2+(x-1)$."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1/x$, I changed a factor and got $g(1)=2$; $g'(1)=1$; $L(x)=2+(x-2)$."
+            "I differentiated $1/x$ as $+1/x^2$, making $g'(1)=3$; its derivative is $-1/x^2$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Finds $L(1.1)=2.1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1/x$, I got $L(1.1)=2.1$."
+            "The linear model at 1 gives $L(1.1)=2+0.1=2.1$."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1/x$, I changed a factor and got $L(1.1)=3.1$."
+            "I used an increment of 1.1 instead of 0.1 and estimated $L=3.1$; the base point is 1."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Finds $g''(1)=4>0$, so the graph is locally concave up and the tangent estimate is below the actual value sufficiently near 1.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1/x$, I got $g''(1)=4>0$."
+            "Here $g''(1)=2+2=4>0$, so the graph is locally convex and lies above its tangent estimate."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1/x$, I changed a factor and got $g''(1)=4>1$."
+            "I differentiated $-x^{-2}$ as $-2x^{-3}$ and got $g''(1)=2-2=0$; differentiating the negative power contributes $+2x^{-3}$."
           ]
         }
       }

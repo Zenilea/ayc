@@ -266,10 +266,10 @@
         "criterion": "Computes $s(1)=5$ and $s(3)=27$, so the average velocity is $(27-5)/2=11$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=2t^2+3t$, I got $s(1)=5$; $s(3)=27$; $(27-5)/2=11$."
+            "$s(1)=2+3=5$ and $s(3)=18+9=27$; the change $22$ over two seconds is $11$ m/s."
           ],
           "unacceptable": [
-            "For $s(t)=2t^2+3t$, I changed a factor and got $s(1)=5$; $s(3)=27$; $(27-5)/2=12$."
+            "I subtracted $s(1)$ from the time change and got $(27-1)/2=13$ m/s; the numerator must use positions, so it is $27-5$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Forms $[s(1+h)-s(1)]/h$ and simplifies it to $7+2h$ for $h\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=2t^2+3t$, I got $[s(1+h)-s(1)]/h$; $7+2h$; $h\\ne0$."
+            "Replacing $t$ with $1+h$ gives $s(1+h)=5+7h+2h^2$; the difference quotient is $7+2h$."
           ],
           "unacceptable": [
-            "For $s(t)=2t^2+3t$, I changed a factor and got $[s(1+h)-s(1)]/h$; $73h$; $h\\ne0$."
+            "I expanded $2(1+h)^2$ without the cross term and got difference $3h+2h^2$, hence slope expression $3+2h$ rather than $7+2h$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Lets $h\\to0$ to obtain instantaneous velocity $7$ m/s and distinguishes it from the interval average.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=2t^2+3t$, I got $h\\to0$; $7$."
+            "As $h$ approaches zero, $7+2h$ approaches $7$ m/s; the one-second interval average was $11$ m/s."
           ],
           "unacceptable": [
-            "For $s(t)=2t^2+3t$, I changed a factor and got $h\\to0$; $8$."
+            "I carried the interval average $11$ m/s over as the instantaneous rate, even though the quotient tends to $7$ m/s."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Computes $p(1)=-1$, $p(2)=4$, and average velocity $(4-(-1))/(2-1)=5$ cm/s.",
         "scoringNotes": {
           "acceptable": [
-            "For $p(t)=t^3-2t$, I got $p(1)=-1$; $p(2)=4$; $(4-(-1))/(2-1)=5$."
+            "The endpoint positions are $p(1)=-1$ and $p(2)=4$, so five centimeters over one second gives $5$ cm/s."
           ],
           "unacceptable": [
-            "For $p(t)=t^3-2t$, I changed a factor and got $p(1)=-1$; $p(2)=4$; $(4-(-1))/(2-1)=6$."
+            "I used $p(1)=1-2=-1$ as the total change and reported $-1$ cm/s; the ending position 4 must be subtracted from the start."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Expands $p(1+h)-p(1)=h+3h^2+h^3$ and divides by $h$ to get $1+3h+h^2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $p(t)=t^3-2t$, I got $p(1+h)-p(1)=h+3h^2+h^3$; $h$; $1+3h+h^2$."
+            "$(1+h)^3-2(1+h)-(-1)=h+3h^2+h^3$; dividing through by $h$ gives $1+3h+h^2$."
           ],
           "unacceptable": [
-            "For $p(t)=t^3-2t$, I changed a factor and got $p(1+h)-p(1)=h+3h^2+h^3$; $h$; $1+3h+h^3$."
+            "I expanded $(1+h)^3$ as $1+h^2+h^3$, omitting $3h$, so my numerator is $-2h+h^2+h^3$ and quotient $-2+h+h^2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Takes $h\\to0$ to find instantaneous velocity $1$ cm/s.",
         "scoringNotes": {
           "acceptable": [
-            "For $p(t)=t^3-2t$, I got $h\\to0$; $1$."
+            "The terms containing $h$ vanish in the limit, leaving velocity $1$ cm/s."
           ],
           "unacceptable": [
-            "For $p(t)=t^3-2t$, I changed a factor and got $h\\to0$; $2$."
+            "I substituted the endpoint interval width $h=1$ into the quotient and got $1+3+1=5$ cm/s, the average rate rather than the limit."
           ]
         }
       }

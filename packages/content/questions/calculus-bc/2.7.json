@@ -266,10 +266,10 @@
         "criterion": "Finds $f'(x)=\\cos x+e^x-1/x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I got $f'(x)=\\cos x+e^x-1/x$."
+            "The three terms differentiate to $\\cos x$, $e^x$, and $-1/x$, giving $f'(x)=\\cos x+e^x-1/x$."
           ],
           "unacceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I changed a factor and got $f'(x)=\\cos x+e^x-2/x$."
+            "I differentiated $-\\ln x$ as $+1/x$, reversing its negative coefficient; the last term should be $-1/x$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Finds $f'(1)=\\cos 1+e-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I got $f'(1)=\\cos 1+e-1$."
+            "At 1 the rate is $\\cos 1+e-1$, approximately 2.259."
           ],
           "unacceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I changed a factor and got $f'(1)=\\cos 1+e-2$."
+            "I used $\\cos 1=1$ and reported $e$, about 2.718; cosine is about 0.540 at one radian."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Identifies the limit as $f'(1)$ and gives $\\cos 1+e-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I got $f'(1)$; $\\cos 1+e-1$."
+            "The defining difference quotient is exactly the derivative at 1, so its limit is $\\cos 1+e-1\\approx2.258$."
           ],
           "unacceptable": [
-            "For $f(x)=\\sin x+e^x-\\ln x$, I changed a factor and got $f'(1)$; $\\cos 1+e-2$."
+            "I substituted $h=0$ into the quotient and got $0/0$, then called the derivative nonexistent; the simplified limit is finite."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Writes $G'(2)=\\lim_{h\\to0}\\frac{G(2+h)-G(2)}{h}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $G$, I got $G'(2)=\\lim_{h\\to0}\\frac{G(2+h)-G(2)}{h}$."
+            "At input 2 the derivative definition uses $[G(2+h)-G(2)]/h$ as $h$ tends to zero."
           ],
           "unacceptable": [
-            "I used the value of G(2) instead of the limiting difference quotient."
+            "I used $G(2+h)/h$ and omitted the starting value 5, so the expression is not the difference quotient for $G'(2)$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Evaluates the limit as $-3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $G$, I got $-3$."
+            "The supplied derivative states that this limit equals $-3$."
           ],
           "unacceptable": [
-            "I estimated the limit from one finite difference and got $-2$."
+            "I reported $G(2)=5$ as the quotient limit, confusing the function's height with its derivative."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Explains that if G were increasing throughout an interval containing 2, then for small positive h the quotient [G(2+h)-G(2)]/h would be nonnegative, contradicting its limit $G'(2)=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $G$, I got $G'(2)=-3$."
+            "An increasing function has nonnegative forward secants from 2; those cannot approach the stated negative slope $-3$."
           ],
           "unacceptable": [
-            "I concluded the function decreases on an interval from the derivative at one point alone."
+            "I said it can be increasing because $G(2)=5$ is positive; monotonicity is constrained by the negative forward quotient near 2."
           ]
         }
       }

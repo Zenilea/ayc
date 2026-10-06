@@ -266,10 +266,10 @@
         "criterion": "(a) Computes (8-3)/(2-1)=5.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, (8-3)/(2-1)=5."
+            "The backward secant rises $8-3=5$ over one unit, giving slope 5."
           ],
           "unacceptable": [
-            "I wrote (8-3)/(2-1)=6."
+            "I subtracted in reverse and computed $(3-8)/(2-1)=-5$, changing the direction of the requested backward difference."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Computes (15-8)/(3-2)=7.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, (15-8)/(3-2)=7."
+            "The forward pair rises $15-8=7$ over one unit, so its secant slope is 7."
           ],
           "unacceptable": [
-            "I wrote (15-8)/(3-2)=8."
+            "I divided the increase 7 by the endpoint input 3 and reported $7/3$; the interval width from 2 to 3 is 1."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Averages the secant slopes to get 6 and identifies it as an estimate of local slope.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, averages the secant slopes to get 6 and identifies it as an estimate of local slope."
+            "The symmetric estimate is $(5+7)/2=6$; two finite secants bracket the local slope but do not determine it exactly."
           ],
           "unacceptable": [
-            "I wrote Averages the secant slopes to get 7 and identifies it as an estimate of local slope."
+            "I added the two estimates and reported $5+7=12$; centering them requires dividing by 2, giving 6."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "(a) Computes (34-2)/(5-1)=8.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, (34-2)/(5-1)=8."
+            "Using the outer points, $(34-2)/(5-1)=32/4=8$ is the centered secant estimate."
           ],
           "unacceptable": [
-            "I wrote (34-2)/(5-1)=9."
+            "I used the center input 3 as the denominator and got $32/3$; the symmetric interval runs from 1 to 5, width 4."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(b) Computes left slope 4 and right slope 12.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, left slope 4 and right slope 12."
+            "The left slope is $(10-2)/(3-1)=4$ and the right is $(34-10)/(5-3)=12$."
           ],
           "unacceptable": [
-            "I wrote left slope 4 and right slope 13."
+            "I divided the rises by the endpoint inputs, getting $8/3$ and $24/5$; each neighboring interval has width 2."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(c) Notes symmetric estimate 8 and differing secants indicate the local derivative is being estimated.",
         "scoringNotes": {
           "acceptable": [
-            "Symmetric estimate 8 and differing secants indicate the local derivative equals being estimated."
+            "The two secants have slopes 4 and 12, so the symmetric value 8 is an estimate between distinct nearby rates."
           ],
           "unacceptable": [
-            "I wrote symmetric estimate 9 and differing secants indicate the local derivative equals being estimated."
+            "I treated 8 as the exact derivative because it is centered; the unequal neighboring slopes 4 and 12 show the table alone does not fix the instantaneous rate."
           ]
         }
       }

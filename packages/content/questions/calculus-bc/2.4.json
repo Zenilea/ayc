@@ -266,10 +266,10 @@
         "criterion": "Finds $f(-1)=2$ and the two-sided function limit 2, establishing continuity.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=|x+1|+2$, I got $f(-1)=2$."
+            "At $-1$, $f(-1)=2$; approaching the point from either side also gives outputs tending to 2."
           ],
           "unacceptable": [
-            "For $f(x)=|x+1|+2$, I changed a factor and got $f(-1)=3$."
+            "I used the cusp's left slope as a function value and wrote $f(-1)=-1$; direct substitution gives 2."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Forms $[f(-1+h)-f(-1)]/h=|h|/h$ for nonzero $h$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=|x+1|+2$, I got $[f(-1+h)-f(-1)]/h=|h|/h$; $h$."
+            "For a nonzero increment, $f(-1+h)=|h|+2$, so the quotient reduces to $|h|/h$."
           ],
           "unacceptable": [
-            "For $f(x)=|x+1|+2$, I changed a factor and got $[f(-1+h)-f(0)]/h=|h|/h$; $h$."
+            "I simplified $|h|/h$ to 1 for every nonzero $h$, overlooking that it is $-1$ when $h<0$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Computes left derivative limit -1 and right derivative limit 1.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, left derivative limit -1 and right derivative limit 1."
+            "From the left $|h|/h=-1$, while from the right it is 1."
           ],
           "unacceptable": [
-            "I wrote left derivative limit -1 and right derivative limit 2."
+            "I evaluated the left quotient as 1 because absolute value is nonnegative; with negative $h$, the ratio is $-1$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Concludes $f\\prime(-1)$ does not exist because the one-sided slopes differ.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=|x+1|+2$, I got $f\\prime(-1)$."
+            "The two one-sided slopes disagree, so there is no single derivative at the corner."
           ],
           "unacceptable": [
-            "For $f(x)=|x+1|+2$, I changed a factor and got $f\\prime(0)$."
+            "I averaged $-1$ and 1 to claim a derivative of 0; the derivative limit exists only if both one-sided limits match."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Computes $g(2)=5$ and both one-sided function limits as 5, so $g$ is continuous.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1$, I got $g(2)=5$; $g$."
+            "At the join, the right rule gives $g(2)=5$; the left rule tends to $2^2+1=5$ as well."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1$, I changed a factor and got $g(2)=6$; $g$."
+            "I used the left formula at 2 and got $2^2+1=5$ for the value, but then claimed the left limit is 4 by omitting the square."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Uses the left difference quotient to get slope $2(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1$, I got $2(2)=4$."
+            "For $x<2$, the slope of $x^2+1$ approaches $2(2)=4$ at the join."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1$, I changed a factor and got $2(2)=5$."
+            "I differentiated $x^2$ as $x$ and reported left slope 2 at the join instead of $2x=4$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses the right difference quotient to get slope 5.",
         "scoringNotes": {
           "acceptable": [
-            "My right difference quotient to get slope 5."
+            "The right-hand line has constant slope 5."
           ],
           "unacceptable": [
-            "I wrote the right difference quotient to get slope 6."
+            "I used the line's intercept $-5$ as its slope; the coefficient of $x$ is 5."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Concludes $g\\prime(2)$ does not exist because 4 and 5 differ, despite continuity.",
         "scoringNotes": {
           "acceptable": [
-            "For $g(x)=x^2+1$, I got $g\\prime(2)$."
+            "Although both pieces meet at 5, their slopes 4 and 5 differ, so no two-sided derivative exists."
           ],
           "unacceptable": [
-            "For $g(x)=x^2+1$, I changed a factor and got $g\\prime(3)$."
+            "I declared differentiability because both function limits equal 5; the left and right slopes, 4 and 5, do not agree."
           ]
         }
       }

@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "Power rule alone, giving $2\\ln x$.",
-        "rationale": "Not quite: This omits the inner derivative $1/x$."
+        "rationale": "Not quite: At $x=e$ this gives 2 instead of $2/e$, since it treats $\\ln x$ as if its rate were 1."
       },
       {
         "key": "B",
@@ -266,10 +266,10 @@
         "criterion": "Identifies the quotient rule for the ratio.",
         "scoringNotes": {
           "acceptable": [
-            "I used $(u/v)'=(u'v-uv')/v^2$."
+            "The function is a quotient of $(x^2+1)^3$ by $e^x$, so I organize the derivative with quotient rule."
           ],
           "unacceptable": [
-            "I used the product rule on the numerator and denominator."
+            "I called it a product and differentiated the two displayed parts separately without rewriting the denominator as a reciprocal."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Finds $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$ or an equivalent expression.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I got $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$."
+            "Let $U=(x^2+1)^3$, so $U'=6x(x^2+1)^2$; then $F'=(U'e^x-Ue^x)/e^{2x}$."
           ],
           "unacceptable": [
-            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I changed a factor and got $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{3x}}$."
+            "I used the quotient rule but added the terms in its numerator, $U'e^x+Ue^x$, rather than subtracting the denominator derivative contribution."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Identifies the chain rule with power rule for differentiating $(x^2+1)^3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I got $(x^2+1)^3$."
+            "Differentiating the cube first gives $3(x^2+1)^2$, then the inner derivative contributes another factor $2x$."
           ],
           "unacceptable": [
-            "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, I changed a factor and got $(x^2+1)^4$."
+            "I brought down the exponent 3 but kept the inside derivative equal to 1, missing the $2x$ factor from $x^2+1$."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Finds $y'=2x\\ln(3x+1)+3x^2/(3x+1)$ using product and chain rules.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x^2\\ln(3x+1)$, I got $y'=2x\\ln(3x+1)+3x^2/(3x+1)$."
+            "The derivative is $2x\\ln(3x+1)+x^2\\,3/(3x+1)$."
           ],
           "unacceptable": [
-            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $y'=2x\\ln(3x+1)+3x^2/(3x+2)$."
+            "I differentiated the logarithm as $1/(3x+1)$ and left out the inner rate 3."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Evaluates $y'(0)=0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x^2\\ln(3x+1)$, I got $y'(0)=0$."
+            "At zero both terms contain a factor $x$ or $x^2$, so their sum is 0."
           ],
           "unacceptable": [
-            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $y'(0)=1$."
+            "I substituted zero into the logarithm alone and reported $\\ln1=1$; in fact $\\ln1=0$ and both derivative terms vanish."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Explains that the factors require product rule and the logarithm argument $3x+1$ requires chain rule.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x^2\\ln(3x+1)$, I got $3x+1$."
+            "The two factors $x^2$ and $\\ln(3x+1)$ vary together, while the logarithm also has an inside expression with derivative 3."
           ],
           "unacceptable": [
-            "For $y=x^2\\ln(3x+1)$, I changed a factor and got $3x+2$."
+            "I treated $3x+1$ as if its rate were 1, losing the factor 3, and differentiated the product as though one factor were fixed."
           ]
         }
       }

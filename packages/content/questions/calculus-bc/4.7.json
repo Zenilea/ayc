@@ -266,10 +266,10 @@
         "criterion": "Identifies the initial form as 0/0.",
         "scoringNotes": {
           "acceptable": [
-          "At zero, both $e^{2x}-1-2x$ and $x^2$ evaluate to zero."
+            "The numerator and denominator both tend to zero, giving the initial indeterminate form $0/0$."
           ],
           "unacceptable": [
-            "The quotient has the form $1/0$."
+            "I substituted zero into the denominator and got 0, then declared the whole quotient 0 without checking the numerator also tends to zero."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "After one application obtains $(2e^{2x}-2)/(2x)$, still 0/0, and applies the rule again to get $4e^{2x}/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\lim_{x\\to0}\\frac{e^{2x}-1-2x}{x^2}$, I got $(2e^{2x}-2)/(2x)$; $4e^{2x}/2$."
+            "One application gives $(2e^{2x}-2)/(2x)$, still $0/0$; differentiating again leaves $4e^{2x}/2$."
           ],
           "unacceptable": [
-            "For $\\lim_{x\\to0}\\frac{e^{2x}-1-2x}{x^2}$, I changed a factor and got $(2e^{2x}-2)/(2x)$; $4e^{2x}/3$."
+            "I differentiated $2e^{2x}$ as $2e^{2x}$ and missed the inner factor 2, leaving a final numerator coefficient 2 rather than 4."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the limit as 2.",
         "scoringNotes": {
           "acceptable": [
-            "I obtain a limiting value of 2."
+            "At zero the final expression is $4/2=2$."
           ],
           "unacceptable": [
-            "I wrote the limit as 3."
+            "I evaluated $4e^0/2$ as 4 and forgot to divide by 2; the limit is 2."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "States numerator and denominator both approach 0, giving 0/0.",
         "scoringNotes": {
           "acceptable": [
-            "Since $\\sin(0)-0=0$ and $0^3=0$, my starting quotient is undefined."
+            "Both $\\sin x-x$ and $x^3$ tend to zero, so the starting quotient is $0/0$."
           ],
           "unacceptable": [
-            "The quotient has the form $1/0$."
+            "I treated $\\sin0-0$ as 1 and said the form is $1/0$; sine at zero is 0."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Applies the rule three times correctly, reaching $-\\cos x/6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, I got $-\\cos x/6$."
+            "Successive derivatives reduce the quotient to $-\\cos x/6$ after three applications."
           ],
           "unacceptable": [
-            "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, I changed a factor and got $-\\cos x/7$."
+            "I differentiated $x^3$ three times but stopped after one derivative of the numerator, leaving a quotient whose limit is still indeterminate."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Evaluates the limit as $-1/6$.",
         "scoringNotes": {
           "acceptable": [
-            "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, I got $-1/6$."
+            "At zero, $-\\cos0/6=-1/6$."
           ],
           "unacceptable": [
-            "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, I changed a factor and got $-1/7$."
+            "I used $\\cos0=1$ but dropped the leading negative, obtaining $1/6$ rather than $-1/6$."
           ]
         }
       }

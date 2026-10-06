@@ -266,10 +266,10 @@
         "criterion": "Forms $[f(x+h)-f(x)]/h$ and expands it to $2x+3+h$ for $h\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^2+3x-1$, I got $[f(x+h)-f(x)]/h$; $2x+3+h$; $h\\ne0$."
+            "The numerator expansion is $(x+h)^2+3(x+h)-1-(x^2+3x-1)=h(2x+3)+h^2$; division leaves $2x+3+h$."
           ],
           "unacceptable": [
-            "For $f(x)=x^2+3x-1$, I changed a factor and got $[f(x+h)-f(x)]/h$; $2x+4+h$; $h\\ne0$."
+            "I expanded $(x+h)^2$ as $x^2+h^2$ and lost $2xh$, producing quotient $3+h$ instead of $2x+3+h$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Takes the limit to obtain the derivative function $f\\prime(x)=2x+3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^2+3x-1$, I got $f\\prime(x)=2x+3$."
+            "Letting the increment vanish removes the final $h$, giving slope function $2x+3$."
           ],
           "unacceptable": [
-            "For $f(x)=x^2+3x-1$, I changed a factor and got $f\\prime(x)=2x+4$."
+            "I kept the increment in the derivative and wrote $f'(x)=2x+3+h$; a derivative cannot depend on the temporary step size."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates $f(2)=9$ and $f\\prime(2)=7$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^2+3x-1$, I got $f(2)=9$; $f\\prime(2)=7$."
+            "At 2 the point is $(2,9)$ and the slope is $2(2)+3=7$."
           ],
           "unacceptable": [
-            "For $f(x)=x^2+3x-1$, I changed a factor and got $f(2)=9$; $f\\prime(2)=8$."
+            "I evaluated $f(2)=4+6-1=9$ but computed the slope as $2+3=5$, dropping the factor $x=2$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Uses point-slope form $y-9=7(x-2)$, or equivalent $y=7x-5$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^2+3x-1$, I got $y-9=7(x-2)$; $y=7x-5$."
+            "Using that point and slope, $y-9=7(x-2)$ simplifies to $y=7x-5$."
           ],
           "unacceptable": [
-            "For $f(x)=x^2+3x-1$, I changed a factor and got $y-9=7(x-2)$; $y=7x-6$."
+            "I used slope 7 but wrote $y-2=7(x-9)$, swapping the point's coordinates; it gives $y=7x-61$, not a tangent through $(2,9)$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "(a) Uses the endpoint quotient over width 2 and obtains average rate 6.",
         "scoringNotes": {
           "acceptable": [
-            "My endpoint quotient over width 2 and obtains average rate 6."
+            "$f(4)=2$ and $f(6)=14$, so the rise $12$ across two units gives average rate $6$."
           ],
           "unacceptable": [
-            "I wrote the endpoint quotient over width 2 and obtains average rate 7."
+            "I divided the rise 12 by the endpoint 6, getting 2 instead of using the interval width $6-4=2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(b) Writes the difference-quotient limit and evaluates f′(4)=4.",
         "scoringNotes": {
           "acceptable": [
-            "My difference-quotient limit and evaluates f′(4)=4."
+            "At 4 the quotient is $\\lim_{h\\to0}[(4+h)^2-4(4+h)+2-2]/h=\\lim(4+h)=4$."
           ],
           "unacceptable": [
-            "I wrote the difference-quotient limit and evaluates f′(4)=5."
+            "I differentiated $-4x$ as $+4$ and got slope $12$ at 4; the term contributes $-4$, so $8-4=4$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(c) Uses point (4,2) and slope 4 to give tangent line y=4x-14.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, point (4,2) and slope 4 to give tangent line y=4x-14."
+            "Since $f(4)=2$ and the tangent slope is 4, the line is $y-2=4(x-4)$, or $y=4x-14$."
           ],
           "unacceptable": [
-            "I wrote point (4,2) and slope 4 to give tangent line y=4x-15."
+            "I used the correct point and slope but expanded $4(x-4)$ as $4x-4$, obtaining $y=4x-2$ instead of $4x-14$."
           ]
         }
       }
