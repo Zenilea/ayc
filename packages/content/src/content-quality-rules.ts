@@ -382,7 +382,7 @@ export function checkContentQuality(
     ...checkMcqFrameQuality(course, input.questions),
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
-    ...checkSlotIntentQuality(course, input.questions),
+    ...checkSlotIntentQuality(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),

@@ -1,8 +1,8 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
-import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
+import { checkRepeatedOptionIdeaFindings } from './mcq-option-reuse-rules';
 import type { Question } from './schema';
 
 type Mcq = Extract<Question, { kind: 'mcq' }>;
@@ -13,107 +13,12 @@ function mcqs(questions: Question[]): Mcq[] {
   );
 }
 
-function optionWords(text: string): Set<string> {
-  const prose = text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' ');
-  return new Set(
-    contentWordTokens(prose).filter((token) => isRealContentWord(token, 2)),
-  );
-}
-
 function jaccard(left: Set<string>, right: Set<string>): number {
   const union = new Set([...left, ...right]);
   if (union.size === 0) return 0;
   let shared = 0;
   for (const token of left) if (right.has(token)) shared++;
   return shared / union.size;
-}
-
-function maximumOptionMatches(
-  leftOptions: Set<string>[],
-  rightOptions: Set<string>[],
-  minimumJaccard: number,
-): number {
-  const threshold = CONTENT_QUALITY_THRESHOLDS.repeatedOptionIdeas;
-  const edges = leftOptions.map((leftWords) =>
-    leftWords.size < threshold.minimumOptionWords
-      ? []
-      : rightOptions
-          .map((rightWords, index) => ({
-            index,
-            similarity: jaccard(leftWords, rightWords),
-          }))
-          .filter(
-            (candidate) =>
-              rightOptions[candidate.index]?.size >=
-                threshold.minimumOptionWords &&
-              candidate.similarity >= minimumJaccard,
-          )
-          .sort((a, b) => b.similarity - a.similarity),
-  );
-  const assigned = new Map<number, number>();
-  const assign = (leftIndex: number, visited: Set<number>): boolean => {
-    const candidates = edges[leftIndex];
-    if (!candidates) return false;
-    for (const candidate of candidates) {
-      if (visited.has(candidate.index)) continue;
-      visited.add(candidate.index);
-      const previous = assigned.get(candidate.index);
-      if (previous === undefined || assign(previous, visited)) {
-        assigned.set(candidate.index, leftIndex);
-        return true;
-      }
-    }
-    return false;
-  };
-  for (let index = 0; index < leftOptions.length; index++) {
-    assign(index, new Set());
-  }
-  return assigned.size;
-}
-
-function repeatedOptionIdeaFindings(
-  course: string,
-  questions: Question[],
-): ContentQualityFinding[] {
-  const items = mcqs(questions).map((question) => ({
-    question,
-    optionWords: question.options.map((option) => optionWords(option.text)),
-  }));
-  const neighbors = new Map(
-    items.map(({ question }) => [question.id, new Set<string>()]),
-  );
-  const threshold = CONTENT_QUALITY_THRESHOLDS.repeatedOptionIdeas;
-  const minimumJaccard =
-    course === 'psychology'
-      ? threshold.minimumJaccardByCourse.psychology
-      : threshold.minimumJaccard;
-  for (let left = 0; left < items.length; left++) {
-    const leftItem = items[left];
-    if (!leftItem) continue;
-    for (let right = left + 1; right < items.length; right++) {
-      const rightItem = items[right];
-      if (!rightItem) continue;
-      if (
-        maximumOptionMatches(
-          leftItem.optionWords,
-          rightItem.optionWords,
-          minimumJaccard,
-        ) < threshold.minimumSharedOptions
-      )
-        continue;
-      neighbors.get(leftItem.question.id)?.add(rightItem.question.id);
-      neighbors.get(rightItem.question.id)?.add(leftItem.question.id);
-    }
-  }
-  return completeGroups(neighbors, threshold.minimumQuestions).map((ids) => ({
-    rule: 'repeated-option-ideas',
-    course,
-    questionId: ids[0],
-    questionIds: ids,
-    message:
-      `at least ${threshold.minimumSharedOptions} option ideas recur across ` +
-      `${ids.length} MCQs (content-word Jaccard >= ${minimumJaccard})`,
-  }));
 }
 
 function completeGroups(
@@ -210,7 +115,14 @@ function repeatedNonLinkedStemFindings(
   }
   const groups = completeGroups(
     neighbors,
-    CONTENT_QUALITY_THRESHOLDS.repeatedNonLinkedStemFrame.minimumQuestions,
+    Math.max(
+      CONTENT_QUALITY_THRESHOLDS.repeatedNonLinkedStemFrame.minimumQuestions,
+      Math.ceil(
+        items.length *
+          CONTENT_QUALITY_THRESHOLDS.repeatedNonLinkedStemFrame
+            .minimumCourseShare,
+      ),
+    ),
   );
   return groups.flatMap((questionIds) => {
     const first = questionIds[0];
@@ -273,7 +185,7 @@ export function checkMcqReuseQuality(
   questions: Question[],
 ): ContentQualityFinding[] {
   return [
-    ...repeatedOptionIdeaFindings(course, questions),
+    ...checkRepeatedOptionIdeaFindings(course, questions),
     ...repeatedNonLinkedStemFindings(course, questions),
     ...rationaleOpenerFindings(course, questions),
   ];
