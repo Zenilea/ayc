@@ -23,8 +23,16 @@ test('mobile practice stays compact and links follow the set', async ({
   ).toHaveCount(0);
   await expect(page.locator('main article')).toHaveCount(1);
   await expect(
-    page.getByRole('checkbox', { name: 'All questions' }),
-  ).not.toBeChecked();
+    page.getByText('Practice options', { exact: true }),
+  ).toBeVisible();
+  await page.getByText('Practice options', { exact: true }).click();
+  await expect(page.getByLabel('Keyboard answer shortcuts')).toBeHidden();
+  await expect(
+    page.getByText('Choose an answer with 1-4 or A-D, then press Enter.', {
+      exact: true,
+    }),
+  ).toBeHidden();
+  await page.getByText('Practice options', { exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Previous', exact: true }),
   ).toBeDisabled();

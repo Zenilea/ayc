@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Runs only in the `tailscale` project: the production build with AUTH_MODE=tailscale. The
 // owner is identified purely by the Tailscale-User-Login header, which is how production works.
@@ -30,13 +35,14 @@ async function missFirst(page: import('@playwright/test').Page, topic: string) {
   await gotoReady(page, `${url(topic)}/practice`);
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const wrong = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
-  const item = page.locator('article').first();
+  const item = page
+    .getByRole('region', { name: 'Multiple choice' })
+    .getByRole('article')
+    .first();
   await saveAfter(page, () =>
     item.locator(`input[type="radio"][value="${wrong}"]`).check(),
   );
-  await expect(
-    item.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),
-  ).toBeVisible();
+  await expectMcqFeedback(item, wrong, key);
 }
 
 test.describe('without the owner header', () => {
@@ -95,12 +101,15 @@ test.describe('as the owner', () => {
     );
 
     await gotoReady(page, '/review');
-    await expect(
-      page.getByText('The next question is due tomorrow.').first(),
-    ).toBeVisible();
-    await expect(
-      page.getByText('in the queue').locator('..'),
-    ).not.toContainText('0');
+    await expect(page.getByRole('region', { name: 'Coming up' })).toContainText(
+      'tomorrow',
+    );
+    const queueCount = page
+      .getByRole('region', { name: 'Review options' })
+      .getByRole('group', { name: /in your review queue/ });
+    await expect(queueCount).toHaveAccessibleName(
+      /^[1-9]\d* questions? in your review queue$/,
+    );
     await expect(page.getByText('Your queue is empty')).toHaveCount(0);
 
     await gotoReady(page, '/');

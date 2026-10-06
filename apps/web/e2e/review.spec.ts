@@ -2,7 +2,12 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
@@ -44,23 +49,26 @@ async function answerFirst(
   const pick = right
     ? key
     : ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
-  const item = page.locator('article').first();
+  const multipleChoice = page.getByRole('region', { name: 'Multiple choice' });
+  const item = multipleChoice.getByRole('article').first();
   await saveAfter(page, () =>
     item.locator(`input[type="radio"][value="${pick}"]`).check(),
   );
-  await expect(
-    item.getByText(
-      right ? 'Correct.' : new RegExp(`Not quite\\. The answer is ${key}\\.`),
-    ),
-  ).toBeVisible();
+  await expectMcqFeedback(item, pick, key);
 }
 
-/** Reads the "in the queue" count off the summary tiles. */
+/** Reads the single review queue count from the summary. */
 async function queuedCount(
   page: import('@playwright/test').Page,
 ): Promise<number> {
-  const text = await page.getByText('in the queue').locator('..').textContent();
-  return Number(/(\d+)/.exec(text ?? '')?.[1] ?? '-1');
+  const summary = page.getByRole('region', { name: 'Review options' });
+  const queueCount = summary.getByRole('group', {
+    name: /in your review queue/,
+  });
+  const text = await queueCount.getAttribute('aria-label');
+  return Number(
+    /^(\d+) questions? in your review queue$/.exec(text ?? '')?.[1] ?? '-1',
+  );
 }
 
 test('the review queue starts empty', async ({ page }) => {
@@ -68,8 +76,12 @@ test('the review queue starts empty', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Review', exact: true }),
   ).toBeVisible();
-  // The count tiles always render; the empty state replaces the list when nothing is due.
-  await expect(page.getByText('ready now').locator('..')).toContainText('0');
+  // The review summary always renders; the empty state replaces the list when nothing is due.
+  await expect(
+    page
+      .getByRole('region', { name: 'Review options' })
+      .getByRole('link', { name: /0 missed questions due/ }),
+  ).toBeVisible();
   expect(await queuedCount(page)).toBe(0);
   await expect(page.getByText('New flashcards are ready')).toBeVisible();
   await expect(page.getByText(/20 new, 0 due/).first()).toBeVisible();
@@ -94,9 +106,9 @@ test('a missed question is scheduled for tomorrow, not shown as due now', async 
   await answerFirst(page, '1.2', false);
 
   await gotoReady(page, '/review');
-  await expect(
-    page.getByText('The next question is due tomorrow.').first(),
-  ).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Coming up' })).toContainText(
+    'tomorrow',
+  );
   await expect(page.getByText('No missed questions are due yet')).toBeVisible();
   // Other specs may already have queued things, so assert the count went up by one.
   expect(await queuedCount(page)).toBeGreaterThanOrEqual(1);
@@ -108,9 +120,9 @@ test('a missed question is counted in the queue and links back to its topic', as
   await answerFirst(page, '2.4', false);
 
   await gotoReady(page, '/review');
-  await expect(
-    page.getByText('The next question is due tomorrow.').first(),
-  ).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Coming up' })).toContainText(
+    'tomorrow',
+  );
   await gotoReady(page, '/c/psychology/u/2/t/2.4/practice');
   await expect(
     page.getByRole('heading', { name: 'Your practice set' }),
@@ -160,7 +172,7 @@ test.describe('answering a due card', () => {
     await advance(page);
     await gotoReady(page, '/review');
     await expect(
-      page.getByRole('heading', { name: 'Ready now (1)' }),
+      page.getByRole('heading', { name: 'Ready now' }),
     ).toBeVisible();
 
     const { question, card } = await dueCard(page, '1.1');
@@ -174,13 +186,17 @@ test.describe('answering a due card', () => {
     await saveAfter(page, () =>
       card.locator(`input[type="radio"][value="${question.answer}"]`).check(),
     );
-    await expect(card.getByText('Correct.', { exact: true })).toBeVisible();
+    await expectMcqFeedback(card, question.answer!, question.answer!);
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(
       page.getByText('No missed questions are due yet'),
     ).toBeVisible();
-    await expect(page.getByText('ready now').locator('..')).toContainText('0');
+    await expect(
+      page
+        .getByRole('region', { name: 'Review options' })
+        .getByRole('link', { name: /0 missed questions due/ }),
+    ).toBeVisible();
     // Still one card in total: answering reschedules it, it does not delete it.
     expect(await queuedCount(page)).toBe(1);
   });
@@ -208,23 +224,12 @@ test.describe('a repeated miss', () => {
       'C',
       'D',
     ]);
-    const correctLetter = await card
-      .locator(
-        `label:has(input[value="${question.answer}"]) [data-option-letter]`,
-      )
-      .textContent();
+    const pickedKey = wrongLetter(question.answer!);
     await saveAfter(page, () =>
-      card
-        .locator(
-          `input[type="radio"][value="${wrongLetter(question.answer!)}"]`,
-        )
-        .check(),
+      card.locator(`input[type="radio"][value="${pickedKey}"]`).check(),
     );
-    await expect(
-      card.getByText(
-        new RegExp(`Not quite\\. The answer is ${correctLetter}\\.`),
-      ),
-    ).toBeVisible();
+    await expect(card.getByText(/^Not quite:/)).toBeVisible();
+    await expectMcqFeedback(card, pickedKey, question.answer!);
 
     await card.getByRole('button', { name: 'Next question' }).click();
     await expect(
@@ -284,16 +289,20 @@ test.describe('a failed save', () => {
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
-    await expect(item.getByText('Correct.', { exact: true })).toHaveCount(0);
-    await expect(item.getByText(/^Not quite\./)).toHaveCount(0);
+    await expect(
+      item.locator('label:has(input[type="radio"])').getByText('Your answer'),
+    ).toHaveCount(0);
+    await expect(
+      item
+        .locator('label:has(input[type="radio"])')
+        .getByText('Correct answer'),
+    ).toHaveCount(0);
     await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
-    await expect(
-      item.getByText(/^Not quite\. The answer is [A-D]\.$/),
-    ).toBeVisible();
+    await expectMcqFeedback(item, picked, key);
     const chosenRationale = question.options!.find(
       (option) => option.key === picked,
     )!.rationale;
@@ -341,7 +350,7 @@ test.describe('the review page with a card ready', () => {
     await advance(page);
     await gotoReady(page, '/review');
     await expect(
-      page.getByRole('heading', { name: 'Ready now (1)' }),
+      page.getByRole('heading', { name: 'Ready now' }),
     ).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();
     const seriousOrCritical = results.violations.filter((violation) =>

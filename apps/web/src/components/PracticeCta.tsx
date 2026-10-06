@@ -1,6 +1,7 @@
 import type { TopicSummary } from '@ayc/db';
 import Link from 'next/link';
 import { Button } from './ui/button';
+import { Progress } from './ui/progress';
 
 /**
  * The call to action at the foot of a topic page. Once a student has answered
@@ -49,27 +50,18 @@ export function PracticeCta({
         ? `${correct} right so far. The rest are still waiting.`
         : 'Your answers are saved. The rest are still waiting.';
 
-  const percentage = total === 0 ? 0 : Math.round((answered / total) * 100);
-
   return (
     <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="font-display text-xl font-extrabold">{title}</p>
         <p className="mt-1 text-sm text-muted">{detail}</p>
         {started && (
-          <div
-            className="mt-3 h-2 w-48 max-w-full overflow-hidden rounded-full bg-paper"
-            role="progressbar"
-            aria-valuenow={answered}
-            aria-valuemin={0}
-            aria-valuemax={total}
-            aria-label={`${answered} of ${total} questions answered`}
-          >
-            <div
-              className="h-full rounded-full bg-ink"
-              style={{ width: `${percentage}%` }}
-            />
-          </div>
+          <Progress
+            value={answered}
+            max={total}
+            label={`${answered} of ${total} questions answered`}
+            className="mt-3 w-48 max-w-full bg-paper"
+          />
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">

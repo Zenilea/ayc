@@ -1,7 +1,6 @@
 import {
   dueReviewCards,
   ensureUser,
-  latestWrongAttempts,
   nextDueAt,
   progressFor,
   queueCounts,
@@ -17,6 +16,14 @@ import { whenLabel } from '@/lib/when';
 import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
+
+function missedCountLabel(count: number) {
+  return `${count} missed ${count === 1 ? 'question' : 'questions'} due`;
+}
+
+function queueCountLabel(count: number) {
+  return `${count} ${count === 1 ? 'question' : 'questions'} in your review queue`;
+}
 
 /**
  * The review queue. It holds only questions that need another look: ones answered
@@ -81,11 +88,12 @@ export default async function ReviewPage() {
       };
     }),
   );
-  const mistakes = await latestWrongAttempts(user.id);
   const newFlashcards = flashcardCounts.reduce(
     (total, item) => total + item.newCount,
     0,
   );
+  const dueLabel = missedCountLabel(counts.due);
+  const queueLabel = queueCountLabel(counts.total);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -103,21 +111,28 @@ export default async function ReviewPage() {
       >
         <Link
           href="/review"
+          aria-label={`${dueLabel}. ${queueLabel}`}
           className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
         >
-          <p className="font-display text-2xl font-extrabold">{counts.due}</p>
-          <p className="font-semibold">Missed questions ready</p>
-          <p className="mt-1 text-sm text-muted">
-            {counts.total} questions in your queue
+          <p
+            role="group"
+            aria-label={dueLabel}
+            className="font-display text-2xl font-extrabold"
+          >
+            {dueLabel}
+          </p>
+          <p
+            role="group"
+            aria-label={queueLabel}
+            className="mt-1 text-sm text-muted"
+          >
+            {queueLabel}
           </p>
         </Link>
         <Link
           href="/me/mistakes"
           className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
         >
-          <p className="font-display text-2xl font-extrabold">
-            {mistakes.length}
-          </p>
           <p className="font-semibold">Mistake notebook</p>
           <p className="mt-1 text-sm text-muted">
             Browse missed questions by course and topic
@@ -140,26 +155,6 @@ export default async function ReviewPage() {
         ))}
       </section>
 
-      <section
-        aria-label="Queue summary"
-        className="mb-8 grid gap-3 sm:grid-cols-3"
-      >
-        <div className="rounded-panel border border-line bg-paper p-4">
-          <p className="font-display text-2xl font-extrabold">{counts.due}</p>
-          <p className="mt-1 text-sm text-muted">ready now</p>
-        </div>
-        <div className="rounded-panel border border-line bg-paper p-4">
-          <p className="font-display text-2xl font-extrabold">
-            {counts.upcoming}
-          </p>
-          <p className="mt-1 text-sm text-muted">scheduled</p>
-        </div>
-        <div className="rounded-panel border border-line bg-paper p-4">
-          <p className="font-display text-2xl font-extrabold">{counts.total}</p>
-          <p className="mt-1 text-sm text-muted">in the queue</p>
-        </div>
-      </section>
-
       {counts.due === 0 ? (
         <EmptyState
           title={
@@ -171,7 +166,7 @@ export default async function ReviewPage() {
           }
         >
           {counts.total > 0
-            ? `The next missed question is due ${whenLabel(next)}. You can study any new cards shown above while you wait.`
+            ? 'You can study any new cards shown above while you wait.'
             : newFlashcards > 0
               ? `You have ${newFlashcards} new flashcards ready across your courses. Open a deck above to study them.`
               : 'Answer a practice question and anything you get wrong will turn up here to be looked at again.'}
@@ -183,7 +178,7 @@ export default async function ReviewPage() {
               id="now-heading"
               className="mb-3 font-display text-2xl font-extrabold"
             >
-              Ready now ({counts.due})
+              Ready now
             </h2>
             <ol className="space-y-3">
               {questions.map(({ card, view }, index) => (

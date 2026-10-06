@@ -266,9 +266,6 @@ export function TutorChat({
             {busy ? 'Thinking' : 'Send'}
           </Button>
         </div>
-        {!busy && draft.trim().length === 0 && (
-          <p className="mt-2 text-sm text-muted">Pick an answer first.</p>
-        )}
       </form>
     </section>
   );

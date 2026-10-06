@@ -2,7 +2,12 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'practice@e2e.test' } });
@@ -68,6 +73,7 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
   await expect(page.getByText('Question 1 of 10')).toBeVisible();
   await expect(page.getByText('0 answered')).toBeVisible();
 
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const practiceSet = page.getByRole('region', { name: 'Your practice set' });
   const mcq = practiceSet.getByRole('region', { name: 'Multiple choice' });
@@ -107,7 +113,7 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${mcq.answer}"]`).check(),
   );
-  await expect(firstItem.getByText('Correct.', { exact: true })).toBeVisible();
+  await expectMcqFeedback(firstItem, mcq.answer!, mcq.answer!);
   await expect(firstItem.getByText(keyed)).toBeVisible();
 
   // Once answered, a reload may show that question's reveal, and only that one.
@@ -132,11 +138,10 @@ test('picking a wrong answer reveals the key and offers every rationale', async 
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${wrongKey}"]`).check(),
   );
+  await expectMcqFeedback(firstItem, wrongKey, key);
   await expect(
-    firstItem.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),
+    firstItem.getByRole('button', { name: 'Show all explanations' }),
   ).toBeVisible();
-  await expect(firstItem.getByText('Your answer')).toBeVisible();
-  await expect(firstItem.getByText('Correct answer')).toBeVisible();
   await expect(firstItem.locator('fieldset p')).toHaveCount(2);
   await firstItem
     .getByRole('button', { name: 'Show all explanations' })
@@ -157,9 +162,10 @@ test('an answer persists across a reload with its own choice and rationale', asy
     .locator('input:checked')
     .getAttribute('value');
   expect(savedKey).toBeTruthy();
-  await expect(
-    firstItem.getByText(/^(Correct\.|Not quite\. The answer is [A-D]\.)/),
-  ).toBeVisible();
+  const answerKey = (await bank('1.3')).find(
+    (item) => item.kind === 'mcq',
+  )!.answer!;
+  await expectMcqFeedback(firstItem, savedKey!, answerKey);
 
   await reloadReady(page);
   await expect(page.getByText('1 answered')).toBeVisible();
@@ -171,6 +177,7 @@ test('an answer persists across a reload with its own choice and rationale', asy
   await expect(
     firstItem.locator(`input[type="radio"][value="${savedKey}"]`),
   ).toBeChecked();
+  await expectMcqFeedback(firstItem, savedKey!, answerKey);
   await expect(firstItem.locator('fieldset p')).toHaveCount(2);
   await expect(firstItem.getByRole('radio').nth(1)).toBeDisabled();
 });
@@ -179,6 +186,7 @@ test('a free-response answer can be checked against the rubric', async ({
   page,
 }) => {
   await openPractice(page, '1.4');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -207,6 +215,7 @@ test('check later saves a free-response answer without revealing the rubric', as
   page,
 }) => {
   await openPractice(page, '1.5');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -230,6 +239,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   page,
 }) => {
   await openPractice(page, '1.6');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -242,6 +252,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   );
 
   await reloadReady(page);
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const reloaded = page
     .locator('article')
@@ -294,10 +305,13 @@ test('the topic call to action reports progress once a question is answered', as
   const topicUrl = '/c/psychology/u/2/t/2.4';
   await openPractice(page, '2.4');
   const firstItem = page.locator('article').first();
+  const answerKey = (await bank('2.4')).find(
+    (item) => item.kind === 'mcq',
+  )!.answer!;
   await saveAfter(page, () =>
     firstItem.locator('input[type="radio"][value="A"]').check(),
   );
-  await expect(firstItem.getByText(/^(Correct\.|Not quite\.)/)).toBeVisible();
+  await expectMcqFeedback(firstItem, 'A', answerKey);
 
   await gotoReady(page, topicUrl);
   await expect(

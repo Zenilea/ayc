@@ -194,7 +194,11 @@ export default async function HomePage() {
           Due today
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <DueCard count={queue.due} label="missed questions" href="/review" />
+          <DueCard
+            count={queue.due}
+            label="missed questions due"
+            href="/review"
+          />
           {flashcards.map(({ course, due, new: newCount }) => (
             <DueCard
               key={course.slug}

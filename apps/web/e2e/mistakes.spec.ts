@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady, saveAfter } from './helpers';
+import {
+  expectMcqFeedback,
+  gotoReady,
+  reloadReady,
+  saveAfter,
+} from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'mistakes@e2e.test' } });
 
@@ -40,31 +45,34 @@ test('a missed question can be retried from the notebook and drops off after a c
   )!.key;
 
   await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
-  const practiceQuestion = page
-    .locator('article')
-    .filter({ hasText: question.stem })
-    .first();
-  const wrongReveal = practiceQuestion.getByText(
-    `Not quite. The answer is ${question.answer}.`,
-    { exact: true },
+  const multipleChoice = page.getByRole('region', { name: 'Multiple choice' });
+  const practiceQuestion = multipleChoice.locator(
+    `article[aria-labelledby="${question.id}-stem"]`,
+  );
+  const correctOptionReveal = practiceQuestion.locator(
+    `label:has(input[type="radio"][value="${question.answer}"])`,
   );
   await saveAfterReady(
     page,
     practiceQuestion.locator(`input[type="radio"][value="${wrongKey}"]`),
-    wrongReveal,
+    correctOptionReveal.getByText('Correct answer', { exact: true }),
   );
+  await expectMcqFeedback(practiceQuestion, wrongKey, question.answer!);
   await gotoReady(page, '/me/mistakes');
   const retry = page
     .locator('article')
     .filter({ hasText: question.stem })
     .first();
   await expect(retry).toBeVisible();
-  const correctReveal = retry.getByText('Correct.', { exact: true });
+  const correctReveal = retry
+    .locator(`label:has(input[type="radio"][value="${question.answer}"])`)
+    .getByText('Your answer · Correct answer', { exact: true });
   await saveAfterReady(
     page,
     retry.locator(`input[type="radio"][value="${question.answer}"]`),
     correctReveal,
   );
+  await expectMcqFeedback(retry, question.answer!, question.answer!);
   await reloadReady(page);
   await expect(
     page.locator('article').filter({ hasText: question.stem }),
