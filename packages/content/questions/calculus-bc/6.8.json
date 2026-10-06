@@ -266,10 +266,10 @@
         "criterion": "Finds x⁶−x⁴ for the polynomial terms.",
         "scoringNotes": {
           "acceptable": [
-            "Power-rule integration gives $x^6-x^4+C$ for $6x^5-4x^3$."
+            "$F(x)=x^6-x^4+C$ is the polynomial antiderivative."
           ],
           "unacceptable": [
-            "The derivative of $6x^6-4x^4$ is $36x^5-16x^3$, not $6x^5-4x^3$."
+            "$6x^6-4x^4$ is an antiderivative of $6x^5-4x^3$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Adds 2ln x for the reciprocal term and includes +C.",
         "scoringNotes": {
           "acceptable": [
-            "For $x>0$, $\\int2/x\\,dx=2\\ln x$, so $F=x^6-x^4+2\\ln x+C$."
+            "Including the reciprocal term gives $F(x)=x^6-x^4+2\\ln x+C$ for $x>0$."
           ],
           "unacceptable": [
-            "I used $3\\ln x$ for the reciprocal term; differentiating it gives $3/x$ instead of $2/x$."
+            "$3\\ln x$ is the antiderivative of $2/x$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Differentiates the result to recover 6x⁵−4x³+2/x.",
         "scoringNotes": {
           "acceptable": [
-            "$F\\prime=6x^5-4x^3+2/x$, matching all three terms."
+            "$\\frac{d}{dx}(x^6-x^4+2\\ln x)=6x^5-4x^3+2/x$."
           ],
           "unacceptable": [
-            "The derivative of my logarithm term is $2/x^2$, so it does not recover the reciprocal term $2/x$."
+            "$F\\prime=6x^5-4x^3+2/x^2$."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Gives F(x)=3sin x+2eˣ+x⁻¹+C.",
         "scoringNotes": {
           "acceptable": [
-            "Term by term, $F(x)=3\\sin x+2e^x+x^{-1}+C$, since $(x^{-1})\\prime=-x^{-2}$."
+            "One antiderivative on either component is $3\\sin x+2e^x+x^{-1}+C$."
           ],
           "unacceptable": [
-            "I integrated $-x^{-2}$ as $-x^{-1}$; its derivative is $+x^{-2}$, with the wrong sign."
+            "$3\\sin x+2e^x-x^{-1}+C$ is an antiderivative."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Recognizes that the arbitrary constant may be chosen independently on (−∞,0) and (0,∞).",
         "scoringNotes": {
           "acceptable": [
-            "The excluded point 0 splits the domain, so I can choose $C_-$ on $x<0$ and $C_+$ on $x>0$."
+            "The constants can be $C_-$ for negative inputs and $C_+$ for positive inputs."
           ],
           "unacceptable": [
-            "I used one constant across both intervals; an antiderivative may have unrelated constants on disconnected pieces of its domain."
+            "A single constant must be used on the entire domain."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Differentiates to recover 3cos x+2eˣ−x⁻².",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $3\\sin x+2e^x+x^{-1}$ returns $3\\cos x+2e^x-x^{-2}$."
+            "Differentiation returns $3\\cos x+2e^x-x^{-2}$."
           ],
           "unacceptable": [
-            "I differentiated $x^{-1}$ as $-x^{-1}$, not $-x^{-2}$, so the reciprocal power is wrong."
+            "$\\frac{d}{dx}x^{-1}=-x^{-1}$."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Lists net rates $4,4,5,3,2$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "At each listed time I subtract outflow from inflow, giving net rates $4,4,5,3,2$ L/min."
+            "At $t=0,1,2,3,4$, the inflow minus outflow values are $4,4,5,3,2$ L/min."
           ],
           "unacceptable": [
-            "I added the first pair, $5+1=6$ L/min; outflow leaves the tank, so the net is $5-1=4$."
+            "The net rate at $t=0$ is $5+1=6$ L/min."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Applies the trapezoidal rule to get estimated change $15$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "With one-minute widths, the trapezoid areas are $4,4.5,4,2.5$, totaling 15 L."
+            "The interval trapezoids contribute $4$, $4.5$, $4$, and $2.5$ L; together they estimate 15 L."
           ],
           "unacceptable": [
-            "I used just the left rectangles, $4+4+5+3=16$ L; that is not the trapezoidal estimate."
+            "The estimated change from left rectangles is 16 L."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Gives final amount 75 liters and average net rate $15/4=3.75$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "The sensor reads 75 L at four minutes; estimated change 15 L over four minutes gives average net rate $15/4=3.75$ L/min."
+            "The measured final amount is 75 L, and the estimated average net rate is $15/4=3.75$ L/min."
           ],
           "unacceptable": [
-            "I divided the final amount by the elapsed time, $75/4=18.75$ L/min, instead of dividing the 15-L change."
+            "The average net rate is $75/4=18.75$ L/min."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Uses continuity and endpoint amounts 60 and 75 liters to apply the IVT at 70 liters.",
         "scoringNotes": {
           "acceptable": [
-            "Continuity and $60<70<75$ imply some time between 0 and 4 has amount 70 L."
+            "Because the continuous amount starts at 60 L and ends at 75 L, it takes the value 70 L in between."
           ],
           "unacceptable": [
-            "I used the four table subintervals as the reason; IVT needs continuity and endpoint values straddling 70."
+            "The amount never equals 70 L between its starting and ending times."
           ]
         }
       }
