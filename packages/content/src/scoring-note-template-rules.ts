@@ -1,9 +1,7 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
-import {
-  contentWordTokens,
-  stripContextTokens,
-} from './linked-stem-quality-rules';
+import { isRealContentWord, realContentWords } from './content-real-words';
+import { stripContextTokens } from './linked-stem-quality-rules';
 import type { Question, Stimulus } from './schema';
 import { checkScoringNoteIntegrity } from './scoring-note-integrity-rules';
 
@@ -14,8 +12,39 @@ type Note = {
   kind: 'acceptable' | 'unacceptable';
 };
 
+const NOTE_ECHO_STOP_WORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'as',
+  'at',
+  'be',
+  'by',
+  'for',
+  'from',
+  'how',
+  'in',
+  'is',
+  'it',
+  'of',
+  'on',
+  'or',
+  'the',
+  'that',
+  'to',
+  'was',
+  'while',
+  'with',
+]);
+
 function normalize(text: string): string {
-  return contentWordTokens(text).join(' ');
+  return realContentWords(text).join(' ');
+}
+
+function similarityTokens(text: string, context: string[]): string[] {
+  return stripContextTokens(realContentWords(text).join(' '), context).filter(
+    (token) => isRealContentWord(token) && !NOTE_ECHO_STOP_WORDS.has(token),
+  );
 }
 
 const NOTE_FRAMES = [
@@ -90,19 +119,25 @@ function noteEchoScores(
     kind: 'acceptable' | 'unacceptable';
     similarity: number;
   }[] = [];
+  const minimumWords =
+    CONTENT_QUALITY_THRESHOLDS.noteSimilarity.minimumRealWords;
   for (const note of notes(questions)) {
+    const noteText = removeNoteFrame(note.text);
+    const criterion = criterionText(note.criterion);
+    if (
+      realContentWords(noteText).length < minimumWords ||
+      realContentWords(criterion).length < minimumWords
+    )
+      continue;
     const stimulus = stimulusById.get(note.question.stimulusId ?? '');
     const context = [stimulus?.title ?? '', stimulus?.body ?? ''];
-    const strippedNote = stripContextTokens(
-      removeNoteFrame(note.text),
-      context,
-    ).map(echoToken);
-    const strippedCriterion = stripContextTokens(
-      criterionText(note.criterion),
-      context,
-    ).map(echoToken);
+    const strippedNote = similarityTokens(noteText, context).map(echoToken);
+    const strippedCriterion = similarityTokens(criterion, context).map(
+      echoToken,
+    );
     const left = new Set(strippedNote);
     const right = new Set(strippedCriterion);
+    if (left.size < minimumWords || right.size < minimumWords) continue;
     const union = new Set([...left, ...right]);
     if (!union.size) continue;
     const intersection = [...left].filter((token) => right.has(token)).length;

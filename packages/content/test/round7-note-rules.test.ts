@@ -166,6 +166,48 @@ describe('round 7 scoring note regressions', () => {
       ]).filter((finding) => finding.rule === 'note-correction'),
     ).toHaveLength(0);
     expect(
+      checkScoringNoteIntegrity('calculus-bc', [
+        noteQuestion(
+          'right-direction',
+          'Describes the probe motion.',
+          ['The probe moves toward the opening.'],
+          ['The probe finishes moving to the right.'],
+        ),
+      ]).filter((finding) => finding.rule === 'note-correction'),
+    ).toHaveLength(0);
+    expect(
+      checkScoringNoteIntegrity('biology', [
+        noteQuestion(
+          'explicit-correction',
+          'Describes the response.',
+          ['The response is a direct measurement.'],
+          ['The correct interpretation uses the recorded response.'],
+        ),
+      ]).some((finding) => finding.rule === 'note-correction'),
+    ).toBe(true);
+    expect(
+      checkScoringNoteIntegrity('physics-1', [
+        noteQuestion(
+          'math-only-correction',
+          '$v_{inner}=3.0\\,\\text{m/s}$',
+          ['$v_{inner}=3.0\\,\\text{m/s}$'],
+          ['$v_{inner}=3.0\\,\\text{m/s}$; $v=3.0\\,\\text{m/s}$.'],
+        ),
+      ]).filter((finding) => finding.rule === 'note-correction'),
+    ).toHaveLength(0);
+    expect(
+      checkScoringNoteIntegrity('physics-1', [
+        noteQuestion(
+          'shared-axis-terms',
+          'Explains that the end-axis inertia is larger than the center-axis inertia.',
+          ['The end-axis inertia is four times the center-axis inertia.'],
+          [
+            'The ratio is 0.25; the end-axis inertia is one-quarter the center-axis inertia.',
+          ],
+        ),
+      ]).filter((finding) => finding.rule === 'note-correction'),
+    ).toHaveLength(0);
+    expect(
       checkScoringNoteIntegrity('biology', [
         noteQuestion(
           'only-is-not-a-follow-up',
@@ -236,5 +278,21 @@ describe('round 7 scoring note regressions', () => {
         (score) => score.similarity < 0.6,
       ),
     ).toBe(true);
+
+    const mathOnly = noteQuestion(
+      'math-only-echo',
+      '$v_{inner}=3.0\\,\\text{m/s}$',
+      ['$v_{inner}=3.0\\,\\text{m/s}$'],
+      ['$v_{inner}=3.0\\,\\text{m/s}$'],
+    );
+    expect(noteEchoSimilarityScores([mathOnly], [])).toHaveLength(0);
+
+    const shortProse = noteQuestion(
+      'short-prose-echo',
+      'States the partial sums approach one.',
+      ['The partial sums approach 1.'],
+      ['The partial sums approach 1/2.'],
+    );
+    expect(noteEchoSimilarityScores([shortProse], [])).toHaveLength(0);
   });
 });

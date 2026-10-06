@@ -1,6 +1,7 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './linked-stem-quality-rules';
+import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
 import type { Question } from './schema';
 
@@ -83,34 +84,70 @@ function optionSetSkeletonFindings(
         ),
     }))
     .filter((set) => set.options.length >= threshold.minimumLongOptions);
-  const neighbors = new Map(
+  const skeletonNeighbors = new Map(
+    optionSets.map(({ question }) => [question.id, new Set<string>()]),
+  );
+  const exactNeighbors = new Map(
     optionSets.map(({ question }) => [question.id, new Set<string>()]),
   );
   for (let left = 0; left < optionSets.length; left++) {
     for (let right = left + 1; right < optionSets.length; right++) {
+      const leftSet = optionSets[left]!;
+      const rightSet = optionSets[right]!;
+      const leftId = leftSet.question.id;
+      const rightId = rightSet.question.id;
+      if (exactOptionSet(leftSet.question, rightSet.question)) {
+        exactNeighbors.get(leftId)!.add(rightId);
+        exactNeighbors.get(rightId)!.add(leftId);
+        continue;
+      }
       if (
-        sharedOptionFrames(
-          optionSets[left]!.options,
-          optionSets[right]!.options,
-        ) < threshold.minimumLongOptions
+        sharedOptionFrames(leftSet.options, rightSet.options) <
+        threshold.minimumLongOptions
       ) {
         continue;
       }
-      const leftId = optionSets[left]!.question.id;
-      const rightId = optionSets[right]!.question.id;
-      neighbors.get(leftId)!.add(rightId);
-      neighbors.get(rightId)!.add(leftId);
+      skeletonNeighbors.get(leftId)!.add(rightId);
+      skeletonNeighbors.get(rightId)!.add(leftId);
     }
   }
-  return completeQuestionGroups(neighbors)
-    .filter((ids) => ids.length >= threshold.minimumQuestions)
-    .map((ids) => ({
-      rule: 'identical-option-set',
+  return [
+    ...optionSetFindings(
       course,
-      questionId: ids[0]!,
-      questionIds: ids,
-      message: `unordered option skeletons match across ${ids.length} MCQs`,
-    }));
+      exactNeighbors,
+      threshold.minimumExactQuestions,
+      'exact option text sets',
+    ),
+    ...optionSetFindings(
+      course,
+      skeletonNeighbors,
+      threshold.minimumSkeletonQuestions,
+      'unordered option skeletons',
+    ),
+  ];
+}
+
+function exactOptionSet(left: Mcq, right: Mcq): boolean {
+  const texts = (question: Mcq) =>
+    question.options
+      .map((option) => option.text.trim().replace(/\s+/gu, ' ').toLowerCase())
+      .sort();
+  return JSON.stringify(texts(left)) === JSON.stringify(texts(right));
+}
+
+function optionSetFindings(
+  course: string,
+  neighbors: Map<string, Set<string>>,
+  minimumQuestions: number,
+  description: string,
+): ContentQualityFinding[] {
+  return completeQuestionGroups(neighbors, minimumQuestions).map((ids) => ({
+    rule: 'identical-option-set',
+    course,
+    questionId: ids[0]!,
+    questionIds: ids,
+    message: `${description} match across ${ids.length} MCQs`,
+  }));
 }
 
 function skeletonSimilarity(left: string[], right: string[]): number {
@@ -177,6 +214,7 @@ function sharedOptionFrames(
 
 function completeQuestionGroups(
   neighbors: Map<string, Set<string>>,
+  minimumQuestions: number,
 ): string[][] {
   const assigned = new Set<string>();
   const groups: string[][] = [];
@@ -196,11 +234,7 @@ function completeQuestionGroups(
         continue;
       group.push(candidate);
     }
-    if (
-      group.length <
-      CONTENT_QUALITY_THRESHOLDS.identicalOptionSet.minimumQuestions
-    )
-      continue;
+    if (group.length < minimumQuestions) continue;
     group.sort();
     group.forEach((id) => assigned.add(id));
     groups.push(group);
@@ -263,7 +297,12 @@ function phraseMatches(
   const width = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.words;
   for (const document of documents) {
     const phrases = new Set(
-      wordWindows(contentWordTokens(document.text), width),
+      wordWindows(contentWordTokens(document.text), width).filter(
+        (phrase) =>
+          phrase.split(' ').filter((token) => isRealContentWord(token, 2))
+            .length >=
+          CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumRealWords,
+      ),
     );
     for (const phrase of phrases) {
       matches.set(

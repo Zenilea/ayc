@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Question, Stimulus } from '../src/schema.js';
+import { realContentWords } from '../src/content-real-words.js';
 import { frameSkeletons } from '../src/frame-skeleton.js';
 import { checkHeaderPasteQuality } from '../src/header-paste-rules.js';
 import { checkLinkedStemQuality } from '../src/linked-stem-quality-rules.js';
@@ -103,6 +104,16 @@ describe('round 7 content frame regressions', () => {
         sourceOptionSet,
         'biology-option-copy-2',
         'protein accumulated',
+      ),
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-3',
+        'cell growth measured',
+      ),
+      replaceOptionTopic(
+        sourceOptionSet,
+        'biology-option-copy-4',
+        'enzyme activity recorded',
       ),
     ];
     const rationaleSource = biology.questions.find(
@@ -220,6 +231,28 @@ describe('round 7 content frame regressions', () => {
       findings.filter((finding) => finding.rule === 'rationale-phrase-frame'),
     ).toHaveLength(0);
 
+    const mathPhrases = Array.from({ length: 8 }, (_, index) =>
+      mcq(
+        `math-phrase-${index}`,
+        `Evaluate expression ${index}.`,
+        [
+          '$1 2 3 4 5$',
+          '$\\pi \\int_0^1 x\\,dx$',
+          '$\\frac{1}{2}x^2$',
+          '$x\\,dx=\\pi$',
+          'The interval gives \\langle 1, 2 \\rangle.',
+        ][index % 5]!,
+      ),
+    );
+    expect(
+      realContentWords('pi int 1 x dx \\frac{1}{2} \\langle 3 \\rangle', 2),
+    ).toEqual([]);
+    expect(
+      checkMcqFrameQuality('calculus-bc', mathPhrases).filter(
+        (finding) => finding.rule === 'rationale-phrase-frame',
+      ),
+    ).toHaveLength(0);
+
     const formulaQuestions = Array.from({ length: 4 }, (_, index) => ({
       ...mcq(
         `formula-${index}`,
@@ -244,6 +277,41 @@ describe('round 7 content frame regressions', () => {
         (finding) => finding.rule === 'identical-option-set',
       ),
     ).toHaveLength(0);
+  });
+
+  it('requires five reworded option sets but three exact option sets', () => {
+    const source = fixtures.biology!.questions.find(
+      (question) => question.id === 'biology-1.3-q03',
+    )!;
+    const fourSkeletonSets = [
+      source,
+      ...['oxygen produced', 'protein accumulated', 'cell growth measured'].map(
+        (topic, index) =>
+          replaceOptionTopic(source, `skeleton-four-${index}`, topic),
+      ),
+    ];
+    expect(
+      checkMcqFrameQuality('biology', fourSkeletonSets).some(
+        (finding) => finding.rule === 'identical-option-set',
+      ),
+    ).toBe(false);
+
+    const fiveSkeletonSets = [
+      ...fourSkeletonSets,
+      replaceOptionTopic(source, 'skeleton-five', 'enzyme activity recorded'),
+    ];
+    expect(
+      checkMcqFrameQuality('biology', fiveSkeletonSets).some(
+        (finding) => finding.rule === 'identical-option-set',
+      ),
+    ).toBe(true);
+
+    expect(
+      checkMcqFrameQuality('biology', [
+        source,
+        ...copies(source, 2, 'exact-option-copy'),
+      ]).some((finding) => finding.rule === 'identical-option-set'),
+    ).toBe(true);
   });
 
   it('finds the ordered stimulus set intent sequence in Biology fixtures', () => {
