@@ -234,6 +234,62 @@ describe('mock exam allocation and scoring', () => {
       selected.filter((item) => item.stimulusId).length,
     ).toBeLessThanOrEqual(4);
   });
+  it('keeps stimulus sets contiguous and in bank order while shuffling units', () => {
+    const pool: Extract<Question, { kind: 'mcq' }>[] = [
+      ...Array.from({ length: 4 }, (_, index) => ({
+        ...question(`set-a-${index}`, '1.1'),
+        stimulusId: 'shared-a',
+      })),
+      ...Array.from({ length: 2 }, (_, index) =>
+        question(`discrete-${index}`, '1.1'),
+      ),
+      ...Array.from({ length: 4 }, (_, index) => ({
+        ...question(`set-b-${index}`, '1.1'),
+        stimulusId: 'shared-b',
+      })),
+      ...Array.from({ length: 2 }, (_, index) =>
+        question(`discrete-${index + 2}`, '1.1'),
+      ),
+    ];
+    const bankOrder = new Map(
+      ['shared-a', 'shared-b'].map((stimulusId) => [
+        stimulusId,
+        pool
+          .filter((item) => item.stimulusId === stimulusId)
+          .map((item) => item.id),
+      ]),
+    );
+    const orders = new Set<string>();
+
+    for (const seed of ['seed-a', 'seed-b', 'seed-c', 'seed-d', 'seed-e']) {
+      const selected = pickMcqPart(
+        units.slice(0, 1),
+        pool,
+        pool.length,
+        undefined,
+        new Set(),
+        seededRandom(seed),
+        0.8,
+      );
+      const order = selected.map((item) => item.stimulusId ?? item.id);
+      orders.add(
+        order.filter((unit, index) => order.indexOf(unit) === index).join(','),
+      );
+
+      for (const stimulusId of ['shared-a', 'shared-b']) {
+        const indexes = selected.flatMap((item, index) =>
+          item.stimulusId === stimulusId ? [index] : [],
+        );
+        expect(indexes).toHaveLength(4);
+        expect(indexes[indexes.length - 1]! - indexes[0]! + 1).toBe(4);
+        expect(indexes.map((index) => selected[index]!.id)).toEqual(
+          bankOrder.get(stimulusId),
+        );
+      }
+    }
+
+    expect(orders.size).toBeGreaterThan(1);
+  });
   it('shuffles mock options deterministically while keeping each key with its text', () => {
     const item = {
       ...question('shuffle-item', '1.1'),
