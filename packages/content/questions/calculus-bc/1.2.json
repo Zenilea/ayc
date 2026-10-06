@@ -28,7 +28,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q02",
@@ -59,7 +60,8 @@
     ],
     "answer": "D",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q03",
@@ -90,7 +92,8 @@
     ],
     "answer": "C",
     "difficulty": 1,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q04",
@@ -121,7 +124,8 @@
     ],
     "answer": "B",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q05",
@@ -152,7 +156,8 @@
     ],
     "answer": "A",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q06",
@@ -183,7 +188,8 @@
     ],
     "answer": "C",
     "difficulty": 2,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q07",
@@ -214,7 +220,8 @@
     ],
     "answer": "B",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q08",
@@ -245,7 +252,8 @@
     ],
     "answer": "A",
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-1.2-q09",
@@ -255,15 +263,39 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States limit 4 because the one-sided limits agree."
+        "criterion": "(a) States limit 4 because the one-sided limits agree.",
+        "scoringNotes": {
+          "acceptable": [
+            "(a) States limit 4 because the one-sided limits agree."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (a) States limit 4 because the one-sided limits agree."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $\\lim_{x\\to2}f(x)=4$."
+        "criterion": "(b) Writes $\\lim_{x\\to2}f(x)=4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "(b) Writes $\\lim_{x\\to2}f(x)=4$."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (b) Writes $\\lim_{x\\to2}f(x)=4$."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "(c) Says not continuous because f(2)=9 differs from 4."
+        "criterion": "(c) Says not continuous because f(2)=9 differs from 4.",
+        "scoringNotes": {
+          "acceptable": [
+            "(c) Says not continuous because f(2)=9 differs from 4."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (c) Says not continuous because f(2)=9 differs from 4."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -277,18 +309,75 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Estimates 3."
+        "criterion": "(a) Estimates 3.",
+        "scoringNotes": {
+          "acceptable": [
+            "(a) Estimates 3."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (a) Estimates 3."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "(b) Notes values from below and above approach 3."
+        "criterion": "(b) Notes values from below and above approach 3.",
+        "scoringNotes": {
+          "acceptable": [
+            "(b) Notes values from below and above approach 3."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (b) Notes values from below and above approach 3."
+          ]
+        }
       },
       {
         "points": 1,
-        "criterion": "(c) States finite samples suggest but do not prove all nearby behavior."
+        "criterion": "(c) States finite samples suggest but do not prove all nearby behavior.",
+        "scoringNotes": {
+          "acceptable": [
+            "(c) States finite samples suggest but do not prove all nearby behavior."
+          ],
+          "unacceptable": [
+            "The response contradicts this criterion: (c) States finite samples suggest but do not prove all nearby behavior."
+          ]
+        }
       }
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-1.2-q11",
+    "topicId": "1.2",
+    "kind": "mcq",
+    "stem": "The described graph is $f(x)=\\sqrt{1+x^4}$ on $[0.125,1.5]$. Use a graphing calculator to evaluate $\\int_{0.125}^{1.5}f(x)\\,dx$ and round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.511",
+        "rationale": "Not quite: A left Riemann sum uses each subinterval's left endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "B",
+        "text": "2.517",
+        "rationale": "Not quite: A right Riemann sum uses each subinterval's right endpoint and can differ from the graphing calculator integral."
+      },
+      {
+        "key": "C",
+        "text": "1.906",
+        "rationale": "Correct: The graphing calculator's numerical integration feature evaluates the non-elementary integral over the stated bounds."
+      },
+      {
+        "key": "D",
+        "text": "1.185",
+        "rationale": "Not quite: The trapezoidal rule with four subintervals is an estimate, not the graphing calculator's numerical integral."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "required",
+    "stimulusId": "calculus-bc-s02"
   }
 ]
