@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Math } from '@/components/Math';
+import type { RefObject } from 'react';
 
 function splitFrqStem(stem: string) {
   const parts = stem.split(/\s(?=\([a-z]\)\s)/i);
@@ -24,6 +25,8 @@ export function MockExamFrqSection({
   onPrevious,
   onNext,
   onSubmit,
+  onConfirmSubmit,
+  dialog,
 }: {
   question: { id: string; stem: string };
   answer: string;
@@ -38,11 +41,13 @@ export function MockExamFrqSection({
   onPrevious: () => void;
   onNext: () => void;
   onSubmit: () => void;
+  onConfirmSubmit: () => void;
+  dialog: RefObject<HTMLDialogElement | null>;
 }) {
   const prompt = splitFrqStem(question.stem);
   return (
     <section
-      className="rounded-panel border border-line bg-paper p-6 shadow-card"
+      className="rounded-panel border border-line bg-paper p-6 pb-24 shadow-card lg:pb-6"
       data-exam-hydrated={hydrated ? 'true' : 'false'}
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line py-3">
@@ -87,9 +92,44 @@ export function MockExamFrqSection({
           >
             Next FRQ
           </Button>
-          <Button onClick={onSubmit}>Submit Section II</Button>
+          <Button className="hidden lg:inline-flex" onClick={onSubmit}>
+            Submit exam
+          </Button>
         </div>
       </div>
+      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden">
+        <p className="text-sm font-semibold">
+          Section II · Question {index + 1} of {total}
+        </p>
+        <Button onClick={onSubmit}>Submit exam</Button>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="submit-frq-title"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
+      >
+        <h2
+          id="submit-frq-title"
+          className="font-display text-2xl font-extrabold"
+        >
+          Submit Section II?
+        </h2>
+        <p className="mt-3 leading-7 text-muted">
+          You cannot change your responses after submitting.
+        </p>
+        <div className="mt-6 flex justify-end gap-3">
+          <Button
+            variant="secondary"
+            type="button"
+            onClick={() => dialog.current?.close()}
+          >
+            Keep working
+          </Button>
+          <Button type="button" onClick={onConfirmSubmit}>
+            Submit exam
+          </Button>
+        </div>
+      </dialog>
       {error && (
         <p role="alert" className="mt-3 text-sm text-muted">
           {error}

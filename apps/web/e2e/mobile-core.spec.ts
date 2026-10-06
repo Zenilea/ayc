@@ -56,9 +56,26 @@ test('mobile core flows cover home, learning, practice, exams, review, and tutor
   await page.getByRole('button', { name: /Start half/ }).click();
   expect((await started).status()).toBe(201);
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
-  await page.getByRole('button', { name: 'Submit', exact: true }).click();
   await page
-    .getByRole('dialog')
+    .getByRole('button', { name: 'Submit Section I', exact: true })
+    .click();
+  await page
+    .getByRole('dialog', { name: 'Submit Section I?' })
+    .getByRole('button', { name: 'Continue to Section II' })
+    .click();
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  await saveAfter(
+    page,
+    async () => {
+      const response = page.getByLabel('Your response');
+      await response.fill('This response explains the observed effect.');
+      await response.press('Tab');
+    },
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
+  );
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  await page
+    .getByRole('dialog', { name: 'Submit Section II?' })
     .getByRole('button', { name: 'Submit exam' })
     .click();
   await expect(

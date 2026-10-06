@@ -57,7 +57,7 @@ test('screenshot pages have no serious or critical axe violations', async ({
     ),
   ).toEqual([]);
 
-  await page.getByRole('button', { name: 'Submit exam' }).first().click();
+  await page.getByRole('button', { name: 'Submit Section I' }).click();
   const submitted = page.waitForResponse(
     (response) =>
       response.url().includes('/api/mock-exams/') &&
@@ -66,9 +66,21 @@ test('screenshot pages have no serious or critical axe violations', async ({
   );
   await page
     .getByRole('dialog')
-    .getByRole('button', { name: 'Submit exam' })
+    .getByRole('button', { name: 'Continue to Section II' })
     .click();
   expect((await submitted).status()).toBe(200);
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const frqSubmitted = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/submit') &&
+      response.request().method() === 'POST',
+  );
+  await page
+    .getByRole('dialog', { name: 'Submit Section II?' })
+    .getByRole('button', { name: 'Submit exam', exact: true })
+    .click();
+  expect((await frqSubmitted).status()).toBe(200);
   // The first dev compile of the report route can take several seconds.
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),

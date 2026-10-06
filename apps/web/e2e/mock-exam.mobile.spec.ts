@@ -45,7 +45,10 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
     },
     { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
   );
-  await page.getByRole('button', { name: 'Submit Section II' }).click();
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const frqConfirm = page.getByRole('dialog', { name: 'Submit Section II?' });
+  await expect(frqConfirm).toBeVisible();
+  await frqConfirm.getByRole('button', { name: 'Submit exam' }).click();
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
@@ -54,7 +57,7 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   ).toBeVisible();
 });
 
-test('timed exam warns near the end and auto-submits once at zero', async ({
+test('each timed section warns near zero and auto-submits once', async ({
   page,
 }) => {
   await page.clock.install();
@@ -82,9 +85,19 @@ test('timed exam warns near the end and auto-submits once at zero', async ({
   await page.clock.runFor(60 * 1000);
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   expect(submitted).toHaveLength(1);
-  await page.clock.runFor(45 * 60 * 1000);
+  await page.clock.runFor(40 * 60 * 1000);
+  await expect(
+    page.getByText('Five minutes remaining.', { exact: true }).last(),
+  ).toBeVisible();
+  await page.clock.runFor(4 * 60 * 1000);
+  await expect(
+    page.getByText('One minute remaining.', { exact: true }).last(),
+  ).toBeVisible();
+  await page.clock.runFor(60 * 1000);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
+  expect(submitted).toHaveLength(2);
+  await page.clock.runFor(5_000);
   expect(submitted).toHaveLength(2);
 });

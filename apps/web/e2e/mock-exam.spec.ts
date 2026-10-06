@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { gotoReady, reloadReady } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 test.use({
   extraHTTPHeaders: {
@@ -54,23 +54,47 @@ test('takes and reviews a short mock exam', async ({ page }) => {
       }),
     ).toBeVisible();
     if (i === 0)
-      await page.getByRole('button', { name: 'Next', exact: true }).click();
+      await page
+        .getByRole('button', { name: 'Next question', exact: true })
+        .click();
   }
-  await page.getByRole('button', { name: 'Submit exam' }).first().click();
-  const dialog = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'Submit Section I' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Submit Section I?' });
   await expect(dialog).toBeVisible();
   await expect(
     dialog.getByRole('button', { name: 'Keep working' }),
   ).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await page.getByRole('button', { name: 'Submit exam' }).first().click();
-  await dialog.getByRole('button', { name: 'Submit exam' }).click();
+  await page.getByRole('button', { name: 'Submit Section I' }).click();
+  await dialog.getByRole('button', { name: 'Continue to Section II' }).click();
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  await saveAfter(
+    page,
+    async () => {
+      const response = page.getByLabel('Your response');
+      await response.fill(
+        'The response explains the relevant biological process and its effect.',
+      );
+      await response.press('Tab');
+    },
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
+  );
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const frqDialog = page.getByRole('dialog', { name: 'Submit Section II?' });
+  await expect(frqDialog).toBeVisible();
+  await expect(
+    frqDialog.getByRole('button', { name: 'Keep working' }),
+  ).toBeFocused();
+  await frqDialog.getByRole('button', { name: 'Submit exam' }).click();
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
   await expect(
-    page.getByText(/Estimated AP score: [1-5] out of 5/),
+    page.getByText(/(MCQ-only|Composite) AP estimate: [1-5] out of 5/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();
   const weakest = page.getByRole('link', {
     name: 'Practise your weakest topic',

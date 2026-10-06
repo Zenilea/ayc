@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { gotoReady } from './helpers';
+import { gotoReady, saveAfter } from './helpers';
 
 test.use({
   extraHTTPHeaders: {
@@ -16,19 +16,32 @@ test('a full mock includes Section II grading in its composite estimate', async 
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   for (let index = 0; index < 3; index++) {
     await page.locator('input[type="radio"][value="A"]').check();
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page
+      .getByRole('button', { name: 'Next question', exact: true })
+      .click();
   }
   await page.locator('input[type="radio"][value="A"]').check();
-  await page.getByRole('button', { name: 'Submit Section I' }).last().click();
+  await page
+    .getByRole('complementary')
+    .getByRole('button', { name: 'Submit Section I', exact: true })
+    .click();
   const confirm = page.getByRole('dialog', { name: 'Submit Section I?' });
   await confirm.getByRole('button', { name: 'Continue to Section II' }).click();
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
-  await page
-    .getByLabel('Your response')
-    .fill(
-      'The response describes the relevant biological process and explains its effect.',
-    );
-  await page.getByRole('button', { name: 'Submit Section II' }).click();
+  await saveAfter(
+    page,
+    async () => {
+      const response = page.getByLabel('Your response');
+      await response.fill(
+        'The response describes the relevant biological process and explains its effect.',
+      );
+      await response.press('Tab');
+    },
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/answers$/, status: 200 },
+  );
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const confirmFrq = page.getByRole('dialog', { name: 'Submit Section II?' });
+  await confirmFrq.getByRole('button', { name: 'Submit exam' }).click();
   await expect(page).toHaveURL(/\/c\/biology\/mock-exam\/[0-9a-f-]+$/);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
@@ -36,8 +49,10 @@ test('a full mock includes Section II grading in its composite estimate', async 
   await expect(
     page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();
-  await expect(page.getByText(/of \d+ points/).first()).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Section II results' }),
+  ).toContainText(/\d+ of \d+ points/, { timeout: 20_000 });
   await expect(
     page.getByText(/Composite AP estimate: \d out of 5/),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20_000 });
 });

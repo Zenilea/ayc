@@ -240,7 +240,9 @@ export function MockExamTaker({
         onAnswerBlur={saveFrqAnswer}
         onPrevious={() => setActiveFrq(activeFrq - 1)}
         onNext={() => setActiveFrq(activeFrq + 1)}
-        onSubmit={() => void submit()}
+        onSubmit={() => dialog.current?.showModal()}
+        onConfirmSubmit={() => void submit()}
+        dialog={dialog}
       />
     );
   }
@@ -332,6 +334,7 @@ export function MockExamTaker({
               variant="secondary"
               disabled={active === exam.questions.length - 1}
               onClick={() => setActive(active + 1)}
+              aria-label="Next question"
               className="disabled:text-muted"
             >
               Next
@@ -360,7 +363,7 @@ export function MockExamTaker({
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
       >
         <h2 id="submit-title" className="font-display text-2xl font-extrabold">
-          {exam.kind === 'mock'
+          {exam.kind === 'mock' && exam.section === 'mcq'
             ? 'Submit Section I?'
             : `Submit your ${exam.kind === 'challenge' ? 'challenge' : 'test'}?`}
         </h2>
@@ -379,9 +382,11 @@ export function MockExamTaker({
             Keep working
           </Button>
           <Button type="button" onClick={() => void submit()}>
-            {exam.kind === 'mock'
+            {exam.kind === 'mock' && exam.section === 'mcq'
               ? 'Continue to Section II'
-              : `Submit ${exam.kind === 'challenge' ? 'challenge' : 'test'}`}
+              : exam.kind === 'mock'
+                ? 'Submit exam'
+                : `Submit ${exam.kind === 'challenge' ? 'challenge' : 'test'}`}
           </Button>
         </div>
       </dialog>
