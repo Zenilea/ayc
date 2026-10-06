@@ -80,7 +80,7 @@ describe('math lint', () => {
     ).toEqual(['control character U+000D at index 8']);
   });
 
-  it('allows line feeds only in a stimulus body', () => {
+  it('allows line feeds in stimulus bodies and question stems only', () => {
     const stimulus = {
       id: 'physics-1-s01',
       title: 'A table',
@@ -97,6 +97,12 @@ describe('math lint', () => {
     expect(collectProblems({ stem: 'line one\nline two' })).toEqual([
       'stem: control character U+000A at index 8',
     ]);
+    expect(
+      collectProblems({ stem: '| Rate | Value |\n| --- | --- |' }, '$', 'stem'),
+    ).toEqual([]);
+    expect(
+      collectProblems({ stem: 'line one\tline two' }, '$', 'stem'),
+    ).toEqual(['stem: control character U+0009 at index 8']);
     expect(isQuestionDataFile('stimuli.json')).toBe(false);
     expect(isQuestionDataFile('1.1.json')).toBe(true);
   });
@@ -143,9 +149,14 @@ describe('math lint', () => {
       }
       for (const file of questionFiles) {
         const parsed = JSON.parse(await readFile(file, 'utf8')) as unknown;
-        problems.push(
-          ...collectProblems(parsed).map((problem) => `${file}: ${problem}`),
-        );
+        const values = Array.isArray(parsed) ? parsed : [parsed];
+        values.forEach((value, index) => {
+          problems.push(
+            ...collectProblems(value, `$[${index}]`, `$[${index}].stem`).map(
+              (problem) => `${file}: ${problem}`,
+            ),
+          );
+        });
       }
       try {
         const stimuliFile = path.join(questionsDirectory, 'stimuli.json');

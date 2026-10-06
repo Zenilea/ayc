@@ -9,12 +9,34 @@ export function findHtmlTagsOutsideMath(text: string): string[] {
   ].map((match) => match[0]);
 }
 
-const unsupportedFigureClaims =
-  /\b(?:is\s+shown|shown\s+below|the\s+figure|the\s+graph\s+below|pictured)\b/gi;
+const visualNoun = /\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b/i;
+const shownVisual = /\b(?:shown|pictured)\b/i;
+const positionedVisual =
+  /\b(?:graph|figure|diagram|image|picture|plot|chart|map)\b(?:\s+(?:is|was|are|were|shown|pictured))?\s+(?:below|above)\b|\b(?:below|above)\s+(?:the\s+)?(?:graph|figure|diagram|image|picture|plot|chart|map)\b/i;
+const explicitVisualReference =
+  /\bshown\s+(?:below|above)\b|\b(?:in|see)\s+the\s+(?:figure|graph)\b/gi;
+const mathAxisPosition =
+  /\b(?:above|below)\s+(?:the\s+)?(?:time\s+)?(?:x[- ]|y[- ])?axis\b/i;
 
 /** Find claims that rely on a figure, which the app cannot display. */
 export function findUnsupportedFigureClaims(text: string): string[] {
-  return [...outsideMath(text).matchAll(unsupportedFigureClaims)].map(
-    (match) => match[0],
-  );
+  const sentences = outsideMath(text)
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+  const claims = new Set<string>();
+  for (const sentence of sentences) {
+    if (
+      visualNoun.test(sentence) &&
+      (shownVisual.test(sentence) ||
+        (!mathAxisPosition.test(sentence) && positionedVisual.test(sentence)))
+    ) {
+      claims.add(sentence);
+    }
+    for (const match of sentence.matchAll(explicitVisualReference)) {
+      claims.add(match[0]);
+    }
+  }
+  return [...claims];
 }

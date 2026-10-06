@@ -17,14 +17,39 @@ describe('content text lint', () => {
   });
 
   it('finds figure claims outside math without flagging math text', () => {
+    expect(findUnsupportedFigureClaims('Which pattern is shown?')).toEqual([]);
     expect(
       findUnsupportedFigureClaims(
-        'The graph below is discussed; the FIGURE explains it. It is pictured.',
+        'What pattern is shown by the dark-allele frequency?',
       ),
-    ).toEqual(['The graph below', 'the FIGURE', 'pictured']);
+    ).toEqual([]);
     expect(
-      findUnsupportedFigureClaims('The model $y=2x$ is shown in the equation.'),
-    ).toEqual(['is shown']);
+      findUnsupportedFigureClaims('A patient is shown ambiguous inkblots.'),
+    ).toEqual([]);
+    expect(
+      findUnsupportedFigureClaims(
+        'The graph of $f$ is shown for $x$ in $[0,1]$.',
+      ),
+    ).toEqual(['The graph of is shown for in .']);
+    expect(findUnsupportedFigureClaims('Use the figure below.')).toEqual([
+      'Use the figure below.',
+    ]);
+    expect(findUnsupportedFigureClaims('Something is shown below.')).toEqual([
+      'shown below',
+    ]);
+    expect(findUnsupportedFigureClaims('See the graph.')).toEqual([
+      'See the graph',
+    ]);
+    expect(
+      findUnsupportedFigureClaims(
+        'The graph of f′ crosses the x-axis from above to below.',
+      ),
+    ).toEqual([]);
+    expect(
+      findUnsupportedFigureClaims(
+        'A velocity graph is above the time axis for 0≤t≤3.',
+      ),
+    ).toEqual([]);
     expect(
       findUnsupportedFigureClaims('The phrase $the figure$ is math.'),
     ).toEqual([]);

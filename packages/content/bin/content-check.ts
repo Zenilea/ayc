@@ -67,7 +67,8 @@ function checkMathStrings(
     for (const problem of findMathProblems(value, {
       allowLineFeeds:
         /\.ya?ml$/i.test(file) ||
-        (path.basename(file) === 'stimuli.json' && field === 'body'),
+        (path.basename(file) === 'stimuli.json' && field === 'body') ||
+        (isQuestionDataFile(path.basename(file)) && field === 'stem'),
     })) {
       failed = true;
       console.error(
@@ -210,7 +211,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       stimuli.map((stimulus) => [stimulus.id, stimulus]),
     );
     const usedStimuli = new Set<string>();
-    let missingFictionalPsychSummaries = 0;
+    const missingFictionalPsychSummaries: string[] = [];
     for (const question of courseQuestions) {
       if (question.stimulusId) {
         usedStimuli.add(question.stimulusId);
@@ -237,7 +238,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
           `${question.stem}\n${stimulusById.get(question.stimulusId ?? '')?.body ?? ''}`,
         )
       ) {
-        missingFictionalPsychSummaries++;
+        missingFictionalPsychSummaries.push(question.id);
       }
     }
     for (const id of stimulusIds) {
@@ -281,10 +282,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         `${course.slug}: mock bank capacity invalid: typed FRQ shortage ${mockAudit.typedFrqShortage}, missing calculator flags ${mockAudit.missingCalculatorFlags}, calculator split shortage ${mockAudit.calculatorSplitShortage}, stimulus-set shortage ${mockAudit.stimulusSetShortage}, discrete-item shortage ${mockAudit.discreteItemShortage}; at least 3 distinct full mocks are required`,
       );
     }
-    if (missingFictionalPsychSummaries > 0) {
+    if (missingFictionalPsychSummaries.length > 0) {
       failed = true;
       console.error(
-        `${course.slug}: ${missingFictionalPsychSummaries} typed FRQs need the fictional-study notice`,
+        `${course.slug}: typed FRQs need the fictional-study notice: ${missingFictionalPsychSummaries.join(', ')}`,
       );
     }
     rows.push({
