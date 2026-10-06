@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "Diverges because the interval is infinite",
-        "rationale": "Not quite: This choice assumes every infinite interval diverges."
+        "rationale": "Not quite: Applying the p-test to $p=2$ gives a finite value of 1; an infinite interval by itself does not force divergence."
       },
       {
         "key": "B",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "Diverges",
-        "rationale": "Not quite: This choice assumes an endpoint singularity forces divergence."
+        "rationale": "Not quite: The endpoint singularity has power $1/2<1$, so the improper integral converges to 2."
       },
       {
         "key": "B",
@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Not quite: This choice evaluates only the endpoint difference incorrectly."
+        "rationale": "Not quite: Using $\\sqrt{x}$ instead of its antiderivative $2\\sqrt{x}$ gives 1 rather than the full value 2."
       },
       {
         "key": "D",
@@ -77,17 +77,17 @@
       {
         "key": "B",
         "text": "Yes, to $1$",
-        "rationale": "Not quite: This choice confuses logarithmic growth with convergence."
+        "rationale": "Not quite: The value 1 belongs to the p-test formula at $p=2$; with $p=1$, the antiderivative is $\\ln x$ and grows without bound."
       },
       {
         "key": "C",
         "text": "Yes, to $0$",
-        "rationale": "Not quite: This choice confuses integrand limit zero with integral convergence."
+        "rationale": "Not quite: Although $1/x$ tends to 0, its antiderivative $\\ln x$ grows without bound."
       },
       {
         "key": "D",
         "text": "No; it diverges because its integrand is negative",
-        "rationale": "Not quite: This choice invents a negative sign."
+        "rationale": "Not quite: The integrand is positive on $[1,\\infty)$, so a negative-area sign cannot support divergence."
       }
     ],
     "answer": "A",
@@ -141,17 +141,17 @@
       {
         "key": "B",
         "text": "Diverges",
-        "rationale": "Not quite: This choice uses the p-test threshold in reverse."
+        "rationale": "Not quite: Since $p=3/2>1$, the p-test predicts convergence, not divergence."
       },
       {
         "key": "C",
         "text": "Converges to $3/2$",
-        "rationale": "Not quite: This choice reports p as the integral."
+        "rationale": "Not quite: The exponent $p=3/2$ is not the integral value; $1/(p-1)=2$."
       },
       {
         "key": "D",
         "text": "Converges to $1$",
-        "rationale": "Not quite: This choice uses $1/(p)$ for the value."
+        "rationale": "Not quite: The p-test value is $1/(p-1)=2$, not $1/p=2/3$."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "Converges to $1$",
-        "rationale": "Not quite: This choice ignores the singular endpoint."
+        "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but the antiderivative grows without bound as $x\\to0^-$."
       },
       {
         "key": "B",
         "text": "Diverges to $-\\infty$",
-        "rationale": "Not quite: This choice loses the sign of $-1/a$."
+        "rationale": "Not quite: The integrand $1/x^2$ stays positive, so the divergent accumulation is toward $+\\infty$, not $-\\infty$."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "Converges to $0$",
-        "rationale": "Not quite: This choice mistakes the integrand limit for area."
+        "rationale": "Not quite: The integrand has no finite limit at 0; the area near the singular endpoint does not shrink to zero."
       }
     ],
     "answer": "C",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$p<1$",
-        "rationale": "Not quite: This choice reverses the inequality."
+        "rationale": "Not quite: The p-test condition is $p>1$; reversing it selects divergent powers."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "Diverges",
-        "rationale": "Not quite: This choice assumes a vertical asymptote always diverges."
+        "rationale": "Not quite: The singularity has exponent $1/2<1$, and $2\\sqrt{x}$ gives a finite value of 2."
       },
       {
         "key": "B",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: This choice overlooks the antiderivative multiplier."
+        "rationale": "Not quite: Integrating $x^{-1/2}$ multiplies $x^{1/2}$ by 2, so the value is 2 rather than $1/2$."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing $\\lim_{b\\to\\infty}\\int_1^b 3x^{-2}\\,\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "I define the improper integral as $\\lim_{b\\to\\infty}\\int_1^b3x^{-2}dx$."
+            "For finite $b>1$, the accumulated cost is $\\int_1^b3x^{-2}\\,dx$; the improper value is its limit as $b\\to\\infty$."
           ],
           "unacceptable": [
-            "I kept the upper limit as infinity during antiderivative evaluation instead of defining it as a finite-bound limit first."
+            "The evaluation is $[-3/x]_1^\\infty$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by evaluating the limit as 3, so the improper integral converges.",
         "scoringNotes": {
           "acceptable": [
-            "$[-3/x]_1^b=3-3/b$, which tends to 3; the integral converges."
+            "At finite $b$, the value is $3-3/b$, which approaches 3 as the bound increases."
           ],
           "unacceptable": [
-            "$3-3/b$ tends to 0, I claimed; the $3/b$ term vanishes, leaving 3."
+            "The limit of $3-3/b$ is 0."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by interpreting the finite value as a finite total accumulation over the unbounded interval.",
         "scoringNotes": {
           "acceptable": [
-            "The total cost accumulated over all $x\\ge1$ is finite, namely 3 model units."
+            "The model accumulates 3 total cost units over the entire unbounded range."
           ],
           "unacceptable": [
-            "I claimed an infinite total because the interval is unbounded; here the tail shrinks fast enough to leave a finite limit."
+            "The total accumulated cost is infinite."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by using $\\lim_{b\\to4^-}\\int_0^b(4-x)^{-1/2}\\,\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "The singular endpoint is $x=4$, so I use $\\lim_{b\\to4^-}\\int_0^b(4-x)^{-1/2}dx$."
+            "Because the integrand is unbounded at its right endpoint, take $b$ upward to 4 from below in $\\int_0^b(4-x)^{-1/2}\\,dx$."
           ],
           "unacceptable": [
-            "I approached 4 from the right; the integration interval ends at 4 from below."
+            "The endpoint is approached with $b>4$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by evaluating the limit as 4.",
         "scoringNotes": {
           "acceptable": [
-            "An antiderivative is $-2\\sqrt{4-x}$, giving limit $0-(-4)=4$."
+            "Evaluating $-2\\sqrt{4-x}$ at the bounds and taking $b\\to4^-$ gives 4."
           ],
           "unacceptable": [
-            "Using $2\\sqrt{4-x}$ as an antiderivative gives $-4$ at the endpoint difference; the sign is reversed because its derivative is negative."
+            "$2\\sqrt{4-x}$ is an antiderivative."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by noting the antiderivative has a finite endpoint limit even though the integrand is unbounded.",
         "scoringNotes": {
           "acceptable": [
-            "The antiderivative approaches a finite value as $b\\to4^-$, so this unbounded integrand still has a convergent integral."
+            "The antiderivative has a finite limit at 4, so the unbounded integrand still has a finite accumulated value."
           ],
           "unacceptable": [
-            "I declared divergence solely because the integrand becomes unbounded; the limiting area is finite."
+            "The improper integral diverges."
           ]
         }
       }
