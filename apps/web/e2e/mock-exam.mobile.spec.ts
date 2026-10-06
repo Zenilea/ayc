@@ -61,6 +61,19 @@ test('each timed section warns near zero and auto-submits once', async ({
   page,
 }) => {
   await page.clock.install();
+  await page.addInitScript(() => {
+    const nativeTimeout = window.setTimeout;
+    window.setTimeout = new Proxy(nativeTimeout, {
+      apply(target, thisArg, [handler, delay, ...args]) {
+        // Keep the response debounce pending so the Section II deadline flushes it.
+        return Reflect.apply(target, thisArg, [
+          handler,
+          delay === 800 ? 120_000 : delay,
+          ...args,
+        ]);
+      },
+    });
+  });
   await gotoReady(page, '/c/biology/mock-exam');
   await page.getByRole('button', { name: 'Start half-length exam' }).click();
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
@@ -93,9 +106,13 @@ test('each timed section warns near zero and auto-submits once', async ({
   await expect(
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
+  await page.getByLabel('Your response').fill('Draft saved at timeout.');
   await page.clock.fastForward(60 * 1000);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Draft saved at timeout.', { exact: true }),
   ).toBeVisible();
   expect(submitted).toHaveLength(2);
   await page.clock.fastForward(5_000);
