@@ -263,7 +263,7 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by setting q_avg=(1/3) integral from 0 to 3 of (t²+2)dt.",
+        "criterion": "(a) 1 point is earned for setting the average-value expression $q_{avg}=\\frac13\\int_0^3(t^2+2)dt$.",
         "scoringNotes": {
           "acceptable": [
             "For $0\\le t\\le3$, $q_{avg}=\\frac13\\int_0^3(t^2+2)dt$."
@@ -275,7 +275,7 @@
       },
       {
         "points": 1,
-        "criterion": "Earn the point by evaluating q_avg=5 liters per minute.",
+        "criterion": "(b) 1 point is earned for evaluating the mean flow as 5 liters per minute.",
         "scoringNotes": {
           "acceptable": [
             "The accumulated volume is $[t^3/3+2t]_0^3=9+6=15$ L, so the mean rate is $15/3=5$ L/min."
@@ -287,7 +287,7 @@
       },
       {
         "points": 1,
-        "criterion": "Earn the point by stating that a constant 5 liters/min gives the same total volume.",
+        "criterion": "(c) 1 point is earned for identifying a constant flow of 5 liters per minute as the rate that supplies the same total volume.",
         "scoringNotes": {
           "acceptable": [
             "A constant flow of 5 L/min supplies $5(3)=15$ L, equal to the variable flow total."
@@ -309,7 +309,7 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Earn the point by setting T_avg=(1/4) integral from 0 to 4 of (10+4t-t²)dt.",
+        "criterion": "(a) 1 point is earned for setting the average-temperature expression $T_{avg}=\\frac14\\int_0^4(10+4t-t^2)dt$.",
         "scoringNotes": {
           "acceptable": [
             "The antiderivative evaluates to $152/3$ at 4 and 0 at 0, so the mean is $38/3$ degrees."
@@ -321,7 +321,7 @@
       },
       {
         "points": 1,
-        "criterion": "Earn the point by evaluating the average as 38/3 degrees.",
+        "criterion": "(b) 1 point is earned for evaluating the mean temperature as $38/3$ degrees.",
         "scoringNotes": {
           "acceptable": [
             "$[10t+2t^2-t^3/3]_0^4=152/3$, and $(152/3)/4=38/3$ degrees."
@@ -333,7 +333,7 @@
       },
       {
         "points": 1,
-        "criterion": "Earn the point by explaining the integral averages values throughout the interval rather than sampling an endpoint.",
+        "criterion": "(c) 1 point is earned for explaining that the integral uses temperatures throughout the interval rather than one endpoint reading.",
         "scoringNotes": {
           "acceptable": [
             "The integral includes temperatures at every time in the interval, while an endpoint reading uses one time only."
@@ -384,12 +384,12 @@
     "id": "calculus-bc-8.1-q13",
     "topicId": "8.1",
     "kind": "mcq",
-    "stem": "What is the mean intensity across this interval? Use a graphing calculator and round to the nearest thousandth.",
+    "stem": "What is the accumulated intensity over $0\\le x\\le1.4$? Use a graphing calculator and round to the nearest thousandth.",
     "options": [
       {
         "key": "A",
-        "text": "1.855",
-        "rationale": "Not quite: The value 1.855 is an accumulated-area estimate; the mean requires dividing the integral by the interval length and is 1.325."
+        "text": "1.325",
+        "rationale": "Not quite: Dividing the integral by 1.4 gives the mean intensity 1.325, while accumulated intensity uses the integral itself."
       },
       {
         "key": "B",
@@ -399,12 +399,12 @@
       {
         "key": "C",
         "text": "1.465",
-        "rationale": "Not quite: The midpoint sample $g(0.7)=1.465$ is one function value; averaging the whole interval gives 1.325."
+        "rationale": "Not quite: The midpoint value $g(0.7)=1.465$ is a single sample, not the accumulated intensity across the interval."
       },
       {
         "key": "D",
-        "text": "1.325",
-        "rationale": "Correct: The numerical integral divided by the interval length 1.4 gives mean intensity 1.325."
+        "text": "1.855",
+        "rationale": "Correct: Integrating the intensity profile over $[0,1.4]$ gives an accumulated value of 1.855."
       }
     ],
     "answer": "D",
