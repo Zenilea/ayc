@@ -8,12 +8,12 @@
       {
         "key": "A",
         "text": "Tt × Tt.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The Tt × Tt cross produced 50 recessive offspring, while the table records 100 for Tt × tt."
       },
       {
         "key": "B",
         "text": "AaBb × AaBb.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The AaBb × AaBb cross produced 12 recessive offspring, not 100."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "Rr × RR.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The Rr × RR cross produced zero recessive offspring in this sample."
       }
     ],
     "answer": "C",
@@ -45,17 +45,17 @@
       {
         "key": "B",
         "text": "50.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The two counts are 100 and 12; subtracting 12 from 100 gives 88, not 50."
       },
       {
         "key": "C",
         "text": "100.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The requested difference is 100 − 12 = 88; 100 is one of the counts, not the difference."
       },
       {
         "key": "D",
         "text": "112.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The larger count exceeds the smaller by 88, not 112."
       }
     ],
     "answer": "A",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "The two-locus cross produced more recessive offspring than every single-locus cross.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The two-locus cross had 12 recessive offspring, fewer than the single-locus counts of 50 and 100."
       },
       {
         "key": "B",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "All four crosses produced the same count.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The four counts are 50, 12, 100, and 0, so they are not equal."
       },
       {
         "key": "D",
         "text": "The cross with no recessive parent produced the greatest count.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: Rr × RR, the cross without a recessive parent, had zero recessive offspring."
       }
     ],
     "answer": "B",
@@ -104,17 +104,17 @@
       {
         "key": "A",
         "text": "Dominant alleles prevent every recessive allele from entering a gamete.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: Dominant alleles do not prevent recessive alleles from entering gametes; both alleles segregate."
       },
       {
         "key": "B",
         "text": "Each parent passes both alleles at a locus as one inseparable unit.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: Genes on different chromosome pairs assort independently rather than traveling as one inseparable unit."
       },
       {
         "key": "C",
         "text": "The offspring count shows that one gene mutated during development.",
-        "rationale": "Not quite: This choice conflicts with the values or stage description in the stimulus."
+        "rationale": "Not quite: The counts fit sampling around expected classes; they do not show that a gene mutated during development."
       },
       {
         "key": "D",
@@ -677,54 +677,54 @@
     "id": "biology-5.3-q17",
     "topicId": "5.3",
     "kind": "frq",
-    "stem": "A plant heterozygote is crossed with a homozygous recessive plant for two genes. The genes assort independently, and offspring are classified by phenotype.\n\n| Offspring class | Count |\n| --- | ---: |\n| A_B_ | 46 |\n| A_bb | 54 |\n| aaB_ | 49 |\n| aabb | 51 |\n\n(a) Identify the most numerous offspring class. (b) Describe whether the four classes are approximately equally represented. (c) Calculate the total offspring count. (d) Explain how this pattern relates to independent assortment.",
+    "stem": "A plant heterozygous for two independently assorting genes is crossed with a double-recessive plant. The offspring fall into four phenotypic classes.\n\n| Offspring class | Observed count |\n| --- | ---: |\n| A_B_ | 46 |\n| A_bb | 54 |\n| aaB_ | 49 |\n| aabb | 51 |\n\n(a) Calculate the expected count for each class under independent assortment. (b) Calculate the chi-square statistic. (c) State the degrees of freedom and the critical value at p = 0.05 from the AP Biology chi-square table. (d) State whether you reject the null hypothesis and explain what the result indicates about the cross.",
     "frqType": "analyze-data",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies A_bb as the most numerous class.",
+        "criterion": "(a) Calculates an expected count of 50 offspring in each class.",
         "scoringNotes": {
           "acceptable": [
-            "The A_bb category has 54 offspring, the largest count."
+            "The total is 200, so one quarter of it, or 50 offspring, is expected in each class."
           ],
           "unacceptable": [
-            "The A_B_ class is largest because it contains two dominant alleles."
+            "Each class should have 25 because there are four phenotype groups."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Describes the classes as similar in count, with no class greatly exceeding the others.",
+        "criterion": "(b) Calculates chi-square as 0.68.",
         "scoringNotes": {
           "acceptable": [
-            "All four values fall between 46 and 54 individuals."
+            "The four contributions are 16/50, 16/50, 1/50, and 1/50, which sum to 0.68."
           ],
           "unacceptable": [
-            "The data show one class is several times more common than the rest."
+            "The statistic is 34 because the squared deviations are added without dividing by expected counts."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Calculates 200 total offspring.",
+        "criterion": "(c) Gives 3 degrees of freedom and the p = 0.05 critical value 7.815.",
         "scoringNotes": {
           "acceptable": [
-            "Adding the four class counts gives 200."
+            "With four categories, df is 4 minus 1, or 3; the table cutoff is 7.815."
           ],
           "unacceptable": [
-            "The total is 54 because that is the largest class."
+            "The degrees of freedom are 4 because there are four offspring classes."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that independent assortment predicts roughly equal testcross classes, subject to sampling variation.",
+        "criterion": "(d) Fails to reject the null hypothesis because 0.68 is below 7.815; the data are consistent with independent assortment.",
         "scoringNotes": {
           "acceptable": [
-            "Separate chromosome pairs distribute in combinations that give similar proportions over many offspring."
+            "The observed counts do not differ enough from equal proportions to reject the expected ratio."
           ],
           "unacceptable": [
-            "Independent assortment predicts only parental combinations and no recombinants."
+            "The genes are linked because the calculated value is smaller than the cutoff."
           ]
         }
       }
