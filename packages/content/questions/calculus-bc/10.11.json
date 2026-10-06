@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": " $1+x+x^2$.",
-        "rationale": "Not quite: This omits the factorial denominator in the quadratic Taylor coefficient."
+        "rationale": "Not quite: Without $2!$, the quadratic term is $x^2$ rather than $x^2/2$."
       },
       {
         "key": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": " $x-x^3/3$.",
-        "rationale": "Not quite: This omits the factorial divisor $3!$ in the cubic Taylor coefficient."
+        "rationale": "Not quite: Using 3 instead of $3!$ in the denominator produces $x-x^3/3$."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "$\\ln1=0$ and $(\\ln x)\\prime|_{x=1}=1$."
           ],
           "unacceptable": [
-            "$f(1)=1$ because the center is one."
+            "At the center, the constant term is 1."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "$f(x)=-1/x^2$, so at 1 the quadratic contribution is $-(x-1)^2/2$."
           ],
           "unacceptable": [
-            "I divided the second derivative by 3, making the quadratic term $-(x-1)^2/3$."
+            "$f''(1)(x-1)^2/3=-(x-1)^2/3$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "With $h=.08$, $P_2=.08-.0032=.0768$."
           ],
           "unacceptable": [
-            "Using $h=.08$ but adding the square gives $.0832$."
+            "$P_2(1.08)=.0832$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "The $h^2$ coefficient is $f(1)/2!=-1/2$."
           ],
           "unacceptable": [
-            "I used $f(1)=-1$ directly, giving coefficient $-1$."
+            "The quadratic coefficient is $-1$."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "$f(0)=1$ and $f\\prime(0)=1/2$, so the constant and linear terms are $1+x/2$."
           ],
           "unacceptable": [
-            "$f\\prime(0)=1$, so my linear term is $x$."
+            "$f\\prime(0)=1$ and $P_1(x)=x$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "$f\\prime\\prime(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
           ],
           "unacceptable": [
-            "I placed $-1/4$ directly on $x^2$ without the Taylor factor."
+            "$P_2(x)=1+x/2-x^2/4$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "$1+.02-.0002=1.0198$."
           ],
           "unacceptable": [
-            "I made the curvature term positive and obtained $1.0202$."
+            "$1+.02+.0002=1.0202$."
           ]
         }
       },
@@ -385,7 +385,7 @@
             "With $h=x-1$, the derivatives of log give $h-h^2/2+h^3/3$."
           ],
           "unacceptable": [
-            "I gave the quadratic term a positive sign: $h+h^2/2+h^3/3$."
+            "$P_3(h)=h+h^2/2+h^3/3$."
           ]
         }
       },
@@ -409,7 +409,7 @@
             "The next contribution is $-(1/5)^4/4=-1/2500$."
           ],
           "unacceptable": [
-            "I omitted division by 4 and got $-(1/5)^4=-1/625$."
+            "The fourth term is $-(1/5)^4=-1/625$."
           ]
         }
       },
@@ -421,7 +421,7 @@
             "Tail magnitudes decrease, so $|\\ln(1.2)-137/750|\\le1/2500$."
           ],
           "unacceptable": [
-            "I reported $1/625$, forgetting the fourth-power term is divided by 4."
+            "$|R_3|\\le1/625$."
           ]
         }
       }
