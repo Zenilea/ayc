@@ -59,7 +59,14 @@ export type ScheduledPlanItem = {
   estimatedMinutes: number;
   reviewQuestionCount?: number;
   flashcardCounts?: { new: number; due: number };
+  isRevisit?: boolean;
 };
+
+export function planItemTitle(
+  item: Pick<ScheduledPlanItem, 'title' | 'isRevisit'>,
+) {
+  return item.isRevisit ? `Revisit: ${item.title}` : item.title;
+}
 
 export function groupPlanItemsByDate(items: readonly ScheduledPlanItem[]) {
   const days = new Map<string, { date: Date; items: ScheduledPlanItem[] }>();
@@ -85,6 +92,11 @@ export function buildCourseSchedule(
   today: Date,
 ): ScheduledPlanItem[] {
   const plan = makeCoursePlan(topics, course.exam.date, today);
+  const weakTopicIds = new Set(
+    topics
+      .filter((topic) => topic.started && topic.mastery < 1)
+      .map((topic) => topic.id),
+  );
   const scheduledTopics = spreadTopicsAcrossDays(
     plan.status === 'review'
       ? plan.weakest.map((topic) => ({ ...topic, suggestedDay: 0 }))
@@ -102,6 +114,7 @@ export function buildCourseSchedule(
       href: `/c/${course.slug}/u/${topic.unit}/t/${topic.id}`,
       kind: 'Learn' as const,
       estimatedMinutes: MINUTES_PER_TOPIC,
+      isRevisit: weakTopicIds.has(topic.id),
     };
   });
   const dates = mockExamDates(course.exam.date, today);

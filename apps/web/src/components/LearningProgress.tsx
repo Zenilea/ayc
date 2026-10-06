@@ -72,7 +72,10 @@ export function LearningProgress({
                 />
                 <Link
                   href={`/c/${row.course.slug}`}
-                  className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2 hover:text-ink"
+                  className={[
+                    'mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline',
+                    'underline-offset-2 hover:text-ink',
+                  ].join(' ')}
                 >
                   Open {row.course.title}
                 </Link>
@@ -94,7 +97,10 @@ export function LearningProgress({
               <li key={row.course.slug}>
                 <Link
                   href={`/c/${row.course.slug}`}
-                  className="flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+                  className={[
+                    'flex min-h-12 items-center justify-between gap-3 rounded-control border',
+                    'border-line px-4 text-sm font-semibold hover:border-ink',
+                  ].join(' ')}
                 >
                   {row.course.title}
                   <span className="text-muted" aria-hidden="true">

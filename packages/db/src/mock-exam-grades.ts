@@ -28,7 +28,8 @@ export async function saveFrqMockAnswer(
         eq(mockExams.section, 'frq'),
         or(
           isNull(mockExams.examPlan),
-          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds') @> ${JSON.stringify([questionId])}::jsonb`,
+          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds')
+            @> ${JSON.stringify([questionId])}::jsonb`,
         ),
         isNull(mockExams.submittedAt),
         sql`coalesce((${mockExams.frqAnswerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,

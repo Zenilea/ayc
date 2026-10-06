@@ -14,7 +14,11 @@ export function UnitPath({
   return (
     <ol
       aria-label="Course units"
-      className="relative ml-2 space-y-3 before:absolute before:bottom-10 before:left-[23px] before:top-10 before:w-0.5 before:bg-line sm:ml-0 sm:space-y-4"
+      className={[
+        'relative ml-2 space-y-3 before:absolute before:bottom-10',
+        'before:left-[23px] before:top-10 before:w-0.5 before:bg-line sm:ml-0',
+        'sm:space-y-4',
+      ].join(' ')}
     >
       {course.units.map((unit) => {
         const entry = byUnit.get(unit.number) ?? {
@@ -27,10 +31,18 @@ export function UnitPath({
           <li key={unit.number} className="relative">
             <Link
               href={`/c/${course.slug}/u/${unit.number}`}
-              className="flex min-h-20 items-center gap-3 rounded-panel border border-line bg-paper p-3 shadow-card transition-colors hover:border-[var(--course-accent)] sm:gap-5 sm:p-4"
+              className={[
+                'flex min-h-20 items-center gap-3 rounded-panel border border-line',
+                'bg-paper p-3 shadow-card transition-colors',
+                'hover:border-[var(--course-accent)] sm:gap-5 sm:p-4',
+              ].join(' ')}
             >
               <span
-                className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-cream bg-[var(--course-tint)] font-display text-lg font-extrabold text-ink"
+                className={[
+                  'relative z-10 flex size-12 shrink-0 items-center justify-center',
+                  'rounded-full border-4 border-cream bg-[var(--course-tint)] font-display',
+                  'text-lg font-extrabold text-ink',
+                ].join(' ')}
                 aria-label={`Unit ${unit.number}`}
               >
                 <span>{unit.number}</span>

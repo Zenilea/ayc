@@ -8,6 +8,7 @@ import {
   makeCoursePlan,
   MAX_PUSH_FORWARD_DAYS,
   orderPlanTopics,
+  planItemTitle,
   type PlanTopic,
 } from './plan';
 
@@ -47,6 +48,43 @@ const topics: PlanTopic[] = [
 ];
 
 describe('study plan', () => {
+  it('keeps new topics in curriculum order and marks earlier work to revisit', async () => {
+    const courses = await loadCourses();
+    const biology = courses.find((course) => course.slug === 'biology')!;
+    const scheduled = buildStudySchedule(
+      [
+        {
+          course: biology,
+          topics: [
+            { ...topics[0]!, id: '1.1', started: false },
+            { ...topics[0]!, id: '1.2', started: true, mastery: 0.5 },
+            { ...topics[1]!, id: '2.1', started: false },
+            { ...topics[1]!, id: '3.1', unit: 3, started: false },
+          ],
+          flashcards: { newCount: 0, dueCount: 0 },
+        },
+      ],
+      0,
+      new Date(2027, 3, 10),
+    ).filter((item) => item.kind === 'Learn');
+    const newTopics = scheduled.filter((item) => !item.isRevisit);
+
+    expect(newTopics.map((item) => item.topicId)).toEqual([
+      '1.1',
+      '2.1',
+      '3.1',
+    ]);
+    expect(newTopics.map((item) => item.date.getTime())).toEqual(
+      [...newTopics.map((item) => item.date.getTime())].sort(),
+    );
+    expect(scheduled.find((item) => item.topicId === '1.2')?.isRevisit).toBe(
+      true,
+    );
+    expect(planItemTitle({ title: 'Cell structure', isRevisit: true })).toBe(
+      'Revisit: Cell structure',
+    );
+  });
+
   it('round-robins course topics onto a normal day within its minute budget', async () => {
     const courses = await loadCourses();
     const today = new Date(2026, 9, 6);

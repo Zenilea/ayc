@@ -233,7 +233,11 @@ export function vertexGenerateContentUrl(
     location === 'global'
       ? 'https://aiplatform.googleapis.com'
       : `https://${location}-aiplatform.googleapis.com`;
-  return `${host}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+  return [
+    `${host}/v1/projects/${encodeURIComponent(project)}`,
+    `/locations/${encodeURIComponent(location)}`,
+    `/publishers/google/models/${encodeURIComponent(model)}:generateContent`,
+  ].join('');
 }
 
 export function vertexHeaders(

@@ -18,6 +18,7 @@ const devServer = {
 
 export default defineConfig({
   testDir: './e2e',
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   projects: [
     // Most specs run against dev, with isolated user headers; identity is production-only.
     {

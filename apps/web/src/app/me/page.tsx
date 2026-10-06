@@ -154,7 +154,10 @@ export default async function MePage() {
       </section>
       <Link
         href="/me/mistakes"
-        className="mb-8 inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold hover:border-ink"
+        className={[
+          'mb-8 inline-flex min-h-11 items-center rounded-control border',
+          'border-line bg-paper px-4 text-sm font-semibold hover:border-ink',
+        ].join(' ')}
       >
         Mistakes to revisit ({mistakes.length})
       </Link>
@@ -276,7 +279,10 @@ export default async function MePage() {
               <li key={`${course.slug}/${topic.id}`}>
                 <Link
                   href={`/c/${course.slug}/u/${unitOf(topic.id)}/t/${topic.id}/practice`}
-                  className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-paper px-4 py-2 hover:border-ink"
+                  className={[
+                    'flex min-h-12 flex-wrap items-center justify-between gap-2',
+                    'rounded-control border border-line bg-paper px-4 py-2 hover:border-ink',
+                  ].join(' ')}
                 >
                   <span className="font-semibold">
                     {topic.title}
@@ -298,7 +304,10 @@ export default async function MePage() {
         )}
         <Link
           href="/review"
-          className="mt-4 inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold hover:border-ink"
+          className={[
+            'mt-4 inline-flex min-h-11 items-center rounded-control border',
+            'border-line bg-paper px-4 text-sm font-semibold hover:border-ink',
+          ].join(' ')}
         >
           {review.due} review {review.due === 1 ? 'card' : 'cards'} due
         </Link>

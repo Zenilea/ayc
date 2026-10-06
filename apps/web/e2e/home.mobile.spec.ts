@@ -12,12 +12,64 @@ type BankItem = {
   options?: { key: string }[];
 };
 
-test('Home stays under 2,300 pixels on Pixel 7', async ({ page }) => {
+test('Home stays under 1,450 pixels on Pixel 7', async ({ page }) => {
   await gotoReady(page, '/');
   const height = await page.evaluate(
     () => document.documentElement.scrollHeight,
   );
-  expect(height).toBeLessThan(2300);
+  expect(height).toBeLessThan(1450);
+  await expect(
+    page.getByRole('heading', {
+      name: 'Continue where you left off',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('region', {
+      name: 'Due today overview',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Your courses' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('group', { name: 'More for today' }),
+  ).toBeVisible();
+});
+
+test('course titles wrap without colliding with their course details on Pixel 7', async ({
+  page,
+}) => {
+  await gotoReady(page, '/');
+  const courses = page.getByRole('region', { name: 'Your courses' });
+  for (const title of [
+    'AP Biology',
+    'AP Physics 1',
+    'AP Calculus BC',
+    'AP Psychology',
+  ]) {
+    const heading = courses.getByRole('heading', {
+      name: title,
+      exact: true,
+    });
+    await expect(heading).toBeVisible();
+    const spacing = await heading.evaluate((element) => {
+      const meta = element
+        .closest('a')
+        ?.querySelector('[data-course-card-meta]');
+      if (!meta) return null;
+      return {
+        titleBottom: element.getBoundingClientRect().bottom,
+        metaTop: meta.getBoundingClientRect().top,
+      };
+    });
+    expect(
+      spacing,
+      `Missing visible course details for ${title}`,
+    ).not.toBeNull();
+    expect(spacing!.metaTop).toBeGreaterThanOrEqual(spacing!.titleBottom);
+  }
 });
 
 test('Home labels the mistake notebook count separately from questions due', async ({
@@ -46,7 +98,10 @@ test('Home labels the mistake notebook count separately from questions due', asy
   );
 
   await gotoReady(page, '/');
-  const dueSection = page.getByRole('region', { name: 'Due today' });
+  const dueSection = page.getByRole('region', {
+    name: 'Due today overview',
+    exact: true,
+  });
   await expect(
     dueSection.getByRole('link', { name: '0 missed questions due' }),
   ).toBeVisible();

@@ -96,7 +96,7 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   );
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible({ timeout: 60_000 });
+  ).toBeVisible();
   await expect(
     page.getByText(/(MCQ-only|Composite) AP estimate: [1-5] out of 5/),
   ).toBeVisible();

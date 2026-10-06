@@ -97,7 +97,10 @@ export function MockExamNavigation({
       <div
         role="region"
         aria-label="Exam controls"
-        className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-paper p-3 shadow-card lg:hidden"
+        className={[
+          'fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3',
+          'border-t border-line bg-paper p-3 shadow-card lg:hidden',
+        ].join(' ')}
       >
         <p className="text-sm font-semibold">
           {hasDeadline ? (
@@ -124,7 +127,10 @@ export function MockExamNavigation({
       <dialog
         ref={gridDialog}
         aria-labelledby="mobile-grid-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
+        className={[
+          'm-auto w-[calc(100%-2rem)] max-w-sm rounded-panel border border-line',
+          'bg-paper p-6 shadow-card backdrop:bg-ink/30',
+        ].join(' ')}
       >
         <h2
           id="mobile-grid-title"

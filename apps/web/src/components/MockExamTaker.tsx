@@ -268,6 +268,12 @@ export function MockExamTaker({
                   name={`exam-${question.id}`}
                   value={option.key}
                   checked={answers[question.id] === option.key}
+                  onFocus={(event) =>
+                    event.currentTarget.closest('label')?.scrollIntoView({
+                      block: 'nearest',
+                      behavior: 'instant',
+                    })
+                  }
                   onChange={() => answer(option.key)}
                   className="mt-1 size-4 accent-[var(--course-accent)]"
                 />

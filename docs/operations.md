@@ -147,6 +147,30 @@ pnpm exec ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz -
 After the archive is verified, an existing `pg/` directory is moved to a sibling
 named `pg.pre-restore-<UTC timestamp>` before the staged database is installed.
 
+## Checks you can reproduce
+
+From the repository root, run the desktop and Pixel 7 axe sweeps with:
+
+```sh
+pnpm --filter @ayc/web exec playwright test --project=dev e2e/accessibility.spec.ts
+pnpm --filter @ayc/web exec playwright test --project=mobile e2e/accessibility.mobile.spec.ts
+```
+
+They check 16 shared routes plus saved practice and mock-exam states against WCAG 2 A and AA.
+Each sweep writes its JSON summary to `apps/web/test-results/axe-summary.json`.
+
+To measure answer and mock-submit latency, follow the setup in
+[`performance.md`](performance.md#reproduce), then run
+`node scripts/measure-latency.mjs http://127.0.0.1:8797 owner@e2e.test` from the
+repository root.
+
+To run the grader evaluation against Vertex AI, follow the ADC setup in
+[`tutor.md`](tutor.md#ai-grading) and run this from `packages/content`:
+
+```sh
+AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
+```
+
 ## Ports
 
 | Port        | Service                        | Binding/publication                                     |

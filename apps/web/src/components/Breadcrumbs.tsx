@@ -20,7 +20,10 @@ export function Breadcrumbs({
             {index > 0 && <span aria-hidden="true">›</span>}
             {item.href ? (
               <Link
-                className="min-h-11 max-w-56 truncate py-3 font-semibold underline underline-offset-2 hover:text-ink sm:max-w-72"
+                className={[
+                  'min-h-11 max-w-56 truncate py-3 font-semibold underline',
+                  'underline-offset-2 hover:text-ink sm:max-w-72',
+                ].join(' ')}
                 href={item.href}
               >
                 {item.label}

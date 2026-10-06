@@ -10,8 +10,11 @@ type ButtonProps = React.ComponentProps<'button'> & {
 };
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    'bg-primary text-primary-foreground hover:bg-muted disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-soft disabled:text-muted',
+  primary: [
+    'bg-primary text-primary-foreground hover:bg-muted',
+    'disabled:cursor-not-allowed disabled:border disabled:border-line',
+    'disabled:bg-soft disabled:text-muted',
+  ].join(' '),
   secondary:
     'border border-line bg-paper text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-muted',
   quiet:

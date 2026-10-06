@@ -51,7 +51,12 @@ export function PracticeCta({
         : 'Your answers are saved. The rest are still waiting.';
 
   return (
-    <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      className={[
+        'flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-6',
+        'sm:flex-row sm:items-center sm:justify-between',
+      ].join(' ')}
+    >
       <div>
         <p className="font-display text-xl font-extrabold">{title}</p>
         <p className="mt-1 text-sm text-muted">{detail}</p>
@@ -77,7 +82,10 @@ export function PracticeCta({
         {flashcardHref && (flashcardCount ?? 0) > 0 && (
           <Link
             href={flashcardHref}
-            className="inline-flex min-h-11 items-center rounded-control border border-line bg-paper px-4 text-sm font-semibold underline underline-offset-2"
+            className={[
+              'inline-flex min-h-11 items-center rounded-control border border-line',
+              'bg-paper px-4 text-sm font-semibold underline underline-offset-2',
+            ].join(' ')}
           >
             Flashcards ({flashcardCount})
           </Link>

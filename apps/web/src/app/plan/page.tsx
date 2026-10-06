@@ -3,7 +3,11 @@ import { loadCourses } from '@ayc/content';
 import { ensureUser, queueCounts } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { buildStudySchedule, groupPlanItemsByDate } from '@/lib/plan';
+import {
+  buildStudySchedule,
+  groupPlanItemsByDate,
+  planItemTitle,
+} from '@/lib/plan';
 import { loadStudyState } from '@/lib/study-state';
 
 export const dynamic = 'force-dynamic';
@@ -106,7 +110,9 @@ function PlanSection({
                       ].join(' ')}
                     >
                       <span>
-                        <span className="font-semibold">{item.title}</span>
+                        <span className="font-semibold">
+                          {planItemTitle(item)}
+                        </span>
                         <span className="mt-1 block text-sm text-muted">
                           {item.course} · {item.detail}
                         </span>

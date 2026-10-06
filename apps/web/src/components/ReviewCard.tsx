@@ -92,7 +92,10 @@ export function ReviewCard({
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Link
           href={topicHref}
-          className="inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+          className={[
+            'inline-flex min-h-11 items-center rounded-control border border-line',
+            'px-4 text-sm font-semibold hover:border-ink',
+          ].join(' ')}
         >
           Open the topic
         </Link>

@@ -71,7 +71,10 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                   variant="secondary"
                   type="button"
                   onClick={() => void resolve(flag.id)}
-                  className="min-h-11 shrink-0 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+                  className={[
+                    'min-h-11 shrink-0 rounded-control border border-line px-4 text-sm',
+                    'font-semibold hover:border-ink',
+                  ].join(' ')}
                 >
                   Mark handled
                 </Button>

@@ -59,7 +59,10 @@ export function PracticeShell({
             {topic.practice.official.map((link) => (
               <li key={link.url}>
                 <a
-                  className="flex min-h-12 items-center justify-between gap-2 py-2 text-sm font-semibold hover:underline"
+                  className={[
+                    'flex min-h-12 items-center justify-between gap-2 py-2 text-sm',
+                    'font-semibold hover:underline',
+                  ].join(' ')}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"

@@ -83,7 +83,10 @@ export function QueueControls({
             ref={(node) => {
               cards.current[index] = node;
             }}
-            className="rounded-card border border-line bg-paper p-4 shadow-card outline-primary focus:outline focus:outline-2"
+            className={[
+              'rounded-card border border-line bg-paper p-4 shadow-card',
+              'outline-primary focus:outline focus:outline-2',
+            ].join(' ')}
           >
             <div className="mb-3">
               <p className="text-xs font-semibold text-muted">

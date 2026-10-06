@@ -27,7 +27,11 @@ export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
         type="search"
         defaultValue={initialQuery}
         placeholder="Search"
-        className="min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className={[
+          'min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm',
+          'focus-visible:outline-2 focus-visible:outline-offset-2',
+          'focus-visible:outline-ink',
+        ].join(' ')}
       />
       <Button
         variant="secondary"
