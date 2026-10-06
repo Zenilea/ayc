@@ -24,7 +24,12 @@ test('a full mock includes Section II grading in its composite estimate', async 
     .getByRole('button', { name: 'Submit Section I', exact: true })
     .click();
   const confirm = page.getByRole('dialog', { name: 'Submit Section I?' });
-  await confirm.getByRole('button', { name: 'Continue to Section II' }).click();
+  await saveAfter(
+    page,
+    () =>
+      confirm.getByRole('button', { name: 'Continue to Section II' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   await saveAfter(
     page,
@@ -39,7 +44,11 @@ test('a full mock includes Section II grading in its composite estimate', async 
   );
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   const confirmFrq = page.getByRole('dialog', { name: 'Submit Section II?' });
-  await confirmFrq.getByRole('button', { name: 'Submit exam' }).click();
+  await saveAfter(
+    page,
+    () => confirmFrq.getByRole('button', { name: 'Submit exam' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(page).toHaveURL(/\/c\/biology\/mock-exam\/[0-9a-f-]+$/);
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),

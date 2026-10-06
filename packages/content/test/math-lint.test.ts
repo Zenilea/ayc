@@ -4,22 +4,23 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { findMathProblems } from '../src/math-lint.js';
+import { isQuestionDataFile } from '../src/question-files.js';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 
 function collectProblems(
   value: unknown,
   field = '$',
-  allowNewlines = false,
+  allowLineFeedsAt: string | boolean = false,
 ): string[] {
   if (typeof value === 'string') {
-    return findMathProblems(value, { allowNewlines }).map(
-      (problem) => `${field}: ${problem}`,
-    );
+    return findMathProblems(value, {
+      allowLineFeeds: allowLineFeedsAt === true || field === allowLineFeedsAt,
+    }).map((problem) => `${field}: ${problem}`);
   }
   if (Array.isArray(value)) {
     return value.flatMap((entry, index) =>
-      collectProblems(entry, `${field}[${index}]`, allowNewlines),
+      collectProblems(entry, `${field}[${index}]`, allowLineFeedsAt),
     );
   }
   if (value && typeof value === 'object') {
@@ -27,7 +28,7 @@ function collectProblems(
       collectProblems(
         entry,
         field === '$' ? key : `${field}.${key}`,
-        allowNewlines,
+        allowLineFeedsAt,
       ),
     );
   }
@@ -72,8 +73,32 @@ describe('math lint', () => {
       'control character U+000A at index 8',
     ]);
     expect(
-      findMathProblems('line one\nline two', { allowNewlines: true }),
+      findMathProblems('line one\nline two', { allowLineFeeds: true }),
     ).toEqual([]);
+    expect(
+      findMathProblems('line one\r\nline two', { allowLineFeeds: true }),
+    ).toEqual(['control character U+000D at index 8']);
+  });
+
+  it('allows line feeds only in a stimulus body', () => {
+    const stimulus = {
+      id: 'physics-1-s01',
+      title: 'A table',
+      body: '| Time | Speed |\n| --- | --- |\n| 1 s | 2 m/s |',
+    };
+    expect(collectProblems(stimulus, '$', 'body')).toEqual([]);
+    const tabProblems = collectProblems(
+      { ...stimulus, body: `${stimulus.body}\t` },
+      '$',
+      'body',
+    );
+    expect(tabProblems).toHaveLength(1);
+    expect(tabProblems[0]).toContain('control character U+0009');
+    expect(collectProblems({ stem: 'line one\nline two' })).toEqual([
+      'stem: control character U+000A at index 8',
+    ]);
+    expect(isQuestionDataFile('stimuli.json')).toBe(false);
+    expect(isQuestionDataFile('1.1.json')).toBe(true);
   });
 
   it('flags an over-escaped segment added to a copied question', () => {
@@ -111,7 +136,7 @@ describe('math lint', () => {
       let questionFiles: string[] = [];
       try {
         questionFiles = (await filesUnder(questionsDirectory)).filter((file) =>
-          file.endsWith('.json'),
+          isQuestionDataFile(path.basename(file)),
         );
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
@@ -121,6 +146,27 @@ describe('math lint', () => {
         problems.push(
           ...collectProblems(parsed).map((problem) => `${file}: ${problem}`),
         );
+      }
+      try {
+        const stimuliFile = path.join(questionsDirectory, 'stimuli.json');
+        const stimuli = JSON.parse(
+          await readFile(stimuliFile, 'utf8'),
+        ) as unknown;
+        if (Array.isArray(stimuli)) {
+          stimuli.forEach((stimulus, index) => {
+            problems.push(
+              ...collectProblems(
+                stimulus,
+                `$[${index}]`,
+                `$[${index}].body`,
+              ).map((problem) => `${stimuliFile}: ${problem}`),
+            );
+          });
+        } else {
+          problems.push(`${stimuliFile}: stimuli must be an array`);
+        }
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
       }
     }
     expect(problems).toEqual([]);

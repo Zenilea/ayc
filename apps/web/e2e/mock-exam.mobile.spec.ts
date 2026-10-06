@@ -41,7 +41,12 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   await footer.getByRole('button', { name: 'Submit Section I' }).click();
   const confirm = page.getByRole('dialog', { name: 'Submit Section I?' });
   await expect(confirm).toBeVisible();
-  await confirm.getByRole('button', { name: 'Continue to Section II' }).click();
+  await saveAfter(
+    page,
+    () =>
+      confirm.getByRole('button', { name: 'Continue to Section II' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   await saveAfter(
     page,
@@ -57,7 +62,11 @@ test('mobile mock exam answer, question grid, and submit stay reachable', async 
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   const frqConfirm = page.getByRole('dialog', { name: 'Submit Section II?' });
   await expect(frqConfirm).toBeVisible();
-  await frqConfirm.getByRole('button', { name: 'Submit exam' }).click();
+  await saveAfter(
+    page,
+    () => frqConfirm.getByRole('button', { name: 'Submit exam' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
@@ -104,7 +113,10 @@ test('each timed section warns near zero and auto-submits once', async ({
   await expect(
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
-  await page.clock.fastForward(60 * 1000);
+  await saveAfter(page, () => page.clock.fastForward(60 * 1000), {
+    urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/,
+    status: 200,
+  });
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   expect(submitted).toHaveLength(1);
   await page.clock.fastForward(40 * 60 * 1000);
@@ -116,7 +128,10 @@ test('each timed section warns near zero and auto-submits once', async ({
     page.getByText('One minute remaining.', { exact: true }).last(),
   ).toBeVisible();
   await page.getByLabel('Your response').fill('Draft saved at timeout.');
-  await page.clock.fastForward(60 * 1000);
+  await saveAfter(page, () => page.clock.fastForward(60 * 1000), {
+    urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/,
+    status: 200,
+  });
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();

@@ -11,8 +11,10 @@ import {
   type Question,
   type Stimulus,
 } from './schema';
+import { isQuestionDataFile } from './question-files';
 
 export * from './schema';
+export * from './question-files';
 export * from './math-lint';
 export * from './lesson-lint';
 export { z } from 'zod';
@@ -201,9 +203,7 @@ async function questionFiles(course: Course) {
   const directory = path.join(questionsRoot, course.slug);
   const listQuestions = async () => {
     try {
-      return (await readdir(directory)).filter(
-        (file) => file.endsWith('.json') && file !== 'stimuli.json',
-      );
+      return (await readdir(directory)).filter(isQuestionDataFile);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
       return [];

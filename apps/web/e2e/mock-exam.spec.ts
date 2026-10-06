@@ -65,7 +65,12 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await page.getByRole('button', { name: 'Submit Section I' }).click();
-  await dialog.getByRole('button', { name: 'Continue to Section II' }).click();
+  await saveAfter(
+    page,
+    () =>
+      dialog.getByRole('button', { name: 'Continue to Section II' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
   await saveAfter(
     page,
@@ -84,7 +89,11 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   await expect(
     frqDialog.getByRole('button', { name: 'Keep working' }),
   ).toBeFocused();
-  await frqDialog.getByRole('button', { name: 'Submit exam' }).click();
+  await saveAfter(
+    page,
+    () => frqDialog.getByRole('button', { name: 'Submit exam' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();

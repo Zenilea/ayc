@@ -1,7 +1,7 @@
 /** Return math and control-character problems found in a content string. */
 export function findMathProblems(
   text: string,
-  options: { allowNewlines?: boolean } = {},
+  options: { allowLineFeeds?: boolean } = {},
 ): string[] {
   const problems: string[] = [];
   for (const match of text.matchAll(/\$([^$]*)\$/g)) {
@@ -15,7 +15,7 @@ export function findMathProblems(
     }
   }
   for (const match of text.matchAll(/\p{Cc}/gu)) {
-    if (match[0] === '\n' && options.allowNewlines) continue;
+    if (match[0] === '\n' && options.allowLineFeeds) continue;
     const code = match[0]
       .codePointAt(0)!
       .toString(16)

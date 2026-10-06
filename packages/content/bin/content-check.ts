@@ -13,6 +13,7 @@ import {
   type Question,
   type Topic,
 } from '../src/schema.js';
+import { isQuestionDataFile } from '../src/question-files.js';
 import { findMathProblems } from '../src/math-lint.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -45,7 +46,9 @@ function checkMathStrings(
       );
     }
     for (const problem of findMathProblems(value, {
-      allowNewlines: /\.ya?ml$/i.test(file),
+      allowLineFeeds:
+        /\.ya?ml$/i.test(file) ||
+        (path.basename(file) === 'stimuli.json' && field === 'body'),
     })) {
       failed = true;
       console.error(
@@ -112,9 +115,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     const courseQuestions: Question[] = [];
     const qdir = path.join(questionsRoot, course.slug);
     try {
-      for (const file of (await readdir(qdir)).filter((f) =>
-        f.endsWith('.json'),
-      )) {
+      for (const file of (await readdir(qdir)).filter(isQuestionDataFile)) {
         const questionFile = path.join(qdir, file);
         const parsed = JSON.parse(
           await readFile(questionFile, 'utf8'),
@@ -181,6 +182,9 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
           `${course.slug}: invalid stimuli catalog: ${String(error)}`,
         );
       }
+    }
+    for (const stimulus of stimuli) {
+      checkMathStrings(stimulus, stimulusFile, stimulus.id);
     }
     const stimulusIds = new Set(stimuli.map((stimulus) => stimulus.id));
     const stimulusById = new Map(
