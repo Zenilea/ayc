@@ -193,7 +193,7 @@ export default async function HomePage() {
           )}
         </Card>
       </section>
-      <section aria-labelledby="due-heading">
+      <section aria-label="Due today overview">
         <h2
           id="due-heading"
           className="mb-3 font-display text-2xl font-extrabold"
@@ -215,7 +215,7 @@ export default async function HomePage() {
           />
         </div>
       </section>
-      <details className="rounded-panel border border-line bg-paper p-4">
+      <details className="home-secondary rounded-panel border border-line bg-paper p-4">
         <summary className="min-h-11 cursor-pointer font-display text-lg font-extrabold">
           More for today
         </summary>
@@ -302,7 +302,7 @@ function FlashcardSummary({
   const totalDue = flashcards.reduce((total, item) => total + item.due, 0);
   return (
     <section
-      aria-label="Flashcards due today"
+      aria-label="Flashcard and mistake counts"
       className="rounded-panel border border-line bg-paper p-4"
     >
       <p className="font-display text-xl font-extrabold">

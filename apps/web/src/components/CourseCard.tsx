@@ -62,7 +62,7 @@ export function CourseCard({
           </div>
           {compact ? (
             <div className="flex w-full min-w-0 items-center justify-between gap-2">
-              <p className="min-w-0 text-xs text-muted">
+              <p data-course-card-meta className="min-w-0 text-xs text-muted">
                 {course.units.length} units · {mastery}% mastery
               </p>
               <span className="scale-75">

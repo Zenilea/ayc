@@ -24,7 +24,12 @@ test('Home stays under 1,450 pixels on Pixel 7', async ({ page }) => {
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Due today' })).toBeVisible();
+  await expect(
+    page.getByRole('region', {
+      name: 'Due today overview',
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Your courses' }),
   ).toBeVisible();
@@ -50,13 +55,20 @@ test('course titles wrap without colliding with their course details on Pixel 7'
     });
     await expect(heading).toBeVisible();
     const spacing = await heading.evaluate((element) => {
-      const titleBottom = element.getBoundingClientRect().bottom;
-      const meta = element.parentElement?.querySelector('p');
-      return meta
-        ? meta.getBoundingClientRect().top - titleBottom
-        : Number.NEGATIVE_INFINITY;
+      const meta = element
+        .closest('a')
+        ?.querySelector('[data-course-card-meta]');
+      if (!meta) return null;
+      return {
+        titleBottom: element.getBoundingClientRect().bottom,
+        metaTop: meta.getBoundingClientRect().top,
+      };
     });
-    expect(spacing).toBeGreaterThanOrEqual(0);
+    expect(
+      spacing,
+      `Missing visible course details for ${title}`,
+    ).not.toBeNull();
+    expect(spacing!.metaTop).toBeGreaterThanOrEqual(spacing!.titleBottom);
   }
 });
 
@@ -86,7 +98,10 @@ test('Home labels the mistake notebook count separately from questions due', asy
   );
 
   await gotoReady(page, '/');
-  const dueSection = page.getByRole('region', { name: 'Due today' });
+  const dueSection = page.getByRole('region', {
+    name: 'Due today overview',
+    exact: true,
+  });
   await expect(
     dueSection.getByRole('link', { name: '0 missed questions due' }),
   ).toBeVisible();

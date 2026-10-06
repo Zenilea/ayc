@@ -74,6 +74,16 @@
 }
 
 @layer components {
+  @media (min-width: 768px) {
+    .home-secondary > summary {
+      display: none;
+    }
+
+    .home-secondary::details-content {
+      content-visibility: visible;
+    }
+  }
+
   @media (max-width: 1023px) {
     /* Keep keyboard focus and browser scrolls above the fixed exam controls. */
     html:has([data-exam-hydrated='true']) {
