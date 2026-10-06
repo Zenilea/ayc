@@ -1,6 +1,11 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { realContentWords } from './content-real-words';
+import {
+  identicalWordSets,
+  isAllowedVariantDifference,
+  symmetricDifference,
+} from './option-variation-words';
 import type { Question } from './schema';
 
 type Note = {
@@ -203,6 +208,45 @@ function correctionFindings(
   });
 }
 
+function unacceptableSimilarityFindings(
+  course: string,
+  allNotes: Note[],
+): ContentQualityFinding[] {
+  const minimumWords =
+    CONTENT_QUALITY_THRESHOLDS.unacceptableCloseToAcceptable.minimumWords;
+  const threshold =
+    CONTENT_QUALITY_THRESHOLDS.unacceptableCloseToAcceptable.minimumJaccard;
+  const normalizedSymbols = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/\band\b/gu, '')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+  return allNotes.flatMap((note) => {
+    if (note.kind !== 'unacceptable') return [];
+    const close = note.acceptable.some(
+      (text) =>
+        (!identicalWordSets(note.text, text) &&
+          !isAllowedVariantDifference(symmetricDifference(note.text, text)) &&
+          realContentWords(note.text).length >= minimumWords &&
+          realContentWords(text).length >= minimumWords &&
+          jaccard(note.text, text) >= threshold) ||
+        (normalizedSymbols(note.text).length >= 16 &&
+          normalizedSymbols(note.text) === normalizedSymbols(text)),
+    );
+    return close
+      ? [
+          {
+            rule: 'unacceptable-close-to-acceptable' as const,
+            course,
+            questionId: note.questionId,
+            message: `unacceptable note row ${note.row} closely matches an acceptable note`,
+            advisory: true,
+          },
+        ]
+      : [];
+  });
+}
+
 function lowercaseFindings(
   course: string,
   allNotes: Note[],
@@ -234,6 +278,7 @@ export function checkScoringNoteIntegrity(
   return [
     ...noteFrameFindings(course, allNotes),
     ...correctionFindings(course, allNotes),
+    ...unacceptableSimilarityFindings(course, allNotes),
     ...lowercaseFindings(course, allNotes),
   ];
 }

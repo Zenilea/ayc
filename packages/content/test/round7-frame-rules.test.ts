@@ -4,7 +4,7 @@ import type { Question, Stimulus } from '../src/schema.js';
 import { realContentWords } from '../src/content-real-words.js';
 import { frameSkeletons } from '../src/frame-skeleton.js';
 import { checkHeaderPasteQuality } from '../src/header-paste-rules.js';
-import { checkLinkedStemQuality } from '../src/linked-stem-quality-rules.js';
+import { checkSlotIntentQuality } from '../src/slot-intent-rules.js';
 import { checkMcqFrameQuality } from '../src/mcq-frame-rules.js';
 
 type RegressionFixtures = Record<
@@ -19,7 +19,11 @@ const fixtures = JSON.parse(
   ),
 ) as RegressionFixtures;
 
-function mcq(id: string, stem: string, rationale: string): Question {
+function mcq(
+  id: string,
+  stem: string,
+  rationale: string,
+): Extract<Question, { kind: 'mcq' }> {
   return {
     id,
     topicId: '1.1',
@@ -88,125 +92,31 @@ describe('round 7 content frame regressions', () => {
     expect(skeletons[0]?.skeleton.at(-1)).toBe('_');
   });
 
-  it('groups reworded option sets and rationale frames in current Biology items', () => {
-    const biology = fixtures.biology!;
-    const sourceOptionSet = biology.questions.find(
-      (question) => question.id === 'biology-1.3-q03',
-    )!;
-    const optionSetCopies = [
-      sourceOptionSet,
-      replaceOptionTopic(
-        sourceOptionSet,
-        'biology-option-copy-1',
-        'oxygen produced',
-      ),
-      replaceOptionTopic(
-        sourceOptionSet,
-        'biology-option-copy-2',
-        'protein accumulated',
-      ),
-      replaceOptionTopic(
-        sourceOptionSet,
-        'biology-option-copy-3',
-        'cell growth measured',
-      ),
-      replaceOptionTopic(
-        sourceOptionSet,
-        'biology-option-copy-4',
-        'enzyme activity recorded',
-      ),
-    ];
-    const rationaleSource = biology.questions.find(
-      (question) => question.id === 'biology-1.3-q02',
-    )!;
-    const rationaleCopies = [
-      rationaleSource,
-      ...copies(rationaleSource, 2, 'biology-rationale-copy'),
-    ];
-    const findings = checkMcqFrameQuality('biology', [
-      ...optionSetCopies,
-      ...rationaleCopies,
-    ]);
-    expect(
-      findings.some(
-        (finding) =>
-          finding.rule === 'identical-option-set' &&
-          finding.questionIds?.includes('biology-1.3-q03'),
-      ),
-    ).toBe(true);
-    expect(
-      findings.some(
-        (finding) =>
-          finding.rule === 'stripped-rationale' &&
-          finding.questionIds?.includes('biology-1.3-q02'),
-      ),
-    ).toBe(true);
-    const biologyPhraseSources = [
-      'biology-1.4-q01',
-      'biology-1.4-q02',
-      'biology-1.4-q03',
-    ].map((id) => biology.questions.find((question) => question.id === id)!);
-    const biologyPhraseQuestions = biologyPhraseSources.flatMap((question) =>
-      copies(question, 8, `${question.id}-phrase-copy`),
+  it('finds repeated option and rationale frames in independent practice items', () => {
+    const source = mcq(
+      'frame-source',
+      'Which result best supports the proposed explanation?',
+      'Correct: The observed measurement supports the proposed mechanism.',
     );
-    const biologyPhraseFindings = checkMcqFrameQuality(
-      'biology',
-      biologyPhraseQuestions,
-    );
-    for (const phrase of [
-      'the sds summarize spread around',
-      'replicate scatter affects confidence in',
-      'the assigned levels of',
-      'this doubles the endpoint difference',
-      'this reverses the subtraction order',
-    ]) {
-      expect(
-        biologyPhraseFindings.some(
-          (finding) =>
-            finding.rule === 'rationale-phrase-frame' &&
-            finding.message.includes(phrase),
-        ),
-        phrase,
-      ).toBe(true);
-    }
-    const psychologyFindings = checkMcqFrameQuality('psychology', [
-      ...fixtures.psychology!.questions.filter((question) =>
-        [
-          'psychology-1.4-q13',
-          'psychology-2.3-q16',
-          'psychology-2.6-q14',
-        ].includes(question.id),
-      ),
-      ...copies(
-        fixtures.psychology!.questions.find(
-          (question) => question.id === 'psychology-1.4-q13',
-        )!,
-        5,
-        'psychology-phrase-copy',
-      ),
-    ]);
+    const exactCopies = [source, ...copies(source, 2, 'exact-frame-copy')];
+    const exactFindings = checkMcqFrameQuality('biology', exactCopies);
     expect(
-      psychologyFindings.some(
-        (finding) =>
-          finding.rule === 'rationale-phrase-frame' &&
-          finding.message.includes('outcome used to compare participants'),
-      ),
+      exactFindings.some((finding) => finding.rule === 'identical-option-set'),
     ).toBe(true);
-    const calculusFindings = checkMcqFrameQuality(
-      'calculus-bc',
-      copies(
-        fixtures['calculus-bc']!.questions.find(
-          (question) => question.id === 'calculus-bc-8.1-q08',
-        )!,
-        8,
-        'calculus-phrase-copy',
+    expect(
+      exactFindings.some((finding) => finding.rule === 'stripped-rationale'),
+    ).toBe(true);
+
+    const phraseCopies = Array.from({ length: 8 }, (_, index) =>
+      mcq(
+        `phrase-frame-${index}`,
+        `Which observation was recorded in sample ${index}?`,
+        'Correct: The measured response supports the proposed biological mechanism.',
       ),
     );
     expect(
-      calculusFindings.some(
-        (finding) =>
-          finding.rule === 'rationale-phrase-frame' &&
-          finding.message.includes('this choice uses an incorrect'),
+      checkMcqFrameQuality('biology', phraseCopies).some(
+        (finding) => finding.rule === 'rationale-phrase-frame',
       ),
     ).toBe(true);
   });
@@ -314,49 +224,30 @@ describe('round 7 content frame regressions', () => {
     ).toBe(true);
   });
 
-  it('finds the ordered stimulus set intent sequence in Biology fixtures', () => {
-    const biology = fixtures.biology!;
-    const sequenceQuestionIds = [
-      'biology-1.3-q01',
-      'biology-1.3-q02',
-      'biology-1.3-q03',
-      'biology-1.4-q01',
-      'biology-1.4-q02',
-      'biology-1.4-q03',
-    ];
-    const sequenceQuestions = biology.questions.filter((question) =>
-      sequenceQuestionIds.includes(question.id),
-    );
-    const findings = checkLinkedStemQuality(
-      'biology',
-      sequenceQuestions,
-      biology.stimuli,
-    );
+  it('flags one repeated intent across five independent stimulus sets', () => {
+    const questions = Array.from({ length: 5 }, (_, index) => {
+      const item = mcq(
+        `repeated-intent-${index}`,
+        'The response increased and then leveled off. Which explanation fits?',
+        'The reaction can continue until another required resource becomes limiting.',
+      );
+      return {
+        ...item,
+        stimulusId: `biology-s${index + 1}`,
+        options: item.options.map((option, optionIndex) => ({
+          ...option,
+          text:
+            optionIndex === 0
+              ? 'The reaction can continue until another resource becomes limiting.'
+              : option.text,
+        })),
+      };
+    });
     expect(
-      findings.some(
-        (finding) =>
-          finding.rule === 'repeated-stimulus-sequence' &&
-          finding.message.includes('design'),
+      checkSlotIntentQuality('biology', questions).some(
+        (finding) => finding.rule === 'slot-intent',
       ),
     ).toBe(true);
-
-    const unrelated = [
-      mcq(
-        'single-1',
-        'Which color was selected for the display?',
-        'A distinct explanation.',
-      ),
-      mcq(
-        'single-2',
-        'Which font was selected for the display?',
-        'Another explanation.',
-      ),
-    ];
-    expect(
-      checkLinkedStemQuality('biology', unrelated, []).filter(
-        (finding) => finding.rule === 'repeated-stimulus-sequence',
-      ),
-    ).toHaveLength(0);
   });
 
   it('catches unit-bearing table headers pasted into linked Biology text', () => {

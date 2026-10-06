@@ -6,6 +6,10 @@ import { checkContentPatternQuality } from './content-pattern-rules';
 import { checkScoringNoteTemplateQuality } from './scoring-note-template-rules';
 import { checkMcqStimulusTemplateQuality } from './mcq-stimulus-template-rules';
 import { checkCriterionFrameQuality } from './criterion-frame-rules';
+import { checkMcqFrameQuality } from './mcq-frame-rules';
+import { checkMcqItemQuality } from './mcq-item-rules';
+import { checkSlotIntentQuality } from './slot-intent-rules';
+import { checkMathMarkup } from './math-markup-rules';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -374,8 +378,12 @@ export function checkContentQuality(
     ...checkScoringNoteTemplateQuality(course, input.questions, input.stimuli),
     ...checkCriterionFrameQuality(course, input.questions),
     ...checkMcqStimulusTemplateQuality(course, input.questions, input.stimuli),
+    ...checkMcqFrameQuality(course, input.questions),
+    ...checkMcqItemQuality(course, input.questions),
+    ...checkSlotIntentQuality(course, input.questions),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),
+    ...checkMathMarkup(course, input.questions),
   ];
 }

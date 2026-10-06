@@ -74,7 +74,18 @@ const qualityRuleNames: ContentQualityRule[] = [
   'note-case',
   'header-paste',
   'criterion-frame',
+  'slot-intent',
+  'grab-bag-stimulus',
+  'duplicate-rationale-in-item',
+  'math-markup',
 ];
+const advisoryFindings: {
+  course: string;
+  questionId?: string;
+  message: string;
+  rule: string;
+}[] = [];
+const courseSlugs: string[] = [];
 
 function checkMathStrings(
   value: unknown,
@@ -143,6 +154,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     const courseFile = path.join(coursesRoot, dir.name, 'course.yaml');
     const rawCourse: unknown = YAML.parse(await readFile(courseFile, 'utf8'));
     const course = CourseSchema.parse(rawCourse);
+    courseSlugs.push(course.slug);
     checkMathStrings(rawCourse, courseFile, course.slug);
     let topics = 0;
     const courseTopics: Topic[] = [];
@@ -260,6 +272,9 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       questions: courseQuestions,
       stimuli,
     });
+    advisoryFindings.push(
+      ...qualityFindings.filter((finding) => finding.advisory),
+    );
     logNoteEchoSimilarityDistribution(course.slug, courseQuestions, stimuli);
     for (const rule of qualityRuleNames) {
       const ruleFindings = qualityFindings.filter(
@@ -391,6 +406,26 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
   }
 }
 console.table(rows);
+console.log('Review candidates (advisory)');
+for (const slug of courseSlugs) {
+  const courseFindings = advisoryFindings.filter(
+    (finding) => finding.course === slug,
+  );
+  for (const rule of [
+    'near-duplicate-option',
+    'unacceptable-close-to-acceptable',
+  ]) {
+    const candidates = courseFindings.filter(
+      (finding) => finding.rule === rule,
+    );
+    console.log(`${slug}: ${rule}: ${candidates.length} candidates`);
+    for (const finding of candidates) {
+      console.log(
+        `${slug}: ${finding.questionId ?? 'unknown item'}: ${finding.message} [${finding.rule}]`,
+      );
+    }
+  }
+}
 console.log(
   `${rows.length} courses, ${rows.reduce((n, r) => n + r.units, 0)} units, ` +
     `${rows.reduce((n, r) => n + r.topics, 0)} topics, ` +
