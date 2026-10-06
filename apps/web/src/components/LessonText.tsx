@@ -8,7 +8,7 @@ export function LessonText({ text }: { text: string }) {
     .filter(Boolean);
 
   return (
-    <div className="min-w-0 space-y-4 leading-7 [overflow-wrap:anywhere]">
+    <div className="min-w-0 space-y-3 leading-6 [overflow-wrap:anywhere]">
       {paragraphs.map((paragraph, index) => (
         <p key={index} className="min-w-0 break-words">
           <Math>{paragraph}</Math>

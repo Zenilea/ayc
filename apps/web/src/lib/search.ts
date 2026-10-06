@@ -88,7 +88,7 @@ function topicEntries(course: Course, topic: Topic): SearchEntry[] {
     {
       courseSlug: course.slug,
       courseTitle: course.title,
-      title: `${topic.id} ${topic.title}`,
+      title: topic.title,
       kind: 'topic',
       text: [...context, ...topic.objectives, ...topic.keyIdeas],
       href,

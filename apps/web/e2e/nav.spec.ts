@@ -91,7 +91,9 @@ test('all 31 course units have a welcoming unit page', async ({ page }) => {
   ] as const;
   for (const [slug, count] of courses) {
     await gotoReady(page, `/c/${slug}`);
-    await expect(page.locator('ol li')).toHaveCount(count);
+    await expect(
+      page.getByRole('list', { name: 'Course units' }).getByRole('listitem'),
+    ).toHaveCount(count);
     await gotoReady(page, `/c/${slug}/u/1`);
     await expect(
       page
@@ -143,7 +145,7 @@ test('key learning pages fit mobile and desktop viewports', async ({
       ).toBeLessThanOrEqual(width);
       if (width === 390)
         await expect(
-          page.getByRole('link', { name: 'My learning' }),
+          page.getByRole('link', { name: 'Me', exact: true }),
         ).toBeVisible();
     }
   }

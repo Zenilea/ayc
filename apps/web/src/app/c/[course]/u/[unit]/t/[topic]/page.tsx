@@ -55,57 +55,43 @@ export default async function TopicPage({
         topic={topic.id}
         topicTitle={topic.title}
       />
-      <header className="mb-8">
-        <p className="mb-2 text-sm font-semibold text-muted">
-          Topic {topic.id}
-        </p>
+      <header className="mb-3">
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           {topic.title}
         </h1>
       </header>
-      <div className="space-y-6">
-        <section
-          className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
-          aria-labelledby="objectives-heading"
-        >
+      <div className="space-y-2">
+        <section aria-labelledby="objectives-heading">
           <h2
             id="objectives-heading"
-            className="mb-4 font-display text-xl font-extrabold"
+            className="mb-2 font-display text-xl font-extrabold"
           >
             What you’ll learn
           </h2>
-          <ul className="space-y-3">
+          <ul className="list-disc space-y-1 pl-5 leading-6">
             {topic.objectives.map((objective) => (
-              <li key={objective} className="flex gap-3 leading-7">
-                <span
-                  className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--course-tint)] text-sm font-bold text-ink"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
-                <span>{objective}</span>
-              </li>
+              <li key={objective}>{objective}</li>
             ))}
           </ul>
         </section>
         {topic.lesson && (
           <section
-            className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
+            className="rounded-card border border-line bg-paper p-4 shadow-card"
             aria-labelledby="lesson-heading"
           >
             <h2
               id="lesson-heading"
-              className="mb-4 font-display text-2xl font-extrabold"
+              className="mb-2 font-display text-2xl font-extrabold"
             >
               Lesson
             </h2>
             <LessonText text={topic.lesson.explanation} />
-            <div className="mt-6 border-t border-line pt-5">
-              <h3 className="mb-3 font-display text-xl font-bold">
+            <div className="mt-4 border-t border-line pt-4">
+              <h3 className="mb-2 font-display text-xl font-bold">
                 Worked example
               </h3>
               <LessonText text={topic.lesson.example.prompt} />
-              <details className="mt-3 rounded-control border border-line p-4">
+              <details className="mt-2 rounded-control border border-line p-3">
                 <summary className="min-h-11 cursor-pointer py-2 font-semibold">
                   Show solution
                 </summary>

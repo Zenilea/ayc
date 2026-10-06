@@ -10,6 +10,7 @@ function SearchForm() {
   return (
     <form
       action="/search"
+      method="get"
       role="search"
       className="flex min-h-11 min-w-0 gap-1 sm:w-64 sm:gap-2"
     >
@@ -40,7 +41,12 @@ export function HeaderSearch() {
   return (
     <Suspense
       fallback={
-        <form action="/search" role="search" className="flex min-h-11 gap-1">
+        <form
+          action="/search"
+          method="get"
+          role="search"
+          className="flex min-h-11 gap-1"
+        >
           <label className="sr-only" htmlFor="site-search-fallback">
             Search courses and topics
           </label>

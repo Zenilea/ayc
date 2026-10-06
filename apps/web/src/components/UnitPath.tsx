@@ -19,7 +19,10 @@ export function UnitPath({
 }) {
   const byUnit = new Map(progress.map((entry) => [entry.unit, entry]));
   return (
-    <ol className="relative ml-2 space-y-3 before:absolute before:bottom-10 before:left-[23px] before:top-10 before:w-0.5 before:bg-line sm:ml-0 sm:space-y-4">
+    <ol
+      aria-label="Course units"
+      className="relative ml-2 space-y-3 before:absolute before:bottom-10 before:left-[23px] before:top-10 before:w-0.5 before:bg-line sm:ml-0 sm:space-y-4"
+    >
       {course.units.map((unit) => {
         const entry = byUnit.get(unit.number) ?? {
           unit: unit.number,

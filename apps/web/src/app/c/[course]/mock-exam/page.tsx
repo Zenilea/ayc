@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getCourse } from '@ayc/content';
+import { getCourse, type Course } from '@ayc/content';
 import { activeMockExam, ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
@@ -13,9 +13,39 @@ import {
   MockExamTaker,
   PracticeTestLauncher,
 } from '@/components/MockExam';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Breadcrumbs, type BreadcrumbItem } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
+
+type MockExamKind = 'mock' | 'unit' | 'challenge';
+
+function mockExamCrumbs(
+  course: Course,
+  kind: MockExamKind,
+  unitNumber?: number,
+): BreadcrumbItem[] {
+  const items: BreadcrumbItem[] = [
+    { label: 'Courses', href: '/' },
+    { label: course.title, href: `/c/${course.slug}` },
+  ];
+  if (kind === 'unit' && unitNumber) {
+    const unit = course.units.find((item) => item.number === unitNumber);
+    items.push({
+      label: `Unit ${unitNumber}: ${unit?.title ?? `Unit ${unitNumber}`}`,
+      href: `/c/${course.slug}/u/${unitNumber}`,
+    });
+  }
+  items.push({
+    label:
+      kind === 'mock'
+        ? 'Mock exam'
+        : kind === 'unit'
+          ? `Unit ${unitNumber} test`
+          : 'Course challenge',
+  });
+  return items;
+}
+
 export default async function MockExamPage({
   params,
   searchParams,
@@ -49,31 +79,7 @@ export default async function MockExamPage({
   if (active && !mockExamExpired(active.deadlineAt)) {
     return (
       <div className={`course-${slug}`}>
-        <Breadcrumbs
-          items={[
-            { label: 'Courses', href: '/' },
-            { label: course.title, href: `/c/${slug}` },
-            ...(kind === 'unit' && unitNumber
-              ? [
-                  {
-                    label: `Unit ${unitNumber}: ${
-                      course.units.find((unit) => unit.number === unitNumber)
-                        ?.title ?? ''
-                    }`,
-                    href: `/c/${slug}/u/${unitNumber}`,
-                  },
-                ]
-              : []),
-            {
-              label:
-                kind === 'mock'
-                  ? 'Mock exam'
-                  : kind === 'unit'
-                    ? `Unit ${unitNumber} test`
-                    : 'Course challenge',
-            },
-          ]}
-        />
+        <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
         <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
           {kind === 'mock'
             ? `${course.title} mock exam`
@@ -100,29 +106,7 @@ export default async function MockExamPage({
   if (kind !== 'mock') {
     return (
       <div className={`course-${slug}`}>
-        <Breadcrumbs
-          items={[
-            { label: 'Courses', href: '/' },
-            { label: course.title, href: `/c/${slug}` },
-            ...(kind === 'unit' && unitNumber
-              ? [
-                  {
-                    label: `Unit ${unitNumber}: ${
-                      course.units.find((unit) => unit.number === unitNumber)
-                        ?.title ?? ''
-                    }`,
-                    href: `/c/${slug}/u/${unitNumber}`,
-                  },
-                ]
-              : []),
-            {
-              label:
-                kind === 'unit'
-                  ? `Unit ${unitNumber} test`
-                  : 'Course challenge',
-            },
-          ]}
-        />
+        <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
         <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
           {kind === 'unit'
             ? `Unit ${unitNumber} test`
@@ -148,13 +132,7 @@ export default async function MockExamPage({
   };
   return (
     <div className={`course-${slug}`}>
-      <Breadcrumbs
-        items={[
-          { label: 'Courses', href: '/' },
-          { label: course.title, href: `/c/${slug}` },
-          { label: 'Mock exam' },
-        ]}
-      />
+      <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
       <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
         Prepare for {course.title}
       </h1>

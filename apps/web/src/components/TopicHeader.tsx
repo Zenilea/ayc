@@ -17,6 +17,7 @@ export function TopicHeader({
 }) {
   return (
     <Breadcrumbs
+      className="mb-3"
       items={[
         { label: 'Courses', href: '/' },
         { label: courseTitle, href: `/c/${course}` },
