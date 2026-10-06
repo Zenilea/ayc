@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import {
   expectMcqFeedback,
   gotoReady,
@@ -9,6 +11,16 @@ import {
 test.use({
   extraHTTPHeaders: { 'x-ayc-dev-user': 'practice-repeat@e2e.test' },
 });
+
+async function topicQuestionCount(topic: string): Promise<number> {
+  const file = path.join(
+    process.cwd(),
+    '../../packages/content/questions/psychology',
+    `${topic}.json`,
+  );
+  const questions = JSON.parse(await readFile(file, 'utf8')) as unknown[];
+  return questions.length;
+}
 
 test('practice can be repeated with shuffled options while saved attempts remain', async ({
   page,
@@ -87,6 +99,7 @@ test('practice can be repeated with shuffled options while saved attempts remain
 test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
   page,
 }) => {
+  const questionCount = await topicQuestionCount('2.1');
   await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
   const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
@@ -99,5 +112,5 @@ test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
     await page.keyboard.press('Enter');
   });
   await expect(page.getByText('1 answered')).toBeVisible();
-  await expect(set.getByText('Question 1 of 10')).toBeVisible();
+  await expect(set.getByText(`Question 1 of ${questionCount}`)).toBeVisible();
 });
