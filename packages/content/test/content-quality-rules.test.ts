@@ -362,4 +362,32 @@ describe('content quality rules', () => {
       ]),
     ).toHaveLength(0);
   });
+
+  it('does not scan beyond a math span or past an equation assignment', () => {
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq(
+          'q1',
+          '$\\int_{0}^{2}f=3$ and $\\int_{2}^{5}f=-1,$ find the area. Add the values.',
+          options,
+        ),
+      ]),
+    ).toHaveLength(0);
+  });
+
+  it('checks Unicode superscripts and subscripts only inside math spans', () => {
+    const unicodeLimits = '$\\int_{a}ᵇf=6$ and $\\intᵦᶜf=-2$ and $v²+O₂$';
+    for (const courseSlug of ['calculus-bc', 'physics-1']) {
+      expect(
+        ruleFindings(courseSlug, 'math-formatting', [
+          mcq('unicode-limits', unicodeLimits, options),
+        ]),
+      ).toHaveLength(1);
+      expect(
+        ruleFindings(courseSlug, 'math-formatting', [
+          mcq('prose-units', 'The units are m/s² and O₂.', options),
+        ]),
+      ).toHaveLength(0);
+    }
+  });
 });
