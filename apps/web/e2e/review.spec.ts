@@ -12,6 +12,7 @@ type BankItem = {
   kind: string;
   stem: string;
   answer?: string;
+  options?: { key: string; rationale: string }[];
 };
 
 /** The authored bank for a topic, so a test can pick a known-correct or known-wrong answer. */
@@ -275,29 +276,47 @@ test.describe('a failed save', () => {
     );
     await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
     await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
-    const key = (await bank('2.1')).find(
-      (item) => item.kind === 'mcq',
-    )!.answer!;
+    const question = (await bank('2.1')).find((item) => item.kind === 'mcq')!;
+    const key = question.answer!;
+    const picked = wrongLetter(key);
     const item = page.locator('article').first();
-    await item.locator(`input[type="radio"][value="${key}"]`).check();
+    await item.locator(`input[type="radio"][value="${picked}"]`).check();
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
     await expect(item.getByText('Correct.', { exact: true })).toHaveCount(0);
+    await expect(item.getByText(/^Not quite\./)).toHaveCount(0);
     await expect(item.locator('fieldset p')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toHaveCount(0);
 
     await page.unroute('**/api/attempts');
     await item.getByRole('button', { name: 'Try again' }).click();
-    await expect(item.getByText('Correct.', { exact: true })).toBeVisible();
-    await expect(item.locator('fieldset p')).toHaveCount(4);
+    await expect(
+      item.getByText(/^Not quite\. The answer is [A-D]\.$/),
+    ).toBeVisible();
+    const chosenRationale = question.options!.find(
+      (option) => option.key === picked,
+    )!.rationale;
+    const rationales = item.locator('fieldset p');
+    await expect(rationales).toHaveCount(2);
+    await expect(
+      item.getByText(chosenRationale, { exact: true }),
+    ).toBeVisible();
+    const keyedRationale = question.options!.find(
+      (option) => option.key === question.answer,
+    )!.rationale;
+    await expect(item.getByText(keyedRationale, { exact: true })).toBeVisible();
+    await item.getByRole('button', { name: 'Show all explanations' }).click();
+    await expect(rationales).toHaveCount(4);
+    for (const rationale of await rationales.all())
+      await expect(rationale).toBeVisible();
     await expect(item.getByText('Not saved.')).toHaveCount(0);
     await expect(page.getByText('1 answered')).toBeVisible();
 
     // The retried answer really was recorded: a reload restores it as answered.
     await reloadReady(page);
     await expect(
-      page.locator('article').first().locator(`input[value="${key}"]`),
+      page.locator('article').first().locator(`input[value="${picked}"]`),
     ).toBeChecked();
   });
 });

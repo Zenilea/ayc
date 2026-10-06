@@ -10,7 +10,14 @@ async function expectGrade(frq: import('@playwright/test').Locator) {
   );
   const criteria = grade.getByRole('list').getByRole('listitem');
   await expect(criteria).toHaveCount(3);
-  await expect(criteria.first()).toContainText(/\d+ of \d+ points/);
+  const firstCriterion = criteria.first().locator('p');
+  await expect(firstCriterion).toHaveCount(3);
+  await expect(firstCriterion.nth(1)).toHaveText(/\d+ of \d+ points?/);
+  const criterionBounds = await firstCriterion.nth(0).boundingBox();
+  const scoreBounds = await firstCriterion.nth(1).boundingBox();
+  expect(criterionBounds).not.toBeNull();
+  expect(scoreBounds).not.toBeNull();
+  expect(scoreBounds!.x).toBeGreaterThan(criterionBounds!.x);
 }
 
 test('a saved FRQ can be AI graded and the grade is restored after reload', async ({
