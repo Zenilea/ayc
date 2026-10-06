@@ -8,6 +8,7 @@ export function Math({ children }: { children: string }) {
         part.startsWith('$') && part.endsWith('$') ? (
           <span
             key={index}
+            className="inline-block max-w-full overflow-x-auto align-middle"
             dangerouslySetInnerHTML={{
               __html: katex.renderToString(part.slice(1, -1), {
                 throwOnError: false,

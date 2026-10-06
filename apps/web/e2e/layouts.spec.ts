@@ -39,6 +39,27 @@ test('biology 1.1 has a lesson and a concealed worked solution', async ({
   await expect(solution).toBeVisible();
 });
 
+test('Physics 1 topic 3.3 shows solution paragraphs without mobile overflow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/c/physics-1/u/3/t/3.3');
+  await expect(page.getByRole('heading', { name: 'Lesson' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Worked example' }),
+  ).toBeVisible();
+  await page.getByText('Show solution').click();
+
+  const solutionParagraphs = page.locator('details').locator('p');
+  await expect(solutionParagraphs).toHaveCount(2);
+  await expect(solutionParagraphs.nth(0)).toBeVisible();
+  await expect(solutionParagraphs.nth(1)).toBeVisible();
+  const documentWidth = await page.evaluate(
+    () => document.documentElement.scrollWidth,
+  );
+  expect(documentWidth).toBeLessThanOrEqual(390);
+});
+
 test('unknown pages use the branded recovery page', async ({ page }) => {
   await page.goto('/this-page-does-not-exist');
   await expect(

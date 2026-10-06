@@ -4,6 +4,7 @@ import { getCourse, getQuestionCounts, getTopic, getUnit } from '@ayc/content';
 import { ensureUser, topicSummaries } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
 import { Math } from '@/components/Math';
+import { LessonText } from '@/components/LessonText';
 import { PracticeCta } from '@/components/PracticeCta';
 import { TopicHeader } from '@/components/TopicHeader';
 import { TutorDock } from '@/components/TutorDock';
@@ -72,29 +73,19 @@ export default async function TopicPage({
             >
               Lesson
             </h2>
-            <div className="space-y-4 leading-7">
-              {topic.lesson.explanation
-                .split(/\n\s*\n/)
-                .map((paragraph, index) => (
-                  <p key={index}>
-                    <Math>{paragraph}</Math>
-                  </p>
-                ))}
-            </div>
+            <LessonText text={topic.lesson.explanation} />
             <div className="mt-6 border-t border-line pt-5">
               <h3 className="mb-3 font-display text-xl font-bold">
                 Worked example
               </h3>
-              <p className="leading-7">
-                <Math>{topic.lesson.example.prompt}</Math>
-              </p>
+              <LessonText text={topic.lesson.example.prompt} />
               <details className="mt-3 rounded-control border border-line p-4">
                 <summary className="min-h-11 cursor-pointer py-2 font-semibold">
                   Show solution
                 </summary>
-                <p className="mt-2 leading-7">
-                  <Math>{topic.lesson.example.solution}</Math>
-                </p>
+                <div className="mt-2">
+                  <LessonText text={topic.lesson.example.solution} />
+                </div>
               </details>
             </div>
           </section>
