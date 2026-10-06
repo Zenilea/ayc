@@ -22,6 +22,7 @@ import {
   formatDuration,
   groupMockQuestionResults,
   hasEnoughQuestions,
+  mcqPartScoreCopy,
 } from '@/lib/mock-report';
 
 export const dynamic = 'force-dynamic';
@@ -74,7 +75,7 @@ export default async function MockExamReportPage({
     (sum, row) => sum + (row.grade?.status === 'graded' ? row.grade.max : 0),
     0,
   );
-  const partResults = exam.examPlan?.map((part) => {
+  const partResults = exam.examPlan.map((part) => {
     const title = part.id.startsWith('part-')
       ? `Part ${part.id.slice(-1).toUpperCase()}`
       : part.id === 'section-i'
@@ -87,9 +88,12 @@ export default async function MockExamReportPage({
         bank.byId,
         course,
       );
+      const answered = Object.values(score.byQuestion).filter(
+        (result) => result.answered,
+      ).length;
       return {
         label: `Section I · ${title}`,
-        score: `${score.correct} of ${score.total} correct`,
+        score: mcqPartScoreCopy(answered, score.total, score.correct),
       };
     }
     const grades = part.questionIds.flatMap((questionId) => {
@@ -331,6 +335,7 @@ export default async function MockExamReportPage({
       />
       <MockExamQuestionReview
         questionIds={exam.questionIds}
+        examId={exam.id}
         answers={exam.answers}
         byId={bank.byId}
         stimuli={bank.stimuli}

@@ -35,13 +35,16 @@ export async function POST(
       ? !acceptsMockAnswer(exam.frqDeadlineAt)
       : !acceptsMockAnswer(exam.deadlineAt)
   ) {
-    if (exam.kind === 'mock' && (exam.examPlan || exam.section === 'mcq')) {
+    if (
+      exam.kind === 'mock' &&
+      (exam.examPlan.length > 0 || exam.section === 'mcq')
+    ) {
       await advanceExpiredSection(exam);
     }
     return Response.json({ error: 'Exam is closed' }, { status: 400 });
   }
   const allowedIds =
-    exam.examPlan?.[exam.partIndex]?.questionIds ??
+    exam.examPlan[exam.partIndex]?.questionIds ??
     (frq ? exam.frqQuestionIds : exam.questionIds);
   if (!allowedIds.includes(questionId))
     return Response.json({ error: 'Unknown question' }, { status: 400 });

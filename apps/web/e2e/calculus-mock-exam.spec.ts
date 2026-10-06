@@ -57,3 +57,34 @@ test('Calculus mock locks each timed part before continuing', async ({
       .getByRole('timer', { name: 'Time remaining' }),
   ).toBeVisible();
 });
+
+test('an expired Calculus part advances once and starts the next full timer', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await gotoReady(page, '/c/calculus-bc/mock-exam');
+  await page.getByRole('button', { name: 'Start half-length exam' }).click();
+  const partA = page.getByRole('region', {
+    name: 'Section I, Part A: no calculator',
+  });
+  await expect(partA).toBeVisible();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+
+  await saveAfter(page, () => page.clock.fastForward(32 * 60 * 1000), {
+    urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/,
+    status: 200,
+  });
+
+  const partB = page.getByRole('region', {
+    name: 'Section I, Part B: calculator required',
+  });
+  await expect(partB).toBeVisible();
+  await expect(partB.getByRole('timer', { name: 'Time remaining' })).toHaveText(
+    /^Time left: 19:0\d$/,
+  );
+  await expect(
+    page.getByRole('region', {
+      name: 'Section II, Part A: calculator required',
+    }),
+  ).toHaveCount(0);
+});
