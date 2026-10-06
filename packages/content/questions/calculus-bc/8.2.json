@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "4 meters",
-        "rationale": "Not quite: This choice integrates speed magnitude."
+        "rationale": "Not quite: Integrating $|t-2|$ gives $2+2=4$ m of path length; signed displacement integrates $t-2$ and is 0 m."
       },
       {
         "key": "B",
         "text": "8 meters",
-        "rationale": "Not quite: This choice overlooks the negative constant contribution."
+        "rationale": "Not quite: The constant-speed estimate $2\\cdot4=8$ m ignores that velocity is negative on [0,2] and positive on [2,4]; the signed integral is 0."
       },
       {
         "key": "C",
         "text": "0 meters",
-        "rationale": "Correct: Integral from 0 to 4 of (t-2)dt equals 8-8=0."
+        "rationale": "Correct: $\\int_0^4(t-2)dt=[t^2/2-2t]_0^4=8-8=0$ m."
       },
       {
         "key": "D",
-        "text": "-4 meters",
-        "rationale": "Not quite: This choice reverses the bounds."
+        "text": "-8 meters",
+        "rationale": "Not quite: Holding the initial velocity $v(0)=-2$ m/s over all 4 s gives -8 m; the positive velocity on [2,4] cancels the negative displacement on [0,2]."
       }
     ],
     "answer": "C",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "8 meters",
-        "rationale": "Not quite: This choice omits initial position."
+        "text": "6 meters",
+        "rationale": "Not quite: $\\int_0^3(2t-1)dt=6$ m is the displacement; adding the initial position 5 m gives 11 m."
       },
       {
         "key": "B",
         "text": "14 meters",
-        "rationale": "Not quite: This choice adds velocity integral incorrectly."
+        "rationale": "Not quite: The velocity integral is $[t^2-t]_0^3=6$ m; adding the initial position gives 11 m, not 14 m."
       },
       {
         "key": "C",
         "text": "5 meters",
-        "rationale": "Not quite: This choice assumes position stays fixed."
+        "rationale": "Not quite: The particle moves 6 m from its initial 5 m position, so its position is 11 m rather than unchanged."
       },
       {
         "key": "D",
         "text": "11 meters",
-        "rationale": "Correct: s(3)=5+integral from 0 to 3 (2t-1)dt=5+6=11."
+        "rationale": "Correct: $s(3)=5+\\int_0^3(2t-1)dt=5+6=11$ m."
       }
     ],
     "answer": "D",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "23/3 meters",
-        "rationale": "Not quite: This choice computes total distance instead."
+        "rationale": "Not quite: Splitting at $t=2$, total distance is $\\int_0^2(4-t^2)dt+\\int_2^3(t^2-4)dt=16/3+7/3=23/3$ m; displacement keeps the negative first part signed."
       },
       {
         "key": "B",
         "text": "-3 meters",
-        "rationale": "Correct: Integral $t^{2}-4$ from 0 to 3 is 9-12=-3."
+        "rationale": "Correct: $\\int_0^3(t^2-4)dt=9-12=-3$ m."
       },
       {
         "key": "C",
         "text": "3 meters",
-        "rationale": "Not quite: This choice uses absolute displacement."
+        "rationale": "Not quite: The magnitude of the net displacement is $|-3|=3$ m; signed displacement retains the negative direction and equals -3 m."
       },
       {
         "key": "D",
         "text": "-16/3 meters",
-        "rationale": "Not quite: This choice counts only the negative interval."
+        "rationale": "Not quite: The negative part on [0,2] contributes -16/3 m, but the positive part on [2,3] contributes 7/3 m, leaving -3 m."
       }
     ],
     "answer": "B",
@@ -104,22 +104,22 @@
       {
         "key": "A",
         "text": "23/3 meters",
-        "rationale": "Correct: Velocity changes sign at 2; distance is 16/3+7/3=23/3."
+        "rationale": "Correct: Splitting at $v=0$ when $t=2$ gives distance $16/3+7/3=23/3$ m."
       },
       {
         "key": "B",
         "text": "-3 meters",
-        "rationale": "Not quite: This choice reports signed displacement."
+        "rationale": "Not quite: The signed integral is -3 m; total distance reverses the negative segment and is $23/3$ m."
       },
       {
         "key": "C",
         "text": "3 meters",
-        "rationale": "Not quite: This choice adds positive and negative areas with signs."
+        "rationale": "Not quite: Keeping both signed areas gives displacement -3 m; changing the negative segment to positive gives distance $23/3$ m."
       },
       {
         "key": "D",
         "text": "16/3 meters",
-        "rationale": "Not quite: This choice omits the interval after t=2."
+        "rationale": "Not quite: $16/3$ m is the path length on [0,2] only; the motion on [2,3] adds $7/3$ m."
       }
     ],
     "answer": "A",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "13",
-        "rationale": "Correct: v(2)=1+integral 0 to 2 of 6t dt=1+12=13."
+        "rationale": "Correct: $v(2)=1+\\int_0^2 6t\\,dt=1+12=13$."
       },
       {
         "key": "B",
         "text": "12",
-        "rationale": "Not quite: This choice omits initial velocity."
+        "rationale": "Not quite: $\\int_0^2 6t\\,dt=12$ is the velocity change; including the initial velocity 1 gives 13."
       },
       {
         "key": "C",
         "text": "7",
-        "rationale": "Not quite: Using $a(1)=6$ for one time unit gives $v=1+6=7$; integrating $6t$ over $[0,2]$ gives $v(2)=13$."
+        "rationale": "Not quite: Using the acceleration at $t=1$ for one second gives $1+6(1)=7$; acceleration varies, so its integral over [0,2] is 12 and $v(2)=13$."
       },
       {
         "key": "D",
-        "text": "25",
-        "rationale": "Not quite: This choice squares the final velocity."
+        "text": "169",
+        "rationale": "Not quite: Squaring the final velocity gives $13^2=169$; velocity itself is 13."
       }
     ],
     "answer": "A",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "15",
-        "rationale": "Not quite: This choice reports displacement."
+        "rationale": "Not quite: The displacement is $3\\cdot5=15$ m; starting at -2 m makes the final position $-2+15=13$ m."
       },
       {
         "key": "B",
         "text": "3",
-        "rationale": "Not quite: This choice overlooks starting position."
+        "rationale": "Not quite: The velocity 3 m/s is not the position; after 5 seconds the displacement is 15 m and the position is 13 m."
       },
       {
         "key": "C",
         "text": "13",
-        "rationale": "Correct: Position is -2+3(5)=13."
+        "rationale": "Correct: $s(5)=-2+\\int_0^5 3dt=-2+15=13$ m."
       },
       {
         "key": "D",
         "text": "-17",
-        "rationale": "Not quite: This choice subtracts displacement from position."
+        "rationale": "Not quite: Subtracting the 15 m displacement from -2 m gives -17 m, but positive velocity adds 15 m, yielding 13 m."
       }
     ],
     "answer": "C",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "$t=0$",
-        "rationale": "Not quite: This choice uses initial endpoint."
+        "rationale": "Not quite: At $t=0$, velocity is 2 m/s and remains positive until its zero at $t=2$; direction has not changed at the initial instant."
       },
       {
         "key": "B",
         "text": "$t=2$",
-        "rationale": "Correct: The sign changes where 2-t=0, at t=2."
+        "rationale": "Correct: Solving $2-t=0$ gives $t=2$, where velocity changes from positive to negative."
       },
       {
         "key": "C",
         "text": "$t=4$",
-        "rationale": "Not quite: This choice uses final endpoint."
+        "rationale": "Not quite: At the final time $t=4$, velocity is -2 m/s; the sign change occurred earlier, at $t=2$."
       },
       {
         "key": "D",
         "text": "No direction change",
-        "rationale": "Not quite: This choice ignores the zero of velocity."
+        "rationale": "Not quite: The velocity has a zero at $t=2$ and changes sign across it, so the particle reverses direction."
       }
     ],
     "answer": "B",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "pi/2",
-        "rationale": "Not quite: This choice reports elapsed time."
+        "rationale": "Not quite: $\\pi/2$ is the elapsed time; integrating velocity gives displacement $[\\sin t]_0^{\\pi/2}=1$ m."
       },
       {
         "key": "B",
         "text": "0",
-        "rationale": "Not quite: This choice assumes positive and negative cancellation."
+        "rationale": "Not quite: $\\cos t$ stays nonnegative on the interval, so there are no opposite signed areas to cancel; the integral is 1 m."
       },
       {
         "key": "C",
         "text": "pi/2-1",
-        "rationale": "Not quite: This choice uses an unrelated antiderivative."
+        "rationale": "Not quite: $\\pi/2-1$ is not the change in $\\sin t$; evaluating the antiderivative at the bounds gives $1-0=1$ m."
       },
       {
         "key": "D",
         "text": "1",
-        "rationale": "Correct: Integral of cos(t) over the interval is sin(pi/2)-sin(0)=1."
+        "rationale": "Correct: $\\int_0^{\\pi/2}\\cos t\\,dt=\\sin(\\pi/2)-\\sin(0)=1$ m."
       }
     ],
     "answer": "D",
@@ -269,7 +269,7 @@
             "$[t^3/3-t^2]_0^3=9-9=0$ m net displacement."
           ],
           "unacceptable": [
-            "Integrating $t^2$ as $t^3/2$ gives $27/2-9=9/2$ m; the power-rule denominator should be 3."
+            "Using $t^3/2$ as an antiderivative of $t^2$ gives $27/2-9=9/2$ m."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by using the initial position to obtain s(3)=4 meters.",
         "scoringNotes": {
           "acceptable": [
-            "Adding the signed change to 4 m gives $s(3)=4$ m."
+            "The displacement is 0 m, so the final position remains $s(3)=4$ m."
           ],
           "unacceptable": [
-            "I added distance $8/3$ to the starting position and got $20/3$ m; position changes by displacement."
+            "Adding the 8/3 m path length to 4 m gives $20/3$ m."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by splitting at the velocity zero t=2 and finding distance 4/3+4/3=8/3 meters.",
         "scoringNotes": {
           "acceptable": [
-            "$v=t(t-2)$ changes sign at 2, and each segment contributes $4/3$ m, so distance is $8/3$ m."
+            "The velocity changes sign at $t=2$; the two path lengths are 4/3 m each, totaling 8/3 m."
           ],
           "unacceptable": [
-            "I used the signed total 0 m as distance; the backward and forward paths both count positively."
+            "The signed displacement is 0 m."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by integrating acceleration to obtain v(t)=t²-1.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $a=2t$ and using $v(0)=-1$ gives $v=t^2-1$."
+            "Integrating $a(t)=2t$ and applying $v(0)=-1$ gives $v(t)=t^2-1$."
           ],
           "unacceptable": [
-            "I integrated $2t$ as $2t^2$, whose derivative is $4t$, twice the given acceleration."
+            "The expression $2t^2$ differentiates to $4t$, twice the stated acceleration."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by integrating velocity to obtain s(t)=t³/3-t+3.",
         "scoringNotes": {
           "acceptable": [
-            "$s(t)=t^3/3-t+C$ and $s(0)=3$ sets $C=3$."
+            "Integrating velocity gives $s(t)=t^3/3-t+C$; $s(0)=3$ sets $C=3$."
           ],
           "unacceptable": [
-            "I set $C=4$, predicting $s(0)=4$ m instead of the supplied 3 m."
+            "The formula $s(t)=t^3/3-t+4$ gives $s(0)=4$ m."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by splitting at t=1 and summing the distance 2/3+4/3=2 m.",
         "scoringNotes": {
           "acceptable": [
-            "Velocity changes sign at 1; the two path lengths are $2/3$ m and $4/3$ m, totaling 2 m."
+            "Velocity changes sign at $t=1$; the path lengths are 2/3 m and 4/3 m, totaling 2 m."
           ],
           "unacceptable": [
-            "$s(2)-s(0)=2/3$ m is only net displacement; it cancels the first $2/3$ m traveled backward."
+            "$s(2)-s(0)=2/3$ m is the signed net displacement."
           ]
         }
       }
@@ -356,22 +356,22 @@
       {
         "key": "A",
         "text": "0.659 m",
-        "rationale": "Correct: Split the velocity integral at its zero and add the absolute changes to get 0.659 meters."
+        "rationale": "Correct: Splitting at the zero of velocity and adding the absolute changes gives total path length 0.659 m."
       },
       {
         "key": "B",
         "text": "0.238 m",
-        "rationale": "Not quite: This gives the magnitude of net displacement, so opposite directions cancel."
+        "rationale": "Not quite: The net displacement is -0.238 m, whose magnitude is 0.238 m; path length adds both directions and is 0.659 m."
       },
       {
         "key": "C",
         "text": "-0.238 m",
-        "rationale": "Not quite: This is signed displacement rather than total path length."
+        "rationale": "Not quite: -0.238 m is signed net displacement; total distance cannot be negative and sums the two path segments to 0.659 m."
       },
       {
         "key": "D",
         "text": "0.880 m",
-        "rationale": "Not quite: This holds the starting speed constant for the entire interval."
+        "rationale": "Not quite: Holding the initial speed constant gives the displayed interval length times that speed, 0.880 m; the changing velocity profile instead yields 0.659 m of path."
       }
     ],
     "answer": "A",
@@ -389,22 +389,22 @@
       {
         "key": "A",
         "text": "0.322 m",
-        "rationale": "Not quite: This is the magnitude of net displacement, so the direction reversal cancels part of the path."
+        "rationale": "Not quite: The signed trapezoidal sum is -0.322 m, so its magnitude is 0.322 m; total distance sums the absolute subinterval areas to 0.684 m."
       },
       {
         "key": "B",
         "text": "0.684 m",
-        "rationale": "Correct: Adding the trapezoidal areas under $|v(t)|$ gives $0.684$ meters."
+        "rationale": "Correct: Applying the trapezoidal rule to speed on each subinterval and adding the positive areas gives 0.684 m."
       },
       {
         "key": "C",
         "text": "-0.322 m",
-        "rationale": "Not quite: This reverses the signed trapezoidal displacement, giving $-0.322$ instead of a total distance."
+        "rationale": "Not quite: Reversing the signed displacement changes -0.322 m to 0.322 m, but the requested distance adds the path in both directions and is 0.684 m."
       },
       {
         "key": "D",
         "text": "0.805 m",
-        "rationale": "Not quite: This treats the initial speed as constant rather than using the changing table values."
+        "rationale": "Not quite: Holding the first speed, 0.805 m/s, across the full second gives 0.805 m; the trapezoids use all changing readings and total 0.684 m."
       }
     ],
     "answer": "B",
