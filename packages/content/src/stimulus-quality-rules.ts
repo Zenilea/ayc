@@ -98,9 +98,17 @@ function linkedStimulusFindings(
   return findings;
 }
 
-function firstNormalizedSentence(body: string): string {
-  const firstSentence = body.trim().split(/[.?!\n]/u, 1)[0] ?? '';
-  return normalizeText(firstSentence);
+function openingSentenceForReuse(body: string): string {
+  const sentences = body
+    .trim()
+    .split(/[.?!\n]/u)
+    .map(normalizeText)
+    .filter(Boolean);
+  const firstSentence = sentences[0] ?? '';
+  if (/^a practice summary of a fictional \w+$/.test(firstSentence)) {
+    return sentences[1] ?? '';
+  }
+  return firstSentence;
 }
 
 function firstSentenceReuseFindings(
@@ -109,7 +117,7 @@ function firstSentenceReuseFindings(
 ): ContentQualityFinding[] {
   const stimuliBySentence = new Map<string, Stimulus[]>();
   for (const stimulus of stimuli) {
-    const sentence = firstNormalizedSentence(stimulus.body);
+    const sentence = openingSentenceForReuse(stimulus.body);
     if (!sentence) continue;
     stimuliBySentence.set(sentence, [
       ...(stimuliBySentence.get(sentence) ?? []),

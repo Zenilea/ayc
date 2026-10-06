@@ -113,6 +113,67 @@ describe('stimulus quality rules', () => {
     );
   });
 
+  it('ignores a shared fictional-study disclosure but checks the next sentence', () => {
+    const disclosure = 'A practice summary of a fictional study.';
+    const distinctNextSentences: Stimulus[] = [
+      {
+        id: 'psychology-s01',
+        title: 'Study one',
+        body: `${disclosure} Researchers measured recall after music exposure.`,
+      },
+      {
+        id: 'psychology-s02',
+        title: 'Study two',
+        body: `${disclosure} Participants rated their alertness each morning.`,
+      },
+      {
+        id: 'psychology-s03',
+        title: 'Study three',
+        body: `${disclosure} Investigators compared responses to two surveys.`,
+      },
+    ];
+    expect(
+      findings(
+        'stimulus-first-sentence-reuse',
+        [],
+        distinctNextSentences,
+        'psychology',
+      ),
+    ).toHaveLength(0);
+
+    const sharedNextSentence =
+      'Researchers measured recall after music exposure.';
+    const repeatedOpenings = [
+      {
+        ...distinctNextSentences[0]!,
+        body: `${disclosure} ${sharedNextSentence} Scores were recorded immediately.`,
+      },
+      {
+        ...distinctNextSentences[1]!,
+        body: `${disclosure} ${sharedNextSentence} Scores were recorded the next day.`,
+      },
+      {
+        ...distinctNextSentences[2]!,
+        body: `${disclosure} ${sharedNextSentence} Scores were reviewed by another team.`,
+      },
+    ];
+    const matches = findings(
+      'stimulus-first-sentence-reuse',
+      [],
+      repeatedOpenings,
+      'psychology',
+    );
+    expect(matches).toHaveLength(1);
+    expect(matches[0]?.stimulusIds).toEqual([
+      'psychology-s01',
+      'psychology-s02',
+      'psychology-s03',
+    ]);
+    expect(matches[0]?.message).toContain(
+      'researchers measured recall after music exposure',
+    );
+  });
+
   it('rejects label tables when every linked question names exactly one row', () => {
     const alphaStimulus: Stimulus = {
       id: 'biology-s11',
