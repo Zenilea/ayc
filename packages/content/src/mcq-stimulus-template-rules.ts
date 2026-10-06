@@ -159,28 +159,60 @@ function stimulusFrameFindings(
           ]
         : [],
   );
-  const tableCounts = new Map<number, Set<string>>();
+  // The review's independent-replicate template varies the sample noun and condition.
+  const summaryStimuli = stimuli.filter((stimulus) =>
+    proseSentences(stimulus.body).some((sentence) => {
+      const words = sentence.replace(/\bmeans\b/g, 'mean').split(' ');
+      return (
+        words.includes('five') &&
+        words.includes('mean') &&
+        words.includes('sd') &&
+        !words.includes('separate') &&
+        words.some((word) => REPLICATE_WORDS.has(word)) &&
+        common.has('five') &&
+        common.has('mean') &&
+        common.has('sd')
+      );
+    }),
+  );
+  if (summaryStimuli.length >= threshold.minimumStimuli) {
+    findings.push({
+      rule: 'stimulus-frame',
+      course,
+      stimulusIds: summaryStimuli.map((stimulus) => stimulus.id).sort(),
+      message:
+        `five-sample mean and SD summary frame appears in ` +
+        `${summaryStimuli.length}/${stimuli.length} stimuli`,
+    });
+  }
+  const tableCounts = new Map<
+    number,
+    { count: number; stimulusIds: Set<string> }
+  >();
   let totalTables = 0;
   for (const stimulus of stimuli) {
     for (const count of tableBodyRowCounts(stimulus.body)) {
       totalTables++;
-      tableCounts.set(
-        count,
-        (tableCounts.get(count) ?? new Set()).add(stimulus.id),
-      );
+      const match = tableCounts.get(count) ?? {
+        count: 0,
+        stimulusIds: new Set<string>(),
+      };
+      match.count++;
+      match.stimulusIds.add(stimulus.id);
+      tableCounts.set(count, match);
     }
   }
-  for (const [count, ids] of tableCounts) {
+  for (const [rowCount, match] of tableCounts) {
     if (
-      ids.size < threshold.minimumTableCount ||
-      ids.size / Math.max(1, totalTables) <= threshold.maximumTableShare
+      match.count < threshold.minimumTableCount ||
+      match.count / Math.max(1, totalTables) <= threshold.maximumTableShare
     )
       continue;
     findings.push({
       rule: 'stimulus-frame',
       course,
-      stimulusIds: [...ids].sort(),
-      message: `${ids.size} stimuli use a ${count}-row table`,
+      stimulusIds: [...match.stimulusIds].sort(),
+      message: `${match.count}/${totalTables} tables have ${rowCount} body rows`,
     });
   }
   return findings;
@@ -188,6 +220,22 @@ function stimulusFrameFindings(
 
 const BIOLOGY_ACRONYMS =
   /\b(?:dna|rna|mrna|trna|rrna|atp|adp|nadh|nadph|fadh2|pcr|co2|o2)\b/g;
+const REPLICATE_WORDS = new Set([
+  'independent',
+  'independently',
+  'culture',
+  'cultures',
+  'reaction',
+  'reactions',
+  'tube',
+  'tubes',
+  'sample',
+  'samples',
+  'preparations',
+  'batches',
+  'seedlings',
+  'groups',
+]);
 
 function acronymFindings(
   course: string,

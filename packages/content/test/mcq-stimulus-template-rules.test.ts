@@ -28,7 +28,7 @@ const fixture = JSON.parse(
   psychologyOptions: string[];
   psychologyRationale: string;
   strippedRationale: string;
-  stimulusSentence: string;
+  stimulusFrameSentences: string[];
   lowercaseAcronym: { questionId: string; stem: string; rationale: string };
 };
 
@@ -217,11 +217,13 @@ describe('MCQ and stimulus template rules 20-23', () => {
   });
 
   it('flags recurring common-token stimulus sentence skeletons and repeated table sizes', () => {
-    const repeated = Array.from({ length: 5 }, (_, index): Stimulus => ({
-      id: `biology-s${String(index + 1).padStart(2, '0')}`,
-      title: `Study ${index}`,
-      body: `${fixture.stimulusSentence}\n\n| condition | value |\n| --- | --- |\n| A | 1 |\n| B | 2 |\n| C | 3 |`,
-    }));
+    const repeated = fixture.stimulusFrameSentences.map(
+      (sentence, index): Stimulus => ({
+        id: `biology-s${String(index + 1).padStart(2, '0')}`,
+        title: `Study ${index}`,
+        body: `${sentence}\n\n| condition | value |\n| --- | --- |\n| A | 1 |\n| B | 2 |\n| C | 3 |`,
+      }),
+    );
     expect(
       findings('biology', [], repeated).some(
         (entry) => entry.rule === IDs.stimulus,
