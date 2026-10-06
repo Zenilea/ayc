@@ -5,7 +5,6 @@ import {
   rm,
   stat,
   writeFile,
-  readFile,
   chmod,
 } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -16,8 +15,6 @@ import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
 import { migrate as drizzleMigrate } from 'drizzle-orm/pglite/migrator';
 import { eq } from 'drizzle-orm';
 import * as schema from './schema.js';
-
-export { sql } from 'drizzle-orm';
 
 export type AycDb = PgliteDatabase<typeof schema>;
 type DbState = { client: PGlite; db: AycDb; ready: Promise<void> };
@@ -33,16 +30,9 @@ export async function getDb(): Promise<AycDb> {
     const dataDir =
       dataSetting === 'memory' ? undefined : path.join(dataSetting, 'pg');
     if (dataDir) await mkdir(dataDir, { recursive: true });
-    const testTemplate = process.env.AYC_TEST_DB_TEMPLATE;
-    const client = testTemplate
-      ? new PGlite({
-          loadDataDir: new Blob([new Uint8Array(await readFile(testTemplate))]),
-        })
-      : new PGlite(dataDir);
+    const client = new PGlite(dataDir);
     const db = drizzle(client, { schema });
-    const ready = testTemplate
-      ? Promise.resolve()
-      : drizzleMigrate(db, { migrationsFolder });
+    const ready = drizzleMigrate(db, { migrationsFolder });
     globalDb.__aycDb = { client, db, ready };
   }
   await globalDb.__aycDb.ready;

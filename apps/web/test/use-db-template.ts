@@ -1,3 +1,4 @@
 import { inject } from 'vitest';
+import { installTestDatabase } from '../../../packages/db/test/install-test-database.js';
 
-process.env.AYC_TEST_DB_TEMPLATE = inject('dbTemplatePath');
+await installTestDatabase(inject('dbTemplatePath'));

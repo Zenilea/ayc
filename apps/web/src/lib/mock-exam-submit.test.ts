@@ -7,8 +7,8 @@ import {
   mockExamById,
   saveMockExamAnswer,
   getDb,
-  sql,
 } from '@ayc/db';
+import { sql } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 import { loadMockBank } from './mock-exam';
 import { finishMockExam } from './mock-exam-submit';
