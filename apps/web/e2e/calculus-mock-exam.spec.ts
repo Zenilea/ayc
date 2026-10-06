@@ -180,6 +180,7 @@ test.describe('full mock FRQ part changes', () => {
       'Section I, Part B: calculator required',
       'Section II, Part A: calculator required',
       'mcq',
+      'section',
     );
     const frqPartA = page.getByRole('region', {
       name: 'Section II, Part A: calculator required',
@@ -218,20 +219,31 @@ async function submitCurrentPart(
   currentPartName: string,
   nextPartName: string,
   section: 'mcq' | 'frq',
+  transition: 'part' | 'section' = 'part',
 ) {
-  const continueLabel = `Continue to ${nextPartName}`;
+  const continueLabel =
+    transition === 'section'
+      ? 'Continue to Section II'
+      : `Continue to ${nextPartName}`;
+  const dialogName =
+    transition === 'section'
+      ? 'Submit Section I?'
+      : `Continue from ${currentPartName}?`;
   const submitButton =
     section === 'mcq'
       ? page
           .getByRole('complementary', { name: 'Question navigation' })
-          .getByRole('button', { name: continueLabel, exact: true })
+          .getByRole('button', {
+            name: transition === 'section' ? 'Submit Section I' : continueLabel,
+            exact: true,
+          })
       : page
           .getByRole('region', { name: currentPartName })
           .getByRole('button', { name: 'Submit exam', exact: true })
           .first();
   await submitButton.click();
   const dialog = page.getByRole('dialog', {
-    name: `Continue from ${currentPartName}?`,
+    name: dialogName,
   });
   const continueButton = dialog.getByRole('button', {
     name: continueLabel,
