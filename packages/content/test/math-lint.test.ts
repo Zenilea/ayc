@@ -7,18 +7,28 @@ import { findMathProblems } from '../src/math-lint.js';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 
-function collectProblems(value: unknown, field = '$'): string[] {
+function collectProblems(
+  value: unknown,
+  field = '$',
+  allowNewlines = false,
+): string[] {
   if (typeof value === 'string') {
-    return findMathProblems(value).map((segment) => `${field}: ${segment}`);
+    return findMathProblems(value, { allowNewlines }).map(
+      (problem) => `${field}: ${problem}`,
+    );
   }
   if (Array.isArray(value)) {
     return value.flatMap((entry, index) =>
-      collectProblems(entry, `${field}[${index}]`),
+      collectProblems(entry, `${field}[${index}]`, allowNewlines),
     );
   }
   if (value && typeof value === 'object') {
     return Object.entries(value).flatMap(([key, entry]) =>
-      collectProblems(entry, field === '$' ? key : `${field}.${key}`),
+      collectProblems(
+        entry,
+        field === '$' ? key : `${field}.${key}`,
+        allowNewlines,
+      ),
     );
   }
   return [];
@@ -39,7 +49,7 @@ async function filesUnder(directory: string): Promise<string[]> {
 describe('math lint', () => {
   it('finds an over-escaped command inside a math segment', () => {
     expect(findMathProblems(String.raw`Use $\\frac{x}{y}$ here.`)).toEqual([
-      String.raw`$\\frac{x}{y}$`,
+      String.raw`over-escaped command in $\\frac{x}{y}$`,
     ]);
   });
 
@@ -51,13 +61,30 @@ describe('math lint', () => {
     ).toEqual([]);
   });
 
+  it('finds Unicode primes and control characters in content strings', () => {
+    expect(findMathProblems(String.raw`$f′(x)$`)).toEqual([
+      String.raw`Unicode prime in $f′(x)$`,
+    ]);
+    expect(findMathProblems('ordinary\ttext')).toEqual([
+      'control character U+0009 at index 8',
+    ]);
+    expect(findMathProblems('line one\nline two')).toEqual([
+      'control character U+000A at index 8',
+    ]);
+    expect(
+      findMathProblems('line one\nline two', { allowNewlines: true }),
+    ).toEqual([]);
+  });
+
   it('flags an over-escaped segment added to a copied question', () => {
     const copy = { id: 'fixture-q01', stem: 'Find the derivative.' };
     copy.stem += String.raw` Evaluate $\\frac{dy}{dx}$.`;
-    expect(collectProblems(copy)).toEqual([String.raw`stem: $\\frac{dy}{dx}$`]);
+    expect(collectProblems(copy)).toEqual([
+      String.raw`stem: over-escaped command in $\\frac{dy}{dx}$`,
+    ]);
   });
 
-  it('finds no over-escaped math in real question or topic content', async () => {
+  it('finds no lint problems in real question or topic content', async () => {
     const courseDirectories = await readdir(path.join(packageRoot, 'courses'), {
       withFileTypes: true,
     });
@@ -70,7 +97,9 @@ describe('math lint', () => {
         if (!/\/topics\/.*\.ya?ml$/.test(file)) continue;
         const topic = YAML.parse(await readFile(file, 'utf8')) as unknown;
         problems.push(
-          ...collectProblems(topic).map((problem) => `${file}: ${problem}`),
+          ...collectProblems(topic, '$', true).map(
+            (problem) => `${file}: ${problem}`,
+          ),
         );
       }
 

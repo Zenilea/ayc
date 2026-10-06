@@ -1,9 +1,27 @@
-/** Return each inline math segment containing an over-escaped command. */
-export function findMathProblems(text: string): string[] {
+/** Return math and control-character problems found in a content string. */
+export function findMathProblems(
+  text: string,
+  options: { allowNewlines?: boolean } = {},
+): string[] {
   const problems: string[] = [];
   for (const match of text.matchAll(/\$([^$]*)\$/g)) {
     const segment = match[0];
-    if (/\\\\[a-zA-Z]/.test(match[1] ?? '')) problems.push(segment);
+    const math = match[1] ?? '';
+    if (/\\\\[a-zA-Z]/.test(math)) {
+      problems.push(`over-escaped command in ${segment}`);
+    }
+    if (/[′″]/.test(math)) {
+      problems.push(`Unicode prime in ${segment}`);
+    }
+  }
+  for (const match of text.matchAll(/\p{Cc}/gu)) {
+    if (match[0] === '\n' && options.allowNewlines) continue;
+    const code = match[0]
+      .codePointAt(0)!
+      .toString(16)
+      .toUpperCase()
+      .padStart(4, '0');
+    problems.push(`control character U+${code} at index ${match.index}`);
   }
   return problems;
 }

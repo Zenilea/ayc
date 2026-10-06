@@ -29,10 +29,12 @@ function checkMathStrings(
   field = '$',
 ) {
   if (typeof value === 'string') {
-    for (const segment of findMathProblems(value)) {
+    for (const problem of findMathProblems(value, {
+      allowNewlines: /\.ya?ml$/i.test(file),
+    })) {
       failed = true;
       console.error(
-        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: over-escaped math ${segment}`,
+        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: ${problem}`,
       );
     }
     return;
