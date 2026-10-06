@@ -346,5 +346,71 @@
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-7.5-q12",
+    "topicId": "7.5",
+    "kind": "mcq",
+    "stem": "Starting with $y(0)=1$, use Euler's method with step size $0.1$ for eight steps to estimate $y(0.8)$ for $y'=t^2+0.5y$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.628",
+        "rationale": "Correct: Applying eight forward Euler updates from the given initial value gives 1.628."
+      },
+      {
+        "key": "B",
+        "text": "1.581",
+        "rationale": "Not quite: This uses four steps of width 0.2 instead of the eight steps specified."
+      },
+      {
+        "key": "C",
+        "text": "1.699",
+        "rationale": "Not quite: This uses the right endpoint slope at each step instead of the left endpoint slope."
+      },
+      {
+        "key": "D",
+        "text": "1.140",
+        "rationale": "Not quite: This accumulates only the explicit t-squared part of the slope."
+      }
+    ],
+    "answer": "A",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required",
+    "stimulusId": "calculus-bc-s57"
+  },
+  {
+    "id": "calculus-bc-7.5-q13",
+    "topicId": "7.5",
+    "kind": "mcq",
+    "stem": "A numerical solution begins at $y(0)=1$. Apply Euler's method with step size $0.15$ for eight steps to estimate $y(1.2)$ when $y'=\\sin t+0.2y^2$. Round to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "2.178",
+        "rationale": "Not quite: This evaluates the slope at each step's right endpoint."
+      },
+      {
+        "key": "B",
+        "text": "1.977",
+        "rationale": "Correct: Eight forward Euler updates using the left endpoint slope give 1.977."
+      },
+      {
+        "key": "C",
+        "text": "1.567",
+        "rationale": "Not quite: This omits the nonlinear term that depends on the current solution value."
+      },
+      {
+        "key": "D",
+        "text": "1.564",
+        "rationale": "Not quite: This stops after six updates and does not reach the requested input."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required",
+    "stimulusId": "calculus-bc-s58"
   }
 ]
