@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing dy/y=x dx.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac{dy}{y}=x\\,dx$."
+            "Dividing by nonzero y gives $dy/y=x\\,dx$."
           ],
           "unacceptable": [
-            "I use $dy=x\\,dx$ without dividing by $y$."
+            "I wrote $dy=x\\,dx$ without dividing by y, losing the dependent-variable factor."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/2).",
         "scoringNotes": {
           "acceptable": [
-            "In my work, integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/2)."
+            "Integrating yields $\\ln|y|=x^2/2+C$, hence $y=Ce^{x^2/2}$."
           ],
           "unacceptable": [
-            "I wrote integrating to ln|y|=x²/2+C, equivalently y=Ce^(x²/3)."
+            "I integrated x as $x^2/3$; differentiating that exponent gives $2x/3$, not x."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by noting division excludes y=0 even though zero is also a solution of the original equation.",
         "scoringNotes": {
           "acceptable": [
-            "Noting division leaves out y=0 even though zero equals also a solution of the original equation."
+            "The division step omits $y=0$, which separately satisfies $y\\prime=xy$."
           ],
           "unacceptable": [
-            "I wrote noting division leaves out y=1 even though zero equals also a solution of the original equation."
+            "I claimed $y=1$ was lost in division; the excluded case is zero, and $y=1$ is not a solution for all x."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by deriving y dy=x dx and y²/2=x²/2+C.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, deriving y dy=x dx and y²/2=x²/2+C."
+            "$y\\,dy=x\\,dx$ integrates to $y^2/2=x^2/2+C$."
           ],
           "unacceptable": [
-            "I wrote deriving y dy=x dx and y²/2=x²/3+C."
+            "I integrated $x$ as $x^2/3$, whose derivative is $2x/3$ rather than x."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by using y(0)=2 to get y²=x²+4.",
         "scoringNotes": {
           "acceptable": [
-            "I use y(0)=2 to get y²=x²+4."
+            "At x=0, $2^2=0+C$, so $C=4$ and $y^2=x^2+4$."
           ],
           "unacceptable": [
-            "I wrote using y(0)=2 to get y²=x²5."
+            "I used $C=5$, which predicts $y(0)=\\sqrt5$, not the given 2."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by choosing y=sqrt(x²+4) on the interval containing zero.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, choosing y=sqrt(x²+4) on the interval containing zero."
+            "The initial value is positive, so the branch through $(0,2)$ is $y=\\sqrt{x^2+4}$."
           ],
           "unacceptable": [
-            "I wrote choosing y=sqrt(x²5) on the interval containing zero."
+            "I chose the negative square root, which gives $y(0)=-2$ and misses the initial point."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Separates as $dP/P=2t\\,dt$ and integrates to $\\ln|P|=t^2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing by $P$ gives $dP/P=2t,dt$, hence a logarithm equals $t^2+C$."
+            "From $P\\prime/P=2t$, separation gives $dP/P=2t\\,dt$ and $\\ln|P|=t^2+C$."
           ],
           "unacceptable": [
-            "I integrate to get $P=2t^2+C$."
+            "I integrated $2t$ as $2t^2$, whose derivative is $4t$ rather than $2t$."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Uses $P(0)=3$ to obtain $P=3e^{t^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The constant is 3, so $P(t)=3e^{t^2}$."
+            "$P(0)=3$ fixes the multiplier: $P=3e^{t^2}$."
           ],
           "unacceptable": [
-            "The solution is $3+t^2$."
+            "I used $P=3+t^2$; differentiating gives $2t$, not $2tP$."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Solves $3e^{t^2}=6$ to get $t=\\sqrt{\\ln2}$ hours.",
         "scoringNotes": {
           "acceptable": [
-            "Taking logs gives $t^2=\\ln2$, so the positive time is $\\sqrt{\\ln2}$."
+            "$3e^{t^2}=6$ implies $e^{t^2}=2$, so the positive hitting time is $\\sqrt{\\ln2}$ h."
           ],
           "unacceptable": [
-            "The culture doubles at $t=\\ln2$ hours."
+            "I used $t=\\ln2$ h and skipped the square root after solving $t^2=\\ln2$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Verifies $P\\prime=6te^{t^2}=2tP$ and notes the exponential and 3 are positive.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $3e^{t^2}$ gives $6te^{t^2}=2tP$; the formula stays positive."
+            "Differentiation gives $6te^{t^2}=2tP$; $3e^{t^2}$ stays positive for every real t."
           ],
           "unacceptable": [
-            "Its derivative is always positive, so it is positive."
+            "I said the derivative is always positive; for t<0 it is negative, while positivity follows from the exponential formula."
           ]
         }
       }

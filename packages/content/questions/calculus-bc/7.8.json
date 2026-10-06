@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing dP/dt=0.15P and P(0)=200.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, writing dP/dt=0.15P and P(0)=200."
+            "The proportional-growth model is $P\\prime=0.15P$ with $P(0)=200$."
           ],
           "unacceptable": [
-            "I wrote writing dP/dt=0.15P and P(0)=201."
+            "I set $P(0)=0$ from the growth rate; the initial count is 200 cells."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by giving P(t)=200e^(0.15t).",
         "scoringNotes": {
           "acceptable": [
-            "I give P(t)=200e^(0.15t)."
+            "Solving $P\\prime/P=0.15$ gives $P(t)=200e^{0.15t}$."
           ],
           "unacceptable": [
-            "I wrote giving P(t)=200e^(1.15t)."
+            "I used $200e^{1.15t}$, adding 1 to the stated hourly rate."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by evaluating P(4)=200e^0.6, about 364 cells.",
         "scoringNotes": {
           "acceptable": [
-            "I evaluate P(4)=200e^0.6, about 364 cells."
+            "At four hours $P(4)=200e^{0.6}\\approx364.4$, about 364 cells."
           ],
           "unacceptable": [
-            "I wrote evaluating P(4)=200e^0.6, about 365 cells."
+            "Using $e^{0.6}\\approx1.83$ gives about 366 cells; the value is approximately 1.822, so the product is about 364.4."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3.",
         "scoringNotes": {
           "acceptable": [
-            "I use 60=120e^(3k) to obtain k=-ln(2)/3."
+            "$60=120e^{3k}$ gives $e^{3k}=1/2$ and $k=-\\ln2/3$ per hour."
           ],
           "unacceptable": [
-            "I wrote using 60=120e^(3k) to obtain k=-ln(2)/4."
+            "I divided $-\\ln2$ by 4 and got $k=-\\ln2/4$; the measured half-life is 3 hours."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by giving A(t)=120e^(-t ln(2)/3).",
         "scoringNotes": {
           "acceptable": [
-            "I give A(t)=120e^(-t ln(2)/3)."
+            "The decay law is $A(t)=120e^{-(\\ln2)t/3}$."
           ],
           "unacceptable": [
-            "I wrote giving A(t)=120e^(-t ln(2)/4)."
+            "I used a quarter-life exponent, so at t=3 my expression gives $120e^{-3\\ln2/4}$, not 60 mg."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by solving for t=9 hours and interpreting this as three successive half-lives.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, solving for t=9 hours and interpreting this as three successive half-lives."
+            "$15=120(1/2)^{t/3}$ means three halvings, so $t=9$ h."
           ],
           "unacceptable": [
-            "I wrote solving for t=10 hours and interpreting this as three successive half-lives."
+            "I counted only two half-lives and got 6 h; 120 to 15 is 120, 60, 30, 15."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Computes net rates $4,5,3,2,1$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "Inflow minus outflow gives 4, 5, 3, 2, 1."
+            "Subtracting the outflow row from inflow gives net rates 4, 5, 3, 2, 1 L/min."
           ],
           "unacceptable": [
-            "At $t=2$, net flow is $6-2=4$."
+            "At t=2 I subtracted the wrong outflow entry and used $6-2=4$; the table has outflow 3 there, giving 3."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Uses trapezoids to estimate net change as $12.5$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "The interval areas add to $4.5+4+2.5+1.5=12.5$ L."
+            "Trapezoid areas are 4.5, 4, 2.5, 1.5 L; total change is 12.5 L."
           ],
           "unacceptable": [
-            "A right Riemann sum gives 11 L."
+            "I used right endpoints only and summed $5+3+2+1=11$ L, a right sum rather than trapezoids."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Gets 92.5 liters and average net rate $12.5/4=3.125$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "The estimate is $80+12.5=92.5$ L, or 3.125 L/min on average."
+            "Estimated endpoint is $80+12.5=92.5$ L; average net rate is $12.5/4=3.125$ L/min."
           ],
           "unacceptable": [
-            "I divide by five times and get 2.5 L/min."
+            "I divided the change by five readings and got 2.5 L/min; four one-minute intervals span the elapsed time."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Uses the exact endpoint amounts 80 and 92.5 liters and continuity to apply the Intermediate Value Theorem.",
         "scoringNotes": {
           "acceptable": [
-            "The interpolated net rates give 12.5 liters of change, so the amount goes continuously from 80 to 92.5 liters and must pass 90 liters."
+            "Under the linear model amount is continuous, and 90 lies between 80 and 92.5, so IVT guarantees it occurs."
           ],
           "unacceptable": [
-            "Since the total rate is positive at each listed time, it reaches 90 liters."
+            "I inferred the amount reaches 90 just because each listed net rate is positive; endpoint amounts and continuity provide the needed guarantee."
           ]
         }
       }

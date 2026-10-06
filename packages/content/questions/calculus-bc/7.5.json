@@ -266,10 +266,10 @@
         "criterion": "Earn the point by finding slopes 1 then 1.4 and updates 1.2 then 1.48.",
         "scoringNotes": {
           "acceptable": [
-            "I find slopes 1 then 1.4 and updates 1.2 then 1.48."
+            "At $(0,1)$ slope 1 gives $y_1=1+0.2=1.2$; at $(0.2,1.2)$ slope 1.4 gives $y_2=1.48$."
           ],
           "unacceptable": [
-            "I wrote finding slopes 1 then 1.4 and updates 1.2 then 2.48."
+            "I added the second slope without multiplying by h and got $1.2+1.4=2.6$; each Euler increment is $0.2f(x,y)$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by reporting y(0.4) approximately 1.48.",
         "scoringNotes": {
           "acceptable": [
-            "I report y(0.4) approximately 1.48."
+            "The two updates end at $y(0.4)\\approx1.48$."
           ],
           "unacceptable": [
-            "I wrote reporting y(0.4) approximately 2.48."
+            "I reported 2.48 by adding 1 to the final estimate a second time."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by noting the second slope is 0.4 larger.",
         "scoringNotes": {
           "acceptable": [
-            "Noting the second slope equals 0.4 larger."
+            "The slope rises from 1 to 1.4, an increase of 0.4."
           ],
           "unacceptable": [
-            "I wrote noting the second slope equals 1.4 larger."
+            "I compared 1.4 with the starting y-value 1 and called the slope increase 1.4; the first slope was already 1."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by applying y(next)=y+(1/3)(y-x²) at x=0,1/3,2/3.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, applying y(next)=y+(1/3)(y-x²) at x=0,1/3,2/3."
+            "The recurrence is $y_{n+1}=y_n+\\frac13(y_n-x_n^2)$ at $x_n=0,1/3,2/3$."
           ],
           "unacceptable": [
-            "I wrote applying y(next)=y+(1/3)(y-x²) at x=0,1/3,1."
+            "I advanced x by 1/3 but used $x=1$ on the last update; after two steps the input is $2/3$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by obtaining successive values 4/3, 47/27, and 176/81, approximately 2.173.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, obtaining successive values 4/3, 47/27, and 176/81, approximately 2.173."
+            "The successive values are $4/3$, $47/27$, and $176/81\\approx2.173$."
           ],
           "unacceptable": [
-            "I wrote obtaining successive values 4/3, 47/27, and 176/81, approximately 3.173."
+            "At the last step the slope is $47/27-4/9=35/27$, so the increment is $35/81$; adding 1 instead gives $74/27$, not $176/81$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by explaining finite tangent-line steps introduce discretization error.",
         "scoringNotes": {
           "acceptable": [
-            "Each straight Euler step misses some curve between its endpoints."
+            "Each step follows a tangent only across a finite interval, so it approximates the curved solution."
           ],
           "unacceptable": [
-            "A finite tangent step follows the solution curve exactly."
+            "I claimed the piecewise tangent segments coincide exactly with a curved solution between grid points; Euler only matches the local tangent at each step."
           ]
         }
       }
