@@ -388,18 +388,18 @@
     "options": [
       {
         "key": "A",
-        "text": "0.520",
-        "rationale": "Correct: Solving $s\\prime(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
-      },
-      {
-        "key": "B",
         "text": "0.714",
         "rationale": "Not quite: Omitting the product-rule term from $e^{-t}$ makes the derivative zero when $\\cos(2.2t)=0$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "1.040",
         "rationale": "Not quite: This solves $s\\prime\\prime(t)=0$, locating zero acceleration rather than zero velocity."
+      },
+      {
+        "key": "C",
+        "text": "0.520",
+        "rationale": "Correct: Solving $s\\prime(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
       },
       {
         "key": "D",
@@ -407,7 +407,7 @@
         "rationale": "Not quite: This is a later root of $s\\prime(t)=0$, not the first time the cart stops."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",
@@ -450,33 +450,33 @@
     "id": "calculus-bc-4.2-q15",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Use a graphing calculator to estimate $s\\prime(0.9)$ meters per second, rounded to the nearest thousandth.",
+    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Which expression gives its velocity $s\\prime(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "-2.712",
-        "rationale": "Not quite: Omitting the derivative of $2e^{-t^2}$ leaves $3\\cos(3t)=-2.712$."
+        "text": "$-4te^{-t^2}+\\cos(3t)$",
+        "rationale": "Not quite: This omits the inner factor $3$ when differentiating $\\sin(3t)$."
       },
       {
         "key": "B",
-        "text": "-3.513",
-        "rationale": "Not quite: Using $-2t e^{-t^2}$ instead of $-4t e^{-t^2}$ misses the factor from differentiating the exponential."
+        "text": "$2e^{-t^2}+3\\cos(3t)$",
+        "rationale": "Not quite: Differentiating $2e^{-t^2}$ requires multiplying by the derivative $-2t$ of its exponent."
       },
       {
         "key": "C",
-        "text": "-4.314",
-        "rationale": "Correct: Numerical differentiation of $s(t)$ at $0.9$ gives velocity $-4.314$ meters per second."
+        "text": "$-4te^{-t^2}+3\\cos(3t)$",
+        "rationale": "Correct: The chain rule gives $-4te^{-t^2}$ from the exponential term and $3\\cos(3t)$ from the sine term."
       },
       {
         "key": "D",
-        "text": "-2.506",
-        "rationale": "Not quite: Omitting the inner factor $3$ from differentiating $\\sin(3t)$ gives $-2.506$."
+        "text": "$-4te^{-t^2}-3\\sin(3t)$",
+        "rationale": "Not quite: The derivative of $\\sin(3t)$ is $3\\cos(3t)$, not $-3\\sin(3t)$."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required"
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-4.2-q16",

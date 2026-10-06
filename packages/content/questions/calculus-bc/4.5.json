@@ -452,13 +452,13 @@
       },
       {
         "key": "B",
-        "text": "0.260",
-        "rationale": "Correct: Minimizing $V\\prime(t)=4\\pi r(t)^2r\\prime(t)$ on the interval gives $t\\approx0.260$ minute."
+        "text": "2.000",
+        "rationale": "Not quite: This selects the right endpoint without comparing the interior minimum of $V\\prime$."
       },
       {
         "key": "C",
-        "text": "2.000",
-        "rationale": "Not quite: This selects the right endpoint without comparing the interior minimum of $V\\prime$."
+        "text": "0.260",
+        "rationale": "Correct: Minimizing $V\\prime(t)=4\\pi r(t)^2r\\prime(t)$ on the interval gives $t\\approx0.260$ minute."
       },
       {
         "key": "D",
@@ -466,7 +466,7 @@
         "rationale": "Not quite: This selects the left endpoint without comparing the interior minimum of $V\\prime$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",
@@ -508,32 +508,32 @@
     "id": "calculus-bc-4.5-q15",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "A shrinking bubble radius is $r(t)=1.2+0.15e^{-t}\\cos(2t)$ meters, and $V=\\frac43\\pi r^3$. Estimate $V\\prime(0.9)$ with a graphing calculator, rounded to the nearest thousandth.",
+    "stem": "A spherical bubble has radius $r(t)=1.2+0.15e^{-t}\\cos(2t)$ meters and volume $V=\\frac43\\pi r^3$. Which expression gives $V\\prime(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "1.855",
-        "rationale": "Not quite: Reversing the sign of $r\\prime$ reverses the volume rate to $1.855$."
+        "text": "$4\\pi r(t)r\\prime(t)$",
+        "rationale": "Not quite: Differentiating $\\frac43\\pi r^3$ leaves a factor of $r^2$, not just $r$."
       },
       {
         "key": "B",
-        "text": "-1.564",
-        "rationale": "Not quite: Using $4\\pi r r\\prime$ instead of $4\\pi r^2r\\prime$ gives $-1.564$."
+        "text": "$4\\pi r(t)^3r\\prime(t)$",
+        "rationale": "Not quite: The chain rule reduces the power of $r$ from three to two."
       },
       {
         "key": "C",
-        "text": "-1.855",
-        "rationale": "Correct: Applying $V\\prime=4\\pi r^2r\\prime$ to the bubble model gives $V\\prime(0.9)=-1.855$."
+        "text": "$4\\pi r(t)^2(0.15e^{-t}[-\\cos(2t)-2\\sin(2t)])$",
+        "rationale": "Correct: The chain rule gives $V\\prime=4\\pi r^2r\\prime$, and differentiating the radius gives the displayed factor."
       },
       {
         "key": "D",
-        "text": "-1.319",
-        "rationale": "Not quite: Omitting the $r^2$ factor and using $4\\pi r\\prime$ gives $-1.319$."
+        "text": "$4\\pi r(t)^2(0.15e^{-t}[-\\cos(2t)+2\\sin(2t)])$",
+        "rationale": "Not quite: Differentiating $\\cos(2t)$ contributes $-2\\sin(2t)$, so the sign inside the brackets must be negative."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required"
+    "calculator": "none"
   }
 ]
