@@ -1,48 +1,73 @@
-# AYC question-bank brief (read fully before writing)
+# AYC question-bank brief
 
-Input: topic YAML files at /tmp/ayc-scratch/content/<course>/units/<n>/topics/<id>.yaml (fields: id, title, objectives, keyIdeas).
-Output: ONE file per topic at /tmp/ayc-scratch/questions/<course>/<id>.json containing a JSON ARRAY of question objects. Create the directory if missing.
+This is the canonical question-bank brief. All four current course banks are in the
+repository. Use these requirements when adding or revising question content.
 
-Question object schema (all fields exactly as named):
+## Inputs and output
+
+Read topic YAML files under
+`packages/content/courses/<course>/units/<unit>/topics/<topic>.yaml`. Write one JSON
+array per topic to `packages/content/questions/<course>/<topic>.json`.
+
+Each question object uses the field names and kinds below:
+
+```json
 {
-"id": "<course>-<id>-q<nn>", e.g. "psychology-1.2-q01"
-"topicId": "<id>", e.g. "1.2"
-"kind": "mcq" | "frq",
-"stem": string, the question text; LaTeX between $...$ is allowed for math/physics
-"options": [ {"key":"A","text":..., "rationale":...}, ... ] MCQ only, exactly 4 options A–D; rationale for EVERY option says why it is right or wrong in one sentence
-"answer": "A"|"B"|"C"|"D", MCQ only
-"rubric": [ {"points": 1, "criterion": "..."}, ... ] FRQ only, 3–5 criteria, each worth 1–2 points, College-Board-style (what a response must do to earn the point)
-"difficulty": 1 | 2 | 3,
-"source": "generated"
+  "id": "psychology-1.2-q01",
+  "topicId": "1.2",
+  "kind": "mcq",
+  "stem": "Question text; math may use LaTeX between dollar signs",
+  "options": [
+    {
+      "key": "A",
+      "text": "Option text",
+      "rationale": "Why this option is right or wrong."
+    }
+  ],
+  "answer": "A",
+  "difficulty": 1,
+  "source": "generated"
 }
+```
 
-Per topic: 8 MCQ (difficulty mix 3×1, 3×2, 2×3) + 2 FRQ (one difficulty 2, one difficulty 3). Ids q01–q08 for MCQ, q09–q10 for FRQ.
+MCQs have exactly four options keyed A–D, a keyed answer, and a one-sentence
+rationale for every option. FRQs use `"kind": "frq"` and a `rubric` array instead
+of `options` and `answer`. Each rubric item has `points` and `criterion` fields.
 
-Quality rules:
+For a complete topic set, write eight MCQs and two FRQs. The MCQs use difficulty
+mix 3×1, 3×2, 2×3; the FRQs use difficulty 2 and 3. Assign ids q01–q08 to MCQs and
+q09–q10 to FRQs. Each FRQ has three to five criteria worth one or two points each.
 
-- Each question targets one of the topic's objectives or key ideas; cover all objectives across the set. Stay inside the topic.
-- AP exam style: scenario-based stems where natural, one unambiguous correct answer, plausible distractors built from real misconceptions, no "all of the above", no trick wording, no negations in capitals.
-- Write ORIGINAL questions. Never reproduce College Board released questions, Khan Academy items, or textbook problems. Do not reference figures, graphs, or tables that are not described in words.
-- Numbers in quantitative items must work out; show the correct computation inside the correct option's rationale. Use g = 10 m/s² for AP Physics 1 unless stated.
-- FRQ stems should be multi-part (a), (b), (c) with the rubric points mapping to the parts.
-- Student-facing, encouraging tone in rationales ("Not quite: …" is fine), no sarcasm.
-- Output must be valid JSON (double quotes, no trailing commas, escape backslashes in LaTeX as \\).
+## Quality requirements
 
-Self-check before finishing: run
-/tmp/ayc-scratch/venv/bin/python - <<'PY'
-import json,glob,sys
-bad=0
-for f in glob.glob('/tmp/ayc-scratch/questions/COURSE/_.json'):
-try:
-qs=json.load(open(f))
-except Exception as e:
-print('INVALID JSON',f,e); bad+=1; continue
-mcq=[q for q in qs if q['kind']=='mcq']; frq=[q for q in qs if q['kind']=='frq']
-if len(mcq)!=8 or len(frq)!=2: print('COUNT',f,len(mcq),len(frq)); bad+=1
-for q in mcq:
-if len(q.get('options',[]))!=4 or q.get('answer') not in 'ABCD' or any(not o.get('rationale') for o in q['options']): print('MCQ',f,q['id']); bad+=1
-for q in frq:
-if not 3<=len(q.get('rubric',[]))<=5: print('FRQ',f,q['id']); bad+=1
-print('files',len(glob.glob('/tmp/ayc-scratch/questions/COURSE/_.json')),'bad',bad)
-PY
-(replace COURSE with your course slug) and fix anything it flags.
+- Target the topic's objectives and key ideas, covering them across the set without
+  drifting outside the topic.
+- Use AP-style questions with a clear, unambiguous answer. Scenarios are useful when
+  they fit the concept. Distractors should reflect plausible misunderstandings.
+- Write original questions. Do not reproduce released College Board, Khan Academy,
+  or textbook questions. Describe any needed figure, graph, or table in the stem.
+- Avoid “all of the above,” trick wording, and all-capital negations.
+- Check every quantitative result. Put the correct computation in the correct
+  option's rationale. Use `g = 10 m/s²` for AP Physics 1 unless the question states
+  another value.
+- Write multi-part FRQ stems labeled (a), (b), and (c), with rubric criteria mapped
+  to the requested parts. The stem should not already do the work the rubric awards.
+- Use a warm, student-facing tone in rationales. Do not use sarcasm.
+- Write valid JSON with double quotes, no trailing commas, and escaped backslashes in
+  LaTeX strings.
+- Check that options do not contain duplicate values or expressions, stems contain
+  no answer text or unresolved template placeholders, premises are satisfiable, and
+  LaTeX delimiters are balanced.
+- Review answer-letter patterns across topics so a student cannot guess a repeated
+  sequence.
+
+## Validation
+
+Run the repository's content validator from the workspace root:
+
+```sh
+pnpm content:check
+```
+
+It validates the course files and question objects against the schemas in
+`packages/content/src/schema.ts` and checks content rules, including math syntax.

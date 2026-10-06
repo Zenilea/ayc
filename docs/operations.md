@@ -61,21 +61,34 @@ pnpm curate:videos -- --course psychology
 
 The file is created with mode `0600`; keep it private and do not enable shell tracing while sourcing it.
 
-| Key                              | Purpose                                                                      | Default                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `AUTH_MODE`                      | Authentication mode; Tailscale mode trusts the proxy login header            | `tailscale`                                                                 |
-| `AYC_OWNER_EMAIL`                | Owner email allowed by the Tailscale auth middleware                         | Empty; set before use                                                       |
-| `AYC_DATA_DIR`                   | PGlite database directory (database files live under `pg/`)                  | `~/.local/share/ayc`                                                        |
-| `YOUTUBE_API_KEY`                | YouTube Data API v3 key exported from this env file for `pnpm curate:videos` | Empty; discovery exits with code 2 until set                                |
-| `PORT`                           | Local web listener port for the production LaunchAgent                       | `8790`                                                                      |
-| `AYC_VAULT_DIR`                  | Optional Obsidian vault root for nightly docs sync                           | Empty; sync is skipped                                                      |
-| `AYC_PUBLIC_URL`                 | Public smoke-check URL                                                       | `https://<magicdns>:8443` placeholder; replace with the Mini's MagicDNS URL |
-| `AYC_TUTOR_PROVIDER`             | Tutor engine                                                                 | `gemini`; set `chatgpt` to use the local bridge                             |
-| `AYC_GCP_PROJECT`                | Vertex AI project                                                            | ADC `quota_project_id`; set explicitly when absent                          |
-| `AYC_GCP_LOCATION`               | Vertex AI location                                                           | `global`                                                                    |
-| `AYC_GEMINI_MODEL`               | Gemini model                                                                 | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md`  |
-| `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path                                                                | `~/.config/gcloud/application_default_credentials.json`                     |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | Tutor upstream timeout                                                       | `120000` milliseconds                                                       |
+| Key                              | Purpose                                                                                   | Default                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `AUTH_MODE`                      | Authentication mode; Tailscale mode trusts the proxy login header                         | `tailscale`                                                                     |
+| `AYC_OWNER_EMAIL`                | Owner email allowed by the Tailscale auth middleware                                      | Empty; set before use                                                           |
+| `AYC_DATA_DIR`                   | PGlite database directory (database files live under `pg/`)                               | `~/.local/share/ayc`                                                            |
+| `AYC_BACKUP_DIR`                 | Scheduled backup directory                                                                | `~/ayc-backups`                                                                 |
+| `YOUTUBE_API_KEY`                | YouTube Data API v3 key exported from this env file for `pnpm curate:videos`              | Empty; discovery exits with code 2 until set                                    |
+| `PORT`                           | Local web listener port for the production LaunchAgent                                    | `8790`                                                                          |
+| `AYC_VAULT_DIR`                  | Optional Obsidian vault root for nightly docs sync                                        | Empty; sync is skipped                                                          |
+| `AYC_PUBLIC_URL`                 | Public smoke-check URL and the sole non-loopback hostname allowed by the web request gate | `https://<magicdns>:8443` placeholder; replace with the Mini's exact public URL |
+| `AYC_TUTOR_PROVIDER`             | Tutor engine                                                                              | `gemini`; set `chatgpt` to use the local bridge                                 |
+| `AYC_TUTOR_SECRET`               | Shared secret between web app and tutor bridge                                            | Generated by install if unset or shorter than 32 characters                     |
+| `AYC_TUTOR_CLIENT_ID`            | ChatGPT OAuth client id for the bridge                                                    | Empty until configured; only needed for the ChatGPT provider                    |
+| `AYC_BRIDGE_URL`                 | URL the web app uses for the bridge                                                       | `http://127.0.0.1:8791`                                                         |
+| `AYC_BRIDGE_API_PORT`            | Tutor bridge API listener                                                                 | `8791`                                                                          |
+| `AYC_BRIDGE_LOGIN_PORT`          | Tutor bridge OAuth callback listener                                                      | `8792`                                                                          |
+| `AYC_TUTOR_TOKEN_PATH`           | Bridge OAuth token file                                                                   | `~/.config/ayc/tutor.json`                                                      |
+| `AYC_GCP_PROJECT`                | Vertex AI project                                                                         | ADC `quota_project_id`; set explicitly when absent                              |
+| `AYC_GCP_LOCATION`               | Vertex AI location                                                                        | `global`                                                                        |
+| `AYC_GEMINI_MODEL`               | Gemini model                                                                              | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md`      |
+| `AYC_GRADER_MODEL`               | Optional FRQ grader model override                                                        | Unset; follows `AYC_GEMINI_MODEL` (default `gemini-3.8-flash`)                  |
+| `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path                                                                             | `~/.config/gcloud/application_default_credentials.json`                         |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | Tutor upstream timeout                                                                    | `120000` milliseconds                                                           |
+
+FRQ grading runs on Vertex AI only when the resolved tutor provider is Gemini. The
+same ADC credentials and project settings are used for tutoring and grading. The
+grader permits up to 40 new AI grades per user in a rolling 24-hour period. See
+[`tutor.md`](tutor.md#ai-grading) for grader behavior and model selection.
 
 Gemini uses server-side Application Default Credentials. Run `gcloud auth
 application-default login` once on the host; Vertex AI usage is billed to the
@@ -96,6 +109,16 @@ bash scripts/setup.sh --https
 ```
 
 The publish command is `tailscale serve --bg --https=8443 http://127.0.0.1:8790`. It does not modify ports `80` or `443`.
+
+The database package applies pending migrations when the web app opens PGlite. On
+deploy, every migration in `packages/db/migrations` not yet recorded as applied in
+the database migration journal is applied in order before the application uses the
+database. The migrations from `0006_mock_exams.sql` through
+`0012_flashcard_first_reviewed.sql` form the current schema upgrade set; ship them
+together with the matching app code and allow startup to apply them. Do not apply an
+individual file by hand or skip a file. Check
+the ordered migration journal at `packages/db/migrations/meta/_journal.json` when
+reviewing a future upgrade.
 
 ## Checks and backup
 
@@ -125,18 +148,28 @@ named `pg.pre-restore-<UTC timestamp>` before the staged database is installed.
 
 ## Ports
 
-| Port        | Service                        | Binding/publication                               |
-| ----------- | ------------------------------ | ------------------------------------------------- |
-| `8790`      | AYC production web             | `127.0.0.1` only; reserved for the LaunchAgent    |
-| `8795`      | AYC development and Playwright | `127.0.0.1` only; never reused by Playwright      |
-| `8791`      | Tutor bridge API               | `127.0.0.1` only                                  |
-| `8792`      | Tutor bridge login             | `127.0.0.1` only; forward from the owner's laptop |
-| `8443`      | Public AYC HTTPS               | Tailscale Serve to `127.0.0.1:8790`               |
-| `80`, `443` | Another app on this node       | Leave unchanged                                   |
+| Port        | Service                        | Binding/publication                                     |
+| ----------- | ------------------------------ | ------------------------------------------------------- |
+| `8790`      | AYC production web             | `127.0.0.1` only; reserved for the LaunchAgent          |
+| `8795`      | AYC development and Playwright | `127.0.0.1` only; Playwright starts its own server here |
+| `8791`      | Tutor bridge API               | `127.0.0.1` only                                        |
+| `8792`      | Tutor bridge login             | `127.0.0.1` only; forward from the owner's laptop       |
+| `8443`      | Public AYC HTTPS               | Tailscale Serve to `127.0.0.1:8790`                     |
+| `80`, `443` | Another app on this node       | Leave unchanged                                         |
 
-`pnpm dev` defaults to port `8795`; Playwright starts its own server on `8795` and always disables server reuse. Keep `8790` for the production LaunchAgent only.
+`pnpm dev` defaults to port `8795`; Playwright starts its own server on `8795` and
+does not reuse an existing server. The Playwright Tailscale-auth project also starts
+a built standalone server on port `8796`. Keep `8790` for the production LaunchAgent
+only.
 
 ## Troubleshooting
+
+If the Tailscale site returns HTTP `421 Misdirected Request`, check
+`AYC_PUBLIC_URL` in `~/.config/ayc/ayc.env`. Its hostname must match the public
+request Host exactly; a missing or incorrect value blocks all requests through
+Tailscale. The request gate allows loopback hostnames for local access and does not
+allow other `*.ts.net` names. After correcting the value, restart `ai.ayc.web` so
+`scripts/run-web.sh` loads the updated environment.
 
 The standalone Next.js process may be named `next-server`, so `pkill -f server.js` may not find it. To identify the process listening on the production port, run:
 

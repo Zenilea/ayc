@@ -36,7 +36,7 @@ pass from reintroducing it.
 - Glass-morphism cards: no `backdrop-blur` over translucent fills. Use the paper
   surface with a border and a soft shadow. (The sticky app header is the one
   existing `backdrop-blur`; it is a fixed nav bar, not a card.)
-- Low-contrast dark mode. AWC ships light-only. If dark mode is ever added it
+- Low-contrast dark mode. AYC ships light-only. If dark mode is ever added it
   must meet contrast on its own terms, not by dimming the light palette.
 - Grain or noise texture overlays.
 
