@@ -85,12 +85,12 @@
   }
 
   @media (max-width: 1023px) {
-    /* Keep keyboard focus and browser scrolls above the fixed exam controls. */
-    html:has([data-exam-hydrated='true']) {
+    /* Reserve footer clearance from the server render so first focus scrolls see it. */
+    html:has([data-exam-hydrated]) {
       scroll-padding-bottom: var(--mock-exam-mobile-controls-height);
     }
 
-    [data-exam-hydrated='true'].grid {
+    [data-exam-hydrated].grid {
       padding-bottom: var(--mock-exam-mobile-controls-height);
     }
   }

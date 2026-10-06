@@ -215,7 +215,10 @@ export default async function HomePage() {
           />
         </div>
       </section>
-      <details className="home-secondary rounded-panel border border-line bg-paper p-4">
+      <details
+        aria-label="More for today"
+        className="home-secondary rounded-panel border border-line bg-paper p-4"
+      >
         <summary className="min-h-11 cursor-pointer font-display text-lg font-extrabold">
           More for today
         </summary>
