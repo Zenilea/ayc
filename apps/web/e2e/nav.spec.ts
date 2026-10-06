@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'nav@e2e.test' } });
@@ -8,7 +9,7 @@ const disclaimer =
   'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.';
 
 test('Today shows the study dashboard and shared footer', async ({ page }) => {
-  await page.goto('/');
+  await gotoReady(page, '/');
   await expect(
     page.getByRole('heading', { name: 'Today', exact: true }),
   ).toBeVisible();
@@ -38,7 +39,7 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
 });
 
 test('walks from home through psychology to practice', async ({ page }) => {
-  await page.goto('/');
+  await gotoReady(page, '/');
   const psychologyCard = page
     .getByRole('region', { name: 'Your courses' })
     .getByRole('link', {
@@ -84,9 +85,9 @@ test('all 31 course units have a welcoming unit page', async ({ page }) => {
     ['psychology', 5],
   ] as const;
   for (const [slug, count] of courses) {
-    await page.goto(`/c/${slug}`);
+    await gotoReady(page, `/c/${slug}`);
     await expect(page.locator('ol li')).toHaveCount(count);
-    await page.goto(`/c/${slug}/u/1`);
+    await gotoReady(page, `/c/${slug}/u/1`);
     await expect(
       page
         .getByRole('heading', {
@@ -105,7 +106,7 @@ test('all 31 course units have a welcoming unit page', async ({ page }) => {
 
 test('supports reduced motion for progress rings', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await gotoReady(page, '/');
   await expect(
     page.locator('[role="img"][aria-label*="mastery"]').first(),
   ).toHaveAttribute('data-reduced-motion', 'true');
@@ -123,7 +124,7 @@ test('key learning pages fit mobile and desktop viewports', async ({
       '/c/psychology/u/1/t/1.1',
       '/c/psychology/u/1/t/1.1/practice',
     ]) {
-      await page.goto(path);
+      await gotoReady(page, path);
       const documentWidth = await page.evaluate(
         () => document.documentElement.scrollWidth,
       );
@@ -152,7 +153,7 @@ test('every page has no serious or critical axe violations', async ({
     '/c/psychology/u/1/t/1.1/practice',
   ];
   for (const path of paths) {
-    await page.goto(path);
+    await gotoReady(page, path);
     const results = await new AxeBuilder({ page }).analyze();
     const seriousOrCritical = results.violations.filter((violation) =>
       ['serious', 'critical'].includes(violation.impact ?? ''),

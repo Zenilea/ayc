@@ -8,6 +8,30 @@ import { Button } from './ui/button';
 
 export type StudyCard = { id: string; front: string; back: string };
 
+export function flashcardKeyboardAction(
+  key: {
+    code: string;
+    key: string;
+    altKey: boolean;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    targetTagName?: string;
+  },
+  flipped: boolean,
+): 'flip' | 'again' | 'good' | null {
+  if (
+    key.altKey ||
+    key.ctrlKey ||
+    key.metaKey ||
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(key.targetTagName ?? '')
+  )
+    return null;
+  if (key.code === 'Space' && !flipped) return 'flip';
+  if (key.key === '1' && flipped) return 'again';
+  if (key.key === '2' && flipped) return 'good';
+  return null;
+}
+
 export function FlashcardStudy({
   course,
   cards,
@@ -63,19 +87,23 @@ export function FlashcardStudy({
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        (event.target instanceof HTMLElement &&
-          ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName))
-      )
-        return;
-      if (event.code === 'Space' && !flipped) {
+      const action = flashcardKeyboardAction(
+        {
+          code: event.code,
+          key: event.key,
+          altKey: event.altKey,
+          ctrlKey: event.ctrlKey,
+          metaKey: event.metaKey,
+          targetTagName:
+            event.target instanceof HTMLElement ? event.target.tagName : '',
+        },
+        flipped,
+      );
+      if (action === 'flip') {
         event.preventDefault();
         flip();
-      } else if (event.key === '1' && flipped) void rate('again');
-      else if (event.key === '2' && flipped) void rate('good');
+      } else if (action === 'again') void rate('again');
+      else if (action === 'good') void rate('good');
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);

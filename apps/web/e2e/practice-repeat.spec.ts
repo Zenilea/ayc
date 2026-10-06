@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 test.use({
   extraHTTPHeaders: { 'x-ayc-dev-user': 'practice-repeat@e2e.test' },
@@ -8,8 +8,8 @@ test.use({
 test('practice can be repeated with shuffled options while saved attempts remain', async ({
   page,
 }) => {
-  await page.goto('/c/psychology/u/1/t/1.1/practice');
-  const set = page.locator('[data-hydrated="true"]');
+  await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
+  const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
   const question = set.locator('article').first();
   const originalOrder = await question
@@ -63,8 +63,8 @@ test('practice can be repeated with shuffled options while saved attempts remain
     .getAttribute('value');
   expect(savedOption).toBeTruthy();
   await expect(page.getByText('1 answered')).toBeVisible();
-  await page.reload();
-  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+  await reloadReady(page);
+  await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
   await expect(page.getByText('1 answered')).toBeVisible();
   await expect(
     page.locator('article').first().locator('[data-option-letter]'),
@@ -92,8 +92,8 @@ test('practice can be repeated with shuffled options while saved attempts remain
 test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
   page,
 }) => {
-  await page.goto('/c/psychology/u/2/t/2.1/practice');
-  const set = page.locator('[data-hydrated="true"]');
+  await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
+  const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
   await set.getByLabel('One question at a time').check();
   await set.getByLabel('1-4 answer shortcuts').check();

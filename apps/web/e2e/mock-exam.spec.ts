@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoReady, reloadReady } from './helpers';
 
 test.use({
   extraHTTPHeaders: {
@@ -8,7 +9,7 @@ test.use({
 });
 
 test('takes and reviews a short mock exam', async ({ page }) => {
-  await page.goto('/c/biology/mock-exam');
+  await gotoReady(page, '/c/biology/mock-exam');
   const startHalf = page.getByRole('button', { name: /Start half/ });
   await expect(
     page.locator('[data-exam-launcher-hydrated="true"]'),
@@ -32,7 +33,7 @@ test('takes and reviews a short mock exam', async ({ page }) => {
   );
   await page.getByRole('button', { name: 'Flag for review' }).click();
   expect((await flagSaved).ok()).toBe(true);
-  await page.reload();
+  await reloadReady(page);
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Flagged for review', exact: true }),

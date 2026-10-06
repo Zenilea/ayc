@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'flashcards@e2e.test' } });
 
@@ -16,7 +17,7 @@ async function revealAfterHydration(
 test('topic flashcards flip, rate, finish, and repeat only cards still being learned', async ({
   page,
 }) => {
-  await page.goto('/c/biology/u/1/t/1.1');
+  await gotoReady(page, '/c/biology/u/1/t/1.1');
   await page.getByRole('link', { name: 'Flashcards (6)' }).click();
   await expect(page.locator('[data-flashcards-hydrated="true"]')).toBeVisible();
   await expect(page.getByText('Card 1 of 6')).toBeVisible();
@@ -49,7 +50,7 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
 test('the Space and 2 keys flip and rate a card, and course page shows the due count', async ({
   page,
 }) => {
-  await page.goto('/c/biology/u/1/t/1.2/flashcards');
+  await gotoReady(page, '/c/biology/u/1/t/1.2/flashcards');
   await revealAfterHydration(
     page,
     'Carbon can form four covalent bonds, allowing stable chains and varied molecular structures.',
@@ -57,7 +58,7 @@ test('the Space and 2 keys flip and rate a card, and course page shows the due c
   );
   await page.keyboard.press('2');
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
-  await page.goto('/c/biology');
+  await gotoReady(page, '/c/biology');
   await expect(page.getByRole('heading', { name: 'Flashcards' })).toBeVisible();
   await expect(page.getByText(/\d+ new today · \d+ due/)).toBeVisible();
   await expect(

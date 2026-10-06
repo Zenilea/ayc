@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 // Runs only in the `tailscale` project: the production build with AUTH_MODE=tailscale. The
 // owner is identified purely by the Tailscale-User-Login header, which is how production works.
@@ -27,7 +27,7 @@ function url(topic: string) {
 
 /** Answers the first multiple-choice item wrongly, so the question is queued for review. */
 async function missFirst(page: import('@playwright/test').Page, topic: string) {
-  await page.goto(`${url(topic)}/practice`);
+  await gotoReady(page, `${url(topic)}/practice`);
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const wrong = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
@@ -79,13 +79,13 @@ test.describe('as the owner', () => {
     // Every read here used to resolve to an empty user in production while writes used the owner.
     await missFirst(page, '5.1');
 
-    await page.reload();
+    await reloadReady(page);
     const item = page.locator('article').first();
     await expect(page.getByText('1 answered')).toBeVisible();
     // The chosen answer is locked, which only happens when it is restored from the database.
     await expect(item.getByRole('radio').first()).toBeDisabled();
 
-    await page.goto('/me');
+    await gotoReady(page, '/me');
     await expect(
       page.getByRole('heading', { name: 'My learning' }),
     ).toBeVisible();
@@ -94,7 +94,7 @@ test.describe('as the owner', () => {
       '1',
     );
 
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     await expect(
       page.getByText('The next question is due tomorrow.').first(),
     ).toBeVisible();
@@ -103,7 +103,7 @@ test.describe('as the owner', () => {
     ).not.toContainText('0');
     await expect(page.getByText('Your queue is empty')).toHaveCount(0);
 
-    await page.goto('/');
+    await gotoReady(page, '/');
     await expect(
       page.getByRole('link', { name: /Keep practising/ }),
     ).toBeVisible();

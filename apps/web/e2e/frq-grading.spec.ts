@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'frq-grading@e2e.test' } });
 
@@ -17,7 +17,7 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   page,
 }) => {
   const url = '/c/psychology/u/1/t/1.1/practice';
-  await page.goto(url);
+  await gotoReady(page, url);
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -31,7 +31,7 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   await frq.getByRole('button', { name: 'Grade my answer' }).click();
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
   await expectGrade(frq);
-  await page.reload();
+  await reloadReady(page);
   const restored = page
     .locator('article')
     .filter({ has: page.locator('textarea') })

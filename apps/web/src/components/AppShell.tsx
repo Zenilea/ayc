@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Course } from '@ayc/content';
+import { HydrationMarker } from './HydrationMarker';
 
 export function AppShell({
   courses,
@@ -10,6 +11,7 @@ export function AppShell({
 }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <HydrationMarker />
       <a
         href="#main"
         className="sr-only z-50 rounded-control bg-paper p-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"

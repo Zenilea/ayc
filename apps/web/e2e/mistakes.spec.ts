@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'mistakes@e2e.test' } });
 
@@ -13,30 +13,14 @@ type Mcq = {
   options?: { key: string; text: string; rationale: string }[];
 };
 
-async function saveAfterHydration(
+async function saveAfterReady(
   page: import('@playwright/test').Page,
   radio: import('@playwright/test').Locator,
   reveal: import('@playwright/test').Locator,
 ) {
-  // Keep response waits short while toPass retries. Once React has picked the answer,
-  // the radio is checked and disabled, so a retry waits for the reveal instead of saving twice.
-  page.setDefaultTimeout(1_000);
-  try {
-    await expect(async () => {
-      if (await reveal.isVisible().catch(() => false)) return;
-      const wasPicked =
-        (await radio.isChecked().catch(() => false)) &&
-        (await radio.isDisabled().catch(() => false));
-      if (wasPicked) {
-        await expect(reveal).toBeVisible({ timeout: 1_000 });
-        return;
-      }
-      await saveAfter(page, () => radio.check({ timeout: 1_000 }));
-      await expect(reveal).toBeVisible({ timeout: 1_000 });
-    }).toPass({ timeout: 15_000 });
-  } finally {
-    page.setDefaultTimeout(30_000);
-  }
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  await saveAfter(page, () => radio.check());
+  await expect(reveal).toBeVisible();
 }
 
 test('a missed question can be retried from the notebook and drops off after a correct save', async ({
@@ -55,7 +39,7 @@ test('a missed question can be retried from the notebook and drops off after a c
     (option) => option.key !== question.answer,
   )!.key;
 
-  await page.goto('/c/biology/u/1/t/1.1/practice');
+  await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
   const practiceQuestion = page
     .locator('article')
     .filter({ hasText: question.stem })
@@ -64,12 +48,12 @@ test('a missed question can be retried from the notebook and drops off after a c
     `Not quite. The answer is ${question.answer}. Read the notes above, then try the next one.`,
     { exact: true },
   );
-  await saveAfterHydration(
+  await saveAfterReady(
     page,
     practiceQuestion.locator(`input[type="radio"][value="${wrongKey}"]`),
     wrongReveal,
   );
-  await page.goto('/me/mistakes');
+  await gotoReady(page, '/me/mistakes');
   const retry = page
     .locator('article')
     .filter({ hasText: question.stem })
@@ -79,12 +63,12 @@ test('a missed question can be retried from the notebook and drops off after a c
     'Correct. Read the notes above, then carry on.',
     { exact: true },
   );
-  await saveAfterHydration(
+  await saveAfterReady(
     page,
     retry.locator(`input[type="radio"][value="${question.answer}"]`),
     correctReveal,
   );
-  await page.reload();
+  await reloadReady(page);
   await expect(
     page.locator('article').filter({ hasText: question.stem }),
   ).toHaveCount(0);

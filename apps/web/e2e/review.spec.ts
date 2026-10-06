@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
@@ -37,8 +37,8 @@ async function answerFirst(
   topic: string,
   right: boolean,
 ) {
-  await page.goto(`${url(topic)}/practice`);
-  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+  await gotoReady(page, `${url(topic)}/practice`);
+  await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const pick = right
     ? key
@@ -65,7 +65,7 @@ async function queuedCount(
 }
 
 test('the review queue starts empty', async ({ page }) => {
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   await expect(
     page.getByRole('heading', { name: 'Review', exact: true }),
   ).toBeVisible();
@@ -78,12 +78,12 @@ test('the review queue starts empty', async ({ page }) => {
 test('a question answered correctly never joins the queue', async ({
   page,
 }) => {
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   const before = await queuedCount(page);
 
   await answerFirst(page, '1.1', true);
 
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   expect(await queuedCount(page)).toBe(before);
 });
 
@@ -93,7 +93,7 @@ test('a missed question is scheduled for tomorrow, not shown as due now', async 
   // This is the queue's central promise: a question you got wrong comes back tomorrow.
   await answerFirst(page, '1.2', false);
 
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   await expect(
     page.getByText('The next question is due tomorrow.').first(),
   ).toBeVisible();
@@ -107,11 +107,11 @@ test('a missed question is counted in the queue and links back to its topic', as
 }) => {
   await answerFirst(page, '2.4', false);
 
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   await expect(
     page.getByText('The next question is due tomorrow.').first(),
   ).toBeVisible();
-  await page.goto('/c/psychology/u/2/t/2.4/practice');
+  await gotoReady(page, '/c/psychology/u/2/t/2.4/practice');
   await expect(
     page.getByRole('heading', { name: 'Your practice set' }),
   ).toBeVisible();
@@ -152,11 +152,11 @@ test.describe('answering a due card', () => {
   }) => {
     await answerFirst(page, '1.1', false);
 
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     await expect(page.getByText('Nothing is due right now')).toBeVisible();
 
     await advance(page);
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     await expect(
       page.getByRole('heading', { name: 'Ready now (1)' }),
     ).toBeVisible();
@@ -193,11 +193,11 @@ test.describe('a repeated miss', () => {
     page,
   }) => {
     await answerFirst(page, '3.1', false);
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     expect(await queuedCount(page)).toBe(1);
 
     await advance(page);
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     const { question, card } = await dueCard(page, '3.1');
     await expect(card).toBeVisible();
     await expect(card.locator('[data-option-letter]')).toHaveText([
@@ -238,7 +238,7 @@ test.describe('the unit ring', () => {
   test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review-ring@e2e.test' } });
 
   async function ringLabel(page: import('@playwright/test').Page) {
-    await page.goto('/c/psychology');
+    await gotoReady(page, '/c/psychology');
     return await page
       .getByRole('img', { name: /^Unit 1 mastery/ })
       .getAttribute('aria-label');
@@ -270,8 +270,8 @@ test.describe('a failed save', () => {
     await page.route('**/api/attempts', (route) =>
       route.fulfill({ status: 500, body: 'nope' }),
     );
-    await page.goto('/c/psychology/u/2/t/2.1/practice');
-    await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+    await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
+    await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
     const key = (await bank('2.1')).find(
       (item) => item.kind === 'mcq',
     )!.answer!;
@@ -296,7 +296,7 @@ test.describe('a failed save', () => {
     await expect(page.getByText('1 answered')).toBeVisible();
 
     // The retried answer really was recorded: a reload restores it as answered.
-    await page.reload();
+    await reloadReady(page);
     await expect(
       page.locator('article').first().locator(`input[value="${key}"]`),
     ).toBeChecked();
@@ -307,7 +307,7 @@ test('the review page has no serious or critical axe violations', async ({
   page,
 }) => {
   await answerFirst(page, '4.2', false);
-  await page.goto('/review');
+  await gotoReady(page, '/review');
   const results = await new AxeBuilder({ page }).analyze();
   const seriousOrCritical = results.violations.filter((violation) =>
     ['serious', 'critical'].includes(violation.impact ?? ''),
@@ -321,7 +321,7 @@ test.describe('the review page with a card ready', () => {
   test('has no serious or critical axe violations', async ({ page }) => {
     await answerFirst(page, '4.1', false);
     await advance(page);
-    await page.goto('/review');
+    await gotoReady(page, '/review');
     await expect(
       page.getByRole('heading', { name: 'Ready now (1)' }),
     ).toBeVisible();

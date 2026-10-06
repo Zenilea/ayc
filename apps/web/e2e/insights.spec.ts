@@ -1,23 +1,23 @@
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'insights@e2e.test' } });
 
 test('an answer appears in insights, the four-course plan, and topic search', async ({
   page,
 }) => {
-  await page.goto('/c/psychology/u/1/t/1.1/practice');
+  await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
   const firstQuestion = page.locator('article').first();
   await saveAfter(page, () => firstQuestion.getByRole('radio').first().check());
 
-  await page.goto('/me');
+  await gotoReady(page, '/me');
   await expect(page.getByRole('heading', { name: 'Accuracy' })).toBeVisible();
   await expect(page.getByText(/\d\/1 correct \(\d+%\)/).first()).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Practise these next' }),
   ).toBeVisible();
 
-  await page.goto('/plan');
+  await gotoReady(page, '/plan');
   await expect(page.getByRole('heading', { name: 'Study plan' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Today', exact: true }),

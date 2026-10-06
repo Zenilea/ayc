@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'curation@e2e.test' } });
@@ -14,7 +15,7 @@ test('owner can approve a candidate and flag it from its topic page', async ({
   });
   expect(seeded.ok()).toBeTruthy();
   const candidate = (await seeded.json()) as { youtubeId: string };
-  await page.goto('/curate');
+  await gotoReady(page, '/curate');
   await expect(
     page.getByRole('heading', { name: 'Curate videos' }),
   ).toBeVisible();
@@ -24,7 +25,7 @@ test('owner can approve a candidate and flag it from its topic page', async ({
     .getByRole('button', { name: /Approve/ })
     .click();
   await expect(page.getByText('Nothing waiting for review')).toBeVisible();
-  await page.goto('/c/biology/u/1/t/1.1');
+  await gotoReady(page, '/c/biology/u/1/t/1.1');
   await expect(page.getByRole('heading', { name: 'Video' })).toBeVisible();
   await page
     .getByRole('link', { name: 'Something off with this video?' })
@@ -37,11 +38,11 @@ test('manual add approves a video immediately', async ({ page }) => {
     route.abort(),
   );
   const manualId = crypto.randomUUID().replaceAll('-', '').slice(0, 11);
-  await page.goto('/curate');
+  await gotoReady(page, '/curate');
   await page.getByRole('combobox', { name: 'Course' }).selectOption('biology');
   await page.getByRole('combobox', { name: 'Topic' }).selectOption('1.1');
   await page.getByRole('textbox', { name: 'YouTube URL or ID' }).fill(manualId);
   await page.getByRole('button', { name: 'Add approved video' }).click();
-  await page.goto('/c/biology/u/1/t/1.1');
+  await gotoReady(page, '/c/biology/u/1/t/1.1');
   await expect(page.getByRole('heading', { name: 'Video' })).toBeVisible();
 });

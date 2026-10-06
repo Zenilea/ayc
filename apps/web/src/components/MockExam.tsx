@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { mockExamTimeWarning, remainingMockTime } from '@/lib/mock-exam-time';
+import {
+  mockExamTimeWarning,
+  remainingMockTime,
+  shouldAutoSubmitMockExam,
+} from '@/lib/mock-exam-time';
 import { Button } from './ui/button';
 
 type Question = {
@@ -276,7 +280,7 @@ export function MockExamTaker({
   }, [course, exam.id, router]);
 
   useEffect(() => {
-    if (exam.deadlineAt && remaining === 0) void submit();
+    if (shouldAutoSubmitMockExam(exam.deadlineAt, remaining)) void submit();
   }, [remaining, exam.deadlineAt, submit]);
 
   const openSubmitDialog = () => dialog.current?.showModal();

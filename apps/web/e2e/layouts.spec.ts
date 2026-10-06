@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { saveAfter } from './helpers';
+import { gotoReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'layouts@e2e.test' } });
 
 test('unit test and course challenge URLs open their launchers cold', async ({
   page,
 }) => {
-  await page.goto('/c/biology/mock-exam?kind=unit&unit=1');
+  await gotoReady(page, '/c/biology/mock-exam?kind=unit&unit=1');
   await expect(
     page.getByRole('heading', { name: 'Unit 1 test' }),
   ).toBeVisible();
@@ -16,7 +16,7 @@ test('unit test and course challenge URLs open their launchers cold', async ({
     page.getByRole('button', { name: 'Start unit test' }),
   ).toBeVisible();
 
-  await page.goto('/c/biology/mock-exam?kind=challenge');
+  await gotoReady(page, '/c/biology/mock-exam?kind=challenge');
   await expect(
     page.getByRole('heading', { name: 'Biology course challenge' }),
   ).toBeVisible();
@@ -28,7 +28,7 @@ test('unit test and course challenge URLs open their launchers cold', async ({
 test('biology 1.1 has a lesson and a concealed worked solution', async ({
   page,
 }) => {
-  await page.goto('/c/biology/u/1/t/1.1');
+  await gotoReady(page, '/c/biology/u/1/t/1.1');
   await expect(page.getByRole('heading', { name: 'Lesson' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Worked example' }),
@@ -43,7 +43,7 @@ test('Physics 1 topic 3.3 shows solution paragraphs without mobile overflow', as
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/c/physics-1/u/3/t/3.3');
+  await gotoReady(page, '/c/physics-1/u/3/t/3.3');
   await expect(page.getByRole('heading', { name: 'Lesson' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Worked example' }),
@@ -61,7 +61,7 @@ test('Physics 1 topic 3.3 shows solution paragraphs without mobile overflow', as
 });
 
 test('unknown pages use the branded recovery page', async ({ page }) => {
-  await page.goto('/this-page-does-not-exist');
+  await gotoReady(page, '/this-page-does-not-exist');
   await expect(
     page.getByRole('heading', { name: 'We couldn’t find that page' }),
   ).toBeVisible();
@@ -75,7 +75,7 @@ test('mobile header keeps navigation and search on one row', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await gotoReady(page, '/');
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
   ).toBeVisible();
@@ -116,7 +116,7 @@ test('mastering a topic raises the course card mastery ring', async ({
   if (questions.length === 0)
     throw new Error('Biology 1.1 needs keyed MCQs for the mastery test.');
 
-  await page.goto('/c/biology/u/1/t/1.1/practice');
+  await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
   for (const question of questions) {
     const article = page.locator('article').filter({ hasText: question.stem });
     const correctIndex = question.options.findIndex(
@@ -130,7 +130,7 @@ test('mastering a topic raises the course card mastery ring', async ({
       article.getByText('Correct. Read the notes above, then carry on.'),
     ).toBeVisible();
   }
-  await page.goto('/');
+  await gotoReady(page, '/');
   await expect(
     page.getByRole('img', { name: /AP Biology mastery: [1-9]\d*%/ }),
   ).toBeVisible();

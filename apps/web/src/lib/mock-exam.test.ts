@@ -13,6 +13,7 @@ import {
   mockExamExpired,
   mockExamTimeWarning,
   remainingMockTime,
+  shouldAutoSubmitMockExam,
 } from './mock-exam-time';
 
 const units: Unit[] = [
@@ -135,6 +136,8 @@ describe('mock exam allocation and scoring', () => {
     expect(acceptsMockAnswer(deadline, deadline.getTime() + 30_001)).toBe(
       false,
     );
+    expect(mockExamExpired(deadline, deadline.getTime() + 30_000)).toBe(false);
+    expect(mockExamExpired(deadline, deadline.getTime() + 30_001)).toBe(true);
   });
   it('announces five and one minute warnings once at their thresholds', () => {
     const announced = new Set<number>();
@@ -157,6 +160,11 @@ describe('mock exam allocation and scoring', () => {
   it('does not expire untimed tests', () => {
     expect(mockExamExpired(null, Number.MAX_SAFE_INTEGER)).toBe(false);
     expect(acceptsMockAnswer(null, Number.MAX_SAFE_INTEGER)).toBe(true);
+  });
+  it('auto-submits timed exams at expiry, but leaves untimed exams open', () => {
+    expect(shouldAutoSubmitMockExam('2026-10-05T12:00:00Z', 0)).toBe(true);
+    expect(shouldAutoSubmitMockExam('2026-10-05T12:00:00Z', 1)).toBe(false);
+    expect(shouldAutoSubmitMockExam(null, 0)).toBe(false);
   });
   it('ignores dev question count overrides in production', () => {
     vi.stubEnv('NODE_ENV', 'production');

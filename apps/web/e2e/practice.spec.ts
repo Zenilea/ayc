@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, reloadReady, saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'practice@e2e.test' } });
@@ -39,8 +39,8 @@ async function openPractice(
   page: import('@playwright/test').Page,
   topic: string,
 ) {
-  await page.goto(url(topic));
-  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+  await gotoReady(page, url(topic));
+  await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
 }
 
 test('a practice page renders the bank with eight multiple-choice and two free-response items', async ({
@@ -142,7 +142,7 @@ test('an answer persists across a reload with its own choice and rationale', asy
     ),
   ).toBeVisible();
 
-  await page.reload();
+  await reloadReady(page);
   await expect(page.getByText('1 answered')).toBeVisible();
   await expect(page.getByRole('progressbar')).toHaveAttribute(
     'aria-valuenow',
@@ -219,7 +219,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
     frq.getByRole('button', { name: 'Save and check later' }).click(),
   );
 
-  await page.reload();
+  await reloadReady(page);
   const reloaded = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -246,7 +246,7 @@ test('a student can report a question in place', async ({ page }) => {
 
 test('a question report recovers from a network error', async ({ page }) => {
   await openPractice(page, '2.2');
-  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+  await expect(page.locator('main [data-hydrated="true"]')).toBeVisible();
   await page.route('**/api/flags', (route) => route.abort());
   const firstItem = page.locator('article').first();
   await firstItem.getByRole('button', { name: 'Report a problem' }).click();
@@ -276,7 +276,7 @@ test('the topic call to action reports progress once a question is answered', as
     firstItem.getByText(/^(Correct\. Read the notes|Not quite\.)/),
   ).toBeVisible();
 
-  await page.goto(topicUrl);
+  await gotoReady(page, topicUrl);
   await expect(
     page.getByRole('link', { name: /Keep practising/ }),
   ).toBeVisible();
@@ -292,7 +292,7 @@ test('the topic call to action reports progress once a question is answered', as
 test('an untouched topic still invites the student to start', async ({
   page,
 }) => {
-  await page.goto('/c/psychology/u/3/t/3.1');
+  await gotoReady(page, '/c/psychology/u/3/t/3.1');
   await expect(page.getByText('Ready to try a few?')).toBeVisible();
   await expect(
     page.getByRole('link', { name: /Practice this topic/ }),
@@ -312,7 +312,7 @@ test('a reported question reaches the curate page and can be marked handled', as
   await item.getByRole('button', { name: 'Send report' }).click();
   await expect(item.getByText('Reported. Thank you.')).toBeVisible();
 
-  await page.goto('/curate');
+  await gotoReady(page, '/curate');
   const section = page.locator('section', {
     has: page.getByRole('heading', { name: /Reported questions/ }),
   });
@@ -341,7 +341,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
   const courseUrl = '/c/psychology';
   // Other specs share this database and answer in Psychology too, so compare the
   // count before and after rather than assuming the course starts untouched.
-  await page.goto(courseUrl);
+  await gotoReady(page, courseUrl);
   const before = await page
     .getByText(/topics started|Start anywhere/)
     .first()
@@ -351,7 +351,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
   await saveAfter(page, () =>
     page.locator('article').first().getByRole('radio').first().check(),
   );
-  await page.goto(courseUrl);
+  await gotoReady(page, courseUrl);
 
   await expect(
     page.getByText(/[1-9][0-9]* of 35 topics started/),
@@ -373,7 +373,7 @@ test('the learning overview lists started courses and keeps the rest reachable',
     page.locator('article').first().getByRole('radio').first().check(),
   );
 
-  await page.goto('/me');
+  await gotoReady(page, '/me');
   await expect(
     page.getByRole('heading', { name: 'My learning' }),
   ).toBeVisible();
@@ -399,7 +399,7 @@ test('the home page offers a real place to resume instead of a promise', async (
     page.locator('article').first().getByRole('radio').first().check(),
   );
 
-  await page.goto('/');
+  await gotoReady(page, '/');
   const resume = page.getByRole('region', {
     name: 'Continue where you left off',
   });

@@ -15,6 +15,13 @@ export function mockExamExpired(
   return now > new Date(deadlineAt).getTime() + 30_000;
 }
 
+export function shouldAutoSubmitMockExam(
+  deadlineAt: Date | string | null,
+  remainingMs: number,
+): boolean {
+  return deadlineAt !== null && remainingMs === 0;
+}
+
 export function remainingMockTime(
   deadlineAt: Date | string | null,
   serverNow: Date | string,

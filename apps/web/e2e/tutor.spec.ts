@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'tutor@e2e.test' } });
@@ -14,7 +15,7 @@ function visibleMockReplies(page: import('@playwright/test').Page) {
 }
 
 async function openDock(page: import('@playwright/test').Page) {
-  await page.goto(topicUrl);
+  await gotoReady(page, topicUrl);
   await page.getByRole('button', { name: 'Ask the tutor' }).click();
   // The dialog heading is the topic title, so assert on the dialog itself rather than
   // hardcoding a title that the content can legitimately change.
@@ -86,7 +87,7 @@ test('switching topic starts a fresh conversation', async ({ page }) => {
   await ask(page, 'A question on this topic.');
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
 
-  await page.goto('/c/psychology/u/1/t/1.2');
+  await gotoReady(page, '/c/psychology/u/1/t/1.2');
   await page.getByRole('button', { name: 'Ask the tutor' }).click();
   await expect(page.getByLabel('Tutor conversation')).toContainText(
     'Ask about Overview of the Nervous System. The tutor can use the topic notes and your practice questions.',
@@ -149,7 +150,7 @@ test('the tutor reports which provider it is running, without naming a secret', 
 test('the tutor page has a course and topic picker with saved thread history', async ({
   page,
 }) => {
-  await page.goto('/tutor');
+  await gotoReady(page, '/tutor');
   await expect(
     page.getByRole('heading', { name: 'Tutor', level: 1 }),
   ).toBeVisible();

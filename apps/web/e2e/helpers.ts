@@ -1,5 +1,17 @@
 import { expect, type Page } from '@playwright/test';
 
+export async function gotoReady(page: Page, path: string) {
+  const response = await page.goto(path);
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  return response;
+}
+
+export async function reloadReady(page: Page) {
+  const response = await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  return response;
+}
+
 /**
  * Runs an action that saves an answer and waits for the POST /api/attempts to come back 201.
  * Feedback renders only from this response, but navigating away still needs the save to have completed.
@@ -9,12 +21,28 @@ export async function saveAfter(
   action: () => Promise<unknown>,
   expected: { urlPattern?: RegExp; status?: number } = {},
 ) {
+  const requests: string[] = [];
+  const recordRequest = (request: import('@playwright/test').Request) => {
+    if (
+      request.method() === 'POST' &&
+      (expected.urlPattern
+        ? expected.urlPattern.test(new URL(request.url()).pathname)
+        : request.url().endsWith('/api/attempts'))
+    )
+      requests.push(request.url());
+  };
+  page.on('request', recordRequest);
   const saved = page.waitForResponse(
     (r) =>
       (expected.urlPattern
         ? expected.urlPattern.test(new URL(r.url()).pathname)
         : r.url().endsWith('/api/attempts')) && r.request().method() === 'POST',
   );
-  await action();
-  expect((await saved).status()).toBe(expected.status ?? 201);
+  try {
+    await action();
+    expect((await saved).status()).toBe(expected.status ?? 201);
+    expect(requests).toHaveLength(1);
+  } finally {
+    page.off('request', recordRequest);
+  }
 }

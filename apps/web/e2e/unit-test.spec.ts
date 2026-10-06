@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 test.use({
   extraHTTPHeaders: {
@@ -10,7 +11,7 @@ test.use({
 test('takes a unit test and sees its topic report on the unit page', async ({
   page,
 }) => {
-  await page.goto('/c/biology/u/1');
+  await gotoReady(page, '/c/biology/u/1');
   const start = page.getByRole('button', { name: /Start unit test/ });
   const reportHeading = page.getByRole('heading', {
     name: 'Unit 1 test report',
@@ -55,6 +56,6 @@ test('takes a unit test and sees its topic report on the unit page', async ({
   ).toBeVisible();
   await expect(page.getByText(/too few to estimate/).first()).toBeVisible();
   await expect(page.getByText(/Estimated AP score/)).toHaveCount(0);
-  await page.goto('/c/biology/u/1');
+  await gotoReady(page, '/c/biology/u/1');
   await expect(page.getByText(/Last unit test: \d+ of 4/)).toBeVisible();
 });

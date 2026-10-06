@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { saveAfter } from './helpers';
+import { gotoReady, saveAfter } from './helpers';
 
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'progress@e2e.test' } });
@@ -8,15 +8,15 @@ test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'progress@e2e.test' } });
 test('answering a question starts a 1-day streak and counts toward the daily goal', async ({
   page,
 }) => {
-  await page.goto('/me');
+  await gotoReady(page, '/me');
   await expect(page.getByText('0 of 10 questions today')).toBeVisible();
-  await page.goto('/c/psychology/u/1/t/1.1/practice');
+  await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
   await saveAfter(page, () =>
     page.locator('article').first().getByRole('radio').first().check(),
   );
   await expect(page.getByText('1 answered')).toBeVisible();
 
-  await page.goto('/me');
+  await gotoReady(page, '/me');
   await expect(
     page.getByText('Current streak').locator('xpath=following-sibling::dd'),
   ).toHaveText('1 day');
@@ -33,7 +33,7 @@ test('answering a question starts a 1-day streak and counts toward the daily goa
 });
 
 test('home shows the daily goal and all four exam dates', async ({ page }) => {
-  await page.goto('/');
+  await gotoReady(page, '/');
   await expect(page.getByRole('heading', { name: 'Daily goal' })).toBeVisible();
   const dates = [
     ['AP Biology', 'Mon, May 3 2027, afternoon'],

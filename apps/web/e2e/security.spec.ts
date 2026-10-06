@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoReady } from './helpers';
 
 test.use({
   extraHTTPHeaders: {
@@ -11,7 +12,7 @@ test('security response headers and JSON API guards', async ({
   page,
   request,
 }) => {
-  const pageResponse = await page.goto('/');
+  const pageResponse = await gotoReady(page, '/');
   expect(pageResponse?.headers()['x-frame-options']).toBe('DENY');
 
   const textResponse = await request.post('/api/attempts', {
