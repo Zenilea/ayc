@@ -36,10 +36,24 @@ function noteQuestion(
   };
 }
 
+function copies(question: Question, count: number, prefix: string): Question[] {
+  return Array.from({ length: count }, (_, index) => ({
+    ...question,
+    id: `${prefix}-${index + 1}`,
+  }));
+}
+
 describe('round 7 scoring note regressions', () => {
   it('flags first-person openings and repeated Biology note frames', () => {
     const biology = fixtures.biology!;
-    const findings = checkScoringNoteIntegrity('biology', biology.questions);
+    const firstPersonSource = biology.questions.find(
+      (question) => question.id === 'biology-1.7-q16',
+    )!;
+    const repeatedBiologyNotes = [
+      firstPersonSource,
+      ...copies(firstPersonSource, 12, 'biology-note-copy'),
+    ];
+    const findings = checkScoringNoteIntegrity('biology', repeatedBiologyNotes);
     expect(
       findings.some(
         (finding) =>
@@ -118,9 +132,13 @@ describe('round 7 scoring note regressions', () => {
   });
 
   it('flags appended corrections in the named Biology and Physics notes', () => {
+    const biologyCorrectionQuestions = fixtures.biology!.questions.filter(
+      (question) =>
+        ['biology-8.3-q10', 'biology-7.6-q10'].includes(question.id),
+    );
     const biologyFindings = checkScoringNoteIntegrity(
       'biology',
-      fixtures.biology!.questions,
+      biologyCorrectionQuestions,
     );
     expect(
       biologyFindings.some(
