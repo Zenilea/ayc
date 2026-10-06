@@ -23,6 +23,7 @@ const questionsRoot =
   (process.env.AYC_CONTENT_DIR
     ? path.join(process.env.AYC_CONTENT_DIR, '..', 'questions')
     : path.join(process.cwd(), '../../packages/content/questions'));
+const immutableContent = process.env.NODE_ENV === 'production';
 
 type CacheEntry<T> = { stamp: string; value: Promise<T> };
 const cache = new Map<string, CacheEntry<unknown>>();
@@ -51,6 +52,11 @@ async function cached<T>(key: string, stamp: string, load: () => Promise<T>) {
 }
 
 async function yamlFile<T>(file: string, parse: (raw: unknown) => T) {
+  if (immutableContent) {
+    return cached(file, 'immutable', async () =>
+      parse(YAML.parse(await readFile(file, 'utf8'))),
+    );
+  }
   const stamp = await fileStamp(file);
   return cached(file, stamp, async () =>
     parse(YAML.parse(await readFile(file, 'utf8'))),
@@ -58,10 +64,16 @@ async function yamlFile<T>(file: string, parse: (raw: unknown) => T) {
 }
 
 async function courseFiles() {
-  const dirs = (await readdir(contentRoot, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => path.join(contentRoot, entry.name, 'course.yaml'))
-    .sort();
+  const listCourses = async () =>
+    (await readdir(contentRoot, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.join(contentRoot, entry.name, 'course.yaml'))
+      .sort();
+  if (immutableContent) {
+    const dirs = await cached('course-files', 'immutable', listCourses);
+    return { dirs, stamp: 'immutable' };
+  }
+  const dirs = await listCourses();
   const stamps = await Promise.all(dirs.map(fileStamp));
   return {
     dirs,
@@ -77,19 +89,26 @@ async function loadTopicsByUnit(course: Course, unitNumber: number) {
     String(unitNumber),
     'topics',
   );
-  let topicFiles: string[] = [];
-  try {
-    topicFiles = (await readdir(topicDir)).filter(
-      (file) => file.endsWith('.yaml') || file.endsWith('.yml'),
-    );
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-  }
+  const listTopics = async () => {
+    try {
+      return (await readdir(topicDir)).filter(
+        (file) => file.endsWith('.yaml') || file.endsWith('.yml'),
+      );
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      return [];
+    }
+  };
+  const topicFiles = immutableContent
+    ? await cached(`topics-files:${topicDir}`, 'immutable', listTopics)
+    : await listTopics();
   const topicPaths = topicFiles.map((file) => path.join(topicDir, file));
-  const stamps = await Promise.all(topicPaths.map(fileStamp));
-  const stamp = topicPaths
-    .map((file, index) => `${file}:${stamps[index]}`)
-    .join('|');
+  const stamps = immutableContent
+    ? []
+    : await Promise.all(topicPaths.map(fileStamp));
+  const stamp = immutableContent
+    ? 'immutable'
+    : topicPaths.map((file, index) => `${file}:${stamps[index]}`).join('|');
   return cached<Topic[]>(topicDir, stamp, async () => {
     try {
       const topics = await Promise.all(
@@ -152,6 +171,18 @@ export async function getQuestions(
   const record = typeof course === 'string' ? await getCourse(course) : course;
   if (!record || !/^\d+\.\d+$/.test(topicId)) return [];
   const file = path.join(questionsRoot, record.slug, `${topicId}.json`);
+  if (immutableContent) {
+    return cached(file, 'immutable', async () => {
+      try {
+        const parsed: unknown = JSON.parse(await readFile(file, 'utf8'));
+        const values = Array.isArray(parsed) ? parsed : [parsed];
+        return values.map((value) => QuestionSchema.parse(value));
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+        throw error;
+      }
+    });
+  }
   const stamp = await fileStamp(file);
   return cached(file, stamp, async () => {
     try {
@@ -167,18 +198,29 @@ export async function getQuestions(
 
 async function questionFiles(course: Course) {
   const directory = path.join(questionsRoot, course.slug);
-  let files: string[] = [];
-  try {
-    files = (await readdir(directory)).filter((file) => file.endsWith('.json'));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-  }
+  const listQuestions = async () => {
+    try {
+      return (await readdir(directory)).filter((file) =>
+        file.endsWith('.json'),
+      );
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      return [];
+    }
+  };
+  const files = immutableContent
+    ? await cached(`question-files:${directory}`, 'immutable', listQuestions)
+    : await listQuestions();
   const paths = files.map((file) => path.join(directory, file));
-  const stamps = await Promise.all(paths.map(fileStamp));
+  const stamps = immutableContent
+    ? []
+    : await Promise.all(paths.map(fileStamp));
   return {
     directory,
     files,
-    stamp: paths.map((file, index) => `${file}:${stamps[index]}`).join('|'),
+    stamp: immutableContent
+      ? 'immutable'
+      : paths.map((file, index) => `${file}:${stamps[index]}`).join('|'),
   };
 }
 

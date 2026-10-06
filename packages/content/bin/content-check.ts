@@ -7,6 +7,7 @@ import {
   TopicSchema,
   QuestionSchema,
   assertUniqueFlashcardIds,
+  longestCorrectOptionShare,
   type Topic,
 } from '../src/schema.js';
 import { findMathProblems } from '../src/math-lint.js';
@@ -20,6 +21,7 @@ const rows: {
   units: number;
   topics: number;
   questions: number;
+  longestCorrectShare: string;
 }[] = [];
 
 function checkMathStrings(
@@ -100,6 +102,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     }
     assertUniqueFlashcardIds(courseTopics);
     let questions = 0;
+    const courseQuestions = [];
     const qdir = path.join(questionsRoot, course.slug);
     try {
       for (const file of (await readdir(qdir)).filter((f) =>
@@ -112,17 +115,30 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         for (const value of values) {
           const question = QuestionSchema.parse(value);
           checkMathStrings(value, path.join(qdir, file), question.id);
+          courseQuestions.push(question);
           questions++;
         }
       }
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
     }
+    const lengthShare = longestCorrectOptionShare(courseQuestions);
+    const sharePercent = lengthShare.share * 100;
+    console.log(
+      `${course.title}: correct answer is uniquely longest in ${lengthShare.longestCorrect}/${lengthShare.multipleChoice} multiple-choice questions (${sharePercent.toFixed(1)}%)`,
+    );
+    if (lengthShare.share > 0.3) {
+      failed = true;
+      console.error(
+        `${course.slug}: correct answer length share exceeds decision 38 maximum of 30%`,
+      );
+    }
     rows.push({
       course: course.title,
       units: course.units.length,
       topics,
       questions,
+      longestCorrectShare: `${sharePercent.toFixed(1)}%`,
     });
   } catch (error) {
     failed = true;

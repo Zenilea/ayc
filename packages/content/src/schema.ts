@@ -139,6 +139,37 @@ export type Unit = z.infer<typeof UnitSchema>;
 export type Topic = z.infer<typeof TopicSchema>;
 export type Question = z.infer<typeof QuestionSchema>;
 
+export type LongestCorrectOptionShare = {
+  longestCorrect: number;
+  multipleChoice: number;
+  share: number;
+};
+
+/** Measures how often the keyed answer is uniquely longer than every distractor. */
+export function longestCorrectOptionShare(
+  questions: Question[],
+): LongestCorrectOptionShare {
+  const multipleChoice = questions.filter(
+    (question) => question.kind === 'mcq',
+  );
+  const longestCorrect = multipleChoice.filter((question) => {
+    const options = question.options ?? [];
+    const correct = options.find((option) => option.key === question.answer);
+    return (
+      correct !== undefined &&
+      options.every(
+        (option) =>
+          option === correct || option.text.length < correct.text.length,
+      )
+    );
+  }).length;
+  return {
+    longestCorrect,
+    multipleChoice: multipleChoice.length,
+    share: multipleChoice.length ? longestCorrect / multipleChoice.length : 0,
+  };
+}
+
 /** Checks the course-wide part of the flashcard ID contract after topic parsing. */
 export function assertUniqueFlashcardIds(topics: Topic[]): void {
   const ids = new Set<string>();
