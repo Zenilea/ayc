@@ -105,7 +105,7 @@ function openingSentenceForReuse(body: string): string {
     .map(normalizeText)
     .filter(Boolean);
   const firstSentence = sentences[0] ?? '';
-  if (/^a practice summary of a fictional \w+$/.test(firstSentence)) {
+  if (/^a practice summary of a fictional(?: \w+){1,3}$/.test(firstSentence)) {
     return sentences[1] ?? '';
   }
   return firstSentence;
