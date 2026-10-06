@@ -10,6 +10,10 @@ export function AppShell({
   courses: Course[];
   children: React.ReactNode;
 }) {
+  const navLinkClassName = [
+    'inline-flex min-h-11 items-center rounded-control px-1.5',
+    'text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm',
+  ].join(' ');
   return (
     <div className="flex min-h-screen flex-col">
       <HydrationMarker />
@@ -20,13 +24,28 @@ export function AppShell({
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-1 px-2 py-1 sm:min-h-16 sm:flex-nowrap sm:justify-between sm:gap-3 sm:px-6 sm:py-0">
+        <div
+          className={[
+            'mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-1',
+            'px-2 py-1 sm:min-h-16 sm:flex-nowrap sm:justify-between',
+            'sm:gap-3 sm:px-6 sm:py-0',
+          ].join(' ')}
+        >
           <Link
             href="/"
-            className="font-display flex min-h-11 shrink-0 items-center gap-1 rounded-control text-xl font-extrabold tracking-tight sm:gap-2 sm:text-2xl"
+            className={[
+              'font-display flex min-h-11 shrink-0 items-center gap-1',
+              'rounded-control text-xl font-extrabold tracking-tight',
+              'sm:gap-2 sm:text-2xl',
+            ].join(' ')}
             aria-label="AYC home"
           >
-            <span className="flex size-8 items-center justify-center rounded-control bg-ink text-sm text-primary-foreground sm:size-9">
+            <span
+              className={[
+                'flex size-8 items-center justify-center rounded-control',
+                'bg-ink text-sm text-primary-foreground sm:size-9',
+              ].join(' ')}
+            >
               A
             </span>
             <span>AYC</span>
@@ -36,13 +55,25 @@ export function AppShell({
             className="flex shrink-0 items-center gap-0 sm:gap-3"
           >
             <details className="group relative">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-control px-2 text-xs font-semibold hover:bg-soft focus-visible:outline-offset-2 sm:gap-2 sm:px-3 sm:text-sm">
+              <summary
+                className={[
+                  'flex min-h-11 cursor-pointer list-none items-center',
+                  'rounded-control px-2 text-xs font-semibold hover:bg-soft',
+                  'focus-visible:outline-offset-2 sm:gap-2 sm:px-3 sm:text-sm',
+                ].join(' ')}
+              >
                 Courses{' '}
                 <span aria-hidden="true" className="hidden sm:inline">
                   ⌄
                 </span>
               </summary>
-              <div className="absolute left-0 top-full mt-2 w-64 rounded-panel border border-line bg-paper p-2 shadow-card sm:left-auto sm:right-0">
+              <div
+                className={[
+                  'absolute left-0 top-full mt-2 w-64 rounded-panel',
+                  'border border-line bg-paper p-2 shadow-card',
+                  'sm:left-auto sm:right-0',
+                ].join(' ')}
+              >
                 {courses.map((course) => (
                   <Link
                     key={course.slug}
@@ -54,29 +85,17 @@ export function AppShell({
                 ))}
               </div>
             </details>
-            <Link
-              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
-              href="/review"
-            >
+            <Link className={navLinkClassName} href="/review">
               Review
             </Link>
-            <Link
-              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
-              href="/me"
-            >
+            <Link className={navLinkClassName} href="/me">
               <span className="sm:hidden">Me</span>
               <span className="hidden sm:inline">My learning</span>
             </Link>
-            <Link
-              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
-              href="/plan"
-            >
+            <Link className={navLinkClassName} href="/plan">
               Plan
             </Link>
-            <Link
-              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
-              href="/tutor"
-            >
+            <Link className={navLinkClassName} href="/tutor">
               Tutor
             </Link>
           </nav>

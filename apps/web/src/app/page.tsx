@@ -85,6 +85,9 @@ export default async function HomePage() {
         unit: unitOf(firstTodayItem.topicId),
       }
     : null;
+  const flashcardTitle = nextFlashcardDeck
+    ? `Review ${pluralize(nextFlashcardDeck.new, 'new card')}, ${pluralize(nextFlashcardDeck.due, 'due card')}`
+    : '';
   const continueSuggestion =
     firstTodayItem?.kind === 'Review' || firstTodayItem?.kind === 'Mock exam'
       ? {
@@ -103,7 +106,7 @@ export default async function HomePage() {
           }
         : nextFlashcardDeck
           ? {
-              title: `Review ${pluralize(nextFlashcardDeck.new, 'new card')}, ${pluralize(nextFlashcardDeck.due, 'due card')}`,
+              title: flashcardTitle,
               course: nextFlashcardDeck.course.title,
               href: `/c/${nextFlashcardDeck.course.slug}/flashcards`,
               action: 'Open flashcards',
@@ -303,7 +306,7 @@ function FlashcardSummary({
           <li key={course.slug}>
             <Link
               href={`/c/${course.slug}/flashcards`}
-              aria-label={`${course.title} flashcards, ${pluralize(newCount, 'new card')}, ${pluralize(due, 'due card')}`}
+              aria-label={flashcardLinkLabel(course.title, newCount, due)}
               className="font-semibold underline underline-offset-2"
             >
               {course.title}
@@ -319,7 +322,7 @@ function FlashcardSummary({
         href="/me/mistakes"
         className="mt-2 inline-flex min-h-8 items-center text-sm font-semibold underline underline-offset-2"
       >
-        Mistake notebook ({mistakeCount})
+        Mistake notebook: {pluralize(mistakeCount, 'saved question')}
       </Link>
     </section>
   );
@@ -338,13 +341,20 @@ function PlanItem({
     <li>
       <Link
         href={href}
-        className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-2"
+        className={[
+          'flex min-h-12 flex-wrap items-center justify-between gap-2',
+          'rounded-panel border border-line bg-paper px-4 py-2',
+        ].join(' ')}
       >
         <span className="font-semibold">{title}</span>
         <span className="text-sm text-muted">{detail}</span>
       </Link>
     </li>
   );
+}
+
+function flashcardLinkLabel(course: string, newCount: number, due: number) {
+  return `${course} flashcards, ${pluralize(newCount, 'new card')}, ${pluralize(due, 'due card')}`;
 }
 
 function timeAgo(when: Date): string {

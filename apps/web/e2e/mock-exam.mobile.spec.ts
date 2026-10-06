@@ -203,4 +203,30 @@ test.describe('stimulus heading spacing', () => {
       stickyBox!.y + stickyBox!.height,
     );
   });
+
+  test('the fixed submit controls do not cover the last answer option', async ({
+    page,
+  }) => {
+    await gotoReady(page, '/c/biology/mock-exam');
+    await page.getByRole('button', { name: 'Start half-length exam' }).click();
+    await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+
+    const lastRadio = page.getByRole('radio').last();
+    const storedKey = await lastRadio.getAttribute('value');
+    expect(storedKey).toBeTruthy();
+    const lastOption = page.locator(
+      `label:has(input[type="radio"][value="${storedKey}"])`,
+    );
+    await lastOption.scrollIntoViewIfNeeded();
+    await expect(lastOption).toBeInViewport();
+
+    const optionBox = await lastOption.boundingBox();
+    const controls = page.getByRole('region', { name: 'Exam controls' });
+    const controlsBox = await controls.boundingBox();
+    expect(optionBox).not.toBeNull();
+    expect(controlsBox).not.toBeNull();
+    expect(optionBox!.y + optionBox!.height).toBeLessThanOrEqual(
+      controlsBox!.y,
+    );
+  });
 });

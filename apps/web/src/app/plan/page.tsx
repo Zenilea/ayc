@@ -99,16 +99,29 @@ function PlanSection({
                   >
                     <Link
                       href={item.href}
-                      className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-3 hover:border-ink"
+                      className={[
+                        'flex min-h-14 flex-wrap items-center justify-between gap-2',
+                        'rounded-panel border border-line bg-paper px-4 py-3',
+                        'hover:border-ink',
+                      ].join(' ')}
                     >
                       <span>
                         <span className="font-semibold">{item.title}</span>
                         <span className="mt-1 block text-sm text-muted">
                           {item.course} · {item.detail}
                         </span>
+                        {item.kind === 'Unscheduled' && (
+                          <span className="mt-1 block max-w-2xl text-sm text-muted">
+                            {item.title.startsWith('Some study work')
+                              ? 'This work was left off because the schedule has no open study time.'
+                              : 'These topics were left off because there are not enough study days before the exam.'}
+                          </span>
+                        )}
                       </span>
                       <span className="text-sm font-semibold text-muted">
-                        {item.kind} · {item.estimatedMinutes} min
+                        {item.kind === 'Unscheduled'
+                          ? 'Needs a closer look'
+                          : `${item.kind} · ${item.estimatedMinutes} min`}
                       </span>
                     </Link>
                   </li>

@@ -24,8 +24,11 @@ test('mobile flashcards keep the prompt visible and hide keyboard hints', async 
   const hint = page
     .getByRole('button', { name: 'Still learning' })
     .locator('kbd');
+  await expect(hint).toHaveCount(1);
   await expect(hint).toHaveClass(/pointer-coarse:hidden/);
-  await expect(hint).toBeHidden();
+  await expect
+    .poll(() => hint.evaluate((element) => getComputedStyle(element).display))
+    .toBe('none');
   await expect(
     page.getByRole('button', { name: 'Still learning' }),
   ).toHaveAttribute('aria-keyshortcuts', '1');

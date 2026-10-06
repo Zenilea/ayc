@@ -67,6 +67,44 @@ describe('site search', () => {
     expect(result?.matchingText).toBe('Memory retrieval');
   });
 
+  it('keeps long snippets on word boundaries and adds at most one ellipsis', () => {
+    const text = [
+      'A careful review of '.repeat(8),
+      'molecules are made of smaller pieces. ',
+      'More detail follows. '.repeat(8),
+    ].join('');
+    const result = searchEntries(
+      [
+        {
+          ...entries[0]!,
+          text: [text],
+        },
+      ],
+      'molecules',
+    )[0]?.matchingText;
+
+    expect(result).toContain('molecules');
+    expect(result).toContain('…review of');
+    expect(result).toMatch(/detail…$/);
+    expect(result?.match(/…/g)).toHaveLength(2);
+  });
+
+  it('does not add an ellipsis after terminal punctuation', () => {
+    const longText = [
+      'x '.repeat(32),
+      'molecules ',
+      'word '.repeat(20),
+      ' ends. ',
+      'Later '.repeat(20),
+    ].join('');
+    const result = searchEntries(
+      [{ ...entries[0]!, text: [longText] }],
+      'molecules',
+    )[0]?.matchingText;
+
+    expect(result).toMatch(/\.$/);
+  });
+
   it('uses the question stem as the result title and preserves inline math', () => {
     const question: SearchEntry = {
       courseSlug: 'calculus-bc',

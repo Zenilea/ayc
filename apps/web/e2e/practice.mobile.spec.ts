@@ -26,12 +26,23 @@ test('mobile practice stays compact and links follow the set', async ({
     page.getByText('Practice options', { exact: true }),
   ).toBeVisible();
   await page.getByText('Practice options', { exact: true }).click();
-  await expect(page.getByLabel('Keyboard answer shortcuts')).toBeHidden();
-  await expect(
-    page.getByText('Choose an answer with 1-4 or A-D, then press Enter.', {
-      exact: true,
-    }),
-  ).toBeHidden();
+  const keyboardHint = page.getByText(
+    'Choose an answer with 1-4 or A-D, then press Enter.',
+    { exact: true },
+  );
+  await expect(keyboardHint).toHaveCount(1);
+  await expect
+    .poll(() =>
+      keyboardHint.evaluate((element) => getComputedStyle(element).display),
+    )
+    .toBe('none');
+  const shortcutToggle = page.getByLabel('Keyboard answer shortcuts');
+  await expect(shortcutToggle).toHaveCount(1);
+  await expect
+    .poll(() =>
+      shortcutToggle.evaluate((element) => getComputedStyle(element).display),
+    )
+    .toBe('none');
   await page.getByText('Practice options', { exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Previous', exact: true }),

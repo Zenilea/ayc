@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import pathModule from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import { gotoReady, saveAfter } from './helpers';
@@ -23,19 +25,75 @@ export const accessibilityPages = [
   '/not-a-real-page',
 ] as const;
 
-export async function expectAccessible(page: Page, label: string) {
+type AccessibilitySummary = {
+  page: string;
+  violationCount: number;
+  violations: Array<{
+    ruleId: string;
+    impact: string;
+    target: string;
+    help: string;
+  }>;
+};
+
+async function auditPage(
+  page: Page,
+  label: string,
+): Promise<AccessibilitySummary> {
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-  const serious = results.violations.filter((violation) =>
-    ['serious', 'critical'].includes(violation.impact ?? ''),
+  const violations = results.violations.flatMap((violation) =>
+    violation.nodes.map((node) => ({
+      ruleId: violation.id,
+      impact: violation.impact ?? 'unknown',
+      target: node.target.join(', '),
+      help: oneLine(violation.help),
+    })),
   );
-  expect(serious, `${label}: ${JSON.stringify(serious)}`).toEqual([]);
+  const summary = {
+    page: label,
+    violationCount: results.violations.length,
+    violations,
+  };
+  if (violations.length === 0) {
+    console.info(
+      `axe: ${label}: passed (0 violations, ${results.passes.length} passing rules)`,
+    );
+  } else {
+    for (const violation of violations) {
+      console.error(
+        `axe: ${violation.ruleId} | ${violation.impact} | ${label} | ${violation.target} | ${violation.help}`,
+      );
+    }
+  }
+  return summary;
+}
+
+function oneLine(text: string): string {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+export async function expectAccessible(page: Page, label: string) {
+  const summary = await auditPage(page, label);
+  expect(summary.violations, `${label}: see axe output`).toEqual([]);
 }
 
 export async function runStaticAccessibilitySweep(page: Page) {
+  const summaries: AccessibilitySummary[] = [];
   for (const path of accessibilityPages) {
     await gotoReady(page, path);
-    await expectAccessible(page, path);
+    summaries.push(await auditPage(page, path));
   }
+  const resultPath = pathModule.join(
+    process.cwd(),
+    'test-results',
+    'axe-summary.json',
+  );
+  await mkdir(pathModule.dirname(resultPath), { recursive: true });
+  await writeFile(resultPath, `${JSON.stringify(summaries, null, 2)}\n`);
+  expect(
+    summaries.flatMap((summary) => summary.violations),
+    'Static accessibility sweep found violations; see axe output and test-results/axe-summary.json',
+  ).toEqual([]);
 }
 
 export async function checkAccessibleStudyStates(page: Page) {
