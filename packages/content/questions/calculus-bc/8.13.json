@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$2\\sqrt3$",
-        "rationale": "Not quite: This choice uses slope 1 instead of 3."
+        "rationale": "Not quite: A line with slope $\\sqrt2$ has length $2\\sqrt3$ on this interval; the stated slope 3 gives $2\\sqrt{10}$."
       },
       {
         "key": "B",
         "text": "$2\\sqrt10$",
-        "rationale": "Correct: The integrand is $\\sqrt{1+9}=\\sqrt10$ over length 2."
+        "rationale": "Correct: The integrand is $\\sqrt{1+3^2}=\\sqrt{10}$ over an interval of length 2, giving $2\\sqrt{10}$."
       },
       {
         "key": "C",
         "text": "6",
-        "rationale": "Not quite: This choice uses vertical change only."
+        "rationale": "Not quite: The vertical displacement is $y(2)-y(0)=6$; the line also spans 2 horizontal units, so its length is $2\\sqrt{10}$."
       },
       {
         "key": "D",
         "text": "$4\\sqrt10$",
-        "rationale": "Not quite: This choice doubles the interval length."
+        "rationale": "Not quite: Doubling the interval length from 2 to 4 while keeping integrand $\\sqrt{10}$ gives $4\\sqrt{10}$."
       }
     ],
     "answer": "B",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$\\sqrt5$",
-        "rationale": "Not quite: This choice uses slope 2 instead of 4."
+        "rationale": "Not quite: A slope of 2 gives constant speed $\\sqrt5$ over unit width; the stated slope 4 gives length $\\sqrt{17}$."
       },
       {
         "key": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "4",
-        "rationale": "Not quite: This choice uses vertical displacement only."
+        "rationale": "Not quite: The vertical displacement is 4; the slanted segment is longer, with length $\\sqrt{17}$. "
       }
     ],
     "answer": "C",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$\\int_{0}^{1}\\sqrt{1+x}dx$",
-        "rationale": "Not quite: This choice fails to square the derivative."
+        "rationale": "Not quite: Replacing $(y\\prime)^2=x^2$ with $x$ gives integrand $\\sqrt{1+x}$; the derivative must be squared."
       },
       {
         "key": "D",
@@ -114,12 +114,12 @@
       {
         "key": "C",
         "text": "7",
-        "rationale": "Not quite: This choice uses one coordinate displacement only."
+        "rationale": "Not quite: Adding component speeds gives $3+4=7$ per second; distance over 2 seconds uses speed $\\sqrt{3^2+4^2}=5$ and equals 10."
       },
       {
         "key": "D",
         "text": "5",
-        "rationale": "Not quite: This choice omits time interval length."
+        "rationale": "Not quite: The speed is 5 units per second; omitting the two-second duration reports speed 5 instead of distance 10."
       }
     ],
     "answer": "A",
@@ -173,17 +173,17 @@
       {
         "key": "B",
         "text": "$\\sqrt5$",
-        "rationale": "Not quite: This choice adds the endpoint to the integrand."
+        "rationale": "Not quite: Adding the interval endpoint 5 inside the square root gives $\\sqrt{1+4}=\\sqrt5$; the zero derivative makes the integrand 1."
       },
       {
         "key": "C",
         "text": "0",
-        "rationale": "Not quite: This choice confuses zero slope with zero length."
+        "rationale": "Not quite: A zero derivative means a horizontal curve, not zero length; over width 4 its length is 4."
       },
       {
         "key": "D",
         "text": "5",
-        "rationale": "Not quite: This choice uses upper endpoint instead of interval width."
+        "rationale": "Not quite: The upper endpoint is 5, while the interval width is $5-1=4$."
       }
     ],
     "answer": "A",
@@ -200,17 +200,17 @@
       {
         "key": "A",
         "text": "$2\\sqrt3$",
-        "rationale": "Not quite: This choice uses vertical change alone."
+        "rationale": "Not quite: The vertical change is $2\\sqrt3$; a straight line with slope $\\sqrt3$ has length $2\\sqrt{1+3}=4$."
       },
       {
         "key": "B",
         "text": "2",
-        "rationale": "Not quite: Using interval width alone gives $2$; the constant arc-length integrand is $\\sqrt{1+3}=2$, so the length is $2(2)=4$."
+        "rationale": "Not quite: The horizontal width is 2; the slope $\\sqrt3$ makes the arc integrand 2, so length is 4."
       },
       {
         "key": "C",
         "text": "8",
-        "rationale": "Not quite: This choice omits the square root in the integrand."
+        "rationale": "Not quite: Omitting the square root gives integrand $1+3=4$ and integral 8; arc length uses $\\sqrt{1+3}=2$."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$2\\sqrt2$",
-        "rationale": "Not quite: This choice uses terminal speed for the whole interval."
+        "rationale": "Not quite: The terminal speed $2\\sqrt2$ held for one time unit gives $2\\sqrt2$; actual speed increases from 0 to that value, and its integral is $\\sqrt2$."
       },
       {
         "key": "B",
@@ -242,12 +242,12 @@
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: This choice uses one coordinate distance only."
+        "rationale": "Not quite: The x-coordinate changes by 1; the y-coordinate also changes by 1, so path length is $\\sqrt2$."
       },
       {
         "key": "D",
         "text": "2",
-        "rationale": "Not quite: This choice adds coordinate changes instead of path speed."
+        "rationale": "Not quite: Adding coordinate changes gives $1+1=2$; path length uses the speed magnitude and is $\\sqrt2$."
       }
     ],
     "answer": "B",
@@ -266,10 +266,10 @@
         "criterion": "Uses y'=x and sets up ∫₀²√(1+x²)dx.",
         "scoringNotes": {
           "acceptable": [
-            "$y\\prime=x$, giving graph length integral $\\int_0^2\\sqrt{1+x^2}dx$."
+            "Since $y\\prime=x$, the graph length is $\\int_0^2\\sqrt{1+x^2}dx$."
           ],
           "unacceptable": [
-            "I used $2+x^2$ under the radical; the length factor is $1+(y\\prime)^2$."
+            "The expression under the radical is $2+x^2$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the graph arc length correctly, for example √5+asinh(2)/2.",
         "scoringNotes": {
           "acceptable": [
-            "An antiderivative yields $\\sqrt5+\\operatorname{asinh}(2)/2$."
+            "Evaluating gives $\\sqrt5+\\operatorname{asinh}(2)/2$."
           ],
           "unacceptable": [
-            "I used coefficient $1/3$ on the inverse hyperbolic term; differentiating the antiderivative requires $1/2$."
+            "The inverse-hyperbolic term has coefficient $1/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Computes particle speed 5 and distance 10.",
         "scoringNotes": {
           "acceptable": [
-            "Velocity $(3,4)$ has magnitude 5, and over 2 seconds the path length is 10."
+            "Velocity $(3,4)$ has speed 5, so the two-second distance is 10."
           ],
           "unacceptable": [
-            "I added component speeds as 7 m/s instead of taking $\\sqrt{3^2+4^2}=5$."
+            "Adding the component speeds gives a path distance of 14."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains graph arc length integrates over x while motion distance integrates speed over time.",
         "scoringNotes": {
           "acceptable": [
-            "The graph formula sums length along x; the particle formula integrates speed with respect to t."
+            "Graph length sums along x; particle distance integrates speed over time t."
           ],
           "unacceptable": [
-            "I integrated the particle speed against x even though its parameter is time."
+            "The particle speed is integrated with respect to x."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Computes y'=3√x/2.",
         "scoringNotes": {
           "acceptable": [
-            "$d(x^{3/2})/dx=(3/2)\\sqrt{x}$."
+            "Differentiation gives $y\\prime=(3/2)\\sqrt{x}$."
           ],
           "unacceptable": [
-            "I kept the exponent $3/2$ after differentiating; the power should decrease to $1/2$."
+            "The derivative of $x^{3/2}$ is $x^{3/2}$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Sets up ∫₀⁴√(1+9x/4)dx.",
         "scoringNotes": {
           "acceptable": [
-            "$(y\\prime)^2=9x/4$, so the setup is $\\int_0^4\\sqrt{1+9x/4}dx$."
+            "Squaring the derivative gives $9x/4$, so the setup is $\\int_0^4\\sqrt{1+9x/4}dx$."
           ],
           "unacceptable": [
-            "I squared $3\\sqrt{x}/2$ with denominator 5 instead of 4."
+            "The squared derivative is $9x/5$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Sets up ∫₀¹√(1+4t²)dt for particle distance.",
         "scoringNotes": {
           "acceptable": [
-            "$dx/dt=1$, $dy/dt=2t$, so speed is $\\sqrt{1+4t^2}$."
+            "The velocity components are 1 and $2t$, giving speed $\\sqrt{1+4t^2}$."
           ],
           "unacceptable": [
-            "I used only vertical speed and got $\\int_0^1 2t dt=1$, omitting horizontal motion."
+            "The distance integral includes vertical speed only and equals 1."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "States the graph derivative is continuous on the interval.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative $(3/2)\\sqrt{x}$ is continuous on the full closed interval."
+            "The derivative $(3/2)\\sqrt{x}$ is continuous throughout $[0,4]$."
           ],
           "unacceptable": [
-            "The derivative is continuous on all of $[0,4]$, not merely at its endpoints."
+            "The derivative is continuous only at the interval endpoints."
           ]
         }
       }
