@@ -82,14 +82,7 @@ export function searchEntries(
         a.courseTitle.localeCompare(b.courseTitle) ||
         a.title.localeCompare(b.title),
     );
-  const seenDecks = new Set<string>();
-  return ranked.filter((result) => {
-    if (result.kind !== 'lesson' && result.kind !== 'flashcard') return true;
-    const key = `${result.kind}:${result.courseSlug}:${result.href}`;
-    if (seenDecks.has(key)) return false;
-    seenDecks.add(key);
-    return true;
-  });
+  return ranked;
 }
 
 function topicPath(course: Course, topic: Topic) {
@@ -187,9 +180,10 @@ async function buildIndex(): Promise<SearchEntry[]> {
   return courseEntries.flat();
 }
 
-let indexPromise: Promise<SearchEntry[]> | undefined;
-/** Content is read once per server process and reused for subsequent searches. */
+let productionIndexPromise: Promise<SearchEntry[]> | undefined;
+/** The content package owns file-stamp invalidation in development. */
 export function getSearchIndex(): Promise<SearchEntry[]> {
-  indexPromise ??= buildIndex();
-  return indexPromise;
+  if (process.env.NODE_ENV !== 'production') return buildIndex();
+  productionIndexPromise ??= buildIndex();
+  return productionIndexPromise;
 }
