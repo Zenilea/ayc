@@ -5,6 +5,12 @@ import type {
   Reveal,
 } from '@/components/PracticeSet';
 
+export type McqPracticeQuestion = Omit<
+  Extract<PracticeQuestion, { kind: 'mcq' }>,
+  'difficulty'
+> &
+  Pick<Question, 'difficulty'>;
+
 /**
  * Keeps only questions the practice page can actually mark, and strips everything
  * that would give the answer away. The client type has no `answer`, no per-option

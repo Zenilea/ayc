@@ -5,6 +5,10 @@ import {
   type Unit,
 } from '@ayc/content';
 import { answeredQuestionIds, type AycDb } from '@ayc/db';
+import {
+  usableQuestions,
+  type McqPracticeQuestion,
+} from '@/lib/practice-questions';
 export {
   acceptsMockAnswer,
   mockExamExpired,
@@ -195,29 +199,12 @@ export async function unseenQuestionIds(
 export function safeExamPayload(
   questionIds: string[],
   byId: Map<string, Question>,
-): SafeMockQuestion[] {
-  return questionIds.flatMap((id) => {
+): McqPracticeQuestion[] {
+  const questions = questionIds.flatMap((id) => {
     const question = byId.get(id);
-    if (
-      !question ||
-      question.kind !== 'mcq' ||
-      !question.answer ||
-      !question.options?.length
-    )
-      return [];
-    return [
-      {
-        id: question.id,
-        stem: question.stem,
-        difficulty: question.difficulty,
-        kind: 'mcq',
-        options: question.options.map(({ key, text }) => ({ key, text })),
-      },
-    ];
+    return question ? [question] : [];
   });
+  return usableQuestions(questions).filter(
+    (question): question is McqPracticeQuestion => question.kind === 'mcq',
+  );
 }
-
-export type SafeMockQuestion = Pick<Question, 'id' | 'stem' | 'difficulty'> & {
-  kind: 'mcq';
-  options: { key: string; text: string }[];
-};

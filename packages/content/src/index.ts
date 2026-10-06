@@ -38,6 +38,14 @@ async function fileStamp(file: string): Promise<string> {
   }
 }
 
+function stampOf(file: string): Promise<string> {
+  return immutableContent ? Promise.resolve('immutable') : fileStamp(file);
+}
+
+function listOnce<T>(key: string, list: () => Promise<T>): Promise<T> {
+  return immutableContent ? cached(key, 'immutable', list) : list();
+}
+
 async function cached<T>(key: string, stamp: string, load: () => Promise<T>) {
   const previous = cache.get(key) as CacheEntry<T> | undefined;
   if (previous?.stamp === stamp) return previous.value;
@@ -52,12 +60,7 @@ async function cached<T>(key: string, stamp: string, load: () => Promise<T>) {
 }
 
 async function yamlFile<T>(file: string, parse: (raw: unknown) => T) {
-  if (immutableContent) {
-    return cached(file, 'immutable', async () =>
-      parse(YAML.parse(await readFile(file, 'utf8'))),
-    );
-  }
-  const stamp = await fileStamp(file);
+  const stamp = await stampOf(file);
   return cached(file, stamp, async () =>
     parse(YAML.parse(await readFile(file, 'utf8'))),
   );
@@ -69,12 +72,8 @@ async function courseFiles() {
       .filter((entry) => entry.isDirectory())
       .map((entry) => path.join(contentRoot, entry.name, 'course.yaml'))
       .sort();
-  if (immutableContent) {
-    const dirs = await cached('course-files', 'immutable', listCourses);
-    return { dirs, stamp: 'immutable' };
-  }
-  const dirs = await listCourses();
-  const stamps = await Promise.all(dirs.map(fileStamp));
+  const dirs = await listOnce('course-files', listCourses);
+  const stamps = await Promise.all(dirs.map(stampOf));
   return {
     dirs,
     stamp: dirs.map((file, index) => `${file}:${stamps[index]}`).join('|'),
@@ -99,16 +98,12 @@ async function loadTopicsByUnit(course: Course, unitNumber: number) {
       return [];
     }
   };
-  const topicFiles = immutableContent
-    ? await cached(`topics-files:${topicDir}`, 'immutable', listTopics)
-    : await listTopics();
+  const topicFiles = await listOnce(`topics-files:${topicDir}`, listTopics);
   const topicPaths = topicFiles.map((file) => path.join(topicDir, file));
-  const stamps = immutableContent
-    ? []
-    : await Promise.all(topicPaths.map(fileStamp));
-  const stamp = immutableContent
-    ? 'immutable'
-    : topicPaths.map((file, index) => `${file}:${stamps[index]}`).join('|');
+  const stamps = await Promise.all(topicPaths.map(stampOf));
+  const stamp = topicPaths
+    .map((file, index) => `${file}:${stamps[index]}`)
+    .join('|');
   return cached<Topic[]>(topicDir, stamp, async () => {
     try {
       const topics = await Promise.all(
@@ -171,19 +166,7 @@ export async function getQuestions(
   const record = typeof course === 'string' ? await getCourse(course) : course;
   if (!record || !/^\d+\.\d+$/.test(topicId)) return [];
   const file = path.join(questionsRoot, record.slug, `${topicId}.json`);
-  if (immutableContent) {
-    return cached(file, 'immutable', async () => {
-      try {
-        const parsed: unknown = JSON.parse(await readFile(file, 'utf8'));
-        const values = Array.isArray(parsed) ? parsed : [parsed];
-        return values.map((value) => QuestionSchema.parse(value));
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
-        throw error;
-      }
-    });
-  }
-  const stamp = await fileStamp(file);
+  const stamp = await stampOf(file);
   return cached(file, stamp, async () => {
     try {
       const parsed: unknown = JSON.parse(await readFile(file, 'utf8'));
@@ -208,19 +191,13 @@ async function questionFiles(course: Course) {
       return [];
     }
   };
-  const files = immutableContent
-    ? await cached(`question-files:${directory}`, 'immutable', listQuestions)
-    : await listQuestions();
+  const files = await listOnce(`question-files:${directory}`, listQuestions);
   const paths = files.map((file) => path.join(directory, file));
-  const stamps = immutableContent
-    ? []
-    : await Promise.all(paths.map(fileStamp));
+  const stamps = await Promise.all(paths.map(stampOf));
   return {
     directory,
     files,
-    stamp: immutableContent
-      ? 'immutable'
-      : paths.map((file, index) => `${file}:${stamps[index]}`).join('|'),
+    stamp: paths.map((file, index) => `${file}:${stamps[index]}`).join('|'),
   };
 }
 

@@ -83,7 +83,11 @@ export async function recordAnswer(input: {
           db: savepoint,
         }),
       );
-    } catch {
+    } catch (error) {
+      // Preserve the saved attempt while leaving a trace of the failed review write.
+      console.warn(
+        `Review scheduling failed for ${input.questionId}: ${error instanceof Error ? error.message : String(error)}`,
+      );
       review = 'ignored';
     }
   }
