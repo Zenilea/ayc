@@ -86,6 +86,9 @@ test('a practice page renders every item in the authored bank', async ({
   await expect(keyboardHint).toBeVisible();
 
   await page.getByText('Practice options', { exact: true }).click();
+  const shortcutToggle = page.getByLabel('Keyboard answer shortcuts');
+  await expect(shortcutToggle).toHaveCount(1);
+  await expect(shortcutToggle).toBeVisible();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const practiceSet = page.getByRole('region', { name: 'Your practice set' });
   const mcq = practiceSet.getByRole('region', { name: 'Multiple choice' });

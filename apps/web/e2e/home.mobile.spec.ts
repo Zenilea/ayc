@@ -1,7 +1,16 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { gotoReady, saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'home-height@e2e.test' } });
+
+type BankItem = {
+  id: string;
+  kind: string;
+  answer?: string;
+  options?: { key: string }[];
+};
 
 test('Home stays under 2,300 pixels on Pixel 7', async ({ page }) => {
   await gotoReady(page, '/');
@@ -14,18 +23,26 @@ test('Home stays under 2,300 pixels on Pixel 7', async ({ page }) => {
 test('Home labels the mistake notebook count separately from questions due', async ({
   page,
 }) => {
-  await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
-  const firstQuestion = page
-    .getByRole('region', { name: 'Your practice set' })
-    .getByRole('article');
-  await saveAfter(page, () =>
-    firstQuestion.locator('input[type="radio"][value="A"]').check(),
+  const raw = await readFile(
+    path.join(
+      process.cwd(),
+      '../../packages/content/questions/biology/1.1.json',
+    ),
+    'utf8',
   );
+  const bank = JSON.parse(raw) as BankItem[];
+  const question = bank.find((item) => item.kind === 'mcq')!;
+  const wrongKey = question.options!.find(
+    (option) => option.key !== question.answer,
+  )!.key;
 
-  await gotoReady(page, '/review');
-  await expect(page.getByRole('radio')).toHaveCount(4);
+  await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
+  const multipleChoice = page.getByRole('region', { name: 'Multiple choice' });
+  const firstQuestion = multipleChoice.locator(
+    `article[aria-labelledby="${question.id}-stem"]`,
+  );
   await saveAfter(page, () =>
-    page.locator('input[type="radio"][value="D"]').check(),
+    firstQuestion.locator(`input[type="radio"][value="${wrongKey}"]`).check(),
   );
 
   await gotoReady(page, '/');
