@@ -288,20 +288,41 @@ describe('content quality rules', () => {
     ).toHaveLength(1);
   });
 
-  it('rejects uniform stimulus sizes across five or more sets', () => {
-    const questions = Array.from({ length: 10 }, (_, index) =>
-      mcq(`q${index}`, `Question ${index}?`, options, {
-        stimulusId: `biology-s${String(Math.floor(index / 2) + 1).padStart(2, '0')}`,
-      }),
-    );
+  it('checks uniform sizes only across five or more multi-item stimulus sets', () => {
+    const questionsForSetSizes = (setSizes: number[]) =>
+      setSizes.flatMap((size, setIndex) =>
+        Array.from({ length: size }, (_, itemIndex) =>
+          mcq(
+            `q-${setIndex}-${itemIndex}`,
+            `Question ${setIndex}-${itemIndex}?`,
+            options,
+            {
+              stimulusId: `biology-s${String(setIndex + 1).padStart(2, '0')}`,
+            },
+          ),
+        ),
+      );
+
     expect(
-      ruleFindings('biology', 'uniform-stimulus-set-size', questions),
+      ruleFindings(
+        'calculus-bc',
+        'uniform-stimulus-set-size',
+        questionsForSetSizes([1, 1, 1, 1, 1, 1]),
+      ),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings(
+        'biology',
+        'uniform-stimulus-set-size',
+        questionsForSetSizes([3, 3, 3, 3, 3]),
+      ),
     ).toHaveLength(1);
-    questions.push(
-      mcq('q10', 'Extra?', options, { stimulusId: 'biology-s01' }),
-    );
     expect(
-      ruleFindings('biology', 'uniform-stimulus-set-size', questions),
+      ruleFindings(
+        'biology',
+        'uniform-stimulus-set-size',
+        questionsForSetSizes([3, 3, 3, 3, 2]),
+      ),
     ).toHaveLength(0);
   });
 

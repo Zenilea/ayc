@@ -290,7 +290,8 @@ function stimulusFindings(
     if (question.stimulusId)
       sizes.set(question.stimulusId, (sizes.get(question.stimulusId) ?? 0) + 1);
   }
-  const setSizes = [...sizes.values()];
+  const setSizes = [...sizes.values()].filter((size) => size >= 2);
+  const multiItemStimulusId = [...sizes].find(([, size]) => size >= 2)?.[0];
   if (
     setSizes.length >=
       CONTENT_QUALITY_THRESHOLDS.uniformStimulusSets.minimumSetCount &&
@@ -299,8 +300,10 @@ function stimulusFindings(
     findings.push({
       rule: 'uniform-stimulus-set-size',
       course,
-      questionId: mcqs(questions).find((question) => question.stimulusId)!.id,
-      message: `all ${setSizes.length} stimulus sets contain ${setSizes[0]} MCQs; vary set sizes`,
+      questionId: mcqs(questions).find(
+        (question) => question.stimulusId === multiItemStimulusId,
+      )!.id,
+      message: `all ${setSizes.length} multi-item stimulus sets contain ${setSizes[0]} MCQs; vary set sizes`,
     });
   }
   return findings;
