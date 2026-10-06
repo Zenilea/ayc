@@ -41,7 +41,6 @@ lesson:
 
       Secant slopes through $(a,f(a))$ approach the tangent slope only if their limit exists. If the left- and right-hand difference quotients approach unequal values, the derivative is undefined even though both one-sided rates are finite.
   example:
-    prompt: "For $f(x)=x^2$, calculate the average rate from $x=1$ to $x=1+h$, then use the limit definition to find $f'(1)$."
+    prompt: "For $f(x)=x^2+2x$, find the average rate of change from $x=2$ to $x=2+h$, then use the limit definition to find $f'(2)$."
     solution: |-
-      First compute the change in output over the change in input, keeping $h$ nonzero until after the quotient simplifies.
-      The average rate from $1$ to $1+h$ is $\frac{f(1+h)-f(1)}h=\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h$, for $h\ne0$. The derivative definition now gives $f'(1)=\lim_{h\to0}(2+h)=2$. Cancellation occurs only for nonzero $h$; substituting zero into the original quotient would divide by zero. Thus the average slope approaches the instantaneous slope, which is $2$.
+      The average rate is $\frac{f(2+h)-f(2)}h=\frac{(2+h)^2+2(2+h)-8}h=6+h$ for $h\ne0$. As $h$ approaches zero, this quotient approaches $6$. Therefore $f'(2)=6$, the instantaneous rate at the starting input.

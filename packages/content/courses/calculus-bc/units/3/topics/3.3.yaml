@@ -40,7 +40,6 @@ lesson:
 
       Differentiate the identity $f(f^{-1}(x))=x$: the Chain Rule gives $f'(f^{-1}(x))(f^{-1})'(x)=1$. Solving this equation produces the reciprocal formula and explains why the original derivative cannot be zero.
   example:
-    prompt: "Given $f(2)=5$ and $f'(2)=4$, find $(f^{-1})'(5)$."
+    prompt: "Given $f(3)=7$ and $f'(3)=-2$, find $(f^{-1})'(7)$."
     solution: |-
-      The inverse swaps the input and output coordinates, then its derivative uses the reciprocal slope at the matching original input.
-      Since $f(2)=5$, the inverse sends $5$ back to $2$: $f^{-1}(5)=2$. Apply $(f^{-1})'(x)=1/f'(f^{-1}(x))$ to get $(f^{-1})'(5)=1/f'(2)=1/4$. The inverse switches the coordinates of the original point, and its local slope is the reciprocal of the original slope. Because $f'(2)=4$ is nonzero, the inverse derivative formula applies; the answer is $\frac14$.
+      The inverse derivative rule gives $(f^{-1})'(f(3))=1/f'(3)$. Since $f(3)=7$, substitute the given slope to get $(f^{-1})'(7)=1/(-2)=-1/2$. The original derivative must be nonzero, which it is here.

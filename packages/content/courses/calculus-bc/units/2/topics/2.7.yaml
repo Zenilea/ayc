@@ -42,7 +42,6 @@ lesson:
 
       The limit definitions behind these rules depend on radians; with degree inputs a constant factor of $\pi/180$ appears. The derivative of $\ln|x|$ is also $1/x$, but its domain excludes zero and includes negative inputs.
   example:
-    prompt: "Differentiate $h(x)=\\sin x+e^x-\\ln x$ and state the domain on which the original function is defined."
+    prompt: "Differentiate $h(x)=\\cos x+2e^x+\\ln x$ and state the domain of the original function."
     solution: |-
-      Preserve the original domain while differentiating: the logarithm requires positive inputs, though sine and the exponential accept all real numbers.
-      Differentiate term by term: $(\sin x)'=\cos x$, $(e^x)'=e^x$, and $(-\ln x)'=-1/x$. Thus $h'(x)=\cos x+e^x-1/x$. The original logarithm requires $x>0$, so the function and derivative have domain $(0,\infty)$. Differentiating does not restore inputs excluded by the original function, and the minus sign comes from the coefficient on $\ln x$.
+      Differentiate each term: $(\cos x)'=-\sin x$, $(2e^x)'=2e^x$, and $(\ln x)'=1/x$. Thus $h'(x)=-\sin x+2e^x+1/x$. The logarithm requires $x>0$, so the original function has domain $(0,\infty)$.

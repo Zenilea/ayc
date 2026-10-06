@@ -40,7 +40,6 @@ lesson:
 
       The rule follows from expanding $u(x+h)v(x+h)-u(x)v(x)$ and grouping the changes in each factor before taking a limit. It applies wherever both factors are differentiable, including products with several factors by repeated use.
   example:
-    prompt: "Differentiate $y=x^2\\sin x$ using the product rule."
+    prompt: "Differentiate $y=x^3\\cos x$ using the product rule."
     solution: |-
-      Because both factors vary with $x$, differentiate one factor at a time and keep the other factor unchanged in each term.
-      Let $u=x^2$ and $v=\sin x$, so $u'=2x$ and $v'=\cos x$. The product rule gives $y'=u'v+uv'=2x\sin x+x^2\cos x$. The first term accounts for the changing power while sine is held as a factor; the second accounts for changing sine while the power remains. At $x=1$, the slope is $2\sin(1)+\cos(1)$.
+      Let $u=x^3$ and $v=\cos x$. Then $u'=3x^2$ and $v'=-\sin x$. The product rule gives $y'=u'v+uv'=3x^2\cos x-x^3\sin x$.

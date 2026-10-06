@@ -40,8 +40,6 @@ lesson:
 
       The equation $x^2+y^2=25$ describes upper and lower semicircle branches, so a single explicit formula would require choosing one. The implicit slope formula works on either branch and changes sign with the value of $y$.
   example:
-    prompt: "For the circle $x^2+y^2=25$, find $dy/dx$ and the tangent slope at $(3,4)$."
+    prompt: "For the circle $x^2+y^2=169$, find $dy/dx$ and the tangent slope at $(5,12)$."
     solution: |-
-      Regard $y$ as a function of $x$, so differentiating a term containing $y$ requires the Chain Rule.
-      The nonzero $y$-coordinate makes this slope formula well-defined on the upper branch.
-      Differentiate both sides with respect to $x$: $2x+2y\frac{dy}{dx}=0$, since $y$ depends on $x$. Rearranging gives $\frac{dy}{dx}=-\frac{x}{y}$. The point lies on the circle because $3^2+4^2=25$, and $y=4$ is nonzero, so division is valid there. Substitution gives the tangent slope $\frac{dy}{dx}=-\frac34$ at $(3,4)$.
+      Differentiate implicitly: $2x+2y(dy/dx)=0$. Solving gives $dy/dx=-x/y$. At $(5,12)$, the tangent slope is $-5/12$. The point satisfies the circle equation because $25+144=169$.

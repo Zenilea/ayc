@@ -40,7 +40,6 @@ lesson:
 
       If a table has values on only one side, a one-sided difference quotient may still estimate the tangent slope, but its accuracy is harder to assess. State the estimate with the units of $f$ per unit of $x$.
   example:
-    prompt: "A table gives $f(2.9)=8.41$ and $f(3.1)=9.61$. Estimate $f'(3)$ with a centered difference quotient and explain its status."
+    prompt: "A table gives $f(3.9)=15.21$ and $f(4.1)=16.81$. Use a centered difference quotient to estimate $f'(4)$ and state whether it is exact."
     solution: |-
-      A centered difference uses one table input on each side of 3, with equal distances from the target.
-      Use the centered secant slope: $\frac{f(3.1)-f(2.9)}{3.1-2.9}=\frac{9.61-8.41}{0.2}=\frac{1.20}{0.2}=6$. Thus $f'(3)\approx6$. The two inputs are equally spaced around $3$, so this secant estimates the tangent slope at the midpoint. It remains an estimate because table values alone do not show that closer secant slopes converge exactly to $6$.
+      The centered estimate is $\frac{f(4.1)-f(3.9)}{4.1-3.9}=\frac{16.81-15.21}{0.2}=8$. This is an estimate from two nearby secant points, not necessarily the exact derivative. More table values closer to $4$ could improve the estimate.

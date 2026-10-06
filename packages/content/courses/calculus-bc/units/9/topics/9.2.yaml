@@ -18,15 +18,9 @@ lesson:
 
     A positive second derivative means the tangent slope is increasing as x increases locally; a negative value means it is decreasing. This interpretation assumes the parameterization moves with dx over dt nonzero, so the curve is locally expressible as y in terms of x.
   example:
-    prompt: "For $x=t+1$ and $y=t^3$, find $d^2y/dx^2$ at $t=2$."
+    prompt: "For $x=2t+1$ and $y=t^2+2t$, find the rate at which the tangent slope changes with respect to $x$ at $t=3$."
     solution: |-
-      First compute the slope: $(dy/dt)/(dx/dt)=3t^2/1=3t^2$. Differentiate this expression with respect to $t$, obtaining $6t$.
-
-      Divide by $dx/dt=1$, so $d^2y/dx^2=6t$. At $t=2$ the second derivative is $12$.
-
-      Since x changes at one unit per parameter unit, dividing by dx over dt leaves the second derivative unchanged from its parameter derivative. Its positive value indicates increasing tangent slope.
-
-      The parametric curve has second derivative $12$ at the requested parameter.
+      First compute $dy/dx=(dy/dt)/(dx/dt)=(2t+2)/2=t+1$. Differentiate this slope with respect to $t$ to get $1$, then divide by $dx/dt=2$. Thus the second derivative with respect to $x$ is $1/2$ at $t=3$.
 videos: []
 practice:
   official:

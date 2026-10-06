@@ -40,7 +40,6 @@ lesson:
 
       If two candidates share the greatest value, both inputs give absolute maxima; uniqueness is not guaranteed. An open endpoint that is approached but not included cannot itself be an extremum.
   example:
-    prompt: "Find the absolute maximum and minimum of $f(x)=x^2-2x$ on $[0,3]$."
+    prompt: "Find the absolute maximum and minimum of $f(x)=x^2-4x$ on $[0,5]$."
     solution: |-
-      Include endpoints because an absolute extremum on a closed interval can occur where the derivative is not zero.
-      Differentiate: $f'(x)=2x-2$, giving the critical number $x=1$. Evaluate at this input and both endpoints: $f(0)=0$, $f(1)=-1$, and $f(3)=3$. Comparing the candidates shows the absolute minimum is $-1$ at $x=1$, while the absolute maximum is $3$ at $x=3$. The polynomial is continuous on the closed interval, so the Candidates Test applies; the endpoints must be included.
+      The derivative $2x-4$ is zero at $x=2$, the interior critical point. Evaluate the function at the critical point and endpoints: $f(0)=0$, $f(2)=-4$, and $f(5)=5$. Therefore the absolute minimum is $-4$ at $x=2$, and the absolute maximum is $5$ at $x=5$.

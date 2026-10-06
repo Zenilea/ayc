@@ -41,7 +41,6 @@ lesson:
 
       A local maximum is compared with nearby outputs, while an absolute maximum is compared with the whole domain, so a local maximum need not be absolute.
   example:
-    prompt: "For $f(x)=x^3$ on $[-1,1]$, identify its critical number and absolute extrema."
+    prompt: "For $f(x)=x^3-3x$ on $[-2,2]$, identify its critical numbers and absolute extrema."
     solution: |-
-      A critical number is only one candidate, so the guaranteed extrema must be found by comparing all candidate values.
-      The function is continuous on the closed interval, so the Extreme Value Theorem guarantees an absolute maximum and minimum. Since $f'(x)=3x^2$, the interior critical number is $x=0$. Evaluate all candidates: $f(-1)=-1$, $f(0)=0$, and $f(1)=1$. Thus the absolute minimum is $-1$ at $x=-1$, and the absolute maximum is $1$ at $x=1$. The critical number itself is neither extremum.
+      The derivative is $f'(x)=3x^2-3=3(x-1)(x+1)$, so the critical numbers are $-1$ and $1$. Evaluate endpoints and critical points: $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$. The absolute minimum is $-2$ at $x=-2$ and $x=1$; the absolute maximum is $2$ at $x=-1$ and $x=2$.

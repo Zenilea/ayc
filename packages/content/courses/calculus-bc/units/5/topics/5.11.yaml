@@ -40,7 +40,6 @@ lesson:
 
       A derivative test establishes local behavior, while endpoint comparison establishes the absolute result on a closed domain. Keep the quantity's scale in view: a value in thousands of dollars must be converted if the question requests dollars.
   example:
-    prompt: "Profit is $P(q)=-q^2+12q-20$ thousand dollars for $0\\le q\\le10$. Find and interpret the maximum profit."
+    prompt: "Profit is $P(q)=-2q^2+20q-30$ thousand dollars for $0\\le q\\le8$. Find and interpret the maximum profit."
     solution: |-
-      Profit is measured in thousands of dollars, so keep that scale during comparison and convert the winning value afterward.
-      Differentiate: $P'(q)=-2q+12$, so the critical input is $q=6$, which is allowed. The second derivative $P''(q)=-2$ shows a local maximum. Check the closed-interval candidates: $P(0)=-20$, $P(6)=16$, and $P(10)=0$. Thus the absolute maximum is 16 thousand dollars, or 16,000 dollars, when 6 units are produced. The endpoint comparison confirms it is absolute on the stated domain.
+      Differentiate to get $P'(q)=-4q+20$, which is zero at $q=5$. Check the critical point and endpoints: $P(0)=-30$, $P(5)=20$, and $P(8)=2$, all in thousands of dollars. The maximum is $20$ thousand dollars, reached at $q=5$ units.

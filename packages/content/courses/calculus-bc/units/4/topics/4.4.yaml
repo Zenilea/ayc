@@ -40,6 +40,6 @@ lesson:
 
       Use consistent units when substituting: if $r$ is measured in centimeters and $t$ in seconds, $dr/dt$ is cm/s and $dA/dt$ is cm²/s. A sign then distinguishes expanding from shrinking area.
   example:
-    prompt: "A circle's area and radius satisfy $A=\\pi r^2$. Find $dA/dt$ in terms of $r$ and $dr/dt$."
+    prompt: "A sphere has volume $V=\\frac43\\pi r^3$. Find $dV/dt$ in terms of $r$ and $dr/dt$."
     solution: |-
-      Both $A$ and $r$ depend on time. Differentiate $A=\pi r^2$ with respect to $t$: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}$ by the Chain Rule. The factor $dr/dt$ converts the derivative with respect to radius into a rate per unit time. For instance, if $r$ is in centimeters and $t$ in seconds, this expression has units of square centimeters per second. Substitute numerical values only after differentiating.
+      Differentiate both sides with respect to time, treating the radius as a function of time. The chain rule gives $dV/dt=\frac43\pi(3r^2)(dr/dt)$. Simplifying, $dV/dt=4\pi r^2(dr/dt)$. Volume changes faster for a larger radius when radial growth stays the same.

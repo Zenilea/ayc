@@ -40,7 +40,6 @@ lesson:
 
       Linearization is also written $f(a+h)\approx f(a)+f'(a)h$, the differential estimate. For concave up functions the tangent underestimates nearby values; for concave down functions it overestimates, provided the interval stays near $a$.
   example:
-    prompt: "Use the linearization of $f(x)=\\sqrt{x}$ at $a=4$ to estimate $\\sqrt{4.1}$ and state the error direction."
+    prompt: "Use the linearization of $f(x)=\\sqrt[3]{x}$ at $a=8$ to estimate $\\sqrt[3]{8.2}$ and state the error direction."
     solution: |-
-      Linearization uses the tangent line at the nearby known input, and concavity tells whether that tangent lies above or below the curve locally.
-      Here $f(4)=2$ and $f'(x)=1/(2\sqrt{x})$, so $f'(4)=1/4$. The tangent-line approximation is $L(x)=2+\frac14(x-4)$. Evaluate it at $4.1$: $L(4.1)=2+\frac14(0.1)=2.025$. Since $f''(x)=-1/(4x^{3/2})<0$ near four, the graph is concave down and lies below its tangent. Thus $2.025$ is an overestimate of $\sqrt{4.1}$.
+      Here $f(8)=2$ and $f'(x)=1/(3x^{2/3})$, so $f'(8)=1/12$. The linearization is $L(x)=2+(x-8)/12$. Therefore $\sqrt[3]{8.2}\approx L(8.2)=2+0.2/12=61/30$. Since the cube-root graph is concave down for positive inputs, its tangent line lies above the curve, so this estimate is an overestimate.

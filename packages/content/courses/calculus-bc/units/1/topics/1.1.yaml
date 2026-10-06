@@ -41,6 +41,6 @@ lesson:
 
       A derivative exists only if left and right secant slopes approach the same finite number. That number is the tangent slope at $(a,f(a))$, so the tangent line is $y-f(a)=f'(a)(x-a)$. This connects rate of change to the local geometry of the curve.
   example:
-    prompt: "A cyclist's position is $s(t)=t^2$ meters. Use the difference quotient to find the instantaneous velocity at $t=2$ seconds."
+    prompt: "A cyclist follows $s(t)=t^2+3t$ meters. Use a difference quotient to find the instantaneous velocity at $t=2$ seconds."
     solution: |-
-      The average velocity from $2$ to $2+h$ is $\frac{s(2+h)-s(2)}{h}=\frac{(2+h)^2-4}{h}$. Expanding the numerator gives $\frac{4+4h+h^2-4}{h}=4+h$ meters per second, provided $h\ne0$. The instantaneous velocity is the limit as $h$ approaches zero, so $s'(2)=\lim_{h\to0}(4+h)=4$. This limiting slope describes motion at one instant rather than over a positive time interval. The units are meters per second because position is measured in meters and time in seconds. Thus the cyclist's velocity at $t=2$ is $4$ m/s.
+      From $2$ to $2+h$, the average velocity is $\frac{(2+h)^2+3(2+h)-10}{h}$. Expand and simplify the numerator to get $7h+h^2$, so the quotient is $7+h$ for $h\ne0$. Taking the limit as $h\to0$ gives $s'(2)=7$ meters per second. The derivative is the limiting average velocity, not the average over a zero-width interval.

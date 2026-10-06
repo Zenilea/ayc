@@ -12,6 +12,7 @@ import {
 
 export * from './schema';
 export * from './math-lint';
+export * from './lesson-lint.js';
 export { z } from 'zod';
 
 const contentRoot =

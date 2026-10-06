@@ -43,6 +43,6 @@ lesson:
 
       If the left-hand and right-hand limits approach different values, the two-sided limit does not exist even if $f(c)$ is assigned a third value. A limit can also fail through unbounded growth or oscillation, so check the behavior on both sides.
   example:
-    prompt: "Let $f(x)=\\frac{x^2-1}{x-1}$ for $x\\ne1$. Evaluate $\\lim_{x\\to1}f(x)$ and explain why $f(1)$ is not needed."
+    prompt: "For $x\\ne2$, let $f(x)=\\frac{x^2-4}{x-2}$. Evaluate the limit as $x$ approaches $2$ and explain whether $f(2)$ is needed."
     solution: |-
-      Factor the numerator: $x^2-1=(x-1)(x+1)$. For nearby inputs with $x\ne1$, cancellation gives $f(x)=x+1$. Therefore as $x$ approaches $1$, the outputs approach $2$, so $\lim_{x\to1}f(x)=2$. The original formula is undefined at $1$, but the limit concerns nearby inputs and does not require a value there. Assigning a different value at $1$ would not change this limit. Cancellation is valid on the punctured domain, where the original quotient is defined.
+      Factor the numerator as $(x-2)(x+2)$. For nearby inputs other than $2$, cancellation leaves $x+2$, whose outputs approach $4$. Thus the limit is $4$. The original quotient is undefined at $2$, but a limit depends on nearby inputs rather than the value at the target.

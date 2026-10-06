@@ -41,8 +41,6 @@ lesson:
 
       For $y=\arcsin(g(x))$, the derivative is $g'(x)/\sqrt{1-g(x)^2}$ and requires $|g(x)|<1$ for a finite value. For arctangent, $1+g(x)^2$ never vanishes, so its derivative domain is broader.
   example:
-    prompt: "Differentiate $y=\\arctan(2x)$ and state the domain of the derivative."
+    prompt: "Differentiate $y=\\arctan(3x)$ and state the domain of the derivative."
     solution: |-
-      For $u=2x$, the derivative of $\arctan u$ with respect to $u$ is $1/(1+u^2)$ and $du/dx=2$. The Chain Rule gives $y'=2/(1+4x^2)$. The denominator is positive for every real $x$, so this derivative is defined on all real inputs. The factor of $2$ is required because the arctangent's input is $2x$, not simply $x$.
-
-      The denominator is positive and the numerator is constant for every real input.
+      For $\arctan(u)$, the derivative is $u'/(1+u^2)$. With $u=3x$, this becomes $y'=3/(1+9x^2)$. The denominator is positive for every real $x$, so the derivative is defined on all real numbers.

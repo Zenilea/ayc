@@ -36,12 +36,8 @@ lesson:
 
       For $f(x)=4x^3-2x^2+5x-7$, the derivative is $12x^2-4x+5$. Each power contributes its coefficient times the old exponent, with the exponent reduced by one.
 
-      A common slip is forgetting to lower the exponent or differentiating a constant as itself. AP questions may ask for the derivative function, a value such as $f'(a)$, or a tangent slope. Preserve signs and coefficients term by term, and remember that the derivative's input is the same $x$ as in the original polynomial. For a negative exponent, the same power rule applies only where the original power function is defined. For noninteger $r$, the real domain of $x^r$ can restrict where the rule applies. The rule also covers negative integer powers on their domains, such as differentiating $x^{-2}$ for $x\ne0$.
-
-      For a negative integer exponent, rewrite $x^{-n}=1/x^n$ and exclude $x=0$. For a fractional exponent, the real domain can also restrict inputs, so check the original power before interpreting the derivative everywhere.
+      A common slip is forgetting to lower the exponent or differentiating a constant as itself. AP questions may ask for the derivative function, a value such as $f'(a)$, or a tangent slope. Preserve signs and coefficients term by term, and remember that the derivative's input is the same $x$ as in the original polynomial. For negative or fractional powers, apply the rule only on the original function's real domain; for example, $x^{-2}=1/x^2$ excludes $x=0$.
   example:
-    prompt: "Differentiate $f(x)=4x^3-2x^2+5x-7$."
+    prompt: "Differentiate $p(x)=3x^4-x^3+2x-6$."
     solution: |-
-      Apply the power rule to each variable term, preserve its coefficient, and differentiate the constant separately.
-      The symbolic derivative combines the individual term derivatives into one polynomial expression.
-      Differentiate each power: $(4x^3)'=12x^2$, $(-2x^2)'=-4x$, and $(5x)'=5$; the constant's derivative is zero. Thus $f'(x)=12x^2-4x+5$. Each term contributes the slope of the original polynomial at the same input. For example, at $x=1$, $f'(1)=12-4+5=13$. The negative coefficient on the quadratic remains negative.
+      Apply the power rule to each variable term: $(3x^4)'=12x^3$, $(-x^3)'=-3x^2$, and $(2x)'=2$. The constant differentiates to zero, so $p'(x)=12x^3-3x^2+2$.

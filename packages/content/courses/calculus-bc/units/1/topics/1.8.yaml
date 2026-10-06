@@ -40,8 +40,6 @@ lesson:
 
       Because $x^2\ge0$, multiplying $-1\le\sin(1/x)\le1$ preserves the inequality directions. Multiplying by a negative quantity would reverse them. The theorem does not require the trapped expression to be defined at $x=0$, only throughout a punctured neighborhood.
   example:
-    prompt: "Given $-x^2\\le x^2\\sin(1/x)\\le x^2$ for $x\\ne0$, evaluate $\\lim_{x\\to0}x^2\\sin(1/x)$."
+    prompt: "For nonzero $x$, $-3x^2\\le3x^2\\sin(1/x)\\le3x^2$. Evaluate the limit of the middle expression as $x\\to0$."
     solution: |-
-      Bound the oscillating factor first: $-1\le\sin(1/x)\le1$, then multiply by the nonnegative factor $x^2$.
-      The endpoints of the bound need not equal the function at each input, only share its limiting value.
-      Both bounds approach zero: $\lim_{x\to0}(-x^2)=\lim_{x\to0}x^2=0$. The Squeeze Theorem applies because $-x^2\le x^2\sin(1/x)\le x^2$ for every nearby nonzero $x$. Hence $\lim_{x\to0}x^2\sin(1/x)=0$. The factor $\sin(1/x)$ oscillates without a limit, but its magnitude is at most one; the shrinking factor $x^2$ forces the product to zero.
+      Both bounding functions, $-3x^2$ and $3x^2$, approach zero as $x$ approaches zero. The middle expression stays between them for every nearby nonzero input. By the Squeeze Theorem, its limit is also zero. The sine factor oscillates, but the shrinking factor forces the product toward zero.

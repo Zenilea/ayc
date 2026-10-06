@@ -40,7 +40,6 @@ lesson:
 
       A cusp can also defeat differentiability even though the graph is continuous. The theorem gives a useful one-way test: once a derivative is shown to exist, continuity follows; a failed derivative test does not imply a discontinuity.
   example:
-    prompt: "For $f(x)=|x|$, decide whether it is continuous and differentiable at $x=0$. Justify both conclusions."
+    prompt: "For $f(x)=|x-2|$, decide whether it is continuous and differentiable at $x=2$. Justify both conclusions."
     solution: |-
-      Check continuity from the function limit, then use left- and right-hand difference quotients to test differentiability.
-      Since $\lim_{x\to0}|x|=0=f(0)$, the function is continuous at zero. For $h>0$, the difference quotient is $|h|/h=1$; for $h<0$, it is $-1$. The one-sided limits differ, so $f'(0)$ does not exist. This continuous function with a corner shows continuity does not guarantee differentiability, although differentiability always implies continuity.
+      The absolute value approaches zero from each side and $f(2)=0$, so the function is continuous there. For $x<2$ the slope is $-1$, while for $x>2$ it is $1$. Since the one-sided slopes differ, there is a corner and the derivative does not exist at $2$.

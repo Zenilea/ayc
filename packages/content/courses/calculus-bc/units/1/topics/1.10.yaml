@@ -40,6 +40,6 @@ lesson:
 
       A jump cannot be repaired by changing a point value because one number cannot equal two distinct one-sided limits. For an infinite discontinuity, report the side-specific behavior; one side may approach $+\infty$ while the other approaches $-\infty$.
   example:
-    prompt: "At $x=2$, suppose $\\lim_{x\\to2^-}f(x)=3$, $\\lim_{x\\to2^+}f(x)=3$, and $f(2)=7$. Classify the discontinuity and say how it could be repaired."
+    prompt: "At $x=4$, suppose the left- and right-hand limits of $f$ are both $-2$, while $f(4)=6$. Classify the discontinuity and repair it if possible."
     solution: |-
-      The left- and right-hand limits both equal $3$, so $\lim_{x\to2}f(x)=3$. The assigned value is $f(2)=7$, which fails the continuity requirement that the limit equal the function value. This is removable because the two-sided limit exists and is finite. A jump would have unequal one-sided limits, and an infinite discontinuity would have unbounded values. Set $f(2)=3$ to make the function continuous at this input.
+      The one-sided limits agree, so the two-sided limit exists and equals $-2$. The function value is $6$, which does not match that limit, so the discontinuity is removable. Redefine the function value as $f(4)=-2$. A jump would have unequal one-sided limits, while an infinite discontinuity would have unbounded behavior.
