@@ -1,6 +1,6 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
-import { contentWordTokens } from './linked-stem-quality-rules';
+import { contentWordTokens } from './content-word-tokens';
 import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
 import type { Question } from './schema';
@@ -84,21 +84,21 @@ function optionSetSkeletonFindings(
         ),
     }))
     .filter((set) => set.options.length >= threshold.minimumLongOptions);
-  const skeletonNeighbors = new Map(
-    optionSets.map(({ question }) => [question.id, new Set<string>()]),
-  );
-  const exactNeighbors = new Map(
-    optionSets.map(({ question }) => [question.id, new Set<string>()]),
-  );
+  const neighborSets = optionSets.map((optionSet) => ({
+    ...optionSet,
+    skeletonNeighbors: new Set<string>(),
+    exactNeighbors: new Set<string>(),
+  }));
   for (let left = 0; left < optionSets.length; left++) {
     for (let right = left + 1; right < optionSets.length; right++) {
-      const leftSet = optionSets[left]!;
-      const rightSet = optionSets[right]!;
+      const leftSet = neighborSets[left];
+      const rightSet = neighborSets[right];
+      if (!leftSet || !rightSet) continue;
       const leftId = leftSet.question.id;
       const rightId = rightSet.question.id;
       if (exactOptionSet(leftSet.question, rightSet.question)) {
-        exactNeighbors.get(leftId)!.add(rightId);
-        exactNeighbors.get(rightId)!.add(leftId);
+        leftSet.exactNeighbors.add(rightId);
+        rightSet.exactNeighbors.add(leftId);
         continue;
       }
       if (
@@ -107,10 +107,22 @@ function optionSetSkeletonFindings(
       ) {
         continue;
       }
-      skeletonNeighbors.get(leftId)!.add(rightId);
-      skeletonNeighbors.get(rightId)!.add(leftId);
+      leftSet.skeletonNeighbors.add(rightId);
+      rightSet.skeletonNeighbors.add(leftId);
     }
   }
+  const skeletonNeighbors = new Map(
+    neighborSets.map(({ question, skeletonNeighbors }) => [
+      question.id,
+      skeletonNeighbors,
+    ]),
+  );
+  const exactNeighbors = new Map(
+    neighborSets.map(({ question, exactNeighbors }) => [
+      question.id,
+      exactNeighbors,
+    ]),
+  );
   return [
     ...optionSetFindings(
       course,

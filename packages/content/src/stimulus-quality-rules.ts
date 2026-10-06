@@ -3,6 +3,7 @@ import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import { checkLinkedStemQuality } from './linked-stem-quality-rules';
 import { checkHeaderPasteQuality } from './header-paste-rules';
+import { checkStimulusTableCoherence } from './stimulus-table-coherence-rules';
 
 function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
   return questions.filter((question) => question.kind === 'mcq');
@@ -364,5 +365,6 @@ export function checkStimulusQuality(
     ...labelTableStimulusFindings(course, questions, stimuli),
     ...tableSkeletonFindings(course, stimuli),
     ...treatmentLabelFindings(course, stimuli),
+    ...checkStimulusTableCoherence(course, stimuli),
   ];
 }

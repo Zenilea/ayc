@@ -39,6 +39,11 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   noteOpening: { maximumShare: 0.1, minimumNotes: 10 },
   noteSimilarity: { minimumRealWords: 4 },
   noteCorrection: { minimumJaccard: 0.5 },
+  slotIntent: { maximumStimulusSets: 4, minimumFrameTokens: 2 },
+  grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
+  nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
+  duplicateRationaleInItem: {},
+  unacceptableCloseToAcceptable: { minimumJaccard: 0.7, minimumWords: 4 },
   noteCase: {},
   headerPaste: {},
   stimulusFrame: {
@@ -79,6 +84,11 @@ export type ContentQualityRule =
   | 'acronym-case'
   | 'rationale-phrase-frame'
   | 'note-correction'
+  | 'slot-intent'
+  | 'grab-bag-stimulus'
+  | 'near-duplicate-option'
+  | 'duplicate-rationale-in-item'
+  | 'unacceptable-close-to-acceptable'
   | 'note-case'
   | 'header-paste'
   | 'criterion-frame';

@@ -74,6 +74,11 @@ const qualityRuleNames: ContentQualityRule[] = [
   'note-case',
   'header-paste',
   'criterion-frame',
+  'slot-intent',
+  'grab-bag-stimulus',
+  'near-duplicate-option',
+  'duplicate-rationale-in-item',
+  'unacceptable-close-to-acceptable',
 ];
 
 function checkMathStrings(
