@@ -266,10 +266,10 @@
         "criterion": "Differentiates term by term to obtain $\\sum_{n=1}^\\infty n x^{n-1}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $|x|<1$, I got $\\sum_{n=1}^\\infty n x^{n-1}$."
+            "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "For $|x|<1$, I changed a factor and got $\\sum_{n=1}^\\infty n x^{n-2}$."
+            "I left the powers unchanged when differentiating."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Reindexes to $\\sum_{n=0}^\\infty(n+1)x^n=1/(1-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $|x|<1$, I got $\\sum_{n=0}^\\infty(n+1)x^n=1/(1-x)^2$."
+            "Setting $m=n-1$ gives coefficients $m+1$, hence $1+2x+3x^2+\\cdots$."
           ],
           "unacceptable": [
-            "For $|x|<1$, I changed a factor and got $\\sum_{n=0}^\\infty(n+1)x^n=1/(1-x)^3$."
+            "Reindexing left the first term as $x$ rather than 1."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Integrates to $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $|x|<1$, I got $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$."
+            "Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."
           ],
           "unacceptable": [
-            "For $|x|<1$, I changed a factor and got $\\sum_{n=0}^\\infty x^{n+1}/(n+2)$."
+            "I integrated $x^n$ as $x^n/n$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Identifies the integrated function as $-\\ln(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $|x|<1$, I got $-\\ln(1-x)$."
+            "The derivative of $-\\ln(1-x)$ is $1/(1-x)$ and its value at zero is zero."
           ],
           "unacceptable": [
-            "For $|x|<1$, I changed a factor and got $-\\ln(2-x)$."
+            "$\\ln(1-x)$ has derivative $-1/(1-x)$, the wrong sign."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Substitutes $u=-x^2$ to obtain $\\sum(-1)^n x^{2n}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I got $u=-x^2$; $\\sum(-1)^n x^{2n}$."
+            "Put $u=-x^2$ in $1+u+u^2+\\cdots$ to get $1-x^2+x^4-\\cdots$."
           ],
           "unacceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I changed a factor and got $u=-x^2$; $\\sum(-1)^n x^{3n}$."
+            "I used $u=x^2$, so every coefficient became positive."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Integrates term by term to get $\\sum(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I got $\\sum(-1)^n x^{2n+1}/(2n+1)$."
+            "Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."
           ],
           "unacceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I changed a factor and got $\\sum(-1)^n x^{2n+1}/(2n+2)$."
+            "I kept the exponents even after integrating."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Identifies the function as $\\arctan x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I got $\\arctan x$."
+            "The antiderivative is zero at zero and its derivative is $1/(1+x^2)$, so it is $\\arctan x$."
           ],
           "unacceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I changed a factor and got $-\\arctan x$."
+            "$\\ln(1+x^2)$ has derivative $2x/(1+x^2)$, not the required integrand."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Checks the endpoints $x=-1$ and $x=1$ and reports the interval $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I got $x=-1$; $x=1$; $[-1,1]$."
+            "At either endpoint the resulting terms alternate like $1/(2n+1)$, so both converge."
           ],
           "unacceptable": [
-            "For $1/(1-u)=\\sum_{n=0}^\\infty u^n$, I changed a factor and got $x=-1$; $x=1$; $[-1,2]$."
+            "At $x=1$ the terms make the divergent harmonic series."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Each $x^{2n}$ integrates to $x^{2n+1}/(2n+1)$."
+            "$\\int_0^x(-1)^n t^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
           ],
           "unacceptable": [
-            "Integration leaves the powers $x^{2n}$ unchanged."
+            "Integration leaves $t^{2n}$ unchanged."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
-            "The first four terms are $x-x^3/3+x^5/5-x^7/7$."
+            "The terms through degree seven are $x-x^3/3+x^5/5-x^7/7$."
           ],
           "unacceptable": [
-            "The second term is positive $x^3/3$."
+            "I gave the cubic term a plus sign."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Includes both endpoints, giving $[-1,1]$ by alternating convergence.",
         "scoringNotes": {
           "acceptable": [
-            "At each endpoint the series is an alternating reciprocal odd-power series, so both converge."
+            "At $x=1$ the alternating odd reciprocals converge; at $-1$ the signs reverse and also converge."
           ],
           "unacceptable": [
-            "At $x=1$ it becomes the divergent harmonic series."
+            "At $1$ the series is positive harmonic and diverges."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Gives error at most $(1/2)^9/9=1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "The first omitted term has magnitude $(1/2)^9/9=1/4608$."
+            "The next omitted magnitude at $x=1/2$ is $(1/2)^9/9=1/4608$."
           ],
           "unacceptable": [
-            "I use the next denominator 11, so the bound is $1/5632$."
+            "Using denominator 11 gives $1/5632$, but index 4 after four terms has denominator 9."
           ]
         }
       }

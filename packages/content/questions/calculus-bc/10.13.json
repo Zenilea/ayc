@@ -266,10 +266,10 @@
         "criterion": "Uses the ratio test to obtain $|x-2|<5$ and radius 5.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$, I got $|x-2|<5$."
+            "$|a_{n+1}/a_n|=|x-2|n/[5(n+1)]\\to|x-2|/5$, hence $R=5$."
           ],
           "unacceptable": [
-            "At the left endpoint I treated the alternating harmonic series as divergent."
+            "I set the center-to-endpoint distance to 2, ignoring the ratio test."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "At $x=-3$, recognizes the alternating harmonic series and concludes convergence.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$, I got $x=-3$."
+            "At $x=-3$, terms are $(-1)^n/n$, which converge by alternating signs and decay."
           ],
           "unacceptable": [
-            "At $x=-3$, I treated the alternating harmonic terms as a positive harmonic series."
+            "At $x=-3$ I removed the alternating signs and called it harmonic."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "At $x=7$, recognizes the harmonic series and concludes divergence.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$, I got $x=7$."
+            "At $x=7$ each term is $1/n$, so that endpoint diverges."
           ],
           "unacceptable": [
-            "At $x=7$, I assumed alternating signs even though every term is positive."
+            "At $x=7$ the terms alternate, so I included the endpoint."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Reports the interval $[-3,7)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$, I got $[-3,7)$."
+            "Combining the endpoint tests gives $[-3,7)$."
           ],
           "unacceptable": [
-            "I included $7$ because I thought the harmonic endpoint converges."
+            "I included 7 because a harmonic term sequence tends to zero."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Finds radius 1 centered at $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x+1)^n/n^2$, I got $x=-1$."
+            "The ratio test gives $|x+1|<1$: center $-1$, radius 1."
           ],
           "unacceptable": [
-            "At x=0 I used the harmonic series test and called the series divergent."
+            "I used the center itself as radius and got 1 for the wrong reason."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "At $x=0$, identifies the convergent p-series $\\sum1/n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x+1)^n/n^2$, I got $x=0$; $\\sum1/n^2$."
+            "At $x=0$ the terms are $1/n^2$, a convergent p-series."
           ],
           "unacceptable": [
-            "At $x=0$, I dropped one power of $n$ and tested the harmonic series."
+            "At $x=0$ the terms are $1/n$, which would be harmonic."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "At $x=-2$, identifies an alternating series with summable absolute values (or the same $p=2$ series).",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x+1)^n/n^2$, I got $x=-2$; $p=2$."
+            "At $x=-2$, $(x+1)^n=(-1)^n$, and $\\sum1/n^2$ converges absolutely."
           ],
           "unacceptable": [
-            "At $x=-2$, I concluded convergence from alternating signs without checking absolute convergence."
+            "Alternation alone is my only reason; I did not test absolute values."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Reports interval $[-2,0]$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\sum_{n=1}^\\infty (x+1)^n/n^2$, I got $[-2,0]$."
+            "Both endpoints pass, so the interval is $[-2,0]$."
           ],
           "unacceptable": [
-            "I included both endpoints because I assumed convergence at each boundary."
+            "I excluded both endpoints because the ratio test gives strict inequality."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Applies the ratio test to obtain radius $R=3$.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio limit is $|x-1|/3$, so convergence requires $|x-1|<3$."
+            "$|a_{n+1}/a_n|\\to|x-1|/3$, so the boundary distance is 3."
           ],
           "unacceptable": [
-            "The center is 1, so the radius is 1."
+            "The center is 1, so I incorrectly set the radius equal to 1."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) At $x=-2$ gets the alternating harmonic series; at $x=4$ gets the divergent harmonic series.",
         "scoringNotes": {
           "acceptable": [
-            "Left endpoint gives $\\sum(-1)^n/n$; right gives $\\sum1/n$."
+            "At $-2$, terms are $(-1)^n/n$; at 4 they are $1/n$."
           ],
           "unacceptable": [
-            "Both endpoints give $\\sum1/n$."
+            "Both endpoints yield positive harmonic terms."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) States the interval $[-2,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "The interval is $[-2,4)$."
+            "The left alternating harmonic endpoint stays in, while the right endpoint diverges: $[-2,4)$."
           ],
           "unacceptable": [
-            "The interval is $(-2,4]$."
+            "I wrote $(-2,4]$, reversing which harmonic endpoint converges."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Includes $-2$ by the alternating-series test and excludes 4 by harmonic divergence.",
         "scoringNotes": {
           "acceptable": [
-            "At -2 the signs alternate and terms decrease; at 4 the harmonic series diverges."
+            "At $-2$ the alternating terms decrease to zero; at 4 the harmonic series diverges."
           ],
           "unacceptable": [
-            "At 4, terms tend to zero, so that endpoint converges."
+            "At 4 the terms tend to zero, which I took as proof of convergence."
           ]
         }
       }

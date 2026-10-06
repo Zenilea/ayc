@@ -266,10 +266,10 @@
         "criterion": "Uses $x=r\\cos\\theta$ and $y=r\\sin\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=2\\sin\\theta$, I got $x=r\\cos\\theta$; $y=r\\sin\\theta$."
+            "Polar coordinates convert by $x=r\\cos\\theta$, $y=r\\sin\\theta$."
           ],
           "unacceptable": [
-            "For $r=2\\sin\\theta$, I changed a factor and got $-x=r\\cos\\theta$; $y=r\\sin\\theta$."
+            "I negated x without changing the angle; the standard coordinate conversion has positive $r\\cos\\theta$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Obtains $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=2\\sin\\theta$, I got $x=2\\sin\\theta\\cos\\theta$; $y=2\\sin^2\\theta$."
+            "Substitution gives $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$."
           ],
           "unacceptable": [
-            "For $r=2\\sin\\theta$, I changed a factor and got $x=2\\sin\\theta\\cos\\theta$; $y=2\\sin^3\\theta$."
+            "I left an extra sine factor in y and wrote $2\\sin^3\\theta$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Finds $dx/d\\theta=0$ and $dy/d\\theta=2$ at $\\theta=\\pi/4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=2\\sin\\theta$, I got $dx/d\\theta=0$; $dy/d\\theta=2$; $\\theta=\\pi/4$."
+            "At $\\pi/4$, $dx/d\\theta=2\\cos(\\pi/2)=0$ and $dy/d\\theta=4\\sin(\\pi/4)\\cos(\\pi/4)=2$."
           ],
           "unacceptable": [
-            "For $r=2\\sin\\theta$, I changed a factor and got $dx/d\\theta=0$; $dy/d\\theta=2$; $\\theta=\\pi/5$."
+            "I evaluated the trig factors at $\\pi/5$ instead of the requested $\\pi/4$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Identifies the tangent as vertical because the horizontal rate is zero and vertical rate is nonzero.",
         "scoringNotes": {
           "acceptable": [
-            "The tangent as vertical because the horizontal rate equals zero and vertical rate equals nonzero."
+            "Zero horizontal rate with nonzero vertical rate makes a vertical tangent."
           ],
           "unacceptable": [
-            "I wrote the tangent as vertical because the horizontal rate unequals zero and vertical rate unequals nonzero."
+            "I called the tangent horizontal because dx/dθ vanishes; that means motion is vertical at that instant."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Applies product rule to $x=r\\cos\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=1+\\cos\\theta$, I got $x=r\\cos\\theta$."
+            "With $x=(1+\\cos\\theta)\\cos\\theta$, differentiating both factors gives $dx/d\\theta=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta$."
           ],
           "unacceptable": [
-            "For $r=1+\\cos\\theta$, I changed a factor and got $-x=r\\cos\\theta$."
+            "I omitted the derivative of the second cosine factor; product rule needs both terms."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Applies product rule to $y=r\\sin\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=1+\\cos\\theta$, I got $y=r\\sin\\theta$."
+            "For $y=(1+\\cos\\theta)\\sin\\theta$, the derivative is $-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$."
           ],
           "unacceptable": [
-            "For $r=1+\\cos\\theta$, I changed a factor and got $-y=r\\sin\\theta$."
+            "I negated y itself instead of differentiating its two factors."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Finds $dx/d\\theta=0$ and $dy/d\\theta=2$ at $\\theta=0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=1+\\cos\\theta$, I got $dx/d\\theta=0$; $dy/d\\theta=2$; $\\theta=0$."
+            "At zero the x rate is 0 and the y rate is 2."
           ],
           "unacceptable": [
-            "For $r=1+\\cos\\theta$, I changed a factor and got $dx/d\\theta=0$; $dy/d\\theta=2$; $\\theta=1$."
+            "I substituted θ=1, changing both rates from their values at the requested angle."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Identifies the tangent as vertical because the horizontal rate is zero and vertical rate is nonzero.",
         "scoringNotes": {
           "acceptable": [
-            "At theta zero, dx/dtheta vanishes while dy/dtheta remains 2, so the tangent is vertical."
+            "Since the tangent vector has zero x component and nonzero y component, it is vertical."
           ],
           "unacceptable": [
-            "I called it horizontal because I checked the position coordinates instead of the two rates."
+            "I used the position coordinates at θ=0 to call the tangent horizontal; tangent direction comes from derivatives."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Finds $\\mathbf r(1)=\\langle1,1\\rangle$ meters and displacement $\\langle1,1\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "At one second the tip is $(1,1)$ m, one meter east and one north of its start."
+            "$r(1)=\\langle1,1\\rangle$ m and the start is the origin, so displacement is also $(1,1)$ m."
           ],
           "unacceptable": [
-            "I report the position at $t=2$, $(4,0)$ m."
+            "I used the endpoint at t=2, $(4,0)$, for a question asking at t=1."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Finds $\\mathbf v(1)=\\langle2,0\\rangle$, $\\mathbf a(1)=\\langle2,-2\\rangle$, and $\\mathbf v\\cdot\\mathbf a=4>0$, so speed increases.",
         "scoringNotes": {
           "acceptable": [
-            "The dot product is $2(2)+0(-2)=4$, so the speed is increasing."
+            "$v(1)=(2,0)$ and $a(1)=(2,-2)$; their dot product is 4, so speed is increasing."
           ],
           "unacceptable": [
-            "The dot product is zero because the vertical velocity is zero."
+            "I called the dot product zero because $v_y=0$; the horizontal product $2\\cdot2=4$ remains."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Finds speed 2 meters per second and sets up $\\int_0^2\\sqrt{4t^2+(2-2t)^2}\\,dt$ for total distance.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=1$ speed is 2 m/s, and distance is the integral of $\\sqrt{4t^2+4(1-t)^2}$."
+            "At one second speed is 2 m/s; over the interval speed is $\\sqrt{4t^2+(2-2t)^2}$."
           ],
           "unacceptable": [
-            "I integrate $|2t|$ alone and ignore the vertical component."
+            "I integrated only $|2t|$ and ignored the vertical component $2-2t$."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Shows the components $2t$ and $2-2t$ cannot vanish simultaneously, so the point never stops.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=0$ the second component is 2, and when it becomes zero at 1 the first is 2."
+            "The two velocity components cannot both vanish: when $2-2t=0$ at t=1, $2t=2$."
           ],
           "unacceptable": [
-            "It stops at $t=1$ because its vertical component is zero."
+            "I concluded it stops at t=1 because one component is zero; the other equals 2 m/s."
           ]
         }
       }

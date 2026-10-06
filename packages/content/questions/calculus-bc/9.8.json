@@ -266,10 +266,10 @@
         "criterion": "Sets up one-half integral of r squared.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, up one-half integral of r squared."
+            "The polar area setup is $A=\\frac12\\int r^2d\\theta=2\\int\\sin^2\\theta d\\theta$."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for up one-half integral of r squared."
+            "I omitted the half factor, doubling the polar area."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates first area as pi/2.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, first area as pi/2."
+            "On $[0,\\pi/2]$, $2\\int\\sin^2\\theta d\\theta=\\pi/2$."
           ],
           "unacceptable": [
-            "I wrote first area as pi/3."
+            "I used $\\int_0^{\\pi/2}\\sin^2\\theta d\\theta=\\pi/3$; the value is $\\pi/4$ before multiplying by 2."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates area over 0 to pi as pi.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, area over 0 to pi as pi."
+            "Over $[0,\\pi]$ the same integral doubles by symmetry, giving area $\\pi$."
           ],
           "unacceptable": [
-            "I wrote area over 1 to pi as pi."
+            "I started the full interval at 1 rather than 0, dropping the first angular portion."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Notes r squared is symmetric across the two halves, while each half area is pi/2.",
         "scoringNotes": {
           "acceptable": [
-            "R squared equals symmetric across the two halves, while each half area equals pi/2."
+            "$r^2=4\\sin^2\\theta$ repeats symmetrically on the two halves, each contributing $\\pi/2$."
           ],
           "unacceptable": [
-            "I wrote r squared equals symmetric across the two halves, while each half area equals pi/3."
+            "I assigned each half $\\pi/3$; evaluating either half gives $\\pi/2$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Uses integrand one-half times (1+cos(theta)) squared.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, integrand one-half times (1+cos(theta)) squared."
+            "Using $dA=\\frac12r^2d\\theta$, the integrand is $(1+\\cos\\theta)^2/2$."
           ],
           "unacceptable": [
-            "I wrote integrand one-half times (2+cos(theta)) squared."
+            "I changed the radius to $2+\\cos\\theta$ before squaring; the given radius is $1+\\cos\\theta$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Integrates to obtain full area 3pi/2.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, to obtain full area 3pi/2."
+            "$\\frac12\\int_0^{2\\pi}(1+2\\cos\\theta+\\cos^2\\theta)d\\theta=3\\pi/2$."
           ],
           "unacceptable": [
-            "I wrote to obtain full area 3pi/3."
+            "I got $\\pi$ by omitting the cosine-squared contribution, whose integral is $\\pi$ before the half factor."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Identifies 0≤theta≤2pi as a full trace interval.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, 0≤theta≤2pi as a full trace interval."
+            "The cardioid is traced fully as θ runs once from 0 to $2\\pi$."
           ],
           "unacceptable": [
-            "I wrote 0≤theta≤3pi as a full trace interval."
+            "I used a three-pi interval, tracing the curve more than once."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains squaring the radius yields nonnegative area.",
         "scoringNotes": {
           "acceptable": [
-            "The cross-sectional area uses $r^2$, which cannot be negative."
+            "Area uses $r^2$, which is nonnegative for every real radius."
           ],
           "unacceptable": [
-            "The cross-sectional area keeps the sign of $r$."
+            "I retained the sign of r in the area; a negative signed radius still produces nonnegative $r^2$."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Finds $r=3/2$ and $dr/d\\theta=-\\sqrt3/2$ at $\\theta=\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "At 60 degrees, the radius is 1.5 and its angular slope is $-\\sqrt3/2$."
+            "At $\\pi/3$, $r=1+1/2=3/2$ and $dr/d\\theta=-\\sin(\\pi/3)=-\\sqrt3/2$."
           ],
           "unacceptable": [
-            "The radius is $1/2$ because $\\cos(\\pi/3)=1/2$."
+            "I reported $r=1/2$ by using only cosine and dropping the leading 1."
           ]
         }
       },
@@ -394,22 +394,22 @@
         "criterion": "(b) Uses the chain rule to find $dr/dt=-\\sqrt3$ units per second.",
         "scoringNotes": {
           "acceptable": [
-            "The radial rate is $(-\\sqrt3/2)(2)=-\\sqrt3$ units/s."
+            "$dr/dt=(-\\sqrt3/2)(2)=-\\sqrt3$ units/s."
           ],
           "unacceptable": [
-            "I leave the rate at $-\\sqrt3/2$ units/s and do not use the angular speed."
+            "I left out $d\\theta/dt=2$ and reported half the radial rate."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Sets up and evaluates $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\frac{\\pi}{2}+\\frac{5\\sqrt3}{8}$ square units.",
+        "criterion": "(c) Sets up and evaluates $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\frac{\\pi}{4}+\\frac{9\\sqrt3}{16}$ square units.",
         "scoringNotes": {
           "acceptable": [
-            "Half the integral of $r^2$ gives $\\pi/2+5\\sqrt3/8$."
+            "$A=\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\pi/4+9\\sqrt3/16$ square units."
           ],
           "unacceptable": [
-            "I use $\\int r^2d\\theta$ without the factor $1/2$."
+            "Leaving out the outer one-half doubles the answer to $\\pi/2+9\\sqrt3/8$ square units."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Uses $dA/dt=\\frac12r^2(d\\theta/dt)=9/4$ square units per second.",
         "scoringNotes": {
           "acceptable": [
-            "At this instant $r=3/2$, so the area rate is $\\frac12(9/4)(2)=9/4$ square units/s."
+            "$dA/dt=\\frac12(3/2)^2(2)=9/4$ square units/s."
           ],
           "unacceptable": [
-            "I report $dr/dt=-\\sqrt3$ as the swept-area rate."
+            "I used the radial change $dr/dt=-\\sqrt3$ as area rate; area rate depends on r and angular speed."
           ]
         }
       }

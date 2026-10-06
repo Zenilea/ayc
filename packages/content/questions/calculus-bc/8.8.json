@@ -266,10 +266,10 @@
         "criterion": "Uses equilateral area $\\sqrt3(2-x)^2/4$ in the integral.",
         "scoringNotes": {
           "acceptable": [
-            "For $2-x$, I got $\\sqrt3(2-x)^2/4$."
+            "An equilateral slice of side $2-x$ has area $\\sqrt3(2-x)^2/4$."
           ],
           "unacceptable": [
-            "For $2-x$, I changed a factor and got $\\sqrt3(2-x)^2/5$."
+            "I used denominator 5 in the equilateral-area formula; it is $\\sqrt3 s^2/4$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the triangular-slice volume as $2\\sqrt3/3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $2-x$, I got $2\\sqrt3/3$."
+            "$\\frac{\\sqrt3}{4}\\int_0^2(2-x)^2dx=2\\sqrt3/3$."
           ],
           "unacceptable": [
-            "For $2-x$, I changed a factor and got $2\\sqrt3/4$."
+            "I used $\\int_0^2(2-x)^2dx=2$; the exact integral is $8/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Uses semicircle area $\\pi(2-x)^2/8$ and obtains $\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $2-x$, I got $\\pi(2-x)^2/8$; $\\pi/3$."
+            "Semicircle area for diameter $2-x$ is $\\pi(2-x)^2/8$, integrating to $\\pi/3$."
           ],
           "unacceptable": [
-            "For $2-x$, I changed a factor and got $\\pi(2-x)^2/8$; $\\pi/4$."
+            "I used full-circle area $\\pi d^2/4$, doubling the answer to $2\\pi/3$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Compares the area coefficients to identify the larger volume.",
         "scoringNotes": {
           "acceptable": [
-            "The solid with the larger cross-sectional area coefficient has greater volume."
+            "$\\sqrt3/4\\approx0.433$ is greater than $\\pi/8\\approx0.393$, so triangle slices enclose more."
           ],
           "unacceptable": [
-            "The smaller area coefficient gives the greater volume."
+            "I chose the smaller coefficient $\\pi/8$ as the larger; both are multiplied by the same width-square integral."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Converts hypotenuse $x$ to legs $x/\\sqrt2$ and area $x^2/4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le x\\le3$, I got $x$; $x/\\sqrt2$; $x^2/4$."
+            "With hypotenuse x, each leg is $x/\\sqrt2$ and area is $x^2/4$."
           ],
           "unacceptable": [
-            "For $0\\le x\\le3$, I changed a factor and got $x$; $x/\\sqrt2$; $x^2/5$."
+            "I treated the hypotenuse as a leg; equal legs x would give hypotenuse $x\\sqrt2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Integrates $x^2/4$ to get $9/4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le x\\le3$, I got $x^2/4$; $9/4$."
+            "$\\int_0^3x^2/4dx=27/12=9/4$."
           ],
           "unacceptable": [
-            "For $0\\le x\\le3$, I changed a factor and got $x^2/4$; $9/5$."
+            "I divided by 5 and got $27/15=9/5$; the area coefficient is one quarter."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Uses leg-area formula $x^2/2$ to obtain $9/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le x\\le3$, I got $x^2/2$; $9/2$."
+            "When x is a leg, area is $x^2/2$ and its integral is $27/6=9/2$."
           ],
           "unacceptable": [
-            "For $0\\le x\\le3$, I changed a factor and got $x^2/2$; $9/3$."
+            "I integrated x squared as $x^3$ and got 9; the antiderivative includes division by 3."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains the second volume is twice the first because the area coefficient doubles.",
         "scoringNotes": {
           "acceptable": [
-            "Doubling each slice area doubles the volume."
+            "The second area coefficient $1/2$ is twice the first coefficient $1/4$."
           ],
           "unacceptable": [
-            "Doubling each slice width doubles its area."
+            "I scaled area linearly with width; triangular area uses a product of two lengths."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Identifies radius $y=\\sqrt{1+\\sin(x^2)}$ because the region touches the axis of rotation.",
         "scoringNotes": {
           "acceptable": [
-            "Each perpendicular slice is a disk with radius equal to the curve height."
+            "The cross section touches the axis, so it is a disk with radius $\\sqrt{1+\\sin(x^2)}$."
           ],
           "unacceptable": [
-            "The radius is the diameter $2y$."
+            "I used the curve height as a diameter; the radius is the full distance from the x-axis."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Sets up $V=\\pi\\int_0^1(1+\\sin(x^2))dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the disk radius gives the integrand $\\pi(1+\\sin(x^2))$."
+            "Radius squared is $1+\\sin(x^2)$, giving $V=\\pi\\int_0^1(1+\\sin(x^2))dx$."
           ],
           "unacceptable": [
-            "I integrate $\\pi\\sqrt{1+\\sin(x^2)}$."
+            "I left the square root in the disk area instead of squaring the radius."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Reports $V\\approx4.116$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "Numerical integration gives 4.116 cubic units."
+            "Numerical quadrature gives volume about 4.116 cubic units."
           ],
           "unacceptable": [
-            "I get 3.142 cubic units."
+            "I used the rectangle’s cylinder value $\\pi\\approx3.142$ for the varying cross sections."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Gives rectangle volume $\\pi\\approx3.142$ and states the curved solid is larger.",
         "scoringNotes": {
           "acceptable": [
-            "The rectangle makes a cylinder of volume $\\pi$; 4.116 is larger."
+            "The unit rectangle rotates to a radius-1, length-1 cylinder of volume $\\pi\\approx3.142$, below 4.116."
           ],
           "unacceptable": [
-            "The rectangle volume is $2\\pi$ because its diameter is 2."
+            "I treated height 1 as diameter 2 and got $2\\pi$; its radius is 1."
           ]
         }
       }

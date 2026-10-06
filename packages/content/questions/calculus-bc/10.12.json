@@ -266,10 +266,10 @@
         "criterion": "Identifies the degree-2 polynomial as $1+x+x^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=e^x$, I got $1+x+x^2/2$."
+            "$P_2(x)=1+x+x^2/2$."
           ],
           "unacceptable": [
-            "For $f(x)=e^x$, I changed a factor and got $1+x+x^2/3$."
+            "I omitted the linear term and wrote $1+x^2/2$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Uses $M=e^{0.1}$ as a bound for $|f^{(3)}|$ on the interval.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=e^x$, I got $M=e^{0.1}$; $|f^{(3)}|$."
+            "$f^{(3)}=e^x$; on $[0,.1]$ its maximum is $e^{.1}$."
           ],
           "unacceptable": [
-            "For $f(x)=e^x$, I changed a factor and got $M=e^{0.1}$; $|f^{(4)}|$."
+            "The third derivative is 1, as for a cubic polynomial."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Applies $|R_2(0.1)|\\le M(0.1)^3/3!$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=e^x$, I got $|R_2(0.1)|\\le M(0.1)^3/3!$."
+            "$|R_2(.1)|\\le M(.1)^3/3!$."
           ],
           "unacceptable": [
-            "For $f(x)=e^x$, I changed a factor and got $|R_2(0.1)|\\le M(0.1)^3/4!$."
+            "Degree 2 means I used second derivative and denominator $2!$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Substitutes to give $e^{0.1}(0.1)^3/6$ as the bound.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=e^x$, I got $e^{0.1}(0.1)^3/6$."
+            "$e^{.1}(.001)/6\\approx.000184$."
           ],
           "unacceptable": [
-            "For $f(x)=e^x$, I changed a factor and got $e^{0.1}(0.1)^3/7$."
+            "I used $7$ instead of $3!$, getting approximately $.000142$."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Writes $P_3(x)=1-x^2/2$ for cosine.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\cos(0.3)$, I got $P_3(x)=1-x^2/2$."
+            "Cosine has no odd powers, so its cubic Maclaurin polynomial is $1-x^2/2$."
           ],
           "unacceptable": [
-            "For $\\cos(0.3)$, I changed a factor and got $P_3(x)=1-x^2/3$."
+            "I added a linear term and used $1-x-x^2/2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Uses $M=1$ on the interval from 0 to 0.3.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\cos(0.3)$, I got $M=1$."
+            "$|\\cos x|\\le1$ throughout $[0,.3]$, so $M=1$."
           ],
           "unacceptable": [
-            "For $\\cos(0.3)$, I changed a factor and got $M=2$."
+            "$M=2$ is not a bound obtained from the fourth derivative here."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Gives $|R_3(0.3)|\\le(0.3)^4/4!$.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\cos(0.3)$, I got $|R_3(0.3)|\\le(0.3)^4/4!$."
+            "$(.3)^4/4!=.0081/24=.0003375$."
           ],
           "unacceptable": [
-            "For $\\cos(0.3)$, I changed a factor and got $|R_3(0.3)|\\le(0.3)^4/5!$."
+            "I divided by $5!$, giving $.0081/120=.0000675$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains that the remainder after degree 3 uses derivative order 4.",
         "scoringNotes": {
           "acceptable": [
-            "My remainder after degree 3 uses derivative order 4."
+            "Taylor remainder after degree 3 uses the next derivative, order 4."
           ],
           "unacceptable": [
-            "I wrote the remainder after degree 3 uses derivative order 5."
+            "The remainder order equals the degree, so I used derivative 3."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Solves the boundary equation and reports $x\\approx0.876$.",
         "scoringNotes": {
           "acceptable": [
-            "The graphs meet the error level at $x=0.876$."
+            "Solving $e^x-P_4(x)=.005$ numerically gives $x\\approx.876$."
           ],
           "unacceptable": [
-            "I solved $P_4(x)=0.005$ and got $0.005$."
+            "Solving the polynomial itself equal to $.005$ gives an unrelated boundary."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Gives $0\\le x<0.876$ for error below $0.005$.",
         "scoringNotes": {
           "acceptable": [
-            "The error stays below the line until $x=0.876$, so $[0,0.876)$."
+            "The error rises from zero, reaching the threshold at .876; thus $[0,.876)$."
           ],
           "unacceptable": [
-            "The interval is $(0.876,2]$."
+            "After the crossing, errors are below the threshold, so I chose $(.876,2]$."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(c) Evaluates $e-P_4(1)\\approx0.010$.",
         "scoringNotes": {
           "acceptable": [
-            "At 1, the truncation error is 0.009948, which rounds to 0.010."
+            "$e-P_4(1)=2.71828-2.70833=.009948$, which rounds to $.010$."
           ],
           "unacceptable": [
-            "At 1, I get $P_4(1)-e=0.009$ as the signed error."
+            "$P_4(1)-e$ is negative, about $-.009948$, not $.009$."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(d) Gives $e^{0.7}(0.7)^5/5!<0.005$ and concludes that the bound certifies the requested accuracy.",
         "scoringNotes": {
           "acceptable": [
-            "Since the fifth derivative is $e^x$, the remainder is at most $e^{0.7}(0.7)^5/120$, about $0.0028$, so the error is certified."
+            "$e^{.7}(.7)^5/120\\approx.0028<.005$, so the theorem certifies it."
           ],
           "unacceptable": [
-            "I used the actual remainder at 0.7 as an upper bound because it was easier to evaluate than the derivative maximum."
+            "The actual error is not a Lagrange upper bound; I used it without bounding the fifth derivative."
           ]
         }
       }

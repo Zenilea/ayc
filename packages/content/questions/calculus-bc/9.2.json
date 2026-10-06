@@ -266,10 +266,10 @@
         "criterion": "Finds $dy/dx=(3t^2-3)/(2t)$ and evaluates $dy/dx=9/4$ at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $dy/dx=(3t^2-3)/(2t)$; $dy/dx=9/4$; $t=2$."
+            "$dy/dx=(3t^2-3)/(2t)$, and at 2 this is $9/4$."
           ],
           "unacceptable": [
-            "I substituted t=3 into the final second-derivative expression."
+            "I evaluated the derivatives at t=3 although the point requested is t=2."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Differentiates the quotient with respect to $t$ and divides by $dx/dt=2t$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $t$; $dx/dt=2t$."
+            "Differentiating the ratio gives $3/2+3/(2t^2)$; dividing by $dx/dt=2t$ converts it to an x derivative."
           ],
           "unacceptable": [
-            "I differentiated $x=t^2$ as $3t$, which changes the slope conversion."
+            "I divided by $dt/dx$ after differentiating in t, multiplying by 2t instead of dividing."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Obtains $d^2y/dx^2=15/32$ at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $d^2y/dx^2=15/32$; $t=2$."
+            "$d^2y/dx^2=\\frac{3}{4t}(1+t^{-2})$, so at 2 it is $15/32>0$."
           ],
           "unacceptable": [
-            "I substituted $t=3$ when evaluating the curvature at the requested parameter value."
+            "I used $15/8$ as the second x derivative; that is the quotient derivative with respect to t before dividing by $dx/dt=4$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Identifies the curve as concave up at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $t=2$."
+            "A positive second x derivative means the curve bends upward at t=2."
           ],
           "unacceptable": [
-            "I used the parameter derivative as the second derivative with respect to $x$."
+            "I used the positive value of $dy/dx$ to claim concave up; concavity depends on the second derivative."
           ]
         }
       },
@@ -314,10 +314,10 @@
         "criterion": "Explains division by $dx/dt$ converts a $t$ derivative to an $x$ derivative.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2$, I got $dx/dt$; $t$; $x$."
+            "$d/dt$ gives change per t; dividing by $dx/dt$ converts that rate to change per x."
           ],
           "unacceptable": [
-            "I divided by $dt/dx$ rather than by $dx/dt$ when changing variables."
+            "I divided by $dt/dx$ rather than $dx/dt$, reversing the chain-rule conversion."
           ]
         }
       }
@@ -336,10 +336,10 @@
         "criterion": "Computes $dy/dx=(3t^2+1)/(2t)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2+1$, I got $dy/dx=(3t^2+1)/(2t)$."
+            "$dy/dx=(3t^2+1)/(2t)$ from the ratio of component derivatives."
           ],
           "unacceptable": [
-            "I differentiated the parametric slope but forgot to divide by dx/dt."
+            "I stopped at $dy/dt$ and omitted division by $dx/dt$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Differentiates that slope in t and divides by $2t$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2+1$, I got $2t$."
+            "Differentiating the slope gives $3/2-1/(2t^2)$; at t=1, $dx/dt=2$."
           ],
           "unacceptable": [
-            "I differentiated $x=t^2+1$ as $3t$ instead of $2t$."
+            "I differentiated $t^2+1$ as 3t, using the wrong component derivative."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Obtains first derivative $2$ and second derivative $1/2$ at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2+1$, I got $2$; $1/2$; $t=1$."
+            "At t=1, the slope is 2; its t derivative is 1, so the second x derivative is $1/2$."
           ],
           "unacceptable": [
-            "I substituted $t=2$ in the final formula even though the requested point has $t=1$."
+            "I evaluated at t=2 and got different rates; the requested parameter is 1."
           ]
         }
       },
@@ -372,10 +372,10 @@
         "criterion": "Explains conversion to x derivative requires division by $dx/dt$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x=t^2+1$, I got $dx/dt$."
+            "The second x derivative needs the extra division by $dx/dt$, not just a second t derivative."
           ],
           "unacceptable": [
-            "I treated differentiation with respect to $t$ as differentiation with respect to $x$."
+            "I treated $d^2y/dt^2$ as $d^2y/dx^2$ even though x changes with t."
           ]
         }
       }

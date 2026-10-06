@@ -266,10 +266,10 @@
         "criterion": "Recognizes alternating signs and gives $b_n=(n+2)/(n^2+3)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty (-1)^{n-1}(n+2)/(n^2+3)$, I got $b_n=(n+2)/(n^2+3)$."
+            "$(-1)^{n-1}$ alternates the signs; the positive magnitude is $(n+2)/(n^2+3)$."
           ],
           "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty (-1)^{n-1}(n+2)/(n^2+3)$, I changed a factor and got $b_n=(n+2)/(n^24)$."
+            "I treated $(-1)^{n-1}$ as part of the magnitude and gave negative $b_n$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Shows $b_n\\to0$ by comparing leading powers or dividing numerator and denominator by $n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S=\\sum_{n=1}^\\infty (-1)^{n-1}(n+2)/(n^2+3)$, I got $b_n\\to0$; $n^2$."
+            "Dividing through by $n^2$ gives $(1/n+2/n^2)/(1+3/n^2)\\to0$."
           ],
           "unacceptable": [
-            "For $S=\\sum_{n=1}^\\infty (-1)^{n-1}(n+2)/(n^2+3)$, I changed a factor and got $b_n\\to0$; $n^3$."
+            "Keeping only the numerator leading power gave a nonzero limit."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Justifies eventual decrease, for example by analyzing the derivative or successive-term inequality.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is negative for all sufficiently large $n$."
+            "$b_{n+1}-b_n$ has numerator $-n^2-5n+1$ over positive denominators, so it is negative for $n\\ge1$."
           ],
           "unacceptable": [
-            "The terms increase for all sufficiently large $n$."
+            "The magnitude increases because its numerator increases, ignoring the quadratic denominator."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Applies the alternating series test to conclude convergence.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating series test shows convergence."
+            "The signs alternate, magnitudes decrease, and their limit is zero; the alternating test applies."
           ],
           "unacceptable": [
-            "The alternating series test shows divergence."
+            "The alternating test applies solely because signs switch, even if magnitudes fail its conditions."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Identifies magnitude $b_n=n/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $T=\\sum_{n=1}^\\infty (-1)^n n/(n+1)$, I got $b_n=n/(n+1)$."
+            "$|(-1)^n n/(n+1)|=n/(n+1)$."
           ],
           "unacceptable": [
-            "Since the terms alternate, I concluded convergence without checking their limiting magnitude."
+            "I used the signed term itself as a magnitude, leaving a negative value for odd n."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Computes $\\lim b_n=1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $T=\\sum_{n=1}^\\infty (-1)^n n/(n+1)$, I got $\\lim b_n=1$."
+            "$n/(n+1)=1/(1+1/n)\\to1$."
           ],
           "unacceptable": [
-            "I replaced $n+1$ by $n/2$ in the limit and obtained 2."
+            "Dividing top and bottom by $n$ gives $1/(1+1/n)$, which I misread as 0."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Explains the alternating series test requires magnitudes tending to zero and so does not apply.",
         "scoringNotes": {
           "acceptable": [
-            "My alternating series test requires magnitudes tending to zero and so does not apply."
+            "The alternating test requires magnitudes tending to zero; here they tend to 1."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for the alternating series test requires magnitudes tending to zero and so does not apply."
+            "Alternation alone guarantees convergence, even without a zero limit."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains that the term magnitudes approach $1$, so the terms fail the necessary condition of tending to zero, and therefore the series diverges.",
         "scoringNotes": {
           "acceptable": [
-            "For $T=\\sum_{n=1}^\\infty (-1)^n n/(n+1)$, I got $1$."
+            "The terms do not approach zero, so the necessary-term test proves divergence."
           ],
           "unacceptable": [
-            "Alternating signs led me to claim convergence even though the terms do not approach zero."
+            "Alternating signs cancel, so the series converges despite terms of magnitude near 1."
           ]
         }
       }

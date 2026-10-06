@@ -266,10 +266,10 @@
         "criterion": "Sets washer radii to $2x$ and $x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $2x$; $x$."
+            "Each washer has outer radius $2x$ and inner radius x."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $3x$; $x$."
+            "I added curve heights and used $3x$ as the far radius, though the curve is $y=2x$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates $\\pi\\int_0^2(4x^2-x^2)dx=8\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $\\pi\\int_0^2(4x^2-x^2)dx=8\\pi$."
+            "The integrand simplifies to $3\\pi x^2$; its accumulated value from 0 to 2 is $3\\pi(8/3)=8\\pi$."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $\\pi\\int_0^2(4x^2-x^2)dx=9\\pi$."
+            "I used $\\int_0^2x^2dx=3$, so $3\\pi(3)=9\\pi$; the integral is $8/3$, making the volume $8\\pi$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Obtains outer-disk volume $32\\pi/3$ and excess $8\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x$, I got $32\\pi/3$; $8\\pi/3$."
+            "Outer disks give $32\\pi/3$; subtracting washer volume $8\\pi$ leaves excess $8\\pi/3$."
           ],
           "unacceptable": [
-            "For $y=x$, I changed a factor and got $32\\pi/3$; $8\\pi/4$."
+            "I subtracted and wrote $8\\pi/4$; using denominator 3 gives $32\\pi/3-24\\pi/3=8\\pi/3$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Identifies the inner curve as bounding the removed central hole.",
         "scoringNotes": {
           "acceptable": [
-            "Rotating a region away from the axis leaves a hole in the middle."
+            "The inner curve bounds the empty core removed from the disk slices."
           ],
           "unacceptable": [
-            "The rotation fills the center because the axis is outside the region."
+            "The region stays away from the axis for x>0, so rotation leaves an inner hole."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Uses radii 3 and 1 for the washer.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, radii 3 and 1 for the washer."
+            "Washer radii are 3 for the top and 1 for the lower boundary."
           ],
           "unacceptable": [
-            "I wrote radii 3 and 2 for the washer."
+            "I used inner radius 2 by subtracting the two boundaries; radii are measured from the axis."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Obtains $32\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=1$, I got $32\\pi$."
+            "$4\\cdot\\pi(9-1)=32\\pi$."
           ],
           "unacceptable": [
-            "For $y=1$, I changed a factor and got $33\\pi$."
+            "I added 1 to the washer area and got $33\\pi$; the inner disk is subtracted."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Obtains $36\\pi$ for full disks.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=1$, I got $36\\pi$."
+            "Full disks have cross section $9\\pi$, so length 4 gives $36\\pi$."
           ],
           "unacceptable": [
-            "For $y=1$, I changed a factor and got $37\\pi$."
+            "I reported $37\\pi$ by adding one to $36\\pi$; no extra slice volume is present."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "Explains the $4\\pi$ difference is the volume of the removed inner cylinder.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=1$, I got $4\\pi$."
+            "The removed cylinder has radius 1 and length 4, so its volume and the difference are $4\\pi$."
           ],
           "unacceptable": [
-            "For $y=1$, I changed a factor and got $5\\pi$."
+            "I used $37\\pi-32\\pi=5\\pi$; the full disk total is $36\\pi$."
           ]
         }
       }

@@ -266,10 +266,10 @@
         "criterion": "Earn the point by reporting slopes 0, 1, -1, and 0 in order.",
         "scoringNotes": {
           "acceptable": [
-            "I report slopes 0, 1, -1, and 0 in order."
+            "Evaluating $x-y$ at the listed points gives $0,1,-1,0$."
           ],
           "unacceptable": [
-            "I wrote reporting slopes 0, 1, -1, and 1 in order."
+            "At $(2,2)$ I used $2-1=1$ and listed slope 1; the point has y-coordinate 2, so the slope is 0."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by identifying x=y as the zero-slope line.",
         "scoringNotes": {
           "acceptable": [
-            "The zero-slope line is $y=x$."
+            "Setting $x-y=0$ gives the nullcline $y=x$."
           ],
           "unacceptable": [
-            "The zero-slope line is $y=-x$."
+            "Setting $x-y=0$ does not give $y=-x$; moving y across yields $y=x$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by correctly representing the segments as horizontal, rising, falling, and horizontal, respectively; accept either a sketch or a verbal description.",
         "scoringNotes": {
           "acceptable": [
-            "From left to right: flat, up, down, flat."
+            "The four slopes mean flat, rising, falling, then flat segments."
           ],
           "unacceptable": [
-            "From left to right: flat, down, up, flat."
+            "I drew the $(1,2)$ segment rising despite its slope $1-2=-1$."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by computing slopes -3, 1, 0, and -3.",
         "scoringNotes": {
           "acceptable": [
-            "I calculate slopes -3, 1, 0, and -3."
+            "Using $y(2-y)$ at $-1,1,2,3$ gives $-3,1,0,-3$."
           ],
           "unacceptable": [
-            "I wrote computing slopes -3, 1, 0, and -2."
+            "At $y=3$ I evaluated $3(2-3)=-2$; the product is $-3$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by identifying y=0 and y=2 as equilibria.",
         "scoringNotes": {
           "acceptable": [
-            "For $y' = y(2-y)$, setting the right side to zero gives $y=0$ and $y=2$."
+            "Constant solutions require $y(2-y)=0$, so the levels are 0 and 2."
           ],
           "unacceptable": [
-            "I used $y=3$ instead of $y=2$ as a zero of $y(2-y)$."
+            "$y=3$ leaves $3(2-3)=-3$, not zero, so it is not an equilibrium."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by describing downward motion for y<0, upward for 0<y<2, and downward for y>2.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, describing downward motion for y<0, upward for 0<y<2, and downward for y>2."
+            "The sign chart is negative below 0, positive between 0 and 2, negative above 2."
           ],
           "unacceptable": [
-            "I wrote describing downward motion for y<0, upward for 0<y<2, and downward for y>3."
+            "I made solutions rise above 2 even though $y>2$ makes $2-y<0$ while y is positive."
           ]
         }
       }
@@ -351,17 +351,17 @@
     "id": "calculus-bc-7.3-q12",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "A solution follows $y\\prime=x-y$ with $y(0)=1$. The slope at any point $(x,y)$ is $x-y$, so slopes are zero on $y=x$, positive below that line, and negative above it. (a) Find the initial slope and tangent-line approximation at $x=0.2$. (b) Use Euler's method with step size $0.5$ for two steps to estimate $y(1)$. (c) Repeat Euler's method with step size $0.25$ for four steps. (d) Compare the estimates and state which is closer to the exact value $y(1)=1/e$.",
+    "stem": "A solution follows $y\\prime=x-y$ with $y(0)=1$. The slope at any point $(x,y)$ is $x-y$, so slopes are zero on $y=x$, positive below that line, and negative above it. (a) Find the initial slope and tangent-line approximation at $x=0.2$. (b) Use Euler's method with step size $0.5$ for two steps to estimate $y(1)$. (c) Repeat Euler's method with step size $0.25$ for four steps. (d) Compare the estimates and state which is closer to the exact value $y(1)=2/e$.",
     "rubric": [
       {
         "points": 2,
         "criterion": "(a) Finds slope  -1 at $(0,1)$ and tangent estimate $y(0.2)\\approx0.8$.",
         "scoringNotes": {
           "acceptable": [
-            "At the start $y\\prime=-1$, so the tangent line gives $1-0.2=0.8$."
+            "At $(0,1)$ the slope is $-1$; the tangent estimate is $1+(-1)(0.2)=0.8$."
           ],
           "unacceptable": [
-            "The slope is 1 because $x-y=1-0$."
+            "I used $x-y=1$ at $(0,1)$ by subtracting in reverse order; $0-1=-1$."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Performs two Euler updates of size 0.5 to obtain $y(1)=0.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The updates give $y_1=0.5$ and $y_2=0.5$."
+            "With $h=0.5$: $(0,1)\\to(0.5,0.5)\\to(1,0.5)$."
           ],
           "unacceptable": [
-            "The two-step estimate is 0.75."
+            "I used the initial slope -1 for both updates and got $y(1)=0$; the second slope at $(0.5,0.5)$ is zero."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Performs four updates of size 0.25 to obtain $y(1)=0.6328125$.",
         "scoringNotes": {
           "acceptable": [
-            "My four values end at $y_4=0.6328125$."
+            "Four quarter-step updates end at $y_4=0.6328125$."
           ],
           "unacceptable": [
-            "I used four steps of 0.5 and got 0.3164."
+            "I doubled the step width to 0.5 and stopped after two updates; four steps of 0.25 are required."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Compares both estimates with the exact value $2/e$ and concludes the four-step estimate is closer.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=1$ the solution is $2/e$, about 0.736; the four-step estimate is closer to it."
+            "The exact solution gives $y(1)=2/e\\approx0.735759$, closer to 0.6328125 than to 0.5."
           ],
           "unacceptable": [
-            "The exact value is $1/e$, so the two-step estimate appears closer."
+            "I used $1/e\\approx0.367879$ as the exact value; solving the IVP gives $x-1+2e^{-x}$, so at 1 it is $2/e$."
           ]
         }
       }
