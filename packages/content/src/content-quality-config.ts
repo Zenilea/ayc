@@ -25,6 +25,7 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   noteEcho: { similarity: { unacceptable: 0.6, acceptable: 0.8 } },
   noteFrame: { maximumShare: 0.15, minimumNotes: 10 },
   duplicateNoteAcrossItems: { minimumWords: 5, minimumQuestions: 2 },
+  criterionFrame: { openingWords: 4, maximumShare: 0.1, minimumCriteria: 10 },
   identicalOptionSet: {
     minimumExactQuestions: 3,
     minimumSkeletonQuestions: 5,
@@ -79,7 +80,8 @@ export type ContentQualityRule =
   | 'rationale-phrase-frame'
   | 'note-correction'
   | 'note-case'
-  | 'header-paste';
+  | 'header-paste'
+  | 'criterion-frame';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;
