@@ -8,12 +8,12 @@
       {
         "key": "A",
         "text": "0.4",
-        "rationale": "Not quite: This choice reports rate constant."
+        "rationale": "Not quite: The 0.4 is the proportional rate constant; setting $1-P/1000=0$ gives carrying capacity 1000."
       },
       {
         "key": "B",
         "text": "400",
-        "rationale": "Not quite: This choice multiplies rate by capacity."
+        "rationale": "Not quite: Multiplying 0.4 by 1000 gives 400, but the capacity is the denominator scale 1000."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "1/1000",
-        "rationale": "Not quite: This choice reports reciprocal scale."
+        "rationale": "Not quite: $1/1000$ is the reciprocal capacity factor; solving for zero growth gives $P=1000$."
       }
     ],
     "answer": "C",
@@ -45,17 +45,17 @@
       {
         "key": "B",
         "text": "800",
-        "rationale": "Not quite: This choice uses capacity itself."
+        "rationale": "Not quite: 800 is the capacity where the rate returns to zero; the quadratic $P(1-P/800)$ peaks at 400."
       },
       {
         "key": "C",
         "text": "200",
-        "rationale": "Not quite: This choice uses one quarter of capacity."
+        "rationale": "Not quite: At $P=200$, the product is still rising toward its vertex at $P=400$, not at one quarter of capacity."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice confuses fastest growth with zero population."
+        "rationale": "Not quite: At $P=0$ there are no individuals to grow, so the product is zero rather than maximal."
       }
     ],
     "answer": "A",
@@ -72,17 +72,17 @@
       {
         "key": "A",
         "text": "300",
-        "rationale": "Not quite: This choice uses half-capacity rate."
+        "rationale": "Not quite: 300 is half the capacity, but at $P=600$ the factor $1-P/600$ is zero and the rate is 0."
       },
       {
         "key": "B",
         "text": "0.5",
-        "rationale": "Not quite: This choice reports coefficient."
+        "rationale": "Not quite: The 0.5 is the proportionality constant; substituting $P=600$ makes the rate zero."
       },
       {
         "key": "C",
         "text": "600",
-        "rationale": "Not quite: This choice reports population."
+        "rationale": "Not quite: 600 is the current population, but at capacity the factor $1-600/600=0$ makes growth zero."
       },
       {
         "key": "D",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "Decreasing",
-        "rationale": "Not quite: This choice reverses sign below capacity."
+        "rationale": "Not quite: At 120, both factors $P=120$ and $1-120/500=0.76$ are positive, so the population increases."
       },
       {
         "key": "B",
@@ -114,12 +114,12 @@
       {
         "key": "C",
         "text": "At equilibrium",
-        "rationale": "Not quite: This choice treats an interior value as equilibrium."
+        "rationale": "Not quite: Equilibrium requires $P=0$ or $P=500$; 120 lies between those roots and has positive growth."
       },
       {
         "key": "D",
         "text": "Depends on the current population",
-        "rationale": "Not quite: This choice ignores the rate factors."
+        "rationale": "Not quite: With $P=120$ and $K=500$, the rate sign is determined: $P>0$ and $1-P/K=0.76>0$."
       }
     ],
     "answer": "B",
@@ -141,17 +141,17 @@
       {
         "key": "B",
         "text": "135",
-        "rationale": "Not quite: This choice overlooks half-capacity factor."
+        "rationale": "Not quite: Omitting the factor $1-P/900=1/2$ gives $0.3(450)=135$, double the rate."
       },
       {
         "key": "C",
         "text": "450",
-        "rationale": "Not quite: This choice omits coefficient 0.3."
+        "rationale": "Not quite: 450 is the population; including the coefficient and half-capacity factor gives rate $0.3(450)(0.5)=67.5$."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice mistakes half capacity for equilibrium."
+        "rationale": "Not quite: Half capacity is not an equilibrium; $0.3(450)(0.5)=67.5$, not zero."
       }
     ],
     "answer": "A",
@@ -168,17 +168,17 @@
       {
         "key": "A",
         "text": "The population approaches 0 from a positive initial value.",
-        "rationale": "Not quite: This choice confuses zero equilibrium with stable carrying level."
+        "rationale": "Not quite: Zero is an equilibrium, but for positive initial population below K the stable long-term level is K."
       },
       {
         "key": "B",
         "text": "The population grows without bound.",
-        "rationale": "Not quite: This choice ignores limiting feedback."
+        "rationale": "Not quite: The factor $1-P/K$ shrinks toward zero as P nears K, preventing unbounded growth."
       },
       {
         "key": "C",
         "text": "The population stays at its starting value.",
-        "rationale": "Not quite: This choice assumes every initial value is equilibrium."
+        "rationale": "Not quite: Only $P=0$ and $P=K$ are equilibria; an interior positive starting value has nonzero growth."
       },
       {
         "key": "D",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$P=400$ but not $P=0$",
-        "rationale": "Not quite: This choice misses zero equilibrium."
+        "rationale": "Not quite: $P=400$ makes the capacity factor zero, but $P=0$ also makes the leading P factor zero."
       },
       {
         "key": "B",
@@ -210,12 +210,12 @@
       {
         "key": "C",
         "text": "$P=40$",
-        "rationale": "Not quite: This choice uses ten percent of K."
+        "rationale": "Not quite: $P=40$ leaves both factors positive; zero growth occurs at 0 and 400."
       },
       {
         "key": "D",
         "text": "$P=1$ and $P=400$",
-        "rationale": "Not quite: This choice treats coefficient as a root."
+        "rationale": "Not quite: The coefficient 0.1 scales the rate but is not a root; setting the factors to zero gives P=0 or 400."
       }
     ],
     "answer": "B",
@@ -232,12 +232,12 @@
       {
         "key": "A",
         "text": "It decreases steadily",
-        "rationale": "Not quite: This choice assumes it decreases throughout."
+        "rationale": "Not quite: The rate rises while $P<150$, then falls after the logistic product reaches its peak at half of 300."
       },
       {
         "key": "B",
         "text": "It stays constant until 300",
-        "rationale": "Not quite: This choice ignores dependence on P."
+        "rationale": "Not quite: The product $P(1-P/300)$ changes with P and reaches zero at 300; it is not constant."
       },
       {
         "key": "C",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "It rises steadily through 300",
-        "rationale": "Not quite: This choice misses the zero at capacity."
+        "rationale": "Not quite: Growth peaks at $P=150$ and then declines to zero at capacity 300."
       }
     ],
     "answer": "C",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by identifying equilibria P=0 and P=1200.",
         "scoringNotes": {
           "acceptable": [
-            "$0.25P(1-P/1200)=0$ has roots $P=0$ and $P=1200$."
+            "The right side factors as $0.25P(1-P/1200)$, with zeros at 0 and 1200 fish."
           ],
           "unacceptable": [
-            "I used 1201 as the capacity root; $1-1201/1200$ is not zero."
+            "The capacity equilibrium is 1201 fish."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by locating maximum growth at P=600.",
         "scoringNotes": {
           "acceptable": [
-            "$P(1-P/1200)$ is a downward parabola with vertex halfway between its roots, at 600 fish."
+            "The product is a downward-opening quadratic with roots 0 and 1200; its midpoint is 600 fish."
           ],
           "unacceptable": [
-            "I chose an endpoint as the maximum; the product is zero at both equilibria and positive between them."
+            "Maximum growth occurs at $P=0$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by computing 0.25(600)(1/2)=75 fish per time unit.",
         "scoringNotes": {
           "acceptable": [
-            "At $P=600$, growth is $0.25(600)(0.5)=75$ fish per time unit."
+            "At 600 fish the remaining-capacity factor is 1/2, giving $0.25(600)(0.5)=75$ fish per time unit."
           ],
           "unacceptable": [
-            "I computed $150(0.5)=76$; the product is 75."
+            "The maximum rate is 76 fish per time unit."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by explaining P as current users and 1-P/20000 as the remaining fraction of capacity.",
         "scoringNotes": {
           "acceptable": [
-            "At $P=5000$, $P$ counts users and $1-5000/20000=0.75$ is the dimensionless unfilled share of capacity."
+            "P counts current users, while $1-P/20000$ measures the unfilled share of carrying capacity."
           ],
           "unacceptable": [
-            "$1-P/20000$ is a fraction, not a count; at $P=10000$ it equals 0.5 of capacity, not 0.5 user."
+            "$1-P/20000=0.5$ users at $P=10000$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by identifying 10000 users as the level of maximum growth.",
         "scoringNotes": {
           "acceptable": [
-            "$P-P^2/20000$ has its vertex at 10000 users; there the model rate is $0.3(10000)(0.5)=1500$ users per time unit."
+            "The rate product is largest halfway to the 20000-user capacity, at 10000 users."
           ],
           "unacceptable": [
-            "Setting the capacity factor to zero gives 20000, where growth is zero rather than maximal."
+            "Maximum growth occurs at 20000 users."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by stating the positive population approaches capacity 20000.",
         "scoringNotes": {
           "acceptable": [
-            "As the positive solution approaches 20000, its capacity factor tends to zero and the population levels off."
+            "For a positive start below capacity, P rises toward 20000 as the remaining-capacity factor approaches zero."
           ],
           "unacceptable": [
-            "Dropping the capacity factor predicts unbounded exponential growth, though that factor suppresses growth near capacity."
+            "The population grows exponentially without bound."
           ]
         }
       }
