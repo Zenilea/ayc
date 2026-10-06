@@ -266,10 +266,10 @@
         "criterion": "Adds adjacent intervals to get ∫₀⁵f=2.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, adjacent intervals to get ∫₀⁵f=2."
+            "Adjacent intervals combine: $\\int_0^5f=3+(-1)=2$."
           ],
           "unacceptable": [
-            "I wrote adjacent intervals to get ∫₀⁵f=3."
+            "I added the magnitudes and got 4; a definite integral on the second interval is already signed."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Reverses bounds to obtain ∫₅⁰f=−2.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, bounds to obtain ∫₅⁰f=−2."
+            "Reversing bounds changes the sign, so $\\int_5^0f=-2$."
           ],
           "unacceptable": [
-            "I wrote bounds to obtain ∫₅⁰f=−3."
+            "I kept the value positive when reversing the limits; $\\int_5^0f=-\\int_0^5f$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Uses linearity: 2·2+1·5=9.",
         "scoringNotes": {
           "acceptable": [
-            "In my work, linearity: 2·2+1·5=9."
+            "Linearity gives $2(2)+\\int_0^5 1\\,dx=4+5=9$."
           ],
           "unacceptable": [
-            "I wrote linearity: 2·2+1·5=10."
+            "I multiplied the constant 1 by the net integral value 2 and got 6; its integral spans width 5."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Computes the signed integral as 2π−π/2=3π/2.",
         "scoringNotes": {
           "acceptable": [
-            "My signed integral as 2π−π/2=3π/2."
+            "The signed areas give $2\\pi-\\pi/2=3\\pi/2$."
           ],
           "unacceptable": [
-            "I wrote the signed integral as 2π−π/2=3π/3."
+            "I added both geometric areas and got $5\\pi/2$; the second semicircle lies below the axis."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "States that the upper semicircle has area 1/2·π·2²=2π and the lower semicircle has geometric area 1/2·π·1²=π/2.",
         "scoringNotes": {
           "acceptable": [
-            "My upper semicircle has area 1/2·π·2²=2π and the lower semicircle has geometric area 1/2·π·1²=π/2."
+            "The radii are 2 and 1, so their half-disk areas are $2\\pi$ and $\\pi/2$."
           ],
           "unacceptable": [
-            "I wrote the upper semicircle has area 1/2·π·2²=2π and the lower semicircle has geometric area 1/2·π·1²=π/3."
+            "I used full-circle areas $4\\pi$ and $\\pi$; each graph piece is only a semicircle."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Explains that the below-axis semicircle contributes −π/2 to the signed integral because area below the x-axis is counted negatively.",
         "scoringNotes": {
           "acceptable": [
-            "The below-axis semicircle contributes −π/2 to the signed integral because area below the x-axis equals counted negatively."
+            "The lower arc contributes $-\\pi/2$ because a definite integral counts area below the axis with a negative sign."
           ],
           "unacceptable": [
-            "I wrote the below-axis semicircle contributes −π/2 to the signed integral because area below the x-axis equals counted positively."
+            "I counted the lower semicircle as $+\\pi/2$; that gives geometric area, not signed integral."
           ]
         }
       }
@@ -358,10 +358,10 @@
         "criterion": "(a) Gives $A(t)=40+\\int_0^t(1+\\sin(u^2)-0.4u)\\,du$.",
         "scoringNotes": {
           "acceptable": [
-            "Net flow is $R-L$, so I add its integral to 40."
+            "Net inflow is $(5+\\sin t^2)-(4+0.4t)=1+\\sin(t^2)-0.4t$, so $A(t)=40+\\int_0^t(R-L)du$."
           ],
           "unacceptable": [
-            "I integrate $R+L$ because both are water rates."
+            "I added the rates and used $R+L=9+\\sin(t^2)+0.4t$; outflow must be subtracted."
           ]
         }
       },
@@ -370,10 +370,10 @@
         "criterion": "(b) Evaluates $A(2)\\approx42.005$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "The accumulated amount at 2 is 42.005 L."
+            "Numerical integration gives $A(2)=40+\\int_0^2(1+\\sin(u^2)-0.4u)du\u0007pprox42.005$ L."
           ],
           "unacceptable": [
-            "I omit the starting 40 and report 2.005 L."
+            "I gave just the accumulated change, about 2.005 L, as the amount; the tank started with 40 L."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(c) Solves $1+\\sin(t^2)-0.4t=0$ and reports $t\\approx1.846$ minutes.",
         "scoringNotes": {
           "acceptable": [
-            "The net rate changes from positive to negative at 1.846 min."
+            "Solving $A\\prime=1+\\sin(t^2)-0.4t=0$ gives $t\u0007pprox1.846$ min, where the net rate switches positive to negative."
           ],
           "unacceptable": [
-            "The maximum occurs at 2 because the interval ends there."
+            "I chose $t=2$ as the maximum merely because it is the right endpoint; the net rate has already crossed zero."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(d) Finds $A(1.846)\\approx42.050$ liters and justifies a maximum by the positive-to-negative net-rate change.",
         "scoringNotes": {
           "acceptable": [
-            "At the critical time the amount is 42.050 L; inflow exceeds outflow before and is smaller after."
+            "At that time $A(1.846)\u0007pprox42.050$ L; the positive-to-negative change in $A\\prime$ confirms a maximum."
           ],
           "unacceptable": [
-            "The net flow changes negative to positive, so the amount is largest there."
+            "I called it a minimum because the net rate changes from positive to negative; that sign pattern makes the amount stop rising and start falling."
           ]
         }
       }

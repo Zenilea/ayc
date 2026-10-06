@@ -266,10 +266,10 @@
         "criterion": "Earn the point by finding coefficients $A=3/2$ and $B=1/2$ in $A/(x+1)+B/(x+3)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I got $A=3/2$; $B=1/2$; $A/(x+1)+B/(x+3)$."
+            "Matching coefficients in $A(x+3)+B(x+1)=2x+5$ gives $A+B=2$, $3A+B=5$, hence $A=3/2$, $B=1/2$."
           ],
           "unacceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I changed a factor and got $A=3/2$; $B=1/2$; $A/(x+1)+B/(x+4)$."
+            "I swapped the coefficients; $A=1/2$, $B=3/2$ would produce numerator $2x+4$, not $2x+5$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by integrating to $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I got $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$."
+            "Integrating those terms gives $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$."
           ],
           "unacceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I changed a factor and got $(3/2)\\ln|x+1|+(1/2)\\ln|x+4|+C$."
+            "I used coefficient 3/2 on both logarithms, whose derivative has numerator $3x+6$ over the common denominator."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by excluding $x=-1$ and $x=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I got $x=-1$; $x=-3$."
+            "The original denominator vanishes at -1 and -3, so both values are excluded."
           ],
           "unacceptable": [
-            "For $F(x)=(2x+5)/((x+1)(x+3))$, I changed a factor and got $x=-1$; $x=-2$."
+            "I excluded -1 and -2; substituting -2 gives a nonzero denominator, while -3 is a pole."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by solving for $A=4$ and $B=-3$ in $A/x+B/(x+2)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $G(x)=(x+8)/(x(x+2))$, I got $A=4$; $B=-3$; $A/x+B/(x+2)$."
+            "$A(x+2)+Bx=x+8$ gives $A=4$, $B=-3$, so $G=4/x-3/(x+2)$."
           ],
           "unacceptable": [
-            "For $G(x)=(x+8)/(x(x+2))$, I changed a factor and got $A=4$; $B=-3$; $A/x+B/(x+3)$."
+            "I used $B=3$; then the combined numerator is $7x+8$, not $x+8$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by giving $4\\ln|x|-3\\ln|x+2|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "For $G(x)=(x+8)/(x(x+2))$, I got $4\\ln|x|-3\\ln|x+2|+C$."
+            "An antiderivative is $4\\ln|x|-3\\ln|x+2|+C$."
           ],
           "unacceptable": [
-            "For $G(x)=(x+8)/(x(x+2))$, I changed a factor and got $4\\ln|x|-3\\ln|x+3|+C$."
+            "I used $+3\\ln|x+2|$; differentiating that changes the numerator instead of recovering $G$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by differentiating to recover 4/x-3/(x+2), which combines to (x+8)/(x(x+2)).",
         "scoringNotes": {
           "acceptable": [
-            "In my work, differentiating to recover 4/x-3/(x+2), which combines to (x+8)/(x(x+2))."
+            "Differentiating yields $4/x-3/(x+2)=(4(x+2)-3x)/(x(x+2))=(x+8)/(x(x+2))$."
           ],
           "unacceptable": [
-            "I wrote differentiating to recover 4/x-3/(x+2), which combines to (x+8)/(x(x+3))."
+            "My common-denominator numerator is $4(x+2)+3x=7x+8$ because I differentiated $+3\\ln|x+2|$ instead of the negative term."
           ]
         }
       }
