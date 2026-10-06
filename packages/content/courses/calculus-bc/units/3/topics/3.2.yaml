@@ -30,3 +30,16 @@ flashcards:
   - id: "3.2-explicit"
     front: "What does implicit differentiation let you do without first solving for $y$?"
     back: "Find the derivative from the relation between $x$ and $y$ directly."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Implicit differentiation finds a derivative when x and y are related by an equation rather than an explicit formula for y. Treat y as a function of x and use the chain rule whenever differentiating a y term. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A curve described by x^2+y^2=25 is like a track with both coordinates changing together; the equation constrains their rates even without solving for y first. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the derivative of y^2 is 2y rather than 2y dy/dx. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to differentiate an implicit relation, solve for dy/dx, and interpret the result at a point. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For x^2+y^2=25, find dy/dx at (3,4)."
+    solution: |-
+      Differentiate both sides with respect to x: 2x+2y(dy/dx)=0. The derivative of y^2 includes dy/dx because y depends on x. Solve: 2y(dy/dx)=-2x, so dy/dx=-x/y. At (3,4), the slope is -3/4. The point lies on the circle since 9+16=25. The negative slope matches the upper-right part of the circle, where y falls as x increases.

@@ -31,3 +31,16 @@ flashcards:
   - id: "2.10-negative"
     front: "Which of these four derivatives have a negative sign?"
     back: "The derivatives of $\\cot x$ and $\\csc x$ are negative."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The derivatives of tangent, cotangent, secant, and cosecant can be obtained from quotient identities and the product or quotient rules. The signs are important: cotangent and cosecant derivatives are negative. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: These four functions are built from sine and cosine, so rewriting them as ratios lets familiar derivative rules reveal their rates of change. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that all four trigonometric derivatives are positive. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to differentiate a less familiar trigonometric function and show the correct sign. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate y=tan(x) and evaluate y' at x=pi/4."
+    solution: |-
+      The derivative rule is d/dx tan(x)=sec^2(x). At x=pi/4, cos(pi/4)=sqrt(2)/2, so sec(pi/4)=sqrt(2). Squaring gives y'(pi/4)=2. This is the tangent slope at that input. If deriving the rule, write tan(x)=sin(x)/cos(x) and apply the quotient rule; the identity sin^2(x)+cos^2(x)=1 simplifies the result to sec^2(x).

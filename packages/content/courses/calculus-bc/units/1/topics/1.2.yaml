@@ -33,3 +33,16 @@ flashcards:
   - id: "1.2-estimate"
     front: "What does a table or graph tell you about a limit?"
     back: "It can suggest the value approached near $c$, but an estimate alone does not establish the limit."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A limit describes the value a function's outputs approach as the input gets close to a target. The input need not equal the target, and the function may even be undefined there. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Walking toward a doorway describes your position as you approach it; the exact location assigned at the threshold does not change the direction from which you arrive. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the limit must equal the function's value at the target. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to interpret limit notation, compare one-sided behavior, or estimate a value from a graph or table. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Let f(x)=(x^2-1)/(x-1) for x not equal to 1. State and evaluate the limit as x approaches 1."
+    solution: |-
+      The notation lim as x approaches 1 of f(x) asks what outputs approach when inputs get close to 1, not what f(1) equals. For x not equal to 1, factor x^2-1=(x-1)(x+1), so f(x)=x+1 nearby. As x approaches 1, x+1 approaches 2. Therefore the limit is 2, even though the original formula is undefined at x=1. This is a two-sided limit because both sides approach the same value.

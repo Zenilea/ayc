@@ -30,3 +30,16 @@ flashcards:
   - id: "4.7-result"
     front: "Does differentiating numerator and denominator always finish the limit?"
     back: "No. The new ratio limit must still be evaluated, and the rule can be applied again only if conditions hold."
+lesson:
+  explanation: |-
+      The main idea is straightforward: L'Hospital's Rule can evaluate certain quotient limits when direct substitution gives 0/0 or infinity/infinity. Under its conditions, differentiate numerator and denominator separately, then evaluate the new limit if it exists. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A quotient whose top and bottom both vanish has unresolved competition; comparing how quickly each changes can reveal the quotient's limit. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that differentiate the entire quotient as if using the quotient rule. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to identify an indeterminate form and apply L'Hospital's Rule to numerator and denominator. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Evaluate lim as x approaches 0 of (e^x-1)/x."
+    solution: |-
+      Direct substitution gives 0/0, an indeterminate form. The numerator and denominator are differentiable near 0, and the denominator derivative is 1, so L'Hospital's Rule applies. Differentiate top and bottom separately to get lim as x approaches 0 of e^x/1. Substitution now gives 1. The limit is 1. This is not the quotient rule: L'Hospital compares derivatives only for a qualifying limit form.

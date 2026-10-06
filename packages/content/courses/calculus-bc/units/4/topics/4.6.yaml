@@ -30,3 +30,16 @@ flashcards:
   - id: "4.6-slope"
     front: "What information determines the linear approximation at $a$?"
     back: "The function value $f(a)$ and tangent slope $f'(a)$."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A linearization uses a function's tangent line near a known input to approximate nearby values. The estimate is strongest close to the tangency point; concavity indicates whether the tangent lies above or below the curve nearby. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A small section of a curved road looks nearly straight when viewed close up, so its tangent line can estimate nearby positions. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the tangent-line estimate is exact far from the base point. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to build a local linear model and use it to approximate a nearby function value. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Use linearization at x=4 to estimate sqrt(4.1)."
+    solution: |-
+      Let f(x)=sqrt(x), choose a=4, and compute f(4)=2 and f'(x)=1/(2sqrt(x)), so f'(4)=1/4. The linearization is L(x)=2+(1/4)(x-4). Thus sqrt(4.1) is approximately L(4.1)=2+0.025=2.025. Since f''(x)=-1/(4x^(3/2)) is negative near 4, the graph is concave down and the tangent line slightly overestimates the function nearby.

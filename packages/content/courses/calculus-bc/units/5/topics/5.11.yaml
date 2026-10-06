@@ -30,3 +30,16 @@ flashcards:
   - id: "5.11-meaning"
     front: "What makes an optimization conclusion meaningful?"
     back: "It identifies the quantity and conditions represented by the extremum, rather than only giving a number."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A complete applied optimization answer identifies the relevant candidate, proves it is the requested maximum or minimum over the allowed domain, and translates it back into the problem's quantities and units. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A calculator's numerical peak matters only after you confirm it lies in the permitted range and represents the quantity the question asks to optimize. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that a local extremum automatically answers an absolute or contextual question. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to justify the extremum and state its contextual meaning with units. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "A profit model is P(q)=-q^2+12q-20 thousand dollars for 0<=q<=10 units. Find and interpret the maximum profit."
+    solution: |-
+      Differentiate: P'(q)=-2q+12, so the critical input is q=6, inside the allowed interval. The second derivative is -2, so this is a local maximum. Check the endpoints as well: P(0)=-20 and P(10)=0, while P(6)=16. Thus the absolute maximum on the domain is 16 thousand dollars, or 16,000 dollars, at 6 units. State both the production level and profit.

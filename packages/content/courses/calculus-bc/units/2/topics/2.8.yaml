@@ -30,3 +30,16 @@ flashcards:
   - id: "2.8-mistake"
     front: "What common shortcut fails when differentiating a product?"
     back: "Differentiating both factors and multiplying their derivatives is not the product rule."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The product rule differentiates a product of two changing functions: differentiate the first while keeping the second, then add the first times the derivative of the second. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: For a rectangle whose length and width both change, the area changes from both dimensions, so tracking only one changing side misses part of the rate. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the derivative of uv is simply u'v'. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to differentiate products without treating the factors as constants. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate y=x^2 sin(x)."
+    solution: |-
+      Set u=x^2 and v=sin(x). Then u'=2x and v'=cos(x). The product rule gives y'=u'v+uv'=(2x)sin(x)+x^2 cos(x). Both terms are needed because each factor changes with x. Multiplying the separate derivatives, 2x cos(x), would omit the ways changes in either factor affect the product. This conclusion follows from the stated definition and conditions, so it answers the question rather than only reporting an intermediate calculation. Check the sign and units in context before moving on.

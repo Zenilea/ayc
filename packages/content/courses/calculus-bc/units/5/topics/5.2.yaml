@@ -31,3 +31,16 @@ flashcards:
   - id: "5.2-globallocal"
     front: "How does an absolute extremum differ from a local extremum?"
     back: "An absolute extremum is largest or smallest on the whole interval or domain under consideration; a local one is compared with nearby values."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A critical point is an input in the domain where the derivative is zero or does not exist. On a closed interval, continuity guarantees absolute maximum and minimum values, while critical points alone need not be extrema. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A hike's highest point may be a flat summit, a sharp corner, or an endpoint; critical points and boundaries are all candidates to examine. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that every critical point must be a local maximum or minimum. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to apply the Extreme Value Theorem's conditions and identify critical inputs. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For f(x)=x^3 on [-1,1], identify its critical point and its absolute extrema."
+    solution: |-
+      The polynomial is continuous on the closed interval, so the Extreme Value Theorem guarantees an absolute maximum and minimum. Its derivative is f'(x)=3x^2, which is zero at x=0, the only interior critical point. Evaluate f at -1, 0, and 1: the values are -1, 0, and 1. Thus the absolute minimum is -1 at x=-1 and the absolute maximum is 1 at x=1. The critical point is not an extremum.

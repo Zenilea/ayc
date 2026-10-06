@@ -30,3 +30,16 @@ flashcards:
   - id: "1.6-method"
     front: "How do you know algebraic manipulation helped?"
     back: "The new equivalent form makes the behavior near the target input easier to evaluate."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Algebraic manipulation can reveal a simpler expression with the same nearby values, making an otherwise indeterminate-looking limit accessible. Factoring, canceling a common factor, or rationalizing can expose that behavior. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Canceling a common factor is like removing the same nonzero scale from numerator and denominator; it changes the written form but preserves the quotient wherever the factor is nonzero. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that cancelling a factor means the original function has the same value at the point where that factor is zero. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to rewrite a quotient before taking a limit, especially when direct substitution gives 0/0. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Evaluate lim as x approaches 3 of (x^2-9)/(x-3)."
+    solution: |-
+      Direct substitution gives 0/0, which is indeterminate rather than an answer. Factor the numerator: x^2-9=(x-3)(x+3). For x not equal to 3, cancel x-3 to get x+3. Now take the limit: as x approaches 3, x+3 approaches 6. The original quotient is undefined at 3, but its nearby values approach 6. Cancellation helps evaluate the limit and does not redefine the original function at the missing input.

@@ -30,3 +30,16 @@ flashcards:
   - id: "3.3-evaluate"
     front: "How do you use $(f^{-1})'(x)$ at a given input?"
     back: "Find the corresponding input $f^{-1}(x)$, evaluate $f' $ there, then take its reciprocal."
+lesson:
+  explanation: |-
+      The main idea is straightforward: An inverse function reverses the input-output roles of a one-to-one function. Its derivative at an output is the reciprocal of the original derivative at the corresponding input, when that derivative is nonzero. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: If a machine converts input to output at a known local rate, reversing the machine swaps the roles of input and output, so the local rate is reciprocal. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the inverse derivative is 1/f'(x) without first finding the matching original input. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to use the inverse-function derivative formula and locate the corresponding point. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "If f(2)=5 and f'(2)=4, find (f inverse)'(5)."
+    solution: |-
+      The inverse sends 5 back to 2, so the matching input is f inverse(5)=2. The formula is (f inverse)'(x)=1/f'(f inverse(x)). Therefore (f inverse)'(5)=1/f'(2)=1/4. The value 5 is the input to the inverse but corresponds to 2 in the original function. The original derivative is nonzero, so the reciprocal formula applies.

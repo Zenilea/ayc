@@ -30,3 +30,16 @@ flashcards:
   - id: "2.5-scope"
     front: "What function form does the power rule directly describe?"
     back: "A power function $x^r$; sums and constant multiples extend it to polynomials built from powers."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The power rule differentiates x raised to a constant exponent r by bringing r down and reducing the exponent by one. Sum and constant multiple rules extend it to polynomials term by term. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A derivative records the local slope contributed by each power; for a square, the slope grows in proportion to twice the input. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the exponent stays unchanged after differentiating. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to differentiate a power or polynomial and interpret the resulting expression. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate f(x)=4x^3-2x^2+5x-7."
+    solution: |-
+      Apply the power rule to each term. The derivative of 4x^3 is 12x^2, the derivative of -2x^2 is -4x, and the derivative of 5x is 5. The constant -7 has derivative 0. Therefore f'(x)=12x^2-4x+5. The coefficient from each power multiplies its existing coefficient, and the exponent drops by one. This result gives the slope of the original polynomial at any input x.

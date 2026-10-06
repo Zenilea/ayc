@@ -30,3 +30,16 @@ flashcards:
   - id: "1.7-choose"
     front: "What should guide your choice of limit method?"
     back: "The form of the expression and the information available determine which procedure is appropriate."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Choosing a limit method starts with the expression's form. Direct substitution works for continuous expressions in their domains; algebra, a table, a graph, or the squeeze theorem helps when substitution does not decide the result. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A mechanic chooses a tool after looking at the fastener; choosing a limit procedure after inspecting the expression avoids doing extra work or applying a rule outside its conditions. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that every limit should be solved with one memorized procedure. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to select and justify an efficient method for a limit, including when a first method fails. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Evaluate lim as x approaches 0 of (sqrt(1+x)-1)/x, choosing a suitable method."
+    solution: |-
+      Substitution gives 0/0, so it does not determine the limit. Rationalize the numerator by multiplying by the conjugate: [sqrt(1+x)-1]/x times [sqrt(1+x)+1]/[sqrt(1+x)+1]. The numerator becomes x, which cancels the denominator for x not equal to 0. The expression simplifies to 1/[sqrt(1+x)+1]. Taking x to 0 gives 1/2. Rationalizing is a sensible choice because the square-root difference is the obstacle.

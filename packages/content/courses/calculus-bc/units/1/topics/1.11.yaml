@@ -30,3 +30,16 @@ flashcards:
   - id: "1.11-justify"
     front: "How can you justify that a function is continuous at a point?"
     back: "Check that its value and limit exist and that they are equal."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A function is continuous at c when three facts hold: f(c) exists, the limit as x approaches c exists, and that limit equals f(c). All three are needed for nearby behavior to connect to the function's value. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A bridge at a point is continuous only when the road reaches that point, approaches one height from both sides, and meets at the same height. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that having a limit alone guarantees continuity. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to check each part of the continuity definition and identify which condition fails. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Let f(x)=x+1 for x not equal to 2 and f(2)=5. Is f continuous at 2? Justify using the definition."
+    solution: |-
+      First, f(2)=5 exists. Next, for x near 2, f(x)=x+1, so lim as x approaches 2 of f(x)=3. The limit exists, but it does not equal f(2), since 3 is not 5. Therefore f is not continuous at 2. The failed condition is the required equality between the function value and the limit. If f(2) were redefined as 3, all three conditions would hold.

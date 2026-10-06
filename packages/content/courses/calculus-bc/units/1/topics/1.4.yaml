@@ -31,3 +31,16 @@ flashcards:
   - id: "1.4-difference"
     front: "What can you conclude if the two sides of a table approach different values?"
     back: "The two-sided limit does not exist, though each one-sided limit may exist."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A table estimates a limit by listing outputs for inputs just below and just above the target. Values from both sides help distinguish a shared approach from behavior that changes across the target. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A few temperature readings before and after noon can suggest a trend at noon, but a finite set of readings cannot prove every instant follows that trend. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that a handful of table entries proves the exact limit. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to estimate a limit numerically and explain why values on both sides matter. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "A table gives f(1.9)=3.9, f(1.99)=3.99, f(2.01)=4.01, and f(2.1)=4.1. Estimate lim as x approaches 2 of f(x)."
+    solution: |-
+      Inputs below 2 produce outputs near 4, and inputs above 2 also produce outputs near 4. The data therefore suggest that the limit is 4. The closest listed inputs, 1.99 and 2.01, support that estimate from opposite sides. A table supplies evidence, not proof: there could be behavior between listed inputs that the table misses. If an exact justification is requested, use a formula, a theorem, or additional reasoning rather than treating these four values as a proof.

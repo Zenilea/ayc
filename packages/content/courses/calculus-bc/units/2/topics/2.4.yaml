@@ -30,3 +30,16 @@ flashcards:
   - id: "2.4-check"
     front: "What relationship should you use when checking differentiability?"
     back: "Differentiability implies continuity, but continuity alone does not imply differentiability."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Differentiability means a finite derivative exists at a point, which guarantees continuity there. Continuity alone does not guarantee differentiability because corners, cusps, vertical tangents, or discontinuities can defeat a finite tangent slope. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A smooth road has no gap, but an unbroken road can still have a sharp corner where its direction changes abruptly. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that every continuous function is differentiable. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to decide whether continuity and differentiability hold and explain the one-way implication. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Is f(x)=|x| differentiable at x=0? Explain, including its continuity."
+    solution: |-
+      The function is continuous at 0 because |x| approaches 0 and f(0)=0. For x<0, the slope is -1; for x>0, the slope is 1. The one-sided slopes do not agree, so the derivative at 0 does not exist. This example shows continuity does not imply differentiability. The implication goes the other way: if a derivative exists, the function must be continuous at that point.

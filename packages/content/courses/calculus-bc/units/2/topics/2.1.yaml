@@ -31,3 +31,16 @@ flashcards:
   - id: "2.1-units"
     front: "What do the units of an average rate of change represent?"
     back: "Units of the output per unit of the input, measured across the interval."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Average rate of change is the change in output divided by change in input over an interval. The instantaneous rate at a point is the limit of those average rates as the interval shrinks to that point. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Average speed over a drive uses total distance over total time; speed at one instant is found by narrowing the time window around that instant. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the difference quotient already is the instantaneous rate for any nonzero interval. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to compute an average rate or rewrite its limiting difference quotient as a derivative. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For f(x)=x^2, find the average rate from x=1 to x=1+h and use it to find f'(1)."
+    solution: |-
+      The average rate is [f(1+h)-f(1)]/h=[(1+h)^2-1]/h. Expanding gives (2h+h^2)/h=2+h for h not equal to 0. As h approaches 0, this average rate approaches 2. Therefore f'(1)=2. The quotient for a nonzero h is an average slope; its limit is the instantaneous slope. Keeping those two roles separate gives the definition of the derivative.

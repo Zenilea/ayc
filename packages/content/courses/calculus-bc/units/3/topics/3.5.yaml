@@ -30,3 +30,16 @@ flashcards:
   - id: "3.5-plan"
     front: "Why identify a function’s structure before differentiating?"
     back: "It helps select the needed rules and apply them in a sensible order."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Selecting a derivative procedure means reading the function's structure: sums use term-by-term rules, products and quotients use their rules, nested forms use the chain rule, and relations may need implicit differentiation. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Before taking apart a machine, identify whether its parts are connected in series, in parallel, or as a ratio; the structure tells you which rule fits. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that one rule must handle the whole expression even when several structures are nested. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to choose and combine derivative rules, then show enough steps to make the choices clear. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate y=x^2 cos(3x)."
+    solution: |-
+      This is a product of x^2 and cos(3x), and the cosine also has an inner function. The product rule gives y'=2x cos(3x)+x^2 times the derivative of cos(3x). By the chain rule that derivative is -sin(3x) times 3. Therefore y'=2x cos(3x)-3x^2 sin(3x). Naming the product and the nested input prevents either rule from being missed.

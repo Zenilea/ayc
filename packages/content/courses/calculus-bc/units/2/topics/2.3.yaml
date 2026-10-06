@@ -30,3 +30,16 @@ flashcards:
   - id: "2.3-visualestimate"
     front: "Why is a graph-based derivative value an estimate?"
     back: "The tangent slope is inferred from a visual graph, whose scale and resolution limit precision."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A derivative can be estimated from a graph by reading the tangent slope or from a table by using nearby difference quotients. Such estimates depend on scale and available data. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: To estimate a road's slope at one location, compare nearby elevation changes over short distances; farther-apart measurements average over changing terrain. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the slope between distant points is automatically the derivative at the center. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to estimate a derivative from a graph or numerical data and explain the approximation. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "A table gives f(2.9)=8.41 and f(3.1)=9.61. Estimate f'(3) with a centered difference quotient."
+    solution: |-
+      Use the nearby values on opposite sides of 3: [f(3.1)-f(2.9)]/(3.1-2.9)=(9.61-8.41)/0.2=1.20/0.2=6. Thus f'(3) is approximately 6. This centered secant slope estimates the tangent slope near the middle input. It is an estimate because the table does not show every nearby value or prove that the slopes have settled to an exact limit.

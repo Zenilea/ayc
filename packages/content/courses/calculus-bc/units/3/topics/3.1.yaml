@@ -30,3 +30,16 @@ flashcards:
   - id: "3.1-order"
     front: "What is the chain rule procedure in order?"
     back: "Differentiate the outer function evaluated at the inner function, then multiply by the inner derivative."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The chain rule differentiates a composition, a function applied to another function. Differentiate the outer rule while keeping its input, then multiply by the derivative of that inner input. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: If one changing gear turns another gear, the output rate depends on both the outer gear's response and how quickly the inner gear turns. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that differentiate the outer expression but forget the inner derivative. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to identify nested functions and apply the chain rule, often together with another rule. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate y=(3x^2+1)^4."
+    solution: |-
+      Let the outer power be u^4 and the inner function be u=3x^2+1. The outer derivative is 4u^3, and du/dx=6x. By the chain rule, dy/dx=4(3x^2+1)^3(6x)=24x(3x^2+1)^3. The inner derivative is essential because the inside changes with x. A useful check is to mark the outer and inner functions before differentiating.

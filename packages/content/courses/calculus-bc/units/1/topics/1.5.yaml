@@ -30,3 +30,16 @@ flashcards:
   - id: "1.5-check"
     front: "Why check whether the needed component limits exist before using a limit law?"
     back: "The law’s conclusion depends on its conditions; without them it may not determine the limit."
+lesson:
+  explanation: |-
+      The main idea is straightforward: Limit laws let you combine known limits for sums, products, differences, quotients, and compositions. For a quotient, the denominator's limit must be nonzero before the quotient law applies. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: If two measured quantities each settle near a value, their sum and product settle according to ordinary arithmetic, provided the operation remains defined near the target. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that you can apply the quotient law even when the denominator approaches zero. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to evaluate a limit by substituting known component limits or by checking whether a law's condition holds. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Evaluate lim as x approaches 2 of (x^2+3x)/(x+4) using limit laws."
+    solution: |-
+      Polynomials are continuous, so the numerator approaches 2^2+3(2)=10 and the denominator approaches 2+4=6. Since 6 is nonzero, the quotient law applies. The limit is 10/6=5/3. The nonzero denominator condition is important: if the denominator limit were zero, this law would not settle the limit and another method might be needed. The result is 5/3, with no units because the expression is purely mathematical.

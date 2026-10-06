@@ -32,3 +32,16 @@ flashcards:
   - id: "2.7-sign"
     front: "What sign is easy to overlook when differentiating cosine?"
     back: "The derivative of $\\cos x$ is $-\\sin x$, with a negative sign."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The basic derivatives of sine, cosine, the exponential e^x, and the natural logarithm ln x are foundational rules. Their domains and signs still matter, especially for logarithms, which require positive inputs. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: For e^x, the output's instantaneous growth rate matches its current size; sine and cosine trade roles as their waves change direction. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the derivative of cos x is positive sin x. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to differentiate these familiar functions or recognize a derivative limit in an expression. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Differentiate h(x)=sin(x)+e^x-ln(x) and state its domain."
+    solution: |-
+      Differentiate each term: the derivative of sin(x) is cos(x), that of e^x is e^x, and that of -ln(x) is -1/x. So h'(x)=cos(x)+e^x-1/x. The original function requires x>0 because ln(x) is defined only for positive real inputs. Therefore the derivative formula applies on that domain. The negative sign on the cosine derivative rule does not apply here because the first term is sine.

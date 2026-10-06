@@ -31,3 +31,16 @@ flashcards:
   - id: "1.1-shrinking"
     front: "What happens to the average rate as the interval shrinks toward a point?"
     back: "It may approach the instantaneous rate there, even though the average rate on the zero-width interval itself is undefined."
+lesson:
+  explanation: |-
+      The main idea is straightforward: An instantaneous rate describes how quickly an output is changing at one input. We define it by looking at average rates over intervals that get closer to that input, then taking a limit. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A car's average speed over a trip is distance divided by elapsed time; shrinking the time window around one moment reveals the car's speed at that moment. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that an instantaneous rate is just an average rate over a very short interval, since a short interval still has positive width. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to interpret a limit of secant slopes as a tangent slope or instantaneous rate. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "A cyclist's position is given by s(t)=t^2 meters. Use average rates from t=2 to t=2+h to find the instantaneous velocity at t=2."
+    solution: |-
+      The average velocity is [s(2+h)-s(2)]/h = [(2+h)^2-4]/h. Expand the numerator: 4+4h+h^2-4=4h+h^2, so the quotient is 4+h meters per second. As h approaches 0, this approaches 4 meters per second. Thus the instantaneous velocity at t=2 is 4 m/s. The limit uses nearby intervals; we never divide by a zero-width interval.

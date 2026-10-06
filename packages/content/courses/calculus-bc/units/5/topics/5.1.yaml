@@ -30,3 +30,16 @@ flashcards:
   - id: "5.1-point"
     front: "Does the Mean Value Theorem identify the exact point $c$?"
     back: "It guarantees at least one such interior point but does not always identify it."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The Mean Value Theorem says that for a function continuous on [a,b] and differentiable on (a,b), there is an interior point where the tangent slope equals the secant slope across the interval. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: A trip's average speed must match the instantaneous speed at some moment if speed changes continuously enough and the motion is differentiable along the way. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the theorem identifies a particular point without solving or only requires continuity. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to verify both hypotheses and use the average rate to justify an interior derivative value. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For f(x)=x^2 on [1,3], use the Mean Value Theorem to find a value c guaranteed by the theorem."
+    solution: |-
+      The polynomial is continuous on [1,3] and differentiable on (1,3), so both hypotheses hold. Its average rate is [f(3)-f(1)]/(3-1)=(9-1)/2=4. Since f'(x)=2x, set 2c=4 to obtain c=2. This point lies in (1,3), as required. The theorem guarantees such a point because the tangent slope there matches the secant slope.

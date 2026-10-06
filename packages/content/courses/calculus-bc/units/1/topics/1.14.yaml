@@ -30,3 +30,16 @@ flashcards:
   - id: "1.14-describe"
     front: "How do limits describe behavior near a vertical asymptote?"
     back: "One-sided infinite limits state whether the function grows toward positive or negative infinity on each side."
+lesson:
+  explanation: |-
+      The main idea is straightforward: An infinite limit describes outputs that grow without bound in magnitude as inputs approach a value from a specified side. Such behavior indicates a vertical asymptote, though the left and right signs may differ. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Near a cliff edge, the ground's height can plunge without bound; describing the direction of approach matters because the other side may rise instead. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that an infinite limit is an ordinary real-valued limit. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to use one-sided infinite limits to describe vertical asymptotes and the sign of unbounded behavior. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For f(x)=1/(x-2), determine the left- and right-hand behavior as x approaches 2."
+    solution: |-
+      If x approaches 2 from the left, x-2 is a small negative number, so 1/(x-2) decreases without bound. Thus the left-hand limit is negative infinity. From the right, x-2 is a small positive number, so the quotient grows without bound and the right-hand limit is positive infinity. The line x=2 is a vertical asymptote. The two-sided limit is not a single infinity with one sign because the one-sided behaviors differ.

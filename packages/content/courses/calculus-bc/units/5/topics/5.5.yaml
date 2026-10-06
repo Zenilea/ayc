@@ -30,3 +30,16 @@ flashcards:
   - id: "5.5-justify"
     front: "How do you justify an absolute maximum or minimum on a closed interval?"
     back: "Compare function values at every critical point and endpoint."
+lesson:
+  explanation: |-
+      The main idea is straightforward: On a closed interval, an absolute maximum or minimum can occur at an interior critical point or an endpoint. The Candidates Test compares function values at every such input. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: In a race over a fixed route, the best value might occur at a turning point in the middle or at one of the start and finish points. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that checking only where f' is zero finds every absolute extremum. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to list and compare endpoint and critical values to justify an absolute extremum. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Find the absolute maximum and minimum of f(x)=x^2-2x on [0,3]."
+    solution: |-
+      Differentiate: f'(x)=2x-2, so the only critical point is x=1. Evaluate the function at the candidates: f(0)=0, f(1)=-1, and f(3)=3. Comparing these values gives an absolute minimum of -1 at x=1 and an absolute maximum of 3 at x=3. Because the function is continuous on the closed interval, these candidates suffice. Include the endpoints even though neither has derivative zero.

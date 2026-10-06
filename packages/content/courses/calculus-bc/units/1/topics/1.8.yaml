@@ -30,3 +30,16 @@ flashcards:
   - id: "1.8-bounded"
     front: "How does trapping a function establish its limit?"
     back: "As both bounds approach one value, the function between them must approach that same value."
+lesson:
+  explanation: |-
+      The main idea is straightforward: The squeeze theorem finds a limit when a function stays between two functions that approach the same value. Since the outer values close in on one number, the trapped function must approach it too. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: If two moving walls close toward the same position and an object stays between them, the object's position is forced toward that position as well. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that being bounded alone is enough to determine a limit. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to use inequalities to establish a limit that is difficult to evaluate directly. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "Given -x^2 <= x^2 sin(1/x) <= x^2 for x not equal to 0, evaluate lim as x approaches 0 of x^2 sin(1/x)."
+    solution: |-
+      Because -1<=sin(1/x)<=1, multiplying by x^2, which is nonnegative, gives the stated bounds. As x approaches 0, both -x^2 and x^2 approach 0. The middle expression is trapped between functions with the same limit, so the squeeze theorem gives lim x^2 sin(1/x)=0. The sine term oscillates and has no limit by itself, but the shrinking factor x^2 forces the product toward zero.

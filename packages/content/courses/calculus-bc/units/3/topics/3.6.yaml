@@ -30,3 +30,16 @@ flashcards:
   - id: "3.6-interpret"
     front: "What does repeated differentiation track?"
     back: "It gives successive rates of change, such as the rate of change of the derivative."
+lesson:
+  explanation: |-
+      The main idea is straightforward: A higher-order derivative is found by differentiating a derivative again. The second derivative describes how the first derivative changes, and further derivatives repeat that process. Track the input, output, and known information so you can choose the right statement and conditions.
+
+      Think of the idea this way: Position, velocity, and acceleration illustrate repeated change: differentiating position gives velocity, then differentiating velocity gives acceleration. Use the picture to predict a result, then connect it to the definition or rule. A sketch, table, or units check can test whether your answer fits.
+
+      A common misconception is that the second derivative is the square of the first derivative. Instead, state what is approaching or changing, and check the relevant conditions one at a time. Distinguish a value at one input from nearby behavior, and a candidate from a justified conclusion.
+
+      On the AP exam, this topic tends to appear as a request to calculate a second or higher derivative and distinguish the meaning of each order. Write enough reasoning to make your interpretation visible, use notation consistently, and include units when the quantities have units. Your final sentence should answer the question in its own terms, not leave the reader to infer what a number means.
+  example:
+    prompt: "For s(t)=t^3-4t^2+2t, find velocity and acceleration."
+    solution: |-
+      Differentiate position once to get velocity: v(t)=s'(t)=3t^2-8t+2. Differentiate velocity to get acceleration: a(t)=v'(t)=6t-8. At t=2, v(2)=12-16+2=-2 and a(2)=12-8=4. If s is measured in meters and t in seconds, velocity has units m/s and acceleration has units m/s^2. Each derivative answers a different rate question.
