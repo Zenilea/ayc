@@ -21,7 +21,7 @@ function normalizeExactStem(text: string): string {
     .trim();
 }
 
-function wordTokens(text: string): string[] {
+export function contentWordTokens(text: string): string[] {
   return (
     text
       .toLowerCase()
@@ -30,11 +30,13 @@ function wordTokens(text: string): string[] {
   );
 }
 
+export function stripContextTokens(text: string, contexts: string[]): string[] {
+  const contextTokens = new Set(contexts.flatMap(contentWordTokens));
+  return contentWordTokens(text).filter((token) => !contextTokens.has(token));
+}
+
 function skeletonForStem(stem: string, stimulusBody: string): string {
-  const stimulusTokens = new Set(wordTokens(stimulusBody));
-  return wordTokens(stem)
-    .filter((token) => !stimulusTokens.has(token))
-    .join(' ');
+  return stripContextTokens(stem, [stimulusBody]).join(' ');
 }
 
 function questionIds(stems: LinkedStem[]): string[] {

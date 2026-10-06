@@ -25,6 +25,7 @@ import {
   findHtmlTagsOutsideMath,
   findUnsupportedFigureClaims,
 } from '../src/content-text-lint.js';
+import { logNoteEchoSimilarityDistribution } from '../src/content-quality-report.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
@@ -60,6 +61,14 @@ const qualityRuleNames: ContentQualityRule[] = [
   'table-skeleton',
   'excess-precision',
   'copied-scoring-note-sentence',
+  'note-echoes-criterion',
+  'note-frame',
+  'duplicate-note-in-item',
+  'duplicate-note-across-items',
+  'identical-option-set',
+  'stripped-rationale',
+  'stimulus-frame',
+  'acronym-case',
 ];
 
 function checkMathStrings(
@@ -72,7 +81,8 @@ function checkMathStrings(
     for (const tag of findHtmlTagsOutsideMath(value)) {
       failed = true;
       console.error(
-        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: HTML tag ${tag} is unsupported outside math`,
+        `${path.relative(process.cwd(), file)}: item ${itemId}, ` +
+          `field ${field}: HTML tag ${tag} is unsupported outside math`,
       );
     }
     if (field === 'stem' || path.basename(file) === 'stimuli.json') {
@@ -86,7 +96,8 @@ function checkMathStrings(
     if (/[\u2013\u2014]/.test(value)) {
       failed = true;
       console.error(
-        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: use a plain hyphen instead of an en or em dash`,
+        `${path.relative(process.cwd(), file)}: item ${itemId}, ` +
+          `field ${field}: use a plain hyphen instead of an en or em dash`,
       );
     }
     for (const problem of findMathProblems(value, {
@@ -193,7 +204,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     const styleReport = checkMultipleChoiceStyle(courseQuestions);
     const sharePercent = lengthShare.share * 100;
     console.log(
-      `${course.title}: correct answer is uniquely longest in ${lengthShare.longestCorrect}/${lengthShare.multipleChoice} multiple-choice questions (${sharePercent.toFixed(1)}%)`,
+      `${course.title}: correct answer is uniquely longest in ` +
+        `${lengthShare.longestCorrect}/${lengthShare.multipleChoice} ` +
+        `multiple-choice questions ` +
+        `(${sharePercent.toFixed(1)}%)`,
     );
     if (
       lengthShare.share > CONTENT_QUALITY_THRESHOLDS.longestCorrectOptionShare
@@ -204,7 +218,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       );
     }
     console.log(
-      `${course.title}: rationale prefix failures ${styleReport.rationalePrefixFailures}, lowercase starts ${styleReport.rationaleLowercaseStarts}, mixed capitalization ${styleReport.mixedCapitalization}, mixed terminal punctuation ${styleReport.mixedTerminalPunctuation}`,
+      `${course.title}: rationale prefix failures ${styleReport.rationalePrefixFailures}, ` +
+        `lowercase starts ${styleReport.rationaleLowercaseStarts}, ` +
+        `mixed capitalization ${styleReport.mixedCapitalization}, ` +
+        `mixed terminal punctuation ${styleReport.mixedTerminalPunctuation}`,
     );
     if (styleReport.findings.length > 0) {
       failed = true;
@@ -238,6 +255,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       questions: courseQuestions,
       stimuli,
     });
+    logNoteEchoSimilarityDistribution(course.slug, courseQuestions, stimuli);
     for (const rule of qualityRuleNames) {
       const ruleFindings = qualityFindings.filter(
         (finding) => finding.rule === rule,
@@ -319,7 +337,8 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     for (const set of mockAudit.invalidStimulusSets) {
       failed = true;
       console.error(
-        `${course.slug}: stimulus set ${set.id} has ${set.size} items; sets must contain 2-5 items (singletons are Calculus-only)`,
+        `${course.slug}: stimulus set ${set.id} has ${set.size} items; ` +
+          'sets must contain 2-5 items (singletons are Calculus-only)',
       );
     }
     console.log(
@@ -335,7 +354,13 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     ) {
       failed = true;
       console.error(
-        `${course.slug}: mock bank capacity invalid: typed FRQ shortage ${mockAudit.typedFrqShortage}, missing calculator flags ${mockAudit.missingCalculatorFlags}, calculator split shortage ${mockAudit.calculatorSplitShortage}, stimulus-set shortage ${mockAudit.stimulusSetShortage}, discrete-item shortage ${mockAudit.discreteItemShortage}; at least 3 distinct full mocks are required`,
+        `${course.slug}: mock bank capacity invalid: ` +
+          `typed FRQ shortage ${mockAudit.typedFrqShortage}, ` +
+          `missing calculator flags ${mockAudit.missingCalculatorFlags}, ` +
+          `calculator split shortage ${mockAudit.calculatorSplitShortage}, ` +
+          `stimulus-set shortage ${mockAudit.stimulusSetShortage}, ` +
+          `discrete-item shortage ${mockAudit.discreteItemShortage}; ` +
+          'at least 3 distinct full mocks are required',
       );
     }
     if (missingFictionalPsychSummaries.length > 0) {
@@ -362,6 +387,8 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
 }
 console.table(rows);
 console.log(
-  `${rows.length} courses, ${rows.reduce((n, r) => n + r.units, 0)} units, ${rows.reduce((n, r) => n + r.topics, 0)} topics, ${rows.reduce((n, r) => n + r.questions, 0)} questions`,
+  `${rows.length} courses, ${rows.reduce((n, r) => n + r.units, 0)} units, ` +
+    `${rows.reduce((n, r) => n + r.topics, 0)} topics, ` +
+    `${rows.reduce((n, r) => n + r.questions, 0)} questions`,
 );
 if (failed) process.exitCode = 1;

@@ -3,6 +3,8 @@ import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import { checkStimulusQuality } from './stimulus-quality-rules';
 import { checkContentPatternQuality } from './content-pattern-rules';
+import { checkScoringNoteTemplateQuality } from './scoring-note-template-rules';
+import { checkMcqStimulusTemplateQuality } from './mcq-stimulus-template-rules';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -97,7 +99,10 @@ function keyPositionFindings(
           rule: 'key-position',
           course,
           questionId: question.id,
-          message: `answer is at option position ${position + 1} in ${group.length}/${items.length} MCQs (${pool} pool); rebalance key positions`,
+          message:
+            `answer is at option position ${position + 1} in ` +
+            `${group.length}/${items.length} MCQs (${pool} pool); ` +
+            'rebalance key positions',
         });
       }
     }
@@ -220,7 +225,9 @@ function typedFrqFindings(input: QualityInput): ContentQualityFinding[] {
       rule: 'typed-frq-depth',
       course: input.course.slug,
       questionId: typed[0]?.id ?? `${input.course.slug}-${frqType}`,
-      message: `${frqType} has ${typed.length} items; add at least ${CONTENT_QUALITY_THRESHOLDS.typedFrqDepth.minimumPerType}`,
+      message:
+        `${frqType} has ${typed.length} items; add at least ` +
+        `${CONTENT_QUALITY_THRESHOLDS.typedFrqDepth.minimumPerType}`,
     });
   }
   return findings;
@@ -363,6 +370,8 @@ export function checkContentQuality(
     ...reusedNoteClauseFindings(course, input.questions),
     ...checkStimulusQuality(course, input.questions, input.stimuli),
     ...checkContentPatternQuality(course, input.questions, input.stimuli),
+    ...checkScoringNoteTemplateQuality(course, input.questions, input.stimuli),
+    ...checkMcqStimulusTemplateQuality(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),

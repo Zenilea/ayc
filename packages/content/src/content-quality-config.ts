@@ -22,6 +22,22 @@ export const CONTENT_QUALITY_THRESHOLDS = {
     minimumFirstSentenceReuses: 3,
     labelCount: 4,
   },
+  noteEcho: { similarity: { unacceptable: 0.6, acceptable: 0.8 } },
+  noteFrame: { maximumShare: 0.15, minimumNotes: 10 },
+  duplicateNoteAcrossItems: { minimumWords: 5, minimumQuestions: 2 },
+  identicalOptionSet: {
+    minimumQuestions: 3,
+    minimumLongOptions: 3,
+    minimumOptionWords: 5,
+  },
+  strippedRationale: { minimumTokens: 5, minimumQuestions: 3 },
+  stimulusFrame: {
+    minimumTokenShare: 0.25,
+    minimumSkeletonTokens: 6,
+    minimumStimuli: 5,
+    maximumTableShare: 0.6,
+    minimumTableCount: 10,
+  },
 } as const;
 
 export type ContentQualityRule =
@@ -42,7 +58,15 @@ export type ContentQualityRule =
   | 'repeated-stimulus-sequence'
   | 'table-skeleton'
   | 'excess-precision'
-  | 'copied-scoring-note-sentence';
+  | 'copied-scoring-note-sentence'
+  | 'note-echoes-criterion'
+  | 'note-frame'
+  | 'duplicate-note-in-item'
+  | 'duplicate-note-across-items'
+  | 'identical-option-set'
+  | 'stripped-rationale'
+  | 'stimulus-frame'
+  | 'acronym-case';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;
