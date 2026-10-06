@@ -114,7 +114,7 @@ describe('stimulus quality rules', () => {
   });
 
   it('ignores a shared fictional-study disclosure but checks the next sentence', () => {
-    const disclosure = 'A practice summary of a fictional study.';
+    const disclosure = 'A practice summary of a fictional longitudinal study.';
     const distinctNextSentences: Stimulus[] = [
       {
         id: 'psychology-s01',
@@ -143,18 +143,20 @@ describe('stimulus quality rules', () => {
 
     const sharedNextSentence =
       'Researchers measured recall after music exposure.';
+    const crossSectionalDisclosure =
+      'A practice summary of a fictional cross-sectional survey.';
     const repeatedOpenings = [
       {
         ...distinctNextSentences[0]!,
-        body: `${disclosure} ${sharedNextSentence} Scores were recorded immediately.`,
+        body: `${crossSectionalDisclosure} ${sharedNextSentence} Scores were recorded immediately.`,
       },
       {
         ...distinctNextSentences[1]!,
-        body: `${disclosure} ${sharedNextSentence} Scores were recorded the next day.`,
+        body: `${crossSectionalDisclosure} ${sharedNextSentence} Scores were recorded the next day.`,
       },
       {
         ...distinctNextSentences[2]!,
-        body: `${disclosure} ${sharedNextSentence} Scores were reviewed by another team.`,
+        body: `${crossSectionalDisclosure} ${sharedNextSentence} Scores were reviewed by another team.`,
       },
     ];
     const matches = findings(
