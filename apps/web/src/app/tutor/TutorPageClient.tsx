@@ -105,9 +105,15 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
         >
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
-              <label className="min-w-0">
-                <span className="mb-1 block text-sm font-semibold">Course</span>
+              <div className="min-w-0">
+                <label
+                  htmlFor="tutor-course"
+                  className="mb-1 block text-sm font-semibold"
+                >
+                  Course
+                </label>
                 <select
+                  id="tutor-course"
                   value={courseSlug}
                   onChange={(event) => selectCourse(event.target.value)}
                   className="min-h-11 w-full min-w-0 rounded-control border border-line bg-paper px-3 text-sm"
@@ -118,10 +124,16 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
                     </option>
                   ))}
                 </select>
-              </label>
-              <label className="min-w-0">
-                <span className="mb-1 block text-sm font-semibold">Topic</span>
+              </div>
+              <div className="min-w-0">
+                <label
+                  htmlFor="tutor-topic"
+                  className="mb-1 block text-sm font-semibold"
+                >
+                  Topic
+                </label>
                 <select
+                  id="tutor-topic"
                   value={topicId}
                   onChange={(event) => selectTopic(event.target.value)}
                   className="min-h-11 w-full min-w-0 rounded-control border border-line bg-paper px-3 text-sm"
@@ -136,7 +148,15 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
                     </optgroup>
                   ) : null}
                 </select>
-              </label>
+                {topic ? (
+                  <p
+                    data-testid="selected-topic-title"
+                    className="mt-1 break-words text-xs leading-5 text-muted"
+                  >
+                    {topic.title}
+                  </p>
+                ) : null}
+              </div>
             </div>
             <Button
               variant="secondary"

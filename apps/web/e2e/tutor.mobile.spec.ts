@@ -21,11 +21,18 @@ test('the tutor dock opens and fits on a topic page on Pixel 7', async ({
 test('the tutor page has grouped course topics and fits on Pixel 7', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await gotoReady(page, '/tutor');
 
   const workspace = page.getByRole('region', { name: 'Tutor workspace' });
-  const course = workspace.getByLabel('Course', { exact: true });
-  const topic = workspace.getByLabel('Topic', { exact: true });
+  const course = workspace.getByRole('combobox', {
+    name: 'Course',
+    exact: true,
+  });
+  const topic = workspace.getByRole('combobox', {
+    name: 'Topic',
+    exact: true,
+  });
   await expect(course).toBeVisible();
   await expect(topic).toBeVisible();
   await expect(topic.locator('optgroup')).toHaveCount(1);
@@ -37,6 +44,15 @@ test('the tutor page has grouped course topics and fits on Pixel 7', async ({
     'label',
     selectedCourseTitle?.trim() ?? '',
   );
+  const selectedTopicTitle = workspace.getByTestId('selected-topic-title');
+  await expect(selectedTopicTitle).toBeVisible();
+  await expect
+    .poll(() =>
+      selectedTopicTitle.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    )
+    .toBe(true);
   await expect(workspace.getByLabel('Tutor conversation')).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))

@@ -152,8 +152,14 @@ test('the tutor page has a course and topic picker with saved thread history', a
   await expect(
     page.getByRole('heading', { name: 'Tutor', level: 1 }),
   ).toBeVisible();
-  const coursePicker = page.getByLabel('Course', { exact: true });
-  const topicPicker = page.getByLabel('Topic', { exact: true });
+  const coursePicker = page.getByRole('combobox', {
+    name: 'Course',
+    exact: true,
+  });
+  const topicPicker = page.getByRole('combobox', {
+    name: 'Topic',
+    exact: true,
+  });
   await expect(coursePicker).toBeVisible();
   await expect(topicPicker.locator('option')).not.toHaveCount(0);
   await expect(topicPicker.locator('optgroup')).toHaveCount(1);
