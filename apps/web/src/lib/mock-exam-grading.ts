@@ -61,7 +61,15 @@ export async function gradeMockFrqs(
     });
   }
   if (candidates.length === 0) return;
-  if (!(await reserveAiBudget(exam.userId, 'grade', candidates.length, now))) {
+  const reservedAt = now;
+  if (
+    !(await reserveAiBudget(
+      exam.userId,
+      'grade',
+      candidates.length,
+      reservedAt,
+    ))
+  ) {
     const resetAt = await aiBudgetResetAt(exam.userId, 'grade');
     const message = resetAt
       ? `Daily grading limit reached. It resets at ${resetAt.toISOString()}.`
@@ -98,7 +106,7 @@ export async function gradeMockFrqs(
           model: grade.model,
         });
       } catch (error) {
-        await refundAiBudget(exam.userId, 'grade', 1, now);
+        await refundAiBudget(exam.userId, 'grade', 1, reservedAt);
         console.warn('Mock exam FRQ grading failed', {
           examId: exam.id,
           questionId: id,

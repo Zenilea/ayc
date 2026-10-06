@@ -41,7 +41,7 @@ describe('AI usage budget', () => {
     ).toBe(true);
   });
 
-  it('refunds within the reservation window and ignores reservations after rollover', async () => {
+  it('refunds the reservation window and leaves a newer window untouched', async () => {
     const user = await ensureUser(`budget-refund-${crypto.randomUUID()}@local`);
     const started = new Date('2026-10-06T12:00:00.000Z');
     expect(await reserveAiBudget(user.id, 'grade', 3, started)).toBe(true);
@@ -59,21 +59,14 @@ describe('AI usage budget', () => {
       .where(eq(schema.aiUsageBudgets.userId, user.id));
     expect(afterRefund?.used).toBe(2);
     const nextWindow = new Date(started.getTime() + 24 * 60 * 60 * 1000 + 1);
-    await refundAiBudget(user.id, 'grade', 2, nextWindow);
+    expect(await reserveAiBudget(user.id, 'grade', 1, nextWindow)).toBe(true);
+    await refundAiBudget(user.id, 'grade', 1, started);
     const [afterRolloverRefund] = await (
       await getDb()
     )
       .select()
       .from(schema.aiUsageBudgets)
       .where(eq(schema.aiUsageBudgets.userId, user.id));
-    expect(afterRolloverRefund?.used).toBe(2);
-    expect(await reserveAiBudget(user.id, 'grade', 1, nextWindow)).toBe(true);
-    const [newWindow] = await (
-      await getDb()
-    )
-      .select()
-      .from(schema.aiUsageBudgets)
-      .where(eq(schema.aiUsageBudgets.userId, user.id));
-    expect(newWindow?.used).toBe(1);
+    expect(afterRolloverRefund?.used).toBe(1);
   });
 });

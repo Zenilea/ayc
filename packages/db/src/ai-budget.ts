@@ -56,7 +56,7 @@ export async function refundAiBudget(
   userId: string,
   kind: AiBudgetKind,
   amount = 1,
-  now = new Date(),
+  reservedAt = new Date(),
   database?: AycDb,
 ): Promise<void> {
   if (!Number.isInteger(amount) || amount < 1) {
@@ -68,7 +68,8 @@ export async function refundAiBudget(
        SET used = GREATEST(0, used - ${amount})
      WHERE user_id = ${userId}
        AND kind = ${kind}
-       AND window_started_at > ${now}::timestamptz - interval '24 hours'
+       AND window_started_at <= ${reservedAt}
+       AND window_started_at > ${reservedAt}::timestamptz - interval '24 hours'
   `);
 }
 

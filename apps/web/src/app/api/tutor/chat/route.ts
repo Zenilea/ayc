@@ -5,6 +5,7 @@ import {
   openThread,
   AI_BUDGET_LIMIT_MESSAGES,
   reserveAiBudget,
+  refundAiBudget,
   recordMessage,
   threadHistory,
   touchThread,
@@ -150,7 +151,8 @@ export async function POST(request: NextRequest) {
     .filter(Boolean)
     .join('\n\n');
 
-  if (!(await reserveAiBudget(user.id, 'tutor'))) {
+  const reservedAt = new Date();
+  if (!(await reserveAiBudget(user.id, 'tutor', 1, reservedAt))) {
     return Response.json(
       { error: AI_BUDGET_LIMIT_MESSAGES.tutor },
       { status: 429 },
@@ -163,9 +165,13 @@ export async function POST(request: NextRequest) {
   else request.signal.addEventListener('abort', abortRequest, { once: true });
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      let replyProduced = false;
       const send = (event: Event) => {
         if (abort.signal.aborted || event.type === 'done') return;
         controller.enqueue(frame(event));
+        if (event.type === 'delta' && event.text.length > 0) {
+          replyProduced = true;
+        }
       };
       try {
         const result = await runTutorLoop({
@@ -216,6 +222,7 @@ export async function POST(request: NextRequest) {
             pendingQuestionId: nextPendingId,
           },
         });
+        replyProduced = true;
         await touchThread(threadId);
         const status =
           result.finishReason === 'cut_off'
@@ -237,6 +244,9 @@ export async function POST(request: NextRequest) {
           }),
         );
       } catch (failure) {
+        if (!replyProduced) {
+          await refundAiBudget(user.id, 'tutor', 1, reservedAt);
+        }
         if (abort.signal.aborted) return;
         // Providers redact upstream failures before they reach this route.
         const message =
