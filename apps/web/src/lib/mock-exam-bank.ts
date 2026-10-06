@@ -1,12 +1,16 @@
 import { getCourse, getQuestionBank } from '@ayc/content';
 import { answeredQuestionIds, type AycDb } from '@ayc/db';
 
-export function devMockCount(request: Request, normal: number): number {
+export function devMockCount(
+  request: Request,
+  normal: number,
+  maximum = normal,
+): number {
   if (process.env.NODE_ENV === 'production') return normal;
   const raw = request.headers.get('x-ayc-dev-mock-count');
   if (!raw || !/^\d{1,3}$/.test(raw)) return normal;
   const count = Number(raw);
-  return count > 0 ? Math.min(count, normal) : normal;
+  return count > 0 ? Math.min(count, maximum) : normal;
 }
 
 export async function loadMockBank(courseSlug: string) {

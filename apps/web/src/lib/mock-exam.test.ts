@@ -375,4 +375,16 @@ describe('mock exam allocation and scoring', () => {
     ).toBe(20);
     vi.unstubAllEnvs();
   });
+  it('caps unit test dev counts at the available question count', () => {
+    expect(
+      devMockCount(
+        new Request('https://ayc.test', {
+          headers: { 'x-ayc-dev-mock-count': '99' },
+        }),
+        15,
+        23,
+      ),
+    ).toBe(23);
+    expect(devMockCount(new Request('https://ayc.test'), 15, 23)).toBe(15);
+  });
 });

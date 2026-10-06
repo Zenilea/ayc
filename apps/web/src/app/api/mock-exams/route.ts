@@ -91,7 +91,7 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   const count = selectedUnit
-    ? Math.min(devMockCount(request, normal), unitUsableCount)
+    ? devMockCount(request, normal, unitUsableCount)
     : devMockCount(request, normal);
   const mcqPool = selectedUnit
     ? mcqs.filter(

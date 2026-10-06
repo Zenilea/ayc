@@ -201,7 +201,7 @@ export function MockExamTaker({
   return (
     <div
       data-exam-hydrated={hydrated ? 'true' : 'false'}
-      className="grid gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-0"
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-0"
     >
       <section
         aria-label={exam.partLabel ?? 'Section I'}
