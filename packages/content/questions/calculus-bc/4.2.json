@@ -384,33 +384,33 @@
     "id": "calculus-bc-4.2-q13",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "Estimate the signed velocity of the drone at $t=1.1$ seconds from the table. Give the result in meters per second to the nearest thousandth.",
+    "stem": "Using the position model in the stimulus, estimate the first time after $t=0$ when the cart is instantaneously at rest. Round to the nearest thousandth of a second.",
     "options": [
       {
         "key": "A",
-        "text": "0.200",
-        "rationale": "Not quite: This reverses the centered subtraction, giving the opposite direction."
+        "text": "0.714",
+        "rationale": "Not quite: Omitting the product-rule term from $e^{-t}$ makes the derivative zero when $\\cos(2.2t)=0$."
       },
       {
         "key": "B",
-        "text": "-0.021",
-        "rationale": "Not quite: This uses the output change without dividing by the 0.1-second interval."
+        "text": "1.040",
+        "rationale": "Not quite: This solves $s\\prime\\prime(t)=0$, locating zero acceleration rather than zero velocity."
       },
       {
         "key": "C",
-        "text": "-0.421",
-        "rationale": "Not quite: This uses the rounded altitude difference with the wrong time spacing."
+        "text": "0.520",
+        "rationale": "Correct: Solving $s\\prime(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
       },
       {
         "key": "D",
-        "text": "-0.200",
-        "rationale": "Correct: The centered quotient (12.00-12.02)/0.1 is -0.200 meters per second."
+        "text": "1.948",
+        "rationale": "Not quite: This is a later root of $s\\prime(t)=0$, not the first time the cart stops."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "none",
+    "calculator": "required",
     "stimulusId": "calculus-bc-s60"
   },
   {
@@ -450,33 +450,33 @@
     "id": "calculus-bc-4.2-q15",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Use a graphing calculator to estimate $s\\prime(0.9)$ meters per second, rounded to the nearest thousandth.",
+    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Which expression gives its velocity $s\\prime(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "-2.712",
-        "rationale": "Not quite: Omitting the derivative of $2e^{-t^2}$ leaves $3\\cos(3t)=-2.712$."
+        "text": "$-4te^{-t^2}+\\cos(3t)$",
+        "rationale": "Not quite: This omits the inner factor $3$ when differentiating $\\sin(3t)$."
       },
       {
         "key": "B",
-        "text": "-3.513",
-        "rationale": "Not quite: Using $-2t e^{-t^2}$ instead of $-4t e^{-t^2}$ misses the factor from differentiating the exponential."
+        "text": "$2e^{-t^2}+3\\cos(3t)$",
+        "rationale": "Not quite: Differentiating $2e^{-t^2}$ requires multiplying by the derivative $-2t$ of its exponent."
       },
       {
         "key": "C",
-        "text": "-4.314",
-        "rationale": "Correct: Numerical differentiation of $s(t)$ at $0.9$ gives velocity $-4.314$ meters per second."
+        "text": "$-4te^{-t^2}+3\\cos(3t)$",
+        "rationale": "Correct: The chain rule gives $-4te^{-t^2}$ from the exponential term and $3\\cos(3t)$ from the sine term."
       },
       {
         "key": "D",
-        "text": "-2.506",
-        "rationale": "Not quite: Omitting the inner factor $3$ from differentiating $\\sin(3t)$ gives $-2.506$."
+        "text": "$-4te^{-t^2}-3\\sin(3t)$",
+        "rationale": "Not quite: The derivative of $\\sin(3t)$ is $3\\cos(3t)$, not $-3\\sin(3t)$."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required"
+    "calculator": "none"
   },
   {
     "id": "calculus-bc-4.2-q16",
@@ -492,7 +492,7 @@
       {
         "key": "B",
         "text": "0.264",
-        "rationale": "Not quite: Reversing the sign of the full derivative gives $0.264$."
+        "rationale": "Not quite: Negating the drone altitude slope at $t=1.1$ gives $0.264$."
       },
       {
         "key": "C",
