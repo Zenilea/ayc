@@ -7,7 +7,9 @@ const server = createServer(async (request, response) => {
   const hasJsonType = request.headers['content-type'] === 'application/json';
   await appendFile(
     requestLog,
-    `${request.method} ${request.url} ${request.headers['tailscale-user-login'] || '<none>'} ${request.headers['content-type'] || '<none>'}\n`,
+    `${request.method} ${request.url} ` +
+      `${request.headers['tailscale-user-login'] || '<none>'} ` +
+      `${request.headers['content-type'] || '<none>'}\n`,
   );
   const health = request.url === '/api/health';
   const actualStatus = health ? 403 : hasJsonType ? status : 415;

@@ -34,7 +34,8 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
   await expect(page.getByText('Card 1 of 6')).toBeVisible();
   await revealAfterHydration(
     page,
-    'Oxygen pulls shared electrons more strongly, giving it a partial negative charge and the hydrogens partial positive charges.',
+    'Oxygen pulls shared electrons more strongly, giving it a partial negative charge ' +
+      'and the hydrogens partial positive charges.',
     () => page.getByRole('button', { name: 'Show answer' }).click(),
   );
   const shortcutHint = page

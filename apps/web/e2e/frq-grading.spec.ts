@@ -23,6 +23,14 @@ async function expectGrade(frq: import('@playwright/test').Locator) {
 test('a saved FRQ can be AI graded and the grade is restored after reload', async ({
   page,
 }) => {
+  const consoleIssues: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning')
+      consoleIssues.push(`${message.type()}: ${message.text()}`);
+  });
+  page.on('pageerror', (error) =>
+    consoleIssues.push(`pageerror: ${error.message}`),
+  );
   const url = '/c/psychology/u/1/t/1.1/practice';
   await gotoReady(page, url);
   await page.getByText('Practice options', { exact: true }).click();
@@ -55,4 +63,5 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
     restored.getByRole('heading', { name: 'AI grade' }),
   ).toBeVisible();
   await expectGrade(restored);
+  expect(consoleIssues).toEqual([]);
 });
