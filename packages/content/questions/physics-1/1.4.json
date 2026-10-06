@@ -309,70 +309,59 @@
     "id": "physics-1-1.4-q10",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "A cart on a track accelerates uniformly from 4.0 m/s east to 10 m/s east in 3.0 s as measured by a student standing at rest in the lab. A second student rides a platform moving at a constant 6.0 m/s east relative to the lab. (a) Find the cart's acceleration as measured by the lab student. (b) Find the cart's initial and final velocities and its acceleration measured by the platform student. (c) Explain, in terms of inertial frames, why the two students agree on the acceleration but not on the velocities, and state what would happen to the agreement if the platform were itself accelerating.",
+    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction and identify the measured quantities. (b) Describe a procedure with repeated trials and one controlled variable. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope, noting the anomalous reading.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.10 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.82 |\n| 1.50 | 0.91 |\n\n(d) Explain what the slope means physically and give one limitation of the data.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Calculates that the lab-frame acceleration is $a=(10-4.0)/3.0=2.0\\,\\text{m/s}^2$ east.",
+        "points": 2,
+        "criterion": "(a) Predicts $x\\propto t^2$ for release from rest with constant acceleration and identifies time and position.",
         "scoringNotes": {
           "acceptable": [
-            "$a_{lab}=\\frac{10-4.0}{3.0}=2.0\\,\\text{m/s}^2$ east"
+            "If acceleration is constant from rest, position should scale with squared elapsed time; record $t$ and $x$."
           ],
           "unacceptable": [
-            "$a_{lab}=\\frac{10-4.0}{1.5}=4.0\\,\\text{m/s}^2$ east"
+            "A constant-acceleration cart should travel equal distances in equal time intervals."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(b) Determines that the platform-frame velocities are $-2.0$ m/s initially and $+4.0$ m/s finally.",
+        "points": 3,
+        "criterion": "(b) Describes releasing from the same point without a push, measuring positions at set times, and repeating with fixed cart/track.",
         "scoringNotes": {
           "acceptable": [
-            "$v_{cart/platform,i}=4.0-6.0=-2.0\\,\\text{m/s}$; $v_f=10-6.0=4.0\\,\\text{m/s}$"
+            "Start the cart from rest at the marked location, log sensor position at each time, repeat runs, and keep the track tilt unchanged."
           ],
           "unacceptable": [
-            "$v_{cart/platform,f}=10+6.0=16\\,\\text{m/s}$"
+            "Change the track angle for every reading so the acceleration varies."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(b) Calculates that the platform-frame acceleration is $[4.0-(-2.0)]/3.0=2.0\\,\\text{m/s}^2$, the same as in the lab frame.",
+        "points": 3,
+        "criterion": "(c) Plots $x$ against $t^2$ and identifies 1.25 s, 0.82 m as an anomalously high measurement; estimates a trend slope near $0.4\\,\\text{m/s}^2$.",
         "scoringNotes": {
           "acceptable": [
-            "$a_{platform}=\\frac{4.0-(-2.0)}{3.0}=2.0\\,\\text{m/s}^2$"
+            "The linearized pairs are $(0.25,0.10)$ through $(2.25,0.91)$; the 1.25 s value lies high. Ignoring that outlier, slope is about $0.40\\,\\text{m/s}^2$."
           ],
           "unacceptable": [
-            "$a_{platform}=\\frac{-2.0-4.0}{3.0}=-2.0\\,\\text{m/s}^2$"
+            "The 1.25 s position confirms the trend, so the $x$ versus $t$ plot is a straight line with slope 0.40 m/s."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(c) Explains that constant relative velocity shifts both measured velocities by the same amount, leaving their change unchanged.",
+        "points": 2,
+        "criterion": "(d) Relates the slope of $x$ versus $t^2$ to $a/2$ and notes sensor timing or residual friction as limitations.",
         "scoringNotes": {
           "acceptable": [
-            "Subtracting the same 6.0 m/s from both endpoint velocities leaves their difference at 6.0 m/s."
+            "Since $x=\\frac12at^2$, the fitted slope estimates half the acceleration; sensor resolution can limit this estimate."
           ],
           "unacceptable": [
-            "The platform’s constant 6.0 m/s changes the cart’s velocity change by 6.0 m/s."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains that $a_{cart/platform}=a_{cart/lab}-a_{platform/lab}$, so an accelerating platform gives the observers different acceleration measurements.",
-        "scoringNotes": {
-          "acceptable": [
-            "With an accelerating platform, its acceleration must be subtracted from the cart’s lab-frame acceleration to get the platform-frame reading."
-          ],
-          "unacceptable": [
-            "An accelerating platform leaves the cart’s acceleration reading unchanged."
+            "The slope of the $x$ versus $t^2$ graph is the cart velocity."
           ]
         }
       }
     ],
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "frqType": "experimental-design-analysis"
   }
 ]
