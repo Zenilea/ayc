@@ -1,6 +1,7 @@
 import type { Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
+import { checkLinkedStemQuality } from './linked-stem-quality-rules';
 
 function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
   return questions.filter((question) => question.kind === 'mcq');
@@ -11,6 +12,16 @@ function normalizeText(text: string): string {
     .toLowerCase()
     .replace(/\$\$?[\s\S]*?\$\$?/g, (match) => match.replace(/\$/g, ''))
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeTableCell(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/\d+/g, '#')
+    .replace(/[^\p{L}\p{N}\s#+\-*/=^_<>≤≥≠∫∑√∞]/gu, ' ')
+    .replace(/(?<=\p{L})-(?=\p{L})/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -150,6 +161,92 @@ function isMarkdownSeparator(line: string): boolean {
   return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
+function tableBodies(body: string): string[][][] {
+  const tables: string[][][] = [];
+  const lines = body.split(/\r?\n/);
+  for (let index = 0; index < lines.length - 2; index++) {
+    if (!lines[index]!.includes('|') || !isMarkdownSeparator(lines[index + 1]!))
+      continue;
+    const rows = [markdownCells(lines[index]!)];
+    for (
+      let row = index + 2;
+      row < lines.length && lines[row]!.includes('|');
+      row++
+    ) {
+      rows.push(markdownCells(lines[row]!));
+      index = row;
+    }
+    tables.push(rows);
+  }
+  return tables;
+}
+
+function firstColumnBody(rows: string[][]): string[] {
+  return rows.slice(1).map((row) => normalizeTableCell(row[0] ?? ''));
+}
+
+function tableSkeletonFindings(
+  course: string,
+  stimuli: Stimulus[],
+): ContentQualityFinding[] {
+  const skeletons = new Map<string, Set<string>>();
+  for (const stimulus of stimuli) {
+    for (const rows of tableBodies(stimulus.body)) {
+      const cells = firstColumnBody(rows);
+      if (
+        !cells.length ||
+        cells.some((cell) => !cell) ||
+        !cells.some((cell) => /\p{L}/u.test(cell))
+      ) {
+        continue;
+      }
+      const skeleton = JSON.stringify(cells);
+      const ids = skeletons.get(skeleton) ?? new Set<string>();
+      ids.add(stimulus.id);
+      skeletons.set(skeleton, ids);
+    }
+  }
+  return [...skeletons]
+    .filter(
+      ([, ids]) =>
+        ids.size >= CONTENT_QUALITY_THRESHOLDS.tableSkeleton.minimumStimuli,
+    )
+    .map(([skeleton, stimulusIds]) => {
+      const ids = [...stimulusIds].sort();
+      return {
+        rule: 'table-skeleton',
+        course,
+        stimulusIds: ids,
+        message: `first-column table skeleton is shared by ${ids.length} stimuli: ${skeleton}`,
+      };
+    });
+}
+
+function treatmentLabelFindings(
+  course: string,
+  stimuli: Stimulus[],
+): ContentQualityFinding[] {
+  const vocabulary = new Set(['control', 'low', 'medium', 'high', 'treatment']);
+  const findings: ContentQualityFinding[] = [];
+  for (const stimulus of stimuli) {
+    for (const rows of tableBodies(stimulus.body)) {
+      const words = new Set(
+        firstColumnBody(rows).flatMap((cell) =>
+          cell.split(' ').filter((word) => vocabulary.has(word)),
+        ),
+      );
+      if (words.size < 2) continue;
+      findings.push({
+        rule: 'table-skeleton',
+        course,
+        stimulusIds: [stimulus.id],
+        message: `first-column labels use the control/low/medium/high/treatment template: ${[...words].sort().join(', ')}`,
+      });
+    }
+  }
+  return findings;
+}
+
 function labelTableRows(body: string): string[][][] {
   const lines = body.split(/\r?\n/);
   const tables: string[][][] = [];
@@ -249,7 +346,10 @@ export function checkStimulusQuality(
 ): ContentQualityFinding[] {
   return [
     ...linkedStimulusFindings(course, questions, stimuli),
+    ...checkLinkedStemQuality(course, questions, stimuli),
     ...firstSentenceReuseFindings(course, stimuli),
     ...labelTableStimulusFindings(course, questions, stimuli),
+    ...tableSkeletonFindings(course, stimuli),
+    ...treatmentLabelFindings(course, stimuli),
   ];
 }

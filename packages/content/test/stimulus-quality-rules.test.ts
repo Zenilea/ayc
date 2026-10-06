@@ -25,7 +25,8 @@ function findings(
   rule:
     | 'uniform-stimulus-set-size'
     | 'stimulus-first-sentence-reuse'
-    | 'label-table-stimulus',
+    | 'label-table-stimulus'
+    | 'table-skeleton',
   questions: Question[],
   stimuli: Stimulus[],
   course = 'biology',
@@ -70,6 +71,56 @@ describe('stimulus quality rules', () => {
         [],
       ),
     ).toHaveLength(0);
+  });
+
+  it('flags a repeated table skeleton in three stimuli, but not two', () => {
+    const makeStimulus = (id: string): Stimulus => ({
+      id,
+      title: id,
+      body: '| Group | Result |\n| --- | --- |\n| Baseline | 2 |\n| Follow-up | 3 |',
+    });
+    const two = [makeStimulus('biology-s01'), makeStimulus('biology-s02')];
+    expect(findings('table-skeleton', [], two)).toHaveLength(0);
+    const three = [...two, makeStimulus('biology-s03')];
+    const matches = findings('table-skeleton', [], three);
+    expect(matches).toHaveLength(1);
+    expect(matches[0]?.stimulusIds).toEqual([
+      'biology-s01',
+      'biology-s02',
+      'biology-s03',
+    ]);
+  });
+
+  it('ignores repeated tables whose first column contains only numeric data', () => {
+    const makeStimulus = (id: string): Stimulus => ({
+      id,
+      title: id,
+      body: '| Measurement | Result |\n| --- | --- |\n| 0.0 | 2 |\n| 1.0 | 3 |\n| 2.0 | 4 |\n| 4.0 | 5 |',
+    });
+    const stimuli = [
+      makeStimulus('physics-1-s01'),
+      makeStimulus('physics-1-s03'),
+      makeStimulus('physics-1-s06'),
+    ];
+    expect(findings('table-skeleton', [], stimuli, 'physics-1')).toHaveLength(
+      0,
+    );
+  });
+
+  it('flags treatment-template labels regardless of repetition count', () => {
+    const stimulus: Stimulus = {
+      id: 'biology-s40',
+      title: 'Conditions',
+      body: '| Condition | Result |\n| --- | --- |\n| Control | 2 |\n| Low treatment | 3 |',
+    };
+    const finding = findings('table-skeleton', [], [stimulus]);
+    expect(finding).toHaveLength(1);
+    expect(finding[0]?.message).toContain('control/low/medium/high/treatment');
+    const specificLabels: Stimulus = {
+      ...stimulus,
+      body: '| Condition | Result |\n| --- | --- |\n| Baseline | 2 |\n| Warm water | 3 |',
+    };
+    expect(findings('table-skeleton', [], [specificLabels])).toHaveLength(0);
   });
 
   it('rejects a normalized opening sentence reused by three stimuli', () => {
