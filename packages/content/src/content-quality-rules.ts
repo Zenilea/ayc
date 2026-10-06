@@ -2,6 +2,7 @@ import type { Course, Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import { checkStimulusQuality } from './stimulus-quality-rules';
+import { checkContentPatternQuality } from './content-pattern-rules';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -361,6 +362,7 @@ export function checkContentQuality(
     ...copiedScoringNoteFindings(course, input.questions),
     ...reusedNoteClauseFindings(course, input.questions),
     ...checkStimulusQuality(course, input.questions, input.stimuli),
+    ...checkContentPatternQuality(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),

@@ -17,6 +17,7 @@ import { isQuestionDataFile } from '../src/question-files.js';
 import { findMathProblems } from '../src/math-lint.js';
 import {
   checkContentQuality,
+  CONTENT_QUALITY_THRESHOLDS,
   type ContentQualityRule,
 } from '../src/content-quality-rules.js';
 import { auditMockBank } from '../src/mock-bank-audit.js';
@@ -53,6 +54,11 @@ const qualityRuleNames: ContentQualityRule[] = [
   'typed-frq-depth',
   'math-formatting',
   'ambiguous-integrand',
+  'repeated-rationale',
+  'repeated-linked-stem',
+  'table-skeleton',
+  'excess-precision',
+  'copied-scoring-note-sentence',
 ];
 
 function checkMathStrings(
@@ -188,10 +194,12 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     console.log(
       `${course.title}: correct answer is uniquely longest in ${lengthShare.longestCorrect}/${lengthShare.multipleChoice} multiple-choice questions (${sharePercent.toFixed(1)}%)`,
     );
-    if (lengthShare.share > 0.3) {
+    if (
+      lengthShare.share > CONTENT_QUALITY_THRESHOLDS.longestCorrectOptionShare
+    ) {
       failed = true;
       console.error(
-        `${course.slug}: correct answer length share exceeds decision 38 maximum of 30%`,
+        `${course.slug}: correct answer length share exceeds decision 38 maximum of 25%`,
       );
     }
     console.log(

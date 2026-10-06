@@ -15,6 +15,16 @@ function normalizeText(text: string): string {
     .trim();
 }
 
+function normalizeTableCell(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/\d+/g, '#')
+    .replace(/[^\p{L}\p{N}\s#+\-*/=^_<>≤≥≠∫∑√∞]/gu, ' ')
+    .replace(/(?<=\p{L})-(?=\p{L})/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function wordTokens(text: string): string[] {
   return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
@@ -98,6 +108,36 @@ function linkedStimulusFindings(
   return findings;
 }
 
+function repeatedLinkedStemFindings(
+  course: string,
+  questions: Question[],
+): ContentQualityFinding[] {
+  const groups = new Map<string, Set<string>>();
+  for (const question of mcqs(questions)) {
+    if (!question.stimulusId) continue;
+    const stem = normalizeText(question.stem);
+    const ids = groups.get(stem) ?? new Set<string>();
+    ids.add(question.id);
+    groups.set(stem, ids);
+  }
+  return [...groups]
+    .filter(
+      ([, ids]) =>
+        ids.size >=
+        CONTENT_QUALITY_THRESHOLDS.repeatedLinkedStem.minimumQuestions,
+    )
+    .map(([stem, questionIds]) => {
+      const ids = [...questionIds].sort();
+      return {
+        rule: 'repeated-linked-stem',
+        course,
+        questionId: ids[0]!,
+        questionIds: ids,
+        message: `normalized stimulus-linked stem appears in ${ids.length} MCQs: "${stem}"`,
+      };
+    });
+}
+
 function openingSentenceForReuse(body: string): string {
   const sentences = body
     .trim()
@@ -148,6 +188,86 @@ function markdownCells(line: string): string[] {
 function isMarkdownSeparator(line: string): boolean {
   const cells = markdownCells(line);
   return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function tableBodies(body: string): string[][][] {
+  const tables: string[][][] = [];
+  const lines = body.split(/\r?\n/);
+  for (let index = 0; index < lines.length - 2; index++) {
+    if (!lines[index]!.includes('|') || !isMarkdownSeparator(lines[index + 1]!))
+      continue;
+    const rows = [markdownCells(lines[index]!)];
+    for (
+      let row = index + 2;
+      row < lines.length && lines[row]!.includes('|');
+      row++
+    ) {
+      rows.push(markdownCells(lines[row]!));
+      index = row;
+    }
+    tables.push(rows);
+  }
+  return tables;
+}
+
+function firstColumnBody(rows: string[][]): string[] {
+  return rows.slice(1).map((row) => normalizeTableCell(row[0] ?? ''));
+}
+
+function tableSkeletonFindings(
+  course: string,
+  stimuli: Stimulus[],
+): ContentQualityFinding[] {
+  const skeletons = new Map<string, Set<string>>();
+  for (const stimulus of stimuli) {
+    for (const rows of tableBodies(stimulus.body)) {
+      const cells = firstColumnBody(rows);
+      if (!cells.length || cells.some((cell) => !cell)) continue;
+      const skeleton = JSON.stringify(cells);
+      const ids = skeletons.get(skeleton) ?? new Set<string>();
+      ids.add(stimulus.id);
+      skeletons.set(skeleton, ids);
+    }
+  }
+  return [...skeletons]
+    .filter(
+      ([, ids]) =>
+        ids.size >= CONTENT_QUALITY_THRESHOLDS.tableSkeleton.minimumStimuli,
+    )
+    .map(([skeleton, stimulusIds]) => {
+      const ids = [...stimulusIds].sort();
+      return {
+        rule: 'table-skeleton',
+        course,
+        stimulusIds: ids,
+        message: `first-column table skeleton is shared by ${ids.length} stimuli: ${skeleton}`,
+      };
+    });
+}
+
+function treatmentLabelFindings(
+  course: string,
+  stimuli: Stimulus[],
+): ContentQualityFinding[] {
+  const vocabulary = new Set(['control', 'low', 'medium', 'high', 'treatment']);
+  const findings: ContentQualityFinding[] = [];
+  for (const stimulus of stimuli) {
+    for (const rows of tableBodies(stimulus.body)) {
+      const words = new Set(
+        firstColumnBody(rows).flatMap((cell) =>
+          cell.split(' ').filter((word) => vocabulary.has(word)),
+        ),
+      );
+      if (words.size < 2) continue;
+      findings.push({
+        rule: 'table-skeleton',
+        course,
+        stimulusIds: [stimulus.id],
+        message: `first-column labels use the control/low/medium/high/treatment template: ${[...words].sort().join(', ')}`,
+      });
+    }
+  }
+  return findings;
 }
 
 function labelTableRows(body: string): string[][][] {
@@ -249,7 +369,10 @@ export function checkStimulusQuality(
 ): ContentQualityFinding[] {
   return [
     ...linkedStimulusFindings(course, questions, stimuli),
+    ...repeatedLinkedStemFindings(course, questions),
     ...firstSentenceReuseFindings(course, stimuli),
     ...labelTableStimulusFindings(course, questions, stimuli),
+    ...tableSkeletonFindings(course, stimuli),
+    ...treatmentLabelFindings(course, stimuli),
   ];
 }

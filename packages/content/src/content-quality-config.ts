@@ -1,4 +1,10 @@
 export const CONTENT_QUALITY_THRESHOLDS = {
+  longestCorrectOptionShare: 0.25,
+  repeatedRationale: { minimumWords: 6, minimumQuestions: 3 },
+  repeatedLinkedStem: { minimumQuestions: 3 },
+  tableSkeleton: { minimumStimuli: 3 },
+  excessPrecision: { minimumSignificantDigits: 6 },
+  copiedScoringNoteSentence: { minimumWords: 8, minimumQuestions: 2 },
   stemTemplate: { minimumPoolSize: 20, maximumShare: 0.2 },
   keyPosition: { maximumShare: 0.4 },
   stimulusRepeatedWords: { minimumWords: 12 },
@@ -29,7 +35,12 @@ export type ContentQualityRule =
   | 'uniform-stimulus-set-size'
   | 'typed-frq-depth'
   | 'math-formatting'
-  | 'ambiguous-integrand';
+  | 'ambiguous-integrand'
+  | 'repeated-rationale'
+  | 'repeated-linked-stem'
+  | 'table-skeleton'
+  | 'excess-precision'
+  | 'copied-scoring-note-sentence';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;
