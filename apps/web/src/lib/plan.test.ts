@@ -3,8 +3,10 @@ import { loadCourses } from '@ayc/content';
 import {
   buildStudySchedule,
   DAILY_MINUTES_BUDGET,
+  fitPlanItemsToDailyBudget,
   groupPlanItemsByDate,
   makeCoursePlan,
+  MAX_PUSH_FORWARD_DAYS,
   orderPlanTopics,
   type PlanTopic,
 } from './plan';
@@ -149,6 +151,131 @@ describe('study plan', () => {
       new Date(2026, 9, 5),
     );
     expect(plan.suggested.map((topic) => topic.unit)).toEqual([1, 6]);
+  });
+
+  it('keeps unit order when a weak topic is pulled forward', async () => {
+    const baseCourse = (await loadCourses()).find(
+      (item) => item.slug === 'calculus-bc',
+    )!;
+    const course = {
+      ...baseCourse,
+      exam: { ...baseCourse.exam, date: '2026-11-05' },
+    };
+    const scheduled = buildStudySchedule(
+      [
+        {
+          course,
+          topics: [
+            {
+              ...topics[1]!,
+              id: '2.2',
+              unit: 2,
+              started: true,
+              mastery: 0.5,
+            },
+            { ...topics[0]!, id: '1.2', unit: 1 },
+            { ...topics[0]!, id: '1.1', unit: 1 },
+          ],
+          flashcards: { newCount: 0, dueCount: 0 },
+        },
+      ],
+      0,
+      new Date(2026, 9, 6),
+    ).filter((item) => item.kind === 'Learn');
+
+    expect(scheduled.map((item) => item.topicId)).toEqual([
+      '1.1',
+      '1.2',
+      '2.2',
+    ]);
+  });
+
+  it('stops pushing topics at the course exam date and reports the overflow', () => {
+    const exam = new Date(2026, 9, 7);
+    const items = [
+      {
+        date: new Date(2026, 9, 6),
+        course: 'AP Biology',
+        title: 'Take a mock exam',
+        detail: 'Timed practice',
+        href: '/c/biology/mock-exam',
+        kind: 'Mock exam' as const,
+        estimatedMinutes: DAILY_MINUTES_BUDGET,
+      },
+      {
+        date: new Date(2026, 9, 7),
+        course: 'AP Biology',
+        title: 'Take another mock exam',
+        detail: 'Timed practice',
+        href: '/c/biology/mock-exam',
+        kind: 'Mock exam' as const,
+        estimatedMinutes: DAILY_MINUTES_BUDGET,
+      },
+      {
+        date: new Date(2026, 9, 6),
+        course: 'AP Biology',
+        topicId: '1.1',
+        title: 'Cell structure',
+        detail: 'Unit 1',
+        href: '/c/biology/u/1/t/1.1',
+        kind: 'Learn' as const,
+        estimatedMinutes: 20,
+      },
+    ];
+
+    const result = fitPlanItemsToDailyBudget(
+      items,
+      new Map([['AP Biology', exam]]),
+      new Date(2026, 9, 6),
+    );
+
+    expect(
+      result.filter((item) => item.kind === 'Learn').map((item) => item.date),
+    ).toEqual([]);
+    expect(result.find((item) => item.kind === 'Unscheduled')?.title).toBe(
+      '1 topic does not fit before the exam',
+    );
+    expect(
+      result.every((item) => item.kind === 'Unscheduled' || item.date <= exam),
+    ).toBe(true);
+  });
+
+  it('has a finite push-forward limit and reports work that reaches it', () => {
+    const start = new Date(2026, 0, 1);
+    const blockedDays = Array.from(
+      { length: MAX_PUSH_FORWARD_DAYS + 1 },
+      (_, index) => {
+        const date = new Date(start);
+        date.setDate(date.getDate() + index);
+        return {
+          date,
+          course: 'AP Biology',
+          title: 'Take a mock exam',
+          detail: 'Timed practice',
+          href: '/c/biology/mock-exam',
+          kind: 'Mock exam' as const,
+          estimatedMinutes: DAILY_MINUTES_BUDGET,
+        };
+      },
+    );
+    const topic = {
+      ...blockedDays[0]!,
+      topicId: '1.1',
+      title: 'Cell structure',
+      href: '/c/biology/u/1/t/1.1',
+      kind: 'Learn' as const,
+      estimatedMinutes: 20,
+    };
+
+    const result = fitPlanItemsToDailyBudget(
+      [...blockedDays, topic],
+      new Map(),
+    );
+
+    expect(result.filter((item) => item.kind === 'Mock exam')).toHaveLength(
+      MAX_PUSH_FORWARD_DAYS + 1,
+    );
+    expect(result.some((item) => item.kind === 'Unscheduled')).toBe(true);
   });
 
   it('spreads topics across the study window and gives this week its share', () => {

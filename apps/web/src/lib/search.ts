@@ -25,9 +25,38 @@ function matchingSnippet(entry: SearchEntry, terms: string[]): string {
     const found = source.toLocaleLowerCase().indexOf(term);
     return found < 0 ? index : Math.min(index, found);
   }, source.length);
-  const start = Math.max(0, matchIndex - 65);
-  const end = Math.min(source.length, start + 180);
-  return `${start > 0 ? '…' : ''}${source.slice(start, end)}${end < source.length ? '…' : ''}`;
+  const rawStart = Math.max(0, matchIndex - 65);
+  const start = startOfWord(source, rawStart);
+  const rawEnd = Math.min(source.length, start + 180);
+  const end = endOfWord(source, rawEnd);
+  const snippet = source.slice(start, end).trim();
+  const prefix = start > 0 ? '…' : '';
+  const suffix = needsEllipsis(source, end, snippet) ? '…' : '';
+  return `${prefix}${snippet}${suffix}`;
+}
+
+function startOfWord(text: string, index: number): number {
+  let boundary = Math.min(index, text.length);
+  while (boundary > 0 && !/\s/.test(text[boundary - 1] ?? '')) {
+    boundary -= 1;
+  }
+  while (boundary < text.length && /\s/.test(text[boundary] ?? '')) {
+    boundary += 1;
+  }
+  return boundary;
+}
+
+function endOfWord(text: string, index: number): number {
+  if (index >= text.length || /\s/.test(text[index] ?? '')) return index;
+  let boundary = index;
+  while (boundary < text.length && !/\s/.test(text[boundary] ?? '')) {
+    boundary += 1;
+  }
+  return boundary;
+}
+
+function needsEllipsis(source: string, end: number, snippet: string): boolean {
+  return end < source.length && !/[.!?…]$/.test(snippet);
 }
 
 /** All query terms must occur in the indexed text; title occurrences rank highest. */

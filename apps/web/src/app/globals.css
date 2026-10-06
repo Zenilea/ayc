@@ -73,6 +73,13 @@
 }
 
 @layer components {
+  @media (max-width: 1023px) {
+    /* Keep the final mock exam answer above its fixed mobile controls. */
+    [data-exam-hydrated='true'].grid {
+      padding-bottom: 6rem;
+    }
+  }
+
   .font-display {
     font-family: var(--font-display);
   }

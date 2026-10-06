@@ -78,6 +78,12 @@ test('a practice page renders every item in the authored bank', async ({
   ).toHaveCount(0);
   await expect(page.getByText(`Question 1 of ${totalCount}`)).toBeVisible();
   await expect(page.getByText('0 answered')).toBeVisible();
+  const keyboardHint = page.getByText(
+    'Choose an answer with 1-4 or A-D, then press Enter.',
+    { exact: true },
+  );
+  await expect(keyboardHint).toHaveCount(1);
+  await expect(keyboardHint).toBeVisible();
 
   await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();

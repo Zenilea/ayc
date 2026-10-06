@@ -40,6 +40,7 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
   const shortcutHint = page
     .getByRole('button', { name: /Still learning/ })
     .locator('kbd');
+  await expect(shortcutHint).toHaveCount(1);
   await expect(shortcutHint).toHaveClass(/pointer-coarse:hidden/);
   await expect(shortcutHint).toBeVisible();
   await rateCard(page, 'Got it');
