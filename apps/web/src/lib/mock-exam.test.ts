@@ -166,6 +166,38 @@ describe('mock exam allocation and scoring', () => {
       ),
     ).toEqual(['required-a']);
   });
+  it('never exceeds the requested MCQ count when a set spans its unit quota', () => {
+    const pool: Extract<Question, { kind: 'mcq' }>[] = [
+      ...Array.from({ length: 3 }, (_, index) => ({
+        ...question(`set-a${index}`, '1.1'),
+        stimulusId: 'bio-a',
+      })),
+      ...Array.from({ length: 3 }, (_, index) => ({
+        ...question(`set-b${index}`, '2.1'),
+        stimulusId: 'bio-b',
+      })),
+      ...Array.from({ length: 8 }, (_, index) =>
+        question(`extra-${index}`, `${(index % 3) + 1}.1`),
+      ),
+    ];
+    const selected = pickMcqPart(
+      units,
+      pool,
+      4,
+      undefined,
+      new Set(),
+      () => 0.4,
+    );
+    expect(selected).toHaveLength(4);
+    const selectedIds = new Set(selected.map((question) => question.id));
+    for (const ids of [
+      ['set-a0', 'set-a1', 'set-a2'],
+      ['set-b0', 'set-b1', 'set-b2'],
+    ]) {
+      const selectedFromSet = ids.filter((id) => selectedIds.has(id)).length;
+      expect([0, ids.length]).toContain(selectedFromSet);
+    }
+  });
   it('allocates discrete questions by numeric unit-weight midpoints', () => {
     const pool = Array.from({ length: 30 }, (_, index) =>
       question(`discrete-${index}`, `${(index % 3) + 1}.1`),

@@ -15,6 +15,11 @@ import {
 } from '../src/schema.js';
 import { isQuestionDataFile } from '../src/question-files.js';
 import { findMathProblems } from '../src/math-lint.js';
+import { auditMockBank } from '../src/mock-bank-audit.js';
+import {
+  findHtmlTagsOutsideMath,
+  findUnsupportedFigureClaims,
+} from '../src/content-text-lint.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
@@ -39,6 +44,20 @@ function checkMathStrings(
   field = '$',
 ) {
   if (typeof value === 'string') {
+    for (const tag of findHtmlTagsOutsideMath(value)) {
+      failed = true;
+      console.error(
+        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: HTML tag ${tag} is unsupported outside math`,
+      );
+    }
+    if (field === 'stem' || path.basename(file) === 'stimuli.json') {
+      for (const claim of findUnsupportedFigureClaims(value)) {
+        failed = true;
+        console.error(
+          `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: unsupported figure claim "${claim}"`,
+        );
+      }
+    }
     if (/[\u2013\u2014]/.test(value)) {
       failed = true;
       console.error(
@@ -191,18 +210,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       stimuli.map((stimulus) => [stimulus.id, stimulus]),
     );
     const usedStimuli = new Set<string>();
-    const stimulusGroups = new Map<string, Question[]>();
-    let missingCalculatorFlags = 0;
     let missingFictionalPsychSummaries = 0;
     for (const question of courseQuestions) {
       if (question.stimulusId) {
         usedStimuli.add(question.stimulusId);
-        if (question.kind === 'mcq') {
-          stimulusGroups.set(question.stimulusId, [
-            ...(stimulusGroups.get(question.stimulusId) ?? []),
-            question,
-          ]);
-        }
       }
       if (
         question.kind === 'frq' &&
@@ -218,14 +229,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
           `${course.slug}: FRQ ${question.id} uses type ${question.frqType} outside its exam format`,
         );
       }
-      if (question.kind === 'mcq') {
-        const calculatorValid =
-          course.slug === 'calculus-bc'
-            ? question.calculator === 'none' ||
-              question.calculator === 'required'
-            : question.calculator === undefined;
-        if (!calculatorValid) missingCalculatorFlags++;
-      } else if (
+      if (
         question.kind === 'frq' &&
         (question.frqType === 'article-analysis' ||
           question.frqType === 'evidence-based') &&
@@ -254,125 +258,32 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         console.error(`${course.slug}: unknown stimulus ${id}`);
       }
     }
-    for (const [id, group] of stimulusGroups) {
-      const invalidSet =
-        course.slug === 'calculus-bc'
-          ? group.length > 1
-          : group.length < 2 || group.length > 5;
-      if (invalidSet) {
-        failed = true;
-        console.error(
-          `${course.slug}: stimulus set ${id} has ${group.length} items; sets must contain 2-5 items (singletons are Calculus-only)`,
-        );
-      }
-    }
-    const partSlots = course.mockExam.sectionII.parts.flatMap((part) =>
-      part.kind === 'free-response' ? part.slots : [],
-    );
-    const shortages = new Map<string, number>();
-    for (const slot of partSlots) {
-      const available = courseQuestions.filter(
-        (question) =>
-          question.kind === 'frq' &&
-          question.frqType === slot.frqType &&
-          question.rubric.reduce((sum, item) => sum + item.points, 0) ===
-            slot.points,
-      ).length;
-      shortages.set(
-        slot.frqType,
-        Math.max(
-          shortages.get(slot.frqType) ?? 0,
-          partSlots.filter((item) => item.frqType === slot.frqType).length -
-            available,
-        ),
+    const mockAudit = auditMockBank(course, courseQuestions);
+    for (const set of mockAudit.invalidStimulusSets) {
+      failed = true;
+      console.error(
+        `${course.slug}: stimulus set ${set.id} has ${set.size} items; sets must contain 2-5 items (singletons are Calculus-only)`,
       );
     }
-    const fullMcqParts = course.mockExam.sectionI.parts.filter(
-      (part) => part.kind === 'multiple-choice',
-    );
-    const requiredFlags = fullMcqParts
-      .filter((part) => part.calculator)
-      .map((part) => part.calculator);
-    const calculatorShortage = requiredFlags.some(
-      (flag) =>
-        courseQuestions.filter(
-          (question) => question.kind === 'mcq' && question.calculator === flag,
-        ).length <
-        fullMcqParts
-          .filter((part) => part.calculator === flag)
-          .reduce((sum, part) => sum + part.questionCount, 0),
-    );
-    const typedShortage = [...shortages.values()].some(
-      (shortage) => shortage > 0,
-    );
-    const fullMcqCount = fullMcqParts.reduce(
-      (sum, part) => sum + part.questionCount,
-      0,
-    );
-    const requiredSetCount =
-      {
-        biology: 4,
-        'physics-1': 3,
-        psychology: 4,
-        'calculus-bc': 0,
-      }[course.slug] ?? 0;
-    const stimulusSets = [...stimulusGroups.values()].filter(
-      (group) => group.length > 1,
-    );
-    const stimulusSetShortage = stimulusSets.length < requiredSetCount;
-    const minimumSetItems = stimulusSets
-      .slice(0, requiredSetCount)
-      .reduce((sum, group) => sum + group.length, 0);
-    const discreteNeed = fullMcqCount - minimumSetItems;
-    const discreteCount = courseQuestions.filter(
-      (question) => question.kind === 'mcq' && !question.stimulusId,
-    ).length;
-    const discreteShortage = discreteCount < discreteNeed;
-    const mockFactors = [
-      ...partSlots.map((slot) => {
-        const available = courseQuestions.filter(
-          (question) =>
-            question.kind === 'frq' && question.frqType === slot.frqType,
-        ).length;
-        const needed = partSlots.filter(
-          (item) => item.frqType === slot.frqType,
-        ).length;
-        return needed
-          ? Math.floor(available / needed)
-          : Number.MAX_SAFE_INTEGER;
-      }),
-      ...[...new Set(requiredFlags)].map((flag) => {
-        const available = courseQuestions.filter(
-          (question) => question.kind === 'mcq' && question.calculator === flag,
-        ).length;
-        const needed = fullMcqParts
-          .filter((part) => part.calculator === flag)
-          .reduce((sum, part) => sum + part.questionCount, 0);
-        return Math.floor(available / needed);
-      }),
-      Math.floor(discreteCount / Math.max(1, discreteNeed)),
-      requiredSetCount
-        ? Math.floor(stimulusSets.length / requiredSetCount)
-        : Number.MAX_SAFE_INTEGER,
-    ];
-    const distinctMocks = Math.min(...mockFactors);
     console.log(
-      `${course.title}: bank supports ${distinctMocks} distinct full mocks`,
+      `${course.title}: bank supports ${mockAudit.distinctFullMocks} distinct full mocks`,
     );
     if (
-      typedShortage ||
-      calculatorShortage ||
-      discreteShortage ||
-      stimulusSetShortage
+      mockAudit.typedFrqShortage ||
+      mockAudit.missingCalculatorFlags > 0 ||
+      mockAudit.calculatorSplitShortage ||
+      mockAudit.discreteItemShortage ||
+      mockAudit.stimulusSetShortage ||
+      mockAudit.distinctFullMocks < 3
     ) {
-      // TODO(content workstreams BIO/CALC/PHYS/PSYCH): add typed FRQs, calculator flags and stimulus sets before this becomes blocking.
-      console.warn(
-        `${course.slug}: mock bank capacity incomplete: typed FRQ shortage ${typedShortage}, missing calculator flags ${missingCalculatorFlags}, calculator split shortage ${calculatorShortage}, stimulus-set shortage ${stimulusSetShortage}, discrete-item shortage ${discreteShortage}`,
+      failed = true;
+      console.error(
+        `${course.slug}: mock bank capacity invalid: typed FRQ shortage ${mockAudit.typedFrqShortage}, missing calculator flags ${mockAudit.missingCalculatorFlags}, calculator split shortage ${mockAudit.calculatorSplitShortage}, stimulus-set shortage ${mockAudit.stimulusSetShortage}, discrete-item shortage ${mockAudit.discreteItemShortage}; at least 3 distinct full mocks are required`,
       );
     }
     if (missingFictionalPsychSummaries > 0) {
-      // TODO(content workstream PSYCH): write source summaries as fictional practice studies.
-      console.warn(
+      failed = true;
+      console.error(
         `${course.slug}: ${missingFictionalPsychSummaries} typed FRQs need the fictional-study notice`,
       );
     }

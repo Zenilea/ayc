@@ -221,6 +221,7 @@ export function pickMcqPart(
         unitOf(question.topicId) === unit.number &&
         !selectedIds.has(question.id),
     );
+    const remainingCount = Math.max(0, count - selected.length);
     const unseen = shuffled(
       candidates.filter((question) => !seen.has(question.id)),
       random,
@@ -229,7 +230,10 @@ export function pickMcqPart(
       candidates.filter((question) => seen.has(question.id)),
       random,
     );
-    for (const question of [...unseen, ...previouslySeen].slice(0, needed)) {
+    for (const question of [...unseen, ...previouslySeen].slice(
+      0,
+      Math.min(needed, remainingCount),
+    )) {
       selected.push(question);
       selectedIds.add(question.id);
     }

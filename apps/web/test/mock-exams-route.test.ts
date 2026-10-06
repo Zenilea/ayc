@@ -90,7 +90,11 @@ async function started(user: string) {
       true,
     ),
   );
-  const payload = (await response.json()) as { id: string; resumed: boolean };
+  const payload = (await response.json()) as {
+    id: string;
+    resumed: boolean;
+    error?: string;
+  };
   const owner = await ensureUser(user);
   const exam = await mockExamById(owner.id, payload.id);
   const course = await getCourse('biology');
@@ -138,7 +142,7 @@ describe('mock exam routes', () => {
   it('starts and resumes one exam, autosaves answers without revealing a key, then submits', async () => {
     const user = email();
     const first = await started(user);
-    expect(first.response.status).toBe(201);
+    expect(first.response.status, JSON.stringify(first.payload)).toBe(201);
     expect(first.payload).toEqual({ id: first.data.id, resumed: false });
     expect(first.data.questions).toHaveLength(4);
     const resumed = await started(user);
