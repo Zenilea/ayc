@@ -203,6 +203,15 @@ test.describe('stimulus heading spacing', () => {
       stickyBox!.y + stickyBox!.height,
     );
   });
+});
+
+test.describe('sticky option clearance', () => {
+  test.use({
+    extraHTTPHeaders: {
+      'x-ayc-dev-user': 'mock-exam-mobile-option-clearance@e2e.test',
+      'x-ayc-dev-mock-count': '10',
+    },
+  });
 
   test('the fixed submit controls do not cover the last answer option', async ({
     page,
