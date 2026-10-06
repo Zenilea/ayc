@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$2$",
-      "rationale": "Not quite: Replacing $\\ln 1$ by $1$ and dropping the derivative of $\\ln x$ gives $2(1)(1)=2$. Since $\\ln 1=0$, that substitution is invalid."
+        "rationale": "Not quite: Replacing $\\ln 1$ by $1$ and dropping the derivative of $\\ln x$ gives $2(1)(1)=2$. Since $\\ln 1=0$, that substitution is invalid."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "Uses the product rule to obtain $F'(x)=2xe^x+(x^2+1)e^x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(x^2+1)e^x$, I got $F'(x)=2xe^x+(x^2+1)e^x$."
+            "Product rule gives $F'=2xe^x+(x^2+1)e^x$."
           ],
           "unacceptable": [
-            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $F'(x)=2xe^x+(x^22)e^x$."
+            "I differentiated both factors and multiplied their derivatives, getting $2xe^x$ only; product rule adds the second contribution."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates $F'(0)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(x^2+1)e^x$, I got $F'(0)=1$."
+            "At zero the first summand vanishes and the second is $(0^2+1)e^0=1$."
           ],
           "unacceptable": [
-            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $F'(0)=2$."
+            "I treated $e^0$ as 0 and got derivative 0; the exponential equals 1 at zero."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Identifies that the first term vanishes at 0 while $(x^2+1)(e^x)'$ contributes 1.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=(x^2+1)e^x$, I got $(x^2+1)(e^x)'$."
+            "The derivative of $x^2+1$ contributes $2xe^x=0$ at zero; differentiating the exponential contributes $(0^2+1)e^0=1$."
           ],
           "unacceptable": [
-            "For $F(x)=(x^2+1)e^x$, I changed a factor and got $(x^22)(e^x)'$."
+            "I credited the first term with the value 1 and the exponential term with 0; at zero those contributions are 0 and 1, respectively."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
         "scoringNotes": {
           "acceptable": [
-            "For $S(t)=t^2\\cos t$, I got $S'(t)=2t\\cos t-t^2\\sin t$."
+            "Applying the product rule gives $2t\\cos t-t^2\\sin t$."
           ],
           "unacceptable": [
-            "For $S(t)=t^2\\cos t$, I changed a factor and got $S'(t)=2t\\cos t-t^3\\sin t$."
+            "I differentiated $t^2$ but left cosine unchanged, writing $2t\\cos t$ and dropping the term from $(\\cos t)'$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Finds $S'(\\pi)=-2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S(t)=t^2\\cos t$, I got $S'(\\pi)=-2\\pi$."
+            "At $\\pi$, cosine is $-1$ and sine is 0, so $S'(\\pi)=-2\\pi$."
           ],
           "unacceptable": [
-            "For $S(t)=t^2\\cos t$, I changed a factor and got $S'(\\pi)=-1\\pi$."
+            "I used $\\cos\\pi=1$, which changes $-2\\pi$ to $2\\pi$; cosine at $\\pi$ is $-1$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Evaluates the terms as $2\\pi\\cos\\pi=-2\\pi$ and $-\\pi^2\\sin\\pi=0$.",
         "scoringNotes": {
           "acceptable": [
-            "For $S(t)=t^2\\cos t$, I got $2\\pi\\cos\\pi=-2\\pi$; $-\\pi^2\\sin\\pi=0$."
+            "The first summand is $2\\pi(-1)=-2\\pi$; the second is $-\\pi^2(0)=0$."
           ],
           "unacceptable": [
-            "For $S(t)=t^2\\cos t$, I changed a factor and got $2\\pi\\cos\\pi=-2\\pi$; $-\\pi^2\\sin\\pi=1$."
+            "I used $\\sin\\pi=1$ and got second contribution $-\\pi^2$; sine is zero at $\\pi$."
           ]
         }
       }
