@@ -66,6 +66,9 @@ const qualityRuleNames: ContentQualityRule[] = [
   'duplicate-note-in-item',
   'duplicate-note-across-items',
   'identical-option-set',
+  'repeated-option-ideas',
+  'repeated-non-linked-stem-frame',
+  'rationale-opener-share',
   'stripped-rationale',
   'stimulus-frame',
   'acronym-case',
@@ -79,6 +82,12 @@ const qualityRuleNames: ContentQualityRule[] = [
   'duplicate-rationale-in-item',
   'math-markup',
 ];
+const sampledFindingRules = new Set<ContentQualityRule>([
+  'repeated-option-ideas',
+  'repeated-non-linked-stem-frame',
+  'rationale-opener-share',
+  'slot-intent',
+]);
 const advisoryFindings: {
   course: string;
   questionId?: string;
@@ -283,14 +292,26 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       console.log(`${course.slug}: ${rule}: ${ruleFindings.length} violations`);
       for (const finding of ruleFindings) {
         failed = true;
+        const questionIds = finding.questionIds ?? [];
+        const examples = sampledFindingRules.has(finding.rule)
+          ? questionIds.slice(0, 3)
+          : questionIds;
+        const remaining = questionIds.length - examples.length;
+        const stimulusIds = finding.stimulusIds ?? [];
+        const stimulusExamples = sampledFindingRules.has(finding.rule)
+          ? stimulusIds.slice(0, 3)
+          : stimulusIds;
+        const remainingStimuli = stimulusIds.length - stimulusExamples.length;
         const subjects = [
-          finding.questionIds?.length
-            ? `questions ${finding.questionIds.join(', ')}`
+          examples.length
+            ? `questions ${examples.join(', ')}` +
+              (remaining > 0 ? ` and ${remaining} more` : '')
             : finding.questionId
               ? `question ${finding.questionId}`
               : undefined,
-          finding.stimulusIds?.length
-            ? `stimuli ${finding.stimulusIds.join(', ')}`
+          stimulusExamples.length
+            ? `stimuli ${stimulusExamples.join(', ')}` +
+              (remainingStimuli > 0 ? ` and ${remainingStimuli} more` : '')
             : undefined,
         ]
           .filter((subject) => subject !== undefined)

@@ -33,13 +33,30 @@ export const CONTENT_QUALITY_THRESHOLDS = {
     minimumOptionWords: 5,
     minimumSkeletonSimilarity: 0.6,
   },
+  repeatedOptionIdeas: {
+    minimumSharedOptions: 3,
+    minimumJaccard: 0.15,
+    minimumJaccardByCourse: { psychology: 0.05 },
+    minimumQuestions: 4,
+    minimumOptionWords: 4,
+  },
+  repeatedNonLinkedStemFrame: {
+    minimumQuestions: 4,
+    minimumFrameTokens: 3,
+    minimumSkeletonSimilarity: 0.55,
+  },
+  rationaleOpener: { maximumShare: 0.01, words: 3 },
   frameSkeleton: { minimumDocumentShare: 0.02, minimumDocuments: 2 },
   optionRationaleFrame: { minimumFrameTokens: 5, minimumQuestions: 3 },
   rationalePhrase: { words: 5, minimumQuestions: 8, minimumRealWords: 4 },
   noteOpening: { maximumShare: 0.1, minimumNotes: 10 },
   noteSimilarity: { minimumRealWords: 4 },
   noteCorrection: { minimumJaccard: 0.5 },
-  slotIntent: { maximumStimulusSets: 4, minimumFrameTokens: 2 },
+  slotIntent: {
+    maximumStimulusSets: 4,
+    minimumFrameTokens: 2,
+    minimumSkeletonSimilarity: 0.2,
+  },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
   duplicateRationaleInItem: {},
@@ -79,6 +96,9 @@ export type ContentQualityRule =
   | 'duplicate-note-in-item'
   | 'duplicate-note-across-items'
   | 'identical-option-set'
+  | 'repeated-option-ideas'
+  | 'repeated-non-linked-stem-frame'
+  | 'rationale-opener-share'
   | 'stripped-rationale'
   | 'stimulus-frame'
   | 'acronym-case'

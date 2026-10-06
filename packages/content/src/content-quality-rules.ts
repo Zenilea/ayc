@@ -7,6 +7,7 @@ import { checkScoringNoteTemplateQuality } from './scoring-note-template-rules';
 import { checkMcqStimulusTemplateQuality } from './mcq-stimulus-template-rules';
 import { checkCriterionFrameQuality } from './criterion-frame-rules';
 import { checkMcqFrameQuality } from './mcq-frame-rules';
+import { checkMcqReuseQuality } from './mcq-reuse-rules';
 import { checkMcqItemQuality } from './mcq-item-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
 import { checkMathMarkup } from './math-markup-rules';
@@ -379,6 +380,7 @@ export function checkContentQuality(
     ...checkCriterionFrameQuality(course, input.questions),
     ...checkMcqStimulusTemplateQuality(course, input.questions, input.stimuli),
     ...checkMcqFrameQuality(course, input.questions),
+    ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
     ...checkSlotIntentQuality(course, input.questions),
     ...typedFrqFindings(input),
