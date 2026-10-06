@@ -1,4 +1,4 @@
-import { getCourse, getQuestions, getTopic, getUnit } from '@ayc/content';
+import { getCourse, getTopic, getUnit } from '@ayc/content';
 import {
   ensureUser,
   getUserThread,
@@ -18,7 +18,13 @@ import {
   type Event,
 } from '@/lib/tutor/provider';
 import { runTutorLoop } from '@/lib/tutor/loop';
-import { findTool, statedOptionKey } from '@/lib/tutor/tools';
+import {
+  nextPendingQuestionId,
+  parseTutorToolOutput,
+  pendingQuestionFrom,
+  pendingQuestionNote,
+  precheckPendingAnswer,
+} from '@/lib/tutor/pending-question';
 import type { ToolContext } from '@/lib/tutor/tools';
 import { NextRequest } from 'next/server';
 
@@ -40,32 +46,6 @@ function providerError(failure: unknown) {
   )
     return message;
   return 'The tutor could not reach its AI provider. Check the tutor configuration and try again.';
-}
-
-function pendingQuestionId(toolResults: unknown): string | null {
-  if (!toolResults || typeof toolResults !== 'object') return null;
-  const metadata = toolResults as { pendingQuestionId?: unknown };
-  return typeof metadata.pendingQuestionId === 'string'
-    ? metadata.pendingQuestionId
-    : null;
-}
-
-function questionIdFromOutput(output: string): string | null {
-  try {
-    const parsed = JSON.parse(output) as { id?: unknown };
-    return typeof parsed.id === 'string' ? parsed.id : null;
-  } catch {
-    return null;
-  }
-}
-
-function resultQuestionId(output: string): string | null {
-  try {
-    const parsed = JSON.parse(output) as { questionId?: unknown };
-    return typeof parsed.questionId === 'string' ? parsed.questionId : null;
-  } catch {
-    return null;
-  }
 }
 
 export async function POST(request: NextRequest) {
@@ -135,10 +115,7 @@ export async function POST(request: NextRequest) {
     ).id;
   }
   const history = await threadHistory(threadId, 12);
-  const latestAssistant = [...history]
-    .reverse()
-    .find((turn) => turn.role === 'assistant');
-  const pendingId = pendingQuestionId(latestAssistant?.toolResults);
+  const pendingId = pendingQuestionFrom(history);
   const toolContext: ToolContext = {
     userId: user.id,
     course: courseSlug,
@@ -146,41 +123,14 @@ export async function POST(request: NextRequest) {
     latestUserMessage: message,
     pendingQuestionId: pendingId ?? undefined,
   };
-  let precheckedAnswer:
-    { questionId: string; answer: string; output: string } | undefined;
-  let checkedAnswerNote: string | null = null;
-  if (pendingId) {
-    const pendingQuestion = (await getQuestions(courseSlug, topicId)).find(
-      (question) => question.id === pendingId && question.kind === 'mcq',
-    );
-    const statedOptions = pendingQuestion?.options?.filter(({ key }) =>
-      statedOptionKey(message, key),
-    );
-    if (pendingQuestion && statedOptions?.length === 1) {
-      const answer = statedOptions[0]!.key;
-      const output = await findTool('check_answer')!.run(
-        { questionId: pendingId, answer },
-        toolContext,
-      );
-      const result = JSON.parse(output) as {
-        error?: unknown;
-        questionId?: unknown;
-        correct?: unknown;
-        answer?: unknown;
-        rationale?: unknown;
-      };
-      if (!result.error && result.questionId === pendingId) {
-        precheckedAnswer = { questionId: pendingId, answer, output };
-        checkedAnswerNote = [
-          `Server-checked practice answer for question ${pendingId}.`,
-          `The student chose ${answer}; the answer key is ${String(result.answer)}.`,
-          `Correct: ${result.correct === true ? 'yes' : 'no'}.`,
-          `Rationale: ${String(result.rationale ?? 'No rationale is available.')}`,
-          'Base your feedback on this result.',
-        ].join(' ');
-      }
-    }
-  }
+  const { precheckedAnswer, note: checkedAnswerNote } =
+    await precheckPendingAnswer({
+      courseSlug,
+      topicId,
+      message,
+      pendingId,
+      toolContext,
+    });
   const unitNumber = Number(topicId.split('.')[0]);
   const system = systemPrompt({
     mode,
@@ -199,9 +149,7 @@ export async function POST(request: NextRequest) {
   });
   const tutorSystem = [
     system,
-    pendingId && !precheckedAnswer
-      ? `Pending practice question id: ${pendingId}. Keep this question open and do not fetch another. If the student has not clearly selected an option, ask.`
-      : null,
+    pendingId && !precheckedAnswer ? pendingQuestionNote(pendingId) : null,
     checkedAnswerNote,
   ]
     .filter(Boolean)
@@ -239,36 +187,30 @@ export async function POST(request: NextRequest) {
         abort.signal.throwIfAborted();
         // Save a user turn only when its provider work has completed successfully.
         await recordMessage({ threadId, role: 'user', content: message });
-        const newPendingId = result.toolCalls
-          .filter(
-            (call) =>
-              (call.name === 'next_question' || call.name === 'get_question') &&
-              call.ok,
-          )
-          .map((call) => questionIdFromOutput(call.output))
-          .find((questionId): questionId is string => questionId !== null);
-        const answerWasChecked =
-          Boolean(precheckedAnswer) ||
-          result.toolCalls.some(
-            (call) =>
-              call.name === 'check_answer' &&
-              call.ok &&
-              resultQuestionId(call.output) === pendingId,
-          );
-        const nextPendingId =
-          newPendingId ?? (answerWasChecked ? null : pendingId);
+        const nextPendingId = nextPendingQuestionId(
+          result.toolCalls,
+          pendingId,
+          precheckedAnswer,
+        );
         await recordMessage({
           threadId,
           role: 'assistant',
           content: result.text,
           toolResults: {
-            calls: result.toolCalls.map((call) => ({
-              name: call.name,
-              ok: call.ok,
-              ...(call.name === 'next_question' || call.name === 'get_question'
-                ? { questionId: questionIdFromOutput(call.output) }
-                : {}),
-            })),
+            calls: result.toolCalls.map((call) => {
+              const output = parseTutorToolOutput(call.output);
+              return {
+                name: call.name,
+                ok: call.ok,
+                ...(call.name === 'next_question' ||
+                call.name === 'get_question'
+                  ? {
+                      questionId:
+                        output?.kind === 'question' ? output.questionId : null,
+                    }
+                  : {}),
+              };
+            }),
             pendingQuestionId: nextPendingId,
           },
         });
