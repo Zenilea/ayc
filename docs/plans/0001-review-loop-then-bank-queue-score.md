@@ -46,9 +46,9 @@ Outcome: Round 7 fixes are on main, and the latest harsh review scores every dim
 Acceptance: Gates pass from clean. CI is green on main. content:check reports 0 findings. The live grader eval result is recorded in docs/tutor.md. A fresh harsh Opus review rates every dimension 9 or more.
 Instructions: []
 Steps:
-1. [status: in_progress] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
-2. [status: todo] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
-Evidence: []
+1. [status: done] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
+2. [status: in_progress] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
+Evidence: [Round 7 merged as e0435e5; gates from clean on r7-int passed (unit 49/64/92/385, content:check 0 findings, e2e 95/95, axe 27 pages 0 violations); CI run 37526870243 success; grader eval 69/70 exact, 70/70 within one (docs/tutor.md). Round 8 review /tmp/ayc-review/round8.md: BLOCK, overall 6, sample 14/30 defective; round 8 fixes running.]
 
 ### W-002 Answer keys are independently verified
 
