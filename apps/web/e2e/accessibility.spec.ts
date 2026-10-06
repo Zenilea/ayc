@@ -67,9 +67,10 @@ test('screenshot pages have no serious or critical axe violations', async ({
     .getByRole('button', { name: 'Submit exam' })
     .click();
   expect((await submitted).status()).toBe(200);
+  // The first dev compile of the report route can take several seconds.
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15_000 });
   const report = await new AxeBuilder({ page }).analyze();
   expect(
     report.violations.filter((v) =>
