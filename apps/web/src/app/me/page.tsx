@@ -16,6 +16,7 @@ import {
 import { DailyGoal } from '@/components/DailyGoal';
 import { StreakCard } from '@/components/StreakCard';
 import { LearningProgress } from '@/components/LearningProgress';
+import { Progress } from '@/components/ui/progress';
 import { identity } from '@/lib/auth';
 import {
   accuracyByCourse,
@@ -249,18 +250,14 @@ export default async function MePage() {
                 <span>{day.label}</span>
                 <span className="font-semibold">{day.count}</span>
               </div>
-              <div
-                className="mt-2 h-2 overflow-hidden rounded-full bg-soft"
-                aria-hidden="true"
-              >
-                <div
-                  className="h-full rounded-full bg-ink"
-                  style={{ width: `${(day.count / maxActivity) * 100}%` }}
-                />
-              </div>
-              <span className="sr-only">
-                {day.count} {day.count === 1 ? 'answer' : 'answers'}
-              </span>
+              <Progress
+                value={day.count}
+                max={maxActivity}
+                label={`${day.label}: ${day.count} ${
+                  day.count === 1 ? 'answer' : 'answers'
+                }`}
+                className="mt-2 w-full"
+              />
             </li>
           ))}
         </ol>

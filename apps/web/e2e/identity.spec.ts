@@ -30,12 +30,17 @@ async function missFirst(page: import('@playwright/test').Page, topic: string) {
   await gotoReady(page, `${url(topic)}/practice`);
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const wrong = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
-  const item = page.locator('article').first();
+  const item = page
+    .getByRole('region', { name: 'Multiple choice' })
+    .getByRole('article')
+    .first();
   await saveAfter(page, () =>
     item.locator(`input[type="radio"][value="${wrong}"]`).check(),
   );
   await expect(
-    item.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),
+    page
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByText('Correct answer', { exact: true }),
   ).toBeVisible();
 }
 
@@ -95,11 +100,13 @@ test.describe('as the owner', () => {
     );
 
     await gotoReady(page, '/review');
+    await expect(page.getByRole('region', { name: 'Coming up' })).toContainText(
+      'tomorrow',
+    );
     await expect(
-      page.getByText('The next question is due tomorrow.').first(),
-    ).toBeVisible();
-    await expect(
-      page.getByText('in the queue').locator('..'),
+      page
+        .getByRole('region', { name: 'Review options' })
+        .getByRole('link', { name: /in your review queue/ }),
     ).not.toContainText('0');
     await expect(page.getByText('Your queue is empty')).toHaveCount(0);
 

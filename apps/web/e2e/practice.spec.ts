@@ -68,6 +68,7 @@ test('a practice page renders the bank with eight multiple-choice and two free-r
   await expect(page.getByText('Question 1 of 10')).toBeVisible();
   await expect(page.getByText('0 answered')).toBeVisible();
 
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const practiceSet = page.getByRole('region', { name: 'Your practice set' });
   const mcq = practiceSet.getByRole('region', { name: 'Multiple choice' });
@@ -107,7 +108,11 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   await saveAfter(page, () =>
     firstItem.locator(`input[type="radio"][value="${mcq.answer}"]`).check(),
   );
-  await expect(firstItem.getByText('Correct.', { exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByText('Your answer · Correct answer', { exact: true }),
+  ).toBeVisible();
   await expect(firstItem.getByText(keyed)).toBeVisible();
 
   // Once answered, a reload may show that question's reveal, and only that one.
@@ -133,7 +138,9 @@ test('picking a wrong answer reveals the key and offers every rationale', async 
     firstItem.locator(`input[type="radio"][value="${wrongKey}"]`).check(),
   );
   await expect(
-    firstItem.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),
+    page
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByRole('button', { name: 'Show all explanations' }),
   ).toBeVisible();
   await expect(firstItem.getByText('Your answer')).toBeVisible();
   await expect(firstItem.getByText('Correct answer')).toBeVisible();
@@ -158,7 +165,9 @@ test('an answer persists across a reload with its own choice and rationale', asy
     .getAttribute('value');
   expect(savedKey).toBeTruthy();
   await expect(
-    firstItem.getByText(/^(Correct\.|Not quite\. The answer is [A-D]\.)/),
+    page
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByRole('button', { name: 'Show all explanations' }),
   ).toBeVisible();
 
   await reloadReady(page);
@@ -179,6 +188,7 @@ test('a free-response answer can be checked against the rubric', async ({
   page,
 }) => {
   await openPractice(page, '1.4');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -207,6 +217,7 @@ test('check later saves a free-response answer without revealing the rubric', as
   page,
 }) => {
   await openPractice(page, '1.5');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -230,6 +241,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   page,
 }) => {
   await openPractice(page, '1.6');
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -242,6 +254,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
   );
 
   await reloadReady(page);
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const reloaded = page
     .locator('article')
@@ -297,7 +310,11 @@ test('the topic call to action reports progress once a question is answered', as
   await saveAfter(page, () =>
     firstItem.locator('input[type="radio"][value="A"]').check(),
   );
-  await expect(firstItem.getByText(/^(Correct\.|Not quite\.)/)).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByRole('button', { name: 'Show all explanations' }),
+  ).toBeVisible();
 
   await gotoReady(page, topicUrl);
   await expect(

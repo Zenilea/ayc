@@ -40,14 +40,13 @@ test('a missed question can be retried from the notebook and drops off after a c
   )!.key;
 
   await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
-  const practiceQuestion = page
-    .locator('article')
-    .filter({ hasText: question.stem })
-    .first();
-  const wrongReveal = practiceQuestion.getByText(
-    `Not quite. The answer is ${question.answer}.`,
-    { exact: true },
+  const multipleChoice = page.getByRole('region', { name: 'Multiple choice' });
+  const practiceQuestion = multipleChoice.locator(
+    `article[aria-labelledby="${question.id}-stem"]`,
   );
+  const wrongReveal = multipleChoice.getByText('Correct answer', {
+    exact: true,
+  });
   await saveAfterReady(
     page,
     practiceQuestion.locator(`input[type="radio"][value="${wrongKey}"]`),

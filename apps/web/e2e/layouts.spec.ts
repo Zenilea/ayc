@@ -161,7 +161,9 @@ test('mastering a topic raises the course card mastery ring', async ({
         .locator(`input[type="radio"][value="${question.answer}"]`)
         .check(),
     );
-    await expect(article.getByText('Correct.', { exact: true })).toBeVisible();
+    await expect(
+      article.getByText('Your answer · Correct answer', { exact: true }),
+    ).toBeVisible();
     if (index < questions.length - 1)
       await practiceSet
         .getByRole('button', { name: 'Next', exact: true })

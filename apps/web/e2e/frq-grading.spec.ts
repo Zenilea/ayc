@@ -25,6 +25,7 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
 }) => {
   const url = '/c/psychology/u/1/t/1.1/practice';
   await gotoReady(page, url);
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -44,6 +45,7 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
   await expectGrade(frq);
   await reloadReady(page);
+  await page.getByText('Practice options', { exact: true }).click();
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const restored = page
     .locator('article')

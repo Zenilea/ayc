@@ -230,18 +230,6 @@ export function McqItem({
         </p>
       )}
       {reveal !== null && (
-        <p className="mt-4 text-sm font-semibold">
-          {reveal.correct ? (
-            'Correct.'
-          ) : (
-            <>
-              Not quite. The answer is{' '}
-              {displayedOptionLetter(displayOptions, reveal.answer)}.
-            </>
-          )}
-        </p>
-      )}
-      {reveal !== null && (
         <button
           type="button"
           className="mt-2 text-sm font-semibold underline underline-offset-2"

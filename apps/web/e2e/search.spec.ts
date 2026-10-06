@@ -35,3 +35,20 @@ test('search indexes question stems and keeps the query in the header', async ({
     `/c/biology/u/1/t/${question.topicId}`,
   );
 });
+
+test('broad search starts compact and can expand each result group', async ({
+  page,
+}) => {
+  await gotoReady(page, '/search?q=enzyme');
+  const lessons = page.getByRole('region', { name: 'Lessons' });
+  await expect(lessons.getByRole('heading')).toContainText(/\(\d+\)/);
+  const expand = lessons.getByRole('button', { name: /^Show all \d+$/ });
+  await expect(expand).toBeVisible();
+
+  const height = await page.evaluate(
+    () => document.documentElement.scrollHeight,
+  );
+  expect(height).toBeLessThan(2500);
+  await expand.click();
+  await expect(expand).toHaveText('Show fewer');
+});

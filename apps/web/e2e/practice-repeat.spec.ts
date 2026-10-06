@@ -11,7 +11,8 @@ test('practice can be repeated with shuffled options while saved attempts remain
   await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
   const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
-  const question = set.locator('article').first();
+  const multipleChoice = set.getByRole('region', { name: 'Multiple choice' });
+  const question = multipleChoice.getByRole('article').first();
   const originalOrder = await question
     .locator('[data-option-letter]')
     .allTextContents();
@@ -32,7 +33,7 @@ test('practice can be repeated with shuffled options while saved attempts remain
   await page.getByRole('button', { name: 'Practise again' }).click();
 
   await expect(page.getByText('0 answered')).toBeVisible();
-  const repeatedQuestion = set.locator('article').first();
+  const repeatedQuestion = multipleChoice.getByRole('article').first();
   await expect(
     repeatedQuestion.locator('input[type="radio"][value="A"]'),
   ).toBeEnabled();
@@ -50,15 +51,8 @@ test('practice can be repeated with shuffled options while saved attempts remain
     .locator(`input[type="radio"]:not([value="${correctKey}"])`)
     .first();
   await saveAfter(page, () => wrongOption.check());
-  const correctLetter = await repeatedQuestion
-    .locator('label')
-    .filter({ hasText: 'Correct answer' })
-    .locator('[data-option-letter]')
-    .textContent();
   await expect(
-    repeatedQuestion.getByText(
-      new RegExp(`Not quite\\. The answer is ${correctLetter}\\.`),
-    ),
+    multipleChoice.getByText('Correct answer', { exact: true }),
   ).toBeVisible();
   const savedOption = await repeatedQuestion
     .locator('input:checked')
@@ -74,20 +68,10 @@ test('practice can be repeated with shuffled options while saved attempts remain
   await expect(
     page.locator('article').first().locator(`input[value="${savedOption}"]`),
   ).toBeChecked();
-  const restoredCorrectLetter = await page
-    .locator('article')
-    .first()
-    .locator('label')
-    .filter({ hasText: 'Correct answer' })
-    .locator('[data-option-letter]')
-    .textContent();
   await expect(
     page
-      .locator('article')
-      .first()
-      .getByText(
-        new RegExp(`Not quite\\. The answer is ${restoredCorrectLetter}\\.`),
-      ),
+      .getByRole('region', { name: 'Multiple choice' })
+      .getByText('Correct answer', { exact: true }),
   ).toBeVisible();
 });
 
@@ -97,17 +81,14 @@ test('one-at-a-time practice can use 1-4 keyboard shortcuts', async ({
   await gotoReady(page, '/c/psychology/u/2/t/2.1/practice');
   const set = page.locator('main [data-hydrated="true"]');
   await expect(set).toBeVisible();
+  await set.getByText('Practice options', { exact: true }).click();
   await expect(set.getByLabel('All questions')).not.toBeChecked();
   await expect(set.getByLabel('Keyboard answer shortcuts')).toBeChecked();
 
-  const saved = page.waitForResponse(
-    (response) =>
-      response.url().endsWith('/api/attempts') &&
-      response.request().method() === 'POST',
-  );
-  await page.keyboard.press('1');
-  await page.keyboard.press('Enter');
-  expect((await saved).status()).toBe(201);
+  await saveAfter(page, async () => {
+    await page.keyboard.press('1');
+    await page.keyboard.press('Enter');
+  });
   await expect(page.getByText('1 answered')).toBeVisible();
   await expect(set.getByText('Question 1 of 10')).toBeVisible();
 });

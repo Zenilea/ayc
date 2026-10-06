@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { EmptyState } from './EmptyState';
 import { masteryExplanation } from '@/lib/progress';
+import { Progress } from '@/components/ui/progress';
 
 type CourseSummary = {
   course: { slug: string; title: string };
@@ -64,19 +65,11 @@ export function LearningProgress({
                     {row.started} topics started · {row.mastery}% mastery
                   </p>
                 </div>
-                <div
-                  className="mt-3 h-2 w-full overflow-hidden rounded-full bg-soft"
-                  role="progressbar"
-                  aria-valuenow={row.mastery}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={`${row.mastery}% mastery in ${row.course.title}`}
-                >
-                  <div
-                    className="h-full rounded-full bg-success"
-                    style={{ width: `${row.mastery}%` }}
-                  />
-                </div>
+                <Progress
+                  value={row.mastery}
+                  label={`${row.mastery}% mastery in ${row.course.title}`}
+                  className="mt-3 w-full"
+                />
                 <Link
                   href={`/c/${row.course.slug}`}
                   className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2 hover:text-ink"

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
 import {
   answerOutcomeFromResume,
   shuffleOptions,
@@ -99,33 +100,6 @@ export function PracticeSet({
           </h2>
           <p className="text-sm text-muted">{done} answered</p>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
-            <input
-              type="checkbox"
-              checked={!oneAtATime}
-              onChange={(event) => setOneAtATime(!event.target.checked)}
-              className="size-4 accent-[var(--color-ink)]"
-            />
-            All questions
-          </label>
-          {oneAtATime && (
-            <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
-              <input
-                type="checkbox"
-                checked={keyboardShortcuts}
-                onChange={(event) => setKeyboardShortcuts(event.target.checked)}
-                className="size-4 accent-[var(--color-ink)]"
-              />
-              Keyboard answer shortcuts
-            </label>
-          )}
-          {done > 0 && questions.length > 0 && (
-            <Button variant="secondary" type="button" onClick={resetSet}>
-              Practise again
-            </Button>
-          )}
-        </div>
         {oneAtATime && currentQuestion && (
           <div className="mt-3 flex items-center justify-between gap-3">
             <Button
@@ -151,21 +125,46 @@ export function PracticeSet({
             </Button>
           </div>
         )}
-        <div
-          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-soft"
-          role="progressbar"
-          aria-valuenow={done}
-          aria-valuemin={0}
-          aria-valuemax={questions.length}
-          aria-label="Questions answered"
-        >
-          <div
-            className="h-full rounded-full bg-ink"
-            style={{
-              width: `${questions.length === 0 ? 0 : (done / questions.length) * 100}%`,
-            }}
-          />
-        </div>
+        <Progress
+          value={done}
+          max={questions.length}
+          label="Questions answered"
+          className="mt-3 w-full"
+        />
+        <details className="mt-3 rounded-control border border-line px-4">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+            Practice options
+          </summary>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pb-3">
+            <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+              <input
+                type="checkbox"
+                checked={!oneAtATime}
+                onChange={(event) => setOneAtATime(!event.target.checked)}
+                className="size-4 accent-[var(--color-ink)]"
+              />
+              All questions
+            </label>
+            {oneAtATime && (
+              <label className="pointer-coarse:hidden flex min-h-11 items-center gap-2 text-sm font-semibold">
+                <input
+                  type="checkbox"
+                  checked={keyboardShortcuts}
+                  onChange={(event) =>
+                    setKeyboardShortcuts(event.target.checked)
+                  }
+                  className="size-4 accent-[var(--color-ink)]"
+                />
+                Keyboard answer shortcuts
+              </label>
+            )}
+            {done > 0 && questions.length > 0 && (
+              <Button variant="secondary" type="button" onClick={resetSet}>
+                Practise again
+              </Button>
+            )}
+          </div>
+        </details>
         {gradable > 0 && (
           <p className="mt-3 text-sm text-muted">
             {correct} of {gradable} multiple-choice questions right so far.

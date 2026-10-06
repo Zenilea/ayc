@@ -1,4 +1,5 @@
 import { DAILY_GOAL, type StreakSummary } from '@/lib/streak';
+import { Progress } from '@/components/ui/progress';
 
 /** Today's progress toward the goal. Text carries the meaning; the bar is a supplement. */
 export function DailyGoal({ summary }: { summary: StreakSummary }) {
@@ -11,19 +12,12 @@ export function DailyGoal({ summary }: { summary: StreakSummary }) {
           ? `Goal reached: ${summary.todayCount} questions answered today. Nicely done.`
           : `${summary.todayCount} of ${DAILY_GOAL} questions today`}
       </p>
-      <div
-        className="mt-3 h-2 w-full overflow-hidden rounded-full bg-soft"
-        role="progressbar"
-        aria-valuenow={shown}
-        aria-valuemin={0}
-        aria-valuemax={DAILY_GOAL}
-        aria-label={`${shown} of ${DAILY_GOAL} questions answered today`}
-      >
-        <div
-          className="h-full rounded-full bg-ink"
-          style={{ width: `${(shown / DAILY_GOAL) * 100}%` }}
-        />
-      </div>
+      <Progress
+        value={shown}
+        max={DAILY_GOAL}
+        label={`${shown} of ${DAILY_GOAL} questions answered today`}
+        className="mt-3 w-full"
+      />
     </div>
   );
 }
