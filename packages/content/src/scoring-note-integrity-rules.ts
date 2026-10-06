@@ -1,6 +1,11 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { realContentWords } from './content-real-words';
+import {
+  identicalWordSets,
+  isAllowedVariantDifference,
+  symmetricDifference,
+} from './option-variation-words';
 import type { Question } from './schema';
 
 type Note = {
@@ -220,7 +225,9 @@ function unacceptableSimilarityFindings(
     if (note.kind !== 'unacceptable') return [];
     const close = note.acceptable.some(
       (text) =>
-        (realContentWords(note.text).length >= minimumWords &&
+        (!identicalWordSets(note.text, text) &&
+          !isAllowedVariantDifference(symmetricDifference(note.text, text)) &&
+          realContentWords(note.text).length >= minimumWords &&
           realContentWords(text).length >= minimumWords &&
           jaccard(note.text, text) >= threshold) ||
         (normalizedSymbols(note.text).length >= 16 &&
@@ -233,6 +240,7 @@ function unacceptableSimilarityFindings(
             course,
             questionId: note.questionId,
             message: `unacceptable note row ${note.row} closely matches an acceptable note`,
+            advisory: true,
           },
         ]
       : [];

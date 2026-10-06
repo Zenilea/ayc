@@ -9,6 +9,7 @@ import { checkCriterionFrameQuality } from './criterion-frame-rules';
 import { checkMcqFrameQuality } from './mcq-frame-rules';
 import { checkMcqItemQuality } from './mcq-item-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
+import { checkMathMarkup } from './math-markup-rules';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -383,5 +384,6 @@ export function checkContentQuality(
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),
+    ...checkMathMarkup(course, input.questions),
   ];
 }

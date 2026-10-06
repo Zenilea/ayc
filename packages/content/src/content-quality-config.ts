@@ -91,7 +91,8 @@ export type ContentQualityRule =
   | 'unacceptable-close-to-acceptable'
   | 'note-case'
   | 'header-paste'
-  | 'criterion-frame';
+  | 'criterion-frame'
+  | 'math-markup';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;
@@ -100,4 +101,5 @@ export type ContentQualityFinding = {
   questionIds?: string[];
   stimulusIds?: string[];
   message: string;
+  advisory?: boolean;
 };

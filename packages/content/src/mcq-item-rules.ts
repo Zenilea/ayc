@@ -1,82 +1,14 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
+import {
+  differsOnlyByOptionVariants,
+  hasShortTupleShape,
+} from './option-variation-words';
 import type { Question } from './schema';
 
 type Mcq = Extract<Question, { kind: 'mcq' }>;
 
-const VARIATION_WORDS = new Set([
-  'decrease',
-  'decreased',
-  'decreases',
-  'decreasing',
-  'fall',
-  'falls',
-  'fell',
-  'lower',
-  'lowered',
-  'lowers',
-  'increase',
-  'increased',
-  'increases',
-  'increasing',
-  'rise',
-  'rose',
-  'rises',
-  'rising',
-  'higher',
-  'greater',
-  'greatest',
-  'less',
-  'least',
-  'more',
-  'most',
-  'fewer',
-  'fewest',
-  'larger',
-  'largest',
-  'smaller',
-  'smallest',
-  'faster',
-  'fastest',
-  'slower',
-  'slowest',
-  'longer',
-  'longest',
-  'shorter',
-  'shortest',
-  'stronger',
-  'strongest',
-  'weaker',
-  'weakest',
-  'wider',
-  'widest',
-  'narrower',
-  'narrowest',
-  'earlier',
-  'earliest',
-  'later',
-  'latest',
-  'equal',
-  'same',
-  'opposite',
-  'positive',
-  'negative',
-  'plus',
-  'minus',
-  'east',
-  'west',
-  'north',
-  'south',
-  'left',
-  'right',
-  'upward',
-  'downward',
-  'inward',
-  'outward',
-  'clockwise',
-  'counterclockwise',
-]);
 const CLAIM_FILLER_WORDS = new Set([
   'a',
   'an',
@@ -119,15 +51,6 @@ function proseTokens(text: string): string[] {
   return contentWordTokens(text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' '));
 }
 
-function variantComparisonTokens(text: string): string[] {
-  const prose = text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' ');
-  const withoutMeasurements = prose.replace(
-    /[+-]?\d+(?:\.\d+)?\s*(?:m\s*\/\s*s|m\/s\^2|kg|cm|mm|km|mol|ml|m|s|g|n|j|w|hz|l)?/giu,
-    '#',
-  );
-  return contentWordTokens(withoutMeasurements);
-}
-
 function jaccard(left: Set<string>, right: Set<string>): number {
   const union = new Set([...left, ...right]);
   if (!union.size) return 0;
@@ -159,22 +82,6 @@ function claimSimilarity(leftText: string, rightText: string): number {
   );
 }
 
-function differsOnlyByKnownVariants(
-  left: string[],
-  right: string[],
-  leftText: string,
-  rightText: string,
-): boolean {
-  const withoutVariants = (tokens: string[]) =>
-    tokens.filter((token) => token !== '#' && !VARIATION_WORDS.has(token));
-  const baseLeft = withoutVariants(left).sort();
-  const baseRight = withoutVariants(right).sort();
-  return (
-    JSON.stringify(baseLeft) === JSON.stringify(baseRight) &&
-    leftText.toLowerCase().trim() !== rightText.toLowerCase().trim()
-  );
-}
-
 function nearDuplicateFindings(
   course: string,
   questions: Question[],
@@ -192,12 +99,8 @@ function nearDuplicateFindings(
         if (
           Math.max(firstTokens.length, secondTokens.length) <
             threshold.minimumWords ||
-          differsOnlyByKnownVariants(
-            variantComparisonTokens(first.text),
-            variantComparisonTokens(second.text),
-            first.text,
-            second.text,
-          )
+          differsOnlyByOptionVariants(first.text, second.text) ||
+          hasShortTupleShape(first.text, second.text)
         )
           continue;
         const similarity = Math.max(
@@ -210,6 +113,7 @@ function nearDuplicateFindings(
           course,
           questionId: question.id,
           message: `options ${first.key} and ${second.key} contain a near-duplicate claim`,
+          advisory: true,
         });
       }
     }

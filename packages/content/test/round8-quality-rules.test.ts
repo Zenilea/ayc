@@ -4,6 +4,7 @@ import { checkMcqItemQuality } from '../src/mcq-item-rules.js';
 import { checkSlotIntentQuality } from '../src/slot-intent-rules.js';
 import { checkStimulusTableCoherence } from '../src/stimulus-table-coherence-rules.js';
 import { checkScoringNoteIntegrity } from '../src/scoring-note-integrity-rules.js';
+import { checkMathMarkup } from '../src/math-markup-rules.js';
 
 function mcq(
   id: string,
@@ -176,6 +177,34 @@ describe('round 8 content quality rules', () => {
         }),
       ]),
     );
+    expect(
+      findings.find((entry) => entry.rule === 'near-duplicate-option')
+        ?.advisory,
+    ).toBe(true);
+  });
+
+  it('keeps parallel value and direction choices out of near-duplicate review', () => {
+    const examples = [
+      mcq('calc-parallel', 'Which claim is correct?', [
+        'The limit is 5; the value is 9; the function is discontinuous.',
+        'The limit is 4; the value is 9; the function is discontinuous.',
+      ]),
+      mcq('physics-parallel', 'Which velocity is correct?', [
+        'The object moves at 7.0 m/s upstream.',
+        'The object moves at 3.0 m/s downstream.',
+      ]),
+      mcq('biology-parallel', 'Which statement describes peptide bonds?', [
+        'Water is used to hydrolyze peptide bonds.',
+        'Water is released to form new peptide bonds.',
+      ]),
+    ];
+    for (const question of examples) {
+      expect(
+        checkMcqItemQuality('biology', [question]).filter(
+          (entry) => entry.rule === 'near-duplicate-option',
+        ),
+      ).toHaveLength(0);
+    }
   });
 
   it('does not call direction-only alternatives near duplicates', () => {
@@ -221,7 +250,7 @@ describe('round 8 content quality rules', () => {
     expect(checkMcqItemQuality('physics-1', [question])).toHaveLength(0);
   });
 
-  it('flags unacceptable notes that repeat an acceptable note', () => {
+  it('lists punctuation-close acceptable and unacceptable notes for review', () => {
     const question: Question = {
       id: 'physics-1-2.5-q14',
       topicId: '2.5',
@@ -245,11 +274,10 @@ describe('round 8 content quality rules', () => {
         },
       ],
     };
-    expect(
-      checkScoringNoteIntegrity('physics-1', [question]).some(
-        (entry) => entry.rule === 'unacceptable-close-to-acceptable',
-      ),
-    ).toBe(true);
+    const candidate = checkScoringNoteIntegrity('physics-1', [question]).find(
+      (entry) => entry.rule === 'unacceptable-close-to-acceptable',
+    );
+    expect(candidate?.advisory).toBe(true);
   });
 
   it('compares math-heavy notes after punctuation changes', () => {
@@ -308,5 +336,85 @@ describe('round 8 content quality rules', () => {
         (entry) => entry.rule === 'unacceptable-close-to-acceptable',
       ),
     ).toBe(false);
+  });
+
+  it('exempts swapped and direction-reversed scoring notes', () => {
+    const question: Question = {
+      id: 'physics-1-note-reversal',
+      topicId: '2.5',
+      kind: 'frq',
+      stem: 'Describe the change in momentum during the collision.',
+      difficulty: 2,
+      source: 'generated',
+      frqType: 'mathematical-routines',
+      rubric: [
+        {
+          points: 1,
+          criterion: 'States the momentum relationship.',
+          scoringNotes: {
+            acceptable: ['The object moves east before the collision.'],
+            unacceptable: ['Before the collision, the object moves east.'],
+          },
+        },
+        {
+          points: 1,
+          criterion: 'States the momentum relationship.',
+          scoringNotes: {
+            acceptable: ['The momentum increases as the speed rises.'],
+            unacceptable: ['The momentum decreases as the speed falls.'],
+          },
+        },
+      ],
+    };
+    expect(
+      checkScoringNoteIntegrity('physics-1', [question]).filter(
+        (entry) => entry.rule === 'unacceptable-close-to-acceptable',
+      ),
+    ).toHaveLength(0);
+  });
+
+  it('finds naked math functions and ignores escaped commands or prose substrings', () => {
+    const broken = mcq('calculus-bc-6.8-q02', 'Evaluate $-sin$ x+C.', [
+      '$\\sin x$',
+      '$\\ln x$',
+      '$\\lim_{x\\to 0} x$',
+      'The signal is received using the sensor.',
+    ]);
+    const clean = mcq('calculus-clean-math', 'Evaluate $\\sin x$.', [
+      '$\\cos x$',
+      '$\\tan x$',
+      '$\\lim_{x\\to 0} x$',
+      '$using + signal$',
+    ]);
+    expect(
+      checkMathMarkup('calculus-bc', [broken]).map((item) => item.questionId),
+    ).toEqual(['calculus-bc-6.8-q02']);
+    expect(checkMathMarkup('calculus-bc', [clean])).toHaveLength(0);
+
+    const rubricMath: Question = {
+      id: 'calculus-rubric-math',
+      topicId: '1.1',
+      kind: 'frq',
+      stem: 'Evaluate the expression.',
+      difficulty: 2,
+      source: 'generated',
+      frqType: 'no-calculator',
+      rubric: [
+        {
+          points: 1,
+          criterion: 'Uses $sin x$ in the derivative.',
+          scoringNotes: {
+            acceptable: ['Writes $\\sin x$.'],
+            unacceptable: ['Writes $cos x$.'],
+          },
+        },
+      ],
+    };
+    expect(checkMathMarkup('calculus-bc', [rubricMath])).toEqual([
+      expect.objectContaining({
+        rule: 'math-markup',
+        questionId: 'calculus-rubric-math',
+      }),
+    ]);
   });
 });
