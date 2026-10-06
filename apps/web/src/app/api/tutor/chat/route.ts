@@ -3,6 +3,7 @@ import {
   ensureUser,
   getUserThread,
   openThread,
+  AI_BUDGET_LIMIT_MESSAGES,
   reserveAiBudget,
   recordMessage,
   threadHistory,
@@ -151,7 +152,7 @@ export async function POST(request: NextRequest) {
 
   if (!(await reserveAiBudget(user.id, 'tutor'))) {
     return Response.json(
-      { error: 'Daily tutor limit reached. Retry tomorrow.' },
+      { error: AI_BUDGET_LIMIT_MESSAGES.tutor },
       { status: 429 },
     );
   }

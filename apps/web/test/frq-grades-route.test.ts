@@ -122,7 +122,7 @@ describe('POST /api/frq-grades', () => {
     const response = await POST(post(current.id));
     expect(response.status).toBe(429);
     expect((await response.json()).error).toBe(
-      'Daily grading limit reached. Retry tomorrow.',
+      'Daily grading limit reached. It resets 24 hours after your first grading request.',
     );
   });
 });

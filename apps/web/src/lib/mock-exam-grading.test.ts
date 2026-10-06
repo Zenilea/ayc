@@ -182,7 +182,8 @@ describe('mock exam FRQ grading', () => {
         .every(
           (grade) =>
             grade.status === 'failed' &&
-            grade.error === 'Daily grading limit reached. Retry tomorrow.',
+            grade.error ===
+              'Daily grading limit reached. It resets 24 hours after your first grading request.',
         ),
     ).toBe(true);
 

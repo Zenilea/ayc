@@ -1,10 +1,14 @@
-import { reserveAiBudget, saveFrqMockGrade, type MockExam } from '@ayc/db';
+import {
+  AI_BUDGET_LIMIT_MESSAGES,
+  reserveAiBudget,
+  saveFrqMockGrade,
+  type MockExam,
+} from '@ayc/db';
 import { gradeFrq, type FrqGrade, type GradeFrqInput } from '@/lib/grading';
 import { loadMockBank } from '@/lib/mock-exam';
 
 const MAX_GRADING_CONCURRENCY = 2;
-export const DAILY_GRADING_LIMIT_MESSAGE =
-  'Daily grading limit reached. Retry tomorrow.';
+export const DAILY_GRADING_LIMIT_MESSAGE = AI_BUDGET_LIMIT_MESSAGES.grade;
 
 function gradingErrorMessage(error: unknown, answer: string): string {
   const message = error instanceof Error ? error.message : 'Unknown error';

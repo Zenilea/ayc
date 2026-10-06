@@ -8,7 +8,15 @@ export const DAILY_CAPS: Readonly<Record<AiBudgetKind, number>> = {
   tutor: 200,
 };
 
-/** Reserve model work in the same rolling 24-hour window used by the old grade cap. */
+export const AI_BUDGET_LIMIT_MESSAGES: Readonly<Record<AiBudgetKind, string>> =
+  {
+    grade:
+      'Daily grading limit reached. It resets 24 hours after your first grading request.',
+    tutor:
+      'Daily tutor limit reached. It resets 24 hours after your first tutor request.',
+  };
+
+/** Each budget window starts at its first reservation and resets 24 hours later. */
 export async function reserveAiBudget(
   userId: string,
   kind: AiBudgetKind,

@@ -170,9 +170,6 @@ export function FrqItem({
           Save and check later
         </Button>
       </div>
-      {draft.trim().length === 0 && (
-        <p className="mt-2 text-sm text-muted">Pick an answer first.</p>
-      )}
       {revealed && saveState === 'saving' && (
         <p role="status" className="mt-4 text-sm text-muted">
           Saving your answer…

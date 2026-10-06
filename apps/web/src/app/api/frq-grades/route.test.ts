@@ -70,7 +70,8 @@ describe('practice FRQ grading budget', () => {
     ).toHaveLength(1);
     const refusal = responses.find((response) => response.status === 429);
     expect(await refusal?.json()).toEqual({
-      error: 'Daily grading limit reached. Retry tomorrow.',
+      error:
+        'Daily grading limit reached. It resets 24 hours after your first grading request.',
     });
   });
 });

@@ -7,6 +7,7 @@ import {
   unitOf,
 } from '@ayc/content';
 import {
+  AI_BUDGET_LIMIT_MESSAGES,
   logMisconception,
   latestAttempts,
   reserveAiBudget,
@@ -287,7 +288,7 @@ export const TOOLS: ToolSpec[] = [
           ))
         ) {
           return json({
-            error: 'Daily grading limit reached. Retry tomorrow.',
+            error: AI_BUDGET_LIMIT_MESSAGES.grade,
           });
         }
         const grade = await gradeFrq({

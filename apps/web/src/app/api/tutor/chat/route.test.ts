@@ -34,7 +34,8 @@ describe('tutor reply budget', () => {
 
     expect(response.status).toBe(429);
     expect(await response.json()).toEqual({
-      error: 'Daily tutor limit reached. Retry tomorrow.',
+      error:
+        'Daily tutor limit reached. It resets 24 hours after your first tutor request.',
     });
   });
 });

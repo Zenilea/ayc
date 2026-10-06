@@ -3,6 +3,7 @@ import {
   getAttemptForUser,
   getDb,
   getFrqGrade,
+  AI_BUDGET_LIMIT_MESSAGES,
   reserveAiBudget,
   saveFrqGrade,
 } from '@ayc/db';
@@ -94,7 +95,7 @@ export async function POST(request: NextRequest) {
       );
     if (!(await reserveAiBudget(user.id, 'grade', 1, new Date(), db))) {
       return Response.json(
-        { error: 'Daily grading limit reached. Retry tomorrow.' },
+        { error: AI_BUDGET_LIMIT_MESSAGES.grade },
         { status: 429 },
       );
     }
