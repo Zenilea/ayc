@@ -247,6 +247,20 @@ export const reviewCards = pgTable(
   ],
 );
 
+export type MockExamKind = 'mock' | 'unit' | 'challenge';
+export type FrqMockGrade =
+  | { status: 'pending'; pendingAt: string }
+  | {
+      status: 'graded';
+      criteria: Array<{ awarded: number; max: number; feedback: string }>;
+      total: number;
+      max: number;
+      summary: string;
+      model: string;
+    }
+  | { status: 'failed'; error: string };
+export type FrqMockGradeResult = Exclude<FrqMockGrade, { status: 'pending' }>;
+
 export const mockExams = pgTable(
   'mock_exams',
   {
@@ -255,7 +269,7 @@ export const mockExams = pgTable(
       .notNull()
       .references(() => users.id),
     course: text('course').notNull(),
-    kind: text('kind').notNull().default('mock'),
+    kind: text('kind').$type<MockExamKind>().notNull().default('mock'),
     unit: integer('unit'),
     length: text('length').notNull(),
     questionIds: jsonb('question_ids').$type<string[]>().notNull(),
@@ -267,7 +281,7 @@ export const mockExams = pgTable(
       .$type<Record<string, number>>()
       .notNull()
       .default({}),
-    section: text('section').notNull().default('mcq'),
+    section: text('section').$type<'mcq' | 'frq'>().notNull().default('mcq'),
     frqQuestionIds: jsonb('frq_question_ids')
       .$type<string[]>()
       .notNull()
@@ -281,26 +295,9 @@ export const mockExams = pgTable(
       .notNull()
       .default({}),
     frqDeadlineAt: timestamp('frq_deadline_at', { withTimezone: true }),
+    frqMinutes: integer('frq_minutes'),
     frqGrades: jsonb('frq_grades')
-      .$type<
-        Record<
-          string,
-          {
-            status: 'pending' | 'graded' | 'failed';
-            pendingAt?: string;
-            criteria?: Array<{
-              awarded: number;
-              max: number;
-              feedback: string;
-            }>;
-            total?: number;
-            max?: number;
-            summary?: string;
-            model?: string;
-            error?: string;
-          }
-        >
-      >()
+      .$type<Record<string, FrqMockGrade>>()
       .notNull()
       .default({}),
     flags: jsonb('flags').$type<string[]>().notNull().default([]),

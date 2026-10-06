@@ -46,12 +46,13 @@ describe('finishMockExam', () => {
       [questions[2]!.id]: 'invalid',
     };
     const { saveMockExamAnswer } = await import('@ayc/db');
-    for (const question of questions) {
+    for (const [index, question] of questions.entries()) {
       await saveMockExamAnswer(
         user.id,
         exam.id,
         question.id,
         failedAnswers[question.id]!,
+        index + 1,
         db,
       );
     }
@@ -64,12 +65,13 @@ describe('finishMockExam', () => {
       await attemptsForQuestions(user.id, exam.questionIds, db),
     ).toHaveLength(0);
 
-    for (const question of questions) {
+    for (const [index, question] of questions.entries()) {
       await saveMockExamAnswer(
         user.id,
         exam.id,
         question.id,
         validAnswers[question.id]!,
+        index + 4,
         db,
       );
     }
@@ -105,7 +107,7 @@ describe('finishMockExam', () => {
       questionIds: [question.id],
       minutes: null,
     });
-    await saveMockExamAnswer(user.id, exam.id, question.id, question.answer);
+    await saveMockExamAnswer(user.id, exam.id, question.id, question.answer, 1);
     await claimMockExam(user.id, exam.id);
 
     const result = await finishMockExam(user.id, exam);
@@ -142,7 +144,7 @@ describe('finishMockExam', () => {
       questionIds: [question.id],
       minutes: null,
     });
-    await saveMockExamAnswer(user.id, exam.id, question.id, wrongAnswer);
+    await saveMockExamAnswer(user.id, exam.id, question.id, wrongAnswer, 1);
 
     const realReviewAnAttempt = reviewQueue.reviewAnAttempt;
     const reviewSpy = vi

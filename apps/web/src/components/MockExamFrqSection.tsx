@@ -1,15 +1,8 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Math } from '@/components/Math';
+import { renderFrqStem } from '@/components/PracticeItemShared';
 import type { RefObject } from 'react';
-
-function splitFrqStem(stem: string) {
-  const parts = stem.split(/\s(?=\([a-z]\)\s)/i);
-  return parts.length < 2
-    ? { introduction: stem, parts: [] as string[] }
-    : { introduction: parts[0]?.trim() ?? '', parts: parts.slice(1) };
-}
 
 export function MockExamFrqSection({
   question,
@@ -20,8 +13,9 @@ export function MockExamFrqSection({
   hasDeadline,
   hydrated,
   error,
+  saving,
+  timeWarning,
   onAnswerChange,
-  onAnswerBlur,
   onPrevious,
   onNext,
   onSubmit,
@@ -36,15 +30,15 @@ export function MockExamFrqSection({
   hasDeadline: boolean;
   hydrated: boolean;
   error: string;
+  saving: boolean;
+  timeWarning: string;
   onAnswerChange: (value: string) => void;
-  onAnswerBlur: (value: string) => void;
   onPrevious: () => void;
   onNext: () => void;
   onSubmit: () => void;
   onConfirmSubmit: () => void;
   dialog: RefObject<HTMLDialogElement | null>;
 }) {
-  const prompt = splitFrqStem(question.stem);
   return (
     <section
       className="rounded-panel border border-line bg-paper p-6 pb-24 shadow-card lg:pb-6"
@@ -56,18 +50,22 @@ export function MockExamFrqSection({
         </p>
         {hasDeadline && <p className="text-muted">Time left: {timeLeft}</p>}
       </div>
-      <h2 className="text-xl font-semibold leading-8">
-        <Math>{prompt.introduction}</Math>
-      </h2>
-      {prompt.parts.length > 0 && (
-        <ol className="mt-4 list-[lower-alpha] space-y-2 pl-6 leading-7">
-          {prompt.parts.map((part) => (
-            <li key={part}>
-              <Math>{part.replace(/^\([a-z]\)\s*/i, '')}</Math>
-            </li>
-          ))}
-        </ol>
+      {timeWarning && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mb-4 rounded-control bg-soft p-3 text-sm font-semibold"
+        >
+          {timeWarning}
+        </p>
       )}
+      <div
+        role="heading"
+        aria-level={2}
+        className="text-xl font-semibold leading-8"
+      >
+        {renderFrqStem(question.stem)}
+      </div>
       <label className="mt-6 block font-semibold" htmlFor="frq-answer">
         Your response
       </label>
@@ -75,11 +73,11 @@ export function MockExamFrqSection({
         id="frq-answer"
         value={answer}
         onChange={(event) => onAnswerChange(event.target.value)}
-        onBlur={(event) => onAnswerBlur(event.target.value)}
         rows={14}
         maxLength={20_000}
         className="mt-2 min-h-72 w-full rounded-control border border-line bg-paper p-4 leading-7"
       />
+      {saving && <p className="mt-2 text-sm text-muted">Saving response...</p>}
       <div className="mt-5 flex flex-wrap justify-between gap-3">
         <Button variant="secondary" disabled={index === 0} onClick={onPrevious}>
           Previous FRQ

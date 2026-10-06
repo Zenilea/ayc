@@ -1,23 +1,19 @@
-import {
-  ensureUser,
-  activeMockExam,
-  createMockExam,
-  getDb,
-  startFrqSection,
-} from '@ayc/db';
+import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
+import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
   devMockCount,
   loadMockBank,
   mockExamExpired,
-  safeExamPayload,
-  safeFrqPayload,
+  mockExamSpec,
   selectMockFrqs,
   selectMockQuestions,
   selectUnitQuestions,
   unseenQuestionIds,
 } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
+import { advanceExpiredSection } from '@/lib/mock-exam-sections';
+import { gradeMockFrqs } from '@/lib/mock-exam-grading';
 import { mockExamCreateRequestSchema } from '@/lib/api-schemas';
 
 export async function POST(request: Request) {
@@ -50,43 +46,18 @@ export async function POST(request: Request) {
       : (current?.deadlineAt ?? null);
   if (current && mockExamExpired(currentDeadline)) {
     if (current.kind === 'mock' && current.section === 'mcq') {
-      await startFrqSection(
-        user.id,
-        current.id,
-        current.length === 'half'
-          ? Math.ceil(bank.course.mockExam.frq.minutes / 2)
-          : bank.course.mockExam.frq.minutes,
-      );
+      await advanceExpiredSection(current);
     } else {
-      await finishMockExam(user.id, current);
+      const result = await finishMockExam(user.id, current);
+      if (!('error' in result) && result.exam.frqQuestionIds.length > 0)
+        after(() => gradeMockFrqs(result.exam));
     }
     current = await activeMockExam(user.id, course, db, scope);
   }
-  if (current)
-    return Response.json({
-      id: current.id,
-      resumed: true,
-      questions: safeExamPayload(current.questionIds, bank.byId),
-      frqQuestions: safeFrqPayload(current.frqQuestionIds, bank.byId),
-      section: current.section,
-      frqAnswers: current.frqAnswers,
-      frqAnswerSequences: current.frqAnswerSequences,
-      frqDeadlineAt: current.frqDeadlineAt,
-      answers: current.answers,
-      answerSequences: current.answerSequences,
-      deadlineAt: current.deadlineAt,
-      startedAt: current.startedAt,
-      serverNow: new Date().toISOString(),
-    });
+  if (current) return Response.json({ id: current.id, resumed: true });
   const seen = await unseenQuestionIds(user.id, course, db);
-  const normal =
-    kind === 'mock'
-      ? length === 'half'
-        ? Math.ceil(bank.course.mockExam.mcqCount / 2)
-        : bank.course.mockExam.mcqCount
-      : kind === 'unit'
-        ? 15
-        : 30;
+  const spec = kind === 'mock' ? mockExamSpec(bank.course, length) : null;
+  const normal = spec ? spec.mcqCount : kind === 'unit' ? 15 : 30;
   const unitUsableCount = selectedUnit
     ? bank.all.filter(
         (q) =>
@@ -112,32 +83,16 @@ export async function POST(request: Request) {
       { error: 'Not enough multiple-choice questions' },
       { status: 400 },
     );
-  const frqs =
-    kind === 'mock'
-      ? selectMockFrqs(
-          bank.course.units,
-          bank.all,
-          length === 'half'
-            ? Math.ceil(bank.course.mockExam.frq.count / 2)
-            : bank.course.mockExam.frq.count,
-          seen,
-        )
-      : [];
-  const frqCount =
-    length === 'half'
-      ? Math.ceil(bank.course.mockExam.frq.count / 2)
-      : bank.course.mockExam.frq.count;
+  const frqs = spec
+    ? selectMockFrqs(bank.course.units, bank.all, spec.frqCount, seen)
+    : [];
+  const frqCount = spec?.frqCount ?? 0;
   if (kind === 'mock' && frqs.length !== frqCount)
     return Response.json(
       { error: 'Not enough free-response questions' },
       { status: 400 },
     );
-  const minutes =
-    kind === 'mock'
-      ? length === 'half'
-        ? Math.ceil(bank.course.mockExam.minutes / 2)
-        : bank.course.mockExam.minutes
-      : null;
+  const minutes = spec?.mcqMinutes ?? null;
   const exam = await createMockExam({
     userId: user.id,
     course,
@@ -146,24 +101,8 @@ export async function POST(request: Request) {
     length: kind === 'mock' ? length : 'full',
     questionIds: questions.map((q) => q.id),
     minutes,
+    frqMinutes: spec?.frqMinutes ?? null,
     frqQuestionIds: frqs.map((question) => question.id),
   });
-  return Response.json(
-    {
-      id: exam.id,
-      resumed: false,
-      questions: safeExamPayload(exam.questionIds, bank.byId),
-      frqQuestions: safeFrqPayload(exam.frqQuestionIds, bank.byId),
-      section: exam.section,
-      frqAnswers: exam.frqAnswers,
-      frqAnswerSequences: exam.frqAnswerSequences,
-      frqDeadlineAt: exam.frqDeadlineAt,
-      answers: exam.answers,
-      answerSequences: exam.answerSequences,
-      deadlineAt: exam.deadlineAt,
-      startedAt: exam.startedAt,
-      serverNow: new Date().toISOString(),
-    },
-    { status: 201 },
-  );
+  return Response.json({ id: exam.id, resumed: false }, { status: 201 });
 }

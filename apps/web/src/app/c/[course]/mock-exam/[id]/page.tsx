@@ -1,20 +1,27 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getCourse, getTopics } from '@ayc/content';
-import { ensureUser, mockExamById } from '@ayc/db';
+import {
+  ensureUser,
+  FRQ_MOCK_GRADE_STALE_AFTER_MS,
+  mockExamById,
+} from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
-  estimateApScore,
   compositeApEstimate,
   loadMockBank,
-  mockExamExpired,
   scoreAnswers,
 } from '@/lib/mock-exam';
+import { uuidSchema } from '@/lib/api-schemas';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 import { MockExamGradeProgress } from '@/components/MockExamGradeProgress';
-import { formatDuration, hasEnoughQuestions } from '@/lib/mock-report';
+import {
+  formatDuration,
+  groupMockQuestionResults,
+  hasEnoughQuestions,
+} from '@/lib/mock-report';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({
@@ -23,27 +30,22 @@ export default async function MockExamReportPage({
   params: Promise<{ course: string; id: string }>;
 }) {
   const { course: slug, id } = await params;
-  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) notFound();
+  if (!uuidSchema.safeParse(id).success) notFound();
   const course = await getCourse(slug);
   if (!course) notFound();
   const user = await ensureUser(await identity());
   const exam = await mockExamById(user.id, id);
-  if (
-    exam &&
-    exam.course === slug &&
-    !exam.submittedAt &&
-    mockExamExpired(exam.deadlineAt)
-  )
-    notFound();
   if (!exam || exam.course !== slug || !exam.submittedAt) notFound();
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
-  const correct =
-    exam.correct ??
-    scoreAnswers(exam.questionIds, exam.answers, bank.byId, course).correct;
-  const percent = Math.round((correct * 100) / exam.total);
-  const ratio = correct / exam.total;
-  const estimate = estimateApScore(course, ratio);
+  const mcqScore = scoreAnswers(
+    exam.questionIds,
+    exam.answers,
+    bank.byId,
+    course,
+    exam.correct ?? undefined,
+  );
+  const { correct, percent, ratio, estimatedAp: estimate } = mcqScore;
   const frqRows = exam.frqQuestionIds.map((questionId) => {
     const question = bank.byId.get(questionId);
     const grade = exam.frqGrades[questionId];
@@ -52,16 +54,20 @@ export default async function MockExamReportPage({
   const frqComplete = frqRows.every((row) => row.grade?.status === 'graded');
   const reportNow = Date.now();
   const pendingGrades = frqRows.flatMap(({ grade }) =>
-    grade?.status === 'pending' && grade.pendingAt ? [grade.pendingAt] : [],
+    grade?.status === 'pending' ? [grade.pendingAt] : [],
   );
   const freshPendingGrades = pendingGrades.filter(
-    (pendingAt) => reportNow - Date.parse(pendingAt) < 180_000,
+    (pendingAt) =>
+      reportNow - Date.parse(pendingAt) < FRQ_MOCK_GRADE_STALE_AFTER_MS,
   );
   const frqPoints = frqRows.reduce(
-    (sum, row) => sum + (row.grade?.total ?? 0),
+    (sum, row) => sum + (row.grade?.status === 'graded' ? row.grade.total : 0),
     0,
   );
-  const frqTotal = frqRows.reduce((sum, row) => sum + (row.grade?.max ?? 0), 0);
+  const frqTotal = frqRows.reduce(
+    (sum, row) => sum + (row.grade?.status === 'graded' ? row.grade.max : 0),
+    0,
+  );
   const compositeEstimate =
     frqComplete && frqTotal > 0
       ? compositeApEstimate(course, ratio, frqPoints / frqTotal)
@@ -75,23 +81,12 @@ export default async function MockExamReportPage({
         ) - new Date(exam.startedAt).getTime(),
       )
     : null;
-  const byUnit = new Map<
-    number,
-    { correct: number; total: number; answered: number }
-  >();
-  for (const questionId of exam.questionIds) {
-    const question = bank.byId.get(questionId);
-    if (!question) continue;
-    const unit = Number(question.topicId.split('.')[0]);
-    const score = byUnit.get(unit) ?? { correct: 0, total: 0, answered: 0 };
-    score.total++;
-    if (exam.answers[questionId] !== undefined) {
-      score.answered++;
-      if (exam.answers[questionId] === question.answer) score.correct++;
-    }
-    byUnit.set(unit, score);
-  }
-  const units = [...byUnit]
+  const grouped = groupMockQuestionResults(
+    exam.questionIds,
+    bank.byId,
+    mcqScore.byQuestion,
+  );
+  const units = [...grouped.byUnit]
     .map(([number, score]) => ({
       number,
       ...score,
@@ -103,36 +98,15 @@ export default async function MockExamReportPage({
         `Unit ${number}`,
     }))
     .sort((a, b) => a.number - b.number);
-  const byTopic = new Map<
-    string,
-    { correct: number; total: number; answered: number }
-  >();
-  for (const questionId of exam.questionIds) {
-    const question = bank.byId.get(questionId);
-    if (!question) continue;
-    const score = byTopic.get(question.topicId) ?? {
-      correct: 0,
-      total: 0,
-      answered: 0,
-    };
-    score.total++;
-    if (exam.answers[questionId] !== undefined) {
-      score.answered++;
-      if (exam.answers[questionId] === question.answer) score.correct++;
-    }
-    byTopic.set(question.topicId, score);
-  }
-  const unitsWithQuestions = new Set(
-    [...byTopic.keys()].map((topicId) => Number(topicId.split('.')[0])),
+  const unitNumbers = new Set(
+    [...grouped.byTopic.keys()].map((topicId) => Number(topicId.split('.')[0])),
   );
   const courseTopics = (
     await Promise.all(
-      [...unitsWithQuestions].map((unitNumber) =>
-        getTopics(course, unitNumber),
-      ),
+      [...unitNumbers].map((unitNumber) => getTopics(course, unitNumber)),
     )
   ).flat();
-  const topics = [...byTopic]
+  const topics = [...grouped.byTopic]
     .map(([id, score]) => ({
       id,
       ...score,
@@ -233,7 +207,7 @@ export default async function MockExamReportPage({
                       {grade.total} of {grade.max} points
                     </p>
                     <ul className="mt-3 space-y-3">
-                      {grade.criteria?.map((criterion, criterionIndex) => (
+                      {grade.criteria.map((criterion, criterionIndex) => (
                         <li
                           key={criterionIndex}
                           className="rounded-control bg-soft p-3"
@@ -248,13 +222,11 @@ export default async function MockExamReportPage({
                         </li>
                       ))}
                     </ul>
-                    {grade.summary && (
-                      <p className="mt-3 text-sm text-muted">{grade.summary}</p>
-                    )}
+                    <p className="mt-3 text-sm text-muted">{grade.summary}</p>
                   </>
                 ) : grade?.status === 'pending' &&
-                  grade.pendingAt &&
-                  reportNow - Date.parse(grade.pendingAt) < 180_000 ? (
+                  reportNow - Date.parse(grade.pendingAt) <
+                    FRQ_MOCK_GRADE_STALE_AFTER_MS ? (
                   <p className="mt-4">Grading Section II...</p>
                 ) : (
                   <div className="mt-4">

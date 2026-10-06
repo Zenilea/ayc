@@ -10,7 +10,9 @@ import {
   safeExamPayload,
   safeFrqPayload,
   scoreAnswers,
+  mockExamSpec,
 } from '@/lib/mock-exam';
+import { advanceExpiredSection } from '@/lib/mock-exam-sections';
 import {
   MockExamLauncher,
   PracticeTestLauncher,
@@ -86,10 +88,13 @@ export default async function MockExamPage({
     (!unitNumber || !course.units.some((unit) => unit.number === unitNumber))
   )
     notFound();
-  const active = await activeMockExam(user.id, slug, undefined, {
+  const foundActive = await activeMockExam(user.id, slug, undefined, {
     kind,
     ...(unitNumber ? { unit: unitNumber } : {}),
   });
+  const active = foundActive
+    ? await advanceExpiredSection(foundActive)
+    : undefined;
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
   if (active) {
@@ -107,7 +112,7 @@ export default async function MockExamPage({
           course={slug}
           exam={{
             id: active.id,
-            kind: active.kind as 'mock' | 'unit' | 'challenge',
+            kind: active.kind,
             questions: safeExamPayload(active.questionIds, bank.byId),
             frqQuestions: safeFrqPayload(active.frqQuestionIds, bank.byId),
             section: active.section === 'frq' ? 'frq' : 'mcq',
@@ -144,20 +149,14 @@ export default async function MockExamPage({
       </div>
     );
   }
-  const counts = {
-    full: course.mockExam.mcqCount,
-    half: Math.ceil(course.mockExam.mcqCount / 2),
-  };
+  const fullSpec = mockExamSpec(course, 'full');
+  const halfSpec = mockExamSpec(course, 'half');
+  const counts = { full: fullSpec.mcqCount, half: halfSpec.mcqCount };
   const minutes = {
-    full: course.mockExam.minutes + course.mockExam.frq.minutes,
-    half:
-      Math.ceil(course.mockExam.minutes / 2) +
-      Math.ceil(course.mockExam.frq.minutes / 2),
+    full: fullSpec.totalMinutes,
+    half: halfSpec.totalMinutes,
   };
-  const frqCounts = {
-    full: course.mockExam.frq.count,
-    half: Math.ceil(course.mockExam.frq.count / 2),
-  };
+  const frqCounts = { full: fullSpec.frqCount, half: halfSpec.frqCount };
   return (
     <div className={`course-${slug}`}>
       <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
@@ -194,11 +193,11 @@ export default async function MockExamPage({
                 .map((id) => exam.frqGrades[id])
                 .filter((grade) => grade?.status === 'graded');
               const frqMax = gradedFrqs.reduce(
-                (sum, grade) => sum + (grade.max ?? 0),
+                (sum, grade) => sum + grade.max,
                 0,
               );
               const frqPoints = gradedFrqs.reduce(
-                (sum, grade) => sum + (grade.total ?? 0),
+                (sum, grade) => sum + grade.total,
                 0,
               );
               const allFrqsGraded =

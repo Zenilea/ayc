@@ -1,10 +1,9 @@
-import { ensureUser, mockExamById, startFrqSection } from '@ayc/db';
-import { markFrqMockGradesPending } from '@ayc/db';
+import { ensureUser, mockExamById } from '@ayc/db';
 import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import { finishMockExam } from '@/lib/mock-exam-submit';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
-import { loadMockBank } from '@/lib/mock-exam';
+import { advanceExpiredSection } from '@/lib/mock-exam-sections';
 import { mockExamSubmitRequestSchema, uuidSchema } from '@/lib/api-schemas';
 
 export async function POST(
@@ -33,17 +32,9 @@ export async function POST(
       { status: 409 },
     );
   if (exam.kind === 'mock' && exam.section === 'mcq') {
-    const bank = await loadMockBank(exam.course);
-    if (!bank)
-      return Response.json({ error: 'Course not found' }, { status: 404 });
-    const started = await startFrqSection(
-      user.id,
-      exam.id,
-      exam.length === 'half'
-        ? Math.ceil(bank.course.mockExam.frq.minutes / 2)
-        : bank.course.mockExam.frq.minutes,
-    );
-    const updated = started ?? (await mockExamById(user.id, id));
+    const advanced = await advanceExpiredSection(exam, true);
+    const updated =
+      advanced.section === 'frq' ? advanced : await mockExamById(user.id, id);
     if (updated?.section === 'frq')
       return Response.json({
         ok: true,
@@ -57,16 +48,7 @@ export async function POST(
       { error: 'Unable to submit exam' },
       { status: result.error },
     );
-  if ('alreadySubmitted' in result)
-    return Response.json({ ok: true, submitted: true });
-  const completed = await mockExamById(user.id, id);
-  if (completed && completed.frqQuestionIds.length > 0) {
-    const pending = await markFrqMockGradesPending(
-      user.id,
-      completed.id,
-      completed.frqQuestionIds,
-    );
-    if (pending) after(() => gradeMockFrqs(pending));
-  }
+  if (result.exam.frqQuestionIds.length > 0)
+    after(() => gradeMockFrqs(result.exam));
   return Response.json({ ok: true, submitted: true });
 }

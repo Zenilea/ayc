@@ -3,10 +3,10 @@ import {
   mockExamById,
   saveFrqMockAnswer,
   saveMockExamAnswer,
-  startFrqSection,
 } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { acceptsMockAnswer, loadMockBank } from '@/lib/mock-exam';
+import { advanceExpiredSection } from '@/lib/mock-exam-sections';
 import { mockAnswerRequestSchema, uuidSchema } from '@/lib/api-schemas';
 
 export async function POST(
@@ -36,15 +36,7 @@ export async function POST(
       : !acceptsMockAnswer(exam.deadlineAt)
   ) {
     if (exam.kind === 'mock' && exam.section === 'mcq') {
-      const bank = await loadMockBank(exam.course);
-      if (bank)
-        await startFrqSection(
-          user.id,
-          id,
-          exam.length === 'half'
-            ? Math.ceil(bank.course.mockExam.frq.minutes / 2)
-            : bank.course.mockExam.frq.minutes,
-        );
+      await advanceExpiredSection(exam);
     }
     return Response.json({ error: 'Exam is closed' }, { status: 400 });
   }
@@ -56,11 +48,6 @@ export async function POST(
   if (frq && question?.kind === 'frq') {
     if (answer.length > 20_000)
       return Response.json({ error: 'Answer is too long' }, { status: 400 });
-    if (sequence === undefined)
-      return Response.json(
-        { error: 'Missing answer sequence' },
-        { status: 400 },
-      );
     const saved = await saveFrqMockAnswer(
       user.id,
       id,

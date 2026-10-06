@@ -21,8 +21,11 @@ vi.mock('@/lib/mock-exam-grading', () => ({
 
 import {
   claimMockExam,
+  claimFrqMockGradeRetry,
   createMockExam,
   ensureUser,
+  finishLockedMockExam,
+  getDb,
   mockExamById,
   saveFrqMockGrade,
   startFrqSection,
@@ -62,22 +65,40 @@ async function makeExam(status?: 'pending' | 'failed' | 'graded') {
     questionIds: [],
     frqQuestionIds: [question!.id],
     minutes: null,
+    frqMinutes: 90,
   });
-  await startFrqSection(user.id, exam.id, 90);
+  await startFrqSection(user.id, exam.id);
   if (status) {
-    await claimMockExam(user.id, exam.id);
-    await saveFrqMockGrade(user.id, exam.id, question!.id, {
-      status,
-      pendingAt:
-        status === 'pending'
-          ? new Date(Date.now() - 4 * 60_000).toISOString()
-          : undefined,
-      error: status === 'failed' ? 'Grading failed.' : undefined,
-      criteria: status === 'graded' ? [] : undefined,
-      total: status === 'graded' ? 0 : undefined,
-      max: status === 'graded' ? 1 : undefined,
-      model: status === 'graded' ? 'stub' : undefined,
-    });
+    const db = await getDb();
+    const pendingAt = new Date(
+      Date.now() - (status === 'pending' ? 4 * 60_000 : 0),
+    ).toISOString();
+    await finishLockedMockExam(
+      user.id,
+      exam.id,
+      0,
+      exam.frqQuestionIds,
+      pendingAt,
+      db,
+    );
+    if (status !== 'pending') {
+      await saveFrqMockGrade(
+        user.id,
+        exam.id,
+        question!.id,
+        pendingAt,
+        status === 'failed'
+          ? { status: 'failed', error: 'Grading failed.' }
+          : {
+              status: 'graded',
+              criteria: [],
+              total: 0,
+              max: 1,
+              summary: 'Complete.',
+              model: 'stub',
+            },
+      );
+    }
   }
   return { email, user, exam, question: question! };
 }
@@ -138,10 +159,7 @@ describe('mock exam grade routes', () => {
 
   it('rejects a pending grade until it has been pending for three minutes', async () => {
     const { email, user, exam, question } = await makeExam('pending');
-    await saveFrqMockGrade(user.id, exam.id, question.id, {
-      status: 'pending',
-      pendingAt: new Date().toISOString(),
-    });
+    await claimFrqMockGradeRetry(user.id, exam.id, question.id, new Date());
     const response = await retry(
       request(`/api/mock-exams/${exam.id}/grade`, email, {
         questionId: question.id,

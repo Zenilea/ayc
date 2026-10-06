@@ -1,12 +1,16 @@
-import { claimMockExam, getDb, mockExamById, saveMockExamScore } from '@ayc/db';
+import {
+  finishLockedMockExam,
+  getDb,
+  lockOpenMockExam,
+  mockExamById,
+  saveMockExamScore,
+} from '@ayc/db';
 import { AnswerRecordError, recordAnswer } from '@/lib/attempts';
 import { loadMockBank, scoreAnswers } from '@/lib/mock-exam';
 
 type ExamSubmission = {
   id: string;
   course: string;
-  questionIds: string[];
-  answers: Record<string, string>;
 };
 
 export async function finishMockExam(userId: string, exam: ExamSubmission) {
@@ -16,7 +20,7 @@ export async function finishMockExam(userId: string, exam: ExamSubmission) {
 
   try {
     return await db.transaction(async (tx) => {
-      const claimed = await claimMockExam(userId, exam.id, tx);
+      const claimed = await lockOpenMockExam(userId, exam.id, tx);
       if (!claimed) {
         const saved = await mockExamById(userId, exam.id, tx);
         if (!saved?.submittedAt) return { error: 404 as const };
@@ -26,14 +30,14 @@ export async function finishMockExam(userId: string, exam: ExamSubmission) {
           bank.byId,
           bank.course,
         );
-        if (saved.correct !== null) return { score };
+        if (saved.correct !== null) return { score, exam: saved };
         const recovered = await saveMockExamScore(
           userId,
           exam.id,
           score.correct,
           tx,
         );
-        return recovered ? { score } : { error: 404 as const };
+        return recovered ? { score, exam: recovered } : { error: 404 as const };
       }
 
       for (const questionId of claimed.questionIds) {
@@ -57,8 +61,16 @@ export async function finishMockExam(userId: string, exam: ExamSubmission) {
         bank.byId,
         bank.course,
       );
-      const saved = await saveMockExamScore(userId, exam.id, score.correct, tx);
-      return saved ? { score } : { error: 404 as const };
+      const pendingAt = new Date().toISOString();
+      const finished = await finishLockedMockExam(
+        userId,
+        exam.id,
+        score.correct,
+        claimed.frqQuestionIds,
+        pendingAt,
+        tx,
+      );
+      return finished ? { score, exam: finished } : { error: 404 as const };
     });
   } catch (error) {
     if (error instanceof AnswerRecordError) return { error: error.status };

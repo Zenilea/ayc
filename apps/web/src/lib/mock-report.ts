@@ -12,3 +12,42 @@ export function formatDuration(milliseconds: number): string {
   if (secondsPart === 0) return `${minutesPart} min`;
   return `${minutesPart} min ${secondsPart} s`;
 }
+
+type QuestionResult = { answered: boolean; correct: boolean };
+type Accuracy = { correct: number; total: number; answered: number };
+
+function emptyAccuracy(): Accuracy {
+  return { correct: 0, total: 0, answered: 0 };
+}
+
+function addResult<K>(
+  scores: Map<K, Accuracy>,
+  key: K,
+  result: QuestionResult | undefined,
+) {
+  const score = scores.get(key) ?? emptyAccuracy();
+  score.total++;
+  if (result?.answered) {
+    score.answered++;
+    if (result.correct) score.correct++;
+  }
+  scores.set(key, score);
+}
+
+export function groupMockQuestionResults<T extends { topicId: string }>(
+  questionIds: string[],
+  questionsById: Map<string, T>,
+  results: Record<string, QuestionResult>,
+) {
+  const byUnit = new Map<number, Accuracy>();
+  const byTopic = new Map<string, Accuracy>();
+  for (const questionId of questionIds) {
+    const question = questionsById.get(questionId);
+    if (!question) continue;
+    const result = results[questionId];
+    const unit = Number(question.topicId.split('.')[0]);
+    addResult(byUnit, unit, result);
+    addResult(byTopic, question.topicId, result);
+  }
+  return { byUnit, byTopic };
+}

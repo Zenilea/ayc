@@ -12,6 +12,8 @@ import {
   startFrqSection,
   claimMockExam,
   claimFrqMockGradeRetry,
+  finishLockedMockExam,
+  saveFrqMockGrade,
 } from '../src/index.js';
 import { sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
@@ -180,8 +182,9 @@ describe('PGlite database', () => {
       questionIds: ['biology-1.1-q01'],
       frqQuestionIds: [questionId],
       minutes: 30,
+      frqMinutes: 45,
     });
-    await startFrqSection(user.id, exam.id, 45);
+    await startFrqSection(user.id, exam.id);
     await claimMockExam(user.id, exam.id);
 
     const claimed = await claimFrqMockGradeRetry(
@@ -203,6 +206,56 @@ describe('PGlite database', () => {
         new Date('2026-10-05T12:00:01.000Z'),
       ),
     ).toBeUndefined();
+  });
+
+  it('does not let a stale grader overwrite a newer retry claim', async () => {
+    const user = await ensureUser('stale-frq-worker@local');
+    const questionId = 'biology-frq-stale';
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'full',
+      questionIds: [],
+      frqQuestionIds: [questionId],
+      minutes: null,
+    });
+    const staleAt = new Date(Date.now() - 5 * 60_000).toISOString();
+    await finishLockedMockExam(
+      user.id,
+      exam.id,
+      0,
+      [questionId],
+      staleAt,
+      await getDb(),
+    );
+    const retryAt = new Date();
+    const claimed = await claimFrqMockGradeRetry(
+      user.id,
+      exam.id,
+      questionId,
+      retryAt,
+    );
+
+    const staleWrite = await saveFrqMockGrade(
+      user.id,
+      exam.id,
+      questionId,
+      staleAt,
+      {
+        status: 'graded',
+        criteria: [],
+        total: 0,
+        max: 0,
+        summary: 'Old result.',
+        model: 'stale',
+      },
+    );
+
+    expect(staleWrite).toBeUndefined();
+    expect(claimed?.frqGrades[questionId]).toMatchObject({
+      status: 'pending',
+      pendingAt: retryAt.toISOString(),
+    });
   });
 
   it('applies curation migration to a database already at migration 0001', async () => {

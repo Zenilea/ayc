@@ -9,11 +9,36 @@ import {
   usableQuestions,
   type McqPracticeQuestion,
 } from '@/lib/practice-questions';
+import type { Course } from '@ayc/content';
+import type { MockExamLength } from '@ayc/db';
 export {
   acceptsMockAnswer,
   mockExamExpired,
   remainingMockTime,
 } from './mock-exam-time';
+
+export function mockExamSpec(course: Course, length: MockExamLength) {
+  const half = length === 'half';
+  const mcqCount = half
+    ? Math.ceil(course.mockExam.mcqCount / 2)
+    : course.mockExam.mcqCount;
+  const mcqMinutes = half
+    ? Math.ceil(course.mockExam.minutes / 2)
+    : course.mockExam.minutes;
+  const frqCount = half
+    ? Math.ceil(course.mockExam.frq.count / 2)
+    : course.mockExam.frq.count;
+  const frqMinutes = half
+    ? Math.ceil(course.mockExam.frq.minutes / 2)
+    : course.mockExam.frq.minutes;
+  return {
+    mcqCount,
+    mcqMinutes,
+    frqCount,
+    frqMinutes,
+    totalMinutes: mcqMinutes + frqMinutes,
+  };
+}
 
 export function unitWeights(units: Unit[]): Record<number, number> {
   const parsed = units.map((unit) => {
@@ -192,21 +217,30 @@ export function scoreAnswers(
   answers: Record<string, string>,
   byId: Map<string, Question>,
   course: import('@ayc/content').Course,
+  correctOverride?: number,
 ) {
-  const correct = questionIds.reduce((n, id) => {
-    const question = byId.get(id);
-    return (
-      n +
-      (question?.answer !== undefined && answers[id] === question.answer
-        ? 1
-        : 0)
-    );
-  }, 0);
+  const byQuestion = Object.fromEntries(
+    questionIds.map((id) => {
+      const question = byId.get(id);
+      const answer = answers[id];
+      return [
+        id,
+        {
+          answered: answer !== undefined,
+          correct: question?.answer !== undefined && answer === question.answer,
+        },
+      ];
+    }),
+  );
+  const computedCorrect = Object.values(byQuestion).filter(
+    (result) => result.correct,
+  ).length;
+  const correct = correctOverride ?? computedCorrect;
   const total = questionIds.length;
   const percent = total ? Math.round((correct * 100) / total) : 0;
   const ratio = total ? correct / total : 0;
   const estimatedAp = estimateApScore(course, ratio);
-  return { correct, total, percent, estimatedAp };
+  return { correct, total, percent, ratio, estimatedAp, byQuestion };
 }
 
 export function estimateApScore(

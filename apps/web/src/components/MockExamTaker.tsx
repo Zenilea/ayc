@@ -5,11 +5,10 @@ import { Button } from '@/components/ui/button';
 import { MockExamNavigation } from '@/components/MockExamNavigation';
 import { MockExamFrqSection } from '@/components/MockExamFrqSection';
 import { useRouter } from 'next/navigation';
+import { useSequencedSaves } from '@/lib/use-sequenced-saves';
 import {
   mockExamTimeWarning,
-  beginMockExamSubmit,
   remainingMockTime,
-  shouldAutoSubmitMockExam,
   startMockExamClock,
 } from '@/lib/mock-exam-time';
 
@@ -50,18 +49,18 @@ export function MockExamTaker({
   const [activeFrq, setActiveFrq] = useState(0);
   const [active, setActive] = useState(0);
   const [flags, setFlags] = useState<Set<string>>(() => new Set(exam.flags));
-  const [savingFlag, setSavingFlag] = useState(false);
   const [clock, setClock] = useState({ section: exam.section, elapsedMs: 0 });
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const [timeWarning, setTimeWarning] = useState('');
   const [hydrated, setHydrated] = useState(false);
-  const pendingSaves = useRef<Promise<void>[]>([]);
-  const answerSequences = useRef<Record<string, number>>({
-    ...exam.answerSequences,
-    ...exam.frqAnswerSequences,
-  });
+  const { saveAnswer, saveFlag, flush, isSaving, errorFor } = useSequencedSaves(
+    exam.id,
+    {
+      ...exam.answerSequences,
+      ...exam.frqAnswerSequences,
+    },
+  );
   const submitted = useRef(false);
   const announcedThresholds = useRef(new Set<number>());
   const dialog = useRef<HTMLDialogElement>(null);
@@ -100,104 +99,38 @@ export function MockExamTaker({
     setTimeWarning(warning.message);
   }, [remaining]);
 
-  const answer = async (option: string) => {
+  const answer = (option: string) => {
     if (!question) return;
     setAnswers((old) => ({ ...old, [question.id]: option }));
-    const sequence = (answerSequences.current[question.id] ?? 0) + 1;
-    answerSequences.current[question.id] = sequence;
-    setSaving(true);
     setError('');
-    const pending = (async () => {
-      try {
-        const response = await fetch(`/api/mock-exams/${exam.id}/answers`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            questionId: question.id,
-            answer: option,
-            sequence,
-          }),
-        });
-        if (!response.ok)
-          setError(
-            'Your answer could not be saved. Check your connection and try again.',
-          );
-      } catch {
-        setError(
-          'Your answer could not be saved. Check your connection and try again.',
-        );
-      } finally {
-        setSaving(false);
-      }
-    })();
-    pendingSaves.current.push(pending);
-    void pending.finally(() => {
-      pendingSaves.current = pendingSaves.current.filter(
-        (item) => item !== pending,
-      );
-    });
+    void saveAnswer(question.id, option);
   };
 
-  const saveFrqAnswer = (value: string) => {
-    if (!frqQuestion) return;
-    setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }));
-    const sequence = (answerSequences.current[frqQuestion.id] ?? 0) + 1;
-    answerSequences.current[frqQuestion.id] = sequence;
-    const pending = fetch(`/api/mock-exams/${exam.id}/answers`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        questionId: frqQuestion.id,
-        answer: value,
-        sequence,
-      }),
-    })
-      .then((response) => {
-        if (!response.ok)
-          setError('Your response could not be saved. Try again.');
-      })
-      .catch(() => setError('Your response could not be saved. Try again.'));
-    const save = pending.then(() => undefined);
-    pendingSaves.current.push(save);
-    void pending.finally(() => {
-      pendingSaves.current = pendingSaves.current.filter(
-        (item) => item !== save,
-      );
-    });
-  };
-
-  const toggleFlag = async () => {
-    if (!question || savingFlag) return;
+  const toggleFlag = () => {
+    if (!question || isSaving('flag', question.id)) return;
     const flagged = !flags.has(question.id);
-    setSavingFlag(true);
     setError('');
-    try {
-      const response = await fetch(`/api/mock-exams/${exam.id}/flags`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ questionId: question.id, flagged }),
-      });
-      if (!response.ok) throw new Error('Flag request failed');
+    void saveFlag(question.id, flagged).then((saved) => {
+      if (!saved) return;
       setFlags((current) => {
         const next = new Set(current);
         if (flagged) next.add(question.id);
         else next.delete(question.id);
         return next;
       });
-    } catch {
-      setError(
-        'Your flag could not be saved. Check your connection and try again.',
-      );
-    } finally {
-      setSavingFlag(false);
-    }
+    });
   };
 
   const submit = useCallback(async () => {
-    if (!beginMockExamSubmit(submitted)) return;
+    if (submitted.current) return;
+    submitted.current = true;
     dialog.current?.close();
-    await Promise.all(pendingSaves.current);
     try {
+      if (!(await flush())) {
+        submitted.current = false;
+        setError('Your latest answer could not be saved. Try again.');
+        return;
+      }
       const response = await fetch(`/api/mock-exams/${exam.id}/submit`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -215,10 +148,10 @@ export function MockExamTaker({
       submitted.current = false;
       setError('The exam could not be submitted. Try again.');
     }
-  }, [course, exam.id, exam.section, router]);
+  }, [course, exam.id, exam.section, flush, router]);
 
   useEffect(() => {
-    if (shouldAutoSubmitMockExam(currentDeadline, remaining)) void submit();
+    if (currentDeadline && remaining <= 0) void submit();
   }, [remaining, currentDeadline, submit]);
 
   const openSubmitDialog = () => dialog.current?.showModal();
@@ -233,11 +166,13 @@ export function MockExamTaker({
         timeLeft={label}
         hasDeadline={Boolean(currentDeadline)}
         hydrated={hydrated}
-        error={error}
-        onAnswerChange={(value) =>
-          setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }))
-        }
-        onAnswerBlur={saveFrqAnswer}
+        error={error || errorFor('answer', frqQuestion.id)}
+        saving={isSaving('answer', frqQuestion.id)}
+        timeWarning={timeWarning && remaining > 0 ? timeWarning : ''}
+        onAnswerChange={(value) => {
+          setFrqAnswers((old) => ({ ...old, [frqQuestion.id]: value }));
+          void saveAnswer(frqQuestion.id, value, 800);
+        }}
         onPrevious={() => setActiveFrq(activeFrq - 1)}
         onNext={() => setActiveFrq(activeFrq + 1)}
         onSubmit={() => dialog.current?.showModal()}
@@ -299,7 +234,7 @@ export function MockExamTaker({
                   name={`exam-${question.id}`}
                   value={option.key}
                   checked={answers[question.id] === option.key}
-                  onChange={() => void answer(option.key)}
+                  onChange={() => answer(option.key)}
                   className="mt-1 size-4 accent-[var(--course-accent)]"
                 />
                 <span className="font-bold">{option.key}</span>
@@ -312,10 +247,10 @@ export function MockExamTaker({
           <Button
             variant="secondary"
             type="button"
-            onClick={() => void toggleFlag()}
-            disabled={savingFlag}
+            onClick={toggleFlag}
+            disabled={isSaving('flag', question.id)}
           >
-            {savingFlag
+            {isSaving('flag', question.id)
               ? 'Saving flag…'
               : flags.has(question.id)
                 ? 'Flagged for review'
@@ -340,10 +275,16 @@ export function MockExamTaker({
             </Button>
           </div>
         </div>
-        {saving && <p className="mt-3 text-sm text-muted">Saving answer...</p>}
-        {error && (
+        {isSaving('answer', question.id) && (
+          <p className="mt-3 text-sm text-muted">Saving answer...</p>
+        )}
+        {(error ||
+          errorFor('answer', question.id) ||
+          errorFor('flag', question.id)) && (
           <p role="alert" className="mt-3 text-sm text-muted">
-            {error}
+            {error ||
+              errorFor('answer', question.id) ||
+              errorFor('flag', question.id)}
           </p>
         )}
       </section>

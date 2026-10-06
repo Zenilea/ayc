@@ -52,7 +52,7 @@ export const mockExamCreateRequestSchema = z
 export const mockAnswerRequestSchema = z.object({
   questionId: questionIdSchema,
   answer: z.string().max(20_000),
-  sequence: z.number().int().nonnegative().max(2_147_483_647).optional(),
+  sequence: z.number().int().nonnegative().max(2_147_483_647),
 });
 export const mockExamFlagRequestSchema = z
   .object({ questionId: questionIdSchema, flagged: z.boolean() })

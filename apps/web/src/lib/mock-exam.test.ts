@@ -4,6 +4,7 @@ import {
   allocateUnitCounts,
   compositeApEstimate,
   devMockCount,
+  mockExamSpec,
   scoreAnswers,
   selectMockQuestions,
   selectMockFrqs,
@@ -12,11 +13,9 @@ import {
 } from './mock-exam';
 import {
   acceptsMockAnswer,
-  beginMockExamSubmit,
   mockExamExpired,
   mockExamTimeWarning,
   remainingMockTime,
-  shouldAutoSubmitMockExam,
   startMockExamClock,
 } from './mock-exam-time';
 
@@ -62,6 +61,23 @@ const scoreCourse: Course = {
 };
 
 describe('mock exam allocation and scoring', () => {
+  it('calculates section counts and total time from the course spec', () => {
+    const full = mockExamSpec(scoreCourse, 'full');
+    const half = mockExamSpec(scoreCourse, 'half');
+    expect(full).toMatchObject({
+      mcqCount: scoreCourse.mockExam.mcqCount,
+      mcqMinutes: scoreCourse.mockExam.minutes,
+      frqCount: scoreCourse.mockExam.frq.count,
+      frqMinutes: scoreCourse.mockExam.frq.minutes,
+      totalMinutes:
+        scoreCourse.mockExam.minutes + scoreCourse.mockExam.frq.minutes,
+    });
+    expect(half).toMatchObject({
+      mcqCount: Math.ceil(scoreCourse.mockExam.mcqCount / 2),
+      frqCount: Math.ceil(scoreCourse.mockExam.frq.count / 2),
+      frqMinutes: Math.ceil(scoreCourse.mockExam.frq.minutes / 2),
+    });
+  });
   it('selects unseen FRQs across units using exam weights first', () => {
     const frqs: Question[] = [
       {
@@ -121,50 +137,6 @@ describe('mock exam allocation and scoring', () => {
     stop();
     vi.advanceTimersByTime(2000);
     expect(elapsed).toHaveLength(3);
-    vi.useRealTimers();
-  });
-  it('starts a timer-driven auto-submit once when the deadline reaches zero', () => {
-    vi.useFakeTimers();
-    const serverNow = new Date('2026-10-05T12:00:00.000Z');
-    vi.setSystemTime(serverNow);
-    const deadline = new Date(serverNow.getTime() + 2000).toISOString();
-    const submitState = { current: false };
-    const submit = vi.fn();
-    const stop = startMockExamClock((elapsed) => {
-      if (
-        shouldAutoSubmitMockExam(
-          deadline,
-          remainingMockTime(deadline, serverNow.toISOString(), elapsed),
-        ) &&
-        beginMockExamSubmit(submitState)
-      ) {
-        submit();
-      }
-    });
-    vi.advanceTimersByTime(5000);
-    stop();
-    expect(submit).toHaveBeenCalledTimes(1);
-    vi.useRealTimers();
-  });
-  it('uses a fresh Section II deadline and auto-submits once at its expiry', () => {
-    vi.useFakeTimers();
-    const sectionOneDeadline = new Date('2026-10-05T12:00:00Z');
-    vi.setSystemTime(sectionOneDeadline);
-    vi.advanceTimersByTime(90 * 60 * 1000);
-    const sectionTwoDeadline = new Date(Date.now() + 70 * 60 * 1000);
-    const submitState = { current: false };
-    vi.advanceTimersByTime(69 * 60 * 1000);
-    expect(remainingMockTime(sectionTwoDeadline, new Date(Date.now()))).toBe(
-      60 * 1000,
-    );
-    vi.advanceTimersByTime(60 * 1000);
-    const remaining = remainingMockTime(
-      sectionTwoDeadline,
-      new Date(Date.now()),
-    );
-    expect(shouldAutoSubmitMockExam(sectionTwoDeadline, remaining)).toBe(true);
-    expect(beginMockExamSubmit(submitState)).toBe(true);
-    expect(beginMockExamSubmit(submitState)).toBe(false);
     vi.useRealTimers();
   });
   it('uses the midpoint of ranges, shares unweighted remainder and rounds allocations to count', () => {
@@ -271,11 +243,6 @@ describe('mock exam allocation and scoring', () => {
   it('does not expire untimed tests', () => {
     expect(mockExamExpired(null, Number.MAX_SAFE_INTEGER)).toBe(false);
     expect(acceptsMockAnswer(null, Number.MAX_SAFE_INTEGER)).toBe(true);
-  });
-  it('auto-submits timed exams at expiry, but leaves untimed exams open', () => {
-    expect(shouldAutoSubmitMockExam('2026-10-05T12:00:00Z', 0)).toBe(true);
-    expect(shouldAutoSubmitMockExam('2026-10-05T12:00:00Z', 1)).toBe(false);
-    expect(shouldAutoSubmitMockExam(null, 0)).toBe(false);
   });
   it('ignores dev question count overrides in production', () => {
     vi.stubEnv('NODE_ENV', 'production');

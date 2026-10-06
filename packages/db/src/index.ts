@@ -192,7 +192,12 @@ export async function backupAndPrune(dir: string, keep = 7): Promise<string> {
 }
 
 export { schema };
-export type { MockExam } from './schema.js';
+export type {
+  FrqMockGrade,
+  FrqMockGradeResult,
+  MockExam,
+  MockExamKind,
+} from './schema.js';
 export * from './curation.js';
 export * from './practice.js';
 export * from './tutor.js';

@@ -38,7 +38,7 @@ async function createExpiredExam(offset: number) {
     questionIds: [question.id],
     minutes: 1,
   });
-  await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!);
+  await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!, 1);
   mockedIdentity.mockResolvedValue(user.email);
   vi.useFakeTimers();
   vi.setSystemTime(new Date(new Date(exam.deadlineAt!).getTime() + 30_001));
@@ -118,7 +118,13 @@ describe('expired mock exam page handling', () => {
       questionIds: [question.id],
       minutes: 1,
     });
-    await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!);
+    await saveMockExamAnswer(
+      user.id,
+      exam.id,
+      question.id,
+      question.answer!,
+      1,
+    );
     await claimMockExam(user.id, exam.id);
     mockedIdentity.mockResolvedValue(user.email);
     const report = await MockExamReportPage({

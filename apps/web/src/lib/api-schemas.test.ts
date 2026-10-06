@@ -16,6 +16,7 @@ describe('shared API request schemas', () => {
         topicId: '1.1',
         questionId: 'biology-1.1-q01',
         answer: 'A',
+        sequence: 1,
       }).success,
     ).toBe(true);
     expect(
@@ -58,12 +59,20 @@ describe('shared API request schemas', () => {
       mockAnswerRequestSchema.safeParse({
         questionId: 'biology-1.1-q01',
         answer: 'A',
+        sequence: 1,
       }).success,
     ).toBe(true);
     expect(
       mockAnswerRequestSchema.safeParse({
         questionId: 'biology-1.1-q01',
         answer: 'a'.repeat(20_001),
+        sequence: 1,
+      }).success,
+    ).toBe(false);
+    expect(
+      mockAnswerRequestSchema.safeParse({
+        questionId: 'biology-1.1-q01',
+        answer: 'A',
       }).success,
     ).toBe(false);
   });

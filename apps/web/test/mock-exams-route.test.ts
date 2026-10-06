@@ -13,7 +13,7 @@ import {
   saveMockExamAnswer,
   topicSummaries,
 } from '@ayc/db';
-import { getQuestions } from '@ayc/content';
+import { getCourse, getQuestionBank, getQuestions } from '@ayc/content';
 import { POST as start } from '../src/app/api/mock-exams/route';
 import { POST as answer } from '../src/app/api/mock-exams/[id]/answers/route';
 import { POST as flag } from '../src/app/api/mock-exams/[id]/flags/route';
@@ -42,17 +42,23 @@ async function started(user: string) {
       true,
     ),
   );
-  return {
-    response,
-    data: (await response.json()) as {
-      id: string;
-      questions: { id: string; options: { key: string }[] }[];
-      answers: Record<string, string>;
-      answerSequences: Record<string, number>;
-      deadlineAt: string;
-      serverNow: string;
-    },
+  const payload = (await response.json()) as { id: string; resumed: boolean };
+  const owner = await ensureUser(user);
+  const exam = await mockExamById(owner.id, payload.id);
+  const course = await getCourse('biology');
+  const bank = course && (await getQuestionBank(course));
+  const data = {
+    id: payload.id,
+    resumed: payload.resumed,
+    questions: (exam?.questionIds ?? []).map((id) => ({
+      id,
+      options: (bank?.byId.get(id)?.options ?? []).map(({ key }) => ({ key })),
+    })),
+    answers: exam?.answers ?? {},
+    answerSequences: exam?.answerSequences ?? {},
+    deadlineAt: exam?.deadlineAt?.toISOString() ?? '',
   };
+  return { response, payload, data };
 }
 
 async function submitAllSections(user: string, id: string) {
@@ -79,10 +85,8 @@ describe('mock exam routes', () => {
     const user = email();
     const first = await started(user);
     expect(first.response.status).toBe(201);
+    expect(first.payload).toEqual({ id: first.data.id, resumed: false });
     expect(first.data.questions).toHaveLength(4);
-    expect(JSON.stringify(first.data)).not.toMatch(
-      /rationale|"answer"|"rubric"/i,
-    );
     const resumed = await started(user);
     expect(resumed.response.status).toBe(200);
     expect(resumed.data.id).toBe(first.data.id);
@@ -91,6 +95,7 @@ describe('mock exam routes', () => {
       request(`/api/mock-exams/${first.data.id}/answers`, user, {
         questionId: item.id,
         answer: item.options[0]!.key,
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: first.data.id }) },
     );
@@ -98,7 +103,6 @@ describe('mock exam routes', () => {
     const resumedWithAnswer = await started(user);
     expect(resumedWithAnswer.data.answers[item.id]).toBe(item.options[0]!.key);
     expect(resumedWithAnswer.data.deadlineAt).toBe(first.data.deadlineAt);
-    expect(Date.parse(resumedWithAnswer.data.serverNow)).toBeGreaterThan(0);
     const submitted = await submitAllSections(user, first.data.id);
     expect(submitted.status).toBe(200);
     const userRecord = await ensureUser(user);
@@ -204,6 +208,7 @@ describe('mock exam routes', () => {
       exam.id,
       question.id,
       question.answer!,
+      1,
     );
     await claimMockExam(userRecord.id, exam.id);
 
@@ -225,6 +230,7 @@ describe('mock exam routes', () => {
       request(`/api/mock-exams/${data.id}/answers`, other, {
         questionId: data.questions[0]!.id,
         answer: 'A',
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: data.id }) },
     );
@@ -235,6 +241,7 @@ describe('mock exam routes', () => {
       request(`/api/mock-exams/${data.id}/answers`, owner, {
         questionId: data.questions[0]!.id,
         answer: data.questions[0]!.options[0]!.key,
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: data.id }) },
     );
@@ -348,6 +355,7 @@ describe('mock exam routes', () => {
       request(`/api/mock-exams/${data.id}/answers`, user, {
         questionId: item.id,
         answer: item.options[0]!.key,
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: data.id }) },
     );
@@ -378,6 +386,7 @@ describe('mock exam routes', () => {
       request(`/api/mock-exams/${data.id}/answers`, user, {
         questionId: data.questions[0]!.id,
         answer: data.questions[0]!.options[0]!.key,
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: data.id }) },
     );
@@ -466,22 +475,24 @@ describe('mock exam routes', () => {
         true,
       ),
     );
-    const payload = (await first.json()) as {
-      id: string;
-      questions: { id: string; options: { key: string }[] }[];
-      answers: Record<string, string>;
-      deadlineAt: string | null;
-    };
+    const payload = (await first.json()) as { id: string; resumed: boolean };
     expect(first.status).toBe(201);
-    expect(payload.questions.every((q) => q.id.startsWith('biology-1.'))).toBe(
-      true,
-    );
-    expect(payload.deadlineAt).toBeNull();
-    const item = payload.questions[0]!;
+    expect(payload.resumed).toBe(false);
+    const owner = await ensureUser(user);
+    const exam = await mockExamById(owner.id, payload.id);
+    const bank = await getQuestionBank((await getCourse('biology'))!);
+    expect(bank).toBeTruthy();
+    if (!bank || !exam) return;
+    const item = bank.byId.get(exam.questionIds[0]!);
+    expect(item?.options).toBeDefined();
+    if (!item?.options) return;
+    expect(item.id.startsWith('biology-1.')).toBe(true);
+    expect(exam.deadlineAt).toBeNull();
     await answer(
       request(`/api/mock-exams/${payload.id}/answers`, user, {
         questionId: item.id,
         answer: item.options[0]!.key,
+        sequence: 1,
       }),
       { params: Promise.resolve({ id: payload.id }) },
     );
@@ -493,15 +504,12 @@ describe('mock exam routes', () => {
         true,
       ),
     );
-    const resumed = (await resumedResponse.json()) as typeof payload & {
-      resumed: boolean;
-    };
+    const resumed = (await resumedResponse.json()) as typeof payload;
     expect(resumedResponse.status).toBe(200);
     expect(resumed.id).toBe(payload.id);
-    expect(resumed.questions.map((q) => q.id)).toEqual(
-      payload.questions.map((q) => q.id),
+    expect(resumed.resumed).toBe(true);
+    expect((await mockExamById(owner.id, payload.id))?.answers[item.id]).toBe(
+      item.options[0]!.key,
     );
-    expect(resumed.answers[item.id]).toBe(item.options[0]!.key);
-    expect(JSON.stringify(resumed)).not.toMatch(/rationale|"answer"|"rubric"/i);
   });
 });

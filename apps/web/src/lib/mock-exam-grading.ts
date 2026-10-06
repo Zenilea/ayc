@@ -29,9 +29,11 @@ export async function gradeMockFrqs(
       if (!id) continue;
       const question = bank.byId.get(id);
       if (!question || question.kind !== 'frq' || !question.rubric) continue;
+      const pending = exam.frqGrades[id];
+      if (pending?.status !== 'pending') continue;
       const answer = exam.frqAnswers[id] ?? '';
       if (!answer.trim()) {
-        await saveFrqMockGrade(exam.userId, exam.id, id, {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
           status: 'graded',
           criteria: question.rubric.map((criterion) => ({
             awarded: 0,
@@ -52,7 +54,7 @@ export async function gradeMockFrqs(
           rubric: question.rubric,
           answer,
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
           status: 'graded',
           criteria: grade.criteria,
           total: grade.total,
@@ -66,7 +68,7 @@ export async function gradeMockFrqs(
           questionId: id,
           error: gradingErrorMessage(error, answer),
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
           status: 'failed',
           error: 'Grading could not be completed.',
         });

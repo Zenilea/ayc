@@ -1,9 +1,14 @@
 import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
-import { mockExams } from './schema.js';
+import {
+  mockExams,
+  type FrqMockGrade,
+  type FrqMockGradeResult,
+  type MockExamKind,
+} from './schema.js';
 
 export type MockExamLength = 'full' | 'half';
-export type MockExamKind = 'mock' | 'unit' | 'challenge';
+export const FRQ_MOCK_GRADE_STALE_AFTER_MS = 180_000;
 export async function activeMockExam(
   userId: string,
   course: string,
@@ -66,6 +71,7 @@ export async function createMockExam(
     length: MockExamLength;
     questionIds: string[];
     minutes: number | null;
+    frqMinutes?: number | null;
     kind?: MockExamKind;
     unit?: number | null;
     frqQuestionIds?: string[];
@@ -90,6 +96,7 @@ export async function createMockExam(
       frqAnswers: {},
       frqAnswerSequences: {},
       frqGrades: {},
+      frqMinutes: input.frqMinutes ?? null,
       total: input.questionIds.length,
       startedAt,
       deadlineAt:
@@ -102,18 +109,27 @@ export async function createMockExam(
 }
 
 /** Lock Section I and start Section II once, even when timer and click race. */
-export async function startFrqSection(
-  userId: string,
-  id: string,
-  minutes: number,
-  db?: AycDb,
-) {
+export async function startFrqSection(userId: string, id: string, db?: AycDb) {
   const database = db ?? (await getDb());
+  const [exam] = await database
+    .select({ frqMinutes: mockExams.frqMinutes })
+    .from(mockExams)
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        eq(mockExams.kind, 'mock'),
+        eq(mockExams.section, 'mcq'),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .limit(1);
+  if (!exam?.frqMinutes) return undefined;
   const [row] = await database
     .update(mockExams)
     .set({
       section: 'frq',
-      frqDeadlineAt: new Date(Date.now() + minutes * 60_000),
+      frqDeadlineAt: new Date(Date.now() + exam.frqMinutes * 60_000),
     })
     .where(
       and(
@@ -162,7 +178,8 @@ export async function saveFrqMockGrade(
   userId: string,
   id: string,
   questionId: string,
-  grade: (typeof mockExams.$inferSelect)['frqGrades'][string],
+  pendingAt: string,
+  grade: FrqMockGradeResult,
   db?: AycDb,
 ) {
   const database = db ?? (await getDb());
@@ -170,43 +187,20 @@ export async function saveFrqMockGrade(
   const [row] = await database
     .update(mockExams)
     .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
-    .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
-    .returning();
-  return row;
-}
-
-export async function markFrqMockGradesPending(
-  userId: string,
-  id: string,
-  questionIds: string[],
-  pendingAt = new Date().toISOString(),
-  db?: AycDb,
-) {
-  if (questionIds.length === 0) return undefined;
-  const database = db ?? (await getDb());
-  const pending = Object.fromEntries(
-    questionIds.map((questionId) => [
-      questionId,
-      { status: 'pending', pendingAt },
-    ]),
-  );
-  const [row] = await database
-    .update(mockExams)
-    .set({
-      frqGrades: sql`${mockExams.frqGrades} || ${JSON.stringify(pending)}::jsonb`,
-    })
     .where(
       and(
         eq(mockExams.id, id),
         eq(mockExams.userId, userId),
         isNotNull(mockExams.submittedAt),
+        sql`${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'`,
+        sql`${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'] = ${pendingAt}`,
       ),
     )
     .returning();
   return row;
 }
 
-/** Atomically claims failed or stale grading work so concurrent retries cannot reroll it. */
+/** Claims only failed or stale work; the pendingAt token fences off old workers. */
 export async function claimFrqMockGradeRetry(
   userId: string,
   id: string,
@@ -231,7 +225,7 @@ export async function claimFrqMockGradeRetry(
           OR ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
           OR (
             ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'
-            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${new Date(now.getTime() - 180_000)}
+            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${new Date(now.getTime() - FRQ_MOCK_GRADE_STALE_AFTER_MS)}
           )
         )`,
       ),
@@ -244,23 +238,17 @@ export async function saveMockExamAnswer(
   id: string,
   questionId: string,
   answer: string,
-  sequenceOrDb?: number | AycDb,
+  sequence: number,
   db?: AycDb,
 ) {
-  const sequence = typeof sequenceOrDb === 'number' ? sequenceOrDb : undefined;
-  const database =
-    (typeof sequenceOrDb === 'number' ? db : sequenceOrDb) ?? (await getDb());
+  const database = db ?? (await getDb());
   const patch = JSON.stringify({ [questionId]: answer });
   const sequencePatch = JSON.stringify({ [questionId]: sequence });
   const [row] = await database
     .update(mockExams)
     .set({
       answers: sql`${mockExams.answers} || ${patch}::jsonb`,
-      ...(sequence === undefined
-        ? {}
-        : {
-            answerSequences: sql`${mockExams.answerSequences} || ${sequencePatch}::jsonb`,
-          }),
+      answerSequences: sql`${mockExams.answerSequences} || ${sequencePatch}::jsonb`,
     })
     .where(
       and(
@@ -268,11 +256,7 @@ export async function saveMockExamAnswer(
         eq(mockExams.userId, userId),
         eq(mockExams.section, 'mcq'),
         isNull(mockExams.submittedAt),
-        ...(sequence === undefined
-          ? []
-          : [
-              sql`coalesce((${mockExams.answerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
-            ]),
+        sql`coalesce((${mockExams.answerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
       ),
     )
     .returning();
@@ -310,6 +294,55 @@ export async function claimMockExam(userId: string, id: string, db?: AycDb) {
   const [row] = await database
     .update(mockExams)
     .set({ submittedAt: new Date() })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
+  return row;
+}
+
+export async function lockOpenMockExam(userId: string, id: string, db: AycDb) {
+  const [row] = await db
+    .select()
+    .from(mockExams)
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .for('update')
+    .limit(1);
+  return row;
+}
+
+/** Saves the result and retry tokens while closing the locked exam row. */
+export async function finishLockedMockExam(
+  userId: string,
+  id: string,
+  correct: number,
+  frqQuestionIds: string[],
+  pendingAt: string,
+  db: AycDb,
+) {
+  const frqGrades: Record<string, FrqMockGrade> = Object.fromEntries(
+    frqQuestionIds.map((questionId) => [
+      questionId,
+      { status: 'pending', pendingAt },
+    ]),
+  );
+  const [row] = await db
+    .update(mockExams)
+    .set({
+      submittedAt: new Date(),
+      correct,
+      frqGrades,
+    })
     .where(
       and(
         eq(mockExams.id, id),

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   createMockExam,
+  claimFrqMockGradeRetry,
   ensureUser,
   mockExamById,
   saveFrqMockAnswer,
@@ -8,6 +9,7 @@ import {
 } from '@ayc/db';
 import { getQuestionBank, getCourse } from '@ayc/content';
 import { gradeMockFrqs } from './mock-exam-grading';
+import { finishMockExam } from './mock-exam-submit';
 
 describe('mock exam FRQ grading', () => {
   it('scores an empty response as zero without invoking the grader', async () => {
@@ -25,9 +27,17 @@ describe('mock exam FRQ grading', () => {
       questionIds: [],
       frqQuestionIds: [question!.id],
       minutes: null,
+      frqMinutes: 90,
     });
+    await startFrqSection(user.id, exam.id);
+    await finishMockExam(user.id, exam);
     const grader = vi.fn();
-    await gradeMockFrqs(exam, undefined, grader);
+    const submitted = await mockExamById(user.id, exam.id);
+    expect(submitted?.frqGrades[question!.id]).toMatchObject({
+      status: 'pending',
+      pendingAt: expect.any(String),
+    });
+    await gradeMockFrqs(submitted!, undefined, grader);
     expect(grader).not.toHaveBeenCalled();
     expect(
       (await mockExamById(user.id, exam.id))?.frqGrades[question!.id],
@@ -52,8 +62,9 @@ describe('mock exam FRQ grading', () => {
       questionIds: [],
       frqQuestionIds: [question!.id],
       minutes: null,
+      frqMinutes: 90,
     });
-    await startFrqSection(user.id, exam.id, 90);
+    await startFrqSection(user.id, exam.id);
     await saveFrqMockAnswer(
       user.id,
       exam.id,
@@ -61,6 +72,7 @@ describe('mock exam FRQ grading', () => {
       'A developed answer.',
       1,
     );
+    await finishMockExam(user.id, exam);
     const stored = await mockExamById(user.id, exam.id);
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
@@ -80,7 +92,12 @@ describe('mock exam FRQ grading', () => {
       status: 'failed',
     });
 
-    await gradeMockFrqs(stored!, question!.id, async () => ({
+    const retried = await claimFrqMockGradeRetry(
+      user.id,
+      exam.id,
+      question!.id,
+    );
+    await gradeMockFrqs(retried!, question!.id, async () => ({
       criteria: question!.rubric!.map((criterion) => ({
         awarded: 0,
         max: criterion.points,
