@@ -1,13 +1,16 @@
 import type { Question, Stimulus } from '@ayc/content';
+import { mockExamOptions } from '@/lib/mock-exam';
 import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
 
 export function MockExamQuestionReview({
   questionIds,
+  examId,
   answers,
   byId,
   stimuli,
 }: {
   questionIds: string[];
+  examId: string;
   answers: Record<string, string>;
   byId: Map<string, Question>;
   stimuli: Stimulus[];
@@ -22,6 +25,11 @@ export function MockExamQuestionReview({
           const question = byId.get(id);
           if (!question || question.kind !== 'mcq') return null;
           const selected = answers[id];
+          const options = mockExamOptions(question, examId);
+          const displayLetter = (key: string) => {
+            const index = options.findIndex((option) => option.key === key);
+            return String.fromCharCode(65 + index);
+          };
           const resultTone =
             selected === question.answer
               ? 'text-[var(--color-success)]'
@@ -52,21 +60,19 @@ export function MockExamQuestionReview({
               <p className="mt-3">
                 Your answer:{' '}
                 {selected
-                  ? `${selected}. ${question.options.find((option) => option.key === selected)?.text}`
+                  ? `${displayLetter(selected)}. ${options.find((option) => option.key === selected)?.text}`
                   : 'Unanswered'}
               </p>
               <p className="mt-1">
-                Answer: {question.answer}.{' '}
-                {
-                  question.options.find(
-                    (option) => option.key === question.answer,
-                  )?.text
-                }
+                Answer: {displayLetter(question.answer)}.{' '}
+                {options.find((option) => option.key === question.answer)?.text}
               </p>
               <ul className="mt-3 space-y-2 text-sm text-muted">
-                {question.options.map((option) => (
+                {options.map((option, optionIndex) => (
                   <li key={option.key}>
-                    <span className="font-semibold">{option.key}:</span>{' '}
+                    <span className="font-semibold">
+                      {String.fromCharCode(65 + optionIndex)}:
+                    </span>{' '}
                     {option.rationale}
                   </li>
                 ))}

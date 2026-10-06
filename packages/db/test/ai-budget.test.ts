@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { ensureUser, getDb, reserveAiBudget, schema } from '../src/index.js';
+import { eq } from 'drizzle-orm';
+import {
+  ensureUser,
+  getDb,
+  refundAiBudget,
+  reserveAiBudget,
+  schema,
+} from '../src/index.js';
 
 afterEach(async () => {
   const db = await getDb();
@@ -32,5 +39,34 @@ describe('AI usage budget', () => {
         new Date(now.getTime() + 24 * 60 * 60 * 1000 + 1),
       ),
     ).toBe(true);
+  });
+
+  it('refunds the reservation window and leaves a newer window untouched', async () => {
+    const user = await ensureUser(`budget-refund-${crypto.randomUUID()}@local`);
+    const started = new Date('2026-10-06T12:00:00.000Z');
+    expect(await reserveAiBudget(user.id, 'grade', 3, started)).toBe(true);
+    await refundAiBudget(
+      user.id,
+      'grade',
+      new Date(started.getTime() + 60_000),
+      1,
+    );
+    const [afterRefund] = await (
+      await getDb()
+    )
+      .select()
+      .from(schema.aiUsageBudgets)
+      .where(eq(schema.aiUsageBudgets.userId, user.id));
+    expect(afterRefund?.used).toBe(2);
+    const nextWindow = new Date(started.getTime() + 24 * 60 * 60 * 1000 + 1);
+    expect(await reserveAiBudget(user.id, 'grade', 1, nextWindow)).toBe(true);
+    await refundAiBudget(user.id, 'grade', started, 1);
+    const [afterRolloverRefund] = await (
+      await getDb()
+    )
+      .select()
+      .from(schema.aiUsageBudgets)
+      .where(eq(schema.aiUsageBudgets.userId, user.id));
+    expect(afterRolloverRefund?.used).toBe(1);
   });
 });

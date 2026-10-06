@@ -1,5 +1,7 @@
 import {
   AI_BUDGET_LIMIT_MESSAGES,
+  aiBudgetResetAt,
+  refundAiBudget,
   reserveAiBudget,
   saveFrqMockGrade,
   type MockExam,
@@ -29,38 +31,65 @@ export async function gradeMockFrqs(
   const bank = await loadMockBank(exam.course);
   if (!bank) return;
   const questionIds = onlyId ? [onlyId] : exam.frqQuestionIds;
+  const candidates: {
+    id: string;
+    question: Extract<(typeof bank.all)[number], { kind: 'frq' }>;
+    pendingAt: string;
+    answer: string;
+  }[] = [];
+  for (const id of questionIds) {
+    const question = bank.byId.get(id);
+    if (!question || question.kind !== 'frq') continue;
+    const pending = exam.frqGrades[id];
+    if (pending?.status !== 'pending') continue;
+    const answer = exam.frqAnswers[id] ?? '';
+    if (answer.trim()) {
+      candidates.push({ id, question, pendingAt: pending.pendingAt, answer });
+      continue;
+    }
+    await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
+      status: 'graded',
+      criteria: question.rubric.map((criterion) => ({
+        awarded: 0,
+        max: criterion.points,
+        feedback: 'No answer was submitted for this question.',
+      })),
+      total: 0,
+      max: question.rubric.reduce((sum, item) => sum + item.points, 0),
+      summary: 'No answer was submitted for this question.',
+      model: 'none',
+    });
+  }
+  if (candidates.length === 0) return;
+  const reservedAt = now;
+  if (
+    !(await reserveAiBudget(
+      exam.userId,
+      'grade',
+      candidates.length,
+      reservedAt,
+    ))
+  ) {
+    const resetAt = await aiBudgetResetAt(exam.userId, 'grade');
+    const message = resetAt
+      ? `Daily grading limit reached. It resets at ${resetAt.toISOString()}.`
+      : DAILY_GRADING_LIMIT_MESSAGE;
+    await Promise.all(
+      candidates.map(({ id, pendingAt }) =>
+        saveFrqMockGrade(exam.userId, exam.id, id, pendingAt, {
+          status: 'failed',
+          error: message,
+        }),
+      ),
+    );
+    return;
+  }
   let next = 0;
   const worker = async () => {
-    while (next < questionIds.length) {
-      const id = questionIds[next++];
-      if (!id) continue;
-      const question = bank.byId.get(id);
-      if (!question || question.kind !== 'frq') continue;
-      const pending = exam.frqGrades[id];
-      if (pending?.status !== 'pending') continue;
-      const answer = exam.frqAnswers[id] ?? '';
-      if (!answer.trim()) {
-        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
-          status: 'graded',
-          criteria: question.rubric.map((criterion) => ({
-            awarded: 0,
-            max: criterion.points,
-            feedback: 'No answer was submitted for this question.',
-          })),
-          total: 0,
-          max: question.rubric.reduce((sum, item) => sum + item.points, 0),
-          summary: 'No answer was submitted for this question.',
-          model: 'none',
-        });
-        continue;
-      }
-      if (!(await reserveAiBudget(exam.userId, 'grade', 1, now))) {
-        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
-          status: 'failed',
-          error: DAILY_GRADING_LIMIT_MESSAGE,
-        });
-        continue;
-      }
+    while (next < candidates.length) {
+      const candidate = candidates[next++];
+      if (!candidate) continue;
+      const { id, question, pendingAt, answer } = candidate;
       try {
         const grade = await grader({
           course: bank.course.title,
@@ -68,7 +97,7 @@ export async function gradeMockFrqs(
           rubric: question.rubric,
           answer,
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pendingAt, {
           status: 'graded',
           criteria: grade.criteria,
           total: grade.total,
@@ -77,12 +106,13 @@ export async function gradeMockFrqs(
           model: grade.model,
         });
       } catch (error) {
+        await refundAiBudget(exam.userId, 'grade', reservedAt);
         console.warn('Mock exam FRQ grading failed', {
           examId: exam.id,
           questionId: id,
           error: gradingErrorMessage(error, answer),
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, pending.pendingAt, {
+        await saveFrqMockGrade(exam.userId, exam.id, id, pendingAt, {
           status: 'failed',
           error: 'Grading could not be completed.',
         });
@@ -91,7 +121,7 @@ export async function gradeMockFrqs(
   };
   await Promise.all(
     Array.from(
-      { length: Math.min(MAX_GRADING_CONCURRENCY, questionIds.length) },
+      { length: Math.min(MAX_GRADING_CONCURRENCY, candidates.length) },
       worker,
     ),
   );

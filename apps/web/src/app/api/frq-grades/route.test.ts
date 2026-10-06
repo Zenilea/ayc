@@ -1,8 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { ensureUser, getDb, recordAttempt, schema } from '@ayc/db';
+import {
+  ensureUser,
+  getDb,
+  recordAttempt,
+  reserveAiBudget,
+  schema,
+} from '@ayc/db';
 import { getQuestionBank, getCourse } from '@ayc/content';
 import { POST } from './route';
+import { gradeFrq, GraderConfigurationError } from '@/lib/grading';
 
 vi.mock('@/lib/grading', () => ({
   gradeFrq: vi.fn(async () => ({
@@ -28,6 +35,38 @@ afterEach(async () => {
 });
 
 describe('practice FRQ grading budget', () => {
+  it('refunds the reservation when grader configuration fails', async () => {
+    const userEmail = `grade-refund-${crypto.randomUUID()}@e2e.test`;
+    const user = await ensureUser(userEmail);
+    const course = await getCourse('biology');
+    const bank = course && (await getQuestionBank(course));
+    const question = bank?.all.find((item) => item.kind === 'frq');
+    expect(question).toBeTruthy();
+    const attempt = await recordAttempt({
+      userId: user.id,
+      course: 'biology',
+      topicId: question!.topicId,
+      questionId: question!.id,
+      answer: 'A complete student response.',
+    });
+    vi.mocked(gradeFrq).mockRejectedValueOnce(
+      new GraderConfigurationError('Grading is not configured.'),
+    );
+    const response = await POST(
+      new NextRequest('http://localhost/api/frq-grades', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-ayc-dev-user': userEmail,
+        },
+        body: JSON.stringify({ attemptId: attempt.id }),
+      }),
+    );
+    expect(response.status).toBe(503);
+    const retry = await reserveAiBudget(user.id, 'grade', 40);
+    expect(retry).toBe(true);
+  });
+
   it('accepts exactly 40 of 41 concurrent grading requests', async () => {
     const userEmail = `grade-cap-${crypto.randomUUID()}@e2e.test`;
     const user = await ensureUser(userEmail);

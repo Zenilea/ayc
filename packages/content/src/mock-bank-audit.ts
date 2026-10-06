@@ -1,11 +1,5 @@
 import type { Course, Question } from './schema';
-
-const requiredStimulusSets: Record<string, number> = {
-  biology: 4,
-  'physics-1': 3,
-  psychology: 4,
-  'calculus-bc': 0,
-};
+import { mockStimulusPolicy } from './mock-stimulus-policy';
 
 export type MockBankAudit = {
   distinctFullMocks: number;
@@ -96,12 +90,14 @@ export function auditMockBank(
   const stimulusSets = [...groupedStimuli]
     .filter(([, size]) => size > 1)
     .map(([id, size]) => ({ id, size }));
+  const sharedStimulusIds = new Set(stimulusSets.map((set) => set.id));
   const invalidStimulusSets = [...groupedStimuli]
     .filter(([, size]) =>
       course.slug === 'calculus-bc' ? size > 1 : size < 2 || size > 5,
     )
     .map(([id, size]) => ({ id, size }));
-  const requiredSetCount = requiredStimulusSets[course.slug] ?? 0;
+  const stimulusPolicy = mockStimulusPolicy(course.slug);
+  const requiredSetCount = stimulusPolicy.minSets;
   const stimulusSetShortage = stimulusSets.length < requiredSetCount;
   const minimumSetItems = stimulusSets
     .slice(0, requiredSetCount)
@@ -110,9 +106,11 @@ export function auditMockBank(
     (sum, part) => sum + part.questionCount,
     0,
   );
-  const discreteNeed = fullMcqCount - minimumSetItems;
+  const cappedSetItems = Math.floor(fullMcqCount * stimulusPolicy.maxSetShare);
+  const discreteNeed = fullMcqCount - Math.min(minimumSetItems, cappedSetItems);
   const discreteCount = calculatorMcqs.filter(
-    (question) => !question.stimulusId,
+    (question) =>
+      !question.stimulusId || !sharedStimulusIds.has(question.stimulusId),
   ).length;
   const discreteItemShortage = discreteCount < discreteNeed;
 

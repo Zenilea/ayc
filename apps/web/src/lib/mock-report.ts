@@ -15,6 +15,15 @@ export function formatDuration(milliseconds: number): string {
   return `${minutesPart} min ${secondsPart} s`;
 }
 
+export function mcqPartScoreCopy(
+  answered: number,
+  total: number,
+  correct: number,
+): string {
+  if (answered === 0) return `0 of ${total} answered`;
+  return `${answered} of ${total} answered, ${correct} correct`;
+}
+
 type QuestionResult = { answered: boolean; correct: boolean };
 type Accuracy = { correct: number; total: number; answered: number };
 

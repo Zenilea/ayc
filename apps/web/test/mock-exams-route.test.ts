@@ -119,12 +119,18 @@ async function started(user: string) {
 async function submitAllSections(user: string, id: string) {
   const params = { params: Promise.resolve({ id }) };
   const first = await submit(
-    request(`/api/mock-exams/${id}/submit`, user, { section: 'mcq' }),
+    request(`/api/mock-exams/${id}/submit`, user, {
+      section: 'mcq',
+      partIndex: 0,
+    }),
     params,
   );
   expect(first.status).toBe(200);
   const second = await submit(
-    request(`/api/mock-exams/${id}/submit`, user, { section: 'frq' }),
+    request(`/api/mock-exams/${id}/submit`, user, {
+      section: 'frq',
+      partIndex: 1,
+    }),
     params,
   );
   expect(second.status).toBe(200);
@@ -213,7 +219,10 @@ describe('mock exam routes', () => {
     const { data } = await started(user);
     const mcq = data.questions[0]!;
     const firstSection = await submit(
-      request(`/api/mock-exams/${data.id}/submit`, user, { section: 'mcq' }),
+      request(`/api/mock-exams/${data.id}/submit`, user, {
+        section: 'mcq',
+        partIndex: 0,
+      }),
       { params: Promise.resolve({ id: data.id }) },
     );
     expect(firstSection.status).toBe(200);
@@ -268,7 +277,9 @@ describe('mock exam routes', () => {
     await markMockExamSubmitted(userRecord.id, exam.id);
 
     const response = await submit(
-      request(`/api/mock-exams/${exam.id}/submit`, userEmail, {}),
+      request(`/api/mock-exams/${exam.id}/submit`, userEmail, {
+        partIndex: 0,
+      }),
       { params: Promise.resolve({ id: exam.id }) },
     );
 
@@ -302,7 +313,7 @@ describe('mock exam routes', () => {
     );
     expect(late.status).toBe(400);
     const hidden = await submit(
-      request(`/api/mock-exams/${data.id}/submit`, other, {}),
+      request(`/api/mock-exams/${data.id}/submit`, other, { partIndex: 0 }),
       { params: Promise.resolve({ id: data.id }) },
     );
     expect(hidden.status).toBe(404);
@@ -416,15 +427,26 @@ describe('mock exam routes', () => {
     );
     expect(saved.status).toBe(200);
     await submit(
-      request(`/api/mock-exams/${data.id}/submit`, user, { section: 'mcq' }),
+      request(`/api/mock-exams/${data.id}/submit`, user, {
+        section: 'mcq',
+        partIndex: 0,
+      }),
       { params: Promise.resolve({ id: data.id }) },
     );
     const submitBoth = () =>
-      submit(request(`/api/mock-exams/${data.id}/submit`, user, {}), {
-        params: Promise.resolve({ id: data.id }),
-      });
+      submit(
+        request(`/api/mock-exams/${data.id}/submit`, user, {
+          section: 'frq',
+          partIndex: 1,
+        }),
+        {
+          params: Promise.resolve({ id: data.id }),
+        },
+      );
     const responses = await Promise.all([submitBoth(), submitBoth()]);
-    expect(responses.every((response) => response.status === 200)).toBe(true);
+    expect(responses.map((response) => response.status).sort()).toEqual([
+      200, 409,
+    ]);
     const userRecord = await ensureUser(user);
     expect(
       (await topicSummaries(userRecord.id, 'biology')).reduce(

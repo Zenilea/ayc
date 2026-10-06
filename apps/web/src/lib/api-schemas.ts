@@ -83,6 +83,7 @@ export const mockExamStartResponseSchema = z.object({
 export const mockExamSubmitResponseSchema = z.object({
   submitted: z.boolean().optional(),
   section: z.string().optional(),
+  partIndex: z.number().int().nonnegative().optional(),
 });
 export const videoMetadataResponseSchema = z.object({
   title: z.string().optional(),
@@ -150,7 +151,10 @@ export const mockExamFlagRequestSchema = z
   .object({ questionId: questionIdSchema, flagged: z.boolean() })
   .strict();
 export const mockExamSubmitRequestSchema = z
-  .object({ section: z.enum(['mcq', 'frq']).optional() })
+  .object({
+    section: z.enum(['mcq', 'frq']).optional(),
+    partIndex: z.number().int().nonnegative(),
+  })
   .strict();
 export const mockExamGradeRetryRequestSchema = z
   .object({ questionId: z.string().min(1).max(200) })

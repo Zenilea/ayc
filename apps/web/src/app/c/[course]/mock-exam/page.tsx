@@ -12,7 +12,13 @@ import {
   scoreAnswers,
   mockExamSpec,
 } from '@/lib/mock-exam';
-import { advanceExpiredSection } from '@/lib/mock-exam-sections';
+import {
+  advanceExpiredSection,
+  hasNextMockExamPart,
+  nextMockExamPart,
+  nextSectionPartIndex,
+  sectionPartIndex,
+} from '@/lib/mock-exam-sections';
 import {
   MockExamLauncher,
   PracticeTestLauncher,
@@ -121,25 +127,24 @@ export default async function MockExamPage({
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
   if (active) {
-    const activePlanPart = active.examPlan?.[active.partIndex];
+    const activePlanPart = active.examPlan[active.partIndex];
     const activeQuestionIds = activePlanPart?.questionIds ?? active.questionIds;
     const activeFrqIds = activePlanPart?.questionIds ?? active.frqQuestionIds;
     const sectionParts =
       active.section === 'frq'
         ? course.mockExam.sectionII.parts
         : course.mockExam.sectionI.parts;
-    const sectionPartIndex =
-      active.section === 'frq'
-        ? Math.max(0, active.partIndex - course.mockExam.sectionI.parts.length)
-        : active.partIndex;
-    const nextPlanPart = active.examPlan?.[active.partIndex + 1];
-    const nextSectionPartIndex =
-      active.section === 'frq'
-        ? Math.max(
-            0,
-            active.partIndex + 1 - course.mockExam.sectionI.parts.length,
-          )
-        : active.partIndex + 1;
+    const nextPlanPart = nextMockExamPart(active);
+    const currentPartIndex = sectionPartIndex(
+      active.partIndex,
+      active.section,
+      course.mockExam.sectionI.parts.length,
+    );
+    const nextPartIndex = nextSectionPartIndex(
+      active.partIndex,
+      active.section,
+      course.mockExam.sectionI.parts.length,
+    );
     return (
       <div className={`course-${slug}`}>
         <Breadcrumbs items={mockExamCrumbs(course, kind, unitNumber)} />
@@ -157,6 +162,7 @@ export default async function MockExamPage({
             kind: active.kind,
             questions: safeExamPayload(
               activeQuestionIds,
+              active.id,
               bank.byId,
               bank.stimuli,
             ),
@@ -173,20 +179,21 @@ export default async function MockExamPage({
             serverNow: new Date().toISOString(),
             partLabel:
               active.section === 'frq'
-                ? examPartLabel(sectionParts, sectionPartIndex, 'Section II')
-                : examPartLabel(sectionParts, sectionPartIndex, 'Section I'),
-            hasNextPart: Boolean(nextPlanPart),
+                ? examPartLabel(sectionParts, currentPartIndex, 'Section II')
+                : examPartLabel(sectionParts, currentPartIndex, 'Section I'),
+            partIndex: active.partIndex,
+            hasNextPart: hasNextMockExamPart(active),
             hasNextInSection: nextPlanPart?.section === active.section,
             nextPartLabel: nextPlanPart
               ? nextPlanPart.section === 'frq'
                 ? examPartLabel(
                     course.mockExam.sectionII.parts,
-                    nextSectionPartIndex,
+                    nextPartIndex,
                     'Section II',
                   )
                 : examPartLabel(
                     course.mockExam.sectionI.parts,
-                    nextSectionPartIndex,
+                    nextPartIndex,
                     'Section I',
                   )
               : undefined,

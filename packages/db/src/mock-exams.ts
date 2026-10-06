@@ -8,6 +8,52 @@ import {
 } from './schema.js';
 
 export type MockExamLength = 'full' | 'half';
+export type MockExamWithPlan = Omit<
+  import('./schema.js').MockExam,
+  'examPlan'
+> & { examPlan: NonNullable<import('./schema.js').MockExam['examPlan']> };
+
+/** Convert pre-0015 rows into the section plan they already represented. */
+export function parseMockExamPlan(
+  exam: import('./schema.js').MockExam,
+): MockExamWithPlan {
+  if (exam.examPlan) return exam as MockExamWithPlan;
+  if (exam.kind !== 'mock') return { ...exam, examPlan: [] };
+  const examPlan =
+    exam.section === 'frq'
+      ? [
+          {
+            section: 'frq' as const,
+            id: 'section-ii',
+            minutes: exam.frqMinutes ?? 0,
+            questionIds: exam.frqQuestionIds,
+          },
+        ]
+      : [
+          {
+            section: 'mcq' as const,
+            id: 'section-i',
+            minutes: exam.deadlineAt
+              ? Math.max(
+                  0,
+                  Math.round(
+                    (exam.deadlineAt.getTime() - exam.startedAt.getTime()) /
+                      60_000,
+                  ),
+                )
+              : 0,
+            questionIds: exam.questionIds,
+          },
+          {
+            section: 'frq' as const,
+            id: 'section-ii',
+            minutes: exam.frqMinutes ?? 0,
+            questionIds: exam.frqQuestionIds,
+          },
+        ];
+  return { ...exam, examPlan };
+}
+
 export const FRQ_MOCK_GRADE_STALE_AFTER_MS = 180_000;
 export async function activeMockExam(
   userId: string,
@@ -34,7 +80,7 @@ export async function activeMockExam(
     )
     .orderBy(desc(mockExams.startedAt))
     .limit(1);
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 export async function mockExamById(userId: string, id: string, db?: AycDb) {
   const database = db ?? (await getDb());
@@ -43,7 +89,7 @@ export async function mockExamById(userId: string, id: string, db?: AycDb) {
     .from(mockExams)
     .where(and(eq(mockExams.userId, userId), eq(mockExams.id, id)))
     .limit(1);
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 export async function listMockExams(
   userId: string,
@@ -52,7 +98,7 @@ export async function listMockExams(
   kind?: MockExamKind,
 ) {
   const database = db ?? (await getDb());
-  return database
+  const rows = await database
     .select()
     .from(mockExams)
     .where(
@@ -63,6 +109,7 @@ export async function listMockExams(
       ),
     )
     .orderBy(desc(mockExams.startedAt));
+  return rows.map(parseMockExamPlan);
 }
 export async function createMockExam(
   input: {
@@ -107,18 +154,23 @@ export async function createMockExam(
           : new Date(startedAt.getTime() + input.minutes * 60_000),
     })
     .returning();
-  return row!;
+  return parseMockExamPlan(row!);
 }
 
 /** Atomically lock the current part and start the next part's own timer. */
 export async function advanceMockExamPart(
-  exam: import('./schema.js').MockExam,
+  exam: MockExamWithPlan,
+  expectedPartIndex = exam.partIndex,
   db?: AycDb,
 ) {
   const plan = exam.examPlan;
-  if (!plan || exam.partIndex + 1 >= plan.length) return undefined;
+  if (
+    expectedPartIndex !== exam.partIndex ||
+    expectedPartIndex + 1 >= plan.length
+  )
+    return undefined;
   const database = db ?? (await getDb());
-  const nextIndex = exam.partIndex + 1;
+  const nextIndex = expectedPartIndex + 1;
   const next = plan[nextIndex]!;
   const deadline = new Date(Date.now() + next.minutes * 60_000);
   const [row] = await database
@@ -134,12 +186,12 @@ export async function advanceMockExamPart(
       and(
         eq(mockExams.id, exam.id),
         eq(mockExams.userId, exam.userId),
-        eq(mockExams.partIndex, exam.partIndex),
+        eq(mockExams.partIndex, expectedPartIndex),
         isNull(mockExams.submittedAt),
       ),
     )
     .returning();
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 
 /** Lock Section I and start Section II once, even when timer and click race. */
@@ -175,7 +227,7 @@ export async function startFrqSection(userId: string, id: string, db?: AycDb) {
       ),
     )
     .returning();
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 
 export async function saveFrqMockAnswer(
@@ -344,7 +396,7 @@ export async function lockOpenMockExam(userId: string, id: string, db: AycDb) {
     )
     .for('update')
     .limit(1);
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 
 /** Saves the result and retry tokens while closing the locked exam row. */
@@ -377,7 +429,7 @@ export async function finishLockedMockExam(
       ),
     )
     .returning();
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }
 
 /** Store the score after the winning submit request has recorded each answer. */
@@ -393,5 +445,5 @@ export async function saveMockExamScore(
     .set({ correct })
     .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
     .returning();
-  return row;
+  return row ? parseMockExamPlan(row) : undefined;
 }

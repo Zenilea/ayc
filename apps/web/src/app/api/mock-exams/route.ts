@@ -1,5 +1,5 @@
 import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
-import { unitOf } from '@ayc/content';
+import { mockStimulusPolicy, unitOf } from '@ayc/content';
 import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
@@ -14,7 +14,10 @@ import {
   unseenQuestionIds,
 } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
-import { advanceExpiredSection } from '@/lib/mock-exam-sections';
+import {
+  advanceExpiredSection,
+  hasNextMockExamPart,
+} from '@/lib/mock-exam-sections';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
 import {
   mockExamCreateRequestSchema,
@@ -52,14 +55,18 @@ export async function POST(request: Request) {
   if (current && mockExamExpired(currentDeadline)) {
     if (
       current.kind === 'mock' &&
-      (current.examPlan
-        ? current.partIndex + 1 < current.examPlan.length
+      (current.examPlan.length > 0
+        ? hasNextMockExamPart(current)
         : current.section === 'mcq')
     ) {
       await advanceExpiredSection(current);
     } else {
       const result = await finishMockExam(user.id, current);
-      if (!('error' in result) && result.exam.frqQuestionIds.length > 0)
+      if (
+        !('error' in result) &&
+        !('duplicate' in result) &&
+        result.exam.frqQuestionIds.length > 0
+      )
         after(() => gradeMockFrqs(result.exam));
     }
     current = await activeMockExam(user.id, course, db, scope);
@@ -104,6 +111,7 @@ export async function POST(request: Request) {
                 part.calculator,
                 seen,
                 random,
+                mockStimulusPolicy(course).maxSetShare,
               )
             : [],
         )
