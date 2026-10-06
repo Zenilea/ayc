@@ -665,7 +665,10 @@ function FrqItem({
               >
                 AI grade
               </h3>
-              <p className="mt-1 text-sm font-bold">
+              <p
+                data-testid="ai-grade-total"
+                className="mt-1 text-sm font-bold"
+              >
                 {grade.total} of {grade.max} points
               </p>
               <ul className="mt-3 space-y-3">

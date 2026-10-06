@@ -131,7 +131,8 @@ export async function POST(request: NextRequest) {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: Event) => {
-        if (!abort.signal.aborted) controller.enqueue(frame(event));
+        if (abort.signal.aborted || event.type === 'done') return;
+        controller.enqueue(frame(event));
       };
       try {
         const result = await runTutorLoop({

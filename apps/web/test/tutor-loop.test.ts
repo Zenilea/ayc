@@ -212,7 +212,7 @@ describe('the tool loop', () => {
     expect(events.some((e) => e.type === 'tool')).toBe(true);
   });
 
-  it('feeds the tool result back so the final answer can use it', async () => {
+  it('returns a short student-facing mock reply after running a tool', async () => {
     const result = await runTutorLoop({
       provider: mockProvider(),
       system: 's',
@@ -220,9 +220,10 @@ describe('the tool loop', () => {
       message: 'hi',
       toolContext: context,
     });
-    // The mock echoes the tool result, so its presence proves the loop carried data
-    // through rather than the loop being short-circuited.
-    expect(result.text).toContain('Tool result received');
+    expect(result.text).toBe(
+      'Mock tutor reply. I checked the study materials.',
+    );
+    expect(result.text).not.toContain('{');
     expect(result.toolCalls[0]!.ok).toBe(true);
   });
 

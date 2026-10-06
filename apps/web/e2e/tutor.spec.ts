@@ -6,6 +6,13 @@ test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'tutor@e2e.test' } });
 
 const topicUrl = '/c/psychology/u/1/t/1.1';
 
+function visibleMockReplies(page: import('@playwright/test').Page) {
+  return page
+    .getByLabel('Tutor conversation')
+    .locator('article:not([aria-hidden="true"])')
+    .filter({ hasText: 'Mock tutor reply. I checked the study materials.' });
+}
+
 async function openDock(page: import('@playwright/test').Page) {
   await page.goto(topicUrl);
   await page.getByRole('button', { name: 'Ask the tutor' }).click();
@@ -58,9 +65,7 @@ test('a reply streams in and names the tools it used', async ({ page }) => {
   await page.getByRole('button', { name: 'Send' }).click();
 
   const conversation = page.getByLabel('Tutor conversation');
-  await expect(conversation.getByText(/Mock tutor reply/)).toBeVisible({
-    timeout: 15_000,
-  });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   // The loop really called a tool; the student can see which one.
   await expect(conversation.getByText(/Used: /)).toBeVisible();
   await expect(page.getByText('You', { exact: true })).toBeVisible();
@@ -71,26 +76,20 @@ test('the conversation continues across messages in one thread', async ({
 }) => {
   await openDock(page);
   await ask(page, 'First question about this topic.');
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   await ask(page, 'A second question about the same topic.');
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toHaveCount(2, { timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toHaveCount(2, { timeout: 15_000 });
 });
 
 test('switching topic starts a fresh conversation', async ({ page }) => {
   await openDock(page);
   await ask(page, 'A question on this topic.');
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
 
   await page.goto('/c/psychology/u/1/t/1.2');
   await page.getByRole('button', { name: 'Ask the tutor' }).click();
-  await expect(page.getByLabel('Tutor conversation')).toHaveText(
-    /Ask me anything about this topic/,
+  await expect(page.getByLabel('Tutor conversation')).toContainText(
+    'Ask about Overview of the Nervous System. The tutor can use the topic notes and your practice questions.',
   );
 });
 
@@ -105,9 +104,7 @@ test('Enter sends and Shift+Enter does not', async ({ page }) => {
 
   await box.fill('Now send it');
   await box.press('Enter');
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
 });
 
 test('the send button stays disabled until there is something to send', async ({
@@ -135,9 +132,7 @@ test('no response ever contains a token', async ({ page }) => {
 
   await openDock(page);
   await ask(page, 'Please explain this topic.');
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   expect(seen.length).toBeGreaterThan(0);
 });
 
@@ -163,9 +158,7 @@ test('the tutor page has a course and topic picker with saved thread history', a
   await expect(picker.locator('option')).not.toHaveCount(0);
   await page.getByLabel('Ask the tutor').fill('Explain this topic.');
   await page.getByRole('button', { name: 'Send' }).click();
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('heading', { name: 'Your chats' })).toBeVisible();
   await expect(
     page.getByRole('button', { name: /Explain this topic/ }),
@@ -173,9 +166,7 @@ test('the tutor page has a course and topic picker with saved thread history', a
   await page.getByRole('button', { name: 'New chat' }).click();
   await page.getByLabel('Ask the tutor').fill('Explain this topic again.');
   await page.getByRole('button', { name: 'Send' }).click();
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   await expect(
     page.getByRole('button', { name: /Explain this topic/ }),
   ).toHaveCount(2);
@@ -187,9 +178,7 @@ test('the tutor dock has no serious or critical axe violations', async ({
   await openDock(page);
   await page.getByLabel('Ask the tutor').fill('Explain this topic.');
   await page.getByRole('button', { name: 'Send' }).click();
-  await expect(
-    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
-  ).toBeVisible({ timeout: 15_000 });
+  await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });
   const results = await new AxeBuilder({ page }).analyze();
   const seriousOrCritical = results.violations.filter((violation) =>
     ['serious', 'critical'].includes(violation.impact ?? ''),

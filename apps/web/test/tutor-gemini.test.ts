@@ -320,14 +320,27 @@ describe('Gemini Vertex AI provider', () => {
       },
     ) as unknown as typeof fetch;
     const provider = geminiProvider(options({ fetchImpl }));
+    const events: Event[] = [];
     const result = await runTutorLoop({
       provider,
       system: 'system prompt',
       history: [],
       message: 'Explain this topic.',
       toolContext: context,
+      onEvent: (event) => events.push(event),
     });
     expect(result.text).toBe('Here is the topic.');
+    expect(events.filter((event) => event.type === 'delta')).toEqual([
+      { type: 'delta', text: 'Here is the topic.' },
+    ]);
+    expect(events.filter((event) => event.type === 'tool')).toEqual([
+      { type: 'tool', name: 'get_topic' },
+      { type: 'tool', name: 'get_topic' },
+    ]);
+    const studentEvents = events.filter(
+      (event) => event.type === 'delta' || event.type === 'tool',
+    );
+    expect(JSON.stringify(studentEvents)).not.toContain('topicId');
     expect(requests).toHaveLength(2);
     const second = requests[1]!;
     const contents = second.contents as Array<{

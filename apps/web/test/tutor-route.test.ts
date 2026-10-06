@@ -70,6 +70,8 @@ describe('POST /api/tutor/chat', () => {
     expect(final.threadId).toBeTruthy();
     // The mock proves the tool loop ran, not just that a string came back.
     expect(events.some((event) => event.type === 'tool')).toBe(true);
+    expect(events.some((event) => event.type === 'done')).toBe(false);
+    expect(JSON.stringify(events)).not.toContain('"arguments"');
 
     const db = await getDb();
     const messages = (await db.select().from(schema.tutorMessages)).filter(

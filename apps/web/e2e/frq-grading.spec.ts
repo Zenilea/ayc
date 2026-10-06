@@ -3,6 +3,16 @@ import { saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'frq-grading@e2e.test' } });
 
+async function expectGrade(frq: import('@playwright/test').Locator) {
+  const grade = frq.getByRole('region', { name: 'AI grade' });
+  await expect(grade.getByTestId('ai-grade-total')).toHaveText(
+    /\d+ of \d+ points/,
+  );
+  const criteria = grade.getByRole('list').getByRole('listitem');
+  await expect(criteria).toHaveCount(3);
+  await expect(criteria.first()).toContainText(/\d+ of \d+ points/);
+}
+
 test('a saved FRQ can be AI graded and the grade is restored after reload', async ({
   page,
 }) => {
@@ -20,7 +30,7 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   );
   await frq.getByRole('button', { name: 'Grade my answer' }).click();
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
-  await expect(frq.getByText(/\d+ of \d+ points/)).toBeVisible();
+  await expectGrade(frq);
   await page.reload();
   const restored = page
     .locator('article')
@@ -29,5 +39,5 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   await expect(
     restored.getByRole('heading', { name: 'AI grade' }),
   ).toBeVisible();
-  await expect(restored.getByText(/\d+ of \d+ points/)).toBeVisible();
+  await expectGrade(restored);
 });

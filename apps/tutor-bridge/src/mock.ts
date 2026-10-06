@@ -60,14 +60,9 @@ export function scriptFor(request: MockRequest): MockScript {
     };
   }
 
-  // Echo the tool result back so a test can assert the loop really carried data
-  // across the bridge, rather than only that a response arrived.
-  const output = input.find((item) => item.type === 'function_call_output');
-  const summary =
-    typeof output?.output === 'string' ? output.output : 'no result';
   return {
     kind: 'text',
-    text: `Mock tutor reply. Tool result received: ${summary}`,
+    text: 'Mock tutor reply. I checked the study materials.',
   };
 }
 

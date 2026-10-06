@@ -81,7 +81,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="mb-6">
+      <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Tutor</h1>
         <p className="mt-3 max-w-2xl leading-7 text-muted">
           Choose a course and topic, then ask a question. Your conversations
@@ -91,7 +91,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <section
           className="min-w-0 rounded-card border border-line bg-paper p-5"
-          aria-label="Tutor conversation"
+          aria-label="Tutor workspace"
         >
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <label className="min-w-56 flex-1">
