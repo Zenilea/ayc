@@ -76,6 +76,13 @@ function isTableDivider(line: string): boolean {
   return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
+function markdownHeadingLevel(markerCount: number): 3 | 4 | 5 | 6 {
+  if (markerCount === 1) return 3;
+  if (markerCount === 2) return 4;
+  if (markerCount === 3) return 5;
+  return 6;
+}
+
 export function TutorMarkdown({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const blocks: Array<
@@ -105,12 +112,14 @@ export function TutorMarkdown({ text }: { text: string }) {
       previousWasBlank = true;
       continue;
     }
-    const heading = /^(#{1,6})\s+(.+)$/.exec(line.trim());
-    if (heading) {
+    const heading = /^(?<markers>#{1,6})\s+(?<text>.+)$/.exec(line.trim());
+    const markers = heading?.groups?.markers;
+    const headingText = heading?.groups?.text;
+    if (markers && headingText) {
       blocks.push({
         kind: 'heading',
-        level: heading[1]!.length,
-        text: heading[2]!,
+        level: markdownHeadingLevel(markers.length),
+        text: headingText,
       });
       previousWasBlank = true;
       continue;

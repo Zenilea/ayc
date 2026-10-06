@@ -29,9 +29,21 @@ describe('TutorMarkdown', () => {
     expect(headedTable).toContain('tabindex="0"');
     expect(headedTable).toContain('role="region"');
     expect(headedTable).toContain('aria-label="Trial results"');
-    expect(headedTable).toContain('<h2');
+    expect(headedTable).toContain('<h4');
     expect(headedTable).toContain('focus-visible:outline-3');
     expect(genericTable).toContain('aria-label="Scrollable table"');
+  });
+
+  it('keeps Markdown headings below the page heading outline', () => {
+    const html = renderToStaticMarkup(
+      <TutorMarkdown text={'# Tutor reply\n## Follow-up\n###### Detail'} />,
+    );
+
+    expect(html).toContain('<h3');
+    expect(html).toContain('<h4');
+    expect(html).toContain('<h6');
+    expect(html).not.toContain('<h1');
+    expect(html).not.toContain('<h2');
   });
   it('renders the supported safe subset and preserves math for the Math component', () => {
     const html = renderToStaticMarkup(
