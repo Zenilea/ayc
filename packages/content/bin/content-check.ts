@@ -15,6 +15,10 @@ import {
 } from '../src/schema.js';
 import { isQuestionDataFile } from '../src/question-files.js';
 import { findMathProblems } from '../src/math-lint.js';
+import {
+  checkContentQuality,
+  type ContentQualityRule,
+} from '../src/content-quality-rules.js';
 import { auditMockBank } from '../src/mock-bank-audit.js';
 import {
   findHtmlTagsOutsideMath,
@@ -36,6 +40,17 @@ const rows: {
   mixedCapitalization: number;
   mixedTerminalPunctuation: number;
 }[] = [];
+const qualityRuleNames: ContentQualityRule[] = [
+  'stem-template',
+  'key-position',
+  'copied-scoring-note',
+  'stimulus-repetition',
+  'stimulus-share',
+  'uniform-stimulus-set-size',
+  'typed-frq-depth',
+  'math-formatting',
+  'ambiguous-integrand',
+];
 
 function checkMathStrings(
   value: unknown,
@@ -205,6 +220,23 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     }
     for (const stimulus of stimuli) {
       checkMathStrings(stimulus, stimulusFile, stimulus.id);
+    }
+    const qualityFindings = checkContentQuality({
+      course,
+      questions: courseQuestions,
+      stimuli,
+    });
+    for (const rule of qualityRuleNames) {
+      const ruleFindings = qualityFindings.filter(
+        (finding) => finding.rule === rule,
+      );
+      console.log(`${course.slug}: ${rule}: ${ruleFindings.length} violations`);
+      for (const finding of ruleFindings) {
+        failed = true;
+        console.error(
+          `${course.slug}: ${finding.questionId}: ${finding.message} [${finding.rule}]`,
+        );
+      }
     }
     const stimulusIds = new Set(stimuli.map((stimulus) => stimulus.id));
     const stimulusById = new Map(

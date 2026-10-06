@@ -1,0 +1,302 @@
+import { describe, expect, it } from 'vitest';
+import type { Course, Question, Stimulus } from '../src/schema.js';
+import {
+  checkContentQuality,
+  type ContentQualityRule,
+} from '../src/content-quality-rules.js';
+
+const course = (slug: string, frqTypes: string[] = []): Course =>
+  ({
+    slug,
+    title: slug,
+    accent: 'teal',
+    exam: {
+      date: '2027-05-01',
+      session: 'morning',
+      sourceUrl: 'https://example.com',
+    },
+    mockExam: {
+      sectionI: {
+        weight: 0.5,
+        parts: [
+          {
+            id: 'mcq',
+            kind: 'multiple-choice',
+            questionCount: 20,
+            minutes: 20,
+          },
+        ],
+      },
+      sectionII: {
+        weight: 0.5,
+        parts: [
+          {
+            id: 'frq',
+            kind: 'free-response',
+            minutes: 20,
+            slots: frqTypes.map((frqType) => ({ frqType, points: 1 })),
+          },
+        ],
+      },
+      sourceUrl: 'https://example.com',
+      scoreBands: [
+        { minRatio: 0, score: 1 },
+        { minRatio: 0.2, score: 2 },
+        { minRatio: 0.4, score: 3 },
+        { minRatio: 0.6, score: 4 },
+        { minRatio: 0.8, score: 5 },
+      ],
+    },
+    units: [],
+  }) as Course;
+
+type McqOption = Extract<Question, { kind: 'mcq' }>['options'][number];
+
+function mcq(
+  id: string,
+  stem: string,
+  options: McqOption[] = [
+    { key: 'A', text: 'One', rationale: 'Correct: because.' },
+    { key: 'B', text: 'Two', rationale: 'Not quite: because.' },
+  ],
+  fields: { calculator?: 'none' | 'required'; stimulusId?: string } = {},
+): Question {
+  return {
+    id,
+    topicId: '1.1',
+    kind: 'mcq',
+    stem,
+    difficulty: 1,
+    source: 'generated',
+    options,
+    answer: 'A',
+    ...fields,
+  };
+}
+
+function ruleFindings(
+  slug: string,
+  rule: ContentQualityRule,
+  questions: Question[],
+  stimuli: Stimulus[] = [],
+  frqTypes: string[] = [],
+) {
+  return checkContentQuality({
+    course: course(slug, frqTypes),
+    questions,
+    stimuli,
+  }).filter((finding) => finding.rule === rule);
+}
+
+const options = [
+  { key: 'A', text: 'One', rationale: 'Correct: because.' },
+  { key: 'B', text: 'Two', rationale: 'Not quite: because.' },
+];
+
+describe('content quality rules', () => {
+  it('limits repeated normalized stems within each pool', () => {
+    const questions = Array.from({ length: 20 }, (_, index) =>
+      mcq(
+        `q${index}`,
+        index < 4
+          ? 'Find $x^2$ for value 3.'
+          : `Distinct prompt ${['amber', 'blue', 'coral', 'dune'][index % 4]}?`,
+        options,
+        { calculator: 'none' },
+      ),
+    );
+    expect(
+      ruleFindings('calculus-bc', 'stem-template', questions),
+    ).toHaveLength(0);
+    questions[4] = mcq('q4', 'Find $x^2$ for value 4.', options, {
+      calculator: 'none',
+    });
+    questions[5] = mcq('q5', 'Find $x^3$ for value 9.', options, {
+      calculator: 'none',
+    });
+    expect(
+      ruleFindings('calculus-bc', 'stem-template', questions),
+    ).toHaveLength(6);
+  });
+
+  it('limits answer key position share in each pool', () => {
+    const threeOptions = [
+      ...options,
+      { key: 'C', text: 'Three', rationale: 'Not quite: because.' },
+    ];
+    const balanced = Array.from({ length: 5 }, (_, index) => {
+      const answerIndex = [0, 0, 1, 1, 2][index]!;
+      const rotated = [
+        ...threeOptions.slice(answerIndex),
+        ...threeOptions.slice(0, answerIndex),
+      ];
+      return mcq(`balanced-${index}`, `Prompt ${index}?`, rotated);
+    });
+    expect(ruleFindings('biology', 'key-position', balanced)).toHaveLength(0);
+    expect(
+      ruleFindings('biology', 'key-position', [
+        mcq('a', 'First?', threeOptions),
+        mcq('b', 'Second?', threeOptions),
+        mcq('c', 'Third?', threeOptions),
+      ]),
+    ).toHaveLength(3);
+  });
+
+  it('rejects rubric notes that copy criterion text', () => {
+    const frq = (note: string): Question => ({
+      id: 'frq-1',
+      topicId: '1.1',
+      kind: 'frq',
+      stem: 'Answer (a) and (b).',
+      difficulty: 1,
+      source: 'generated',
+      rubric: [
+        {
+          points: 1,
+          criterion: 'Explains that the net force is zero.',
+          scoringNotes: {
+            acceptable: [note],
+            unacceptable: ['No explanation.'],
+          },
+        },
+      ],
+    });
+    expect(
+      ruleFindings('physics-1', 'copied-scoring-note', [
+        frq('Mentions equilibrium.'),
+      ]),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings('physics-1', 'copied-scoring-note', [
+        frq('Net force is zero'),
+      ]),
+    ).toHaveLength(1);
+  });
+
+  it('rejects long stem passages repeated from a linked stimulus', () => {
+    const body =
+      'The sample was heated slowly until the measured pressure began to rise';
+    const stimulus: Stimulus = { id: 'physics-1-s01', title: 'Test', body };
+    expect(
+      ruleFindings(
+        'physics-1',
+        'stimulus-repetition',
+        [
+          mcq('q1', 'What happened to pressure?', options, {
+            stimulusId: stimulus.id,
+          }),
+        ],
+        [stimulus],
+      ),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings(
+        'physics-1',
+        'stimulus-repetition',
+        [
+          mcq('q1', `According to the report, ${body}?`, options, {
+            stimulusId: stimulus.id,
+          }),
+        ],
+        [stimulus],
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('enforces course stimulus share targets', () => {
+    const enough = Array.from({ length: 10 }, (_, index) =>
+      mcq(
+        `q${index}`,
+        `Question ${index}?`,
+        options,
+        index < 3 ? { stimulusId: 'biology-s01' } : {},
+      ),
+    );
+    expect(ruleFindings('biology', 'stimulus-share', enough)).toHaveLength(0);
+    expect(
+      ruleFindings(
+        'biology',
+        'stimulus-share',
+        enough.map((question, index) =>
+          index === 2
+            ? mcq(`q${index}`, `Question ${index}?`, options)
+            : question,
+        ),
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('rejects uniform stimulus sizes across five or more sets', () => {
+    const questions = Array.from({ length: 10 }, (_, index) =>
+      mcq(`q${index}`, `Question ${index}?`, options, {
+        stimulusId: `biology-s${String(Math.floor(index / 2) + 1).padStart(2, '0')}`,
+      }),
+    );
+    expect(
+      ruleFindings('biology', 'uniform-stimulus-set-size', questions),
+    ).toHaveLength(1);
+    questions.push(
+      mcq('q10', 'Extra?', options, { stimulusId: 'biology-s01' }),
+    );
+    expect(
+      ruleFindings('biology', 'uniform-stimulus-set-size', questions),
+    ).toHaveLength(0);
+  });
+
+  it('requires six items for every exam-listed typed FRQ type', () => {
+    const frq = (id: string): Question => ({
+      id,
+      topicId: '1.1',
+      kind: 'frq',
+      frqType: 'article-analysis',
+      stem: 'Answer (a) and (b).',
+      difficulty: 1,
+      source: 'generated',
+      rubric: [],
+    });
+    expect(
+      ruleFindings(
+        'psychology',
+        'typed-frq-depth',
+        Array.from({ length: 6 }, (_, i) => frq(`f${i}`)),
+        [],
+        ['article-analysis'],
+      ),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings(
+        'psychology',
+        'typed-frq-depth',
+        Array.from({ length: 5 }, (_, i) => frq(`f${i}`)),
+        [],
+        ['article-analysis'],
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('requires math symbols and powers to be inside math delimiters', () => {
+    expect(
+      ruleFindings('calculus-bc', 'math-formatting', [
+        mcq('q1', 'Find $x^2$ and $\\int x dx$.', options),
+      ]),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings('calculus-bc', 'math-formatting', [
+        mcq('q1', 'Find x^2, ∫x dx, y₁ and zᵃ.', options),
+      ]),
+    ).toHaveLength(1);
+  });
+
+  it('requires ambiguous multi-term integrands to be grouped', () => {
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq('q1', String.raw`Evaluate $\int (\sin(x^2)+2)\,dx$.`, options),
+      ]),
+    ).toHaveLength(0);
+    expect(
+      ruleFindings('calculus-bc', 'ambiguous-integrand', [
+        mcq('q1', String.raw`Evaluate $\int \sin(x^2)+2\,dx$.`, options),
+      ]),
+    ).toHaveLength(1);
+  });
+});
