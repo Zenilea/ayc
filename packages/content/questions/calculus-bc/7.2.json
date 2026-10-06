@@ -104,12 +104,12 @@
       {
         "key": "A",
         "text": "No; its derivative is -cos(x)",
-        "rationale": "Not quite: This choice uses derivative of cosine."
+        "rationale": "Not quite: The derivative of $\\sin x$ is $\\cos x$; $-\\cos x$ would come from differentiating $\\sin x$ incorrectly."
       },
       {
         "key": "B",
         "text": "No; its derivative is sin(x)",
-        "rationale": "Not quite: This choice copies the function as its derivative."
+        "rationale": "Not quite: Differentiating $\\sin x$ produces $\\cos x$, not the original function $\\sin x$."
       },
       {
         "key": "C",
@@ -136,17 +136,17 @@
       {
         "key": "A",
         "text": "It fails because $y'=2xe^(x^2/2)$",
-        "rationale": "Not quite: This choice misses the exponent's factor 1/2."
+        "rationale": "Not quite: The chain rule gives $y\\prime=xe^{x^2/2}$ because the exponent derivative is $x$, not $2x$."
       },
       {
         "key": "B",
         "text": "It fails because $xy=x^2e^(x^2/2)$",
-        "rationale": "Not quite: This choice multiplies by x twice."
+        "rationale": "Not quite: Multiplying the candidate by $x$ gives $xy=xe^{x^2/2}$; the extra $x$ in this option is counted twice."
       },
       {
         "key": "C",
         "text": "It solves because y(0)=1",
-        "rationale": "Not quite: This choice uses one value initial value is insufficient."
+        "rationale": "Not quite: Matching $y(0)=1$ checks one value only; the equation also requires $y\\prime=xy$ throughout the domain."
       },
       {
         "key": "D",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "No; left side is 3x",
-        "rationale": "Not quite: This choice uses an incorrect method derivative or substitution."
+        "rationale": "Not quite: Differentiating $x^3$ gives $3x^2$, not the stated left side $3x$; substitution into the equation is needed."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "Cx-2",
-        "rationale": "Not quite: This choice uses a linear form derivative fails generally."
+        "rationale": "Not quite: For $y=Cx-2$, $y\\prime=C$ while $y+2=Cx$, so the two sides differ for general $x$."
       }
     ],
     "answer": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$x^2+1$ and $x^3$",
-        "rationale": "Not quite: This choice uses the mistaken cubic derivative derivative is $3x^2.$"
+        "rationale": "Not quite: The derivative of $x^3$ is $3x^2$, which does not equal $2x$ for every real $x$."
       }
     ],
     "answer": "B",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by finding y'=2Ce^(2x).",
         "scoringNotes": {
           "acceptable": [
-            "$d(Ce^{2x}+3/2)/dx=2Ce^{2x}$."
+            "Differentiating the exponential term gives $y\\prime=2Ce^{2x}$."
           ],
           "unacceptable": [
-            "I differentiated the exponent as though it were $3x$ and got $3Ce^{2x}$; the inner derivative is 2."
+            "$y\\prime=3Ce^{2x}$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by simplifying 2y-3 to 2Ce^(2x).",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $2(Ce^{2x}+3/2)-3=2Ce^{2x}$."
+            "Substitution into the right side gives $2y-3=2Ce^{2x}$."
           ],
           "unacceptable": [
-            "I left the constant term as $+3$ after cancellation and got $2Ce^{2x}+3$; it is $3-3=0$."
+            "$2y-3=2Ce^{2x}+3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by concluding the equality holds for every C.",
         "scoringNotes": {
           "acceptable": [
-            "Both sides reduce to $2Ce^{2x}$, so every real $C$ gives a solution."
+            "Both sides equal $2Ce^{2x}$ for every real choice of $C$."
           ],
           "unacceptable": [
-            "I required $C=0$ because I compared coefficients before simplifying; they match for any constant."
+            "Only $C=0$ gives a solution."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by finding y'=2e^x-1.",
         "scoringNotes": {
           "acceptable": [
-            "$d(2e^x-x-1)/dx=2e^x-1$."
+            "The derivative of the candidate is $2e^x-1$."
           ],
           "unacceptable": [
-            "I differentiated $-x$ as $-2$, obtaining $2e^x-2$; the derivative of $-x$ is $-1$."
+            "$y\\prime=2e^x-2$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by simplifying x+y to 2e^x-1.",
         "scoringNotes": {
           "acceptable": [
-            "$x+y=x+(2e^x-x-1)=2e^x-1$."
+            "Adding $x$ cancels the $-x$ term, leaving $x+y=2e^x-1$."
           ],
           "unacceptable": [
-            "I failed to cancel $+x$ with $-x$ and left $2e^x+x-1$."
+            "$x+y=2e^x+x-1$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by concluding the expressions agree for all real x.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative and $x+y$ both equal $2e^x-1$ for every real $x$."
+          "For every real $x$, the derivative and $x+y$ both simplify to $2e^x-1$."
           ],
           "unacceptable": [
-            "I checked agreement at just one x-value and treated that as proof; the identity must hold throughout the domain."
+            "Agreement at $x=0$ shows the equation holds for every real $x$."
           ]
         }
       }
