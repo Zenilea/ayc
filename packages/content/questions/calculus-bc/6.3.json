@@ -266,10 +266,10 @@
         "criterion": "Identifies [1,3], right endpoint 1+2i/n, width 2/n.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint $1+2i/n$ spans from 1 to 3, so the interval is $[1,3]$ and each width is $2/n$."
+            "The partition runs from $x_0=1$ to $x_n=3$, with width $2/n$ on each of its $n$ pieces."
           ],
           "unacceptable": [
-            "I read the factor $2/n$ as the interval width but started at 0, shifting the right endpoints off the stated partition."
+            "The partition is $[0,2]$ with width $2/n$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Writes ∫₁³x²dx.",
         "scoringNotes": {
           "acceptable": [
-            "With $x_i=1+2i/n$, the limit is $\\int_1^3x^2\\,dx$."
+            "Using $x_i=1+2i/n$ as the sample point, the limiting area is under $y=x^2$ from 1 to 3."
           ],
           "unacceptable": [
-            "I used $\\int_0^2x^2dx$, keeping the width while ignoring the starting value 1."
+            "At $x_i=1+2i/n$, these rectangles approximate the area accumulated by $x^2$ between 1 and 3."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates [x³/3]₁³=26/3.",
         "scoringNotes": {
           "acceptable": [
-            "$[x^3/3]_1^3=9-1/3=26/3$."
+            "Subtracting the endpoint values gives $[x^3/3]_1^3=9-1/3=26/3$."
           ],
           "unacceptable": [
-            "I evaluated only the upper endpoint and got 9, forgetting the lower-end subtraction of $1/3$."
+            "The definite integral evaluates to 9."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Writes Σ(2i/n)²(2/n).",
         "scoringNotes": {
           "acceptable": [
-            "For $x_i=2i/n$ and $\\Delta x=2/n$, I write $\\sum_{i=1}^n(2i/n)^2(2/n)$."
+            "With $x_i=2i/n$ and width $2/n$, the terms are $\\sum_{i=1}^n(2i/n)^2(2/n)$."
           ],
           "unacceptable": [
-            "I used $2/n$ for the sample location instead of $2i/n$, so every rectangle gets the same height."
+            "The sum is $\\sum_{i=1}^n(2/n)^2(2/n)$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Identifies ∫₀²x²dx.",
         "scoringNotes": {
           "acceptable": [
-            "As $n$ grows the right-endpoint sum covers $[0,2]$, giving $\\int_0^2x^2dx$."
+            "As the partition is refined, its right-endpoint rectangles cover the area under $y=x^2$ from 0 to 2."
           ],
           "unacceptable": [
-            "I started at 1 and wrote $\\int_1^2x^2dx$; the partition in the question begins at 0."
+            "The limiting area is under $y=x^2$ from 1 to 2."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Evaluates as 8/3.",
         "scoringNotes": {
           "acceptable": [
-            "The accumulated value is $[x^3/3]_0^2=8/3$."
+            "Evaluating the antiderivative at 2 and 0 gives $[x^3/3]_0^2=8/3$."
           ],
           "unacceptable": [
-            "I used $2^2/3=4/3$ by dropping one factor of 2 from the cube of the upper bound."
+            "$2^2/3=4/3$ is the value of the integral."
           ]
         }
       }
