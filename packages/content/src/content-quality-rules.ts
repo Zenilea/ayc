@@ -1,39 +1,13 @@
 import type { Course, Question, Stimulus } from './schema';
+import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
+import type { ContentQualityFinding } from './content-quality-config';
+import { checkStimulusQuality } from './stimulus-quality-rules';
 
-export const CONTENT_QUALITY_THRESHOLDS = {
-  stemTemplate: { minimumPoolSize: 20, maximumShare: 0.2 },
-  keyPosition: { maximumShare: 0.4 },
-  stimulusRepeatedWords: { minimumWords: 12 },
-  stimulusShare: {
-    biology: 0.3,
-    psychology: 0.3,
-    'physics-1': 0.25,
-    'calculus-bc': 0.06,
-  },
-  uniformStimulusSets: { minimumSetCount: 5 },
-  typedFrqDepth: { minimumPerType: 6 },
-  reusedNoteClause: { minimumWords: 7, minimumQuestions: 3 },
-} as const;
-
-export type ContentQualityRule =
-  | 'stem-template'
-  | 'key-position'
-  | 'copied-scoring-note'
-  | 'reused-note-clause'
-  | 'stimulus-repetition'
-  | 'stimulus-share'
-  | 'uniform-stimulus-set-size'
-  | 'typed-frq-depth'
-  | 'math-formatting'
-  | 'ambiguous-integrand';
-
-export type ContentQualityFinding = {
-  rule: ContentQualityRule;
-  course: string;
-  questionId: string;
-  questionIds?: string[];
-  message: string;
-};
+export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
+export type {
+  ContentQualityFinding,
+  ContentQualityRule,
+} from './content-quality-config';
 
 type QualityInput = {
   course: Course;
@@ -226,89 +200,6 @@ function reusedNoteClauseFindings(
     });
 }
 
-function wordTokens(text: string): string[] {
-  return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-}
-
-function sharesLongRun(stem: string, body: string): boolean {
-  const words = wordTokens(stem);
-  const bodyWords = wordTokens(body);
-  const size = CONTENT_QUALITY_THRESHOLDS.stimulusRepeatedWords.minimumWords;
-  const bodyRuns = new Set<string>();
-  for (let index = 0; index <= bodyWords.length - size; index++) {
-    bodyRuns.add(bodyWords.slice(index, index + size).join(' '));
-  }
-  for (let index = 0; index <= words.length - size; index++) {
-    if (bodyRuns.has(words.slice(index, index + size).join(' '))) return true;
-  }
-  return false;
-}
-
-function stimulusFindings(
-  course: string,
-  questions: Question[],
-  stimuli: Stimulus[],
-): ContentQualityFinding[] {
-  const findings: ContentQualityFinding[] = [];
-  const stimulusById = new Map(
-    stimuli.map((stimulus) => [stimulus.id, stimulus]),
-  );
-  for (const question of mcqs(questions)) {
-    const stimulus = question.stimulusId
-      ? stimulusById.get(question.stimulusId)
-      : undefined;
-    if (stimulus && sharesLongRun(question.stem, stimulus.body)) {
-      findings.push({
-        rule: 'stimulus-repetition',
-        course,
-        questionId: question.id,
-        message: `stem repeats at least ${CONTENT_QUALITY_THRESHOLDS.stimulusRepeatedWords.minimumWords} consecutive words from stimulus ${stimulus.id}; write a distinct question`,
-      });
-    }
-  }
-
-  const items = mcqs(questions);
-  const target =
-    CONTENT_QUALITY_THRESHOLDS.stimulusShare[
-      course as keyof typeof CONTENT_QUALITY_THRESHOLDS.stimulusShare
-    ];
-  if (target !== undefined && items.length > 0) {
-    const linked = items.filter((question) => question.stimulusId).length;
-    if (linked / items.length < target) {
-      findings.push({
-        rule: 'stimulus-share',
-        course,
-        questionId:
-          items.find((question) => !question.stimulusId)?.id ?? items[0]!.id,
-        message: `only ${linked}/${items.length} MCQs use stimuli; reach the ${(target * 100).toFixed(0)}% course target`,
-      });
-    }
-  }
-
-  const sizes = new Map<string, number>();
-  for (const question of mcqs(questions)) {
-    if (question.stimulusId)
-      sizes.set(question.stimulusId, (sizes.get(question.stimulusId) ?? 0) + 1);
-  }
-  const setSizes = [...sizes.values()].filter((size) => size >= 2);
-  const multiItemStimulusId = [...sizes].find(([, size]) => size >= 2)?.[0];
-  if (
-    setSizes.length >=
-      CONTENT_QUALITY_THRESHOLDS.uniformStimulusSets.minimumSetCount &&
-    new Set(setSizes).size === 1
-  ) {
-    findings.push({
-      rule: 'uniform-stimulus-set-size',
-      course,
-      questionId: mcqs(questions).find(
-        (question) => question.stimulusId === multiItemStimulusId,
-      )!.id,
-      message: `all ${setSizes.length} multi-item stimulus sets contain ${setSizes[0]} MCQs; vary set sizes`,
-    });
-  }
-  return findings;
-}
-
 function typedFrqFindings(input: QualityInput): ContentQualityFinding[] {
   const requiredTypes = new Set(
     input.course.mockExam.sectionII.parts.flatMap((part) =>
@@ -419,7 +310,7 @@ export function checkContentQuality(
     ...keyPositionFindings(course, input.questions),
     ...copiedScoringNoteFindings(course, input.questions),
     ...reusedNoteClauseFindings(course, input.questions),
-    ...stimulusFindings(course, input.questions, input.stimuli),
+    ...checkStimulusQuality(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),
