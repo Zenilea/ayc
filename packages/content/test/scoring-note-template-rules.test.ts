@@ -157,7 +157,7 @@ describe('scoring note template rules 16-19', () => {
       frq(`f${index}`, `Prompt ${index}`, [
         scoring(
           'Criterion differs by item.',
-          `I wrote a specific response for item number ${index} today.`,
+          `A student wrote a specific response for item number ${index} today.`,
           'A distinct error description is recorded here.',
         ),
       ]),
@@ -186,6 +186,21 @@ describe('scoring note template rules 16-19', () => {
         (entry) => entry.rule === IDs.frame,
       ),
     ).toBe(true);
+  });
+
+  it('flags each scoring note whose first word is a first-person pronoun', () => {
+    const notes = [
+      frq('first-person', 'Prompt', [
+        scoring(
+          'A criterion applies.',
+          'I use the endpoint values to calculate the difference.',
+          'A different explanation applies to this item.',
+        ),
+      ]),
+    ];
+    expect(
+      findings('biology', notes).filter((entry) => entry.rule === IDs.frame),
+    ).toHaveLength(1);
   });
 
   it('flags the duplicated biology-8.3-q10 note on different rubric rows', () => {

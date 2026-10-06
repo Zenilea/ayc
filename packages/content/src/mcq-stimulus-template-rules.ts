@@ -1,94 +1,11 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
-import {
-  contentWordTokens,
-  stripContextTokens,
-} from './linked-stem-quality-rules';
+import { checkMcqFrameQuality } from './mcq-frame-rules';
+import { contentWordTokens } from './linked-stem-quality-rules';
 import type { Question, Stimulus } from './schema';
-
-type Mcq = Extract<Question, { kind: 'mcq' }>;
 
 function normalize(text: string): string {
   return contentWordTokens(text).join(' ');
-}
-
-function optionSetFindings(
-  course: string,
-  questions: Question[],
-): ContentQualityFinding[] {
-  const groups = new Map<string, Mcq[]>();
-  const threshold = CONTENT_QUALITY_THRESHOLDS.identicalOptionSet;
-  for (const question of questions) {
-    if (question.kind !== 'mcq') continue;
-    const options = [
-      ...new Set(question.options.map((option) => normalize(option.text))),
-    ].sort();
-    if (
-      options.filter(
-        (option) => option.split(' ').length >= threshold.minimumOptionWords,
-      ).length < threshold.minimumLongOptions
-    )
-      continue;
-    const key = JSON.stringify(options);
-    groups.set(key, [...(groups.get(key) ?? []), question]);
-  }
-  return [...groups].flatMap(([set, items]) =>
-    items.length >=
-    CONTENT_QUALITY_THRESHOLDS.identicalOptionSet.minimumQuestions
-      ? [
-          {
-            rule: 'identical-option-set' as const,
-            course,
-            questionId: items.map((item) => item.id).sort()[0],
-            questionIds: items.map((item) => item.id).sort(),
-            message: `normalized option set appears in ${items.length} MCQs: ${set}`,
-          },
-        ]
-      : [],
-  );
-}
-
-function rationaleFindings(
-  course: string,
-  questions: Question[],
-  stimuli: Stimulus[],
-): ContentQualityFinding[] {
-  const stimulusById = new Map(
-    stimuli.map((stimulus) => [stimulus.id, stimulus]),
-  );
-  const matches = new Map<string, Set<string>>();
-  for (const question of questions) {
-    if (question.kind !== 'mcq') continue;
-    const stimulus = stimulusById.get(question.stimulusId ?? '');
-    const context = [
-      question.stem,
-      stimulus?.title ?? '',
-      stimulus?.body ?? '',
-    ];
-    for (const option of question.options) {
-      const stripped = stripContextTokens(option.rationale, context);
-      if (
-        stripped.length <
-        CONTENT_QUALITY_THRESHOLDS.strippedRationale.minimumTokens
-      )
-        continue;
-      const key = stripped.join(' ');
-      matches.set(key, (matches.get(key) ?? new Set()).add(question.id));
-    }
-  }
-  return [...matches].flatMap(([text, ids]) =>
-    ids.size >= CONTENT_QUALITY_THRESHOLDS.strippedRationale.minimumQuestions
-      ? [
-          {
-            rule: 'stripped-rationale' as const,
-            course,
-            questionId: [...ids].sort()[0],
-            questionIds: [...ids].sort(),
-            message: `context-stripped rationale appears in ${ids.size} MCQs: "${text}"`,
-          },
-        ]
-      : [],
-  );
 }
 
 function tableBodyRowCounts(body: string): number[] {
@@ -106,9 +23,7 @@ function proseSentences(body: string): string[] {
     .replace(/\$\$?[\s\S]*?\$\$?/g, ' ')
     .split(/[.!?\n]+/u)
     .map(normalize)
-    .filter(
-      (sentence) => !/^a practice summary of a fictional\b/.test(sentence),
-    )
+    .filter((sentence) => !REQUIRED_FICTIONAL_STUDY_DISCLOSURE.test(sentence))
     .filter(Boolean);
 }
 
@@ -237,6 +152,10 @@ const REPLICATE_WORDS = new Set([
   'groups',
 ]);
 
+// Decision 62 requires this Psychology practice disclosure; it is not template copy.
+const REQUIRED_FICTIONAL_STUDY_DISCLOSURE =
+  /^a practice summary of a fictional\b/;
+
 function acronymFindings(
   course: string,
   questions: Question[],
@@ -289,8 +208,7 @@ export function checkMcqStimulusTemplateQuality(
   stimuli: Stimulus[],
 ): ContentQualityFinding[] {
   return [
-    ...optionSetFindings(course, questions),
-    ...rationaleFindings(course, questions, stimuli),
+    ...checkMcqFrameQuality(course, questions),
     ...stimulusFrameFindings(course, stimuli),
     ...acronymFindings(course, questions, stimuli),
   ];

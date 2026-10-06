@@ -69,6 +69,10 @@ const qualityRuleNames: ContentQualityRule[] = [
   'stripped-rationale',
   'stimulus-frame',
   'acronym-case',
+  'rationale-phrase-frame',
+  'note-correction',
+  'note-case',
+  'header-paste',
 ];
 
 function checkMathStrings(

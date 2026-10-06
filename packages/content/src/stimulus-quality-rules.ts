@@ -2,6 +2,7 @@ import type { Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import { checkLinkedStemQuality } from './linked-stem-quality-rules';
+import { checkHeaderPasteQuality } from './header-paste-rules';
 
 function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
   return questions.filter((question) => question.kind === 'mcq');
@@ -62,7 +63,11 @@ function linkedStimulusFindings(
         rule: 'stimulus-repetition',
         course,
         questionId: question.id,
-        message: `stem repeats at least ${CONTENT_QUALITY_THRESHOLDS.stimulusRepeatedWords.minimumWords} consecutive words from stimulus ${stimulus.id}; write a distinct question`,
+        message:
+          `stem repeats at least ` +
+          `${CONTENT_QUALITY_THRESHOLDS.stimulusRepeatedWords.minimumWords} ` +
+          `consecutive words from stimulus ${stimulus.id}; ` +
+          'write a distinct question',
       });
     }
   }
@@ -80,7 +85,9 @@ function linkedStimulusFindings(
         course,
         questionId:
           items.find((question) => !question.stimulusId)?.id ?? items[0]!.id,
-        message: `only ${linked}/${items.length} MCQs use stimuli; reach the ${(target * 100).toFixed(0)}% course target`,
+        message:
+          `only ${linked}/${items.length} MCQs use stimuli; reach the ` +
+          `${(target * 100).toFixed(0)}% course target`,
       });
     }
   }
@@ -240,7 +247,9 @@ function treatmentLabelFindings(
         rule: 'table-skeleton',
         course,
         stimulusIds: [stimulus.id],
-        message: `first-column labels use the control/low/medium/high/treatment template: ${[...words].sort().join(', ')}`,
+        message:
+          'first-column labels use the control/low/medium/high/treatment ' +
+          `template: ${[...words].sort().join(', ')}`,
       });
     }
   }
@@ -286,7 +295,8 @@ function questionNamesExactlyOneLabel(stem: string, labels: string[]): boolean {
     ? '[a-d]'
     : '[1-4]';
   const context =
-    '(?:images?|situations?|rows?|trials?|items?|conditions?|samples?|cases?|panels?|figures?|labels?|entries?|experiments?|scenarios?|setups?)';
+    '(?:images?|situations?|rows?|trials?|items?|conditions?|samples?|cases?|' +
+    'panels?|figures?|labels?|entries?|experiments?|scenarios?|setups?)';
   const reference = new RegExp(
     `\\b${context}\\s+((?:\\(?${labelPattern}\\)?)(?:\\s*(?:,|and|or)\\s*\\(?${labelPattern}\\)?)*)`,
     'gi',
@@ -332,7 +342,9 @@ function labelTableStimulusFindings(
       questionId: linkedQuestions[0]!.id,
       questionIds: linkedQuestions.map((question) => question.id).sort(),
       stimulusIds: [stimulus.id],
-      message: `first-column row labels [${labels.join(', ')}] are named one per linked question; make the table describe a shared scenario`,
+      message:
+        `first-column row labels [${labels.join(', ')}] are named one per ` +
+        'linked question; make the table describe a shared scenario',
     });
   }
   return findings;
@@ -347,6 +359,7 @@ export function checkStimulusQuality(
   return [
     ...linkedStimulusFindings(course, questions, stimuli),
     ...checkLinkedStemQuality(course, questions, stimuli),
+    ...checkHeaderPasteQuality(course, questions, stimuli),
     ...firstSentenceReuseFindings(course, stimuli),
     ...labelTableStimulusFindings(course, questions, stimuli),
     ...tableSkeletonFindings(course, stimuli),

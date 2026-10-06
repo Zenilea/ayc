@@ -27,10 +27,17 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   duplicateNoteAcrossItems: { minimumWords: 5, minimumQuestions: 2 },
   identicalOptionSet: {
     minimumQuestions: 3,
-    minimumLongOptions: 3,
+    minimumLongOptions: 2,
     minimumOptionWords: 5,
+    minimumSkeletonSimilarity: 0.6,
   },
-  strippedRationale: { minimumTokens: 5, minimumQuestions: 3 },
+  frameSkeleton: { minimumDocumentShare: 0.02, minimumDocuments: 2 },
+  optionRationaleFrame: { minimumFrameTokens: 5, minimumQuestions: 3 },
+  rationalePhrase: { words: 5, minimumQuestions: 8 },
+  noteOpening: { maximumShare: 0.1, minimumNotes: 10 },
+  noteCorrection: { minimumJaccard: 0.5 },
+  noteCase: {},
+  headerPaste: {},
   stimulusFrame: {
     minimumTokenShare: 0.25,
     minimumSkeletonTokens: 6,
@@ -66,7 +73,11 @@ export type ContentQualityRule =
   | 'identical-option-set'
   | 'stripped-rationale'
   | 'stimulus-frame'
-  | 'acronym-case';
+  | 'acronym-case'
+  | 'rationale-phrase-frame'
+  | 'note-correction'
+  | 'note-case'
+  | 'header-paste';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;

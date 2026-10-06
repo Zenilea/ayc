@@ -5,6 +5,7 @@ import {
   stripContextTokens,
 } from './linked-stem-quality-rules';
 import type { Question, Stimulus } from './schema';
+import { checkScoringNoteIntegrity } from './scoring-note-integrity-rules';
 
 type Note = {
   question: Extract<Question, { kind: 'frq' }>;
@@ -49,6 +50,10 @@ function criterionText(text: string): string {
   return text.replace(/^earn the point by\s+/i, '');
 }
 
+function echoToken(token: string): string {
+  return token === 'defines' || token === 'means' ? 'mean' : token;
+}
+
 function notes(questions: Question[]): Note[] {
   return questions.flatMap((question) => {
     if (question.kind !== 'frq') return [];
@@ -87,20 +92,15 @@ function noteEchoScores(
   }[] = [];
   for (const note of notes(questions)) {
     const stimulus = stimulusById.get(note.question.stimulusId ?? '');
-    const context = [
-      note.question.stem,
-      stimulus?.title ?? '',
-      stimulus?.body ?? '',
-    ];
-    const rubricPrompt = note.question.stem;
-    const strippedNote = stripContextTokens(removeNoteFrame(note.text), [
-      ...context,
-      rubricPrompt,
-    ]);
+    const context = [stimulus?.title ?? '', stimulus?.body ?? ''];
+    const strippedNote = stripContextTokens(
+      removeNoteFrame(note.text),
+      context,
+    ).map(echoToken);
     const strippedCriterion = stripContextTokens(
       criterionText(note.criterion),
       context,
-    );
+    ).map(echoToken);
     const left = new Set(strippedNote);
     const right = new Set(strippedCriterion);
     const union = new Set([...left, ...right]);
@@ -255,6 +255,7 @@ export function checkScoringNoteTemplateQuality(
   stimuli: Stimulus[],
 ): ContentQualityFinding[] {
   return [
+    ...checkScoringNoteIntegrity(course, questions),
     ...noteEchoFindings(course, questions, stimuli),
     ...noteFrameFindings(course, questions),
     ...duplicateNoteItemFindings(course, questions),

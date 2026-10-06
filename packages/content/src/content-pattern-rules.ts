@@ -120,7 +120,10 @@ function precisionFindings(
       course,
       ...(questionId ? { questionId } : {}),
       ...(stimulusId ? { stimulusIds: [stimulusId] } : {}),
-      message: `number ${value} has at least ${CONTENT_QUALITY_THRESHOLDS.excessPrecision.minimumSignificantDigits} significant digits in ${location}`,
+      message:
+        `number ${value} has at least ` +
+        `${CONTENT_QUALITY_THRESHOLDS.excessPrecision.minimumSignificantDigits} ` +
+        `significant digits in ${location}`,
     }));
 }
 
