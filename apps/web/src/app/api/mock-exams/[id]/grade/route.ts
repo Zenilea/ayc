@@ -1,7 +1,8 @@
-import { ensureUser, mockExamById } from '@ayc/db';
+import { claimFrqMockGradeRetry, ensureUser, mockExamById } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
 import { mockExamGradeRetryRequestSchema, uuidSchema } from '@/lib/api-schemas';
+import { after } from 'next/server';
 
 export async function POST(
   request: Request,
@@ -25,6 +26,19 @@ export async function POST(
     !exam.frqQuestionIds.includes(parsed.data.questionId)
   )
     return Response.json({ error: 'Exam not found' }, { status: 404 });
-  await gradeMockFrqs(exam, parsed.data.questionId);
-  return Response.json({ ok: true });
+  const claimed = await claimFrqMockGradeRetry(
+    user.id,
+    exam.id,
+    parsed.data.questionId,
+  );
+  if (!claimed)
+    return Response.json(
+      {
+        error:
+          'This response is already graded or still being graded. Try again later.',
+      },
+      { status: 409 },
+    );
+  after(() => gradeMockFrqs(claimed, parsed.data.questionId));
+  return Response.json({ ok: true, grading: true });
 }

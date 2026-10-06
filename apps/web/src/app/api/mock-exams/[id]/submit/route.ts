@@ -1,4 +1,6 @@
 import { ensureUser, mockExamById, startFrqSection } from '@ayc/db';
+import { markFrqMockGradesPending } from '@ayc/db';
+import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import { finishMockExam } from '@/lib/mock-exam-submit';
 import { gradeMockFrqs } from '@/lib/mock-exam-grading';
@@ -58,6 +60,13 @@ export async function POST(
   if ('alreadySubmitted' in result)
     return Response.json({ ok: true, submitted: true });
   const completed = await mockExamById(user.id, id);
-  if (completed) await gradeMockFrqs(completed);
+  if (completed && completed.frqQuestionIds.length > 0) {
+    const pending = await markFrqMockGradesPending(
+      user.id,
+      completed.id,
+      completed.frqQuestionIds,
+    );
+    if (pending) after(() => gradeMockFrqs(pending));
+  }
   return Response.json({ ok: true, submitted: true });
 }

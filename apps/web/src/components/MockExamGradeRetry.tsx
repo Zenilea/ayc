@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 
 export function MockExamGradeRetry({
@@ -10,6 +11,7 @@ export function MockExamGradeRetry({
   examId: string;
   questionId: string;
 }) {
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function retry() {
@@ -21,10 +23,15 @@ export function MockExamGradeRetry({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ questionId }),
       });
-      if (!response.ok) throw new Error('Retry failed');
-      window.location.reload();
-    } catch {
-      setError('Grading could not be retried. Try again.');
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? 'Retry failed');
+      router.refresh();
+    } catch (retryError) {
+      setError(
+        retryError instanceof Error
+          ? retryError.message
+          : 'Grading could not be retried. Try again.',
+      );
     } finally {
       setBusy(false);
     }

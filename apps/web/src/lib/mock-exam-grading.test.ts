@@ -62,10 +62,18 @@ describe('mock exam FRQ grading', () => {
       1,
     );
     const stored = await mockExamById(user.id, exam.id);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
     await gradeMockFrqs(stored!, undefined, async () => {
       throw new Error('grader unavailable');
     });
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn).toHaveBeenCalledWith('Mock exam FRQ grading failed', {
+      examId: exam.id,
+      questionId: question!.id,
+      error: 'grader unavailable',
+    });
+    warn.mockRestore();
     expect(
       (await mockExamById(user.id, exam.id))?.frqGrades[question!.id],
     ).toMatchObject({

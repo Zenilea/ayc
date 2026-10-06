@@ -286,7 +286,8 @@ export const mockExams = pgTable(
         Record<
           string,
           {
-            status: 'graded' | 'failed';
+            status: 'pending' | 'graded' | 'failed';
+            pendingAt?: string;
             criteria?: Array<{
               awarded: number;
               max: number;

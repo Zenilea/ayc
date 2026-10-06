@@ -4,6 +4,16 @@ import { loadMockBank } from '@/lib/mock-exam';
 
 const MAX_GRADING_CONCURRENCY = 2;
 
+function gradingErrorMessage(error: unknown, answer: string): string {
+  const message = error instanceof Error ? error.message : 'Unknown error';
+  const studentText = answer.trim();
+  return (
+    studentText
+      ? message.replaceAll(studentText, '[response redacted]')
+      : message
+  ).slice(0, 300);
+}
+
 export async function gradeMockFrqs(
   exam: MockExam,
   onlyId?: string,
@@ -50,7 +60,12 @@ export async function gradeMockFrqs(
           summary: grade.summary,
           model: grade.model,
         });
-      } catch {
+      } catch (error) {
+        console.warn('Mock exam FRQ grading failed', {
+          examId: exam.id,
+          questionId: id,
+          error: gradingErrorMessage(error, answer),
+        });
         await saveFrqMockGrade(exam.userId, exam.id, id, {
           status: 'failed',
           error: 'Grading could not be completed.',

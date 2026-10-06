@@ -13,6 +13,7 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
+import { MockExamGradeProgress } from '@/components/MockExamGradeProgress';
 import { formatDuration, hasEnoughQuestions } from '@/lib/mock-report';
 
 export const dynamic = 'force-dynamic';
@@ -49,6 +50,13 @@ export default async function MockExamReportPage({
     return { questionId, question, grade };
   });
   const frqComplete = frqRows.every((row) => row.grade?.status === 'graded');
+  const reportNow = Date.now();
+  const pendingGrades = frqRows.flatMap(({ grade }) =>
+    grade?.status === 'pending' && grade.pendingAt ? [grade.pendingAt] : [],
+  );
+  const freshPendingGrades = pendingGrades.filter(
+    (pendingAt) => reportNow - Date.parse(pendingAt) < 180_000,
+  );
   const frqPoints = frqRows.reduce(
     (sum, row) => sum + (row.grade?.total ?? 0),
     0,
@@ -196,6 +204,7 @@ export default async function MockExamReportPage({
       </section>
       {exam.kind === 'mock' && (
         <section className="mt-8" aria-labelledby="frq-results-heading">
+          <MockExamGradeProgress pendingAt={freshPendingGrades} />
           <h2
             id="frq-results-heading"
             className="mb-4 font-display text-2xl font-extrabold"
@@ -243,6 +252,10 @@ export default async function MockExamReportPage({
                       <p className="mt-3 text-sm text-muted">{grade.summary}</p>
                     )}
                   </>
+                ) : grade?.status === 'pending' &&
+                  grade.pendingAt &&
+                  reportNow - Date.parse(grade.pendingAt) < 180_000 ? (
+                  <p className="mt-4">Grading Section II...</p>
                 ) : (
                   <div className="mt-4">
                     <p className="mb-3">Not graded yet</p>

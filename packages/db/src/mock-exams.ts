@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import { mockExams } from './schema.js';
 
@@ -171,6 +171,70 @@ export async function saveFrqMockGrade(
     .update(mockExams)
     .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
     .where(and(eq(mockExams.id, id), eq(mockExams.userId, userId)))
+    .returning();
+  return row;
+}
+
+export async function markFrqMockGradesPending(
+  userId: string,
+  id: string,
+  questionIds: string[],
+  pendingAt = new Date().toISOString(),
+  db?: AycDb,
+) {
+  if (questionIds.length === 0) return undefined;
+  const database = db ?? (await getDb());
+  const pending = Object.fromEntries(
+    questionIds.map((questionId) => [
+      questionId,
+      { status: 'pending', pendingAt },
+    ]),
+  );
+  const [row] = await database
+    .update(mockExams)
+    .set({
+      frqGrades: sql`${mockExams.frqGrades} || ${JSON.stringify(pending)}::jsonb`,
+    })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNotNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
+  return row;
+}
+
+/** Atomically claims failed or stale grading work so concurrent retries cannot reroll it. */
+export async function claimFrqMockGradeRetry(
+  userId: string,
+  id: string,
+  questionId: string,
+  now = new Date(),
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const patch = JSON.stringify({
+    [questionId]: { status: 'pending', pendingAt: now.toISOString() },
+  });
+  const [row] = await database
+    .update(mockExams)
+    .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNotNull(mockExams.submittedAt),
+        sql`(
+          ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
+          OR (
+            ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'
+            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${new Date(now.getTime() - 180_000)}
+          )
+        )`,
+      ),
+    )
     .returning();
   return row;
 }
