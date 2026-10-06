@@ -383,65 +383,53 @@
     "id": "calculus-bc-6.8-q12",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "Evaluate $\\int_0^1 x e^{x^2}\\,dx$. (a) Choose a substitution. (b) Evaluate the definite integral. (c) Verify the sign and size of the result.",
+    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 | 5 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 | 3 |\n\nA tank sensor confirms the amount is 75 liters at $t=4$. (a) Compute the net rate at each listed time. (b) Use the trapezoidal rule to estimate the change over four minutes. (c) Estimate the final amount and the average net rate. (d) If the amount is continuous, explain why it reaches 70 liters.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Chooses $u=x^2$ and $du=2x\\,dx$.",
+        "criterion": "(a) Lists net rates $4,4,5,3,2$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I got $u=x^2$; $du=2x\\,dx$."
+            "Subtracting outflow gives 4, 4, 5, 3, 2."
           ],
           "unacceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I changed a factor and got $u=x^2$; $du=3x\\,dx$."
+            "The first net rate is $5+1=6$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Transforms the bounds to 0 and 1.",
+        "criterion": "(b) Applies the trapezoidal rule to get estimated change $15$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "Transforms the bounds to 0 and 1."
+            "The trapezoids total $4+4.5+4+2.5=15$ L."
           ],
           "unacceptable": [
-            "I wrote Transforms the bounds to 0 and 2."
+            "The left sum is 16 L, so that is the trapezoid estimate."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Finds $\\frac12\\int_0^1e^u\\,du$.",
+        "criterion": "(c) Gives final amount 75 liters and average net rate $15/4=3.75$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I got $\\frac12\\int_0^1e^u\\,du$."
+            "It ends near 75 L, an average gain of 3.75 L/min."
           ],
           "unacceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I changed a factor and got $\\frac12\\int_0^2e^u\\,du$."
+            "Average net rate is 15 liters per minute."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Obtains $(e-1)/2$.",
+        "points": 3,
+        "criterion": "(d) Uses continuity and endpoint amounts 60 and 75 liters to apply the IVT at 70 liters.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I got $(e-1)/2$."
+            "Since 70 lies between 60 and 75, a continuous amount equals 70 at some time."
           ],
           "unacceptable": [
-            "For $\\int_0^1 x e^{x^2}\\,dx$, I changed a factor and got $(e-1)/3$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "States the result is positive and less than 1.",
-        "scoringNotes": {
-          "acceptable": [
-            "The result equals positive and less than 1."
-          ],
-          "unacceptable": [
-            "I wrote the result equals negative and less than 1."
+            "The IVT applies because the table has four subintervals."
           ]
         }
       }

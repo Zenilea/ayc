@@ -407,65 +407,53 @@
     "id": "calculus-bc-9.5-q12",
     "topicId": "9.5",
     "kind": "frq",
-    "stem": "A particle has velocity $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$ and initial position $\\mathbf r(0)=\\langle1,-2\\rangle$ for $0\\le t\\le2$. (a) Find $\\mathbf r(2)$ numerically. (b) Find the particle's speed at $t=1$. (c) Find the total distance traveled on $[0,2]$.",
+    "stem": "A particle in the plane has velocity $\\mathbf v(t)=\\langle e^{-t^2},\\sin t\\rangle$ meters per second and position $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. (a) Use numerical definite integrals to find both coordinates of $\\mathbf r(1)$ to three decimal places. (b) State the particle's displacement vector on $[0,1]$. (c) Set up the speed integral and find total distance to three decimal places. (d) Explain why total distance exceeds the magnitude of displacement.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Writes $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^2\\mathbf v(t)\\,dt$.",
+        "criterion": "(a) Finds $\\mathbf r(1)\\approx\\langle1.747,-0.540\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^2\\mathbf v(t)\\,dt$."
+            "Integrating the components and adding the start gives $(1.747,-0.540)$ m."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\mathbf r(2)=\\langle1,-2\\rangle+\\int_0^3\\mathbf v(t)\\,dt$."
+            "I forget the initial position and report $(0.747,0.460)$ m."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Evaluates both component integrals numerically and reports the position.",
+        "criterion": "(b) Gives displacement $\\langle0.747,0.460\\rangle$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "I report both calculator integrals as the two position coordinates."
+            "Final minus initial is $(1.747-1,-0.540+1)=(0.747,0.460)$."
           ],
           "unacceptable": [
-            "I report only the first component integral."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Finds speed as $\\sqrt{e^{-2}+\\cos^2(1)}$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\sqrt{e^{-2}+\\cos^2(1)}$."
-          ],
-          "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\sqrt{e^{-2}+\\cos^2(2)}$."
+            "The displacement is the final position $(1.747,-0.540)$. "
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "Sets distance as $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^2)}\\,dt$.",
+        "criterion": "(c) Integrates $\\sqrt{e^{-2t^2}+\\sin^2t}$ from 0 to 1 and gets $0.932$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I got $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^2)}\\,dt$."
+            "The speed is the norm of velocity; its integral is 0.932 m."
           ],
           "unacceptable": [
-            "For $\\mathbf v(t)=\\langle e^{-t^2},\\cos(t^2)\\rangle$, I changed a factor and got $\\int_0^2\\sqrt{e^{-2t^2}+\\cos^2(t^3)}\\,dt$."
+            "I integrate the sum of component velocities and get 0.747 m."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Evaluates distance numerically and reports units.",
+        "points": 3,
+        "criterion": "(d) Distinguishes path length from straight-line displacement and gives consistent meter units.",
         "scoringNotes": {
           "acceptable": [
-            "Distance numerically and reports units."
+            "The curved path is longer than the chord between endpoints."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for distance numerically and reports units."
+            "They are equal because both use the same time interval."
           ]
         }
       }

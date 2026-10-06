@@ -383,65 +383,53 @@
     "id": "calculus-bc-6.5-q12",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "A particle moves on the x-axis with velocity $v(t)=e^{-t^2}-0.2$ for $0\\le t\\le2$ and initial position $x(0)=1$. (a) Find the particle's position at $t=2$ using a graphing calculator. (b) Find all times in $(0,2)$ when the particle changes direction. (c) Find the particle's total distance traveled on $[0,2]$.",
+    "stem": "A research probe moves on a line with velocity $v(t)=e^{-t^2}-0.2$ meters per second on $0\\le t\\le2$ and initial position $x(0)=1$ meter. (a) Use a graph or numerical equation solve to find every direction change, to three decimal places. (b) Find $x(2)$ to three decimal places. (c) Find total distance traveled on $[0,2]$ to three decimal places. (d) State the probe's final direction and explain how the velocity signs support your answer.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Uses $x(2)=1+\\int_0^2v(t)\\,dt$ and reports a numerical value.",
+        "points": 2,
+        "criterion": "(a) Solves $e^{-t^2}=0.2$ and reports $t\\approx1.269$ seconds.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I got $x(2)=1+\\int_0^2v(t)\\,dt$."
+            "The one zero is $\\sqrt{\\ln5}=1.269$ s."
           ],
           "unacceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I changed a factor and got $x(2)=1+\\int_0^3v(t)\\,dt$."
+            "The zero is $\\ln(5)=1.609$ s."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Finds the zeros of $v(t)$ in $(0,2)$ numerically and identifies each direction change.",
+        "criterion": "(b) Adds the signed integral to the initial position to obtain $x(2)\\approx1.482$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I got $v(t)$; $(0,2)$."
+            "$1+\\int_0^2(e^{-t^2}-0.2)dt=1.482$ m."
           ],
           "unacceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I changed a factor and got $v(t)$; $(0,3)$."
+            "I report the integral alone, $0.482$ m, as the position."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Sets total distance as $\\int_0^2|v(t)|\\,dt$, split at each zero.",
+        "criterion": "(c) Splits at $t=1.269$ and integrates speed to obtain $0.654$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I got $\\int_0^2|v(t)|\\,dt$."
+            "The positive area before 1.269 plus the magnitude after it is 0.654 m."
           ],
           "unacceptable": [
-            "For $v(t)=e^{-t^2}-0.2$, I changed a factor and got $\\int_0^3|v(t)|\\,dt$."
+            "The signed integral is 0.482 m, so that is its total distance."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Evaluates the distance integral numerically.",
+        "points": 3,
+        "criterion": "(d) States the probe ends moving left because $v(t)<0$ after its only zero.",
         "scoringNotes": {
           "acceptable": [
-            "I use a calculator on each interval where the velocity has a fixed sign."
+            "After 1.269 seconds, $e^{-t^2}<0.2$, so the final velocity is negative."
           ],
           "unacceptable": [
-            "I use the signed displacement integral as total distance."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Reports units and distinguishes net change from total distance.",
-        "scoringNotes": {
-          "acceptable": [
-            "Units and distinguishes net change from total distance."
-          ],
-          "unacceptable": [
-            "I wrote I gave no reason for units and distinguishes net change from total distance."
+            "At $t=2$, $v$ is positive because the exponential is positive."
           ]
         }
       }

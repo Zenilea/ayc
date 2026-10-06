@@ -375,65 +375,53 @@
     "id": "calculus-bc-9.8-q11",
     "topicId": "9.8",
     "kind": "frq",
-    "stem": "A polar curve is $r=2+2\\cos\\theta$ for $0\\le\\theta\\le\\pi$. (a) Find $dr/d\\theta$. (b) Find $dy/d\\theta$ at $\\theta=\\pi/2$. (c) State the point on the curve at that angle.",
+    "stem": "A sprinkler follows the polar path $r=1+\\cos\\theta$ while its angle increases at 2 radians per second. Consider the motion from $\\theta=0$ to $\\theta=\\pi/3$. (a) Find the radius and $dr/d\\theta$ when $\\theta=\\pi/3$. (b) Find the instantaneous rate of change of the radius. (c) Find the exact area swept out from $\\theta=0$ to $\\theta=\\pi/3$. (d) Find the instantaneous rate at which swept area is increasing at $\\theta=\\pi/3$, and give square units per second.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) Uses $y=r\\sin\\theta$.",
+        "points": 2,
+        "criterion": "(a) Finds $r=3/2$ and $dr/d\\theta=-\\sqrt3/2$ at $\\theta=\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=2+2\\cos\\theta$, I got $y=r\\sin\\theta$."
+            "At 60 degrees, the radius is 1.5 and its angular slope is $-\\sqrt3/2$."
           ],
           "unacceptable": [
-            "For $r=2+2\\cos\\theta$, I changed a factor and got $-y=r\\sin\\theta$."
+            "The radius is $1/2$ because $\\cos(\\pi/3)=1/2$."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(b) Uses the chain rule to find $dr/dt=-\\sqrt3$ units per second.",
+        "scoringNotes": {
+          "acceptable": [
+            "The radial rate is $(-\\sqrt3/2)(2)=-\\sqrt3$ units/s."
+          ],
+          "unacceptable": [
+            "I leave the rate at $-\\sqrt3/2$ units/s and do not use the angular speed."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(c) Sets up and evaluates $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\frac{\\pi}{2}+\\frac{5\\sqrt3}{8}$ square units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Half the integral of $r^2$ gives $\\pi/2+5\\sqrt3/8$."
+          ],
+          "unacceptable": [
+            "I use $\\int r^2d\\theta$ without the factor $1/2$."
           ]
         }
       },
       {
         "points": 3,
-        "criterion": "(b) Differentiates to obtain $dy/d\\theta=(dr/d\\theta)\\sin\\theta+r\\cos\\theta$.",
+        "criterion": "(d) Uses $dA/dt=\\frac12r^2(d\\theta/dt)=9/4$ square units per second.",
         "scoringNotes": {
           "acceptable": [
-            "For $r=2+2\\cos\\theta$, I got $dy/d\\theta=(dr/d\\theta)\\sin\\theta+r\\cos\\theta$."
+            "At this instant $r=3/2$, so the area rate is $\\frac12(9/4)(2)=9/4$ square units/s."
           ],
           "unacceptable": [
-            "For $r=2+2\\cos\\theta$, I changed a factor and got $-dy/d\\theta=(dr/d\\theta)\\sin\\theta+r\\cos\\theta$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Finds $r(\\pi/2)=2$ and $r'(\\pi/2)=-2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $r=2+2\\cos\\theta$, I got $r(\\pi/2)=2$; $r'(\\pi/2)=-2$."
-          ],
-          "unacceptable": [
-            "For $r=2+2\\cos\\theta$, I changed a factor and got $r(\\pi/2)=2$; $r'(\\pi/2)=-1$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Evaluates $dy/d\\theta=-2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $r=2+2\\cos\\theta$, I got $dy/d\\theta=-2$."
-          ],
-          "unacceptable": [
-            "For $r=2+2\\cos\\theta$, I changed a factor and got $dy/d\\theta=-1$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Identifies Cartesian point $(0,2)$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $r=2+2\\cos\\theta$, I got $(0,2)$."
-          ],
-          "unacceptable": [
-            "For $r=2+2\\cos\\theta$, I changed a factor and got $(0,3)$."
+            "I report $dr/dt=-\\sqrt3$ as the swept-area rate."
           ]
         }
       }

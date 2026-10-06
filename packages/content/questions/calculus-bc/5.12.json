@@ -351,65 +351,53 @@
     "id": "calculus-bc-5.12-q11",
     "topicId": "5.12",
     "kind": "frq",
-    "stem": "The curve $x^2+xy+y^2=7$ defines $y$ implicitly near $(1,2)$. (a) Find $dy/dx$. (b) Find the slope at $(1,2)$. (c) Find the equation of the tangent line there.",
+    "stem": "A differentiable function $f$ models a sensor reading. Its derivative is positive on $(-2,0)$, zero at 0, negative on $(0,4)$, zero at 4, and positive on $(4,6)$. The measured values are $f(-2)=1$ and $f(6)=9$. (a) Give the intervals where $f$ increases and decreases. (b) Identify and classify the critical points at 0 and 4. (c) Apply the Mean Value Theorem on $[-2,6]$ and find the slope guaranteed at some interior point. (d) Explain why the theorem applies.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Differentiates implicitly using product and chain rules.",
+        "criterion": "(a) States increasing on $(-2,0)$ and $(4,6)$, decreasing on $(0,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Implicitly using product and chain rules."
+            "The sign chart gives up, down, up across the three intervals."
           ],
           "unacceptable": [
-            "I wrote I gave no reason for implicitly using product and chain rules."
+            "The function decreases on both intervals where $f\\prime>0$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Obtains $dy/dx=-(2x+y)/(x+2y)$.",
+        "criterion": "(b) Classifies $x=0$ as a local maximum and $x=4$ as a local minimum.",
         "scoringNotes": {
           "acceptable": [
-            "For $x^2+xy+y^2=7$, I got $dy/dx=-(2x+y)/(x+2y)$."
+            "The derivative changes + to - at 0 and - to + at 4."
           ],
           "unacceptable": [
-            "For $x^2+xy+y^2=7$, I changed a factor and got $dy/dx=-(2x+y)/(x+3y)$."
+            "At 0 it is a minimum because the derivative becomes negative."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Evaluates slope as $-4/5$ at $(1,2)$.",
+        "criterion": "(c) Computes average slope $(9-1)/(6-(-2))=1$ and concludes $f\\prime(c)=1$ for some $c\\in(-2,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x^2+xy+y^2=7$, I got $-4/5$; $(1,2)$."
+            "The secant slope is 1, so MVT guarantees an interior tangent slope of 1."
           ],
           "unacceptable": [
-            "For $x^2+xy+y^2=7$, I changed a factor and got $-4/5$; $(1,3)$."
+            "The average slope is $(9-1)/6=4/3$."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Uses point-slope form through $(1,2)$.",
+        "points": 3,
+        "criterion": "(d) Cites continuity on $[-2,6]$ and differentiability on $(-2,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x^2+xy+y^2=7$, I got $(1,2)$."
+            "Differentiable implies continuous here, and the function is differentiable inside."
           ],
           "unacceptable": [
-            "For $x^2+xy+y^2=7$, I changed a factor and got $(1,3)$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Gives tangent line $y-2=-\\frac45(x-1)$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $x^2+xy+y^2=7$, I got $y-2=-\\frac45(x-1)$."
-          ],
-          "unacceptable": [
-            "For $x^2+xy+y^2=7$, I changed a factor and got $y-2=-\\frac45(x-2)$."
+            "The theorem applies because $f\\prime$ is positive somewhere."
           ]
         }
       }

@@ -351,65 +351,53 @@
     "id": "calculus-bc-7.6-q11",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "Solve $dy/dx=2xy$ with $y(0)=3$. (a) Separate variables. (b) Solve for $y$. (c) Verify the solution.",
+    "stem": "A culture grows according to $P\\prime=2tP$, where $P$ is measured in thousands of cells and time $t$ is in hours. At $t=0$, a count gives $P=3$ thousand. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Find when the culture reaches 6 thousand cells. (d) Verify the solution by substitution and state why the population stays positive for all $t$.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Separates as $dy/y=2x\\,dx$.",
+        "criterion": "(a) Separates as $dP/P=2t\\,dt$ and integrates to $\\ln|P|=t^2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=2xy$, I got $dy/y=2x\\,dx$."
+            "Dividing by $P$ gives $dP/P=2t,dt$, hence a logarithm equals $t^2+C$."
           ],
           "unacceptable": [
-            "For $dy/dx=2xy$, I changed a factor and got $dy/y=3x\\,dx$."
+            "I integrate to get $P=2t^2+C$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Integrates to obtain $\\ln|y|=x^2+C$.",
+        "criterion": "(b) Uses $P(0)=3$ to obtain $P=3e^{t^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=2xy$, I got $\\ln|y|=x^2+C$."
+            "The constant is 3, so $P(t)=3e^{t^2}$."
           ],
           "unacceptable": [
-            "For $dy/dx=2xy$, I changed a factor and got $\\ln|y|=x^3+C$."
+            "The solution is $3+t^2$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Uses initial condition to obtain $y=3e^{x^2}$.",
+        "criterion": "(c) Solves $3e^{t^2}=6$ to get $t=\\sqrt{\\ln2}$ hours.",
         "scoringNotes": {
           "acceptable": [
-            "For $dy/dx=2xy$, I got $y=3e^{x^2}$."
+            "Taking logs gives $t^2=\\ln2$, so the positive time is $\\sqrt{\\ln2}$."
           ],
           "unacceptable": [
-            "For $dy/dx=2xy$, I changed a factor and got $y=3e^{x^3}$."
+            "The culture doubles at $t=\\ln2$ hours."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "Differentiates the solution.",
+        "points": 3,
+        "criterion": "(d) Verifies $P\\prime=6te^{t^2}=2tP$ and notes the exponential and 3 are positive.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting the proposed $y$ into $y' = 2xy$ gives equal sides."
+            "Differentiating $3e^{t^2}$ gives $6te^{t^2}=2tP$; the formula stays positive."
           ],
           "unacceptable": [
-            "The proposed function does not satisfy the differential equation."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "Shows $y'=2xy$ and $y(0)=3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $dy/dx=2xy$, I got $y'=2xy$; $y(0)=3$."
-          ],
-          "unacceptable": [
-            "For $dy/dx=2xy$, I changed a factor and got $y'=2xy$; $y(0)=4$."
+            "Its derivative is always positive, so it is positive."
           ]
         }
       }

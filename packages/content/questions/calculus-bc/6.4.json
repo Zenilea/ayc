@@ -383,65 +383,53 @@
     "id": "calculus-bc-6.4-q12",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "Let $F(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $F'(x)$. (b) Find where $F$ increases and decreases. (c) Find the absolute extrema of $F$ on $[0,5]$.",
+    "stem": "A smooth function $f$ has derivative $f\\prime$ described as follows: it decreases from 2 at $x=-3$ to 0 at $x=-1$, continues decreasing to a minimum of $-2$ at $x=0$, then increases, crossing 0 at $x=2$ and reaching 2 at $x=5$. (a) Find where $f$ increases and decreases. (b) Locate and classify the local extrema of $f$. (c) Give the interval where $f$ is concave down and where it is concave up. (d) Use the Intermediate Value Theorem to show that $f\\prime(c)=1$ for some $c\\in(2,5)$.",
     "rubric": [
       {
         "points": 2,
-        "criterion": "(a) Uses the Fundamental Theorem to obtain $F'(x)=x^2-4x$.",
+        "criterion": "(a) Uses the sign of $f\\prime$ to give increase on $(-3,-1)$ and $(2,5)$ and decrease on $(-1,2)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F'(x)=x^2-4x$."
+            "Positive derivative on the outside intervals means increasing; negative means decreasing."
           ],
           "unacceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $F'(x)=x^2-3x$."
+            "The function increases on $(-1,2)$ because $f\\prime<0$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) Finds critical values $x=0,4$ in the interval and tests signs.",
+        "criterion": "(b) Identifies a local maximum at $x=-1$ and local minimum at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $x=0,4$."
+            "The sign changes + to - at -1, then - to + at 2."
           ],
           "unacceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $x=0,5$."
+            "At $x=2$ the function has a local maximum."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) States decrease on $(0,4)$ and increase on $(4,5)$.",
+        "criterion": "(c) States concave down on $(-3,0)$ and concave up on $(0,5)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $(0,4)$; $(4,5)$."
+            "$f\\prime$ falls before 0 and rises after 0."
           ],
           "unacceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $(0,4)$; $(4,6)$."
+            "Concave up on $(-3,0)$ because $f\\prime$ is decreasing."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "Evaluates $F$ at endpoints and critical points.",
+        "points": 3,
+        "criterion": "(d) Notes continuity of $f\\prime$ and its endpoint values $-2$ at 0 and 2 at 5; IVT gives a point in $(2,5)$ with value 1.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F$."
+            "Since $f\\prime(2)=0$ and $f\\prime(5)=2$, continuity forces value 1 inside."
           ],
           "unacceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $-F$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Identifies absolute minimum $F(4)=-9$ and maximum $F(0)=5/3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I got $F(4)=-9$; $F(0)=5/3$."
-          ],
-          "unacceptable": [
-            "For $F(x)=\\int_1^x(t^2-4t)\\,dt$, I changed a factor and got $F(4)=-9$; $F(0)=5/4$."
+            "The IVT gives $f(c)=1$, not $f\\prime(c)=1$."
           ]
         }
       }
