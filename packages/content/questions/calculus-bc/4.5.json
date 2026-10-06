@@ -443,33 +443,33 @@
     "id": "calculus-bc-4.5-q13",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "Estimate the bubble volume rate at $t=0.9$ minute using the radius measurements. Round to the nearest thousandth of a cubic meter per minute.",
+    "stem": "Using the radius model in the stimulus and $V=\\frac43\\pi r^3$, estimate when the bubble volume is decreasing most rapidly. Round to the nearest thousandth of a minute.",
     "options": [
       {
         "key": "A",
-        "text": "28.953",
-        "rationale": "Not quite: This reverses the measured radius decrease and predicts growing bubble volume."
+        "text": "0.322",
+        "rationale": "Not quite: Minimizing $r\\prime(t)$ alone ignores the changing $4\\pi r(t)^2$ factor in the volume rate."
       },
       {
         "key": "B",
-        "text": "-14.476",
-        "rationale": "Not quite: This halves the chain-rule result by losing the radius factor."
+        "text": "0.260",
+        "rationale": "Correct: Minimizing $V\\prime(t)=4\\pi r(t)^2r\\prime(t)$ on the interval gives $t\\approx0.260$ minute."
       },
       {
         "key": "C",
-        "text": "-28.953",
-        "rationale": "Correct: The centered radius rate is -1.600; 4pi(1.200)^2 times that rate is -28.953."
+        "text": "2.000",
+        "rationale": "Not quite: This selects the right endpoint without comparing the interior minimum of $V\\prime$."
       },
       {
         "key": "D",
-        "text": "-43.430",
-        "rationale": "Not quite: This uses a radius rate larger than the centered table difference supports."
+        "text": "0.000",
+        "rationale": "Not quite: This selects the left endpoint without comparing the interior minimum of $V\\prime$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "none",
+    "calculator": "required",
     "stimulusId": "calculus-bc-s27"
   },
   {
