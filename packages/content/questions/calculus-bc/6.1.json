@@ -351,7 +351,7 @@
     "id": "calculus-bc-6.1-q12",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Use the flow readings in the table to estimate the cistern volume at $t=1.2$ minutes. Round to the nearest thousandth of a liter.",
+    "stem": "Use the flow readings below to estimate the cistern volume at $t=1.2$ minutes. Round to the nearest thousandth of a liter.",
     "options": [
       {
         "key": "A",
@@ -384,27 +384,27 @@
     "id": "calculus-bc-6.1-q13",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the number of festival visitors inside at the last recorded time, using the arrivals and departures in the table.",
+    "stem": "Estimate the number of visitors inside the festival gate at the final listed time.",
     "options": [
       {
         "key": "A",
         "text": "4.602 visitors",
-        "rationale": "Not quite: 4.602 visitors is only the net change; the festival gate also has its nonzero starting amount."
+        "rationale": "Not quite: Subtracting departures from entries gives a net increase of 4.602 visitors; this omits the 34 already inside."
       },
       {
         "key": "B",
         "text": "45.042 visitors",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 45.042 visitors."
+        "rationale": "Not quite: Adding the 11.042 visitors who entered to the initial 34 ignores the 6.440 who left."
       },
       {
         "key": "C",
         "text": "38.602 visitors",
-        "rationale": "Correct: For the festival gate, retain the starting amount and add the accumulated net change to obtain 38.602 visitors."
+        "rationale": "Correct: Entries total 11.042 and departures 6.440 by trapezoids, so the gate gains 4.602; adding 34 gives 38.602 visitors."
       },
       {
         "key": "D",
         "text": "29.398 visitors",
-        "rationale": "Not quite: 29.398 visitors subtracts a positive net gain from the starting festival attendance instead of adding it."
+        "rationale": "Not quite: This computes 34−4.602, treating a positive net arrival as a loss."
       }
     ],
     "answer": "C",
@@ -417,27 +417,27 @@
     "id": "calculus-bc-6.1-q14",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "How much energy is stored in the bus battery at the last time listed? Accumulate the measured charging and drain rates.",
+    "stem": "Use the battery readings to estimate its net energy change over the test, in kilowatt-hours.",
     "options": [
       {
         "key": "A",
-        "text": "43.345 kilowatt-hours",
-        "rationale": "Correct: For the bus battery, retain the starting amount and add the accumulated net change to obtain 43.345 kilowatt-hours."
+        "text": "5.345 kilowatt-hours",
+        "rationale": "Correct: The charging integral is 9.470 kWh and the accessory draw is 4.125 kWh, leaving a net gain of 5.345 kWh."
       },
       {
         "key": "B",
-        "text": "5.345 kilowatt-hours",
-        "rationale": "Not quite: 5.345 kilowatt-hours is only the net change; the bus battery also has its nonzero starting amount."
+        "text": "43.345 kilowatt-hours",
+        "rationale": "Not quite: This includes the initial 38 kWh, so it is an ending battery level rather than the change."
       },
       {
         "key": "C",
         "text": "47.470 kilowatt-hours",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 47.470 kilowatt-hours."
+        "rationale": "Not quite: Adding the 9.470 kWh of charge to 38 gives 47.470, without accounting for accessory use."
       },
       {
         "key": "D",
-        "text": "32.655 kilowatt-hours",
-        "rationale": "Not quite: 32.655 kilowatt-hours subtracts a positive net gain from the starting battery energy instead of adding it."
+        "text": "-5.345 kilowatt-hours",
+        "rationale": "Not quite: Reversing the subtraction gives 4.125−9.470=−5.345 kWh, the wrong sign for the net change."
       }
     ],
     "answer": "A",
@@ -450,27 +450,27 @@
     "id": "calculus-bc-6.1-q15",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the dissolved salt mass at the final time by accumulating the entering and leaving rates.",
+    "stem": "Estimate the total mass of salt delivered into the brine vessel during the observation window. Ignore salt leaving the vessel.",
     "options": [
       {
         "key": "A",
         "text": "4.337 kilograms",
-        "rationale": "Not quite: 4.337 kilograms is only the net change; the brine vessel also has its nonzero starting amount."
+        "rationale": "Not quite: This is the net gain after subtracting the 0.825 kg that leaves from the 5.162 kg delivered."
       },
       {
         "key": "B",
         "text": "47.162 kilograms",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 47.162 kilograms."
+        "rationale": "Not quite: Adding the 5.162 kg delivered to the initial 42 kg gives the final mass, not the delivered amount."
       },
       {
         "key": "C",
-        "text": "46.337 kilograms",
-        "rationale": "Correct: For the brine vessel, retain the starting amount and add the accumulated net change to obtain 46.337 kilograms."
+        "text": "5.162 kilograms",
+        "rationale": "Correct: Applying trapezoids to the entering-rate column over 1.5 minutes gives 5.162 kilograms delivered."
       },
       {
         "key": "D",
-        "text": "37.663 kilograms",
-        "rationale": "Not quite: 37.663 kilograms subtracts a positive net gain from the starting dissolved salt mass instead of adding it."
+        "text": "0.825 kilograms",
+        "rationale": "Not quite: Trapezoids on the leaving-rate column total 0.825 kg, which measures removal rather than delivery."
       }
     ],
     "answer": "C",
@@ -483,27 +483,27 @@
     "id": "calculus-bc-6.1-q16",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Use the storm measurements to estimate the wetland pool volume at the end of the table.",
+    "stem": "Estimate the wetland pool’s average net volume-change rate over the full storm interval.",
     "options": [
       {
         "key": "A",
-        "text": "51.237 cubic meters",
-        "rationale": "Correct: For the wetland pool, retain the starting amount and add the accumulated net change to obtain 51.237 cubic meters."
+        "text": "2.756 cubic meters per minute",
+        "rationale": "Correct: The net gain is 5.237 cubic meters over 1.9 minutes, so the average rate is 5.237/1.9=2.756 cubic meters per minute."
       },
       {
         "key": "B",
         "text": "5.237 cubic meters",
-        "rationale": "Not quite: 5.237 cubic meters is only the net change; the wetland pool also has its nonzero starting amount."
+        "rationale": "Not quite: This is the total net volume change; dividing by the 1.9-minute interval is needed for an average rate."
       },
       {
         "key": "C",
-        "text": "66.722 meters",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 66.722 meters."
+        "text": "10.906 cubic meters per minute",
+        "rationale": "Not quite: Dividing the 20.722 cubic meters of inflow by 1.9 gives this rate but leaves out drainage."
       },
       {
         "key": "D",
-        "text": "40.763 cubic meters",
-        "rationale": "Not quite: 40.763 cubic meters subtracts a positive net gain from the starting wetland volume instead of adding it."
+        "text": "2.565 cubic meters per minute",
+        "rationale": "Not quite: The final sample gives 11.165−8.600=2.565, an instantaneous rate at the endpoint rather than the interval average."
       }
     ],
     "answer": "A",
@@ -516,27 +516,27 @@
     "id": "calculus-bc-6.1-q17",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "At the final timestamp, estimate the number of patrons still waiting in the library service queue.",
+    "stem": "Estimate the net number of patrons added to the library service queue during the recorded interval.",
     "options": [
       {
         "key": "A",
-        "text": "4.026 patrons",
-        "rationale": "Not quite: 4.026 patrons is only the net change; the library queue also has its nonzero starting amount."
+        "text": "36.026 patrons",
+        "rationale": "Not quite: This is the ending queue, including the 32 patrons who were already waiting."
       },
       {
         "key": "B",
-        "text": "36.026 patrons",
-        "rationale": "Correct: For the library queue, retain the starting amount and add the accumulated net change to obtain 36.026 patrons."
+        "text": "4.026 patrons",
+        "rationale": "Correct: Trapezoids give 9.119 arrivals and 5.093 completed services; their difference is 4.026 patrons added."
       },
       {
         "key": "C",
-        "text": "41.119 patrons",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 41.119 patrons."
+        "text": "9.119 patrons",
+        "rationale": "Not quite: This integrates arrivals alone and counts everyone who joined, without removing patrons served."
       },
       {
         "key": "D",
-        "text": "27.974 patrons",
-        "rationale": "Not quite: 27.974 patrons subtracts a positive net gain from the starting queue size instead of adding it."
+        "text": "5.093 patrons",
+        "rationale": "Not quite: This is the number served during the interval, not the net addition to the queue."
       }
     ],
     "answer": "B",
@@ -549,27 +549,27 @@
     "id": "calculus-bc-6.1-q18",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "What is the estimated hatchery population at the last observation, given the additions and removals in the table?",
+    "stem": "At the final observation time, estimate the hatchery population’s instantaneous rate of change.",
     "options": [
       {
         "key": "A",
-        "text": "5.053 fish",
-        "rationale": "Not quite: 5.053 fish is only the net change; the hatchery also has its nonzero starting amount."
+        "text": "10.152 fish per day",
+        "rationale": "Not quite: This is the last additions reading; removals at the same time must also be subtracted."
       },
       {
         "key": "B",
-        "text": "59.278 fish",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 59.278 fish."
+        "text": "8 fish per day",
+        "rationale": "Not quite: The last removal reading alone does not give net population change."
       },
       {
         "key": "C",
-        "text": "30.947 fish",
-        "rationale": "Not quite: 30.947 fish subtracts a positive net gain from the starting fish population instead of adding it."
+        "text": "2.807 fish per day",
+        "rationale": "Not quite: Dividing the 5.053-fish total gain by 1.8 days gives an interval average, not the final rate."
       },
       {
         "key": "D",
-        "text": "41.053 fish",
-        "rationale": "Correct: For the hatchery, retain the starting amount and add the accumulated net change to obtain 41.053 fish."
+        "text": "2.152 fish per day",
+        "rationale": "Correct: At t=1.8, additions are 10.152 and removals are 8, so the instantaneous net rate is 2.152 fish per day."
       }
     ],
     "answer": "D",
@@ -582,27 +582,27 @@
     "id": "calculus-bc-6.1-q19",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Use the entry and exit counts to estimate how many vehicles remain in the parking structure at the final time.",
+    "stem": "Estimate how many vehicles remain in the parking structure at the final recorded time.",
     "options": [
       {
         "key": "A",
         "text": "3.719 vehicles",
-        "rationale": "Not quite: 3.719 vehicles is only the net change; the parking structure also has its nonzero starting amount."
+        "rationale": "Not quite: The signed accumulation is a gain of 3.719 vehicles; the initial count is still part of occupancy."
       },
       {
         "key": "B",
         "text": "43.719 vehicles",
-        "rationale": "Correct: For the parking structure, retain the starting amount and add the accumulated net change to obtain 43.719 vehicles."
+        "rationale": "Correct: Entry totals 12.526 and exit totals 8.808 by trapezoids; adding the 3.719 net gain to 40 gives 43.719 vehicles."
       },
       {
         "key": "C",
         "text": "52.526 vehicles",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 52.526 vehicles."
+        "rationale": "Not quite: Adding the 12.526 entries to 40 and ignoring exits overstates the count."
       },
       {
         "key": "D",
         "text": "36.281 vehicles",
-        "rationale": "Not quite: 36.281 vehicles subtracts a positive net gain from the starting parking occupancy instead of adding it."
+        "rationale": "Not quite: Subtracting the 3.719 net gain from 40 reverses the effect of more entries than exits."
       }
     ],
     "answer": "B",
@@ -615,27 +615,27 @@
     "id": "calculus-bc-6.1-q20",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the thermal chamber energy at the final measurement from the heat-flow table.",
+    "stem": "Estimate the total amount of heat that escaped from the thermal chamber during monitoring.",
     "options": [
       {
         "key": "A",
         "text": "4.861 megajoules",
-        "rationale": "Not quite: 4.861 megajoules is only the net change; the thermal chamber also has its nonzero starting amount."
+        "rationale": "Not quite: This is the net energy gain after heat loss, not the total that escaped."
       },
       {
         "key": "B",
-        "text": "53.642 megajoules",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 53.642 megajoules."
+        "text": "48.861 megajoules",
+        "rationale": "Not quite: Adding the net gain to the initial 44 MJ estimates stored energy at the end."
       },
       {
         "key": "C",
-        "text": "39.139 megajoules",
-        "rationale": "Not quite: 39.139 megajoules subtracts a positive net gain from the starting stored heat energy instead of adding it."
+        "text": "9.642 megajoules",
+        "rationale": "Not quite: Trapezoids on the entering-heat readings total 9.642 MJ; the question asks for heat lost."
       },
       {
         "key": "D",
-        "text": "48.861 megajoules",
-        "rationale": "Correct: For the thermal chamber, retain the starting amount and add the accumulated net change to obtain 48.861 megajoules."
+        "text": "4.781 megajoules",
+        "rationale": "Correct: Integrating the leaving-rate column by trapezoids over 1.7 minutes gives 4.781 megajoules escaped."
       }
     ],
     "answer": "D",
@@ -648,27 +648,27 @@
     "id": "calculus-bc-6.1-q21",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "How much solution remains in the clinic reservoir at the end of the observation period?",
+    "stem": "Estimate the average rate at which solution was supplied to the clinic reservoir.",
     "options": [
       {
         "key": "A",
-        "text": "5.461 milliliters",
-        "rationale": "Not quite: 5.461 milliliters is only the net change; the clinic reservoir also has its nonzero starting amount."
+        "text": "2.601 milliliters per minute",
+        "rationale": "Not quite: This divides the 5.461 mL net increase by 2.1 minutes, so it averages supply minus withdrawals."
       },
       {
         "key": "B",
-        "text": "53.461 milliliters",
-        "rationale": "Correct: For the clinic reservoir, retain the starting amount and add the accumulated net change to obtain 53.461 milliliters."
+        "text": "23.976 milliliters per minute",
+        "rationale": "Correct: The supply readings accumulate to 50.349 mL; dividing by 2.1 minutes gives an average supply rate of 23.976 mL/min."
       },
       {
         "key": "C",
-        "text": "98.349 milliliters",
-        "rationale": "Not quite: Trapezoidally accumulating incoming flow without subtracting outflow gives 98.349 milliliters."
+        "text": "21.375 milliliters per minute",
+        "rationale": "Not quite: The withdrawal column totals 44.888 mL, whose average rate is 21.375 mL/min."
       },
       {
         "key": "D",
-        "text": "42.539 milliliters",
-        "rationale": "Not quite: 42.539 milliliters subtracts a positive net gain from the starting solution volume instead of adding it."
+        "text": "25.180 milliliters per minute",
+        "rationale": "Not quite: This is the last supply-rate sample, not an average over all 2.1 minutes."
       }
     ],
     "answer": "B",
