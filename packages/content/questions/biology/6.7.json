@@ -261,7 +261,7 @@
             "The change is a deletion."
           ],
           "unacceptable": [
-            "A one-base deletion affects only the amino acid encoded at the deletion site. A frameshift changes the reading of downstream codons, not just one amino acid."
+            "A one-base deletion affects only the amino acid encoded at the deletion site."
           ]
         }
       },
@@ -273,7 +273,7 @@
             "Removing one base changes how every later codon is grouped."
           ],
           "unacceptable": [
-            "The reading frame shifts by one base."
+            "A one-base deletion keeps the same reading frame for every later codon."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "States that downstream codons and amino acids may change or a premature stop may occur.",
         "scoringNotes": {
           "acceptable": [
-            "It reads codons and links amino acids."
+            "Codons after the deletion can encode different amino acids or encounter a stop."
           ],
           "unacceptable": [
-            "A frameshift changes the DNA sequence but cannot affect the protein made from it. Changing the reading frame can alter many amino acids and create a premature stop."
+            "A frameshift changes the DNA sequence but cannot affect the protein made from it."
           ]
         }
       },
@@ -294,7 +294,7 @@
         "criterion": "Links altered protein structure or function to a possible phenotype change.",
         "scoringNotes": {
           "acceptable": [
-            "A coding variant can change an amino-acid sequence and thereby affect a protein’s activity and an observable trait."
+            "A changed amino-acid sequence can alter protein activity and the observable trait."
           ],
           "unacceptable": [
             "The protein must remain functional because the mutation is in a coding region."
