@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Not quite: This choice uses midpoint value."
+        "rationale": "Not quite: Taking the single sample $f(\\sqrt2)=2$ gives an interior height, not the interval average $4/3$."
       },
       {
         "key": "B",
@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "8/3",
-        "rationale": "Not quite: This choice overlooks interval-length division."
+        "rationale": "Not quite: $8/3$ is the accumulated integral; dividing by the interval length 2 gives the average $4/3$."
       },
       {
         "key": "D",
         "text": "4/3",
-        "rationale": "Correct: The average value is (1/2) times the integral of $x^{2}$ from 0 to 2, giving 4/3."
+        "rationale": "Correct: The integral is $8/3$, and the interval length is 2, so the average is $(8/3)/2=4/3$."
       }
     ],
     "answer": "D",
@@ -40,22 +40,22 @@
       {
         "key": "A",
         "text": "7",
-        "rationale": "Correct: A linear function average equals its midpoint value, f(2)=7."
+        "rationale": "Correct: For this linear function, the interval average equals its midpoint value, $f(2)=7$."
       },
       {
         "key": "B",
         "text": "6",
-        "rationale": "Not quite: This choice uses left endpoint."
+        "rationale": "Not quite: Sampling $f(5/3)=6$ gives a point height; averaging $f$ over [1,3] gives 7."
       },
       {
         "key": "C",
         "text": "8",
-        "rationale": "Not quite: This choice uses right endpoint."
+        "rationale": "Not quite: Sampling $f(7/3)=8$ gives a point height; averaging $f$ over [1,3] gives 7."
       },
       {
         "key": "D",
         "text": "14",
-        "rationale": "Not quite: The endpoint difference $[1.5x^2+x]_1^3=14$ is the integral; dividing by interval length $2$ gives average $7$."
+        "rationale": "Not quite: Evaluating the antiderivative gives $14$, but that is the integral; dividing by the interval length 2 gives average 7."
       }
     ],
     "answer": "A",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "1",
-        "rationale": "Not quite: This choice reports endpoint maximum."
+        "rationale": "Not quite: The value 1 is the endpoint maximum $\\sin(\\pi/2)$; the integral average over the interval is $2/\\pi$."
       },
       {
         "key": "B",
         "text": "pi/4",
-        "rationale": "Not quite: This choice divides by 2 instead of pi/2."
+        "rationale": "Not quite: $\\pi/4$ is half the interval length; the mean is the integral 1 divided by the full length $\\pi/2$, or $2/\\pi$."
       },
       {
         "key": "C",
         "text": "pi/2",
-        "rationale": "Not quite: This choice reports interval length."
+        "rationale": "Not quite: $\\pi/2$ is the interval length; the integral is 1 and the average is $2/\\pi$."
       },
       {
         "key": "D",
         "text": "2/pi",
-        "rationale": "Correct: Integral is 1 and interval length is pi/2, giving 2/pi."
+        "rationale": "Correct: The integral of $\\sin x$ from 0 to $\\pi/2$ is 1; dividing by length $\\pi/2$ gives $2/\\pi$."
       }
     ],
     "answer": "D",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "2",
-        "rationale": "Not quite: This choice uses midpoint value incorrectly."
+        "text": "-1",
+        "rationale": "Not quite: $f(-1)=-1$ is the left endpoint value; the mean of $f(x)=x$ on [-1,3] is 1."
       },
       {
         "key": "B",
         "text": "4",
-        "rationale": "Not quite: This choice reports interval length."
+        "rationale": "Not quite: The interval length is $3-(-1)=4$; integrating $f(x)=x$ gives 4, and dividing by 4 gives average 1."
       },
       {
         "key": "C",
         "text": "1",
-        "rationale": "Correct: Integral is 4; dividing by interval length 4 gives 1."
+        "rationale": "Correct: $\\int_{-1}^{3}x\\,dx=4$, and the interval length is 4, so the average is 1."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: This choice assumes symmetry about zero."
+        "rationale": "Not quite: The interval is not symmetric about zero; its integral is 4, so the average is 1 rather than 0."
       }
     ],
     "answer": "C",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "4/3",
-        "rationale": "Not quite: This choice overlooks interval-length division."
+        "rationale": "Not quite: Using even symmetry, the half-interval integral is $16/3$; dividing that half by the full length 4 gives $4/3$ and omits the matching area on [-2,0]."
       },
       {
         "key": "B",
         "text": "8/3",
-        "rationale": "Correct: The integral of $4-x^{2}$ from -2 to 2 is 32/3; dividing by interval length 4 gives 8/3."
+        "rationale": "Correct: The integral is $32/3$ and the full interval has length 4, so the average is $(32/3)/4=8/3$."
       },
       {
         "key": "C",
         "text": "16/3",
-        "rationale": "Not quite: The full integral is $32/3$; reporting $16/3$ counts only $[0,2]$, half of the symmetric interval."
+        "rationale": "Not quite: $16/3$ is the integral on [0,2] alone; the matching area on [-2,0] makes the full integral $32/3$."
       },
       {
         "key": "D",
         "text": "2",
-        "rationale": "Not quite: 2 is a point value of the function, not its average over the interval."
+        "rationale": "Not quite: Sampling $f(\\sqrt2)=2$ gives one interior height; the interval average is $8/3$."
       }
     ],
     "answer": "B",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "6",
-        "rationale": "Not quite: This choice reports the integral."
+        "rationale": "Not quite: $f(3)=6$ is the right endpoint height; the integral is 9 and dividing by length 3 gives average 3."
       },
       {
         "key": "B",
         "text": "3",
-        "rationale": "Correct: Integral is 9; dividing by length 3 gives 3."
+        "rationale": "Correct: The integral is 9 and the interval length is 3, so the average is $9/3=3$."
       },
       {
         "key": "C",
         "text": "2",
-        "rationale": "Not quite: This choice uses the coefficient."
+        "rationale": "Not quite: The coefficient 2 is the slope; it is not the average, which is $3$."
       },
       {
         "key": "D",
         "text": "9",
-        "rationale": "Not quite: This choice multiplies by interval length."
+        "rationale": "Not quite: The value 9 is the accumulated integral; dividing by the interval length 3 gives the average 3."
       }
     ],
     "answer": "B",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "1/ln(2)",
-        "rationale": "Correct: Integral is 1; divide by interval length ln(2)."
+        "rationale": "Correct: $\\int_0^{\\ln 2}e^x dx=1$, so the average is $1/\\ln 2$."
       },
       {
         "key": "B",
         "text": "2/ln(2)",
-        "rationale": "Not quite: This choice uses endpoint value."
+        "rationale": "Not quite: $e^{\\ln 2}=2$ is the endpoint height; integrating gives 1, then dividing by $\\ln 2$ gives $1/\\ln 2$."
       },
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: This choice assumes average equals one."
+        "rationale": "Not quite: 1 is the starting height $e^0$ and also the integral here; dividing by interval length $\\ln 2$ gives the average."
       },
       {
         "key": "D",
         "text": "ln(2)",
-        "rationale": "Not quite: This choice multiplies by interval length."
+        "rationale": "Not quite: $\\ln 2$ is the interval length; the integral is 1, so the average is its reciprocal."
       }
     ],
     "answer": "A",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "5",
-        "rationale": "Not quite: This choice uses midpoint value."
+        "rationale": "Not quite: The midpoint value is $f(2)=4$, not 5; the integral average over [1,3] is $13/3$."
       },
       {
         "key": "B",
         "text": "26/3",
-        "rationale": "Not quite: The endpoint difference $[x^3/3]_1^3=26/3$ is the integral; dividing by interval length $2$ gives average $13/3$."
+        "rationale": "Not quite: $26/3$ is the definite integral; dividing by interval length 2 gives average $13/3$."
       },
       {
         "key": "C",
         "text": "13/3",
-        "rationale": "Correct: Integral is 26/3; divide by interval length 2 to get 13/3."
+        "rationale": "Correct: $\\int_1^3x^2dx=26/3$; dividing by length 2 gives $13/3$."
       },
       {
         "key": "D",
         "text": "4/3",
-        "rationale": "Not quite: This choice uses an incorrect interval length."
+        "rationale": "Not quite: $4/3$ is the average of $x^2$ on [0,2]; the stated interval [1,3] has average $13/3$."
       }
     ],
     "answer": "C",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by setting q_avg=(1/3) integral from 0 to 3 of (t²+2)dt.",
         "scoringNotes": {
           "acceptable": [
-            "I used the three-minute interval: $q_{avg}=\\frac{1}{3}\\int_0^3(t^2+2)dt$."
+            "For $0\\le t\\le3$, $q_{avg}=\frac13\\int_0^3(t^2+2)dt$."
           ],
           "unacceptable": [
-            "I used only the endpoint rate $q(3)=11$ as the average; the endpoint value is not the interval average."
+            "The rate at $t=3$ is 11 L/min; that single reading does not average the full interval."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by evaluating q_avg=5 liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "The integral is $[t^3/3+2t]_0^3=9+6=15$ liters, and $15/3=5$ liters/min."
+            "The accumulated volume is $[t^3/3+2t]_0^3=9+6=15$ L, so the mean rate is $15/3=5$ L/min."
           ],
           "unacceptable": [
-            "I dropped the constant inflow term and got $\\frac{1}{3}\\int_0^3t^2dt=3$ liters/min; that omits 6 liters from the total."
+            "Omitting the constant 2 gives $\frac13\\int_0^3t^2dt=3$ L/min."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by stating that a constant 5 liters/min gives the same total volume.",
         "scoringNotes": {
           "acceptable": [
-            "A steady rate of $5$ liters/min supplies $5(3)=15$ liters, matching the variable flow."
+            "A constant flow of 5 L/min supplies $5(3)=15$ L, equal to the variable flow total."
           ],
           "unacceptable": [
-            "I used the final rate $11$ liters/min for all three minutes, which gives $33$ liters instead of the $15$-liter total."
+            "Holding the final rate at 11 L/min for 3 min gives 33 L."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by setting T_avg=(1/4) integral from 0 to 4 of (10+4t-t²)dt.",
         "scoringNotes": {
           "acceptable": [
-            "$T_{avg}=\\frac14\\int_0^4(10+4t-t^2)dt$."
+            "$T_{avg}=\frac14\\int_0^4(10+4t-t^2)dt$."
           ],
           "unacceptable": [
-            "I used $T(4)=10$ as the mean; that is one endpoint reading, not an interval average."
+            "The endpoint reading is $T(4)=10^\\circ$; it is not the mean over four hours."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by evaluating the average as 38/3 degrees.",
         "scoringNotes": {
           "acceptable": [
-            "$[10t+2t^2-t^3/3]_0^4=56/3$; dividing by 4 gives $14/3$ degrees."
+            "$[10t+2t^2-t^3/3]_0^4=152/3$, and $(152/3)/4=38/3$ degrees."
           ],
           "unacceptable": [
-            "Dropping $-t^2$ gives mean 18 degrees, since $\\frac14\\int_0^4(10+4t)dt=18$."
+            "Dropping $-t^2$ gives an average of 18 degrees."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by explaining the integral averages values throughout the interval rather than sampling an endpoint.",
         "scoringNotes": {
           "acceptable": [
-            "The integral accounts for every time in the interval; an endpoint value samples only one time."
+            "The integral includes temperatures at every time in the interval, while an endpoint reading uses one time only."
           ],
           "unacceptable": [
-            "I substituted the endpoint temperature for the interval mean, which ignores the other three hours."
+            "The value $T(4)=10^\\circ$ uses only the last reading and omits the rest of the interval."
           ]
         }
       }
@@ -356,22 +356,22 @@
       {
         "key": "A",
         "text": "1.343",
-        "rationale": "Not quite: This is total accumulated area, not average value."
+        "rationale": "Not quite: The integral is 1.343; reporting it without dividing by the interval length 1.1 gives 1.343 instead of mean 1.221."
       },
       {
         "key": "B",
         "text": "1.256",
-        "rationale": "Not quite: Averaging the endpoint values, $(f(0)+f(1.1))/2$, gives $1.256$ and ignores the curve between them."
+        "rationale": "Not quite: The endpoint average $(f(0)+f(1.1))/2=1.256$ samples only two values and misses the interior curve."
       },
       {
         "key": "C",
         "text": "1.221",
-        "rationale": "Correct: A numerical integral of $f(x)$ divided by the interval length gives an average of $1.221$. "
+        "rationale": "Correct: Dividing the numerical integral of the displayed curve by its interval length gives a mean of 1.221."
       },
       {
         "key": "D",
         "text": "1.200",
-        "rationale": "Not quite: Using only the midpoint value $f(0.55)$ gives $1.200$."
+        "rationale": "Not quite: The midpoint sample $f(0.55)=1.200$ is one curve value, not the average across the interval."
       }
     ],
     "answer": "C",
@@ -389,22 +389,22 @@
       {
         "key": "A",
         "text": "1.855",
-        "rationale": "Not quite: This is total accumulated area, not average value."
+        "rationale": "Not quite: The value 1.855 is an accumulated-area estimate; the mean requires dividing the integral by the interval length and is 1.325."
       },
       {
         "key": "B",
         "text": "1.062",
-        "rationale": "Not quite: Averaging the endpoint values, $(g(0)+g(1.4))/2$, gives $1.062$ and ignores the curve between them."
+        "rationale": "Not quite: The endpoint average $(g(0)+g(1.4))/2=1.062$ uses only the two ends, not the values between them."
       },
       {
         "key": "C",
         "text": "1.465",
-        "rationale": "Not quite: Using only the midpoint value $g(0.7)$ gives $1.465$."
+        "rationale": "Not quite: The midpoint sample $g(0.7)=1.465$ is one function value; averaging the whole interval gives 1.325."
       },
       {
         "key": "D",
         "text": "1.325",
-        "rationale": "Correct: A numerical integral of $g(x)$ divided by the interval length gives an average of $1.325$. "
+        "rationale": "Correct: The numerical integral divided by the interval length 1.4 gives mean intensity 1.325."
       }
     ],
     "answer": "D",
