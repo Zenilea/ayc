@@ -10,6 +10,7 @@ import {
   AI_BUDGET_LIMIT_MESSAGES,
   logMisconception,
   latestAttempts,
+  refundAiBudget,
   reserveAiBudget,
   saveFrqGrade,
 } from '@ayc/db';
@@ -22,35 +23,13 @@ import {
   questionFor,
   statedInLatestMessage,
   statedOptionKey,
-  topicIdArgument,
 } from './tool-helpers';
 import type { ToolSpec } from './tool-types';
+import { getTopicTool } from './topic-tool';
 export type { ToolContext, ToolSpec } from './tool-types';
 
 export const TOOLS: ToolSpec[] = [
-  {
-    name: 'get_topic',
-    description:
-      'Read the objectives and key ideas for a topic in the current course. Topics are numbered unit.topic.',
-    parameters: topicIdArgument(
-      'Topic id such as "1.3". Defaults to the topic on screen.',
-    ),
-    run: async (args, context) => {
-      const topicId =
-        typeof args.topicId === 'string' ? args.topicId : context.topicId;
-      const course = await getCourse(context.course);
-      if (!course) return json({ error: `Unknown course ${context.course}` });
-      const topic = await getTopic(course, topicId);
-      if (!topic) return json({ error: `Unknown topic ${topicId}` });
-      return json({
-        topicId: topic.id,
-        title: topic.title,
-        objectives: topic.objectives,
-        keyIdeas: topic.keyIdeas,
-        officialPractice: topic.practice.official.map((link) => link.label),
-      });
-    },
-  },
+  getTopicTool,
   {
     name: 'get_question',
     description:
@@ -160,7 +139,11 @@ export const TOOLS: ToolSpec[] = [
         difficulty: question.difficulty,
         alreadyAnswered: seen.has(question.id),
         options: question.options.map(({ key, text }) => ({ key, text })),
-        hint: `Show this question and wait for the student’s answer. Do not call next_question again. When they answer, call check_answer with ${question.id} and their stated letter.`,
+        hint: [
+          'Show this question and wait for the student’s answer. Do not call',
+          'next_question again. When they answer, call check_answer with',
+          `${question.id} and their stated letter.`,
+        ].join(' '),
       });
     },
   },
@@ -277,13 +260,15 @@ export const TOOLS: ToolSpec[] = [
             'The latest student message does not contain that response. Ask them to submit it first.',
         });
       }
+      let reservedAt: Date | undefined;
       try {
+        const reservationTime = new Date();
         if (
           !(await reserveAiBudget(
             context.userId,
             'grade',
             1,
-            new Date(),
+            reservationTime,
             context.db,
           ))
         ) {
@@ -291,6 +276,7 @@ export const TOOLS: ToolSpec[] = [
             error: AI_BUDGET_LIMIT_MESSAGES.grade,
           });
         }
+        reservedAt = reservationTime;
         const grade = await gradeFrq({
           course: context.course,
           stem: found.question.stem,
@@ -325,6 +311,15 @@ export const TOOLS: ToolSpec[] = [
           })),
         });
       } catch {
+        if (reservedAt) {
+          await refundAiBudget(
+            context.userId,
+            'grade',
+            reservedAt,
+            1,
+            context.db,
+          ).catch(() => undefined);
+        }
         return json({
           error: 'The FRQ could not be graded and saved. Try again.',
         });

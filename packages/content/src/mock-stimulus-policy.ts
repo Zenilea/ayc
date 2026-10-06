@@ -3,6 +3,21 @@ export type MockStimulusPolicy = {
   maxSetShare: number;
 };
 
+export function requiredMockStimulusSets(
+  course: string,
+  questionCount: number,
+  fullLengthCount: number,
+  availableSetCount: number,
+  shortestSetLength: number,
+): number {
+  const policy = mockStimulusPolicy(course);
+  if (questionCount < shortestSetLength * 2 || fullLengthCount <= 0) return 0;
+  return Math.min(
+    availableSetCount,
+    Math.round((policy.minSets * questionCount) / fullLengthCount),
+  );
+}
+
 export const MOCK_STIMULUS_POLICIES: Readonly<
   Record<string, MockStimulusPolicy>
 > = {

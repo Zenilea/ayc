@@ -1,22 +1,29 @@
-import {
-  getCourse,
-  getQuestionBank,
-  unitOf,
-  type Question,
-  type Unit,
-} from '@ayc/content';
-import { answeredQuestionIds, type AycDb } from '@ayc/db';
+import { unitOf, type Question, type Unit } from '@ayc/content';
+import { mockStimulusPolicy, requiredMockStimulusSets } from '@ayc/content';
 import {
   usableQuestions,
   type McqPracticeQuestion,
 } from '@/lib/practice-questions';
 import type { Course } from '@ayc/content';
 import type { MockExamLength } from '@ayc/db';
+import { shuffled, seededRandom } from './mock-exam-random';
+export { shuffled, seededRandom } from './mock-exam-random';
+export { fillFrqSlots } from './mock-exam-frq';
 export {
   acceptsMockAnswer,
   mockExamExpired,
   remainingMockTime,
 } from './mock-exam-time';
+export {
+  compositeApEstimate,
+  estimateApScore,
+  scoreAnswers,
+} from './mock-exam-scoring';
+export {
+  devMockCount,
+  loadMockBank,
+  unseenQuestionIds,
+} from './mock-exam-bank';
 
 export function mockExamSpec(course: Course, length: MockExamLength) {
   const half = length === 'half';
@@ -86,31 +93,28 @@ export function allocateUnitCounts(
   return Object.fromEntries(rows.map((row) => [row.number, row.n]));
 }
 
-export function shuffled<T>(
-  values: T[],
-  random: () => number = Math.random,
-): T[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index--) {
-    const target = Math.floor(random() * (index + 1));
-    [result[index], result[target]] = [result[target]!, result[index]!];
-  }
-  return result;
-}
-
-/** Build a repeatable stream for one exam selection from a stable seed. */
-export function seededRandom(seed: string): () => number {
-  let state = 2166136261;
-  for (const character of seed) {
-    state = Math.imul(state ^ character.charCodeAt(0), 16777619);
-  }
-  return () => {
-    state += 0x6d2b79f5;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
+export function allocatePartQuestionCounts(
+  partCounts: number[],
+  totalCount: number,
+): number[] {
+  const fullTotal = partCounts.reduce((sum, value) => sum + value, 0);
+  if (!fullTotal) return partCounts.map(() => 0);
+  const rows = partCounts.map((value, index) => {
+    const exact = (totalCount * value) / fullTotal;
+    return { index, count: Math.floor(exact), remainder: exact % 1 };
+  });
+  let remaining = totalCount - rows.reduce((sum, row) => sum + row.count, 0);
+  rows
+    .sort(
+      (left, right) =>
+        right.remainder - left.remainder || left.index - right.index,
+    )
+    .forEach((row) => {
+      if (remaining-- > 0) row.count++;
+    });
+  return rows
+    .sort((left, right) => left.index - right.index)
+    .map((row) => row.count);
 }
 
 export function mockExamOptions<T extends { key: string }>(
@@ -189,6 +193,7 @@ export function pickMcqPart(
   seen: Set<string>,
   random: () => number = Math.random,
   maxSetShare = 0.4,
+  minSets = 0,
 ): Extract<Question, { kind: 'mcq' }>[] {
   const eligible = calculator
     ? pool.filter((question) => question.calculator === calculator)
@@ -215,13 +220,20 @@ export function pickMcqPart(
       const unitSelected = selected.filter(
         (question) => unitOf(question.topicId) === unit.number,
       ).length;
+      const selectedSetCount = new Set(
+        selected.flatMap((question) =>
+          question.stimulusId ? [question.stimulusId] : [],
+        ),
+      ).size;
+      const needsRequiredSet = selectedSetCount < minSets;
       if (
         selected.filter((item) => item.stimulusId !== undefined).length +
           group.length <=
           maxSetItems &&
         selected.length + group.length <= count &&
-        unitSelected < target &&
-        (!group.some((question) => seen.has(question.id)) ||
+        (unitSelected < target || needsRequiredSet) &&
+        (needsRequiredSet ||
+          !group.some((question) => seen.has(question.id)) ||
           !discrete.some((question) => !seen.has(question.id)))
       )
         selected.push(...group);
@@ -274,114 +286,48 @@ export function pickMcqPart(
   return shuffleMcqQuestionUnits(selected, random);
 }
 
-export function fillFrqSlots(
-  slots: { frqType: string; points: number }[],
-  pool: Extract<Question, { kind: 'frq' }>[],
-  seen: Set<string>,
-  random: () => number = Math.random,
-): Extract<Question, { kind: 'frq' }>[] | undefined {
-  const selected: Extract<Question, { kind: 'frq' }>[] = [];
-  const used = new Set<string>();
-  for (const slot of slots) {
-    const candidates = pool.filter(
-      (question) =>
-        question.frqType === slot.frqType &&
-        question.rubric.reduce((sum, item) => sum + item.points, 0) ===
-          slot.points &&
-        !used.has(question.id),
-    );
-    const unseen = shuffled(
-      candidates.filter((question) => !seen.has(question.id)),
-      random,
-    );
-    const fallback = shuffled(
-      candidates.filter((question) => seen.has(question.id)),
-      random,
-    );
-    const question = unseen[0] ?? fallback[0];
-    if (!question) return undefined;
-    selected.push(question);
-    used.add(question.id);
+export function pickMockExamMcqPart(input: {
+  course: string;
+  units: Unit[];
+  pool: Question[];
+  count: number;
+  fullLengthCount: number;
+  calculator: 'none' | 'required' | undefined;
+  seen: Set<string>;
+  random: () => number;
+}) {
+  const mcqs = input.pool.filter(
+    (question): question is Extract<Question, { kind: 'mcq' }> =>
+      question.kind === 'mcq',
+  );
+  const eligible = input.calculator
+    ? mcqs.filter((question) => question.calculator === input.calculator)
+    : mcqs;
+  const sets = new Map<string, number>();
+  for (const question of eligible) {
+    if (!question.stimulusId) continue;
+    sets.set(question.stimulusId, (sets.get(question.stimulusId) ?? 0) + 1);
   }
-  return selected;
-}
-
-export function scoreAnswers(
-  questionIds: string[],
-  answers: Record<string, string>,
-  byId: Map<string, Question>,
-  course: import('@ayc/content').Course,
-  correctOverride?: number,
-) {
-  const byQuestion = Object.fromEntries(
-    questionIds.map((id) => {
-      const question = byId.get(id);
-      const answer = answers[id];
-      return [
-        id,
-        {
-          answered: answer !== undefined,
-          correct: question?.kind === 'mcq' && answer === question.answer,
-        },
-      ];
-    }),
+  const setLengths = [...sets.values()].filter((length) => length > 1);
+  const minSets = requiredMockStimulusSets(
+    input.course,
+    input.count,
+    input.fullLengthCount,
+    setLengths.length,
+    setLengths.length ? Math.min(...setLengths) : 0,
   );
-  const computedCorrect = Object.values(byQuestion).filter(
-    (result) => result.correct,
-  ).length;
-  const correct = correctOverride ?? computedCorrect;
-  const total = questionIds.length;
-  const percent = total ? Math.round((correct * 100) / total) : 0;
-  const ratio = total ? correct / total : 0;
-  const estimatedAp = estimateApScore(course, ratio);
-  return { correct, total, percent, ratio, estimatedAp, byQuestion };
-}
-
-export function estimateApScore(
-  course: import('@ayc/content').Course,
-  ratio: number,
-): number {
-  const normalized = Math.max(0, Math.min(1, ratio));
-  return (
-    [...course.mockExam.scoreBands]
-      .reverse()
-      .find((band) => normalized >= band.minRatio)?.score ?? 1
+  return pickMcqPart(
+    input.units,
+    eligible,
+    input.count,
+    input.calculator,
+    input.seen,
+    input.random,
+    mockStimulusPolicy(input.course).maxSetShare,
+    minSets,
   );
 }
 
-export function compositeApEstimate(
-  course: import('@ayc/content').Course,
-  mcqRatio: number,
-  frqRatio: number,
-): number {
-  return estimateApScore(
-    course,
-    course.mockExam.sectionI.weight * mcqRatio +
-      course.mockExam.sectionII.weight * frqRatio,
-  );
-}
-
-export function devMockCount(request: Request, normal: number): number {
-  if (process.env.NODE_ENV === 'production') return normal;
-  const raw = request.headers.get('x-ayc-dev-mock-count');
-  if (!raw || !/^\d{1,3}$/.test(raw)) return normal;
-  const count = Number(raw);
-  return count > 0 ? Math.min(count, normal) : normal;
-}
-export async function loadMockBank(courseSlug: string) {
-  const course = await getCourse(courseSlug);
-  if (!course) return undefined;
-  const bank = await getQuestionBank(course);
-  if (!bank) return undefined;
-  return { course, ...bank };
-}
-export async function unseenQuestionIds(
-  userId: string,
-  course: string,
-  db?: AycDb,
-) {
-  return new Set(await answeredQuestionIds(userId, course, db));
-}
 export function safeExamPayload(
   questionIds: string[],
   examId: string,

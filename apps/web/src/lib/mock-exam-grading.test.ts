@@ -4,6 +4,7 @@ import {
   claimFrqMockGradeRetry,
   ensureUser,
   reserveAiBudget,
+  saveFrqMockGrade,
   getDb,
   schema,
   mockExamById,
@@ -121,6 +122,63 @@ describe('mock exam FRQ grading', () => {
       model: 'stub',
       total: 0,
     });
+  });
+
+  it('marks grading failed when the grade save and budget refund both throw', async () => {
+    const course = await getCourse('biology');
+    const bank = course && (await getQuestionBank(course));
+    const question = bank?.all.find((item) => item.kind === 'frq');
+    expect(course && question).toBeTruthy();
+    const user = await ensureUser(
+      `mock-grade-write-fail-${crypto.randomUUID()}@test`,
+    );
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'full',
+      questionIds: [],
+      frqQuestionIds: [question!.id],
+      minutes: null,
+      frqMinutes: 90,
+    });
+    await startFrqSection(user.id, exam.id);
+    await saveFrqMockAnswer(
+      user.id,
+      exam.id,
+      question!.id,
+      'A developed answer.',
+      1,
+    );
+    await finishMockExam(user.id, exam);
+    const submitted = await mockExamById(user.id, exam.id);
+    let saveCount = 0;
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await gradeMockFrqs(
+      submitted!,
+      undefined,
+      async () => ({
+        criteria: [],
+        total: 0,
+        max: 1,
+        summary: 'Done.',
+        model: 'test',
+      }),
+      new Date(),
+      {
+        refund: async () => {
+          throw new Error('refund unavailable');
+        },
+        saveGrade: async (...args) => {
+          saveCount++;
+          if (saveCount === 1) throw new Error('grade save unavailable');
+          return saveFrqMockGrade(...args);
+        },
+      },
+    );
+    warn.mockRestore();
+    expect(
+      (await mockExamById(user.id, exam.id))?.frqGrades[question!.id],
+    ).toMatchObject({ status: 'failed' });
   });
 
   it('reserves a whole section before grading and retries after the reset', async () => {

@@ -18,7 +18,13 @@ export const GUARDRAILS = [
 export const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
   explain:
     'Explain the idea the student is looking at. Start from what they already seem to know and build one step at a time.',
-  quiz: 'Ask one question at a time. After next_question, show that question and wait. Do not fetch another question before the student answers. Then follow the check_answer rule. Do not give the answer away. If they are stuck, climb the hint ladder one rung at a time: a nudge, then a targeted hint, then a worked step, and only then the full solution.',
+  quiz: [
+    'Ask one question at a time. After next_question, show that question and wait.',
+    'Do not fetch another question before the student answers. Then follow the',
+    'check_answer rule. Do not give the answer away. If they are stuck, climb',
+    'the hint ladder one rung at a time: a nudge, then a targeted hint, then a',
+    'worked step, and only then the full solution.',
+  ].join(' '),
   walkthrough:
     'Walk the student through this unit in order, one topic at a time, summarising what each one covers and asking whether they want to go on before moving to the next. For a practice MCQ answer, follow the check_answer rule.',
   check_frq:

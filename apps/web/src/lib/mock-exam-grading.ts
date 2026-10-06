@@ -27,6 +27,10 @@ export async function gradeMockFrqs(
   onlyId?: string,
   grader: (input: GradeFrqInput) => Promise<FrqGrade> = gradeFrq,
   now = new Date(),
+  operations: {
+    refund: typeof refundAiBudget;
+    saveGrade: typeof saveFrqMockGrade;
+  } = { refund: refundAiBudget, saveGrade: saveFrqMockGrade },
 ) {
   const bank = await loadMockBank(exam.course);
   if (!bank) return;
@@ -97,7 +101,7 @@ export async function gradeMockFrqs(
           rubric: question.rubric,
           answer,
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, pendingAt, {
+        await operations.saveGrade(exam.userId, exam.id, id, pendingAt, {
           status: 'graded',
           criteria: grade.criteria,
           total: grade.total,
@@ -106,16 +110,28 @@ export async function gradeMockFrqs(
           model: grade.model,
         });
       } catch (error) {
-        await refundAiBudget(exam.userId, 'grade', reservedAt);
+        try {
+          await operations.refund(exam.userId, 'grade', reservedAt);
+        } catch {
+          // A failed refund must not leave this claim pending.
+        }
         console.warn('Mock exam FRQ grading failed', {
           examId: exam.id,
           questionId: id,
           error: gradingErrorMessage(error, answer),
         });
-        await saveFrqMockGrade(exam.userId, exam.id, id, pendingAt, {
-          status: 'failed',
-          error: 'Grading could not be completed.',
-        });
+        try {
+          await operations.saveGrade(exam.userId, exam.id, id, pendingAt, {
+            status: 'failed',
+            error: 'Grading could not be completed.',
+          });
+        } catch (saveError) {
+          console.error('Mock exam FRQ failure could not be saved', {
+            examId: exam.id,
+            questionId: id,
+            error: gradingErrorMessage(saveError, answer),
+          });
+        }
       }
     }
   };

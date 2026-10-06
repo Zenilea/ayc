@@ -100,6 +100,19 @@ describe('migrations applied to a fresh database', () => {
          values ($1, 'biology', 'bio-card-1', 2, now(), now())`,
         [userId],
       );
+      await migrateThrough(16);
+      const originalBackfill = await client.query<{
+        window_started_at: Date;
+      }>(
+        `select window_started_at from ai_usage_budgets where user_id = $1 and kind = 'grade'`,
+        [userId],
+      );
+      expect(
+        Math.abs(
+          Date.now() - originalBackfill.rows[0]!.window_started_at.getTime(),
+        ),
+      ).toBeLessThan(5_000);
+
       await migrateThrough(journal.entries.length);
 
       const backfilledBudget = await client.query<{
@@ -266,7 +279,9 @@ describe('migrations applied to a fresh database', () => {
         data_type: string;
       }>(`
         select column_name, data_type from information_schema.columns
-         where table_name = 'mock_exams' and column_name in ('question_ids', 'answers', 'deadline_at', 'flags') order by column_name`);
+         where table_name = 'mock_exams'
+           and column_name in ('question_ids', 'answers', 'deadline_at', 'flags')
+         order by column_name`);
       expect(examColumns.rows).toEqual([
         { column_name: 'answers', data_type: 'jsonb' },
         { column_name: 'deadline_at', data_type: 'timestamp with time zone' },
@@ -274,7 +289,9 @@ describe('migrations applied to a fresh database', () => {
         { column_name: 'question_ids', data_type: 'jsonb' },
       ]);
       const openExamIndex = await client.query<{ indexname: string }>(`
-        select indexname from pg_indexes where tablename = 'mock_exams' and indexname = 'mock_exams_one_open_per_scope'`);
+        select indexname from pg_indexes
+         where tablename = 'mock_exams'
+           and indexname = 'mock_exams_one_open_per_scope'`);
       expect(openExamIndex.rows).toEqual([
         { indexname: 'mock_exams_one_open_per_scope' },
       ]);

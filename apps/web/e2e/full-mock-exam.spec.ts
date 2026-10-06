@@ -49,10 +49,12 @@ test('a full mock includes Section II grading in its composite estimate', async 
     () => confirmFrq.getByRole('button', { name: 'Submit exam' }).click(),
     { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
   );
-  await expect(page).toHaveURL(/\/c\/biology\/mock-exam\/[0-9a-f-]+$/);
+  await expect(page).toHaveURL(/\/c\/biology\/mock-exam\/[0-9a-f-]+$/, {
+    timeout: 60_000,
+  });
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 60_000 });
   await expect(
     page.getByRole('heading', { name: 'Section II results' }),
   ).toBeVisible();

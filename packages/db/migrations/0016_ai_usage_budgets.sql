@@ -9,7 +9,7 @@ CREATE TABLE ai_usage_budgets (
 --> statement-breakpoint
 
 INSERT INTO ai_usage_budgets (user_id, kind, window_started_at, used)
-SELECT user_id, 'grade', min(created_at), count(*)::integer
+SELECT user_id, 'grade', now(), count(*)::integer
   FROM frq_grades
  WHERE created_at >= now() - interval '24 hours'
  GROUP BY user_id;

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MockExamNavigation } from '@/components/MockExamNavigation';
 import { MockExamFrqSection } from '@/components/MockExamFrqSection';
+import type { MockExamState } from '@/components/mock-exam-types';
 import {
   QuestionStimulus,
   renderFrqStem,
@@ -18,42 +19,12 @@ import {
   startMockExamClock,
 } from '@/lib/mock-exam-time';
 
-type Question = {
-  id: string;
-  stem: string;
-  difficulty: 1 | 2 | 3;
-  kind: 'mcq';
-  options: { key: string; text: string }[];
-  stimulus?: { title: string; body: string };
-};
-type ExamState = {
-  id: string;
-  partIndex: number;
-  kind?: 'mock' | 'unit' | 'challenge';
-  questions: Question[];
-  frqQuestions: { id: string; stem: string; difficulty: 1 | 2 | 3 }[];
-  section: 'mcq' | 'frq';
-  frqAnswers: Record<string, string>;
-  frqAnswerSequences: Record<string, number>;
-  frqDeadlineAt: string | Date | null;
-  answers: Record<string, string>;
-  answerSequences: Record<string, number>;
-  flags: string[];
-  deadlineAt: string | Date | null;
-  startedAt: string | Date;
-  serverNow: string | Date;
-  partLabel?: string;
-  hasNextPart?: boolean;
-  hasNextInSection?: boolean;
-  nextPartLabel?: string;
-};
-
 export function MockExamTaker({
   course,
   exam,
 }: {
   course: string;
-  exam: ExamState;
+  exam: MockExamState;
 }) {
   const router = useRouter();
   const [answers, setAnswers] = useState(exam.answers);
@@ -167,7 +138,7 @@ export function MockExamTaker({
       }
       if (!response.ok) throw new Error('Submit request failed');
       const result = mockExamSubmitResponseSchema.parse(await response.json());
-      if (result.section && !result.submitted) {
+      if (result.status === 'advanced') {
         router.refresh();
         return;
       }
@@ -241,7 +212,12 @@ export function MockExamTaker({
             {exam.partLabel ?? 'Section I · Multiple choice'}
           </p>
         )}
-        <div className="sticky top-28 z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper py-3">
+        <div
+          className={[
+            'sticky top-28 z-10 mb-6 flex flex-wrap items-center justify-between',
+            'gap-3 border-b border-line bg-paper py-3',
+          ].join(' ')}
+        >
           <p className="font-semibold">
             Question {active + 1} of {exam.questions.length}
           </p>
@@ -281,7 +257,11 @@ export function MockExamTaker({
             return (
               <label
                 key={option.key}
-                className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-control border p-4 hover:border-ink ${choiceState}`}
+                className={[
+                  'flex min-h-12 cursor-pointer items-start gap-3 rounded-control',
+                  'border p-4 hover:border-ink',
+                  choiceState,
+                ].join(' ')}
               >
                 <input
                   type="radio"
@@ -363,7 +343,10 @@ export function MockExamTaker({
       <dialog
         ref={dialog}
         aria-labelledby="submit-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
+        className={[
+          'm-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line',
+          'bg-paper p-6 shadow-card backdrop:bg-ink/30',
+        ].join(' ')}
       >
         <h2 id="submit-title" className="font-display text-2xl font-extrabold">
           {exam.kind === 'mock' && exam.hasNextInSection

@@ -1,14 +1,15 @@
 import { ensureUser, activeMockExam, createMockExam, getDb } from '@ayc/db';
-import { mockStimulusPolicy, unitOf } from '@ayc/content';
+import { unitOf } from '@ayc/content';
 import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
   devMockCount,
+  allocatePartQuestionCounts,
   loadMockBank,
   mockExamExpired,
   mockExamSpec,
   pickByUnit,
-  pickMcqPart,
+  pickMockExamMcqPart,
   fillFrqSlots,
   seededRandom,
   unseenQuestionIds,
@@ -91,28 +92,37 @@ export async function POST(request: Request) {
     );
   const count = selectedUnit
     ? Math.min(devMockCount(request, normal), unitUsableCount)
-    : spec && spec.sectionI.length > 1
-      ? normal
-      : devMockCount(request, normal);
+    : devMockCount(request, normal);
   const mcqPool = selectedUnit
     ? mcqs.filter(
         (question) => unitOf(question.topicId) === selectedUnit.number,
       )
     : mcqs;
   const random = seededRandom(`${user.id}:${Date.now()}:${course}`);
+  const partCounts = spec
+    ? allocatePartQuestionCounts(
+        spec.sectionI.map((part) => part.questionCount ?? 0),
+        count,
+      )
+    : [];
   const mcqPartQuestions =
     spec && !selectedUnit
-      ? spec.sectionI.map((part) =>
+      ? spec.sectionI.map((part, index) =>
           part.kind === 'multiple-choice'
-            ? pickMcqPart(
-                bank.course.units,
-                mcqPool.filter((question) => question.kind === 'mcq'),
-                spec.sectionI.length === 1 ? count : (part.questionCount ?? 0),
-                part.calculator,
+            ? pickMockExamMcqPart({
+                course,
+                units: bank.course.units,
+                pool: mcqPool,
+                count: partCounts[index] ?? 0,
+                fullLengthCount:
+                  bank.course.mockExam.sectionI.parts[index]?.kind ===
+                  'multiple-choice'
+                    ? bank.course.mockExam.sectionI.parts[index]!.questionCount
+                    : 0,
+                calculator: part.calculator,
                 seen,
                 random,
-                mockStimulusPolicy(course).maxSetShare,
-              )
+              })
             : [],
         )
       : [];

@@ -1,11 +1,6 @@
-import { and, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, isNull, or, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
-import {
-  mockExams,
-  type FrqMockGrade,
-  type FrqMockGradeResult,
-  type MockExamKind,
-} from './schema.js';
+import { mockExams, type FrqMockGrade, type MockExamKind } from './schema.js';
 
 export type MockExamLength = 'full' | 'half';
 export type MockExamWithPlan = Omit<
@@ -54,7 +49,6 @@ export function parseMockExamPlan(
   return { ...exam, examPlan };
 }
 
-export const FRQ_MOCK_GRADE_STALE_AFTER_MS = 180_000;
 export async function activeMockExam(
   userId: string,
   course: string,
@@ -172,7 +166,15 @@ export async function advanceMockExamPart(
   const database = db ?? (await getDb());
   const nextIndex = expectedPartIndex + 1;
   const next = plan[nextIndex]!;
-  const deadline = new Date(Date.now() + next.minutes * 60_000);
+  const currentDeadline =
+    exam.section === 'frq' ? exam.frqDeadlineAt : exam.deadlineAt;
+  // Preserve the original timer chain when an expired part is submitted late.
+  const now = Date.now();
+  const nextStartsAt =
+    currentDeadline && currentDeadline.getTime() <= now
+      ? currentDeadline.getTime()
+      : now;
+  const deadline = new Date(nextStartsAt + next.minutes * 60_000);
   const [row] = await database
     .update(mockExams)
     .set({
@@ -230,100 +232,6 @@ export async function startFrqSection(userId: string, id: string, db?: AycDb) {
   return row ? parseMockExamPlan(row) : undefined;
 }
 
-export async function saveFrqMockAnswer(
-  userId: string,
-  id: string,
-  questionId: string,
-  answer: string,
-  sequence: number,
-  db?: AycDb,
-) {
-  const database = db ?? (await getDb());
-  const patch = JSON.stringify({ [questionId]: answer });
-  const sequencePatch = JSON.stringify({ [questionId]: sequence });
-  const [row] = await database
-    .update(mockExams)
-    .set({
-      frqAnswers: sql`${mockExams.frqAnswers} || ${patch}::jsonb`,
-      frqAnswerSequences: sql`${mockExams.frqAnswerSequences} || ${sequencePatch}::jsonb`,
-    })
-    .where(
-      and(
-        eq(mockExams.id, id),
-        eq(mockExams.userId, userId),
-        eq(mockExams.section, 'frq'),
-        or(
-          isNull(mockExams.examPlan),
-          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds') @> ${JSON.stringify([questionId])}::jsonb`,
-        ),
-        isNull(mockExams.submittedAt),
-        sql`coalesce((${mockExams.frqAnswerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
-      ),
-    )
-    .returning();
-  return row;
-}
-
-export async function saveFrqMockGrade(
-  userId: string,
-  id: string,
-  questionId: string,
-  pendingAt: string,
-  grade: FrqMockGradeResult,
-  db?: AycDb,
-) {
-  const database = db ?? (await getDb());
-  const patch = JSON.stringify({ [questionId]: grade });
-  const [row] = await database
-    .update(mockExams)
-    .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
-    .where(
-      and(
-        eq(mockExams.id, id),
-        eq(mockExams.userId, userId),
-        isNotNull(mockExams.submittedAt),
-        sql`${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'`,
-        sql`${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'] = ${pendingAt}`,
-      ),
-    )
-    .returning();
-  return row;
-}
-
-/** Claims only failed or stale work; the pendingAt token fences off old workers. */
-export async function claimFrqMockGradeRetry(
-  userId: string,
-  id: string,
-  questionId: string,
-  now = new Date(),
-  db?: AycDb,
-) {
-  const database = db ?? (await getDb());
-  const patch = JSON.stringify({
-    [questionId]: { status: 'pending', pendingAt: now.toISOString() },
-  });
-  const staleBefore = new Date(now.getTime() - FRQ_MOCK_GRADE_STALE_AFTER_MS);
-  const [row] = await database
-    .update(mockExams)
-    .set({ frqGrades: sql`${mockExams.frqGrades} || ${patch}::jsonb` })
-    .where(
-      and(
-        eq(mockExams.id, id),
-        eq(mockExams.userId, userId),
-        isNotNull(mockExams.submittedAt),
-        sql`(
-          ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] IS NULL
-          OR ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'failed'
-          OR (
-            ${mockExams.frqGrades} #>> ARRAY[${questionId}, 'status'] = 'pending'
-            AND (${mockExams.frqGrades} #>> ARRAY[${questionId}, 'pendingAt'])::timestamptz < ${staleBefore}
-          )
-        )`,
-      ),
-    )
-    .returning();
-  return row;
-}
 export async function saveMockExamAnswer(
   userId: string,
   id: string,
@@ -348,7 +256,9 @@ export async function saveMockExamAnswer(
         eq(mockExams.section, 'mcq'),
         or(
           isNull(mockExams.examPlan),
-          sql`(${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds') @> ${JSON.stringify([questionId])}::jsonb`,
+          sql`(
+            ${mockExams.examPlan} -> ${mockExams.partIndex} -> 'questionIds'
+          ) @> ${JSON.stringify([questionId])}::jsonb`,
         ),
         isNull(mockExams.submittedAt),
         sql`coalesce((${mockExams.answerSequences} ->> ${questionId})::integer, -1) < ${sequence}`,
@@ -368,7 +278,12 @@ export async function setMockExamFlag(
 ) {
   const database = db ?? (await getDb());
   const flags = flagged
-    ? sql`case when ${mockExams.flags} ? ${questionId}::text then ${mockExams.flags} else ${mockExams.flags} || jsonb_build_array(${questionId}::text) end`
+    ? sql`
+        case
+          when ${mockExams.flags} ? ${questionId}::text then ${mockExams.flags}
+          else ${mockExams.flags} || jsonb_build_array(${questionId}::text)
+        end
+      `
     : sql`${mockExams.flags} - ${questionId}::text`;
   const [row] = await database
     .update(mockExams)

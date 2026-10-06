@@ -80,11 +80,30 @@ export const mockExamStartResponseSchema = z.object({
   id: uuidSchema,
   resumed: z.boolean(),
 });
-export const mockExamSubmitResponseSchema = z.object({
-  submitted: z.boolean().optional(),
-  section: z.string().optional(),
-  partIndex: z.number().int().nonnegative().optional(),
-});
+export const mockExamSubmitResponseSchema = z.discriminatedUnion('status', [
+  z.object({
+    status: z.literal('advanced'),
+    ok: z.literal(true),
+    submitted: z.literal(false),
+    section: z.enum(['mcq', 'frq']),
+    partIndex: z.number().int().nonnegative(),
+    deadlineAt: z.union([z.string(), z.date(), z.null()]).optional(),
+  }),
+  z.object({
+    status: z.literal('submitted'),
+    ok: z.literal(true),
+    submitted: z.literal(true),
+  }),
+  z.object({
+    status: z.literal('error'),
+    ok: z.literal(false),
+    error: z.string(),
+    submitted: z.boolean().optional(),
+    section: z.enum(['mcq', 'frq']).optional(),
+    partIndex: z.number().int().nonnegative().optional(),
+    deadlineAt: z.union([z.string(), z.date(), z.null()]).optional(),
+  }),
+]);
 export const videoMetadataResponseSchema = z.object({
   title: z.string().optional(),
   author_name: z.string().optional(),
