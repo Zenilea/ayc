@@ -5,12 +5,18 @@ import {
   openThread,
   recordMessage,
   threadHistory,
+  touchThread,
   topicSummaries,
 } from '@ayc/db';
 import { isTutorMode, type TutorMode } from '@/lib/tutor/modes';
 import { identity, isAuthorized } from '@/lib/auth';
 import { describeContext, systemPrompt } from '@/lib/tutor/prompt';
-import { providerFor, resolveProvider, type Event } from '@/lib/tutor/provider';
+import {
+  ProviderConfigurationError,
+  providerFor,
+  resolveProvider,
+  type Event,
+} from '@/lib/tutor/provider';
 import { runTutorLoop } from '@/lib/tutor/loop';
 import { NextRequest } from 'next/server';
 
@@ -24,9 +30,18 @@ function frame(event: unknown): Uint8Array {
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
 }
 
+function providerError(failure: unknown) {
+  const message = failure instanceof Error ? failure.message : '';
+  if (
+    failure instanceof ProviderConfigurationError ||
+    message.startsWith('Invalid AYC_GEMINI_MODEL')
+  )
+    return message;
+  return 'The tutor could not reach its AI provider. Check the tutor configuration and try again.';
+}
+
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
-
   const body = (await request.json().catch(() => null)) as {
     course?: unknown;
     topicId?: unknown;
@@ -34,12 +49,10 @@ export async function POST(request: NextRequest) {
     message?: unknown;
     threadId?: unknown;
   } | null;
-
   const courseSlug = typeof body?.course === 'string' ? body.course : '';
   const topicId = typeof body?.topicId === 'string' ? body.topicId : '';
   const message = typeof body?.message === 'string' ? body.message.trim() : '';
   const mode: TutorMode = isTutorMode(body?.mode) ? body.mode : 'explain';
-
   if (!courseSlug || !/^\d+\.\d+$/.test(topicId) || message.length === 0) {
     return Response.json(
       { error: 'course, topicId and a message are required' },
@@ -55,15 +68,19 @@ export async function POST(request: NextRequest) {
   }
   if (message.length > 4_000)
     return Response.json({ error: 'Message too long' }, { status: 413 });
-
   const course = await getCourse(courseSlug);
   const topic = course ? await getTopic(course, topicId) : undefined;
   if (!course || !topic)
     return Response.json({ error: 'Unknown course or topic' }, { status: 404 });
 
+  let provider: ReturnType<typeof providerFor>;
+  try {
+    provider = providerFor(resolveProvider());
+  } catch (failure) {
+    return Response.json({ error: providerError(failure) }, { status: 503 });
+  }
+
   const user = await ensureUser(await identity(request));
-  // Topics answered at least twice and scored below 70% are the ones worth naming.
-  // A single unlucky answer should not be presented to the student as a weakness.
   const weak = (await topicSummaries(user.id, courseSlug))
     .filter(
       (summary) =>
@@ -87,7 +104,6 @@ export async function POST(request: NextRequest) {
       await openThread(user.id, { course: courseSlug, topicId, mode })
     ).id;
   }
-
   const history = await threadHistory(threadId, 12);
   const unitNumber = Number(topicId.split('.')[0]);
   const system = systemPrompt({
@@ -106,22 +122,15 @@ export async function POST(request: NextRequest) {
     }),
   });
 
-  await recordMessage({ threadId, role: 'user', content: message });
-
-  let provider: ReturnType<typeof providerFor>;
-  try {
-    provider = providerFor(resolveProvider());
-  } catch (failure) {
-    const message =
-      failure instanceof Error &&
-      failure.message.startsWith('Invalid AYC_GEMINI_MODEL')
-        ? failure.message
-        : 'The tutor could not reach Gemini.';
-    return Response.json({ error: message }, { status: 503 });
-  }
+  const abort = new AbortController();
+  const abortRequest = () => abort.abort(request.signal.reason);
+  if (request.signal.aborted) abortRequest();
+  else request.signal.addEventListener('abort', abortRequest, { once: true });
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const send = (event: Event) => controller.enqueue(frame(event));
+      const send = (event: Event) => {
+        if (!abort.signal.aborted) controller.enqueue(frame(event));
+      };
       try {
         const result = await runTutorLoop({
           provider,
@@ -131,9 +140,18 @@ export async function POST(request: NextRequest) {
             content: turn.content,
           })),
           message,
-          toolContext: { userId: user.id, course: courseSlug, topicId },
+          toolContext: {
+            userId: user.id,
+            course: courseSlug,
+            topicId,
+            latestUserMessage: message,
+          },
           onEvent: send,
+          signal: abort.signal,
         });
+        abort.signal.throwIfAborted();
+        // Save a user turn only when its provider work has completed successfully.
+        await recordMessage({ threadId, role: 'user', content: message });
         await recordMessage({
           threadId,
           role: 'assistant',
@@ -143,41 +161,54 @@ export async function POST(request: NextRequest) {
             ok: call.ok,
           })),
         });
+        await touchThread(threadId);
+        const status =
+          result.finishReason === 'cut_off'
+            ? 'cut_off'
+            : result.finishReason === 'blocked'
+              ? 'blocked'
+              : result.finishReason === 'round_limit'
+                ? 'round_limit'
+                : result.text.trim().length === 0
+                  ? 'empty'
+                  : 'complete';
         controller.enqueue(
           frame({
             type: 'final',
             text: result.text,
             threadId,
             provider: provider.name,
+            status,
           }),
         );
       } catch (failure) {
-        // Providers redact upstream failures before they reach this route.
-        const reason = (failure as Error).message;
-        await recordMessage({
-          threadId,
-          role: 'assistant',
-          content: `Tutor error: ${reason}`,
-        });
+        if (abort.signal.aborted) return;
+        const message =
+          failure instanceof Error
+            ? failure.message
+            : 'The tutor could not answer.';
         controller.enqueue(
           frame({
             type: 'final',
-            text: `Sorry, that did not work: ${reason}`,
+            text: `Sorry, that did not work: ${message}`,
             threadId,
             provider: provider.name,
+            status: 'error',
           }),
         );
       } finally {
-        controller.close();
+        request.signal.removeEventListener('abort', abortRequest);
+        if (!abort.signal.aborted) controller.close();
       }
+    },
+    cancel() {
+      abort.abort();
     },
   });
 
   return new Response(stream, {
     headers: {
       'content-type': 'text/event-stream; charset=utf-8',
-      // no-transform matters: any proxy that re-encodes the body would buffer the
-      // deltas and the tutor would stop feeling like it was typing.
       'cache-control': 'no-store, no-transform',
       'x-accel-buffering': 'no',
       connection: 'keep-alive',
@@ -185,14 +216,16 @@ export async function POST(request: NextRequest) {
   });
 }
 
-/**
- * Which provider is active, so the dock can say so before the first message. Reports
- * whether a secret is configured and never the secret itself, nor any part of it.
- */
-export async function GET() {
-  const choice = resolveProvider();
-  return Response.json({
-    provider: choice.kind,
-    bridgeConfigured: choice.kind === 'siwc',
-  });
+/** The browser receives only the selected provider name, never configuration values. */
+export async function GET(request: NextRequest) {
+  if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
+  try {
+    const choice = resolveProvider();
+    return Response.json({
+      provider: choice.kind,
+      bridgeConfigured: choice.kind === 'siwc',
+    });
+  } catch (failure) {
+    return Response.json({ error: providerError(failure) }, { status: 503 });
+  }
 }

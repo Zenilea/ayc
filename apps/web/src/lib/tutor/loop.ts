@@ -21,6 +21,7 @@ export type LoopInput = {
   message: string;
   toolContext: ToolContext;
   onEvent?: (event: Event) => void;
+  signal?: AbortSignal;
 };
 
 export type LoopResult = {
@@ -35,6 +36,7 @@ export type LoopResult = {
   rounds: number;
   /** Set when the loop stopped because it ran out of rounds. */
   truncated: boolean;
+  finishReason: 'complete' | 'cut_off' | 'blocked' | 'round_limit';
 };
 
 export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
@@ -57,11 +59,26 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
   ];
 
   for (let round = 1; round <= MAX_TOOL_ROUNDS; round += 1) {
+    input.signal?.throwIfAborted();
     const turn: ProviderTurn = await input.provider.stream(
-      { system: input.system, input: inputItems, tools: schemas },
+      {
+        system: input.system,
+        input: inputItems,
+        tools: schemas,
+        signal: input.signal,
+      },
       emit,
     );
     text += turn.text;
+    if (turn.finishReason === 'blocked' || turn.finishReason === 'cut_off') {
+      return {
+        text: text.trim(),
+        toolCalls: results,
+        rounds: round,
+        truncated: false,
+        finishReason: turn.finishReason,
+      };
+    }
 
     if (turn.toolCalls.length === 0) {
       return {
@@ -69,10 +86,12 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
         toolCalls: results,
         rounds: round,
         truncated: false,
+        finishReason: 'complete',
       };
     }
 
     for (const [index, call] of turn.toolCalls.entries()) {
+      input.signal?.throwIfAborted();
       const tool = findTool(call.name);
       const args = parseToolArguments(call.arguments);
 
@@ -82,6 +101,7 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
         call_id: call.id,
         name: call.name,
         arguments: call.arguments,
+        rawPart: call.rawPart,
       });
       let output: string;
       if (
@@ -122,5 +142,6 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
     toolCalls: results,
     rounds: MAX_TOOL_ROUNDS,
     truncated: true,
+    finishReason: 'round_limit',
   };
 }

@@ -20,7 +20,7 @@ export default async function TopicPage({
   searchParams,
 }: {
   params: Promise<{ course: string; unit: string; topic: string }>;
-  searchParams: Promise<{ questionId?: string }>;
+  searchParams: Promise<{ questionId?: string; questionExcerpt?: string }>;
 }) {
   const [{ course: slug, unit: rawUnit, topic: id }, query] = await Promise.all(
     [params, searchParams],
@@ -173,6 +173,7 @@ export default async function TopicPage({
         topicId={topic.id}
         topicTitle={topic.title}
         questionId={query.questionId}
+        questionExcerpt={query.questionExcerpt?.slice(0, 180)}
       />
     </div>
   );

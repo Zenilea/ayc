@@ -90,6 +90,15 @@ describe('provider selection', () => {
     ).toEqual({ kind: 'siwc', baseUrl: 'http://127.0.0.1:8791', secret: 's' });
   });
 
+  it('shows a production configuration error instead of silently switching to mock', () => {
+    expect(() =>
+      resolveProvider({
+        NODE_ENV: 'production',
+        AYC_TUTOR_PROVIDER: 'chatgpt',
+      }),
+    ).toThrow(/AYC_TUTOR_SECRET is missing/);
+  });
+
   it('builds a provider of the chosen kind', () => {
     expect(providerFor({ kind: 'mock' }).name).toBe('mock');
     expect(

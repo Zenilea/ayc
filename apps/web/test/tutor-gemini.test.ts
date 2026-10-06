@@ -235,7 +235,49 @@ describe('Gemini Vertex AI provider', () => {
     ]);
   });
 
-  it('runs Gemini function calls through the loop and sends functionResponse on follow-up', async () => {
+  it('aborts Vertex generation when the client request is cancelled', async () => {
+    const requestAbort = new AbortController();
+    let enteredVertex!: () => void;
+    const atVertex = new Promise<void>((resolve) => {
+      enteredVertex = resolve;
+    });
+    let upstreamSignal: AbortSignal | undefined;
+    const fetchImpl = vi.fn(
+      async (_url: string | URL | Request, init?: RequestInit) => {
+        if (String(_url).includes('oauth2.googleapis.com')) {
+          return Response.json({
+            access_token: 'safe-access',
+            expires_in: 3600,
+          });
+        }
+        upstreamSignal = init?.signal ?? undefined;
+        enteredVertex();
+        return new Promise<Response>((_resolve, reject) => {
+          upstreamSignal?.addEventListener(
+            'abort',
+            () => reject(new DOMException('Aborted', 'AbortError')),
+            { once: true },
+          );
+        });
+      },
+    ) as unknown as typeof fetch;
+    const provider = geminiProvider(options({ fetchImpl }));
+    const pending = provider.stream(
+      {
+        system: 'system',
+        input: [],
+        tools: [],
+        signal: requestAbort.signal,
+      },
+      () => undefined,
+    );
+    await atVertex;
+    requestAbort.abort();
+    await expect(pending).rejects.toThrow(/could not reach Gemini/);
+    expect(upstreamSignal?.aborted).toBe(true);
+  });
+
+  it('replays a recorded Gemini 3 tool round with its raw thoughtSignature intact', async () => {
     const requests: Array<Record<string, unknown>> = [];
     let modelCalls = 0;
     const fetchImpl = vi.fn(
@@ -261,6 +303,8 @@ describe('Gemini Vertex AI provider', () => {
                             name: 'get_topic',
                             args: { topicId: '1.1' },
                           },
+                          thoughtSignature:
+                            'recorded-gemini-3-tool-round-signature',
                         },
                       ],
                     },
@@ -291,9 +335,12 @@ describe('Gemini Vertex AI provider', () => {
       parts: Array<Record<string, unknown>>;
     }>;
     expect(contents[1]!.role).toBe('model');
-    expect(contents[1]!.parts[0]).toMatchObject({
-      functionCall: { name: 'get_topic', args: { topicId: '1.1' } },
-    });
+    expect(contents[1]!.parts).toEqual([
+      {
+        functionCall: { name: 'get_topic', args: { topicId: '1.1' } },
+        thoughtSignature: 'recorded-gemini-3-tool-round-signature',
+      },
+    ]);
     expect(contents[2]!.role).toBe('user');
     expect(contents[2]!.parts[0]).toHaveProperty(
       'functionResponse.name',
@@ -307,6 +354,27 @@ describe('Gemini Vertex AI provider', () => {
     expect(requests[0]!.systemInstruction).toEqual({
       parts: [{ text: 'system prompt' }],
     });
+  });
+
+  it('surfaces Gemini token cutoff and safety finish reasons', async () => {
+    for (const [finishReason, expected] of [
+      ['MAX_TOKENS', 'cut_off'],
+      ['SAFETY', 'blocked'],
+    ] as const) {
+      const fetchImpl = vi.fn(async (url: string | URL | Request) =>
+        String(url).includes('oauth2.googleapis.com')
+          ? Response.json({ access_token: 'safe-access', expires_in: 3600 })
+          : new Response(
+              `data: ${JSON.stringify({ candidates: [{ finishReason, content: { parts: [{ text: 'Partial' }] } }] })}\n\n`,
+            ),
+      ) as unknown as typeof fetch;
+      const provider = geminiProvider(options({ fetchImpl }));
+      const turn = await provider.stream(
+        { system: 'system', input: [], tools: [] },
+        () => undefined,
+      );
+      expect(turn.finishReason).toBe(expected);
+    }
   });
 
   it('uses project quota header, location endpoint, and does not expose secrets in errors or events', async () => {

@@ -1,11 +1,19 @@
 import { getCourse, getQuestions, getTopic, getTopics } from '@ayc/content';
-import { latestAttempts, logMisconception, type AycDb } from '@ayc/db';
+import {
+  countFrqGradesSince,
+  latestAttempts,
+  logMisconception,
+  saveFrqGrade,
+  type AycDb,
+} from '@ayc/db';
 import { recordAnswer } from '@/lib/attempts';
+import { gradeFrq } from '@/lib/grading';
 
 export type ToolContext = {
   userId: string;
   course: string;
   topicId: string;
+  latestUserMessage?: string;
   db?: AycDb;
   requestState?: { misconceptionWrites: number };
 };
@@ -21,6 +29,22 @@ const questionIdPattern = /^([a-z0-9-]+)-(\d+\.\d+)-q\d+$/;
 
 function json(value: unknown): string {
   return JSON.stringify(value);
+}
+function statedInLatestMessage(message: string, candidate: string) {
+  const normalize = (text: string) =>
+    text.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  const stated = normalize(message);
+  const answer = normalize(candidate);
+  return answer.length > 0 && stated.includes(answer);
+}
+function statedOptionKey(message: string, key: string) {
+  const escape = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const normalized = message.trim();
+  if (new RegExp(`^${escape}[.!?]?$`, 'i').test(normalized)) return true;
+  return new RegExp(
+    `(?:\\b(?:answer|option|choice)\\s*(?:is|:)?\\s*${escape}\\b|\\b(?:choose|chose|pick|picked|select|selected)\\s+${escape}\\b)`,
+    'i',
+  ).test(message);
 }
 const noArguments = {
   type: 'object',
@@ -210,6 +234,22 @@ export const TOOLS: ToolSpec[] = [
       if ('error' in found) return json({ error: found.error });
       if (found.question.kind !== 'mcq')
         return json({ error: 'check_answer is for multiple-choice questions' });
+      const selectedOption = found.question.options?.find(
+        (option) => option.key.toLowerCase() === answer.toLowerCase(),
+      );
+      if (
+        !statedOptionKey(context.latestUserMessage ?? '', answer) &&
+        (!selectedOption ||
+          !statedInLatestMessage(
+            context.latestUserMessage ?? '',
+            selectedOption.text,
+          ))
+      ) {
+        return json({
+          error:
+            'The latest student message does not state that answer. Ask them to answer first.',
+        });
+      }
       try {
         const result = await recordAnswer({
           userId: context.userId,
@@ -237,7 +277,7 @@ export const TOOLS: ToolSpec[] = [
   {
     name: 'grade_frq',
     description:
-      'Record a student free response and return its rubric. Call only with text the student actually stated or wrote; never pass your own wording as theirs.',
+      'Grade a student free response with the shared grader, save the attempt and grade, then return each scored rubric criterion. Call only with text the student actually stated or wrote; never pass your own wording as theirs.',
     parameters: {
       type: 'object',
       properties: {
@@ -265,8 +305,34 @@ export const TOOLS: ToolSpec[] = [
         return json({ error: 'grade_frq is for free-response questions' });
       if (!found.question.rubric?.length)
         return json({ error: 'That question has no rubric to score against.' });
+      if (
+        !statedInLatestMessage(context.latestUserMessage ?? '', studentAnswer)
+      ) {
+        return json({
+          error:
+            'The latest student message does not contain that response. Ask them to submit it first.',
+        });
+      }
       try {
-        await recordAnswer({
+        if (
+          (await countFrqGradesSince(
+            context.userId,
+            new Date(Date.now() - 24 * 60 * 60 * 1000),
+            context.db,
+          )) >= 40
+        ) {
+          return json({
+            error:
+              'The daily limit of 40 AI grades has been reached. Try again tomorrow.',
+          });
+        }
+        const grade = await gradeFrq({
+          course: context.course,
+          stem: found.question.stem,
+          rubric: found.question.rubric,
+          answer: studentAnswer,
+        });
+        const result = await recordAnswer({
           userId: context.userId,
           course: context.course,
           topicId: found.question.topicId,
@@ -275,18 +341,29 @@ export const TOOLS: ToolSpec[] = [
           source: 'tutor',
           db: context.db,
         });
-      } catch (error) {
-        return json({ error: (error as Error).message });
+        const savedGrade = await saveFrqGrade(
+          {
+            attemptId: result.attempt.id,
+            userId: context.userId,
+            ...grade,
+          },
+          context.db,
+        );
+        return json({
+          questionId,
+          totalPoints: savedGrade.max,
+          grade: savedGrade,
+          criteria: found.question.rubric.map((criterion, index) => ({
+            ...criterion,
+            awarded: savedGrade.criteria[index]?.awarded ?? 0,
+            feedback: savedGrade.criteria[index]?.feedback ?? '',
+          })),
+        });
+      } catch {
+        return json({
+          error: 'The FRQ could not be graded and saved. Try again.',
+        });
       }
-      return json({
-        questionId,
-        totalPoints: found.question.rubric.reduce(
-          (sum, criterion) => sum + criterion.points,
-          0,
-        ),
-        criteria: found.question.rubric,
-        instruction: 'Award each criterion in turn and show why, in the reply.',
-      });
     },
   },
   {

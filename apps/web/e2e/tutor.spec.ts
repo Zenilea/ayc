@@ -151,30 +151,34 @@ test('the tutor reports which provider it is running, without naming a secret', 
   await expect(page.locator('dialog')).not.toContainText(/secret/i);
 });
 
-test('the tutor page lists the five modes and links into a topic', async ({
+test('the tutor page has a course and topic picker with saved thread history', async ({
   page,
 }) => {
   await page.goto('/tutor');
   await expect(
     page.getByRole('heading', { name: 'Tutor', level: 1 }),
   ).toBeVisible();
-  // The modes are a description list, so they are terms rather than headings.
-  const terms = page.locator('dt');
-  await expect(terms).toHaveCount(5);
-  for (const label of [
-    'Explain it',
-    'Quiz me',
-    'Walk me through this unit',
-    'Check my FRQ',
-    'Teach it back to me',
-  ]) {
-    await expect(page.locator('dt', { hasText: label })).toBeVisible();
-  }
-  await expect(page.getByRole('link', { name: /AP Psychology/ })).toBeVisible();
-  await page.getByRole('link', { name: /AP Psychology/ }).click();
+  const picker = page.getByLabel('Course and topic');
+  await expect(picker).toBeVisible();
+  await expect(picker.locator('option')).not.toHaveCount(0);
+  await page.getByLabel('Ask the tutor').fill('Explain this topic.');
+  await page.getByRole('button', { name: 'Send' }).click();
   await expect(
-    page.getByRole('button', { name: 'Ask the tutor' }),
+    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Your chats' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /Explain this topic/ }),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'New chat' }).click();
+  await page.getByLabel('Ask the tutor').fill('Explain this topic again.');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(
+    page.getByLabel('Tutor conversation').getByText(/Mock tutor reply/),
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(
+    page.getByRole('button', { name: /Explain this topic/ }),
+  ).toHaveCount(2);
 });
 
 test('the tutor dock has no serious or critical axe violations', async ({

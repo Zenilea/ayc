@@ -1,4 +1,5 @@
 import type {
+  FinishReason,
   ProviderRequest,
   ProviderTurn,
   ToolCall,
@@ -32,7 +33,7 @@ export type GeminiProviderOptions = {
   now?: () => number;
 };
 
-type GeminiPart = {
+type GeminiPart = Record<string, unknown> & {
   text?: unknown;
   functionCall?: { name?: unknown; args?: unknown };
 };
@@ -56,7 +57,11 @@ function geminiContents(input: Array<Record<string, unknown>>) {
       })();
       contents.push({
         role: 'model',
-        parts: [{ functionCall: { name: item.name, args } }],
+        parts: [
+          item.rawPart && typeof item.rawPart === 'object'
+            ? (item.rawPart as Record<string, unknown>)
+            : { functionCall: { name: item.name, args } },
+        ],
       });
       callNames.push(
         typeof item.name === 'string' ? item.name : 'unknown_tool',
@@ -89,9 +94,12 @@ function geminiContents(input: Array<Record<string, unknown>>) {
 
 function parseGeminiBlock(
   raw: string,
-): Array<{ text?: string; call?: ToolCall }> {
+): Array<{ text?: string; call?: ToolCall; finishReason?: FinishReason }> {
   let parsed: {
-    candidates?: Array<{ content?: { parts?: GeminiPart[] } }>;
+    candidates?: Array<{
+      content?: { parts?: GeminiPart[] };
+      finishReason?: string;
+    }>;
     error?: unknown;
   };
   try {
@@ -101,7 +109,12 @@ function parseGeminiBlock(
   }
   if (parsed.error) throw new Error('Gemini returned an error response.');
   const parts = parsed.candidates?.[0]?.content?.parts ?? [];
-  const events: Array<{ text?: string; call?: ToolCall }> = [];
+  const candidate = parsed.candidates?.[0];
+  const events: Array<{
+    text?: string;
+    call?: ToolCall;
+    finishReason?: FinishReason;
+  }> = [];
   for (const part of parts) {
     if (typeof part.text === 'string') events.push({ text: part.text });
     if (part.functionCall && typeof part.functionCall.name === 'string') {
@@ -110,9 +123,21 @@ function parseGeminiBlock(
           id: `gemini-call-${Date.now()}-${Math.random().toString(36).slice(2)}`,
           name: part.functionCall.name,
           arguments: JSON.stringify(part.functionCall.args ?? {}),
+          rawPart: structuredClone(part) as Record<string, unknown>,
         },
       });
     }
+  }
+  if (candidate?.finishReason) {
+    const finishReason: FinishReason | undefined =
+      candidate.finishReason === 'MAX_TOKENS'
+        ? 'cut_off'
+        : candidate.finishReason === 'SAFETY' ||
+            candidate.finishReason === 'BLOCKLIST' ||
+            candidate.finishReason === 'PROHIBITED_CONTENT'
+          ? 'blocked'
+          : 'complete';
+    events.push({ finishReason });
   }
   return events;
 }
@@ -181,6 +206,12 @@ export function geminiProvider(
     ): Promise<ProviderTurn> {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
+      const abortFromRequest = () => controller.abort(request.signal?.reason);
+      if (request.signal?.aborted) abortFromRequest();
+      else
+        request.signal?.addEventListener('abort', abortFromRequest, {
+          once: true,
+        });
       try {
         const credential = await auth.credentials();
         const project = options.project || quotaProject(credential);
@@ -215,6 +246,7 @@ export function geminiProvider(
         });
         if (!response.ok) throw new Error('upstream refused request');
         const turn: ProviderTurn = { text: '', toolCalls: [] };
+        let finishReason: FinishReason = 'complete';
         for await (const raw of sseData(response)) {
           for (const event of parseGeminiBlock(raw)) {
             if (event.text !== undefined) {
@@ -225,8 +257,10 @@ export function geminiProvider(
               turn.toolCalls.push(event.call);
               onEvent({ type: 'tool', name: event.call.name });
             }
+            if (event.finishReason) finishReason = event.finishReason;
           }
         }
+        turn.finishReason = finishReason;
         onEvent({ type: 'done', turn });
         return turn;
       } catch (failure) {
@@ -246,6 +280,7 @@ export function geminiProvider(
         /* eslint-enable preserve-caught-error */
       } finally {
         clearTimeout(timeout);
+        request.signal?.removeEventListener('abort', abortFromRequest);
       }
     },
   };

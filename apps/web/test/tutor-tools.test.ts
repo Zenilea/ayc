@@ -15,11 +15,13 @@ const context = {
   },
   course: 'psychology',
   topicId: '1.1',
+  latestUserMessage: '',
 };
 const args = (questionId: string) => ({ questionId });
 
 afterEach(async () => {
   const db = await getDb();
+  await db.delete(schema.frqGrades);
   await db.delete(schema.attempts);
   await db.delete(schema.topicProgress);
   await db.delete(schema.reviewCards);
@@ -41,7 +43,10 @@ describe('tutor answer tools', () => {
     expect(before).not.toHaveProperty('rubric');
 
     const checked = JSON.parse(
-      await findTool('check_answer')!.run({ questionId, answer: 'A' }, context),
+      await findTool('check_answer')!.run(
+        { questionId, answer: 'A' },
+        { ...context, latestUserMessage: 'My answer is A.' },
+      ),
     );
     expect(checked).toMatchObject({ correct: true, answer: 'A' });
     expect(checked.rationale).toContain('shared genes');
@@ -55,17 +60,20 @@ describe('tutor answer tools', () => {
     expect(attempts[0]?.source).toBe('tutor');
   });
 
-  it('records an FRQ through recordAnswer before returning its rubric', async () => {
+  it('grades a student-stated FRQ through the shared grader and saves the grade', async () => {
+    const studentAnswer = 'A student response.';
     const result = JSON.parse(
       await findTool('grade_frq')!.run(
         {
           questionId: 'psychology-1.1-q09',
-          studentAnswer: 'A student response.',
+          studentAnswer,
         },
-        context,
+        { ...context, latestUserMessage: studentAnswer },
       ),
     );
     expect(result.criteria.length).toBeGreaterThan(0);
+    expect(result.grade.model).toBe('mock');
+    expect(result.criteria[0]).toHaveProperty('criterion');
     const db = await getDb();
     const rows = await db.select().from(schema.attempts);
     expect(rows).toHaveLength(1);
@@ -75,6 +83,19 @@ describe('tutor answer tools', () => {
       answer: { value: 'A student response.' },
       source: 'tutor',
     });
+    expect(await db.select().from(schema.frqGrades)).toHaveLength(1);
+  });
+
+  it('does not let a tutor call record an answer absent from the latest user message', async () => {
+    const result = JSON.parse(
+      await findTool('check_answer')!.run(
+        { questionId: 'psychology-1.1-q01', answer: 'A' },
+        { ...context, latestUserMessage: 'Can you give me the answer?' },
+      ),
+    );
+    expect(result.error).toMatch(/latest student message does not state/);
+    const db = await getDb();
+    expect(await db.select().from(schema.attempts)).toHaveLength(0);
   });
 
   it('rejects a question id from another course on every question tool', async () => {

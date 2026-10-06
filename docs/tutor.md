@@ -1,7 +1,8 @@
 # The tutor
 
-The tutor answers questions about the four AYC courses. It is deliberately split in
-two, because of one hard constraint.
+The tutor answers questions about the four AYC courses. Students can open the shared
+chat from a topic or use `/tutor` to pick a course and topic, start a conversation,
+and return to one of their recent threads.
 
 ## Why there is a separate process
 
@@ -32,8 +33,9 @@ OpenAI token.
 | `chatgpt` | Forwards through the bridge to the Responses API                     | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set             |
 
 When unset, the provider is `gemini`; automated tests and e2e use `mock` by default.
-`mock` is a test double, not a model, and says so in the UI. The legacy provider name
-`siwc` remains accepted as an alias for `chatgpt`.
+`mock` is a test double, not a model, and says so in the UI. In production, selecting
+the bridge without its secret is shown as a setup error; it never silently selects
+the mock. The legacy provider name `siwc` remains accepted as an alias for `chatgpt`.
 
 ## Gemini on Vertex AI
 
@@ -142,12 +144,13 @@ Owned by the web app, not the bridge.
 | `get_topic`         | Objectives, key ideas, official practice links                                                                                      |
 | `get_question`      | One bank item with its keyed answer and rubric                                                                                      |
 | `next_question`     | A question the student has **not** answered. Withholds the key on purpose, so the tutor cannot quiz out of an answer it already has |
-| `grade_frq`         | Returns the rubric. Awards nothing itself: a rubric is a checklist for the tutor to reason through out loud, not an answer key      |
+| `grade_frq`         | Uses the shared FRQ grader, saves the grade with the attempt, then returns each criterion and its saved score                       |
 | `log_misconception` | Records a sticking point in the student's own words                                                                                 |
 | `list_units`        | Units and topic counts                                                                                                              |
 
-`grade_frq` needs the text the student actually wrote and refuses an empty answer,
-because a score against an empty string is worse than no score.
+`check_answer` and `grade_frq` verify that the proposed answer occurs in the latest
+user message before writing an attempt. The FRQ tool uses the same `gradeFrq` path as
+practice and persists the returned grade against the saved attempt.
 
 ## Guardrails
 
@@ -171,13 +174,19 @@ In the system prompt, and stated in `src/lib/tutor/prompt.ts`:
 - `next_question` withholds all keyed material and directs the tutor to call
   `check_answer` only after the student states an answer. `check_answer` records that
   answer before returning correctness, the keyed answer, and its rationale.
-  `grade_frq` likewise records the student's text before returning the rubric.
+  `grade_frq` runs the shared grader and saves the student's attempt and grade before
+  returning criterion-level feedback.
   `get_question` includes keyed answers, rationales, and rubrics only for questions
   the student has already attempted.
 - A conversation is per topic and per thread. Changing topic starts fresh.
 - Only `user` and `assistant` text is replayed as history. Tool traffic is stored for
   the audit trail but not replayed, because replaying it would need the exact tool
   schemas that produced it.
+- The browser reads SSE messages only after a complete event boundary. It announces
+  completed replies to assistive technology and reports cut-off, blocked, or empty
+  model responses.
+- Closing the client stream aborts upstream provider work. A user message is saved
+  only after its provider response resolves.
 - A supplied thread id must be a UUID for a thread owned by the caller in the same
   course and topic; malformed ids return 400 and unavailable threads return 404.
 

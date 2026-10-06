@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
 import { ensureUser, getDb, openThread, schema } from '@ayc/db';
@@ -202,7 +202,10 @@ describe('POST /api/tutor/chat', () => {
 
 describe('GET /api/tutor/chat', () => {
   it('reports the provider without revealing any secret', async () => {
-    const body = (await (await GET()).json()) as Record<string, unknown>;
+    const body = (await (await GET(post({}))).json()) as Record<
+      string,
+      unknown
+    >;
     expect(body.provider).toBe('mock');
     expect(JSON.stringify(body)).not.toMatch(/secret|token/i);
   });
@@ -211,7 +214,7 @@ describe('GET /api/tutor/chat', () => {
     process.env.AYC_TUTOR_PROVIDER = 'siwc';
     process.env.AYC_TUTOR_SECRET = 'super-secret-value';
     try {
-      const raw = await (await GET()).text();
+      const raw = await (await GET(post({}))).text();
       expect(JSON.parse(raw)).toEqual({
         provider: 'siwc',
         bridgeConfigured: true,
@@ -220,6 +223,27 @@ describe('GET /api/tutor/chat', () => {
     } finally {
       delete process.env.AYC_TUTOR_PROVIDER;
       delete process.env.AYC_TUTOR_SECRET;
+    }
+  });
+
+  it('returns a visible production configuration error for a missing ChatGPT secret', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('AUTH_MODE', 'tailscale');
+    vi.stubEnv('AYC_OWNER_EMAIL', 'owner@local');
+    process.env.AYC_TUTOR_PROVIDER = 'chatgpt';
+    delete process.env.AYC_TUTOR_SECRET;
+    try {
+      const request = new NextRequest('http://127.0.0.1:8795/api/tutor/chat', {
+        headers: { 'Tailscale-User-Login': 'owner@local' },
+      });
+      const response = await GET(request);
+      expect(response.status).toBe(503);
+      expect(await response.json()).toMatchObject({
+        error: expect.stringContaining('AYC_TUTOR_SECRET'),
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      delete process.env.AYC_TUTOR_PROVIDER;
     }
   });
 });

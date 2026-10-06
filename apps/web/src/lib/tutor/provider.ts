@@ -2,7 +2,13 @@ import { mockStream } from '@ayc/tutor-bridge/mock';
 import type { MockInput, MockTool } from '@ayc/tutor-bridge/mock';
 import { geminiProvider } from './gemini';
 
-export type ToolCall = { id: string; name: string; arguments: string };
+export type ToolCall = {
+  id: string;
+  name: string;
+  arguments: string;
+  /** Original provider part, retained for APIs that sign tool-call history. */
+  rawPart?: Record<string, unknown>;
+};
 
 export type ProviderRequest = {
   system: string;
@@ -13,12 +19,15 @@ export type ProviderRequest = {
     description: string;
     parameters: unknown;
   }>;
+  signal?: AbortSignal;
 };
 
+export type FinishReason = 'complete' | 'cut_off' | 'blocked';
 export type ProviderTurn = {
   /** Text the student should see. Empty on a turn that only asked for tools. */
   text: string;
   toolCalls: ToolCall[];
+  finishReason?: FinishReason;
 };
 
 export type Event =
@@ -134,6 +143,7 @@ export function siwcProvider(options: SiwcProviderOptions): TutorProvider {
           tools: request.tools,
           stream: true,
         }),
+        signal: request.signal,
       });
 
       if (!response.ok) {
@@ -259,13 +269,19 @@ export function resolveProvider(
     env.AYC_TUTOR_PROVIDER === 'chatgpt' ||
     env.AYC_TUTOR_PROVIDER === 'siwc'
   ) {
-    return secret
-      ? {
-          kind: 'siwc',
-          baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791',
-          secret,
-        }
-      : { kind: 'mock' };
+    if (!secret) {
+      if (env.NODE_ENV === 'production') {
+        throw new ProviderConfigurationError(
+          'The tutor is configured for ChatGPT, but AYC_TUTOR_SECRET is missing.',
+        );
+      }
+      return { kind: 'mock' };
+    }
+    return {
+      kind: 'siwc',
+      baseUrl: env.AYC_BRIDGE_URL?.trim() || 'http://127.0.0.1:8791',
+      secret,
+    };
   }
   if (
     env.AYC_TUTOR_PROVIDER === 'mock' ||
@@ -284,6 +300,8 @@ export function resolveProvider(
       Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
   };
 }
+
+export class ProviderConfigurationError extends Error {}
 
 export function providerFor(
   choice: ProviderChoice,

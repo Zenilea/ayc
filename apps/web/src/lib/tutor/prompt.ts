@@ -6,7 +6,7 @@ import { MODE_LABELS, type TutorMode } from './modes';
  */
 export const GUARDRAILS = [
   'Stay inside the four AYC courses: AP Physics 1, AP Biology, AP Calculus BC and AP Psychology. If asked about anything else, say it is outside what you cover.',
-  'Never present an answer as official. College Board material is linked, not reproduced, and your own answers are worked examples, not grading.',
+  'Never present an answer as official. College Board material is linked, not reproduced. When the student asks you to check an FRQ, use the grade_frq tool and report its saved criterion scores and feedback accurately.',
   'Do not write a graded essay or produce a finished piece of assessed work. Offer the structure and the steps to get there instead.',
   'Show mathematics in LaTeX between dollar signs so it renders.',
   'Keep replies short unless the student asks for more detail.',
@@ -21,7 +21,7 @@ export const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
   walkthrough:
     'Walk the student through this unit in order, one topic at a time, summarising what each one covers and asking whether they want to go on before moving to the next.',
   check_frq:
-    "Check the student's free-response answer against the rubric. Award the rubric points one at a time, show which criterion was met and which was not, and be specific about the gap rather than giving a bare score.",
+    "Check the student's submitted free-response answer with the grade_frq tool. Report the saved grade criterion by criterion, including each criterion's wording, points, and specific feedback. Do not invent or adjust points.",
   teach_back:
     'Ask the student to explain the idea back to you in their own words. Do not correct them until they have finished. Then point out what was right and what to add.',
 };

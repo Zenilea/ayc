@@ -122,16 +122,18 @@ function TutorQuestionLink({
   course,
   topicId,
   questionId,
+  stem,
 }: {
   course: string;
   topicId: string;
   questionId: string;
+  stem: string;
 }) {
   const unit = topicId.split('.')[0];
   return (
     <Link
       className="text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink"
-      href={`/c/${course}/u/${unit}/t/${topicId}?questionId=${encodeURIComponent(questionId)}`}
+      href={`/c/${course}/u/${unit}/t/${topicId}?questionId=${encodeURIComponent(questionId)}&questionExcerpt=${encodeURIComponent(stem.slice(0, 180))}`}
     >
       Ask the tutor about this
     </Link>
@@ -471,6 +473,7 @@ export function McqItem({
             course={question.course}
             topicId={question.topicId}
             questionId={question.id}
+            stem={question.stem}
           />
         </div>
       )}
@@ -669,7 +672,8 @@ function FrqItem({
                 {grade.criteria.map((criterion, index) => (
                   <li key={index} className="text-sm leading-6">
                     <p className="font-semibold">
-                      {criterion.awarded} of {criterion.max}
+                      {rubric?.[index]?.criterion ?? 'Criterion'}:{' '}
+                      {criterion.awarded} of {criterion.max} points
                     </p>
                     <p>{criterion.feedback}</p>
                   </li>
@@ -713,6 +717,7 @@ function FrqItem({
             course={question.course}
             topicId={question.topicId}
             questionId={question.id}
+            stem={question.stem}
           />
         </div>
       )}
