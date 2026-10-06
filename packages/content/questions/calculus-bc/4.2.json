@@ -355,29 +355,29 @@
     "options": [
       {
         "key": "A",
-        "text": "0.983",
-        "rationale": "Not quite: Reversing the subtraction reports the opposite direction."
+        "text": "0.980",
+        "rationale": "Not quite: This reverses the position subtraction and reports motion in the wrong direction."
       },
       {
         "key": "B",
-        "text": "-0.783",
-        "rationale": "Not quite: This uses only the forward position difference, not the centered estimate."
+        "text": "-0.780",
+        "rationale": "Not quite: This uses a shorter position change than the two table entries support."
       },
       {
         "key": "C",
-        "text": "-0.983",
-        "rationale": "Correct: The centered position difference at $t=0.85$ and $t=0.95$ gives $-0.983$ meters per second."
+        "text": "-0.980",
+        "rationale": "Correct: The centered quotient (4.961-5.059)/0.1 gives -0.980 meters per second."
       },
       {
         "key": "D",
-        "text": "-1.183",
-        "rationale": "Not quite: This uses only the backward position difference, not the centered estimate."
+        "text": "-1.180",
+        "rationale": "Not quite: This divides the change by a shorter interval than the two readings span."
       }
     ],
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s59"
   },
   {
@@ -388,29 +388,29 @@
     "options": [
       {
         "key": "A",
-        "text": "0.221",
-        "rationale": "Not quite: Reversing the subtraction reports the opposite direction."
+        "text": "0.200",
+        "rationale": "Not quite: This reverses the centered subtraction, giving the opposite direction."
       },
       {
         "key": "B",
         "text": "-0.021",
-        "rationale": "Not quite: This is the backward difference from $t=1.05$ to $t=1.10$, not the centered estimate."
+        "rationale": "Not quite: This uses the output change without dividing by the 0.1-second interval."
       },
       {
         "key": "C",
         "text": "-0.421",
-        "rationale": "Not quite: This is the forward difference from $t=1.10$ to $t=1.15$, not the centered estimate."
+        "rationale": "Not quite: This uses the rounded altitude difference with the wrong time spacing."
       },
       {
         "key": "D",
-        "text": "-0.221",
-        "rationale": "Correct: The centered position difference at $t=1.05$ and $t=1.15$ gives $-0.221$ meters per second."
+        "text": "-0.200",
+        "rationale": "Correct: The centered quotient (12.00-12.02)/0.1 is -0.200 meters per second."
       }
     ],
     "answer": "D",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s60"
   },
   {
@@ -445,5 +445,69 @@
     "source": "generated",
     "calculator": "required",
     "stimulusId": "calculus-bc-s79"
+  },
+  {
+    "id": "calculus-bc-4.2-q15",
+    "topicId": "4.2",
+    "kind": "mcq",
+    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Use a graphing calculator to estimate $s\\prime(0.9)$ meters per second, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-4.014",
+        "rationale": "Not quite: This underestimates the cart's speed magnitude at $t=0.9$."
+      },
+      {
+        "key": "B",
+        "text": "-4.614",
+        "rationale": "Not quite: This overestimates the cart's speed magnitude at $t=0.9$."
+      },
+      {
+        "key": "C",
+        "text": "-4.314",
+        "rationale": "Correct: Numerical differentiation of $s(t)$ at $0.9$ gives velocity $-4.314$ meters per second."
+      },
+      {
+        "key": "D",
+        "text": "4.314",
+        "rationale": "Not quite: The cart position is decreasing at $0.9$, so velocity must be negative."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
+  },
+  {
+    "id": "calculus-bc-4.2-q16",
+    "topicId": "4.2",
+    "kind": "mcq",
+    "stem": "A drone altitude is $h(t)=12+0.4e^{-t}\\sin(2t)$ meters. Estimate $h\\prime(1.1)$ with a graphing calculator, rounded to the nearest thousandth.",
+    "options": [
+      {
+        "key": "A",
+        "text": "-0.564",
+        "rationale": "Not quite: This uses the rate from the exponential factor but misses the changing sine term."
+      },
+      {
+        "key": "B",
+        "text": "0.221",
+        "rationale": "Not quite: Drone altitude is decreasing at $t=1.1$, so a positive velocity has the wrong sign."
+      },
+      {
+        "key": "C",
+        "text": "-0.864",
+        "rationale": "Not quite: This uses an inaccurate derivative estimate for the stated altitude model."
+      },
+      {
+        "key": "D",
+        "text": "-0.264",
+        "rationale": "Correct: Numerical differentiation of $h(t)$ at $1.1$ gives $-0.264$ meters per second."
+      }
+    ],
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated",
+    "calculator": "required"
   }
 ]

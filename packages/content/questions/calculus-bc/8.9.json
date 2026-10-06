@@ -278,7 +278,7 @@
         "criterion": "Evaluates $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "For $y=x+2$, I got $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$."
+            "Integrating the squared radius x+2 from zero to two gives 56pi/3."
           ],
           "unacceptable": [
             "For $y=x+2$, I changed a factor and got $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{4}$."
@@ -375,66 +375,66 @@
     "id": "calculus-bc-8.9-q11",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "Use a graphing calculator to find the mold volume to the nearest thousandth of a cubic unit.",
+    "stem": "Compute the volume swept out by the stated line segment.",
     "options": [
       {
         "key": "A",
-        "text": "0.250",
-        "rationale": "Not quite: Leaves out the factor of $\\pi$ in the disk formula. That setup gives $0.250$, while the correct numerical result is $0.785$."
+        "text": "$5\\pi/3$",
+        "rationale": "Not quite: The disk radius is 1+x, whose square includes a 2x term."
       },
       {
         "key": "B",
-        "text": "0.785",
-        "rationale": "Correct: The disk volume is $\\pi\\int_a^b y(x)^2\\,dx$, evaluated numerically."
+        "text": "$7\\pi/3$",
+        "rationale": "Correct: Rotating y=1+x gives pi times the integral of (1+x)^2, or 7pi/3."
       },
       {
         "key": "C",
-        "text": "1.086",
-        "rationale": "Not quite: Integrates radius rather than squared radius. That setup gives $1.086$, while the correct numerical result is $0.785$."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This uses the endpoint disk area as a constant across the interval."
       },
       {
         "key": "D",
-        "text": "0.000",
-        "rationale": "Not quite: Treats the radius at the left endpoint as constant across the interval. That setup gives $0.000$, while the correct numerical result is $0.785$."
+        "text": "$3\\pi$",
+        "rationale": "Not quite: This integrates the radius rather than the disk area pi(1+x)^2."
       }
     ],
     "answer": "B",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s83"
   },
   {
     "id": "calculus-bc-8.9-q12",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "What volume does the disk method give, to the nearest thousandth of a cubic centimeter?",
+    "stem": "How much space does the rotated triangular region occupy?",
     "options": [
       {
         "key": "A",
-        "text": "0.067",
-        "rationale": "Not quite: Leaves out the factor of $\\pi$ in the disk formula. That setup gives $0.067$, while the correct numerical result is $0.210$."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This omits the square on the radius in the disk-area formula."
       },
       {
         "key": "B",
-        "text": "0.210",
-        "rationale": "Correct: The disk volume is $\\pi\\int_a^b y(x)^2\\,dx$, evaluated numerically."
+        "text": "$8\\pi/3$",
+        "rationale": "Correct: The disk integral is $\\pi$ times the integral of $x^2$ from zero to two, or $8\\pi/3$."
       },
       {
         "key": "C",
-        "text": "0.726",
-        "rationale": "Not quite: Integrates radius rather than squared radius. That setup gives $0.726$, while the correct numerical result is $0.210$."
+        "text": "$4\\pi$",
+        "rationale": "Not quite: This uses radius 2 across the interval instead of the varying radius $x$."
       },
       {
         "key": "D",
-        "text": "0.200",
-        "rationale": "Not quite: Treats the radius at the left endpoint as constant across the interval. That setup gives $0.200$, while the correct numerical result is $0.210$."
+        "text": "$16\\pi/3$",
+        "rationale": "Not quite: This doubles the disk integral by counting both sides of the axis."
       }
     ],
     "answer": "B",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "required",
+    "calculator": "none",
     "stimulusId": "calculus-bc-s84"
   }
 ]
