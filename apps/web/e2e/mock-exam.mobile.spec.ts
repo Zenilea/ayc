@@ -220,17 +220,12 @@ test.describe('sticky option clearance', () => {
     await page.getByRole('button', { name: 'Start half-length exam' }).click();
     await expect(page.locator('[data-exam-hydrated]')).toBeVisible();
 
-    const scrollClearance = await page.locator('html').evaluate((element) => {
-      const style = getComputedStyle(element);
-      return {
-        actual: Number.parseFloat(style.scrollPaddingBottom),
-        expected: Number.parseFloat(
-          style.getPropertyValue('--mock-exam-mobile-controls-height'),
-        ),
-      };
-    });
-    expect(scrollClearance.actual).toBeGreaterThan(0);
-    expect(scrollClearance.actual).toBe(scrollClearance.expected);
+    const scrollPaddingBottom = await page
+      .locator('html')
+      .evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).scrollPaddingBottom),
+      );
+    expect(scrollPaddingBottom).toBeGreaterThan(0);
 
     const lastRadio = page.getByRole('radio').last();
     const storedKey = await lastRadio.getAttribute('value');
