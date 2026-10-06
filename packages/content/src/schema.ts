@@ -127,7 +127,18 @@ export const QuestionSchema = z.object({
     .optional(),
   answer: z.string().optional(),
   rubric: z
-    .array(z.object({ points: z.number(), criterion: z.string() }))
+    .array(
+      z.object({
+        points: z.number(),
+        criterion: z.string(),
+        scoringNotes: z
+          .object({
+            acceptable: z.array(z.string().min(1)),
+            unacceptable: z.array(z.string().min(1)),
+          })
+          .optional(),
+      }),
+    )
     .optional(),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   source: z.enum(['generated', 'official-link']),

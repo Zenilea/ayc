@@ -4,6 +4,7 @@ import {
   emptyRequestSchema,
   mockExamCreateRequestSchema,
   mockAnswerRequestSchema,
+  tutorChatRequestSchema,
   uuidSchema,
 } from './api-schemas';
 
@@ -63,6 +64,36 @@ describe('shared API request schemas', () => {
       mockAnswerRequestSchema.safeParse({
         questionId: 'biology-1.1-q01',
         answer: 'toolonganswer',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('validates tutor chat bodies and rejects invalid or unknown fields', () => {
+    const validTutorRequest = {
+      course: 'biology',
+      topicId: '1.1',
+      mode: 'explain',
+      message: 'Help me understand this topic.',
+    };
+    expect(tutorChatRequestSchema.safeParse(validTutorRequest).success).toBe(
+      true,
+    );
+    expect(
+      tutorChatRequestSchema.safeParse({ ...validTutorRequest, mode: 'wrong' })
+        .success,
+    ).toBe(false);
+    expect(
+      tutorChatRequestSchema.safeParse({ ...validTutorRequest, message: '  ' })
+        .success,
+    ).toBe(false);
+    expect(
+      tutorChatRequestSchema.safeParse({ ...validTutorRequest, extra: true })
+        .success,
+    ).toBe(false);
+    expect(
+      tutorChatRequestSchema.safeParse({
+        ...validTutorRequest,
+        threadId: 'not-a-uuid',
       }).success,
     ).toBe(false);
   });

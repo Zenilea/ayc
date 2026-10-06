@@ -286,6 +286,11 @@ export function resolveProvider(
     (!env.AYC_TUTOR_PROVIDER &&
       (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'))
   ) {
+    if (env.NODE_ENV === 'production') {
+      throw new ProviderConfigurationError(
+        'AYC_TUTOR_PROVIDER=mock is not allowed in production.',
+      );
+    }
     return { kind: 'mock' };
   }
   return {

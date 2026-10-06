@@ -6,7 +6,6 @@ import { MODE_LABELS, TUTOR_MODES, type TutorMode } from '@/lib/tutor/modes';
 import { readTutorStream, type TutorTurnView } from '@/lib/tutor/client-stream';
 import { TutorMarkdown } from './TutorMarkdown';
 
-type Provider = 'mock' | 'siwc' | 'gemini';
 type SavedTurn = { role: 'user' | 'assistant'; content: string };
 
 export function TutorChat({
@@ -41,7 +40,7 @@ export function TutorChat({
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [threadId, setThreadId] = useState(initialThreadId);
-  const [provider, setProvider] = useState<Provider | null>(null);
+  const [providerInfo, setProviderInfo] = useState<string | null>(null);
   const [completedAnnouncement, setCompletedAnnouncement] = useState('');
 
   useEffect(() => {
@@ -49,12 +48,12 @@ export function TutorChat({
     void fetch('/api/tutor/chat', { signal: controller.signal })
       .then(async (response) => {
         const body = (await response.json()) as {
-          provider?: Provider;
+          providerInfo?: string | null;
           error?: string;
         };
         if (!response.ok)
           throw new Error(body.error ?? 'Tutor configuration error.');
-        setProvider(body.provider ?? null);
+        setProviderInfo(body.providerInfo ?? null);
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError')
@@ -156,15 +155,9 @@ export function TutorChat({
 
   return (
     <section className="flex min-h-0 flex-col" aria-label="Tutor chat">
-      <p className="mt-1 text-xs text-muted">
-        {provider === 'siwc'
-          ? 'Running on your ChatGPT plan'
-          : provider === 'gemini'
-            ? 'Running on Gemini through your Google Cloud project'
-            : provider === 'mock'
-              ? 'Mock provider, deterministic replies'
-              : 'Checking tutor setup'}
-      </p>
+      {providerInfo ? (
+        <p className="mt-1 text-xs text-muted">{providerInfo}</p>
+      ) : null}
       <div
         role="group"
         aria-label="Tutor mode"

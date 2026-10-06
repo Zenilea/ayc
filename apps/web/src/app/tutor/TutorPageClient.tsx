@@ -51,13 +51,22 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
     void refreshThreads();
   }, [refreshThreads]);
 
-  function selectTopic(value: string) {
-    const [nextCourse, nextTopic] = value.split('|');
-    if (!nextCourse || !nextTopic) return;
-    setCourseSlug(nextCourse);
-    setTopicId(nextTopic);
+  function resetConversation() {
     setSelected(null);
     setChatRevision((revision) => revision + 1);
+  }
+
+  function selectCourse(nextCourse: string) {
+    const nextTopic = courses.find((item) => item.slug === nextCourse)
+      ?.topics[0];
+    setCourseSlug(nextCourse);
+    setTopicId(nextTopic?.id ?? '');
+    resetConversation();
+  }
+
+  function selectTopic(nextTopic: string) {
+    setTopicId(nextTopic);
+    resetConversation();
   }
 
   async function selectThread(thread: ThreadChoice) {
@@ -94,30 +103,41 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
           className="min-w-0 rounded-card border border-line bg-paper p-6"
           aria-label="Tutor workspace"
         >
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <label className="min-w-56 flex-1">
-              <span className="mb-1 block text-sm font-semibold">
-                Course and topic
-              </span>
-              <select
-                value={courseSlug && topicId ? `${courseSlug}|${topicId}` : ''}
-                onChange={(event) => selectTopic(event.target.value)}
-                className="min-h-11 w-full rounded-control border border-line bg-paper px-3 text-sm"
-              >
-                {courses.map((item) => (
-                  <optgroup key={item.slug} label={item.title}>
-                    {item.topics.map((topicChoice) => (
-                      <option
-                        key={topicChoice.id}
-                        value={`${item.slug}|${topicChoice.id}`}
-                      >
-                        Topic {topicChoice.id}: {topicChoice.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
+              <label className="min-w-0">
+                <span className="mb-1 block text-sm font-semibold">Course</span>
+                <select
+                  value={courseSlug}
+                  onChange={(event) => selectCourse(event.target.value)}
+                  className="min-h-11 w-full min-w-0 rounded-control border border-line bg-paper px-3 text-sm"
+                >
+                  {courses.map((item) => (
+                    <option key={item.slug} value={item.slug}>
+                      {item.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-0">
+                <span className="mb-1 block text-sm font-semibold">Topic</span>
+                <select
+                  value={topicId}
+                  onChange={(event) => selectTopic(event.target.value)}
+                  className="min-h-11 w-full min-w-0 rounded-control border border-line bg-paper px-3 text-sm"
+                >
+                  {course ? (
+                    <optgroup label={course.title}>
+                      {course.topics.map((topicChoice) => (
+                        <option key={topicChoice.id} value={topicChoice.id}>
+                          {topicChoice.id}: {topicChoice.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null}
+                </select>
+              </label>
+            </div>
             <Button
               variant="secondary"
               type="button"

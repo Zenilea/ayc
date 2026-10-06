@@ -81,6 +81,7 @@ The file is created with mode `0600`; keep it private and do not enable shell tr
 | `AYC_GCP_PROJECT`                | Vertex AI project                                                                         | ADC `quota_project_id`; set explicitly when absent                              |
 | `AYC_GCP_LOCATION`               | Vertex AI location                                                                        | `global`                                                                        |
 | `AYC_GEMINI_MODEL`               | Gemini model                                                                              | `gemini-3.8-flash`; limited to the documented allowlist in `docs/tutor.md`      |
+| `AYC_GRADER_PROVIDER`            | Independent FRQ grader provider                                                           | `gemini`; `mock` in tests and local development, rejected in production         |
 | `AYC_GRADER_MODEL`               | Optional FRQ grader model override                                                        | Unset; follows `AYC_GEMINI_MODEL` (default `gemini-3.8-flash`)                  |
 | `GOOGLE_APPLICATION_CREDENTIALS` | ADC file path                                                                             | `~/.config/gcloud/application_default_credentials.json`                         |
 | `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | Tutor upstream timeout                                                                    | `120000` milliseconds                                                           |

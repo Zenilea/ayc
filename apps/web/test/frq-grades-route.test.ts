@@ -36,6 +36,7 @@ afterEach(async () => {
   delete process.env.AYC_OWNER_EMAIL;
   delete process.env.AYC_TUTOR_PROVIDER;
   delete process.env.AYC_TUTOR_SECRET;
+  delete process.env.AYC_GRADER_PROVIDER;
   const db = await getDb();
   await db.delete(schema.frqGrades);
   await db.delete(schema.attempts);
@@ -103,15 +104,14 @@ describe('POST /api/frq-grades', () => {
     expect(rows.filter((row) => row.attemptId === fresh.id)).toHaveLength(1);
   });
 
-  it('maps the unsupported ChatGPT provider to a friendly 503', async () => {
+  it('grades successfully while the tutor uses ChatGPT', async () => {
     process.env.AYC_TUTOR_PROVIDER = 'chatgpt';
     process.env.AYC_TUTOR_SECRET = 'test-secret';
+    process.env.AYC_GRADER_PROVIDER = 'mock';
     const attempt = await myAttempt();
     const response = await POST(post(attempt.id));
-    expect(response.status).toBe(503);
-    expect(await response.json()).toEqual({
-      error: 'AI grading runs on Gemini. The tutor is set to ChatGPT.',
-    });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ grade: { model: 'mock' } });
   });
 
   it('enforces the rolling daily cap', async () => {

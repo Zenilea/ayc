@@ -63,6 +63,31 @@ afterEach(async () => {
 });
 
 describe('POST /api/tutor/chat', () => {
+  it('rejects malformed request bodies before opening a thread', async () => {
+    const rejectedBodies: Array<[unknown, number]> = [
+      [{ ...valid, message: '  ' }, 400],
+      [{ ...valid, mode: 'unknown' }, 400],
+      [{ ...valid, threadId: 'not-a-uuid' }, 400],
+      [{ ...valid, unexpected: true }, 400],
+      [{ ...valid, message: 'x'.repeat(4_001) }, 413],
+    ];
+    for (const [body, status] of rejectedBodies) {
+      const response = await POST(post(body));
+      expect(response.status).toBe(status);
+      if (status === 400)
+        expect(await response.json()).toEqual({
+          error: 'Invalid tutor chat request',
+        });
+    }
+    const user = await getDb().then((db) =>
+      db
+        .select()
+        .from(schema.users)
+        .then((users) => users.find((item) => item.email === routeUser)),
+    );
+    expect(user).toBeUndefined();
+  });
+
   it('remembers the quiz question and checks a clear answer before model generation', async () => {
     const requests: ProviderRequest[] = [];
     let questionId = '';
@@ -369,16 +394,15 @@ describe('POST /api/tutor/chat', () => {
     }
   });
 
-  it('falls back to explain for an unknown mode rather than failing', async () => {
+  it('rejects unknown modes before opening a thread', async () => {
     const response = await POST(post({ ...valid, mode: 'do-something-else' }));
-    expect(response.status).toBe(200);
-    await response.text();
+    expect(response.status).toBe(400);
     const db = await getDb();
-    const user = await ensureUser(routeUser);
-    const [thread] = (await db.select().from(schema.tutorThreads)).filter(
-      (row) => row.userId === user.id,
-    );
-    expect(thread!.mode).toBe('explain');
+    expect(
+      (await db.select().from(schema.users)).some(
+        (row) => row.email === routeUser,
+      ),
+    ).toBe(false);
   });
 
   it('rejects a malformed request without opening a stream', async () => {
@@ -463,6 +487,7 @@ describe('GET /api/tutor/chat', () => {
       unknown
     >;
     expect(body.provider).toBe('mock');
+    expect(body.providerInfo).toBeNull();
     expect(JSON.stringify(body)).not.toMatch(/secret|token/i);
   });
 
@@ -474,6 +499,7 @@ describe('GET /api/tutor/chat', () => {
       expect(JSON.parse(raw)).toEqual({
         provider: 'siwc',
         bridgeConfigured: true,
+        providerInfo: 'Running on your ChatGPT plan',
       });
       expect(raw).not.toContain('super-secret-value');
     } finally {

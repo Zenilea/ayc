@@ -70,9 +70,9 @@ describe('provider selection', () => {
       model: 'gemini-3.8-flash',
       location: 'global',
     });
-    expect(
+    expect(() =>
       resolveProvider({ NODE_ENV: 'production', AYC_DATA_DIR: 'memory' }),
-    ).toEqual({ kind: 'mock' });
+    ).toThrow(/AYC_TUTOR_PROVIDER=mock/);
     expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'gemini' })).toMatchObject({
       kind: 'gemini',
     });
@@ -97,6 +97,12 @@ describe('provider selection', () => {
         AYC_TUTOR_PROVIDER: 'chatgpt',
       }),
     ).toThrow(/AYC_TUTOR_SECRET is missing/);
+    expect(() =>
+      resolveProvider({
+        NODE_ENV: 'production',
+        AYC_TUTOR_PROVIDER: 'mock',
+      }),
+    ).toThrow(/AYC_TUTOR_PROVIDER=mock/);
   });
 
   it('builds a provider of the chosen kind', () => {

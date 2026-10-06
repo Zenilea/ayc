@@ -8,8 +8,8 @@ import {
   touchThread,
   topicSummaries,
 } from '@ayc/db';
-import { isTutorMode, type TutorMode } from '@/lib/tutor/modes';
 import { identity, isAuthorized } from '@/lib/auth';
+import { tutorChatRequestSchema } from '@/lib/api-schemas';
 import { describeContext, systemPrompt } from '@/lib/tutor/prompt';
 import {
   ProviderConfigurationError,
@@ -31,9 +31,6 @@ import { NextRequest } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 const encoder = new TextEncoder();
-const threadIdPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 function frame(event: unknown): Uint8Array {
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
 }
@@ -50,32 +47,25 @@ function providerError(failure: unknown) {
 
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
-  const body = (await request.json().catch(() => null)) as {
-    course?: unknown;
-    topicId?: unknown;
-    mode?: unknown;
-    message?: unknown;
-    threadId?: unknown;
-  } | null;
-  const courseSlug = typeof body?.course === 'string' ? body.course : '';
-  const topicId = typeof body?.topicId === 'string' ? body.topicId : '';
-  const message = typeof body?.message === 'string' ? body.message.trim() : '';
-  const mode: TutorMode = isTutorMode(body?.mode) ? body.mode : 'explain';
-  if (!courseSlug || !/^\d+\.\d+$/.test(topicId) || message.length === 0) {
+  const body = await request.json().catch(() => null);
+  if (
+    typeof body === 'object' &&
+    body !== null &&
+    'message' in body &&
+    typeof body.message === 'string' &&
+    body.message.length > 4_000
+  ) {
+    return Response.json({ error: 'Message too long' }, { status: 413 });
+  }
+  const parsed = tutorChatRequestSchema.safeParse(body);
+  if (!parsed.success) {
     return Response.json(
-      { error: 'course, topicId and a message are required' },
+      { error: 'Invalid tutor chat request' },
       { status: 400 },
     );
   }
-  const requestedThreadId =
-    typeof body?.threadId === 'string' && body.threadId.length > 0
-      ? body.threadId
-      : undefined;
-  if (requestedThreadId && !threadIdPattern.test(requestedThreadId)) {
-    return Response.json({ error: 'Invalid threadId' }, { status: 400 });
-  }
-  if (message.length > 4_000)
-    return Response.json({ error: 'Message too long' }, { status: 413 });
+  const { course: courseSlug, topicId, message, mode } = parsed.data;
+  const requestedThreadId = parsed.data.threadId;
   const course = await getCourse(courseSlug);
   const topic = course ? await getTopic(course, topicId) : undefined;
   if (!course || !topic)
@@ -275,9 +265,22 @@ export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
   try {
     const choice = resolveProvider();
+    const defaultChoice = resolveProvider({
+      ...process.env,
+      AYC_TUTOR_PROVIDER: undefined,
+    });
+    const providerInfo =
+      choice.kind === defaultChoice.kind
+        ? null
+        : choice.kind === 'siwc'
+          ? 'Running on your ChatGPT plan'
+          : choice.kind === 'gemini'
+            ? 'Running on Gemini through your Google Cloud project'
+            : 'Mock provider, deterministic replies';
     return Response.json({
       provider: choice.kind,
       bridgeConfigured: choice.kind === 'siwc',
+      providerInfo,
     });
   } catch (failure) {
     return Response.json({ error: providerError(failure) }, { status: 503 });

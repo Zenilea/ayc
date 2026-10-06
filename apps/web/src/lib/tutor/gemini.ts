@@ -38,55 +38,67 @@ type GeminiPart = Record<string, unknown> & {
   functionCall?: { name?: unknown; args?: unknown };
 };
 
-function geminiContents(input: Array<Record<string, unknown>>) {
+export function geminiContents(input: Array<Record<string, unknown>>) {
   const contents: Array<{
     role: 'user' | 'model';
     parts: Array<Record<string, unknown>>;
   }> = [];
   const callNames: string[] = [];
-  for (const item of input) {
+  for (let index = 0; index < input.length;) {
+    const item = input[index]!;
     if (item.type === 'function_call') {
-      const args = (() => {
-        try {
-          return JSON.parse(
-            typeof item.arguments === 'string' ? item.arguments : '{}',
-          ) as unknown;
-        } catch {
-          return {};
-        }
-      })();
-      contents.push({
-        role: 'model',
-        parts: [
-          item.rawPart && typeof item.rawPart === 'object'
-            ? (item.rawPart as Record<string, unknown>)
-            : { functionCall: { name: item.name, args } },
-        ],
-      });
-      callNames.push(
-        typeof item.name === 'string' ? item.name : 'unknown_tool',
-      );
-    } else if (item.type === 'function_call_output') {
-      let result: unknown = item.output;
-      try {
-        result = JSON.parse(typeof item.output === 'string' ? item.output : '');
-      } catch {
-        /* preserve plain text tool output */
+      const parts: Array<Record<string, unknown>> = [];
+      while (input[index]?.type === 'function_call') {
+        const call = input[index]!;
+        const args = (() => {
+          try {
+            return JSON.parse(
+              typeof call.arguments === 'string' ? call.arguments : '{}',
+            ) as unknown;
+          } catch {
+            return {};
+          }
+        })();
+        parts.push(
+          call.rawPart && typeof call.rawPart === 'object'
+            ? (call.rawPart as Record<string, unknown>)
+            : { functionCall: { name: call.name, args } },
+        );
+        callNames.push(
+          typeof call.name === 'string' ? call.name : 'unknown_tool',
+        );
+        index += 1;
       }
-      const name =
-        typeof item.name === 'string'
-          ? item.name
-          : (callNames.shift() ?? 'unknown_tool');
-      if (typeof item.name === 'string') callNames.shift();
-      contents.push({
-        role: 'user',
-        parts: [{ functionResponse: { name, response: { result } } }],
-      });
+      contents.push({ role: 'model', parts });
+    } else if (item.type === 'function_call_output') {
+      const parts: Array<Record<string, unknown>> = [];
+      while (input[index]?.type === 'function_call_output') {
+        const output = input[index]!;
+        let result: unknown = output.output;
+        try {
+          result = JSON.parse(
+            typeof output.output === 'string' ? output.output : '',
+          );
+        } catch {
+          /* preserve plain text tool output */
+        }
+        const name =
+          typeof output.name === 'string'
+            ? output.name
+            : (callNames.shift() ?? 'unknown_tool');
+        if (typeof output.name === 'string') callNames.shift();
+        parts.push({ functionResponse: { name, response: { result } } });
+        index += 1;
+      }
+      contents.push({ role: 'user', parts });
     } else if (typeof item.content === 'string') {
       contents.push({
         role: item.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: item.content }],
       });
+      index += 1;
+    } else {
+      index += 1;
     }
   }
   return contents;

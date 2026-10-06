@@ -8,7 +8,7 @@ import {
   readAdcCredentials,
   vertexAuth,
 } from '../src/lib/tutor/google-auth';
-import { geminiProvider } from '../src/lib/tutor/gemini';
+import { geminiContents, geminiProvider } from '../src/lib/tutor/gemini';
 import { runTutorLoop } from '../src/lib/tutor/loop';
 import type { Event } from '../src/lib/tutor/provider';
 
@@ -202,6 +202,41 @@ describe('Gemini Vertex AI provider', () => {
     expect(() =>
       geminiProvider(options({ model: 'gemini-3.8-flash-preview' })),
     ).toThrow(/Invalid AYC_GEMINI_MODEL/);
+  });
+
+  it('groups parallel function calls and their responses into single model turns', () => {
+    const contents = geminiContents([
+      { type: 'function_call', name: 'get_topic', arguments: '{"id":"1.1"}' },
+      { type: 'function_call', name: 'get_question', arguments: '{"id":"q1"}' },
+      { type: 'function_call_output', output: '{"topic":"1.1"}' },
+      { type: 'function_call_output', output: '{"question":"q1"}' },
+    ]);
+    expect(contents).toEqual([
+      {
+        role: 'model',
+        parts: [
+          { functionCall: { name: 'get_topic', args: { id: '1.1' } } },
+          { functionCall: { name: 'get_question', args: { id: 'q1' } } },
+        ],
+      },
+      {
+        role: 'user',
+        parts: [
+          {
+            functionResponse: {
+              name: 'get_topic',
+              response: { result: { topic: '1.1' } },
+            },
+          },
+          {
+            functionResponse: {
+              name: 'get_question',
+              response: { result: { question: 'q1' } },
+            },
+          },
+        ],
+      },
+    ]);
   });
 
   it('streams SSE text split across network chunks', async () => {

@@ -92,19 +92,23 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
       };
     }
 
-    for (const [index, call] of turn.toolCalls.entries()) {
-      input.signal?.throwIfAborted();
-      const tool = findTool(call.name);
-      const args = parseToolArguments(call.arguments);
-
-      // Responses requires the exact function call to be echoed before its result.
-      inputItems.push({
+    // Gemini requires every call from this model turn before the matching
+    // responses, so the history can replay the parallel call as one turn.
+    inputItems.push(
+      ...turn.toolCalls.map((call) => ({
         type: 'function_call',
         call_id: call.id,
         name: call.name,
         arguments: call.arguments,
         rawPart: call.rawPart,
-      });
+      })),
+    );
+    const outputs: Array<{ call_id: string; output: string }> = [];
+    for (const [index, call] of turn.toolCalls.entries()) {
+      input.signal?.throwIfAborted();
+      const tool = findTool(call.name);
+      const args = parseToolArguments(call.arguments);
+
       let output: string;
       if (
         index >= MAX_TOOL_CALLS_PER_TURN ||
@@ -134,12 +138,17 @@ export async function runTutorLoop(input: LoopInput): Promise<LoopResult> {
         output,
       });
       emit({ type: 'tool', name: call.name });
-      inputItems.push({
-        type: 'function_call_output',
+      outputs.push({
         call_id: call.id,
         output,
       });
     }
+    inputItems.push(
+      ...outputs.map((output) => ({
+        type: 'function_call_output',
+        ...output,
+      })),
+    );
   }
 
   // Out of rounds. Say so plainly instead of returning a reply that quietly stops

@@ -28,14 +28,15 @@ OpenAI token.
 
 | Provider  | What it is                                                           | When                                                              |
 | --------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `mock`    | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or set `AYC_TUTOR_PROVIDER=mock`                       |
+| `mock`    | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or local development with `AYC_TUTOR_PROVIDER=mock`    |
 | `gemini`  | Calls Gemini on Vertex AI from the web server using ADC              | Default when unset outside tests/e2e, or when selected explicitly |
 | `chatgpt` | Forwards through the bridge to the Responses API                     | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set             |
 
 When unset, the provider is `gemini`; automated tests and e2e use `mock` by default.
-`mock` is a test double, not a model, and says so in the UI. In production, selecting
-the bridge without its secret is shown as a setup error; it never silently selects
-the mock. The legacy provider name `siwc` remains accepted as an alias for `chatgpt`.
+`mock` is a test double, not a model, and is rejected in production. In production,
+selecting the bridge without its secret is shown as a setup error; it never silently
+selects the mock. The legacy provider name `siwc` remains accepted as an alias for
+`chatgpt`.
 
 ## Gemini on Vertex AI
 
@@ -63,6 +64,24 @@ to the selected Google Cloud project's credits.
 | `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                      | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`, `gemini-2.5-pro`, `gemini-2.5-flash` |
 | `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path                                                                    |
 | `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                | Timeout for each model request                                                            |
+| `AYC_GRADER_PROVIDER`            | `gemini`; `mock` in tests/e2e                           | Independent FRQ grader provider: `gemini` or `mock`; mock is rejected in production       |
+| `AYC_GRADER_MODEL`               | `AYC_GEMINI_MODEL` or `gemini-3.8-flash`                | Optional allowlisted Gemini model used for FRQ grading                                    |
+
+FRQ grading has its own provider setting and does not follow `AYC_TUTOR_PROVIDER`.
+It uses Gemini on Vertex by default when `AYC_GCP_PROJECT` is configured, including
+when the tutor uses the ChatGPT bridge. Without an explicit grader setting, tests and
+memory-backed runs use the mock grader; other runs use Gemini with the configured ADC
+project or ADC quota project. Set `AYC_GRADER_PROVIDER=mock` only for local development
+or tests.
+
+The golden set has 20 student responses, with expected points for each rubric
+criterion. Run it against Vertex from `packages/content` with the same ADC setup as the
+web server. It exits unsuccessfully when exact criterion agreement is below 85% by
+default. `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
+
+```sh
+AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
+```
 
 ADC can use `authorized_user` credentials from the gcloud login or a
 `service_account` credential file. Access tokens are cached in memory and refreshed

@@ -137,13 +137,11 @@ test('no response ever contains a token', async ({ page }) => {
   expect(seen.length).toBeGreaterThan(0);
 });
 
-test('the tutor reports which provider it is running, without naming a secret', async ({
+test('the tutor hides its default provider detail and never names a secret', async ({
   page,
 }) => {
   await openDock(page);
-  await expect(
-    page.getByText('Mock provider, deterministic replies'),
-  ).toBeVisible();
+  await expect(page.getByText(/provider|Running on/)).toHaveCount(0);
   await expect(page.locator('dialog')).not.toContainText(/secret/i);
 });
 
@@ -154,9 +152,11 @@ test('the tutor page has a course and topic picker with saved thread history', a
   await expect(
     page.getByRole('heading', { name: 'Tutor', level: 1 }),
   ).toBeVisible();
-  const picker = page.getByLabel('Course and topic');
-  await expect(picker).toBeVisible();
-  await expect(picker.locator('option')).not.toHaveCount(0);
+  const coursePicker = page.getByLabel('Course', { exact: true });
+  const topicPicker = page.getByLabel('Topic', { exact: true });
+  await expect(coursePicker).toBeVisible();
+  await expect(topicPicker.locator('option')).not.toHaveCount(0);
+  await expect(topicPicker.locator('optgroup')).toHaveCount(1);
   await page.getByLabel('Ask the tutor').fill('Explain this topic.');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(visibleMockReplies(page)).toBeVisible({ timeout: 15_000 });

@@ -12,6 +12,19 @@ export const attemptRequestSchema = z.object({
   answer: z.string(),
 });
 
+export const tutorChatRequestSchema = z
+  .object({
+    course: courseSchema,
+    topicId: topicSchema,
+    mode: z.enum(['explain', 'quiz', 'walkthrough', 'check_frq', 'teach_back']),
+    message: z.string().trim().min(1).max(4_000),
+    threadId: z
+      .union([uuidSchema, z.literal(''), z.null()])
+      .optional()
+      .transform((value) => value || undefined),
+  })
+  .strict();
+
 export const mockExamCreateRequestSchema = z
   .object({
     course: courseSchema,

@@ -10,9 +10,9 @@ import { getQuestions } from '@ayc/content';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
   gradeFrq,
+  GraderConfigurationError,
   GraderOutputError,
   GraderUnavailableError,
-  GradingProviderUnsupportedError,
 } from '@/lib/grading';
 import { NextRequest } from 'next/server';
 import { frqGradeRequestSchema } from '@/lib/api-schemas';
@@ -122,11 +122,8 @@ export async function POST(request: NextRequest) {
       );
       return Response.json({ grade: saved, answerTruncated }, { status: 201 });
     } catch (error) {
-      if (error instanceof GradingProviderUnsupportedError) {
-        return Response.json(
-          { error: 'AI grading runs on Gemini. The tutor is set to ChatGPT.' },
-          { status: 503 },
-        );
+      if (error instanceof GraderConfigurationError) {
+        return Response.json({ error: error.message }, { status: 503 });
       }
       if (error instanceof GraderOutputError) {
         return Response.json(

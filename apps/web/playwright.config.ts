@@ -21,12 +21,12 @@ export default defineConfig({
     // Most specs run against dev, with isolated user headers; identity is production-only.
     {
       name: 'dev',
-      testIgnore: /(?:identity|mobile-core)\.spec\.ts/,
+      testIgnore: /(?:identity|mobile-core|tutor\.mobile)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], baseURL: devUrl },
     },
     {
       name: 'mobile',
-      testMatch: /mobile-core\.spec\.ts/,
+      testMatch: /(?:mobile-core|tutor\.mobile)\.spec\.ts/,
       use: { ...devices['Pixel 7'], baseURL: devUrl },
     },
     // Identity and security also run against production with real header auth.
