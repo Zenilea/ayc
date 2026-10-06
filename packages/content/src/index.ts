@@ -11,6 +11,7 @@ import {
 } from './schema';
 
 export * from './schema';
+export * from './math-lint';
 export { z } from 'zod';
 
 const contentRoot =

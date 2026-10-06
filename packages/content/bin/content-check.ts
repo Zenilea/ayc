@@ -9,6 +9,7 @@ import {
   assertUniqueFlashcardIds,
   type Topic,
 } from '../src/schema.js';
+import { findMathProblems } from '../src/math-lint.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
@@ -20,6 +21,40 @@ const rows: {
   topics: number;
   questions: number;
 }[] = [];
+
+function checkMathStrings(
+  value: unknown,
+  file: string,
+  itemId: string,
+  field = '$',
+) {
+  if (typeof value === 'string') {
+    for (const segment of findMathProblems(value)) {
+      failed = true;
+      console.error(
+        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: over-escaped math ${segment}`,
+      );
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) =>
+      checkMathStrings(entry, file, itemId, `${field}[${index}]`),
+    );
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, entry] of Object.entries(value)) {
+      checkMathStrings(
+        entry,
+        file,
+        itemId,
+        field === '$' ? key : `${field}.${key}`,
+      );
+    }
+  }
+}
+
 for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
   (d) => d.isDirectory(),
 )) {
@@ -43,9 +78,12 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         for (const file of (await readdir(topicDir)).filter((f) =>
           /\.ya?ml$/.test(f),
         )) {
-          const topic = TopicSchema.parse(
-            YAML.parse(await readFile(path.join(topicDir, file), 'utf8')),
+          const topicFile = path.join(topicDir, file);
+          const rawTopic: unknown = YAML.parse(
+            await readFile(topicFile, 'utf8'),
           );
+          const topic = TopicSchema.parse(rawTopic);
+          checkMathStrings(rawTopic, topicFile, topic.id);
           courseTopics.push(topic);
           topics++;
         }
@@ -65,7 +103,8 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         ) as unknown;
         const values = Array.isArray(parsed) ? parsed : [parsed];
         for (const value of values) {
-          QuestionSchema.parse(value);
+          const question = QuestionSchema.parse(value);
+          checkMathStrings(value, path.join(qdir, file), question.id);
           questions++;
         }
       }
