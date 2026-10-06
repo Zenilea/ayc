@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "Factor and cancel",
-        "rationale": "Correct: Factoring gives $(x-z)(x+z)$, allowing cancellation before evaluating."
+        "rationale": "Correct: Factoring $x^2-4=(x-2)(x+2)$ cancels the shared factor, leaving $x+2$ and limit 4."
       },
       {
         "key": "B",
@@ -269,7 +269,7 @@
             "The polynomial is continuous, so direct substitution gives $2^2+1=5$."
           ],
           "unacceptable": [
-            "I substituted 2 into only the squared term and omitted the added 1, reporting 4."
+            "$2^2=4$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "For the second quotient, $(x^2-9)/(x-3)=(x-3)(x+3)/(x-3)$; the remaining factor tends to 6."
           ],
           "unacceptable": [
-            "I canceled to $x-3$ instead of $x+3$ and got 0 at 3; factoring the difference of squares leaves $x+3$."
+            "The quotient reduces to $x-3$, with limit 0."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Substitution works in the first polynomial; the second becomes $0/0$, so factoring first exposes a simpler expression with limit 6."
           ],
           "unacceptable": [
-            "I used direct substitution in both expressions; the second produces $0/0$, which does not determine its limit."
+            "Direct substitution works in both limits."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Both bounding functions approach 0: $-x^2\\to0$ and $x^2\\to0$."
           ],
           "unacceptable": [
-            "I read the lower bound $-x^2$ as approaching $-1$ at zero, even though $-0^2=0$."
+            "$-x^2\\to-1$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Because the unknown output lies between two quantities tending to 0, the squeeze theorem gives limit 0."
           ],
           "unacceptable": [
-            "I concluded $r(x)$ has no limit because its formula is missing; the shared limiting bounds already force its value toward 0."
+            "The limit of $r(x)$ does not exist."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "No formula for $r$ is needed once every output is confined between $-x^2$ and $x^2$, both shrinking to 0."
           ],
           "unacceptable": [
-            "The inequalities only give $-x^2\\le r(x)\\le x^2$, which I said was insufficient; their common limit is precisely what determines the result."
+            "The inequalities do not determine a limit."
           ]
         }
       }

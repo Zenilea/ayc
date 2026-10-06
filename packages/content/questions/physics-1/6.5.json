@@ -39,7 +39,7 @@
       {
         "key": "A",
         "text": "$v=r\\omega^2$",
-        "rationale": "Not quite: The center of mass is not at rest; it is the point of contact with the ground that is momentarily at rest."
+        "rationale": "Not quite: The rolling constraint is linear in angular speed, $v=r\\omega$; squaring $\\omega$ gives the wrong units."
       },
       {
         "key": "B",
@@ -116,7 +116,7 @@
       {
         "key": "D",
         "text": "30 rad/s",
-        "rationale": "Not quite: This divides by the radius incorrectly or uses the diameter relation twice."
+        "rationale": "Not quite: Using half the radius, $0.20$ m, gives $6.0/0.20=30$ rad/s."
       }
     ],
     "answer": "B",
@@ -258,10 +258,10 @@
         "criterion": "(a) $\\omega=v/r=4.0/0.50=8.0\\,\\text{rad/s}$.",
         "scoringNotes": {
           "acceptable": [
-            "No slip gives $\\omega=v/R=4.0/0.50=8.0\\,\\text{rad/s}$."
+            "A center speed of 4.0 m/s over a 0.50 m radius gives an angular speed of 8.0 rad/s."
           ],
           "unacceptable": [
-            "I multiply speed by radius and get $2.0\\,\\text{rad/s}$; rolling without slipping requires division by radius."
+            "$\\omega=(4.0\\,\\text{m/s})(0.50\\,\\text{m})=2.0\\,\\text{rad/s}$."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) $K_{trans}=\\tfrac12(2.0)(4.0)^2=16\\,\\text{J}$ and $K_{rot}=\\tfrac12(2.0)(0.50)^2(8.0)^2=16\\,\\text{J}$.",
         "scoringNotes": {
           "acceptable": [
-            "Translation is $\\tfrac12(2.0)(4.0)^2=16\\,\\text{J}$; with $I=MR^2$ and $\\omega=8$, rotation is also 16 J."
+            "$K_{trans}=\\frac12(2.0)(4.0)^2=16\\,\\text{J}$; $K_{rot}=\\frac12(2.0)(0.50)^2(8.0)^2=16\\,\\text{J}$."
           ],
           "unacceptable": [
-            "I count only translation as $16\\,\\text{J}$ and set rotational energy to zero; the hoop is rotating as it rolls."
+            "A rolling hoop has no rotational kinetic energy."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) $K_{total}=16+16=32\\,\\text{J}$. ",
         "scoringNotes": {
           "acceptable": [
-            "The two forms add: $16+16=32\\,\\text{J}$ total."
+            "$K_{total}=K_{trans}+K_{rot}=16\\,\\text{J}+16\\,\\text{J}=32\\,\\text{J}$."
           ],
           "unacceptable": [
-            "I count the 16 J rotational part twice and report $16+16+16=48\\,\\text{J}$; there is one translational and one rotational contribution."
+            "Three 16 J contributions add to 48 J."
           ]
         }
       }
@@ -303,10 +303,10 @@
         "points": 2,
         "scoringNotes": {
           "acceptable": [
-            "For the hoop, the two kinetic terms sum to $Mv^2$, so $Mgh=Mv^2$ and $v=\\sqrt{(10)(1.6)}=4.0\\,\\text{m/s}$."
+            "$Mgh=Mv^2$; $v=\\sqrt{gh}=\\sqrt{(10\\,\\text{m/s}^2)(1.6\\,\\text{m})}=4.0\\,\\text{m/s}$."
           ],
           "unacceptable": [
-            "I omit the rotational energy and use $Mgh=\\tfrac12Mv^2$, predicting $\\sqrt{32}=5.7\\,\\text{m/s}$ for the hoop."
+            "Applying the block's result to the hoop gives $5.7\\,\\text{m/s}$."
           ]
         },
         "criterion": "(a) $Mgh=\\tfrac12Mv^2+\\tfrac12(MR^2)(v/R)^2=Mv^2$, so $v=\\sqrt{gh}=\\sqrt{16}=4.0\\,\\text{m/s}$."
@@ -315,10 +315,10 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "The block has no rotational term: $Mgh=\\tfrac12Mv^2$, so $v=\\sqrt{32}=5.7\\,\\text{m/s}$."
+            "$Mgh=\\frac12Mv^2$; $v=\\sqrt{2gh}=\\sqrt{32}=5.7\\,\\text{m/s}$."
           ],
           "unacceptable": [
-            "I use the hoop’s rotational-energy equation for the sliding block and get $4.0\\,\\text{m/s}$; the block does not rotate."
+            "Applying the hoop's result to the sliding block gives $4.0\\,\\text{m/s}$."
           ]
         },
         "criterion": "(b) Block: $Mgh=\\tfrac12Mv^2$, so $v=\\sqrt{2gh}=\\sqrt{32}\\approx5.7\\,\\text{m/s}$."
@@ -327,10 +327,10 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Some gravitational energy becomes hoop rotation, leaving less for center-of-mass motion. Static contact does no work because the contact point is instantaneously at rest."
+            "The hoop has both center-of-mass and rotational kinetic energy; its instantaneous contact point is at rest, so static friction does no work."
           ],
           "unacceptable": [
-            "I say static friction removes energy from the hoop and predict less than 4.0 m/s; ideal static friction redirects energy into rotation without dissipating it."
+            "Static friction dissipates energy, so the hoop's speed is less than 4.0 m/s."
           ]
         },
         "criterion": "(c) Hoop shares energy with rotation so less goes to translation; at the contact point the surface is instantaneously at rest, so static friction does no work and dissipates nothing."

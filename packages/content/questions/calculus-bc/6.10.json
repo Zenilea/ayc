@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$x^2-x+7/(x+2)+C$",
-        "rationale": "Not quite: This choice fails to integrate the remainder ratio."
+        "rationale": "Not quite: Division leaves $7/(x+2)$; keeping it unevaluated gives $x^2-x+7/(x+2)+C$ instead of its logarithmic antiderivative."
       },
       {
         "key": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$2x^2+3x+5\\ln|x+2|+C$",
-        "rationale": "Not quite: This choice uses the original numerator as a log factor."
+        "rationale": "Not quite: Treating the numerator as a log coefficient creates an extra product-rule term $(4x+3)\\ln|x+2|$ when differentiated."
       }
     ],
     "answer": "C",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "arctan(x+3)/2+C",
-        "rationale": "Not quite: This choice omits scale 2 inside arctan."
+        "rationale": "Not quite: Differentiating $\\frac12\\arctan(x+3)$ gives $1/[2(1+(x+3)^2)]$, which does not scale the shifted denominator by 4."
       },
       {
         "key": "B",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "$ln(x^2+6x+13)+C$",
-        "rationale": "Not quite: This choice uses the logarithm rule for a quadratic denominator."
+        "rationale": "Not quite: The derivative of $\\ln(x^2+6x+13)$ has numerator $2x+6$, not 1."
       },
       {
         "key": "D",
         "text": "2arctan((x+3)/2)+C",
-        "rationale": "Not quite: This choice misses the outside factor 1/2."
+    "rationale": "Not quite: The chain rule gives $4/((x+3)^2+4)$, so this expression has coefficient 4 where the integrand has 1."
       }
     ],
     "answer": "B",
@@ -104,17 +104,17 @@
       {
         "key": "A",
         "text": "arctan(x-2)/2+C",
-        "rationale": "Not quite: This choice omits the denominator scale."
+        "rationale": "Not quite: $\\frac12\\arctan(x-2)$ differentiates to $1/[2(1+(x-2)^2)]$, not $1/((x-2)^2+4)$."
       },
       {
         "key": "B",
         "text": "$ln((x-2)^2+4)+C$",
-        "rationale": "Not quite: This choice confuses arctangent with logarithmic integration."
+        "rationale": "Not quite: Differentiating the logarithm gives $2(x-2)/((x-2)^2+4)$, not the reciprocal quadratic."
       },
       {
         "key": "C",
         "text": "2arctan((x-2)/2)+C",
-        "rationale": "Not quite: This choice doubles instead of halving the coefficient."
+    "rationale": "Not quite: For a center at 2, the outside factor 2 makes the derivative $4/((x-2)^2+4)$ instead of the required reciprocal."
       },
       {
         "key": "D",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$x^2/2+x+4\\ln|x-1|+C$",
-        "rationale": "Not quite: This option makes the following error: remainder computed as 4 rather than 5."
+        "rationale": "Not quite: A remainder coefficient 4 differentiates to numerator $x^2+3$, one less than the required $x^2+4$."
       },
       {
         "key": "B",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$(x^2+4)\\ln|x-1|+C$",
-        "rationale": "Not quite: This option makes the following error: incorrectly applied a product-style logarithm rule."
+        "rationale": "Not quite: Differentiating $(x^2+4)\\ln|x-1|$ adds $2x\\ln|x-1|$ and a rational term, not the given quotient."
       },
       {
         "key": "D",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "$3x^2/2-x+8/(x+1)+C$",
-        "rationale": "Not quite: This choice leaves the remainder unintegrated."
+        "rationale": "Not quite: Division leaves $8/(x+1)$; integrating that term gives $8\\ln|x+1|$, not $8/(x+1)$."
       },
       {
         "key": "B",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$(3x^2+2x+7)\\ln|x+1|+C$",
-        "rationale": "Not quite: This choice misuses the logarithm rule."
+        "rationale": "Not quite: Multiplying the numerator by $\\ln|x+1|$ introduces a product-rule logarithm term absent from the integrand."
       }
     ],
     "answer": "B",
@@ -200,12 +200,12 @@
       {
         "key": "A",
         "text": "arctan(x+1)/2+C",
-        "rationale": "Not quite: This choice overlooks scale in arctangent input."
+        "rationale": "Not quite: $\\frac12\\arctan(x+1)$ differentiates to $1/[2(1+(x+1)^2)]$, missing the denominator scale 4."
       },
       {
         "key": "B",
         "text": "$ln((x+1)^2+4)+C$",
-        "rationale": "Not quite: This choice uses logarithm rule."
+        "rationale": "Not quite: The logarithm derivative has numerator $2(x+1)$, so it is not $1/((x+1)^2+4)$."
       },
       {
         "key": "C",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "2arctan((x+1)/2)+C",
-        "rationale": "Not quite: This choice reverses the scale coefficient."
+    "rationale": "Not quite: Differentiating the proposed expression around center $-1$ produces $4/((x+1)^2+4)$; the integrand's numerator is 1."
       }
     ],
     "answer": "C",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$(x^2+9)\\ln|x+2|+C$",
-        "rationale": "Not quite: This choice treats the integrand as a product."
+        "rationale": "Not quite: Applying the product rule to $(x^2+9)\\ln|x+2|$ adds a logarithmic term and does not integrate a quotient."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by using polynomial division and stating an identity equivalent to $R(x)=x+1+4/(x+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing gives $(x^2+2x+5)/(x+1)=x+1+4/(x+1)$; multiplying back returns the numerator."
+            "Division gives $R(x)=x+1+4/(x+1)$; multiplying through by $x+1$ recovers $x^2+2x+5$."
           ],
           "unacceptable": [
-            "I left remainder 4 over $x+2$; multiplying that decomposition by $x+1$ does not recover the original numerator."
+            "$R(x)=x+1+4/(x+2)$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by integrating the polynomial and remainder terms to obtain $x^2/2+x+4\\ln|x+1|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $x+1+4/(x+1)$ gives $x^2/2+x+4\\ln|x+1|+C$."
+            "Integrating the two terms gives $x^2/2+x+4\\ln|x+1|+C$."
           ],
           "unacceptable": [
-            "$4\\ln|x+2|$ differentiates to $4/(x+2)$, so it has the wrong denominator for this remainder."
+            "$x^2/2+x+4\\ln|x+2|+C$ is an antiderivative."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by differentiating the proposed expression and recovering $(x^2+2x+5)/(x+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiation yields $x+1+4/(x+1)$, which recombines to $(x^2+2x+5)/(x+1)$."
+            "Differentiating $x^2/2+x+4\\ln|x+1|$ returns $x+1+4/(x+1)$, the divided form of $R$."
           ],
           "unacceptable": [
-            "My derivative has denominator $x+2$ in the last term, so it cannot combine to the given rational function."
+            "$\\frac{d}{dx}(x^2/2+x+4\\ln|x+2|)=x+1+4/(x+2)$."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by rewriting the denominator as $(x+4)^2+4$.",
         "scoringNotes": {
           "acceptable": [
-            "$x^2+8x+20=(x+4)^2+4$, since completing the square adds 16 and leaves 4."
+            "Completing the square gives $(x+4)^2+4$ for the denominator."
           ],
           "unacceptable": [
-            "I completed the square as $(x+4)^2+20$; expanding gives $x^2+8x+36$, sixteen too large."
+            "The denominator is $(x+4)^2+20$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by applying the arctangent antiderivative with the correct scale, giving $\\frac12\\arctan((x+4)/2)+C$.",
         "scoringNotes": {
           "acceptable": [
-            "With $u=(x+4)/2$, the antiderivative is $(1/2)\\arctan u+C$."
+            "Since $x^2+8x+20=(x+4)^2+4$, integration gives $\\frac12\\arctan((x+4)/2)+C$."
           ],
           "unacceptable": [
-            "The derivative of $\\arctan((x+4)/2)$ is $2/((x+4)^2+4)$, twice the required integrand."
+            "$\\frac{d}{dx}\\arctan((x+4)/2)=2/((x+4)^2+4)$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by noting the denominator is positive for every real x, so the integrand is defined on $(-\\infty,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "$(x+4)^2+4$ is at least 4, so no real x makes the denominator zero."
+            "The square term is nonnegative and the added 4 is positive, so every real input is allowed."
           ],
           "unacceptable": [
-            "I excluded $x=-4$ because the completed square is zero there; the remaining $+4$ keeps the denominator positive."
+            "The integrand is undefined at $x=-4$."
           ]
         }
       }

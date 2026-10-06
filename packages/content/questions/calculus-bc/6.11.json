@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "$xe^{2x}/2+C$",
-        "rationale": "Not quite: This choice stops before integrating the residual exponential."
+        "rationale": "Not quite: Stopping at $xe^{2x}/2$ leaves the residual integral; its derivative is $e^{2x}(x+1)/2$, not $xe^{2x}$."
       },
       {
         "key": "D",
         "text": "$e^{2x}(x-1/2)+C$",
-        "rationale": "Not quite: This option makes the following error: missing the factor from $\\int e^{2x}dx$."
+        "rationale": "Not quite: Differentiating $e^{2x}(x-1/2)$ gives $2xe^{2x}$, twice the required integrand."
       }
     ],
     "answer": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "sin(1)+cos(1)",
-        "rationale": "Not quite: This choice overlooks the lower-end contribution."
+        "rationale": "Not quite: Keeping only the upper-bound value gives $\\sin1+\\cos1$; subtracting the lower value 1 makes the integral $\\sin1+\\cos1-1$."
       }
     ],
     "answer": "C",
@@ -77,17 +77,17 @@
       {
         "key": "B",
         "text": "$(x^2/2)ln$ $x+x^2/4+C$",
-        "rationale": "Not quite: This choice adds rather than subtracted the residual integral."
+        "rationale": "Not quite: Adding the residual $\\int x/2\\,dx$ yields $(x^2/2)\\ln x+x^2/4+C$; parts requires subtracting it."
       },
       {
         "key": "C",
         "text": "x ln x-x+C",
-        "rationale": "Not quite: This choice uses an incorrect antiderivative for $x\\ln x$."
+        "rationale": "Not quite: The derivative of $x\\ln x-x$ is $\\ln x$, which is not the integrand $x\\ln x$."
       },
       {
         "key": "D",
         "text": "(ln $x)^2/2+C$",
-        "rationale": "Not quite: This choice integrates $\\ln x$ as if its derivative were itself."
+        "rationale": "Not quite: Differentiating $(\\ln x)^2/2$ gives $\\ln x/x$, not $x\\ln x$."
       }
     ],
     "answer": "A",
@@ -104,17 +104,17 @@
       {
         "key": "A",
         "text": "-1",
-        "rationale": "Not quite: This choice loses the sign in $-\\int vdu$."
+        "rationale": "Not quite: Reversing the sign on the residual integral gives $[-x\\cos x-\\sin x]_0^{\\pi/2}=-1$."
       },
       {
         "key": "B",
         "text": "0",
-        "rationale": "Not quite: This choice evaluates only the trigonometric endpoint."
+        "rationale": "Not quite: Evaluating only $-x\\cos x$ at the bounds gives 0 and drops the $\\sin x$ term."
       },
       {
         "key": "C",
         "text": "\\pi/2",
-        "rationale": "Not quite: This choice omits the $x$ factor in the boundary term."
+        "rationale": "Not quite: Using $x\\sin x$ as the boundary product gives $\\pi/2$ at the upper endpoint, but $v$ for $\\sin x\\,dx$ is $-\\cos x$."
       },
       {
         "key": "D",
@@ -141,17 +141,17 @@
       {
         "key": "B",
         "text": "$e^x(x^2+2x+2)+C$",
-        "rationale": "Not quite: This option makes the following error: sign error in the first residual term."
+        "rationale": "Not quite: The derivative of $e^x(x^2+2x+2)$ is $e^x(x^2+4x+4)$, with extra terms beyond $x^2e^x$."
       },
       {
         "key": "C",
         "text": "$e^x(x^2-2)+C$",
-        "rationale": "Not quite: This choice stops after one parts step."
+        "rationale": "Not quite: The derivative of $e^x(x^2-2)$ is $e^x(x^2+2x-2)$, not $x^2e^x$."
       },
       {
         "key": "D",
         "text": "$x^2e^x+C$",
-        "rationale": "Not quite: This choice treats the product as an elementary antiderivative."
+        "rationale": "Not quite: Differentiating $x^2e^x$ gives $e^x(x^2+2x)$, with an extra $2xe^x$ term."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "1/e",
-        "rationale": "Not quite: This choice evaluates only the upper endpoint."
+        "rationale": "Not quite: Keeping only the upper product $te^{-t}$ at 1 yields $1/e$ and omits the remaining integral and lower endpoint."
       },
       {
         "key": "B",
         "text": "1-1/e",
-        "rationale": "Not quite: This choice omits the lower endpoint contribution."
+        "rationale": "Not quite: The residual integral alone is $\\int_0^1e^{-t}dt=1-1/e$; the parts boundary term is still needed."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "2/e",
-        "rationale": "Not quite: This choice reverses the boundary subtraction."
+        "rationale": "Not quite: The upper boundary magnitude $(1+1)e^{-1}=2/e$ is only one endpoint of $[-(t+1)e^{-t}]_0^1$."
       }
     ],
     "answer": "C",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$e^x(sin$ x+cos x)+C",
-        "rationale": "Not quite: This choice overlooks to solve the resulting equation $2I=...$."
+        "rationale": "Not quite: Two applications of parts give $2I=e^x(\\sin x+\\cos x)$; omitting the division by 2 doubles the result."
       },
       {
         "key": "D",
@@ -232,17 +232,17 @@
       {
         "key": "A",
         "text": "1/2",
-        "rationale": "Not quite: This option makes the following error: boundary term doubled."
+        "rationale": "Not quite: Replacing $\\ln2$ by 1 in the upper boundary product gives $1/2$ and drops the residual integral."
       },
       {
         "key": "B",
         "text": "ln 2-1/2",
-        "rationale": "Not quite: This option makes the following error: differentiated the logarithm incorrectly."
+        "rationale": "Not quite: $\\ln2-1/2$ is the residual integral $\\int_0^1x^2/(1+x)\\,dx$; parts also includes a boundary term and a factor $-1/2$."
       },
       {
         "key": "C",
         "text": "1/4+ln 2",
-        "rationale": "Not quite: This choice adds a logarithmic term that cancels."
+        "rationale": "Not quite: Adding the residual logarithm instead of subtracting it leaves $1/4+\\ln2$ rather than the cancellation to $1/4$."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by choosing $u=t$ and $dv=e^t dt$ (or an equivalent valid assignment).",
         "scoringNotes": {
           "acceptable": [
-            "I take $u=t$ and $dv=e^t dt$, so $du=dt$ and $v=e^t$."
+            "Choose $u=t$ and $dv=e^t\\,dt$; then $du=dt$ and $v=e^t$."
           ],
           "unacceptable": [
-            "I chose $u=e^t$ and $dv=t,dt$; that differentiates the harder factor and makes the remaining integral harder."
+            "Choose $u=e^t$ and $dv=t\\,dt$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by finding $J=[(t-1)e^t]_0^2=e^2+1$.",
         "scoringNotes": {
           "acceptable": [
-            "By parts, $J=[(t-1)e^t]_0^2=e^2+1$."
+            "The endpoint expression is $[(t-1)e^t]_0^2=e^2+1$."
           ],
           "unacceptable": [
-            "I evaluated the lower boundary as $+1$ inside the bracket, giving $e^2-1$; $[(t-1)e^t]_0^2=e^2-(-1)$. "
+            "$J=e^2-1$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by correctly concluding $J>e^2$ since the exact result exceeds $e^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $J=e^2+1$, it exceeds $e^2$ by exactly 1."
+          "$J-e^2=1$, so the integral is larger by 1."
           ],
           "unacceptable": [
-            "I said $J<e^2$ even though the evaluated result has an extra positive 1."
+          "The computed $J$ falls below $e^2$."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by using $u=x$, $dv=\\cos xdx$ and writing the resulting boundary term and residual integral.",
         "scoringNotes": {
           "acceptable": [
-            "For parts I use $u=x$, $dv=\\cos xdx$, hence $v=\\sin x$ and $K=[x\\sin x]_0^\\pi-\\int_0^\\pi\\sin xdx$."
+            "Taking $u=x$ and $dv=\\cos x\\,dx$ gives $v=\\sin x$ and $K=[x\\sin x]_0^\\pi-\\int_0^\\pi\\sin x\\,dx$."
           ],
           "unacceptable": [
-            "I chose $v=-\\sin x$ for $dv=\\cos xdx$; its derivative is $-\\cos x$, reversing the sign."
+            "For $dv=\\cos x\\,dx$, an antiderivative is $v=-\\sin x$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by evaluating $[x\\sin x+\\cos x]_0^\\pi=-2$.",
         "scoringNotes": {
           "acceptable": [
-            "$[x\\sin x+\\cos x]_0^\\pi=(-1)-1=-2$."
+            "The endpoint calculation is $[x\\sin x+\\cos x]_0^\\pi=-1-1=-2$."
           ],
           "unacceptable": [
-            "I used only the upper boundary value $-1$ and omitted subtracting the lower value 1, reporting -1."
+            "$K=-1$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by explaining that the signed contributions yield a negative net integral (consistent with K=-2).",
         "scoringNotes": {
           "acceptable": [
-            "The exact signed integral is $-2$, so the net contribution is negative."
+            "The signed area sums to $-2$, so the net integral is negative."
           ],
           "unacceptable": [
-            "I called the result positive because some of the integrand is positive; the signed negative portion has larger net effect."
+            "The definite integral is positive."
           ]
         }
       }

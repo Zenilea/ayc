@@ -85,7 +85,7 @@
       {
         "key": "D",
         "text": "rotational inertia",
-        "rationale": "Not quite: Torque times angular velocity gives power, not work."
+        "rationale": "Not quite: Torque times rotational inertia is not work; work requires an angular displacement."
       }
     ],
     "answer": "A",
@@ -116,7 +116,7 @@
       {
         "key": "D",
         "text": "180 J",
-        "rationale": "Not quite: This multiplies the force, radius, and angle by an extra factor of 10."
+        "rationale": "Not quite: Using $3.0$ m as the radius gives $(20)(3.0)(3.0)=180$ J."
       }
     ],
     "answer": "B",
@@ -230,7 +230,7 @@
       {
         "key": "B",
         "text": "8.0 rad/s",
-        "rationale": "Not quite: This forgets the factor of $\\tfrac12$ and the square root; $\\omega^2=16$ gives 4.0 rad/s."
+        "rationale": "Not quite: $W/I=16/2.0=8$ is reported as $\\omega$ without taking $\\sqrt{2W/I}$."
       },
       {
         "key": "C",
@@ -258,10 +258,10 @@
         "criterion": "(a) $\\tau=rF=(0.20)(15)=3.0\\,\\text{N·m}$.",
         "scoringNotes": {
           "acceptable": [
-            "The tangent force acts 0.20 m from the axis, giving $\\tau=(0.20)(15)=3.0\\,\\text{N·m}$."
+            "The pulley gains a 3.0 N·m turning effect from the pull."
           ],
           "unacceptable": [
-            "I use the pulley’s 0.40 m diameter as the radius and get $6.0\\,\\text{N·m}$."
+            "Using the full 0.40 m diameter as radius produces a moment of 6.0 N·m."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) $W=\\tau\\Delta\\theta=(3.0)(5.0)=15\\,\\text{J}$.",
         "scoringNotes": {
           "acceptable": [
-            "Through 5.0 rad, that torque transfers $W=(3.0)(5.0)=15\\,\\text{J}$."
+            "Five radians under the applied torque transfer $15\\,\\text{J}$ to the wheel."
           ],
           "unacceptable": [
-            "I divide torque by angular displacement and report $0.60\\,\\text{J}$; work is torque times angle."
+            "$W=\\frac{3.0\\,\\text{N·m}}{5.0\\,\\text{rad}}=0.60\\,\\text{J}$."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) Rope length unwound is $r\\Delta\\theta=1.0\\,\\text{m}$, so $W=Fd=(15)(1.0)=15\\,\\text{J}$, matching part (b).",
         "scoringNotes": {
           "acceptable": [
-            "The rope moves $(0.20)(5.0)=1.0\\,\\text{m}$, so the pull does $(15)(1.0)=15\\,\\text{J}$ of work, matching."
+            "$s=R\\Delta\\theta=(0.20)(5.0)=1.0\\,\\text{m}$; $W=Fs=(15)(1.0)=15\\,\\text{J}$."
           ],
           "unacceptable": [
-            "I use 5.0 rad as if it were 5.0 m of rope and calculate $75\\,\\text{J}$; convert angle to distance with the radius."
+            "$W=Fs=(15\\,\\text{N})(5.0\\,\\text{m})=75\\,\\text{J}$."
           ]
         }
       }
@@ -304,10 +304,10 @@
         "criterion": "(a) $W=(6.0)(2.0)=12\\,\\text{J}$.",
         "scoringNotes": {
           "acceptable": [
-            "On the constant-torque segment, the area is $(6.0)(2.0)=12\\,\\text{J}$."
+            "The constant 6.0 N·m section spans 2.0 rad and transfers 12 J to the wheel."
           ],
           "unacceptable": [
-            "I halve the rectangle area and get $6.0\\,\\text{J}$; torque is constant for the entire first 2.0 rad."
+            "The first section transfers only $6.0\\,\\text{J}$."
           ]
         }
       },
@@ -316,10 +316,10 @@
         "criterion": "(b) The second interval area is a triangle, $\\tfrac12(6.0)(2.0)=6.0\\,\\text{J}$, so total work is $18\\,\\text{J}$. ",
         "scoringNotes": {
           "acceptable": [
-            "The falling-torque segment contributes a triangle, $\\tfrac12(2.0)(6.0)=6.0\\,\\text{J}$, for 18 J total."
+            "$W_2=\\tfrac12(2.0\\,\\text{rad})(6.0\\,\\text{N·m})=6.0\\,\\text{J}$; $W_{total}=12+6=18\\,\\text{J}$."
           ],
           "unacceptable": [
-            "I treat the second segment as a full rectangle and get $12+12=24\\,\\text{J}$ instead of its triangular area."
+            "A constant-height rectangle is used for the torque drop, so that segment contributes 12 J and total work is 24 J."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(c) Applies the work-energy relation: $W=\\Delta K=\\tfrac12 I\\omega^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The wheel starts with no rotational energy, so the full $18\\,\\text{J}$ of torque work becomes $\\tfrac12 I\\omega^2$."
+            "$W_{net}=\\Delta K_{rot}$; with $K_i=0$, $18\\,\\text{J}=\\tfrac12 I\\omega^2$."
           ],
           "unacceptable": [
-            "I set work equal to $I\\omega$ and get $\\omega=4.5$ in mismatched units; work equals the change in kinetic energy."
+            "$18\\,\\text{J}=(4.0\\,\\text{kg·m}^2)\\omega$, so $\\omega=4.5$."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(c) $18=\\tfrac12(4.0)\\omega^2$ gives $\\omega^2=9.0$ and $\\omega=3.0\\,\\text{rad/s}$.",
         "scoringNotes": {
           "acceptable": [
-            "Starting from rest, $\\omega=\\sqrt{2(18)/4.0}=3.0\\,\\text{rad/s}$ after the torque work."
+            "$\\omega=\\sqrt{\\frac{2(18\\,\\text{J})}{4.0\\,\\text{kg·m}^2}}=3.0\\,\\text{rad/s}$."
           ],
           "unacceptable": [
-            "I forget to divide by inertia in the energy equation and get $\\omega=\\sqrt{36}=6.0\\,\\text{rad/s}$; the correct coefficient is $2\\omega^2$."
+            "$\\omega=\\sqrt{2(18)}=\\sqrt{36}=6.0\\,\\text{rad/s}$."
           ]
         }
       }

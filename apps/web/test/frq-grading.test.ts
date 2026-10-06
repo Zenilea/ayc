@@ -4,6 +4,7 @@ import {
   gradeFrq,
   GraderConfigurationError,
   GraderOutputError,
+  mockGrade,
   resolveGraderProvider,
 } from '../src/lib/grading';
 
@@ -46,6 +47,54 @@ function fetchMock(output: unknown) {
 }
 
 describe('FRQ grading', () => {
+  describe('mock grading feedback', () => {
+    const rubric = [
+      { points: 2, criterion: 'Explain memory encoding' },
+      { points: 1, criterion: 'Describe retrieval cues' },
+    ];
+
+    it('summarizes full credit and names each covered criterion', () => {
+      const grade = mockGrade({
+        ...input,
+        rubric,
+        answer: 'Explain memory encoding and describe retrieval cues.',
+      });
+
+      expect(grade.total).toBe(3);
+      expect(grade.summary).toContain('Full credit');
+      expect(grade.summary).toContain('all 3 rubric points');
+      expect(grade.criteria[0]!.feedback).toContain('Explain memory encoding');
+      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
+      expect(grade.criteria[0]!.feedback).not.toBe(grade.criteria[1]!.feedback);
+    });
+
+    it('summarizes partial credit with the earned rubric point count', () => {
+      const grade = mockGrade({
+        ...input,
+        rubric,
+        answer: 'Explain memory encoding.',
+      });
+
+      expect(grade.total).toBe(2);
+      expect(grade.summary).toContain('Partial credit');
+      expect(grade.summary).toContain('2 of 3 rubric points');
+      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
+    });
+
+    it('summarizes zero credit and names the missing criteria', () => {
+      const grade = mockGrade({
+        ...input,
+        rubric,
+        answer: 'Unrelated response.',
+      });
+
+      expect(grade.total).toBe(0);
+      expect(grade.summary).toContain('No rubric points earned');
+      expect(grade.criteria[0]!.feedback).toContain('Explain memory encoding');
+      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
+    });
+  });
+
   it('includes per-criterion acceptable and unacceptable examples when provided', () => {
     const text = buildGraderPrompt({
       ...input,

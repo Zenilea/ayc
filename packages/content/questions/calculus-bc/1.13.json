@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$2$",
-        "rationale": "Not quite: The canceled expression is constant n+$2$, not n."
+        "rationale": "Not quite: Cancellation leaves the constant 4, so assigning 2 misses the nearby output."
       },
       {
         "key": "B",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: Continuity requires k equal the shared limit n+$1$."
+        "rationale": "Not quite: Either branch approaches 3 at the join, so the assigned point value must be 3."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "Factoring gives $(x-3)(x+3)/(x-3)$ for nearby inputs, leaving a value that tends to 6."
           ],
           "unacceptable": [
-            "I factored $x^2-9$ as $(x-3)^2$, leaving $x-3$ and a limiting value of 0."
+            "The limit is 0."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The hole is filled by assigning $h(3)=c=6$."
           ],
           "unacceptable": [
-            "I set $c=3$ by copying the excluded input; at that input the nearby outputs approach 6."
+            "$c=3$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "At 3, the assigned value is 6, the nearby rule has limit 6, and both are defined, so continuity holds."
           ],
           "unacceptable": [
-            "With $c=5$, the defined output differs from the nearby value 6, so the continuity condition fails."
+            "$h(3)=5$ while the limit is 6."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Both sides settle at 5, so their shared limiting value exists and equals 5."
           ],
           "unacceptable": [
-            "I said the two-sided limit does not exist because the point value is unspecified; the two branches still agree at 5."
+            "The two-sided limit does not exist."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "To match the common nearby height, choose $k=5$."
           ],
           "unacceptable": [
-            "I chose $k=2$, the x-coordinate of the point, rather than matching the output limit 5."
+            "$k=2$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "If $k$ is anything other than 5, the point's output and the nearby value disagree."
           ],
           "unacceptable": [
-            "I claimed $k=4$ also works; then $f(2)=4$ while nearby outputs approach 5."
+            "$k=4$ also gives continuity."
           ]
         }
       }

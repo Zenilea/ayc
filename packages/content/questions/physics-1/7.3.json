@@ -101,7 +101,7 @@
       {
         "key": "A",
         "text": "5.0 s",
-        "rationale": "Not quite: $5.0$ s mistakes the coefficient in the cosine argument for the period and drops the factor of $\\pi$."
+        "rationale": "Not quite: $5\\pi$ rad/s is the angular frequency, not a period measured in seconds."
       },
       {
         "key": "B",
@@ -258,10 +258,10 @@
         "criterion": "(a) The amplitude is $0.12\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
-            "The coefficient of cosine sets the largest displacement, so $A=0.12\\,\\text{m}$."
+            "The coefficient gives the turning-point distance, $A=0.12\\,\\text{m}$."
           ],
           "unacceptable": [
-            "I report the 2.0 Hz frequency as the amplitude; frequency is measured in hertz, while amplitude is 0.12 m."
+            "$A=2.0\\,\\text{Hz}$."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) $T=1/f=0.50\\,\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "One cycle takes $T=1/f=1/2.0=0.50\\,\\text{s}$."
+            "$T=\\frac1f=\\frac1{2.0\\,\\text{Hz}}=0.50\\,\\text{s}$."
           ],
           "unacceptable": [
-            "I multiply frequency by itself and report $4.0\\,\\text{s}$; period is the reciprocal of frequency."
+            "$T=(2.0\\,\\text{Hz})^2=4.0\\,\\text{s}$."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) At $t=0.125\\,\\text{s}=T/4$, the phase is $2\\pi ft=\\pi/2$, so $x=0$ and acceleration is zero.",
         "scoringNotes": {
           "acceptable": [
-            "At one-quarter cycle, the phase is $\\pi/2$, so $x=0$ and $a=-\\omega^2x=0$."
+            "At $t=T/4$, phase is $\\pi/2$; $x=0$ and $a=-\\omega^2x=0$."
           ],
           "unacceptable": [
-            "I use phase $\\pi$ at $T/4$ and infer the block is at the negative endpoint, $x=-0.12\\,\\text{m}$; a quarter-cycle advances phase by $\\pi/2$."
+            "At $t=T/4$, phase is $\\pi$ and $x=-0.12\\,\\text{m}$."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "The oscillator is at equilibrium moving in the negative direction at maximum speed.",
         "scoringNotes": {
           "acceptable": [
-            "At the center the speed is largest; the cosine has moved downward from its positive maximum, so velocity is negative."
+            "The center crossing has maximum speed, directed toward negative $x$."
           ],
           "unacceptable": [
-            "I say the block is momentarily stopped at equilibrium; only the turning points have zero velocity."
+            "$v=0$ at equilibrium."
           ]
         }
       }
@@ -316,10 +316,10 @@
         "criterion": "(a) $A=0.080\\,\\text{m}$, $T=1.0\\,\\text{s}$, and $f=1.0\\,\\text{Hz}$.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoints are $\\pm0.080\\,\\text{m}$ and the listed return takes 1.0 s, so $A=0.080\\,\\text{m}$, $T=1.0\\,\\text{s}$, and $f=1.0\\,\\text{Hz}$."
+            "$A=0.080\\,\\text{m}$; the return time is $T=1.0\\,\\text{s}$, so $f=1.0\\,\\text{Hz}$."
           ],
           "unacceptable": [
-            "I take the first zero crossing at 0.25 s as a full period and report $f=4.0\\,\\text{Hz}$; that is one-quarter cycle."
+            "The first zero crossing marks one full cycle, so the period is $0.25\\,\\text{s}$."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(b) Velocity is zero at the turning points: $t=0$, $0.50\\,\\text{s}$, and $1.0\\,\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "At each endpoint the oscillator reverses, so $v=0$ at $t=0$, $0.50$, and $1.0\\,\\text{s}$."
+            "$v(0)=v(0.50\\,\\text{s})=v(1.0\\,\\text{s})=0$."
           ],
           "unacceptable": [
-            "I put zero velocity at the equilibrium crossing, $t=0.25\\,\\text{s}$; it is moving fastest there."
+            "$v(0.25\\,\\text{s})=0$ at equilibrium."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(c) $v_{max}=A(2\\pi f)=(0.080)(6.28)\\approx0.50\\,\\text{m/s}$ at $t=0.25\\,\\text{s}$, directed toward negative $x$.",
         "scoringNotes": {
           "acceptable": [
-            "Here $v_{max}=A(2\\pi f)=0.080(2\\pi)=0.503\\,\\text{m/s}$, directed toward negative $x$."
+            "$v_{max}=A(2\\pi f)=(0.080)(2\\pi)(1.0)=0.503\\,\\text{m/s}$ toward negative $x$."
           ],
           "unacceptable": [
-            "I use $Af=0.080\\,\\text{m/s}$ and omit the $2\\pi$, underestimating the speed by a factor of about 6.28."
+            "The peak speed is $0.080\\,\\text{m/s}$ toward positive $x$."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "Acceleration is zero at $t=0.25\\,\\text{s}$ because $x=0$ there.",
         "scoringNotes": {
           "acceptable": [
-            "At the zero crossing, $a=-\\omega^2x=0$ because the displacement is zero."
+            "At $x=0$, $a=-\\omega^2x=0$."
           ],
           "unacceptable": [
-            "I use maximum restoring acceleration at the center and report a nonzero value; the spring force is zero at $x=0$."
+            "$a=-\\omega^2A=-(2\\pi)^2(0.080)=-3.16\\,\\text{m/s}^2$ at the center."
           ]
         }
       }
@@ -378,10 +378,10 @@
         "criterion": "(a) Reasons qualitatively that doubling amplitude quadruples spring energy, so the maximum speed should double if mass is unchanged.",
         "scoringNotes": {
           "acceptable": [
-            "Doubling $A$ makes spring energy four times larger because it contains $A^2$; with the same mass, that can make maximum speed twice as large."
+            "$U_{new}/U_{old}=(2A)^2/A^2=4$; at fixed mass, peak speed doubles."
           ],
           "unacceptable": [
-            "I say twice the stretch stores twice the energy; $U=\\tfrac12kA^2$ instead changes from $0.04$ to $0.16\\,\\text{J}$ here."
+            "$U(0.20\\,\\text{m})/U(0.10\\,\\text{m})=2$."
           ]
         }
       },
@@ -390,10 +390,10 @@
         "criterion": "(b) Derives $\\frac12kA^2=\\frac12mv_{max}^2$ and $v_{max}=A\\sqrt{k/m}$.",
         "scoringNotes": {
           "acceptable": [
-            "At an endpoint the energy is $\\tfrac12kA^2$ and at the center it is $\\tfrac12mv_{max}^2$. Equating them gives $v_{max}=A\\sqrt{k/m}$."
+            "$\\frac12kA^2=\\frac12mv_{max}^2$ gives $v_{max}=A\\sqrt{k/m}$."
           ],
           "unacceptable": [
-            "I equate $kA$ to $mv$ and get a speed proportional to $kA/m$; that is not an energy equation and has the wrong units."
+            "$kA=mv$, so $v=kA/m$."
           ]
         }
       },
@@ -402,10 +402,10 @@
         "criterion": "(c) Calculates $v_{max}=0.40$ m/s for 0.10 m and $0.80$ m/s for 0.20 m.",
         "scoringNotes": {
           "acceptable": [
-            "With $\\sqrt{8.0/0.50}=4.0\\,\\text{s}^{-1}$, amplitudes 0.10 and 0.20 m give 0.40 and 0.80 m/s."
+            "$\\sqrt{8.0/0.50}=4.0\\,\\text{s}^{-1}$; $v(0.10)=0.40\\,\\text{m/s}$ and $v(0.20)=0.80\\,\\text{m/s}$."
           ],
           "unacceptable": [
-            "I forget to divide by the square root of mass and get $v=0.10(8.0)=0.80\\,\\text{m/s}$ for the smaller amplitude; the correct value is $0.40\\,\\text{m/s}$."
+            "$v(0.10)=0.10(8.0)=0.80\\,\\text{m/s}$."
           ]
         }
       },
@@ -414,10 +414,10 @@
         "criterion": "(d) Concludes the derived equation supports the claim: maximum speed doubles while maximum kinetic energy quadruples.",
         "scoringNotes": {
           "acceptable": [
-            "The equation is linear in $A$, so doubling amplitude doubles peak speed; the energy at the endpoint, and thus peak kinetic energy, grows fourfold."
+            "$v_{max}\\propto A$, so $2A$ doubles peak speed and quadruples $K_{max}$."
           ],
           "unacceptable": [
-            "I conclude maximum kinetic energy only doubles because speed does; squaring the doubled speed makes it four times as large."
+            "$K_{max,new}=2K_{max,old}$."
           ]
         }
       }

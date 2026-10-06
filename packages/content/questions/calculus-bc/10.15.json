@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": " $\\sum(-1)^{n+1}x^n/n$.",
-        "rationale": "Not quite: This omits the substitution in the exponent."
+        "rationale": "Not quite: Keeping powers $x^n$ leaves the series for $\\ln(1+x)$, not the $x^{2n}$ series for $\\ln(1+x^2)$."
       },
       {
         "key": "C",
@@ -237,7 +237,7 @@
       {
         "key": "B",
         "text": " $\\sum(-1)^n x^{4n}/(2n)!$.",
-        "rationale": "Not quite: This omits the outside factor $x$."
+        "rationale": "Not quite: Omitting the outside $x$ leaves $\\cos(x^2)=\\sum(-1)^n x^{4n}/(2n)!$."
       },
       {
         "key": "C",
@@ -269,7 +269,7 @@
             "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "I left the powers unchanged when differentiating."
+            "$d(x^n)/dx=x^n$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Setting $m=n-1$ gives coefficients $m+1$, hence $1+2x+3x^2+\\cdots$."
           ],
           "unacceptable": [
-            "Reindexing left the first term as $x$ rather than 1."
+            "The reindexed series begins with $x$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."
           ],
           "unacceptable": [
-            "I integrated $x^n$ as $x^n/n$."
+            "$\\int x^n dx=x^n/n$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Put $u=-x^2$ in $1+u+u^2+\\cdots$ to get $1-x^2+x^4-\\cdots$."
           ],
           "unacceptable": [
-            "I used $u=x^2$, so every coefficient became positive."
+            "$u=x^2$ makes all terms positive."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."
           ],
           "unacceptable": [
-            "I kept the exponents even after integrating."
+            "$\\int x^{2n}dx=x^{2n+1}/(2n+1)$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "The antiderivative is zero at zero and its derivative is $1/(1+x^2)$, so it is $\\arctan x$."
           ],
           "unacceptable": [
-            "$\\ln(1+x^2)$ has derivative $2x/(1+x^2)$, not the required integrand."
+            "The function with derivative $1/(1+x^2)$ is $\\ln(1+x^2)$. "
           ]
         }
       },
@@ -397,7 +397,7 @@
             "The terms through degree seven are $x-x^3/3+x^5/5-x^7/7$."
           ],
           "unacceptable": [
-            "I gave the cubic term a plus sign."
+            "The cubic coefficient in $\\ln(1-x)$ is positive."
           ]
         }
       },
@@ -421,7 +421,7 @@
             "The next omitted magnitude at $x=1/2$ is $(1/2)^9/9=1/4608$."
           ],
           "unacceptable": [
-            "Using denominator 11 gives $1/5632$, but index 4 after four terms has denominator 9."
+            "The fourth omitted term is $1/5632$."
           ]
         }
       }

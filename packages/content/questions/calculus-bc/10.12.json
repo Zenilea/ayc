@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": " $|R_2|\\le2(0.2)^3$.",
-        "rationale": "Not quite: This omits division by $3!$."
+        "rationale": "Not quite: Dropping $3!$ leaves $2(0.2)^3=0.016$ as the bound."
       },
       {
         "key": "D",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": " $|R_1|\\le(0.3)^2$.",
-        "rationale": "Not quite: This omits $2!$ in the denominator."
+        "rationale": "Not quite: Without the $2!$ divisor, the expression is $(0.3)^2=0.09$."
       }
     ],
     "answer": "C",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": " $|R_4|\\le e^{0.1}(0.1)^5$.",
-        "rationale": "Not quite: This omits the factorial denominator."
+        "rationale": "Not quite: Omitting $5!$ gives $e^{0.1}(0.1)^5\\approx0.0000111$."
       }
     ],
     "answer": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": " $|R_2|\\le(0.4)^3$.",
-        "rationale": "Not quite: This omits the divisor $3!$."
+        "rationale": "Not quite: Without $3!$, the proposed bound is $(0.4)^3=0.064$."
       }
     ],
     "answer": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": " $|R_1|\\le2(0.1)^2$.",
-        "rationale": "Not quite: This omits the factorial $2!$."
+        "rationale": "Not quite: Leaving out $2!$ gives $2(0.1)^2=0.02$."
       },
       {
         "key": "D",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": " $|R_3|\\le6(0.05)^4$.",
-        "rationale": "Not quite: This omits the factorial $4!$."
+        "rationale": "Not quite: Omitting $4!$ gives $6(0.05)^4=0.0000375$."
       }
     ],
     "answer": "B",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": " $|R_2|\\le(0.2)^3$.",
-        "rationale": "Not quite: This omits the divisor $3!$."
+        "rationale": "Not quite: The expression without $3!$ is $(0.2)^3=0.008$."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "Identifies the degree-2 polynomial as $1+x+x^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "$P_2(x)=1+x+x^2/2$."
+            "The exponential approximation through degree two is $1+x+x^2/2$."
           ],
           "unacceptable": [
-            "I omitted the linear term and wrote $1+x^2/2$."
+            "$P_2(x)=1+x^2/2$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "$|R_2(.1)|\\le M(.1)^3/3!$."
           ],
           "unacceptable": [
-            "Degree 2 means I used second derivative and denominator $2!$."
+            "$.005$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "$e^{.1}(.001)/6\\approx.000184$."
           ],
           "unacceptable": [
-            "I used $7$ instead of $3!$, getting approximately $.000142$."
+            "The numerical error bound is $.000142$."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "Cosine has no odd powers, so its cubic Maclaurin polynomial is $1-x^2/2$."
           ],
           "unacceptable": [
-            "I added a linear term and used $1-x-x^2/2$."
+            "For cosine, the submitted cubic was $1-x-x^2/2$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "$|\\cos x|\\le1$ throughout $[0,.3]$, so $M=1$."
           ],
           "unacceptable": [
-            "$M=2$ is not a bound obtained from the fourth derivative here."
+            "$M=1/2$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Gives $|R_3(0.3)|\\le(0.3)^4/4!$.",
         "scoringNotes": {
           "acceptable": [
-            "For the fourth-derivative remainder, I get $(0.3)^4/4!=0.0003375$."
+            "$(0.3)^4/4!=0.0003375$."
           ],
           "unacceptable": [
-            "I divided by $5!$, giving $.0081/120=.0000675$."
+            "$(0.3)^4/5!=0.0000675$."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Taylor remainder after degree 3 uses the next derivative, order 4."
           ],
           "unacceptable": [
-            "The remainder order equals the degree, so I used derivative 3."
+            "$R_3(0.3)=f^{(3)}(\\xi)(0.3)^3/3!$."
           ]
         }
       }
@@ -397,7 +397,7 @@
             "The error rises from zero, reaching the threshold at .876; thus $[0,.876)$."
           ],
           "unacceptable": [
-            "After the crossing, errors are below the threshold, so I chose $(.876,2]$."
+            "The error is below $0.005$ on $(0.876,2]$."
           ]
         }
       },
@@ -409,7 +409,7 @@
             "$e-P_4(1)=2.71828-2.70833=.009948$, which rounds to $.010$."
           ],
           "unacceptable": [
-            "$P_4(1)-e$ is negative, about $-.009948$, not $.009$."
+            "$P_4(1)-e\\approx-0.009948$."
           ]
         }
       },
@@ -421,7 +421,7 @@
             "$e^{.7}(.7)^5/120\\approx.0028<.005$, so the theorem certifies it."
           ],
           "unacceptable": [
-            "The actual error is not a Lagrange upper bound; I used it without bounding the fifth derivative."
+            "The Lagrange bound at $x=0.7$ exceeds $0.005$."
           ]
         }
       }
@@ -548,7 +548,7 @@
       {
         "key": "C",
         "text": "$0.912$",
-        "rationale": "Not quite: This omits the factorial denominator from the Lagrange remainder bound."
+        "rationale": "Not quite: Removing $4!$ from the denominator gives $e^{0.8}(0.8)^4\\approx0.912$."
       },
       {
         "key": "D",
@@ -586,7 +586,7 @@
       {
         "key": "D",
         "text": "$0.778$",
-        "rationale": "Not quite: This omits the $3!$ denominator in the remainder bound."
+        "rationale": "Not quite: Omitting $3!$ gives $2(0.73)^3\\approx0.778$."
       }
     ],
     "answer": "A",

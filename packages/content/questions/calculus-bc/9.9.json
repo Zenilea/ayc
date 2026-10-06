@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "3pi/2",
-        "rationale": "Not quite: This omits the leading one-half in polar area, using $\\int_0^{\\pi/2}(4-1)\\,d\\theta$."
+        "rationale": "Not quite: Omitting the factor $1/2$ gives $\\int_0^{\\pi/2}3\\,d\\theta=3\\pi/2$."
       },
       {
         "key": "B",
@@ -45,12 +45,12 @@
       {
         "key": "B",
         "text": "pi/2",
-        "rationale": "Not quite: This choice uses difference of radii."
+        "rationale": "Not quite: Using difference of radii gives pi/2."
       },
       {
         "key": "C",
         "text": "2pi",
-        "rationale": "Not quite: This choice omits inner region."
+        "rationale": "Not quite: Omitting inner region gives 2pi."
       },
       {
         "key": "D",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$pi/6-sqrt(3)/4$",
-        "rationale": "Not quite: This choice uses wrong sign for boundary term."
+        "rationale": "Not quite: Reversing the sign of the sine boundary term changes $+\\sqrt3/4$ to $-\\sqrt3/4$, giving $\\pi/6-\\sqrt3/4$."
       },
       {
         "key": "B",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "pi/6",
-        "rationale": "Not quite: This choice drops sine boundary term."
+        "rationale": "Not quite: Dropping the sine boundary contribution leaves only $\\pi/6$."
       }
     ],
     "answer": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "Half integral of $(1-4sin^{2}(theta))$",
-        "rationale": "Not quite: This choice reverses inner and outer radii."
+        "rationale": "Not quite: Reversing inner and outer radii gives Half integral of $(1-4sin^{2}(theta))$."
       }
     ],
     "answer": "C",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "4pi",
-        "rationale": "Not quite: This choice uses outer radius only."
+        "rationale": "Not quite: Using outer radius only gives 4pi."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "pi/4",
-        "rationale": "Not quite: This choice uses difference in radii."
+        "rationale": "Not quite: Using difference in radii gives pi/4."
       }
     ],
     "answer": "A",
@@ -200,17 +200,17 @@
       {
         "key": "A",
         "text": "r=1",
-        "rationale": "Not quite: This choice treats inner constant radius as outer."
+        "rationale": "Not quite: Treating inner constant radius as outer gives r=1."
       },
       {
         "key": "B",
         "text": "r=2sin(theta)",
-        "rationale": "Not quite: This choice uses an unrelated curve."
+        "rationale": "Not quite: Using an unrelated curve gives r=2sin(theta)."
       },
       {
         "key": "C",
         "text": "r=2",
-        "rationale": "Not quite: This choice ignores theta dependence."
+        "rationale": "Not quite: Ignoring theta dependence gives r=2."
       },
       {
         "key": "D",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "9pi/4",
-        "rationale": "Not quite: This choice omits inner region."
+        "rationale": "Not quite: Omitting inner region gives 9pi/4."
       },
       {
         "key": "D",
@@ -269,7 +269,7 @@
             "$2\\cos\\theta=1$ gives $\\cos\\theta=1/2$, hence $\\theta=\\pi/3$ in quadrant I."
           ],
           "unacceptable": [
-            "I used $\\pi/4$, where $2\\cos\\theta=\\sqrt2$, not 1."
+            "$\\theta=\\pi/4$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "At zero the radii are 2 and 1; until $\\pi/3$, $2\\cos\\theta$ remains the outer radius."
           ],
           "unacceptable": [
-            "I kept the outer interval ending at $\\pi/4$; the curves do not meet there."
+            "$2\\cos\\theta$ is outer on $[0,\\pi/4]$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "The washer area element is $\\frac12[4\\cos^2\\theta-1]d\\theta$."
           ],
           "unacceptable": [
-            "I used 2 for the inner squared radius rather than $1^2$."
+            "$A=\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-2)d\\theta$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "$\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-1)d\\theta=\\pi/6+\\sqrt3/4$."
           ],
           "unacceptable": [
-            "I integrated the sine boundary term as $\\sqrt3/5$; $\\sin(2\\pi/3)/2$ contributes $\\sqrt3/4$ after the half factor."
+            "The area between the curves is $\\pi/6+\\sqrt3/5$."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "$2\\sin\\theta=1$ gives $\\theta=\\pi/6$ and $5\\pi/6$ in $[0,\\pi]$."
           ],
           "unacceptable": [
-            "I used $5\\pi/7$ for the second crossing; its sine is not 1/2."
+            "$\\theta=\\pi/6$ and $5\\pi/7$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Between the two crossings, $2\\sin\\theta\\ge1$, so that curve is outer."
           ],
           "unacceptable": [
-            "I used $3\\sin\\theta$ although the stated radius is $2\\sin\\theta$."
+            "$r=3\\sin\\theta$ is outer."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "The area element is $\\frac12[4\\sin^2\\theta-1]d\\theta$."
           ],
           "unacceptable": [
-            "I used inner squared radius 2; the constant curve has radius 1, so its square is 1."
+            "$A=\\frac12\\int_{\\pi/6}^{5\\pi/6}(4\\sin^2\\theta-2)d\\theta$."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Integrating from $\\pi/6$ to $5\\pi/6$ gives $\\pi/3+\\sqrt3/2$."
           ],
           "unacceptable": [
-            "I used $\\sqrt3/3$ for the endpoint contribution; evaluating sine at the crossings gives $\\sqrt3/2$."
+            "The bounded region has area $\\pi/3+\\sqrt3/3$."
           ]
         }
       }
