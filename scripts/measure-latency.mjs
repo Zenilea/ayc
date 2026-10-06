@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
-// Production usage:
-// AUTH_MODE=tailscale AYC_OWNER_EMAIL=owner@e2e.test AYC_DATA_DIR=memory HOSTNAME=127.0.0.1 PORT=8797 node apps/web/.next/standalone/apps/web/server.js
+// Production usage (see docs/performance.md):
+// AUTH_MODE=tailscale AYC_OWNER_EMAIL=owner@e2e.test AYC_DATA_DIR=memory HOSTNAME=127.0.0.1 PORT=8797 \
+//   node apps/web/.next/standalone/apps/web/server.js
 // Then run: node scripts/measure-latency.mjs http://127.0.0.1:8797 owner@e2e.test
 
 const [baseUrl, userEmail] = process.argv.slice(2);

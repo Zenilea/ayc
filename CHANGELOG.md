@@ -53,6 +53,15 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A full mock no longer loses its next part: moving on from the last question of a part used to open the next part at a question number it does not have. A part that expired while you were away no longer restarts its timer when you return.
+- Grading that fails in the tutor no longer uses up the daily grading budget, and a failed mock grade always ends as failed instead of staying pending.
+- Mocks always include their course's minimum number of stimulus sets.
+- Biology's stimulus sets are rewritten as distinct experiments with named variables, units, replicates and variability, and their questions ask different science practices. No explanation is reused across three questions. Biology 5.3 q17 now needs a chi-square test.
+- Psychology's scoring notes describe each question's own study, 3.4 q12 has one answer, and stimulus-set questions and explanations are written for their study.
+- Calculus BC calculator questions use realistic constants, need the calculator, cover every unit with no unit over 10, and every distractor is the value of a named mistake. Calculus BC 10.12 q12 (d) asks for an error bound.
+- Physics 1 8.4 q12 is given to three significant figures, and its scoring notes are no longer shared between questions.
+- Home labels the mistake notebook count apart from questions due, search snippets start and end on whole words, and the sticky mock controls no longer cover the last answer choice on a phone. Keyboard shortcut hints and their toggle are hidden on touch screens.
+
 - Moving between timed mock parts is safe to retry. A submit names the part it ends, and a repeated or late submit, such as a timer firing twice or a network retry, no longer skips the next part or ends a Calculus BC exam early.
 - AI grades and tutor replies that fail no longer count against the daily budget, and a mock's free-response section is graded only when the budget covers all of it.
 - Mock answer choices are shuffled per exam, so the key is no longer usually in the same position. Calculus BC Part B now has 60 varied calculator questions, replacing 56 copies of one "evaluate this integral" item, 77% of which were keyed A.

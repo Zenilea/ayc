@@ -24,6 +24,23 @@ bridge traffic stays local to the Mini.
   directory before moving the existing database aside and installing the staged
   database.
 
+## Secret scan
+
+**2026-10-06.** No credential was found in the repository, its history or the
+built app. The scan looked for Google API keys (`AIza`), OpenAI, OpenRouter and
+Anthropic keys (`sk-`, `sk-or-v1-`, `sk-ant-`), GitHub tokens (`ghp_`,
+`github_pat_`), Slack tokens, AWS access keys (`AKIA`), Google OAuth access tokens
+(`ya29.`), private key blocks and service-account `private_key_id` fields.
+
+- `git grep -IE <patterns>` over tracked files: 0 matches.
+- `git log --all -p -G<patterns>` over the full history: 0 matches.
+- The built client bundle (`apps/web/.next/static`) and standalone server
+  (`apps/web/.next/standalone`), matched at a token boundary: 0 matches.
+- `.env` is ignored by Git and is not tracked.
+
+Gemini uses Application Default Credentials on the Mini, so the app holds no API
+key. Repeat the scan before each release.
+
 ## Accepted risks
 
 1. Any process on the Mini that can reach `127.0.0.1:8790` and sends the owner's
