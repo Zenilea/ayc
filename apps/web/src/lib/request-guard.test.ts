@@ -1,6 +1,9 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiRequestFailure, isAllowedHostHeader } from './request-guard';
 
+beforeEach(() =>
+  vi.stubEnv('AYC_PUBLIC_URL', 'https://mini.tail1234.ts.net:8443'),
+);
 afterEach(() => vi.unstubAllEnvs());
 
 describe('request host guard', () => {
@@ -10,7 +13,6 @@ describe('request host guard', () => {
     '127.0.0.1',
     '127.0.0.1:8790',
     '[::1]:8790',
-    'mini.tail1234.ts.net:8443',
   ])('allows %s', (host) => {
     expect(isAllowedHostHeader(host)).toBe(true);
   });
@@ -19,6 +21,22 @@ describe('request host guard', () => {
     expect(
       isAllowedHostHeader('AYC.example:8443', 'https://ayc.example/path'),
     ).toBe(true);
+  });
+
+  it('allows only the configured ts.net hostname', () => {
+    expect(
+      isAllowedHostHeader(
+        'mini.tail1234.ts.net:8443',
+        'https://mini.tail1234.ts.net:8443',
+      ),
+    ).toBe(true);
+    expect(
+      isAllowedHostHeader(
+        'other.tail1234.ts.net',
+        'https://mini.tail1234.ts.net:8443',
+      ),
+    ).toBe(false);
+    expect(isAllowedHostHeader('mini.tail1234.ts.net', '')).toBe(false);
   });
 
   it.each([

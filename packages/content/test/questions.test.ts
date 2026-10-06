@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   getAllQuestions,
+  getQuestionBank,
   getQuestionCounts,
   getQuestions,
 } from '../src/index.js';
@@ -58,6 +59,14 @@ describe('question bank loader', () => {
     };
     expect(order(firstTopic)).toBeLessThan(order(lastTopic));
     expect(new Set(all.map((q) => q.id)).size).toBe(all.length);
+  });
+
+  it('caches the validated course bank and its id index per process', async () => {
+    const first = await getQuestionBank('biology');
+    const second = await getQuestionBank('biology');
+    expect(first).toBeDefined();
+    expect(second).toBe(first);
+    expect(first?.byId.get('biology-1.1-q01')).toBe(first?.all[0]);
   });
 
   it('covers all four courses with ten items per topic', async () => {

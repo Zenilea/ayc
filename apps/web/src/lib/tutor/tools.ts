@@ -217,6 +217,7 @@ export const TOOLS: ToolSpec[] = [
           topicId: found.question.topicId,
           questionId,
           answer,
+          source: 'tutor',
           db: context.db,
         });
         const keyedOption = found.question.options?.find(
@@ -271,6 +272,7 @@ export const TOOLS: ToolSpec[] = [
           topicId: found.question.topicId,
           questionId,
           answer: studentAnswer,
+          source: 'tutor',
           db: context.db,
         });
       } catch (error) {

@@ -27,16 +27,15 @@ export function isAllowedHostname(
   if (
     normalized === 'localhost' ||
     normalized === '127.0.0.1' ||
-    normalized === '::1' ||
-    normalized.endsWith('.ts.net')
+    normalized === '::1'
   )
     return true;
   if (!publicUrl) return false;
   try {
-    return (
-      normalized ===
-      new URL(publicUrl).hostname.replace(/^\[|\]$/g, '').toLowerCase()
-    );
+    const publicHostname = new URL(publicUrl).hostname
+      .replace(/^\[|\]$/g, '')
+      .toLowerCase();
+    return normalized === publicHostname;
   } catch {
     return false;
   }

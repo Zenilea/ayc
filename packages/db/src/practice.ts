@@ -1,4 +1,4 @@
-import { and, asc, eq, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { getDb, type AycDb } from './index.js';
 import { attempts, topicProgress, progressStatus } from './schema.js';
 
@@ -14,6 +14,7 @@ export type AttemptInput = {
   questionId: string;
   answer: string;
   correct?: boolean | null;
+  source?: 'practice' | 'tutor';
 };
 
 export async function recordAttempt(input: AttemptInput, database?: AycDb) {
@@ -27,6 +28,7 @@ export async function recordAttempt(input: AttemptInput, database?: AycDb) {
       questionId: input.questionId,
       answer: { value: input.answer },
       correct: input.correct ?? null,
+      source: input.source ?? 'practice',
     })
     .returning();
   return row!;
@@ -41,8 +43,33 @@ export async function answeredQuestionIds(
   const rows = await db
     .select({ questionId: attempts.questionId })
     .from(attempts)
-    .where(and(eq(attempts.userId, userId), eq(attempts.course, course)));
+    .where(
+      and(
+        eq(attempts.userId, userId),
+        eq(attempts.course, course),
+        eq(attempts.source, 'practice'),
+      ),
+    );
   return rows.map((row) => row.questionId);
+}
+
+/** Attempts saved for a selected question set, used by transaction behavior tests. */
+export async function attemptsForQuestions(
+  userId: string,
+  questionIds: string[],
+  database?: AycDb,
+) {
+  if (questionIds.length === 0) return [];
+  const db = database ?? (await getDb());
+  return db
+    .select()
+    .from(attempts)
+    .where(
+      and(
+        eq(attempts.userId, userId),
+        inArray(attempts.questionId, questionIds),
+      ),
+    );
 }
 
 export type TopicSummary = {
@@ -76,7 +103,13 @@ export async function topicSummaries(
       lastAnsweredAt: sql<Date | null>`max(${attempts.createdAt})::timestamptz`,
     })
     .from(attempts)
-    .where(and(eq(attempts.userId, userId), eq(attempts.course, course)))
+    .where(
+      and(
+        eq(attempts.userId, userId),
+        eq(attempts.course, course),
+        eq(attempts.source, 'practice'),
+      ),
+    )
     .groupBy(attempts.topicId)
     .orderBy(asc(attempts.topicId));
   return rows.map((row) => ({
@@ -167,6 +200,7 @@ export async function latestAttempts(
     select distinct on (question_id) id, question_id, answer, correct, created_at
       from ${attempts}
      where user_id = ${userId} and course = ${course} and topic_id = ${topicId}
+       and source = 'practice'
      order by question_id, created_at desc, id desc
   `);
   return rows.rows
@@ -197,7 +231,7 @@ export async function latestWrongAttempts(userId: string, database?: AycDb) {
       from (
         select distinct on (course, question_id) course, topic_id, question_id, correct, created_at
           from ${attempts}
-         where user_id = ${userId}
+         where user_id = ${userId} and source = 'practice'
          order by course, question_id, created_at desc, id desc
       ) latest
      where correct = false

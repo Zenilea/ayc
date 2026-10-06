@@ -1,6 +1,7 @@
 import { advanceReviewDue, ensureUser } from '@ayc/db';
 import { authMode, identity } from '@/lib/auth';
 import { NextRequest } from 'next/server';
+import { advanceReviewRequestSchema } from '@/lib/api-schemas';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,16 +11,10 @@ export const dynamic = 'force-dynamic';
  */
 export async function POST(request: NextRequest) {
   if (authMode() !== 'dev') return new Response('Not found', { status: 404 });
-  const body = (await request.json().catch(() => null)) as {
-    days?: unknown;
-  } | null;
-  const days =
-    typeof body?.days === 'number' &&
-    Number.isInteger(body.days) &&
-    body.days > 0 &&
-    body.days <= 3650
-      ? body.days
-      : 1;
+  const parsed = advanceReviewRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  const days = parsed.success ? (parsed.data.days ?? 1) : 1;
   const user = await ensureUser(await identity(request));
   return Response.json({ moved: await advanceReviewDue(user.id, days) });
 }

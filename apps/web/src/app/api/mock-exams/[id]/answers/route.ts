@@ -2,6 +2,7 @@ import { ensureUser, mockExamById, saveMockExamAnswer } from '@ayc/db';
 import { identity, isAuthorized } from '@/lib/auth';
 import { acceptsMockAnswer, loadMockBank } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
+import { mockAnswerRequestSchema, uuidSchema } from '@/lib/api-schemas';
 
 export async function POST(
   request: Request,
@@ -10,28 +11,14 @@ export async function POST(
   if (!isAuthorized(request))
     return Response.json({ error: 'Forbidden' }, { status: 403 });
   const { id } = await context.params;
-  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))
+  if (!uuidSchema.safeParse(id).success)
     return Response.json({ error: 'Invalid id' }, { status: 400 });
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const parsed = mockAnswerRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success)
     return Response.json({ error: 'Invalid answer' }, { status: 400 });
-  }
-  if (
-    !body ||
-    typeof body !== 'object' ||
-    Array.isArray(body) ||
-    typeof (body as Record<string, unknown>).questionId !== 'string' ||
-    typeof (body as Record<string, unknown>).answer !== 'string'
-  )
-    return Response.json({ error: 'Invalid answer' }, { status: 400 });
-  const { questionId, answer } = body as { questionId: string; answer: string };
-  if (
-    !/^[a-z0-9-]+-\d+\.\d+-q\d+$/.test(questionId) ||
-    !/^[A-Za-z0-9]{1,8}$/.test(answer)
-  )
-    return Response.json({ error: 'Invalid answer' }, { status: 400 });
+  const { questionId, answer } = parsed.data;
   const user = await ensureUser(await identity(request));
   const exam = await mockExamById(user.id, id);
   if (!exam) return Response.json({ error: 'Exam not found' }, { status: 404 });

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Question, Unit } from '@ayc/content';
+import type { Course, Question, Unit } from '@ayc/content';
 import {
   allocateUnitCounts,
   devMockCount,
@@ -29,6 +29,29 @@ const question = (id: string, topicId: string, answer = 'A'): Question => ({
   difficulty: 1,
   source: 'generated',
 });
+const scoreCourse: Course = {
+  slug: 'biology',
+  title: 'AP Biology',
+  accent: 'green',
+  exam: {
+    date: '2027-05-03',
+    session: 'afternoon',
+    sourceUrl: 'https://example.com',
+  },
+  mockExam: {
+    mcqCount: 60,
+    minutes: 90,
+    sourceUrl: 'https://example.com',
+    scoreBands: [
+      { minRatio: 0, score: 1 },
+      { minRatio: 0.3, score: 2 },
+      { minRatio: 0.45, score: 3 },
+      { minRatio: 0.6, score: 4 },
+      { minRatio: 0.75, score: 5 },
+    ],
+  },
+  units: [],
+};
 
 describe('mock exam allocation and scoring', () => {
   it('uses the midpoint of ranges, shares unweighted remainder and rounds allocations to count', () => {
@@ -88,6 +111,7 @@ describe('mock exam allocation and scoring', () => {
         ids,
         Object.fromEntries(ids.slice(0, correct).map((id) => [id, 'A'])),
         bank,
+        scoreCourse,
       ).estimatedAp;
     expect(score(15)).toBe(5);
     expect(score(12)).toBe(4);

@@ -16,6 +16,7 @@ describe('content loader', () => {
     expect(
       courses.find((course) => course.slug === 'physics-1')?.units[0]?.number,
     ).toBe(1);
+    expect(await loadCourses()).toBe(courses);
   });
   it('looks up course and unit and returns no missing topic', async () => {
     expect((await getCourse('biology'))?.title).toBe('AP Biology');
@@ -23,7 +24,9 @@ describe('content loader', () => {
     expect(await getTopic('biology', '99.99')).toBeUndefined();
   });
   it('loads authored flashcards and accepts a topic fixture without cards', async () => {
-    expect((await getTopic('biology', '1.1'))?.flashcards).toHaveLength(6);
+    const topic = await getTopic('biology', '1.1');
+    expect(topic?.flashcards).toHaveLength(6);
+    expect(await getTopic('biology', '1.1')).toBe(topic);
     const withoutCards = TopicSchema.parse({
       id: '99.1',
       title: 'Topic without authored cards',

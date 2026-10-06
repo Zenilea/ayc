@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { QueueControls, type QueueCard } from './QueueControls';
 import { ManualVideoForm } from './ManualVideoForm';
 import { FlagReview, type FlagRow } from './FlagReview';
+import { addManualVideo, decideCandidate } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -157,7 +158,7 @@ export default async function CuratePage({
           Pending candidates ({cards.length})
         </h2>
         {cards.length ? (
-          <QueueControls candidates={cards} />
+          <QueueControls candidates={cards} decideCandidate={decideCandidate} />
         ) : (
           <EmptyState title="Nothing waiting for review">
             New video suggestions will show up here. You can also add a video
@@ -171,6 +172,7 @@ export default async function CuratePage({
           Manual additions are approved immediately.
         </p>
         <ManualVideoForm
+          addManualVideo={addManualVideo}
           courses={courseRows.map(({ course, topics }) => ({
             slug: course.slug,
             title: course.title,

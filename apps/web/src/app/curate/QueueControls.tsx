@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { decideCandidate } from './actions';
 
 export type QueueCard = {
   id: string;
@@ -15,7 +14,16 @@ export type QueueCard = {
   topicTitle: string;
 };
 
-export function QueueControls({ candidates }: { candidates: QueueCard[] }) {
+export function QueueControls({
+  candidates,
+  decideCandidate,
+}: {
+  candidates: QueueCard[];
+  decideCandidate: (
+    id: string,
+    status: 'approved' | 'rejected',
+  ) => Promise<void>;
+}) {
   const cards = useRef<Array<HTMLElement | null>>([]);
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
@@ -101,7 +109,7 @@ export function QueueControls({ candidates }: { candidates: QueueCard[] }) {
               <button
                 type="button"
                 data-decision="approved"
-                onClick={() => decideCandidate(candidate.id, 'approved')}
+                onClick={() => void decideCandidate(candidate.id, 'approved')}
                 className="min-h-11 rounded-control bg-primary px-5 font-semibold text-primary-foreground"
               >
                 Approve <kbd className="ml-2 rounded bg-white/20 px-1">a</kbd>
@@ -109,7 +117,7 @@ export function QueueControls({ candidates }: { candidates: QueueCard[] }) {
               <button
                 type="button"
                 data-decision="rejected"
-                onClick={() => decideCandidate(candidate.id, 'rejected')}
+                onClick={() => void decideCandidate(candidate.id, 'rejected')}
                 className="min-h-11 rounded-control border border-line px-5 font-semibold"
               >
                 Reject <kbd className="ml-2 rounded bg-soft px-1">r</kbd>

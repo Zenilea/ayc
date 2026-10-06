@@ -32,7 +32,7 @@ beforeEach(async () => {
 });
 
 describe('tutor answer tools', () => {
-  it('withholds keyed material before an attempt and reveals it after check_answer records one', async () => {
+  it('keeps tutor tool attempts out of practice reveals', async () => {
     const questionId = 'psychology-1.1-q01';
     const getQuestion = findTool('get_question')!;
     const before = JSON.parse(await getQuestion.run(args(questionId), context));
@@ -46,11 +46,13 @@ describe('tutor answer tools', () => {
     expect(checked).toMatchObject({ correct: true, answer: 'A' });
     expect(checked.rationale).toContain('shared genes');
     const after = JSON.parse(await getQuestion.run(args(questionId), context));
-    expect(after.answer).toBe('A');
-    expect(after.rationales).toBeDefined();
+    expect(after).not.toHaveProperty('answer');
+    expect(after).not.toHaveProperty('rationales');
 
     const db = await getDb();
-    expect(await db.select().from(schema.attempts)).toHaveLength(1);
+    const attempts = await db.select().from(schema.attempts);
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]?.source).toBe('tutor');
   });
 
   it('records an FRQ through recordAnswer before returning its rubric', async () => {
@@ -71,6 +73,7 @@ describe('tutor answer tools', () => {
       questionId: 'psychology-1.1-q09',
       correct: null,
       answer: { value: 'A student response.' },
+      source: 'tutor',
     });
   });
 

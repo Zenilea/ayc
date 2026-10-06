@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { addManualVideo } from './actions';
 
 type CourseOption = {
   slug: string;
@@ -9,7 +8,13 @@ type CourseOption = {
   topics: Array<{ id: string; title: string; unit: number }>;
 };
 
-export function ManualVideoForm({ courses }: { courses: CourseOption[] }) {
+export function ManualVideoForm({
+  courses,
+  addManualVideo,
+}: {
+  courses: CourseOption[];
+  addManualVideo: (formData: FormData) => Promise<void>;
+}) {
   const [course, setCourse] = useState(courses[0]?.slug ?? '');
   const selected = courses.find((item) => item.slug === course);
   return (

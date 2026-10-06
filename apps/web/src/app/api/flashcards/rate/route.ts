@@ -2,6 +2,7 @@ import { ensureUser, rateCard } from '@ayc/db';
 import { getCourse, getTopics } from '@ayc/content';
 import { identity, isAuthorized } from '@/lib/auth';
 import { NextRequest } from 'next/server';
+import { flashcardRateRequestSchema } from '@/lib/api-schemas';
 
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
@@ -16,22 +17,13 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const parsed = flashcardRateRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
     return Response.json({ error: 'Invalid rating' }, { status: 400 });
   }
-  if (!body || typeof body !== 'object' || Array.isArray(body))
-    return Response.json({ error: 'Invalid rating' }, { status: 400 });
-  const value = body as Record<string, unknown>;
-  if (
-    typeof value.course !== 'string' ||
-    typeof value.cardId !== 'string' ||
-    (value.rating !== 'again' && value.rating !== 'good')
-  ) {
-    return Response.json({ error: 'Invalid rating' }, { status: 400 });
-  }
+  const value = parsed.data;
   const course = await getCourse(value.course);
   if (!course)
     return Response.json({ error: 'Unknown course' }, { status: 400 });

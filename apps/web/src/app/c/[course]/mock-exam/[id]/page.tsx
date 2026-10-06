@@ -3,8 +3,11 @@ import Link from 'next/link';
 import { getCourse, getTopics } from '@ayc/content';
 import { ensureUser, mockExamById } from '@ayc/db';
 import { identity } from '@/lib/auth';
-import { loadMockBank, mockExamExpired } from '@/lib/mock-exam';
-import { finishMockExam, recoverMockExamScore } from '@/lib/mock-exam-submit';
+import {
+  estimateApScore,
+  loadMockBank,
+  mockExamExpired,
+} from '@/lib/mock-exam';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({
@@ -17,36 +20,21 @@ export default async function MockExamReportPage({
   const course = await getCourse(slug);
   if (!course) notFound();
   const user = await ensureUser(await identity());
-  let exam = await mockExamById(user.id, id);
+  const exam = await mockExamById(user.id, id);
   if (
     exam &&
     exam.course === slug &&
     !exam.submittedAt &&
     mockExamExpired(exam.deadlineAt)
-  ) {
-    await finishMockExam(user.id, exam);
-    exam = await mockExamById(user.id, id);
-  }
+  )
+    notFound();
   if (!exam || exam.course !== slug || !exam.submittedAt) notFound();
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
-  if (exam.correct === null) {
-    await recoverMockExamScore(user.id, exam);
-    exam = await mockExamById(user.id, id);
-  }
-  if (!exam || !exam.submittedAt || exam.correct === null) notFound();
+  if (exam.correct === null) notFound();
   const percent = Math.round((exam.correct * 100) / exam.total);
   const ratio = exam.correct / exam.total;
-  const estimate =
-    ratio >= 0.75
-      ? 5
-      : ratio >= 0.6
-        ? 4
-        : ratio >= 0.45
-          ? 3
-          : ratio >= 0.3
-            ? 2
-            : 1;
+  const estimate = estimateApScore(course, ratio);
   const elapsed = exam.deadlineAt
     ? Math.max(
         0,

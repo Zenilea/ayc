@@ -10,36 +10,17 @@ import {
   unseenQuestionIds,
 } from '@/lib/mock-exam';
 import { finishMockExam } from '@/lib/mock-exam-submit';
+import { mockExamCreateRequestSchema } from '@/lib/api-schemas';
 
 export async function POST(request: Request) {
   if (!isAuthorized(request))
     return Response.json({ error: 'Forbidden' }, { status: 403 });
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const parsed = mockExamCreateRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success)
     return Response.json({ error: 'Invalid request' }, { status: 400 });
-  }
-  if (!body || typeof body !== 'object' || Array.isArray(body))
-    return Response.json({ error: 'Invalid request' }, { status: 400 });
-  const data = body as Record<string, unknown>;
-  const { course } = data;
-  const kind = data.kind ?? 'mock';
-  const unit = data.unit;
-  const length = data.length ?? 'full';
-  if (
-    typeof course !== 'string' ||
-    !/^[a-z0-9-]+$/.test(course) ||
-    !['mock', 'unit', 'challenge'].includes(String(kind))
-  )
-    return Response.json({ error: 'Invalid request' }, { status: 400 });
-  if (
-    (kind === 'unit' && (!Number.isInteger(unit) || Number(unit) < 1)) ||
-    (kind !== 'unit' && unit !== undefined)
-  )
-    return Response.json({ error: 'Invalid request' }, { status: 400 });
-  if (kind === 'mock' && length !== 'full' && length !== 'half')
-    return Response.json({ error: 'Invalid request' }, { status: 400 });
+  const { course, kind, unit, length } = parsed.data;
   const bank = await loadMockBank(course);
   if (!bank) return Response.json({ error: 'Unknown course' }, { status: 404 });
   const selectedUnit =
@@ -51,7 +32,7 @@ export async function POST(request: Request) {
   const user = await ensureUser(await identity(request));
   const db = await getDb();
   const scope = {
-    kind: kind as 'mock' | 'unit' | 'challenge',
+    kind,
     ...(selectedUnit ? { unit: selectedUnit.number } : {}),
   };
   let current = await activeMockExam(user.id, course, db, scope);
@@ -112,9 +93,9 @@ export async function POST(request: Request) {
   const exam = await createMockExam({
     userId: user.id,
     course,
-    kind: kind as 'mock' | 'unit' | 'challenge',
+    kind,
     unit: selectedUnit?.number ?? null,
-    length: kind === 'mock' ? (length as 'full' | 'half') : 'full',
+    length: kind === 'mock' ? length : 'full',
     questionIds: questions.map((q) => q.id),
     minutes,
   });

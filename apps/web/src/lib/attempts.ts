@@ -19,6 +19,7 @@ export async function recordAnswer(input: {
   topicId: string;
   questionId: string;
   answer: string;
+  source?: 'practice' | 'tutor';
   db?: AycDb;
 }) {
   if (
@@ -59,19 +60,18 @@ export async function recordAnswer(input: {
       questionId: input.questionId,
       answer: input.answer,
       correct,
+      source: input.source,
     },
     db,
   );
-  const progress = await touchTopicProgress(
-    input.userId,
-    input.course,
-    input.topicId,
-    db,
-  );
+  const progress =
+    input.source === 'tutor'
+      ? null
+      : await touchTopicProgress(input.userId, input.course, input.topicId, db);
 
   // Reviews are secondary to the saved attempt and must never make recording fail.
   let review: 'created' | 'scheduled' | 'ignored' = 'ignored';
-  if (correct !== null) {
+  if (correct !== null && input.source !== 'tutor') {
     try {
       review = await reviewAnAttempt({
         userId: input.userId,

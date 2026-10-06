@@ -1,6 +1,6 @@
 import {
-  getAllQuestions,
   getCourse,
+  getQuestionBank,
   type Question,
   type Unit,
 } from '@ayc/content';
@@ -142,6 +142,7 @@ export function scoreAnswers(
   questionIds: string[],
   answers: Record<string, string>,
   byId: Map<string, Question>,
+  course: import('@ayc/content').Course,
 ) {
   const correct = questionIds.reduce((n, id) => {
     const question = byId.get(id);
@@ -155,17 +156,20 @@ export function scoreAnswers(
   const total = questionIds.length;
   const percent = total ? Math.round((correct * 100) / total) : 0;
   const ratio = total ? correct / total : 0;
-  const estimatedAp =
-    ratio >= 0.75
-      ? 5
-      : ratio >= 0.6
-        ? 4
-        : ratio >= 0.45
-          ? 3
-          : ratio >= 0.3
-            ? 2
-            : 1;
+  const estimatedAp = estimateApScore(course, ratio);
   return { correct, total, percent, estimatedAp };
+}
+
+export function estimateApScore(
+  course: import('@ayc/content').Course,
+  ratio: number,
+): number {
+  const normalized = Math.max(0, Math.min(1, ratio));
+  return (
+    [...course.mockExam.scoreBands]
+      .reverse()
+      .find((band) => normalized >= band.minRatio)?.score ?? 1
+  );
 }
 
 export function devMockCount(request: Request, normal: number): number {
@@ -178,9 +182,9 @@ export function devMockCount(request: Request, normal: number): number {
 export async function loadMockBank(courseSlug: string) {
   const course = await getCourse(courseSlug);
   if (!course) return undefined;
-  const all = await getAllQuestions(course);
-  const byId = new Map(all.map((question) => [question.id, question]));
-  return { course, all, byId };
+  const bank = await getQuestionBank(course);
+  if (!bank) return undefined;
+  return { course, ...bank };
 }
 export async function unseenQuestionIds(
   userId: string,

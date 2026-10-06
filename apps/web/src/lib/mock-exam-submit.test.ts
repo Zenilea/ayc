@@ -1,0 +1,81 @@
+import {
+  attemptsForQuestions,
+  createMockExam,
+  ensureUser,
+  mockExamById,
+  getDb,
+} from '@ayc/db';
+import { describe, expect, it } from 'vitest';
+import { loadMockBank } from './mock-exam';
+import { finishMockExam } from './mock-exam-submit';
+
+describe('finishMockExam', () => {
+  it('rolls back the claim and every attempt after a bad answer, then retries safely', async () => {
+    const user = await ensureUser(`mock-submit-${crypto.randomUUID()}@test`);
+    const bank = await loadMockBank('biology');
+    expect(bank).toBeDefined();
+    if (!bank) return;
+
+    const questions = bank.all
+      .filter(
+        (question) =>
+          question.kind === 'mcq' &&
+          question.answer &&
+          question.options?.some((option) => option.key === question.answer),
+      )
+      .slice(0, 3);
+    expect(questions).toHaveLength(3);
+    const exam = await createMockExam({
+      userId: user.id,
+      course: bank.course.slug,
+      length: 'full',
+      questionIds: questions.map((question) => question.id),
+      minutes: null,
+    });
+    const validAnswers = Object.fromEntries(
+      questions.map((question) => [question.id, question.answer as string]),
+    );
+    const db = await getDb();
+    const failedAnswers = {
+      ...validAnswers,
+      [questions[2]!.id]: 'invalid',
+    };
+    const { saveMockExamAnswer } = await import('@ayc/db');
+    for (const question of questions) {
+      await saveMockExamAnswer(
+        user.id,
+        exam.id,
+        question.id,
+        failedAnswers[question.id]!,
+        db,
+      );
+    }
+
+    const first = await finishMockExam(user.id, exam);
+    expect(first).toEqual({ error: 400 });
+    const afterFailure = await mockExamById(user.id, exam.id, db);
+    expect(afterFailure?.submittedAt).toBeNull();
+    expect(
+      await attemptsForQuestions(user.id, exam.questionIds, db),
+    ).toHaveLength(0);
+
+    for (const question of questions) {
+      await saveMockExamAnswer(
+        user.id,
+        exam.id,
+        question.id,
+        validAnswers[question.id]!,
+        db,
+      );
+    }
+    const submitted = await finishMockExam(user.id, exam);
+    expect(submitted).toHaveProperty('score.correct', 3);
+    expect(await finishMockExam(user.id, exam)).toEqual(submitted);
+    const afterSuccess = await mockExamById(user.id, exam.id, db);
+    expect(afterSuccess?.submittedAt).toBeInstanceOf(Date);
+    expect(afterSuccess?.correct).toBe(3);
+    expect(
+      await attemptsForQuestions(user.id, exam.questionIds, db),
+    ).toHaveLength(3);
+  });
+});

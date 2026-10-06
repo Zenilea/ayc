@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import {
+  attemptRequestSchema,
+  emptyRequestSchema,
+  mockExamCreateRequestSchema,
+  mockAnswerRequestSchema,
+  uuidSchema,
+} from './api-schemas';
+
+describe('shared API request schemas', () => {
+  it('validates attempt payloads without accepting unknown answer shapes', () => {
+    expect(
+      attemptRequestSchema.safeParse({
+        course: 'biology',
+        topicId: '1.1',
+        questionId: 'biology-1.1-q01',
+        answer: 'A',
+      }).success,
+    ).toBe(true);
+    expect(
+      attemptRequestSchema.safeParse({ course: 'biology', answer: 'A' })
+        .success,
+    ).toBe(false);
+  });
+
+  it('applies mock defaults and enforces unit scope', () => {
+    expect(
+      mockExamCreateRequestSchema.parse({ course: 'biology' }),
+    ).toMatchObject({
+      kind: 'mock',
+      length: 'full',
+    });
+    expect(
+      mockExamCreateRequestSchema.safeParse({ course: 'biology', kind: 'unit' })
+        .success,
+    ).toBe(false);
+    expect(
+      mockExamCreateRequestSchema.safeParse({
+        course: 'biology',
+        kind: 'unit',
+        unit: 2,
+      }).success,
+    ).toBe(true);
+  });
+
+  it('shares one UUID validator and rejects non-empty submit payloads', () => {
+    expect(
+      uuidSchema.safeParse('82d0052e-0fb3-48ca-bbc2-6488e9cdbb96').success,
+    ).toBe(true);
+    expect(uuidSchema.safeParse('not-a-uuid').success).toBe(false);
+    expect(emptyRequestSchema.safeParse({}).success).toBe(true);
+    expect(emptyRequestSchema.safeParse({ submit: true }).success).toBe(false);
+  });
+
+  it('validates mock answers', () => {
+    expect(
+      mockAnswerRequestSchema.safeParse({
+        questionId: 'biology-1.1-q01',
+        answer: 'A',
+      }).success,
+    ).toBe(true);
+    expect(
+      mockAnswerRequestSchema.safeParse({
+        questionId: 'biology-1.1-q01',
+        answer: 'toolonganswer',
+      }).success,
+    ).toBe(false);
+  });
+});

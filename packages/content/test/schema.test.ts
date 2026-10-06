@@ -15,6 +15,13 @@ const mockExam = {
   mcqCount: 60,
   minutes: 90,
   sourceUrl: 'https://apcentral.collegeboard.org/courses/ap-biology/exam',
+  scoreBands: [
+    { minRatio: 0, score: 1 },
+    { minRatio: 0.3, score: 2 },
+    { minRatio: 0.45, score: 3 },
+    { minRatio: 0.6, score: 4 },
+    { minRatio: 0.75, score: 5 },
+  ],
 };
 const course = {
   slug: 'biology',

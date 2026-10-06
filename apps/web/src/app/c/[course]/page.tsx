@@ -10,8 +10,7 @@ import {
 import { identity } from '@/lib/auth';
 import { UnitPath } from '@/components/UnitPath';
 import { startedTopicCount, unitProgressFor } from '@/lib/progress';
-import { mockExamExpired } from '@/lib/mock-exam';
-import { finishMockExam } from '@/lib/mock-exam-submit';
+import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExam';
 
 export const dynamic = 'force-dynamic';
@@ -29,11 +28,11 @@ export default async function CoursePage({
   const explored =
     topicTotal === 0 ? 0 : Math.round((started / topicTotal) * 100);
   const user = await ensureUser(await identity());
-  let activeExam = await activeMockExam(user.id, slug);
-  if (activeExam && mockExamExpired(activeExam.deadlineAt)) {
-    await finishMockExam(user.id, activeExam);
-    activeExam = await activeMockExam(user.id, slug);
-  }
+  const foundActiveExam = await activeMockExam(user.id, slug);
+  const activeExam =
+    foundActiveExam && !mockExamExpired(foundActiveExam.deadlineAt)
+      ? foundActiveExam
+      : undefined;
   const [history, mockHistory] = await Promise.all([
     listMockExams(user.id, slug, undefined, 'challenge'),
     listMockExams(user.id, slug, undefined, 'mock'),
@@ -119,7 +118,7 @@ export default async function CoursePage({
                   {new Date(exam.startedAt).toLocaleDateString()} ·{' '}
                   {exam.length} ·{' '}
                   {exam.submittedAt
-                    ? `${exam.correct}/${exam.total} (${Math.round(((exam.correct ?? 0) * 100) / exam.total)}%, estimate ${estimate(exam.correct ?? 0, exam.total)})`
+                    ? `${exam.correct}/${exam.total} (${Math.round(((exam.correct ?? 0) * 100) / exam.total)}%, estimate ${estimateApScore(course, (exam.correct ?? 0) / exam.total)})`
                     : 'In progress'}
                 </span>
                 <Link
@@ -183,17 +182,4 @@ export default async function CoursePage({
       </section>
     </div>
   );
-}
-
-function estimate(correct: number, total: number) {
-  const fraction = total ? correct / total : 0;
-  return fraction >= 0.75
-    ? 5
-    : fraction >= 0.6
-      ? 4
-      : fraction >= 0.45
-        ? 3
-        : fraction >= 0.3
-          ? 2
-          : 1;
 }

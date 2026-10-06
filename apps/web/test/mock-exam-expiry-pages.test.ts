@@ -8,6 +8,7 @@ import {
   claimMockExam,
 } from '@ayc/db';
 import { getAllQuestions, getCourse } from '@ayc/content';
+import { randomUUID } from 'node:crypto';
 
 const { mockedIdentity } = vi.hoisted(() => ({
   mockedIdentity: vi.fn(async () => 'mock-pages@e2e.test'),
@@ -28,7 +29,7 @@ async function createExpiredExam(offset: number) {
   const question = questions.filter(
     (item) => item.kind === 'mcq' && item.answer && item.options?.length,
   )[offset]!;
-  const user = await ensureUser('mock-pages@e2e.test');
+  const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
   const exam = await createMockExam({
     userId: user.id,
     course: 'biology',
@@ -80,27 +81,34 @@ function containsElement(node: unknown, type: string): boolean {
 }
 
 describe('expired mock exam page handling', () => {
-  it('finalizes an abandoned exam while viewing the course page', async () => {
+  it('does not write while viewing a course page with an expired exam', async () => {
     const { user, exam } = await createExpiredExam(0);
     await CoursePage({ params: Promise.resolve({ course: 'biology' }) });
-    expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
-  });
-
-  it('finalizes an abandoned exam when opening its report', async () => {
-    const { user, exam } = await createExpiredExam(1);
-    const report = await MockExamReportPage({
-      params: Promise.resolve({ course: 'biology', id: exam.id }),
+    expect(await mockExamById(user.id, exam.id)).toMatchObject({
+      submittedAt: null,
+      correct: null,
     });
-    expect(report).toBeTruthy();
-    expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
   });
 
-  it('recovers a missing score from a claimed report row and stored answers', async () => {
+  it('does not write when opening a report for an expired exam', async () => {
+    const { user, exam } = await createExpiredExam(1);
+    await expect(
+      MockExamReportPage({
+        params: Promise.resolve({ course: 'biology', id: exam.id }),
+      }),
+    ).rejects.toThrow('notFound');
+    expect(await mockExamById(user.id, exam.id)).toMatchObject({
+      submittedAt: null,
+      correct: null,
+    });
+  });
+
+  it('does not repair a legacy score while rendering its report', async () => {
     const course = await getCourse('biology');
     const question = (await getAllQuestions(course!)).find(
       (item) => item.kind === 'mcq' && item.answer && item.options?.length,
     )!;
-    const user = await ensureUser('mock-pages@e2e.test');
+    const user = await ensureUser(`mock-pages-${randomUUID()}@e2e.test`);
     const exam = await createMockExam({
       userId: user.id,
       course: 'biology',
@@ -110,11 +118,12 @@ describe('expired mock exam page handling', () => {
     });
     await saveMockExamAnswer(user.id, exam.id, question.id, question.answer!);
     await claimMockExam(user.id, exam.id);
-    const report = await MockExamReportPage({
-      params: Promise.resolve({ course: 'biology', id: exam.id }),
-    });
-    expect(report).toBeTruthy();
-    expect((await mockExamById(user.id, exam.id))?.correct).toBe(1);
+    await expect(
+      MockExamReportPage({
+        params: Promise.resolve({ course: 'biology', id: exam.id }),
+      }),
+    ).rejects.toThrow('notFound');
+    expect((await mockExamById(user.id, exam.id))?.correct).toBeNull();
   });
 
   it('keeps a submitted unit test out of the course mock exam history', async () => {

@@ -12,6 +12,7 @@ export async function activeMockExam(
 ) {
   const database = db ?? (await getDb());
   const kind = scope.kind ?? 'mock';
+  if (kind === 'unit' && scope.unit === undefined) return undefined;
   const [row] = await database
     .select()
     .from(mockExams)
@@ -20,8 +21,8 @@ export async function activeMockExam(
         eq(mockExams.userId, userId),
         eq(mockExams.course, course),
         eq(mockExams.kind, kind),
-        kind === 'unit'
-          ? eq(mockExams.unit, scope.unit!)
+        kind === 'unit' && scope.unit !== undefined
+          ? eq(mockExams.unit, scope.unit)
           : isNull(mockExams.unit),
         isNull(mockExams.submittedAt),
       ),

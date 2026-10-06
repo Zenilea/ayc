@@ -77,6 +77,16 @@ describe('migrations applied to a fresh database', () => {
         { indexname: 'mock_exams_one_open_per_scope' },
       ]);
 
+      const attemptSource = await client.query<{
+        column_name: string;
+        column_default: string | null;
+      }>(`
+        select column_name, column_default from information_schema.columns
+         where table_name = 'attempts' and column_name = 'source'`);
+      expect(attemptSource.rows).toEqual([
+        { column_name: 'source', column_default: "'practice'::text" },
+      ]);
+
       // The constraint must actually bite, not merely exist.
       await expect(
         client.query(

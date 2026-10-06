@@ -1,10 +1,7 @@
 import { resolveFlag } from '@ayc/db';
 import { isAuthorized } from '@/lib/auth';
-import { isId, readJsonObject } from '@/lib/flag-input';
 import { NextRequest } from 'next/server';
-
-const uuidPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { resolveFlagRequestSchema } from '@/lib/api-schemas';
 
 /**
  * Marks a report as dealt with. A question fix is a commit, so resolving a report
@@ -13,17 +10,14 @@ const uuidPattern =
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
 
-  const body = await readJsonObject(request);
-  if (!body)
-    return Response.json(
-      { error: 'Body must be a JSON object' },
-      { status: 400 },
-    );
-  if (!isId(body.flagId) || !uuidPattern.test(body.flagId)) {
+  const parsed = resolveFlagRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
     return Response.json({ error: 'Invalid flag id' }, { status: 400 });
   }
 
-  const resolved = await resolveFlag(body.flagId);
+  const resolved = await resolveFlag(parsed.data.flagId);
   if (!resolved)
     return Response.json({ error: 'No such report' }, { status: 404 });
   return Response.json(

@@ -7,7 +7,6 @@ import {
   mockExamExpired,
   safeExamPayload,
 } from '@/lib/mock-exam';
-import { finishMockExam } from '@/lib/mock-exam-submit';
 import { MockExamLauncher, MockExamTaker } from '@/components/MockExam';
 
 export const dynamic = 'force-dynamic';
@@ -34,17 +33,13 @@ export default async function MockExamPage({
     (!unitNumber || !course.units.some((unit) => unit.number === unitNumber))
   )
     notFound();
-  let active = await activeMockExam(user.id, slug, undefined, {
+  const active = await activeMockExam(user.id, slug, undefined, {
     kind,
     ...(unitNumber ? { unit: unitNumber } : {}),
   });
-  if (active && mockExamExpired(active.deadlineAt)) {
-    await finishMockExam(user.id, active);
-    active = await activeMockExam(user.id, slug);
-  }
   const bank = await loadMockBank(slug);
   if (!bank) notFound();
-  if (active) {
+  if (active && !mockExamExpired(active.deadlineAt)) {
     return (
       <div className={`course-${slug}`}>
         <h1 className="mb-6 font-display text-3xl font-extrabold">

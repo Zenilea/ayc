@@ -15,8 +15,8 @@ import {
   GradingProviderUnsupportedError,
 } from '@/lib/grading';
 import { NextRequest } from 'next/server';
+import { frqGradeRequestSchema } from '@/lib/api-schemas';
 
-const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const DAILY_CAP = 40;
 const ANSWER_LIMIT = 8000;
 const userGradeLocks = new Map<string, Promise<void>>();
@@ -42,24 +42,15 @@ async function withUserGradeLock<T>(
 
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: 'Invalid request.' }, { status: 400 });
-  }
-  if (
-    typeof body !== 'object' ||
-    body === null ||
-    Array.isArray(body) ||
-    typeof (body as Record<string, unknown>).attemptId !== 'string' ||
-    !UUID.test((body as Record<string, unknown>).attemptId as string)
-  ) {
+  const parsed = frqGradeRequestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
     return Response.json({ error: 'Enter a valid attempt.' }, { status: 400 });
   }
 
   const user = await ensureUser(await identity(request));
-  const attemptId = (body as { attemptId: string }).attemptId;
+  const { attemptId } = parsed.data;
   const db = await getDb();
   const attempt = await getAttemptForUser(user.id, attemptId, db);
   if (!attempt)

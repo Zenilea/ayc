@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import type { Course } from '@ayc/content';
 import { motion } from 'framer-motion';
 import { courseAccentVars } from '@/lib/course-view';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { ProgressRing } from './ProgressRing';
 
-export function CourseCard({ course }: { course: Course }) {
+type CourseCardData = { slug: string; title: string; units: unknown[] };
+
+export function CourseCard({ course }: { course: CourseCardData }) {
   const reduceMotion = usePrefersReducedMotion();
   return (
     <motion.div
