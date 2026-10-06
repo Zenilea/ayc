@@ -27,6 +27,8 @@ function presentGroups(groups: SearchGroup[]): SearchResultGroupView[] {
         kind: resultKind,
         matchingCount,
         matchingText,
+        text,
+        topicTitle,
         title: resultTitle,
         unitTitle,
       }) => ({
@@ -35,6 +37,11 @@ function presentGroups(groups: SearchGroup[]): SearchResultGroupView[] {
         kind: resultKind,
         matchingCount,
         matchingText,
+        accessibleTitle:
+          resultKind === 'question'
+            ? (text[0]?.split(/\r?\n/, 1)[0]?.trim() ?? resultTitle)
+            : undefined,
+        topicTitle,
         title: resultTitle,
         unitTitle,
       }),

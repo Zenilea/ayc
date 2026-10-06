@@ -30,7 +30,8 @@ export async function finishMockExam(userId: string, exam: ExamSubmission) {
           bank.byId,
           bank.course,
         );
-        if (saved.correct !== null) return { score, exam: saved };
+        if (saved.correct !== null)
+          return { score, exam: saved, duplicate: true as const };
         const recovered = await saveMockExamScore(
           userId,
           exam.id,

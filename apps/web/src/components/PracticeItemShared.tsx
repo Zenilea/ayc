@@ -95,10 +95,12 @@ export function renderFrqStem(stem: string) {
           <QuestionStem stem={lead} />
         </div>
       )}
-      <ol className="list-inside list-[lower-alpha] space-y-2 font-normal">
+      <ol className="list-none space-y-2 font-normal">
         {items.map((item, index) => (
           <li key={index}>
-            <QuestionStem stem={item} />
+            <QuestionStem
+              stem={`${stem.slice(parts[index]!.start, parts[index]!.end)} ${item}`}
+            />
           </li>
         ))}
       </ol>

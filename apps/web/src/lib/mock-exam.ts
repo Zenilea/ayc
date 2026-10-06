@@ -113,6 +113,16 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
+export function mockExamOptions<T extends { key: string }>(
+  question: { id: string; options: T[] },
+  examId: string,
+): T[] {
+  return shuffled(
+    question.options,
+    seededRandom(`${examId}:${question.id}:options`),
+  );
+}
+
 export function pickByUnit(
   units: Unit[],
   pool: Question[],
@@ -156,6 +166,20 @@ export function pickByUnit(
   return shuffleOutput ? shuffled(output, random) : output;
 }
 
+function shuffleMcqQuestionUnits(
+  questions: Extract<Question, { kind: 'mcq' }>[],
+  random: () => number,
+): Extract<Question, { kind: 'mcq' }>[] {
+  const groups = new Map<string, Extract<Question, { kind: 'mcq' }>[]>();
+  for (const question of questions) {
+    const key = question.stimulusId
+      ? `stimulus:${question.stimulusId}`
+      : `question:${question.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+  return shuffled([...groups.values()], random).flat();
+}
+
 /** Keep shared stimulus groups intact while filling one timed MCQ part. */
 export function pickMcqPart(
   units: Unit[],
@@ -164,6 +188,7 @@ export function pickMcqPart(
   calculator: 'none' | 'required' | undefined,
   seen: Set<string>,
   random: () => number = Math.random,
+  maxSetShare = 0.4,
 ): Extract<Question, { kind: 'mcq' }>[] {
   const eligible = calculator
     ? pool.filter((question) => question.calculator === calculator)
@@ -179,6 +204,7 @@ export function pickMcqPart(
     .flat();
   const allocation = allocateUnitCounts(units, count);
   const selected: typeof eligible = [];
+  const maxSetItems = Math.floor(count * maxSetShare + Number.EPSILON);
   for (const unit of units) {
     const target = allocation[unit.number] ?? 0;
     const candidates = shuffled(
@@ -190,6 +216,9 @@ export function pickMcqPart(
         (question) => unitOf(question.topicId) === unit.number,
       ).length;
       if (
+        selected.filter((item) => item.stimulusId !== undefined).length +
+          group.length <=
+          maxSetItems &&
         selected.length + group.length <= count &&
         unitSelected < target &&
         (!group.some((question) => seen.has(question.id)) ||
@@ -242,7 +271,7 @@ export function pickMcqPart(
       ...[...unseen, ...previouslySeen].slice(0, count - selected.length),
     );
   }
-  return shuffled(selected, random);
+  return shuffleMcqQuestionUnits(selected, random);
 }
 
 export function fillFrqSlots(
@@ -355,6 +384,7 @@ export async function unseenQuestionIds(
 }
 export function safeExamPayload(
   questionIds: string[],
+  examId: string,
   byId: Map<string, Question>,
   stimuli: { id: string; title: string; body: string }[] = [],
 ): (McqPracticeQuestion & { stimulus?: { title: string; body: string } })[] {
@@ -369,12 +399,14 @@ export function safeExamPayload(
     .map((question) => {
       const original = questions.find((item) => item.id === question.id);
       const stimulus = stimuli.find((item) => item.id === original?.stimulusId);
+      const options = mockExamOptions(question, examId);
       return stimulus
         ? {
             ...question,
+            options,
             stimulus: { title: stimulus.title, body: stimulus.body },
           }
-        : question;
+        : { ...question, options };
     });
 }
 

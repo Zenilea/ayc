@@ -5,6 +5,7 @@ export type SearchEntry = {
   courseSlug: string;
   courseTitle: string;
   unitTitle?: string;
+  topicTitle?: string;
   title: string;
   kind: SearchKind;
   text: string[];

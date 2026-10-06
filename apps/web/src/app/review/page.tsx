@@ -14,15 +14,16 @@ import { cardQuestion } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { whenLabel } from '@/lib/when';
 import { selectFlashcardQueue } from '@/lib/flashcards';
+import { pluralize } from '@/lib/plural';
 
 export const dynamic = 'force-dynamic';
 
 function missedCountLabel(count: number) {
-  return `${count} missed ${count === 1 ? 'question' : 'questions'} due`;
+  return `${pluralize(count, 'missed question')} due`;
 }
 
 function queueCountLabel(count: number) {
-  return `${count} ${count === 1 ? 'question' : 'questions'} in your review queue`;
+  return `${pluralize(count, 'question')} in your review queue`;
 }
 
 /**
@@ -109,26 +110,23 @@ export default async function ReviewPage() {
         aria-label="Review options"
         className="mb-8 grid gap-3 sm:grid-cols-2"
       >
-        <Link
-          href="/review"
-          aria-label={`${dueLabel}. ${queueLabel}`}
-          className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
-        >
-          <p
-            role="group"
-            aria-label={dueLabel}
-            className="font-display text-2xl font-extrabold"
+        {counts.total > 0 && (
+          <Link
+            href="/review"
+            className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
           >
-            {dueLabel}
-          </p>
-          <p
-            role="group"
-            aria-label={queueLabel}
-            className="mt-1 text-sm text-muted"
-          >
-            {queueLabel}
-          </p>
-        </Link>
+            {counts.due > 0 && (
+              <p className="font-display text-2xl font-extrabold">{dueLabel}</p>
+            )}
+            <p
+              role="group"
+              aria-label={queueLabel}
+              className={`${counts.due > 0 ? 'mt-1 ' : ''}text-sm text-muted`}
+            >
+              {queueLabel}
+            </p>
+          </Link>
+        )}
         <Link
           href="/me/mistakes"
           className="rounded-panel border border-line bg-paper p-4 hover:border-ink"

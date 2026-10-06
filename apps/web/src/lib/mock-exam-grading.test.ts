@@ -4,6 +4,8 @@ import {
   claimFrqMockGradeRetry,
   ensureUser,
   reserveAiBudget,
+  getDb,
+  schema,
   mockExamById,
   saveFrqMockAnswer,
   startFrqSection,
@@ -76,6 +78,10 @@ describe('mock exam FRQ grading', () => {
     await gradeMockFrqs(stored!, undefined, async () => {
       throw new Error('grader unavailable');
     });
+    const failedBudget = (
+      await (await getDb()).select().from(schema.aiUsageBudgets)
+    ).find((budget) => budget.userId === user.id);
+    expect(failedBudget?.used).toBe(0);
     expect(warn).toHaveBeenCalledOnce();
     expect(warn).toHaveBeenCalledWith('Mock exam FRQ grading failed', {
       examId: exam.id,
@@ -117,7 +123,7 @@ describe('mock exam FRQ grading', () => {
     });
   });
 
-  it('grades only the mock responses that fit and retries the rest next day', async () => {
+  it('reserves a whole section before grading and retries after the reset', async () => {
     const course = await getCourse('biology');
     const bank = course && (await getQuestionBank(course));
     const questions = bank?.all
@@ -165,25 +171,26 @@ describe('mock exam FRQ grading', () => {
       now,
     );
     const graded = (await mockExamById(user.id, exam.id))!;
-    expect(grader).toHaveBeenCalledTimes(2);
+    expect(grader).not.toHaveBeenCalled();
     expect(
       Object.values(graded.frqGrades).filter(
         (grade) => grade.status === 'graded',
       ),
-    ).toHaveLength(2);
+    ).toHaveLength(0);
     expect(
       Object.values(graded.frqGrades).filter(
         (grade) => grade.status === 'failed',
       ),
-    ).toHaveLength(4);
+    ).toHaveLength(6);
     expect(
       Object.values(graded.frqGrades)
         .filter((grade) => grade.status === 'failed')
         .every(
           (grade) =>
             grade.status === 'failed' &&
-            grade.error ===
-              'Daily grading limit reached. It resets 24 hours after your first grading request.',
+            grade.error?.startsWith(
+              'Daily grading limit reached. It resets at ',
+            ),
         ),
     ).toBe(true);
 

@@ -110,7 +110,10 @@ describe('mock exam grade routes', () => {
   it('returns after submit with pending grades and defers grading to after()', async () => {
     const { email, user, exam, question } = await makeExam();
     const response = await submit(
-      request(`/api/mock-exams/${exam.id}/submit`, email, { section: 'frq' }),
+      request(`/api/mock-exams/${exam.id}/submit`, email, {
+        section: 'frq',
+        partIndex: 0,
+      }),
       params(exam.id),
     );
 

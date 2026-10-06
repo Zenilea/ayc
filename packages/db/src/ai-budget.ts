@@ -50,3 +50,40 @@ export async function reserveAiBudget(
   `);
   return rows.rows.length === 1;
 }
+
+/** Return a reservation only while the window it belongs to is still open. */
+export async function refundAiBudget(
+  userId: string,
+  kind: AiBudgetKind,
+  reservedAt: Date,
+  amount = 1,
+  database?: AycDb,
+): Promise<void> {
+  if (!Number.isInteger(amount) || amount < 1) {
+    throw new Error('AI budget refunds must be a positive integer.');
+  }
+  const db = database ?? (await getDb());
+  await db.execute(sql`
+    UPDATE ai_usage_budgets
+       SET used = GREATEST(0, used - ${amount})
+     WHERE user_id = ${userId}
+       AND kind = ${kind}
+       AND window_started_at <= ${reservedAt}
+       AND window_started_at > ${reservedAt}::timestamptz - interval '24 hours'
+  `);
+}
+
+export async function aiBudgetResetAt(
+  userId: string,
+  kind: AiBudgetKind,
+  database?: AycDb,
+): Promise<Date | undefined> {
+  const db = database ?? (await getDb());
+  const result = await db.execute<{ reset_at: Date }>(sql`
+    SELECT window_started_at + interval '24 hours' AS reset_at
+      FROM ai_usage_budgets
+     WHERE user_id = ${userId} AND kind = ${kind}
+  `);
+  const value = result.rows[0]?.reset_at;
+  return value ? new Date(value) : undefined;
+}

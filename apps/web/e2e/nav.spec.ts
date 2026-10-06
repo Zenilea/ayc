@@ -25,18 +25,38 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
       exact: true,
     }),
   ).toHaveCount(1);
-  await expect(
-    page.getByRole('link', {
-      name: 'AP Psychology flashcards, 20 new, 0 due',
-      exact: true,
-    }),
-  ).toHaveCount(1);
+  const flashcards = [
+    ['AP Biology', '20 new cards', '0 due cards'],
+    ['AP Calculus BC', '20 new cards', '0 due cards'],
+    ['AP Physics 1', '20 new cards', '0 due cards'],
+    ['AP Psychology', '20 new cards', '0 due cards'],
+  ];
+  for (const [course, fresh, due] of flashcards) {
+    await expect(
+      page.getByRole('link', {
+        name: `${course} flashcards, ${fresh}, ${due}`,
+        exact: true,
+      }),
+    ).toHaveAttribute(
+      'href',
+      new RegExp(`/c/${courseSlug(course)}/flashcards`),
+    );
+  }
   await expect(
     page.getByRole('link', {
       name: /Interaction of Heredity and Environment AP Psychology/,
     }),
   ).toHaveCount(1);
 });
+
+function courseSlug(course: string) {
+  return {
+    'AP Biology': 'biology',
+    'AP Calculus BC': 'calculus-bc',
+    'AP Physics 1': 'physics-1',
+    'AP Psychology': 'psychology',
+  }[course];
+}
 
 test('walks from home through psychology to practice', async ({ page }) => {
   await gotoReady(page, '/');

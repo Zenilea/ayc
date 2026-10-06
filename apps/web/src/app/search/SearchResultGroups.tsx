@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { SearchKind, SearchResult } from '@/lib/search-types';
+import { matchingCardsLabel } from '@/lib/plural';
 
 const INITIAL_RESULTS = 3;
 
@@ -17,9 +18,10 @@ export type SearchResultGroupView = {
       | 'kind'
       | 'matchingCount'
       | 'matchingText'
+      | 'topicTitle'
       | 'title'
       | 'unitTitle'
-    >
+    > & { accessibleTitle?: string }
   >;
 };
 
@@ -60,14 +62,17 @@ export function SearchResultGroups({
                   <li key={`${result.kind}:${result.href}:${index}`}>
                     <Link
                       href={result.href}
-                      aria-labelledby={`${id}-title`}
+                      aria-label={result.accessibleTitle}
+                      aria-labelledby={
+                        result.accessibleTitle ? undefined : `${id}-title`
+                      }
                       aria-describedby={`${id}-details`}
                       className="block min-h-12 rounded-panel border border-line bg-paper p-4 hover:border-ink"
                     >
                       <span id={`${id}-title`} className="font-semibold">
                         {result.title}
                         {result.kind === 'flashcard' && (
-                          <>: {result.matchingCount} matching cards</>
+                          <>: {matchingCardsLabel(result.matchingCount ?? 0)}</>
                         )}
                       </span>
                       <span
@@ -76,6 +81,7 @@ export function SearchResultGroups({
                       >
                         {result.courseTitle}
                         {result.unitTitle && `, ${result.unitTitle}`}.{' '}
+                        {result.topicTitle && `${result.topicTitle}. `}
                         {result.matchingText}
                       </span>
                     </Link>

@@ -3,6 +3,7 @@ import {
   formatDuration,
   groupMockQuestionResults,
   hasEnoughQuestions,
+  mcqPartScoreCopy,
 } from './mock-report';
 
 describe('mock exam report helpers', () => {
@@ -15,6 +16,11 @@ describe('mock exam report helpers', () => {
   it('requires at least three questions before reporting an accuracy estimate', () => {
     expect(hasEnoughQuestions(2)).toBe(false);
     expect(hasEnoughQuestions(3)).toBe(true);
+  });
+
+  it('reports unanswered part coverage without implying a score', () => {
+    expect(mcqPartScoreCopy(0, 15, 0)).toBe('0 of 15 answered');
+    expect(mcqPartScoreCopy(3, 15, 2)).toBe('3 of 15 answered, 2 correct');
   });
 
   it('groups one scored question set by unit and topic', () => {

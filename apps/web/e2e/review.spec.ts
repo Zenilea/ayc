@@ -62,12 +62,13 @@ async function queuedCount(
   page: import('@playwright/test').Page,
 ): Promise<number> {
   const summary = page.getByRole('region', { name: 'Review options' });
-  const queueCount = summary.getByRole('group', {
-    name: /in your review queue/,
+  const queueCount = summary.getByRole('link').filter({
+    hasText: /in your review queue/,
   });
-  const text = await queueCount.getAttribute('aria-label');
+  if ((await queueCount.count()) === 0) return 0;
+  const text = await queueCount.textContent();
   return Number(
-    /^(\d+) questions? in your review queue$/.exec(text ?? '')?.[1] ?? '-1',
+    /(\d+) questions? in your review queue/.exec(text ?? '')?.[1] ?? '-1',
   );
 }
 
@@ -76,14 +77,9 @@ test('the review queue starts empty', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Review', exact: true }),
   ).toBeVisible();
-  // The review summary always renders; the empty state replaces the list when nothing is due.
-  await expect(
-    page
-      .getByRole('region', { name: 'Review options' })
-      .getByRole('link', { name: /0 missed questions due/ }),
-  ).toBeVisible();
-  expect(await queuedCount(page)).toBe(0);
   await expect(page.getByText('New flashcards are ready')).toBeVisible();
+  await expect(page.getByText(/0 missed questions due/)).toHaveCount(0);
+  expect(await queuedCount(page)).toBe(0);
   await expect(page.getByText(/20 new, 0 due/).first()).toBeVisible();
 });
 
@@ -192,11 +188,12 @@ test.describe('answering a due card', () => {
     await expect(
       page.getByText('No missed questions are due yet'),
     ).toBeVisible();
+    await expect(page.getByText(/0 missed questions due/)).toHaveCount(0);
     await expect(
       page
         .getByRole('region', { name: 'Review options' })
-        .getByRole('link', { name: /0 missed questions due/ }),
-    ).toBeVisible();
+        .getByRole('link', { name: /Mistake notebook/ }),
+    ).toHaveAttribute('href', '/me/mistakes');
     // Still one card in total: answering reschedules it, it does not delete it.
     expect(await queuedCount(page)).toBe(1);
   });

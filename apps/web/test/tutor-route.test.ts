@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { eq } from 'drizzle-orm';
 import { GET, POST } from '../src/app/api/tutor/chat/route';
 import { tutorChatConfigResponseSchema } from '../src/lib/api-schemas';
 import { ensureUser, getDb, openThread, schema, threadHistory } from '@ayc/db';
 import * as tutorProvider from '../src/lib/tutor/provider';
+import { ProviderConfigurationError } from '../src/lib/tutor/provider';
 import type {
   Event,
   ProviderRequest,
@@ -64,6 +66,54 @@ afterEach(async () => {
 });
 
 describe('POST /api/tutor/chat', () => {
+  async function runProviderFailure(
+    failure: Error,
+    streamReply = false,
+  ): Promise<number | undefined> {
+    const provider: TutorProvider = {
+      name: 'mock',
+      stream: async (_request, onEvent) => {
+        if (streamReply) onEvent({ type: 'delta', text: 'A partial reply.' });
+        throw failure;
+      },
+    };
+    vi.spyOn(tutorProvider, 'providerFor').mockReturnValue(provider);
+    const response = await POST(post(valid));
+    expect(response.status).toBe(200);
+    await readEvents(response);
+
+    const user = await ensureUser(routeUser);
+    const [budget] = await (
+      await getDb()
+    )
+      .select()
+      .from(schema.aiUsageBudgets)
+      .where(eq(schema.aiUsageBudgets.userId, user.id));
+    return budget?.used;
+  }
+
+  it('refunds the tutor budget when the engine fails before replying', async () => {
+    expect(await runProviderFailure(new Error('engine failed'))).toBe(0);
+  });
+
+  it('refunds the tutor budget when the upstream request times out', async () => {
+    const timeout = new Error('upstream timed out');
+    timeout.name = 'TimeoutError';
+    expect(await runProviderFailure(timeout)).toBe(0);
+  });
+
+  it('refunds the tutor budget when provider configuration fails upstream', async () => {
+    expect(
+      await runProviderFailure(
+        new ProviderConfigurationError('Provider is not configured.'),
+      ),
+    ).toBe(0);
+  });
+
+  it('keeps the tutor budget reserved after reply text has streamed', async () => {
+    expect(await runProviderFailure(new Error('engine failed'), true)).toBe(1);
+  });
+
   it('rejects malformed request bodies before opening a thread', async () => {
     const rejectedBodies: Array<[unknown, number]> = [
       [{ ...valid, message: '  ' }, 400],

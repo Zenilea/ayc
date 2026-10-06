@@ -11,9 +11,11 @@ type CourseCardData = { slug: string; title: string; units: unknown[] };
 export function CourseCard({
   course,
   mastery = 0,
+  compact = false,
 }: {
   course: CourseCardData;
   mastery?: number;
+  compact?: boolean;
 }) {
   const reduceMotion = usePrefersReducedMotion();
   return (
@@ -31,19 +33,29 @@ export function CourseCard({
           className="h-2"
           style={{ backgroundColor: courseAccentVars[course.slug] }}
         />
-        <div className="flex min-h-40 items-center justify-between gap-4 p-5 sm:p-6">
+        <div
+          className={`flex items-center justify-between gap-3 ${compact ? 'min-h-24 p-3 sm:min-h-28 sm:p-4' : 'min-h-40 gap-4 p-5 sm:p-6'}`}
+        >
           <div>
-            <h2 className="font-display text-xl font-extrabold tracking-tight group-hover:underline sm:text-2xl">
+            <h2
+              className={`font-display font-extrabold tracking-tight group-hover:underline ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}
+            >
               {course.title}
             </h2>
-            <p className="mt-1 text-sm text-muted">
+            <p
+              className={`${compact ? 'mt-1 text-xs' : 'mt-1 text-sm'} text-muted`}
+            >
               {course.units.length} units
             </p>
-            <p className="mt-2 text-sm text-muted">
+            <p
+              className={`${compact ? 'mt-1 text-xs' : 'mt-2 text-sm'} text-muted`}
+            >
               {mastery}% mastery across the course
             </p>
           </div>
-          <ProgressRing value={mastery} label={`${course.title} mastery`} />
+          <span className={compact ? 'scale-75' : ''}>
+            <ProgressRing value={mastery} label={`${course.title} mastery`} />
+          </span>
         </div>
       </Link>
     </motion.div>

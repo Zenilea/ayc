@@ -142,3 +142,65 @@ test('each timed section warns near zero and auto-submits once', async ({
   await page.clock.fastForward(5_000);
   expect(submitted).toHaveLength(2);
 });
+
+test.describe('stimulus heading spacing', () => {
+  test.use({
+    extraHTTPHeaders: {
+      'x-ayc-dev-user': 'mock-exam-mobile-stimulus@e2e.test',
+      'x-ayc-dev-mock-count': '10',
+    },
+  });
+
+  test('the sticky question bar does not cover a stimulus heading', async ({
+    page,
+  }) => {
+    await gotoReady(page, '/c/biology/mock-exam');
+    await page.getByRole('button', { name: 'Start half-length exam' }).click();
+    await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+    const controls = page.getByRole('region', { name: 'Exam controls' });
+    const stimulus = page.getByRole('region', { name: 'Question stimulus' });
+    const questionListButton = controls.getByRole('button', {
+      name: 'Question list',
+      exact: true,
+    });
+    let stimulusFound = (await stimulus.count()) > 0;
+    if (!stimulusFound) {
+      await questionListButton.click();
+      const questionList = page.getByRole('dialog', { name: 'Question list' });
+      const questionButtons = questionList.getByRole('button', {
+        name: /^Question \d+/,
+      });
+      const questionCount = await questionButtons.count();
+      for (let index = 0; index < questionCount && !stimulusFound; index += 1) {
+        const button = questionButtons.nth(index);
+        const name = await button.getAttribute('aria-label');
+        expect(name).toBeTruthy();
+        await questionList
+          .getByRole('button', { name: name!, exact: true })
+          .click();
+        await expect(
+          page.getByText(new RegExp(`^Question ${index + 1} of \\d+$`)),
+        ).toBeVisible();
+        stimulusFound = (await stimulus.count()) > 0;
+        if (!stimulusFound && index < questionCount - 1) {
+          await questionListButton.click();
+        }
+      }
+    }
+    expect(stimulusFound).toBe(true);
+    const heading = stimulus.getByRole('heading');
+    await expect(heading).toBeVisible();
+    await heading.scrollIntoViewIfNeeded();
+    const examRegion = page.getByRole('region').filter({ has: stimulus });
+    const stickyBar = examRegion
+      .getByText(/^Question \d+ of \d+$/)
+      .locator('..');
+    const headingBox = await heading.boundingBox();
+    const stickyBox = await stickyBar.boundingBox();
+    expect(headingBox).not.toBeNull();
+    expect(stickyBox).not.toBeNull();
+    expect(headingBox!.y).toBeGreaterThanOrEqual(
+      stickyBox!.y + stickyBox!.height,
+    );
+  });
+});

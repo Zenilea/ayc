@@ -80,11 +80,43 @@ describe('migrations applied to a fresh database', () => {
 
       await migrateThrough(8);
       await client.query(
+        `insert into attempts (user_id, course, topic_id, question_id, answer, correct)
+         values
+           ($1, 'biology', '1.1', 'biology-1.1-q03', '"response"', false),
+           ($1, 'biology', '1.1', 'biology-1.1-q04', '"response"', true)`,
+        [userId],
+      );
+      await client.query(
+        `insert into frq_grades (attempt_id, user_id, model, criteria, total, max, summary, created_at)
+         select id, user_id, 'test', '[]'::jsonb, 0, 1, 'test',
+                now() - case when question_id like '%q03' then interval '2 hours'
+                             else interval '30 minutes' end
+           from attempts
+          where user_id = $1 and question_id in ('biology-1.1-q03', 'biology-1.1-q04')`,
+        [userId],
+      );
+      await client.query(
         `insert into flashcard_progress (user_id, course, card_id, box, due_at, reviewed_at)
          values ($1, 'biology', 'bio-card-1', 2, now(), now())`,
         [userId],
       );
       await migrateThrough(journal.entries.length);
+
+      const backfilledBudget = await client.query<{
+        used: number;
+        window_started_at: Date;
+      }>(
+        `select used, window_started_at from ai_usage_budgets where user_id = $1 and kind = 'grade'`,
+        [userId],
+      );
+      expect(backfilledBudget.rows[0]?.used).toBe(2);
+      expect(
+        Math.abs(
+          Date.now() -
+            new Date(backfilledBudget.rows[0]!.window_started_at).getTime() -
+            2 * 60 * 60 * 1000,
+        ),
+      ).toBeLessThan(5_000);
 
       expect(
         await appDb.attemptsForQuestions(userId, ['biology-1.1-q01'], database),

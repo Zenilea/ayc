@@ -77,7 +77,13 @@ describe('finishMockExam', () => {
     }
     const submitted = await finishMockExam(user.id, exam);
     expect(submitted).toHaveProperty('score.correct', 3);
-    expect(await finishMockExam(user.id, exam)).toEqual(submitted);
+    if (!('score' in submitted)) throw new Error('Exam submission failed');
+    const retry = await finishMockExam(user.id, exam);
+    expect(retry).toMatchObject({
+      score: submitted.score,
+      duplicate: true,
+      exam: { id: exam.id },
+    });
     const afterSuccess = await mockExamById(user.id, exam.id, db);
     expect(afterSuccess?.submittedAt).toBeInstanceOf(Date);
     expect(afterSuccess?.correct).toBe(3);

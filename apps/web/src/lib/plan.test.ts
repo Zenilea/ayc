@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { makeCoursePlan, orderPlanTopics, type PlanTopic } from './plan';
+import { loadCourses } from '@ayc/content';
+import {
+  buildStudySchedule,
+  DAILY_MINUTES_BUDGET,
+  groupPlanItemsByDate,
+  makeCoursePlan,
+  orderPlanTopics,
+  type PlanTopic,
+} from './plan';
 
 const topics: PlanTopic[] = [
   {
@@ -37,6 +45,51 @@ const topics: PlanTopic[] = [
 ];
 
 describe('study plan', () => {
+  it('round-robins course topics onto a normal day within its minute budget', async () => {
+    const courses = await loadCourses();
+    const today = new Date(2026, 9, 6);
+    const schedule = buildStudySchedule(
+      courses.map((course) => ({
+        course,
+        topics: [
+          {
+            id: '1.1',
+            title: `${course.title} first topic`,
+            unit: 1,
+            unitTitle: 'Unit 1',
+            started: false,
+            mastery: 0,
+          },
+        ],
+        flashcards: { newCount: 20, dueCount: 0 },
+      })),
+      0,
+      today,
+    );
+
+    const days = groupPlanItemsByDate(schedule);
+    expect(schedule.filter((item) => item.kind === 'Learn')).toHaveLength(4);
+    const normalDay = days.find(
+      (day) => day.date.toDateString() === today.toDateString(),
+    );
+    expect(
+      normalDay?.items
+        .filter((item) => item.kind === 'Learn')
+        .map((item) => item.course),
+    ).toEqual(courses.map((course) => course.title).sort());
+    expect(normalDay?.estimatedMinutes).toBeLessThanOrEqual(
+      DAILY_MINUTES_BUDGET,
+    );
+    expect(
+      days.every(
+        (day) =>
+          day.items.some((item) => item.kind === 'Mock exam') ||
+          day.estimatedMinutes <= DAILY_MINUTES_BUDGET,
+      ),
+    ).toBe(true);
+    expect(days.length).toBeGreaterThan(1);
+  });
+
   it('orders topics by curriculum unit, then numeric topic id', () => {
     const shuffled: PlanTopic[] = [
       {

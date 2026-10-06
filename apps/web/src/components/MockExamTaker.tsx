@@ -28,6 +28,7 @@ type Question = {
 };
 type ExamState = {
   id: string;
+  partIndex: number;
   kind?: 'mock' | 'unit' | 'challenge';
   questions: Question[];
   frqQuestions: { id: string; stem: string; difficulty: 1 | 2 | 3 }[];
@@ -73,6 +74,7 @@ export function MockExamTaker({
     },
   );
   const submitted = useRef(false);
+  const submittedPart = useRef(exam.partIndex);
   const announcedThresholds = useRef(new Set<number>());
   const warningDeadline = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -81,6 +83,12 @@ export function MockExamTaker({
   const currentDeadline =
     exam.section === 'frq' ? exam.frqDeadlineAt : exam.deadlineAt;
   const deadlineAt = currentDeadline ? new Date(currentDeadline).getTime() : 0;
+  useEffect(() => {
+    if (submittedPart.current === exam.partIndex) return;
+    submittedPart.current = exam.partIndex;
+    submitted.current = false;
+    setError('');
+  }, [exam.partIndex]);
   const currentAnnouncement =
     announcement.at === deadlineAt ? announcement.text : '';
   const currentTimeWarning =
@@ -140,12 +148,26 @@ export function MockExamTaker({
       const response = await fetch(`/api/mock-exams/${exam.id}/submit`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ section: exam.section }),
+        body: JSON.stringify({
+          section: exam.section,
+          partIndex: exam.partIndex,
+        }),
       });
+      if (response.status === 409) {
+        const current = mockExamSubmitResponseSchema.parse(
+          await response.json(),
+        );
+        if (current.submitted) {
+          router.push(`/c/${course}/mock-exam/${exam.id}`);
+          return;
+        }
+        setError('');
+        router.refresh();
+        return;
+      }
       if (!response.ok) throw new Error('Submit request failed');
       const result = mockExamSubmitResponseSchema.parse(await response.json());
       if (result.section && !result.submitted) {
-        submitted.current = false;
         router.refresh();
         return;
       }
@@ -154,7 +176,7 @@ export function MockExamTaker({
       submitted.current = false;
       setError('The exam could not be submitted. Try again.');
     }
-  }, [course, exam.id, exam.section, flush, router]);
+  }, [course, exam.id, exam.partIndex, exam.section, flush, router]);
 
   useEffect(
     () =>
@@ -251,7 +273,7 @@ export function MockExamTaker({
           <legend className="mb-6 text-xl font-semibold leading-8">
             {renderFrqStem(question.stem)}
           </legend>
-          {question.options.map((option) => {
+          {question.options.map((option, index) => {
             const selected = answers[question.id] === option.key;
             const choiceState = selected
               ? 'border-[var(--course-accent)] bg-[var(--course-tint)]'
@@ -269,7 +291,9 @@ export function MockExamTaker({
                   onChange={() => answer(option.key)}
                   className="mt-1 size-4 accent-[var(--course-accent)]"
                 />
-                <span className="font-bold">{option.key}</span>
+                <span className="font-bold" data-option-letter>
+                  {String.fromCharCode(65 + index)}
+                </span>
                 <span>{option.text}</span>
               </label>
             );
