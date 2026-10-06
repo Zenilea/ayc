@@ -36,7 +36,11 @@ test('a saved FRQ can be AI graded and the grade is restored after reload', asyn
   await saveAfter(page, () =>
     frq.getByRole('button', { name: 'Check my answer' }).click(),
   );
-  await frq.getByRole('button', { name: 'Grade my answer' }).click();
+  await saveAfter(
+    page,
+    () => frq.getByRole('button', { name: 'Grade my answer' }).click(),
+    { urlPattern: /\/api\/frq-grades$/ },
+  );
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
   await expectGrade(frq);
   await reloadReady(page);
