@@ -145,7 +145,8 @@ test.describe('full mock MCQ part changes', () => {
 
     await submitCurrentPart(
       page,
-      'Continue to Section I, Part B: calculator required',
+      'Section I, Part A: no calculator',
+      'Section I, Part B: calculator required',
       'mcq',
     );
     const partB = page.getByRole('region', {
@@ -170,12 +171,14 @@ test.describe('full mock FRQ part changes', () => {
     await startFullCalculusMock(page);
     await submitCurrentPart(
       page,
-      'Continue to Section I, Part B: calculator required',
+      'Section I, Part A: no calculator',
+      'Section I, Part B: calculator required',
       'mcq',
     );
     await submitCurrentPart(
       page,
-      'Continue to Section II, Part A: calculator required',
+      'Section I, Part B: calculator required',
+      'Section II, Part A: calculator required',
       'mcq',
     );
     const frqPartA = page.getByRole('region', {
@@ -189,7 +192,8 @@ test.describe('full mock FRQ part changes', () => {
     ).toBeVisible();
     await submitCurrentPart(
       page,
-      'Continue to Section II, Part B: no calculator',
+      'Section II, Part A: calculator required',
+      'Section II, Part B: no calculator',
       'frq',
     );
 
@@ -211,25 +215,30 @@ async function startFullCalculusMock(page: import('@playwright/test').Page) {
 
 async function submitCurrentPart(
   page: import('@playwright/test').Page,
-  label: string,
+  currentPartName: string,
+  nextPartName: string,
   section: 'mcq' | 'frq',
 ) {
+  const continueLabel = `Continue to ${nextPartName}`;
   const submitButton =
     section === 'mcq'
       ? page
           .getByRole('complementary', { name: 'Question navigation' })
-          .getByRole('button', { name: 'Submit Section I', exact: true })
+          .getByRole('button', { name: continueLabel, exact: true })
       : page
-          .getByRole('region', {
-            name: 'Section II, Part A: calculator required',
-          })
+          .getByRole('region', { name: currentPartName })
           .getByRole('button', { name: 'Submit exam', exact: true })
           .first();
   await submitButton.click();
-  const dialog = page.getByRole('dialog');
-  await saveAfter(
-    page,
-    () => dialog.getByRole('button', { name: label, exact: true }).click(),
-    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
-  );
+  const dialog = page.getByRole('dialog', {
+    name: `Continue from ${currentPartName}?`,
+  });
+  const continueButton = dialog.getByRole('button', {
+    name: continueLabel,
+    exact: true,
+  });
+  await saveAfter(page, () => continueButton.click(), {
+    urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/,
+    status: 200,
+  });
 }
