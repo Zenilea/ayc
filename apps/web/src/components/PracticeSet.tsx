@@ -146,7 +146,7 @@ export function PracticeSet({
               All questions
             </label>
             {oneAtATime && (
-              <label className="flex min-h-11 items-center gap-2 text-sm font-semibold pointer-coarse:!hidden">
+              <label className="pointer-coarse:hidden flex min-h-11 items-center gap-2 text-sm font-semibold">
                 <input
                   type="checkbox"
                   checked={keyboardShortcuts}
