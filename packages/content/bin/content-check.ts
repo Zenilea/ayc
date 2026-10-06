@@ -44,6 +44,7 @@ const qualityRuleNames: ContentQualityRule[] = [
   'stem-template',
   'key-position',
   'copied-scoring-note',
+  'reused-note-clause',
   'stimulus-repetition',
   'stimulus-share',
   'uniform-stimulus-set-size',
@@ -233,8 +234,9 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       console.log(`${course.slug}: ${rule}: ${ruleFindings.length} violations`);
       for (const finding of ruleFindings) {
         failed = true;
+        const itemIds = finding.questionIds?.join(', ') ?? finding.questionId;
         console.error(
-          `${course.slug}: ${finding.questionId}: ${finding.message} [${finding.rule}]`,
+          `${course.slug}: ${itemIds}: ${finding.message} [${finding.rule}]`,
         );
       }
     }

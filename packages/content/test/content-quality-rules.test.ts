@@ -173,6 +173,68 @@ describe('content quality rules', () => {
     ).toHaveLength(1);
   });
 
+  it('rejects note clauses reused across at least three different questions', () => {
+    const sharedClause =
+      'This repeated misconception clause appears in notes for unrelated questions';
+    const frq = (
+      id: string,
+      note: string,
+      field: 'acceptable' | 'unacceptable',
+    ) => {
+      const scoringNotes = {
+        acceptable: ['Correct idea.'],
+        unacceptable: ['Does not answer.'],
+      };
+      scoringNotes[field] = [note];
+      return {
+        id,
+        topicId: '1.1',
+        kind: 'frq' as const,
+        stem: 'Answer (a) and (b).',
+        difficulty: 1 as const,
+        source: 'generated' as const,
+        rubric: [
+          {
+            points: 1,
+            criterion: 'Provides a topic-specific scientific explanation.',
+            scoringNotes,
+          },
+        ],
+      } satisfies Question;
+    };
+    const twoQuestions = [
+      frq('biology-q01', `${sharedClause}, about cells.`, 'acceptable'),
+      frq('biology-q02', `${sharedClause}; about genes.`, 'unacceptable'),
+    ];
+    expect(
+      ruleFindings('biology', 'reused-note-clause', twoQuestions),
+    ).toHaveLength(0);
+    const shortClause = 'This clause has exactly six words';
+    expect(
+      ruleFindings(
+        'biology',
+        'reused-note-clause',
+        ['biology-q04', 'biology-q05', 'biology-q06'].map((id) =>
+          frq(id, `${shortClause}, with a topic detail.`, 'acceptable'),
+        ),
+      ),
+    ).toHaveLength(0);
+
+    const findings = ruleFindings('biology', 'reused-note-clause', [
+      ...twoQuestions,
+      frq('biology-q03', `${sharedClause}: about ecosystems.`, 'acceptable'),
+    ]);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.questionIds).toEqual([
+      'biology-q01',
+      'biology-q02',
+      'biology-q03',
+    ]);
+    expect(findings[0]?.message).toContain(
+      sharedClause.toLowerCase().replaceAll(',', ''),
+    );
+  });
+
   it('rejects long stem passages repeated from a linked stimulus', () => {
     const body =
       'The sample was heated slowly until the measured pressure began to rise';

@@ -12,12 +12,14 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   },
   uniformStimulusSets: { minimumSetCount: 5 },
   typedFrqDepth: { minimumPerType: 6 },
+  reusedNoteClause: { minimumWords: 7, minimumQuestions: 3 },
 } as const;
 
 export type ContentQualityRule =
   | 'stem-template'
   | 'key-position'
   | 'copied-scoring-note'
+  | 'reused-note-clause'
   | 'stimulus-repetition'
   | 'stimulus-share'
   | 'uniform-stimulus-set-size'
@@ -29,6 +31,7 @@ export type ContentQualityFinding = {
   rule: ContentQualityRule;
   course: string;
   questionId: string;
+  questionIds?: string[];
   message: string;
 };
 
@@ -168,6 +171,59 @@ function copiedScoringNoteFindings(
     }
   }
   return findings;
+}
+
+function scoringNoteClauses(text: string): string[] {
+  return text
+    .split(/[.;:,]/)
+    .map(normalizeScoringText)
+    .filter(Boolean);
+}
+
+function reusedNoteClauseFindings(
+  course: string,
+  questions: Question[],
+): ContentQualityFinding[] {
+  const questionsByClause = new Map<string, Set<string>>();
+  for (const question of questions) {
+    if (question.kind !== 'frq') continue;
+    for (const criterion of question.rubric) {
+      if (!criterion.scoringNotes) continue;
+      const notes = [
+        ...criterion.scoringNotes.acceptable,
+        ...criterion.scoringNotes.unacceptable,
+      ];
+      for (const note of notes) {
+        for (const clause of scoringNoteClauses(note)) {
+          const wordCount = clause.split(' ').length;
+          if (
+            wordCount < CONTENT_QUALITY_THRESHOLDS.reusedNoteClause.minimumWords
+          )
+            continue;
+          const questionIds = questionsByClause.get(clause) ?? new Set();
+          questionIds.add(question.id);
+          questionsByClause.set(clause, questionIds);
+        }
+      }
+    }
+  }
+
+  return [...questionsByClause]
+    .filter(
+      ([, questionIds]) =>
+        questionIds.size >=
+        CONTENT_QUALITY_THRESHOLDS.reusedNoteClause.minimumQuestions,
+    )
+    .map(([clause, questionIds]) => {
+      const ids = [...questionIds].sort();
+      return {
+        rule: 'reused-note-clause',
+        course,
+        questionId: ids[0]!,
+        questionIds: ids,
+        message: `note clause is reused across ${ids.length} questions: "${clause}"`,
+      };
+    });
 }
 
 function wordTokens(text: string): string[] {
@@ -359,6 +415,7 @@ export function checkContentQuality(
     ...stemTemplateFindings(course, input.questions),
     ...keyPositionFindings(course, input.questions),
     ...copiedScoringNoteFindings(course, input.questions),
+    ...reusedNoteClauseFindings(course, input.questions),
     ...stimulusFindings(course, input.questions, input.stimuli),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
