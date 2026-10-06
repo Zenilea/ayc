@@ -1,20 +1,20 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCourse, getTopics } from '@ayc/content';
+import { getCourse, getCourseTopics } from '@ayc/content';
 import {
   ensureUser,
   listMockExams,
   activeMockExam,
   progressFor,
-  startedTopicIds,
 } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { UnitPath } from '@/components/UnitPath';
 import {
   courseMasteryPercent,
+  courseTopicProgress,
   masteryExplanation,
   startedTopicCount,
-  unitProgressFor,
+  unitProgressFromTopics,
 } from '@/lib/progress';
 import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExamLauncher';
@@ -32,39 +32,39 @@ export default async function CoursePage({
   const { course: slug } = await params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  // Counted over topics that exist in the course, so the figure cannot pass 100%.
-  const { started, total: topicTotal } = await startedTopicCount(course);
-  const mastery = await courseMasteryPercent(course);
-  const user = await ensureUser(await identity());
-  const foundActiveExam = await activeMockExam(user.id, slug);
+  const [user, topics] = await Promise.all([
+    ensureUser(await identity()),
+    getCourseTopics(course),
+  ]);
+  const [topicProgress, foundActiveExam, history, mockHistory] =
+    await Promise.all([
+      courseTopicProgress(course, user.id, topics),
+      activeMockExam(user.id, slug),
+      listMockExams(user.id, slug, undefined, 'challenge'),
+      listMockExams(user.id, slug, undefined, 'mock'),
+    ]);
+  const started = startedTopicCount(topicProgress);
+  const mastery = courseMasteryPercent(topicProgress);
   const activeExam =
     foundActiveExam && !mockExamExpired(foundActiveExam.deadlineAt)
       ? foundActiveExam
       : undefined;
-  const [history, mockHistory] = await Promise.all([
-    listMockExams(user.id, slug, undefined, 'challenge'),
-    listMockExams(user.id, slug, undefined, 'mock'),
-  ]);
   const lastChallenge = history.find((exam) => exam.submittedAt);
-  const topics = (
-    await Promise.all(
-      course.units.map((unit) => getTopics(course, unit.number)),
-    )
-  ).flat();
   const allCards = topics.flatMap((topic) =>
     (topic.flashcards ?? []).map((card) => ({ ...card, topicId: topic.id })),
   );
-  const [progress, startedIds] = allCards.length
-    ? await Promise.all([
-        progressFor(
-          user.id,
-          course.slug,
-          allCards.map((card) => card.id),
-        ),
-        startedTopicIds(user.id, course.slug),
-      ])
-    : [[], []];
-  const queue = selectFlashcardQueue(allCards, progress, new Set(startedIds));
+  const savedCards = allCards.length
+    ? await progressFor(
+        user.id,
+        course.slug,
+        allCards.map((card) => card.id),
+      )
+    : [];
+  const startedIds = new Set(
+    topicProgress.filter((item) => item.started).map((item) => item.topicId),
+  );
+  const queue = selectFlashcardQueue(allCards, savedCards, startedIds);
+  const unitProgress = unitProgressFromTopics(course, topicProgress);
   return (
     <div className={`course-${course.slug}`}>
       <Breadcrumbs
@@ -91,12 +91,12 @@ export default async function CoursePage({
             {course.units.length} units · {mastery}% mastery ·{' '}
             {started === 0
               ? 'Start anywhere'
-              : `${started} of ${topicTotal} topics started`}
+              : `${started} of ${topicProgress.length} topics started`}
           </p>
           <p className="mt-1 text-xs text-muted">{masteryExplanation}</p>
         </div>
       </div>
-      <UnitPath course={course} progress={await unitProgressFor(course)} />
+      <UnitPath course={course} progress={unitProgress} />
       <section className="mt-8 rounded-panel border border-line bg-paper p-6 shadow-card sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

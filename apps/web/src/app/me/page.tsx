@@ -1,13 +1,16 @@
 import Link from 'next/link';
-import { getQuestions, getTopics, loadCourses } from '@ayc/content';
 import {
-  attemptedTopics,
+  getCourseTopics,
+  getQuestions,
+  loadCourses,
+  unitOf,
+} from '@ayc/content';
+import {
   attemptsPerDay,
   ensureUser,
   insightAttempts,
   localDayKey,
   queueCounts,
-  courseLatestAttempts,
   latestWrongAttempts,
 } from '@ayc/db';
 import { DailyGoal } from '@/components/DailyGoal';
@@ -21,7 +24,11 @@ import {
   activityWindow,
 } from '@/lib/insights';
 import { summarizeStreak } from '@/lib/streak';
-import { courseTopicProgress, topicMastery } from '@/lib/progress';
+import {
+  courseMasteryPercent,
+  courseTopicProgress,
+  startedTopicCount,
+} from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,25 +43,22 @@ export default async function MePage() {
     queueCounts(user.id),
     latestWrongAttempts(user.id),
   ]);
-  const topicProgressByCourse = await Promise.all(
-    courses.map(
-      async (course) =>
-        [course.slug, await courseTopicProgress(course)] as const,
-    ),
+  const courseStudyRows = await Promise.all(
+    courses.map(async (course) => {
+      const topics = await getCourseTopics(course);
+      const progress = await courseTopicProgress(course, user.id, topics);
+      return [course.slug, { topics, progress }] as const;
+    }),
   );
-  const topicProgress = new Map(topicProgressByCourse);
+  const topicProgress = new Map(
+    courseStudyRows.map(([slug, study]) => [slug, study.progress]),
+  );
   const rows = courses.map((course) => {
-    const topics = topicProgress.get(course.slug) ?? [];
+    const progress = topicProgress.get(course.slug) ?? [];
     return {
       course,
-      started: topics.filter((topic) => topic.started).length,
-      mastery: topics.length
-        ? Math.round(
-            (topics.reduce((sum, topic) => sum + topic.mastery, 0) /
-              topics.length) *
-              100,
-          )
-        : 0,
+      started: startedTopicCount(progress),
+      mastery: courseMasteryPercent(progress),
     };
   });
   const started = rows.reduce((sum, row) => sum + row.started, 0);
@@ -73,19 +77,7 @@ export default async function MePage() {
     { kind: 'mcq' | 'frq'; difficulty: 1 | 2 | 3 }
   >();
   const topicsByCourse = new Map(
-    await Promise.all(
-      courses.map(
-        async (course) =>
-          [
-            course.slug,
-            (
-              await Promise.all(
-                course.units.map((unit) => getTopics(course, unit.number)),
-              )
-            ).flat(),
-          ] as const,
-      ),
-    ),
+    courseStudyRows.map(([slug, study]) => [slug, study.topics]),
   );
   const metadata = await Promise.all(
     courses.flatMap((course) =>
@@ -111,7 +103,7 @@ export default async function MePage() {
       ? [
           {
             course: course.slug,
-            unit: Number(attempt.topicId.split('.')[0]),
+            unit: unitOf(attempt.topicId),
             difficulty: meta.difficulty,
             correct: attempt.correct,
             kind: meta.kind,
@@ -122,43 +114,21 @@ export default async function MePage() {
   const byCourse = accuracyByCourse(accuracyFacts);
   const byUnit = accuracyByUnit(accuracyFacts);
   const byDifficulty = accuracyByDifficulty(accuracyFacts);
-  const attempted = await attemptedTopics(user.id);
-  const latestByCourse = new Map(
-    await Promise.all(
-      courses.map(
-        async (course) =>
-          [
-            course.slug,
-            await courseLatestAttempts(user.id, course.slug),
-          ] as const,
-      ),
-    ),
-  );
-  const weakest = (
-    await Promise.all(
-      attempted.map(async ({ course: slug, topicId }) => {
-        const course = courses.find((item) => item.slug === slug);
-        if (!course) return null;
-        const topic = topicsByCourse
-          .get(slug)
-          ?.find((item) => item.id === topicId);
-        if (!topic) return null;
-        const bank = (await getQuestions(course, topic.id))
-          .filter((question) => question.kind === 'mcq')
-          .map((question) => question.id);
-        const correct = new Set(
-          (latestByCourse.get(slug) ?? [])
-            .filter(
-              (attempt) =>
-                attempt.topicId === topicId && attempt.correct === true,
-            )
-            .map((attempt) => attempt.questionId),
-        );
-        return { course, topic, mastery: topicMastery(bank, correct) };
-      }),
-    )
-  )
-    .filter((item): item is NonNullable<typeof item> => item !== null)
+  const weakest = courses
+    .flatMap((course) => {
+      const topics = new Map(
+        (topicsByCourse.get(course.slug) ?? []).map((topic) => [
+          topic.id,
+          topic,
+        ]),
+      );
+      return (topicProgress.get(course.slug) ?? [])
+        .filter((progress) => progress.started)
+        .flatMap((progress) => {
+          const topic = topics.get(progress.topicId);
+          return topic ? [{ course, topic, mastery: progress.mastery }] : [];
+        });
+    })
     .sort(
       (a, b) =>
         a.mastery - b.mastery ||
@@ -308,7 +278,7 @@ export default async function MePage() {
             {weakest.map(({ course, topic, mastery }) => (
               <li key={`${course.slug}/${topic.id}`}>
                 <Link
-                  href={`/c/${course.slug}/u/${topic.id.split('.')[0]}/t/${topic.id}/practice`}
+                  href={`/c/${course.slug}/u/${unitOf(topic.id)}/t/${topic.id}/practice`}
                   className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-paper px-4 py-2 hover:border-ink"
                 >
                   <span className="font-semibold">

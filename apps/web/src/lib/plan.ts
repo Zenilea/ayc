@@ -3,9 +3,8 @@ export type PlanTopic = {
   title: string;
   unit: number;
   unitTitle: string;
-  mastered: boolean;
-  started?: boolean;
-  mastery?: number;
+  started: boolean;
+  mastery: number;
 };
 
 export type PlannedTopic = PlanTopic & { suggestedDay: number };
@@ -80,8 +79,8 @@ function includeWeakStartedTopics(
 ): PlannedTopic[] {
   const combined = new Map(paced.map((topic) => [topic.id, topic]));
   const weakStarted = topics
-    .filter((topic) => topic.started && !topic.mastered)
-    .sort((left, right) => (left.mastery ?? 0) - (right.mastery ?? 0));
+    .filter((topic) => topic.started && topic.mastery < 1)
+    .sort((left, right) => left.mastery - right.mastery);
   for (const topic of weakStarted) {
     if (!combined.has(topic.id))
       combined.set(topic.id, { ...topic, suggestedDay: 0 });
@@ -134,12 +133,10 @@ export function makeCoursePlan(
 ): CoursePlan {
   const daysLeft = daysToExam(examDate, today);
   const ordered = orderPlanTopics(topics);
-  const mastered = ordered.filter((topic) => topic.mastered).length;
-  const remaining = ordered.filter((topic) => !topic.mastered);
+  const mastered = ordered.filter((topic) => topic.mastery >= 1).length;
+  const remaining = ordered.filter((topic) => topic.mastery < 1);
   const studyDays = Math.max(0, daysLeft - 14);
-  const weakest = [...remaining].sort(
-    (a, b) => (a.mastery ?? 0) - (b.mastery ?? 0),
-  );
+  const weakest = [...remaining].sort((a, b) => a.mastery - b.mastery);
   if (daysLeft < 14) {
     return {
       daysLeft,

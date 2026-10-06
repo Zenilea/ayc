@@ -7,7 +7,7 @@ import { ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { PracticeTestLauncher } from '@/components/MockExamLauncher';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { topicProgressFor } from '@/lib/progress';
+import { courseTopicProgress } from '@/lib/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,9 +22,11 @@ export default async function UnitPage({
   const unit = course && (await getUnit(course, n));
   if (!course || !unit || !Number.isInteger(n)) notFound();
   const topics = await getTopics(course, n);
-  const progress = await topicProgressFor(course, topics);
   const user = await ensureUser(await identity());
-  const exams = await listMockExams(user.id, slug);
+  const [progress, exams] = await Promise.all([
+    courseTopicProgress(course, user.id, topics),
+    listMockExams(user.id, slug),
+  ]);
   const lastTest = exams.find(
     (exam) => exam.kind === 'unit' && exam.unit === n && exam.submittedAt,
   );

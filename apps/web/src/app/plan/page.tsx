@@ -1,11 +1,10 @@
 import Link from 'next/link';
-import { getTopics, loadCourses } from '@ayc/content';
-import { ensureUser, progressFor, queueCounts, startedTopicIds } from '@ayc/db';
+import { loadCourses } from '@ayc/content';
+import { ensureUser, queueCounts } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { buildCourseSchedule, type PlanTopic } from '@/lib/plan';
-import { courseTopicProgress } from '@/lib/progress';
-import { selectFlashcardQueue } from '@/lib/flashcards';
+import { buildCourseSchedule } from '@/lib/plan';
+import { loadStudyState } from '@/lib/study-state';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,9 +24,37 @@ export default async function PlanPage() {
   const week = new Date(today);
   week.setDate(today.getDate() + 7);
   const items: PlanItem[] = [];
-  const [queue, startedByCourse] = await Promise.all([
+  const [queue, courseItems] = await Promise.all([
     queueCounts(user.id, today),
-    Promise.all(courses.map((course) => startedTopicIds(user.id, course.slug))),
+    Promise.all(
+      courses.map(async (course) => {
+        const study = await loadStudyState(user, course, today);
+        const scheduled = buildCourseSchedule(
+          {
+            slug: course.slug,
+            title: course.title,
+            examDate: course.exam.date,
+          },
+          study.topics,
+          today,
+        );
+        const cardQueue = study.flashcardQueue;
+        if (cardQueue.dueCount + cardQueue.newCount > 0)
+          scheduled.push({
+            date: new Date(
+              today.getFullYear(),
+              today.getMonth(),
+              today.getDate(),
+            ),
+            course: course.title,
+            title: `Review ${cardQueue.newCount} new, ${cardQueue.dueCount} due flashcards`,
+            detail: 'Study today’s new cards and scheduled reviews',
+            href: `/c/${course.slug}/flashcards`,
+            kind: 'Flashcards',
+          });
+        return scheduled;
+      }),
+    ),
   ]);
   if (queue.due > 0)
     items.push({
@@ -38,66 +65,6 @@ export default async function PlanPage() {
       href: '/review',
       kind: 'Review',
     });
-  const courseItems = await Promise.all(
-    courses.map(async (course, index) => {
-      const topics = (
-        await Promise.all(
-          course.units.map((unit) => getTopics(course, unit.number)),
-        )
-      ).flat();
-      const started = new Set(startedByCourse[index]);
-      const cards = topics.flatMap((topic) =>
-        (topic.flashcards ?? []).map((card) => ({
-          ...card,
-          topicId: topic.id,
-        })),
-      );
-      const [progress, topicProgress] = await Promise.all([
-        progressFor(
-          user.id,
-          course.slug,
-          cards.map((card) => card.id),
-        ),
-        courseTopicProgress(course),
-      ]);
-      const cardQueue = selectFlashcardQueue(cards, progress, started, today);
-      const masteryById = new Map(
-        topicProgress.map((topic) => [topic.topicId, topic.mastery]),
-      );
-      const planTopics: PlanTopic[] = topics.map((topic) => {
-        const unit = Number(topic.id.split('.')[0]);
-        return {
-          id: topic.id,
-          title: topic.title,
-          unit,
-          unitTitle:
-            course.units.find((item) => item.number === unit)?.title ?? '',
-          mastered: (masteryById.get(topic.id) ?? 0) >= 1,
-          started: started.has(topic.id),
-          mastery: masteryById.get(topic.id) ?? 0,
-        };
-      });
-      const scheduled = buildCourseSchedule(
-        { slug: course.slug, title: course.title, examDate: course.exam.date },
-        planTopics,
-        today,
-      );
-      if (cardQueue.dueCount + cardQueue.newCount > 0)
-        scheduled.push({
-          date: new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            today.getDate(),
-          ),
-          course: course.title,
-          title: `Review ${cardQueue.newCount} new, ${cardQueue.dueCount} due flashcards`,
-          detail: 'Study today’s new cards and scheduled reviews',
-          href: `/c/${course.slug}/flashcards`,
-          kind: 'Flashcards',
-        });
-      return scheduled;
-    }),
-  );
   items.push(...courseItems.flat());
   const visible = items
     .filter((item) => item.date <= week)

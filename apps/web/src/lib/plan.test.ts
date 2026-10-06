@@ -7,23 +7,33 @@ const topics: PlanTopic[] = [
     title: 'Low unit first',
     unit: 1,
     unitTitle: 'One',
-    mastered: false,
+    started: false,
+    mastery: 0,
   },
   {
     id: '2.1',
     title: 'High unit first',
     unit: 2,
     unitTitle: 'Two',
-    mastered: false,
+    started: false,
+    mastery: 0,
   },
   {
     id: '2.2',
     title: 'High unit second',
     unit: 2,
     unitTitle: 'Two',
-    mastered: false,
+    started: true,
+    mastery: 0.5,
   },
-  { id: '3.1', title: 'Done', unit: 3, unitTitle: 'Three', mastered: true },
+  {
+    id: '3.1',
+    title: 'Done',
+    unit: 3,
+    unitTitle: 'Three',
+    started: true,
+    mastery: 1,
+  },
 ];
 
 describe('study plan', () => {
@@ -34,21 +44,24 @@ describe('study plan', () => {
         title: 'Later',
         unit: 6,
         unitTitle: 'Later unit',
-        mastered: false,
+        started: false,
+        mastery: 0,
       },
       {
         id: '1.10',
         title: 'Tenth',
         unit: 1,
         unitTitle: 'First unit',
-        mastered: false,
+        started: false,
+        mastery: 0,
       },
       {
         id: '1.2',
         title: 'Second',
         unit: 1,
         unitTitle: 'First unit',
-        mastered: false,
+        started: false,
+        mastery: 0,
       },
     ];
     expect(orderPlanTopics(shuffled).map((topic) => topic.id)).toEqual([
@@ -59,22 +72,22 @@ describe('study plan', () => {
   });
 
   it('schedules unit 1 before a heavier unit 6', () => {
-    const calculusLike = [
+    const calculusLike: PlanTopic[] = [
       {
         id: '6.1',
         title: 'Integration',
         unit: 6,
         unitTitle: 'Integration',
-        examWeight: '17–20%',
-        mastered: false,
+        started: false,
+        mastery: 0,
       },
       {
         id: '1.1',
         title: 'Limits',
         unit: 1,
         unitTitle: 'Limits',
-        examWeight: '4–7%',
-        mastered: false,
+        started: false,
+        mastery: 0,
       },
     ];
     const plan = makeCoursePlan(
@@ -100,7 +113,8 @@ describe('study plan', () => {
       title: `Topic ${index + 1}`,
       unit: 1,
       unitTitle: 'One',
-      mastered: false,
+      started: false,
+      mastery: 0,
     }));
     const plan = makeCoursePlan(many, '2026-10-20', new Date(2026, 9, 5));
     expect(plan.status).toBe('behind');
@@ -119,9 +133,9 @@ describe('study plan', () => {
     expect(plan.weakest[0]?.id).toBe('1.1');
   });
 
-  it('reports completion when every topic is mastered', () => {
+  it('reports completion when every topic has full mastery', () => {
     const plan = makeCoursePlan(
-      topics.map((topic) => ({ ...topic, mastered: true, mastery: 1 })),
+      topics.map((topic) => ({ ...topic, mastery: 1 })),
       '2026-12-01',
       new Date(2026, 9, 5),
     );

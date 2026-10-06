@@ -1,14 +1,12 @@
 import Link from 'next/link';
-import { getTopic, getTopics, loadCourses } from '@ayc/content';
+import { loadCourses, unitOf } from '@ayc/content';
 import {
   attemptsPerDay,
   ensureUser,
   localDayKey,
   latestWrongAttempts,
-  progressFor,
   queueCounts,
   recentTopics,
-  startedTopicIds,
 } from '@ayc/db';
 import { CourseCard } from '@/components/CourseCard';
 import { Card } from '@/components/ui/card';
@@ -17,9 +15,9 @@ import { DailyGoal } from '@/components/DailyGoal';
 import { ExamCountdown } from '@/components/ExamCountdown';
 import { identity } from '@/lib/auth';
 import { summarizeStreak } from '@/lib/streak';
-import { courseMasteryPercent, courseTopicProgress } from '@/lib/progress';
-import { selectFlashcardQueue } from '@/lib/flashcards';
+import { courseMasteryPercent } from '@/lib/progress';
 import { buildCourseSchedule } from '@/lib/plan';
+import { loadStudyState } from '@/lib/study-state';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,48 +35,27 @@ export default async function HomePage() {
   ]);
   const latest = recent[0];
   const latestCourse = courses.find((course) => course.slug === latest?.course);
+  const streak = summarizeStreak(daily, localDayKey(now));
+  const studyStates = await Promise.all(
+    courses.map((course) => loadStudyState(user, course, now)),
+  );
   const latestTopic =
     latest && latestCourse
-      ? await getTopic(latestCourse, latest.topicId)
+      ? studyStates[courses.indexOf(latestCourse)]?.topics.find(
+          (topic) => topic.id === latest.topicId,
+        )
       : undefined;
-  const streak = summarizeStreak(daily, localDayKey(now));
-  const started = await Promise.all(
-    courses.map((course) => startedTopicIds(user.id, course.slug)),
-  );
   const todayTopics = (
     await Promise.all(
-      courses.map(async (course) => {
-        const topics = (
-          await Promise.all(
-            course.units.map((unit) => getTopics(course, unit.number)),
-          )
-        ).flat();
-        const progress = await courseTopicProgress(course);
-        const mastery = new Map(
-          progress.map((item) => [item.topicId, item.mastery]),
-        );
-        const topicStarted = new Map(
-          progress.map((item) => [item.topicId, item.started]),
-        );
+      courses.map(async (course, index) => {
+        const study = studyStates[index]!;
         const planItems = buildCourseSchedule(
           {
             slug: course.slug,
             title: course.title,
             examDate: course.exam.date,
           },
-          topics.map((topic) => {
-            const unit = Number(topic.id.split('.')[0]);
-            return {
-              id: topic.id,
-              title: topic.title,
-              unit,
-              unitTitle:
-                course.units.find((item) => item.number === unit)?.title ?? '',
-              mastered: (mastery.get(topic.id) ?? 0) >= 1,
-              started: topicStarted.get(topic.id),
-              mastery: mastery.get(topic.id) ?? 0,
-            };
-          }),
+          study.topics,
           now,
         );
         const planned = planItems.find(
@@ -86,10 +63,8 @@ export default async function HomePage() {
             item.kind === 'Learn' &&
             item.date.toDateString() === now.toDateString(),
         );
-        const topic = topics.find((item) => item.id === planned?.topicId);
-        return topic
-          ? { course, topic, unit: Number(topic.id.split('.')[0]) }
-          : null;
+        const topic = study.topics.find((item) => item.id === planned?.topicId);
+        return topic ? { course, topic, unit: topic.unit } : null;
       }),
     )
   ).sort((left, right) =>
@@ -98,37 +73,11 @@ export default async function HomePage() {
   const firstTodayTopic = todayTopics.find(
     (item): item is NonNullable<typeof item> => item !== null,
   );
-  const flashcards = await Promise.all(
-    courses.map(async (course, index) => {
-      const topics = (
-        await Promise.all(
-          course.units.map((unit) => getTopics(course, unit.number)),
-        )
-      ).flat();
-      const cards = topics.flatMap((topic) =>
-        (topic.flashcards ?? []).map((card) => ({
-          ...card,
-          topicId: topic.id,
-        })),
-      );
-      const saved = await progressFor(
-        user.id,
-        course.slug,
-        cards.map((card) => card.id),
-      );
-      const cardQueue = selectFlashcardQueue(
-        cards,
-        saved,
-        new Set(started[index]),
-        now,
-      );
-      return {
-        course,
-        due: cardQueue.dueCount,
-        new: cardQueue.newCount,
-      };
-    }),
-  );
+  const flashcards = courses.map((course, index) => ({
+    course,
+    due: studyStates[index]!.flashcardQueue.dueCount,
+    new: studyStates[index]!.flashcardQueue.newCount,
+  }));
   const todayFlashcards = flashcards
     .filter((item) => item.due + item.new > 0)
     .sort((left, right) => left.course.title.localeCompare(right.course.title));
@@ -157,18 +106,19 @@ export default async function HomePage() {
             }
           : null;
   const resumeHref = latest
-    ? `/c/${latest.course}/u/${latest.topicId.split('.')[0]}/t/${latest.topicId}/practice`
+    ? `/c/${latest.course}/u/${unitOf(latest.topicId)}/t/${latest.topicId}/practice`
     : null;
   const resumeTitle = latestTopic?.title ?? `Topic ${latest?.topicId ?? ''}`;
   const planHref = continueSuggestion?.href.replace(/\/practice$/, '');
   const resumeTopicHref = resumeHref?.replace(/\/practice$/, '');
   const hasDifferentPlanSuggestion =
     Boolean(latest && continueSuggestion) && planHref !== resumeTopicHref;
-  const courseMastery = await Promise.all(
-    courses.map(
-      async (course) =>
-        [course.slug, await courseMasteryPercent(course)] as const,
-    ),
+  const courseMastery = courses.map(
+    (course, index) =>
+      [
+        course.slug,
+        courseMasteryPercent(studyStates[index]!.progress),
+      ] as const,
   );
   const mastery = new Map(courseMastery);
   return (
