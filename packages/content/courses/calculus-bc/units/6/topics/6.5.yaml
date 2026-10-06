@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Graphs and tables of $f$ reveal information about $g(x)=\\int_a^x f(t)\\,dt$."
   - "Where $f$ is positive $g$ increases; where $f$ crosses zero $g$ may have an extremum."
+lesson:
+  explanation: |-
+    Start with the key idea: For $G(x)=\int_a^x f(t)dt$, the Fundamental Theorem gives $G\prime(x)=f(x)$. Thus the integrand's sign reveals where accumulation rises or falls, and its signed area reveals changes in $G$. A zero of $f$ is a possible extremum only when its sign changes. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Think of $f$ as the slope of a trail whose elevation is $G$: positive slopes climb and negative slopes descend. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: A zero by itself does not guarantee a maximum or minimum; check for a sign switch. On the AP exam, a typical task is to describe an accumulation function's behavior using the graph of its integrand. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Suppose $G(x)=\\int_0^x f(t)dt$, with $f>0$ on $(0,2)$ and $f<0$ on $(2,4)$. Describe $G$ at 2."
+    solution: |-
+      Since $G\prime=f$, the function $G$ increases on $(0,2)$ and decreases on $(2,4)$. Its derivative changes from positive to negative at 2, so $G$ has a local maximum there. This identifies the type and location, not the maximum value. To find that value, calculate the signed area accumulated from 0 to 2. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

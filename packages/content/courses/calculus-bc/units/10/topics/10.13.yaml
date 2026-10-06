@@ -7,6 +7,17 @@ keyIdeas:
   - "A power series converges at one point or on an interval."
   - "The ratio test gives the radius of convergence; test the endpoints separately."
   - "Differentiating or integrating term by term keeps the same radius."
+lesson:
+  explanation: |-
+    Start with the key idea: A power series centered at $c$ converges for inputs within a radius $R$, diverges outside, and may behave differently at the endpoints. The ratio test often finds $R$. Test each endpoint in the original series separately. Differentiating or integrating term by term keeps the same radius, although endpoint convergence can change. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: The radius is like the reach of a signal from its center. The boundary points need their own checks. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not include or exclude endpoints based only on the ratio test. Its boundary result is often inconclusive. On the AP exam, a typical task is to find the radius and interval of convergence of a power series. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Find the interval of convergence of $\\sum_{n=1}^{\\infty}x^n/n$."
+    solution: |-
+      The ratio test gives $|x|<1$, so the radius is 1. At $x=1$, the series is harmonic and diverges. At $x=-1$, it is the alternating harmonic series, which converges. Therefore the interval of convergence is $[-1,1)$. The endpoints must be checked in the original series because the ratio test does not settle them. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

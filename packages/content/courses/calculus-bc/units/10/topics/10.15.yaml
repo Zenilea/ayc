@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Start from a known series and use term-by-term differentiation or integration, substitution, or algebra."
   - "Geometric series properties are a common tool."
+lesson:
+  explanation: |-
+    Start with the key idea: To derive a power series for a new function, start from a known series and substitute an expression, differentiate or integrate term by term within the interval of convergence, or combine series algebraically. Track the resulting powers and constants, and check the interval where the transformed equality is valid, especially at endpoints. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A known series is a recipe. Substitution changes its ingredient, while differentiation or integration transforms each term in a controlled way. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not transform a series and assume its old endpoint behavior remains unchanged. Recheck convergence for the new series. On the AP exam, a typical task is to derive a power series for a function from known series. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Use the geometric series to write a power series for $x/(1-x^2)$ and give where it converges."
+    solution: |-
+      Start with $1/(1-u)=\sum_{n=0}^{\infty}u^n$ for $|u|<1$. Substitute $u=x^2$ to get $1/(1-x^2)=\sum_{n=0}^{\infty}x^{2n}$ when $|x|<1$. Multiply both sides by $x$: $x/(1-x^2)=\sum_{n=0}^{\infty}x^{2n+1}=x+x^3+x^5+\cdots$. The condition $|x^2|<1$ gives $|x|<1$.
 videos: []
 practice:
   official:

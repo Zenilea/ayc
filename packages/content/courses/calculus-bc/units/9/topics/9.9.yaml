@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Subtract the squares of the radii: $\\frac{1}{2}\\int (r_{outer}^2-r_{inner}^2)\\,d\\theta$."
   - "Intersections determine the limits."
+lesson:
+  explanation: |-
+    Start with the key idea: For the area between polar curves, compare their distances from the origin over the angle interval. The outer curve sets the larger radius and the inner curve the smaller. A thin ring sector has area $\frac12(R^2-r^2)d\theta$, so integrate that difference between intersection angles. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Each angle contributes a wedge-shaped ring. Remove the smaller swept sector from the larger one. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: A larger radius is not necessarily the curve with the larger formula at every angle. Check the interval and which curve is outer. On the AP exam, a typical task is to find areas between two polar curves. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Between $\\theta=0$ and $\\theta=\\pi/2$, find the area inside $r=2$ and outside $r=1$."
+    solution: |-
+      The outer radius is 2 and the inner radius is 1 throughout the interval. The area is $\frac12\int_0^{\pi/2}(2^2-1^2)d\theta=\frac32[\theta]_0^{\pi/2}=3\pi/4$. Both curves are centered polar radii for this sector, and the interval covers a quarter turn. The squared radii measure sector area, so subtract them before integrating.
 videos: []
 practice:
   official:

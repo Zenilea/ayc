@@ -7,6 +7,17 @@ keyIdeas:
   - "Logistic growth: rate is jointly proportional to the quantity and the gap from carrying capacity."
   - "The carrying capacity is the limiting value as time grows."
   - "Growth is fastest at half the carrying capacity."
+lesson:
+  explanation: |-
+    Start with the key idea: A logistic model describes growth that slows toward carrying capacity $K$: $P\prime=kP(1-P/K)$ for positive $k$. When a population is small, growth is nearly proportional to its size; near $K$, the remaining gap shrinks. The growth rate is greatest at half the carrying capacity. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A room fills quickly while many seats are free, then additions slow as it nears capacity. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Growth is not fastest at carrying capacity, where the rate is zero; it is fastest halfway to capacity. On the AP exam, a typical task is to interpret the logistic growth model in context. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "A population follows $P\\prime=0.2P(1-P/1000)$. At what population is its growth rate greatest?"
+    solution: |-
+      The carrying capacity is 1000. The rate expression is a quadratic in $P$ with zeros at 0 and 1000, so its maximum occurs halfway between them, at $P=500$. At capacity, the rate would be zero. The answer identifies the population at which growth is fastest, not the population's limiting value. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

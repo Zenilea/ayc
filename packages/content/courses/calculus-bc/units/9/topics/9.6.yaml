@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Derivatives give velocity, speed, and acceleration for a particle moving on a curve."
   - "The integral of the velocity vector gives displacement; the integral of speed gives distance traveled."
+lesson:
+  explanation: |-
+    Start with the key idea: For planar motion, the derivative of position is velocity and the derivative of velocity is acceleration. Speed is the magnitude of velocity. Integrating the velocity vector gives displacement, while integrating its magnitude gives total distance. Component calculations preserve direction and make units visible. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Two perpendicular motion components combine like the legs of a right triangle for speed, while distance adds the length of each small movement. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The magnitude of the net displacement is not necessarily the total distance if the particle changes direction. On the AP exam, a typical task is to find positions and rates in planar motion problems. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "A particle has velocity $\\mathbf v(t)=\\langle1,2t\\rangle$ meters per second for $0\\le t\\le1$. Find its displacement vector and speed at $t=1$."
+    solution: |-
+      Displacement is the componentwise integral: $\int_0^1\langle1,2t\rangle dt=\langle1,1\rangle$ meters. At $t=1$, velocity is $\langle1,2\rangle$ meters per second, so speed is $\sqrt{1^2+2^2}=\sqrt5$ meters per second. Displacement is a vector; speed is the nonnegative magnitude of the instantaneous velocity. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

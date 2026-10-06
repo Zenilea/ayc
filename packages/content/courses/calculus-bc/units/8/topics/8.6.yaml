@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Split the region at intersection points where the upper curve changes."
   - "Sum the integrals, or integrate the absolute value of the difference."
+lesson:
+  explanation: |-
+    Start with the key idea: When curves intersect more than twice, the upper and lower curve can switch at intersections. Find all intersection inputs, split the interval there, and integrate top minus bottom on each piece. Equivalently, integrate the absolute value of the difference, though splitting often makes the reasoning clearer. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A fence line can cross another boundary several times. Each crossing marks where the inside region changes which curve forms its roof. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not use one subtraction order across an interval if the curves switch order. On the AP exam, a typical task is to find areas for regions bounded by curves that cross several times. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Find the area between $y=x$ and $y=x^3$ on $[-1,1]$."
+    solution: |-
+      The curves intersect where $x=x^3$, so $x=-1,0,1$. On $[-1,0]$, $x^3$ is above $x$; on $[0,1]$, $x$ is above $x^3$. The area is $\int_{-1}^0(x^3-x)dx+\int_0^1(x-x^3)dx$. Each integral equals $1/4$, so the total area is $1/2$. Splitting at the crossing keeps each height positive.
 videos: []
 practice:
   official:

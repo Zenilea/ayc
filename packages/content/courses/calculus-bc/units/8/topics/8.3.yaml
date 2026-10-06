@@ -8,6 +8,17 @@ keyIdeas:
   - "A function defined as an integral represents accumulated change."
   - "The integral of a rate over an interval gives net change."
   - "Definite integrals express accumulation in many contexts."
+lesson:
+  explanation: |-
+    Start with the key idea: An integral of a rate over an interval gives net change in the quantity being measured. If the initial value is known, add that net change to find the later value. Units multiply: for example, gallons per minute times minutes gives gallons. An accumulation function packages this calculation for a variable endpoint. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A water meter’s rate reading becomes a total by accumulating each small rate over its time interval. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The integral of a rate is generally net change, not the final amount. Include the starting amount when the question asks for a final value. On the AP exam, a typical task is to interpret definite integrals as accumulation in context. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "A reservoir contains 40 million liters. Its net inflow rate is $r(t)=5-t$ million liters per day for $0\\le t\\le4$. Find its amount after 4 days."
+    solution: |-
+      The net change is the integral of the rate: $\int_0^4(5-t)dt=[5t-t^2/2]_0^4=20-8=12$ million liters. Add this change to the initial 40 million liters. The amount after four days is $40+12=52$ million liters. The negative part of the rate, if present, would subtract from the amount through signed accumulation.
 videos: []
 practice:
   official:

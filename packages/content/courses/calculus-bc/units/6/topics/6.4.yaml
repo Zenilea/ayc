@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "A definite integral with variable upper limit defines a new function."
   - "If $f$ is continuous, $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$."
+lesson:
+  explanation: |-
+    Start with the key idea: An accumulation function assigns each input the net area accumulated from a fixed starting point. For continuous $f$, the Fundamental Theorem gives $G\prime(x)=f(x)$ when $G(x)=\int_a^x f(t)dt$. The integration variable is a placeholder, while the upper limit controls the output. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A trip meter accumulates the current rate as time moves forward; its instantaneous change equals the current rate. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The derivative is the integrand evaluated at the upper limit, not the accumulated value itself. On the AP exam, a typical task is to represent accumulation functions with definite integrals. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Let $G(x)=\\int_1^x(t^2+2)dt$. Find $G\\prime(3)$."
+    solution: |-
+      The integrand $t^2+2$ is continuous. By the Fundamental Theorem, $G\prime(x)=x^2+2$. Substitute $x=3$ to get $G\prime(3)=9+2=11$. The variable $t$ is only a placeholder inside the integral. The changing input is $x$, so the derivative is the integrand evaluated at 3. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

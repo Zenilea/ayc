@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Options include basic rules, substitution, rearrangement, parts, and partial fractions."
   - "Choosing a technique depends on the integrand's form."
+lesson:
+  explanation: |-
+    Start with the key idea: Choose an integration method by inspecting the integrand. Basic rules fit familiar powers, substitution fits an inner expression with its derivative, rearrangement reveals hidden standard forms, parts helps with products, and partial fractions helps with factored rational functions. Differentiate a proposed antiderivative to check it. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A mechanic chooses a tool after inspecting the fastener; the expression structure suggests the method. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not force a memorized technique. The method should simplify the work and its result should pass a derivative check. On the AP exam, a typical task is to choose an appropriate antidifferentiation technique for a given integral. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Evaluate $\\int2x\\cos(x^2)dx$ and explain the method."
+    solution: |-
+      The inner expression in cosine is $x^2$, and its derivative $2x$ is a factor in the integrand. Set $u=x^2$, so $du=2x dx$. The integral becomes $\int\cos udu=\sin u+C=\sin(x^2)+C$. This substitution reverses the chain rule. Differentiation gives $2x\cos(x^2)$, the original integrand. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

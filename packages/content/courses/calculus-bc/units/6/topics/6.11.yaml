@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Integration by parts is a technique for finding antiderivatives."
   - "The formula is $\\int u\\,dv = uv - \\int v\\,du$."
+lesson:
+  explanation: |-
+    Start with the key idea: Integration by parts reverses the product rule: $\int u\,dv=uv-\int v\,du$. Choose $u$ to become simpler when differentiated and $dv$ to be straightforward to integrate. For a definite integral, evaluate the boundary term at both limits. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: The product rule divides a derivative into two pieces; integration by parts shifts differentiation from one factor to another. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The subtraction sign matters. Choose factors so the new integral is simpler. On the AP exam, a typical task is to evaluate indefinite and definite integrals using integration by parts. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Evaluate $\\int_0^1xe^x dx$."
+    solution: |-
+      Choose $u=x$ and $dv=e^xdx$, giving $du=dx$ and $v=e^x$. Then the integral is $[xe^x]_0^1-\int_0^1e^xdx$. The boundary term is $e$, and the remaining integral is $e-1$, so the answer is 1. The antiderivative $xe^x-e^x$ differentiates to $xe^x$, confirming the work. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

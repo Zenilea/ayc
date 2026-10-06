@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Each slice is a disc of area $\\pi r^2$."
   - "Volume is $\\pi\\int_a^b [R(x)]^2\\,dx$ for rotation about the x-axis."
+lesson:
+  explanation: |-
+    Start with the key idea: Revolving a region around an axis forms circular slices called discs when the region touches the axis. A disc of radius $R$ has area $\pi R^2$, so volume is the integral of these areas. The radius is measured perpendicular to the axis and expressed using the curve and variable of integration. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Stacking coins of changing radius creates a solid whose volume is the sum of their circular face areas times thickness. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The radius is squared inside the area formula. Do not integrate radius alone. On the AP exam, a typical task is to find volumes of solids revolved about the x- or y-axis using discs. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Revolve the region under $y=x$ from $x=0$ to $x=2$ about the $x$-axis. Find the volume."
+    solution: |-
+      A slice perpendicular to the $x$-axis is a disc with radius $R(x)=x$. Its area is $\pi x^2$. Thus $V=\int_0^2\pi x^2dx=\pi[x^3/3]_0^2=8\pi/3$ cubic units. The region touches the axis, so there is no hole and no inner radius to subtract. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

@@ -7,6 +7,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "A Riemann sum adds function values times subinterval widths."
   - "$\\int_a^b f(x)\\,dx$ is the limit of Riemann sums as subinterval widths approach 0."
+lesson:
+  explanation: |-
+    Start with the key idea: A definite integral is the limit of sums of sampled function values times widths as the largest width approaches zero. Sigma notation records repeated addition. To translate a sum into an integral, identify the interval, sample inputs, function values, and width in each term. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Each summand is a tiny rectangle in a mosaic; the limit of the sum gives signed area. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: A finite Riemann sum is an approximation. The integral is the limiting value, not any one fixed sum. On the AP exam, a typical task is to interpret a definite integral as the limit of Riemann sums. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Write $\\lim_{n\to\\infty}\\sum_{i=1}^n(1+(2i/n)^2)(2/n)$ as an integral."
+    solution: |-
+      The width is $2/n$, and the sample input $2i/n$ is the right endpoint of the ith subinterval on $[0,2]$. The function being sampled is $f(x)=1+x^2$. As $n$ grows, the largest width tends to zero, so the limit is $\int_0^2(1+x^2)dx$. The endpoint choice gives the same limit because the function is continuous.
 videos: []
 practice:
   official:

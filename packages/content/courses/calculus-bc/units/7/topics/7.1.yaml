@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "A differential equation relates a function to its derivatives."
   - "Statements about rates of change can be written as differential equations."
+lesson:
+  explanation: |-
+    Start with the key idea: A differential equation relates an unknown function to one or more derivatives. To model a situation, name the changing quantity and independent variable, then translate rate statements into derivatives. “Rate proportional to amount” means the rate equals a constant times the amount. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A differential equation gives a local direction rule for how a quantity changes over time. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: If $P$ is a population, its growth rate is $dP/dt$, not $P$ itself. On the AP exam, a typical task is to translate verbal descriptions into differential equations. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Medication amount $A$ decreases at a rate proportional to the amount present. Write a model using positive constant $k$."
+    solution: |-
+      A decrease means the derivative is negative when the amount is positive. Proportionality means its magnitude is $kA$, so $dA/dt=-kA$ with $k>0$. The negative sign records decay. This rate equation describes the relationship, while an initial condition such as $A(0)=A_0$ would be needed to identify a particular solution. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "An alternating series converges if terms decrease in magnitude toward 0."
   - "The alternating harmonic series is a standard example."
+lesson:
+  explanation: |-
+    Start with the key idea: An alternating series changes sign on successive terms, often through a factor $(-1)^n$. The alternating series test guarantees convergence when the positive term magnitudes decrease (eventually) and approach zero. The alternating harmonic series is a standard example. If the conditions fail, the test cannot establish convergence. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Successive positive and negative terms cancel in pairs, leaving a remainder that shrinks as the terms get smaller. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Alternating signs alone do not guarantee convergence. Check decreasing magnitudes and a zero limit. On the AP exam, a typical task is to use the alternating series test to decide convergence. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Determine whether $\\sum_{n=1}^{\\infty}(-1)^{n+1}/n$ converges."
+    solution: |-
+      The term magnitudes are $b_n=1/n$. They decrease as $n$ increases and have limit zero. Thus the alternating series test shows that $\sum(-1)^{n+1}/n$ converges. The positive harmonic series diverges, so this example also shows how alternating signs can create convergence through cancellation. The test proves convergence but does not say the convergence is absolute. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

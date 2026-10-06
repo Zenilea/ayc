@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Arc length of $y=f(x)$ on $[a,b]$ is $\\int_a^b \\sqrt{1+[f'(x)]^2}\\,dx$."
   - "The curve must be smooth."
+lesson:
+  explanation: |-
+    Start with the key idea: Arc length measures the distance along a smooth curve rather than the straight-line distance between endpoints. For $y=f(x)$, a tiny segment has length approximately $\sqrt{(dx)^2+(dy)^2}$, leading to $\int_a^b\sqrt{1+[f\prime(x)]^2}dx$. For motion, total distance instead accumulates speed over time. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Short straight pieces laid along a curve approximate its length. The slope makes each piece longer than its horizontal width. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not confuse displacement, the endpoint change, with distance along the path. A smooth curve is required for the standard formula. On the AP exam, a typical task is to find the length of a planar curve using a definite integral. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Find the arc length of $y=2x$ from $x=0$ to $x=3$."
+    solution: |-
+      Here $y\prime=2$, so the arc length is $\int_0^3\sqrt{1+2^2}dx=\int_0^3\sqrt5\,dx=3\sqrt5$. The straight line’s constant slope makes the integrand constant. The result is the distance along the line, which is greater than its horizontal change of 3 units. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "The Lagrange error bound gives a maximum error for a Taylor polynomial approximation."
   - "In some cases the alternating series error bound also works."
+lesson:
+  explanation: |-
+    Start with the key idea: The Lagrange error bound limits how far a Taylor polynomial can be from its function on an interval. For degree $n$ centered at $a$, if $|f^{(n+1)}(x)|\le M$ between $a$ and the input, then $|R_n(x)|\le M|x-a|^{n+1}/(n+1)!$. Find a valid maximum derivative bound before substituting. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: The bound treats the largest possible next-derivative size as if it persisted across the whole approximation interval. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Use the next derivative, not the last derivative included in the polynomial, and make sure $M$ bounds it on the full interval. On the AP exam, a typical task is to bound the error of a Taylor polynomial approximation. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Use a degree-1 Maclaurin polynomial for $e^x$ to bound the error at $x=0.5$."
+    solution: |-
+      For degree 1, the Lagrange bound uses the second derivative. Since $f\prime\prime(x)=e^x$, on $[0,0.5]$ we can use $M=e^{0.5}$. Therefore $|R_1(0.5)|\le e^{0.5}(0.5)^2/2! = e^{0.5}/8$, about 0.206. This is a guaranteed maximum error, not an estimate of the actual signed error.
 videos: []
 practice:
   official:

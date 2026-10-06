@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Volume is $\\int_a^b A(x)\\,dx$, where $A$ is the cross-section area."
   - "Use the square or rectangle area formula for $A(x)$."
+lesson:
+  explanation: |-
+    Start with the key idea: squares and rectangles: A solid with known cross sections can be measured by summing thin slabs. If the cross-sectional area perpendicular to the $x$-axis is $A(x)$, its volume is $\int_a^b A(x)dx$. Find the side or base length from the region first, then use the square or rectangle area formula. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A loaf cut into thin slices has volume equal to the accumulated areas of its slices times their small thicknesses. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: The base length is not automatically the cross-sectional area. Apply the stated shape formula before integrating. On the AP exam, a typical task is to find volumes of solids with square or rectangular cross sections. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "The base of a solid is $0\\le y\\le x$ for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. Find the volume."
+    solution: |-
+      At a fixed $x$, the square’s side is the vertical base length $x-0=x$. Its area is $A(x)=x^2$. Integrate these areas across the base: $V=\int_0^2x^2dx=[x^3/3]_0^2=8/3$. The result is in cubic units if $x$ and $y$ are measured in length units. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

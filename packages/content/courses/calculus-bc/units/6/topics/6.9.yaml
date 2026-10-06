@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Substitution of variables is a technique for finding antiderivatives."
   - "For definite integrals, change the limits to match the new variable."
+lesson:
+  explanation: |-
+    Start with the key idea: Substitution reverses the chain rule. Let $u$ represent an inner expression, then replace its differential using $du=u\prime(x)dx$. This is useful when the derivative of the inner expression is also present, perhaps up to a constant. For a definite integral, change bounds to match $u$ or return to the original variable. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Renaming a complicated inner expression makes the integral resemble a familiar one. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not mix bounds in $x$ with an integral in $u$; the variable and limits must match. On the AP exam, a typical task is to find indefinite and definite integrals using u-substitution. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Evaluate $\\int_0^1 2x(x^2+1)^3dx$."
+    solution: |-
+      Set $u=x^2+1$, so $du=2x dx$. The bounds become $u=1$ at $x=0$ and $u=2$ at $x=1$. The integral is $\int_1^2u^3du=[u^4/4]_1^2=(16-1)/4=15/4$. Changing the bounds lets the whole calculation stay in the new variable. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

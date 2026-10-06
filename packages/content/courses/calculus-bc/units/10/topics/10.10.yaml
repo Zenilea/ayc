@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "For an alternating series passing the test, the error of a partial sum is at most the first omitted term."
   - "This bound applies only when the alternating series test conditions hold."
+lesson:
+  explanation: |-
+    Start with the key idea: For a convergent alternating series with decreasing term magnitudes approaching zero, the alternating-series error after a partial sum is no larger than the first omitted term. If you want a guaranteed tolerance, choose enough terms so that this next magnitude is below the tolerance. The bound applies only when the test conditions hold. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: The unadded tail is trapped between the current partial sum and the next one, so its size is at most the next step. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Use the first omitted term, not the last included one, and confirm the alternating-series conditions. On the AP exam, a typical task is to approximate the sum of a convergent alternating series and bound the error. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "For $\\sum_{n=1}^{\\infty}(-1)^{n+1}/n^2$, how many terms guarantee error below $0.01$?"
+    solution: |-
+      The magnitudes $1/n^2$ decrease to zero, so the alternating-series error bound applies. After $N$ terms, the error is at most the first omitted term, $1/(N+1)^2$. Require $1/(N+1)^2<0.01$, which means $(N+1)^2>100$, so $N+1>10$. The smallest integer choice is $N=10$. Then the error is at most $1/121<0.01$.
 videos: []
 practice:
   official:

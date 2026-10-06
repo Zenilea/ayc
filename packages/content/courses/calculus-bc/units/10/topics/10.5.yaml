@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "The harmonic series $\\sum \\frac{1}{n}$ diverges."
   - "A p-series $\\sum \\frac{1}{n^p}$ converges when $p>1$."
+lesson:
+  explanation: |-
+    Start with the key idea: A p-series has terms $1/n^p$. It converges when $p>1$ and diverges when $p\le1$. The harmonic series is the boundary case $p=1$ and diverges, even though its terms approach zero. This familiar family is a useful benchmark for comparing more complicated positive series. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: If each term is a share of a unit, the harmonic series keeps adding enough total to grow without bound, despite shrinking shares. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Do not assume a faster-looking denominator guarantees convergence; identify the power and compare it with the threshold 1. On the AP exam, a typical task is to determine convergence of harmonic series and p-series. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Determine whether $\\sum_{n=1}^{\\infty}1/n^{3/2}$ converges."
+    solution: |-
+      This is a p-series with $p=3/2$. Since $3/2>1$, the p-series rule says it converges. The terms do approach zero, but that fact alone would not decide the question; the exponent threshold is what gives the result. By contrast, at $p=1$ the harmonic series diverges. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

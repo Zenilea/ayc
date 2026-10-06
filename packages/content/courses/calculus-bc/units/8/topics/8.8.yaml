@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Write the cross-section area in terms of the base length, then integrate."
   - "Triangle and semicircle area formulas give $A(x)$."
+lesson:
+  explanation: |-
+    Start with the key idea: triangles and semicircles: For cross-sectional solids, first express the given base length as a function of position. Then apply the shape’s area formula: a triangle uses one half base times height, while a semicircle with diameter $d$ has area $\pi d^2/8$. Integrate the area across the interval to accumulate volume. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: Every cross section is a thin slice. Its shape determines its area, just as the silhouette determines each slice of a loaf. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: For semicircles, the given base may be the diameter, not the radius. Convert before squaring. On the AP exam, a typical task is to find volumes of solids with triangular or semicircular cross sections. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "The base region has vertical length $x$ for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are semicircles with that length as diameter. Find the volume."
+    solution: |-
+      At position $x$, the diameter is $d=x$, so the semicircle area is $A(x)=\frac12\pi(d/2)^2=\pi x^2/8$. Integrate: $V=\int_0^2\pi x^2/8\,dx=\pi/8[ x^3/3]_0^2=\pi/3$. The diameter-to-radius conversion is essential. Volume is measured in cubic units. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

@@ -8,6 +8,17 @@ keyIdeas:
   - "\"Rate proportional to the quantity\" gives $\\frac{dy}{dt}=ky$."
   - "Its solution is $y=y_0e^{kt}$."
   - "Applications include motion along a line and exponential growth and decay."
+lesson:
+  explanation: |-
+    Start with the key idea: When the rate is proportional to the current quantity, the model is $dy/dt=ky$, with solution $y=y_0e^{kt}$. Positive $k$ gives growth and negative $k$ gives decay. Interpret $k$ and $t$ units so the exponent is dimensionless. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A balance earning a fixed percentage on its current amount grows by a changing number of units over time. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: A constant proportional rate means a constant relative rate, not a constant amount added per time unit. On the AP exam, a typical task is to interpret the meaning of a differential equation in context. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "A culture starts with 200 cells and grows proportionally with $k=0.3$ per hour. Find the model and amount after 2 hours."
+    solution: |-
+      The model is $P\prime=0.3P$ and $P(0)=200$, so $P(t)=200e^{0.3t}$. At 2 hours, $P(2)=200e^{0.6}\approx364.4$ cells. The exponent is dimensionless because 0.3 has units per hour and time is in hours. The model predicts about 364 cells after two hours. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "An initial condition selects one particular solution from the family."
   - "Solutions may have domain restrictions."
+lesson:
+  explanation: |-
+    Start with the key idea: An initial condition gives a solution value at a specified input. First obtain the family of solutions, then substitute the condition to determine its constant and select one particular solution. The selected solution is restricted to an interval where its expressions and the original equation are defined. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: A family of curves is a stack; the initial point picks the curve that passes through it. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: Use the given condition to find the constant, then verify both the equation and starting value. On the AP exam, a typical task is to find particular solutions that satisfy given initial conditions. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "Find the solution to $dy/dx=2x$ satisfying $y(1)=4$."
+    solution: |-
+      Integrating gives $y=x^2+C$. Substitute the initial value: $4=1+C$, so $C=3$. The particular solution is $y=x^2+3$. Its derivative is $2x$, and its value at $x=1$ is 4, so it satisfies both the differential equation and initial condition. This follows from the model and answers the requested result. Check that your variables, interval, and units match the question.
 videos: []
 practice:
   official:

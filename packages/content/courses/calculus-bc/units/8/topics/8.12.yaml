@@ -6,6 +6,17 @@ cedUrl: "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
 keyIdeas:
   - "Measure the inner and outer radii from the axis of rotation."
   - "Then integrate $\\pi(R^2-r^2)$."
+lesson:
+  explanation: |-
+    Start with the key idea: For washers around a shifted axis, measure both radii from that axis to the bounding curves. The outer radius reaches the farther curve; the inner radius reaches the nearer curve. Use $\pi(R^2-r^2)$ for each cross-sectional area, then integrate across slices perpendicular to the axis. Before calculating, identify what each symbol measures and what the question asks you to find. Keep the given interval, sign, or condition beside your work, since it controls which rule applies. Write an equation for the relationship before simplifying it, so each step can be traced back to the topic's definition.
+
+    A useful picture is this: For each thin slice, imagine drawing two radii from the rotation line. The ring occupies the space between them. Use the picture to interpret the result, then check it with a derivative, units, endpoint behavior, or a sign test when that check fits the problem. A calculation can be algebraically neat and still answer the wrong question if its meaning is not checked.
+
+    One mistake to watch for: “Outer” and “inner” refer to distance from the axis, not necessarily the larger and smaller function values. On the AP exam, a typical task is to find volumes of washer-shaped solids revolved about other horizontal or vertical lines. Show the setup that supports your choice, carry the calculation carefully, and state what your result means. If the question gives a context, include units and connect the answer to that context.
+  example:
+    prompt: "The region between $y=0$ and $y=x$ on $0\\le x\\le1$ is revolved about $y=2$. Set up and evaluate the volume."
+    solution: |-
+      The axis is above the region. The farther boundary $y=0$ is 2 units from the axis, so $R=2$. The nearer boundary $y=x$ is $2-x$ units away, so $r=2-x$. Then $V=\pi\int_0^1[4-(2-x)^2]dx=\pi\int_0^1(4x-x^2)dx=5\pi/3$. These are distances to the axis, which keeps both radii positive.
 videos: []
 practice:
   official:
