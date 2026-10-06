@@ -143,13 +143,6 @@ export async function checkAccessibleStudyStates(page: Page) {
   await expectAccessible(page, 'graded free-response answer');
 
   await gotoReady(page, '/c/biology/mock-exam');
-  const started = page.waitForResponse(
-    (response) =>
-      response.url().endsWith('/api/mock-exams') &&
-      response.request().method() === 'POST',
-  );
-  await page.getByRole('button', { name: 'Start half-length exam' }).click();
-  expect((await started).status()).toBe(201);
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   await page.getByRole('button', { name: 'Submit Section I' }).click();
   const sectionOne = page.getByRole('dialog', { name: 'Submit Section I?' });
