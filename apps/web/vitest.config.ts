@@ -11,9 +11,13 @@ export default defineConfig({
   },
   test: {
     include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
+    globalSetup: ['../../packages/db/test/web-vitest-setup.ts'],
+    setupFiles: ['./test/use-db-template.ts'],
     // Route tests exercise the database, which must never be the real one.
     env: { AYC_DATA_DIR: 'memory' },
-    // Keep parallel PGlite startup within the web worker's five-second test budget.
-    maxWorkers: 4,
+    // PGlite starts from one migrated snapshot; two workers also match CI's CPU budget.
+    maxWorkers: 2,
+    // Leave room for PGlite startup on slower CI hardware after avoiding repeat migrations.
+    testTimeout: 15_000,
   },
 });

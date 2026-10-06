@@ -144,9 +144,11 @@ describe('finishMockExam', () => {
     });
     await saveMockExamAnswer(user.id, exam.id, question.id, wrongAnswer);
 
+    const realReviewAnAttempt = reviewQueue.reviewAnAttempt;
     const reviewSpy = vi
       .spyOn(reviewQueue, 'reviewAnAttempt')
-      .mockImplementationOnce(async (input) => {
+      .mockImplementation(async (input) => {
+        if (input.userId !== user.id) return realReviewAnAttempt(input);
         await input.db!.execute(sql`select * from forced_review_failure`);
         return 'ignored';
       });
@@ -165,7 +167,9 @@ describe('finishMockExam', () => {
         started: 1,
         mastered: 0,
       });
-      expect(reviewSpy).toHaveBeenCalledOnce();
+      expect(
+        reviewSpy.mock.calls.filter(([input]) => input.userId === user.id),
+      ).toHaveLength(1);
     } finally {
       reviewSpy.mockRestore();
     }

@@ -5,6 +5,7 @@ import {
   rm,
   stat,
   writeFile,
+  readFile,
   chmod,
 } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -32,9 +33,16 @@ export async function getDb(): Promise<AycDb> {
     const dataDir =
       dataSetting === 'memory' ? undefined : path.join(dataSetting, 'pg');
     if (dataDir) await mkdir(dataDir, { recursive: true });
-    const client = new PGlite(dataDir);
+    const testTemplate = process.env.AYC_TEST_DB_TEMPLATE;
+    const client = testTemplate
+      ? new PGlite({
+          loadDataDir: new Blob([new Uint8Array(await readFile(testTemplate))]),
+        })
+      : new PGlite(dataDir);
     const db = drizzle(client, { schema });
-    const ready = drizzleMigrate(db, { migrationsFolder });
+    const ready = testTemplate
+      ? Promise.resolve()
+      : drizzleMigrate(db, { migrationsFolder });
     globalDb.__aycDb = { client, db, ready };
   }
   await globalDb.__aycDb.ready;
