@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getTopics, loadCourses } from '@ayc/content';
+import { getTopic, getTopics, loadCourses } from '@ayc/content';
 import {
   attemptsPerDay,
   ensureUser,
@@ -34,6 +34,11 @@ export default async function HomePage() {
     latestWrongAttempts(user.id),
   ]);
   const latest = recent[0];
+  const latestCourse = courses.find((course) => course.slug === latest?.course);
+  const latestTopic =
+    latest && latestCourse
+      ? await getTopic(latestCourse, latest.topicId)
+      : undefined;
   const streak = summarizeStreak(daily, localDayKey(now));
   const started = await Promise.all(
     courses.map((course) => startedTopicIds(user.id, course.slug)),
@@ -115,7 +120,11 @@ export default async function HomePage() {
                     ?.title ?? latest.course}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold">
-                  Topic {latest.topicId}
+                  {latestTopic?.title ?? `Topic ${latest.topicId}`}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {latestCourse?.title ?? latest.course} · answered{' '}
+                  {timeAgo(latest.lastAnsweredAt)}
                 </p>
               </div>
               <Button
@@ -268,4 +277,15 @@ function PlanItem({
       </Link>
     </li>
   );
+}
+
+function timeAgo(when: Date): string {
+  const seconds = Math.max(0, Math.round((Date.now() - when.getTime()) / 1000));
+  if (seconds < 90) return 'just now';
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? '' : 's'} ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+  const days = Math.round(hours / 24);
+  return `${days} day${days === 1 ? '' : 's'} ago`;
 }

@@ -163,6 +163,11 @@ export default async function MistakesPage({
                     .map((topic) => (
                       <details
                         key={topic.topicId}
+                        open={
+                          page === 1 &&
+                          topic.course === pageTopics[0]?.course &&
+                          topic.topicId === pageTopics[0]?.topicId
+                        }
                         className="rounded-panel border border-line bg-paper p-4"
                       >
                         <summary className="min-h-11 cursor-pointer py-2 font-display text-lg font-bold">

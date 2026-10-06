@@ -369,7 +369,9 @@ test('the home page offers a real place to resume instead of a promise', async (
   );
 
   await page.goto('/');
-  const resume = page.locator('section[aria-labelledby="continue-title"]');
+  const resume = page.getByRole('region', {
+    name: 'Continue where you left off',
+  });
   await expect(
     resume.getByRole('link', { name: /Keep practising/ }),
   ).toBeVisible();

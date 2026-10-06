@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { saveAfter } from './helpers';
 
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'layouts@e2e.test' } });
@@ -31,12 +33,10 @@ test('biology 1.1 has a lesson and a concealed worked solution', async ({
   await expect(
     page.getByRole('heading', { name: 'Worked example' }),
   ).toBeVisible();
-  const solution = page.getByText(
-    /Hydrogen bonds create cohesion between water molecules/,
-  );
-  await expect(solution).not.toBeVisible();
+  const solutionParagraphs = page.locator('details').locator('p');
+  await expect(solutionParagraphs.first()).toBeHidden();
   await page.getByText('Show solution').click();
-  await expect(solution).toBeVisible();
+  await expect(solutionParagraphs.first()).toBeVisible();
 });
 
 test('Physics 1 topic 3.3 shows solution paragraphs without mobile overflow', async ({
@@ -93,11 +93,35 @@ test('mobile header keeps navigation and search on one row', async ({
 test('a saved correct answer raises the course card mastery ring', async ({
   page,
 }) => {
+  const raw = await readFile(
+    path.join(
+      process.cwd(),
+      '../../packages/content/questions/biology/1.1.json',
+    ),
+    'utf8',
+  );
+  const question = (
+    JSON.parse(raw) as {
+      kind: string;
+      answer?: string;
+      options?: { key: string }[];
+    }[]
+  ).find((item) => item.kind === 'mcq');
+  if (!question?.answer || !question.options)
+    throw new Error('Biology 1.1 needs a keyed MCQ for the mastery test.');
+  const correctIndex = question.options.findIndex(
+    (option) => option.key === question.answer,
+  );
+  expect(correctIndex).toBeGreaterThanOrEqual(0);
+
   await page.goto('/c/biology/u/1/t/1.1/practice');
-  const correctAnswer = page.getByRole('radio', {
-    name: /D Water has high specific heat because hydrogen bonds absorb energy/,
-  });
-  await saveAfter(page, () => correctAnswer.check());
+  const firstQuestion = page.locator('article').first();
+  await saveAfter(page, () =>
+    firstQuestion
+      .getByRole('radio')
+      .nth(correctIndex ?? 0)
+      .check(),
+  );
   await page.goto('/');
   await expect(
     page.getByRole('img', { name: /AP Biology mastery: [1-9]\d*%/ }),

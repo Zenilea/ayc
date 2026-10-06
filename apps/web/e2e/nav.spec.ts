@@ -18,11 +18,32 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
   await expect(page.locator('#courses a')).toHaveCount(4);
   await expect(page.getByText(disclaimer)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Due today' })).toBeVisible();
+  await expect(
+    page.getByRole('link', {
+      name: 'AP Psychology, 0% mastery, 5 units',
+      exact: true,
+    }),
+  ).toHaveCount(1);
+  await expect(
+    page.getByRole('link', { name: 'AP Psychology flashcards', exact: true }),
+  ).toHaveCount(1);
+  await expect(
+    page.getByRole('link', {
+      name: /Interaction of Heredity and Environment AP Psychology/,
+    }),
+  ).toHaveCount(1);
 });
 
 test('walks from home through psychology to practice', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /AP Psychology/ }).click();
+  const psychologyCard = page
+    .getByRole('region', { name: 'Your courses' })
+    .getByRole('link', {
+      name: 'AP Psychology, 0% mastery, 5 units',
+      exact: true,
+    });
+  await expect(psychologyCard).toHaveCount(1);
+  await psychologyCard.click();
   await page
     .getByRole('link', { name: /Unit 1 Biological Bases of Behavior/ })
     .click();
@@ -83,7 +104,7 @@ test('supports reduced motion for progress rings', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(
-    page.locator('[role="img"][aria-label*="progress"]').first(),
+    page.locator('[role="img"][aria-label*="mastery"]').first(),
   ).toHaveAttribute('data-reduced-motion', 'true');
 });
 

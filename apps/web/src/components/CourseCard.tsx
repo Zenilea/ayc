@@ -24,6 +24,7 @@ export function CourseCard({
     >
       <Link
         href={`/c/${course.slug}`}
+        aria-label={`${course.title}, ${mastery}% mastery, ${course.units.length} units`}
         className="group block h-full overflow-hidden rounded-card border border-line bg-paper shadow-card focus-visible:outline-offset-4"
       >
         <div
