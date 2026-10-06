@@ -7,7 +7,7 @@
     "options": [
       {
         "key": "A",
-        "text": "$ln|y|=x^{2}/2+C$",
+        "text": "$\\ln|y|=x^2/2+C$",
         "rationale": "Correct: Separate dy/y=x dx and integrate both sides."
       },
       {
@@ -17,12 +17,12 @@
       },
       {
         "key": "C",
-        "text": "ln|y|=x+C",
+        "text": "$\\ln|y|=x+C$",
         "rationale": "Not quite: The separated right side integrates to $x^2/2$, not $x$, so this exponent misses half the quadratic term."
       },
       {
         "key": "D",
-        "text": "$y=e^(x/2)+C$",
+        "text": "$y=e^{x^2/2}+C$",
         "rationale": "Not quite: Exponentiating $\\ln|y|=x^2/2+C$ gives $y=Ce^{x^2/2}$, not an added constant outside the exponential."
       }
     ],
@@ -113,12 +113,12 @@
       },
       {
         "key": "C",
-        "text": "$y^{2}/2=e^x+C$",
+        "text": "$y^2/2=e^x+C$",
         "rationale": "Correct: Separate y $dy=e^x$ dx and integrate."
       },
       {
         "key": "D",
-        "text": "$ln|y|=e^x+C$",
+        "text": "$\\ln|y|=e^x+C$",
         "rationale": "Not quite: Differentiating $\\ln|y|=e^x+C$ gives $y\\prime/y=e^x$, not $y\\prime=e^x/y$."
       }
     ],
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$1/y=x^{2}+C$",
+        "text": "$1/y=x^2+C$",
         "rationale": "Not quite: The separated integral is $-1/y=x^2+C$; using $+1/y$ reverses the sign."
       },
       {
         "key": "B",
-        "text": "$-1/y=x^{2}+C$",
+        "text": "$-1/y=x^2+C$",
         "rationale": "Correct: Separate $y^-2dy=2x$ dx; its integral is $-1/y=x^{2}+C.$"
       },
       {
         "key": "C",
-        "text": "$ln|y|=x^{2}+C$",
+        "text": "$\\ln|y|=x^2+C$",
         "rationale": "Not quite: Integrating $y^{-2}$ gives $-1/y$, not $\\ln|y|$; the logarithm rule is for $1/y$."
       },
       {
         "key": "D",
-        "text": "$y=2x^{2}+C$",
+        "text": "$y=2x^2+C$",
         "rationale": "Not quite: The equation separates to $-1/y=x^2+C$, so a quadratic expression for $y$ does not satisfy it."
       }
     ],
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.6-q06",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which is the general solution of y'=y sin(x)? Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which is the general solution of $y\\prime=y\\sin x$? Consider solutions on intervals where both sides of the equation are defined.",
     "options": [
       {
         "key": "A",
-        "text": "$y=Ce^(cos$ x)",
+        "text": "$y=Ce^{\\cos x}$",
         "rationale": "Not quite: Integrating sine gives $-\\cos x$, so the antiderivative has the opposite sign."
       },
       {
         "key": "B",
-        "text": "y=C sin(x)",
+        "text": "$y=C\\sin x$",
         "rationale": "Not quite: For $y=C\\sin x$, the derivative is $C\\cos x$ but the right side is $C\\sin^2x$."
       },
       {
         "key": "C",
-        "text": "ln|y|=x sin(x)+C",
+        "text": "$\\ln|y|=x\\sin x+C$",
         "rationale": "Not quite: Since $\\int\\sin x\\,dx=-\\cos x$, the separated equation gives $\\ln|y|=-\\cos x+C$, not $x\\sin x+C$."
       },
       {
         "key": "D",
-        "text": "$y=Ce^(-cos$ x)",
-        "rationale": "Correct: Integrate dy/y=sin(x)dx to obtain ln|y|=-cos(x)+C."
+        "text": "$y=Ce^{-\\cos x}$",
+        "rationale": "Correct: Integrating $dy/y=\\sin x\\,dx$ gives $\\ln|y|=-\\cos x+C$."
       }
     ],
     "answer": "D",
@@ -199,22 +199,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$y^{2}/2=x+C$",
+        "text": "$y^2/2=x+C$",
         "rationale": "Not quite: Multiplying by $y$ gives $y\\,dy=dx/x$, whose integral is $y^2/2=\\ln|x|+C$."
       },
       {
         "key": "B",
-        "text": "$y^{2}/2=ln|x|+C$",
+        "text": "$y^2/2=\\ln|x|+C$",
         "rationale": "Correct: Separate y dy=dx/x and integrate."
       },
       {
         "key": "C",
-        "text": "ln|y|=ln|x|+C",
+        "text": "$\\ln|y|=\\ln|x|+C$",
         "rationale": "Not quite: Integrating $y\\,dy$ gives $y^2/2$; only the right side integrates to $\\ln|x|$."
       },
       {
         "key": "D",
-        "text": "y=ln|x|+C",
+        "text": "$y=\\ln|x|+C$",
         "rationale": "Not quite: The left integral is $\\int y\\,dy=y^2/2$, so $y=\\ln|x|+C$ loses the dependent-variable factor."
       }
     ],
@@ -231,22 +231,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$arctan(y)=x^{2}+C$",
-        "rationale": "Correct: Separate $dy/(1+y^{2})=2x$ dx; integrating gives $arctan(y)=x^{2}+C.$"
+        "text": "$\\arctan(y)=x^2+C$",
+        "rationale": "Correct: Separate $dy/(1+y^2)=2x\\,dx$; integrating gives $\\arctan(y)=x^2+C$."
       },
       {
         "key": "B",
-        "text": "$ln(1+y^{2})=x^{2}+C$",
+        "text": "$\\ln(1+y^2)=x^2+C$",
         "rationale": "Not quite: Dividing by $1+y^2$ gives $\\arctan y=x^2+C$; the logarithm does not integrate that left side."
       },
       {
         "key": "C",
-        "text": "arctan(y)=2x+C",
+        "text": "$\\arctan(y)=2x+C$",
         "rationale": "Not quite: Integrating the right side $2x$ gives $x^2$, not $2x$, so the proposed relation has derivative 2."
       },
       {
         "key": "D",
-        "text": "$y^{2}=x^{2}+C$",
+        "text": "$y^2=x^2+C$",
         "rationale": "Not quite: The separated left side integrates to $\\arctan y$, not $y^2/2$; the nonlinear factor changes the solution form."
       }
     ],
