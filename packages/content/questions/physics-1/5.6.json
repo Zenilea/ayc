@@ -137,12 +137,12 @@
       {
         "key": "B",
         "text": "1.0 rad/s$^2$",
-        "rationale": "Not quite: 33 rad/s squared ignores the lever arm; the torque is radius times force, not just force."
+        "rationale": "Not quite: Using $0.030$ m for the radius gives $\\tau=(0.030)(20)=0.60$ N m and $\\alpha=0.60/0.60=1.0$ rad/s squared."
       },
       {
         "key": "C",
-        "text": "100 rad/s$^2$",
-        "rationale": "Not quite: This multiplies the torque by $r$ twice or divides by $r$, instead of using $\\tau=rF$ once."
+        "text": "111 rad/s$^2$",
+        "rationale": "Not quite: Using $\\alpha=F/(Ir)$ gives $20/(0.60\\times0.30)=111$ rad/s squared."
       },
       {
         "key": "D",
@@ -262,10 +262,10 @@
         "criterion": "(a) Calculates $\\tau=rF=(0.50)(16)=8.0$ N·m.",
         "scoringNotes": {
           "acceptable": [
-            "The tangential pull gives $\\tau=(0.50)(16)=8.0\\,\\text{N·m}$."
+            "A tangential 16 N pull at 0.50 m gives the wheel an $8.0\\,\\text{N·m}$ moment."
           ],
           "unacceptable": [
-            "I use the wheel’s diameter, 1.0 m, as the radius and get $16\\,\\text{N·m}$."
+            "$\\tau=(1.0\\,\\text{m})(16\\,\\text{N})=16\\,\\text{N·m}$."
           ]
         }
       },
@@ -274,10 +274,10 @@
         "criterion": "(b) Uses $\\alpha=\\tau/I=8.0/0.80=10$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "Angular acceleration is $\\alpha=8.0/0.80=10\\,\\text{rad/s}^2$."
+            "$\\alpha=\\frac{8.0\\,\\text{N·m}}{0.80\\,\\text{kg·m}^2}=10\\,\\text{rad/s}^2$."
           ],
           "unacceptable": [
-            "I multiply inertia by torque and get $6.4\\,\\text{kg·m}^2\\text{N·m}$; solve $\\tau=I\\alpha$ by dividing."
+            "$I\\tau=(0.80)(8.0)=6.4\\,\\text{kg·m}^2\\text{N·m}$."
           ]
         }
       },
@@ -286,10 +286,10 @@
         "criterion": "(c) From rest, calculates $\\omega=\\alpha t=(10)(3.0)=30$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "From rest, $\\omega=(10)(3.0)=30\\,\\text{rad/s}$ after the pull."
+            "$\\omega_f=0+(10\\,\\text{rad/s}^2)(3.0\\,\\text{s})=30\\,\\text{rad/s}$."
           ],
           "unacceptable": [
-            "I use the 3.0 s duration as angular displacement and report $3.0\\,\\text{rad/s}$; angular acceleration changes angular velocity."
+            "$\\omega_f=3.0\\,\\text{rad/s}$ after 3.0 s."
           ]
         }
       }
@@ -308,10 +308,10 @@
         "criterion": "(a) Block: $mg-T=ma$; pulley: $TR=I\\alpha$ with $\\alpha=a/R$.",
         "scoringNotes": {
           "acceptable": [
-            "For the block, $mg-T=ma$; for the pulley, $TR=I\\alpha$, and no slip means $a=\\alpha R$."
+            "$a=g-\\frac{T}{m}$; $\\alpha=\\frac{TR}{I}$; no slip gives $a=\\alpha R$."
           ],
           "unacceptable": [
-            "I set $T=mg=10\\,\\text{N}$ while the block accelerates, leaving zero net force and no torque to spin the pulley."
+            "$T=mg=(1)(10)=10\\,\\text{N}$."
           ]
         }
       },
@@ -320,10 +320,10 @@
         "criterion": "(b) $T=(I/R^2)a=4a$, so $10=(1+4)a$ and $a=2.0$ m/s².",
         "scoringNotes": {
           "acceptable": [
-            "Using $\\alpha=a/R$ gives $T=(I/R^2)a=4a$. Then $10-4a=a$, so $a=2.0\\,\\text{m/s}^2$ downward."
+            "$T=\\frac{I}{R^2}a=4a$; $10-4a=a$, so $a=2.0\\,\\text{m/s}^2$ downward."
           ],
           "unacceptable": [
-            "I use $mg=(m-I/R^2)a$ and get $a=10/(1-4)=-3.33\\,\\text{m/s}^2$; pulley inertia adds resistance instead of subtracting mass."
+            "$10=(1-4)a$, so $a=-3.33\\,\\text{m/s}^2$."
           ]
         }
       },
@@ -332,10 +332,10 @@
         "criterion": "(c) $T=m(g-a)=8.0$ N and $\\alpha=a/R=20$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "Then $T=10-(1)(2)=8.0\\,\\text{N}$ and $\\alpha=2.0/0.10=20\\,\\text{rad/s}^2$."
+            "The block equation gives $T=8.0\\,\\text{N}$; the pulley reaches $20\\,\\text{rad/s}^2$ under the no-slip condition."
           ],
           "unacceptable": [
-            "I set tension equal to weight and give $T=10\\,\\text{N}$ and $\\alpha=25\\,\\text{rad/s}^2$ from $TR/I$; the block’s acceleration means $T<mg$."
+            "$T=10\\,\\text{N}$, $\\alpha=\\frac{(10)(0.20)}{0.08}=25\\,\\text{rad/s}^2$."
           ]
         }
       },
@@ -344,10 +344,10 @@
         "criterion": "(c) Explains that the block accelerates downward, so net force is downward and $T<mg$.",
         "scoringNotes": {
           "acceptable": [
-            "The block accelerates down, so its net force is down: $mg-T=ma>0$, which requires $T<mg$."
+            "The hanging mass speeds up downward, so its weight exceeds the string tension."
           ],
           "unacceptable": [
-            "I claim $T>mg$ while the block accelerates downward; then $mg-T$ would point up, contradicting the observed acceleration."
+            "$T>mg$ while $a$ is downward."
           ]
         }
       }
