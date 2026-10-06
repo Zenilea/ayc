@@ -37,9 +37,10 @@ lesson:
       For profit $P(q)=-q^2+12q-20$ thousand dollars on $0\le q\le10$, $P'(q)=-2q+12$ vanishes at $q=6$, and $P''=-2$ gives a local maximum. Comparing $P(0)=-20$, $P(6)=16$, and $P(10)=0$ confirms the absolute maximum.
 
       A local maximum is not automatically the answer when the allowed domain is larger or bounded. AP asks you to state the amount and where it occurs, with units or contextual labels. Do not stop at the critical input; evaluate the objective and verify the requested interpretation. Report the optimized input and output with their meanings, not only the coordinate where the derivative vanishes. If the model includes a closed domain, evaluate its endpoints even when the interior derivative test succeeds.
-  example:
-    prompt: "Profit is $P(q)=-q^2+12q-20$ thousand dollars for $0\\\\le q\\\\le10$. Find and interpret the maximum profit."
-    solution: |-
-      Differentiate: $P'(q)=-2q+12$, so the critical input is $q=6$, which is allowed. The second derivative $P''(q)=-2$ shows a local maximum. Check the closed-interval candidates: $P(0)=-20$, $P(6)=16$, and $P(10)=0$. Thus the absolute maximum is 16 thousand dollars, or 16,000 dollars, when 6 units are produced. The endpoint comparison confirms it is absolute on the stated domain.
 
-      The production level and profit both lie within the model's stated interpretation.
+      A derivative test establishes local behavior, while endpoint comparison establishes the absolute result on a closed domain. Keep the quantity's scale in view: a value in thousands of dollars must be converted if the question requests dollars.
+  example:
+    prompt: "Profit is $P(q)=-q^2+12q-20$ thousand dollars for $0\\le q\\le10$. Find and interpret the maximum profit."
+    solution: |-
+      Profit is measured in thousands of dollars, so keep that scale during comparison and convert the winning value afterward.
+      Differentiate: $P'(q)=-2q+12$, so the critical input is $q=6$, which is allowed. The second derivative $P''(q)=-2$ shows a local maximum. Check the closed-interval candidates: $P(0)=-20$, $P(6)=16$, and $P(10)=0$. Thus the absolute maximum is 16 thousand dollars, or 16,000 dollars, when 6 units are produced. The endpoint comparison confirms it is absolute on the stated domain.

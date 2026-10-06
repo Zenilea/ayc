@@ -37,9 +37,9 @@ lesson:
       For $f(x)=1/(x-2)$, approaching from the left makes the denominator negative and close to zero, so $f(x)\to-\infty$. From the right, $f(x)\to+\infty$. The side determines the sign.
 
       Do not combine opposite one-sided behaviors into one signed two-sided infinite limit. AP questions ask for the direction and sign of unbounded behavior and the resulting asymptote. Check denominator signs on both sides; merely finding a zero denominator locates a candidate, while one-sided analysis establishes what the function does there. The asymptote is the vertical line $x=c$, while the infinite limit describes function values near it. For a reciprocal factor, inspect whether its sign changes across the zero; an even power may instead have the same sign on both sides.
+
+      A denominator with an odd power of $(x-c)$ changes sign at $c$, while an even power keeps its sign on both sides. This quick sign check predicts whether a reciprocal tends toward opposite infinities or the same one.
   example:
     prompt: "For $f(x)=\\frac{1}{x-2}$, find the left- and right-hand limits as $x\\to2$ and state the vertical asymptote."
     solution: |-
-      As $x\to2^-$, the denominator $x-2$ is negative and approaches zero, so $1/(x-2)\to-\infty$. As $x\to2^+$, the denominator is positive and approaches zero, so $1/(x-2)\to+\infty$. Therefore $x=2$ is a vertical asymptote. Since the one-sided signs differ, there is no single two-sided limit equal to one signed infinity. The denominator's sign on each side gives the result.
-
-      The magnitude grows without bound on both sides.
+      As $x\to2^-$, the denominator $x-2$ is negative and approaches zero, so its reciprocal decreases without bound: the left-hand limit is $-\infty$. As $x\to2^+$, the denominator is positive and approaches zero, so the reciprocal increases without bound: the right-hand limit is $+\infty$. Thus $x=2$ is a vertical asymptote. The two-sided behavior has opposite signs, so there is no single signed infinite limit.

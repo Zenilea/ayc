@@ -37,11 +37,10 @@ lesson:
       For $f(x)=x^2$ on $[1,3]$, continuity and differentiability hold. The secant slope is $(9-1)/(3-1)=4$. Since $f'(x)=2x$, the guaranteed point solves $2c=4$, so $c=2$.
 
       Do not omit either hypothesis or put $c$ at an endpoint. AP prompts commonly ask you to justify existence or solve for a guaranteed value. Check continuity across the closed interval and differentiability at every interior point before citing the theorem. A hole inside $[a,b]$ can break continuity, and a corner inside $(a,b)$ can break differentiability. The interval must have positive length, so take $a<b$. The point $c$ is guaranteed to lie strictly between the endpoints, even when a matching slope occurs elsewhere too.
+
+      The hypotheses apply to the original function on the whole interval, not merely at the endpoints. A discontinuity inside $[a,b]$ or a nondifferentiable point inside $(a,b)$ prevents this theorem from guaranteeing a matching tangent slope.
   example:
     prompt: "Apply the Mean Value Theorem to $f(x)=x^2$ on $[1,3]$ and find the guaranteed value of $c$."
     solution: |-
+      Before solving for $c$, verify continuity on the closed interval and differentiability on its open interior.
       The polynomial is continuous on $[1,3]$ and differentiable on $(1,3)$, so the MVT applies. Its secant slope is $\frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}=4$. Since $f'(x)=2x$, set $2c=4$ to obtain $c=2$, which lies in $(1,3)$. At that point the tangent slope equals the average rate over the full interval.
-
-      Solving locates one guaranteed point in the open interval, not at either endpoint.
-
-      The point is interior, as required by the theorem's conclusion.

@@ -39,11 +39,10 @@ lesson:
       For $h(x)=\sin x+e^x-\ln x$, termwise differentiation gives $h'(x)=\cos x+e^x-1/x$, with original domain $x>0$. Some limit quotients also match these derivative definitions.
 
       The minus sign in the cosine rule is easy to lose, and $(\ln x)'$ is not defined at $x=0$. AP prompts ask for derivatives, domains, or recognition of a derivative limit. Check the input domain before applying a rule and include a chain-rule factor if the trigonometric or exponential input is not just $x$. For radians, the sine and cosine derivative rules hold without an extra conversion factor. The logarithm rule is valid only for positive $x$ as written; derivatives of logarithms of absolute values have a different domain statement.
+
+      The limit definitions behind these rules depend on radians; with degree inputs a constant factor of $\pi/180$ appears. The derivative of $\ln|x|$ is also $1/x$, but its domain excludes zero and includes negative inputs.
   example:
-    prompt: "Differentiate $h(x)=\\\\sin x+e^x-\\\\ln x$ and state the domain on which the original function is defined."
+    prompt: "Differentiate $h(x)=\\sin x+e^x-\\ln x$ and state the domain on which the original function is defined."
     solution: |-
-      Differentiate each term: $(\sin x)'=\cos x$, $(e^x)'=e^x$, and $(-\ln x)'=-1/x$. Thus $h'(x)=\cos x+e^x-1/x$. Since $\ln x$ requires $x>0$, the original function and derivative are considered on $(0,\infty)$. The cosine derivative's negative sign is irrelevant here because the original trigonometric term is sine. The logarithm also restricts the original function's domain.
-
-      For positive $x$, all four displayed terms are defined.
-
-      The domain follows from the original logarithm, not merely from inspecting the final derivative expression.
+      Preserve the original domain while differentiating: the logarithm requires positive inputs, though sine and the exponential accept all real numbers.
+      Differentiate term by term: $(\sin x)'=\cos x$, $(e^x)'=e^x$, and $(-\ln x)'=-1/x$. Thus $h'(x)=\cos x+e^x-1/x$. The original logarithm requires $x>0$, so the function and derivative have domain $(0,\infty)$. Differentiating does not restore inputs excluded by the original function, and the minus sign comes from the coefficient on $\ln x$.

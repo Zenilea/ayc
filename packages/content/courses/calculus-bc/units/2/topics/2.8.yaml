@@ -37,9 +37,10 @@ lesson:
       For $y=x^2\sin x$, choose $u=x^2$ and $v=\sin x$. Then $y'=2x\sin x+x^2\cos x$. The two terms record the effect of changing the first factor and changing the second.
 
       A frequent error is writing $u'v'$ or differentiating only one factor. AP questions may combine the product rule with the chain rule when one factor is nested. Mark the factors first, then compute each derivative while leaving the other factor unchanged in its corresponding term. If one factor is itself composite, apply the Chain Rule inside its term of the product-rule sum. For $x\sin(x^2)$, the product rule also needs the inner factor $2x$. Each product-rule term retains one original factor, which is why multiplying $u'$ by $v'$ gives the wrong result.
-  example:
-    prompt: "Differentiate $y=x^2\\\\sin x$ using the product rule."
-    solution: |-
-      Let $u=x^2$ and $v=\sin x$. Then $u'=2x$ and $v'=\cos x$. Apply $(uv)'=u'v+uv'$: $y'=2x\sin x+x^2\cos x$. Both terms are necessary because both factors vary with $x$. The product $u'v'$ would omit how each original factor scales the other's change. Evaluate each factor's derivative before combining the two terms. If evaluated at $x=1$, the slope is $2\sin(1)+\cos(1)$.
 
-      The first term comes from changing $x^2$; the second comes from changing sine.
+      The rule follows from expanding $u(x+h)v(x+h)-u(x)v(x)$ and grouping the changes in each factor before taking a limit. It applies wherever both factors are differentiable, including products with several factors by repeated use.
+  example:
+    prompt: "Differentiate $y=x^2\\sin x$ using the product rule."
+    solution: |-
+      Because both factors vary with $x$, differentiate one factor at a time and keep the other factor unchanged in each term.
+      Let $u=x^2$ and $v=\sin x$, so $u'=2x$ and $v'=\cos x$. The product rule gives $y'=u'v+uv'=2x\sin x+x^2\cos x$. The first term accounts for the changing power while sine is held as a factor; the second accounts for changing sine while the power remains. At $x=1$, the slope is $2\sin(1)+\cos(1)$.

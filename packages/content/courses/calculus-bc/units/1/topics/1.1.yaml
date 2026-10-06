@@ -38,9 +38,9 @@ lesson:
       For example, if $s(t)=t^2$, the average velocity from $t=2$ to $t=2+h$ is $[(2+h)^2-4]/h=4+h$. Letting $h$ approach zero gives $s'(2)=4$. Geometrically, each quotient is a secant-line slope, and its limit is the tangent-line slope.
 
       A short interval only estimates the instantaneous rate; it does not equal the limit by definition. On the AP exam, expect a difference quotient, a table of shrinking intervals, or a graph of secants. Identify the input units and output units, and state the limiting rate with units such as meters per second. The quotient's units are output units divided by input units, and the derivative exists only when nearby secant slopes approach one finite value.
+
+      A derivative exists only if left and right secant slopes approach the same finite number. That number is the tangent slope at $(a,f(a))$, so the tangent line is $y-f(a)=f'(a)(x-a)$. This connects rate of change to the local geometry of the curve.
   example:
     prompt: "A cyclist's position is $s(t)=t^2$ meters. Use the difference quotient to find the instantaneous velocity at $t=2$ seconds."
     solution: |-
-      The average velocity from $2$ to $2+h$ is $\frac{s(2+h)-s(2)}{h}=\frac{(2+h)^2-4}{h}$. Expand and simplify: $\frac{4+4h+h^2-4}{h}=4+h$ meters per second, for $h\ne0$. Now take the limit as $h\to0$: $s'(2)=\lim_{h\to0}(4+h)=4$. The instantaneous velocity is $4$ meters per second. The average quotient is defined only for nonzero $h$; the limit describes what its values approach.
-
-      The units check is meters divided by seconds, and a nearby average is not itself the instantaneous rate.
+      The average velocity from $2$ to $2+h$ is $\frac{s(2+h)-s(2)}{h}=\frac{(2+h)^2-4}{h}$. Expanding the numerator gives $\frac{4+4h+h^2-4}{h}=4+h$ meters per second, provided $h\ne0$. The instantaneous velocity is the limit as $h$ approaches zero, so $s'(2)=\lim_{h\to0}(4+h)=4$. This limiting slope describes motion at one instant rather than over a positive time interval. The units are meters per second because position is measured in meters and time in seconds. Thus the cyclist's velocity at $t=2$ is $4$ m/s.

@@ -37,9 +37,9 @@ lesson:
       For $f(x)=(x^2-4)/(x-2)$ when $x\ne2$, cancellation gives $x+2$ nearby, so the needed value is $f(2)=4$. If the one-sided limits disagree, no choice of a single value can make the function continuous.
 
       AP questions may ask for a parameter in a piecewise definition. Calculate the limits from both formulas at the boundary before solving for the parameter, then impose equality with the boundary value. Do not use cancellation to claim the original function already has a value at the excluded input; it supplies the limit used to define a repair. At the boundary, both one-sided limits and the assigned value must agree. Solving a parameter condition means equating the limit of the applicable piece with the assigned boundary value.
+
+      When a parameter appears in one piece, evaluate the two one-sided limits at the boundary as functions of that parameter. Set those expressions equal, then make the defined boundary value equal to their common limit.
   example:
     prompt: "For $x\\ne2$, let $f(x)=\\frac{x^2-4}{x-2}$. Choose $f(2)$ so that $f$ is continuous at $2$."
     solution: |-
-      Factor $x^2-4=(x-2)(x+2)$. For $x\ne2$, the quotient equals $x+2$, so $\lim_{x\to2}f(x)=4$. Continuity requires the function value at the boundary to equal this limit. Therefore define $f(2)=4$. The value repairs the discontinuity because the two-sided limit exists and is finite. A jump would have unequal one-sided limits and could not be repaired by choosing just one function value.
-
-      One value cannot reconcile unequal one-sided limits.
+      Factor $x^2-4=(x-2)(x+2)$. For $x\ne2$, cancellation leaves $f(x)=x+2$, so the two-sided limit at $2$ is $4$. Continuity requires $f(2)$ to exist and equal that limit; choose $f(2)=4$. The repair works because both sides approach the same finite value. If the one-sided limits differed, no single assignment at $x=2$ could make the function continuous. The canceled expression describes nearby inputs, while the new assignment supplies the missing value at the hole.

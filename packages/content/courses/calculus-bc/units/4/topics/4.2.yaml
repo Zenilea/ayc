@@ -37,11 +37,10 @@ lesson:
       If $s(t)=t^2-6t$ meters, then $v(t)=2t-6$ meters per second and $a(t)=2$ meters per second squared. At $t=4$, velocity is $2$ m/s and speed is also $2$ m/s; at an instant with negative velocity, speed would be its positive magnitude.
 
       Do not confuse negative velocity with negative speed, or acceleration direction with motion direction. AP problems may give a position formula, velocity graph, or particle table. Differentiate or read slopes as appropriate, include units, and use velocity's sign to describe direction. If velocity is zero, the particle is instantaneously at rest, though its acceleration may still be nonzero. Positive acceleration means velocity is increasing, not necessarily that the particle is moving in the positive direction.
+
+      Displacement over $[a,b]$ is $s(b)-s(a)$, while total distance depends on the path and may require splitting where velocity changes sign. The integral of speed, not signed velocity, gives total distance traveled.
   example:
-    prompt: "A particle has position $s(t)=t^2-6t$ meters for $t\\\\ge0$. Find velocity, acceleration, and speed at $t=2$ seconds."
+    prompt: "A particle has position $s(t)=t^2-6t$ meters for $t\\ge0$. Find velocity, acceleration, and speed at $t=2$ seconds."
     solution: |-
-      Differentiate position: $v(t)=2t-6$ m/s. Differentiate again: $a(t)=2$ m/s$^2$. At $t=2$, $v(2)=4-6=-2$ m/s, so the particle moves in the negative direction. Speed is the absolute value, $|v(2)|=2$ m/s. Acceleration remains $2$ m/s$^2$. The negative velocity indicates direction; it does not make speed negative.
-
-      Because velocity is negative, speed is its magnitude rather than the signed value.
-
-      The particle is moving toward decreasing position at two meters per second while its velocity is increasing.
+      Velocity retains a sign for direction, while speed takes its absolute value; acceleration is a separate derivative.
+      Differentiate position to get $v(t)=2t-6$ m/s, then differentiate again for $a(t)=2$ m/s$^2$. At $t=2$, velocity is $v(2)=-2$ m/s, so the particle moves in the negative direction. Speed is $|v(2)|=2$ m/s, a nonnegative magnitude. Acceleration is $2$ m/s$^2$, which means velocity is increasing even while position is decreasing at that instant.

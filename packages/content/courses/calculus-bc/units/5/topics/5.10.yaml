@@ -37,9 +37,10 @@ lesson:
       For a rectangle with perimeter 20 meters, $2x+2y=20$ gives $y=10-x$. Its area is $A(x)=x(10-x)$ for $0<x<10$. Then $A'(x)=10-2x=0$ at $x=5$, yielding a square.
 
       The derivative equation alone does not establish the contextual answer: check the domain, endpoints if included, and whether the point is a max or min. AP prompts ask for modeling, calculation, and a sentence interpreting the optimized quantity with units. Define variables before eliminating one, and reject values that violate physical constraints. A physical constraint may restrict the variable further than the algebraic formula's domain. Units provide a final check: an area objective must end in square units, while side lengths remain in linear units.
+
+      If the feasible interval is closed, continuity guarantees an attained optimum. On an open interval, a critical point can give a supremum or infimum without an attained maximum or minimum; check whether boundary shapes are allowed by the context.
   example:
     prompt: "A rectangle has perimeter $20$ meters. Find the dimensions that maximize its area."
     solution: |-
+      Use the perimeter constraint to express one side in terms of the other, leaving area as a single-variable function.
       Let the side lengths be $x$ and $y$ meters. The constraint $2x+2y=20$ gives $y=10-x$, so $A(x)=x(10-x)$ for $0<x<10$. Differentiate: $A'(x)=10-2x$, which vanishes at $x=5$. Since $A''(x)=-2<0$, this is a maximum. Then $y=5$ meters as well, giving maximum area $25$ square meters. The dimensions satisfy the original perimeter and positivity constraints.
-
-      The dimensions are positive and their perimeter is exactly twenty meters.

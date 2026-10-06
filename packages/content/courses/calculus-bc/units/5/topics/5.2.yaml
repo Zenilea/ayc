@@ -38,9 +38,10 @@ lesson:
       On a closed interval, check function values at interior critical numbers and both endpoints. For $f(x)=x^3$ on $[-1,1]$, the candidates are $-1,0,1$ and their values are $-1,0,1$; the endpoints give the absolute extrema.
 
       Do not assume every critical point is a local extremum, or use the theorem when the interval is open or continuity fails. AP questions ask you to state the theorem's conclusion and identify candidates. The EVT guarantees existence, while comparing candidate values determines where the extrema occur. The derivative may be undefined only if the original function value still exists, as required for a critical number. Critical numbers must be in the function's domain; a hole is not a critical point because no function value exists there.
+
+      A local maximum is compared with nearby outputs, while an absolute maximum is compared with the whole domain, so a local maximum need not be absolute.
   example:
     prompt: "For $f(x)=x^3$ on $[-1,1]$, identify its critical number and absolute extrema."
     solution: |-
+      A critical number is only one candidate, so the guaranteed extrema must be found by comparing all candidate values.
       The function is continuous on the closed interval, so the Extreme Value Theorem guarantees an absolute maximum and minimum. Since $f'(x)=3x^2$, the interior critical number is $x=0$. Evaluate all candidates: $f(-1)=-1$, $f(0)=0$, and $f(1)=1$. Thus the absolute minimum is $-1$ at $x=-1$, and the absolute maximum is $1$ at $x=1$. The critical number itself is neither extremum.
-
-      The interval endpoints are included in the comparison.

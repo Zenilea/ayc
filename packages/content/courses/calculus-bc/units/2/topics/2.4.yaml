@@ -37,9 +37,10 @@ lesson:
       For $f(x)=|x|$, the left-hand slope at zero is $-1$ and the right-hand slope is $1$, so $f$ is continuous but not differentiable at zero. The graph meets without a gap, yet its direction changes sharply.
 
       Do not infer a derivative from continuity alone. AP prompts often ask whether a derivative exists and what can be concluded about continuity. Check the two-sided derivative limit or compare one-sided slopes; a discontinuity rules out differentiability, while continuity leaves the derivative question open. At a corner, the left and right secant slopes can approach different limits even when the function has no gap. A vertical tangent has unbounded difference quotients, another way a finite derivative can fail.
+
+      A cusp can also defeat differentiability even though the graph is continuous. The theorem gives a useful one-way test: once a derivative is shown to exist, continuity follows; a failed derivative test does not imply a discontinuity.
   example:
     prompt: "For $f(x)=|x|$, decide whether it is continuous and differentiable at $x=0$. Justify both conclusions."
     solution: |-
-      Since $|x|\to0=f(0)$ as $x\to0$, the function is continuous at zero. For $h>0$, $\frac{|h|-0}{h}=1$; for $h<0$, the quotient is $-1$. The one-sided difference quotients do not agree, so $f'(0)$ does not exist. This example confirms that continuity does not guarantee differentiability. The implication from differentiability to continuity still holds.
-
-      The unequal one-sided slopes prevent the difference quotient from having one limit.
+      Check continuity from the function limit, then use left- and right-hand difference quotients to test differentiability.
+      Since $\lim_{x\to0}|x|=0=f(0)$, the function is continuous at zero. For $h>0$, the difference quotient is $|h|/h=1$; for $h<0$, it is $-1$. The one-sided limits differ, so $f'(0)$ does not exist. This continuous function with a corner shows continuity does not guarantee differentiability, although differentiability always implies continuity.

@@ -38,8 +38,10 @@ lesson:
       For $y=\arctan(2x)$, the chain rule gives $y'=2/[1+(2x)^2]$. The factor $2$ comes from the inner input.
 
       Do not confuse an inverse function with a reciprocal: $\arctan x$ is not $1/\tan x$. AP questions ask for these derivatives, often embedded in a composition, or for an explanation using the inverse-function rule. Respect the domain, especially for arcsine near $x=\pm1$, where the derivative formula is not finite. The arcsine formula requires inputs strictly between negative one and one for a finite derivative. For $y=\arcsin(g(x))$, the Chain Rule contributes a factor of $g'(x)$ when defined. At an endpoint of the arcsine domain, its slope becomes unbounded, so the derivative formula is not finite there. The arctangent derivative has no finite domain restriction because $1+x^2$ never vanishes.
+
+      For $y=\arcsin(g(x))$, the derivative is $g'(x)/\sqrt{1-g(x)^2}$ and requires $|g(x)|<1$ for a finite value. For arctangent, $1+g(x)^2$ never vanishes, so its derivative domain is broader.
   example:
-    prompt: "Differentiate $y=\\\\arctan(2x)$ and state the domain of the derivative."
+    prompt: "Differentiate $y=\\arctan(2x)$ and state the domain of the derivative."
     solution: |-
       For $u=2x$, the derivative of $\arctan u$ with respect to $u$ is $1/(1+u^2)$ and $du/dx=2$. The Chain Rule gives $y'=2/(1+4x^2)$. The denominator is positive for every real $x$, so this derivative is defined on all real inputs. The factor of $2$ is required because the arctangent's input is $2x$, not simply $x$.
 

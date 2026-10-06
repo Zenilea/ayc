@@ -37,11 +37,10 @@ lesson:
       For $(\sqrt{1+x}-1)/x$ as $x\to0$, substitution gives $0/0$. Multiplying by the conjugate produces $1/(\sqrt{1+x}+1)$, whose limit is $1/2$. The rewrite removes the obstruction rather than guessing from the original form.
 
       A first method that fails has not proved that the limit fails to exist. AP questions may assess method selection as well as the result: show why the method fits, then state any theorem conditions. Do not use a numerical estimate as exact proof or apply a limit law when one of its hypotheses is missing. The Squeeze Theorem needs outer functions with the same limit; rationalization instead suits a radical difference.
+
+      A practical decision sequence is to substitute first, classify any indeterminate form, then select an algebraic identity or theorem that addresses it. A method is justified by its hypotheses, not merely by obtaining a plausible numerical answer.
   example:
     prompt: "Evaluate $\\lim_{x\\to0}\\frac{\\sqrt{1+x}-1}{x}$, selecting a method that resolves the indeterminate substitution."
     solution: |-
-      Substitution gives $0/0$, so simplify first. Multiply numerator and denominator by the conjugate: $\frac{\sqrt{1+x}-1}{x}\cdot\frac{\sqrt{1+x}+1}{\sqrt{1+x}+1}=\frac{1}{\sqrt{1+x}+1}$ for $x\ne0$. Now let $x\to0$: the denominator approaches $2$, so the limit is $1/2$. Rationalizing is useful because it removes the radical difference while preserving the quotient for nearby nonzero inputs.
-
-      The conjugate is nonzero near zero, so multiplying by its ratio preserves the expression.
-
-      This new denominator tends to two.
+      Rationalizing multiplies by a form of one and uses the difference of squares to remove the radical subtraction.
+      Substitution gives $0/0$, so rationalize the numerator with its conjugate. Multiplication produces $\frac{\sqrt{1+x}-1}{x}\cdot\frac{\sqrt{1+x}+1}{\sqrt{1+x}+1}=\frac{1}{\sqrt{1+x}+1}$ for $x\ne0$. The conjugate is nonzero near zero. Taking $x\to0$ makes the denominator $2$, so the limit is $\frac12$. This method preserves the original quotient for nearby inputs while removing the radical difference.

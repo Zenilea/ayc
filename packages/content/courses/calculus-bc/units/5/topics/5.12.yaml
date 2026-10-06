@@ -39,11 +39,10 @@ lesson:
       For $x^2+y^2=25$, $y'=-x/y$. Differentiating again gives $y''=-(1+(y')^2)/y$, so at $(3,4)$ the concavity value is $-25/64$.
 
       An undefined slope alone does not prove a cusp or endpoint; it may be a vertical tangent on a smooth curve. AP tasks ask for critical behavior and derivative-based justification on an implicitly defined relation. Check the point lies on the relation and avoid dividing by zero without checking the branch value. For a vertical tangent, the denominator in the solved formula for $y'$ may vanish while the relation remains smooth. On a branch written as $y(x)$, a critical point is still checked in the domain of that branch and relation.
+
+      If solving for $y'$ divides by an expression that becomes zero, inspect the original differentiated relation before labeling the point. For a circle, $y'= -x/y$ is undefined at the top and bottom, where the tangents are vertical.
   example:
     prompt: "For $x^2+y^2=25$, find $y''$ at $(3,4)$ and interpret its sign on that branch."
     solution: |-
+      Near $(3,4)$ the circle defines an upper branch with positive $y$, so dividing by $y$ is valid locally.
       First differentiate the relation: $2x+2yy'=0$, so $y'=-x/y$. Differentiate the equation again: $2+2[(y')^2+yy'']=0$, using the product rule on $yy'$. Therefore $y''=-(1+(y')^2)/y$. At $(3,4)$, $y'=-3/4$, hence $y''=-(1+9/16)/4=-25/64$. The negative value indicates the branch is concave down locally. The point satisfies the circle equation, so the local branch is defined.
-
-      All divisions are valid because the point has $y=4$, not zero.
-
-      The negative second derivative confirms the curve bends downward near this point.

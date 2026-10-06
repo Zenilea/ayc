@@ -37,9 +37,10 @@ lesson:
       If $f(2.9)=8.41$ and $f(3.1)=9.61$, a centered estimate at $3$ is $(9.61-8.41)/(3.1-2.9)=6$. This approximates $f'(3)$.
 
       Do not report a secant slope as an exact derivative unless the function behavior justifies it. AP questions may ask you to estimate a tangent slope graphically or numerically and interpret the sign. Read axis scales carefully, use units of output per input, and distinguish a positive slope from a positive function value. A tangent drawn on a graph has slope rise over run, so respect the graph's horizontal and vertical scale. If the graph gives a tangent line directly, use two readable points on that line rather than nearby points on the curve.
+
+      If a table has values on only one side, a one-sided difference quotient may still estimate the tangent slope, but its accuracy is harder to assess. State the estimate with the units of $f$ per unit of $x$.
   example:
     prompt: "A table gives $f(2.9)=8.41$ and $f(3.1)=9.61$. Estimate $f'(3)$ with a centered difference quotient and explain its status."
     solution: |-
-      Use the two inputs equally spaced around $3$: $\frac{f(3.1)-f(2.9)}{3.1-2.9}=\frac{9.61-8.41}{0.2}=\frac{1.20}{0.2}=6$. Thus $f'(3)$ is approximately $6$. This is the slope of a secant through nearby table values and estimates the tangent slope. It is not an exact derivative unless additional information establishes that the secant slopes approach exactly that value.
-
-      The symmetric inputs center the secant at three, reducing bias from using only one side.
+      A centered difference uses one table input on each side of 3, with equal distances from the target.
+      Use the centered secant slope: $\frac{f(3.1)-f(2.9)}{3.1-2.9}=\frac{9.61-8.41}{0.2}=\frac{1.20}{0.2}=6$. Thus $f'(3)\approx6$. The two inputs are equally spaced around $3$, so this secant estimates the tangent slope at the midpoint. It remains an estimate because table values alone do not show that closer secant slopes converge exactly to $6$.

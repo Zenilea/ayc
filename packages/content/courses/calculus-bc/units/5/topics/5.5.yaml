@@ -37,9 +37,10 @@ lesson:
       For $f(x)=x^2-2x$ on $[0,3]$, the critical number is $1$. Values are $f(0)=0$, $f(1)=-1$, and $f(3)=3$, so the absolute minimum is $-1$ and maximum is $3$.
 
       Checking only points where $f'=0$ misses endpoint extrema. AP questions often request justification on a specified interval, so list the candidates and compare their function values. Verify closed-interval continuity first; if the interval is open or the function discontinuous, the method's guarantee needs additional analysis. An endpoint is a candidate even though a two-sided derivative condition does not apply there. The Candidates Test compares output values, not the input coordinates themselves.
+
+      If two candidates share the greatest value, both inputs give absolute maxima; uniqueness is not guaranteed. An open endpoint that is approached but not included cannot itself be an extremum.
   example:
     prompt: "Find the absolute maximum and minimum of $f(x)=x^2-2x$ on $[0,3]$."
     solution: |-
+      Include endpoints because an absolute extremum on a closed interval can occur where the derivative is not zero.
       Differentiate: $f'(x)=2x-2$, giving the critical number $x=1$. Evaluate at this input and both endpoints: $f(0)=0$, $f(1)=-1$, and $f(3)=3$. Comparing the candidates shows the absolute minimum is $-1$ at $x=1$, while the absolute maximum is $3$ at $x=3$. The polynomial is continuous on the closed interval, so the Candidates Test applies; the endpoints must be included.
-
-      The minimum and maximum occur at different candidate inputs.

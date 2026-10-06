@@ -37,11 +37,11 @@ lesson:
       For $y=x^2\cos(3x)$, first use the product rule, then the Chain Rule on the cosine: $y'=2x\cos(3x)-3x^2\sin(3x)$. The factor $3$ comes from differentiating the inner input $3x$.
 
       A common AP pitfall is applying only the outermost rule and missing an inner composition. Identify each structure before calculating, and preserve the original factors in the product rule. Problems may ask you to choose an efficient valid method, not merely produce a derivative. The chain factor appears whenever a rule acts on an expression other than the variable itself. For $\sqrt{1+x^2}$, both the outer power and inner polynomial contribute a factor. A reliable choice is to mark products, quotients, and nested inputs before selecting and combining rules.
+
+      In a quotient whose numerator or denominator is composite, the quotient rule and Chain Rule may both appear. Apply the structural rule first, then differentiate each component carefully; the order can prevent missed factors and sign errors.
   example:
-    prompt: "Differentiate $y=x^2\\\\cos(3x)$, indicating why two rules are needed."
+    prompt: "Differentiate $y=x^2\\cos(3x)$, indicating why two rules are needed."
     solution: |-
-      The expression is a product, and one factor is a composition. Apply the product rule: $y'=2x\cos(3x)+x^2\frac{d}{dx}[\cos(3x)]$. The Chain Rule gives $\frac{d}{dx}[\cos(3x)]=-3\sin(3x)$. Therefore $y'=2x\cos(3x)-3x^2\sin(3x)$. The product rule accounts for both changing factors, while the extra $3$ accounts for the inner input.
-
-      The cosine derivative contributes the negative sign, while the inner derivative contributes the factor three.
-
-      Combining the rules in this order keeps the derivative attached to the correct factor.
+      Apply the product rule to the two factors, and apply the Chain Rule when differentiating the cosine factor.
+      Keeping the two contributions separate makes the product-rule signs easier to verify.
+      The expression is a product, so first use the product rule: $y'=2x\cos(3x)+x^2\frac{d}{dx}[\cos(3x)]$. The second factor is composite; the Chain Rule gives $\frac{d}{dx}[\cos(3x)]=-3\sin(3x)$. Substituting yields $y'=2x\cos(3x)-3x^2\sin(3x)$. The negative sign comes from cosine, and the factor three comes from differentiating its inner input.

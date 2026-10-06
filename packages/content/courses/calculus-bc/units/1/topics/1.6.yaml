@@ -37,9 +37,10 @@ lesson:
       For $x\ne3$, $(x^2-9)/(x-3)=x+3$, so $\lim_{x\to3}(x^2-9)/(x-3)=6$. Cancellation simplifies nearby values; it does not make the original quotient defined at $3$.
 
       Do not report $0/0$ as the limit, and do not claim cancellation preserves the function's value at the excluded input. AP problems often require you to choose a rewrite suited to the expression, then take the limit of the equivalent nearby form. After simplifying, verify that the canceled factor is nonzero for the inputs under consideration. After cancellation, verify the simplified denominator and domain are valid for every nearby input except the target. Rationalizing works by multiplying by a conjugate, turning a difference of squares into a factor that can cancel.
+
+      Rationalizing uses $(a-b)(a+b)=a^2-b^2$ to expose a factor that cancels. Cancellation gives an equivalent expression only where the factor is nonzero, which is enough for a limit because the target input itself can be excluded.
   example:
     prompt: "Evaluate $\\lim_{x\\to3}\\frac{x^2-9}{x-3}$ by algebraic manipulation."
     solution: |-
-      Direct substitution gives $0/0$, which is indeterminate. Factor the numerator: $x^2-9=(x-3)(x+3)$. For $x\ne3$, cancel the shared factor, leaving $x+3$. The limit is then $\lim_{x\to3}(x+3)=6$. The cancellation is valid for nearby inputs other than $3$, exactly the inputs used to determine the limit. The original quotient remains undefined at $x=3$; its limit is nevertheless $6$.
-
-      The common factor is nonzero throughout the punctured neighborhood used for cancellation.
+      A $0/0$ substitution is inconclusive, so the numerator's factorization is the next useful step.
+      Substitution gives $0/0$, so factor the numerator: $x^2-9=(x-3)(x+3)$. For $x\ne3$, cancel $x-3$ and use the equivalent nearby expression $x+3$. Its limit is $\lim_{x\to3}(x+3)=6$. The cancellation is valid on the punctured neighborhood around $3$; it does not define the original quotient at $3$. Therefore the limit is $6$, even though the function value at the target is missing.

@@ -38,11 +38,10 @@ lesson:
       For $f(x)=x^2$ at $a=1$, the quotient is $\frac{(1+h)^2-1}{h}=2+h$ for $h\ne0$, so $f'(1)=2$. The average slope changes with interval width; the derivative is its limiting value.
 
       A frequent error is treating a quotient over a nonzero interval as instantaneous. AP questions ask for both an average rate and the derivative limit, sometimes with units or a contextual interpretation. Keep the denominator's input change visible, and do not substitute $h=0$ before simplifying: that creates division by zero rather than the derivative. When $h$ is negative, the second point lies to the left; taking $h$ to zero from either side must yield the same derivative. The difference quotient has a two-sided derivative only when both one-sided limits agree finitely.
+
+      Secant slopes through $(a,f(a))$ approach the tangent slope only if their limit exists. If the left- and right-hand difference quotients approach unequal values, the derivative is undefined even though both one-sided rates are finite.
   example:
     prompt: "For $f(x)=x^2$, calculate the average rate from $x=1$ to $x=1+h$, then use the limit definition to find $f'(1)$."
     solution: |-
-      The average rate is $\frac{f(1+h)-f(1)}h=\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h$ for $h\ne0$. By definition, $f'(1)=\lim_{h\to0}(2+h)=2$. The first value describes a secant over a nonzero interval; its limit is the instantaneous slope. We cancel $h$ only after noting $h\ne0$, then take the limit.
-
-      The limit is taken after simplifying for $h\ne0$; substituting zero in the original quotient would divide by zero.
-
-      The original interval has width $h$, so its average slope is defined only when $h$ is nonzero; the derivative is the limit as that width vanishes.
+      First compute the change in output over the change in input, keeping $h$ nonzero until after the quotient simplifies.
+      The average rate from $1$ to $1+h$ is $\frac{f(1+h)-f(1)}h=\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h$, for $h\ne0$. The derivative definition now gives $f'(1)=\lim_{h\to0}(2+h)=2$. Cancellation occurs only for nonzero $h$; substituting zero into the original quotient would divide by zero. Thus the average slope approaches the instantaneous slope, which is $2$.

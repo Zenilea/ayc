@@ -37,9 +37,9 @@ lesson:
       For example, as $x\to2$, $(x^2+3x)/(x+4)$ approaches $(4+6)/(6)=5/3$. The denominator limit is $6$, so the quotient law is valid. A zero denominator limit removes that justification and signals that another method may be required.
 
       A common error is to apply a law without checking its condition, especially division by a quantity approaching zero. AP questions may combine polynomial, trigonometric, exponential, or logarithmic limits, or ask you to identify why a law applies. State the component limits and the nonzero-denominator check when needed; an unexplained substituted answer can hide the key condition. Composition laws require the inner function to approach an input where the outer function's limit behavior is known.
+
+      For a composite limit, first find the inner limit $g(x)\to L$, then use continuity of the outer function to conclude $f(g(x))\to f(L)$. If the outer function is discontinuous at $L$, this shortcut needs further analysis.
   example:
     prompt: "Evaluate $\\lim_{x\\to2}\\frac{x^2+3x}{x+4}$ using limit laws."
     solution: |-
-      Polynomials are continuous, so the numerator approaches $2^2+3(2)=10$ and the denominator approaches $2+4=6$. Because the denominator limit is not zero, the quotient law applies. Hence $\lim_{x\to2}\frac{x^2+3x}{x+4}=\frac{10}{6}=\frac53$. The nonzero condition matters: if the denominator approached zero, substitution and the quotient law would not determine the limit. Here all component limits exist and the denominator condition is satisfied.
-
-      The denominator remains nonzero for all inputs sufficiently near two.
+      Polynomials are continuous, so the numerator tends to $2^2+3(2)=10$ and the denominator tends to $2+4=6$. Since the denominator limit is nonzero, the quotient law applies. Thus $\lim_{x\to2}\frac{x^2+3x}{x+4}=\frac{10}{6}=\frac53$. If the denominator limit were zero, this law would not determine the answer and direct substitution would require another method. Here both component limits exist and the denominator condition is met, so the limit is $\frac53$.

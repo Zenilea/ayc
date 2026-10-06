@@ -38,11 +38,10 @@ lesson:
       At $x=\pi/4$, $(\tan x)'=\sec^2(\pi/4)=2$. The derivative gives a tangent slope; the trig function's domain still excludes inputs where its denominator vanishes.
 
       Students often lose the negative signs for cotangent and cosecant. AP prompts can ask you to differentiate, derive a rule, or combine one of these derivatives with a chain rule. Keep angle inputs in radians and check where the original trigonometric function is defined. The reciprocal identities also explain their domains: tangent and secant fail where cosine is zero. The quotient derivation requires cosine nonzero for tangent and sine nonzero for cotangent at each input. These identities assume radian measure; changing to degrees would introduce a constant conversion factor. The signs follow from differentiating reciprocal sine and cosine forms.
+
+      Reciprocal identities expose the domains: tangent and secant exclude inputs where $\cos x=0$, while cotangent and cosecant exclude inputs where $\sin x=0$. Their derivatives are undefined at those same boundaries, consistent with the original functions.
   example:
-    prompt: "Differentiate $y=\\\\tan x$ and evaluate the derivative at $x=\\\\pi/4$."
+    prompt: "Differentiate $y=\\tan x$ and evaluate the derivative at $x=\\pi/4$."
     solution: |-
-      Use $(\tan x)'=\sec^2x$. At $x=\pi/4$, $\cos(\pi/4)=\sqrt2/2$, so $\sec(\pi/4)=\sqrt2$ and $y'(\pi/4)=(\sqrt2)^2=2$. This is the tangent slope at that input. The rule can be derived by writing $\tan x=\sin x/\cos x$ and applying the quotient rule; the Pythagorean identity simplifies the result to $\sec^2x$.
-
-      At this angle, tangent and secant are defined, so the derivative rule applies.
-
-      The positive value agrees with the graph of tangent, whose slope is increasing at $\pi/4$.
+      Use the derivative identity for tangent, then evaluate the resulting expression at the requested angle.
+      The derivative rule is $(\tan x)'=\sec^2x$. Since $\cos(\pi/4)=\sqrt2/2$, we have $\sec(\pi/4)=\sqrt2$, so $y'(\pi/4)=(\sqrt2)^2=2$. The tangent slope at that input is therefore $2$. To derive the rule, write $\tan x=\sin x/\cos x$ and apply the quotient rule; simplify using $\sin^2x+\cos^2x=1$. The input is in the domain of tangent.

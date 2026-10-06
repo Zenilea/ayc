@@ -37,11 +37,11 @@ lesson:
       For $y=(x+1)/(x-1)$, set $u=x+1$, $v=x-1$. Then $y'=((x-1)-(x+1))/(x-1)^2=-2/(x-1)^2$. The denominator is squared.
 
       Do not reverse the subtraction or forget to square $v$. AP items may test quotient rule alone or combine it with a chain rule. Simplifying the original function first can sometimes avoid this rule, but any derivative formula must still respect excluded inputs such as $x=1$. The denominator restriction comes from the original quotient, even if algebra later simplifies its appearance. The quotient rule can sometimes be avoided if algebra first reveals a simpler equivalent expression. Before simplifying a quotient derivative, note every input where the original denominator vanishes. The formula follows by differentiating numerator and denominator in the indicated order.
+
+      The denominator must stay nonzero on the function's domain. When $v$ is constant, the quotient rule reduces to a constant multiple; when algebra simplifies the quotient first, a power or product rule may be shorter.
   example:
-    prompt: "Differentiate $y=\\\\frac{x+1}{x-1}$ and state the excluded input."
+    prompt: "Differentiate $y=\\frac{x+1}{x-1}$ and state the excluded input."
     solution: |-
-      Set $u=x+1$ and $v=x-1$, so $u'=v'=1$. The quotient rule gives $y'=\frac{u'v-uv'}{v^2}=\frac{(x-1)-(x+1)}{(x-1)^2}=-\frac{2}{(x-1)^2}$. The original denominator is zero at $x=1$, so the function and this derivative formula exclude that input. Keeping the numerator order prevents a sign error.
-
-      The numerator simplifies to negative two because the $x$ terms cancel.
-
-      Substituting $x=0$ into this derivative gives $-2$, while the original function remains undefined at $x=1$.
+      Keep the original denominator's restriction visible throughout the quotient-rule calculation.
+      The squared denominator keeps the derivative negative on each side of the excluded input.
+      Set $u=x+1$ and $v=x-1$, so $u'=v'=1$. The quotient rule gives $y'=\frac{u'v-uv'}{v^2}=\frac{(x-1)-(x+1)}{(x-1)^2}=-\frac{2}{(x-1)^2}$. The numerator is negative two because the $x$ terms cancel in that order. Since the original denominator vanishes at $x=1$, the function is undefined there. The derivative is $-2$ at $x=0$.

@@ -37,11 +37,11 @@ lesson:
       For $y=(3x^2+1)^4$, the outer derivative contributes $4(3x^2+1)^3$ and the inner derivative contributes $6x$, giving $y'=24x(3x^2+1)^3$.
 
       Forgetting the inner factor is the main error: $(g(x))^n$ does not differentiate to $n(g(x))^{n-1}$ alone. AP questions commonly nest this rule with product, quotient, or trigonometric rules. Mark the inner function and differentiate it explicitly; repeat the chain rule when there are several layers. With three nested functions, apply the same outer-then-inner process at each layer and multiply all derivative factors. When the inner function is squared, its derivative still multiplies the outer derivative. For $\sin((x^2))$, the outside derivative is $\cos(x^2)$ and the inside contributes $2x$, illustrating the nesting. For example, $\frac{d}{dx}e^{x^2}=2xe^{x^2}$ because the inner input is $x^2$. Nested derivative factors multiply before simplification.
+
+      If the composition has several layers, repeat the rule: for $e^{\sin(x^2)}$, differentiate the exponential, then sine, then $x^2$. The resulting factors multiply, and each inner input is evaluated at the original $x$.
   example:
     prompt: "Differentiate $y=(3x^2+1)^4$ and show the outer and inner derivatives."
     solution: |-
-      Let $u=3x^2+1$, so $y=u^4$. The outer derivative is $4u^3$, while $du/dx=6x$. The Chain Rule gives $dy/dx=4(3x^2+1)^3(6x)=24x(3x^2+1)^3$. The factor $6x$ comes from the changing inner expression; leaving it out would differentiate as though $u$ itself were $x$. All factors are evaluated at the original input $x$.
-
-      The chain factors multiply before any further simplification.
-
-      The result is defined for every real $x$, since the polynomial inside the fourth power creates no domain restriction.
+      Name the inner expression first, differentiate the outer power, and multiply by the inner derivative.
+      This multiplication accounts for both levels of dependence in the nested expression.
+      Set $u=3x^2+1$, so $y=u^4$. Differentiate the outer power to get $4u^3$, then multiply by $du/dx=6x$: $dy/dx=4(3x^2+1)^3(6x)=24x(3x^2+1)^3$. Omitting $6x$ would treat the inner expression as though it were just $x$. Since $3x^2+1$ is defined for all real $x$, the derivative has no domain restriction.

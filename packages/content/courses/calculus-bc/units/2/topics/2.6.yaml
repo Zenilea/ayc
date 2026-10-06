@@ -37,9 +37,10 @@ lesson:
       For $g(x)=3x^2+5\sin x-8$, differentiate each contribution to get $g'(x)=6x+5\cos x$. The fixed shift $-8$ changes the graph's height but not its slope.
 
       Do not apply the constant-multiple rule to a factor that actually depends on $x$; then a product or chain rule may be needed. AP questions often combine several basic terms. Label each term's derivative and preserve parentheses and signs, especially when a negative constant multiplies a function. Linearity works because the coefficients are constant; a variable factor requires a different rule. Because differentiation respects addition, termwise work preserves the expression's sum structure for every term. The sum rule can be applied repeatedly, so long polynomials need no special rule beyond termwise differentiation.
-  example:
-    prompt: "Find $g'(x)$ for $g(x)=3x^2+5\\\\sin x-8$."
-    solution: |-
-      Differentiate term by term. The power rule gives $(3x^2)'=6x$. The constant-multiple rule and $(\sin x)'=\cos x$ give $(5\sin x)'=5\cos x$. The constant has derivative $(-8)'=0$. Hence $g'(x)=6x+5\cos x$. The coefficient $5$ is fixed, so it remains outside the derivative; the term $-8$ contributes no slope. The constant term contributes no change as $x$ varies.
 
-      The derivative is defined wherever the original trigonometric expression is defined.
+      Linearity means constants can be pulled through differentiation, but only when they are actually constant with respect to $x$. A coefficient such as $x$ is part of the changing function and requires a product rule.
+  example:
+    prompt: "Find $g'(x)$ for $g(x)=3x^2+5\\sin x-8$."
+    solution: |-
+      Differentiate the polynomial and trigonometric terms independently, using the constant multiple rule for each coefficient.
+      Differentiate term by term: $(3x^2)'=6x$, $(5\sin x)'=5\cos x$, and $(-8)'=0$. Therefore $g'(x)=6x+5\cos x$. The coefficient $5$ remains because it is constant, while the fixed term contributes no slope. Both the sine and polynomial are defined for every real $x$, so this derivative formula has domain all real numbers.

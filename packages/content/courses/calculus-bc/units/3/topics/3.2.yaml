@@ -37,9 +37,11 @@ lesson:
       For $x^2+y^2=25$, differentiation gives $2x+2y y'=0$, hence $y'=-x/y$ where $y\ne0$. At $(3,4)$ the tangent slope is $-3/4$.
 
       The common mistake is differentiating $y^2$ as $2y$ and dropping $y'$. AP questions may ask for a tangent slope, a second derivative, or a rate at a specified point. Check that the point satisfies the relation and that division by a variable such as $y$ is valid at that point. At points where solving for $y'$ divides by zero, return to the differentiated equation to inspect the tangent. At $y=0$, the solved formula $-x/y$ fails, though the curve may have a vertical tangent. Each term containing $y$ contributes a factor of $dy/dx$ by the chain rule, not only powers such as $y^2$.
+
+      The equation $x^2+y^2=25$ describes upper and lower semicircle branches, so a single explicit formula would require choosing one. The implicit slope formula works on either branch and changes sign with the value of $y$.
   example:
     prompt: "For the circle $x^2+y^2=25$, find $dy/dx$ and the tangent slope at $(3,4)$."
     solution: |-
-      Differentiate both sides with respect to $x$: $2x+2y\frac{dy}{dx}=0$. Solve for the derivative: $\frac{dy}{dx}=-\frac{x}{y}$. At $(3,4)$, this becomes $-3/4$. The point is on the curve because $3^2+4^2=25$. The factor $dy/dx$ appears when differentiating $y^2$, since $y$ changes as $x$ changes. Implicit differentiation keeps the equation's local branch information.
-
-      At this point $y$ is nonzero, so solving the differentiated equation by division is valid.
+      Regard $y$ as a function of $x$, so differentiating a term containing $y$ requires the Chain Rule.
+      The nonzero $y$-coordinate makes this slope formula well-defined on the upper branch.
+      Differentiate both sides with respect to $x$: $2x+2y\frac{dy}{dx}=0$, since $y$ depends on $x$. Rearranging gives $\frac{dy}{dx}=-\frac{x}{y}$. The point lies on the circle because $3^2+4^2=25$, and $y=4$ is nonzero, so division is valid there. Substitution gives the tangent slope $\frac{dy}{dx}=-\frac34$ at $(3,4)$.

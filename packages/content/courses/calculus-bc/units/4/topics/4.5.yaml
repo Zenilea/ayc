@@ -37,11 +37,10 @@ lesson:
       A ladder of length 5 meters against a wall satisfies $x^2+y^2=25$, where $x$ is the foot's distance from the wall and $y$ is the top's height. Differentiate to get $2x\,dx/dt+2y\,dy/dt=0$. At $x=3$, $y=4$, and $dx/dt=2$, the top's rate is $dy/dt=-1.5$ m/s.
 
       Using the Pythagorean equation, rather than differentiating it, is the setup; differentiating links rates. AP questions expect a signed rate and units. A negative result means the named quantity is decreasing, not that the rate calculation failed. The ladder equation constrains positions at every instant, so its differentiated version links simultaneous rates. Use the geometry to determine any missing instantaneous lengths before substituting into the rate equation.
+
+      In the ladder model, $x$ and $y$ are linked by a fixed-length right triangle. Find a missing side with the constraint before inserting values; differentiating first preserves how both sides change simultaneously.
   example:
     prompt: "A 5 m ladder has its foot 3 m from a wall and moves away at 2 m/s. How fast is its top moving at that instant?"
     solution: |-
-      Let $x$ be the foot's distance and $y$ the top's height. The fixed ladder gives $x^2+y^2=25$. At $x=3$, $y=4$. Differentiate in time: $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$. Substitute $x=3$, $y=4$, and $dx/dt=2$: $12+8\frac{dy}{dt}=0$, so $dy/dt=-1.5$ m/s. The top is descending at $1.5$ m/s; the negative sign records decreasing height.
-
-      The constraint holds at the instant as well as throughout the ladder's motion.
-
-      The negative rate means the height is decreasing at that instant.
+      The ladder's fixed length supplies a constraint linking the two changing distances before any rates are substituted.
+      Let $x$ be the foot's distance and $y$ the top's height. The ladder length gives $x^2+y^2=25$; when $x=3$, the triangle gives $y=4$. Differentiate with respect to time: $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$. Substitute $x=3$, $y=4$, and $dx/dt=2$ to get $12+8\frac{dy}{dt}=0$, hence $\frac{dy}{dt}=-1.5$ m/s. The top moves downward at $1.5$ m/s.

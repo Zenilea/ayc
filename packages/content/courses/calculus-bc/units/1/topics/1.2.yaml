@@ -40,9 +40,9 @@ lesson:
       For instance, $f(x)=(x^2-1)/(x-1)$ is undefined at $1$, but for nearby $x$ it simplifies to $x+1$. Therefore $\lim_{x\to1}f(x)=2$. The notation records nearby behavior, not substitution at the target.
 
       Do not conclude that a limit equals $f(c)$ unless continuity is established. AP questions ask you to interpret limit notation, distinguish one-sided from two-sided behavior, or estimate a limit from a representation. When the two one-sided limits disagree, or the values oscillate or grow without bound, the finite two-sided limit does not exist. One-sided notation such as $x\to c^-$ restricts inputs to the left, whereas $x\to c^+$ restricts them to the right.
+
+      If the left-hand and right-hand limits approach different values, the two-sided limit does not exist even if $f(c)$ is assigned a third value. A limit can also fail through unbounded growth or oscillation, so check the behavior on both sides.
   example:
     prompt: "Let $f(x)=\\frac{x^2-1}{x-1}$ for $x\\ne1$. Evaluate $\\lim_{x\\to1}f(x)$ and explain why $f(1)$ is not needed."
     solution: |-
-      Factor the numerator: $x^2-1=(x-1)(x+1)$. For every $x\ne1$, cancellation gives $f(x)=x+1$. Thus, as $x$ approaches $1$, the outputs approach $1+1=2$, so $\lim_{x\to1}f(x)=2$. The original formula has no value at $x=1$, but a limit concerns nearby inputs. Cancellation is valid for those inputs and does not assign a value to the original function at $1$.
-
-      The graph could have a hole at $x=1$ without changing this limit.
+      Factor the numerator: $x^2-1=(x-1)(x+1)$. For nearby inputs with $x\ne1$, cancellation gives $f(x)=x+1$. Therefore as $x$ approaches $1$, the outputs approach $2$, so $\lim_{x\to1}f(x)=2$. The original formula is undefined at $1$, but the limit concerns nearby inputs and does not require a value there. Assigning a different value at $1$ would not change this limit. Cancellation is valid on the punctured domain, where the original quotient is defined.

@@ -37,9 +37,11 @@ lesson:
       Since $-1\le\sin(1/x)\le1$, multiplying by the nonnegative $x^2$ gives $-x^2\le x^2\sin(1/x)\le x^2$. Both bounds tend to zero as $x\to0$, so the middle expression does too, even though its sine factor oscillates.
 
       Being bounded is not enough: the upper and lower bounds must close to the same limit. AP questions often give an inequality or ask you to build one, then require naming both bounding limits. Check whether multiplying an inequality reverses its direction; a negative factor would reverse it, while $x^2$ cannot be negative. The inequalities need only hold in a punctured neighborhood of the target; the middle function can even be undefined at the target itself. A useful bound often comes from $|\sin u|\le1$ or $|\cos u|\le1$.
+
+      Because $x^2\ge0$, multiplying $-1\le\sin(1/x)\le1$ preserves the inequality directions. Multiplying by a negative quantity would reverse them. The theorem does not require the trapped expression to be defined at $x=0$, only throughout a punctured neighborhood.
   example:
     prompt: "Given $-x^2\\le x^2\\sin(1/x)\\le x^2$ for $x\\ne0$, evaluate $\\lim_{x\\to0}x^2\\sin(1/x)$."
     solution: |-
-      The lower bound $-x^2$ and upper bound $x^2$ both approach $0$ as $x\to0$. The Squeeze Theorem applies because the middle expression stays between them for every nearby nonzero $x$. Therefore $\lim_{x\to0}x^2\sin(1/x)=0$. Although $\sin(1/x)$ oscillates and has no limit at zero, its magnitude never exceeds $1$; multiplication by $x^2$ traps the product near zero. The result comes from the shared limits of the bounds.
-
-      The bound $|x^2\sin(1/x)|\le x^2$ also shows directly that the oscillations shrink in magnitude.
+      Bound the oscillating factor first: $-1\le\sin(1/x)\le1$, then multiply by the nonnegative factor $x^2$.
+      The endpoints of the bound need not equal the function at each input, only share its limiting value.
+      Both bounds approach zero: $\lim_{x\to0}(-x^2)=\lim_{x\to0}x^2=0$. The Squeeze Theorem applies because $-x^2\le x^2\sin(1/x)\le x^2$ for every nearby nonzero $x$. Hence $\lim_{x\to0}x^2\sin(1/x)=0$. The factor $\sin(1/x)$ oscillates without a limit, but its magnitude is at most one; the shrinking factor $x^2$ forces the product to zero.

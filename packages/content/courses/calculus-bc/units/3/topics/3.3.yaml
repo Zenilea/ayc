@@ -37,11 +37,10 @@ lesson:
       If $f(2)=5$ and $f'(2)=4$, then $(f^{-1})'(5)=1/4$. The inverse reverses the local input and output changes, so its slope is reciprocal.
 
       Do not plug $5$ directly into $f'$ in this example; the matching original input is $2$. AP questions often give a point and derivative for $f$, then ask for the inverse derivative at the swapped coordinate. Verify the relevant derivative is nonzero before taking its reciprocal. The inverse derivative is undefined when the original local slope is zero, matching the inverse's vertical tangent. The formula follows by differentiating $f(f^{-1}(x))=x$ with the Chain Rule. The horizontal and vertical coordinates switch roles between a function point and its inverse point. When $f'(a)=0$, the inverse derivative formula cannot give a finite reciprocal slope.
+
+      Differentiate the identity $f(f^{-1}(x))=x$: the Chain Rule gives $f'(f^{-1}(x))(f^{-1})'(x)=1$. Solving this equation produces the reciprocal formula and explains why the original derivative cannot be zero.
   example:
     prompt: "Given $f(2)=5$ and $f'(2)=4$, find $(f^{-1})'(5)$."
     solution: |-
-      Because $f(2)=5$, the inverse satisfies $f^{-1}(5)=2$. Apply the inverse derivative formula: $(f^{-1})'(5)=1/f'(f^{-1}(5))=1/f'(2)=1/4$. The function's input-output pair reverses from $(2,5)$ to $(5,2)$, and the derivative is the reciprocal of the original slope. Since $f'(2)=4\ne0$, the formula applies. The reciprocal uses the slope at the matching original input.
-
-      The inverse input $5$ corresponds specifically to the original input $2$.
-
-      Geometrically, a slope of four for $f$ becomes a slope of one quarter for its inverse.
+      The inverse swaps the input and output coordinates, then its derivative uses the reciprocal slope at the matching original input.
+      Since $f(2)=5$, the inverse sends $5$ back to $2$: $f^{-1}(5)=2$. Apply $(f^{-1})'(x)=1/f'(f^{-1}(x))$ to get $(f^{-1})'(5)=1/f'(2)=1/4$. The inverse switches the coordinates of the original point, and its local slope is the reciprocal of the original slope. Because $f'(2)=4$ is nonzero, the inverse derivative formula applies; the answer is $\frac14$.

@@ -37,7 +37,9 @@ lesson:
       The radius and area of a circle change together, much like a balloon's surface expanding as it inflates. The equation supplies the connection, while the known rate and current radius determine the other rate.
 
       Do not freeze variables by inserting the instant's values before differentiation. AP problems may involve geometry, moving objects, or fluid levels. Draw and label a diagram, write a constraint, differentiate in time, then substitute consistent instantaneous values. Keep units attached to rates and interpret a negative result as decrease in the chosen variable. Every rate in the differentiated equation is measured per the same time variable. If the geometry changes over time, all related rates in one equation must use the same time variable.
+
+      Use consistent units when substituting: if $r$ is measured in centimeters and $t$ in seconds, $dr/dt$ is cm/s and $dA/dt$ is cm²/s. A sign then distinguishes expanding from shrinking area.
   example:
-    prompt: "A circle's area and radius satisfy $A=\\\\pi r^2$. Find $dA/dt$ in terms of $r$ and $dr/dt$."
+    prompt: "A circle's area and radius satisfy $A=\\pi r^2$. Find $dA/dt$ in terms of $r$ and $dr/dt$."
     solution: |-
       Both $A$ and $r$ depend on time. Differentiate $A=\pi r^2$ with respect to $t$: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}$ by the Chain Rule. The factor $dr/dt$ converts the derivative with respect to radius into a rate per unit time. For instance, if $r$ is in centimeters and $t$ in seconds, this expression has units of square centimeters per second. Substitute numerical values only after differentiating.

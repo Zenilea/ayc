@@ -37,11 +37,10 @@ lesson:
       For $f(x)=\sqrt{x}$ at $a=4$, $f(4)=2$ and $f'(4)=1/4$, so $L(x)=2+(x-4)/4$. This gives $\sqrt{4.1}\approx2.025$. Since $f''(x)<0$ near 4, the tangent line overestimates the function.
 
       A linearization is not an exact identity except at the base point for a nonlinear function. AP questions ask for a nearby estimate, differential, or error direction. Choose a nearby point with known function and derivative values, and do not use the approximation far from that point without evidence. Concave up curves lie above their tangent locally, while concave down curves lie below. The linearization error grows as you move away from $a$, so a nearby input is central to the method. This estimate uses the derivative at the base point, not at the nearby target input.
+
+      Linearization is also written $f(a+h)\approx f(a)+f'(a)h$, the differential estimate. For concave up functions the tangent underestimates nearby values; for concave down functions it overestimates, provided the interval stays near $a$.
   example:
-    prompt: "Use the linearization of $f(x)=\\\\sqrt{x}$ at $a=4$ to estimate $\\\\sqrt{4.1}$ and state the error direction."
+    prompt: "Use the linearization of $f(x)=\\sqrt{x}$ at $a=4$ to estimate $\\sqrt{4.1}$ and state the error direction."
     solution: |-
-      Compute $f(4)=2$ and $f'(x)=1/(2\sqrt{x})$, so $f'(4)=1/4$. The linearization is $L(x)=2+\frac14(x-4)$. Then $\sqrt{4.1}\approx L(4.1)=2+\frac14(0.1)=2.025$. Since $f''(x)=-1/(4x^{3/2})<0$ near 4, the graph is concave down and the tangent line lies above it locally; the estimate is an overestimate.
-
-      The approximation is local, so the tangent slope is taken at four.
-
-      The actual value is slightly below $2.025$ because the square-root graph is concave down.
+      Linearization uses the tangent line at the nearby known input, and concavity tells whether that tangent lies above or below the curve locally.
+      Here $f(4)=2$ and $f'(x)=1/(2\sqrt{x})$, so $f'(4)=1/4$. The tangent-line approximation is $L(x)=2+\frac14(x-4)$. Evaluate it at $4.1$: $L(4.1)=2+\frac14(0.1)=2.025$. Since $f''(x)=-1/(4x^{3/2})<0$ near four, the graph is concave down and lies below its tangent. Thus $2.025$ is an overestimate of $\sqrt{4.1}$.
