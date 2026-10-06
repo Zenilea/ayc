@@ -98,13 +98,17 @@ async function run() {
   });
 
   console.log(
-    `Exact criterion agreement: ${result.exactMatches}/${result.criterionCount} (${(result.exactRate * 100).toFixed(1)}%)`,
+    `Exact criterion agreement: ${result.exactMatches}/${result.criterionCount} ` +
+      `(${(result.exactRate * 100).toFixed(1)}%)`,
   );
   console.log(
-    `Within one point: ${result.withinOnePoint}/${result.criterionCount} (${(result.withinOneRate * 100).toFixed(1)}%)`,
+    `Within one point: ${result.withinOnePoint}/${result.criterionCount} ` +
+      `(${(result.withinOneRate * 100).toFixed(1)}%)`,
   );
   console.log(`Exact-match threshold: ${(threshold * 100).toFixed(1)}%`);
-  if (result.exactRate < threshold) process.exitCode = 1;
+  if (result.exactRate < threshold) {
+    process.exitCode = 1;
+  }
 }
 
 async function getCourseSlugs(cases: GraderEvalCase[]): Promise<string[]> {
