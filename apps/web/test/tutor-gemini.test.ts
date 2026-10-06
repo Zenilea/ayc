@@ -441,7 +441,11 @@ describe('Gemini Vertex AI provider', () => {
         String(url).includes('oauth2.googleapis.com')
           ? Response.json({ access_token: 'safe-access', expires_in: 3600 })
           : new Response(
-              `data: ${JSON.stringify({ candidates: [{ finishReason, content: { parts: [{ text: 'Partial' }] } }] })}\n\n`,
+              `data: ${JSON.stringify({
+                candidates: [
+                  { finishReason, content: { parts: [{ text: 'Partial' }] } },
+                ],
+              })}\n\n`,
             ),
       ) as unknown as typeof fetch;
       const provider = geminiProvider(options({ fetchImpl }));

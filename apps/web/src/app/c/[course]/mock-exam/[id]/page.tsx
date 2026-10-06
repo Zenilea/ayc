@@ -24,6 +24,10 @@ import {
   hasEnoughQuestions,
   mcqPartScoreCopy,
 } from '@/lib/mock-report';
+import {
+  criterionFeedbackForAnswer,
+  formatCriterionResult,
+} from '@/lib/frq-format';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({
@@ -274,7 +278,7 @@ export default async function MockExamReportPage({
                   </div>
                 )}
                 <p className="mt-3 whitespace-pre-wrap text-sm">
-                  {exam.frqAnswers[questionId] || 'No response submitted.'}
+                  {exam.frqAnswers[questionId] || 'No answer was submitted.'}
                 </p>
                 {grade?.status === 'graded' ? (
                   <>
@@ -282,22 +286,35 @@ export default async function MockExamReportPage({
                       {grade.total} of {grade.max} points
                     </p>
                     <ul className="mt-3 space-y-3">
-                      {grade.criteria.map((criterion, criterionIndex) => (
-                        <li
-                          key={criterionIndex}
-                          className="rounded-control bg-soft p-3"
-                        >
-                          <p className="font-semibold">
-                            {question?.kind === 'frq'
-                              ? question.rubric[criterionIndex]?.criterion
-                              : undefined}
-                            : {criterion.awarded} of {criterion.max} points
-                          </p>
-                          <p className="mt-1 text-sm text-muted">
-                            {criterion.feedback}
-                          </p>
-                        </li>
-                      ))}
+                      {grade.criteria.map((criterion, criterionIndex) => {
+                        const result = formatCriterionResult(
+                          question?.kind === 'frq'
+                            ? (question.rubric[criterionIndex]?.criterion ??
+                                'Criterion')
+                            : 'Criterion',
+                          criterion.awarded,
+                          criterion.max,
+                        );
+                        const feedback = criterionFeedbackForAnswer(
+                          exam.frqAnswers[questionId] ?? '',
+                          criterion.feedback,
+                        );
+                        return (
+                          <li
+                            key={criterionIndex}
+                            className="rounded-control bg-soft p-3"
+                          >
+                            <p className="font-semibold">
+                              {result.heading}: {result.score}
+                            </p>
+                            {feedback && (
+                              <p className="mt-1 text-sm text-muted">
+                                {feedback}
+                              </p>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                     <p className="mt-3 text-sm text-muted">{grade.summary}</p>
                   </>

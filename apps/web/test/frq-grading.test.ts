@@ -53,7 +53,7 @@ describe('FRQ grading', () => {
       { points: 1, criterion: 'Describe retrieval cues' },
     ];
 
-    it('summarizes full credit and names each covered criterion', () => {
+    it('summarizes full credit with concise per-criterion feedback', () => {
       const grade = mockGrade({
         ...input,
         rubric,
@@ -63,9 +63,10 @@ describe('FRQ grading', () => {
       expect(grade.total).toBe(3);
       expect(grade.summary).toContain('Full credit');
       expect(grade.summary).toContain('all 3 rubric points');
-      expect(grade.criteria[0]!.feedback).toContain('Explain memory encoding');
-      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
-      expect(grade.criteria[0]!.feedback).not.toBe(grade.criteria[1]!.feedback);
+      expect(grade.criteria.map((item) => item.feedback)).toEqual([
+        'Your answer addresses the criterion.',
+        'Your answer addresses the criterion.',
+      ]);
     });
 
     it('summarizes partial credit with the earned rubric point count', () => {
@@ -78,10 +79,15 @@ describe('FRQ grading', () => {
       expect(grade.total).toBe(2);
       expect(grade.summary).toContain('Partial credit');
       expect(grade.summary).toContain('2 of 3 rubric points');
-      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
+      expect(grade.criteria[0]!.feedback).toBe(
+        'Your answer addresses the criterion.',
+      );
+      expect(grade.criteria[1]!.feedback).toBe(
+        'Add a specific idea that meets the criterion.',
+      );
     });
 
-    it('summarizes zero credit and names the missing criteria', () => {
+    it('summarizes zero credit with concise per-criterion feedback', () => {
       const grade = mockGrade({
         ...input,
         rubric,
@@ -90,8 +96,10 @@ describe('FRQ grading', () => {
 
       expect(grade.total).toBe(0);
       expect(grade.summary).toContain('No rubric points earned');
-      expect(grade.criteria[0]!.feedback).toContain('Explain memory encoding');
-      expect(grade.criteria[1]!.feedback).toContain('Describe retrieval cues');
+      expect(grade.criteria.map((item) => item.feedback)).toEqual([
+        'Add a specific idea that meets the criterion.',
+        'Add a specific idea that meets the criterion.',
+      ]);
     });
   });
 
@@ -134,7 +142,8 @@ describe('FRQ grading', () => {
     expect(fake.calls).toHaveLength(1);
     const call = fake.calls[0]!;
     expect(call.url).toBe(
-      'https://aiplatform.googleapis.com/v1/projects/owner-project/locations/global/publishers/google/models/gemini-2.5-flash:generateContent',
+      'https://aiplatform.googleapis.com/v1/projects/owner-project/locations/global/' +
+        'publishers/google/models/gemini-2.5-flash:generateContent',
     );
     expect(call.init.headers).toMatchObject({
       authorization: 'Bearer safe-token',

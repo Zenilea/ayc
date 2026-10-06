@@ -147,8 +147,8 @@ export function mockGrade({ rubric, answer }: GradeFrqInput): FrqGrade {
       awarded,
       max: item.points,
       feedback: awarded
-        ? `Your answer addresses this criterion: ${item.criterion}`
-        : `Add a specific idea for this criterion: ${item.criterion}`,
+        ? 'Your answer addresses the criterion.'
+        : 'Add a specific idea that meets the criterion.',
     };
   });
   const total = criteria.reduce((sum, item) => sum + item.awarded, 0);

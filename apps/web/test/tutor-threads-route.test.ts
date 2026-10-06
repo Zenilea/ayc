@@ -17,7 +17,8 @@ const request = (url: string) =>
 afterEach(async () => {
   const db = await getDb();
   await db.execute(
-    `delete from tutor_threads where user_id in (select id from users where email in ('${ownerEmail}', '${otherEmail}'))`,
+    'delete from tutor_threads where user_id in ' +
+      `(select id from users where email in ('${ownerEmail}', '${otherEmail}'))`,
   );
   await db.execute(
     `delete from users where email in ('${ownerEmail}', '${otherEmail}')`,

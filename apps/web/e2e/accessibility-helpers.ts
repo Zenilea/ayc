@@ -15,6 +15,7 @@ export const accessibilityPages = [
   '/c/biology/u/1/t/1.1/flashcards',
   '/c/biology/flashcards',
   '/c/biology/mock-exam',
+  '/c/biology/mock-exam?kind=unit&unit=1',
   '/me',
   '/me/mistakes',
   '/plan',
@@ -140,4 +141,36 @@ export async function checkAccessibleStudyStates(page: Page) {
   );
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
   await expectAccessible(page, 'graded free-response answer');
+
+  await gotoReady(page, '/c/biology/mock-exam');
+  const started = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/mock-exams') &&
+      response.request().method() === 'POST',
+  );
+  await page.getByRole('button', { name: 'Start half-length exam' }).click();
+  expect((await started).status()).toBe(201);
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Submit Section I' }).click();
+  const sectionOne = page.getByRole('dialog', { name: 'Submit Section I?' });
+  await saveAfter(
+    page,
+    () =>
+      sectionOne
+        .getByRole('button', { name: 'Continue to Section II' })
+        .click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
+  await expect(page.getByText(/Section II · Question 1 of/)).toBeVisible();
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const sectionTwo = page.getByRole('dialog', { name: 'Submit Section II?' });
+  await saveAfter(
+    page,
+    () => sectionTwo.getByRole('button', { name: 'Submit exam' }).click(),
+    { urlPattern: /\/api\/mock-exams\/[^/]+\/submit$/, status: 200 },
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+  await expectAccessible(page, 'submitted mock exam report');
 }
