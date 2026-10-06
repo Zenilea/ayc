@@ -273,6 +273,13 @@ function topLevelTermCount(expression: string): number {
   return terms;
 }
 
+const greekDifferentialCommands = [
+  'alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta',
+  'iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma',
+  'tau|upsilon|phi|varphi|chi|psi|omega',
+  'Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega',
+].join('|');
+
 function ambiguousIntegrandFindings(
   course: string,
   questions: Question[],
@@ -284,7 +291,12 @@ function ambiguousIntegrandFindings(
       question.stem,
       ...question.options.flatMap((option) => [option.text, option.rationale]),
     ].join(' ');
-    const integrals = /\\int\s*([\s\S]*?)(?:\\,\s*)?d\s*x\b/g;
+    const integrals = new RegExp(
+      '\\\\int\\s*([\\s\\S]*?)(?:\\\\,\\s*)?d(?:[A-Za-z]|\\\\(?:' +
+        greekDifferentialCommands +
+        '))(?![A-Za-z])',
+      'g',
+    );
     for (const match of mathText.matchAll(integrals)) {
       const integrand = match[1]?.trim() ?? '';
       if (topLevelTermCount(integrand) < 2) continue;
@@ -292,7 +304,8 @@ function ambiguousIntegrandFindings(
         rule: 'ambiguous-integrand',
         course,
         questionId: question.id,
-        message: 'group the full integrand in parentheses or braces before dx',
+        message:
+          'group the full integrand in parentheses or braces before the differential',
       });
       break;
     }
