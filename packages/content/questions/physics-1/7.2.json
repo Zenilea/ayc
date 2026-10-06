@@ -251,47 +251,60 @@
     "id": "physics-1-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A $0.10\\,\\text{kg}$ block is attached to a spring with $k=40\\,\\text{N/m}$ on a frictionless horizontal surface. (a) Calculate the period of oscillation using $T=2\\pi\\sqrt{m/k}$. (b) Calculate the frequency. (c) The block is pulled twice as far before release. State the new period and justify your answer.",
+    "stem": "A block of mass $m$ is attached to an ideal spring with spring constant $k$ on a frictionless surface. (a) Use Newton's second law and Hooke's law to derive the angular frequency and period. (b) Evaluate the period for $m=0.10\\,\\text{kg}$ and $k=40\\,\\text{N/m}$. (c) Predict the period if the mass is quadrupled while $k$ is fixed. (d) Explain why changing the release amplitude does not change this period in the ideal model.",
     "rubric": [
       {
-        "points": 1,
-        "criterion": "(a) $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.10/40}=0.31\\,\\text{s}$.",
+        "points": 3,
+        "criterion": "(a) Derives $a=-(k/m)x=-\\omega^2x$, so $\\omega=\\sqrt{k/m}$ and $T=2\\pi\\sqrt{m/k}$.",
         "scoringNotes": {
           "acceptable": [
-            "$T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.10/40}=0.314\\,\\text{s}$, about 0.31 s."
+            "Combining $F=-kx$ with $ma=F$ gives the SHM form $a=-\\omega^2x$, with $\\omega^2=k/m$."
           ],
           "unacceptable": [
-            "Using the stiffness-to-mass ratio gives a period of $125.7\\,\\text{s}$."
+            "The spring period follows $T=2\\pi\\sqrt{k/m}$."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(b) $f=1/T=3.2\\,\\text{Hz}$.",
+        "points": 3,
+        "criterion": "(b) Calculates $T=2\\pi\\sqrt{0.10/40}=0.314\\,\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "$f=\\frac1T=\\frac{1}{0.314\\,\\text{s}}=3.18\\,\\text{Hz}$, about 3.2 Hz."
+            "The mass-to-stiffness ratio is $0.0025\\,\\text{s}^2$, so $T=2\\pi(0.050)=0.314\\,\\text{s}$."
           ],
           "unacceptable": [
-            "The frequency is $0.314\\,\\text{Hz}$."
+            "The period is $2\\pi\\sqrt{40/0.10}=126\\,\\text{s}$."
           ]
         }
       },
       {
-        "points": 1,
-        "criterion": "(c) The period stays $0.31\\,\\text{s}$ because it depends on $m$ and $k$, not amplitude.",
+        "points": 2,
+        "criterion": "(c) Predicts a factor of two increase, to $0.628\\,\\text{s}$, when mass is quadrupled.",
         "scoringNotes": {
           "acceptable": [
-            "The larger release sets a new amplitude; the ideal spring's period remains $0.31\\,\\text{s}$."
+            "Since $T$ scales as $\\sqrt m$, four times the mass makes the period twice as long."
           ],
           "unacceptable": [
-            "A release twice as far from equilibrium gives a return time of $0.63\\,\\text{s}$."
+            "Quadrupling the mass makes the period four times longer."
+          ]
+        }
+      },
+      {
+        "points": 2,
+        "criterion": "(d) Explains that amplitude is absent from the derived period for an ideal linear spring.",
+        "scoringNotes": {
+          "acceptable": [
+            "Changing the starting displacement changes the energy and excursion, but not $k/m$ or the period in this model."
+          ],
+          "unacceptable": [
+            "A larger release amplitude increases the period in direct proportion."
           ]
         }
       }
     ],
-    "difficulty": 2,
-    "source": "generated"
+    "difficulty": 3,
+    "source": "generated",
+    "frqType": "mathematical-routines"
   },
   {
     "id": "physics-1-7.2-q10",
