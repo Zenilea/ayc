@@ -156,14 +156,16 @@ describe('FRQ grading', () => {
     expect(graderPrompt).not.toContain('<STUDENT_ANSWER>');
   });
 
-  it('uses the grader model only when allowlisted and rejects an invalid tutor model', async () => {
+  it('applies the grader model override and rejects an invalid resolved model', async () => {
     const fake = fetchMock({
       criteria: [{ awarded: 1, feedback: 'Good.' }],
       summary: 'Fine.',
     });
     const result = await gradeFrq(input, {
-      provider: gemini,
-      env: { AYC_GRADER_MODEL: 'gemini-2.5-pro' },
+      env: {
+        AYC_GCP_PROJECT: 'owner-project',
+        AYC_GRADER_MODEL: 'gemini-2.5-pro',
+      },
       fetchImpl: fake.fetchImpl,
       loadCredentials: credentials,
     });

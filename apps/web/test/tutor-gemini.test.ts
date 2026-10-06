@@ -239,6 +239,35 @@ describe('Gemini Vertex AI provider', () => {
     ]);
   });
 
+  it('groups three consecutive function calls and responses by role', () => {
+    const contents = geminiContents([
+      { type: 'function_call', name: 'get_topic', arguments: '{}' },
+      { type: 'function_call', name: 'get_question', arguments: '{}' },
+      { type: 'function_call', name: 'get_progress', arguments: '{}' },
+      { type: 'function_call_output', output: '{"topic":"1.1"}' },
+      { type: 'function_call_output', output: '{"question":"q1"}' },
+      { type: 'function_call_output', output: '{"progress":0.5}' },
+    ]);
+
+    expect(contents).toHaveLength(2);
+    expect(contents[0]).toMatchObject({
+      role: 'model',
+      parts: [
+        { functionCall: { name: 'get_topic' } },
+        { functionCall: { name: 'get_question' } },
+        { functionCall: { name: 'get_progress' } },
+      ],
+    });
+    expect(contents[1]).toMatchObject({
+      role: 'user',
+      parts: [
+        { functionResponse: { name: 'get_topic' } },
+        { functionResponse: { name: 'get_question' } },
+        { functionResponse: { name: 'get_progress' } },
+      ],
+    });
+  });
+
   it('streams SSE text split across network chunks', async () => {
     const blocks = [
       'data: {"candidates":[{"content":{"parts":[{"text":"Hello "}]}}]}\n\n',

@@ -38,70 +38,70 @@ type GeminiPart = Record<string, unknown> & {
   functionCall?: { name?: unknown; args?: unknown };
 };
 
+function parseFunctionArguments(value: unknown): unknown {
+  try {
+    return JSON.parse(typeof value === 'string' ? value : '{}') as unknown;
+  } catch {
+    return {};
+  }
+}
+
 export function geminiContents(input: Array<Record<string, unknown>>) {
-  const contents: Array<{
+  type Content = {
     role: 'user' | 'model';
     parts: Array<Record<string, unknown>>;
-  }> = [];
+  };
   const callNames: string[] = [];
-  for (let index = 0; index < input.length;) {
-    const item = input[index]!;
-    if (item.type === 'function_call') {
-      const parts: Array<Record<string, unknown>> = [];
-      while (input[index]?.type === 'function_call') {
-        const call = input[index]!;
-        const args = (() => {
-          try {
-            return JSON.parse(
-              typeof call.arguments === 'string' ? call.arguments : '{}',
-            ) as unknown;
-          } catch {
-            return {};
-          }
-        })();
-        parts.push(
-          call.rawPart && typeof call.rawPart === 'object'
-            ? (call.rawPart as Record<string, unknown>)
-            : { functionCall: { name: call.name, args } },
-        );
+  const parts = input.flatMap(
+    (item): Array<{ role: Content['role']; part: Record<string, unknown> }> => {
+      if (item.type === 'function_call') {
+        const args = parseFunctionArguments(item.arguments);
+        const part =
+          item.rawPart && typeof item.rawPart === 'object'
+            ? (item.rawPart as Record<string, unknown>)
+            : { functionCall: { name: item.name, args } };
         callNames.push(
-          typeof call.name === 'string' ? call.name : 'unknown_tool',
+          typeof item.name === 'string' ? item.name : 'unknown_tool',
         );
-        index += 1;
-      }
-      contents.push({ role: 'model', parts });
-    } else if (item.type === 'function_call_output') {
-      const parts: Array<Record<string, unknown>> = [];
-      while (input[index]?.type === 'function_call_output') {
-        const output = input[index]!;
-        let result: unknown = output.output;
+        return [{ role: 'model', part }];
+      } else if (item.type === 'function_call_output') {
+        let result: unknown = item.output;
         try {
           result = JSON.parse(
-            typeof output.output === 'string' ? output.output : '',
+            typeof item.output === 'string' ? item.output : '',
           );
         } catch {
           /* preserve plain text tool output */
         }
         const name =
-          typeof output.name === 'string'
-            ? output.name
+          typeof item.name === 'string'
+            ? item.name
             : (callNames.shift() ?? 'unknown_tool');
-        if (typeof output.name === 'string') callNames.shift();
-        parts.push({ functionResponse: { name, response: { result } } });
-        index += 1;
+        if (typeof item.name === 'string') callNames.shift();
+        return [
+          {
+            role: 'user',
+            part: { functionResponse: { name, response: { result } } },
+          },
+        ];
+      } else if (typeof item.content === 'string') {
+        return [
+          {
+            role: item.role === 'assistant' ? 'model' : 'user',
+            part: { text: item.content },
+          },
+        ];
       }
-      contents.push({ role: 'user', parts });
-    } else if (typeof item.content === 'string') {
-      contents.push({
-        role: item.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: item.content }],
-      });
-      index += 1;
-    } else {
-      index += 1;
-    }
-  }
-  return contents;
+      return [];
+    },
+  );
+
+  return parts.reduce<Content[]>((contents, item) => {
+    const previous = contents.at(-1);
+    if (previous?.role === item.role) previous.parts.push(item.part);
+    else contents.push({ role: item.role, parts: [item.part] });
+    return contents;
+  }, []);
 }
 
 function parseGeminiBlock(

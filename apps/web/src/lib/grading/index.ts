@@ -1,7 +1,6 @@
-import type { ProviderChoice } from '../tutor/provider';
+import { resolveGeminiConfig, type ProviderChoice } from '../tutor/provider';
 import { GEMINI_MODELS } from '../tutor/gemini';
 import {
-  defaultCredentialsPath,
   quotaProject,
   vertexAuth,
   vertexGenerateContentUrl,
@@ -37,11 +36,23 @@ export type GraderProviderChoice = Extract<
   { kind: 'mock' | 'gemini' }
 >;
 
+function validChoiceModel(
+  model: string,
+): model is (typeof GEMINI_MODELS)[number] {
+  return (GEMINI_MODELS as readonly string[]).includes(model);
+}
+
 export function resolveGraderProvider(
   env: Record<string, string | undefined> = process.env,
+  providerOverride?: GraderProviderChoice,
 ): GraderProviderChoice {
   const configured = env.AYC_GRADER_PROVIDER?.trim();
-  if (configured && configured !== 'gemini' && configured !== 'mock') {
+  if (
+    !providerOverride &&
+    configured &&
+    configured !== 'gemini' &&
+    configured !== 'mock'
+  ) {
     throw new GraderConfigurationError(
       'Invalid AYC_GRADER_PROVIDER. Use gemini or mock.',
     );
@@ -51,26 +62,17 @@ export function resolveGraderProvider(
     (!configured &&
       !env.AYC_GCP_PROJECT?.trim() &&
       (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'));
-  if (useMock && env.NODE_ENV === 'production') {
+  const choice =
+    providerOverride ??
+    (useMock
+      ? { kind: 'mock' as const }
+      : resolveGeminiConfig(env, env.AYC_GRADER_MODEL));
+  if (choice.kind === 'mock' && env.NODE_ENV === 'production') {
     throw new GraderConfigurationError(
       'AYC_GRADER_PROVIDER=mock is not allowed in production.',
     );
   }
-  if (useMock) return { kind: 'mock' };
-
-  const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
-  return {
-    kind: 'gemini',
-    project: env.AYC_GCP_PROJECT?.trim() || undefined,
-    location: env.AYC_GCP_LOCATION?.trim() || 'global',
-    model:
-      env.AYC_GRADER_MODEL?.trim() ||
-      env.AYC_GEMINI_MODEL?.trim() ||
-      'gemini-3.8-flash',
-    credentialsPath: env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || undefined,
-    timeoutMs:
-      Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
-  };
+  return choice;
 }
 
 const schema = {
@@ -156,12 +158,6 @@ export function mockGrade({ rubric, answer }: GradeFrqInput): FrqGrade {
       'Add the rubric ideas your answer has not covered yet. Use specific details to show how each idea supports your response.',
     model: 'mock',
   };
-}
-
-function validChoiceModel(
-  model: string,
-): model is (typeof GEMINI_MODELS)[number] {
-  return (GEMINI_MODELS as readonly string[]).includes(model);
 }
 
 export function buildGraderPrompt(input: GradeFrqInput): string {
@@ -264,27 +260,17 @@ export async function gradeFrq(
   dependencies: GradeFrqDependencies = {},
 ): Promise<FrqGrade> {
   const env = dependencies.env ?? process.env;
-  const choice = dependencies.provider ?? resolveGraderProvider(env);
+  const choice = resolveGraderProvider(env, dependencies.provider);
   if (choice.kind === 'mock') {
-    if (env.NODE_ENV === 'production') {
-      throw new GraderConfigurationError(
-        'AYC_GRADER_PROVIDER=mock is not allowed in production.',
-      );
-    }
     return mockGrade(input);
   }
 
-  const preferred = env.AYC_GRADER_MODEL?.trim();
-  const model =
-    preferred && validChoiceModel(preferred) ? preferred : choice.model;
+  const model = choice.model;
   if (!validChoiceModel(model)) throw new GraderUnavailableError('model');
-  const credentialsPath =
-    choice.credentialsPath ??
-    (env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || defaultCredentialsPath(env));
   const fetchImpl = dependencies.fetchImpl ?? fetch;
   try {
     const auth = vertexAuth({
-      credentialsPath,
+      credentialsPath: choice.credentialsPath,
       fetchImpl: dependencies.fetchImpl,
       loadCredentials: dependencies.loadCredentials,
       now: dependencies.now,

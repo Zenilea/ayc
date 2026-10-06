@@ -1,6 +1,7 @@
 import { mockStream } from '@ayc/tutor-bridge/mock';
 import type { MockInput, MockTool } from '@ayc/tutor-bridge/mock';
 import { geminiProvider } from './gemini';
+import { defaultCredentialsPath } from './google-auth';
 
 export type ToolCall = {
   id: string;
@@ -248,6 +249,28 @@ export type ProviderChoice =
       timeoutMs: number;
     };
 
+export type GeminiProviderChoice = Extract<ProviderChoice, { kind: 'gemini' }>;
+
+/** Resolve the Vertex settings shared by tutor replies and FRQ grading. */
+export function resolveGeminiConfig(
+  env: Record<string, string | undefined>,
+  modelOverride?: string,
+): GeminiProviderChoice {
+  const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
+  return {
+    kind: 'gemini',
+    project: env.AYC_GCP_PROJECT?.trim() || undefined,
+    location: env.AYC_GCP_LOCATION?.trim() || 'global',
+    model:
+      modelOverride?.trim() ||
+      env.AYC_GEMINI_MODEL?.trim() ||
+      'gemini-3.8-flash',
+    credentialsPath: defaultCredentialsPath(env),
+    timeoutMs:
+      Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
+  };
+}
+
 /**
  * Automated tests and e2e stay deterministic by default. Other runs default to
  * Gemini; setting `chatgpt` selects the existing local bridge.
@@ -256,7 +279,6 @@ export function resolveProvider(
   env: Record<string, string | undefined> = process.env,
 ): ProviderChoice {
   const secret = env.AYC_TUTOR_SECRET?.trim();
-  const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
   if (
     env.AYC_TUTOR_PROVIDER &&
     !['mock', 'gemini', 'chatgpt', 'siwc'].includes(env.AYC_TUTOR_PROVIDER)
@@ -293,15 +315,7 @@ export function resolveProvider(
     }
     return { kind: 'mock' };
   }
-  return {
-    kind: 'gemini',
-    project: env.AYC_GCP_PROJECT?.trim() || undefined,
-    location: env.AYC_GCP_LOCATION?.trim() || 'global',
-    model: env.AYC_GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
-    credentialsPath: env.GOOGLE_APPLICATION_CREDENTIALS?.trim() || undefined,
-    timeoutMs:
-      Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
-  };
+  return resolveGeminiConfig(env);
 }
 
 export class ProviderConfigurationError extends Error {}
