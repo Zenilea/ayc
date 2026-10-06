@@ -266,10 +266,10 @@
         "criterion": "(a) Finds $f'(x)=5x^4-6x^2+4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I got $f'(x)=5x^4-6x^2+4$."
+            "Termwise power rule yields $5x^4-6x^2+4$."
           ],
           "unacceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I changed a factor and got $f'(x)=5x^4-6x^25$."
+            "I lowered powers without multiplying by the original exponent and wrote $x^4-2x^2+4$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Differentiates part (a) to find $f''(x)=20x^3-12x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I got $f''(x)=20x^3-12x$."
+            "Differentiating again gives $20x^3-12x$."
           ],
           "unacceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I changed a factor and got $f''(x)=20x^3-11x$."
+            "I differentiated $-6x^2$ as $-6x$, dropping the factor 2; the term becomes $-12x$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Differentiates part (b) to find $f^{(3)}(x)=60x^2-12$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I got $f^{(3)}(x)=60x^2-12$."
+            "The next derivative is $60x^2-12$."
           ],
           "unacceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I changed a factor and got $f^{(3)}(x)=60x^2-11$."
+            "I left the derivative of $20x^3$ as $20x^3$, instead of multiplying by 3 and lowering the exponent to get $60x^2$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "(d) Differentiates the third derivative in part (c) to find $f^{(4)}(x)=120x$.",
         "scoringNotes": {
           "acceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I got $f^{(4)}(x)=120x$."
+            "One more differentiation leaves $120x$."
           ],
           "unacceptable": [
-            "For $f(x)=x^5-2x^3+4x$, I changed a factor and got $f^{(4)}(x)=121x$."
+            "I differentiated $60x^2$ to $60x$ without multiplying by 2, giving half the correct term."
           ]
         }
       }
@@ -324,10 +324,10 @@
         "criterion": "Finds $v(t)=4t^3-18t^2+16t$.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I got $v(t)=4t^3-18t^2+16t$."
+            "Differentiating the position gives $v(t)=4t^3-18t^2+16t$ meters per second."
           ],
           "unacceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I changed a factor and got $v(t)=4t^3-18t^217t$."
+            "I differentiated $-6t^3$ as $-6t^2$, missing its exponent factor 3; the term should be $-18t^2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Finds $a(t)=12t^2-36t+16$.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I got $a(t)=12t^2-36t+16$."
+            "A second derivative gives $a(t)=12t^2-36t+16$ meters per second squared."
           ],
           "unacceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I changed a factor and got $a(t)=12t^2-36t+17$."
+            "I differentiated $-18t^2$ as $-18t$, omitting the factor 2 and leaving the middle coefficient incorrect."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "Finds $a'(1)=-12$ m/s$^3$.",
         "scoringNotes": {
           "acceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I got $a'(1)=-12$; $^3$."
+            "Differentiate acceleration to get $a'(t)=24t-36$; at 1, this is $-12$ m/s$^3$."
           ],
           "unacceptable": [
-            "For $s(t)=t^4-6t^3+8t^2$, I changed a factor and got $a'(1)=-12$; $^4$."
+            "I evaluated $24(1)-36$ as 12 by subtracting in reverse; the rate is $-12$ m/s$^3$."
           ]
         }
       }
