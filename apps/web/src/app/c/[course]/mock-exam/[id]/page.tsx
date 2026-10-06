@@ -17,7 +17,10 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { MockExamGradeRetry } from '@/components/MockExamGradeRetry';
 import { MockExamGradeProgress } from '@/components/MockExamGradeProgress';
-import { QuestionStimulus } from '@/components/PracticeItemShared';
+import {
+  QuestionStem,
+  QuestionStimulus,
+} from '@/components/PracticeItemShared';
 import {
   formatDuration,
   groupMockQuestionResults,
@@ -262,7 +265,11 @@ export default async function MockExamReportPage({
                 className="rounded-panel border border-line bg-paper p-5"
               >
                 <h3 className="font-semibold">FRQ {index + 1}</h3>
-                {question && <p className="mt-2">{question.stem}</p>}
+                {question && (
+                  <div className="mt-2">
+                    <QuestionStem stem={question.stem} />
+                  </div>
+                )}
                 <p className="mt-3 whitespace-pre-wrap text-sm">
                   {exam.frqAnswers[questionId] || 'No response submitted.'}
                 </p>
@@ -422,7 +429,9 @@ export default async function MockExamReportPage({
                     (item) => item.id === question.stimulusId,
                   )}
                 />
-                <p className="font-semibold">{question.stem}</p>
+                <div className="font-semibold">
+                  <QuestionStem stem={question.stem} />
+                </div>
                 <p className="mt-3">
                   Your answer:{' '}
                   {selected

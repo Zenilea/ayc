@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Math } from './Math';
 import { TutorMarkdown } from './TutorMarkdown';
 import type { Reveal } from '@/lib/practice-types';
 export type Located<T> = T & {
@@ -81,31 +80,89 @@ export function RetrySave({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+export function QuestionStem({ stem }: { stem: string }) {
+  return <TutorMarkdown text={stem} />;
+}
+
 export function renderFrqStem(stem: string) {
-  const parts = [...stem.matchAll(/(?:^|\s)(\([a-z]\))\s*/gi)];
-  if (parts.length < 2) return <Math>{stem}</Math>;
-  const lead = stem.slice(0, parts[0].index).trim();
+  const parts = frqPartMarkers(stem);
+  if (parts.length < 2) return <QuestionStem stem={stem} />;
+  const lead = stem.slice(0, parts[0]!.start).trim();
   const items = parts.map((part, index) => {
-    const start = (part.index ?? 0) + part[0].length;
-    const end = parts[index + 1]?.index ?? stem.length;
-    return stem.slice(start, end).trim();
+    const end = parts[index + 1]?.start ?? stem.length;
+    return stem.slice(part.end, end).trim();
   });
   return (
     <>
       {lead && (
-        <p className="mb-3">
-          <Math>{lead}</Math>
-        </p>
+        <div className="mb-3">
+          <QuestionStem stem={lead} />
+        </div>
       )}
       <ol className="list-inside list-[lower-alpha] space-y-2 font-normal">
         {items.map((item, index) => (
           <li key={index}>
-            <Math>{item}</Math>
+            <QuestionStem stem={item} />
           </li>
         ))}
       </ol>
     </>
   );
+}
+
+type FrqPartMarker = { start: number; end: number };
+
+function frqPartMarkers(stem: string): FrqPartMarker[] {
+  const protectedRanges = [...tableRanges(stem), ...mathRanges(stem)];
+  const markers: FrqPartMarker[] = [];
+  const pattern = /(?:^|\s)(\([a-z]\))\s*/gi;
+  for (const match of stem.matchAll(pattern)) {
+    const labelOffset = match[0].indexOf(match[1]!);
+    const start = (match.index ?? 0) + labelOffset;
+    if (protectedRanges.some(([from, to]) => start >= from && start < to))
+      continue;
+    markers.push({ start, end: start + match[1]!.length });
+  }
+  return markers;
+}
+
+function tableRanges(stem: string): Array<[number, number]> {
+  const lines = stem.split('\n');
+  const offsets: number[] = [];
+  let offset = 0;
+  for (const line of lines) {
+    offsets.push(offset);
+    offset += line.length + 1;
+  }
+  const ranges: Array<[number, number]> = [];
+  for (let index = 0; index < lines.length - 1; index++) {
+    if (!lines[index]!.includes('|') || !isTableDivider(lines[index + 1]!))
+      continue;
+    const start = offsets[index]!;
+    index += 2;
+    while (index < lines.length && lines[index]!.includes('|')) index++;
+    const end = index < lines.length ? offsets[index]! : stem.length;
+    ranges.push([start, end]);
+    index--;
+  }
+  return ranges;
+}
+
+function isTableDivider(line: string): boolean {
+  const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+  return (
+    cells.length > 0 && cells.every((cell) => /^\s*:?-{3,}:?\s*$/.test(cell))
+  );
+}
+
+function mathRanges(stem: string): Array<[number, number]> {
+  const ranges: Array<[number, number]> = [];
+  const pattern = /(\${1,2})([\s\S]*?)\1/g;
+  for (const match of stem.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    ranges.push([start, start + match[0].length]);
+  }
+  return ranges;
 }
 
 export function QuestionStimulus({

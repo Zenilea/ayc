@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MODE_LABELS, TUTOR_MODES, type TutorMode } from '@/lib/tutor/modes';
 import { readTutorStream, type TutorTurnView } from '@/lib/tutor/client-stream';
+import { QuestionStem } from './PracticeItemShared';
 import { TutorMarkdown } from './TutorMarkdown';
 
 type SavedTurn = { role: 'user' | 'assistant'; content: string };
@@ -177,6 +178,15 @@ export function TutorChat({
           </Button>
         ))}
       </div>
+      {questionExcerpt && (
+        <section
+          aria-label="Question context"
+          className="mt-3 rounded-control bg-soft p-4"
+        >
+          <h3 className="mb-2 text-sm font-semibold">Question context</h3>
+          <QuestionStem stem={questionExcerpt} />
+        </section>
+      )}
       <div
         tabIndex={0}
         aria-label="Tutor conversation"

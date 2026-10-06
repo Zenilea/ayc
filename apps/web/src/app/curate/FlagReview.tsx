@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { QuestionStem } from '@/components/PracticeItemShared';
 import { useRouter } from 'next/navigation';
 
 export type FlagRow = {
@@ -92,7 +93,9 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                   </Button>
                   {open && (
                     <div className="mt-2 rounded-control bg-soft p-4">
-                      <p className="font-semibold leading-7">{flag.stem}</p>
+                      <div className="font-semibold">
+                        <QuestionStem stem={flag.stem} />
+                      </div>
                       {flag.options && (
                         <ul className="mt-3 space-y-1">
                           {flag.options.map((option) => (

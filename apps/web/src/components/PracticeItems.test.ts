@@ -1,7 +1,9 @@
+import { createElement } from 'react';
 import type { ReactElement, ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { practiceOptionIndex } from '@/lib/practice-types';
-import { renderFrqStem } from './PracticeItemShared';
+import { QuestionStem, renderFrqStem } from './PracticeItemShared';
 
 describe('practice item rendering helpers', () => {
   it('maps number and letter keys to visible option positions', () => {
@@ -17,10 +19,37 @@ describe('practice item rendering helpers', () => {
     ) as ReactElement<{ children: ReactNode[] }>;
     const [lead, list] = result.props.children;
 
-    expect(lead).toMatchObject({ type: 'p' });
+    expect(lead).toMatchObject({ type: 'div' });
     expect(list).toMatchObject({ type: 'ol' });
     expect(
       (list as ReactElement<{ children: ReactNode[] }>).props.children,
     ).toHaveLength(2);
+  });
+
+  it('renders a question stem with a table, bold text, and inline math', () => {
+    const html = renderToStaticMarkup(
+      createElement(QuestionStem, {
+        stem: "A **rate** is $f'(2)$.\n\n| Trial | Value |\n| --- | ---: |\n| 1 | 4 |",
+      }),
+    );
+
+    expect(html).toContain('<strong><span>rate</span></strong>');
+    expect(html).toContain('<table');
+    expect(html).toContain('katex');
+    expect(html).toContain('Trial');
+  });
+
+  it('keeps markers inside tables and math out of FRQ part splitting', () => {
+    const html = renderToStaticMarkup(
+      renderFrqStem(
+        'Use **the table** and $g((a))$.\n\n| Label | Value |\n| --- | --- |\n| (a) | 2 |\n\n(a) Find $f(2)$. (b) Explain the result.',
+      ),
+    );
+
+    expect(html).toContain('<table');
+    expect(html).toContain('<strong><span>the table</span></strong>');
+    expect(html).toContain('katex');
+    expect(html).toContain('<span>(a)</span>');
+    expect(html.match(/<li>/g)).toHaveLength(2);
   });
 });

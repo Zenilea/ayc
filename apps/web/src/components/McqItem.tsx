@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Math } from './Math';
-import { QuestionStimulus } from './PracticeItemShared';
+import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
 import {
   displayedOptionLetter,
   translateOptionReferences,
@@ -141,12 +141,12 @@ export function McqItem({
         />
       </div>
       <QuestionStimulus stimulus={question.stimulus} />
-      <p
+      <div
         id={`${question.id}-stem`}
         className="mb-4 text-base font-semibold leading-7"
       >
-        <Math>{question.stem}</Math>
-      </p>
+        <QuestionStem stem={question.stem} />
+      </div>
       {keyboardShortcuts && (
         <p className="pointer-coarse:hidden mb-2 text-xs text-muted">
           Choose an answer with 1-4 or A-D, then press Enter.
