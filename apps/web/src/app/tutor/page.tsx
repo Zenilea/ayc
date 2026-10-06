@@ -15,10 +15,7 @@ export default async function TutorPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <header className="mb-7">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-          Personal study support
-        </p>
+      <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Tutor</h1>
         <p className="mt-3 max-w-2xl leading-7 text-muted">
           Ask from any topic page and the tutor answers with that topic in front

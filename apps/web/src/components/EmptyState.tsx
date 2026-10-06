@@ -1,17 +1,20 @@
 export function EmptyState({
   title,
   children,
+  compact = false,
 }: {
   title: string;
   children?: React.ReactNode;
+  compact?: boolean;
 }) {
+  if (compact) return <p className="text-sm text-muted">{title}</p>;
   return (
     <section
       className="rounded-card border border-dashed border-line bg-paper px-6 py-10 text-center shadow-sm"
       aria-label={title}
     >
       <div
-        className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-soft"
+        className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-soft"
         aria-hidden="true"
       >
         <svg viewBox="0 0 48 48" className="size-9 text-muted" fill="none">

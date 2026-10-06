@@ -11,10 +11,12 @@ export function FlashcardStudy({
   course,
   cards,
   backHref,
+  backLabel,
 }: {
   course: string;
   cards: StudyCard[];
   backHref: string;
+  backLabel?: string;
 }) {
   const [deck, setDeck] = useState(cards);
   const [position, setPosition] = useState(0);
@@ -109,7 +111,7 @@ export function FlashcardStudy({
             href={backHref}
             className="inline-flex min-h-12 items-center rounded-control border border-line px-5 font-semibold hover:border-ink"
           >
-            Back to topic
+            {backLabel ?? 'Back to topic'}
           </Link>
         </div>
       </section>

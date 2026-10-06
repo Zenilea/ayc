@@ -8,7 +8,13 @@ import { ProgressRing } from './ProgressRing';
 
 type CourseCardData = { slug: string; title: string; units: unknown[] };
 
-export function CourseCard({ course }: { course: CourseCardData }) {
+export function CourseCard({
+  course,
+  mastery = 0,
+}: {
+  course: CourseCardData;
+  mastery?: number;
+}) {
   const reduceMotion = usePrefersReducedMotion();
   return (
     <motion.div
@@ -33,10 +39,10 @@ export function CourseCard({ course }: { course: CourseCardData }) {
               {course.title}
             </h2>
             <p className="mt-2 text-sm text-muted">
-              A little progress adds up.
+              {mastery}% mastery across the course
             </p>
           </div>
-          <ProgressRing value={0} label={`${course.title} progress`} />
+          <ProgressRing value={mastery} label={`${course.title} mastery`} />
         </div>
       </Link>
     </motion.div>

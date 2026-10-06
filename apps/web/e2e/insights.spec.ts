@@ -20,13 +20,14 @@ test('an answer appears in insights, the four-course plan, and topic search', as
   await page.goto('/plan');
   await expect(page.getByRole('heading', { name: 'Study plan' })).toBeVisible();
   await expect(
-    page.locator('main section[aria-labelledby^="plan-"]'),
-  ).toHaveCount(4);
+    page.getByRole('heading', { name: 'Today', exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This week' })).toBeVisible();
 
   await page
     .getByRole('searchbox', { name: 'Search courses and topics' })
     .fill('Interaction of Heredity and Environment');
-  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('button', { name: 'Go' }).click();
   await expect(page).toHaveURL(/\/search\?q=/);
   await expect(
     page.getByRole('link', { name: /Interaction of Heredity and Environment/ }),

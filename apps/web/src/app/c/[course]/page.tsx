@@ -12,6 +12,7 @@ import { UnitPath } from '@/components/UnitPath';
 import { startedTopicCount, unitProgressFor } from '@/lib/progress';
 import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExam';
+import { Button } from '@/components/ui/button';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,9 +64,6 @@ export default async function CoursePage({
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
         <div className="h-2.5 bg-[var(--course-accent)]" />
         <div className="px-5 py-7 sm:px-8 sm:py-9">
-          <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-            Your course path
-          </p>
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {course.title}
           </h1>
@@ -75,7 +73,7 @@ export default async function CoursePage({
           </p>
         </div>
       </section>
-      <div className="mb-5 flex items-end justify-between gap-3">
+      <div className="mb-6 flex items-end justify-between gap-3">
         <div>
           <h2 className="font-display text-2xl font-extrabold">
             Your unit path
@@ -100,15 +98,12 @@ export default async function CoursePage({
               Timed multiple-choice practice with a score report.
             </p>
           </div>
-          <Link
-            href={`/c/${slug}/mock-exam`}
-            className="inline-flex min-h-12 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
-          >
+          <Button href={`/c/${slug}/mock-exam`}>
             {activeExam ? 'Resume exam' : 'Start a mock exam'}
-          </Link>
+          </Button>
         </div>
         {mockHistory.length > 0 && (
-          <ul className="mt-5 divide-y divide-line">
+          <ul className="mt-6 divide-y divide-line">
             {mockHistory.map((exam) => (
               <li
                 key={exam.id}

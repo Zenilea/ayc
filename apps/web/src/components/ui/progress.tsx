@@ -13,10 +13,10 @@ export function Progress({
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={cn('h-2 overflow-hidden rounded-full bg-slate-100', className)}
+      className={cn('h-2 overflow-hidden rounded-full bg-soft', className)}
     >
       <div
-        className="h-full rounded-full bg-emerald-500 transition-all"
+        className="h-full rounded-full bg-success transition-all"
         style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>

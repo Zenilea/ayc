@@ -6,6 +6,7 @@ import { TopicList } from '@/components/TopicList';
 import { ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { PracticeTestLauncher } from '@/components/MockExam';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,29 +28,16 @@ export default async function UnitPage({
   );
   return (
     <div className={`course-${course.slug}`}>
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex min-h-11 items-center gap-2 text-sm font-semibold text-muted">
-          <li>
-            <Link
-              href={`/c/${slug}`}
-              className="inline-flex min-h-11 items-center rounded px-1 hover:text-ink"
-            >
-              {course.title}
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page" className="px-1 py-2 text-ink">
-            Unit {unit.number}
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: course.title, href: `/c/${slug}` },
+          { label: `Unit ${unit.number}` },
+        ]}
+      />
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
         <div className="h-2.5 bg-[var(--course-accent)]" />
         <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-              Unit {unit.number}
-            </p>
             <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
               {unit.title}
             </h1>
@@ -62,7 +50,7 @@ export default async function UnitPage({
         </div>
       </section>
       <section aria-labelledby="topics-heading">
-        <div className="mb-4">
+        <div className="mb-6">
           <h2
             id="topics-heading"
             className="font-display text-2xl font-extrabold"

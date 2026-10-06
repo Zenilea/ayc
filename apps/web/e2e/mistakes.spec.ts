@@ -70,6 +70,7 @@ test('a missed question can be retried from the notebook and drops off after a c
     wrongReveal,
   );
   await page.goto('/me/mistakes');
+  await page.locator('details summary').first().click();
   const retry = page
     .locator('article')
     .filter({ hasText: question.stem })

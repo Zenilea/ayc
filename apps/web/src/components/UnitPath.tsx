@@ -40,7 +40,7 @@ export function UnitPath({
                 <span>{unit.number}</span>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold uppercase tracking-wider text-muted">
+                <span className="block text-xs font-bold text-muted">
                   Unit {unit.number}
                 </span>
                 <span className="mt-1 block font-semibold leading-5">

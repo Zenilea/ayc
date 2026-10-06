@@ -34,12 +34,10 @@ RULES = [
      "dark mode (unsupported and untested for contrast)"),
 ]
 
-# Handled separately: wide tracking is only legitimate as part of a short uppercase
-# locator label, which is how the existing eyebrows and exam-weight badges use it.
-# The bug is wide tracking on running text, so check the whole className string.
+# Wide tracking is banned everywhere in application source, including eyebrow and
+# locator labels.
 TRACKING_RULE = ("letter-spacing-body", "tracking-(wider|widest)",
                  "wide letter spacing on running text")
-TRACKING_ALLOWED_IF = "uppercase"
 
 # Files where the patterns are expected and must be allowed.
 ALLOW_SUFFIX = ("/docs/design/", "/node_modules/", "/.next/", "/dist/")
@@ -80,8 +78,6 @@ def main():
                 for m in re.finditer(TRACKING_RULE[1], text):
                     line = text[:m.start()].count("\n") + 1
                     src_line = text.splitlines()[line - 1]
-                    if TRACKING_ALLOWED_IF in src_line:
-                        continue
                     violations.append((TRACKING_RULE[0], rel, line, TRACKING_RULE[2],
                                        src_line.strip()[:110]))
 

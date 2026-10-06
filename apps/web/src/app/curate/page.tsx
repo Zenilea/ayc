@@ -107,10 +107,7 @@ export default async function CuratePage({
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="mb-7">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-          Owner tools
-        </p>
+      <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Curate videos</h1>
         <p className="mt-2 text-muted">
           Review candidates before they appear in lessons.
@@ -166,7 +163,7 @@ export default async function CuratePage({
           </EmptyState>
         )}
       </section>
-      <section className="mt-10 rounded-card border border-line bg-paper p-5">
+      <section className="mt-8 rounded-card border border-line bg-paper p-5">
         <h2 className="font-display text-2xl font-extrabold">Add a video</h2>
         <p className="mt-1 text-sm text-muted">
           Manual additions are approved immediately.
@@ -186,7 +183,7 @@ export default async function CuratePage({
           }))}
         />
       </section>
-      <section className="mt-10" aria-labelledby="reported-heading">
+      <section className="mt-8" aria-labelledby="reported-heading">
         <h2
           id="reported-heading"
           className="mb-1 font-display text-2xl font-extrabold"

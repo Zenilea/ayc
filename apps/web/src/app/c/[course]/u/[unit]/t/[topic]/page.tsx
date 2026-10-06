@@ -53,7 +53,7 @@ export default async function TopicPage({
         topic={topic.id}
       />
       <header className="mb-8">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
+        <p className="mb-2 text-sm font-semibold text-muted">
           Topic {topic.id}
         </p>
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -61,6 +61,44 @@ export default async function TopicPage({
         </h1>
       </header>
       <div className="space-y-6">
+        {topic.lesson && (
+          <section
+            className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-7"
+            aria-labelledby="lesson-heading"
+          >
+            <h2
+              id="lesson-heading"
+              className="mb-4 font-display text-2xl font-extrabold"
+            >
+              Lesson
+            </h2>
+            <div className="space-y-4 leading-7">
+              {topic.lesson.explanation
+                .split(/\n\s*\n/)
+                .map((paragraph, index) => (
+                  <p key={index}>
+                    <Math>{paragraph}</Math>
+                  </p>
+                ))}
+            </div>
+            <div className="mt-6 border-t border-line pt-5">
+              <h3 className="mb-3 font-display text-xl font-bold">
+                Worked example
+              </h3>
+              <p className="leading-7">
+                <Math>{topic.lesson.example.prompt}</Math>
+              </p>
+              <details className="mt-3 rounded-control border border-line p-4">
+                <summary className="min-h-11 cursor-pointer py-2 font-semibold">
+                  Show solution
+                </summary>
+                <p className="mt-2 leading-7">
+                  <Math>{topic.lesson.example.solution}</Math>
+                </p>
+              </details>
+            </div>
+          </section>
+        )}
         <section
           className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-7"
           aria-labelledby="objectives-heading"
@@ -95,10 +133,7 @@ export default async function TopicPage({
           {videos.length > 0 ? (
             <VideoTabs videos={videos} course={slug} topicId={topic.id} />
           ) : (
-            <EmptyState title="No video picked yet">
-              That’s okay. Start with the key ideas below and check back for a
-              lesson video.
-            </EmptyState>
+            <EmptyState title="No video picked yet" compact />
           )}
         </section>
         <section aria-labelledby="key-ideas-heading">
@@ -114,7 +149,7 @@ export default async function TopicPage({
                 key={`${idea}-${index}`}
                 className="rounded-panel border border-line bg-paper p-5 shadow-sm"
               >
-                <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-muted">
+                <span className="mb-2 inline-block text-xs font-bold text-muted">
                   Idea {index + 1}
                 </span>
                 <p className="leading-7">

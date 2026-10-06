@@ -5,15 +5,27 @@ import { EmptyState } from '@/components/EmptyState';
 import { PracticeSet } from '@/components/PracticeSet';
 import { usableQuestions } from '@/lib/practice-questions';
 import { identity } from '@/lib/auth';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 
-export default async function MistakesPage() {
+export default async function MistakesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ course?: string; page?: string }>;
+}) {
+  const query = await searchParams;
+  const page =
+    Number.isInteger(Number(query.page)) && Number(query.page) > 0
+      ? Number(query.page)
+      : 1;
   const [courses, user] = await Promise.all([
     loadCourses(),
     ensureUser(await identity()),
   ]);
-  const wrong = await latestWrongAttempts(user.id);
+  const wrong = (await latestWrongAttempts(user.id)).filter(
+    (attempt) => !query.course || attempt.course === query.course,
+  );
   const courseMap = new Map(courses.map((course) => [course.slug, course]));
   const groups = new Map<
     string,
@@ -73,16 +85,17 @@ export default async function MistakesPage() {
     group.topics.push(topic);
     unitGroups.set(key, group);
   }
+  const pageSize = 8;
+  const pageTopics = ordered.slice((page - 1) * pageSize, page * pageSize);
+  const pageCount = Math.max(1, Math.ceil(ordered.length / pageSize));
+  const pageGroups = new Set(
+    pageTopics.map((topic) => `${topic.course}/${topic.unit}`),
+  );
   return (
     <div className="mx-auto max-w-4xl">
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <Link
-          href="/me"
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-muted underline underline-offset-2 hover:text-ink"
-        >
-          My learning
-        </Link>
-      </nav>
+      <Breadcrumbs
+        items={[{ label: 'My learning', href: '/me' }, { label: 'Mistakes' }]}
+      />
       <header className="mb-8">
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Mistakes to revisit
@@ -91,11 +104,39 @@ export default async function MistakesPage() {
           Questions you most recently missed, ready for another try.
         </p>
       </header>
+      <form
+        className="mb-6 flex flex-wrap items-center gap-3"
+        action="/me/mistakes"
+      >
+        <label htmlFor="mistake-course" className="text-sm font-semibold">
+          Course
+        </label>
+        <select
+          id="mistake-course"
+          name="course"
+          defaultValue={query.course ?? ''}
+          className="min-h-11 rounded-control border border-line bg-paper px-3 text-sm"
+        >
+          <option value="">All courses</option>
+          {courses.map((course) => (
+            <option key={course.slug} value={course.slug}>
+              {course.title}
+            </option>
+          ))}
+        </select>
+        <button
+          className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold"
+          type="submit"
+        >
+          Filter
+        </button>
+      </form>
       {ordered.length === 0 ? (
         <EmptyState title="No mistakes to revisit." />
       ) : (
         <div className="space-y-8">
           {[...unitGroups.values()].map((group) => {
+            if (!pageGroups.has(`${group.course}/${group.unit}`)) return null;
             const course = courseMap.get(group.course)!;
             return (
               <section
@@ -110,30 +151,66 @@ export default async function MistakesPage() {
                   {course.title} · Unit {group.unit}
                 </h2>
                 <p className="mb-4 text-sm text-muted">{group.title}</p>
-                <div className="space-y-6">
-                  {group.topics.map((topic) => (
-                    <section
-                      key={topic.topicId}
-                      aria-labelledby={`mistake-${group.course}-${topic.topicId}`}
-                    >
-                      <h3
-                        id={`mistake-${group.course}-${topic.topicId}`}
-                        className="mb-3 font-display text-lg font-bold"
+                <div className="space-y-3">
+                  {group.topics
+                    .filter((topic) =>
+                      pageTopics.some(
+                        (pageTopic) =>
+                          pageTopic.topicId === topic.topicId &&
+                          pageTopic.course === topic.course,
+                      ),
+                    )
+                    .map((topic) => (
+                      <details
+                        key={topic.topicId}
+                        className="rounded-panel border border-line bg-paper p-4"
                       >
-                        {topic.topicId} · {topic.title}
-                      </h3>
-                      <PracticeSet
-                        questions={topic.questions}
-                        course={group.course}
-                        topicId={topic.topicId}
-                      />
-                    </section>
-                  ))}
+                        <summary className="min-h-11 cursor-pointer py-2 font-display text-lg font-bold">
+                          {topic.topicId} · {topic.title}{' '}
+                          <span className="text-sm font-normal text-muted">
+                            ({topic.questions.length})
+                          </span>
+                        </summary>
+                        <PracticeSet
+                          questions={topic.questions}
+                          course={group.course}
+                          topicId={topic.topicId}
+                        />
+                      </details>
+                    ))}
                 </div>
               </section>
             );
           })}
         </div>
+      )}
+      {ordered.length > pageSize && (
+        <nav
+          aria-label="Mistake pages"
+          className="mt-6 flex items-center justify-between"
+        >
+          <span className="text-sm text-muted">
+            Page {page} of {pageCount}
+          </span>
+          <div className="flex gap-2">
+            {page > 1 && (
+              <Link
+                className="inline-flex min-h-11 items-center rounded-control border border-line px-4 font-semibold"
+                href={`/me/mistakes?${new URLSearchParams({ ...(query.course ? { course: query.course } : {}), page: String(page - 1) })}`}
+              >
+                Previous
+              </Link>
+            )}
+            {page < pageCount && (
+              <Link
+                className="inline-flex min-h-11 items-center rounded-control border border-line px-4 font-semibold"
+                href={`/me/mistakes?${new URLSearchParams({ ...(query.course ? { course: query.course } : {}), page: String(page + 1) })}`}
+              >
+                Next
+              </Link>
+            )}
+          </div>
+        </nav>
       )}
     </div>
   );

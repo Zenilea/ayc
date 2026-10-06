@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import type { TopicSummary } from '@ayc/db';
+import { Button } from './ui/button';
 
 /**
  * The call to action at the foot of a topic page. Once a student has answered
@@ -67,15 +67,15 @@ export function PracticeCta({
           </div>
         )}
       </div>
-      <Link
+      <Button
         href={`/c/${course}/u/${unit}/t/${topicId}/practice`}
-        className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
+        className="min-h-12 shrink-0"
       >
         {started ? 'Keep practising' : 'Practice this topic'}
         <span className="ml-2" aria-hidden="true">
           →
         </span>
-      </Link>
+      </Button>
     </div>
   );
 }

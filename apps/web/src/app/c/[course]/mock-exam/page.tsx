@@ -1,13 +1,19 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCourse } from '@ayc/content';
-import { activeMockExam, ensureUser } from '@ayc/db';
+import { activeMockExam, ensureUser, listMockExams } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import {
   loadMockBank,
   mockExamExpired,
   safeExamPayload,
 } from '@/lib/mock-exam';
-import { MockExamLauncher, MockExamTaker } from '@/components/MockExam';
+import {
+  MockExamLauncher,
+  MockExamTaker,
+  PracticeTestLauncher,
+} from '@/components/MockExam';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamPage({
@@ -28,6 +34,7 @@ export default async function MockExamPage({
     kind === 'unit' && /^\d+$/.test(query.unit ?? '')
       ? Number(query.unit)
       : undefined;
+  const history = await listMockExams(user.id, slug);
   if (
     kind === 'unit' &&
     (!unitNumber || !course.units.some((unit) => unit.number === unitNumber))
@@ -42,6 +49,19 @@ export default async function MockExamPage({
   if (active && !mockExamExpired(active.deadlineAt)) {
     return (
       <div className={`course-${slug}`}>
+        <Breadcrumbs
+          items={[
+            { label: course.title, href: `/c/${slug}` },
+            {
+              label:
+                kind === 'mock'
+                  ? 'Mock exam'
+                  : kind === 'unit'
+                    ? `Unit ${unitNumber} test`
+                    : 'Course challenge',
+            },
+          ]}
+        />
         <h1 className="mb-6 font-display text-3xl font-extrabold">
           {kind === 'mock'
             ? `${course.title} mock exam`
@@ -64,7 +84,36 @@ export default async function MockExamPage({
       </div>
     );
   }
-  if (kind !== 'mock') notFound();
+  if (kind !== 'mock') {
+    return (
+      <div className={`course-${slug}`}>
+        <Breadcrumbs
+          items={[
+            { label: 'Today', href: '/' },
+            { label: course.title, href: `/c/${slug}` },
+            {
+              label:
+                kind === 'unit'
+                  ? `Unit ${unitNumber} test`
+                  : 'Course challenge',
+            },
+          ]}
+        />
+        <h1 className="mb-6 font-display text-3xl font-extrabold">
+          {kind === 'unit'
+            ? `Unit ${unitNumber} test`
+            : `${course.title} course challenge`}
+        </h1>
+        <PracticeTestLauncher
+          course={slug}
+          kind={kind}
+          unit={unitNumber}
+          title={kind === 'unit' ? 'unit test' : 'course challenge'}
+          count={kind === 'unit' ? 15 : 30}
+        />
+      </div>
+    );
+  }
   const counts = {
     full: course.mockExam.mcqCount,
     half: Math.ceil(course.mockExam.mcqCount / 2),
@@ -75,6 +124,12 @@ export default async function MockExamPage({
   };
   return (
     <div className={`course-${slug}`}>
+      <Breadcrumbs
+        items={[
+          { label: course.title, href: `/c/${slug}` },
+          { label: 'Mock exam' },
+        ]}
+      />
       <h1 className="mb-6 font-display text-3xl font-extrabold">
         Prepare for {course.title}
       </h1>
@@ -85,6 +140,43 @@ export default async function MockExamPage({
         minutes={minutes}
         sourceUrl={course.mockExam.sourceUrl}
       />
+      {history.length > 0 && (
+        <section className="mt-8" aria-labelledby="exam-history-heading">
+          <h2
+            id="exam-history-heading"
+            className="mb-3 font-display text-2xl font-extrabold"
+          >
+            Recent exams
+          </h2>
+          <ul className="divide-y divide-line rounded-panel border border-line bg-paper px-4">
+            {history.slice(0, 5).map((exam) => (
+              <li
+                key={exam.id}
+                className="flex min-h-12 flex-wrap items-center justify-between gap-2 py-3"
+              >
+                <span>
+                  {exam.kind === 'unit'
+                    ? `Unit ${exam.unit} test`
+                    : exam.kind === 'challenge'
+                      ? 'Course challenge'
+                      : 'Mock exam'}{' '}
+                  · {new Date(exam.startedAt).toLocaleDateString()}
+                </span>
+                <Link
+                  className="font-semibold underline"
+                  href={
+                    exam.submittedAt
+                      ? `/c/${slug}/mock-exam/${exam.id}`
+                      : `/c/${slug}/mock-exam${exam.kind === 'unit' ? `?kind=unit&unit=${exam.unit}` : exam.kind === 'challenge' ? '?kind=challenge' : ''}`
+                  }
+                >
+                  {exam.submittedAt ? 'View report' : 'Resume'}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

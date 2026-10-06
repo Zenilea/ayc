@@ -17,26 +17,29 @@ export function AppShell({
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:min-h-[72px] sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0">
+        <div className="mx-auto flex min-h-14 max-w-6xl flex-nowrap items-center gap-1 px-2 sm:min-h-[72px] sm:justify-between sm:gap-3 sm:px-6">
           <Link
             href="/"
-            className="font-display flex min-h-11 items-center gap-2 rounded-control text-2xl font-extrabold tracking-tight"
+            className="font-display flex min-h-11 shrink-0 items-center gap-1 rounded-control text-xl font-extrabold tracking-tight sm:gap-2 sm:text-2xl"
             aria-label="AYC home"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-ink text-sm text-white">
+            <span className="flex size-8 items-center justify-center rounded-xl bg-ink text-sm text-white sm:size-9">
               A
             </span>
             <span>AYC</span>
           </Link>
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-1 sm:gap-3"
+            className="flex shrink-0 items-center gap-0 sm:gap-3"
           >
             <details className="group relative">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control px-3 text-sm font-semibold hover:bg-soft focus-visible:outline-offset-2">
-                Courses <span aria-hidden="true">⌄</span>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-control px-2 text-xs font-semibold hover:bg-soft focus-visible:outline-offset-2 sm:gap-2 sm:px-3 sm:text-sm">
+                Courses{' '}
+                <span aria-hidden="true" className="hidden sm:inline">
+                  ⌄
+                </span>
               </summary>
-              <div className="absolute right-0 top-full mt-2 w-64 rounded-panel border border-line bg-paper p-2 shadow-card">
+              <div className="absolute left-0 top-full mt-2 w-64 rounded-panel border border-line bg-paper p-2 shadow-card sm:left-auto sm:right-0">
                 {courses.map((course) => (
                   <Link
                     key={course.slug}
@@ -50,21 +53,22 @@ export function AppShell({
             </details>
             <Link
               aria-label="Review queue"
-              className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold hover:bg-soft"
+              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/review"
             >
               Review
             </Link>
             <Link
               aria-label="My learning"
-              className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold hover:bg-soft"
+              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/me"
             >
-              My learning
+              <span className="sm:hidden">Me</span>
+              <span className="hidden sm:inline">My learning</span>
             </Link>
             <Link
               aria-label="Study plan"
-              className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold hover:bg-soft"
+              className="inline-flex min-h-11 items-center rounded-control px-1.5 text-xs font-semibold hover:bg-soft sm:px-3 sm:text-sm"
               href="/plan"
             >
               Plan
@@ -73,7 +77,7 @@ export function AppShell({
           <form
             action="/search"
             role="search"
-            className="flex min-h-11 w-full gap-2 sm:w-64"
+            className="flex min-h-11 min-w-0 flex-1 gap-1 sm:max-w-64 sm:gap-2"
           >
             <label className="sr-only" htmlFor="site-search">
               Search courses and topics
@@ -82,14 +86,14 @@ export function AppShell({
               id="site-search"
               name="q"
               type="search"
-              placeholder="Search topics"
-              className="min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              placeholder="Search"
+              className="min-w-0 flex-1 rounded-control border border-line bg-paper px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3 sm:text-sm"
             />
             <button
-              className="min-h-11 rounded-control border border-line bg-paper px-3 text-sm font-semibold hover:border-ink"
+              className="min-h-11 rounded-control border border-line bg-paper px-2 text-xs font-semibold hover:border-ink sm:px-3 sm:text-sm"
               type="submit"
             >
-              Search
+              Go
             </button>
           </form>
         </div>

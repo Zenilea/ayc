@@ -7,28 +7,17 @@ test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'nav@e2e.test' } });
 const disclaimer =
   'AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.';
 
-test('home shows four course cards and the shared footer', async ({ page }) => {
+test('Today shows the study dashboard and shared footer', async ({ page }) => {
   await page.goto('/');
   await expect(
-    page.getByRole('heading', { name: 'Ace Your Classes' }),
+    page.getByRole('heading', { name: 'Today', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Pick a course' }),
+    page.getByRole('heading', { name: 'Your courses' }),
   ).toBeVisible();
   await expect(page.locator('#courses a')).toHaveCount(4);
   await expect(page.getByText(disclaimer)).toBeVisible();
-  const heroButtonStyle = await page
-    .locator('a[href="#courses"]')
-    .evaluate((element) => {
-      const style = window.getComputedStyle(element);
-      return {
-        color: style.color,
-        backgroundColor: style.backgroundColor,
-        opacity: style.opacity,
-      };
-    });
-  expect(heroButtonStyle.color).not.toBe(heroButtonStyle.backgroundColor);
-  expect(heroButtonStyle.opacity).toBe('1');
+  await expect(page.getByRole('heading', { name: 'Due today' })).toBeVisible();
 });
 
 test('walks from home through psychology to practice', async ({ page }) => {
@@ -43,9 +32,7 @@ test('walks from home through psychology to practice', async ({ page }) => {
   await expect(
     page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('1.1'),
   ).toHaveAttribute('aria-current', 'page');
-  await expect(
-    page.getByRole('heading', { name: 'No video picked yet' }),
-  ).toBeVisible();
+  await expect(page.getByText('No video picked yet')).toBeVisible();
   await expect(
     page.getByRole('link', { name: /Watch on YouTube/ }),
   ).toHaveCount(0);

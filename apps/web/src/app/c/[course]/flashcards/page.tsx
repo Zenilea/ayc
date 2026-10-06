@@ -1,10 +1,10 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCourse, getTopics } from '@ayc/content';
 import { dueCards, ensureUser, progressFor } from '@ayc/db';
 import { FlashcardStudy } from '@/components/FlashcardStudy';
 import { EmptyState } from '@/components/EmptyState';
 import { identity } from '@/lib/auth';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,14 +41,12 @@ export default async function CourseFlashcardsPage({
   const cards = [...dueSaved, ...unseen].slice(0, 30);
   return (
     <div className={`course-${course.slug} mx-auto max-w-3xl`}>
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <Link
-          href={`/c/${slug}`}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-muted underline underline-offset-2 hover:text-ink"
-        >
-          {course.title}
-        </Link>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: course.title, href: `/c/${slug}` },
+          { label: 'Flashcards' },
+        ]}
+      />
       <header className="mb-8">
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Review due flashcards
@@ -62,6 +60,7 @@ export default async function CourseFlashcardsPage({
           course={course.slug}
           cards={cards}
           backHref={`/c/${slug}`}
+          backLabel={`Back to ${course.title}`}
         />
       ) : (
         <EmptyState title="Nothing due. Come back tomorrow." />

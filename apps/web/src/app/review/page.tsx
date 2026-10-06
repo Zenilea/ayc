@@ -1,4 +1,13 @@
-import { dueReviewCards, ensureUser, nextDueAt, queueCounts } from '@ayc/db';
+import {
+  dueReviewCards,
+  ensureUser,
+  latestWrongAttempts,
+  nextDueAt,
+  progressFor,
+  queueCounts,
+} from '@ayc/db';
+import Link from 'next/link';
+import { loadCourses, getTopics } from '@ayc/content';
 import { EmptyState } from '@/components/EmptyState';
 import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
 import { cardQuestion } from '@/lib/review/queue';
@@ -13,7 +22,10 @@ export const dynamic = 'force-dynamic';
  * /api/attempts path as practice. A question answered right first time never appears.
  */
 export default async function ReviewPage() {
-  const user = await ensureUser(await identity());
+  const [user, courses] = await Promise.all([
+    ensureUser(await identity()),
+    loadCourses(),
+  ]);
   const [cards, counts, next] = await Promise.all([
     dueReviewCards(user.id),
     queueCounts(user.id),
@@ -42,19 +54,80 @@ export default async function ReviewPage() {
       return { card, view };
     }),
   );
+  const flashcardCounts = await Promise.all(
+    courses.map(async (course) => {
+      const topics = (
+        await Promise.all(
+          course.units.map((unit) => getTopics(course, unit.number)),
+        )
+      ).flat();
+      const cardIds = topics.flatMap((topic) =>
+        (topic.flashcards ?? []).map((card) => card.id),
+      );
+      const progress = await progressFor(user.id, course.slug, cardIds);
+      const byId = new Map(progress.map((item) => [item.cardId, item]));
+      const now = new Date();
+      return {
+        course,
+        due: cardIds.filter((id) => {
+          const dueAt = byId.get(id)?.dueAt;
+          return dueAt !== undefined && dueAt <= now;
+        }).length,
+      };
+    }),
+  );
+  const mistakes = await latestWrongAttempts(user.id);
 
   return (
     <div className="mx-auto max-w-3xl">
-      <header className="mb-7">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-          Spaced repetition
-        </p>
-        <h1 className="font-display text-4xl font-extrabold">Review queue</h1>
+      <header className="mb-8">
+        <h1 className="font-display text-4xl font-extrabold">Review</h1>
         <p className="mt-3 leading-7 text-muted">
           Questions you got wrong, brought back at the moment you are about to
           forget them.
         </p>
       </header>
+
+      <section
+        aria-label="Review options"
+        className="mb-8 grid gap-3 sm:grid-cols-2"
+      >
+        <Link
+          href="/review"
+          className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
+        >
+          <p className="font-display text-2xl font-extrabold">{counts.due}</p>
+          <p className="font-semibold">Missed questions ready</p>
+          <p className="mt-1 text-sm text-muted">
+            {counts.total} questions in your queue
+          </p>
+        </Link>
+        <Link
+          href="/me/mistakes"
+          className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
+        >
+          <p className="font-display text-2xl font-extrabold">
+            {mistakes.length}
+          </p>
+          <p className="font-semibold">Mistake notebook</p>
+          <p className="mt-1 text-sm text-muted">
+            Browse missed questions by course and topic
+          </p>
+        </Link>
+        {flashcardCounts.map(({ course, due }) => (
+          <Link
+            key={course.slug}
+            href={`/c/${course.slug}/flashcards`}
+            className="rounded-panel border border-line bg-paper p-4 hover:border-ink"
+          >
+            <p className="font-display text-2xl font-extrabold">{due}</p>
+            <p className="font-semibold">{course.title} flashcards due</p>
+            <p className="mt-1 text-sm text-muted">
+              Open this course’s flashcard deck
+            </p>
+          </Link>
+        ))}
+      </section>
 
       <section
         aria-label="Queue summary"
@@ -124,7 +197,7 @@ export default async function ReviewPage() {
         </>
       )}
 
-      <section aria-labelledby="upcoming-heading" className="mt-10">
+      <section aria-labelledby="upcoming-heading" className="mt-8">
         <h2
           id="upcoming-heading"
           className="mb-3 font-display text-2xl font-extrabold"

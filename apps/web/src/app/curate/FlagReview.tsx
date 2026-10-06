@@ -59,7 +59,7 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                  <p className="text-xs font-bold text-muted">
                     {flag.course} · {flag.topicId}
                     {flag.kind ? ` · ${flag.kind}` : ''}
                   </p>

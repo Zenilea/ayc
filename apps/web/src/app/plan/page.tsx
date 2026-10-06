@@ -1,12 +1,19 @@
 import Link from 'next/link';
-import { getQuestions, getTopics, loadCourses } from '@ayc/content';
-import { courseLatestAttempts, ensureUser } from '@ayc/db';
-import { EmptyState } from '@/components/EmptyState';
+import { getTopics, loadCourses } from '@ayc/content';
+import { ensureUser, progressFor, queueCounts, startedTopicIds } from '@ayc/db';
 import { identity } from '@/lib/auth';
-import { topicMastery } from '@/lib/progress';
-import { makeCoursePlan, type PlanTopic } from '@/lib/plan';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamic = 'force-dynamic';
+
+type PlanItem = {
+  date: Date;
+  course: string;
+  title: string;
+  detail: string;
+  href: string;
+  kind: string;
+};
 
 export default async function PlanPage() {
   const [courses, user] = await Promise.all([
@@ -14,150 +21,157 @@ export default async function PlanPage() {
     ensureUser(await identity()),
   ]);
   const today = new Date();
-  const plans = await Promise.all(
-    courses.map(async (course) => {
-      const latest = await courseLatestAttempts(user.id, course.slug);
-      const correctByTopic = new Map<string, Set<string>>();
-      for (const attempt of latest) {
-        if (attempt.correct !== true) continue;
-        const correct =
-          correctByTopic.get(attempt.topicId) ?? new Set<string>();
-        correct.add(attempt.questionId);
-        correctByTopic.set(attempt.topicId, correct);
-      }
-      const topicGroups = await Promise.all(
-        course.units.map(async (unit) =>
-          Promise.all(
-            (await getTopics(course, unit.number)).map(async (topic) => {
-              const bank = (await getQuestions(course, topic.id))
-                .filter((question) => question.kind === 'mcq')
-                .map((question) => question.id);
-              const mastery = topicMastery(
-                bank,
-                correctByTopic.get(topic.id) ?? new Set(),
-              );
-              return {
-                id: topic.id,
-                title: topic.title,
-                unit: unit.number,
-                unitTitle: unit.title,
-                mastery,
-                mastered: mastery === 1,
-              };
-            }),
-          ),
+  const week = new Date(today);
+  week.setDate(today.getDate() + 7);
+  const items: PlanItem[] = [];
+  const [queue, startedByCourse] = await Promise.all([
+    queueCounts(user.id, today),
+    Promise.all(courses.map((course) => startedTopicIds(user.id, course.slug))),
+  ]);
+  if (queue.due > 0)
+    items.push({
+      date: today,
+      course: 'All courses',
+      title: `Review ${queue.due} missed ${queue.due === 1 ? 'question' : 'questions'}`,
+      detail: 'Questions ready now',
+      href: '/review',
+      kind: 'Review',
+    });
+  for (const [index, course] of courses.entries()) {
+    const topics = (
+      await Promise.all(
+        course.units.map((unit) => getTopics(course, unit.number)),
+      )
+    ).flat();
+    const started = new Set(startedByCourse[index]);
+    const cards = topics.flatMap((topic) =>
+      (topic.flashcards ?? []).map((card) => card.id),
+    );
+    const progress = await progressFor(user.id, course.slug, cards);
+    const dueCardIds = new Set(
+      progress
+        .filter((card) => card.dueAt instanceof Date && card.dueAt <= today)
+        .map((card) => card.cardId),
+    );
+    const dueCount = dueCardIds.size;
+    if (dueCount > 0)
+      items.push({
+        date: today,
+        course: course.title,
+        title: `Review ${dueCount} flashcards`,
+        detail: 'Cards due today',
+        href: `/c/${course.slug}/flashcards`,
+        kind: 'Flashcards',
+      });
+    const unseen = topics.filter((topic) => !started.has(topic.id));
+    unseen.slice(0, 7).forEach((topic, day) => {
+      const date = new Date(today);
+      date.setDate(today.getDate() + day);
+      items.push({
+        date,
+        course: course.title,
+        title: topic.title,
+        detail: `Unit ${topic.id.split('.')[0]}`,
+        href: `/c/${course.slug}/u/${topic.id.split('.')[0]}/t/${topic.id}`,
+        kind: 'Learn',
+      });
+    });
+    const examDate = new Date(`${course.exam.date}T12:00:00`);
+    if (examDate > today)
+      items.push({
+        date: new Date(
+          today.getFullYear(),
+          today.getMonth(),
+          today.getDate() + 6,
         ),
-      );
-      const topics: PlanTopic[] = topicGroups.flat();
-      return { course, plan: makeCoursePlan(topics, course.exam.date, today) };
-    }),
-  );
-
+        course: course.title,
+        title: 'Take a mock exam',
+        detail: 'Practice under timed conditions',
+        href: `/c/${course.slug}/mock-exam`,
+        kind: 'Mock exam',
+      });
+  }
+  const visible = items
+    .filter((item) => item.date <= week)
+    .sort(
+      (a, b) =>
+        a.date.getTime() - b.date.getTime() || a.course.localeCompare(b.course),
+    );
+  const todayItems = visible.filter((item) => sameDay(item.date, today));
+  const weekItems = visible.filter((item) => !sameDay(item.date, today));
   return (
     <div className="mx-auto max-w-4xl">
+      <Breadcrumbs items={[{ label: 'Today', href: '/' }, { label: 'Plan' }]} />
       <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Study plan</h1>
         <p className="mt-3 max-w-2xl leading-7 text-muted">
-          A weekly route through the topics, with the final two weeks set aside
-          for mock exams and review.
+          A short list of next steps across all your courses. Started topics
+          stay off the new-topic list.
         </p>
       </header>
-      <div className="space-y-4">
-        {plans.map(({ course, plan }) => (
-          <section
-            key={course.slug}
-            aria-labelledby={`plan-${course.slug}`}
-            className={`course-${course.slug} rounded-panel border border-line bg-paper p-5 sm:p-6`}
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2
-                  id={`plan-${course.slug}`}
-                  className="font-display text-2xl font-extrabold"
-                >
-                  {course.title}
-                </h2>
-                <p className="mt-2 text-sm text-muted">
-                  Exam {course.exam.date} ·{' '}
-                  {plan.daysLeft < 0 ? 'passed' : `${plan.daysLeft} days left`}
-                </p>
-              </div>
-              <p className="rounded-control bg-soft px-3 py-2 text-sm font-semibold">
-                {plan.mastered} of {plan.total} topics mastered
-              </p>
-            </div>
-            {plan.status === 'review' ? (
-              <div className="mt-5">
-                <h3 className="font-display text-lg font-bold">Review time</h3>
-                <p className="mt-1 leading-6 text-muted">
-                  The exam is less than 14 days away. Use this time for mock
-                  exams and review, starting with your weakest topics.
-                </p>
-                {plan.weakest.length ? (
-                  <ul className="mt-3 space-y-2">
-                    {plan.weakest.map((topic) => (
-                      <li key={topic.id}>
-                        <Link
-                          className="flex min-h-11 items-center justify-between gap-2 rounded-control border border-line px-3 text-sm font-semibold hover:border-ink"
-                          href={`/c/${course.slug}/u/${topic.unit}/t/${topic.id}/practice`}
-                        >
-                          {topic.title}
-                          <span className="text-muted">
-                            {Math.round((topic.mastery ?? 0) * 100)}% mastery
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-3 text-sm text-muted">
-                    Every topic is mastered. Continue with a mock exam and the
-                    review queue.
-                  </p>
-                )}
-              </div>
-            ) : plan.status === 'complete' ? (
-              <p className="mt-5 leading-6 text-muted">
-                Every topic is mastered. Use the remaining time for mock exams
-                and review.
-              </p>
-            ) : (
-              <>
-                <p className="mt-4 text-sm leading-6 text-muted">
-                  {plan.status === 'behind'
-                    ? 'To cover everything before review time, plan on more than one topic some days.'
-                    : 'You can cover the remaining topics at about one a day or less.'}
-                </p>
-                <h3 className="mb-2 mt-5 font-display text-lg font-bold">
-                  Suggested for this week
-                </h3>
-                {plan.suggested.length ? (
-                  <ul className="space-y-2">
-                    {plan.suggested.map((topic) => (
-                      <li key={topic.id}>
-                        <Link
-                          href={`/c/${course.slug}/u/${topic.unit}/t/${topic.id}`}
-                          className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2 text-sm hover:border-ink"
-                        >
-                          <span className="font-semibold">{topic.title}</span>
-                          <span className="text-muted">
-                            Unit {topic.unit} · day {topic.suggestedDay + 1}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <EmptyState title="No topics scheduled this week">
-                    Your remaining topics are already spaced later in the study
-                    window.
-                  </EmptyState>
-                )}
-              </>
-            )}
-          </section>
-        ))}
-      </div>
+      <PlanSection
+        title="Today"
+        items={todayItems}
+        empty="Nothing is due today. Pick a new topic or rest."
+      />
+      <PlanSection
+        title="This week"
+        items={weekItems}
+        empty="No other study items are scheduled this week."
+      />
     </div>
   );
+}
+
+function PlanSection({
+  title,
+  items,
+  empty,
+}: {
+  title: string;
+  items: PlanItem[];
+  empty: string;
+}) {
+  return (
+    <section className="mb-8" aria-label={title}>
+      <h2 className="mb-4 font-display text-2xl font-extrabold">{title}</h2>
+      {items.length ? (
+        <ul className="space-y-2">
+          {items.map((item, index) => (
+            <li key={`${item.kind}/${item.course}/${item.title}/${index}`}>
+              <Link
+                href={item.href}
+                className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-3 hover:border-ink"
+              >
+                <span>
+                  <span className="font-semibold">{item.title}</span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {item.course} · {item.detail}
+                  </span>
+                </span>
+                <span className="text-sm font-semibold text-muted">
+                  {item.kind} · {humanDate(item.date)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-panel border border-line bg-paper p-4 text-muted">
+          {empty}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function sameDay(a: Date, b: Date) {
+  return a.toDateString() === b.toDateString();
+}
+function humanDate(date: Date) {
+  return new Intl.DateTimeFormat('en', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(date);
 }

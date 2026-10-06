@@ -118,6 +118,31 @@ describe('content schemas', () => {
       }).success,
     ).toBe(true);
   });
+  it('accepts the optional plain-text lesson and worked example shape', () => {
+    const topic = {
+      id: '1.1',
+      title: 'Water',
+      objectives: [],
+      cedUrl: 'https://example.com',
+      keyIdeas: [],
+      videos: [],
+      practice: { official: [] },
+    };
+    const lesson = {
+      explanation: 'Water is polar.\n\nHydrogen bonds connect molecules.',
+      example: {
+        prompt: 'Why does water resist temperature change?',
+        solution: 'Hydrogen bonds absorb energy as they break.',
+      },
+    };
+    expect(TopicSchema.safeParse({ ...topic, lesson }).success).toBe(true);
+    expect(
+      TopicSchema.safeParse({
+        ...topic,
+        lesson: { ...lesson, example: { prompt: '', solution: 'Answer' } },
+      }).success,
+    ).toBe(false);
+  });
   it('validates flashcard ids, lengths, and course-wide uniqueness', () => {
     const topic = {
       id: '1.2',

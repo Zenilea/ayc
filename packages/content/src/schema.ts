@@ -84,6 +84,15 @@ export const TopicSchema = z
     objectives: z.array(z.string()),
     cedUrl: z.string().url(),
     keyIdeas: z.array(z.string()),
+    lesson: z
+      .object({
+        explanation: z.string().min(1),
+        example: z.object({
+          prompt: z.string().min(1),
+          solution: z.string().min(1),
+        }),
+      })
+      .optional(),
     videos: z.array(
       z.object({
         youtubeId: z.string(),

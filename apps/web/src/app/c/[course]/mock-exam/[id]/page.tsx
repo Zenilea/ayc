@@ -9,6 +9,8 @@ import {
   mockExamExpired,
   scoreAnswers,
 } from '@/lib/mock-exam';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Button } from '@/components/ui/button';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({
@@ -95,12 +97,12 @@ export default async function MockExamReportPage({
         : 'Mock exam report';
   return (
     <article className={`course-${slug}`}>
-      <Link
-        href={`/c/${slug}`}
-        className="mb-5 inline-flex min-h-11 items-center underline"
-      >
-        Back to {course.title}
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: course.title, href: `/c/${slug}` },
+          { label: 'Exam report' },
+        ]}
+      />
       <h1 className="font-display text-3xl font-extrabold">{title}</h1>
       <section className="mt-5 rounded-panel border border-line bg-paper p-5 shadow-card">
         <p className="text-2xl font-extrabold">
@@ -169,12 +171,9 @@ export default async function MockExamReportPage({
       </section>
       {exam.kind === 'unit' && topics[0] && (
         <p className="mt-6">
-          <Link
-            className="inline-flex min-h-12 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
-            href={`/c/${slug}/u/${exam.unit}/t/${topics[0].id}/practice`}
-          >
+          <Button href={`/c/${slug}/u/${exam.unit}/t/${topics[0].id}/practice`}>
             Practice {topics[0].topic?.title ?? `Topic ${topics[0].id}`}
-          </Link>
+          </Button>
         </p>
       )}
       <section className="mt-8">

@@ -148,10 +148,7 @@ export default async function MePage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <header className="mb-7">
-        <p className="mb-2 text-sm font-bold uppercase tracking-wider text-muted">
-          Your learning space
-        </p>
+      <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">My learning</h1>
       </header>
 
@@ -237,13 +234,13 @@ export default async function MePage() {
                       href={`/c/${row.course.slug}`}
                       className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2 hover:text-ink"
                     >
-                      Back to {row.course.title}
+                      Open {row.course.title}
                     </Link>
                   </li>
                 ))}
             </ul>
           </section>
-          <section aria-labelledby="untouched-heading" className="mb-10">
+          <section aria-labelledby="untouched-heading" className="mb-8">
             <h2
               id="untouched-heading"
               className="mb-3 font-display text-2xl font-extrabold"
@@ -281,7 +278,7 @@ export default async function MePage() {
         {byCourse.some((row) => row.total > 0) ? (
           <>
             <h3 className="mb-2 font-semibold">By course and unit</h3>
-            <ul className="mb-5 space-y-2">
+            <ul className="mb-6 space-y-2">
               {byCourse.map((row) => {
                 const course = courses.find((item) => item.slug === row.course);
                 return (

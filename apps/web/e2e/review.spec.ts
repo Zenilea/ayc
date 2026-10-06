@@ -64,7 +64,7 @@ async function queuedCount(
 test('the review queue starts empty', async ({ page }) => {
   await page.goto('/review');
   await expect(
-    page.getByRole('heading', { name: 'Review queue' }),
+    page.getByRole('heading', { name: 'Review', exact: true }),
   ).toBeVisible();
   // The count tiles always render; the empty state replaces the list when nothing is due.
   await expect(page.getByText('ready now').locator('..')).toContainText('0');

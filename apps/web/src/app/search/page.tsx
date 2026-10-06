@@ -19,7 +19,7 @@ export default async function SearchPage({
 
   return (
     <div className="mx-auto max-w-4xl">
-      <header className="mb-7">
+      <header className="mb-8">
         <h1 className="font-display text-4xl font-extrabold">Search</h1>
         {query && (
           <p className="mt-3 leading-7 text-muted">Results for “{query}”</p>

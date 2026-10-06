@@ -44,7 +44,7 @@ export function ReviewCard({
 
   return (
     <li className="rounded-panel border border-line bg-paper p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-muted">
+      <p className="text-xs font-bold text-muted">
         {index + 1}. {card.course} · {card.topicId} ·{' '}
         {card.state === 'relearning'
           ? 'back for another go'

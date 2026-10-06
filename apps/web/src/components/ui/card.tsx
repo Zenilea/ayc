@@ -4,7 +4,7 @@ export function Card({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       className={cn(
-        'rounded-3xl border border-slate-200 bg-white p-6 shadow-sm',
+        'rounded-card border border-line bg-paper p-6 shadow-card',
         className,
       )}
       {...props}
@@ -31,5 +31,5 @@ export function CardDescription({
   className,
   ...props
 }: React.ComponentProps<'p'>) {
-  return <p className={cn('text-sm text-slate-600', className)} {...props} />;
+  return <p className={cn('text-sm text-muted', className)} {...props} />;
 }

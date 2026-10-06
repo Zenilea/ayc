@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Math } from './Math';
+import { Button } from './ui/button';
 import { MODE_LABELS, TUTOR_MODES, type TutorMode } from '@/lib/tutor/modes';
 
 type Turn = { role: 'student' | 'tutor'; text: string; tools?: string[] };
@@ -133,13 +134,13 @@ export function TutorDock({
 
   return (
     <div className="fixed bottom-4 right-4 z-40">
-      <button
+      <Button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-float hover:bg-slate-700 focus-visible:outline-offset-4"
+        className="min-h-12 gap-2 rounded-full shadow-float focus-visible:outline-offset-4"
       >
         Ask the tutor
-      </button>
+      </Button>
       <dialog
         ref={dialog}
         className="tutor-dialog"
@@ -206,7 +207,7 @@ export function TutorDock({
           )}
           {turns.map((turn, index) => (
             <div key={index}>
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
+              <p className="text-xs font-bold text-muted">
                 {turn.role === 'student' ? 'You' : 'Tutor'}
               </p>
               {turn.tools && turn.tools.length > 0 && (
@@ -221,9 +222,7 @@ export function TutorDock({
           ))}
           {streaming.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                Tutor
-              </p>
+              <p className="text-xs font-bold text-muted">Tutor</p>
               {toolsUsed.length > 0 && (
                 <p className="mt-1 text-xs text-muted">
                   Used: {toolsUsed.join(', ')}

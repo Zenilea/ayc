@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { remainingMockTime } from '@/lib/mock-exam-time';
+import { Button } from './ui/button';
 
 type Question = {
   id: string;
@@ -59,12 +60,9 @@ export function PracticeTestLauncher({
         Untimed multiple-choice practice with{' '}
         {kind === 'unit' ? `up to ${count}` : count} questions.
       </p>
-      <button
-        onClick={() => void start()}
-        className="mt-4 inline-flex min-h-12 items-center rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
-      >
+      <Button onClick={() => void start()} className="mt-4 min-h-12">
         Start {title}
-      </button>
+      </Button>
       {error && (
         <p role="alert" className="mt-3 text-sm text-muted">
           {error}
@@ -118,14 +116,14 @@ export function MockExamLauncher({
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         {(['full', 'half'] as const).map((length) => (
-          <button
+          <Button
             key={length}
             onClick={() => void start(length)}
-            className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-slate-700"
+            className="min-h-12"
           >
             Start {length} ({counts[length]} questions, {minutes[length]}{' '}
             minutes)
-          </button>
+          </Button>
         ))}
       </div>
       {error && (
@@ -309,12 +307,12 @@ export function MockExamTaker({
         <p className="mt-4 text-sm text-muted">
           {Object.keys(answers).length} answered · {flags.size} flagged
         </p>
-        <button
+        <Button
           onClick={() => setConfirm(true)}
-          className="mt-5 min-h-12 w-full rounded-control bg-primary px-4 font-semibold text-primary-foreground hover:bg-slate-700"
+          className="mt-5 min-h-12 w-full px-4"
         >
           Submit {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}
-        </button>
+        </Button>
       </aside>
       {confirm && (
         <div
