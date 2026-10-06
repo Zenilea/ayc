@@ -19,6 +19,8 @@ async function expectAccessible(
 test('screenshot pages have no serious or critical axe violations', async ({
   page,
 }) => {
+  // Multi-page axe sweep plus a full mock exam can exceed the default under load.
+  test.setTimeout(90_000);
   for (const path of [
     '/',
     '/c/biology',
