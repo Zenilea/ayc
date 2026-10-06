@@ -7,7 +7,12 @@ import { saveAfter } from './helpers';
 // Each spec file owns a user, so files never see one another's answers or flags.
 test.use({ extraHTTPHeaders: { 'x-ayc-dev-user': 'review@e2e.test' } });
 
-type BankItem = { id: string; kind: string; stem: string; answer?: string };
+type BankItem = {
+  id: string;
+  kind: string;
+  stem: string;
+  answer?: string;
+};
 
 /** The authored bank for a topic, so a test can pick a known-correct or known-wrong answer. */
 async function bank(topic: string): Promise<BankItem[]> {
@@ -33,16 +38,14 @@ async function answerFirst(
   right: boolean,
 ) {
   await page.goto(`${url(topic)}/practice`);
+  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
   const key = (await bank(topic)).find((item) => item.kind === 'mcq')!.answer!;
   const pick = right
     ? key
     : ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
   await saveAfter(page, () =>
-    item
-      .getByRole('radio')
-      .nth(pick.charCodeAt(0) - 65)
-      .check(),
+    item.locator(`input[type="radio"][value="${pick}"]`).check(),
   );
   await expect(
     item.getByText(
@@ -137,6 +140,7 @@ async function dueCard(page: import('@playwright/test').Page, topic: string) {
   const card = page
     .getByRole('listitem')
     .filter({ hasText: question.stem.slice(0, 50) });
+  await expect(card).toHaveAttribute('data-review-hydrated', 'true');
   return { question, card };
 }
 
@@ -159,11 +163,14 @@ test.describe('answering a due card', () => {
 
     const { question, card } = await dueCard(page, '1.1');
     await expect(card).toBeVisible();
+    await expect(card.locator('[data-option-letter]')).toHaveText([
+      'A',
+      'B',
+      'C',
+      'D',
+    ]);
     await saveAfter(page, () =>
-      card
-        .getByRole('radio')
-        .nth(question.answer!.charCodeAt(0) - 65)
-        .check(),
+      card.locator(`input[type="radio"][value="${question.answer}"]`).check(),
     );
     await expect(
       card.getByText('Correct. Read the notes above, then carry on.'),
@@ -193,15 +200,27 @@ test.describe('a repeated miss', () => {
     await page.goto('/review');
     const { question, card } = await dueCard(page, '3.1');
     await expect(card).toBeVisible();
+    await expect(card.locator('[data-option-letter]')).toHaveText([
+      'A',
+      'B',
+      'C',
+      'D',
+    ]);
+    const correctLetter = await card
+      .locator(
+        `label:has(input[value="${question.answer}"]) [data-option-letter]`,
+      )
+      .textContent();
     await saveAfter(page, () =>
       card
-        .getByRole('radio')
-        .nth(wrongLetter(question.answer!).charCodeAt(0) - 65)
+        .locator(
+          `input[type="radio"][value="${wrongLetter(question.answer!)}"]`,
+        )
         .check(),
     );
     await expect(
       card.getByText(
-        new RegExp(`Not quite\\. The answer is ${question.answer}\\.`),
+        new RegExp(`Not quite\\. The answer is ${correctLetter}\\.`),
       ),
     ).toBeVisible();
 
@@ -252,14 +271,12 @@ test.describe('a failed save', () => {
       route.fulfill({ status: 500, body: 'nope' }),
     );
     await page.goto('/c/psychology/u/2/t/2.1/practice');
+    await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
     const key = (await bank('2.1')).find(
       (item) => item.kind === 'mcq',
     )!.answer!;
     const item = page.locator('article').first();
-    await item
-      .getByRole('radio')
-      .nth(key.charCodeAt(0) - 65)
-      .check();
+    await item.locator(`input[type="radio"][value="${key}"]`).check();
 
     // Feedback comes only from the server, so a failed save shows none.
     await expect(item.getByText('Not saved.')).toBeVisible();
@@ -281,11 +298,7 @@ test.describe('a failed save', () => {
     // The retried answer really was recorded: a reload restores it as answered.
     await page.reload();
     await expect(
-      page
-        .locator('article')
-        .first()
-        .getByRole('radio')
-        .nth(key.charCodeAt(0) - 65),
+      page.locator('article').first().locator(`input[value="${key}"]`),
     ).toBeChecked();
   });
 });

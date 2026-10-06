@@ -65,10 +65,11 @@ describe('migrations applied to a fresh database', () => {
         data_type: string;
       }>(`
         select column_name, data_type from information_schema.columns
-         where table_name = 'mock_exams' and column_name in ('question_ids', 'answers', 'deadline_at') order by column_name`);
+         where table_name = 'mock_exams' and column_name in ('question_ids', 'answers', 'deadline_at', 'flags') order by column_name`);
       expect(examColumns.rows).toEqual([
         { column_name: 'answers', data_type: 'jsonb' },
         { column_name: 'deadline_at', data_type: 'timestamp with time zone' },
+        { column_name: 'flags', data_type: 'jsonb' },
         { column_name: 'question_ids', data_type: 'jsonb' },
       ]);
       const openExamIndex = await client.query<{ indexname: string }>(`
@@ -76,6 +77,10 @@ describe('migrations applied to a fresh database', () => {
       expect(openExamIndex.rows).toEqual([
         { indexname: 'mock_exams_one_open_per_scope' },
       ]);
+      const firstReviewedAt = await client.query<{ is_nullable: string }>(`
+        select is_nullable from information_schema.columns
+         where table_name = 'flashcard_progress' and column_name = 'first_reviewed_at'`);
+      expect(firstReviewedAt.rows).toEqual([{ is_nullable: 'NO' }]);
 
       const attemptSource = await client.query<{
         column_name: string;

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Math } from './Math';
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
+import { Button } from './ui/button';
 
 export type StudyCard = { id: string; front: string; back: string };
 
@@ -11,7 +12,7 @@ export function FlashcardStudy({
   course,
   cards,
   backHref,
-  backLabel,
+  backLabel = 'Back to topic',
 }: {
   course: string;
   cards: StudyCard[];
@@ -25,8 +26,10 @@ export function FlashcardStudy({
   const [again, setAgain] = useState<StudyCard[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const current = deck[position];
+  useEffect(() => setHydrated(true), []);
 
   const flip = useCallback(() => {
     if (current && !saving) setFlipped((value) => !value);
@@ -84,6 +87,7 @@ export function FlashcardStudy({
       <section
         className="rounded-card border border-line bg-paper p-6 shadow-card"
         aria-labelledby="flashcards-end"
+        data-flashcards-hydrated={hydrated ? 'true' : 'false'}
       >
         <h2
           id="flashcards-end"
@@ -91,9 +95,9 @@ export function FlashcardStudy({
         >
           {good} got it, {again.length} still learning
         </h2>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           {again.length > 0 && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 setDeck(again);
@@ -102,23 +106,27 @@ export function FlashcardStudy({
                 setAgain([]);
                 setFlipped(false);
               }}
-              className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink"
+              className="min-h-12 font-semibold"
             >
               Go again
-            </button>
+            </Button>
           )}
           <Link
             href={backHref}
             className="inline-flex min-h-12 items-center rounded-control border border-line px-5 font-semibold hover:border-ink"
           >
-            {backLabel ?? 'Back to topic'}
+            {backLabel}
           </Link>
         </div>
       </section>
     );
 
   return (
-    <section className="mx-auto w-full max-w-2xl" aria-label="Flashcard study">
+    <section
+      className="mx-auto w-full max-w-2xl"
+      aria-label="Flashcard study"
+      data-flashcards-hydrated={hydrated ? 'true' : 'false'}
+    >
       <p className="mb-3 text-sm font-semibold text-muted" aria-live="polite">
         Card {position + 1} of {deck.length}
       </p>
@@ -147,31 +155,35 @@ export function FlashcardStudy({
       )}
       <div className="mt-4 flex flex-wrap gap-3">
         {!flipped ? (
-          <button
+          <Button
             type="button"
             onClick={flip}
-            className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink"
+            className="min-h-12 font-semibold"
           >
             Show answer
-          </button>
+          </Button>
         ) : (
           <>
-            <button
+            <Button
               type="button"
               disabled={saving}
               onClick={() => void rate('again')}
-              className="min-h-12 rounded-control border border-line px-5 font-semibold hover:border-ink disabled:cursor-wait"
+              className="min-h-12 rounded-xl border border-line bg-paper px-5 font-semibold text-ink hover:border-ink hover:bg-paper disabled:cursor-wait"
             >
-              Still learning <span className="text-muted">1</span>
-            </button>
-            <button
+              Still learning{' '}
+              <span className="pointer-coarse:hidden text-muted">1</span>
+            </Button>
+            <Button
               type="button"
               disabled={saving}
               onClick={() => void rate('good')}
-              className="min-h-12 rounded-control bg-primary px-5 font-semibold text-primary-foreground hover:bg-ink disabled:cursor-wait"
+              className="min-h-12 font-semibold disabled:cursor-wait"
             >
-              Got it <span className="text-primary-foreground/75">2</span>
-            </button>
+              Got it{' '}
+              <span className="pointer-coarse:hidden text-primary-foreground/75">
+                2
+              </span>
+            </Button>
           </>
         )}
       </div>

@@ -32,10 +32,7 @@ async function missFirst(page: import('@playwright/test').Page, topic: string) {
   const wrong = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
   const item = page.locator('article').first();
   await saveAfter(page, () =>
-    item
-      .getByRole('radio')
-      .nth(wrong.charCodeAt(0) - 65)
-      .check(),
+    item.locator(`input[type="radio"][value="${wrong}"]`).check(),
   );
   await expect(
     item.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),

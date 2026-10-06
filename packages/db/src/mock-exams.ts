@@ -116,6 +116,32 @@ export async function saveMockExamAnswer(
     .returning();
   return row;
 }
+
+/** Persist a question flag without replacing flags written by another session. */
+export async function setMockExamFlag(
+  userId: string,
+  id: string,
+  questionId: string,
+  flagged: boolean,
+  db?: AycDb,
+) {
+  const database = db ?? (await getDb());
+  const flags = flagged
+    ? sql`case when ${mockExams.flags} ? ${questionId}::text then ${mockExams.flags} else ${mockExams.flags} || jsonb_build_array(${questionId}::text) end`
+    : sql`${mockExams.flags} - ${questionId}::text`;
+  const [row] = await database
+    .update(mockExams)
+    .set({ flags })
+    .where(
+      and(
+        eq(mockExams.id, id),
+        eq(mockExams.userId, userId),
+        isNull(mockExams.submittedAt),
+      ),
+    )
+    .returning();
+  return row;
+}
 /** Atomically claims an open exam before its answers are recorded as attempts. */
 export async function claimMockExam(userId: string, id: string, db?: AycDb) {
   const database = db ?? (await getDb());

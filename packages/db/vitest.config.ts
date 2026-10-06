@@ -7,6 +7,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     env: { AYC_DATA_DIR: 'memory' },
+    // PGlite's WASM startup and a cold migration can exceed Vitest's 5s default
+    // when worker processes start together on a loaded machine.
+    testTimeout: 15_000,
     // Loud rather than silent, so an explicit per-file override cannot quietly win.
     setupFiles: ['./test/guard-real-database.ts'],
   },

@@ -57,9 +57,6 @@ export default async function PracticePage({
         ]}
       />
       <header className="mb-8">
-        <p className="mb-2 text-sm font-semibold text-muted">
-          Topic {topic.id}
-        </p>
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Practice · {topic.title}
         </h1>

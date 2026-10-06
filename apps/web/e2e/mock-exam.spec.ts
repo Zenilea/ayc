@@ -10,34 +10,72 @@ test.use({
 test('takes and reviews a short mock exam', async ({ page }) => {
   await page.goto('/c/biology/mock-exam');
   const startHalf = page.getByRole('button', { name: /Start half/ });
-  const examHeading = page.getByRole('heading', { name: /mock exam/i });
-  await expect(async () => {
-    await startHalf.click();
-    await expect(examHeading).toBeVisible({ timeout: 1_000 });
-  }).toPass({ timeout: 15_000 });
+  await expect(
+    page.locator('[data-exam-launcher-hydrated="true"]'),
+  ).toBeVisible();
+  const started = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/mock-exams') &&
+      response.request().method() === 'POST',
+  );
+  await startHalf.click();
+  expect((await started).ok()).toBe(true);
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /mock exam/i })).toBeVisible();
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.getByRole('group').getByRole('radio')).toHaveCount(4);
+
+  const flagSaved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/flags') &&
+      response.request().method() === 'POST',
+  );
+  await page.getByRole('button', { name: 'Flag for review' }).click();
+  expect((await flagSaved).ok()).toBe(true);
+  await page.reload();
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Flagged for review', exact: true }),
+  ).toBeVisible();
+
   for (let i = 0; i < 2; i++) {
-    const optionA = page.getByRole('button').filter({ hasText: /^A/ }).first();
-    await expect(async () => {
-      await optionA.click();
-      await expect(optionA).toHaveAttribute('aria-pressed', 'true', {
-        timeout: 1_000,
-      });
-    }).toPass({ timeout: 15_000 });
+    const optionA = page.getByRole('radio').first();
+    const answerSaved = page.waitForResponse(
+      (response) =>
+        response.url().endsWith('/answers') &&
+        response.request().method() === 'POST',
+    );
+    await optionA.check();
+    expect((await answerSaved).ok()).toBe(true);
     await expect(
-      page.getByRole('button', { name: `Question ${i + 1}, answered` }),
+      page.getByRole('button', {
+        name: new RegExp(`Question ${i + 1}.*answered`),
+      }),
     ).toBeVisible();
     if (i === 0)
       await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Submit exam' }).first().click();
-  await page
-    .getByRole('dialog')
-    .getByRole('button', { name: 'Submit exam' })
-    .click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole('button', { name: 'Keep working' }),
+  ).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', { name: 'Submit exam' }).first().click();
+  await dialog.getByRole('button', { name: 'Submit exam' }).click();
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
   await expect(
     page.getByText(/Estimated AP score: [1-5] out of 5/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Practise your weakest topic' }),
+  ).toBeVisible();
+  await expect(page.getByText(/Time used: (\d+ min )?\d+ s/)).toBeVisible();
+  await expect(
+    page.getByText(/Question 1 · (Correct|Incorrect|Unanswered)/),
   ).toBeVisible();
 });

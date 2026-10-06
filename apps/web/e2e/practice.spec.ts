@@ -35,10 +35,18 @@ function url(topic: string) {
   return `/c/psychology/u/${topic.split('.')[0]}/t/${topic}/practice`;
 }
 
+async function openPractice(
+  page: import('@playwright/test').Page,
+  topic: string,
+) {
+  await page.goto(url(topic));
+  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+}
+
 test('a practice page renders the bank with eight multiple-choice and two free-response items', async ({
   page,
 }) => {
-  await page.goto(url('1.1'));
+  await openPractice(page, '1.1');
   await expect(
     page.getByRole('heading', { name: 'Your practice set' }),
   ).toBeVisible();
@@ -76,13 +84,10 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
   expect(before).not.toContain('rationale');
   expect(before).not.toContain('rubric');
 
-  await page.goto(url(topic));
+  await openPractice(page, topic);
   const firstItem = page.locator('article').first();
   await saveAfter(page, () =>
-    firstItem
-      .getByRole('radio')
-      .nth(mcq.answer!.charCodeAt(0) - 65)
-      .check(),
+    firstItem.locator(`input[type="radio"][value="${mcq.answer}"]`).check(),
   );
   await expect(
     firstItem.getByText('Correct. Read the notes above, then carry on.'),
@@ -98,7 +103,7 @@ test('no key, rationale or rubric is in the page before answering, and the ratio
 test('picking a wrong answer reveals the key and every rationale', async ({
   page,
 }) => {
-  await page.goto(url('1.2'));
+  await openPractice(page, '1.2');
   const firstItem = page.locator('article').first();
   await expect(firstItem.getByText('Report a problem')).toBeVisible();
 
@@ -109,14 +114,13 @@ test('picking a wrong answer reveals the key and every rationale', async ({
   const wrongKey = ['A', 'B', 'C', 'D'].find((letter) => letter !== key)!;
 
   await saveAfter(page, () =>
-    firstItem
-      .getByRole('radio')
-      .nth(wrongKey.charCodeAt(0) - 65)
-      .check(),
+    firstItem.locator(`input[type="radio"][value="${wrongKey}"]`).check(),
   );
   await expect(
     firstItem.getByText(new RegExp(`Not quite\\. The answer is ${key}\\.`)),
   ).toBeVisible();
+  await expect(firstItem.getByText('Your answer')).toBeVisible();
+  await expect(firstItem.getByText('Correct answer')).toBeVisible();
   // Every option gets a rationale once the item is answered.
   await expect(firstItem.locator('fieldset p')).toHaveCount(4);
   await expect(page.getByText('1 answered')).toBeVisible();
@@ -125,9 +129,13 @@ test('picking a wrong answer reveals the key and every rationale', async ({
 test('an answer persists across a reload with its own choice and rationale', async ({
   page,
 }) => {
-  await page.goto(url('1.3'));
+  await openPractice(page, '1.3');
   const firstItem = page.locator('article').first();
   await saveAfter(page, () => firstItem.getByRole('radio').first().check());
+  const savedKey = await firstItem
+    .locator('input:checked')
+    .getAttribute('value');
+  expect(savedKey).toBeTruthy();
   await expect(
     firstItem.getByText(
       /^(Correct\. Read the notes|Not quite\. The answer is [A-D]\.)/,
@@ -141,7 +149,9 @@ test('an answer persists across a reload with its own choice and rationale', asy
     '1',
   );
   // The restored item keeps its own pick, stays locked, and still shows why.
-  await expect(firstItem.getByRole('radio').nth(0)).toBeChecked();
+  await expect(
+    firstItem.locator(`input[type="radio"][value="${savedKey}"]`),
+  ).toBeChecked();
   await expect(firstItem.locator('fieldset p')).toHaveCount(4);
   await expect(firstItem.getByRole('radio').nth(1)).toBeDisabled();
 });
@@ -149,7 +159,7 @@ test('an answer persists across a reload with its own choice and rationale', asy
 test('a free-response answer can be checked against the rubric', async ({
   page,
 }) => {
-  await page.goto(url('1.4'));
+  await openPractice(page, '1.4');
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -176,7 +186,7 @@ test('a free-response answer can be checked against the rubric', async ({
 test('check later saves a free-response answer without revealing the rubric', async ({
   page,
 }) => {
-  await page.goto(url('1.5'));
+  await openPractice(page, '1.5');
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -198,7 +208,7 @@ test('check later saves a free-response answer without revealing the rubric', as
 test('a restored free-response answer comes back but stays un-revealed', async ({
   page,
 }) => {
-  await page.goto(url('1.6'));
+  await openPractice(page, '1.6');
   const frq = page
     .locator('article')
     .filter({ has: page.locator('textarea') })
@@ -221,7 +231,7 @@ test('a restored free-response answer comes back but stays un-revealed', async (
 });
 
 test('a student can report a question in place', async ({ page }) => {
-  await page.goto(url('2.1'));
+  await openPractice(page, '2.1');
   const firstItem = page.locator('article').first();
   await firstItem.getByRole('button', { name: 'Report a problem' }).click();
   await firstItem
@@ -234,11 +244,32 @@ test('a student can report a question in place', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('a question report recovers from a network error', async ({ page }) => {
+  await openPractice(page, '2.2');
+  await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+  await page.route('**/api/flags', (route) => route.abort());
+  const firstItem = page.locator('article').first();
+  await firstItem.getByRole('button', { name: 'Report a problem' }).click();
+  await firstItem
+    .getByPlaceholder('What looks wrong with this question?')
+    .fill('The explanation does not fit the answer.');
+  await firstItem.getByRole('button', { name: 'Send report' }).click();
+  await expect(
+    firstItem.getByText(
+      'Could not send the report. Check your connection and try again.',
+    ),
+  ).toBeVisible();
+
+  await page.unroute('**/api/flags');
+  await firstItem.getByRole('button', { name: 'Send report' }).click();
+  await expect(firstItem.getByText('Reported. Thank you.')).toBeVisible();
+});
+
 test('the topic call to action reports progress once a question is answered', async ({
   page,
 }) => {
   const topicUrl = '/c/psychology/u/2/t/2.4';
-  await page.goto(`${topicUrl}/practice`);
+  await openPractice(page, '2.4');
   const firstItem = page.locator('article').first();
   await saveAfter(page, () => firstItem.getByRole('radio').first().check());
   await expect(
@@ -272,7 +303,7 @@ test('an untouched topic still invites the student to start', async ({
 test('a reported question reaches the curate page and can be marked handled', async ({
   page,
 }) => {
-  await page.goto(url('3.2'));
+  await openPractice(page, '3.2');
   const item = page.locator('article').first();
   await item.getByRole('button', { name: 'Report a problem' }).click();
   await item
@@ -316,7 +347,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
     .first()
     .textContent();
 
-  await page.goto(url('4.1'));
+  await openPractice(page, '4.1');
   await saveAfter(page, () =>
     page.locator('article').first().getByRole('radio').first().check(),
   );
@@ -337,7 +368,7 @@ test('the course page reports real progress instead of a hardcoded zero', async 
 test('the learning overview lists started courses and keeps the rest reachable', async ({
   page,
 }) => {
-  await page.goto(url('4.2'));
+  await openPractice(page, '4.2');
   await saveAfter(page, () =>
     page.locator('article').first().getByRole('radio').first().check(),
   );
@@ -363,7 +394,7 @@ test('the learning overview lists started courses and keeps the rest reachable',
 test('the home page offers a real place to resume instead of a promise', async ({
   page,
 }) => {
-  await page.goto(url('4.3'));
+  await openPractice(page, '4.3');
   await saveAfter(page, () =>
     page.locator('article').first().getByRole('radio').first().check(),
   );
@@ -385,7 +416,7 @@ test('the home page offers a real place to resume instead of a promise', async (
 });
 
 test('the practice page passes an accessibility audit', async ({ page }) => {
-  await page.goto(url('2.2'));
+  await openPractice(page, '2.2');
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });

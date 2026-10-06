@@ -6,6 +6,7 @@ import {
   listMockExams,
   activeMockExam,
   progressFor,
+  startedTopicIds,
 } from '@ayc/db';
 import { identity } from '@/lib/auth';
 import { UnitPath } from '@/components/UnitPath';
@@ -13,6 +14,7 @@ import { startedTopicCount, unitProgressFor } from '@/lib/progress';
 import { estimateApScore, mockExamExpired } from '@/lib/mock-exam';
 import { PracticeTestLauncher } from '@/components/MockExam';
 import { Button } from '@/components/ui/button';
+import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,18 +49,17 @@ export default async function CoursePage({
   const allCards = topics.flatMap((topic) =>
     (topic.flashcards ?? []).map((card) => ({ ...card, topicId: topic.id })),
   );
-  const progress = allCards.length
-    ? await progressFor(
-        user.id,
-        course.slug,
-        allCards.map((card) => card.id),
-      )
-    : [];
-  const saved = new Map(progress.map((item) => [item.cardId, item]));
-  const now = new Date();
-  const dueCount = allCards.filter(
-    (card) => !saved.has(card.id) || saved.get(card.id)!.dueAt <= now,
-  ).length;
+  const [progress, startedIds] = allCards.length
+    ? await Promise.all([
+        progressFor(
+          user.id,
+          course.slug,
+          allCards.map((card) => card.id),
+        ),
+        startedTopicIds(user.id, course.slug),
+      ])
+    : [[], []];
+  const queue = selectFlashcardQueue(allCards, progress, new Set(startedIds));
   return (
     <div className={`course-${course.slug}`}>
       <section className="mb-8 overflow-hidden rounded-card border border-line bg-paper shadow-card">
@@ -143,13 +144,13 @@ export default async function CoursePage({
             Flashcards
           </h2>
           <p className="mt-2 text-sm text-muted">
-            {dueCount} {dueCount === 1 ? 'card' : 'cards'} due
+            {queue.newCount} new today · {queue.dueCount} due
           </p>
           <Link
             href={`/c/${course.slug}/flashcards`}
             className="mt-3 inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
           >
-            Review due cards
+            Study flashcards
           </Link>
         </section>
       )}

@@ -76,6 +76,7 @@ export default async function MockExamPage({
             kind: active.kind as 'mock' | 'unit' | 'challenge',
             questions: safeExamPayload(active.questionIds, bank.byId) as never,
             answers: active.answers,
+            flags: active.flags,
             deadlineAt: active.deadlineAt,
             startedAt: active.startedAt,
             serverNow: new Date().toISOString(),

@@ -8,11 +8,9 @@ async function revealAfterHydration(
   trigger: () => Promise<unknown>,
 ) {
   const back = page.getByText(answer, { exact: true });
-  await expect(async () => {
-    if (await back.isVisible().catch(() => false)) return;
-    await trigger();
-    await expect(back).toBeVisible({ timeout: 1_000 });
-  }).toPass({ timeout: 15_000 });
+  await expect(page.locator('[data-flashcards-hydrated="true"]')).toBeVisible();
+  await trigger();
+  await expect(back).toBeVisible();
 }
 
 test('topic flashcards flip, rate, finish, and repeat only cards still being learned', async ({
@@ -20,12 +18,18 @@ test('topic flashcards flip, rate, finish, and repeat only cards still being lea
 }) => {
   await page.goto('/c/biology/u/1/t/1.1');
   await page.getByRole('link', { name: 'Flashcards (6)' }).click();
+  await expect(page.locator('[data-flashcards-hydrated="true"]')).toBeVisible();
   await expect(page.getByText('Card 1 of 6')).toBeVisible();
   await revealAfterHydration(
     page,
     'Oxygen pulls shared electrons more strongly, giving it a partial negative charge and the hydrogens partial positive charges.',
     () => page.getByRole('button', { name: 'Show answer' }).click(),
   );
+  const shortcutHint = page
+    .getByRole('button', { name: /Still learning/ })
+    .locator('span');
+  await expect(shortcutHint).toHaveClass(/pointer-coarse:hidden/);
+  await expect(shortcutHint).toBeVisible();
   await page.getByRole('button', { name: 'Got it' }).click();
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await page.getByRole('button', { name: 'Show answer' }).click();
@@ -55,8 +59,8 @@ test('the Space and 2 keys flip and rate a card, and course page shows the due c
   await expect(page.getByText('Card 2 of 6')).toBeVisible();
   await page.goto('/c/biology');
   await expect(page.getByRole('heading', { name: 'Flashcards' })).toBeVisible();
-  await expect(page.getByText(/\d+ cards? due/)).toBeVisible();
+  await expect(page.getByText(/\d+ new today · \d+ due/)).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Review due cards' }),
+    page.getByRole('link', { name: 'Study flashcards' }),
   ).toBeVisible();
 });

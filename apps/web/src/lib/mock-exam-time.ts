@@ -26,3 +26,22 @@ export function remainingMockTime(
     new Date(deadlineAt).getTime() - new Date(serverNow).getTime() - elapsedMs,
   );
 }
+
+export function mockExamTimeWarning(
+  remainingMs: number,
+  announced: ReadonlySet<number>,
+): { message: string; thresholds: number[] } | null {
+  if (remainingMs <= 60_000 && !announced.has(60)) {
+    return {
+      message: 'One minute remaining.',
+      thresholds: [300, 60],
+    };
+  }
+  if (remainingMs <= 300_000 && !announced.has(300)) {
+    return {
+      message: 'Five minutes remaining.',
+      thresholds: [300],
+    };
+  }
+  return null;
+}

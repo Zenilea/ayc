@@ -1,8 +1,13 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Math } from './Math';
+import { Button } from './ui/button';
+import {
+  displayedOptionLetter,
+  translateOptionReferences,
+} from '@/lib/option-display';
 
 export type McqOption = { key: string; text: string };
 export type RubricCriterion = { points: number; criterion: string };
@@ -23,6 +28,25 @@ type BaseItem = {
 export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[] };
 export type FrqItemData = BaseItem & { kind: 'frq' };
 export type PracticeQuestion = McqItemData | FrqItemData;
+
+export function shuffleOptions<T>(
+  options: readonly T[],
+  random: () => number = globalThis.Math.random,
+): T[] {
+  const shuffled = [...options];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const target = globalThis.Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]];
+  }
+  if (
+    shuffled.length > 1 &&
+    shuffled.every((option, index) => option === options[index])
+  ) {
+    const first = shuffled.shift();
+    if (first !== undefined) shuffled.push(first);
+  }
+  return shuffled;
+}
 
 /**
  * What the server reveals once an attempt is saved. Nothing here is part of the page
@@ -151,22 +175,32 @@ function FlagForm({
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [error, setError] = useState('');
 
   async function send() {
     if (reason.trim().length === 0) return;
     setState('sending');
-    const response = await fetch('/api/flags', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        course,
-        topicId,
-        questionId,
-        reason: reason.trim(),
-      }),
-    });
-    setState(response.ok ? 'sent' : 'idle');
-    if (response.ok) onReported();
+    setError('');
+    try {
+      const response = await fetch('/api/flags', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          course,
+          topicId,
+          questionId,
+          reason: reason.trim(),
+        }),
+      });
+      if (!response.ok) throw new Error('Report request failed');
+      setState('sent');
+      onReported();
+    } catch {
+      setState('idle');
+      setError(
+        'Could not send the report. Check your connection and try again.',
+      );
+    }
   }
 
   if (state === 'sent')
@@ -180,7 +214,10 @@ function FlagForm({
         <span className="sr-only">What looks wrong with this question</span>
         <textarea
           value={reason}
-          onChange={(event) => setReason(event.target.value)}
+          onChange={(event) => {
+            setReason(event.target.value);
+            setError('');
+          }}
           rows={2}
           autoFocus
           placeholder="What looks wrong with this question?"
@@ -188,25 +225,31 @@ function FlagForm({
         />
       </label>
       <div className="mt-2 flex gap-2">
-        <button
+        <Button
           type="button"
           onClick={() => void send()}
           disabled={reason.trim().length === 0 || state === 'sending'}
-          className="min-h-9 rounded-control bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+          className="px-3 text-xs font-semibold disabled:opacity-50"
         >
           Send report
-        </button>
+        </Button>
         <button
           type="button"
           onClick={() => {
             setOpen(false);
             setReason('');
+            setError('');
           }}
           className="min-h-9 rounded-control border border-line px-3 text-xs font-semibold hover:border-ink"
         >
           Cancel
         </button>
       </div>
+      {error && (
+        <p role="alert" className="mt-2 text-xs text-[var(--color-not-yet)]">
+          {error}
+        </p>
+      )}
     </div>
   ) : (
     <button
@@ -229,11 +272,15 @@ export function McqItem({
   resumed,
   onAnswered,
   onReported,
+  keyboardShortcuts = false,
+  shuffleOnMount = false,
 }: {
   question: Located<McqItemData>;
   resumed?: ResumedAnswer;
   onAnswered: (id: string, correct: boolean) => void;
   onReported: () => void;
+  keyboardShortcuts?: boolean;
+  shuffleOnMount?: boolean;
 }) {
   // A previously recorded answer is restored on load, so a reload does not silently
   // mark the item unanswered and let the student re-answer what they already did.
@@ -246,6 +293,12 @@ export function McqItem({
     restored?.reveal?.kind === 'mcq' ? restored.reveal : null,
   );
   const [saveState, setSaveState] = useState<SaveState>('saved');
+  const [displayOptions, setDisplayOptions] = useState(question.options);
+
+  useEffect(() => {
+    if (!shuffleOnMount) return;
+    setDisplayOptions((current) => shuffleOptions(current));
+  }, [question.id, shuffleOnMount]);
 
   async function save(key: string) {
     setSaveState('saving');
@@ -272,6 +325,31 @@ export function McqItem({
     void save(key);
   }
 
+  useEffect(() => {
+    if (!keyboardShortcuts || picked !== null || saveState === 'saving') return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        (event.target instanceof HTMLElement &&
+          (['TEXTAREA', 'SELECT'].includes(event.target.tagName) ||
+            event.target.isContentEditable ||
+            (event.target instanceof HTMLInputElement &&
+              ['text', 'search', 'email', 'url', 'password', 'number'].includes(
+                event.target.type,
+              ))))
+      )
+        return;
+      const index = Number(event.key) - 1;
+      if (index < 0 || index > 3 || !displayOptions[index]) return;
+      event.preventDefault();
+      choose(displayOptions[index].key);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [displayOptions, keyboardShortcuts, picked, question.options, saveState]);
+
   return (
     <article
       className="rounded-panel border border-line bg-paper p-5 shadow-sm"
@@ -294,14 +372,26 @@ export function McqItem({
       >
         <Math>{question.stem}</Math>
       </p>
+      {keyboardShortcuts && (
+        <p className="pointer-coarse:hidden mb-2 text-xs text-muted">
+          Choose an answer with 1-4.
+        </p>
+      )}
       <fieldset disabled={picked !== null} className="space-y-2">
         <legend className="sr-only">Choose one answer</legend>
-        {question.options.map((option) => {
+        {displayOptions.map((option) => {
+          const displayLetter = displayedOptionLetter(
+            displayOptions,
+            option.key,
+          );
           const isKey = reveal !== null && option.key === reveal.answer;
           const isPicked = picked === option.key;
-          const tone = isKey
-            ? 'border-ink bg-soft'
-            : 'border-line bg-paper hover:border-ink';
+          const tone =
+            reveal && isKey
+              ? 'border-[var(--color-success)] bg-[var(--color-success)]/10'
+              : reveal && isPicked
+                ? 'border-[var(--color-not-yet)] bg-[var(--color-not-yet)]/10'
+                : 'border-line bg-paper hover:border-ink';
           return (
             <div key={option.key}>
               <label
@@ -315,14 +405,39 @@ export function McqItem({
                   onChange={() => choose(option.key)}
                   className="mt-1 size-4 accent-[var(--color-ink)]"
                 />
-                <span className="text-sm font-semibold">{option.key}</span>
+                <span
+                  className="text-sm font-semibold"
+                  data-option-letter={displayLetter}
+                >
+                  {displayLetter}
+                </span>
                 <span className="text-sm leading-6">
                   <Math>{option.text}</Math>
                 </span>
+                {reveal && isPicked && isKey && (
+                  <span className="ml-auto shrink-0 text-sm font-semibold text-[var(--color-success)]">
+                    Your answer · Correct answer
+                  </span>
+                )}
+                {reveal && isPicked && !isKey && (
+                  <span className="ml-auto shrink-0 text-sm font-semibold text-[var(--color-not-yet)]">
+                    Your answer
+                  </span>
+                )}
+                {reveal && !isPicked && isKey && (
+                  <span className="ml-auto shrink-0 text-sm font-semibold text-[var(--color-success)]">
+                    Correct answer
+                  </span>
+                )}
               </label>
               {reveal !== null && (
                 <p className="mt-1 pl-4 text-sm leading-6 text-muted">
-                  <Math>{reveal.rationales[option.key] ?? ''}</Math>
+                  <Math>
+                    {translateOptionReferences(
+                      reveal.rationales[option.key] ?? '',
+                      displayOptions,
+                    )}
+                  </Math>
                 </p>
               )}
             </div>
@@ -343,8 +458,9 @@ export function McqItem({
             'Correct. Read the notes above, then carry on.'
           ) : (
             <>
-              Not quite. The answer is {reveal.answer}. Read the notes above,
-              then try the next one.
+              Not quite. The answer is{' '}
+              {displayedOptionLetter(displayOptions, reveal.answer)}. Read the
+              notes above, then try the next one.
             </>
           )}
         </p>
@@ -496,14 +612,14 @@ function FrqItem({
         />
       </label>
       <div className="mt-3 flex flex-wrap gap-3">
-        <button
+        <Button
           type="button"
           disabled={draft.trim().length === 0}
           onClick={() => submit(true)}
-          className="min-h-11 rounded-control bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          className="text-sm font-semibold disabled:opacity-50"
         >
           Check my answer
-        </button>
+        </Button>
         <button
           type="button"
           disabled={draft.trim().length === 0}
@@ -537,7 +653,7 @@ function FrqItem({
           </ul>
           {grade ? (
             <section
-              className="mt-5 border-t border-line pt-4"
+              className="mt-6 border-t border-line pt-4"
               aria-labelledby={`${question.id}-ai-grade`}
             >
               <h3
@@ -571,14 +687,14 @@ function FrqItem({
             </section>
           ) : (
             <div className="mt-4">
-              <button
+              <Button
                 type="button"
                 onClick={() => void gradeAnswer()}
                 disabled={!attemptId || grading}
-                className="min-h-11 rounded-control bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+                className="px-4 text-sm font-semibold disabled:opacity-50"
               >
                 {grading ? 'Grading' : 'Grade my answer'}
-              </button>
+              </Button>
               {gradeProblem && (
                 <p
                   role="alert"
@@ -616,6 +732,36 @@ function difficultyLabel(difficulty: number): string {
   return 'Challenge';
 }
 
+function optionRank(questionId: string, round: number, key: string): number {
+  const source = `${questionId}:${round}:${key}`;
+  let hash = 2166136261;
+  for (let index = 0; index < source.length; index++) {
+    hash = globalThis.Math.imul(hash ^ source.charCodeAt(index), 16777619);
+  }
+  return hash >>> 0;
+}
+
+function shuffleForRound(question: McqItemData, round: number): McqItemData {
+  if (round === 0) return question;
+  const options = [...question.options].sort(
+    (left, right) =>
+      optionRank(question.id, round, left.key) -
+      optionRank(question.id, round, right.key),
+  );
+  if (
+    options.every(
+      (option, index) => option.key === question.options[index]?.key,
+    )
+  ) {
+    const first = options.shift();
+    if (first) options.push(first);
+  }
+  return {
+    ...question,
+    options,
+  };
+}
+
 export function PracticeSet({
   questions,
   course,
@@ -639,6 +785,12 @@ export function PracticeSet({
       ),
   );
   const [flagCount, setFlagCount] = useState(0);
+  const [round, setRound] = useState(0);
+  const [oneAtATime, setOneAtATime] = useState(false);
+  const [keyboardShortcuts, setKeyboardShortcuts] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const countReport = useCallback(
     () => setFlagCount((current) => current + 1),
     [],
@@ -659,9 +811,17 @@ export function PracticeSet({
   const gradable = Object.values(answered).filter(
     (value) => value !== null && value !== undefined,
   ).length;
+  const currentQuestion = questions[activeIndex];
+  const visible = (id: string) => !oneAtATime || currentQuestion?.id === id;
+  const roundResume = round === 0 ? byId : new Map<string, ResumedAnswer>();
+  const resetSet = () => {
+    setRound((value) => value + 1);
+    setAnswered({});
+    setActiveIndex(0);
+  };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" data-hydrated={hydrated ? 'true' : 'false'}>
       <div className="rounded-card border border-line bg-paper p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-extrabold">
@@ -669,6 +829,60 @@ export function PracticeSet({
           </h2>
           <p className="text-sm text-muted">{done} answered</p>
         </div>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              checked={oneAtATime}
+              onChange={(event) => setOneAtATime(event.target.checked)}
+              className="size-4 accent-[var(--color-ink)]"
+            />
+            One question at a time
+          </label>
+          {oneAtATime && (
+            <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+              <input
+                type="checkbox"
+                checked={keyboardShortcuts}
+                onChange={(event) => setKeyboardShortcuts(event.target.checked)}
+                className="size-4 accent-[var(--color-ink)]"
+              />
+              1-4 answer shortcuts
+            </label>
+          )}
+          {done > 0 && questions.length > 0 && (
+            <button
+              type="button"
+              onClick={resetSet}
+              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
+            >
+              Practise again
+            </button>
+          )}
+        </div>
+        {oneAtATime && currentQuestion && (
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              disabled={activeIndex === 0}
+              onClick={() => setActiveIndex((index) => index - 1)}
+              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold disabled:text-muted"
+            >
+              Previous
+            </button>
+            <p className="text-sm font-semibold" aria-live="polite">
+              Question {activeIndex + 1} of {questions.length}
+            </p>
+            <button
+              type="button"
+              disabled={activeIndex === questions.length - 1}
+              onClick={() => setActiveIndex((index) => index + 1)}
+              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold disabled:text-muted"
+            >
+              Next
+            </button>
+          </div>
+        )}
         <div
           className="mt-3 h-2 w-full overflow-hidden rounded-full bg-soft"
           role="progressbar"
@@ -687,7 +901,8 @@ export function PracticeSet({
         {gradable > 0 && (
           <p className="mt-3 text-sm text-muted">
             {correct} of {gradable} multiple-choice questions right so far.
-            Free-response answers are saved for you to check yourself.
+            Free-response answers are saved. You can also ask AYC to grade them
+            against a rubric.
           </p>
         )}
       </div>
@@ -700,17 +915,24 @@ export function PracticeSet({
           Multiple choice
         </h2>
         <div className="space-y-4">
-          {graded.map((question) => (
-            <McqItem
-              key={question.id}
-              question={{ ...question, course, topicId }}
-              resumed={byId.get(question.id)}
-              onAnswered={(id, correct) =>
-                setAnswered((current) => ({ ...current, [id]: correct }))
-              }
-              onReported={countReport}
-            />
-          ))}
+          {graded
+            .filter((question) => visible(question.id))
+            .map((question) => (
+              <McqItem
+                key={`${question.id}-${round}`}
+                question={{
+                  ...shuffleForRound(question, round),
+                  course,
+                  topicId,
+                }}
+                resumed={roundResume.get(question.id)}
+                keyboardShortcuts={oneAtATime && keyboardShortcuts}
+                onAnswered={(id, correct) =>
+                  setAnswered((current) => ({ ...current, [id]: correct }))
+                }
+                onReported={countReport}
+              />
+            ))}
         </div>
       </section>
 
@@ -722,17 +944,19 @@ export function PracticeSet({
           Free response
         </h2>
         <div className="space-y-4">
-          {freeResponse.map((question) => (
-            <FrqItem
-              key={question.id}
-              question={{ ...question, course, topicId }}
-              resumed={byId.get(question.id)}
-              onAnswered={(id, correct) =>
-                setAnswered((current) => ({ ...current, [id]: correct }))
-              }
-              onReported={countReport}
-            />
-          ))}
+          {freeResponse
+            .filter((question) => visible(question.id))
+            .map((question) => (
+              <FrqItem
+                key={`${question.id}-${round}`}
+                question={{ ...question, course, topicId }}
+                resumed={roundResume.get(question.id)}
+                onAnswered={(id, correct) =>
+                  setAnswered((current) => ({ ...current, [id]: correct }))
+                }
+                onReported={countReport}
+              />
+            ))}
         </div>
       </section>
 

@@ -10,6 +10,7 @@ import {
 import { getQuestions } from '@ayc/content';
 import { POST as start } from '../src/app/api/mock-exams/route';
 import { POST as answer } from '../src/app/api/mock-exams/[id]/answers/route';
+import { POST as flag } from '../src/app/api/mock-exams/[id]/flags/route';
 import { POST as submit } from '../src/app/api/mock-exams/[id]/submit/route';
 import { POST as startRoute } from '../src/app/api/mock-exams/route';
 
@@ -151,6 +152,106 @@ describe('mock exam routes', () => {
       { params: Promise.resolve({ id: data.id }) },
     );
     expect(hidden.status).toBe(404);
+  });
+
+  it('persists flags for the exam owner and rejects flags after submit', async () => {
+    const user = email();
+    const { data } = await started(user);
+    const item = data.questions[0]!;
+    const response = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, user, {
+        questionId: item.id,
+        flagged: true,
+      }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ flags: [item.id] });
+
+    const owner = await ensureUser(user);
+    expect((await mockExamById(owner.id, data.id))?.flags).toEqual([item.id]);
+    const submitted = await submit(
+      request(`/api/mock-exams/${data.id}/submit`, user, {}),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(submitted.status).toBe(200);
+
+    const lateFlag = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, user, {
+        questionId: item.id,
+        flagged: false,
+      }),
+      { params: Promise.resolve({ id: data.id }) },
+    );
+    expect(lateFlag.status).toBe(400);
+  });
+
+  it('validates flag ids and bodies, ownership, exam state, and question membership', async () => {
+    const owner = email();
+    const other = email();
+    const { data } = await started(owner);
+    const item = data.questions[0]!;
+    const params = (id: string) => ({ params: Promise.resolve({ id }) });
+
+    const invalidId = await flag(
+      request('/api/mock-exams/not-a-uuid/flags', owner, {
+        questionId: item.id,
+        flagged: true,
+      }),
+      params('not-a-uuid'),
+    );
+    expect(invalidId.status).toBe(400);
+
+    const badBody = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, owner, {
+        questionId: item.id,
+        flagged: 'yes',
+      }),
+      params(data.id),
+    );
+    expect(badBody.status).toBe(400);
+
+    const notOwner = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, other, {
+        questionId: item.id,
+        flagged: true,
+      }),
+      params(data.id),
+    );
+    expect(notOwner.status).toBe(404);
+
+    const unknownQuestion = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, owner, {
+        questionId: 'biology-1.1-q999',
+        flagged: true,
+      }),
+      params(data.id),
+    );
+    expect(unknownQuestion.status).toBe(400);
+
+    const success = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, owner, {
+        questionId: item.id,
+        flagged: true,
+      }),
+      params(data.id),
+    );
+    expect(success.status).toBe(200);
+    expect(await success.json()).toEqual({ flags: [item.id] });
+
+    const closed = await submit(
+      request(`/api/mock-exams/${data.id}/submit`, owner, {}),
+      params(data.id),
+    );
+    expect(closed.status).toBe(200);
+    const closedFlag = await flag(
+      request(`/api/mock-exams/${data.id}/flags`, owner, {
+        questionId: item.id,
+        flagged: false,
+      }),
+      params(data.id),
+    );
+    expect(closedFlag.status).toBe(400);
   });
 
   it('claims concurrent submits once so an answered question creates one attempt', async () => {

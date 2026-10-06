@@ -51,9 +51,9 @@ test('a missed question can be retried from the notebook and drops off after a c
   );
   const bank = JSON.parse(raw) as Mcq[];
   const question = bank.find((item) => item.kind === 'mcq')!;
-  const keys = question.options!.map((option) => option.key);
-  const correctIndex = keys.indexOf(question.answer!);
-  const wrongIndex = (correctIndex + 1) % keys.length;
+  const wrongKey = question.options!.find(
+    (option) => option.key !== question.answer,
+  )!.key;
 
   await page.goto('/c/biology/u/1/t/1.1/practice');
   const practiceQuestion = page
@@ -66,7 +66,7 @@ test('a missed question can be retried from the notebook and drops off after a c
   );
   await saveAfterHydration(
     page,
-    practiceQuestion.getByRole('radio').nth(wrongIndex),
+    practiceQuestion.locator(`input[type="radio"][value="${wrongKey}"]`),
     wrongReveal,
   );
   await page.goto('/me/mistakes');
@@ -81,7 +81,7 @@ test('a missed question can be retried from the notebook and drops off after a c
   );
   await saveAfterHydration(
     page,
-    retry.getByRole('radio').nth(correctIndex),
+    retry.locator(`input[type="radio"][value="${question.answer}"]`),
     correctReveal,
   );
   await page.reload();

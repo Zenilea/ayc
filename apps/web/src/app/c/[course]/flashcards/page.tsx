@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
 import { getCourse, getTopics } from '@ayc/content';
-import { dueCards, ensureUser, progressFor } from '@ayc/db';
+import { ensureUser, progressFor, startedTopicIds } from '@ayc/db';
 import { FlashcardStudy } from '@/components/FlashcardStudy';
 import { EmptyState } from '@/components/EmptyState';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { selectFlashcardQueue } from '@/lib/flashcards';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,14 +32,8 @@ export default async function CourseFlashcardsPage({
     course.slug,
     all.map((card) => card.id),
   );
-  const saved = new Map(progress.map((row) => [row.cardId, row]));
-  const dueRows = await dueCards(user.id, course.slug, now);
-  const byId = new Map(all.map((card) => [card.id, card]));
-  const dueSaved = dueRows.flatMap((row) =>
-    byId.has(row.cardId) ? [byId.get(row.cardId)!] : [],
-  );
-  const unseen = all.filter((card) => !saved.has(card.id));
-  const cards = [...dueSaved, ...unseen].slice(0, 30);
+  const startedIds = new Set(await startedTopicIds(user.id, course.slug));
+  const queue = selectFlashcardQueue(all, progress, startedIds, now);
   return (
     <div className={`course-${course.slug} mx-auto max-w-3xl`}>
       <Breadcrumbs
@@ -49,21 +44,27 @@ export default async function CourseFlashcardsPage({
       />
       <header className="mb-8">
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Review due flashcards
+          Flashcards to review
         </h1>
         <p className="mt-3 leading-7 text-muted">
-          A short set of terms and ideas to bring back to mind.
+          {queue.newCount} new today · {queue.dueCount} due
         </p>
       </header>
-      {cards.length ? (
+      {queue.cards.length ? (
         <FlashcardStudy
           course={course.slug}
-          cards={cards}
+          cards={queue.cards}
           backHref={`/c/${slug}`}
           backLabel={`Back to ${course.title}`}
         />
       ) : (
-        <EmptyState title="Nothing due. Come back tomorrow." />
+        <EmptyState
+          title={
+            all.length > progress.length
+              ? "You've studied today's new cards."
+              : 'Nothing due. Come back tomorrow.'
+          }
+        />
       )}
     </div>
   );

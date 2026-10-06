@@ -11,6 +11,7 @@ import {
 import {
   acceptsMockAnswer,
   mockExamExpired,
+  mockExamTimeWarning,
   remainingMockTime,
 } from './mock-exam-time';
 
@@ -134,6 +135,24 @@ describe('mock exam allocation and scoring', () => {
     expect(acceptsMockAnswer(deadline, deadline.getTime() + 30_001)).toBe(
       false,
     );
+  });
+  it('announces five and one minute warnings once at their thresholds', () => {
+    const announced = new Set<number>();
+    const fiveMinuteWarning = mockExamTimeWarning(299_000, announced);
+    expect(fiveMinuteWarning).toEqual({
+      message: 'Five minutes remaining.',
+      thresholds: [300],
+    });
+    fiveMinuteWarning?.thresholds.forEach((threshold) =>
+      announced.add(threshold),
+    );
+    expect(mockExamTimeWarning(240_000, announced)).toBeNull();
+
+    const oneMinuteWarning = mockExamTimeWarning(59_000, announced);
+    expect(oneMinuteWarning).toEqual({
+      message: 'One minute remaining.',
+      thresholds: [300, 60],
+    });
   });
   it('does not expire untimed tests', () => {
     expect(mockExamExpired(null, Number.MAX_SAFE_INTEGER)).toBe(false);

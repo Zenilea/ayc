@@ -37,7 +37,16 @@ export async function rateCard(
   const lapses = (previous?.lapses ?? 0) + (rating === 'again' ? 1 : 0);
   const [row] = await db
     .insert(flashcardProgress)
-    .values({ userId, course, cardId, box, dueAt, reviewedAt: now, lapses })
+    .values({
+      userId,
+      course,
+      cardId,
+      box,
+      dueAt,
+      reviewedAt: now,
+      firstReviewedAt: now,
+      lapses,
+    })
     .onConflictDoUpdate({
       target: [
         flashcardProgress.userId,

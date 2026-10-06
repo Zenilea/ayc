@@ -8,6 +8,7 @@ import {
   activeMockExam,
   saveMockExamScore,
   listMockExams,
+  setMockExamFlag,
 } from '../src/index.js';
 import { sql } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
@@ -138,6 +139,32 @@ describe('PGlite database', () => {
     });
     const filtered = await listMockExams(user.id, 'biology', undefined, 'mock');
     expect(filtered.map((exam) => exam.id)).toEqual([mocks.id]);
+  });
+
+  it('saves and removes mock exam flags while the exam is open', async () => {
+    const user = await ensureUser('mock-flags@local');
+    const exam = await createMockExam({
+      userId: user.id,
+      course: 'biology',
+      length: 'half',
+      questionIds: ['biology-1.1-q01', 'biology-1.1-q02'],
+      minutes: 30,
+    });
+
+    const flagged = await setMockExamFlag(
+      user.id,
+      exam.id,
+      'biology-1.1-q01',
+      true,
+    );
+    expect(flagged?.flags).toEqual(['biology-1.1-q01']);
+    const updated = await setMockExamFlag(
+      user.id,
+      exam.id,
+      'biology-1.1-q01',
+      false,
+    );
+    expect(updated?.flags).toEqual([]);
   });
 
   it('applies curation migration to a database already at migration 0001', async () => {

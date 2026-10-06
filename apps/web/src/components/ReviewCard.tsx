@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { McqItem, type McqItemData } from './PracticeSet';
+import { Button } from './ui/button';
 
 export type ReviewCardData = {
   id: string;
@@ -20,13 +21,13 @@ export type ReviewQuestion = { kind: 'mcq'; item: McqItemData } | null;
 function NextButton() {
   const router = useRouter();
   return (
-    <button
+    <Button
       type="button"
       onClick={() => router.refresh()}
-      className="min-h-11 rounded-control bg-primary px-5 text-sm font-semibold text-primary-foreground"
+      className="text-sm font-semibold"
     >
       Next question
-    </button>
+    </Button>
   );
 }
 
@@ -40,10 +41,15 @@ export function ReviewCard({
   question: ReviewQuestion;
 }) {
   const [answered, setAnswered] = useState<boolean | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const topicHref = `/c/${card.course}/u/${card.topicId.split('.')[0]}/t/${card.topicId}/practice`;
 
   return (
-    <li className="rounded-panel border border-line bg-paper p-5">
+    <li
+      className="rounded-panel border border-line bg-paper p-5"
+      data-review-hydrated={hydrated ? 'true' : 'false'}
+    >
       <p className="text-xs font-bold text-muted">
         {index + 1}. {card.course} · {card.topicId} ·{' '}
         {card.state === 'relearning'
@@ -66,6 +72,7 @@ export function ReviewCard({
             }}
             onAnswered={(_id, correct) => setAnswered(correct)}
             onReported={() => undefined}
+            shuffleOnMount
           />
           {answered !== null && (
             <div className="mt-3 flex flex-wrap items-center gap-3">

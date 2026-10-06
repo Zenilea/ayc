@@ -33,6 +33,23 @@ describe('flashcard progress', () => {
     }
   });
 
+  it('keeps the first review date while later ratings update the schedule', async () => {
+    const user = await ensureUser('flashcard-first-seen@local');
+    const first = new Date('2026-10-01T12:00:00Z');
+    const later = new Date('2026-10-05T12:00:00Z');
+    await rateCard(user.id, 'biology', '1.1-first-seen', 'good', first);
+    const updated = await rateCard(
+      user.id,
+      'biology',
+      '1.1-first-seen',
+      'good',
+      later,
+    );
+
+    expect(updated.reviewedAt).toEqual(later);
+    expect(updated.firstReviewedAt).toEqual(first);
+  });
+
   it('resets again ratings to box one, increments lapses, and lists due rows oldest first', async () => {
     const user = await ensureUser('flashcards@local');
     const now = new Date('2026-10-01T12:00:00Z');

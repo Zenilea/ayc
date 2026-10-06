@@ -263,6 +263,7 @@ export const mockExams = pgTable(
       .$type<Record<string, string>>()
       .notNull()
       .default({}),
+    flags: jsonb('flags').$type<string[]>().notNull().default([]),
     startedAt: timestamp('started_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -333,6 +334,9 @@ export const flashcardProgress = pgTable(
     box: smallint('box').notNull().default(1),
     dueAt: timestamp('due_at', { withTimezone: true }).notNull(),
     reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    firstReviewedAt: timestamp('first_reviewed_at', {
+      withTimezone: true,
+    }).notNull(),
     lapses: integer('lapses').notNull().default(0),
   },
   (table) => [

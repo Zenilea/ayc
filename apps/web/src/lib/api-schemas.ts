@@ -40,6 +40,9 @@ export const mockAnswerRequestSchema = z.object({
   questionId: questionIdSchema,
   answer: z.string().regex(/^[A-Za-z0-9]{1,8}$/),
 });
+export const mockExamFlagRequestSchema = z
+  .object({ questionId: questionIdSchema, flagged: z.boolean() })
+  .strict();
 export const emptyRequestSchema = z.object({}).strict();
 export const frqGradeRequestSchema = z.object({ attemptId: uuidSchema });
 export const flashcardRateRequestSchema = z.object({

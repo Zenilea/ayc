@@ -15,22 +15,31 @@ test('takes a unit test and sees its topic report on the unit page', async ({
   const reportHeading = page.getByRole('heading', {
     name: 'Unit 1 test report',
   });
-  await expect(async () => {
-    if (await start.isVisible()) await start.click();
-    await expect(page.getByText('Question 1 of 4')).toBeVisible({
-      timeout: 1_000,
-    });
-  }).toPass({ timeout: 15_000 });
+  await expect(
+    page.locator('[data-exam-launcher-hydrated="true"]'),
+  ).toBeVisible();
+  const started = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/mock-exams') &&
+      response.request().method() === 'POST',
+  );
+  await start.click();
+  expect((await started).ok()).toBe(true);
+  await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
+  await expect(page.getByText('Question 1 of 4')).toBeVisible();
   for (let i = 0; i < 4; i++) {
-    const optionA = page.getByRole('button').filter({ hasText: /^A/ }).first();
-    await expect(async () => {
-      await optionA.click();
-      await expect(optionA).toHaveAttribute('aria-pressed', 'true', {
-        timeout: 1_000,
-      });
-    }).toPass({ timeout: 15_000 });
+    const optionA = page.getByRole('radio').first();
+    const answerSaved = page.waitForResponse(
+      (response) =>
+        response.url().endsWith('/answers') &&
+        response.request().method() === 'POST',
+    );
+    await optionA.check();
+    expect((await answerSaved).ok()).toBe(true);
     await expect(
-      page.getByRole('button', { name: `Question ${i + 1}, answered` }),
+      page.getByRole('button', {
+        name: new RegExp(`Question ${i + 1}.*answered`),
+      }),
     ).toBeVisible();
     if (i < 3)
       await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -44,6 +53,7 @@ test('takes a unit test and sees its topic report on the unit page', async ({
   await expect(
     page.getByRole('heading', { name: 'Accuracy by topic' }),
   ).toBeVisible();
+  await expect(page.getByText(/too few to estimate/).first()).toBeVisible();
   await expect(page.getByText(/Estimated AP score/)).toHaveCount(0);
   await page.goto('/c/biology/u/1');
   await expect(page.getByText(/Last unit test: \d+ of 4/)).toBeVisible();

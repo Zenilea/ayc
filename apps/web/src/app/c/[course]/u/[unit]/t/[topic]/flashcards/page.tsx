@@ -43,6 +43,7 @@ export default async function TopicFlashcardsPage({
         course={course.slug}
         cards={cards}
         backHref={`/c/${slug}/u/${unit.number}/t/${topic.id}`}
+        backLabel="Back to topic"
       />
     </div>
   );
