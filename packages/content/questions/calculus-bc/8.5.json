@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "54",
-        "rationale": "Not quite: This is the area of the full rectangle, without subtracting the curved boundary."
+        "rationale": "Not quite: The full rectangle has width 9 and height 6, so its area is 54; subtracting the area under $y^2$ gives 36."
       },
       {
         "key": "B",
         "text": "18",
-        "rationale": "Not quite: This omits the interval width contribution and is less than the enclosed area."
+        "rationale": "Not quite: Integrating only from $y=0$ to 3 gives one half of the symmetric region, area 18; the requested interval includes both halves, totaling 36."
       },
       {
         "key": "C",
         "text": "36",
-        "rationale": "Correct: Integrating right minus left gives $\\int_{-3}^{3}(9-y^2)\\,dy=36$."
+        "rationale": "Correct: $\\int_{-3}^3(9-y^2)dy=54-18=36$."
       },
       {
         "key": "D",
         "text": "27",
-        "rationale": "Not quite: This does not account for both halves of the region over $[-3,3]$."
+        "rationale": "Not quite: The half-interval rectangle has area $9(3)=27$; subtracting the curved boundary on that half gives area 18, then the other half adds another 18."
       }
     ],
     "answer": "C",
@@ -40,22 +40,22 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Not quite: This choice halves the difference."
+        "rationale": "Not quite: The mean horizontal width is 2; using that number without multiplying by the interval height 2 gives 2 instead of area 4."
       },
       {
         "key": "B",
         "text": "4",
-        "rationale": "Correct: The horizontal width is 2y; its integral is 4."
+        "rationale": "Correct: The horizontal width is $2y$ and $\\int_0^2 2y\\,dy=4$."
       },
       {
         "key": "C",
         "text": "6",
-        "rationale": "Not quite: This choice adds common boundary."
+        "rationale": "Not quite: Integrating the right curve $2y+1$ without subtracting $x=1$ gives 6; the enclosed width integrates to 4."
       },
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: This choice uses endpoint width."
+        "rationale": "Not quite: At $y=0$ the curves meet, so the horizontal width there is 0; area accumulates to 4 across the interval."
       }
     ],
     "answer": "B",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Correct: The width is 3-(y+1)=2-y; integrating from 0 to 2 gives area 2."
+        "rationale": "Correct: The width is $3-(y+1)=2-y$, and $\\int_0^2(2-y)dy=2$."
       },
       {
         "key": "B",
         "text": "4",
-        "rationale": "Not quite: This choice overlooks to subtract left curve."
+        "rationale": "Not quite: Treating the initial width 2 as constant gives rectangle area $2(2)=4$; the width narrows to zero at $y=2$."
       },
       {
         "key": "C",
         "text": "6",
-        "rationale": "Not quite: 6 uses the right boundary alone and does not subtract the left curve."
+        "rationale": "Not quite: $\\int_0^2 3dy=6$ is the area to the right of the y-axis under $x=3$; subtracting the area under $x=y+1$ leaves 2."
       },
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: This choice halves the width."
+        "rationale": "Not quite: Half of the correct triangular region is 1; the whole region over $0\\le y\\le2$ has area 2."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "2",
-        "rationale": "Not quite: A rectangle of width two ignores that the horizontal gap changes with $y$."
+        "text": "4",
+        "rationale": "Not quite: The full rectangle of width 2 and height 2 has area 4; the curved boundary removes part of it."
       },
       {
         "key": "B",
-        "text": "8/3",
-        "rationale": "Not quite: The integral of $y^2$ from -1 to 1 is $2/3$, not $8/3$."
+        "text": "2/3",
+        "rationale": "Not quite: $\\int_{-1}^1y^2dy=2/3$ is the curved-boundary area, not the region width $2-y^2$."
       },
       {
         "key": "C",
-        "text": "4/3",
-        "rationale": "Not quite: This reports average horizontal width rather than total area over two units."
+        "text": "5/3",
+        "rationale": "Not quite: The mean horizontal width is $5/3$; multiplying by height 2 gives area $10/3$."
       },
       {
         "key": "D",
         "text": "10/3",
-        "rationale": "Correct: Integrating $2-y^2$ from -1 to 1 gives $10/3$ square units."
+        "rationale": "Correct: $\\int_{-1}^1(2-y^2)dy=4-2/3=10/3$ square units."
       }
     ],
     "answer": "D",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "9/2",
-        "rationale": "Not quite: This choice subtracts boundaries incorrectly."
+        "rationale": "Not quite: Integrating only the subtracted term gives $\\int_0^3y\\,dy=9/2$; the constant width 4 contributes as well."
       },
       {
         "key": "B",
         "text": "12",
-        "rationale": "Not quite: This choice uses rectangle area."
+        "rationale": "Not quite: Holding the largest gap 4 across all 3 units gives rectangle area 12."
       },
       {
         "key": "C",
         "text": "6",
-        "rationale": "Not quite: This choice uses endpoint width throughout."
+        "rationale": "Not quite: The width at $y=2$ is 2; holding that width across height 3 gives 6."
       },
       {
         "key": "D",
         "text": "15/2",
-        "rationale": "Correct: Width is 4-y; integration from 0 to 3 gives 15/2."
+        "rationale": "Correct: The horizontal width is $(5-y)-1=4-y$, and $\\int_0^3(4-y)dy=15/2$."
       }
     ],
     "answer": "D",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "3",
-        "rationale": "Not quite: This choice adds curve positions."
+        "text": "4",
+        "rationale": "Not quite: Adding the two curve positions and integrating gives $\\int_0^1[(y+2)+(2-y)]dy=4$; the area uses their difference."
       },
       {
         "key": "B",
         "text": "2",
-        "rationale": "Not quite: This choice uses width 2 throughout."
+        "rationale": "Not quite: Holding the width 2 across height 1 gives area 2, while the actual width grows from 0 to 2."
       },
       {
         "key": "C",
         "text": "1",
-        "rationale": "Correct: Right minus left is 2y; integrating gives 1."
+        "rationale": "Correct: The right-minus-left width is $(y+2)-(2-y)=2y$, whose integral from 0 to 1 is 1."
       },
       {
         "key": "D",
-        "text": "1/2",
-        "rationale": "Not quite: This choice overlooks to integrate."
+        "text": "0",
+        "rationale": "Not quite: At $y=0$ the curves meet, so the width there is 0; the full width integral gives area 1."
       }
     ],
     "answer": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "8/3",
-        "rationale": "Not quite: This choice subtracts in wrong order."
+        "text": "-20/3",
+        "rationale": "Not quite: Reversing right and left gives $\\int_{-2}^0[-(2+y^2)]dy=-20/3$ square units."
       },
       {
         "key": "B",
         "text": "20/3",
-        "rationale": "Correct: Width is $2+y^{2};$ integral is 4+8/3=20/3."
+        "rationale": "Correct: The width is $4-(2-y^2)=2+y^2$; integrating from -2 to 0 gives $4+8/3=20/3$."
       },
       {
         "key": "C",
         "text": "4",
-        "rationale": "Not quite: This choice uses constant width only."
+        "rationale": "Not quite: The fixed width 2 contributes $2(2)=4$; the extra $y^2$ term contributes another $8/3$."
       },
       {
         "key": "D",
-        "text": "2/3",
-        "rationale": "Not quite: Integrating $y^2$ alone on $[-2,0]$ gives $8/3$; the width is $2+y^2$, so area is $4+8/3=20/3$."
+        "text": "8/3",
+        "rationale": "Not quite: $\\int_{-2}^0y^2dy=8/3$ is only the curved part of the width; the constant width adds 4."
       }
     ],
     "answer": "B",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "4",
-        "rationale": "Correct: The horizontal gap is 4-2y, whose integral from zero to two is 4."
+        "rationale": "Correct: The width is $6-(2y+2)=4-2y$, and its integral from 0 to 2 is 4."
       },
       {
         "key": "B",
         "text": "8",
-        "rationale": "Not quite: This holds the initial width constant instead of using the slanted boundary."
+        "rationale": "Not quite: Holding the initial width 4 across height 2 gives rectangle area 8; the slanted boundary narrows the region to area 4."
       },
       {
         "key": "C",
         "text": "2",
-        "rationale": "Not quite: This averages the gap over the interval instead of accumulating its area."
+        "rationale": "Not quite: The average width is 2; multiplying by the interval height 2 gives area 4, so 2 alone is not the area."
       },
       {
         "key": "D",
         "text": "12",
-        "rationale": "Not quite: This integrates the right boundary alone rather than the horizontal difference."
+        "rationale": "Not quite: Integrating the fixed boundary $x=6$ across height 2 gives 12; subtracting the area under $x=2y+2$ leaves 4."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "Earn the point by identifying x=5 as right and x=y² as left.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le y\\le2$, the fixed boundary x=5 lies right of $x=y^2$."
+            "For $0\\le y\\le2$, $x=5$ is right of $x=y^2$."
           ],
           "unacceptable": [
-            "I shifted the fixed edge to x=6, one unit beyond the boundary in the question."
+            "The right boundary is $x=6$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by setting up integral 0 to 2 of (5-y²)dy.",
         "scoringNotes": {
           "acceptable": [
-            "Horizontal width is $5-y^2$, integrated from y=0 to 2."
+            "$A=\\int_0^2(5-y^2)dy$."
           ],
           "unacceptable": [
-            "I integrated $6-y^2$, adding a unit of width across the full height."
+            "$A=\\int_0^2(6-y^2)dy$ square units."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by evaluating area as 22/3.",
         "scoringNotes": {
           "acceptable": [
-            "$[5y-y^3/3]_0^2=10-8/3=22/3$ square units."
+            "Across the two-unit height, the antiderivative change is $10-8/3=22/3$ square units."
           ],
           "unacceptable": [
-            "Area 1 is too small: width is at least 1 over a height of 2, so it must exceed 2."
+            "The enclosed area is 1 square unit."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by solving 4-y²=y+2 to get y=-2 and y=1.",
         "scoringNotes": {
           "acceptable": [
-            "$4-y^2=y+2$ rearranges to $(y+2)(y-1)=0$, hence y=-2 and y=1."
+            "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
           ],
           "unacceptable": [
-            "At y=2 the curves give x=0 and x=4, so 2 is not an intersection."
+            "The upper intersection occurs at $y=2$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by identifying 4-y² as the right curve on [-2,1].",
         "scoringNotes": {
           "acceptable": [
-            "At y=0, the parabola is at x=4 and the line at x=2; thus $4-y^2$ is right."
+            "At $y=0$, $4-y^2=4$ while $y+2=2$, so $x=4-y^2$ is the right curve."
           ],
           "unacceptable": [
-            "I extended the interval to y=2, past the upper crossing y=1."
+            "The enclosed interval extends from $y=-2$ to $y=2$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by integrating horizontal width to obtain area 9/2.",
         "scoringNotes": {
           "acceptable": [
-            "Width is $2-y-y^2$; its integral from -2 to 1 is $9/2$ square units."
+            "The width is $2-y-y^2$; integrating on [-2,1] gives $9/2$ square units."
           ],
           "unacceptable": [
-            "I reported 1 square unit although integrating that positive width gives $9/2$."
+            "$\\int_{-2}^1(2-y-y^2)dy=1$ square unit."
           ]
         }
       }
