@@ -29,6 +29,12 @@ function checkMathStrings(
   field = '$',
 ) {
   if (typeof value === 'string') {
+    if (/[\u2013\u2014]/.test(value)) {
+      failed = true;
+      console.error(
+        `${path.relative(process.cwd(), file)}: item ${itemId}, field ${field}: use a plain hyphen instead of an en or em dash`,
+      );
+    }
     for (const problem of findMathProblems(value, {
       allowNewlines: /\.ya?ml$/i.test(file),
     })) {
@@ -61,11 +67,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
   (d) => d.isDirectory(),
 )) {
   try {
-    const course = CourseSchema.parse(
-      YAML.parse(
-        await readFile(path.join(coursesRoot, dir.name, 'course.yaml'), 'utf8'),
-      ),
-    );
+    const courseFile = path.join(coursesRoot, dir.name, 'course.yaml');
+    const rawCourse: unknown = YAML.parse(await readFile(courseFile, 'utf8'));
+    const course = CourseSchema.parse(rawCourse);
+    checkMathStrings(rawCourse, courseFile, course.slug);
     let topics = 0;
     const courseTopics: Topic[] = [];
     for (const unit of course.units) {

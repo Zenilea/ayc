@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 
 export type FlagRow = {
@@ -65,13 +66,14 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                   </p>
                   <p className="mt-1 leading-6">{flag.reason}</p>
                 </div>
-                <button
+                <Button
+                  variant="secondary"
                   type="button"
                   onClick={() => void resolve(flag.id)}
                   className="min-h-11 shrink-0 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
                 >
                   Mark handled
-                </button>
+                </Button>
               </div>
               {flag.stem === null ? (
                 <p className="mt-2 text-sm text-muted">
@@ -79,14 +81,15 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                 </p>
               ) : (
                 <>
-                  <button
+                  <Button
+                    variant="secondary"
                     type="button"
                     onClick={() => setOpenId(open ? null : flag.id)}
                     aria-expanded={open}
                     className="mt-2 min-h-11 text-sm font-semibold underline underline-offset-2 hover:text-ink"
                   >
                     {open ? 'Hide the question' : 'Show the question'}
-                  </button>
+                  </Button>
                   {open && (
                     <div className="mt-2 rounded-control bg-soft p-4">
                       <p className="font-semibold leading-7">{flag.stem}</p>

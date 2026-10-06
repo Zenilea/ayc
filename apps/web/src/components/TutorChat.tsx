@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { MODE_LABELS, TUTOR_MODES, type TutorMode } from '@/lib/tutor/modes';
 import { readTutorStream, type TutorTurnView } from '@/lib/tutor/client-stream';
 import { TutorMarkdown } from './TutorMarkdown';
@@ -170,15 +171,17 @@ export function TutorChat({
         className="mt-3 flex flex-wrap gap-2"
       >
         {TUTOR_MODES.map((option) => (
-          <button
+          <Button
+            variant={mode === option ? 'primary' : 'quiet'}
             key={option}
             type="button"
             onClick={() => setMode(option)}
             aria-pressed={mode === option}
-            className={`min-h-9 rounded-full px-3 text-xs font-semibold ${mode === option ? 'bg-primary text-primary-foreground' : 'bg-soft text-ink hover:bg-line'}`}
+            size="compact"
+            className="rounded-full"
           >
             {MODE_LABELS[option]}
-          </button>
+          </Button>
         ))}
       </div>
       <div
@@ -261,13 +264,14 @@ export function TutorChat({
           />
         </label>
         <div className="mt-2 flex justify-end">
-          <button
+          <Button
+            variant="primary"
             type="submit"
             disabled={busy || draft.trim().length === 0}
-            className="min-h-11 rounded-control bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="text-sm"
           >
             {busy ? 'Thinking' : 'Send'}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

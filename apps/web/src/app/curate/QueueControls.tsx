@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/button';
 
 export type QueueCard = {
   id: string;
@@ -84,7 +85,7 @@ export function QueueControls({
             className="rounded-card border border-line bg-paper p-4 shadow-card outline-primary focus:outline focus:outline-2"
           >
             <div className="mb-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-muted">
+              <p className="text-xs font-semibold text-muted">
                 {candidate.course} · Unit {candidate.topicId.split('.')[0]} ·
                 Topic {candidate.topicId}
               </p>
@@ -106,22 +107,25 @@ export function QueueControls({
             <h4 className="mt-3 font-bold">{candidate.title}</h4>
             <p className="text-sm text-muted">{candidate.channel}</p>
             <div className="mt-4 flex gap-3">
-              <button
+              <Button
+                variant="primary"
                 type="button"
                 data-decision="approved"
                 onClick={() => void decideCandidate(candidate.id, 'approved')}
-                className="min-h-11 rounded-control bg-primary px-5 font-semibold text-primary-foreground"
               >
-                Approve <kbd className="ml-2 rounded bg-white/20 px-1">a</kbd>
-              </button>
-              <button
+                Approve{' '}
+                <kbd className="ml-2 rounded bg-primary-foreground/20 px-1">
+                  a
+                </kbd>
+              </Button>
+              <Button
+                variant="secondary"
                 type="button"
                 data-decision="rejected"
                 onClick={() => void decideCandidate(candidate.id, 'rejected')}
-                className="min-h-11 rounded-control border border-line px-5 font-semibold"
               >
                 Reject <kbd className="ml-2 rounded bg-soft px-1">r</kbd>
-              </button>
+              </Button>
             </div>
           </article>
         </div>

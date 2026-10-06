@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/button';
 import { TutorChat } from './TutorChat';
-import { Button } from './ui/button';
 
 export function TutorDock({
   course,
@@ -46,15 +46,17 @@ export function TutorDock({
               {topicTitle}
             </h2>
           </div>
-          <button
+          <Button
+            variant="quiet"
             type="button"
             autoFocus
             onClick={() => dialog.current?.close()}
-            className="min-h-11 min-w-11 rounded-full bg-soft text-xl"
+            size="icon"
+            className="rounded-full text-xl"
             aria-label="Close tutor panel"
           >
             ×
-          </button>
+          </Button>
         </div>
         <TutorChat
           key={`${course}/${topicId}`}

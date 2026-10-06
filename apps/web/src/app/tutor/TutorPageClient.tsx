@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { TutorChat } from '@/components/TutorChat';
 
 export type TutorTopicChoice = {
@@ -90,7 +91,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
       </header>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <section
-          className="min-w-0 rounded-card border border-line bg-paper p-5"
+          className="min-w-0 rounded-card border border-line bg-paper p-6"
           aria-label="Tutor workspace"
         >
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -117,7 +118,8 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
                 ))}
               </select>
             </label>
-            <button
+            <Button
+              variant="secondary"
               type="button"
               onClick={() => {
                 setSelected(null);
@@ -126,7 +128,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
               className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
             >
               New chat
-            </button>
+            </Button>
           </div>
           {loading ? (
             <p role="status" className="py-8 text-center text-sm text-muted">
@@ -168,7 +170,8 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
                 );
                 return (
                   <li key={thread.id}>
-                    <button
+                    <Button
+                      variant="secondary"
                       type="button"
                       onClick={() => void selectThread(thread)}
                       aria-current={
@@ -183,7 +186,7 @@ export function TutorPageClient({ courses }: { courses: TutorCourseChoice[] }) {
                         {threadCourse?.title ?? thread.course} ·{' '}
                         {threadTopic?.title ?? `Topic ${thread.topicId}`}
                       </span>
-                    </button>
+                    </Button>
                   </li>
                 );
               })}

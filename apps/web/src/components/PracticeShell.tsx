@@ -52,7 +52,7 @@ export function PracticeShell({
         )}
       </section>
       <aside
-        className="order-1 h-fit rounded-card border border-line bg-paper p-5 shadow-sm lg:order-2"
+        className="order-1 h-fit rounded-card border border-line bg-paper p-6 shadow-card lg:order-2"
         aria-labelledby="official-heading"
       >
         <h2 id="official-heading" className="font-display text-lg font-bold">

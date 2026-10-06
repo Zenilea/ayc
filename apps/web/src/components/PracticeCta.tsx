@@ -47,7 +47,7 @@ export function PracticeCta({
   const percentage = total === 0 ? 0 : Math.round((answered / total) * 100);
 
   return (
-    <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <div className="flex flex-col gap-4 rounded-card bg-[var(--course-tint)] p-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="font-display text-xl font-extrabold">{title}</p>
         <p className="mt-1 text-sm text-muted">{detail}</p>

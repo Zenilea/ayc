@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import { getCourse, getQuestions, getTopic, loadCourses } from '@ayc/content';
 import { ensureUser, latestWrongAttempts } from '@ayc/db';
 import { EmptyState } from '@/components/EmptyState';
@@ -124,12 +125,13 @@ export default async function MistakesPage({
             </option>
           ))}
         </select>
-        <button
+        <Button
+          variant="secondary"
           className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold"
           type="submit"
         >
           Filter
-        </button>
+        </Button>
       </form>
       {ordered.length === 0 ? (
         <EmptyState title="No mistakes to revisit." />

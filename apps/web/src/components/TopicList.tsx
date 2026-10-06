@@ -16,7 +16,7 @@ export function TopicList({
         <li key={topic.id}>
           <Link
             href={`/c/${course}/u/${unit}/t/${topic.id}`}
-            className="flex min-h-[76px] items-center gap-4 rounded-panel border border-line bg-paper p-4 shadow-sm transition-colors hover:border-[var(--course-accent)]"
+            className="flex min-h-20 items-center gap-4 rounded-panel border border-line bg-paper p-4 shadow-card transition-colors hover:border-[var(--course-accent)]"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--course-tint)] text-sm font-bold text-ink">
               {topic.id}

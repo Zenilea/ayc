@@ -114,8 +114,10 @@ export default async function MockExamReportPage({
           { label: 'Exam report' },
         ]}
       />
-      <h1 className="font-display text-3xl font-extrabold">{title}</h1>
-      <section className="mt-6 rounded-panel border border-line bg-paper p-5 shadow-card">
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
+        {title}
+      </h1>
+      <section className="mt-6 rounded-panel border border-line bg-paper p-6 shadow-card">
         <p className="text-2xl font-extrabold">
           {correct} of {exam.total} correct · {percent}%
         </p>

@@ -17,6 +17,7 @@ Phase 1 establishes a provisional token set for the web app. The single source o
 | Learning states  | Calm green for success and amber for “not yet”; never use red to describe learning progress |
 | Shadows          | Soft, low-opacity card and floating-panel shadows                                           |
 | Focus            | Three-pixel visible outline using the active course accent                                  |
+| Buttons          | `primary`, `secondary`, `quiet`, and `danger` variants from `components/ui/button.tsx`      |
 
 Course accent and tint aliases (`--course-<slug>` and `--course-<slug>-tint`) are declared beside the theme tokens. Apply `.course-<slug>` to a route container to set its accent context. Keep text on accent tints in ink or muted colors to preserve contrast.
 
@@ -52,9 +53,8 @@ pass from reintroducing it.
 
 **Layout and components**
 
-- A badge or eyebrow label above the headline. The existing `Topic 3.4` eyebrow
-  is a small factual locator, which is a different thing from a decorative badge
-  sitting above every H1; do not add more of those.
+- Decorative badges or eyebrows above headlines. Factual locators such as
+  `Topic 3.4` may appear in sentence case without uppercase or wide tracking.
 - Three icon boxes in a row.
 - Lucide icons everywhere. `lucide-react` is not currently a dependency and
   should not become one for decoration.
@@ -73,7 +73,9 @@ pass from reintroducing it.
 
 ## Spacing scale
 
-Tailwind's default steps only: `gap-2`, `gap-3`, `gap-4`, `gap-6`, `gap-8`.
-Section rhythm is `mb-6` for a heading to its content and `mb-8` between page
-sections. Control height is `min-h-11` for interactive rows and `min-h-12` for
-primary actions. Radii come from the tokens above, not from arbitrary values.
+Use Tailwind's built-in spacing steps (including `1`, `2`, `3`, `4`, `5`, `6`,
+`8`, `10`, and `12`); do not use arbitrary spacing values. Common layout rhythm
+uses `gap-2`, `gap-3`, `gap-4`, `gap-6`, and `gap-8`, with `mb-6` between a
+heading and its content and `mb-8` between page sections. Use `min-h-11` for
+interactive rows and `min-h-12` for primary actions. `min-h-[70vh]` is reserved
+for the app's main content area. Radii come from the tokens above.

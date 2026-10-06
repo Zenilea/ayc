@@ -91,7 +91,7 @@ export default async function CoursePage({
         </span>
       </div>
       <UnitPath course={course} progress={await unitProgressFor(course)} />
-      <section className="mt-8 rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7">
+      <section className="mt-8 rounded-panel border border-line bg-paper p-6 shadow-card sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-extrabold">Mock exams</h2>
@@ -134,7 +134,7 @@ export default async function CoursePage({
       </section>
       {allCards.length > 0 && (
         <section
-          className="mt-8 rounded-card border border-line bg-paper p-5 shadow-card"
+          className="mt-8 rounded-card border border-line bg-paper p-6 shadow-card"
           aria-labelledby="flashcards-heading"
         >
           <h2
@@ -154,7 +154,7 @@ export default async function CoursePage({
           </Link>
         </section>
       )}
-      <section className="mt-8 rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7">
+      <section className="mt-8 rounded-panel border border-line bg-paper p-6 shadow-card sm:p-6">
         <h2 className="font-display text-2xl font-extrabold">
           Course challenge
         </h2>

@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Math } from './Math';
-import { Button } from './ui/button';
 import {
   displayedOptionLetter,
   translateOptionReferences,
@@ -147,13 +147,9 @@ export function RetrySave({ onRetry }: { onRetry: () => void }) {
       className="mt-3 flex flex-wrap items-center gap-3 text-sm"
     >
       <span className="font-semibold text-muted">Not saved.</span>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
-      >
+      <Button variant="secondary" type="button" onClick={onRetry}>
         Try again
-      </button>
+      </Button>
     </div>
   );
 }
@@ -231,21 +227,22 @@ function FlagForm({
           type="button"
           onClick={() => void send()}
           disabled={reason.trim().length === 0 || state === 'sending'}
-          className="px-3 text-xs font-semibold disabled:opacity-50"
+          className="text-xs"
         >
           Send report
         </Button>
-        <button
+        <Button
+          variant="secondary"
           type="button"
           onClick={() => {
             setOpen(false);
             setReason('');
             setError('');
           }}
-          className="min-h-9 rounded-control border border-line px-3 text-xs font-semibold hover:border-ink"
+          size="compact"
         >
           Cancel
-        </button>
+        </Button>
       </div>
       {error && (
         <p role="alert" className="mt-2 text-xs text-[var(--color-not-yet)]">
@@ -254,13 +251,14 @@ function FlagForm({
       )}
     </div>
   ) : (
-    <button
+    <Button
+      variant="secondary"
       type="button"
       onClick={() => setOpen(true)}
       className="ml-auto text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink"
     >
       Report a problem
-    </button>
+    </Button>
   );
 }
 
@@ -354,7 +352,7 @@ export function McqItem({
 
   return (
     <article
-      className="rounded-panel border border-line bg-paper p-5 shadow-sm"
+      className="rounded-panel border border-line bg-paper p-6 shadow-card"
       aria-labelledby={`${question.id}-stem`}
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -578,7 +576,7 @@ function FrqItem({
 
   return (
     <article
-      className="rounded-panel border border-line bg-paper p-5 shadow-sm"
+      className="rounded-panel border border-line bg-paper p-6 shadow-card"
       aria-labelledby={`${question.id}-stem`}
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -623,14 +621,16 @@ function FrqItem({
         >
           Check my answer
         </Button>
-        <button
+        <Button
+          variant="secondary"
           type="button"
           disabled={draft.trim().length === 0}
           onClick={() => submit(false)}
-          className="min-h-11 rounded-control border border-line px-5 text-sm font-semibold hover:border-ink"
+          size="large"
+          className="text-sm"
         >
           Save and check later
-        </button>
+        </Button>
       </div>
       {revealed && saveState === 'saving' && (
         <p role="status" className="mt-4 text-sm text-muted">
@@ -698,7 +698,7 @@ function FrqItem({
                 type="button"
                 onClick={() => void gradeAnswer()}
                 disabled={!attemptId || grading}
-                className="px-4 text-sm font-semibold disabled:opacity-50"
+                className="text-sm"
               >
                 {grading ? 'Grading' : 'Grade my answer'}
               </Button>
@@ -830,7 +830,7 @@ export function PracticeSet({
 
   return (
     <div className="space-y-8" data-hydrated={hydrated ? 'true' : 'false'}>
-      <div className="rounded-card border border-line bg-paper p-5 shadow-sm">
+      <div className="rounded-card border border-line bg-paper p-6 shadow-card">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-extrabold">
             {questions.length} questions
@@ -859,36 +859,34 @@ export function PracticeSet({
             </label>
           )}
           {done > 0 && questions.length > 0 && (
-            <button
-              type="button"
-              onClick={resetSet}
-              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"
-            >
+            <Button variant="secondary" type="button" onClick={resetSet}>
               Practise again
-            </button>
+            </Button>
           )}
         </div>
         {oneAtATime && currentQuestion && (
           <div className="mt-3 flex items-center justify-between gap-3">
-            <button
+            <Button
+              variant="secondary"
               type="button"
               disabled={activeIndex === 0}
               onClick={() => setActiveIndex((index) => index - 1)}
-              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold disabled:text-muted"
+              className="disabled:text-muted"
             >
               Previous
-            </button>
+            </Button>
             <p className="text-sm font-semibold" aria-live="polite">
               Question {activeIndex + 1} of {questions.length}
             </p>
-            <button
+            <Button
+              variant="secondary"
               type="button"
               disabled={activeIndex === questions.length - 1}
               onClick={() => setActiveIndex((index) => index + 1)}
-              className="min-h-11 rounded-control border border-line px-4 text-sm font-semibold disabled:text-muted"
+              className="disabled:text-muted"
             >
               Next
-            </button>
+            </Button>
           </div>
         )}
         <div

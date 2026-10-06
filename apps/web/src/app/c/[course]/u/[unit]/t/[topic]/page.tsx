@@ -57,14 +57,14 @@ export default async function TopicPage({
         <p className="mb-2 text-sm font-semibold text-muted">
           Topic {topic.id}
         </p>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           {topic.title}
         </h1>
       </header>
       <div className="space-y-6">
         {topic.lesson && (
           <section
-            className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-7"
+            className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
             aria-labelledby="lesson-heading"
           >
             <h2
@@ -91,7 +91,7 @@ export default async function TopicPage({
           </section>
         )}
         <section
-          className="rounded-card border border-line bg-paper p-5 shadow-card sm:p-7"
+          className="rounded-card border border-line bg-paper p-6 shadow-card sm:p-6"
           aria-labelledby="objectives-heading"
         >
           <h2
@@ -138,7 +138,7 @@ export default async function TopicPage({
             {topic.keyIdeas.map((idea, index) => (
               <article
                 key={`${idea}-${index}`}
-                className="rounded-panel border border-line bg-paper p-5 shadow-sm"
+                className="rounded-panel border border-line bg-paper p-6 shadow-card"
               >
                 <span className="mb-2 inline-block text-xs font-bold text-muted">
                   Idea {index + 1}
@@ -151,7 +151,7 @@ export default async function TopicPage({
           </div>
         </section>
         {flashcardCount > 0 && (
-          <section className="rounded-panel border border-line bg-paper p-5 shadow-sm">
+          <section className="rounded-panel border border-line bg-paper p-6 shadow-card">
             <Link
               href={`/c/${slug}/u/${unit.number}/t/${topic.id}/flashcards`}
               className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2 hover:text-ink"

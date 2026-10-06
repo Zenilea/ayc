@@ -10,7 +10,7 @@ export function EmptyState({
   if (compact) return <p className="text-sm text-muted">{title}</p>;
   return (
     <section
-      className="rounded-card border border-dashed border-line bg-paper px-6 py-10 text-center shadow-sm"
+      className="rounded-card border border-dashed border-line bg-paper p-6 text-center shadow-card"
       aria-label={title}
     >
       <div

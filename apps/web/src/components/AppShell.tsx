@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import type { Course } from '@ayc/content';
 import { HydrationMarker } from './HydrationMarker';
 
@@ -19,13 +20,13 @@ export function AppShell({
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex min-h-14 max-w-6xl flex-nowrap items-center gap-1 px-2 sm:min-h-[72px] sm:justify-between sm:gap-3 sm:px-6">
+        <div className="mx-auto flex min-h-14 max-w-6xl flex-nowrap items-center gap-1 px-2 sm:min-h-16 sm:justify-between sm:gap-3 sm:px-6">
           <Link
             href="/"
             className="font-display flex min-h-11 shrink-0 items-center gap-1 rounded-control text-xl font-extrabold tracking-tight sm:gap-2 sm:text-2xl"
             aria-label="AYC home"
           >
-            <span className="flex size-8 items-center justify-center rounded-xl bg-ink text-sm text-white sm:size-9">
+            <span className="flex size-8 items-center justify-center rounded-control bg-ink text-sm text-primary-foreground sm:size-9">
               A
             </span>
             <span>AYC</span>
@@ -91,12 +92,13 @@ export function AppShell({
               placeholder="Search"
               className="min-w-0 flex-1 rounded-control border border-line bg-paper px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3 sm:text-sm"
             />
-            <button
+            <Button
+              variant="secondary"
               className="min-h-11 rounded-control border border-line bg-paper px-2 text-xs font-semibold hover:border-ink sm:px-3 sm:text-sm"
               type="submit"
             >
               Go
-            </button>
+            </Button>
           </form>
         </div>
       </header>

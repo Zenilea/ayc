@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 export type VideoItem = {
   youtubeId: string;
@@ -33,7 +34,8 @@ export function VideoTabs({
         className="mb-4 flex gap-2 overflow-x-auto pb-1"
       >
         {videos.map((item, index) => (
-          <button
+          <Button
+            variant={selected === index ? 'primary' : 'quiet'}
             key={item.youtubeId}
             id={`video-tab-${index}`}
             type="button"
@@ -41,10 +43,10 @@ export function VideoTabs({
             aria-selected={selected === index}
             aria-controls="video-panel"
             onClick={() => setSelected(index)}
-            className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${selected === index ? 'bg-primary text-primary-foreground' : 'bg-soft text-ink hover:bg-line'}`}
+            className="shrink-0 rounded-full"
           >
             Video {index + 1}
-          </button>
+          </Button>
         ))}
       </div>
       <div

@@ -15,7 +15,7 @@ const nunito = Nunito({
   display: 'swap',
 });
 export const metadata: Metadata = {
-  title: 'AYC — Ace Your Classes',
+  title: 'AYC: Ace Your Classes',
   description: 'Study AP topics, practise questions, and review what you miss.',
 };
 export default async function RootLayout({

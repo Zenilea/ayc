@@ -62,7 +62,7 @@ export default async function MockExamPage({
             },
           ]}
         />
-        <h1 className="mb-6 font-display text-3xl font-extrabold">
+        <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
           {kind === 'mock'
             ? `${course.title} mock exam`
             : kind === 'unit'
@@ -100,7 +100,7 @@ export default async function MockExamPage({
             },
           ]}
         />
-        <h1 className="mb-6 font-display text-3xl font-extrabold">
+        <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
           {kind === 'unit'
             ? `Unit ${unitNumber} test`
             : `${course.title} course challenge`}
@@ -131,7 +131,7 @@ export default async function MockExamPage({
           { label: 'Mock exam' },
         ]}
       />
-      <h1 className="mb-6 font-display text-3xl font-extrabold">
+      <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
         Prepare for {course.title}
       </h1>
       <MockExamLauncher

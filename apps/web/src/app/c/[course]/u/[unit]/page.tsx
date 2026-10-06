@@ -68,7 +68,7 @@ export default async function UnitPage({
           </EmptyState>
         )}
       </section>
-      <section className="mt-8 rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7">
+      <section className="mt-8 rounded-panel border border-line bg-paper p-6 shadow-card sm:p-6">
         <h2 className="font-display text-2xl font-extrabold">Unit test</h2>
         <PracticeTestLauncher
           course={slug}

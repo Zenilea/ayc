@@ -10,6 +10,8 @@ pass() { printf 'PASS %s\n' "$*"; }
 
 while IFS= read -r script; do bash -n "$script" || fail "bash -n $script"; done < <(find "$ROOT/scripts" -type f -name '*.sh' -print)
 pass 'bash -n on all shell scripts'
+python3 -m unittest "$ROOT/scripts/test/test_check_visual_patterns.py"
+pass 'visual pattern gate unit tests'
 bash "$ROOT/scripts/test/ports.sh"
 bash "$ROOT/scripts/test/tutor-bridge.sh"
 bash "$ROOT/scripts/test/backup-job.sh"

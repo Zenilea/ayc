@@ -67,8 +67,8 @@ primitives in `ui/`.
 
 ## UI primitives
 
-- `Button({ href?, ...props })` renders a design-token button or link-button with
-  shared styling and focus treatment.
+- `Button({ variant, size, href?, ...props })` renders a primary, secondary, quiet,
+  or danger design-token button or link-button with shared sizing and focus treatment.
 - `Badge({ ...props })` renders a compact status or category label.
 - `Card({ ...props })`, `CardHeader({ ...props })`, `CardTitle({ ...props })`, and
   `CardDescription({ ...props })` provide bordered paper card structure.

@@ -1,13 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import {
   mockExamTimeWarning,
   remainingMockTime,
   shouldAutoSubmitMockExam,
 } from '@/lib/mock-exam-time';
-import { Button } from './ui/button';
 
 type Question = {
   id: string;
@@ -67,11 +67,7 @@ export function PracticeTestLauncher({
         Untimed multiple-choice practice with{' '}
         {kind === 'unit' ? `up to ${count}` : count} questions.
       </p>
-      <Button
-        type="button"
-        onClick={() => void start()}
-        className="mt-4 min-h-12 font-semibold"
-      >
+      <Button type="button" onClick={() => void start()} className="mt-4">
         Start {title}
       </Button>
       {error && (
@@ -113,7 +109,7 @@ export function MockExamLauncher({
   };
   return (
     <section
-      className="mb-8 rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7"
+      className="mb-8 rounded-panel border border-line bg-paper p-6 shadow-card"
       data-exam-launcher-hydrated={hydrated ? 'true' : 'false'}
     >
       <h2 className="font-display text-2xl font-extrabold">Mock exam</h2>
@@ -136,7 +132,7 @@ export function MockExamLauncher({
             type="button"
             key={length}
             onClick={() => void start(length)}
-            className="min-h-12 font-semibold"
+            size="large"
           >
             Start {length} ({counts[length]} questions, {minutes[length]}{' '}
             minutes)
@@ -290,7 +286,7 @@ export function MockExamTaker({
       className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
       data-exam-hydrated={hydrated ? 'true' : 'false'}
     >
-      <section className="rounded-panel border border-line bg-paper p-5 shadow-card sm:p-7">
+      <section className="rounded-panel border border-line bg-paper p-6 shadow-card">
         <div className="sticky top-16 z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper py-3">
           <p className="font-semibold">
             Question {active + 1} of {exam.questions.length}
@@ -329,33 +325,35 @@ export function MockExamTaker({
           ))}
         </fieldset>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => void toggleFlag()}
             disabled={savingFlag}
-            className="min-h-11 rounded-control border border-line px-4"
           >
             {savingFlag
               ? 'Saving flag…'
               : flags.has(question.id)
                 ? 'Flagged for review'
                 : 'Flag for review'}
-          </button>
+          </Button>
           <div className="flex gap-2">
-            <button
+            <Button
+              variant="secondary"
               disabled={active === 0}
               onClick={() => setActive(active - 1)}
-              className="min-h-11 rounded-control border border-line px-4 disabled:text-muted"
+              className="disabled:text-muted"
             >
               Previous
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
               disabled={active === exam.questions.length - 1}
               onClick={() => setActive(active + 1)}
-              className="min-h-11 rounded-control border border-line px-4 disabled:text-muted"
+              className="disabled:text-muted"
             >
               Next
-            </button>
+            </Button>
           </div>
         </div>
         {saving && <p className="mt-3 text-sm text-muted">Saving answer...</p>}
@@ -365,21 +363,23 @@ export function MockExamTaker({
           </p>
         )}
       </section>
-      <aside className="h-fit rounded-panel border border-line bg-paper p-5 shadow-card">
+      <aside className="h-fit rounded-panel border border-line bg-paper p-6 shadow-card">
         <h2 className="mb-4 font-display text-xl font-extrabold">
           Question grid
         </h2>
         <div className="grid grid-cols-5 gap-2">
           {exam.questions.map((item, i) => (
-            <button
+            <Button
+              variant={answers[item.id] ? 'quiet' : 'secondary'}
+              size="icon"
               key={item.id}
               aria-label={`Question ${i + 1}${flags.has(item.id) ? ', flagged' : ''}${answers[item.id] ? ', answered' : ', unanswered'}`}
               aria-current={active === i ? 'step' : undefined}
               onClick={() => setActive(i)}
-              className={`min-h-11 rounded-control border border-line text-sm ${answers[item.id] ? 'bg-[var(--course-tint)]' : 'bg-paper'} ${flags.has(item.id) ? 'font-extrabold underline' : ''}`}
+              className={`w-full text-sm ${answers[item.id] ? 'bg-[var(--course-tint)]' : ''} ${flags.has(item.id) ? 'font-extrabold underline' : ''}`}
             >
               {i + 1}
-            </button>
+            </Button>
           ))}
         </div>
         <p className="mt-4 text-sm text-muted">
@@ -388,7 +388,8 @@ export function MockExamTaker({
         <Button
           type="button"
           onClick={openSubmitDialog}
-          className="mt-6 min-h-12 w-full px-4 font-semibold"
+          size="large"
+          className="mt-6 w-full"
         >
           Submit {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}
         </Button>
@@ -396,7 +397,7 @@ export function MockExamTaker({
       <dialog
         ref={dialog}
         aria-labelledby="submit-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-black/30"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-line bg-paper p-6 shadow-card backdrop:bg-ink/30"
       >
         <h2 id="submit-title" className="font-display text-2xl font-extrabold">
           Submit your {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}?
@@ -408,13 +409,13 @@ export function MockExamTaker({
           You cannot change answers after submitting.
         </p>
         <div className="mt-6 flex justify-end gap-3">
-          <button
+          <Button
+            variant="secondary"
             type="button"
             onClick={() => dialog.current?.close()}
-            className="min-h-11 rounded-control border border-line px-4"
           >
             Keep working
-          </button>
+          </Button>
           <Button type="button" onClick={() => void submit()}>
             Submit {exam.kind === 'mock' || !exam.kind ? 'exam' : 'test'}
           </Button>

@@ -1,10 +1,43 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-type ButtonProps = React.ComponentProps<'button'> & { href?: string };
-export function Button({ href, className, ...props }: ButtonProps) {
+type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
+type ButtonSize = 'default' | 'compact' | 'large' | 'icon';
+type ButtonProps = React.ComponentProps<'button'> & {
+  href?: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+};
+
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    'bg-primary text-primary-foreground hover:bg-muted disabled:cursor-not-allowed disabled:bg-muted',
+  secondary:
+    'border border-line bg-paper text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-muted',
+  quiet:
+    'bg-soft text-ink hover:bg-line disabled:cursor-not-allowed disabled:text-muted',
+  danger:
+    'border border-line bg-paper text-not-yet hover:bg-soft disabled:cursor-not-allowed disabled:text-muted',
+};
+
+const sizes: Record<ButtonSize, string> = {
+  default: 'min-h-11 px-4',
+  compact: 'min-h-9 px-3 text-xs',
+  large: 'min-h-12 px-5',
+  icon: 'min-h-11 min-w-11 px-0',
+};
+
+export function Button({
+  href,
+  variant = 'primary',
+  size = 'default',
+  className,
+  ...props
+}: ButtonProps) {
   const classes = cn(
-    'inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2 font-medium text-primary-foreground hover:bg-ink',
+    'inline-flex items-center justify-center rounded-control font-semibold transition-colors',
+    variants[variant],
+    sizes[size],
     className,
   );
   if (href)

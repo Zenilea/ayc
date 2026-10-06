@@ -134,7 +134,7 @@ export function FlashcardStudy({
                 setAgain([]);
                 setFlipped(false);
               }}
-              className="min-h-12 font-semibold"
+              size="large"
             >
               Go again
             </Button>
@@ -160,7 +160,7 @@ export function FlashcardStudy({
       </p>
       <div className="[perspective:1000px]">
         <div
-          className={`min-h-64 rounded-card border border-line bg-paper p-6 shadow-card sm:p-8 ${reducedMotion ? '' : 'transition-transform duration-200'}`}
+          className={`min-h-64 rounded-card border border-line bg-paper p-6 shadow-card ${reducedMotion ? '' : 'transition-transform duration-200'}`}
           style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
           aria-live="polite"
         >
@@ -196,7 +196,9 @@ export function FlashcardStudy({
               type="button"
               disabled={saving}
               onClick={() => void rate('again')}
-              className="min-h-12 rounded-xl border border-line bg-paper px-5 font-semibold text-ink hover:border-ink hover:bg-paper disabled:cursor-wait"
+              variant="secondary"
+              size="large"
+              className="disabled:cursor-wait"
             >
               Still learning{' '}
               <span className="pointer-coarse:hidden text-muted">1</span>
@@ -205,7 +207,8 @@ export function FlashcardStudy({
               type="button"
               disabled={saving}
               onClick={() => void rate('good')}
-              className="min-h-12 font-semibold disabled:cursor-wait"
+              size="large"
+              className="disabled:cursor-wait"
             >
               Got it{' '}
               <span className="pointer-coarse:hidden text-primary-foreground/75">

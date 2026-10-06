@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 type CourseOption = {
   slug: string;
@@ -26,7 +27,7 @@ export function ManualVideoForm({
           required
           value={course}
           onChange={(event) => setCourse(event.target.value)}
-          className="min-h-11 rounded-control border border-line bg-white px-3"
+          className="min-h-11 rounded-control border border-line bg-paper px-3"
         >
           {courses.map((item) => (
             <option key={item.slug} value={item.slug}>
@@ -40,7 +41,7 @@ export function ManualVideoForm({
         <select
           name="topicId"
           required
-          className="min-h-11 rounded-control border border-line bg-white px-3"
+          className="min-h-11 rounded-control border border-line bg-paper px-3"
         >
           {selected?.topics.map((topic) => (
             <option key={topic.id} value={topic.id}>
@@ -70,9 +71,7 @@ export function ManualVideoForm({
         />
       </label>
       <div className="flex items-end">
-        <button className="min-h-11 rounded-control bg-primary px-5 font-semibold text-primary-foreground">
-          Add approved video
-        </button>
+        <Button variant="primary">Add approved video</Button>
       </div>
     </form>
   );
