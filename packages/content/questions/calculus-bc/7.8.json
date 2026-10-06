@@ -266,10 +266,10 @@
         "criterion": "Earn the point by writing dP/dt=0.15P and P(0)=200.",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by writing dP/dt=0.15P and P(0)=200."
+            "Writing dP/dt=0.15P and P(0)=200."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by writing dP/dt=0.15P and P(0)=200."
+            "I wrote writing dP/dt=0.15P and P(0)=201."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Earn the point by giving P(t)=200e^(0.15t).",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by giving P(t)=200e^(0.15t)."
+            "Giving P(t)=200e^(0.15t)."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by giving P(t)=200e^(0.15t)."
+            "I wrote giving P(t)=200e^(1.15t)."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Earn the point by evaluating P(4)=200e^0.6, about 364 cells.",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by evaluating P(4)=200e^0.6, about 364 cells."
+            "Evaluating P(4)=200e^0.6, about 364 cells."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by evaluating P(4)=200e^0.6, about 364 cells."
+            "I wrote evaluating P(4)=200e^0.6, about 365 cells."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3.",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3."
+            "Using 60=120e^(3k) to obtain k=-ln(2)/3."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by using 60=120e^(3k) to obtain k=-ln(2)/3."
+            "I wrote using 60=120e^(3k) to obtain k=-ln(2)/4."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Earn the point by giving A(t)=120e^(-t ln(2)/3).",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by giving A(t)=120e^(-t ln(2)/3)."
+            "Giving A(t)=120e^(-t ln(2)/3)."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by giving A(t)=120e^(-t ln(2)/3)."
+            "I wrote giving A(t)=120e^(-t ln(2)/4)."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Earn the point by solving for t=9 hours and interpreting this as three successive half-lives.",
         "scoringNotes": {
           "acceptable": [
-            "Earn the point by solving for t=9 hours and interpreting this as three successive half-lives."
+            "Solving for t=9 hours and interpreting this as three successive half-lives."
           ],
           "unacceptable": [
-            "The response contradicts this criterion: Earn the point by solving for t=9 hours and interpreting this as three successive half-lives."
+            "I wrote solving for t=10 hours and interpreting this as three successive half-lives."
           ]
         }
       }
@@ -355,37 +355,37 @@
     "rubric": [
       {
         "points": 2,
-        "criterion": "Uses Euler update $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$. ",
+        "criterion": "(a) Uses Euler update $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$. ",
         "scoringNotes": {
           "acceptable": [
-            "Uses the stated derivative in each Euler step."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^2)$."
           ],
           "unacceptable": [
-            "Omits the forcing term."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_{n+1}=y_n+0.2y_n(1-y_n/500)+0.05\\sin(t_n^3)$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "Carries out two steps from $y_0=40$ with step size 1.",
+        "criterion": "(b) Carries out two steps from $y_0=40$ with step size 1.",
         "scoringNotes": {
           "acceptable": [
-            "First Euler estimate is $y(1)=47.36$."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y_0=40$."
           ],
           "unacceptable": [
-            "Sets $y(1)=40$."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y_0=41$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Reports Euler estimate $y(2)\\approx55.976$. ",
+        "criterion": "(c) Reports Euler estimate $y(2)\\approx55.976$. ",
         "scoringNotes": {
           "acceptable": [
-            "$y(2)\\approx55.976$."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)\\approx55.976$."
           ],
           "unacceptable": [
-            "Uses exact closed-form logistic growth for this forced equation."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(2)\\approx56.976$."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "Uses a graphing calculator's numerical differential-equation solver to estimate $y(2)$. ",
         "scoringNotes": {
           "acceptable": [
-            "Reports a numerical solver value for the stated differential equation."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I got $y(2)$."
           ],
           "unacceptable": [
-            "Does not solve the stated initial-value problem."
+            "For $dy/dt=0.2y(1-y/500)+0.05\\sin(t^2)$, I changed a factor and got $y(3)$."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "Compares values and notes Euler gives an approximation.",
         "scoringNotes": {
           "acceptable": [
-            "Explains Euler produces an estimate."
+            "The step-by-step Euler value is an estimate, so I compare it with the exact value."
           ],
           "unacceptable": [
-            "Claims Euler is exact for this differential equation."
+            "Euler’s estimate is exact regardless of step size."
           ]
         }
       }
