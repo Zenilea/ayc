@@ -59,6 +59,12 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   slotIntent: {
     maximumStimulusSets: 4,
   },
+  stringWhitespace: {
+    forbiddenControlCharacters: '\t\f\b',
+  },
+  mathLostBackslash: {
+    minimumLetterRunLength: 2,
+  },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
   duplicateRationaleInItem: {},
@@ -107,6 +113,8 @@ export type ContentQualityRule =
   | 'rationale-phrase-frame'
   | 'note-correction'
   | 'slot-intent'
+  | 'string-whitespace'
+  | 'math-lost-backslash'
   | 'grab-bag-stimulus'
   | 'near-duplicate-option'
   | 'duplicate-rationale-in-item'

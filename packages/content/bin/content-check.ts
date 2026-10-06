@@ -78,6 +78,8 @@ const qualityRuleNames: ContentQualityRule[] = [
   'header-paste',
   'criterion-frame',
   'slot-intent',
+  'string-whitespace',
+  'math-lost-backslash',
   'grab-bag-stimulus',
   'duplicate-rationale-in-item',
   'math-markup',
@@ -195,6 +197,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     assertUniqueFlashcardIds(courseTopics);
     let questions = 0;
     const courseQuestions: Question[] = [];
+    const sourceQuestionValues: unknown[] = [];
     const qdir = path.join(questionsRoot, course.slug);
     try {
       for (const file of (await readdir(qdir)).filter(isQuestionDataFile)) {
@@ -204,6 +207,7 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
         ) as unknown;
         const values = Array.isArray(parsed) ? parsed : [parsed];
         for (const value of values) {
+          sourceQuestionValues.push(value);
           let question: Question;
           try {
             question = QuestionSchema.parse(value);
@@ -260,10 +264,12 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     }
     const stimulusFile = path.join(qdir, 'stimuli.json');
     let stimuli: { id: string; title: string; body: string }[] = [];
+    let sourceStimulusValues: unknown[] = [];
     try {
       const value: unknown = JSON.parse(await readFile(stimulusFile, 'utf8'));
       if (!Array.isArray(value))
         throw new Error('stimuli.json must contain an array');
+      sourceStimulusValues = value;
       stimuli = value.map((item) => StimulusSchema.parse(item));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
@@ -280,6 +286,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       course,
       questions: courseQuestions,
       stimuli,
+      sourceValues: {
+        questions: sourceQuestionValues,
+        stimuli: sourceStimulusValues,
+      },
     });
     advisoryFindings.push(
       ...qualityFindings.filter((finding) => finding.advisory),

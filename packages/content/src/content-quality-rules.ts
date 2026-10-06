@@ -10,7 +10,10 @@ import { checkMcqFrameQuality } from './mcq-frame-rules';
 import { checkMcqReuseQuality } from './mcq-reuse-rules';
 import { checkMcqItemQuality } from './mcq-item-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
+import { checkStringWhitespaceQuality } from './string-whitespace-rules';
+import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
 import { checkMathMarkup } from './math-markup-rules';
+import type { ContentStringSources } from './content-string-values';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 export type {
@@ -22,6 +25,7 @@ type QualityInput = {
   course: Course;
   questions: Question[];
   stimuli: Stimulus[];
+  sourceValues?: ContentStringSources;
 };
 
 function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
@@ -383,6 +387,18 @@ export function checkContentQuality(
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
     ...checkSlotIntentQuality(course, input.questions, input.stimuli),
+    ...checkStringWhitespaceQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathLostBackslashQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
     ...typedFrqFindings(input),
     ...mathFormattingFindings(course, input.questions),
     ...ambiguousIntegrandFindings(course, input.questions),
