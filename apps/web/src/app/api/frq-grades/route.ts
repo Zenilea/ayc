@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
       );
       return Response.json({ grade: saved, answerTruncated }, { status: 201 });
     } catch (error) {
-      await refundAiBudget(user.id, 'grade', 1, reservedAt, db);
+      await refundAiBudget(user.id, 'grade', reservedAt, 1, db);
       if (error instanceof GraderConfigurationError) {
         return Response.json({ error: error.message }, { status: 503 });
       }

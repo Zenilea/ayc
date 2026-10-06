@@ -48,8 +48,8 @@ describe('AI usage budget', () => {
     await refundAiBudget(
       user.id,
       'grade',
-      1,
       new Date(started.getTime() + 60_000),
+      1,
     );
     const [afterRefund] = await (
       await getDb()
@@ -60,7 +60,7 @@ describe('AI usage budget', () => {
     expect(afterRefund?.used).toBe(2);
     const nextWindow = new Date(started.getTime() + 24 * 60 * 60 * 1000 + 1);
     expect(await reserveAiBudget(user.id, 'grade', 1, nextWindow)).toBe(true);
-    await refundAiBudget(user.id, 'grade', 1, started);
+    await refundAiBudget(user.id, 'grade', started, 1);
     const [afterRolloverRefund] = await (
       await getDb()
     )

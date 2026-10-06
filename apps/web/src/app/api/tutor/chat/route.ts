@@ -245,7 +245,7 @@ export async function POST(request: NextRequest) {
         );
       } catch (failure) {
         if (!replyProduced) {
-          await refundAiBudget(user.id, 'tutor', 1, reservedAt);
+          await refundAiBudget(user.id, 'tutor', reservedAt);
         }
         if (abort.signal.aborted) return;
         // Providers redact upstream failures before they reach this route.

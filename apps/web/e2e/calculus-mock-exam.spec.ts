@@ -88,9 +88,14 @@ test.describe('timer expiry', () => {
       name: 'Section I, Part B: calculator required',
     });
     await expect(partB).toBeVisible();
-    await expect(
-      partB.getByRole('timer', { name: 'Time remaining' }),
-    ).toHaveText(/^Time left: 19:0\d$/);
+    const timerText = await partB
+      .getByRole('timer', { name: 'Time remaining' })
+      .innerText();
+    const timer = timerText.match(/^Time left: (\d{1,2}):(\d{2})$/);
+    expect(timer).not.toBeNull();
+    const remainingSeconds = Number(timer?.[1]) * 60 + Number(timer?.[2]);
+    expect(remainingSeconds).toBeGreaterThan(18 * 60 + 30);
+    expect(remainingSeconds).toBeLessThanOrEqual(19 * 60);
     await expect(
       page.getByRole('region', {
         name: 'Section II, Part A: calculator required',

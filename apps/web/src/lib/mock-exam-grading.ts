@@ -106,7 +106,7 @@ export async function gradeMockFrqs(
           model: grade.model,
         });
       } catch (error) {
-        await refundAiBudget(exam.userId, 'grade', 1, reservedAt);
+        await refundAiBudget(exam.userId, 'grade', reservedAt);
         console.warn('Mock exam FRQ grading failed', {
           examId: exam.id,
           questionId: id,

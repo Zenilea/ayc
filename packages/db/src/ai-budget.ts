@@ -55,8 +55,8 @@ export async function reserveAiBudget(
 export async function refundAiBudget(
   userId: string,
   kind: AiBudgetKind,
+  reservedAt: Date,
   amount = 1,
-  reservedAt = new Date(),
   database?: AycDb,
 ): Promise<void> {
   if (!Number.isInteger(amount) || amount < 1) {
