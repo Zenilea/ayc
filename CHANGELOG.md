@@ -18,6 +18,31 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Flashcards for every topic, with spaced repetition: flip a card, mark it "Got it" or "Still learning", and it comes back when it is due. Each course page shows how many cards are due. Space flips and 1 and 2 rate.
 - A mistake notebook on My learning lists the multiple-choice questions you last got wrong so you can retry them in place.
 - Unit tests (15 questions from one unit) and a course challenge (30 questions across the course, weighted like the exam). Both are untimed, resume where you left off, and report accuracy by topic or unit.
+- Lessons on every topic page in all four courses: a short explanation that teaches the topic, then a worked example whose solution stays hidden until you open it.
+- A Today dashboard on Home: where to continue, what is due, flashcards per course and mastery per course.
+- A Review hub that gathers due review questions, due flashcards and the mistake notebook. The notebook groups mistakes by topic, can be filtered, and opens the newest group first.
+- Practice sets can be repeated with the answer choices shuffled. Choices are always labelled A to D in the order shown, and your saved attempts stay.
+- Mock exams: flag questions for review (saved with the exam), spoken and visible warnings at five minutes and one minute, a confirmation before submitting, and a report that lists every question, the time taken and a link to practise the weakest topic.
+- Flashcards keep new cards apart from due ones, introduce at most 20 new cards a day, and start with topics you have already practised.
+- The tutor page has a course and topic picker and your saved conversations; the dock and the page share one chat.
+- Breadcrumbs on course pages, and branded error and not-found pages.
+
+### Changed
+
+- The site accepts only its own Tailscale address, the host in `AYC_PUBLIC_URL`, besides localhost. Other `*.ts.net` names are refused.
+- Submitting a mock exam saves the answers, progress and score in one transaction, so a failed submit changes nothing and a retry completes it. Pages no longer write while rendering.
+- AP score estimates use bands set per course in each `course.yaml`.
+- When you answer a tutor practice question, the server checks your choice against the answer key before the tutor replies, records it once, and the tutor's feedback follows that result. Tutor answers do not count toward practice mastery.
+- Tutor replies show paragraphs, lists, emphasis and math, and say when a reply was cut off, blocked or empty.
+- Buttons, cards and spacing use the design tokens everywhere, and the visual check also rejects raw palette colours, wide letter spacing and en or em dashes in page copy.
+- Biology and Psychology wrong answer choices were rewritten so the correct answer is no longer usually the longest one. No answer changed.
+- Content pages and question banks are cached in memory and reloaded when a file changes.
+
+### Fixed
+
+- 42 Calculus BC unit 9 questions showed broken math, and about 280 other math expressions used Unicode primes or text accents. All math now renders under KaTeX strict mode, and a content check and a test keep it that way.
+- The tutor saves your message only after a successful reply, stops when you close the page, shows each tool once, and never sends internal tool arguments to the browser.
+- The tutor's conversation list loads in a single query.
 
 ## [1.0.0] - 2026-10-05
 
