@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "HOSTNAME=127.0.0.1 PORT=${PORT:-8790} node .next/standalone/apps/web/server.js",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "test": "vitest run",
     "e2e": "playwright test",
     "postbuild": "rm -rf .next/standalone/apps/web/.next/static .next/standalone/apps/web/public && mkdir -p .next/standalone/apps/web/.next && cp -R .next/static .next/standalone/apps/web/.next/static && if [ -d public ]; then cp -R public .next/standalone/apps/web/public; fi"
