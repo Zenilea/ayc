@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "The student predicts 681.5 kJ/m².",
-        "rationale": "Not quite: 1,000 × 0.88 × 0.88 × 0.88 = 681.5 kJ/m² treats the 88% energy loss as the stored fraction at each transfer."
+        "text": "The student predicts 1.0 kJ/m².",
+        "rationale": "Not quite: 1,000 × 0.10 × 0.10 × 0.10 = 1.0 kJ/m² applies the general 10% rule instead of the 12% calculated from the table."
       },
       {
         "key": "B",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "The student predicts 360.0 kJ/m².",
-        "rationale": "Not quite: 120 × 3 = 360 kJ/m² multiplies the herbivore energy by the number of transfers instead of applying 12% at each transfer."
+        "text": "The student predicts 0.2 kJ/m².",
+        "rationale": "Not quite: 120 × 0.12 × 0.12 × 0.12 = 0.2 kJ/m² applies the 12% three times starting from the herbivore level, which is one transfer too many."
       }
     ],
     "answer": "C",
@@ -77,12 +77,12 @@
       {
         "key": "B",
         "text": "Secondary consumers to tertiary consumers",
-        "rationale": "Not quite: 2 ÷ 18 = 11%, the smallest percentage among the adjacent transfers."
+        "rationale": "Not quite: 2 ÷ 18 = 11%, the smallest percentage among the three transfers."
       },
       {
         "key": "C",
-        "text": "Producers to secondary consumers",
-        "rationale": "Not quite: 18 ÷ 1,000 = 1.8% skips the herbivore level, so it is not a transfer between adjacent levels and is the smallest percentage."
+        "text": "The three transfers store about the same percentage",
+        "rationale": "Not quite: The 10% rule is only an approximation; the table gives 12%, 15% and 11%, so the transfers differ."
       },
       {
         "key": "D",
@@ -150,7 +150,7 @@
       },
       {
         "key": "D",
-        "text": "Hawk numbers will fall, because the mice and small birds they eat will have less energy to sustain their own populations.",
+        "text": "Hawk numbers will fall, because their prey will have less energy to sustain their populations.",
         "rationale": "Correct: Less energy for the mice and birds supports fewer prey, which reduces the food available to the hawks."
       }
     ],
@@ -319,9 +319,7 @@
         "points": 1,
         "criterion": "(a) Calculates a decrease of about 29% in herbivore abundance.",
         "scoringNotes": {
-          "acceptable": [
-            "(210 − 150) ÷ 210 × 100 = 28.6%, or about 29%."
-          ],
+          "acceptable": ["(210 − 150) ÷ 210 × 100 = 28.6%, or about 29%."],
           "unacceptable": [
             "(210 − 150) ÷ 150 × 100 = 40%, dividing by the later value."
           ]
@@ -403,7 +401,7 @@
     "id": "biology-8.2-q12",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A lake receives a runoff pulse rich in nitrogen and phosphorus. The table shows algal biomass and dissolved oxygen near the surface over the next 12 days. Which explanation best accounts for the pattern in dissolved oxygen?",
+    "stem": "A lake receives a runoff pulse rich in nitrogen and phosphorus, and investigators track its surface water for 12 days. Which explanation best accounts for the pattern in dissolved oxygen?",
     "stimulusId": "biology-s12",
     "options": [
       {
@@ -419,7 +417,7 @@
       {
         "key": "C",
         "text": "Added nutrients increase fish growth, and the larger fish population respires and consumes dissolved oxygen.",
-        "rationale": "Not quite: The table tracks algal biomass, which responds to nitrogen and phosphorus; the oxygen drop follows the algal die-off, so decomposer respiration is the main oxygen sink."
+        "rationale": "Not quite: The table gives no fish data, and nitrogen and phosphorus act first on algae; once the algae die, decomposer respiration, not fish respiration, is the main oxygen sink."
       },
       {
         "key": "D",
@@ -509,9 +507,7 @@
           "acceptable": [
             "Algae take up nitrate and build the nitrogen into amino acids and nucleotides, so with more nitrate they can make more protein and DNA and grow."
           ],
-          "unacceptable": [
-            "Algae use nitrate as their energy source."
-          ]
+          "unacceptable": ["Algae use nitrate as their energy source."]
         }
       },
       {
@@ -521,9 +517,7 @@
           "acceptable": [
             "The researchers assigned tanks to nitrate or no nitrate, so adding nitrate is the thing they changed on purpose."
           ],
-          "unacceptable": [
-            "Algal biomass is the assigned treatment."
-          ]
+          "unacceptable": ["Algal biomass is the assigned treatment."]
         }
       },
       {
@@ -533,9 +527,7 @@
           "acceptable": [
             "The tanks given no extra nitrate show how algae grow without the treatment, so they are the baseline for comparison."
           ],
-          "unacceptable": [
-            "Nitrate tanks are the no-treatment control."
-          ]
+          "unacceptable": ["Nitrate tanks are the no-treatment control."]
         }
       },
       {
@@ -566,9 +558,7 @@
         "points": 1,
         "criterion": "(c) Calculates the 180% increase in mean biomass from 5 to 14 g/m².",
         "scoringNotes": {
-          "acceptable": [
-            "(14 − 5) ÷ 5 × 100 = 180%."
-          ],
+          "acceptable": ["(14 − 5) ÷ 5 × 100 = 180%."],
           "unacceptable": [
             "(14 − 5) ÷ 14 × 100 = 64.3% increase from the control."
           ]
@@ -625,9 +615,7 @@
         "points": 1,
         "criterion": "(a) Calculates about 11% of grass energy represented in grasshopper biomass.",
         "scoringNotes": {
-          "acceptable": [
-            "1,310 ÷ 11,800 × 100 = 11.1%, or about 11%."
-          ],
+          "acceptable": ["1,310 ÷ 11,800 × 100 = 11.1%, or about 11%."],
           "unacceptable": [
             "11,800 ÷ 1,310 × 100 = about 900%, using the inverse ratio."
           ]
@@ -664,9 +652,7 @@
           "acceptable": [
             "Grasshopper energy dropped from 1,310 to 650, about half, so frogs would fall from 98 to about 49 kJ/m² because they get their energy from grasshoppers."
           ],
-          "unacceptable": [
-            "650 × 7.5 = 4,875 kJ/m² of frog biomass energy."
-          ]
+          "unacceptable": ["650 × 7.5 = 4,875 kJ/m² of frog biomass energy."]
         }
       }
     ],
@@ -732,9 +718,7 @@
         "points": 1,
         "criterion": "(c) Calculates the percent increase in zooplankton after fish removal (about 72%).",
         "scoringNotes": {
-          "acceptable": [
-            "(31 − 18) ÷ 18 × 100 is about 72%."
-          ],
+          "acceptable": ["(31 − 18) ÷ 18 × 100 is about 72%."],
           "unacceptable": [
             "(31 − 18) ÷ 31 × 100 is about a 42% increase from the fish-present value."
           ]
