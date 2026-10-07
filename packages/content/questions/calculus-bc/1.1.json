@@ -105,12 +105,12 @@
       {
         "key": "A",
         "text": "$14$ meters per second",
-        "rationale": "Not quite: This differentiates the cubic and linear terms but omits the derivative of $-3t^2$, giving $3(2)^2+2=14$."
+        "rationale": "Not quite: The calculation differentiates the cubic and linear terms but omits the derivative of $-3t^2$, giving $3(2)^2+2=14$."
       },
       {
         "key": "B",
-        "text": "$-12$ meters per second.",
-        "rationale": "Not quite: Differentiating $-3t^2$ as $-6t$ gives $-12$ at $t=2$, but this omits the derivative 2 from the term $2t$."
+        "text": "$-12$ meters per second",
+        "rationale": "Not quite: The calculation differentiates only $-3t^2$ and omits both $t^3$ and $2t$, so it reports $-6(2)=-12$."
       },
       {
         "key": "C",
@@ -132,26 +132,26 @@
     "id": "calculus-bc-1.1-q05",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A drone has height $s(t)=3t^2-t$ meters. What average vertical speed does its secant give on $[1,3]$ seconds?",
+    "stem": "A drone has height $s(t)=3t^2-t$ meters. What is the average rate of change of its height from $t=1$ to $t=3$ seconds?",
     "options": [
       {
         "key": "A",
-        "text": "22",
+        "text": "$22$ meters per second",
         "rationale": "Not quite: 22 uses the height change without dividing by the two-second interval."
       },
       {
         "key": "B",
-        "text": "5",
+        "text": "$5$ meters per second",
         "rationale": "Not quite: 5 uses the instantaneous slope $6(1)-1$ at the starting time."
       },
       {
         "key": "C",
-        "text": "17",
+        "text": "$17$ meters per second",
         "rationale": "Not quite: 17 uses the instantaneous slope $6(3)-1$ at the ending time."
       },
       {
         "key": "D",
-        "text": "11",
+        "text": "$11$ meters per second",
         "rationale": "Correct: $s(3)=24$ and $s(1)=2$, so $(24-2)/(3-1)=11$ m/s."
       }
     ],
@@ -169,12 +169,12 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Not quite: For $f(x)=x^2-4x$, the two derivative contributions at 2 are $4$ and $-4$, so the secant slopes approach 0."
+        "rationale": "Not quite: Using $2x$ alone gives 4; the term $-4x$ contributes $-4$ at $x=2$."
       },
       {
         "key": "B",
         "text": "$-2$",
-        "rationale": "Not quite: This differentiates $x^2$ as $x$, then uses $x-4=-2$ at the target."
+        "rationale": "Not quite: Differentiating $x^2$ as $x$ gives $x-4=-2$ at the target."
       },
       {
         "key": "C",
@@ -184,7 +184,7 @@
       {
         "key": "D",
         "text": "$-4$",
-        "rationale": "Not quite: This reports the function value $f(2)= -4$ as the rate of change."
+        "rationale": "Not quite: The value $f(2)=-4$ is a position output, not the rate of change."
       }
     ],
     "answer": "C",
@@ -196,12 +196,12 @@
     "id": "calculus-bc-1.1-q07",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "What average current change per second occurs from $t=3$ to $t=3+h$, for $h>0$?",
+    "stem": "For the device described in the stimulus, what average rate describes its current change from $t=3$ to $t=3+h$ seconds, where $h>0$?",
     "options": [
       {
         "key": "A",
         "text": "$6$ amperes per second",
-        "rationale": "Not quite: At $t=3$, the linear term contributes 6 and $t^2$ contributes 6; the quotient is $12+h$, not 6."
+        "rationale": "Not quite: The calculation uses only the linear term’s constant rate of $6$ amperes per second and omits the change in the $t^2$ term over the interval."
       },
       {
         "key": "B",
@@ -211,7 +211,7 @@
       {
         "key": "C",
         "text": "$12$ amperes per second",
-        "rationale": "Not quite: This takes the limiting rate at $t=3$ but leaves out the increment term $h$ in the finite-interval quotient."
+        "rationale": "Not quite: The calculation takes the limiting rate at $t=3$ but leaves out the increment term $h$ in the finite-interval quotient."
       },
       {
         "key": "D",
@@ -233,22 +233,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$8$ liters per hour.",
+        "text": "$8$ liters per hour",
         "rationale": "Not quite: At $t=2$, $V'(2)=2(2)+8=12$ L/h; the coefficient 8 leaves out the derivative contribution 4 from $t^2$."
       },
       {
         "key": "B",
-        "text": "$20$ liters per hour.",
-        "rationale": "Not quite: This calculates the amount $V(2)=20$ liters rather than its rate of change."
+        "text": "$20$ liters per hour",
+        "rationale": "Not quite: The calculation calculates the amount $V(2)=20$ liters rather than its rate of change."
       },
       {
         "key": "C",
         "text": "$10$ liters per hour",
-        "rationale": "Not quite: This divides the amount $V(2)=20$ by 2 to get an average since time zero, not the instantaneous rate."
+        "rationale": "Not quite: The calculation divides the amount $V(2)=20$ by 2 to get an average since time zero, not the instantaneous rate."
       },
       {
         "key": "D",
-        "text": "$12$ liters per hour.",
+        "text": "$12$ liters per hour",
         "rationale": "Correct: $V'(t)=2t+8$, so $V'(2)=4+8=12$ liters per hour."
       }
     ],

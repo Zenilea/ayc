@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "$e$",
-        "rationale": "Not quite: Substituting $x=1$ into $e^x$ uses the wrong reference input."
+        "rationale": "Not quite: The calculation evaluates $e^x$ at $x=1$ rather than using the reference input approaching 0."
       },
       {
         "key": "D",
         "text": "$\\mathrm{DNE}$",
-        "rationale": "Not quite: The derivative quotient approaches the finite value $e^0=1$."
+        "rationale": "Not quite: The calculation treats direct substitution into the original quotient as proof that the limit does not exist, even though the $0/0$ form can have a finite limit."
       }
     ],
     "answer": "B",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-4.7-q02",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "For the rational response $F(x)=(3x^2+1)/(x^2-4)$, what horizontal value does $F(x)$ approach as $x$ increases without bound?",
+    "stem": "For the rational response $F(x)=(3x^2+1)/(x^2-4)$, what horizontal asymptote describes $F(x)$ as $x$ increases without bound?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$6$",
-        "rationale": "Not quite: Dividing by $x^2$ shows $F(x)=(3+1/x^2)/(1-4/x^2)\\to3$; the derivative coefficients 6 and 2 do not set this horizontal value."
+        "rationale": "Not quite: The calculation reports the numerator derivative coefficient 6 from $6x/2x$ and omits dividing by the denominator coefficient 2."
       }
     ],
     "answer": "B",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Not quite: L’Hospital gives the finite expression $4\\cos(4x)$ near zero."
+        "rationale": "Not quite: Although the denominator tends to zero, the numerator also tends to zero, and their ratio approaches a finite value."
       },
       {
         "key": "D",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: This treats $x$ and $e^x$ as if they had equal degrees, so the ratio is the leading coefficients, 1; but $e^x$ outgrows $x$, so the quotient goes to 0."
+        "rationale": "Not quite: The calculation replaces the exponential denominator with a linear factor like the numerator, reducing $x/e^x$ incorrectly to a ratio like $x/x=1$."
       },
       {
         "key": "B",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Not quite: This assumes the numerator’s linear growth controls the quotient while ignoring that the exponential denominator grows faster."
+        "rationale": "Not quite: The calculation assumes the numerator’s linear growth controls the quotient while ignoring that the exponential denominator grows faster."
       },
       {
         "key": "D",
-        "text": "$1/e$",
-        "rationale": "Not quite: Reading $x/e^x$ as $x/(e\\,x)$ gives the constant $1/e$; the exponent applies to the entire denominator and the limit is 0."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: The form $\\infty/\\infty$ is indeterminate, not evidence that the limit fails to exist; here the exponential denominator grows faster and the ratio tends to 0."
       }
     ],
     "answer": "B",

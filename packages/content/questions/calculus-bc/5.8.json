@@ -195,7 +195,7 @@
     "id": "calculus-bc-5.8-q07",
     "topicId": "5.8",
     "kind": "mcq",
-    "stem": "For the machine output model $M(x)=-(x-4)^{2}/2$, what local behavior occurs at $x=4$?",
+    "stem": "A machine’s output near setting $x=4$ follows $M(x)=-(x-4)^2/2$. A controller should avoid treating a setting as a peak unless output rises before it and falls after it. Does the model make $x=4$ a local peak, a local low, an inflection point, or a stationary point without a local extremum?",
     "options": [
       {
         "key": "A",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "Stationary point without an extremum",
-        "rationale": "Not quite: The derivative changes from positive to negative at 4, so the point is a local maximum."
+        "rationale": "Not quite: The slope changes from positive to negative across $x=4$, so output rises before the setting and falls after it; that is a local peak."
       }
     ],
     "answer": "A",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-5.8-q09",
     "topicId": "5.8",
     "kind": "frq",
-    "stem": "A twice-differentiable function has $f'<0$ on $(-\\infty,1),$ $f'>0$ on (1,4), and $f'<0$ on $(4,\\infty);$ it has $f''>0$ on $(-\\infty,5/2)$ and $f''<0$ on $(5/2,\\infty).$ (a) Give intervals of increase/decrease. (b) Give concavity intervals. (c) Identify extrema and the inflection point.",
+    "stem": "A production model $f(x)$ has measured rate and curvature patterns: $f'<0$ on $(-\\infty,1)$, $f'>0$ on $(1,4)$, and $f'<0$ on $(4,\\infty)$; its curvature is upward before $x=5/2$ and downward after $x=5/2$. (a) Identify where production is increasing and decreasing. (b) Identify where the curve bends upward and downward. (c) Recommend the inputs for its local high and low outputs and identify where its curvature changes.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States f decreases on (−∞,1) and (4,∞), and increases on (1,4).",
+        "criterion": "(a) States that $f$ decreases on $(-\\infty,1)$ and $(4,\\infty)$ and increases on $(1,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative signs show the graph falling before 1, rising from 1 to 4, then falling after 4."
+            "The output falls before 1, rises from 1 to 4, and falls again after 4."
           ],
           "unacceptable": [
-            "The function rises on $(-\\infty,1)$ and $(4,\\infty)$."
+            "The output rises on $(-\\infty,1)$ and $(4,\\infty)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) States f is concave up on (−∞,5/2) and concave down on (5/2,∞).",
+        "criterion": "(b) States that $f$ is concave up on $(-\\infty,5/2)$ and concave down on $(5/2,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "Positive second derivative before $5/2$ means concave up there; negative second derivative afterward means concave down."
+            "The curve bends upward before $5/2$ and bends downward after that input."
           ],
           "unacceptable": [
-            "The concavity changes at $x=1$."
+            "The curve is concave down before $5/2$ and concave up afterward."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies a local minimum at $x=1$ and local maximum at $x=4$.",
+        "criterion": "(c) Identifies a local minimum at $x=1$ and a local maximum at $x=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The graph turns upward at 1 and downward at 4."
+            "Production changes from falling to rising at 1, then from rising to falling at 4."
           ],
           "unacceptable": [
-            "The upward-to-downward turn at 1 is a local minimum."
+            "The change from falling to rising at 1 makes a local maximum there."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies an inflection point at $x=5/2$ from the sign change of $f''$.",
+        "criterion": "(c) Identifies $x=5/2$ as the inflection input from the change in curvature.",
         "scoringNotes": {
           "acceptable": [
-            "The curve bends upward before the midpoint and downward after it."
+            "The bending direction changes at $x=5/2$, so that is the inflection input."
           ],
           "unacceptable": [
-            "A zero of the second derivative at 1 proves an inflection there."
+            "The curve changes bending direction at $x=1$, where production reaches its low."
           ]
         }
       }

@@ -50,12 +50,12 @@
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Not quite: This reports the approach input 2 instead of evaluating the remaining expression $x+2$."
+        "rationale": "Not quite: The calculation reports the approach input 2 instead of evaluating the remaining expression $x+2$."
       },
       {
         "key": "D",
         "text": "$\\text{DNE}$",
-        "rationale": "Not quite: For inputs near 2 other than 2, the quotient equals $x+2$, which approaches 4."
+        "rationale": "Not quite: The calculation assumes that the original denominator still forces a discontinuity at $x=2$, even though canceling the common factor gives nearby values $x+2$."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.7-q08",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A graph of $v$ approaches height 2 from the left of $x=5$ and height 7 from the right. What can be concluded about the graph’s behavior at $x=5$?",
+    "stem": "A water-level model $v(x)$ has nearby values approaching height 2 as $x$ approaches 5 from the left and height 7 as $x$ approaches 5 from the right. A controller needs one limiting height to set its target. What does the model imply at $x=5$?",
     "options": [
       {
         "key": "A",
-        "text": "The graph has no common limiting height because its branch heights differ.",
-        "rationale": "Correct: The left and right branches approach different heights, so the graph does not approach one common value."
+        "text": "The model has no single limiting height because the two side trends differ.",
+        "rationale": "Correct: The left-side trend approaches 2 and the right-side trend approaches 7, so the model has no common two-sided limit for the controller to use."
       },
       {
         "key": "B",
-        "text": "The graph approaches height 2 because the left branch sets the common trend.",
-        "rationale": "Not quite: The right branch approaches height 7, so the left-hand trend alone cannot establish a two-sided limit."
+        "text": "The model approaches height 2 because the left-side trend sets the target.",
+        "rationale": "Not quite: A two-sided limit requires the right-side trend to agree, but it approaches 7."
       },
       {
         "key": "C",
-        "text": "The graph approaches height 7 because the right branch sets the common trend.",
-        "rationale": "Not quite: The left branch approaches height 2, so the right-hand trend alone cannot establish a two-sided limit."
+        "text": "The model approaches height 7 because the right-side trend sets the target.",
+        "rationale": "Not quite: A two-sided limit requires the left-side trend to agree, but it approaches 2."
       },
       {
         "key": "D",
-        "text": "The graph approaches height 4.5 because it averages the branch heights.",
-        "rationale": "Not quite: Averaging unequal one-sided heights does not make the graph approach their mean."
+        "text": "The model approaches height 4.5 because the controller averages the two side trends.",
+        "rationale": "Not quite: Averaging the side heights does not change the model’s nearby values, which approach 2 on one side and 7 on the other."
       }
     ],
     "answer": "A",
