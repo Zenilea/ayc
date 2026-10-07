@@ -77,12 +77,12 @@
       {
         "key": "B",
         "text": "$15x^2-10x+4$",
-        "rationale": "Not quite: Differentiating $-10x^2$ gives $-20x$, not $-10x$; the full derivative is $15x^2-20x+4$."
+        "rationale": "Not quite: The calculation differentiates $-10x^2$ as $-10x$, omitting the power-rule factor 2; its derivative is $-20x$."
       },
       {
         "key": "C",
         "text": "$15x^2-20x+8$",
-        "rationale": "Not quite: Differentiating $-10x^2$ gives $-20x$; differentiating the separate term $4x$ gives 4, not 8."
+        "rationale": "Not quite: The calculation differentiates the separate term $4x$ as $8$ by incorrectly doubling its coefficient; its derivative is $4$."
       },
       {
         "key": "D",
@@ -141,17 +141,17 @@
       {
         "key": "B",
         "text": "$-21$",
-        "rationale": "Not quite: Differentiating gives $h'(x)=12x^3-14x+5$; at $x=-1$ the terms sum to $-12+14+5=7$."
+        "rationale": "Not quite: The calculation evaluates the term $-14x$ as $-14$ at $x=-1$, instead of $14$, giving $-12-14+5=-21$."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Not quite: This drops the final $+5$ term, leaving $12(-1)^3-14(-1)=-12+14=2$."
+        "rationale": "Not quite: The calculation drops the final $+5$ term, leaving $12(-1)^3-14(-1)=-12+14=2$."
       },
       {
         "key": "D",
         "text": "$31$",
-        "rationale": "Not quite: This treats $(-1)^3$ as positive, giving $12+14+5=31$."
+        "rationale": "Not quite: The calculation treats $(-1)^3$ as positive, giving $12+14+5=31$."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "$y=4x-5$",
-        "rationale": "Correct: $R(1)=-1$ and $R'(1)=6-6+4=4$, so $y+1=4(x-1)$ gives $y=4x-5$."
+        "rationale": "Correct: The tangent slope is 4 and the point is $(1,-1)$, so point-slope form gives $y+1=4(x-1)$ and $y=4x-5$."
       },
       {
         "key": "B",
-        "text": "$y=4x+1$",
-        "rationale": "Not quite: With slope 4 through $(1,-1)$ the intercept is $-5$, not 1."
+        "text": "$y=4x-1$",
+        "rationale": "Not quite: Using the point’s $y$-coordinate, $-1$, as the intercept gives $y=4x-1$ rather than the line through $(1,-1)$ with slope $4$."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "$y=4$",
-        "rationale": "Not quite: The tangent slope is not zero."
+        "text": "$y=-1$",
+        "rationale": "Not quite: The calculation uses the tangent’s point height $R(1)=-1$ as a horizontal line, ignoring the nonzero slope $R'(1)=4$."
       }
     ],
     "answer": "A",
@@ -315,7 +315,7 @@
             "Distributing first gives $6t^3-3t^2+9$, whose derivative is $18t^2-6t$."
           ],
           "unacceptable": [
-            "The calculation keeps the outside factor after differentiating and get $C'(t)=\\frac34(24t^2-8t)$."
+            "The derivative is $\\frac34(24t^2-8t)+12$ because the constant 12 inside the parentheses contributes 12."
           ]
         }
       },
