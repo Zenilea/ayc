@@ -7,18 +7,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The slope approaches 1 from both sides, so the graph has one tangent slope.",
-        "rationale": "Not quite: This treats $|h|$ as $h$ for negative increments."
+        "text": "The left slope is $1$ and the right slope is $-1$, so the derivative does not exist.",
+        "rationale": "This reverses the one-sided slopes; the graph descends toward the corner from the left and rises away from it on the right."
       },
       {
         "key": "B",
-        "text": "The slopes approach -1 from both sides, so the graph has one tangent slope.",
-        "rationale": "Not quite: This treats $|h|$ as $-h$ for positive increments."
+        "text": "The left slope is $-1$ and the right slope is $0$, so the derivative does not exist.",
+        "rationale": "The right arm of the absolute-value graph rises with slope 1 rather than becoming horizontal."
       },
       {
         "key": "C",
-        "text": "The slopes approach -1 on the left and 1 on the right, so no single tangent slope exists.",
-        "rationale": "Correct: $f(2)=1$ and $[f(2+h)-f(2)]/h=|h|/h$; it tends to -1 from left and 1 from right, so the derivative fails."
+        "text": "The left slope is $-1$ and the right slope is $1$, so no single derivative exists.",
+        "rationale": "The left and right difference quotients approach different values, $-1$ and 1."
       },
       {
         "key": "D",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.4-q02",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A piecewise function is $g(x)=2x+3$ for $x<1$ and $g(x)=x+4$ for $x\\ge1$, what is its one-sided derivatives at the join?",
+    "stem": "A piecewise function is $g(x)=2x+3$ for $x<1$ and $g(x)=x+4$ for $x\\ge1$. What are the one-sided derivative values at $x=1$, and is $g$ differentiable there?",
     "options": [
       {
         "key": "A",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-2.4-q03",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "Let $u(x)=x^2$ for $x\\le0$ and $u(x)=3x$ for $x>0$. What do the difference quotients say at zero?",
+    "stem": "Let $u(x)=x^2$ for $x\\le0$ and $u(x)=3x$ for $x>0$. Do the one-sided difference quotients at 0 agree?",
     "options": [
       {
         "key": "A",
         "text": "The left piece yields slope 3, and the right piece yields slope 3 at zero.",
-        "rationale": "Not quite: This applies the right formula on negative inputs."
+        "rationale": "This applies the right-hand rule $3x$ to negative increments, even though the left branch is $x^2$."
       },
       {
         "key": "B",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "The left quotient tends to 0, whereas the right quotient tends to -3; they do not agree.",
-        "rationale": "Not quite: This introduces a minus sign absent from the right branch."
+        "rationale": "The right rule gives $3h/h=3$ for positive $h$, not $-3$."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.4-q05",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A function is $R(x)=x+2$ for $x\\ne3$ but $R(3)=9$. What happens to its derivative difference quotient at $x=3$?",
+    "stem": "A function agrees with $R(x)=x+2$ for $x\\ne3$, but its assigned value is $R(3)=9$. What do the one-sided limits of its derivative difference quotient at 3 show?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-2.4-q07",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "The function $f(x)=|x|$ is continuous at 0. What is true about its derivative at 0?",
+    "stem": "The function $f(x)=|x|$ is continuous at 0. What do its one-sided difference quotients show about $f'(0)$?",
     "options": [
       {
         "key": "A",
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$f$ is discontinuous at 0.",
-        "rationale": "Not quite: The graph has a corner, not a horizontal tangent."
+        "text": "The function is discontinuous at 0, so the derivative does not exist.",
+        "rationale": "The absolute-value function is continuous at 0; its derivative fails because the one-sided slopes differ."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "Finds $f(-1)=2$ and the two-sided function limit 2, establishing continuity.",
         "scoringNotes": {
           "acceptable": [
-            "At $-1$, $f(-1)=2$; approaching the point from either side also gives outputs tending to 2."
+            "At $x=-1$, the nearby values of $|x+1|+2$ tend to 2, matching the function value."
           ],
           "unacceptable": [
-            "The two-sided limit is $\\lim_{x\\too-1}f(x)=0$ at the corner."
+            "At the corner, I substitute the input into the absolute value and get a limit of 0."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Uses the left difference quotient to get slope $2(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x<2$, the slope of $x^2+1$ approaches $2(2)=4$ at the join."
+            "For $x<2$, the quotient from the left approaches the slope 4 at the join."
           ],
           "unacceptable": [
-            "The left-hand slope is 2."
+            "The left slope is 5 because the right-hand formula is used on both sides."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Although both pieces meet at 5, their slopes 4 and 5 differ, so no two-sided derivative exists."
           ],
           "unacceptable": [
-            "The one-sided derivative values are treated as equal, so $g\\prime(2)$ is reported to exist."
+            "Both side slopes equal 4, so $g'(2)$ exists even though the right branch has slope 5."
           ]
         }
       }

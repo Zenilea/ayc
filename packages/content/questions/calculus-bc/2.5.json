@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.5-q01",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "If $f(x)=5x^4-3x^2+7$, what is $f'(x)$?",
+    "stem": "What expression gives the rate of change for a position model $f(x)=5x^4-3x^2+7$ meters?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.5-q02",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "What is the slope of $y=7x^5+2x^3$ at $x=-1$?",
+    "stem": "A curve has height $y=7x^5+2x^3$. What is its tangent slope at $x=-1$?",
     "options": [
       {
         "key": "A",
@@ -45,12 +45,12 @@
       {
         "key": "B",
         "text": "$-29$",
-        "rationale": "Not quite: This both subtracts the terms and assigns a negative value to even powers at $-1$."
+        "rationale": "This assigns negative signs to both positive derivative terms at $x=-1$; the derivative powers are even, so both terms are positive there."
       },
       {
         "key": "C",
         "text": "$41$",
-        "rationale": "Correct: Here $g'=35x^4+6x^2$, so $g'(-1)=35+6=41$."
+        "rationale": "For the curve y, $y'=35x^4+6x^2$, so at $-1$ the slope is $35+6=41$."
       },
       {
         "key": "D",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "$-8x^{-1}+\\frac32x^{1/2}$",
-        "rationale": "Not quite: The powers were not reduced by one after multiplying by the exponents."
+        "rationale": "This raises the exponent $-2$ to $-1$ instead of subtracting 1 to get $-3$, and leaves the square-root exponent at $1/2$ instead of $-1/2$."
       },
       {
         "key": "D",
         "text": "$8x^{-3}+\\frac32x^{-1/2}$",
-        "rationale": "Not quite: Differentiating $x^{-2}$ introduces the negative exponent as a negative coefficient."
+        "rationale": "This loses the negative sign from the exponent $-2$: the coefficient is $4(-2)=-8$, not $+8$."
       }
     ],
     "answer": "B",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$10$",
-        "rationale": "Not quite: At x=1 the negative-power term contributes derivative 6; combining it with the other term gives slope 16."
+        "rationale": "This drops the $6x^{-3}$ term from differentiating $-3x^{-2}$, leaving only $10x^4$; at 1 that is 10."
       },
       {
         "key": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.5-q08",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "After differentiating $r(x)=x^{10}-2x^5+3x^2$ three times, what function results?",
+    "stem": "A model $r(x)=x^{10}-2x^5+3x^2$ is differentiated three times. What is the third derivative?",
     "options": [
       {
         "key": "A",
@@ -259,29 +259,29 @@
     "id": "calculus-bc-2.5-q09",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "Let $f(x)=x^4-2x^2+3$. (a) Find $f'(x)$. (b) Find the slope at $x=-1$. (c) Write the tangent line equation at $x=-1$.",
+    "stem": "A height profile is $f(x)=x^4-2x^2+3$. (a) Find its slope function. (b) Find the slope at $x=-1$. (c) Use the point on the curve and the slope to write the tangent line there.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $f'(x)=4x^3-4x$ using the power rule.",
+        "criterion": "Finds $f'(x)=4x^3-4x$.",
         "scoringNotes": {
           "acceptable": [
-            "Termwise differentiation gives $4x^3-4x$."
+            "The changing terms contribute $4x^3$ and $-4x$; the constant 3 has zero slope."
           ],
           "unacceptable": [
-            "Applying the power rule gives $f\\prime(x)=4x^4-4x^2$."
+            "Applying the power rule gives $f'(x)=4x^4-4x^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the slope as $f'(-1)=0$.",
+        "criterion": "Evaluates $f'(-1)=0$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-1$, the derivative calculation is $4(-1)^3-4(-1)=-4+4=0$."
+            "At $x=-1$, the two slope terms cancel: $-4+4=0$."
           ],
           "unacceptable": [
-            "Substitution into the derivative gives $f\\prime(-1)=8$."
+            "Substitution into the derivative gives $f'(-1)=8$."
           ]
         }
       },
@@ -305,7 +305,7 @@
     "id": "calculus-bc-2.5-q10",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "Let $P(x)=x^4-4x^2$. (a) Find $P'(x)$. (b) Find $P'(1)$. (c) Determine all x-values where the tangent is horizontal.",
+    "stem": "A path has height $P(x)=x^4-4x^2$. (a) Find the slope function. (b) Evaluate the slope at $x=1$. (c) Find every input where the path has a horizontal tangent.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "Differentiating $x^4-4x^2$ produces $4x^3-8x$."
           ],
           "unacceptable": [
-            "Applying the power rule gives $P\\prime(x)=4x^3-4x$."
+            "Applying the power rule gives $P'(x)=4x^3-4x$."
           ]
         }
       },
@@ -324,22 +324,22 @@
         "criterion": "(b) Evaluates $P'(1)=-4$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution into the derivative gives $P\\prime(1)=4-8=-4$."
+            "Substitution into the derivative gives $P'(1)=4-8=-4$."
           ],
           "unacceptable": [
-            "Substituting 1 into the derivative gives $P\\prime(1)=12$."
+            "Substituting 1 into the derivative gives $P'(1)=12$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Sets $4x(x^2-2)=0$ and identifies all horizontal-tangent inputs $x=0,\\pm\\sqrt2$.",
+        "points": 1,
+        "criterion": "Factors the slope equation and finds horizontal tangents at $x=0,\\pm\\sqrt2$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $4x(x^2-2)=0$ gives $x=0$ or $x=\\pm\\sqrt2$."
+            "Setting $4x(x^2-2)=0$ gives $x=0$ or $x=\\pm\\sqrt2$."
           ],
           "unacceptable": [
-            "Horizontal tangents occur at $x=0,\\pm2$."
+            "The slope is zero at $x=0$ and $x=\\pm2$."
           ]
         }
       }

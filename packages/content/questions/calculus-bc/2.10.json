@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.10-q01",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "What is $\\frac{d}{dx}(\\tan x)$ where defined?",
+    "stem": "A tangent model is used to track $T(x)=\\tan x$. Which expression gives its rate of change where the model is defined?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$-\\sec^2x$",
-        "rationale": "Not quite: The derivative of tangent is positive $\\sec^2x$."
+        "rationale": "The quotient rule for $\\sin x/\\cos x$ gives a positive numerator $\\cos^2x+\\sin^2x=1$, so the derivative is positive, not negative."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.10-q02",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "At the origin, how quickly is $\\sec x$ changing?",
+    "stem": "At $x=0$, what is the instantaneous rate of change of $\\sec x$?",
     "options": [
       {
         "key": "A",
@@ -50,12 +50,12 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: The derivative formula has a positive sign, so changing its sign is an error."
+        "rationale": "Changing the sign of $\\sec x\\tan x$ gives zero at 0, not $-1$; the value $-1$ comes from confusing the derivative sign with $\\sec0=1$."
       },
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: This incorrectly adds $\\sec 0=1$ and $\\tan'(0)=1$ as though both were terms in $\\sec'(0)$."
+        "rationale": "This adds the function value $\\sec0=1$ to the derivative of tangent, but $\\sec'(0)=\\sec0\\tan0=0$."
       }
     ],
     "answer": "B",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-2.10-q03",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "Which expression is the derivative of $\\cot x$?",
+    "stem": "A model uses the cotangent ratio $y=\\cos x/\\sin x$. Which expression gives its derivative?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-2.10-q04",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "Which expression gives the derivative of $y=2\\csc x$?",
+    "stem": "A model scales cosecant by 2: $y=2\\csc x$. Which expression gives the rate of change?",
     "options": [
       {
         "key": "A",
@@ -109,12 +109,12 @@
       {
         "key": "B",
         "text": "$-2\\sec x\\tan x$",
-        "rationale": "Not quite: That derivative pair belongs to secant."
+        "rationale": "This uses the secant derivative pair, but the model contains cosecant, whose derivative uses $\\csc x\\cot x$."
       },
       {
         "key": "C",
         "text": "$-2\\csc^2x$",
-        "rationale": "Not quite: The square-cosecant rule belongs to cotangent."
+        "rationale": "This squares cosecant as though differentiating cotangent; differentiating cosecant gives a product of cosecant and cotangent."
       },
       {
         "key": "D",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: The secant derivative term is zero because $\\tan0=0$."
+        "text": "$0$",
+        "rationale": "This keeps only the secant derivative contribution $\\sec0\\tan0=0$ and omits $\\sec^2 0=1$ from tangent."
       },
       {
         "key": "D",
@@ -163,17 +163,17 @@
     "id": "calculus-bc-2.10-q06",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "What is the derivative of $h(x)=\\csc x-\\cot x$?",
+    "stem": "For $h(x)=\\csc x-\\cot x$, which expression represents its derivative?",
     "options": [
       {
         "key": "A",
         "text": "$\\csc x(\\csc x+\\cot x)$",
-        "rationale": "Not quite: The derivative of $-\\cot x$ is $+\\csc^2x$, yielding subtraction inside the factorization."
+        "rationale": "This uses $+\\csc x\\cot x$ for the derivative of cosecant; the correct derivative is $-\\csc x\\cot x$, while $(-\\cot x)'=+\\csc^2x$."
       },
       {
         "key": "B",
         "text": "$-\\csc^2x+\\csc x\\cot x$",
-        "rationale": "Not quite: This reverses the signs of both derivative formulas."
+        "rationale": "This reverses both derivative signs: $(\\csc x)'=-\\csc x\\cot x$ and $(-\\cot x)'=+\\csc^2x$."
       },
       {
         "key": "C",
@@ -210,12 +210,12 @@
       {
         "key": "C",
         "text": "$4\\sqrt2$",
-        "rationale": "Not quite: At $\\pi/4$, the two terms are $2\\sqrt2$ and $\\sqrt2$, which sum to $3\\sqrt2$."
+        "rationale": "This doubles the product-rule term $\\sec x\\tan^2x=\\sqrt2$ while keeping the other contribution $2\\sqrt2$."
       },
       {
         "key": "D",
         "text": "$3$",
-        "rationale": "Not quite: Each term contains a factor $\\sec(\\pi/4)=\\sqrt2$, so the result is irrational."
+        "rationale": "This drops the common factor $\\sqrt2$ from both product-rule terms, adding only their coefficients 2 and 1."
       }
     ],
     "answer": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.10-q08",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "A student differentiates $\\sec x$ by writing it as $1/\\cos x$. Which derivative follows from that calculation?",
+    "stem": "Which derivative results from writing the function $S(x)=1/\\cos x$ as a quotient?",
     "options": [
       {
         "key": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$\\csc x\\cot x$",
-        "rationale": "Not quite: This pair comes from differentiating cosecant with a negative sign."
+        "rationale": "This is the negative derivative formula for cosecant, not the derivative of the reciprocal of cosine."
       }
     ],
     "answer": "C",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-2.10-q09",
     "topicId": "2.10",
     "kind": "frq",
-    "stem": "Let $f(x)=\\tan x+2\\sec x$. (a) Find $f'(x)$. (b) Evaluate $f'(0)$. (c) State why the derivative is defined at 0.",
+    "stem": "For $f(x)=\\tan x+2\\sec x$, (a) differentiate the function. (b) Find its slope at $x=0$. (c) Explain why the derivative is defined at that input.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds $f'(x)=\\sec^2x+2\\sec x\\tan x$.",
         "scoringNotes": {
           "acceptable": [
-            "At the point of evaluation the cosine contribution survives, while the tangent-dependent term vanishes."
+            "The two terms differentiate to $\\sec^2x$ and $2\\sec x\\tan x$, so $f'(x)=\\sec^2x+2\\sec x\\tan x$."
           ],
           "unacceptable": [
             "The secant contribution is differentiated without a tangent multiplier."
@@ -281,13 +281,13 @@
             "At zero, $\\sec^2(0)=1$ and the term with $\\tan0$ is zero, so slope is 1."
           ],
           "unacceptable": [
-            "Differentiating the given function and substituting zero gives $f\\prime(0)=3$."
+            "At zero, the function value is $f(0)=2$, so the slope is 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Notes $\\cos0=1\\ne0$, so both tangent and secant and their derivatives are defined at 0.",
+        "criterion": "Explains that $\\cos0=1$ keeps the denominators in tangent, secant, and their derivative formulas nonzero.",
         "scoringNotes": {
           "acceptable": [
             "Since $\\cos0=1$, neither $\\tan x$ nor $\\sec x$ has a zero denominator at the evaluation point."
@@ -315,7 +315,7 @@
             "After quotient differentiation, the numerator is $-\\sin^2x-\\cos^2x$ over $\\sin^2x$."
           ],
           "unacceptable": [
-            "The quotient rule gives $r\\prime(x)=\\sec^2x$ after simplifying the numerator."
+            "Using the quotient rule with the order reversed gives a positive numerator $\\sin^2x+\\cos^2x=1$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Using the Pythagorean identity, the numerator is $-1$; dividing by $\\sin^2x$ gives $-\\csc^2x$."
           ],
           "unacceptable": [
-            "The derivative is positive cosecant squared."
+            "Forgetting the negative signs in both numerator terms gives $+\\csc^2x$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The denominator vanishes exactly when $\\sin x=0$, that is, at integer multiples of $\\pi$."
           ],
           "unacceptable": [
-            "The derivative is defined for $x\\ne0$."
+            "The formula is defined at $x=0$ because cotangent has no restriction there."
           ]
         }
       }
