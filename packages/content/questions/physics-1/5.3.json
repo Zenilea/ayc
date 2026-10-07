@@ -127,27 +127,27 @@
     "id": "physics-1-5.3-q05",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "Four trials push a door handle. In Trial I, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge, parallel to the radius. In Trial II, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge at $45^\\circ$ to the radius. In Trial III, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge, perpendicular to the radius. In Trial IV, an $8.0\\,\\text{N}$ force acts $0.40\\,\\text{m}$ from the hinge at $45^\\circ$ to the radius. Which of the four trials produces the greatest torque magnitude?",
+    "stem": "Four trials push a door handle. In Trial I, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge, parallel to the radius. In Trial II, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge at $45^\\circ$ to the radius. In Trial III, a $10\\,\\text{N}$ force acts $0.80\\,\\text{m}$ from the hinge, perpendicular to the radius. In Trial IV, an $8.0\\,\\text{N}$ force acts $0.40\\,\\text{m}$ from the hinge at $45^\\circ$ to the radius. Which of the four trials produces the greatest torque magnitude, and why?",
     "options": [
       {
         "key": "A",
-        "text": "Trial I produces $0\\,\\text{N}\\cdot\\text{m}$ of torque.",
-        "rationale": "Not quite: A force parallel to the radius has no perpendicular component, so this trial gives zero torque."
+        "text": "Trial I, because the full $10\\,\\text{N}$ force acts at the full $0.80\\,\\text{m}$ distance.",
+        "rationale": "Not quite: The force is parallel to the radius, so only the perpendicular component counts; here it is zero and $\\tau=rF\\sin0^\\circ=0$."
       },
       {
         "key": "B",
-        "text": "Trial III produces $8.0\\,\\text{N}\\cdot\\text{m}$ of torque.",
-        "rationale": "Correct: The perpendicular force gives $\\tau=rF=(0.80)(10)=8.0$ N·m, greater than the other trials."
+        "text": "Trial III, because the entire $10\\,\\text{N}$ force is perpendicular to the $0.80\\,\\text{m}$ radius.",
+        "rationale": "Correct: The perpendicular force gives $\\tau=rF=(0.80)(10)=8.0$ N·m, greater than $5.7$ N·m in Trial II, $2.3$ N·m in Trial IV, and $0$ in Trial I."
       },
       {
         "key": "C",
-        "text": "Trial II produces $5.7\\,\\text{N}\\cdot\\text{m}$ of torque.",
-        "rationale": "Not quite: At $45^\\circ$, only the perpendicular component contributes, giving $rF\\sin45^\\circ=(0.80)(10)(0.71)\\approx5.7$ N·m."
+        "text": "Trial II, because at $45^\\circ$ the force has both a radial and a perpendicular component.",
+        "rationale": "Not quite: Only the perpendicular component produces torque, so $\\tau=(0.80)(10)\\sin45^\\circ\\approx5.7$ N·m, less than the $8.0$ N·m of Trial III."
       },
       {
         "key": "D",
-        "text": "Trial IV produces $2.3\\,\\text{N}\\cdot\\text{m}$ of torque.",
-        "rationale": "Not quite: The shorter radius and smaller force give $(0.40)(8.0)\\sin45^\\circ\\approx2.3$ N·m."
+        "text": "Trial IV, because a force at $45^\\circ$ to the radius gives the largest torque.",
+        "rationale": "Not quite: The torque is largest at $90^\\circ$, not $45^\\circ$, and Trial IV also has the smaller force and radius: $(0.40)(8.0)\\sin45^\\circ\\approx2.3$ N·m."
       }
     ],
     "answer": "B",
@@ -550,7 +550,7 @@
     "id": "physics-1-5.3-q14",
     "topicId": "5.3",
     "kind": "frq",
-    "stem": "A uniform horizontal beam of length 2.0 m is hinged at its left end. A 40 N downward load hangs at the right end. An upward support force acts at the right end; the beam's weight is 20 N at its center. (a) Describe a labeled force diagram for the beam. (b) Choose a torque sign convention and write the torque-balance equation about the hinge. (c) Calculate the support force. (d) Write the vertical force-balance equation to calculate the hinge force, then calculate the horizontal hinge force and explain how the force equation is consistent with the torque equation.",
+    "stem": "A uniform horizontal beam of length 2.0 m is hinged at its left end. A 40 N downward load hangs at the right end. An upward support force acts at the right end; the beam's weight is 20 N at its center. (a) Describe a labeled force diagram for the beam. (b) Choose a torque sign convention and write the torque-balance equation about the hinge. (c) Calculate the support force. (d) Write the vertical force-balance equation, calculate the vertical and horizontal components of the hinge force, and explain how the force equation is consistent with the torque equation.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "translation-between-representations",
@@ -561,7 +561,7 @@
         "criterion": "(a) Draws or describes the horizontal beam with the hinge at its left end.",
         "scoringNotes": {
           "acceptable": [
-            "The sketch shows the beam extending horizontally right from the left-wall hinge."
+            "A horizontal rod is attached to the wall at its left end by a hinge and extends 2.0 m to the right."
           ],
           "unacceptable": [
             "The beam has no hinge force because it remains horizontal."
@@ -573,7 +573,7 @@
         "criterion": "(a) Labels the 40 N load downward at the 2.0 m end.",
         "scoringNotes": {
           "acceptable": [
-            "A 40 N arrow points down at the beam’s right endpoint."
+            "A 40 N arrow points down at the far right end for the hanging load."
           ],
           "unacceptable": [
             "The 40 N load is placed at the beam center."
@@ -585,7 +585,7 @@
         "criterion": "(a) Labels the 20 N beam weight downward at its 1.0 m center.",
         "scoringNotes": {
           "acceptable": [
-            "The beam’s 20 N weight acts downward halfway along the 2.0 m beam."
+            "A 20 N arrow points down halfway along, 1.0 m from the hinge, labeled as the beam's weight."
           ],
           "unacceptable": [
             "The beam weight is placed at the right endpoint."
@@ -597,7 +597,7 @@
         "criterion": "(a) Labels the upward support force at the 2.0 m endpoint.",
         "scoringNotes": {
           "acceptable": [
-            "The support arrow points upward where the support meets the right end."
+            "An upward arrow labeled $F_s$ is drawn at the right end for the support force."
           ],
           "unacceptable": [
             "The support force is shown downward at the hinge."
@@ -609,7 +609,7 @@
         "criterion": "(a) Shows horizontal and vertical hinge-force components at the left pivot.",
         "scoringNotes": {
           "acceptable": [
-            "The hinge reaction is resolved into horizontal and vertical components at the pivot."
+            "At the hinge, $H_x$ is drawn sideways and $H_y$ upward, since the hinge force direction is not known yet."
           ],
           "unacceptable": [
             "The hinge reaction is drawn at the far end of the beam."
@@ -648,7 +648,7 @@
             "Solving $2F_s=80+20$ gives $F_s=50$ N upward."
           ],
           "unacceptable": [
-            "The support force is 60 N after balancing only the end load."
+            "Balancing only the 40 N end load, $2F_s=80$, so the support force is 40 N."
           ]
         }
       },
