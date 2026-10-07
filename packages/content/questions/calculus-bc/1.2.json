@@ -236,18 +236,18 @@
       },
       {
         "key": "B",
-        "text": "$7.04$",
-        "rationale": "Not quite: This uses only the closest reading from the left and ignores the reading from the right."
+        "text": "$7.17$",
+        "rationale": "Not quite: This averages the two left readings, $(7.3+7.04)/2=7.17$, ignoring the right side."
       },
       {
         "key": "C",
-        "text": "$6.98$",
-        "rationale": "Not quite: This uses only the closest reading from the right and ignores the reading from the left."
+        "text": "$6.84$",
+        "rationale": "Not quite: This averages the two right readings, $(6.98+6.7)/2=6.84$, ignoring the left side."
       },
       {
         "key": "D",
-        "text": "$7.30$",
-        "rationale": "Not quite: This reports the farther left reading instead of using the values nearest the target."
+        "text": "$7.14$",
+        "rationale": "Not quite: This averages the farther left reading 7.3 with the closer right reading 6.98, $(7.3+6.98)/2=7.14$, mixing distances from $-2$."
       }
     ],
     "answer": "A",
@@ -315,9 +315,7 @@
           "acceptable": [
             "The closest measurements, 2.97 and 3.04, are both near 3."
           ],
-          "unacceptable": [
-            "The limit equals the approach input, 2."
-          ]
+          "unacceptable": ["The limit equals the approach input, 2."]
         }
       },
       {
@@ -339,9 +337,7 @@
           "acceptable": [
             "An unlisted input closer to 2 could have a different output from the four displayed readings."
           ],
-          "unacceptable": [
-            "Every unlisted input near 2 has output 3."
-          ]
+          "unacceptable": ["Every unlisted input near 2 has output 3."]
         }
       }
     ],

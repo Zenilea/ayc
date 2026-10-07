@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "$[-\\pi,0)$ and $(0,\\pi]$",
-        "rationale": "Not quite: Splitting at 0 is unnecessary, while both singular inputs remain inside these intervals."
+        "text": "$[-\\pi,\\pi]$",
+        "rationale": "Not quite: This treats $f$ as continuous on the whole interval, but $\\tan x$ is undefined at $-\\pi/2$ and $\\pi/2$, which lie inside it."
       }
     ],
     "answer": "A",
@@ -277,9 +277,7 @@
         "points": 1,
         "criterion": "(b) Factors and cancels to $x+2$ for $x\\ne2$.",
         "scoringNotes": {
-          "acceptable": [
-            "For $x\\ne2$, $(x^2-4)/(x-2)$ reduces to $x+2$."
-          ],
+          "acceptable": ["For $x\\ne2$, $(x^2-4)/(x-2)$ reduces to $x+2$."],
           "unacceptable": [
             "Factoring $x^2-4$ as $(x-2)^2$ gives $F(x)=x-2$ for $x\\ne2$."
           ]

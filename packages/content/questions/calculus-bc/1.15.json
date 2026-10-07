@@ -99,31 +99,31 @@
     "id": "calculus-bc-1.15-q04",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "A lab compares a polynomial response with an exponential response as the input grows. What value does the ratio $\\frac{x^2}{3^x}$ approach as $x\\to\\infty$?",
+    "stem": "A lab compares a total response $4x^3+2^x$ with a reference signal $3^x+x^5$ as the input grows. What value does the ratio $\\frac{4x^3+2^x}{3^x+x^5}$ approach as $x\\to\\infty$?",
     "options": [
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Correct: Applying L’Hôpital’s rule twice gives $2/(3^x(\\ln 3)^2)$, which approaches 0."
+        "rationale": "Correct: Dividing numerator and denominator by $3^x$ gives $\\frac{4x^3/3^x+(2/3)^x}{1+x^5/3^x}$; each term in the numerator tends to 0 and the denominator tends to 1."
       },
       {
         "key": "B",
         "text": "$+\\infty$",
-        "rationale": "Not quite: Exponential growth in the denominator eventually outpaces the quadratic numerator, so the ratio does not diverge."
+        "rationale": "Not quite: This lets the growing numerator win, but $3^x$ in the denominator outgrows both $2^x$ and any polynomial."
       },
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Not quite: After two applications of L’Hôpital’s rule, the remaining ratio still has an exponential denominator and tends to 0."
+        "rationale": "Not quite: This treats $2^x$ and $3^x$ as equal growth because both are exponentials, but $(2/3)^x\\to0$."
       },
       {
         "key": "D",
-        "text": "$\\mathrm{DNE}$",
-        "rationale": "Not quite: The ratio is defined for positive inputs and its limit exists; repeated L’Hôpital steps show it approaches 0."
+        "text": "$\\frac{2}{3}$",
+        "rationale": "Not quite: This divides the bases 2 and 3 but ignores that $(2/3)^x$ tends to 0 as $x\\to\\infty$."
       }
     ],
     "answer": "A",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -280,9 +280,7 @@
           "acceptable": [
             "For large negative inputs the lower-order terms still vanish after division by $x^2$, leaving $4/2=2$."
           ],
-          "unacceptable": [
-            "The limit is $-2$."
-          ]
+          "unacceptable": ["The limit is $-2$."]
         }
       },
       {
@@ -292,9 +290,7 @@
           "acceptable": [
             "Both end behaviors approach height 2, making $y=2$ the horizontal asymptote."
           ],
-          "unacceptable": [
-            "The horizontal asymptote is $x=2$."
-          ]
+          "unacceptable": ["The horizontal asymptote is $x=2$."]
         }
       }
     ],
@@ -314,9 +310,7 @@
           "acceptable": [
             "Differentiating numerator and denominator three times gives $6/((\\ln2)^3 2^x)$, which approaches 0."
           ],
-          "unacceptable": [
-            "Three differentiations give the ratio $6/2^x$."
-          ]
+          "unacceptable": ["Three differentiations give the ratio $6/2^x$."]
         }
       },
       {

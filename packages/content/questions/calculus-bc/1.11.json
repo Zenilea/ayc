@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "Left limit 9; right limit 9; $S(4)$ is undefined",
-        "rationale": "Not quite: The condition $t\\ge4$ includes $t=4$, so the right rule defines $S(4)=4+5=9$; the join is not a missing point."
+        "text": "Left limit 9; right limit 9; value $S(4)=18$",
+        "rationale": "Not quite: This adds the two one-sided limits, $9+9=18$, to get the value; the value is given by the rule for $t\\ge4$, $4+5=9$."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.11-q04",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A sensor uses $S(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$ and assigns $S(2)=4$. Which conclusion follows at $x=2$?",
+    "stem": "A sensor uses $S(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$ and assigns $S(2)=3$. Which conclusion follows at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "Because the denominator is zero at $x=2$, $S$ has no limit there and is discontinuous.",
-        "rationale": "Not quite: A zero denominator in the original quotient does not prevent a limit; canceling $x-2$ leaves $x+2$, which approaches 4."
+        "text": "$S$ is continuous at $x=2$ because $S(2)=3$ is defined, which fills the gap in the formula.",
+        "rationale": "Not quite: A defined value is not enough; continuity needs the limit to equal $S(2)$, and the limit is 4, not 3."
       },
       {
         "key": "B",
-        "text": "$S$ is continuous at $x=2$ because $S(2)$ matches the value the outputs approach.",
-        "rationale": "Correct: Factoring and canceling gives nearby outputs $x+2$ approaching 4, which matches the assigned value $S(2)=4$."
+        "text": "$S$ is discontinuous at $x=2$ because the outputs approach 4, which differs from $S(2)=3$.",
+        "rationale": "Correct: For $x\\ne2$, cancellation gives $x+2$, which approaches 4; since $4\\ne S(2)=3$, the continuity condition fails."
       },
       {
         "key": "C",
-        "text": "Because the numerator is zero at $x=2$, $S$ approaches 0 there and is discontinuous.",
-        "rationale": "Not quite: Substituting 2 into only the numerator ignores the denominator; the limit of $x+2$ is 4, not 0."
+        "text": "$S$ is continuous at $x=2$ because the outputs approach 3, matching the assigned value.",
+        "rationale": "Not quite: The outputs follow $x+2$, which approaches 4, not 3; the value 3 is only the assigned $S(2)$."
       },
       {
         "key": "D",
-        "text": "$S$ approaches 2 near $x=2$, so the assigned value leaves it discontinuous.",
-        "rationale": "Not quite: Canceling $x-2$ leaves $x+2$, not $x-2$ or $x$; its limit at 2 is 4, which equals the assigned value."
+        "text": "Because the denominator is zero at $x=2$, $S$ has no limit there and is discontinuous.",
+        "rationale": "Not quite: A zero denominator does not prevent a limit; canceling $x-2$ leaves $x+2$, so the limit is 4, and the discontinuity comes from $4\\ne S(2)=3$, not from a missing limit."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.11-q06",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "For $R(x)=\\frac{x^2-9}{x-3}$ when $x\\ne3$, and $R(3)=6$, which conclusion follows at 3?",
+    "stem": "Let $R(x)=\\frac{x^2-9}{x-3}$ for $x<3$, $R(3)=6$, and $R(x)=2x+1$ for $x>3$. Which conclusion follows at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "Because the denominator is zero at 3, $R$ has no limit there and is discontinuous.",
-        "rationale": "Not quite: Factoring gives $(x-3)(x+3)/(x-3)=x+3$ for nearby $x$, so the limit exists and equals 6."
+        "text": "$R$ is continuous at 3 because $R(3)=6$ equals the left-hand limit.",
+        "rationale": "Not quite: Continuity needs both one-sided limits to equal $R(3)$; the right-hand limit is $2(3)+1=7$, not 6."
       },
       {
         "key": "B",
-        "text": "$R$ approaches 6 near $x=3$, yet it is discontinuous because the quotient is undefined at 3.",
-        "rationale": "Not quite: $R(3)$ is assigned separately as 6, so the value exists and equals the limit; the undefined quotient does not matter."
+        "text": "$R$ is discontinuous at 3 because the denominator is zero there, so no left-hand limit exists.",
+        "rationale": "Not quite: For $x<3$, cancellation gives $x+3$, so the left-hand limit is 6; the zero denominator does not remove it."
       },
       {
         "key": "C",
-        "text": "$R$ approaches 6 near $x=3$ and $R(3)=6$, so $R$ is continuous at 3.",
-        "rationale": "Correct: For $x\\ne3$, cancellation leaves $x+3$, which approaches 6 at 3; this equals the assigned value $R(3)=6$."
+        "text": "$R$ is discontinuous at 3 because the one-sided limits are 6 and 7, which differ.",
+        "rationale": "Correct: The left-hand limit is $\\lim_{x\\to3^-}(x+3)=6$ and the right-hand limit is $2(3)+1=7$; they differ, so the two-sided limit does not exist."
       },
       {
         "key": "D",
-        "text": "$R$ approaches 9 near $x=3$, which differs from $R(3)=6$, so $R$ is discontinuous.",
-        "rationale": "Not quite: The value 9 is $3^2$, found by substituting 3 into only part of the expression; the limit of $x+3$ at 3 is 6."
+        "text": "$R$ is continuous at 3 because both one-sided limits equal 6.",
+        "rationale": "Not quite: The right-hand limit is $2(3)+1=7$; this slip uses $2(3)=6$ and drops the $+1$."
       }
     ],
     "answer": "C",
@@ -265,12 +265,8 @@
         "points": 1,
         "criterion": "For $x\\ne2$, factors $x^2-4=(x-2)(x+2)$ and identifies the nearby rule $x+2$.",
         "scoringNotes": {
-          "acceptable": [
-            "For $x\\ne2$, canceling $x-2$ leaves $g(x)=x+2$."
-          ],
-          "unacceptable": [
-            "At $x=2$, the nearby output is $0/0$."
-          ]
+          "acceptable": ["For $x\\ne2$, canceling $x-2$ leaves $g(x)=x+2$."],
+          "unacceptable": ["At $x=2$, the nearby output is $0/0$."]
         },
         "unacceptable": [
           "Keeping the uncanceled denominator at the target gives a zero denominator, so I report no nearby rule."
@@ -283,9 +279,7 @@
           "acceptable": [
             "The reduced expression approaches $2+2=4$, so the limit is 4."
           ],
-          "unacceptable": [
-            "The output limit is 2."
-          ]
+          "unacceptable": ["The output limit is 2."]
         }
       },
       {
@@ -314,24 +308,16 @@
         "points": 1,
         "criterion": "Finds the left-hand limit at 3 as 1.",
         "scoringNotes": {
-          "acceptable": [
-            "The readings just below 3 approach an output of 1."
-          ],
-          "unacceptable": [
-            "The left-side limit is 5."
-          ]
+          "acceptable": ["The readings just below 3 approach an output of 1."],
+          "unacceptable": ["The left-side limit is 5."]
         }
       },
       {
         "points": 1,
         "criterion": "Finds the right-hand limit at 3 as 5.",
         "scoringNotes": {
-          "acceptable": [
-            "The readings just above 3 approach an output of 5."
-          ],
-          "unacceptable": [
-            "The right-hand limit is 1."
-          ]
+          "acceptable": ["The readings just above 3 approach an output of 5."],
+          "unacceptable": ["The right-hand limit is 1."]
         }
       },
       {
@@ -365,9 +351,7 @@
           "acceptable": [
             "Changing one point value cannot make the two different side limits agree."
           ],
-          "unacceptable": [
-            "Setting $f(3)=5$ changes the left-hand limit to 5."
-          ]
+          "unacceptable": ["Setting $f(3)=5$ changes the left-hand limit to 5."]
         }
       }
     ],

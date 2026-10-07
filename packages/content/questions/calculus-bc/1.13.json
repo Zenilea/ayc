@@ -3,31 +3,31 @@
     "id": "calculus-bc-1.13-q01",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $x\\ne2$, a model is $F(x)=\\frac{x^2-4}{x-2}$. What output should be assigned at 2 so the model is continuous?",
+    "stem": "For $x\\ne3$, a model is $F(x)=\\frac{x^2-x-6}{x-3}$. What output should be assigned at 3 so the model is continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Correct: For $x\\ne2$, the quotient reduces to $x+2$, whose limit at 2 is 4."
+        "text": "$5$",
+        "rationale": "Correct: For $x\\ne3$, factoring gives $(x-3)(x+2)/(x-3)=x+2$, whose limit at 3 is 5."
       },
       {
         "key": "B",
-        "text": "$5$",
-        "rationale": "Not quite: This evaluates the reduced rule $x+2$ at $x=3$ instead of at the target input 2."
+        "text": "$1$",
+        "rationale": "Not quite: This treats the indeterminate form $0/0$ at $x=3$ as 1 instead of canceling and finding the limit, which is 5."
       },
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Not quite: The zero numerator at the excluded input is part of an indeterminate form; cancellation gives a nearby output tending to 4."
+        "rationale": "Not quite: The zero numerator at the excluded input is part of an indeterminate form; cancellation gives nearby outputs tending to 5."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: This copies the target input as the output, while the reduced nearby rule approaches $2+2=4$."
+        "text": "$3$",
+        "rationale": "Not quite: This copies the target input as the output, while the reduced nearby rule approaches $3+2=5$."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -227,31 +227,31 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which statement about making $p$ continuous at $x=3$ is correct?",
+    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+2$ when $x>3$, which statement about making $p$ continuous at $x=3$ is correct?",
     "options": [
       {
         "key": "A",
-        "text": "Setting $k=8$ makes $p$ continuous at 3 because it matches the left-hand limit.",
-        "rationale": "Not quite: The left limit is 8, but the right limit is 9, so $k=8$ still leaves a jump on the right."
+        "text": "Setting $k=9$ makes $p$ continuous at 3 because the left rule contains $x^2$, which equals 9 at $x=3$.",
+        "rationale": "Not quite: The left rule is $x^2-1$, so its limit is $9-1=8$, not 9; $k=9$ leaves a jump."
       },
       {
         "key": "B",
-        "text": "Setting $k=9$ makes $p$ continuous at 3 because it matches the right-hand limit.",
-        "rationale": "Not quite: The right limit is 9, but the left limit is 8, so $k=9$ still leaves a jump on the left."
+        "text": "Setting $k=6$ makes $p$ continuous at 3 because the right rule contains $2x$, which equals 6 at $x=3$.",
+        "rationale": "Not quite: The right rule is $2x+2$, so its limit is $6+2=8$, not 6; $k=6$ leaves a jump."
       },
       {
         "key": "C",
-        "text": "Setting $k=8.5$ makes $p$ continuous at 3 because it lies between the one-sided limits.",
-        "rationale": "Not quite: The midpoint 8.5 matches neither one-sided limit, so a jump remains on both sides."
+        "text": "Setting $k=16$ makes $p$ continuous at 3 because the value should combine the left and right limits.",
+        "rationale": "Not quite: Continuity needs $k$ to equal the common one-sided limit 8; the sum $8+8=16$ is not that limit."
       },
       {
         "key": "D",
-        "text": "No value of $k$ makes $p$ continuous at 3 because the one-sided limits differ.",
-        "rationale": "Correct: The one-sided limits are $3^2-1=8$ and $2(3)+3=9$; since they differ, no point value can make the function continuous."
+        "text": "Setting $k=8$ makes $p$ continuous at 3 because both one-sided limits at 3 equal 8.",
+        "rationale": "Correct: The left limit is $3^2-1=8$ and the right limit is $2(3)+2=8$, so $k=8$ makes the limit equal the value."
       }
     ],
     "answer": "D",
-    "difficulty": 3,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },

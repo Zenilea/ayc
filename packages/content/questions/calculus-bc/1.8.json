@@ -268,9 +268,7 @@
           "acceptable": [
             "The term $(t-5)^2$ tends to zero, so the lower bound tends to 6."
           ],
-          "unacceptable": [
-            "The lower bound approaches 0."
-          ]
+          "unacceptable": ["The lower bound approaches 0."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "The distance $|t-5|$ tends to zero, leaving the upper bound approaching 6."
           ],
-          "unacceptable": [
-            "The upper-bound value is the signal limit."
-          ]
+          "unacceptable": ["The upper-bound value is the signal limit."]
         }
       },
       {
@@ -292,9 +288,7 @@
           "acceptable": [
             "Both bounds tend to 6, so the signal between them must also tend to 6."
           ],
-          "unacceptable": [
-            "The signal limit is 0."
-          ]
+          "unacceptable": ["The signal limit is 0."]
         }
       },
       {
@@ -336,10 +330,10 @@
         "criterion": "Finds that each outer bound approaches 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "Each outer multiple contains $x^2$, which approaches zero."
+            "Since $x^2\\to0$, multiplying by 1 or 2 still gives 0, so $-2x^2$, $-x^2$, $x^2$ and $2x^2$ all go to 0."
           ],
           "unacceptable": [
-            "The upper expression determines the residual limit."
+            "Both outer bounds approach 2 because of the factor 2 in $2x^2$."
           ]
         }
       },
@@ -348,10 +342,10 @@
         "criterion": "Concludes $r(x)\\to0$ by the squeeze theorem.",
         "scoringNotes": {
           "acceptable": [
-            "The lower and upper bounds share limit zero, so the residual has limit zero."
+            "Both outer functions go to 0 near $x=0$ and $r$ is trapped between them, so $r$ approaches 0."
           ],
           "unacceptable": [
-            "The residual limit equals the upper-bound coefficient."
+            "The limit is 1, because $\\sin^2$ and $\\cos^2$ are at most 1."
           ]
         }
       },
