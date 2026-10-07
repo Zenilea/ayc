@@ -4,6 +4,7 @@ import {
   contentStringValues,
   type ContentStringSources,
 } from './content-string-values';
+import { probableLostMathCommand } from './math-control-escapes';
 import { splitMathSegments } from './math-segments';
 import type { Question, Stimulus } from './schema';
 
@@ -16,7 +17,18 @@ function lostBackslashTokens(text: string): LostBackslash[] {
   for (const segment of splitMathSegments(text).segments) {
     if (segment.kind !== 'math') continue;
     const math = segment.text;
+    for (let index = 0; index < math.length; index++) {
+      const character = math[index];
+      if (character !== '\n') continue;
+      const command = probableLostMathCommand(math, index);
+      problems.push({
+        token: command ? `\\${command}` : 'line break',
+        offset: segment.start + segment.delimiter.length + index,
+      });
+    }
     for (const match of math.matchAll(commandLikeGroupPattern)) {
+      const previous = math[(match.index ?? 0) - 1];
+      if (previous && previous.charCodeAt(0) <= 0x1f) continue;
       const token = match[1];
       if (
         token &&
@@ -33,7 +45,7 @@ function lostBackslashTokens(text: string): LostBackslash[] {
   return problems;
 }
 
-/** Catch command names such as `text{` after an editing escape was consumed. */
+/** Catch lost TeX commands after JSON escapes or edits consume a backslash. */
 export function checkMathLostBackslashQuality(
   course: string,
   questions: Question[],
@@ -53,9 +65,10 @@ export function checkMathLostBackslashQuality(
         ...(entry.itemType === 'question'
           ? { questionId: entry.itemId }
           : { stimulusIds: [entry.itemId] }),
-        message:
-          `${entry.itemType} field ${entry.path} has ${problem.token}{ ` +
-          `without its TeX backslash inside math near offset ${problem.offset}`,
+        message: problem.token.startsWith('\\')
+          ? `${entry.itemType} field ${entry.path} has a control character where ${problem.token} ` +
+            `may have lost its backslash inside math near offset ${problem.offset}`
+          : `${entry.itemType} field ${entry.path} has ${problem.token} inside math near offset ${problem.offset}`,
       });
     }
   }

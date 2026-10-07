@@ -48,7 +48,7 @@ describe('round 8 content quality rules', () => {
         `biology-s${index + 1}`,
       ),
     );
-    const finding = checkSlotIntentQuality('biology', reused).find(
+    const finding = checkSlotIntentQuality('biology', reused, []).find(
       (entry) => entry.rule === 'slot-intent',
     );
     expect(finding?.stimulusIds).toHaveLength(5);
@@ -56,7 +56,7 @@ describe('round 8 content quality rules', () => {
 
     const fourSets = reused.slice(0, 4);
     expect(
-      checkSlotIntentQuality('biology', fourSets).some(
+      checkSlotIntentQuality('biology', fourSets, []).some(
         (entry) => entry.rule === 'slot-intent',
       ),
     ).toBe(false);
@@ -115,7 +115,7 @@ describe('round 8 content quality rules', () => {
         'biology-s5',
       ),
     ];
-    expect(checkSlotIntentQuality('biology', questions)).toHaveLength(0);
+    expect(checkSlotIntentQuality('biology', questions, [])).toHaveLength(0);
   });
 
   it('flags prose catalogs of separate setups, not shared-variable tables', () => {

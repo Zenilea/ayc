@@ -1,3 +1,4 @@
+import { mcqs } from './mcq-shared';
 import type { Course, Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
@@ -9,6 +10,7 @@ import { checkCriterionFrameQuality } from './criterion-frame-rules';
 import { checkMcqFrameQuality } from './mcq-frame-rules';
 import { checkMcqReuseQuality } from './mcq-reuse-rules';
 import { checkMcqItemQuality } from './mcq-item-rules';
+import { checkMcqFormQuality } from './mcq-form-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
 import { checkStringWhitespaceQuality } from './string-whitespace-rules';
 import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
@@ -28,10 +30,6 @@ type QualityInput = {
   stimuli: Stimulus[];
   sourceValues?: ContentStringSources;
 };
-
-function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
-  return questions.filter((question) => question.kind === 'mcq');
-}
 
 function normalizeStem(stem: string): string {
   return stem
@@ -387,6 +385,7 @@ export function checkContentQuality(
     ...checkMcqFrameQuality(course, input.questions),
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
+    ...checkMcqFormQuality(course, input.questions),
     ...checkSlotIntentQuality(course, input.questions, input.stimuli),
     ...checkStringWhitespaceQuality(
       course,

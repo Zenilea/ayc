@@ -4,6 +4,7 @@ import type {
   PracticeQuestion,
   Reveal,
 } from '@/lib/practice-types';
+import { frqDisplayLabel } from './frq-label';
 
 export type McqPracticeQuestion = Omit<
   Extract<PracticeQuestion, { kind: 'mcq' }>,
@@ -20,7 +21,7 @@ export type McqPracticeQuestion = Omit<
  */
 export function usableQuestions(
   questions: Question[],
-  stimuli: { id: string; title: string; body: string }[] = [],
+  stimuli: { id: string; title: string; body: string; note?: string }[] = [],
 ): PracticeQuestion[] {
   return questions.flatMap((question): PracticeQuestion[] => {
     const stimulus = stimuli.find((item) => item.id === question.stimulusId);
@@ -39,7 +40,16 @@ export function usableQuestions(
         },
       ];
     }
-    return [{ ...base, kind: 'frq' }];
+    return [
+      {
+        ...base,
+        kind: 'frq',
+        frqLabel: frqDisplayLabel(
+          question.frqType,
+          question.rubric.reduce((sum, item) => sum + item.points, 0),
+        ),
+      },
+    ];
   });
 }
 

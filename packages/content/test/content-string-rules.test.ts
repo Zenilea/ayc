@@ -8,6 +8,9 @@ type DefectFixture = {
   whitespaceQuestion: Question;
   brokenMathQuestion: Question;
   fixedMathQuestion: Question;
+  lostEscapeQuestions: Question[];
+  controlCharacterQuestion: Question;
+  normalMultiParagraphFrq: { id: string; kind: string; prompt: string };
 };
 
 const fixture = JSON.parse(
@@ -53,11 +56,13 @@ describe('content string rules', () => {
     expect(checkStringWhitespaceQuality('physics-1', [fixed], [])).toEqual([]);
   });
 
-  it('rejects tab, form-feed, and backspace in stimulus strings', () => {
+  it('rejects control characters other than line breaks in stimulus strings', () => {
     const stimulus: Stimulus = {
       id: 'physics-1-s99',
       title: ' Padded title ',
-      body: 'tab\there, form-feed\fhere, and backspace\bhere',
+      body: `controls ${Array.from({ length: 32 }, (_, code) =>
+        code === 10 ? '' : String.fromCharCode(code),
+      ).join('')} end`,
     };
     const findings = checkStringWhitespaceQuality('physics-1', [], [stimulus]);
 
@@ -112,12 +117,102 @@ describe('content string rules', () => {
       expect.objectContaining({
         rule: 'math-lost-backslash',
         questionId: 'calculus-bc-4.2-q02',
-        message: expect.stringContaining('ext{'),
+        message: expect.stringContaining('ext'),
       }),
     ]);
     expect(checkMathLostBackslashQuality('calculus-bc', [fixed], [])).toEqual(
       [],
     );
+  });
+
+  it('finds the five real Calculus stems broken by a JSON newline escape', () => {
+    const findings = checkMathLostBackslashQuality(
+      'calculus-bc',
+      fixture.lostEscapeQuestions,
+      [],
+    );
+
+    expect(findings).toHaveLength(5);
+    expect(findings.map((finding) => finding.questionId)).toEqual(
+      fixture.lostEscapeQuestions.map((question) => question.id),
+    );
+    expect(findings.every((finding) => finding.message.includes('\\ne'))).toBe(
+      true,
+    );
+  });
+
+  it('names probable commands for decoded JSON escapes inside math', () => {
+    const question = parseQuestion(fixture.fixedMathQuestion);
+    question.stem = [
+      '$a\ne$',
+      '$b\neq$',
+      '$c\to$',
+      '$d\frac$',
+      '$e\beta$',
+      '$f\theta$',
+      '$g\tan$',
+      '$h\times$',
+      '$i\rho$',
+      '$j\right$',
+    ].join(', ');
+    const whitespace = checkStringWhitespaceQuality(
+      'calculus-bc',
+      [question],
+      [],
+    );
+    const newlines = checkMathLostBackslashQuality(
+      'calculus-bc',
+      [question],
+      [],
+    );
+    expect(whitespace).toHaveLength(1);
+    expect(newlines).toHaveLength(2);
+    const messages = [...whitespace, ...newlines]
+      .map((finding) => finding.message)
+      .join(' ');
+    for (const command of [
+      'ne',
+      'neq',
+      'to',
+      'frac',
+      'beta',
+      'theta',
+      'tan',
+      'times',
+      'rho',
+      'right',
+    ]) {
+      expect(messages).toContain(`\\${command}`);
+    }
+  });
+
+  it('reports a control character once and leaves normal paragraph breaks alone', () => {
+    const brokenControl = parseQuestion(fixture.controlCharacterQuestion);
+    const whitespace = checkStringWhitespaceQuality(
+      'calculus-bc',
+      [brokenControl],
+      [],
+    );
+    expect(whitespace).toEqual([
+      expect.objectContaining({
+        questionId: 'calculus-bc-6.9-q07',
+        message: expect.stringContaining('\\frac'),
+      }),
+    ]);
+    expect(
+      checkMathLostBackslashQuality('calculus-bc', [brokenControl], []),
+    ).toEqual([]);
+
+    const normalPrompt = {
+      questions: [fixture.normalMultiParagraphFrq],
+      stimuli: [],
+    };
+    expect(
+      checkMathLostBackslashQuality('calculus-bc', [], [], normalPrompt),
+    ).toEqual([]);
+    expect(
+      checkStringWhitespaceQuality('calculus-bc', [], [], normalPrompt),
+    ).toEqual([]);
   });
 
   it('accepts TeX commands, subscripts, and powers in math segments', () => {

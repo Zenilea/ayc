@@ -26,6 +26,7 @@ import {
   findUnsupportedFigureClaims,
 } from '../src/content-text-lint.js';
 import { logNoteEchoSimilarityDistribution } from '../src/content-quality-report.js';
+import { checkArithmeticRationales } from '../src/arithmetic-rationale-rules.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const coursesRoot = path.join(root, 'courses');
@@ -84,6 +85,9 @@ const qualityRuleNames: ContentQualityRule[] = [
   'grab-bag-stimulus',
   'duplicate-rationale-in-item',
   'math-markup',
+  'mcq-stem-form',
+  'mcq-option-form',
+  'rationale-arithmetic',
 ];
 const sampledFindingRules = new Set<ContentQualityRule>([
   'repeated-option-ideas',
@@ -283,15 +287,25 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     for (const stimulus of stimuli) {
       checkMathStrings(stimulus, stimulusFile, stimulus.id);
     }
-    const qualityFindings = checkContentQuality({
-      course,
-      questions: courseQuestions,
-      stimuli,
-      sourceValues: {
-        questions: sourceQuestionValues,
-        stimuli: sourceStimulusValues,
-      },
-    });
+    const arithmeticReport = checkArithmeticRationales(
+      course.slug,
+      courseQuestions,
+    );
+    console.log(
+      `${course.slug}: rationale arithmetic equalities checked ${arithmeticReport.equalitiesChecked}`,
+    );
+    const qualityFindings = [
+      ...checkContentQuality({
+        course,
+        questions: courseQuestions,
+        stimuli,
+        sourceValues: {
+          questions: sourceQuestionValues,
+          stimuli: sourceStimulusValues,
+        },
+      }),
+      ...arithmeticReport.findings,
+    ];
     advisoryFindings.push(
       ...qualityFindings.filter((finding) => finding.advisory),
     );

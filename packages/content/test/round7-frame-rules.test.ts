@@ -244,7 +244,7 @@ describe('round 7 content frame regressions', () => {
       };
     });
     expect(
-      checkSlotIntentQuality('biology', questions).some(
+      checkSlotIntentQuality('biology', questions, []).some(
         (finding) => finding.rule === 'slot-intent',
       ),
     ).toBe(true);

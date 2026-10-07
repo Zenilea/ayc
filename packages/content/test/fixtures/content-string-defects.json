@@ -98,5 +98,204 @@
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
+  },
+  "lostEscapeQuestions": [
+    {
+      "id": "calculus-bc-1.10-q01",
+      "topicId": "1.10",
+      "kind": "mcq",
+      "stem": "For $x\ne1$, $f(x)=(x^{2}-1)/(x-1)$, and $f(1)=0$. Classify the discontinuity.",
+      "options": [
+        {
+          "key": "A",
+          "text": "jump",
+          "rationale": "Not quite: The one-sided limits agree, so it is not a jump."
+        },
+        {
+          "key": "B",
+          "text": "infinite",
+          "rationale": "Not quite: The nearby values approach a finite number, not infinity."
+        },
+        {
+          "key": "C",
+          "text": "continuous",
+          "rationale": "Not quite: The defined value does not equal the limit."
+        },
+        {
+          "key": "D",
+          "text": "removable",
+          "rationale": "Correct: Cancel to $x+1$; the finite limit $2$ differs from $f(1)=0$, so the discontinuity is removable."
+        }
+      ],
+      "answer": "D",
+      "difficulty": 1,
+      "source": "generated",
+      "calculator": "none"
+    },
+    {
+      "id": "calculus-bc-1.10-q05",
+      "topicId": "1.10",
+      "kind": "mcq",
+      "stem": "For $x\ne-2$, $p(x)=(x^2-4)/(x+2)$, and $p(-2)=7$. Which classification at $-2$ fits the nearby formula and assigned value?",
+      "options": [
+        {
+          "key": "A",
+          "text": "jump; left -4, right 7",
+          "rationale": "Not quite: The assigned point 7 is not the right-hand limit; both sides tend to -4."
+        },
+        {
+          "key": "B",
+          "text": "infinite; vertical asymptote at -2",
+          "rationale": "Not quite: Cancellation removes the factor that made the denominator zero nearby."
+        },
+        {
+          "key": "C",
+          "text": "removable hole; nearby limit -4",
+          "rationale": "Correct: $p(x)=x-2$ away from $-2$, so the limit is $-4$ while $p(-2)=7$; changing one value repairs the hole."
+        },
+        {
+          "key": "D",
+          "text": "continuous; value 7",
+          "rationale": "Not quite: The assigned value 7 differs from the two-sided limit -4."
+        }
+      ],
+      "answer": "C",
+      "difficulty": 2,
+      "source": "generated",
+      "calculator": "none"
+    },
+    {
+      "id": "calculus-bc-1.11-q01",
+      "topicId": "1.11",
+      "kind": "mcq",
+      "stem": "Let $f(x)=x^2+1$ for $x\ne2$, with $f(2)=9$. At $x=2$, which pair compares the nearby limit with the assigned value?",
+      "options": [
+        {
+          "key": "A",
+          "text": "limit 5; value 9; discontinuous",
+          "rationale": "Correct: The polynomial approaches $2^2+1=5$ while $f(2)=9$; because these differ, continuity fails."
+        },
+        {
+          "key": "B",
+          "text": "limit 9; value 9; continuous",
+          "rationale": "Not quite: This replaces the nearby polynomial limit with the isolated assigned value."
+        },
+        {
+          "key": "C",
+          "text": "limit 5; value 5; continuous",
+          "rationale": "Not quite: This incorrectly assigns the limiting value to $f(2)$."
+        },
+        {
+          "key": "D",
+          "text": "limit 4; value 9; discontinuous",
+          "rationale": "Not quite: This drops the $+1$ when evaluating the nearby polynomial."
+        }
+      ],
+      "answer": "A",
+      "difficulty": 1,
+      "source": "generated",
+      "calculator": "none"
+    },
+    {
+      "id": "calculus-bc-1.11-q06",
+      "topicId": "1.11",
+      "kind": "mcq",
+      "stem": "A rational function is $R(x)=(x^2-9)/(x-3)$ for $x\ne3$ and $R(3)=6$. Which triple verifies continuity at $3$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "value 0; limit 6; discontinuous",
+          "rationale": "Not quite: Zero is the uncancelled numerator at 3, not the assigned function value."
+        },
+        {
+          "key": "B",
+          "text": "value 6; limit 0; discontinuous",
+          "rationale": "Not quite: The original form is $0/0$; cancellation shows the limit is 6."
+        },
+        {
+          "key": "C",
+          "text": "value 6; limit 6; continuous",
+          "rationale": "Correct: For nearby $x$, cancellation yields $R(x)=x+3$, whose limit is $6$; the assigned value is also $6$."
+        },
+        {
+          "key": "D",
+          "text": "value 3; limit 6; discontinuous",
+          "rationale": "Not quite: 3 is the approach input, not the assigned value 6."
+        }
+      ],
+      "answer": "C",
+      "difficulty": 2,
+      "source": "generated",
+      "calculator": "none"
+    },
+    {
+      "id": "calculus-bc-1.11-q08",
+      "topicId": "1.11",
+      "kind": "mcq",
+      "stem": "For $x\ne0$, set $W(x)=\\sin x/x$ and define $W(0)=2$. Which limiting and assigned values govern continuity at zero?",
+      "options": [
+        {
+          "key": "A",
+          "text": "limit 2; value 2; continuous",
+          "rationale": "Not quite: This substitutes the assigned value for the nearby limit."
+        },
+        {
+          "key": "B",
+          "text": "limit 0; value 2; discontinuous",
+          "rationale": "Not quite: The numerator and denominator both vanish, but their quotient tends to $1$."
+        },
+        {
+          "key": "C",
+          "text": "limit 1; value 1; continuous",
+          "rationale": "Not quite: This silently redefines the assigned value from $2$ to $1$."
+        },
+        {
+          "key": "D",
+          "text": "limit 1; value 2; discontinuous",
+          "rationale": "Correct: The standard trigonometric limit gives $\\sin x/x\\to1$; the assigned value is $2$, so equality fails."
+        }
+      ],
+      "answer": "D",
+      "difficulty": 3,
+      "source": "generated",
+      "calculator": "none"
+    }
+  ],
+  "controlCharacterQuestion": {
+    "id": "calculus-bc-6.9-q07",
+    "topicId": "6.9",
+    "kind": "mcq",
+    "stem": "Evaluate $\\int x^{2}(x^{3}+1)^{4}\\,dx$.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$(x^{3}+1)^{5}/5+C$",
+        "rationale": "Not quite: The substitution differential contributes a factor of $1/3$."
+      },
+      {
+        "key": "B",
+        "text": "$3(x^{3}+1)^{5}/5+C$",
+        "rationale": "Not quite: The relation $x^{2}\\,dx=du/3$ requires division by $3$."
+      },
+      {
+        "key": "C",
+        "text": "$(x^{3}+1)^{5}/15+C$",
+        "rationale": "Correct: $u=x^{3}+1$ gives $du=3x^{2}\\,dx$, so the integral is $\frac{1}{3}u^{5}/5$."
+      },
+      {
+        "key": "D",
+        "text": "$(x^{3}+1)^{3}/3+C$",
+        "rationale": "Not quite: The power rule raises the outer exponent from $4$ to $5$."
+      }
+    ],
+    "answer": "C",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "none"
+  },
+  "normalMultiParagraphFrq": {
+    "id": "calculus-bc-frq-negative",
+    "kind": "frq",
+    "prompt": "Part (a) evaluates $f(1)$.\n\nPart (b) compares $f(2)$ with that result.\n\nThe two groups each paid $12 and $15 in total."
   }
 }

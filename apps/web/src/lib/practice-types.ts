@@ -12,11 +12,14 @@ type BaseItem = {
   id: string;
   stem: string;
   difficulty: number;
-  stimulus?: { title: string; body: string };
+  stimulus?: { title: string; body: string; note?: string };
 };
 
 export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[] };
-export type FrqItemData = BaseItem & { kind: 'frq' };
+export type FrqItemData = BaseItem & {
+  kind: 'frq';
+  frqLabel: string;
+};
 export type PracticeQuestion = McqItemData | FrqItemData;
 
 export type McqAnswerOutcome = { kind: 'mcq'; correct: boolean };

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateAxeSummaries, type AxeSummary } from './axe-summary';
+import {
+  aggregateAxeSummaries,
+  AxeSummaryListSchema,
+  type AxeSummary,
+} from './axe-summary';
 
 describe('aggregateAxeSummaries', () => {
   it('merges isolated test files by project and state', () => {
@@ -26,5 +30,13 @@ describe('aggregateAxeSummaries', () => {
         [mobileReport, desktop],
       ]),
     ).toEqual([desktop, desktopSavedPractice, mobileReport]);
+  });
+});
+
+describe('AxeSummaryListSchema', () => {
+  it('rejects incomplete per-test axe summaries', () => {
+    expect(() =>
+      AxeSummaryListSchema.parse([{ project: 'desktop' }]),
+    ).toThrow();
   });
 });

@@ -13,6 +13,31 @@ export function devMockCount(
   return count > 0 ? Math.min(count, maximum) : normal;
 }
 
+export function devMockFirstQuestionId(
+  request: Request,
+  pool: { id: string }[],
+): string | undefined {
+  if (process.env.NODE_ENV === 'production') return undefined;
+  const requested = request.headers.get('x-ayc-dev-mock-first-question');
+  return requested && pool.some((question) => question.id === requested)
+    ? requested
+    : undefined;
+}
+
+export function putMockQuestionFirst<T extends { id: string }>(
+  questions: T[],
+  requestedId: string | undefined,
+  pool: T[],
+): T[] {
+  if (!requestedId) return questions;
+  const requested = pool.find((question) => question.id === requestedId);
+  if (!requested || questions.length === 0) return questions;
+  return [
+    requested,
+    ...questions.filter((question) => question.id !== requestedId),
+  ].slice(0, questions.length);
+}
+
 export async function loadMockBank(courseSlug: string) {
   const course = await getCourse(courseSlug);
   if (!course) return undefined;

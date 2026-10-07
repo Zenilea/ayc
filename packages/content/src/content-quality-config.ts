@@ -52,15 +52,13 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   rationaleOpener: { maximumShare: 0.01, words: 3 },
   frameSkeleton: { minimumDocumentShare: 0.02, minimumDocuments: 2 },
   optionRationaleFrame: { minimumFrameTokens: 5, minimumQuestions: 3 },
-  rationalePhrase: { words: 5, minimumQuestions: 8, minimumRealWords: 4 },
+  rationalePhrase: { words: 4, minimumQuestions: 8, minimumRealWords: 3 },
   noteOpening: { maximumShare: 0.1, minimumNotes: 10 },
   noteSimilarity: { minimumRealWords: 4 },
   noteCorrection: { minimumJaccard: 0.5 },
   slotIntent: {
     maximumStimulusSets: 4,
-  },
-  stringWhitespace: {
-    forbiddenControlCharacters: '\t\f\b',
+    minimumFrameSimilarity: 0.55,
   },
   mathLostBackslash: {
     minimumLetterRunLength: 2,
@@ -126,7 +124,10 @@ export type ContentQualityRule =
   | 'note-case'
   | 'header-paste'
   | 'criterion-frame'
-  | 'math-markup';
+  | 'math-markup'
+  | 'mcq-stem-form'
+  | 'mcq-option-form'
+  | 'rationale-arithmetic';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;

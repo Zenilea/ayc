@@ -30,6 +30,8 @@ import {
   formatCriterionResult,
   formatPointScore,
 } from '@/lib/frq-format';
+import { frqDisplayLabel } from '@/lib/frq-label';
+import { mockFrqAnswerStatus } from '@ayc/db';
 
 export const dynamic = 'force-dynamic';
 export default async function MockExamReportPage({
@@ -265,12 +267,24 @@ export default async function MockExamReportPage({
                 : 'MCQ-only estimate until grading is complete'}
           </p>
           <ol className="space-y-4">
-            {frqRows.map(({ questionId, question, grade }, index) => (
+            {frqRows.map(({ questionId, question, grade }) => (
               <li
                 key={questionId}
                 className="rounded-panel border border-line bg-paper p-5"
               >
-                <h3 className="font-semibold">FRQ {index + 1}</h3>
+                <h3 className="font-semibold">
+                  {frqDisplayLabel(
+                    question?.kind === 'frq' ? question.frqType : undefined,
+                    question?.kind === 'frq'
+                      ? question.rubric.reduce(
+                          (sum, criterion) => sum + criterion.points,
+                          0,
+                        )
+                      : grade?.status === 'graded'
+                        ? grade.max
+                        : 0,
+                  )}
+                </h3>
                 {question && (
                   <div className="mt-2">
                     <QuestionStem stem={question.stem} />
@@ -295,10 +309,9 @@ export default async function MockExamReportPage({
                           criterion.max,
                         );
                         const feedback = criterionFeedbackForAnswer(
-                          grade.answerStatus ??
-                            (exam.frqAnswers[questionId]?.trim()
-                              ? 'submitted'
-                              : 'unanswered'),
+                          mockFrqAnswerStatus(
+                            exam.frqAnswers[questionId] ?? '',
+                          ),
                           criterion.feedback,
                         );
                         return (

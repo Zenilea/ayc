@@ -24,7 +24,6 @@ export type FrqMockGrade =
       max: number;
       summary: string;
       model: string;
-      answerStatus?: 'unanswered';
     }
   | { status: 'failed'; error: string };
 export type FrqMockGradeResult = Exclude<FrqMockGrade, { status: 'pending' }>;
