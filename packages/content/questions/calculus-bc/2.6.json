@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$y=10x+1$",
-        "rationale": "Correct: $s(1)=11$ and $s'(1)=12-2=10$, giving $y-11=10(x-1)$, or $y=10x+1$."
+        "rationale": "Correct: $s(1)=11$ and $s'(1)=12-2=10$, so the tangent through $(1,11)$ is $y-11=10(x-1)$, or $y=10x+1$."
       },
       {
         "key": "B",
         "text": "$y=11x$",
-        "rationale": "Not quite: This uses the point height 11 as the slope and draws a line through the origin rather than using slope 10 and point $(1,11)$."
+        "rationale": "Not quite: This uses the point height 11 as the slope instead of the derivative 10, then draws the line through the origin."
       },
       {
         "key": "C",
         "text": "$y=-2x+13$",
-        "rationale": "Not quite: Omitting the derivative contribution from $4x^3$ leaves slope $-2$; through $(1,11)$ that line is $y=-2x+13$."
+        "rationale": "Not quite: Omitting the derivative contribution from $4x^3$ gives slope $-2$; the tangent slope is 10."
       },
       {
         "key": "D",
         "text": "$y=10x+11$",
-        "rationale": "Not quite: This uses the correct slope but the line does not pass through $(1,11)$."
+        "rationale": "Not quite: This treats the point height 11 as the y-intercept; using $(1,11)$ with slope 10 gives intercept 1."
       }
     ],
     "answer": "A",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-2.6-q09",
     "topicId": "2.6",
     "kind": "frq",
-    "stem": "A cost model is $A(x)=2x^4-3x^2+5x-1$, where $x$ is production level. (a) Find the marginal-cost function. (b) Evaluate marginal cost at $x=1$. (c) Explain why the fixed term $-1$ changes the cost level but not marginal cost.",
+    "stem": "A cost model is $A(x)=2x^4-3x^2+5x+120$, where $x$ is production level and 120 is a fixed setup cost. (a) Find the marginal-cost function. (b) Evaluate marginal cost at $x=1$. (c) Explain why the fixed setup cost changes total cost but not marginal cost.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds $A'(x)=8x^3-6x+5$ by differentiating each term.",
         "scoringNotes": {
           "acceptable": [
-            "The power terms give $8x^3-6x$, the linear term gives 5, and the constant differentiates to zero."
+            "Differentiating gives $8x^3-6x+5$; the fixed setup amount differentiates to zero."
           ],
           "unacceptable": [
-            "The derivative is $8x^3-6x+5-1$."
+            "The derivative includes the setup charge as an extra constant term."
           ]
         }
       },
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that the fixed term $-1$ shifts cost values but does not change marginal cost.",
+        "criterion": "Explains that the fixed setup cost shifts every total-cost value by 120 but cancels from cost differences, so it contributes zero to marginal cost.",
         "scoringNotes": {
           "acceptable": [
-            "Removing the constant raises every modeled cost by one, while differences between nearby costs stay unchanged."
+            "The $120$ is added to every production level, so it cancels when comparing nearby costs and has derivative zero."
           ],
           "unacceptable": [
-            "The derivative includes the constant term $-1$."
+            "The setup charge adds 120 to the marginal cost per additional unit."
           ]
         }
       }

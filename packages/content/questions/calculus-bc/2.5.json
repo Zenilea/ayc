@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$y=14x-5$",
-        "rationale": "Correct: $f(1)=9$ and $f'(1)=14$, so $y-9=14(x-1)$, or $y=14x-5$."
+        "rationale": "Correct: Since $f(1)=9$ and $f'(1)=14$, point-slope form gives $y-9=14(x-1)$, or $y=14x-5$."
       },
       {
         "key": "B",
         "text": "$y=9x$",
-        "rationale": "Not quite: This uses the point height 9 as the slope and forces the line through the origin instead of using derivative 14 and point $(1,9)$."
+        "rationale": "Not quite: This uses the point height 9 as the slope and also forces the tangent through the origin."
       },
       {
         "key": "C",
         "text": "$y=14x+9$",
-        "rationale": "Not quite: This uses the correct slope but treats the point height 9 as the vertical intercept."
+        "rationale": "Not quite: This uses the correct slope but uses the point height 9 directly as the vertical intercept; substituting $(1,9)$ gives intercept $-5$."
       },
       {
         "key": "D",
-        "text": "$y=0$",
-        "rationale": "Not quite: A horizontal line has slope 0, while the derivative at 1 is 14."
+        "text": "$y=9$",
+        "rationale": "Not quite: This uses the point height as a constant horizontal line and ignores the nonzero tangent slope 14."
       }
     ],
     "answer": "A",
@@ -311,13 +311,13 @@
       },
       {
         "points": 1,
-        "criterion": "Finds the exact value $f(-0.9)=2.8461$ and explains that the local tangent approximation is close but not exact.",
+        "criterion": "Finds the exact value $f(-0.9)=2.8461$ and explains that the tangent estimate is lower because the graph is concave up near $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The exact value is $0.9^4-0.9^2+3=2.8461$, slightly above the tangent estimate 2.8."
+            "The exact value is $2.8461$, above the tangent estimate $2.8$; the positive second derivative near $-1$ makes the curve bend above its tangent."
           ],
           "unacceptable": [
-            "The estimate and exact value are both 2.8."
+            "The values differ because the tangent estimate is close but not exact."
           ]
         }
       }
@@ -329,7 +329,7 @@
     "id": "calculus-bc-2.5-q10",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "A path profile is $P(x)=x^4-4x^2$. (a) Find the slope function. (b) Evaluate the slope at $x=1$. (c) Find all inputs where the path has a horizontal tangent. (d) Explain what the zero slope means at those inputs.",
+    "stem": "A path has profile $P(x)=x^4-4x^2$. (a) Find the slope function. (b) Find the slope at $x=1$. (c) Determine every input where the path has a horizontal tangent. (d) At the positive horizontal-tangent input, classify the point as a local maximum, local minimum, or neither, and justify your classification.",
     "rubric": [
       {
         "points": 1,
@@ -369,13 +369,13 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that at each listed input the tangent is horizontal because the instantaneous slope is zero.",
+        "criterion": "Classifies the point at $x=\\sqrt2$ as a local minimum using the sign change of $P'(x)$ from negative to positive.",
         "scoringNotes": {
           "acceptable": [
-            "A zero instantaneous slope means the tangent line is horizontal at each listed input."
+            "The slope changes from negative to positive as $x$ passes through $\\sqrt2$, so the path decreases then increases and has a local minimum there."
           ],
           "unacceptable": [
-            "The path height is zero at each horizontal tangent."
+            "The tangent is horizontal because its instantaneous slope is zero."
           ]
         }
       }

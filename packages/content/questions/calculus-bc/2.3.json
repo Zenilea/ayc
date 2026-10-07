@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab table records 20 units at input 2, 24 units at input 3, and 26 units at input 4. What do the two one-unit rates show about the full-interval average rate?",
+    "stem": "A lab records $20$, $24$, and $26$ units at inputs 2, 3, and 4. What is the average rate over inputs 2 to 4, and how do the two unit-interval changes produce it?",
     "options": [
       {
         "key": "A",
-        "text": "The rates are 4 and 2; their mean is 3 units per input unit over the full interval.",
-        "rationale": "Correct: The subinterval rates are $(24-20)=4$ and $(26-24)=2$; equal widths make the full rate their mean, 3."
+        "text": "The interval changes are 4 and 2, giving an overall rate of 3 units per input unit.",
+        "rationale": "Correct: The total change is $26-20=6$ over 2 input units, so the overall rate is 3; the equal-width interval rates 4 and 2 average to 3."
       },
       {
         "key": "B",
-        "text": "The rates are 4 and 2; the full-interval rate is 6 units per input unit.",
-        "rationale": "Not quite: Six is the total output change; the input changes by two units over the full interval."
+        "text": "The interval changes are 4 and 2, giving an overall rate of 6 units per input unit.",
+        "rationale": "Not quite: Six is the total output change, but dividing by the 2-unit input change gives an average rate of 3."
       },
       {
         "key": "C",
-        "text": "The rates are 3 and 3; the full-interval rate is 3 units per input unit.",
-        "rationale": "Not quite: The middle reading gives a first change of 4 and a second change of 2 over equal input intervals."
+        "text": "The interval changes are 3 and 3, giving an overall rate of 3 units per input unit.",
+        "rationale": "Not quite: The recorded changes are $24-20=4$ and $26-24=2$, not 3 and 3."
       },
       {
         "key": "D",
-        "text": "The rates are 4 and 2; the full-interval rate is 2 units per input unit.",
-        "rationale": "Not quite: This uses only the later interval’s rate; the full interval averages both one-unit changes."
+        "text": "The interval changes are 4 and 2, giving an overall rate of 2 units per input unit.",
+        "rationale": "Not quite: This reports only the later one-unit rate; over the full two-unit interval the average is $(26-20)/2=3$."
       }
     ],
     "answer": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-2.3-q06",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. What forward-difference estimate does it give for $g\\prime(1)$?",
+    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. What forward-difference estimate does it give for $g'(1)$?",
     "options": [
       {
         "key": "A",
@@ -290,10 +290,10 @@
         "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and notes the forward rate exceeds the backward rate.",
         "scoringNotes": {
           "acceptable": [
-            "The central estimate is $11/2=5.5$, between rates 5 and 6, with a larger rate after time 2."
+            "The two secant rates are 5 before time 2 and 6 after it, so their centered estimate is 5.5 and the later secant is steeper."
           ],
           "unacceptable": [
-            "The mean of the concentrations 3, 8, and 14 is the rate, $25/3$."
+            "Averaging the three concentration readings gives $25/3$, which is the rate at time 2."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Explains that finite secants over intervals do not determine the instantaneous rate at exactly $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Each secant uses a nonzero time interval, so its slope can differ from the rate at the instant."
+            "The symmetric slope uses data at times 1 and 3, so it averages behavior across an interval instead of measuring the change at exactly time 2."
           ],
           "unacceptable": [
-            "The symmetric secant gives the exact instantaneous rate."
+            "The central estimate is 5.5 because the two side rates are 5 and 6."
           ]
         }
       }

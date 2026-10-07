@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The two one-sided slopes are both $2$, so the derivative is $2$.",
-        "rationale": "Not quite: The right branch $x+4$ has slope 1, so the slopes are not both 2."
+        "text": "The left and right slopes are both 2, so the derivative at 1 is 2.",
+        "rationale": "Not quite: The left branch has slope 2, but the right branch has slope 1."
       },
       {
         "key": "B",
-        "text": "The two one-sided slopes are both $1$, so the derivative is $1$.",
-        "rationale": "Not quite: The left branch $2x+3$ has slope 2, so the slopes are not both 1."
+        "text": "The left and right slopes are both 1, so the derivative at 1 is 1.",
+        "rationale": "Not quite: The right branch has slope 1, but the left branch has slope 2."
       },
       {
         "key": "C",
-        "text": "The one-sided slopes are $2$ and $1$, so the derivative is their average, $3/2$.",
-        "rationale": "Not quite: Averaging unequal one-sided slopes does not create a derivative at the join."
+        "text": "The one-sided slopes are 2 and 1, so their average is the derivative, $3/2$.",
+        "rationale": "Not quite: Unequal one-sided difference-quotient limits cannot be averaged to define a derivative."
       },
       {
         "key": "D",
-        "text": "The left slope is $2$ and the right slope is $1$, so the derivative does not exist.",
-        "rationale": "Correct: The one-sided difference quotients approach different values, 2 and 1."
+        "text": "The one-sided slopes are 2 and 1, so the derivative at 1 does not exist.",
+        "rationale": "Correct: The left and right difference quotients approach 2 and 1, respectively, so there is no common derivative at the join."
       }
     ],
     "answer": "D",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Both one-sided quotient limits approach $1$, which gives derivative $f'(0)=1$.",
-        "rationale": "Not quite: For negative $h$, $|h|/h=-1$, so the left quotient approaches $-1$."
+        "text": "The left quotient tends to $0$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
+        "rationale": "Not quite: For $h<0$, $|h|/h=-1$ and $h^2/h\\too0$, so the left quotient tends to $-1$, not 0."
       },
       {
         "key": "B",
-        "text": "Both one-sided quotient limits approach $-1$, which gives derivative $f'(0)=-1$.",
-        "rationale": "Not quite: For positive $h$, $|h|/h=1$, so the right quotient approaches 1."
+        "text": "The left quotient tends to $1$ and the right quotient tends to $1$, so $f'(0)=1$.",
+        "rationale": "Not quite: For $h<0$, the absolute-value term contributes $-1$, so the left quotient does not tend to 1."
       },
       {
         "key": "C",
-        "text": "The left quotient approaches $-1$ and the right approaches $1$, so $f'(0)$ is undefined.",
-        "rationale": "Correct: Since $h^2/h$ approaches 0, the one-sided quotient limits come from $|h|/h$ and are $-1$ and 1."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
+        "rationale": "Correct: For negative $h$, the quotient tends to $-1$; for positive $h$, it tends to 1, so no two-sided derivative exists."
       },
       {
         "key": "D",
-        "text": "Both one-sided quotient limits approach $0$, which gives derivative $f'(0)=0$.",
-        "rationale": "Not quite: This drops the $|h|/h$ term, whose one-sided limits are $-1$ and 1."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $-1$, so $f'(0)=-1$.",
+        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\too0$, so the right quotient tends to 1."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-2.4-q07",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "The function $f(x)=|x|$ is continuous at 0. What do its one-sided difference quotients show about $f'(0)$?",
+    "stem": "A technician models a sensor cusp by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about the instantaneous rate at the cusp?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative at 0 does not exist because the left and right slopes differ.",
-        "rationale": "Correct: For $|x|$, the left and right difference quotients are $-1$ and 1, so they do not agree."
+        "text": "The derivative at 2 does not exist because the left and right slopes differ.",
+        "rationale": "Correct: The left and right difference quotients are $-1$ and 1, so there is no single derivative at input 2."
       },
       {
         "key": "B",
         "text": "The derivative exists and equals 0 because the graph has a minimum.",
-        "rationale": "Not quite: A minimum does not ensure a derivative; the one-sided slopes here are $-1$ and 1."
+        "rationale": "Not quite: A local minimum does not ensure differentiability; the side slopes here differ."
       },
       {
         "key": "C",
         "text": "The derivative exists and equals 1 because the right-hand branch has slope 1.",
-        "rationale": "Not quite: The left-hand slope is $-1$, so the derivative cannot equal the right-hand slope alone."
+        "rationale": "Not quite: The right-side slope alone is 1, but the left-side slope is $-1$."
       },
       {
         "key": "D",
         "text": "The derivative exists and equals $-1$ because the left-hand branch has slope $-1$.",
-        "rationale": "Not quite: The right-hand slope is 1, so the one-sided slopes do not agree."
+        "rationale": "Not quite: The left-side slope alone is $-1$, but the right-side slope is 1."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "At the join, $|{-1}+1|+2=2$, and nearby values approach 2 as well."
           ],
           "unacceptable": [
-            "At the corner, the derivative is 0."
+            "The nearby function values approach 2, so the corner itself has derivative 0."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Evaluates the left difference quotient limit as $-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $h<0$, $|h|=-h$, so $[f(-1+h)-f(-1)]/h=|h|/h=-1$."
+            "For a small negative increment $h$, the quotient is $|h|/h=-1$, giving the left-hand rate."
           ],
           "unacceptable": [
-            "The right quotient approaches $-1$."
+            "For positive increments the quotient is $|h|/h=-1$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the right difference quotient limit as $1$.",
         "scoringNotes": {
           "acceptable": [
-            "For $h>0$, $|h|=h$, so $[f(-1+h)-f(-1)]/h=|h|/h=1$."
+            "For a small positive increment $h$, the quotient is $|h|/h=1$, giving the right-hand rate."
           ],
           "unacceptable": [
-            "The left quotient approaches 1."
+            "For negative increments the quotient is $|h|/h=1$."
           ]
         }
       },
