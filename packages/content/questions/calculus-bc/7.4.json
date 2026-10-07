@@ -305,53 +305,65 @@
     "id": "calculus-bc-7.4-q10",
     "topicId": "7.4",
     "kind": "frq",
-    "stem": "A feedback system tracks signed deviation $y$ from a target, with positive and negative values representing opposite sides of the target. Its autonomous model is $\\frac{dy}{dt}=y^2-1$. A technician claims that any equilibrium is stable because the rate there is zero. (a) Find the negative equilibrium deviation. (b) Find the positive equilibrium deviation. (c) Classify $y=-1$ as stable or unstable using the signs of the rates at one state on each side, and state whether this supports the technician’s claim. (d) Classify $y=1$ in the same way and state whether this supports the technician’s claim.",
+    "stem": "A feedback system tracks signed deviation $y$ from a target and follows $\\frac{dy}{dt}=y^2-1$. A technician claims that any equilibrium is stable because the rate there is zero. (a) Find every equilibrium value. (b) Use the sign of $\\frac{dy}{dt}$ on each interval to classify each equilibrium. Explain why this makes the technician’s claim false. (c) For a system starting at $y(0)=0.5$, describe whether $y(t)$ increases or decreases and the value it approaches as $t$ increases. Then give the same description for $y(0)=1.2$, including whether the solution approaches an equilibrium.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds the negative equilibrium $y=-1$.",
+        "criterion": "(a) Finds both equilibrium values, $y=-1$ and $y=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $y^2-1=(y-1)(y+1)$ gives the negative equilibrium $y=-1$."
+            "Setting $\\frac{dy}{dt}=0$ gives $y^2-1=(y-1)(y+1)=0$, so the equilibria are $y=-1$ and $y=1$."
           ],
           "unacceptable": [
-            "Solving $y^2=1$, I take the principal square root and report $y=1$, leaving out the negative equilibrium."
+            "Taking the principal square root of $y^2=1$ gives $y=1$, so the only equilibrium is $y=1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds the positive equilibrium $y=1$.",
+        "criterion": "(b) Uses the signs on all three intervals to classify $y=-1$ as stable and $y=1$ as unstable.",
         "scoringNotes": {
           "acceptable": [
-            "From $(y-1)(y+1)=0$, the positive equilibrium is $y=1$."
+            "For $y<-1$, $y^2-1>0$; for $-1<y<1$, $y^2-1<0$; and for $y>1$, $y^2-1>0$. The arrows point toward $-1$ and away from $1$, so $-1$ is stable and $1$ is unstable."
           ],
           "unacceptable": [
-            "The system is at its target when its deviation is zero, so $y=0$ is the positive equilibrium."
+            "At $y=-0.9$, the rate is negative, so $y=-1$ is stable; at $y=1$, the rate is zero, so $y=1$ is stable too."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Classifies $y=-1$ as stable, with rates pointing toward it, and identifies this as consistent with the technician’s claim.",
+        "criterion": "(b) Refutes the technician’s claim by noting that $\\frac{dy}{dt}=0$ at both equilibria while $y=1$ is unstable.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=-1.1$, the rate is $0.21>0$; at $y=-0.9$, it is $-0.19<0$, so nearby states move toward $-1$. This equilibrium is stable, consistent with the technician’s claim."
+            "The rate is zero at both $y=-1$ and $y=1$, but the sign analysis shows that $y=1$ is unstable, so a zero rate at equilibrium does not guarantee stability."
           ],
           "unacceptable": [
-            "At $y=-1.1$ the rate is negative and at $y=-0.9$ it is positive, so nearby states move away."
+            "Since $\\frac{dy}{dt}=0$ at both equilibria, both are stable, which confirms the technician’s claim."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Classifies $y=1$ as unstable, with rates pointing away from it, and identifies this as refuting the technician’s claim.",
+        "criterion": "(c) For $y(0)=0.5$, states that the solution decreases toward $y=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=0.9$, the rate is $-0.19<0$; at $y=1.1$, it is $0.21>0$, so nearby states move away from $1$. This equilibrium is unstable, refuting the technician’s claim."
+            "Because $-1<0.5<1$, the rate is negative and the solution decreases toward $y=-1$; it cannot cross that equilibrium."
           ],
           "unacceptable": [
-            "At $y=1$, the rate is 0, so the equilibrium is stable because its value does not change."
+            "Since $0.5$ is closer to $1$ than to $-1$, the solution decreases toward $y=1$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) For $y(0)=1.2$, states that the solution increases away from $y=1$ and does not approach an equilibrium.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $y=1.2$, the rate is $1.2^2-1=0.44>0$, so the solution increases away from $y=1$ and grows without bound in finite time rather than approaching an equilibrium."
+          ],
+          "unacceptable": [
+            "The rate at $y=1.2$ is positive, so the solution increases toward the stable equilibrium $y=1$."
           ]
         }
       }
