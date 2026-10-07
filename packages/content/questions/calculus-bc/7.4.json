@@ -305,17 +305,17 @@
     "id": "calculus-bc-7.4-q10",
     "topicId": "7.4",
     "kind": "frq",
-    "stem": "A model state follows the autonomous differential equation $\\frac{dy}{dt}=y^2-1$. (a) Find the negative equilibrium. (b) Find the positive equilibrium. (c) Classify $y=-1$ as stable or unstable using the signs of the rates at one state on each side. (d) Classify $y=1$ as stable or unstable using the signs of the rates at one state on each side.",
+    "stem": "A feedback system tracks signed deviation $y$ from a target, with positive and negative values representing opposite sides of the target. Its autonomous model is $\\frac{dy}{dt}=y^2-1$. A technician claims that any equilibrium is stable because the rate there is zero. (a) Find both equilibrium deviations. (b) Classify each equilibrium as stable or unstable by checking the rate at one state on each side, and use the sign evidence to evaluate the technician’s claim.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds the negative equilibrium $y=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $y^2-1=(y-1)(y+1)$ and setting $y+1=0$ gives $y=-1$."
+            "Factoring $y^2-1=(y-1)(y+1)$ gives the negative equilibrium $y=-1$."
           ],
           "unacceptable": [
-            "Taking only the positive square root of $y^2=1$ gives $y=1$, so I report no negative equilibrium."
+            "Solving $y^2=1$, I take the principal square root and report $y=1$, leaving out the negative equilibrium."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(b) Finds the positive equilibrium $y=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $y^2-1=(y-1)(y+1)$ and setting $y-1=0$ gives $y=1$."
+            "From $(y-1)(y+1)=0$, the positive equilibrium is $y=1$."
           ],
           "unacceptable": [
-            "For $y^2-1=0$, I calculate the discriminant as $0^2-4(1)(-1)=-4$ and find no real equilibria."
+            "The system is at its target when its deviation is zero, so $y=0$ is the positive equilibrium."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(c) Classifies $y=-1$ as stable, with rates pointing toward it on both sides.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=-1.1$, the rate is $0.21>0$; at $y=-0.9$, it is $-0.19<0$, so both directions point toward $-1$."
+            "At $y=-1.1$, the rate is $0.21>0$; at $y=-0.9$, it is $-0.19<0$, so nearby states move toward $-1$."
           ],
           "unacceptable": [
             "At $y=-1.1$ the rate is negative and at $y=-0.9$ it is positive, so nearby states move away."
@@ -348,7 +348,7 @@
         "criterion": "(d) Classifies $y=1$ as unstable, with rates pointing away from it on either side.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=0.9$, the rate is $-0.19<0$; at $y=1.1$, it is $0.21>0$, so both directions point away from 1."
+            "At $y=0.9$, the rate is $-0.19<0$; at $y=1.1$, it is $0.21>0$, so nearby states move away from $1$."
           ],
           "unacceptable": [
             "At $y=1$, the rate is 0, so the equilibrium is stable because its value does not change."
