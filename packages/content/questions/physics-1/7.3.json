@@ -34,7 +34,7 @@
     "id": "physics-1-7.3-q02",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "Two identical block-spring oscillators have the same spring constant and mass, but amplitudes of 0.05 m and 0.10 m. How do their periods compare?",
+    "stem": "Two spring oscillators have equal mass and spring stiffness, but one is released from twice the displacement. Which period comparison follows from the ideal model?",
     "options": [
       {
         "key": "A",
@@ -54,7 +54,7 @@
       {
         "key": "D",
         "text": "The period of the 0.10 m oscillator is four times as large.",
-        "rationale": "Not quite: The period is independent of amplitude."
+        "rationale": "This incorrectly squares the amplitude ratio; the ideal period equation contains no amplitude."
       }
     ],
     "answer": "A",
@@ -65,27 +65,27 @@
     "id": "physics-1-7.3-q03",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "What is the velocity of an object at either turning point of simple harmonic motion?",
+    "stem": "A camera tracks a block-spring oscillator at its greatest positive displacement, just before it reverses direction. What is the block’s velocity at that instant?",
     "options": [
       {
         "key": "A",
-        "text": "Its velocity is zero.",
-        "rationale": "Correct: At a turning point the object momentarily stops before reversing direction, so its velocity is zero."
+        "text": "Its velocity is zero at the turning point.",
+        "rationale": "Correct: The block is momentarily at rest before it reverses direction."
       },
       {
         "key": "B",
-        "text": "Its velocity equals its acceleration.",
-        "rationale": "Not quite: Velocity and acceleration have different units, and the velocity is zero there."
+        "text": "Its velocity equals its acceleration at the turning point.",
+        "rationale": "Velocity and acceleration have different units, and velocity is zero at the endpoint."
       },
       {
         "key": "C",
-        "text": "Its velocity points toward equilibrium and is constant.",
-        "rationale": "Not quite: Velocity changes continuously and is zero at a turning point."
+        "text": "Its velocity points toward equilibrium at a constant value.",
+        "rationale": "The block is momentarily at rest at the turning point before moving back."
       },
       {
         "key": "D",
-        "text": "Its velocity has its maximum magnitude.",
-        "rationale": "Not quite: The object’s speed is greatest at equilibrium, not at a turning point."
+        "text": "Its velocity has its maximum magnitude at the turning point.",
+        "rationale": "Speed is greatest at equilibrium, not at maximum displacement."
       }
     ],
     "answer": "A",
@@ -101,7 +101,7 @@
       {
         "key": "A",
         "text": "5.0 s",
-        "rationale": "Not quite: $5\\pi$ rad/s is the angular frequency, not a period measured in seconds."
+        "rationale": "This reads the coefficient 5 as a period; the angular frequency is $5\\pi\\,\\text{rad/s}$, so $T=2\\pi/(5\\pi)=0.40$ s."
       },
       {
         "key": "B",
@@ -127,7 +127,7 @@
     "id": "physics-1-7.3-q05",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "A 0.50 kg block oscillates on a spring with k = 50 N/m and amplitude 0.040 m. What is the maximum magnitude of its acceleration?",
+    "stem": "A $0.50\\,\\text{kg}$ block on a spring with $k=50\\,\\text{N/m}$ oscillates with amplitude $0.040\\,\\text{m}$. What is its maximum acceleration magnitude?",
     "options": [
       {
         "key": "A",
@@ -142,7 +142,7 @@
       {
         "key": "C",
         "text": "$0.040\\ \\text{m/s}^2$",
-        "rationale": "Not quite: This simply reuses the amplitude value."
+        "rationale": "Using $a=kx/m$ at $x=0.001\\,\\text{m}$ would give $0.10\\,\\text{m/s}^2$; $0.040$ simply copies the amplitude and is not an acceleration."
       },
       {
         "key": "D",
@@ -177,8 +177,8 @@
       },
       {
         "key": "D",
-        "text": "It moves at maximum speed in the negative direction, and its acceleration is zero.",
-        "rationale": "Correct: The slope of $x$ is steepest at the crossing, and $a=-(k/m)x=0$ at $x=0$."
+        "text": "Its velocity is greatest in the negative direction, and its acceleration is zero.",
+        "rationale": "Correct: The downward slope gives maximum negative velocity, while $a=-\\omega^2x=0$ at the zero crossing."
       }
     ],
     "answer": "D",
@@ -225,7 +225,7 @@
       {
         "key": "A",
         "text": "Oscillator 2 has twice the period and twice the maximum speed.",
-        "rationale": "Not quite: The period does not depend on amplitude."
+        "rationale": "A larger amplitude raises maximum speed but does not change the period when mass and spring are fixed."
       },
       {
         "key": "B",
@@ -239,8 +239,8 @@
       },
       {
         "key": "D",
-        "text": "Oscillator 2 has half the period and four times the maximum speed.",
-        "rationale": "Not quite: Neither factor is correct; period is unchanged and maximum speed doubles."
+        "text": "Oscillator 2 has the same period and twice oscillator 1’s maximum speed.",
+        "rationale": "This gets the speed factor right but incorrectly halves the period; amplitude does not enter the period."
       }
     ],
     "answer": "C",
@@ -260,9 +260,7 @@
           "acceptable": [
             "The coefficient gives the turning-point distance, $A=0.12\\,\\text{m}$."
           ],
-          "unacceptable": [
-            "$A=2.0\\,\\text{Hz}$."
-          ]
+          "unacceptable": "The amplitude is confused with the frequency listed in the equation."
         }
       },
       {
@@ -272,9 +270,7 @@
           "acceptable": [
             "$T=\\frac1f=\\frac1{2.0\\,\\text{Hz}}=0.50\\,\\text{s}$."
           ],
-          "unacceptable": [
-            "$T=(2.0\\,\\text{Hz})^2=4.0\\,\\text{s}$."
-          ]
+          "unacceptable": "The frequency is squared instead of taking its reciprocal for the period."
         }
       },
       {
@@ -284,9 +280,7 @@
           "acceptable": [
             "At $t=T/4$, phase is $\\pi/2$; $x=0$ and $a=-\\omega^2x=0$."
           ],
-          "unacceptable": [
-            "At $t=T/4$, phase is $\\pi$ and $x=-0.12\\,\\text{m}$."
-          ]
+          "unacceptable": "At one-quarter period, the oscillator is at its negative endpoint."
         }
       },
       {
@@ -296,9 +290,7 @@
           "acceptable": [
             "The center crossing has maximum speed, directed toward negative $x$."
           ],
-          "unacceptable": [
-            "$v=0$ at equilibrium."
-          ]
+          "unacceptable": "The block is assumed to be stopped at the center crossing."
         }
       }
     ],
@@ -309,54 +301,38 @@
     "id": "physics-1-7.3-q10",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "These positions describe one complete cycle, with no intervening turning points between the listed times: the oscillator is at $x=+0.080\\,\\text{m}$ at $t=0$, $x=0$ at $t=0.25\\,\\text{s}$, $x=-0.080\\,\\text{m}$ at $t=0.50\\,\\text{s}$, and returns to $x=+0.080\\,\\text{m}$ at $t=1.0\\,\\text{s}$. (a) Determine the amplitude, period, and frequency. (b) Use the listed positions to state the times in the first cycle when the oscillator is momentarily at rest. (c) Determine the velocity, including its direction, at $t=0.25\\,\\text{s}$ and the acceleration at that time.",
+    "stem": "A block oscillates on an ideal spring. Measurements from one trial are shown below; the position sensor uncertainty is $\\pm0.003\\,\\text{m}$ and time uncertainty is $\\pm0.01\\,\\text{s}$. Assume the motion is simple harmonic. (a) Estimate the amplitude, period, and frequency. (b) Identify the measured times when the block is momentarily at rest. (c) Estimate the velocity, including direction, at $t=0.24\\,\\text{s}$ and the acceleration at that time.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.00 | 0.079 |\n| 0.24 | 0.004 |\n| 0.51 | -0.077 |\n| 0.76 | -0.002 |\n| 1.02 | 0.081 |",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) $A=0.080\\,\\text{m}$, $T=1.0\\,\\text{s}$, and $f=1.0\\,\\text{Hz}$.",
         "scoringNotes": {
-          "acceptable": [
-            "$A=0.080\\,\\text{m}$; the return time is $T=1.0\\,\\text{s}$, so $f=1.0\\,\\text{Hz}$."
-          ],
-          "unacceptable": [
-            "The first zero crossing marks one full cycle, so the period is $0.25\\,\\text{s}$."
-          ]
+          "acceptable": "The largest measured displacement is about 0.08 m from equilibrium.",
+          "unacceptable": "The amplitude is taken as the total peak-to-peak distance."
         }
       },
       {
         "points": 1,
         "criterion": "(b) Velocity is zero at the turning points: $t=0$, $0.50\\,\\text{s}$, and $1.0\\,\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "$v(0)=v(0.50\\,\\text{s})=v(1.0\\,\\text{s})=0$."
-          ],
-          "unacceptable": [
-            "$v(0.25\\,\\text{s})=0$ at equilibrium."
-          ]
+          "acceptable": "Successive positive peaks are about 1.0 s apart, so frequency is near 1 Hz.",
+          "unacceptable": "The first center crossing is mistaken for a full cycle."
         }
       },
       {
         "points": 1,
         "criterion": "(c) $v_{max}=A(2\\pi f)=(0.080)(6.28)\\approx0.50\\,\\text{m/s}$ at $t=0.25\\,\\text{s}$, directed toward negative $x$.",
         "scoringNotes": {
-          "acceptable": [
-            "$v_{max}=A(2\\pi f)=(0.080)(2\\pi)(1.0)=0.503\\,\\text{m/s}$ toward negative $x$."
-          ],
-          "unacceptable": [
-            "The peak speed is $0.080\\,\\text{m/s}$ toward positive $x$."
-          ]
+          "acceptable": "At a peak or trough the block momentarily stops before reversing direction.",
+          "unacceptable": "The block is assigned zero speed at its center crossing."
         }
       },
       {
         "points": 1,
         "criterion": "(c) Acceleration is zero at $t=0.25\\,\\text{s}$ because $x=0$ there.",
         "scoringNotes": {
-          "acceptable": [
-            "At $x=0$, $a=-\\omega^2x=0$."
-          ],
-          "unacceptable": [
-            "$a=-\\omega^2A=-(2\\pi)^2(0.080)=-3.16\\,\\text{m/s}^2$ at the center."
-          ]
+          "acceptable": "Near the center, velocity is about 0.50 m/s toward negative x and acceleration is near zero.",
+          "unacceptable": "The acceleration is largest at the equilibrium crossing."
         }
       }
     ],
@@ -374,50 +350,98 @@
     "points": 8,
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Reasons qualitatively that doubling amplitude quadruples spring energy, so the maximum speed should double if mass is unchanged.",
+        "points": 1,
+        "criterion": "(a) States that doubling amplitude quadruples the spring potential energy at the endpoint.",
         "scoringNotes": {
           "acceptable": [
-            "$U_{new}/U_{old}=(2A)^2/A^2=4$; at fixed mass, peak speed doubles."
+            "Because spring energy depends on amplitude squared, doubling amplitude makes four times the energy."
           ],
           "unacceptable": [
-            "$U(0.20\\,\\text{m})/U(0.10\\,\\text{m})=2$."
+            "Doubling amplitude only doubles the endpoint spring energy."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Derives $\\frac12kA^2=\\frac12mv_{max}^2$ and $v_{max}=A\\sqrt{k/m}$.",
+        "points": 1,
+        "criterion": "(a) Connects the fourfold energy increase to a twofold maximum speed for unchanged mass.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac12kA^2=\\frac12mv_{max}^2$ gives $v_{max}=A\\sqrt{k/m}$."
+            "With fixed mass, four times kinetic energy corresponds to twice the maximum speed."
           ],
           "unacceptable": [
-            "$kA=mv$, so $v=kA/m$."
+            "Four times the energy makes the maximum speed four times greater."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Calculates $v_{max}=0.40$ m/s for 0.10 m and $0.80$ m/s for 0.20 m.",
+        "points": 1,
+        "criterion": "(b) Sets endpoint spring energy equal to equilibrium kinetic energy.",
         "scoringNotes": {
           "acceptable": [
-            "$\\sqrt{8.0/0.50}=4.0\\,\\text{s}^{-1}$; $v(0.10)=0.40\\,\\text{m/s}$ and $v(0.20)=0.80\\,\\text{m/s}$."
+            "At the endpoint and center, energy conservation gives $\\frac12kA^2=\\frac12mv_{max}^2$."
           ],
           "unacceptable": [
-            "$v(0.10)=0.10(8.0)=0.80\\,\\text{m/s}$."
+            "The endpoint spring energy is confused with linear momentum at the center."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Concludes the derived equation supports the claim: maximum speed doubles while maximum kinetic energy quadruples.",
+        "points": 1,
+        "criterion": "(b) Solves the energy equation for $v_{max}=A\\sqrt{k/m}$.",
         "scoringNotes": {
           "acceptable": [
-            "$v_{max}\\propto A$, so $2A$ doubles peak speed and quadruples $K_{max}$."
+            "Solving for speed gives amplitude times the square root of stiffness over mass."
           ],
           "unacceptable": [
-            "$K_{max,new}=2K_{max,old}$."
+            "I multiply stiffness by amplitude and divide by mass to get speed."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates the angular-frequency factor $\\sqrt{k/m}=4.0\\,\\text{s}^{-1}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The square root of 8.0 divided by 0.50 is 4.0 per second."
+          ],
+          "unacceptable": [
+            "The square root of 0.50 divided by 8.0 is used."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates $v_{max}=0.40\\,\\text{m/s}$ at $A=0.10\\,\\text{m}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At 0.10 m amplitude the maximum speed is 0.40 m/s."
+          ],
+          "unacceptable": [
+            "Multiplying by stiffness gives 0.80 m/s at 0.10 m."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates $v_{max}=0.80\\,\\text{m/s}$ at $A=0.20\\,\\text{m}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At 0.20 m amplitude the maximum speed is 0.80 m/s."
+          ],
+          "unacceptable": [
+            "The speed remains 0.40 m/s after the amplitude doubles."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that maximum kinetic energy quadruples when amplitude doubles, consistent with doubled maximum speed.",
+        "scoringNotes": {
+          "acceptable": [
+            "Twice the speed gives four times the maximum kinetic energy, supporting the claim."
+          ],
+          "unacceptable": [
+            "Maximum kinetic energy only doubles when amplitude doubles."
           ]
         }
       }

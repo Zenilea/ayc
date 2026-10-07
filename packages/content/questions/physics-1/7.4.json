@@ -3,27 +3,27 @@
     "id": "physics-1-7.4-q01",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "A block oscillates on a horizontal spring on a frictionless surface. What happens to the total mechanical energy of the block-spring system?",
+    "stem": "A cart oscillates on an ideal spring with no friction. During one cycle, how do the system’s kinetic and spring potential energies relate to its total mechanical energy?",
     "options": [
       {
         "key": "A",
-        "text": "The system gains mechanical energy whenever the block speeds up.",
-        "rationale": "Not quite: The kinetic energy gain is paid for by a loss of spring potential energy."
+        "text": "The system gains energy when the block speeds up.",
+        "rationale": "A gain in kinetic energy is balanced by a decrease in spring potential energy."
       },
       {
         "key": "B",
-        "text": "The system has zero mechanical energy whenever the block passes equilibrium.",
-        "rationale": "Not quite: At equilibrium it is all kinetic, not zero."
+        "text": "The system has no energy as the block passes equilibrium.",
+        "rationale": "At equilibrium, energy is kinetic and generally reaches its maximum value."
       },
       {
         "key": "C",
-        "text": "The system keeps the same total energy as kinetic and spring potential energy trade off.",
-        "rationale": "Correct: $E=K+U$ is constant when no dissipative forces act."
+        "text": "The system keeps total energy fixed as the two forms trade off.",
+        "rationale": "Correct: The two forms exchange while their sum remains constant without dissipation."
       },
       {
         "key": "D",
-        "text": "The system loses mechanical energy during each cycle despite the frictionless surface.",
-        "rationale": "Not quite: This happens only if friction or another dissipative force is present."
+        "text": "The system loses energy during every frictionless cycle.",
+        "rationale": "Energy loss would require friction or another dissipative interaction."
       }
     ],
     "answer": "C",
@@ -34,7 +34,7 @@
     "id": "physics-1-7.4-q02",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "A block oscillating on a horizontal spring passes through equilibrium. What is its kinetic energy at that instant?",
+    "stem": "A motion sensor shows a spring-mounted block crossing equilibrium, where the spring is momentarily at its relaxed length. How does its kinetic energy compare with its value elsewhere in the cycle?",
     "options": [
       {
         "key": "A",
@@ -65,7 +65,7 @@
     "id": "physics-1-7.4-q03",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "At a turning point of a block-spring oscillator, what is the spring potential energy?",
+    "stem": "A spring-mounted cart reaches its greatest displacement from equilibrium and reverses direction. What is the spring potential energy at that instant?",
     "options": [
       {
         "key": "A",
@@ -96,12 +96,12 @@
     "id": "physics-1-7.4-q04",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "A block-spring oscillator has k = 200 N/m and amplitude 0.10 m. What is its total mechanical energy?",
+    "stem": "A spring with stiffness $200\\,\\text{N/m}$ is compressed $0.10\\,\\text{m}$ and released on a frictionless track. What total mechanical energy does the block-spring system have?",
     "options": [
       {
         "key": "A",
         "text": "20 J",
-        "rationale": "Not quite: This is $kA$ with no square on the amplitude and no $\\tfrac12$ factor; check the units."
+        "rationale": "This uses $kA$ without squaring displacement, which has units of force times length only if displacement is included; the correct energy is $\\tfrac12kA^2$."
       },
       {
         "key": "B",
@@ -260,9 +260,7 @@
           "acceptable": [
             "At the turning point the stretched spring stores $2.0\\,\\text{J}$ of mechanical energy."
           ],
-          "unacceptable": [
-            "The total spring energy is $0.020\\,\\text{J}$."
-          ]
+          "unacceptable": "Leaving out the one-half factor gives an energy twice the correct value."
         }
       },
       {
@@ -272,9 +270,7 @@
           "acceptable": [
             "At the center the block has $2.0\\,\\text{J}$ of kinetic energy, giving $v_{max}=3.16\\,\\text{m/s}$, about 3.2."
           ],
-          "unacceptable": [
-            "The speed at equilibrium is $2.24\\,\\text{m/s}$."
-          ]
+          "unacceptable": "Using a guessed speed does not follow from the stated energy and mass."
         }
       },
       {
@@ -284,9 +280,7 @@
           "acceptable": [
             "At $x=0.10\\,\\text{m}$, $0.50\\,\\text{J}$ remains in the spring and $1.5\\,\\text{J}$ is kinetic."
           ],
-          "unacceptable": [
-            "The kinetic energy at $x=0.10\\,\\text{m}$ is $2.5\\,\\text{J}$."
-          ]
+          "unacceptable": "Adding spring and kinetic energies instead of conserving their sum gives too much."
         }
       },
       {
@@ -296,9 +290,7 @@
           "acceptable": [
             "At equilibrium the spring energy is zero, leaving the full 2.0 J as kinetic energy."
           ],
-          "unacceptable": [
-            "The block is fastest at an endpoint because its displacement is greatest."
-          ]
+          "unacceptable": "The endpoint is treated as fastest because its displacement is largest."
         }
       }
     ],
@@ -315,48 +307,32 @@
         "points": 1,
         "criterion": "(a) $E=\\tfrac12(50)(0.20)^2=1.0\\,\\text{J}$; at equilibrium $U=0$, so $K=1.0\\,\\text{J}$ and is maximal.",
         "scoringNotes": {
-          "acceptable": [
-            "The block sweeps through the center with $1.0\\,\\text{J}$ of motion energy."
-          ],
-          "unacceptable": [
-            "There is no mechanical energy left when the spring passes through its relaxed length."
-          ]
+          "acceptable": "At the relaxed center, energy is kinetic and equals the system’s 1.0 J total.",
+          "unacceptable": "The block has no energy when the spring reaches its relaxed length."
         }
       },
       {
         "points": 1,
         "criterion": "(a) Total energy is $K+U$ and remains constant.",
         "scoringNotes": {
-          "acceptable": [
-            "$K+U=1.0\\,\\text{J}$ throughout the oscillation."
-          ],
-          "unacceptable": [
-            "At equilibrium, the total mechanical energy is zero."
-          ]
+          "acceptable": "The total energy stays 1.0 J while the two forms exchange during motion.",
+          "unacceptable": "The system loses energy whenever the spring potential energy changes."
         }
       },
       {
         "points": 1,
         "criterion": "(b) At $x=\\pm A$, $K=0$ and $U=1.0\\,\\text{J}$ (maximum).",
         "scoringNotes": {
-          "acceptable": [
-            "The block reverses direction at either endpoint; all $1.0\\,\\text{J}$ is stored in the stretched spring."
-          ],
-          "unacceptable": [
-            "At either end of the path, the block still moves with $1.0\\,\\text{J}$ of kinetic energy."
-          ]
+          "acceptable": "At either endpoint, speed is zero and the spring stores all 1.0 J.",
+          "unacceptable": "At an endpoint, the block has its greatest kinetic energy."
         }
       },
       {
         "points": 1,
         "criterion": "(c) Sets $U=E/2=0.50$ J in $U=\\tfrac12kx^2$, giving the distance $|x|=A/\\sqrt2\\approx0.14$ m from equilibrium.",
         "scoringNotes": {
-          "acceptable": [
-            "$|x|=\\frac{0.20}{\\sqrt2}=0.141\\,\\text{m}$ when $U=K$."
-          ],
-          "unacceptable": [
-            "$|x|=A/2=0.10\\,\\text{m}$ when $U=K$."
-          ]
+          "acceptable": "Equal energy occurs at about 0.14 m from equilibrium.",
+          "unacceptable": "Equal energies occur at half the amplitude, or 0.10 m."
         }
       }
     ],
