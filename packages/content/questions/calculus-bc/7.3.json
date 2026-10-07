@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.3-q01",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "For y'=x-y, what slope is assigned at (2,1)? Report the slope value at the specified point or along the stated line.",
+    "stem": "For $y\\prime=x-y$, what slope does the differential equation assign at $(2,1)$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-7.3-q02",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "For y'=y(2-y), what slope appears along y=2? Report the slope value at the specified point or along the stated line.",
+    "stem": "For $y\\prime=y(2-y)$, what slope does the differential equation assign along the line $y=2$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.3-q03",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "At (0,-1), $y'=x^2+y$ gives what slope? Report the slope value at the specified point or along the stated line.",
+    "stem": "At $(0,-1)$, what slope does $y\\prime=x^2+y$ assign?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.3-q04",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "For y'=2x+1, what slope occurs at x=-2, for any y? Report the slope value at the specified point or along the stated line.",
+    "stem": "For $y\\prime=2x+1$, what slope is assigned at $x=-2$ for any value of $y$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.3-q05",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "At y=0, the field y'=y(x-1) has what slope? Report the slope value at the specified point or along the stated line.",
+    "stem": "What slope does $y\\prime=y(x-1)$ assign at points where $y=0$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.3-q06",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "For y'=x+y, what are slopes at (1,2), (1,-1), and (0,2)? Report the slope value at the specified point or along the stated line.",
+    "stem": "What slopes does $y\\prime=x+y$ assign at $(1,2)$, $(1,-1)$, and $(0,2)$, respectively?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.3-q07",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "For $y'=1-y^2,$ what slope is assigned when y=-2? Report the slope value at the specified point or along the stated line.",
+    "stem": "For $y\\prime=1-y^2$, what slope is assigned when $y=-2$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.3-q08",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "On what points are segments horizontal for y'=x+y? State the points in the plane where the field assigns zero slope.",
+    "stem": "At which points in the plane does the differential equation $y\\prime=x+y$ assign a zero slope?",
     "options": [
       {
         "key": "A",
@@ -315,7 +315,7 @@
             "Substitution into $y(2-y)$ at the four levels yields $-3,1,0,-3$."
           ],
           "unacceptable": [
-            "At $y=3$, $3(2-3)=-2$."
+            "At $y=3$, I calculate the slope as $3(2-3)=-2$."
           ]
         }
       },
@@ -361,7 +361,7 @@
             "At $(0,1)$, $x-y=-1$; moving 0.2 along that tangent gives $1-0.2=0.8$."
           ],
           "unacceptable": [
-            "At $(0,1)$, $x-y=1$."
+            "At $(0,1)$, I calculate the slope as $x-y=1$."
           ]
         }
       },
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Compares both estimates with the exact value $2/e$ and concludes the four-step estimate is closer.",
+        "points": 1,
+        "criterion": "(d) Gives the exact solution value $y(1)=2/e\\approx0.735759$.",
         "scoringNotes": {
           "acceptable": [
-            "The exact value is $2/e\\approx0.735759$, closer to 0.6328125 than to 0.5."
+            "The exact solution gives $y(1)=2/e\\approx0.735759$."
           ],
           "unacceptable": [
-            "The exact value at $x=1$ is $1/e$."
+            "Taking half the stated starting height gives $e^{-1}$ after one time unit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Compares the absolute errors of the two Euler estimates with $2/e$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The four-step estimate is closer because its distance from $2/e$ is smaller."
+          ],
+          "unacceptable": [
+            "The coarser calculation has the smaller error because each step uses the average slope."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes that the four-step estimate is closer to the exact value.",
+        "scoringNotes": {
+          "acceptable": [
+            "Of the two estimates, the four-step value is closer to $2/e$."
+          ],
+          "unacceptable": [
+            "A larger step size gives a better approximation because it covers more of the interval at once."
           ]
         }
       }

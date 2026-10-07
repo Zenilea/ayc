@@ -35,11 +35,11 @@
     "id": "calculus-bc-7.2-q02",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Test $y=x^2+1$ in y'=2x. Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "Does $y=x^2+1$ satisfy the differential equation $y\\prime=2x$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "It solves the equation for every real $x$.",
+        "text": "The derivative matches the right side for all inputs.",
         "rationale": "Correct: Its derivative is 2x, exactly the right side."
       },
       {
@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "$5e^(-2x)$",
-        "rationale": "Not quite: The derivative contributes a factor of -2, so $y'+y=-5e^(-2x),$ not 0."
+        "text": "$5e^{-2x}$",
+        "rationale": "Not quite: The derivative contributes a factor of -2, so $y'+y=-5e^{-2x},$ not 0."
       },
       {
         "key": "C",
-        "text": "$-5e^(-x)$",
-        "rationale": "Correct: For $y=-5e^(-x),$ $y'=5e^(-x),$ so $y'+y=5e^(-x)-5e^(-x)=0.$"
+        "text": "$-5e^{-x}$",
+        "rationale": "Correct: For $y=-5e^{-x},$ $y'=5e^{-x},$ so $y'+y=5e^{-x}-5e^{-x}=0.$"
       },
       {
         "key": "D",
@@ -131,16 +131,16 @@
     "id": "calculus-bc-7.2-q05",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For y'=xy, test $y=e^(x^2/2).$ Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "Does $y=e^{x^2/2}$ satisfy $y\\prime=xy$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "It fails because $y'=2xe^(x^2/2)$",
+        "text": "It fails because $y'=2xe^{x^2/2}$",
         "rationale": "Not quite: The chain rule gives $y\\prime=xe^{x^2/2}$ because the exponent derivative is $x$, not $2x$."
       },
       {
         "key": "B",
-        "text": "It fails because $xy=x^2e^(x^2/2)$",
+        "text": "It fails because $xy=x^2e^{x^2/2}$",
         "rationale": "Not quite: Substitution gives $y\\prime=xe^{x^2/2}$, whereas $xy=xe^{x^2/2}$; the extra x in the choice makes the two sides unequal."
       },
       {
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "text": "It solves because $y'=xe^(x^2/2)=xy$",
-        "rationale": "Correct: The chain rule gives y'=x $e^(x^2/2),$ matching xy."
+        "text": "It solves because $y'=xe^{x^2/2}=xy$",
+        "rationale": "Correct: The chain rule gives y'=x $e^{x^2/2},$ matching xy."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.2-q06",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "On x>0, does $y=x^3$ solve y'=3y/x? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "For $x>0$, does $y=x^3$ satisfy $y\\prime=3y/x$ for every $x$?",
     "options": [
       {
         "key": "A",
@@ -209,12 +209,12 @@
       },
       {
         "key": "C",
-        "text": "$Ce^(-x)-2$",
+        "text": "$Ce^{-x}-2$",
         "rationale": "Not quite: Differentiating the negative exponent contributes a negative factor, so this option has the wrong sign."
       },
       {
         "key": "D",
-        "text": "Cx-2",
+        "text": "$Cx-2$",
         "rationale": "Not quite: For $y=Cx-2$, $y\\prime=C$ while $y+2=Cx$, so the two sides differ for general $x$."
       }
     ],
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.2-q08",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For y'=2x, which pair are both solutions? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "Which pair of functions both satisfies the differential equation $y\\prime=2x$ for every real $x$?",
     "options": [
       {
         "key": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "For y'=2y-3, consider $y=Ce^(2x)+3/2.$ (a) Differentiate it, (b) simplify 2y-3, (c) determine for which C it solves the equation.",
+    "stem": "For $y\\prime=2y-3$, consider $y=Ce^{2x}+3/2$. (a) Differentiate the candidate. (b) Simplify $2y-3$. (c) Determine the values of $C$ for which it solves the equation.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Differentiating the exponential term gives $y\\prime=2Ce^{2x}$."
           ],
           "unacceptable": [
-            "$y\\prime=3Ce^{2x}$."
+            "Differentiating the candidate function gives $y\\prime=3Ce^{2x}$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Substitution into the right side gives $2y-3=2Ce^{2x}$."
           ],
           "unacceptable": [
-            "$2y-3=2Ce^{2x}+3$."
+            "Substituting the function gives $2y-3=2Ce^{2x}+3$."
           ]
         }
       },
@@ -305,7 +305,7 @@
     "id": "calculus-bc-7.2-q10",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A candidate for y'=x+y is $y=2e^x-x-1.$ (a) Find its derivative, (b) simplify x+y, (c) decide whether it solves the equation on R.",
+    "stem": "A candidate for $y\\prime=x+y$ is $y=2e^x-x-1$. (a) Find its derivative. (b) Simplify $x+y$. (c) Does the candidate solve the equation for every real $x$?",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "The derivative of the candidate is $2e^x-1$."
           ],
           "unacceptable": [
-            "$y\\prime=2e^x-2$."
+            "Differentiating the candidate function gives $y\\prime=2e^x-2$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Adding $x$ cancels the $-x$ term, leaving $x+y=2e^x-1$."
           ],
           "unacceptable": [
-            "$x+y=2e^x+x-1$."
+            "Adding the terms gives $x+y=2e^x+x-1$."
           ]
         }
       },

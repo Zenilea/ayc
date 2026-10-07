@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$500e^(0.2t)$",
-        "rationale": "Correct: Solving dP/dt=0.2P gives $P=P(0)e^(0.2t)=500e^(0.2t).$"
+        "text": "$500e^{0.2t}$",
+        "rationale": "Correct: Solving dP/dt=0.2P gives $P=P(0)e^{0.2t}=500e^{0.2t}.$"
       },
       {
         "key": "B",
-        "text": "500+0.2t",
+        "text": "$500+0.2t$",
         "rationale": "Not quite: 500+0.2t models linear growth, but the rate here is proportional to P."
       },
       {
         "key": "C",
-        "text": "$100e^(0.2t)$",
+        "text": "$100e^{0.2t}$",
         "rationale": "Not quite: Multiplying 500 by 0.2 gives initial value 100, so $100e^{0.2t}$ misses the stated 500 cells at $t=0$."
       },
       {
         "key": "D",
-        "text": "$500e^(-0.2t)$",
+        "text": "$500e^{-0.2t}$",
         "rationale": "Not quite: The positive constant 0.2 describes growth, so the exponent is $+0.2t$, not $-0.2t$."
       }
     ],
@@ -35,27 +35,27 @@
     "id": "calculus-bc-7.8-q02",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "A chemical amount follows dA/dt=-0.1A and A(0)=80. Find A(5).",
+    "stem": "A chemical sample has 80 mg initially and follows $dA/dt=-0.1A$, where $t$ is measured in hours. What amount does the model predict after 5 hours?",
     "options": [
       {
         "key": "A",
-        "text": "$80e^(0.5)$",
+        "text": "$80e^{0.5}$",
         "rationale": "Not quite: A positive exponent predicts growth to $80e^{0.5}\\approx132$ mg; the negative rate gives $80e^{-0.5}\\approx48.5$ mg."
       },
       {
         "key": "B",
-        "text": "79.5",
+        "text": "$80-0.1(5)$",
         "rationale": "Not quite: Subtracting $0.1(5)=0.5$ linearly gives 79.5 mg, but proportional decay is exponential."
       },
       {
         "key": "C",
-        "text": "$80e^(-5)$",
+        "text": "$80e^{-5}$",
         "rationale": "Not quite: Using exponent $-5$ omits the rate factor 0.1 and gives $80e^{-5}\\approx0.539$ mg."
       },
       {
         "key": "D",
-        "text": "$80e^(-0.5)$",
-        "rationale": "Correct: $A=80e^(-0.1t),$ so the exponent at t=5 is -0.5."
+        "text": "$80e^{-0.5}$",
+        "rationale": "Correct: $A=80e^{-0.1t},$ so the exponent at t=5 is -0.5."
       }
     ],
     "answer": "D",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "2/6",
-        "rationale": "Not quite: Dividing the fractional increase 1 by 6 gives $1/6$; exponential doubling requires $k=\\ln2/6\\approx0.1155$."
+        "text": "$2/6$",
+        "rationale": "Not quite: Using the final-to-initial ratio 2 as the additive increase gives $k=2/6$ per hour; the doubling factor must be logged before dividing by time."
       },
       {
         "key": "B",
-        "text": "6ln(2)",
-        "rationale": "Not quite: Multiplying by 6 gives $6\\ln2$; the elapsed time divides the logarithmic growth."
+        "text": "$6\\ln2$",
+        "rationale": "Not quite: Multiplying the doubling interval by $\\ln2$ gives $6\\ln2$; the elapsed time divides the logarithmic growth."
       },
       {
         "key": "C",
-        "text": "ln(2)/6",
-        "rationale": "Correct: The doubling relation $e^(6k)=2$ gives k=ln(2)/6."
+        "text": "$\\ln2/6$",
+        "rationale": "Correct: The doubling relation $e^{6k}=2$ gives $k=\\ln2/6$ per hour."
       },
       {
         "key": "D",
-        "text": "1/6",
-        "rationale": "Not quite: $1/6$ omits the logarithm; $e^{6k}=2$ gives $k=\\ln2/6$."
+        "text": "$1/6$",
+        "rationale": "Not quite: The value $1/6$ uses the fractional increase instead of taking its natural logarithm, so it does not give a doubling in six hours."
       }
     ],
     "answer": "C",
@@ -99,17 +99,17 @@
     "id": "calculus-bc-7.8-q04",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "For dA/dt=kA, a sample falls from 100 to 25 in 4 hours. Find k.",
+    "stem": "For $dA/dt=kA$, a sample decreases from 100 to 25 in 4 hours. What proportional rate constant $k$ fits this observed decrease?",
     "options": [
       {
         "key": "A",
-        "text": "ln(2)/2",
+        "text": "$\\ln(2)/2$",
         "rationale": "Not quite: $\\ln(2)/2$ is positive and would describe growth, while the sample is falling."
       },
       {
         "key": "B",
-        "text": "-ln(2)/2",
-        "rationale": "Correct: Since $25/100=e^(4k)=1/4,$ k=ln(1/4)/4=-ln(2)/2."
+        "text": "$-\\ln(2)/2$",
+        "rationale": "Correct: Since $25/100=e^{4k}=1/4,$ k=ln(1/4)/4=-ln(2)/2."
       },
       {
         "key": "C",
@@ -118,7 +118,7 @@
       },
       {
         "key": "D",
-        "text": "-1/4",
+        "text": "$-1/4$",
         "rationale": "Not quite: A linear 25% loss over four hours gives $-1/4$ per hour; proportional decay has $k=-\\ln4/4$."
       }
     ],
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.8-q05",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "A quantity satisfies dQ/dt=3Q and Q(0)=7. Find its instantaneous rate at t=0.",
+    "stem": "A quantity satisfies $dQ/dt=3Q$ and $Q(0)=7$. What is its instantaneous rate of change at $t=0$?",
     "options": [
       {
         "key": "A",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "4/0.4",
+        "text": "$4/0.4$",
         "rationale": "Not quite: Linear growth to four times the amount gives $4/0.4=10$ h; exponential growth reaches 48 at $\\ln4/0.4\\approx3.466$ h."
       },
       {
         "key": "B",
-        "text": "ln(4)",
+        "text": "$\\ln4$",
         "rationale": "Not quite: $\\ln4$ is the needed exponent; dividing by $k=0.4$ gives about 3.466 h."
       },
       {
         "key": "C",
-        "text": "0.4ln(4)",
+        "text": "$0.4\\ln4$",
         "rationale": "Not quite: Multiplying gives $0.4\\ln4\\approx0.555$ h; solving $e^{0.4t}=4$ requires division by 0.4."
       },
       {
         "key": "D",
-        "text": "ln(4)/0.4",
-        "rationale": "Correct: $12e^(0.4t)=48$ gives t=ln(4)/0.4."
+        "text": "$\\ln4/0.4$",
+        "rationale": "Correct: $12e^{0.4t}=48$ gives $t=\\frac{\\ln4}{0.4}$."
       }
     ],
     "answer": "D",
@@ -227,26 +227,26 @@
     "id": "calculus-bc-7.8-q08",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "An object has velocity $v(t)=v0e^(-0.3t).$ Find its acceleration.",
+    "stem": "An object has velocity $v(t)=v_0e^{-0.3t}$. What is its acceleration as a function of time?",
     "options": [
       {
         "key": "A",
-        "text": "$-0.3v0e^(-0.3t)$",
+        "text": "$-0.3v_0e^{-0.3t}$",
         "rationale": "Correct: Differentiate velocity; the chain factor is -0.3."
       },
       {
         "key": "B",
-        "text": "$0.3v0e^(-0.3t)$",
+        "text": "$0.3v_0e^{-0.3t}$",
         "rationale": "Not quite: Differentiating $v_0e^{-0.3t}$ multiplies the original velocity by -0.3, so acceleration points opposite the positive-sign option."
       },
       {
         "key": "C",
-        "text": "$v0e^(-0.3t)$",
+        "text": "$v_0e^{-0.3t}$",
         "rationale": "Not quite: This expression is the velocity; differentiating it gives acceleration $-0.3v_0e^{-0.3t}$."
       },
       {
         "key": "D",
-        "text": "-0.3t $v0e^(-0.3t)$",
+        "text": "$-0.3t v_0e^{-0.3t}$",
         "rationale": "Not quite: Differentiation contributes the constant factor $-0.3$ but no extra $t$; acceleration is $-0.3v_0e^{-0.3t}$."
       }
     ],
@@ -269,7 +269,7 @@
             "The model is $P\\prime=0.15P$ with initial count $P(0)=200$."
           ],
           "unacceptable": [
-            "$P(0)=0$."
+            "The initial population is $P(0)=0$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Solving $P\\prime/P=0.15$ gives $P(t)=200e^{0.15t}$."
           ],
           "unacceptable": [
-            "$P(t)=200e^{1.15t}$."
+            "The population model is $P(t)=200e^{1.15t}$."
           ]
         }
       },
@@ -315,7 +315,7 @@
             "From $60=120e^{3k}$, $k=-\\ln2/3$ per hour."
           ],
           "unacceptable": [
-            "$k=-\\ln2/4$ per hour."
+            "The decay constant is $k=-\\ln2/4$ per hour."
           ]
         }
       },
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Uses the exact endpoint amounts 80 and 92.5 liters and continuity to apply the Intermediate Value Theorem.",
+        "points": 1,
+        "criterion": "(d) Identifies the amount as 80 liters at $t=0$ and 92.5 liters at $t=4$.",
         "scoringNotes": {
           "acceptable": [
-            "Continuity and $80<90<92.5$ guarantee an intermediate time with 90 L."
+            "The modeled amount goes from 80 L at the start to 92.5 L at four minutes."
           ],
           "unacceptable": [
-            "The amount never reaches 90 L during the interval."
+            "The tank holds 80 L at both endpoints."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that continuous accumulation makes the amount continuous on $[0,4]$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Linear flow rates produce a continuous accumulated amount over $[0,4]$."
+          ],
+          "unacceptable": [
+            "The amount is discontinuous during the interval."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the Intermediate Value Theorem to conclude the amount is 90 liters at some time.",
+        "scoringNotes": {
+          "acceptable": [
+            "Because 90 lies between the endpoint amounts, the amount reaches 90 L in between."
+          ],
+          "unacceptable": [
+            "The amount skips 90 L as it rises from 80 to 92.5."
           ]
         }
       }

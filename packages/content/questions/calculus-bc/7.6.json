@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.6-q01",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=xy, assuming y is nonzero. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y\\prime=xy$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-7.6-q02",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "What general solution follows from y'=3y? Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y\\prime=3y$?",
     "options": [
       {
         "key": "A",
@@ -44,7 +44,7 @@
       },
       {
         "key": "B",
-        "text": "$y=Ce^(x/3)$",
+        "text": "$y=Ce^{x/3}$",
         "rationale": "Not quite: $Ce^{x/3}$ has derivative $y/3$, matching rate constant $1/3$ rather than 3."
       },
       {
@@ -54,7 +54,7 @@
       },
       {
         "key": "D",
-        "text": "$y=Ce^(3x)$",
+        "text": "$y=Ce^{3x}$",
         "rationale": "Correct: Integrate dy/y=3dx to obtain ln|y|=3x+C."
       }
     ],
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.6-q03",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=x/y for nonzero y. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What implicit general solution follows from $y\\prime=x/y$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.6-q04",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "For $y'=e^x/y,$ give an implicit general solution. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What implicit general solution follows from $y\\prime=e^x/y$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.6-q05",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve $y'=2xy^{2}$ for nonzero y. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y\\prime=2xy^2$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.6-q06",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which is the general solution of $y\\prime=y\\sin x$? Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which equation gives the general solution of $y\\prime=y\\sin x$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.6-q07",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=1/(xy) where xy is nonzero. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What implicit general solution follows from $y\\prime=1/(xy)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.6-q08",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve $y'=2x(1+y^{2})$ implicitly. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What implicit general solution follows from $y\\prime=2x(1+y^2)$?",
     "options": [
       {
         "key": "A",
@@ -315,7 +315,7 @@
             "Multiplying by $y$ gives $y\\,dy=x\\,dx$, hence $y^2/2=x^2/2+C$."
           ],
           "unacceptable": [
-            "$y^2/2=x^2/3+C$."
+            "Integrating both sides gives $y^2/2=x^2/3+C$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Using $y(0)=2$ gives $C=2$ in the half-square equation, or $y^2=x^2+4$."
           ],
           "unacceptable": [
-            "$y^2=x^2+5$."
+            "Applying the initial condition gives $y^2=x^2+5$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The branch with positive y takes the value 2 when x=0."
           ],
           "unacceptable": [
-            "$y=-\\sqrt{x^2+4}$."
+            "The branch through the initial point is $y=-\\sqrt{x^2+4}$."
           ]
         }
       }
@@ -373,7 +373,7 @@
             "The initial count fixes the multiplier at 3, giving $P(t)=3e^{t^2}$."
           ],
           "unacceptable": [
-            "$P(t)=3+t^2$."
+            "The population is $P(t)=3+t^2$."
           ]
         }
       },
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Verifies $P\\prime=6te^{t^2}=2tP$ and notes the exponential and 3 are positive.",
+        "points": 1,
+        "criterion": "(d) Differentiates $P(t)=3e^{t^2}$ to obtain $P\\prime(t)=6te^{t^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $6te^{t^2}=2tP$, and the formula stays positive for all real $t$."
+            "Differentiating the model $P(t)=3e^{t^2}$ gives $P\\prime(t)=6te^{t^2}$."
           ],
           "unacceptable": [
-            "The derivative $P\\prime$ is positive for all real $t$."
+            "Differentiating the proposed population function gives $P\\prime(t)=3te^{t^2}$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Verifies that $P\\prime(t)=2tP(t)$ for the proposed solution.",
+        "scoringNotes": {
+          "acceptable": [
+            "Substitution gives $2tP(t)=6te^{t^2}$, matching the derivative."
+          ],
+          "unacceptable": [
+            "The derivative does not equal $2tP(t)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that $P(t)$ remains positive because both 3 and $e^{t^2}$ are positive.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both the multiplier 3 and exponential factor are positive for every real $t$."
+          ],
+          "unacceptable": [
+            "The population becomes negative when $t<0$."
           ]
         }
       }
