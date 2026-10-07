@@ -145,13 +145,13 @@
       },
       {
         "key": "C",
-        "text": "It works because $y'=x^2e^{x^2/2}$ and $xy=x^2e^{x^2/2}$.",
-        "rationale": "Not quite: The derivative is $xe^{x^2/2}$ and $xy=xe^{x^2/2}$; the extra factor $x$ on each side is not there."
+        "text": "It fails because $y'=xe^{x^2/2}$, while the right side is $y=e^{x^2/2}$.",
+        "rationale": "Not quite: The differential equation’s right side is $xy$, so it also contains the factor $x$: $xy=xe^{x^2/2}$."
       },
       {
         "key": "D",
         "text": "It works because $y'=xe^{x^2/2}$, which equals $xy$.",
-        "rationale": "Correct: The chain rule gives $y'=xe^{x^2/2}$, which equals $xy$."
+        "rationale": "Correct: By the chain rule, $y'=xe^{x^2/2}$, and multiplying $y$ by $x$ gives the same expression."
       }
     ],
     "answer": "D",
@@ -205,12 +205,12 @@
       {
         "key": "B",
         "text": "$Ce^x+2$",
-        "rationale": "Not quite: The equation requires a negative constant shift: for $y=Ce^x+2$, $y'$ does not equal $y+2$."
+        "rationale": "Not quite: For $y=Ce^x+2$, the derivative is $Ce^x$, but $y+2=Ce^x+4$, so the equation fails."
       },
       {
         "key": "C",
         "text": "$Ce^{-x}-2$",
-        "rationale": "Not quite: Differentiating the negative exponent contributes a negative factor, so this option has the wrong sign."
+        "rationale": "Not quite: For $y=Ce^{-x}-2$, the derivative is $-Ce^{-x}$ while $y+2=Ce^{-x}$; the two sides have opposite signs."
       },
       {
         "key": "D",
