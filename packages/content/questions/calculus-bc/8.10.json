@@ -392,22 +392,22 @@
       {
         "key": "A",
         "text": "$20.061$ cubic meters",
-        "rationale": "Not quite: Using outer disks alone gives $\\pi T[(2.03)^2,(2.48)^2,(3.02)^2]\\approx20.061$ cubic meters and fills the inner opening."
+        "rationale": "Not quite: Using the outer radii $2.03,2.48,3.02$ alone gives the areas $4.1209,6.1504,9.1204$ and trapezoids give $\\pi(6.3855)\\approx20.061$ cubic meters, which fills the inner opening."
       },
       {
         "key": "B",
         "text": "$7.556$ cubic meters",
-        "rationale": "Not quite: Squaring the radius difference gives $\\pi T[(2.03-1.01)^2,(2.48-0.98)^2,(3.02-1.00)^2]\\approx7.556$; washer areas subtract the squares instead."
+        "rationale": "Not quite: Squaring the radius differences $1.02,1.50,2.02$ gives the areas $1.0404,2.2500,4.0804$ and trapezoids give $\\pi(2.4052)\\approx7.556$ cubic meters; washer areas subtract the squares."
       },
       {
         "key": "C",
-        "text": "$16.965$ cubic meters",
-        "rationale": "Correct: The washer areas are $\\pi(R^2-r^2)$; applying trapezoids at $y=0,0.5,1$ gives $\\pi(5.4003)\\approx16.965$ cubic meters."
+        "text": "$16.966$ cubic meters",
+        "rationale": "Correct: Each washer area subtracts the inner radius squared from the outer radius squared, giving $3.1008,5.1900,8.1204$, and trapezoids give $\\pi(5.4003)\\approx16.966$ cubic meters."
       },
       {
         "key": "D",
         "text": "$23.156$ cubic meters",
-        "rationale": "Not quite: Adding inner and outer disk areas gives $\\pi T[R^2+r^2]\\approx23.156$, while the wall volume excludes the inner disks."
+        "rationale": "Not quite: Adding the inner and outer squared radii gives the areas $5.1410,7.1108,10.1204$ and trapezoids give $\\pi(7.3708)\\approx23.156$ cubic meters, while the wall volume excludes the inner disks."
       }
     ],
     "answer": "C",
@@ -425,12 +425,12 @@
       {
         "key": "A",
         "text": "$2\\pi$",
-        "rationale": "Not quite: Holding the maximum measured height 2 constant gives $2\\pi T[2x]$ and overestimates the shells near the outer edge."
+        "rationale": "Not quite: Holding the wall height at $h=2$ for every shell makes the trapezoidal estimate of $2\\pi x(2)$ equal to $2\\pi$, overestimating the volume where the measured heights fall below 2."
       },
       {
         "key": "B",
-        "text": "$1.31\\pi$",
-        "rationale": "Correct: Applying trapezoids to $xh(x)$ gives $T=0.655$, so the shell estimate is $2\\pi(0.655)=1.31\\pi$ cubic meters."
+        "text": "$\\frac{131\\pi}{100}$",
+        "rationale": "Correct: The shell area is $2\\pi xh(x)$; trapezoids on $xh(x)$ at $x=0,0.25,0.5,0.75,1$ give $0.655$, so the estimate is $2\\pi(0.655)=1.31\\pi=\\frac{131\\pi}{100}$ cubic meters."
       },
       {
         "key": "C",
