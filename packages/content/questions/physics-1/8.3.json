@@ -228,7 +228,7 @@
       {
         "key": "A",
         "text": "$-1.0\\times10^4\\,\\text{N/m}^3$",
-        "rationale": "Correct: The endpoints give $(2.1-6.0)/(4.0\\times10^{-4})\\approx-9.8\\times10^3\\,\\text{N/m}^3$, close to the buoyancy model’s $-1.0\\times10^4\\,\\text{N/m}^3$; the $3.4\\,\\text{N}$ reading should be rechecked."
+        "rationale": "Correct: The endpoints give $(2.1-5.9)/(4.0\\times10^{-4})=-9.5\\times10^3\\,\\text{N/m}^3$, close to the model slope $-1.0\\times10^4\\,\\text{N/m}^3$; recheck the $3.4\\,\\text{N}$ reading."
       },
       {
         "key": "B",
@@ -237,13 +237,13 @@
       },
       {
         "key": "C",
-        "text": "$-1000\\,\\text{N/m}^3$",
-        "rationale": "Not quite: This misses the factor of ten from the $10^{-4}\\,\\text{m}^3$ volume step."
+        "text": "$-950\\,\\text{N/m}^3$",
+        "rationale": "Not quite: Dividing the measured endpoint change $-3.8\\,\\text{N}$ by an interval mistakenly written as $4.0\\times10^{-3}\\,\\text{m}^3$ gives $-950\\,\\text{N/m}^3$, a tenfold error."
       },
       {
         "key": "D",
-        "text": "$-6.0\\,\\text{N/m}^3$",
-        "rationale": "Not quite: This divides the starting tension by one instead of calculating change over change."
+        "text": "$-5.3\\times10^3\\,\\text{N/m}^3$",
+        "rationale": "Not quite: Using only the final $2.1\\,\\text{N}$ tension as the change gives $-2.1/(4.0\\times10^{-4})=-5.25\\times10^3\\,\\text{N/m}^3$, omitting the initial reading."
       }
     ],
     "answer": "A",
@@ -479,7 +479,7 @@
     "id": "physics-1-8.3-q14",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A student investigates how fluid density affects buoyant force on a fully submerged object. The same solid displaces $2.0\\times10^{-3}\\,\\text{m}^3$ in each liquid; use $g=10\\,\\text{m/s}^2$. (a) State a hypothesis. (b) Describe a procedure that measures buoyant force in at least three liquids using a spring scale. (c) The following table lists the measured data.\n\n| Fluid density $\\rho$ ($\\text{kg/m}^3$) | Buoyant force $F_B$ ($\\text{N}$) |\n|---:|---:|\n| 700 | 14 |\n| 900 | 18 |\n| 1100 | 22 |\n\nDescribe a linearized graph and interpret its slope. (d) Identify two variables to control and one limitation.",
+    "stem": "A student investigates how fluid density affects buoyant force on a fully submerged object. The same solid displaces $2.0\\times10^{-3}\\,\\text{m}^3$ in each liquid; use $g=10\\,\\text{m/s}^2$. The spring-scale uncertainty is $\\pm0.5\\,\\text{N}$. (a) State a hypothesis. (b) Describe a procedure that measures buoyant force in at least three liquids using a spring scale. (c) The following table lists the measured data.\n\n| Fluid density $\\rho$ ($\\text{kg/m}^3$) | Buoyant force $F_B$ ($\\text{N}$) |\n|---:|---:|\n| 700 | 13.7 |\n| 900 | 18.3 |\n| 1100 | 21.8 |\n\nDescribe a linearized graph and interpret its slope. (d) Identify two variables to control and one limitation.",
     "difficulty": 3,
     "source": "generated",
     "frqType": "experimental-design-analysis",
@@ -511,10 +511,10 @@
       },
       {
         "points": 2,
-        "criterion": "(c) Shows that plotting buoyant force vertically against density horizontally gives a straight line with slope $Vg=0.020\\,\\text{N}/(\\text{kg/m}^3)$.",
+        "criterion": "(c) Shows that plotting buoyant force vertically against density horizontally gives a best-fit slope from $0.019$ to $0.021\\,\\text{N}/(\\text{kg/m}^3)$, consistent with $Vg$.",
         "scoringNotes": {
           "acceptable": [
-            "Plot $F_B$ vertically against $\\rho$ horizontally; slope $=0.020\\,\\text{N}/(\\text{kg/m}^3)=Vg$."
+            "The least-squares slope is about $0.0203\\,\\text{N}/(\\text{kg/m}^3)$, close to the displaced volume times $g$."
           ],
           "unacceptable": [
             "Plot $F_B$ against density; the graph is horizontal because the submerged object is unchanged."
