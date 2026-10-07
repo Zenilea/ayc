@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$36$ output units per setting unit",
-        "rationale": "Not quite: This subtracts $f(3)=36$ from $f(4)=76$ but divides by 40 instead of the one-unit input change."
+        "rationale": "Not quite: This reports the starting output $f(3)=36$ as the rate instead of finding the output change per input unit."
       },
       {
         "key": "B",
         "text": "$40$ output units per setting unit",
-        "rationale": "Correct: $[f(4)-f(3)]/(4-3)=[76-36]/1=40$."
+        "rationale": "Correct: Compute $[f(4)-f(3)]/(4-3)=[76-36]/1=40$ output units per setting unit."
       },
       {
         "key": "C",
-        "text": "$51$ output units per setting unit",
-        "rationale": "Not quite: This adds the endpoint outputs, $36+15$, instead of taking their difference."
+        "text": "$112$",
+        "rationale": "Not quite: Adding the endpoint outputs gives $f(3)+f(4)=36+76=112$, not the average rate."
       },
       {
         "key": "D",
         "text": "$76$ output units per setting unit",
-        "rationale": "Not quite: This uses $f(4)=4^3+3(4)=76$ as the rate without comparing it with the output at 3."
+        "rationale": "Not quite: This uses the ending output $f(4)=76$ as a rate without subtracting the starting output and dividing by the input change."
       }
     ],
     "answer": "B",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The rate is $10$ liters per second",
-        "rationale": "Not quite: Substituting $t=2$ into $q(t)$ gives 14 liters, not a rate; 10 also omits the change in the linear term from the derivative."
+        "text": "The rate is $14$ liters per second.",
+        "rationale": "Not quite: This treats the current volume $q(2)=14$ as an hourly rate instead of finding its change at that instant."
       },
       {
         "key": "B",
-        "text": "The rate is $8$ liters per second",
-        "rationale": "Not quite: This uses only $2t$ and omits the derivative of $5t$."
+        "text": "The rate is $4$ liters per second.",
+        "rationale": "Not quite: Differentiating only $t^2$ gives $2(2)=4$, leaving the $5t$ contribution out."
       },
       {
         "key": "C",
-        "text": "The rate is $9$ liters per second",
+        "text": "The rate is $9$ liters per second.",
         "rationale": "Correct: $q'(t)=2t+5$, so $q'(2)=4+5=9$ liters per second."
       },
       {
         "key": "D",
-        "text": "The rate is $0$ liters per second",
-        "rationale": "Not quite: The model is increasing at 2; its derivative is not zero."
+        "text": "The rate is $7$ liters per second.",
+        "rationale": "Not quite: The average amount since time zero, $q(2)/2=14/2=7$, is not the instantaneous rate."
       }
     ],
     "answer": "C",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.9$ meters per second",
-        "rationale": "Not quite: $0.9$ is half the position change, but the elapsed time is 0.2 second."
+        "text": "$-1.8$ meters per second",
+        "rationale": "Not quite: This divides the displacement $-1.8$ by 1 second instead of the actual 0.2-second interval."
       },
       {
         "key": "B",
-        "text": "$1.8$ meters per second",
-        "rationale": "Not quite: This uses the position change $12.1-10.3=1.8$ without dividing by 0.2 second."
+        "text": "$1.8$ meters per second.",
+        "rationale": "Not quite: This divides the positive displacement magnitude $1.8$ by the 0.2-second interval and loses the direction sign."
       },
       {
         "key": "C",
-        "text": "$7.2$ meters per second",
-        "rationale": "Not quite: Dividing 1.8 by $0.25$ incorrectly squares the half-width 0.5; the elapsed time is 0.2."
+        "text": "$9$ meters per second",
+        "rationale": "Not quite: This has the correct magnitude but loses the negative sign from the particle moving toward lower position."
       },
       {
         "key": "D",
-        "text": "$9$ meters per second",
-        "rationale": "Correct: $(12.1-10.3)/(5.1-4.9)=1.8/0.2=9$ meters per second."
+        "text": "$-9$ meters per second",
+        "rationale": "Correct: The displacement is $10.3-12.1=-1.8$ meters over $5.1-4.9=0.2$ seconds, so the average velocity is $-9$ m/s."
       }
     ],
     "answer": "D",
@@ -108,8 +108,8 @@
       },
       {
         "key": "B",
-        "text": "$-12$ meters per second",
-        "rationale": "Not quite: This differentiates $-3t^2$ as $-6t^2$ rather than $-6t$, then omits the other terms."
+        "text": "$-12$ meters per second.",
+        "rationale": "Not quite: Differentiating $-3t^2$ as $-6t$ gives $-12$ at $t=2$, but this omits the derivative 2 from the term $2t$."
       },
       {
         "key": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.1-q06",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A sensor's output follows $f(x)=x^2-4x$. A technician estimates its rate over intervals ending at $x=2$ and starting closer and closer to 2. What value do the secant slopes approach?",
+    "stem": "A sensor output follows $f(x)=x^2-4x$. Secant intervals end at $x=2$ and begin closer and closer to 2. What value do their slopes approach?",
     "options": [
       {
         "key": "A",
-        "text": "$-4$",
-        "rationale": "Not quite: This is the derivative contribution $2x$ at 2 without the $-4$ term."
+        "text": "$4$",
+        "rationale": "Not quite: This uses the $2x$ derivative contribution at 2, giving 4, and leaves out the derivative of $-4x$."
       },
       {
         "key": "B",
         "text": "$-2$",
-        "rationale": "Not quite: This omits the $-4$ contribution when differentiating $-4x$."
+        "rationale": "Not quite: This differentiates $x^2$ as $x$, then uses $x-4=-2$ at the target."
       },
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Correct: The difference quotient approaches $2(2)-4=0$."
+        "rationale": "Correct: Expanding the quotient gives $[(2+h)^2-4(2+h)-(-4)]/h=(h^2)/h=h$, which approaches 0."
       },
       {
         "key": "D",
-        "text": "$4$",
-        "rationale": "Not quite: This reports the function value $f(2)=-4$, not its rate of change."
+        "text": "$-4$",
+        "rationale": "Not quite: This reports the function value $f(2)= -4$ as the rate of change."
       }
     ],
     "answer": "C",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "$12+h$ amperes per second",
-        "rationale": "Correct: $[I(3+h)-I(3)]/h=12+h$ amperes per second."
+        "rationale": "Correct: $[I(3+h)-I(3)]/h=[(3+h)^2+6(3+h)-27]/h=12+h$ amperes per second."
       },
       {
         "key": "B",
-        "text": "The coefficient 6 captures one part of the interval’s changing rate.",
-        "rationale": "Not quite: The average rate also includes the increase contributed by the interval width $h$."
+        "text": "$6$ amperes per second",
+        "rationale": "Not quite: This uses the coefficient 6 of the linear term as the whole rate and leaves out the changing quadratic term."
       },
       {
         "key": "C",
         "text": "$12$ amperes per second",
-        "rationale": "Not quite: This gives the limiting instantaneous rate at 3 but omits the $h$ contribution to the average rate."
+        "rationale": "Not quite: This takes the limiting rate at $t=3$ but leaves out the increment term $h$ in the finite-interval quotient."
       },
       {
         "key": "D",
         "text": "$12+2h$ amperes per second",
-        "rationale": "Not quite: This comes from expanding $(3+h)^2$ with an incorrect $2h^2$ term; the correct expansion contributes $h^2$, giving $12+h$."
+        "rationale": "Not quite: Expanding $(3+h)^2$ incorrectly as $9+6h+2h^2$ adds an extra $h$ to the quotient; the correct expansion has $h^2$."
       }
     ],
     "answer": "A",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$12$ liters per hour",
-        "rationale": "Correct: $V'(t)=2t+8$, so the rate at hour 2 is $4+8=12$ liters per hour."
+        "text": "$12$ liters per hour.",
+        "rationale": "Correct: $V'(t)=2t+8$, so $V'(2)=4+8=12$ liters per hour."
       },
       {
         "key": "B",
-        "text": "$0$ liters per hour",
-        "rationale": "Not quite: The volume is increasing at hour 2, so the rate is not zero."
+        "text": "$8$ liters per hour.",
+        "rationale": "Not quite: This uses only the linear term coefficient 8 as the rate and omits the derivative contribution from $t^2$."
       },
       {
         "key": "C",
-        "text": "$20$ liters per hour",
-        "rationale": "Not quite: This is the volume $V(2)=2^2+8(2)=20$ liters, not a rate."
+        "text": "$20$ liters per hour.",
+        "rationale": "Not quite: This calculates the amount $V(2)=20$ liters rather than its rate of change."
       },
       {
         "key": "D",
-        "text": "$24$ liters per hour",
-        "rationale": "Not quite: This doubles the instantaneous rate $V'(2)=12$ without a corresponding interval change."
+        "text": "$10$ liters per hour",
+        "rationale": "Not quite: This divides the amount $V(2)=20$ by 2 to get an average since time zero, not the instantaneous rate."
       }
     ],
     "answer": "A",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.1-q09",
     "topicId": "1.1",
     "kind": "frq",
-    "stem": "A sled moves along a straight track with position $s(t)=4t-t^2$ meters, where $t$ is in seconds. (a) Find its average velocity from 1 to 2 seconds. (b) Write and simplify the average-velocity quotient from 1 to $1+h$. (c) Use its limit to predict the sled's instantaneous velocity at 1 second, including units.",
+    "stem": "A particle has position $s(t)=t^2+3t$ meters. (a) Find the average velocity from $t=1$ to $t=1+h$. (b) Simplify the quotient for $h\\ne0$. (c) Take the limit as $h\\to0$ to find the instantaneous velocity.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Computes the average velocity on $[1,2]$ as $(s(2)-s(1))/(2-1)=1$ meter per second.",
+        "criterion": "Forms the average-velocity quotient $[s(1+h)-s(1)]/h$.",
         "scoringNotes": {
           "acceptable": [
-            "The sled moves from 3 meters to 4 meters in one second, giving an average velocity of 1 meter per second."
+            "The average-velocity quotient is $[s(1+h)-s(1)]/h=[(1+h)^2+3(1+h)-4]/h$."
           ],
           "unacceptable": [
-            "The average velocity is 4 meters per second because the final position is 4 meters."
+            "The average velocity is calculated as $s(1+h)/h$ without subtracting the starting position."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Forms $[s(1+h)-s(1)]/h$ and simplifies it to $2-h$ for $h\\ne0$.",
+        "criterion": "Simplifies the quotient to $5+h$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $s(1+h)=3+2h-h^2$, so the change from $s(1)=3$ is $2h-h^2$ before division by $h$."
+            "Expanding and canceling the quotient gives $(5h+h^2)/h=5+h$."
           ],
           "unacceptable": [
-            "Using $s(1+h)=4+4h-h^2$ gives $4-h$, because the expansion starts from the wrong position."
+            "Expanding $(1+h)^2$ as $1+h^2$ leaves the quotient as $3+h$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds limiting velocity $2$ m/s and explains it is the sled's local rate of position change at 1 second.",
+        "criterion": "Takes the limit to obtain instantaneous velocity $5$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "The sled's position is increasing at about 2 meters each second near $t=1$."
+            "As $h$ approaches zero, $5+h$ approaches 5 meters per second."
           ],
           "unacceptable": [
-            "The instantaneous velocity is 3 meters per second because $s(1)=3$ meters."
+            "Substituting $h=1$ into $5+h$ gives average velocity 6 m/s."
           ]
         }
       }

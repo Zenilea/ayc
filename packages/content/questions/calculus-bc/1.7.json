@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Keeping the standalone 1 and overlooking the quotient gives 1.",
-        "rationale": "Not quite: The canceled quotient approaches 6, which must be added to the standalone 1."
+        "text": "$6$ meters",
+        "rationale": "Not quite: Canceling yields $t+3$; this omits the separately added 1 in the distance rule."
       },
       {
         "key": "B",
         "text": "$3$ meters",
-        "rationale": "Not quite: This reports the approach time as the distance rather than simplifying the model."
+        "rationale": "Not quite: This reports the input value 3 as the distance, without evaluating the simplified distance rule."
       },
       {
         "key": "C",
         "text": "$7$ meters",
-        "rationale": "Correct: For $t\\ne3$, canceling after $t^2-9=(t-3)(t+3)$ leaves $t+3+1$, which approaches 7."
+        "rationale": "Correct: For $t\\ne3$, canceling gives $d(t)=t+3+1$, which approaches 7 meters."
       },
       {
         "key": "D",
-        "text": "$6$ meters",
-        "rationale": "Not quite: This cancels to $t+3$ but drops the additional 1 in the model."
+        "text": "$8$ meters",
+        "rationale": "Not quite: This adds the constant 1 twice after simplifying the quotient to $t+3$."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.7-q07",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "Near $x=1$, a signal is bounded below by $-4-(x-1)^2$ and above by $-4+(x-1)^2$. What conclusion follows from these bounds?",
+    "stem": "Near $x=1$, a signal is bounded below by $-4-(x-1)^2$ and above by $-4+(x-1)^2$. What value must its limit approach?",
     "options": [
       {
         "key": "A",
-        "text": "From these bounds, the signal approaches $0$ because the deviations approach $0$.",
-        "rationale": "Not quite: The bounds themselves approach $-4$, not zero."
+        "text": "$0$",
+        "rationale": "Not quite: The shrinking squared terms are deviations from the center height $-4$."
       },
       {
         "key": "B",
-        "text": "From these bounds, the signal approaches $1$ because the input approaches $1$.",
-        "rationale": "Not quite: The input value is not the output; both bounding expressions approach $-4$."
+        "text": "$1$",
+        "rationale": "Not quite: The interval location $x=1$ is not the signal height; both bounds approach $-4$."
       },
       {
         "key": "C",
-        "text": "From these bounds, the signal approaches $-4$ because both bounds approach $-4$.",
-        "rationale": "Correct: Both bounds approach $-4$, so the squeeze theorem gives that limit."
+        "text": "$-4$",
+        "rationale": "Correct: Both $-4-(x-1)^2$ and $-4+(x-1)^2$ approach $-4$, so the squeeze theorem gives that limit."
       },
       {
         "key": "D",
-        "text": "From these bounds, the signal approaches $4$ because the center height changes sign.",
-        "rationale": "Not quite: Both bounds are centered at negative 4, so no sign change makes the limit positive."
+        "text": "$4$",
+        "rationale": "Not quite: The bounds are centered at $-4$, not 4."
       }
     ],
     "answer": "C",
@@ -305,29 +305,41 @@
     "id": "calculus-bc-1.7-q10",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "For a sensor output $r(x)$ with $-x^2\\le r(x)\\le x^2$ near zero, (a) find the limits of the two bounds; (b) use them to find the limit of $r$.",
+    "stem": "A sensor residual is bounded by $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Bound each trigonometric factor. (b) Find the limits of the resulting lower and upper bounds as $x\\to0$. (c) Use the squeeze theorem to determine $\\lim_{x\\to0}r(x)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds that both $-x^2$ and $x^2$ approach 0 as $x$ approaches 0.",
+        "criterion": "Uses $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound the lower expression between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "As $x$ gets close to 0, the square $x^2$ gets small, so its negative and positive bounds both get close to 0."
+            "Since each square lies from 0 to 1, the lower expression lies from $-2x^2$ to $-x^2$, and the upper lies from $x^2$ to $2x^2$."
           ],
           "unacceptable": [
-            "The lower bound approaches -1 because its coefficient is negative."
+            "The calculation treats a negative coefficient as making the lower bound approach $-1$ at zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses the squeeze theorem to conclude $r(x)$ approaches 0.",
+        "criterion": "Finds that both the lower and upper expressions approach 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "Since the signal stays between two quantities approaching zero, its output also approaches zero."
+            "Each bounding expression is a factor between constants times $x^2$, so both tend to zero."
           ],
           "unacceptable": [
-            "Without an explicit formula, the signal cannot have a limit."
+            "The calculation substitutes $x=0$ into $1/x$ and conclude neither bound has a limit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Applies the squeeze theorem to conclude $r(x)\\to0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Because both bounds approach 0, the trapped residual also approaches 0."
+          ],
+          "unacceptable": [
+            "The calculation chooses the upper bound as the residual limit without checking the lower bound."
           ]
         }
       }

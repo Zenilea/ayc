@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$y=0$",
-        "rationale": "Not quite: The degrees match, so the quotient approaches the ratio $5/2$, not zero."
+        "rationale": "Not quite: The numerator and denominator have the same degree, so the ratio approaches the leading-coefficient ratio rather than zero."
       },
       {
         "key": "B",
-        "text": "$5$",
-        "rationale": "Not quite: 5 is not divided by the denominator leading coefficient 2."
+        "text": "$y=5$",
+        "rationale": "Not quite: This treats the numerator leading coefficient 5 as the asymptote instead of taking the ratio $5/2$."
       },
       {
         "key": "C",
-        "text": "$+\\infty$",
-        "rationale": "Not quite: Equal-degree polynomials have finite end behavior given by the leading coefficient ratio."
+        "text": "$y=+\\infty$",
+        "rationale": "Not quite: The function does not grow without bound; the denominator has the higher degree."
       },
       {
         "key": "D",
-        "text": "$\\frac{5}{2}$",
-        "rationale": "Correct: Equal degrees give the ratio of leading coefficients, 5/2."
+        "text": "$y=\\frac52$",
+        "rationale": "Correct: The degrees match, so the ratio approaches the leading-coefficient ratio $5/2$."
       }
     ],
     "answer": "D",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "$y=2$",
-        "rationale": "Not quite: A larger denominator degree makes the ratio approach zero, not 2."
+        "rationale": "Not quite: The denominator degree is greater, so its growth eventually makes the ratio approach zero rather than 2."
       },
       {
         "key": "B",
         "text": "$y=0$",
-        "rationale": "Correct: The denominator degree is larger, so the quotient tends to zero."
+        "rationale": "Correct: The denominator degree 3 exceeds the numerator degree 2, so the quotient approaches zero."
       },
       {
         "key": "C",
-        "text": "$x=0$",
-        "rationale": "Not quite: A horizontal asymptote has the form $y=L$, not $x=L$."
+        "text": "$y=-1$",
+        "rationale": "Not quite: This uses the degree difference as a horizontal height, but the denominator has larger degree so the ratio approaches zero."
       },
       {
         "key": "D",
         "text": "$y=1$",
-        "rationale": "Not quite: The quotient approaches zero because the denominator degree exceeds the numerator degree."
+        "rationale": "Not quite: This uses the degree difference 1 as the horizontal height; the larger denominator degree makes the limit 0."
       }
     ],
     "answer": "B",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.15-q04",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "For large positive $x$, an analyst compares an exponential forecast $3^x$ with a polynomial forecast $x^2$. Which forecast eventually has larger values?",
+    "stem": "For large positive $x$, which comparison is supported by applying L'Hopital's rule twice to the ratio $x^2/3^x$?",
     "options": [
       {
         "key": "A",
-        "text": "The exponential forecast $3^x$.",
-        "rationale": "Correct: For large positive inputs, the exponential eventually grows faster than any fixed power."
+        "text": "The polynomial eventually exceeds the exponential because the ratio grows without bound.",
+        "rationale": "Not quite: A ratio approaching 0 means the numerator is small relative to the denominator, not larger."
       },
       {
         "key": "B",
-        "text": "The polynomial forecast $x^2$.",
-        "rationale": "Not quite: The polynomial grows, but its ratio to $3^x$ approaches zero."
+        "text": "The exponential eventually exceeds the polynomial because $x^2/3^x$ approaches 0.",
+        "rationale": "Correct: Two applications of L'Hopital's rule show $x^2/3^x\\to0$, so the exponential grows faster."
       },
       {
         "key": "C",
-        "text": "The forecasts have the same order of growth.",
-        "rationale": "Not quite: The ratio $3^x/x^2$ grows without bound, so their growth rates do not remain comparable."
+        "text": "The two expressions become equal because the ratio approaches 1.",
+        "rationale": "Not quite: The ratio tends to 0, not 1."
       },
       {
         "key": "D",
-        "text": "The ratio $3^x/x^2$ approaches zero.",
-        "rationale": "Not quite: Since the exponential grows faster, $3^x/x^2$ grows rather than approaches zero."
+        "text": "The exponential approaches zero because the ratio $x^2/3^x$ approaches zero.",
+        "rationale": "Not quite: The ratio compares polynomial size with exponential size; its limit does not say that the exponential itself approaches zero."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -305,14 +305,14 @@
     "id": "calculus-bc-1.15-q10",
     "topicId": "1.15",
     "kind": "frq",
-    "stem": "A comparison uses $p(x)=x^3$ and $q(x)=2^x$ for large positive $x$. (a) Which model eventually grows faster? (b) Evaluate $\\lim_{x\\to\\infty}p(x)/q(x)$. (c) Interpret this limit as a comparison of the two outputs.",
+    "stem": "Compare $P(x)=x^3$ and $E(x)=2^x$ as $x\\to\\infty$. (a) Use L'Hopital's rule three times to evaluate $P(x)/E(x)$. (b) State which function eventually grows faster and connect it to the limit. (c) Explain what the limit says about the relative size of $P(x)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies $2^x$ as the faster-growing model.",
+        "criterion": "Identifies $2^x$ as faster-growing and cites exponential growth relative to a fixed power.",
         "scoringNotes": {
           "acceptable": [
-            "Exponential growth eventually overtakes every fixed power, so $2^x$ grows faster than $x^3$."
+            "After three applications, $x^3/2^x$ becomes $6/(2^x(\\ln2)^3)$, which approaches 0."
           ],
           "unacceptable": [
             "The cubic dominates because its exponent 3 is larger than the base 2."
@@ -321,25 +321,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives limit $0$ for $x^{3}/2^{x}$.",
+        "criterion": "Applies L’Hôpital’s rule three times and obtains $6/((\\ln2)^3 2^x)$ before concluding the limit is 0.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio $x^3/2^x$ shrinks to 0 as the denominator eventually outpaces the cubic numerator."
+            "Since $P(x)/E(x)\\to0$, the polynomial is a vanishing fraction of the exponential for large inputs."
           ],
           "unacceptable": [
-            "The ratio grows without bound because the cubic is placed in the numerator."
+            "The calculation differentiates only the numerator three times and leave the denominator as $2^x$, then report a nonzero limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that the ratio tending to zero means $p(x)$ becomes small relative to $q(x)$ for large inputs.",
+        "criterion": "Explains that $p(x)/q(x)\\to0$ means the cubic output becomes negligible relative to the exponential output.",
         "scoringNotes": {
           "acceptable": [
-            "For large inputs, the cubic output is a vanishing fraction of the exponential output."
+            "The ratio limit 0 means the polynomial is eventually much smaller than the exponential."
           ],
           "unacceptable": [
-            "The cubic stays larger because it has the larger exponent."
+            "The cubic stays larger because its exponent is the larger number."
           ]
         }
       }

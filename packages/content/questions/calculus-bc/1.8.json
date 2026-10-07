@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: This removes the factor $x^2$ and treats the bounded sine factor as the entire expression."
+        "text": "$1$",
+        "rationale": "Not quite: This removes the factor $x^2$ and reports a possible sine value as the product limit."
       },
       {
         "key": "B",
-        "text": "-1",
-        "rationale": "Not quite: This uses the sine lower bound but ignores that the product also contains $x^2$, which tends to zero."
+        "text": "$-1$",
+        "rationale": "Not quite: This uses the sine lower bound but omits the factor $x^2$, which shrinks the product to zero."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Correct: Since $-1\\le\\sin(1/x)\\le1$, the product is trapped between $-x^2$ and $x^2$, both approaching 0."
+        "text": "$0$",
+        "rationale": "Correct: Because $-1\\le\\sin(1/x)\\le1$, the product lies between $-x^2$ and $x^2$, both tending to zero."
       },
       {
         "key": "D",
         "text": "$+\\infty$",
-        "rationale": "Not quite: The argument $1/x$ is unbounded, but sine remains bounded between $-1$ and 1."
+        "rationale": "Not quite: Although $1/x$ is unbounded, sine stays between $-1$ and 1 and the factor $x^2$ tends to zero."
       }
     ],
     "answer": "C",
@@ -266,10 +266,10 @@
         "criterion": "Finds that $6-3(t-5)^2$ approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "The distance from 5 shrinks to zero, so the squared term disappears and the expression approaches 6."
+            "As $t$ gets close to 5, $(t-5)^2$ shrinks to zero, leaving the lower expression near 6."
           ],
           "unacceptable": [
-            "At $t=5$, the lower expression equals 6, so its limit is 6."
+            "The calculation substitutes $t=5$ into the lower bound and give the value 6 without checking the upper bound."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Finds that $6+|t-5|$ approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "The absolute distance from 5 gets arbitrarily small, leaving the upper expression near 6."
+            "The distance $|t-5|$ shrinks toward zero, so the upper expression approaches 6."
           ],
           "unacceptable": [
-            "At $t=5$, the upper expression equals 6, so its limit is 6."
+            "The calculation substitutes $t=5$ into the upper expression and report its value as the limit of the original function."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Applies the squeeze theorem to conclude $\\lim_{t\\to5}F(t)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "Both bounds close in on 6, so the sensor output between them must do the same."
+            "Both outer expressions approach 6, so the signal trapped between them also approaches 6."
           ],
           "unacceptable": [
-            "The signal limit is 0 because the error terms vanish."
+            "The signal limit is 0 because the changing terms vanish, ignoring the shared constant 6."
           ]
         }
       }
@@ -305,41 +305,41 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "For $x\\ne0$, an unknown signal $r$ satisfies $-|x|^2\\le r(x)\\le|x|^2$. (a) What does the lower bound approach as $x$ approaches 0? (b) What does the upper bound approach? (c) Use these bounds to determine the limit of $r$.",
+    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both sides by multiples of $x^2$. (b) Find the limits of those outer bounds as $x\\to0$. (c) Conclude the residual limit and explain why oscillation does not change it.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds that the lower bound $-|x|^2$ approaches 0 as $x$ approaches 0.",
+        "criterion": "Bounds the expressions using $-2x^2\\le -x^2(1+\\sin^2(1/x))\\le -x^2$ and $x^2\\le x^2(1+\\cos^2(1/x))\\le2x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The square $|x|^2$ gets small near 0, and its negative also gets close to 0."
+            "Each squared trig factor is between 0 and 1, so the lower expression is bounded by multiples $-2x^2$ and $-x^2$, and the upper by $x^2$ and $2x^2$."
           ],
           "unacceptable": [
-            "At $x=0$, the lower expression is zero, so its limit is zero."
+            "The calculation sets the lower expression equal to zero because its value at the target is zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds that the upper bound $|x|^2$ approaches 0 as $x$ approaches 0.",
+        "criterion": "Finds that the outer bounds approach 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "The squared distance from zero shrinks toward zero as the input approaches zero."
+            "All four bounding multiples contain $x^2$, which tends to zero."
           ],
           "unacceptable": [
-            "At $x=0$, the upper expression is zero, so its limit is zero."
+            "The calculation shows decide the upper bound controls the limit because it is positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses the equal bound limits to conclude $\\lim_{x\\to0}r(x)=0$ by the squeeze theorem.",
+        "criterion": "Concludes $r(x)\\to0$ by the squeeze theorem and explains bounded oscillating factors are multiplied by $x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The output is trapped between quantities shrinking to zero, so it must also shrink to zero."
+            "The sine and cosine factors stay between 0 and 1 while $x^2$ shrinks to zero, so both sides squeeze the residual to zero."
           ],
           "unacceptable": [
-            "The signal approaches 1 because the squeeze theorem selects the upper bound."
+            "The calculation says the residual has no limit because sine and cosine oscillate, ignoring the shrinking $x^2$ factor."
           ]
         }
       }

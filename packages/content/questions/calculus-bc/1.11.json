@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "The limit is 5, the assigned value is 5, and the function is continuous.",
-        "rationale": "Not quite: The rule explicitly assigns $f(2)=9$, not 5."
+        "text": "The function is continuous because its nearby outputs approach 9.",
+        "rationale": "Not quite: The assigned value is 9, but the stem gives a different nearby limit, so the limit condition fails."
       },
       {
         "key": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.11-q02",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A graph has branches approaching an open point at $(3,-1)$, with no assigned output at 3. Which continuity condition is not satisfied?",
+    "stem": "The branches of a function approach height 5 from both sides of $x=3$, but no value is assigned at 3. Which classification fits this behavior?",
     "options": [
       {
         "key": "A",
-        "text": "The graph assigns an output at $x=3$.",
-        "rationale": "Correct: The open point leaves $g(3)$ undefined, so the function-value condition fails."
+        "text": "Removable discontinuity",
+        "rationale": "Correct: The common finite limit exists, but no function value is assigned at 3, so the hole is removable."
       },
       {
         "key": "B",
-        "text": "Both branches approach one height.",
-        "rationale": "Not quite: Both branches approach $-1$, so their one-sided limits agree."
+        "text": "Jump discontinuity",
+        "rationale": "Not quite: A jump requires different one-sided limits, while these branches approach the same height."
       },
       {
         "key": "C",
-        "text": "The plotted output matches the shared limit.",
-        "rationale": "Not quite: No output is assigned at 3, so there is no value to compare with the common limit."
+        "text": "Infinite discontinuity",
+        "rationale": "Not quite: An infinite discontinuity would require unbounded outputs near 3."
       },
       {
         "key": "D",
-        "text": "Nearby outputs settle to one height.",
-        "rationale": "Not quite: The branches approach the same finite height, so a two-sided limit exists."
+        "text": "Continuous at $x=3$",
+        "rationale": "Not quite: Without an assigned value at 3, the function is not continuous there."
       }
     ],
     "answer": "A",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Left limit 9; right limit 9; value $S(4)=9$.",
-        "rationale": "Correct: The left expression gives $2(4)+1=9$, while the right expression and assigned value give $4+5=9$."
+        "text": "Left limit 9; right limit 9; value $S(4)=9$",
+        "rationale": "Correct: The left rule approaches $2(4)+1=9$, while the assigned right-rule value is $4+5=9$."
       },
       {
         "key": "B",
-        "text": "Left limit 8; right limit 9; value $S(4)=9$.",
+        "text": "Left limit 8; right limit 9; value $S(4)=9$",
         "rationale": "Not quite: The left rule gives $2(4)+1=9$, not 8."
       },
       {
         "key": "C",
-        "text": "Left limit 9; right limit 5; value $S(4)=9$.",
+        "text": "Left limit 9; right limit 5; value $S(4)=9$",
         "rationale": "Not quite: This omits the input 4 in the right rule $t+5$."
       },
       {
         "key": "D",
-        "text": "The value at 4 uses the rule $t+5$, giving 9 instead of the input coordinate.",
-        "rationale": "Not quite: The assigned output comes from evaluating the right rule, $4+5=9$."
+        "text": "Left limit 9; right limit 9; value $S(4)=8$",
+        "rationale": "Not quite: This uses the right-hand rule $t+5$ at 4 as the assigned value 9, but the function assigns the value shown separately in the stem."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.11-q04",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A model uses $f(x)=x+1$ for $x<2$ and $f(x)=3$ for $x\\ge2$. Which statement correctly evaluates continuity at the join?",
+    "stem": "A function has left limit 3, right limit 3, and assigned value 3 at $x=2$. Which conclusion follows?",
     "options": [
       {
         "key": "A",
-        "text": "The left limit is 2.",
-        "rationale": "Not quite: The left branch approaches $2+1=3$, not 2."
+        "text": "The function has a jump at 2.",
+        "rationale": "Not quite: Equal one-sided limits do not make a jump, and the assigned value matches them."
       },
       {
         "key": "B",
-        "text": "The three required values coincide.",
-        "rationale": "Correct: The left limit, right limit, and assigned value are all 3."
+        "text": "The function is continuous at 2.",
+        "rationale": "Correct: Both side limits and the function value equal 3, which is the continuity condition."
       },
       {
         "key": "C",
-        "text": "The side limits disagree.",
-        "rationale": "Not quite: Both branches approach 3, so the one-sided limits agree."
+        "text": "The limit exists but differs from the function value.",
+        "rationale": "Not quite: The common limit and assigned value are both 3."
       },
       {
         "key": "D",
-        "text": "The assigned value is 0.",
-        "rationale": "Not quite: The definition assigns $f(2)=3$."
+        "text": "The function is undefined at 2.",
+        "rationale": "Not quite: The stem provides an assigned value at 2."
       }
     ],
     "answer": "B",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "Left limit 1; right limit 1; value $h(1)=1$.",
-        "rationale": "Not quite: This uses the right-branch output for the left-hand limit; below 1 the left rule approaches 1."
+        "rationale": "Not quite: This uses the left rule $x-1$ on both sides, giving 1, while the right rule approaches 5."
       },
       {
         "key": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.11-q06",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "For $x\\ne3$, $R(x)=(x^2-9)/(x-3)$, and $R(3)=6$. What are the function value and limit at 3, and is $R$ continuous there?",
+    "stem": "For $R(x)=\\frac{x^2-9}{x-3}$ when $x\\ne3$, and $R(3)=6$, which conclusion follows at 3?",
     "options": [
       {
         "key": "A",
-        "text": "The assigned output is 0, while the nearby quotient approaches 6.",
-        "rationale": "Not quite: The problem states $R(3)=6$; zero is not its assigned output."
+        "text": "The limit does not exist because the original quotient is undefined at 3.",
+        "rationale": "Not quite: The quotient simplifies to $x+3$ for nearby inputs, so the limit exists even though the original expression is undefined at 3."
       },
       {
         "key": "B",
-        "text": "The assigned output is 6, while the nearby quotient approaches 0.",
-        "rationale": "Not quite: Cancellation gives $x+3$, which approaches 6 rather than 0."
+        "text": "The assigned value is 6, the limit is 3, so continuity fails.",
+        "rationale": "Not quite: This evaluates the canceled factor $x+3$ at input 0 rather than at target 3."
       },
       {
         "key": "C",
-        "text": "The assigned output and nearby limit are both 6, so continuity holds.",
-        "rationale": "Correct: For $x\\ne3$, cancellation gives $x+3$, whose limit is 6; this matches $R(3)=6$."
+        "text": "The assigned value and limit are both 6, so continuity holds.",
+        "rationale": "Correct: For $x\\ne3$, cancellation gives $x+3$, whose limit at 3 is 6; this matches $R(3)=6$."
       },
       {
         "key": "D",
-        "text": "The assigned output is 6, while the nearby limit is different.",
-        "rationale": "Not quite: The given assigned output is 6 and the canceled expression approaches 6 as well."
+        "text": "The nearby outputs approach a value different from the assigned output, so the function is not continuous.",
+        "rationale": "Not quite: The left and right limits differ from each other, so there is no single nearby limit to compare with the assigned value."
       }
     ],
     "answer": "C",
@@ -214,8 +214,8 @@
       },
       {
         "key": "D",
-        "text": "The model fails continuity because its assigned output is 0.",
-        "rationale": "Not quite: The model assigns $T(-2)=4$, not 0."
+        "text": "The function is continuous because its assigned value matches the left-hand limit.",
+        "rationale": "Not quite: Continuity requires agreement with the two-sided limit, and the right-hand limit is different."
       }
     ],
     "answer": "C",
@@ -259,29 +259,29 @@
     "id": "calculus-bc-1.11-q09",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "A technician's calibration rule is $g(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$, and the display assigns $g(2)=4$. (a) Explain how the display value is defined. (b) Find the nearby limit. (c) Determine whether the model is continuous at 2, using both values.",
+    "stem": "A display rule is $g(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$, with $g(2)=4$. (a) Simplify the rule for $x\\ne2$. (b) Use the simplified rule to find the limit at 2. (c) Explain whether the assigned value makes the display continuous.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "States that the model separately assigns $g(2)=4$, independent of the quotient formula for other inputs.",
+        "criterion": "For $x\\ne2$, factors $x^2-4=(x-2)(x+2)$ and identifies the nearby rule $x+2$.",
         "scoringNotes": {
           "acceptable": [
-            "The display rule sets the output at input 2 to 4; the quotient describes other inputs."
+            "For $x\\ne2$, cancel $x-2$ from $(x-2)(x+2)/(x-2)$, leaving $g(x)=x+2$."
           ],
           "unacceptable": [
-            "$g(2)$ is undefined because the formula gives $0/0$."
+            "The calculation substitutes 2 into the uncanceled numerator and take zero as the nearby output."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Factors $x^2-4$ and cancels for $x\\ne2$ to find the limit 4.",
+        "criterion": "Uses $x+2$ to find the nearby limit 4 at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Away from 2, cancellation turns the rule into $x+2$, which approaches 4."
+            "The reduced rule approaches $2+2=4$, so $\\lim_{x\\to2}g(x)=4$."
           ],
           "unacceptable": [
-            "The quotient’s numerator is zero at 2, so its nearby limit is 0."
+            "The limit is 2 because that is the input where the original denominator vanishes."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Concludes that the model is continuous because the limit 4 equals the assigned value $g(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The limit is 4 and matches the existing value $g(2)=4$, so the three continuity conditions hold."
+            "The assigned value is also 4, so it matches the limit and the display is continuous at 2."
           ],
           "unacceptable": [
-            "The limit is 4 but the display value is 2, so continuity fails."
+            "The model is discontinuous because the original quotient has denominator zero at 2, even though an output is assigned there."
           ]
         }
       }
@@ -309,37 +309,49 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "States that the left-hand limit is 1 and the right-hand limit is 5, so no two-sided limit exists.",
+        "criterion": "Finds the left-hand limit at 3 as 1.",
         "scoringNotes": {
           "acceptable": [
-            "One side tends to 1 and the other to 5; no shared value is approached."
+            "From the left branch, $2-x$ approaches 1 at 3."
           ],
           "unacceptable": [
-            "The two-sided limit is 1 because the assigned value agrees with the left-hand reading."
+            "The calculation uses $x+2$ on the left and get 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Identifies existence of a common two-sided limit as the failed continuity condition.",
+        "criterion": "Finds the right-hand limit at 3 as 5.",
         "scoringNotes": {
           "acceptable": [
-            "The one-sided limits disagree, so the required common limit is missing."
+            "From the right branch, $x+2$ approaches 5 at 3."
           ],
           "unacceptable": [
-            "The function-value condition fails because $f(3)$ is not defined."
+            "The calculation says $f(3)$ is undefined even though it is assigned as 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes that the sensor is not continuous because the two-sided limit does not exist, regardless of $f(3)=1$.",
+        "criterion": "Concludes the two-sided limit does not exist because 1 and 5 differ.",
         "scoringNotes": {
           "acceptable": [
-            "The two sides approach different values, so setting the output at 3 to 1 cannot supply a common limit."
+            "The one-sided limits disagree, so there is no shared limit."
           ],
           "unacceptable": [
-            "The function is continuous because $f(3)=1$."
+            "The calculation averages the two side limits and call 3 the limit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States the function is not continuous at 3 because the two-sided limit does not exist.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since there is no two-sided limit, the continuity condition fails regardless of the assigned value."
+          ],
+          "unacceptable": [
+            "The calculation shows change the assigned value to 5 and claim the left-hand limit changes."
           ]
         }
       }

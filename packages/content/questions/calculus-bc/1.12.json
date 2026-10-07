@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.12-q01",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "A polynomial model $p(x)=x^3-2x$ describes a machine setting from $-4$ through 4. On which part of that stated domain is the model continuous?",
+    "stem": "A sensor model follows $p(x)=x^3-2x$ near $x=0$. The measurements are $p(-0.1)=0.199$, $p(-0.01)=0.019999$, $p(0.01)=-0.019999$, and $p(0.1)=-0.199$, with $p(0)=0$. Which continuity conclusion is supported by the formula and readings?",
     "options": [
       {
         "key": "A",
-        "text": "The model is continuous throughout $[-4,4]$.",
-        "rationale": "Correct: A polynomial is defined and continuous at every input in the stated interval."
+        "text": "The model is continuous at 0 because $p(0)=0$ and the readings approach 0.",
+        "rationale": "Correct: The polynomial is continuous, and the readings on both sides approach its assigned value 0."
       },
       {
         "key": "B",
-        "text": "The model is continuous on $[-4,0)$ and $(0,4]$.",
-        "rationale": "Not quite: The polynomial has no denominator that excludes zero."
+        "text": "The model is discontinuous because its nearby outputs change sign.",
+        "rationale": "Not quite: A sign change across 0 is consistent with continuity; it does not indicate a break."
       },
       {
         "key": "C",
-        "text": "The model is continuous on the nonnegative part of the stated interval.",
-        "rationale": "Not quite: The formula is continuous for negative as well as nonnegative inputs."
+        "text": "The model is discontinuous because some nearby outputs are positive.",
+        "rationale": "Not quite: Positive readings on one side do not prevent the limit from matching the value."
       },
       {
         "key": "D",
-        "text": "The model is continuous where its output is nonnegative.",
-        "rationale": "Not quite: Continuity concerns nearby changes in output, and the polynomial remains continuous when its outputs are negative."
+        "text": "The model is continuous at inputs where the output is positive.",
+        "rationale": "Not quite: Polynomial continuity holds for negative, zero, and positive output values."
       }
     ],
     "answer": "A",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.12-q08",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "On which intervals is $J(x)=\\tan x$ continuous within $[-\\pi,\\pi]$?",
+    "stem": "The function $y=\\tan x$ is undefined where $\\cos x=0$. Which intervals in $[-\\pi,\\pi]$ contain no such input?",
     "options": [
       {
         "key": "A",
-        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne0\\}$",
-        "rationale": "Not quite: This excludes 0 but still includes the tangent poles."
+        "text": "$[-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi]$",
+        "rationale": "Correct: Tangent is continuous on each interval between the excluded inputs $-\\pi/2$ and $\\pi/2$, with endpoints $\\pm\\pi$ included."
       },
       {
         "key": "B",
-        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi\\}$",
-        "rationale": "Not quite: Tangent is defined at both endpoints, so excluding them alone does not remove the poles."
+        "text": "$[-\\pi,-\\pi/2]$, $[-\\pi/2,\\pi/2]$, and $[\\pi/2,\\pi]$",
+        "rationale": "Not quite: These intervals include $x=\\pm\\pi/2$, where cosine is zero and tangent is undefined."
       },
       {
         "key": "C",
-        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi/2,\\ x\\ne0\\}$",
-        "rationale": "Not quite: This excludes valid input 0 in addition to the poles."
+        "text": "$[-\\pi,0)$ and $(0,\\pi]$",
+        "rationale": "Not quite: The exclusion at 0 is unnecessary because tangent is defined and continuous there; this misses the breaks at $\\pm\\pi/2$."
       },
       {
         "key": "D",
-        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi/2\\}$",
-        "rationale": "Correct: The only excluded inputs in the interval are the poles at $\\pm\\pi/2$."
+        "text": "$(-\\pi/2,0)$ and $(0,\\pi/2)$",
+        "rationale": "Not quite: These omit valid portions of the domain and exclude 0 despite tangent being continuous there."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -305,41 +305,41 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "For a height model $G(x)=\\sqrt{5-x}$, (a) explain which inputs give real outputs; (b) state the domain; (c) describe continuity at interior inputs and at the right endpoint.",
+    "stem": "Let $G(x)=\\sqrt{5-x}$. (a) Find the domain of the model. (b) Evaluate $G(1)$. (c) Explain whether $G$ is continuous at the endpoint of its domain.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses the real-square-root condition $5-x\\ge0$ to identify allowable inputs.",
+        "criterion": "Finds the domain $x\\le5$ by requiring the radicand to be nonnegative.",
         "scoringNotes": {
           "acceptable": [
-            "For a real square root, $5-x\\ge0$, hence $x\\le5$."
+            "For a real square root, $5-x\\ge0$, so inputs satisfy $x\\le5$."
           ],
           "unacceptable": [
-            "The domain requires $5-x\\le0$, which gives $x\\ge5$."
+            "The calculation solves $5-x\\le0$ and allow only inputs $x\\ge5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States the domain $(-\\infty,5]$.",
+        "criterion": "Evaluates $G(1)=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The allowable inputs are $(-\\infty,5]$."
+            "Substituting 1 gives $\\sqrt{5-1}=2$."
           ],
           "unacceptable": [
-            "The domain is $[5,\\infty)$."
+            "The calculation shows subtract the input from the root and get $\\sqrt5-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States that $G$ is continuous for $x<5$ and left-continuous at the included endpoint $x=5$.",
+        "criterion": "States that $G$ is continuous from the left at 5 because its values approach $G(5)=0$.",
         "scoringNotes": {
           "acceptable": [
-            "The square-root curve is continuous below 5, and as inputs approach 5 from within the domain, its output approaches $G(5)=0$."
+            "As $x$ approaches 5 from within the domain, $\\sqrt{5-x}$ approaches 0, equal to $G(5)$."
           ],
           "unacceptable": [
-            "The graph stops at 5, so it is not continuous at any input below 5."
+            "The model is discontinuous at 5 because the graph has no inputs greater than 5."
           ]
         }
       }

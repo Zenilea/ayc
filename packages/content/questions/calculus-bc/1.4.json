@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$8.17$",
-        "rationale": "Not quite: This is the outer reading at 6.1, not the trend of readings nearest 6."
+        "text": "$7.84$",
+        "rationale": "Not quite: This uses the outer reading at 5.9 instead of the inputs nearest 6."
       },
       {
         "key": "B",
-        "text": "$7.85$",
-        "rationale": "Not quite: This is the outer reading at 5.9, not the trend of readings nearest 6."
+        "text": "$8.21$",
+        "rationale": "Not quite: This uses the outer reading at 6.1 instead of combining the closest readings on each side."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Correct: The values nearest 6, 7.97 and 8.03, lie on opposite sides of and close to 8."
+        "text": "$8.00$",
+        "rationale": "Correct: The nearest readings are 7.95 and 8.06, whose midpoint is 8.005, approximately 8.00."
       },
       {
         "key": "D",
-        "text": "$\\text{DNE}$",
-        "rationale": "Not quite: The readings on both sides cluster near 8, supporting a finite estimate."
+        "text": "$8.06$",
+        "rationale": "Not quite: This reports only the nearest value from above rather than using nearby readings from both sides."
       }
     ],
     "answer": "C",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.4-q02",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A temperature model has readings approaching $8$ degrees from times just before $t=3$ and $9$ degrees from times just after $t=3$. What does this imply about the two-sided limit of the model at $t=3$?",
+    "stem": "A piecewise function has left-hand limit 8 and right-hand limit 9 at $x=4$. What jump size separates the two one-sided limits?",
     "options": [
       {
         "key": "A",
-        "text": "Both sides approach 8, so the common limit is 8.",
-        "rationale": "Not quite: The later-time readings also matter and approach 9, so the two sides do not share 8."
+        "text": "$0$",
+        "rationale": "Not quite: A jump is present because the two side limits differ."
       },
       {
         "key": "B",
-        "text": "Both sides approach 9, so the common limit is 9.",
-        "rationale": "Not quite: The earlier-time readings approach 8, so the two sides do not share 9."
+        "text": "$1$",
+        "rationale": "Correct: The difference in one-sided heights is $9-8=1$."
       },
       {
         "key": "C",
-        "text": "The side readings average to 8.5, so that is the limit.",
-        "rationale": "Not quite: Averaging unequal one-sided trends does not create a common two-sided limit."
+        "text": "$8$",
+        "rationale": "Not quite: This reports the left-side height, not the distance between limits."
       },
       {
         "key": "D",
-        "text": "The left and right limits differ, so no common limit exists.",
-        "rationale": "Correct: Earlier readings approach 8 and later readings approach 9, so there is no common value."
+        "text": "$9$",
+        "rationale": "Not quite: This reports the right-side height, not the jump size."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The right-hand limit is 8, and the left-hand trend is not shown.",
-        "rationale": "Correct: The sampled inputs are all greater than 6, and their outputs approach 8 from the right."
+        "text": "The right-hand limit is 8, while the left-side trend is unknown.",
+        "rationale": "Correct: Only inputs greater than 6 are listed, so the table supports a right-hand limit of 8 and says nothing about the left."
       },
       {
         "key": "B",
-        "text": "The two-sided limit is 8 because one side approaches 8.",
-        "rationale": "Not quite: A two-sided limit also requires information about inputs less than 6."
+        "text": "The two-sided limit is 8 because the right-side trend approaches 8.",
+        "rationale": "Not quite: A right-hand table does not determine what values approach from the left."
       },
       {
         "key": "C",
-        "text": "No one-sided limit can be estimated because the table is incomplete.",
-        "rationale": "Not quite: The samples above 6 do support an estimate for the right-hand limit."
+        "text": "The left-hand limit is 8, while the right-side trend is unknown.",
+        "rationale": "Not quite: The listed inputs are greater than 6, so they show the right-hand trend."
       },
       {
         "key": "D",
-        "text": "The left-hand limit is 8, and the right-hand trend is not shown.",
-        "rationale": "Not quite: Inputs above 6 are to the right of 6, so these rows describe the right-hand trend."
+        "text": "The right-hand limit is 6, while the left-side trend is unknown.",
+        "rationale": "Not quite: The right-side readings approach 8, not 6."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "Estimates $\\lim_{x\\to4}f(x)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The nearest readings, 5.94 and 6.08, support an estimate of 6."
+            "The readings on each side get close to 6, so I estimate the limit as 6."
           ],
           "unacceptable": [
-            "The limit is 4 because that is the input being approached."
+            "The limit is 4 because 4 is the input being approached."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Names $f(3.95)=5.94$ and $f(4.04)=6.08$ as the closest samples on opposite sides.",
         "scoringNotes": {
           "acceptable": [
-            "Below 4 the 5.93 reading is close to 6, and above 4 the 6.09 reading is also close."
+            "The two readings nearest 4 are 5.94 and 6.08, suggesting a value near 6."
           ],
           "unacceptable": [
-            "The two closest outputs are 5.94 and 6.08, so the estimate is 6."
+            "The calculation uses the two nearest outputs 5.94 and 6.08 but report their midpoint as 7."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Explains that finitely many samples leave behavior at unsampled inputs unknown.",
         "scoringNotes": {
           "acceptable": [
-            "An unsampled input much closer to 4 could have a very different output, even though these four values fit the estimate."
+            "A value at an unmeasured input closer to 4 could depart from this pattern."
           ],
           "unacceptable": [
-            "Having readings on both sides proves that every closer output is near 6."
+            "Measurements on both sides prove every unmeasured nearby output is also near 6."
           ]
         }
       }

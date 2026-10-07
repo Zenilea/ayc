@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.3-q03",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "As $x$ approaches $5$ from either side, the graph of $f$ rises without bound. Which statement describes the graph’s behavior near $x=5$?",
+    "stem": "A graph has the form $f(x)=1/(x-5)^2$ near $x=5$. What happens to $f(x)$ as $x$ approaches 5 from either side?",
     "options": [
       {
         "key": "A",
-        "text": "The outputs approach $7$ on both sides.",
-        "rationale": "Not quite: The graph rises without bound, rather than approaching a finite height."
+        "text": "The outputs approach 0 from both sides.",
+        "rationale": "Not quite: The denominator approaches zero, so the quotient does not approach zero."
       },
       {
         "key": "B",
-        "text": "The outputs increase without bound on both sides of $x=5$.",
-        "rationale": "Correct: The graph rises without bound from both directions as the input approaches 5."
+        "text": "The outputs increase without bound from both sides.",
+        "rationale": "Correct: The squared denominator is positive and approaches zero, so the function grows without bound on both sides."
       },
       {
         "key": "C",
-        "text": "The outputs oscillate between finite heights.",
-        "rationale": "Not quite: The stated graph rises without bound instead of oscillating."
+        "text": "The left outputs decrease without bound and the right outputs increase without bound.",
+        "rationale": "Not quite: Squaring makes the denominator positive from both sides, so both outputs grow positive."
       },
       {
         "key": "D",
-        "text": "The outputs decrease without bound on both sides of $x=5$.",
-        "rationale": "Not quite: Decreasing without bound describes downward behavior, while the graph rises."
+        "text": "The outputs approach 1 from both sides.",
+        "rationale": "Not quite: The numerator remains 1 while the denominator approaches 0, so the ratio does not approach 1."
       }
     ],
     "answer": "B",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.3-q04",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A graph oscillates repeatedly between $y=7$ and $y=8$ near $x=5$. Which statement describes $f(x)$ as $x$ approaches $5$?",
+    "stem": "For every $x$ near 2, a function satisfies $7-0.1< f(x)<8+0.1$, while values continue to move between the lower and upper bounds. Which conclusion is justified as $x$ approaches 2?",
     "options": [
       {
         "key": "A",
-        "text": "Oscillation prevents convergence.",
-        "rationale": "Correct: Persistent oscillation between distinct heights prevents the outputs from approaching one value."
+        "text": "The limit is 7 because the lower bound is closer to the input.",
+        "rationale": "Not quite: A lower bound alone does not determine the value approached."
       },
       {
         "key": "B",
-        "text": "Lower height controls.",
-        "rationale": "Not quite: Values near the upper height continue to occur, so the outputs do not settle at the lower height."
+        "text": "The limit is 8 because the upper bound is larger.",
+        "rationale": "Not quite: The upper bound alone does not determine the value approached."
       },
       {
         "key": "C",
-        "text": "Upper height controls.",
-        "rationale": "Not quite: Values near the lower height continue to occur, so the outputs do not settle at the upper height."
+        "text": "The limit is 7.5, the midpoint of the bounds.",
+        "rationale": "Not quite: Being between bounds around 7 and 8 does not force the midpoint."
       },
       {
         "key": "D",
-        "text": "Midpoint sets limit.",
-        "rationale": "Not quite: Oscillation around a midpoint does not make the outputs settle there."
+        "text": "The given bounds do not force a single limiting value.",
+        "rationale": "Correct: The interval between these fixed bounds does not shrink to one value, so it does not determine a unique limit."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,26 +231,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Oscillation prevents a single limit.",
-        "rationale": "Not quite: Repeated crossings of 2 do not prevent nearby peaks and troughs from remaining far from 2."
+        "text": "The outputs approach 5 from both sides.",
+        "rationale": "Not quite: The item gives separated side heights, so the outputs do not approach 5 from both sides."
       },
       {
         "key": "B",
-        "text": "Boundedness does not show convergence.",
-        "rationale": "Not quite: Bounded outputs need not approach one value; values near 5 and $-1$ both persist."
+        "text": "The outputs approach 5 from the left and 5 from the right, so the limit is 5.",
+        "rationale": "Not quite: The stem gives different one-sided heights, not a shared value of 5."
       },
       {
         "key": "C",
-        "text": "A trough gives the limit.",
-        "rationale": "Not quite: The peaks continue near 5, so the outputs do not settle at the trough height."
+        "text": "The left and right outputs approach different heights, so the two-sided limit does not exist.",
+        "rationale": "Correct: Since the one-sided limits are unequal, the two-sided limit does not exist."
       },
       {
         "key": "D",
-        "text": "Separated heights create no shared limit.",
-        "rationale": "Correct: Values near 5 and $-1$ both persist arbitrarily close to zero, so the signal does not settle to one limit."
+        "text": "The outputs approach 2 from both sides.",
+        "rationale": "Not quite: The stem gives no repeated crossings of 2; the issue is the mismatch between the side limits."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -263,49 +263,49 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "States that the left-hand limit at $x=1$ is 2.",
+        "criterion": "Finds the left-hand limit at 1 as 2.",
         "scoringNotes": {
           "acceptable": [
-            "From inputs less than 1, the curve heads toward height 2."
+            "From the left branch the outputs approach 2 as $x$ approaches 1."
           ],
           "unacceptable": [
-            "The left-hand limit is 5 because the solid point is at height 5."
+            "The calculation uses the right branch on the left and report 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States the right-hand limit is 2 and therefore the two-sided limit is 2.",
+        "criterion": "Finds the right-hand limit at 1 as 2.",
         "scoringNotes": {
           "acceptable": [
-            "Approaching from inputs greater than 1 also brings the graph toward height 2."
+            "The right branch also approaches 2."
           ],
           "unacceptable": [
-            "The right-hand limit is 5 because the filled point has height 5."
+            "The calculation uses the left branch on the right and report 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the function is not continuous because $f(1)=5$ differs from the limit 2.",
+        "criterion": "Concludes that the two-sided limit is 2 because both one-sided limits equal 2.",
         "scoringNotes": {
           "acceptable": [
-            "Since each side approaches 2, the common two-sided limit is 2."
+            "Both side limits are 2, so the shared two-sided limit is 2."
           ],
           "unacceptable": [
-            "The two-sided limit is 5 because that is the filled-point height."
+            "The calculation averages 2 and 2 but report 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes that $f$ is not continuous at 1 because $f(1)=5$ differs from the limit 2.",
+        "criterion": "Concludes the function is not continuous at 1 because its assigned value 5 differs from the limit 2.",
         "scoringNotes": {
           "acceptable": [
-            "The graph assigns 5 at 1 even though nearby outputs approach 2, so continuity fails there."
+            "The limit is 2 but the assigned value is 5, so continuity fails."
           ],
           "unacceptable": [
-            "The function is continuous because both branches meet at height 2."
+            "The calculation shows change the limit to 5 because that is the assigned value."
           ]
         }
       }
@@ -321,49 +321,49 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "States $x-3$ is negative just left of 3 and positive just right of 3.",
+        "criterion": "Finds the left-hand limit at the target as $+\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=2.9$ the denominator is negative, while at $x=3.1$ it is positive."
+            "On the left, the denominator approaches zero through positive values, so the quotient grows to $+\\infty$."
           ],
           "unacceptable": [
-            "The denominator is positive on both sides because the numerator is negative."
+            "The calculation reports $-\\infty$ on the left because I ignore the squared denominator."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds the left limit $+\\infty$ and right limit $-\\infty$.",
+        "criterion": "Finds the right-hand limit at the target as $+\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "A negative numerator over a small negative denominator produces a large positive value on the left."
+            "On the right, the squared denominator is positive and approaches zero, so the quotient grows to $+\\infty$."
           ],
           "unacceptable": [
-            "The left-hand limit is negative because the numerator has a minus sign."
+            "The calculation reports $-\\infty$ on the right from the sign of the unsquared difference."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the two-sided limit does not exist because the one-sided limits differ.",
+        "criterion": "Concludes the two-sided limit is $+\\infty$ because both one-sided limits agree.",
         "scoringNotes": {
           "acceptable": [
-            "On the right the denominator is small and positive, so the quotient becomes large negative."
+            "Both one-sided limits are $+\\infty$, so the two-sided limit is also $+\\infty$."
           ],
           "unacceptable": [
-            "The two-sided limit is zero because the signs cancel."
+            "The calculation concludes the two-sided limit does not exist because the denominator is zero at the target."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes that the two-sided limit does not exist because the one-sided limits differ.",
+        "criterion": "Explains the function is unbounded near the target and has no finite two-sided limit.",
         "scoringNotes": {
           "acceptable": [
-            "The two approaches go in opposite directions, so they do not share a common limit."
+            "The values grow without bound from both sides, so there is no finite limit."
           ],
           "unacceptable": [
-            "The two-sided limit is zero because the opposite infinities cancel."
+            "The calculation says the finite limit equals 0 because the denominator becomes small."
           ]
         }
       }

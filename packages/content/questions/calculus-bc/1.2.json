@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.2-q02",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph of $g$ near $x=4$ has a left branch approaching height $6$ and a right branch approaching height $7$. Which conclusion about the two-sided limit is supported?",
+    "stem": "A graph has left-hand limit 4 and right-hand limit 7 at $x=2$. Which statement describes the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "The graph shows the branches approach a finite height, while $g(4)$ is assigned separately.",
-        "rationale": "Not quite: The left and right branches approach different heights, 6 and 7."
+        "text": "It does not exist because the one-sided limits differ.",
+        "rationale": "Correct: The two-sided limit exists only when the one-sided limits agree; 4 and 7 are different."
       },
       {
         "key": "B",
-        "text": "The left and right limits are unequal, preventing a two-sided limit.",
-        "rationale": "Not quite: The two branch heights differ, so they cannot approach a shared value."
+        "text": "It equals the assigned function value at 2.",
+        "rationale": "Not quite: The assigned value does not make unequal one-sided limits agree."
       },
       {
         "key": "C",
-        "text": "The graph shows the branches approach no finite height, so the outputs grow without bound.",
-        "rationale": "Not quite: Both branches approach finite heights; neither grows without bound."
+        "text": "It is the average of the one-sided limits, 5.5.",
+        "rationale": "Not quite: A two-sided limit is not defined by averaging the one-sided values."
       },
       {
         "key": "D",
-        "text": "The graph shows the branches approach distinct finite heights, so no two-sided limit exists.",
-        "rationale": "Correct: The left branch approaches 6 and the right approaches 7, so no common limit exists."
+        "text": "It exists and equals 4 because the left branch approaches 4.",
+        "rationale": "Not quite: The right-hand limit is 7, so the left-hand value alone cannot give a two-sided limit."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.2-q06",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph of $g$ has an open circle at $(3,-2)$ and a solid point at $(3,5)$. The branches meet the open circle from both sides. Which ordered pair gives the approached height and the assigned output, in that order?",
+    "stem": "A graph of $g$ has an open circle at $(3,-2)$ and a solid point at $(3,5)$; both branches approach the open circle. Which statement correctly describes the graph at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "$(-2,5)$",
-        "rationale": "Correct: The branches approach height $-2$, while the filled point assigns $g(3)=5$."
+        "text": "Nearby outputs approach $-2$, while the assigned output is $5$.",
+        "rationale": "Correct: The branches approach the open-circle height $-2$, while the solid point assigns $g(3)=5$."
       },
       {
         "key": "B",
-        "text": "$(5,-2)$",
-        "rationale": "Not quite: This reverses the approached height and the assigned output."
+        "text": "Nearby outputs approach $5$, while the assigned output is $-2$.",
+        "rationale": "Not quite: The open circle marks the approached height, not the solid point’s assigned output."
       },
       {
         "key": "C",
-        "text": "$(3,-2)$",
-        "rationale": "Not quite: This gives the input and approached height rather than the requested height and output."
+        "text": "The left and right limits differ, so no two-sided limit exists.",
+        "rationale": "Not quite: Both branches approach the same open-circle height."
       },
       {
         "key": "D",
-        "text": "$(3,5)$",
-        "rationale": "Not quite: This gives the input and assigned output, omitting the approached height."
+        "text": "The assigned output equals the common limit, so the function is continuous.",
+        "rationale": "Not quite: The assigned value 5 differs from the common limit $-2$."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.2-q08",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A numerical trace for $F$ gives outputs near $7$ for inputs just below and just above $-2$, but does not record $F(-2)$. Which statement represents the limit supported by the trace?",
+    "stem": "A numerical trace for $F$ gives outputs near 7 for inputs just below and just above $-2$, but does not record $F(-2)$. Which notation states the two-sided limit supported by the trace?",
     "options": [
       {
         "key": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "$\\lim_{z\\to-2^-}F(z)=-7$",
-        "rationale": "Not quite: The trace gives outputs near positive 7 from the left, not negative 7."
+        "text": "$\\lim_{z\\to-2}F(z)=-2$",
+        "rationale": "Not quite: The stem says outputs just below the target are near 7, so this reverses that left-hand trend."
       }
     ],
     "answer": "A",
@@ -313,34 +313,34 @@
         "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The values 2.97 and 3.04 bracket 3 closely, supporting an estimate of 3."
+            "The nearby outputs 2.97 and 3.04 lie on opposite sides of 3."
           ],
           "unacceptable": [
-            "The closest entries lie on opposite sides of 3, so the table suggests a limit of 3."
+            "The calculation uses the input 2 as the output limit because the readings are close to that input."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Cites the reading at 1.99 and the reading at 2.01, one from each side.",
+        "criterion": "Cites $f(1.99)=2.97$ and $f(2.01)=3.04$ as the closest readings on opposite sides.",
         "scoringNotes": {
           "acceptable": [
-            "At 1.99 the output is 2.97, and at 2.01 it is 3.04; these readings lie close to 3 on opposite sides."
+            "At 1.99 the display reads 2.97, and at 2.01 it reads 3.04, one on each side."
           ],
           "unacceptable": [
-            "The outer readings at 1.9 and 2.1 alone show that every nearby output equals 3."
+            "The readings at 1.9 and 2.1 are closest because their inputs are listed first and last."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that four measured inputs do not determine the behavior at all inputs arbitrarily close to 2.",
+        "criterion": "Explains that four samples do not determine outputs at every input arbitrarily close to 2.",
         "scoringNotes": {
           "acceptable": [
-            "There could be unsampled inputs closer to 2 whose outputs behave differently from these four readings."
+            "There may be unsampled inputs closer to 2 whose outputs differ from these four readings."
           ],
           "unacceptable": [
-            "The table proves the limit because it includes values on both sides."
+            "The four readings are near 3, so every unlisted input near 2 must also have output 3."
           ]
         }
       }

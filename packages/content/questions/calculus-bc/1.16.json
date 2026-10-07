@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.16-q01",
     "topicId": "1.16",
     "kind": "mcq",
-    "stem": "A continuous temperature model on $[0,2]$ has $T(0)=-3$ and $T(2)=4$. Which conclusion follows about the temperature zero?",
+    "stem": "A continuous model has endpoint outputs of opposite signs on an interval. What conclusion follows from the Intermediate Value Theorem?",
     "options": [
       {
         "key": "A",
-        "text": "At least one zero occurs.",
-        "rationale": "Correct: Zero lies between the endpoint temperatures, so continuity guarantees at least one input with that output; uniqueness is not established."
+        "text": "At least one zero lies between the endpoints.",
+        "rationale": "Correct: A continuous function with opposite endpoint signs takes the value zero at some interior input."
       },
       {
         "key": "B",
-        "text": "A unique zero occurs.",
-        "rationale": "Not quite: The IVT guarantees existence but does not rule out additional zeros."
+        "text": "The function remains monotonic between the endpoints.",
+        "rationale": "Not quite: The Intermediate Value Theorem ensures an attained value but does not require the function to be monotonic."
       },
       {
         "key": "C",
-        "text": "Some input has a zero derivative.",
-        "rationale": "Not quite: Rolle’s theorem would require equal endpoint outputs; here the endpoints differ."
+        "text": "A zero lies at the interval midpoint.",
+        "rationale": "Not quite: The theorem guarantees a zero somewhere in the interval but does not locate it at the midpoint."
       },
       {
         "key": "D",
-        "text": "The temperature has no zero.",
-        "rationale": "Not quite: The IVT guarantees at least one such input, but not uniqueness."
+        "text": "The endpoint signs do not determine whether a zero exists.",
+        "rationale": "Not quite: The endpoint sign change and continuity are sufficient without knowing the midpoint output."
       }
     ],
     "answer": "A",
@@ -44,18 +44,18 @@
       },
       {
         "key": "B",
-        "text": "A zero occurs because the endpoint signs differ.",
-        "rationale": "Not quite: Opposite endpoint signs imply a zero only when continuity holds on the interval."
+        "text": "A zero is guaranteed because the endpoint outputs have opposite signs.",
+        "rationale": "Not quite: Opposite signs alone do not guarantee a zero when the function has a jump inside the interval."
       },
       {
         "key": "C",
-        "text": "An endpoint is a zero.",
-        "rationale": "Not quite: The endpoints have outputs $-2$ and 5, neither of which is zero."
+        "text": "The zero occurs at the jump point where the output changes sign.",
+        "rationale": "Not quite: A jump can skip zero, so the sign change across the interval does not locate a zero at the discontinuity."
       },
       {
         "key": "D",
-        "text": "No zero occurs because the graph jumps.",
-        "rationale": "Not quite: A discontinuity prevents the theorem from deciding; a zero may or may not occur."
+        "text": "No zero occurs on either side of the jump.",
+        "rationale": "Not quite: The jump removes the theorem guarantee, but the continuous portions could still cross zero."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "A zero is guaranteed at least once.",
-        "rationale": "Correct: Zero lies between $-2$ and 4, so continuity guarantees at least one zero."
+        "text": "The theorem ensures at least one zero between the endpoints.",
+        "rationale": "Correct: Continuity and opposite endpoint signs guarantee at least one zero in the interval."
       },
       {
         "key": "B",
-        "text": "A zero occurs at a unique input.",
-        "rationale": "Not quite: The IVT does not guarantee uniqueness."
+        "text": "The theorem ensures a unique zero at the midpoint.",
+        "rationale": "Not quite: The theorem does not locate the zero at the midpoint or prove uniqueness."
       },
       {
         "key": "C",
-        "text": "A zero occurs at the midpoint.",
-        "rationale": "Not quite: Endpoint data alone do not locate the input at the midpoint."
+        "text": "The theorem establishes two zeros in the interval.",
+        "rationale": "Not quite: The theorem guarantees existence but gives no exact number of zeros."
       },
       {
         "key": "D",
-        "text": "No zero occurs in the interval.",
-        "rationale": "Not quite: A continuous function changing from negative to positive must attain zero."
+        "text": "The theorem gives no conclusion because the endpoint outputs differ.",
+        "rationale": "Not quite: Opposite endpoint signs satisfy the key sign-change condition."
       }
     ],
     "answer": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Correct: Continuity and $-2<1<5$ meet IVT hypotheses, so some input in $(1,4)$ has output $1$."
+        "text": "$1$",
+        "rationale": "Correct: Since $-2<1<5$, the intermediate value theorem guarantees an input strictly between 1 and 4 with output 1."
       },
       {
         "key": "B",
-        "text": "-3",
-        "rationale": "Not quite: -3 lies below both endpoint outputs, so IVT does not guarantee it."
+        "text": "$-3$",
+        "rationale": "Not quite: The target $-3$ lies below both endpoint outputs $-2$ and 5, so it is not guaranteed by the theorem."
       },
       {
         "key": "C",
-        "text": "6",
-        "rationale": "Not quite: 6 exceeds both endpoint outputs."
+        "text": "$5$",
+        "rationale": "Not quite: This target equals the right endpoint output, but the theorem does not guarantee it occurs at an interior input."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: A target of 7 lies above both endpoint outputs, so the IVT does not guarantee it."
+        "text": "$7$",
+        "rationale": "Not quite: The target 7 lies above both endpoint outputs, so the theorem does not guarantee that it is attained."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "Continuity is given on the closed interval, and the endpoint outputs $-5$ and 3 lie on opposite sides of zero."
           ],
           "unacceptable": [
-            "The theorem cannot apply because the starting output is negative."
+            "The calculation says the theorem fails because the function begins below zero, even though it is continuous and changes sign."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Concludes at least one $c$ in $(1,4)$ has $f(c)=0$.",
         "scoringNotes": {
           "acceptable": [
-            "The intermediate value theorem guarantees some $c$ strictly between 1 and 4 with $f(c)=0$."
+            "The endpoint values have opposite signs, so a continuous graph must cross the horizontal axis somewhere between them."
           ],
           "unacceptable": [
             "The zero occurs at input 3 because the output changes sign there."
@@ -312,10 +312,10 @@
         "criterion": "Identifies continuity on $[0,6]$ and that 5 lies between endpoint outputs 2 and 9.",
         "scoringNotes": {
           "acceptable": [
-            "Since $2<5<9$, continuity forces the graph to take the value 5 somewhere between the endpoints."
+            "The calculation shows compare the target with the endpoints: $2<5<9$, and continuity connects those outputs."
           ],
           "unacceptable": [
-            "The value 5 lies outside the endpoint range."
+            "The calculation says 5 is outside the range from 2 to 9, although it lies between those endpoint values."
           ]
         }
       },

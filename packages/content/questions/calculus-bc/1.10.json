@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.10-q04",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A sensor reading is undefined at $x=1$, but the recorded readings on both sides approach 7. Which change would make the function continuous at 1?",
+    "stem": "A sensor has readings on both sides of input 1 that approach 7. Which value should be assigned at input 1 to make the model continuous?",
     "options": [
       {
         "key": "A",
-        "text": "Assign the sensor reading $7$ at input $1$ to match its nearby trend.",
-        "rationale": "Correct: The nearby readings approach 7, so assigning 7 at the target makes the value match the limit."
+        "text": "$7$",
+        "rationale": "Correct: The nearby readings approach 7, so assigning 7 makes the function value equal the limit."
       },
       {
         "key": "B",
-        "text": "Assign the sensor reading $0$ at input $1$ as a neutral default.",
-        "rationale": "Not quite: A default of zero differs from the nearby readings’ common limiting value 7."
+        "text": "$6.8$",
+        "rationale": "Not quite: This copies one reading from below the target instead of using the shared limiting value."
       },
       {
         "key": "C",
-        "text": "Leave the reading undefined at input $1$ because nearby values already agree.",
-        "rationale": "Not quite: Continuity requires a function value at the target as well as a matching nearby limit."
+        "text": "$1$",
+        "rationale": "Not quite: The input coordinate is not the output value approached by the sensor."
       },
       {
         "key": "D",
-        "text": "Assign the input value $1$ as the reading because the sensor is undefined there.",
-        "rationale": "Not quite: Continuity requires the nearby output value 7, not the input coordinate 1."
+        "text": "$0$",
+        "rationale": "Not quite: The nearby readings approach 7, so assigning 0 would not match the limit."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.10-q08",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A graph of $k$ has a left branch approaching an open point at $(0,-2)$ and a right branch approaching a filled point at $(0,4)$. Which conclusion about the two-sided limit is supported?",
+    "stem": "A two-sided table of sensor readings gives values approaching 4 from below the target and 5 from above it. What is the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "The left-side trend determines the limit.",
-        "rationale": "Not quite: The right-hand branch approaches 4, so the two sides do not share height $-2$."
+        "text": "$4$",
+        "rationale": "Not quite: The left-hand trend approaches 4, but the right-hand readings approach 5."
       },
       {
         "key": "B",
-        "text": "The assigned value determines the nearby limit.",
-        "rationale": "Not quite: A filled point records the assigned value, while the left branch approaches $-2$, so the branch limits disagree."
+        "text": "$5$",
+        "rationale": "Not quite: The right-hand trend approaches 5, but the left-hand readings approach 4."
       },
       {
         "key": "C",
-        "text": "The mean of both heights is the limit.",
-        "rationale": "Not quite: Averaging unequal one-sided heights does not create a common limiting value."
+        "text": "$4.5$",
+        "rationale": "Not quite: Averaging unequal one-sided limits does not create a two-sided limit."
       },
       {
         "key": "D",
-        "text": "The two observed trends have no shared target.",
-        "rationale": "Correct: The left branch approaches $-2$ and the right branch approaches 4, so there is no common limit."
+        "text": "DNE",
+        "rationale": "Correct: Since the left and right readings approach different values, no two-sided limit exists."
       }
     ],
     "answer": "D",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.10-q09",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "At $x=1$, a graph has branches approaching height 4 from both sides, while a filled point marks $f(1)=9$. (a) What limit do the branches indicate? (b) What discontinuity does the graph show? (c) What value assigned at 1 would make the function continuous, and why?",
+    "stem": "A measurement table has readings approaching the same value from both sides of $x=2$. A technician applies the squeeze theorem using a lower and upper bound that approach 5. (a) What limit is forced for the measured function? (b) If the current assigned value is 9, by how much must it change to make the function continuous? (c) State the new value.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses both approaching branches to estimate the two-sided limit as 4.",
+        "criterion": "Uses the squeeze theorem to conclude the limit is 5.",
         "scoringNotes": {
           "acceptable": [
-            "The left and right branches both approach height 4, so the shared limit is 4."
+            "Since both bounds approach 5, the squeezed function approaches 5 as well."
           ],
           "unacceptable": [
-            "The limit is 9 because the filled point is higher than the nearby branches."
+            "The function limit is 9 because that is its assigned value at 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains this is a removable discontinuity because the limit exists but $f(1)=9$ differs.",
+        "criterion": "Computes the required change as $5-9=-4$.",
         "scoringNotes": {
           "acceptable": [
-            "The graph has a hole at height 4 and a separate filled point at 9, so the mismatch can be fixed by changing the point value."
+            "The value must decrease by 4, since $9-4=5$."
           ],
           "unacceptable": [
-            "The graph has a jump because the filled point is at height 9."
+            "Assigning $f(2)=4$ changes the value by the wrong amount and leaves it unequal to 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States that assigning $f(1)=4$ makes the function continuous by matching the limit.",
+        "criterion": "States that the new assigned value should be 5.",
         "scoringNotes": {
           "acceptable": [
-            "Changing the filled point to height 4 would line up the function value with the height approached nearby."
+            "Assigning 5 makes the point value match the limiting height."
           ],
           "unacceptable": [
-            "Assigning 9 again fills the hole because it is already the function value."
+            "Keeping $f(2)=9$ leaves the assigned value different from the limiting height 5."
           ]
         }
       }
@@ -309,49 +309,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Gives the left-hand limit as 3.",
+        "criterion": "Finds the left-hand limit at 2 as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The readings from smaller inputs settle near 3 as they approach 2."
+            "From the left branch, outputs approach 3 as inputs approach 2."
           ],
           "unacceptable": [
-            "The left-hand limit is 8 because the right side has the larger height."
+            "The right branch gives 8, which is used for inputs below 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Gives the right-hand limit as 8.",
+        "criterion": "Finds the right-hand limit at 2 as 8.",
         "scoringNotes": {
           "acceptable": [
-            "From inputs above 2, the output trend approaches 8."
+            "On the right side, the output trend approaches 8."
           ],
           "unacceptable": [
-            "The right-hand limit is 3 because the smaller height controls both sides."
+            "The left-side trend of 3 is used for inputs above 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that no value at 2 can make the function continuous because the one-sided limits disagree.",
+        "criterion": "Concludes the two-sided limit does not exist, so no assignment to $f(2)$ can make the function continuous.",
         "scoringNotes": {
           "acceptable": [
-            "The two sides approach different outputs, so no assigned value at 2 can create a common limit."
+            "Since the side limits 3 and 8 differ, there is no common limit to match with any assigned value."
           ],
           "unacceptable": [
-            "The discontinuity is removable because an assigned point can be placed between the two heights."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Explains that changing $f(2)$ cannot make the function continuous because no single value matches both one-sided limits.",
-        "scoringNotes": {
-          "acceptable": [
-            "A choice such as $f(2)=5.5$ could not make the two approaching heights agree."
-          ],
-          "unacceptable": [
-            "Setting $f(2)=5.5$ makes the left and right limits equal."
+            "Setting $f(2)=3$ changes the left limit but leaves the right limit at 8."
           ]
         }
       }

@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$5$",
-        "rationale": "Not quite: The limit is 4, so assigning 5 leaves the function value one unit above it."
+        "rationale": "Not quite: This substitutes $x=3$ into the canceled expression $x+2$ and reports 5 as the limit, but the original function assigns a different value at 3."
       },
       {
         "key": "C",
@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "$9$",
-        "rationale": "Not quite: This substitutes 3 into the numerator but ignores division by $x-3$ before cancellation."
+        "rationale": "Not quite: This uses $3^2=9$ as the limit of the numerator alone and fails to account for the denominator also approaching zero."
       },
       {
         "key": "D",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$k=4$",
-        "rationale": "Not quite: The common side limit is 3, so assigning 4 leaves a mismatch."
+        "rationale": "Not quite: This uses the right-hand formula $2x-1$ at 2 but omits its $-1$, giving 4 instead of the shared limit 3."
       },
       {
         "key": "C",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.13-q04",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "A model's nearby outputs approach 7 as $x$ approaches 2, while its assigned output is $f(2)=-2$. If only the value at 2 may be changed, what value makes the model continuous?",
+    "stem": "For $h(x)=\\frac{x^2-49}{x-7}$ when $x\\ne7$, measurements near 7 approach the heights 13.8, 13.98, 14.02, and 14.2. Which value assigned to $h(7)$ makes the function continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$-2$",
-        "rationale": "Not quite: Keeping $-2$ leaves it different from the nearby limit 7."
+        "text": "$7$",
+        "rationale": "Not quite: This copies the input 7 as the output instead of using the nearby output trend."
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Not quite: Assigning 0 still does not match the limiting output 7."
+        "text": "$14$",
+        "rationale": "Correct: Factoring gives $(x-7)(x+7)/(x-7)$, so nearby outputs approach 14; assigning 14 fills the hole."
       },
       {
         "key": "C",
-        "text": "$7$",
-        "rationale": "Correct: Set $f(2)=7$ so the assigned value equals the limit."
+        "text": "$0$",
+        "rationale": "Not quite: This uses the numerator value at 7 without accounting for cancellation."
       },
       {
         "key": "D",
-        "text": "$9$",
-        "rationale": "Not quite: Assigning 9 leaves the function value above the limit by 2."
+        "text": "$49$",
+        "rationale": "Not quite: This is the square of the input, while the canceled expression approaches $x+7=14$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.13-q05",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $x\\ne-1$, define $F(x)=(x^2+3x+2)/(x+1)$, and let $F(-1)=k$. Which $k$ repairs the hole?",
+    "stem": "For $x\\ne-1$, let $F(x)=\\frac{x^2+3x+2}{x+1}$, and assign $F(-1)=k$. Which value of $k$ makes $F$ continuous at $x=-1$?",
     "options": [
       {
         "key": "A",
-        "text": "0.",
-        "rationale": "Not quite: This substitutes into the original numerator but ignores its zero denominator."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes the target into the numerator alone and does not simplify the quotient before taking the limit."
       },
       {
         "key": "B",
-        "text": "The limit of the simplified numerator alone is 2, but cancellation shows 1.",
-        "rationale": "Not quite: Canceling $x+1$ leaves $x+2$, whose limit at $-1$ is 1, not the numerator’s limit 2."
+        "text": "$2$",
+        "rationale": "Not quite: This takes the limit of the numerator without dividing by the matching factor."
       },
       {
         "key": "C",
-        "text": "1.",
-        "rationale": "Correct: Factor the numerator as $(x+1)(x+2)$; nearby values approach $-1+2=1$, so set $k=1$."
+        "text": "$1$",
+        "rationale": "Correct: Factor and cancel the common factor, then evaluate the reduced expression at the target input to obtain 1."
       },
       {
         "key": "D",
-        "text": "-1.",
-        "rationale": "Not quite: A hole’s x-coordinate identifies the missing input, while the output at that hole comes from the simplified rule’s limit."
+        "text": "$-1$",
+        "rationale": "Not quite: This changes the sign of the reduced expression."
       }
     ],
     "answer": "C",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Continuity is possible with $k=8$, which matches the left-hand limit.",
-        "rationale": "Not quite: The right-hand limit is 9, so the two-sided limit does not exist even when $k=8$."
+        "text": "Choosing $k=8$ matches the left limit, but the right limit remains 9.",
+        "rationale": "Not quite: The right-hand limit is 9, so assigning 8 does not make the function continuous."
       },
       {
         "key": "B",
-        "text": "Continuity is possible with $k=9$, which matches the right-hand limit.",
-        "rationale": "Not quite: The left-hand limit is 8, so the sides do not share a limit when $k=9$."
+        "text": "Choosing $k=9$ matches the right limit, but the left limit remains 8.",
+        "rationale": "Not quite: The left-hand limit is 8, so assigning 9 does not make the function continuous."
       },
       {
         "key": "C",
-        "text": "Continuity is possible for any $k$, since the assigned value determines the limit.",
-        "rationale": "Not quite: The one-sided limits must first agree, and here they are 8 and 9."
+        "text": "Choosing $k=8.5$ averages the unequal side limits.",
+        "rationale": "Not quite: Averaging 8 and 9 does not change either limiting value."
       },
       {
         "key": "D",
-        "text": "The differing side limits prevent continuity.",
-        "rationale": "Correct: The branch limits differ, so no assigned point value can make a two-sided limit exist."
+        "text": "No choice of $k$ makes the unequal side limits agree.",
+        "rationale": "Correct: The one-sided limits are 8 and 9, so no single assigned value can match both."
       }
     ],
     "answer": "D",
@@ -269,7 +269,7 @@
             "Factoring gives $(x-3)(x+3)/(x-3)$ for nearby inputs, leaving a value that tends to 6."
           ],
           "unacceptable": [
-            "The limit is 0."
+            "Substituting 3 into the quotient gives a zero denominator, so I call the limit zero."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Chooses $c=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The hole is filled by assigning $h(3)=c=6$."
+            "The reduced rule approaches 6 as $x$ approaches 3, so continuity requires assigning $h(3)=6$."
           ],
           "unacceptable": [
             "The model should use 3 because the missing point is at input 3."
@@ -293,7 +293,7 @@
             "The input is 3, the assigned value is 6, and the nearby rule approaches 6, so the conditions match."
           ],
           "unacceptable": [
-            "At input 3 the nearby output is 5, so setting $h(3)=6$ breaks continuity."
+            "Assigning $h(3)=5$ uses a nearby reading even though the reduced rule approaches 6."
           ]
         }
       }
@@ -305,41 +305,41 @@
     "id": "calculus-bc-1.13-q10",
     "topicId": "1.13",
     "kind": "frq",
-    "stem": "A display's readings at inputs $1.9,1.99,2.01,2.1$ are $4.8,4.98,5.03,5.2$, respectively; the assigned output at 2 is $k$. (a) Estimate the common limit from the readings. (b) Choose $k$ to make the display continuous. (c) Explain why another value fails.",
+    "stem": "A display records $4.81,4.97,5.04,5.18$ at inputs $1.9,1.99,2.01,2.1$, respectively; its assigned output at 2 is $k$. (a) Estimate the common limit from the readings. (b) Choose $k$ to make the display continuous. (c) Explain why another value fails.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Uses readings from both sides to estimate a common limit of 5.",
         "scoringNotes": {
           "acceptable": [
-            "Both sides settle at 5, so their shared limiting value exists and equals 5."
+            "The outputs 4.97 and 5.04 sit close to 5 on opposite sides of input 2."
           ],
           "unacceptable": [
-            "The readings cluster near 5 on both sides, so I estimate the limit as 5."
+            "The calculation uses the first reading 4.8 as the limit without comparing measurements from both sides."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Sets $k=5$.",
+        "criterion": "Sets $k=5$.",
         "scoringNotes": {
           "acceptable": [
-            "Set $k=5$ so the display at input 2 matches the nearby readings."
+            "The readings approach 5 from each side, so the limiting value is 5."
           ],
           "unacceptable": [
-            "The measurements around input 2 average to 4, so that output fills the gap."
+            "The calculation shows would set $k=4.97$ because that is the closest reading, even though it comes from an input below 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Notes continuity requires function value to equal the limit.",
+        "criterion": "Explains that continuity requires the assigned output to equal the limit.",
         "scoringNotes": {
           "acceptable": [
-            "If $k$ is anything other than 5, the point's output and the nearby value disagree."
+            "If the display assigns a value other than 5 at 2, that point disagrees with the output trend around it."
           ],
           "unacceptable": [
-            "A display value of 4 still works at input 2."
+            "The display is continuous for any setting of $k$ because readings exist on each side."
           ]
         }
       }
