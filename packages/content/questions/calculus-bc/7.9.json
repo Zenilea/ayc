@@ -3,31 +3,31 @@
     "id": "calculus-bc-7.9-q01",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A wildlife reserve uses $dP/dt=0.4P(1-P/1000)$. When the population is above zero, what population makes the growth rate zero?",
+    "stem": "A wildlife reserve currently has 600 animals, and its population follows $dP/dt=0.4P(1-P/1000)$. Which population does the model predict the reserve will approach over time?",
     "options": [
       {
         "key": "A",
-        "text": "$0.4$ animals",
-        "rationale": "Not quite: This is the proportionality constant, not a population value."
+        "text": "$0$ animals",
+        "rationale": "Not quite: Zero is an equilibrium, but at $P=600$ the rate is $0.4(600)(0.4)=96>0$, so the population moves away from zero."
       },
       {
         "key": "B",
         "text": "$400$ animals",
-        "rationale": "Not quite: Multiplying 0.4 by 1000 gives 400, but the positive rate-law root comes from setting $1-P/1000=0$."
+        "rationale": "Not quite: Multiplying 0.4 by 1000 gives 400, but 400 does not make the rate zero; the factor $1-P/1000$ is zero at $P=1000$."
       },
       {
         "key": "C",
         "text": "$1000$ animals",
-        "rationale": "Correct: Solving $1-P/1000=0$ gives the positive equilibrium $P=1000$."
+        "rationale": "Correct: The rate is positive at $P=600$ and equals zero when $1-P/1000=0$, so the population levels off at $P=1000$."
       },
       {
         "key": "D",
-        "text": "$0$ animals",
-        "rationale": "Not quite: Zero is also a root, but the prompt asks for the positive population after growth."
+        "text": "$600$ animals",
+        "rationale": "Not quite: The current value 600 is not an equilibrium because the rate there is $0.4(600)(0.4)=96>0$."
       }
     ],
     "answer": "C",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -67,27 +67,27 @@
     "id": "calculus-bc-7.9-q03",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "At a fish farm, growth follows $dP/dt=0.5P(1-P/600)$. Which evaluation correctly gives the growth rate when the population is at capacity?",
+    "stem": "At a fish farm, growth follows $dP/dt=0.5P(1-P/600)$, where $P$ is the number of fish and $t$ is in months. What is the growth rate when the population is 300 fish?",
     "options": [
       {
         "key": "A",
-        "text": "300",
-        "rationale": "Not quite: 300 is the population halfway to capacity, not the rate; at capacity $P=600$, the factor $1-P/600$ makes the rate zero."
+        "text": "$150$ fish per month",
+        "rationale": "Not quite: $0.5(300)=150$ omits the factor $1-300/600=0.5$."
       },
       {
         "key": "B",
-        "text": "0.5",
-        "rationale": "Not quite: The 0.5 is the proportionality constant; substituting $P=600$ makes the rate zero."
+        "text": "$37.5$ fish per month",
+        "rationale": "Not quite: Including the factor $1-P/600=0.5$ twice gives $0.5(300)(0.5)(0.5)=37.5$; it appears only once."
       },
       {
         "key": "C",
-        "text": "600",
-        "rationale": "Not quite: 600 is the current population, but at capacity the factor $1-600/600=0$ makes growth zero."
+        "text": "$0$ fish per month",
+        "rationale": "Not quite: The rate is zero at capacity $P=600$, but at $P=300$ the factor $1-300/600=0.5$ is not zero."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Correct: At capacity $P=600$, the factor $1-P/600=0$, so the growth rate is zero."
+        "text": "$75$ fish per month",
+        "rationale": "Correct: $0.5(300)(1-300/600)=0.5(300)(0.5)=75$ fish per month."
       }
     ],
     "answer": "D",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "The population is constant because it is between the equilibria.",
-        "rationale": "Not quite: The equilibria are 0 and 500; an interior value has positive rate."
+        "text": "The population is decreasing because the factor $1-P/K$ shrinks as $P$ increases.",
+        "rationale": "Not quite: A shrinking factor $1-P/K$ lowers the size of the rate, but the rate stays positive while $0<P<K$, so the population is increasing."
       },
       {
         "key": "D",
-        "text": "The direction is unknown because the value of $k$ is not specified.",
-        "rationale": "Not quite: The magnitude depends on $k$, but its positive sign and the two population factors determine an increasing direction."
+        "text": "The population is not increasing because it has not reached the point of maximum growth, $P=K/2$.",
+        "rationale": "Not quite: The rate is largest at $P=K/2$, but it is already positive at $P=120$ because both $P$ and $1-P/K$ are positive."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.9-q06",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A fish population follows $dP/dt=kP(1-P/K)$ with $k,K>0$. It begins at $P=K/4$ and grows under this model. Which long-term behavior is consistent with the direction of the rate?",
+    "stem": "A fish population follows $dP/dt=kP(1-P/K)$ with $k,K>0$ and begins at $P=K/4$. Which of the following best describes the long-term behavior of this population?",
     "options": [
       {
         "key": "A",
-        "text": "It approaches zero because the population is below capacity.",
+        "text": "It decreases toward zero because the population is below capacity.",
         "rationale": "Not quite: For $0<P<K$, the rate is positive, so the population moves away from zero."
       },
       {
         "key": "B",
-        "text": "It grows without bound because its rate is positive at first.",
-        "rationale": "Not quite: As $P$ approaches $K$, the factor $1-P/K$ approaches zero and limits further growth."
+        "text": "It increases without bound because the rate is positive at $P=K/4$.",
+        "rationale": "Not quite: The rate is positive at $K/4$, but as $P$ approaches $K$ the factor $1-P/K$ approaches zero and prevents unbounded increase."
       },
       {
         "key": "C",
-        "text": "It approaches its initial value because the rate is proportional to population.",
+        "text": "It stays near $K/4$ because the rate is proportional to the population.",
         "rationale": "Not quite: The positive capacity factor gives a positive rate at $K/4$, so the amount changes."
       },
       {
         "key": "D",
-        "text": "It approaches $K$ as its growth rate decreases toward zero.",
-        "rationale": "Correct: Below capacity the rate is positive, and it vanishes at the stable positive equilibrium $K$."
+        "text": "It increases toward $K$ because the rate is positive but shrinks near capacity.",
+        "rationale": "Correct: For $0<P<K$ the rate is positive, and it approaches zero as $P$ approaches the stable equilibrium $K$."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.9-q07",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A population follows $dP/dt=0.1P(1-P/400)$. Which two levels make the rate zero and therefore allow constant-population solutions?",
+    "stem": "A population follows $dP/dt=0.1P-\\frac{P^{2}}{4000}$. At which pair of population levels is the population constant?",
     "options": [
       {
         "key": "A",
-        "text": "$P=400$ but not $P=0$",
-        "rationale": "Not quite: $P=400$ makes the capacity factor zero, but $P=0$ also makes the leading P factor zero."
+        "text": "$P=0$ and $P=20$",
+        "rationale": "Not quite: Dropping the factor $P$ from the first term and solving $0.1=P^{2}/4000$ gives $P=20$; factoring $P\\left(0.1-\\frac{P}{4000}\\right)=0$ gives 0 and 400."
       },
       {
         "key": "B",
         "text": "$P=0$ and $P=400$",
-        "rationale": "Correct: Setting each factor to zero gives 0 or 400."
+        "rationale": "Correct: Factoring gives $P\\left(0.1-\\frac{P}{4000}\\right)=0$, so $P=0$ or $P=400$."
       },
       {
         "key": "C",
-        "text": "$P=0$ and $P=40$",
-        "rationale": "Not quite: At 40 both factors are positive; the roots are 0 and 400."
+        "text": "$P=0$ and $P=200$",
+        "rationale": "Not quite: $P=200$ is where the rate is greatest, the vertex of $0.1P-P^{2}/4000$; at 200 the rate is $20-10=10>0$."
       },
       {
         "key": "D",
-        "text": "$P=0$ and $P=1$",
-        "rationale": "Not quite: The coefficient 0.1 does not make a root; the population factors vanish at 0 and 400."
+        "text": "$P=0$ and $P=4000$",
+        "rationale": "Not quite: The denominator 4000 is not a root; at $P=4000$ the rate is $400-4000=-3600\\ne0$."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-7.9-q08",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "Which statement describes the growth rate as a population grows from 10 toward capacity 300 under $dP/dt=0.02P(1-P/300)$?",
+    "stem": "Which of the following describes how the growth rate changes as a population grows from $P=10$ toward capacity $P=300$ under $dP/dt=0.02P(1-P/300)$?",
     "options": [
       {
         "key": "A",
-        "text": "It first declines, then rises as P approaches 300.",
-        "rationale": "Not quite: The product $P(1-P/300)$ rises before its vertex at 150."
+        "text": "The rate decreases until $P=150$ and then increases until $P=300$.",
+        "rationale": "Not quite: The product $P(1-P/300)$ increases for $P<150$ and decreases for $P>150$, the reverse of this description."
       },
       {
         "key": "B",
-        "text": "It rises through P=300 and then becomes zero.",
-        "rationale": "Not quite: The rate reaches its maximum at 150, halfway to capacity."
+        "text": "The rate increases until $P=300$, where it is largest.",
+        "rationale": "Not quite: At $P=300$ the factor $1-P/300$ is zero, so the rate there is zero, not largest; the maximum is at $P=150$."
       },
       {
         "key": "C",
-        "text": "It rises to a maximum at 150, then falls to zero at 300.",
-        "rationale": "Correct: The logistic rate is a downward-opening quadratic with vertex at $K/2=150$ and root at capacity 300."
+        "text": "The rate increases until $P=150$ and then decreases until $P=300$.",
+        "rationale": "Correct: The rate is a downward-opening quadratic in $P$ with vertex at $K/2=150$ and a root at capacity $P=300$."
       },
       {
         "key": "D",
-        "text": "It continues increasing all the way to capacity.",
-        "rationale": "Not quite: Above 150 the product decreases, reaching zero when $P=300$."
+        "text": "The rate increases throughout the interval from $P=10$ to $P=300$.",
+        "rationale": "Not quite: Above $P=150$ the product decreases, reaching zero at $P=300$."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.9-q09",
     "topicId": "7.9",
     "kind": "frq",
-    "stem": "A fish population follows $\\frac{dP}{dt}=0.25P(1-P/1200)$. (a) Find the equilibrium population levels. (b) Find the population at which growth is greatest. (c) Calculate that maximum rate.",
+    "stem": "A fish population follows $\\frac{dP}{dt}=0.25P(1-P/1200)$, where $P$ is in fish and $t$ is in months. (a) Find the equilibrium population levels. (b) Find the population at which growth is greatest and justify your answer. (c) Calculate that maximum rate. (d) A manager removes 100 fish per month by harvesting, so $\\frac{dP}{dt}=0.25P(1-P/1200)-100$. Use part (c) to decide whether the population can be sustained at any level.",
     "rubric": [
       {
         "points": 1,
@@ -269,31 +269,43 @@
             "Setting each population factor equal to zero gives zero fish or the 1200-fish capacity."
           ],
           "unacceptable": [
-            "Set the constant coefficient $0.25$ equal to zero to find the first equilibrium."
+            "The capacity gives one steady level, and the small coefficient $0.25$ gives the other."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds maximum growth at $P=600$ fish.",
+        "criterion": "(b) Finds maximum growth at $P=600$ fish and justifies it with the vertex of the rate quadratic.",
         "scoringNotes": {
           "acceptable": [
-            "The rate quadratic is symmetric about the midpoint of its roots, 600 fish."
+            "The rate is a downward-opening quadratic in $P$, so its maximum is at the midpoint of its roots 0 and 1200, namely 600 fish."
           ],
           "unacceptable": [
-            "The peak occurs when the population reaches its capacity."
+            "Growth is greatest when the population reaches the 1200-fish capacity."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Computes the maximum rate as 75 fish per time unit.",
+        "criterion": "(c) Computes the maximum rate as 75 fish per month.",
         "scoringNotes": {
           "acceptable": [
             "At 600 fish, half the capacity remains, so the rate is $0.25(600)(0.5)=75$."
           ],
           "unacceptable": [
-            "Substituting 600 fish gives a rate of 600 fish per time unit."
+            "Ignoring the factor $1-P/1200$, the best rate is $0.25(600)=150$ fish per month."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes that harvesting 100 per month exceeds the maximum growth of 75, so $dP/dt<0$ at every population and no level is sustained.",
+        "scoringNotes": {
+          "acceptable": [
+            "The natural growth never exceeds 75 per month, so with 100 removed $dP/dt\\le-25<0$ and the population declines at every starting level."
+          ],
+          "unacceptable": [
+            "Harvesting 100 is far below the capacity of 1200, so the population can be sustained."
           ]
         }
       }
@@ -338,9 +350,7 @@
           "acceptable": [
             "For a positive start below capacity, P rises toward 20000 as the remaining-capacity factor approaches zero."
           ],
-          "unacceptable": [
-            "The population grows exponentially without bound."
-          ]
+          "unacceptable": ["The population grows exponentially without bound."]
         }
       }
     ],

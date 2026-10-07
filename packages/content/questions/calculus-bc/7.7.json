@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$4$",
-        "rationale": "Not quite: The tangent slope at $(1,2)$ is $1/2$, so a linear step of 2 would give 3, not 6; the exact implicit solution gives $2\\sqrt3$."
+        "rationale": "Not quite: Integrating to $y=x+C$ (dropping the squares) gives $C=1$ and $y(3)=4$; the separated equation $y\\,dy=x\\,dx$ gives $y^2=x^2+C$ and $y(3)=2\\sqrt3$."
       },
       {
         "key": "C",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$0.746$",
-        "rationale": "Not quite: Adding the second slope without multiplying by the step size gives $0.5625+0.24609375\\approx0.809$, not this estimate; this value comes from adding the second slope to the initial value."
+        "rationale": "Not quite: Adding the second slope $0.24609375$ to the initial value $0.5$ without multiplying by the step size gives about $0.746$."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.7-q09",
     "topicId": "7.7",
     "kind": "frq",
-    "stem": "A model satisfies $y'=2xy$ and $y(0)=1$. (a) Separate and integrate. (b) Use the initial value to determine the multiplier. (c) State the solution and explain its real domain.",
+    "stem": "A model satisfies $y'=2xy$ and $y(1)=2$. (a) Separate and integrate. (b) Use the initial value to find the particular solution. (c) Find $y(0)$ and explain why the solution is positive for every real $x$.",
     "rubric": [
       {
         "points": 1,
@@ -269,31 +269,41 @@
             "Separation gives $dy/y=2x\\,dx$, which integrates to $\\ln|y|=x^2+C$."
           ],
           "unacceptable": [
-            "The antiderivative of $2x$ is $2x^2$."
+            "Integrating $2x\\,dx$ gives $2x^2$, so $\\ln|y|=2x^2+C$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies $y(0)=1$ to set the multiplicative constant to $1$.",
+        "criterion": "(b) Applies $y(1)=2$ to obtain $y=2e^{x^2-1}$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=0$, the exponential factor is 1, so the multiplier must equal the starting value 1."
+            "Writing $y=Ae^{x^2}$, the condition $Ae=2$ gives $A=2/e$, so $y=2e^{x^2-1}$."
           ],
           "unacceptable": [
-            "Using the exponent coefficient 2 as the multiplier gives $y(0)=2$, not 1."
+            "Since $y(1)=2$, the multiplier is 2 and $y=2e^{x^2}$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $y=e^{x^2}$, which is defined for every real $x$.",
+        "criterion": "(c) Finds $y(0)=2/e\\approx0.74$.",
         "scoringNotes": {
           "acceptable": [
-            "For every real input, $x^2$ is real and its exponential is defined and positive."
+            "Evaluating the solution at $x=0$ gives $y(0)=2e^{-1}=2/e\\approx0.74$."
+          ],
+          "unacceptable": ["At $x=0$ the exponential is 1, so $y(0)=2$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that $y>0$ for all real $x$ because the multiplier is positive and an exponential is never zero or negative.",
+        "scoringNotes": {
+          "acceptable": [
+            "An exponential is always positive and the multiplier $2/e$ is positive, so $y>0$ for every real $x$."
           ],
           "unacceptable": [
-            "The formula is defined only when $x$ is positive."
+            "The solution is positive only for $x>1$, since the initial value is given at $x=1$."
           ]
         }
       }
@@ -312,10 +322,10 @@
         "criterion": "(a) Separates and integrates to obtain $-1/y=x+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $d(1/y)/dx=-y^{-2}y'=-1$, integrating gives $1/y=1-x$ after using the initial value."
+            "Dividing by $y^2$ gives $y^{-2}\\,dy=dx$, and integrating gives $-1/y=x+C$."
           ],
           "unacceptable": [
-            "Integrating $y^{-2}$ gives $-1/y$, so $+1/y=x+C$ has the wrong sign."
+            "Integrating $y^{-2}\\,dy$ gives $\\ln|y|$, so $\\ln|y|=x+C$."
           ]
         }
       },
@@ -327,7 +337,7 @@
             "Substituting $x=0,y=1$ into $-1/y=x+C$ gives $C=-1$."
           ],
           "unacceptable": [
-            "Choosing $C=1$ gives $y=-1/(x+1)$, which misses the point $(0,1)$."
+            "Substituting $(0,1)$ into $-1/y=x+C$ gives $C=1$, so $y=-1/(x+1)$."
           ]
         }
       },
@@ -339,7 +349,7 @@
             "The denominator reaches zero at 1, so the interval through zero ends there."
           ],
           "unacceptable": [
-            "The solution remains finite through $x=1$."
+            "The solution $y=1/(1-x)$ is defined for every real $x$."
           ]
         }
       }

@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.6-q03",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "For $y'=x/y$, which implicit relation results after separating variables and integrating both sides?",
+    "stem": "Which of the following relations gives the general solution of the differential equation $y'=x/y$?",
     "options": [
       {
         "key": "A",
@@ -268,8 +268,18 @@
           "acceptable": [
             "Dividing by y gives $dy/y=x\\,dx$, provided $y$ is nonzero."
           ],
+          "unacceptable": ["Multiplying by $y$ gives $y\\,dy=x\\,dx$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Integrates both sides to obtain $\\ln|y|=x^2/2+C$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating both sides gives $\\ln|y|=\\frac{x^2}{2}+C$ for the general solution."
+          ],
           "unacceptable": [
-            "The rate is $x$."
+            "Integrating $x\\,dx$ gives $x^2$, so $\\ln|y|=x^2+C$."
           ]
         }
       },
@@ -280,9 +290,7 @@
           "acceptable": [
             "At zero the exponential equals 1, so the initial value makes the multiplier 2."
           ],
-          "unacceptable": [
-            "The condition $y(0)=2$ gives multiplier 1 because the exponential is 2 at zero."
-          ]
+          "unacceptable": ["Using $y(0)=2$ gives $y=e^{x^2/2}+2$."]
         }
       },
       {
@@ -293,7 +301,7 @@
             "The division step omits $y=0$, which also solves the original equation."
           ],
           "unacceptable": [
-            "The zero function is retained by division and gives no additional solution."
+            "Dividing by $y$ never loses a solution, because $y=0$ does not satisfy $y'=xy$."
           ]
         }
       }
@@ -315,7 +323,7 @@
             "Multiplying by $y$ gives $y\\,dy=x\\,dx$, hence $y^2/2=x^2/2+C$."
           ],
           "unacceptable": [
-            "Integrating $y\\,dy$ gives $y^2/2=x^2/3+C$, using the wrong power-rule coefficient."
+            "Separating gives $y\\,dy=x\\,dx$, which integrates to $y=x+C$."
           ]
         }
       },
@@ -327,7 +335,7 @@
             "Using $y(0)=2$ gives $C=2$ in the half-square equation, or $y^2=x^2+4$."
           ],
           "unacceptable": [
-            "Applying the initial condition gives $y^2=x^2+5$."
+            "Substituting $(0,2)$ into $y^2/2=x^2/2+C$ gives $C=2$, so $y^2=x^2+2$."
           ]
         }
       },
@@ -336,11 +344,9 @@
         "criterion": "(c) Selects the positive branch $y=\\sqrt{x^2+4}$.",
         "scoringNotes": {
           "acceptable": [
-            "The branch with positive y takes the value 2 when x=0."
+            "Because $y(0)=2$ is positive, the solution is $y=\\sqrt{x^2+4}$."
           ],
-          "unacceptable": [
-            "The negative square-root branch gives $y(0)=-2$, so it does not pass through the specified point."
-          ]
+          "unacceptable": ["The explicit solution is $y=\\pm\\sqrt{x^2+4}$."]
         }
       }
     ],
@@ -360,9 +366,7 @@
           "acceptable": [
             "Separating $P'/P=2t$ and integrating gives $\\ln|P|=t^2+C$."
           ],
-          "unacceptable": [
-            "The integral of $2t$ is $2t^2+C$."
-          ]
+          "unacceptable": ["The integral of $2t$ is $2t^2+C$."]
         }
       },
       {
@@ -372,9 +376,7 @@
           "acceptable": [
             "The initial count fixes the multiplier at 3, giving $P(t)=3e^{t^2}$."
           ],
-          "unacceptable": [
-            "The population is $P(t)=3+t^2$."
-          ]
+          "unacceptable": ["The population is $P(t)=3+t^2$."]
         }
       },
       {

@@ -12,8 +12,8 @@
       },
       {
         "key": "B",
-        "text": "The candidate fails because $2y$ simplifies to $3e^{2x}$.",
-        "rationale": "Not quite: Multiplying $3e^{2x}$ by 2 gives $6e^{2x}$; the coefficient does not stay 3."
+        "text": "The candidate fails because its derivative is $6xe^{2x}$.",
+        "rationale": "Not quite: This applies the power rule to the exponent as if $e^{2x}$ were $x^2$; the chain rule gives $6e^{2x}$."
       },
       {
         "key": "C",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "The candidate works only at $x=0$, where its initial value is 3.",
-        "rationale": "Not quite: Checking one input does not show the equation holds at other inputs; here differentiating confirms equality for every $x$."
+        "text": "The candidate fails because $2y$ simplifies to $3e^{4x}$.",
+        "rationale": "Not quite: Multiplying by 2 doubles the coefficient to give $6e^{2x}$; the exponent $2x$ is unchanged."
       }
     ],
     "answer": "C",
@@ -35,31 +35,31 @@
     "id": "calculus-bc-7.2-q02",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A model candidate is $y=x^2+1$ for the equation $y'=2x$. Which statement correctly checks whether it satisfies the equation?",
+    "stem": "A candidate $y=xe^x$ is proposed for the equation $y'=y+e^x$. Which statement correctly checks the candidate?",
     "options": [
       {
         "key": "A",
-        "text": "It satisfies the equation because its derivative equals $2x$ for every input.",
-        "rationale": "Correct: Its derivative is 2x, exactly the right side."
+        "text": "It satisfies the equation, since the product rule gives $y'=e^x+xe^x=y+e^x$.",
+        "rationale": "Correct: The product rule gives $y'=e^x+xe^x$, and $y+e^x=xe^x+e^x$, so the sides match for every real $x$."
       },
       {
         "key": "B",
-        "text": "It matches the equation at $x=0$ but fails at other inputs.",
-        "rationale": "Not quite: For $y=x^2+1$, the derivative is $2x$ for every real $x$, so the candidate satisfies the equation beyond $x=0$."
+        "text": "It fails because $y'=e^x$, the product of the derivatives of the two factors.",
+        "rationale": "Not quite: This multiplies the derivatives of the two factors; the product rule adds two terms, giving $e^x+xe^x$."
       },
       {
         "key": "C",
-        "text": "It fails because $y'=2x+1$.",
-        "rationale": "Not quite: The constant 1 differentiates to zero, leaving $y'=2x$."
+        "text": "It fails because $y'=xe^x$, since the derivative of the factor $x$ was dropped.",
+        "rationale": "Not quite: This differentiates only $e^x$ and drops the term $e^x\\cdot 1$ from differentiating the factor $x$."
       },
       {
         "key": "D",
-        "text": "It fails for negative $x$ because $y$ is positive while $2x$ is negative.",
-        "rationale": "Not quite: For negative $x$, both $y'=2x$ and the right side $2x$ are negative, so the candidate still satisfies the equation."
+        "text": "It fails because $y'=2xe^x$, since both product-rule terms were taken as $xe^x$.",
+        "rationale": "Not quite: This adds $xe^x$ to itself; the second product-rule term is $e^x\\cdot 1=e^x$, not $xe^x$."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A position model proposes $y=\\sin(x^2)$ and rate $y'=2x\\cos(x^2)$. Which comparison verifies the proposed model?",
+    "stem": "A position model is $y=\\sin(x^2)$. Which of the following is $y'$?",
     "options": [
       {
         "key": "A",
-        "text": "It fails because differentiating gives $-2x\\sin(x^2)$.",
+        "text": "$y'=-2x\\sin(x^2)$",
         "rationale": "Not quite: This differentiates cosine rather than the stated sine position."
       },
       {
         "key": "B",
-        "text": "It fails because differentiating gives $2x\\sin(x^2)$.",
+        "text": "$y'=2x\\sin(x^2)$",
         "rationale": "Not quite: This uses the derivative of $-\\cos(x^2)$; the derivative of sine is cosine."
       },
       {
         "key": "C",
-        "text": "It works because differentiating gives $2x\\cos(x^2)$, matching the rate.",
-        "rationale": "Correct: The chain rule gives $y'=2x\\cos(x^2)$, exactly the proposed rate."
+        "text": "$y'=2x\\cos(x^2)$",
+        "rationale": "Correct: The derivative of sine is cosine, and the inner function $x^2$ contributes the factor $2x$."
       },
       {
         "key": "D",
-        "text": "It works because differentiating gives $\\cos(x^2)$, matching the rate.",
-        "rationale": "Not quite: This omits the chain-rule factor $2x$ from the inner function $x^2$."
+        "text": "$y'=\\cos(x^2)$",
+        "rationale": "Not quite: This omits the factor $2x$ that comes from differentiating the inner function $x^2$."
       }
     ],
     "answer": "C",
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It fails because $y'=2xe^{x^2/2}$.",
-        "rationale": "Not quite: The chain rule gives $y'=xe^{x^2/2}$ because the exponent derivative is $x$, not $2x$."
+        "text": "It fails because $y'=2xe^{x^2/2}$, which is not equal to $xy$.",
+        "rationale": "Not quite: The exponent $x^2/2$ has derivative $x$, not $2x$, so the factor is $x$."
       },
       {
         "key": "B",
-        "text": "It fails because $xy=x^2e^{x^2/2}$.",
-        "rationale": "Not quite: Substitution gives $y'=xe^{x^2/2}$, whereas $xy=xe^{x^2/2}$; the extra x in the choice makes the two sides unequal."
+        "text": "It fails because $y'=e^{x^2/2}$, which is not equal to $xy$.",
+        "rationale": "Not quite: This leaves the exponential unchanged and omits the factor $x$ from the inner exponent."
       },
       {
         "key": "C",
-        "text": "It fails because matching the equation at $x=0$ does not establish equality at other inputs.",
-        "rationale": "Not quite: A check at one point is insufficient by itself, but here the derivative calculation shows the two sides agree for every input."
+        "text": "It works because $y'=x^2e^{x^2/2}$ and $xy=x^2e^{x^2/2}$.",
+        "rationale": "Not quite: The derivative is $xe^{x^2/2}$ and $xy=xe^{x^2/2}$; the extra factor $x$ on each side is not there."
       },
       {
         "key": "D",
-        "text": "It works because differentiating the candidate gives $y'=xe^{x^2/2}=xy$.",
+        "text": "It works because $y'=xe^{x^2/2}$, which equals $xy$.",
         "rationale": "Correct: The chain rule gives $y'=xe^{x^2/2}$, which equals $xy$."
       }
     ],
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "It works because the function and its derivative are both positive.",
-        "rationale": "Not quite: Positivity alone does not establish equality; the two expressions must simplify to the same value."
+        "text": "It fails because $y'=3x^2$ but $3y/x=3x$.",
+        "rationale": "Not quite: Dividing $3x^3$ by $x$ gives $3x^2$, not $3x$; the sides are equal."
       }
     ],
     "answer": "B",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A family of models is proposed for $y'=2y-3$: $y=Ce^{2x}+3/2$. (a) Differentiate the family. (b) Simplify the right side. (c) If an experiment gives $y(0)=4$, find $C$ and verify the model.",
+    "stem": "A family of models is proposed for $y'=2y-3$: $y=Ce^{2x}+3/2$. (a) Differentiate the family. (b) Simplify the right side. (c) If an experiment gives $y(0)=4$, find $C$. (d) Verify that the resulting model satisfies the differential equation.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "The chain rule multiplies the exponential term by its exponent rate 2, leaving the constant term derivative zero."
           ],
           "unacceptable": [
-            "Applying the power rule to the exponential gives $y'=3Ce^{2x}$."
+            "The derivative of $e^{2x}$ is $e^{2x}$, so $y'=Ce^{2x}$."
           ]
         }
       },
@@ -287,13 +287,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Uses $y(0)=4$ to find $C=5/2$ and confirms the two sides agree.",
+        "criterion": "(c) Uses $y(0)=4$ to find $C=5/2$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, $C+3/2=4$ gives $C=5/2$; the derivative and right side both equal $2Ce^{2x}$."
+            "At zero, $C+3/2=4$ gives $C=5/2$."
           ],
           "unacceptable": [
-            "Only $C=0$ gives a solution."
+            "Since $y(0)=C+3/2=4$, I get $C=4+3/2=11/2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Confirms with $C=5/2$ that $y'$ and $2y-3$ both equal $5e^{2x}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "With $C=5/2$, $y'=5e^{2x}$ and $2y-3=5e^{2x}$, so the two sides agree."
+          ],
+          "unacceptable": [
+            "Since $y(0)=4$ matches the given value, the model is verified."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-7.2-q10",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A model candidate for $y'=x+y$ is $y=2e^x-x-1$. (a) Find its derivative using the chain and sum rules. (b) Simplify $x+y$. (c) Explain why the candidate satisfies the differential equation for every real $x$.",
+    "stem": "A family of candidates for $y'=x+y$ is $y=Ce^x-x-1$, where $C$ is a constant. (a) Find $y'$. (b) Simplify $x+y$. (c) Explain why every member of the family satisfies the differential equation for all real $x$. (d) Find the member of the family with $y(0)=1$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates the candidate to obtain $y'=2e^x-1$.",
+        "criterion": "(a) Differentiates the candidate to obtain $y'=Ce^x-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The exponential term keeps its form under differentiation, the linear term contributes $-1$, and the constant contributes zero."
+            "The exponential term keeps its form, the linear term contributes $-1$, and the constant contributes zero."
           ],
           "unacceptable": [
-            "Differentiating the candidate function gives $y'=2e^x-2$."
+            "Differentiating $-x-1$ gives $-x$, so $y'=Ce^x-x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Simplifies the right side to $x+y=2e^x-1$.",
+        "criterion": "(b) Simplifies the right side to $x+y=Ce^x-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The input term cancels the candidate’s $-x$ term, leaving $2e^x-1$."
+            "The input term cancels the candidate's $-x$ term, leaving $Ce^x-1$."
           ],
           "unacceptable": [
-            "Adding the terms gives $x+y=2e^x+x-1$."
+            "Adding the terms gives $x+y=Ce^x-2x-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes that the expressions agree for every real $x$, so the candidate solves the equation on $\\mathbb R$.",
+        "criterion": "(c) Concludes that both expressions equal $Ce^x-1$ for every $C$ and every real $x$, so each member solves the equation.",
         "scoringNotes": {
           "acceptable": [
-            "Both expressions reduce to $2e^x-1$, so they agree for every real input."
+            "Both expressions reduce to $Ce^x-1$, whatever $C$ and $x$ are, so they always agree."
           ],
           "unacceptable": [
-            "Agreement at $x=0$ shows the equation holds for every real $x$."
+            "Both sides agree at $x=0$, so the equation holds for every real $x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses $y(0)=1$ to find $C=2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=0$, $C-0-1=1$, so $C=2$."
+          ],
+          "unacceptable": [
+            "Since $y(0)=C+1$, setting it equal to 1 gives $C=0$."
           ]
         }
       }

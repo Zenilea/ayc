@@ -8,17 +8,17 @@
       {
         "key": "A",
         "text": "$P'=0.04t$",
-        "rationale": "Not quite: At $t=0$ this gives $P'=0$ for every plant size, because time replaces the current population."
+        "rationale": "Not quite: At $t=0$ this gives $P'=0$ for every population size, because time replaces the current population."
       },
       {
         "key": "B",
         "text": "$P'=0.04P$",
-        "rationale": "Correct: Proportional growth has form P'=kP, here k=0.04."
+        "rationale": "Correct: Proportional growth has the form $P'=kP$, here with $k=0.04$."
       },
       {
         "key": "C",
         "text": "$P'=P+0.04$",
-        "rationale": "Not quite: Adding 0.04 gives $P'=P+0.04$, an absolute offset rather than a rate equal to 4% of $P$."
+        "rationale": "Not quite: Adding $0.04$ to $P$ makes the growth an offset rather than 4% of $P$; a percentage of $P$ requires multiplying $P$ by $0.04$."
       },
       {
         "key": "D",
@@ -72,12 +72,12 @@
       {
         "key": "A",
         "text": "$s''=cs$",
-        "rationale": "Not quite: $s''=cx$ ties acceleration to position, while the statement makes it depend on velocity $s'$."
+        "rationale": "Not quite: $s''=cs$ ties acceleration to position $s$, while the statement makes it depend on velocity $s'$."
       },
       {
         "key": "B",
         "text": "$s'=cs$",
-        "rationale": "Not quite: $s'=cx$ assigns the proportional relation to velocity, not acceleration."
+        "rationale": "Not quite: $s'=cs$ relates velocity to position, not acceleration to velocity."
       },
       {
         "key": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.1-q07",
     "topicId": "7.1",
     "kind": "mcq",
-    "stem": "Arrivals to a queue are 18 people/min and departures are 23 people/min. If Q is queue length, what is Q'?",
+    "stem": "Arrivals to a queue occur at rate $A(t)=12+2t$ people per minute and departures at rate $D(t)=30-t$ people per minute, where $t$ is in minutes. If $Q(t)$ is the queue length, what is $Q'(4)$?",
     "options": [
       {
         "key": "A",
-        "text": "$5\\text{ people/min}$",
-        "rationale": "Not quite: This reverses the subtraction, calculating departures minus arrivals."
+        "text": "$-18\\text{ people/min}$",
+        "rationale": "Not quite: This evaluates the rates at $t=0$, $12-30=-18$, instead of at $t=4$."
       },
       {
         "key": "B",
-        "text": "$-5\\text{ people/min}$",
-        "rationale": "Correct: Queue change is arrivals minus departures, so $18-23=-5$ people per minute."
+        "text": "$-6\\text{ people/min}$",
+        "rationale": "Correct: $Q'=A-D$, and $A(4)-D(4)=20-26=-6$ people per minute."
       },
       {
         "key": "C",
-        "text": "$41\\text{ people/min}$",
-        "rationale": "Not quite: Adding the two opposing flows counts departures as arrivals."
+        "text": "$6\\text{ people/min}$",
+        "rationale": "Not quite: This reverses the subtraction, $D(4)-A(4)=26-20=6$."
       },
       {
         "key": "D",
-        "text": "$-41\\text{ people/min}$",
-        "rationale": "Not quite: This adds the flow magnitudes and then assigns a negative sign instead of subtracting arrivals from departures."
+        "text": "$46\\text{ people/min}$",
+        "rationale": "Not quite: This adds the two flows, $20+26=46$, instead of subtracting departures from arrivals."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-7.1-q08",
     "topicId": "7.1",
     "kind": "mcq",
-    "stem": "A quantity $y$ changes at rate $3t^2$ and has initial value 7 at $t=0$. Which pair represents both the rate equation and the initial condition?",
+    "stem": "The function $y(t)=t^3+7$ solves an initial value problem. Which of the following is that problem?",
     "options": [
       {
         "key": "A",
-        "text": "$y'=6t, y(0)=7$",
-        "rationale": "Not quite: Differentiating the supplied rate $3t^2$ gives $6t$, but the model asks for $y'$ itself."
+        "text": "$y'=t^3+7,\\ y(0)=0$",
+        "rationale": "Not quite: This treats the formula for $y$ as the rate; $y'$ is the derivative $3t^2$."
       },
       {
         "key": "B",
-        "text": "$y'=3t^2+7$",
-        "rationale": "Not quite: Adding 7 to $y'$ treats the initial value as part of the rate; the rate remains $3t^2$."
+        "text": "$y'=6t,\\ y(0)=7$",
+        "rationale": "Not quite: $6t$ is the second derivative $y''$, not $y'$."
       },
       {
         "key": "C",
-        "text": "$y'=3t^2,\\quad y(0)=0$",
-        "rationale": "Not quite: The rate is represented correctly, but this condition replaces the stated initial value 7 with 0."
+        "text": "$y'=3t^2,\\ y(0)=0$",
+        "rationale": "Not quite: The rate is correct, but $y(0)=0^3+7=7$, not $0$."
       },
       {
         "key": "D",
-        "text": "$y'=3t^2, y(0)=7$",
-        "rationale": "Correct: The given derivative is already y'; record the starting value as an initial condition."
+        "text": "$y'=3t^2,\\ y(0)=7$",
+        "rationale": "Correct: $y'=3t^2$ and $y(0)=0^3+7=7$."
       }
     ],
     "answer": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.1-q09",
     "topicId": "7.1",
     "kind": "frq",
-    "stem": "A reservoir gains water at rate $0.03V$ L/min when its volume is $V$ liters, while a drain removes 5 L/min. (a) Write the model for $V'$. (b) State the units of 0.03, the role of the gain term, and the role of the loss term. (c) Find the instantaneous rate when $V=200$ L.",
+    "stem": "A reservoir gains water at rate $0.03V$ L/min when its volume is $V$ liters, while a drain removes 5 L/min. (a) Write the model for $V'$. (b) Find $V'$ when $V=200$ L and interpret its sign. (c) Find the volume at which $V'=0$ and determine whether the volume increases or decreases when $V$ is below that value.",
     "rubric": [
       {
         "points": 1,
@@ -269,55 +269,49 @@
             "The reservoir gains $0.03V$ L/min and loses 5 L/min, giving $V'=0.03V-5$."
           ],
           "unacceptable": [
-            "The drain adds five liters per minute as the reservoir fills."
+            "$V'=0.03V+5$, since the drain also changes the volume."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies 0.03 as a per-minute proportionality constant.",
-        "scoringNotes": {
-          "acceptable": [
-            "The coefficient has units min$^{-1}$ because it multiplies a volume to produce L/min."
-          ],
-          "unacceptable": [
-            "The coefficient has units L/min, so multiplying it by liters gives L$^2$/min."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) Identifies $0.03V$ as the volume-proportional gain rate in L/min.",
-        "scoringNotes": {
-          "acceptable": [
-            "The gain changes with current volume and its units are liters per minute."
-          ],
-          "unacceptable": [
-            "The gain stays fixed at 0.03 L/min regardless of the amount in the tank."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) Identifies 5 L/min as a constant loss rate.",
-        "scoringNotes": {
-          "acceptable": [
-            "The drain removes the same 5 L each minute, independent of $V$."
-          ],
-          "unacceptable": [
-            "The drain removes $5V$ liters each minute."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Evaluates the rate at $V=200$ as $0.03(200)-5=1$ L/min.",
+        "criterion": "(b) Evaluates $V'=0.03(200)-5=1$ L/min.",
         "scoringNotes": {
           "acceptable": [
             "At 200 L, the gain is 6 L/min and the net rate is $6-5=1$ L/min."
           ],
+          "unacceptable": ["$V'=0.03(200)=6$ L/min, leaving out the drain."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Interprets the positive value as the volume increasing at 1 L/min at that instant.",
+        "scoringNotes": {
+          "acceptable": [
+            "The rate is positive, so at that moment the reservoir is gaining 1 liter each minute."
+          ],
+          "unacceptable": ["The reservoir contains 1 liter at that moment."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Solves $0.03V-5=0$ to get $V=500/3\\approx166.7$ L.",
+        "scoringNotes": {
+          "acceptable": ["Setting $0.03V=5$ gives $V=5/0.03\\approx166.7$ L."],
           "unacceptable": [
-            "At 200 liters, the net rate is 195.03 L/min."
+            "$V=5\\cdot0.03=0.15$ liters, since the volume is the product of the two constants."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Concludes that for $V<500/3$ the gain is less than 5 L/min, so $V'<0$ and the volume decreases.",
+        "scoringNotes": {
+          "acceptable": [
+            "Below about 166.7 L the gain $0.03V$ is less than the drain rate 5, so $V'$ is negative and the reservoir shrinks."
+          ],
+          "unacceptable": [
+            "Below that volume the reservoir keeps filling, since the gain term is positive."
           ]
         }
       }
@@ -329,7 +323,7 @@
     "id": "calculus-bc-7.1-q10",
     "topicId": "7.1",
     "kind": "frq",
-    "stem": "A drone at position s moves with velocity proportional to displacement from a beacon at s=10, constant k>0. (a) Model its velocity, (b) differentiate to express acceleration, (c) state velocity at s=10.",
+    "stem": "A drone at position $s$ moves with velocity proportional to its displacement from a beacon at $s=10$, with constant $k>0$. (a) Write a differential equation for the drone's velocity $s'$. (b) Write the drone's acceleration $s''$ in terms of $s'$. (c) What is the velocity when $s=10$?",
     "rubric": [
       {
         "points": 1,
@@ -350,21 +344,15 @@
           "acceptable": [
             "Differentiating $s'=k(s-10)$ in time gives $s''=ks'$, since k is constant."
           ],
-          "unacceptable": [
-            "The acceleration is $s''=k$."
-          ]
+          "unacceptable": ["The acceleration is $s''=k$."]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Evaluates the velocity at $s=10$ as $s'=0$.",
         "scoringNotes": {
-          "acceptable": [
-            "Substituting $s=10$ gives $s'=k(10-10)=0$."
-          ],
-          "unacceptable": [
-            "At $s=10$, the velocity is $k$."
-          ]
+          "acceptable": ["Substituting $s=10$ gives $s'=k(10-10)=0$."],
+          "unacceptable": ["At $s=10$, the velocity is $k$."]
         }
       }
     ],
