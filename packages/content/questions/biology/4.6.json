@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Cyclin associates with a CDK and activates phosphorylation of cell-cycle regulators.",
-        "rationale": "Correct: Cyclin binding activates CDK, which phosphorylates proteins that promote entry into S phase."
+        "text": "Cyclin activates CDK phosphorylation of cell-cycle regulators.",
+        "rationale": "Correct: Cyclin binding regulates CDK activity, allowing CDK to phosphorylate proteins that promote DNA synthesis."
       },
       {
         "key": "B",
-        "text": "Cyclin itself phosphorylates the proteins that initiate DNA synthesis.",
-        "rationale": "Not quite: Cyclins regulate CDKs but do not catalyze phosphate transfer themselves."
+        "text": "Cyclin itself phosphorylates proteins that initiate DNA synthesis.",
+        "rationale": "Not quite: Cyclins regulate CDKs but do not catalyze phosphorylation; CDK is the kinase."
       },
       {
         "key": "C",
-        "text": "Cyclin binds replication origins and directly unwinds DNA before synthesis.",
-        "rationale": "Not quite: Helicases unwind DNA at replication origins; cyclin regulates cell-cycle kinases."
+        "text": "Cyclin binding activates CDK, which phosphorylates cyclin to start DNA synthesis.",
+        "rationale": "Not quite: Cyclin activates the CDK, but cell-cycle targets rather than cyclin itself receive the regulatory phosphorylation."
       },
       {
         "key": "D",
-        "text": "Cyclin converts inactive CDK into additional CDK protein molecules.",
-        "rationale": "Not quite: Cyclin binding changes CDK activity but does not create additional CDK molecules."
+        "text": "Cyclin binds replication origins and recruits polymerase independently of CDK.",
+        "rationale": "Not quite: Cyclins regulate CDKs; origin licensing and DNA synthesis require other proteins, not cyclin acting as a polymerase recruiter."
       }
     ],
     "answer": "A",
@@ -65,27 +65,27 @@
     "id": "biology-4.6-q03",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "Tumor cells continue entering mitosis after DNA damage. Which intervention would best test whether Cdc25 activity contributes to the continued entry?",
+    "stem": "Tumor cells continue entering mitosis after DNA damage. Which experiment best tests whether a phosphatase that activates mitotic CDK contributes to this response?",
     "options": [
       {
         "key": "A",
-        "text": "Inhibit Cdc25 and measure mitotic CDK activity and mitotic entry.",
-        "rationale": "Correct: A Cdc25 perturbation followed by CDK and entry measurements tests whether its activity contributes to progression."
+        "text": "Inhibit Cdc25, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Correct: Cdc25 removes inhibitory phosphates from mitotic CDK; inhibiting it tests whether its activity supports mitotic entry after damage."
       },
       {
         "key": "B",
-        "text": "Activate p53 and measure whether mitotic CDK activity and mitotic entry decline.",
-        "rationale": "Not quite: p53 can induce cell-cycle arrest through other targets, but this would not test whether Cdc25 contributes to continued entry."
+        "text": "Inhibit Wee1, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: Wee1 adds inhibitory phosphates to mitotic CDK; inhibiting it tests the opposing kinase activity, not the activating phosphatase."
       },
       {
         "key": "C",
-        "text": "Inhibit a spindle checkpoint protein and measure DNA repair and mitotic entry.",
-        "rationale": "Not quite: A spindle-checkpoint perturbation examines chromosome attachment control, not the DNA-damage pathway’s Cdc25 contribution."
+        "text": "Inhibit Chk1, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: Chk1 is a DNA-damage checkpoint kinase upstream of Cdc25 regulation, not the phosphatase that directly activates mitotic CDK."
       },
       {
         "key": "D",
-        "text": "Increase DNA repair enzyme abundance and measure total cell number.",
-        "rationale": "Not quite: Cell number and repair enzyme abundance do not isolate Cdc25’s role in mitotic entry."
+        "text": "Inhibit APC/C, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: APC/C promotes anaphase progression by targeting proteins for degradation; it is not the phosphatase that activates mitotic CDK."
       }
     ],
     "answer": "A",
@@ -100,8 +100,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Repeat the reaction with catalytically inactive CDK while keeping cyclin and target amounts unchanged.",
-        "rationale": "Correct: If phosphorylation no longer rises with inactive CDK, CDK catalysis is required for the cyclin-associated increase."
+        "text": "Repeat with inactive CDK and unchanged cyclin and target.",
+        "rationale": "Correct: If phosphorylation no longer rises when CDK catalysis is disabled, CDK activity is required for the observed increase."
       },
       {
         "key": "B",
@@ -131,23 +131,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Damaged cells pass through division, transmitting altered DNA to daughter cells.",
-        "rationale": "Correct: If cells divide with damaged DNA, daughter cells can inherit the altered sequence and pass it to descendants."
+        "text": "Damaged cells divide before repair is complete, passing altered DNA to daughter cells.",
+        "rationale": "Correct: Without checkpoint arrest, cells can replicate and transmit damage-derived mutations before repair is completed."
       },
       {
         "key": "B",
-        "text": "Damaged cells repair DNA more rapidly because checkpoint proteins normally block repair enzymes.",
-        "rationale": "Not quite: Checkpoints coordinate cell-cycle delay with repair; their loss does not itself accelerate repair."
+        "text": "Damaged cells enter anaphase earlier because checkpoint loss activates the spindle checkpoint.",
+        "rationale": "Not quite: The spindle checkpoint monitors chromosome attachment and is distinct from DNA-damage signaling; its activation would delay anaphase."
       },
       {
         "key": "C",
-        "text": "Damaged cells complete DNA synthesis more accurately because they skip checkpoint signaling.",
-        "rationale": "Not quite: Bypassing a checkpoint does not improve replication accuracy or repair fidelity."
+        "text": "Damaged cells increase replication fidelity because checkpoint loss recruits proofreading enzymes.",
+        "rationale": "Not quite: DNA polymerase proofreading is not increased by loss of a cell-cycle checkpoint; bypassing arrest raises mutation transmission risk."
       },
       {
         "key": "D",
-        "text": "Damaged cells delay division longer because loss of the checkpoint strengthens damage signaling.",
-        "rationale": "Not quite: Removing checkpoint function weakens the delay signal rather than strengthening it."
+        "text": "Damaged cells remain in G1 because checkpoint loss prevents cyclin synthesis.",
+        "rationale": "Not quite: Loss of the DNA-damage checkpoint removes an arrest signal rather than directly blocking cyclin production."
       }
     ],
     "answer": "A",
@@ -224,7 +224,7 @@
     "options": [
       {
         "key": "A",
-        "text": "DNA-damage signaling inhibits Cdc25, keeping mitotic CDK inactive until repair can occur.",
+        "text": "DNA-damage signaling inhibits Cdc25, keeping mitotic CDK inactive during repair.",
         "rationale": "Correct: Damage signaling can restrain Cdc25 and maintain inhibitory phosphorylation of mitotic CDK."
       },
       {
@@ -309,14 +309,14 @@
     "id": "biology-4.6-q10",
     "topicId": "4.6",
     "kind": "frq",
-    "stem": "Researchers compare four independent cultures of cells treated with a CDK inhibitor or vehicle; each culture contains 100 cells. After 24 hours, the mean percentages ± SD in G1 are 81.2 ± 4.4% for inhibitor and 48.3 ± 3.1% for vehicle; the means in S phase are 7.4 ± 1.6% and 32.8 ± 2.5%, respectively. In a separate UV experiment, four cultures each contribute 100 daughter cells. Mean time from UV exposure to the next division is 12.1 ± 1.8 h with a functional DNA-damage checkpoint and 2.2 ± 0.7 h after checkpoint-gene deletion. New mutations occur in 3.4 ± 1.2% and 22.1 ± 3.5% of daughter cells, respectively. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) A second drug prevents the cyclin from binding the same CDK. Predict how the percentage of treated cells in G1 would compare with that of untreated cells, and explain your prediction using the role of cyclin binding in CDK activity. (c) Explain a possible relationship between time to division and mutation frequency in the UV experiment. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
+    "stem": "Researchers compare four independent cultures of cells treated with a CDK inhibitor or vehicle; each culture contains 100 cells. After 24 hours, the mean percentages ± SD in G1 are 81.25 ± 4.4% for inhibitor and 48.25 ± 3.1% for vehicle; the means in S phase are 7.50 ± 1.6% and 32.75 ± 2.5%, respectively. In a separate UV experiment, four cultures each contribute 100 daughter cells. Mean time from UV exposure to the next division is 12.1 ± 1.8 h with a functional DNA-damage checkpoint and 2.2 ± 0.7 h after checkpoint-gene deletion. New mutations occur in 3.50 ± 1.2% and 22.00 ± 3.5% of daughter cells, respectively. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) A second drug prevents the cyclin from binding the same CDK. Predict how the percentage of treated cells in G1 would compare with that of untreated cells, and explain your prediction using the role of cyclin binding in CDK activity. (c) Explain a possible relationship between time to division and mutation frequency in the UV experiment. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Identifies the G1-to-S transition as promoted by the CDK and cites the higher G1 or lower S-phase percentage in inhibitor-treated cultures.",
         "scoringNotes": {
           "acceptable": [
-            "The inhibitor group has 81.2% in G1 versus 48.3% in vehicle and fewer cells in S, consistent with a block before DNA synthesis."
+            "The inhibitor group has 81.25% in G1 versus 48.25% in vehicle and fewer cells in S, consistent with a block before DNA synthesis."
           ],
           "unacceptable": [
             "The larger G1 fraction means the inhibitor pushes cells through S phase more rapidly."
@@ -353,7 +353,7 @@
         "criterion": "(d) Predicts greater accumulation risk after checkpoint loss and cites the higher daughter-cell mutation frequency in deleted cultures.",
         "scoringNotes": {
           "acceptable": [
-            "Deleted cultures have more mutated daughters (22.1% versus 3.4%), so descendants are more likely to inherit those variants."
+            "Deleted cultures have more mutated daughters (22.00% versus 3.50%), so descendants are more likely to inherit those variants."
           ],
           "unacceptable": [
             "The deleted cultures divide sooner, so each mutation is diluted across the larger number of descendants."
