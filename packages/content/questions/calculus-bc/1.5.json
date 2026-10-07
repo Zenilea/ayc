@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "The limit is $5$.",
-        "rationale": "Not quite: This evaluates only the numerator limit $15-2(5)=5$, without dividing by the denominator limit 7."
+        "rationale": "Not quite: The numerator tends to 5, but the quotient also requires division by the denominator limit 7."
       },
       {
         "key": "B",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "The limit is $15/7$.",
-        "rationale": "Not quite: The numerator approaches $15-2(5)=5$ and the denominator approaches $5+2=7$, so the limit is $5/7$."
+        "rationale": "Not quite: Using $P$ alone gives numerator limit 15 and then $15/7$; the rule also subtracts $2Q$."
       }
     ],
     "answer": "C",
@@ -109,12 +109,12 @@
       {
         "key": "B",
         "text": "$1$",
-        "rationale": "Not quite: Substituting the signal limits gives $(3+2)^2-2(3)=19$; the value 1 comes from squaring the difference $3-2$."
+        "rationale": "Not quite: The calculation squares the difference of the signal limits, $(3-2)^2=1$, instead of squaring their sum and then subtracting $2P$."
       },
       {
         "key": "C",
         "text": "$7$",
-        "rationale": "Not quite: This distributes the square across the sum, calculating $3^2+2^2-2(3)=9+4-6=7$ instead of squaring $3+2$."
+        "rationale": "Not quite: The calculation distributes the square across the sum, calculating $3^2+2^2-2(3)=9+4-6=7$ instead of squaring $3+2$."
       },
       {
         "key": "D",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: This cancels the $m$ terms incorrectly and keeps the constant 1 in the numerator over the constant 1 in the denominator."
+        "rationale": "Not quite: Canceling the two $m$ terms leaves an incorrect ratio of constants, $1/1$."
       },
       {
         "key": "B",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: This copies the approach input rather than evaluating the reduced expression $m+1$ at that input."
+        "rationale": "Not quite: The input $m=-1$ tells where the reduced expression is evaluated; it is not the output limit."
       },
       {
         "key": "D",
         "text": "Does not exist",
-        "rationale": "Not quite: After cancellation the nearby rule is $m+1$, which has the finite limit 0."
+        "rationale": "Not quite: The initial $0/0$ form is indeterminate, so it does not show that the limit fails to exist."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.5-q07",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "A signal is $S(x)=A(x)B(x)$, where near $x=2$ the measured values are $A(2)= -2$, $A'(2)=3$, $B(2)=4$, and $B'(2)=-1$. What is $S'(2)$?",
+    "stem": "A signal is $S(x)=A(x)B(x)$, where near $x=2$ the measured values are $A(2)=-2$, $A'(2)=3$, $B(2)=4$, and $B'(2)=-1$. Which value is the signal’s instantaneous rate at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$-8$",
-        "rationale": "Not quite: This multiplies the factor values $A(2)B(2)=(-2)(4)=-8$ but does not differentiate the product."
+        "text": "The signal rate is $-8$.",
+        "rationale": "Not quite: The calculation multiplies the factor values $A(2)B(2)=(-2)(4)=-8$ but does not differentiate the product."
       },
       {
         "key": "B",
-        "text": "$14$",
+        "text": "The signal rate is $14$.",
         "rationale": "Correct: $S'=A'B+AB'$, so $S'(2)=3(4)+(-2)(-1)=12+2=14$."
       },
       {
         "key": "C",
-        "text": "$10$",
-        "rationale": "Not quite: This changes the product-rule sum to a difference: $A'B-AB'=12-2=10$."
+        "text": "The signal rate is $10$.",
+        "rationale": "Not quite: The calculation changes the product-rule sum to a difference: $A'B-AB'=12-2=10$."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: The term $A(2)B'(2)$ is 2, while $A'(2)B(2)$ contributes 12, so $S'(2)=14$."
+        "text": "The signal rate is $2$.",
+        "rationale": "Not quite: The calculation uses only the product-rule term $A(2)B'(2)=2$ and leaves out $A'(2)B(2)=12$."
       }
     ],
     "answer": "B",
@@ -237,17 +237,17 @@
       {
         "key": "B",
         "text": "$5/3$",
-        "rationale": "Not quite: This reverses the final fraction."
+        "rationale": "Not quite: Taking denominator over numerator gives $10/6=5/3$, the reciprocal of the required ratio."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Not quite: This treats subtracting -2 as subtracting 2, making both numerator and denominator 6."
+        "text": "$1$",
+        "rationale": "Not quite: Subtracting 2 instead of $-2$ makes both numerator and denominator 6."
       },
       {
         "key": "D",
-        "text": "-3",
-        "rationale": "Not quite: This divides 6 by -2 instead of by $r-s$."
+        "text": "$-3$",
+        "rationale": "Not quite: The calculation divides 6 by -2 instead of by $r-s$."
       }
     ],
     "answer": "A",
