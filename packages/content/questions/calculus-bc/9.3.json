@@ -3,30 +3,30 @@
     "id": "calculus-bc-9.3-q01",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=3t$, $y=4t$, $0\\le t\\le2$, find curve length. Use the curve over the full stated parameter interval.",
+    "stem": "A cart follows the curved track $x=t$, $y=t^2$ for $0\\le t\\le1$. What path length does it travel, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$14$",
-        "rationale": "Not quite: Adding the coordinate speeds gives $ (3+4)(2)=14 $; distance uses speed $\\sqrt{3^2+4^2}=5$, so the length is 10."
+        "text": "$1.479$ units",
+        "rationale": "Correct: Integrating speed gives $\\int_0^1\\sqrt{1+4t^2}dt\\approx1.479$."
       },
       {
         "key": "B",
-        "text": "$7$",
-        "rationale": "Not quite: Using one coordinate displacement gives $7$."
+        "text": "$2.236$ units",
+        "rationale": "Not quite: This uses endpoint speed $\\sqrt5$ over the full interval as if it were constant."
       },
       {
         "key": "C",
-        "text": "$10$",
-        "rationale": "Correct: Speed is 5, integrated over two parameter units."
+        "text": "$1.414$ units",
+        "rationale": "Not quite: This is the straight-line chord between $(0,0)$ and $(1,1)$, shorter than the curved path."
       },
       {
         "key": "D",
-        "text": "$5$",
-        "rationale": "Not quite: Omitting interval length gives $5$."
+        "text": "$1.000$ unit",
+        "rationale": "Not quite: This counts only the horizontal displacement and omits vertical motion."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,12 +35,12 @@
     "id": "calculus-bc-9.3-q02",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=2t$, $y=t$, $0\\le t\\le3$, find length. Use the curve over the full stated parameter interval.",
+    "stem": "A cart moves with coordinates $x=2t$ and $y=t$ for $0\\le t\\le3$. What is the length of its path, in units?",
     "options": [
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: Using only x displacement gives $3$."
+        "rationale": "Not quite: Only the vertical displacement $y(3)-y(0)=3$ is counted; the horizontal displacement is 6."
       },
       {
         "key": "B",
@@ -50,12 +50,12 @@
       {
         "key": "C",
         "text": "$\\sqrt5$",
-        "rationale": "Not quite: Omitting interval factor gives $\\sqrt5$."
+        "rationale": "Not quite: The speed $\\sqrt{2^2+1^2}=\\sqrt5$ is correct, but omitting the interval length 3 gives $\\sqrt5$."
       },
       {
         "key": "D",
         "text": "$9$",
-        "rationale": "Not quite: Adding component displacements gives $9$."
+        "rationale": "Not quite: Adding the horizontal and vertical displacements $6+3$ gives $9$ instead of integrating the speed."
       }
     ],
     "answer": "B",
@@ -67,31 +67,31 @@
     "id": "calculus-bc-9.3-q03",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=0$, $0\\le t\\le2$, find length. Use the curve over the full stated parameter interval.",
+    "stem": "A sensor traces $x=t^2$, $y=\\frac23t^3$ for $0\\le t\\le1$. What path length does it record?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\sqrt2$",
-        "rationale": "Not quite: Using endpoint speed throughout gives $2\\sqrt2$."
+        "text": "$\\frac{4\\sqrt2-2}{3}$",
+        "rationale": "Correct: The speed is $\\sqrt{(2t)^2+(2t^2)^2}=2t\\sqrt{1+t^2}$, so $L=\\int_0^1 2t\\sqrt{1+t^2}\\,dt=\\frac23\\left[(1+t^2)^{3/2}\\right]_0^1=\\frac{4\\sqrt2-2}{3}$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: Using half the displacement gives $2$."
+        "text": "$\\frac{\\sqrt{13}}{3}$",
+        "rationale": "Not quite: This is the straight-line distance from $(0,0)$ to $(1,2/3)$, which ignores the curvature of the path."
       },
       {
         "key": "C",
-        "text": "$4\\sqrt2$",
-        "rationale": "Not quite: Includes a nonexistent y rate."
+        "text": "$2\\sqrt2-1$",
+        "rationale": "Not quite: Omitting the factor $2/3$ from the antiderivative gives $\\left[(1+t^2)^{3/2}\\right]_0^1=2\\sqrt2-1$."
       },
       {
         "key": "D",
-        "text": "$4$",
-        "rationale": "Correct: Integrate speed $2t$ from 0 to 2."
+        "text": "$2\\sqrt2$",
+        "rationale": "Not quite: This treats the endpoint speed $2\\sqrt2$ as constant for the whole interval."
       }
     ],
-    "answer": "D",
-    "difficulty": 1,
+    "answer": "A",
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -99,30 +99,30 @@
     "id": "calculus-bc-9.3-q04",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=\\cos t$, $y=\\sin t$, $0\\le t\\le\\pi/2$, find length.",
+    "stem": "A test particle follows $x=t^2$, $y=t^3$ from $t=0$ to $t=1$. What path length does it travel, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: Returns speed without integrating."
+        "text": "$1.440$",
+        "rationale": "Correct: $L=\\int_0^1\\sqrt{4t^2+9t^4}dt=(13\\sqrt{13}-8)/27\\approx1.440$."
       },
       {
         "key": "B",
-        "text": "$\\pi$",
-        "rationale": "Not quite: Doubling a quarter-circle interval gives $\\pi$."
+        "text": "$1.414$",
+        "rationale": "Not quite: This is the endpoint chord length $\\sqrt2$, shorter than the curved path."
       },
       {
         "key": "C",
-        "text": "$\\pi/2$",
-        "rationale": "Correct: Speed is 1, so length equals the parameter interval."
+        "text": "$3.606$",
+        "rationale": "Not quite: Holding the endpoint speed $\\sqrt{13}\\approx3.606$ constant over one time unit overestimates the path length."
       },
       {
         "key": "D",
-        "text": "$\\sqrt2$",
-        "rationale": "Not quite: Using endpoint chord length gives $\\sqrt2$."
+        "text": "$2.000$",
+        "rationale": "Not quite: Adding the coordinate changes $1+1$ gives 2, not Euclidean path length."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-9.3-q05",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=t$, $y=t^2$, $0\\le t\\le1$, which integral gives length?",
+    "stem": "A particle follows the parametric curve $x=t$, $y=t^2$ for $0\\le t\\le1$. What integral gives the particle’s path length?",
     "options": [
       {
         "key": "A",
         "text": "$\\int_0^1\\sqrt{1+4t^2}\\,dt$",
-        "rationale": "Correct: The rates are 1 and $2t$; integrate their magnitude."
+        "rationale": "Correct: The coordinate rates are $dx/dt=1$ and $dy/dt=2t$, so the speed is $\\sqrt{1+4t^2}$."
       },
       {
         "key": "B",
-        "text": "$\\int_0^1\\sqrt{1+2t}dt$",
-        "rationale": "Not quite: Does not square the y rate."
+        "text": "$\\int_0^1\\sqrt{1+2t}\\,dt$",
+        "rationale": "Not quite: This squares the rate $2t$ incorrectly as $2t$ rather than $(2t)^2$."
       },
       {
         "key": "C",
-        "text": "$\\int_0^1\\sqrt{1+t^4}dt$",
-        "rationale": "Not quite: Squares coordinates instead of rates."
+        "text": "$\\int_0^1\\sqrt{1+t^4}\\,dt$",
+        "rationale": "Not quite: This squares the coordinate $y=t^2$ instead of using its rate $dy/dt=2t$."
       },
       {
         "key": "D",
-        "text": "$\\int_0^1(1+2t)dt$",
-        "rationale": "Not quite: Adding component speeds gives $1+2t$, so this integral evaluates to $\\int_0^1(1+2t)\\,dt=2$; length uses $\\sqrt{1+4t^2}$."
+        "text": "$\\int_0^1(1+2t)\\,dt$",
+        "rationale": "Not quite: Adding the component rates gives $1+2t$; path length integrates their Euclidean magnitude."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-9.3-q06",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=5t$, $y=12t$, $0\\le t\\le1$, find length. Use the curve over the full stated parameter interval.",
+    "stem": "A robot's position is $x=3t$, $y=4t^2$ for $0\\le t\\le1$. Which of the following integrals gives the total distance the robot travels?",
     "options": [
       {
         "key": "A",
-        "text": "$13$",
-        "rationale": "Correct: The constant speed is $\\sqrt{25+144}=13$."
+        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
+        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$."
       },
       {
         "key": "B",
-        "text": "$5$",
-        "rationale": "Not quite: Using only horizontal displacement gives $5$."
+        "text": "$\\int_0^1(3+8t)\\,dt$",
+        "rationale": "Not quite: Adding coordinate speeds $3+8t$ is not the magnitude of the velocity vector."
       },
       {
         "key": "C",
-        "text": "$17$",
-        "rationale": "Not quite: Adding the component rates gives $17$."
+        "text": "$\\int_0^1\\sqrt{9+16t^2}\\,dt$",
+        "rationale": "Not quite: This uses $4t$ instead of the derivative $8t$ for the second coordinate."
       },
       {
         "key": "D",
-        "text": "$12$",
-        "rationale": "Not quite: Using only vertical displacement gives $12$."
+        "text": "$\\int_0^1\\sqrt{3+8t}\\,dt$",
+        "rationale": "Not quite: This adds the velocity components inside the radical instead of summing their squares."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-9.3-q07",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=2\\cos t$, $y=2\\sin t$, $0\\le t\\le\\pi$, find length.",
+    "stem": "A sensor cart follows the parametric path $x(t)=3t$, $y(t)=4t^2$ for $0\\le t\\le1$. Which integral gives the cart’s path length?",
     "options": [
       {
         "key": "A",
-        "text": "$\\pi$",
-        "rationale": "Not quite: Overlooking the radius-2 speed gives $\\pi$."
+        "text": "$\\int_0^1(3+8t)\\,dt$",
+        "rationale": "Not quite: Adding the component rates gives $3+8t$; path length integrates their Euclidean magnitude."
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: Doubling the speed gives $4\\pi$."
+        "text": "$\\int_0^1\\sqrt{9+16t^2}\\,dt$",
+        "rationale": "Not quite: This uses $4t$ instead of the vertical velocity $dy/dt=8t$."
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Not quite: Using diameter as path length gives $4$."
+        "text": "$\\int_0^1\\sqrt{3+8t}\\,dt$",
+        "rationale": "Not quite: The velocity components must be squared and added before taking the square root."
       },
       {
         "key": "D",
-        "text": "$2\\pi$",
-        "rationale": "Correct: Speed is 2 over a parameter interval of length $\\pi$."
+        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
+        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$ and path length is its integral."
       }
     ],
     "answer": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.3-q08",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^2$, $0\\le t\\le1$, find length. Use the curve over the full stated parameter interval.",
+    "stem": "A particle follows $x=t^2$, $y=t^2$ on $0\\le t\\le1$. What is the path length?",
     "options": [
       {
         "key": "A",
@@ -259,54 +259,46 @@
     "id": "calculus-bc-9.3-q09",
     "topicId": "9.3",
     "kind": "frq",
-    "stem": "(a) A curve has $x=t^2$, $y=2t$ on $0\\le t\\le2$. Set up and evaluate its length integral. (b) Interpret the integrand. (c) Find the endpoint displacement magnitude.",
+    "stem": "A curve is parameterized by $x=t^2$ and $y=2t$ for $0\\le t\\le2$. (a) Set up the arc-length integral without evaluating it. (b) Explain what the integrand measures. (c) Find the magnitude of the displacement between the endpoints.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes rates $2t$ and 2.",
+        "criterion": "(a) Finds $dx/dt=2t$ and $dy/dt=2$.",
         "scoringNotes": {
           "acceptable": [
-            "$dx/dt=2t$ and $dy/dt=2$."
+            "Differentiating the coordinates gives rates $2t$ and 2."
           ],
-          "unacceptable": [
-            "$dx/dt=3t$."
-          ]
+          "unacceptable": ["The coordinate rates are $2$ and $2t$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Sets up $\\int_0^2\\sqrt{4t^2+4}dt$.",
+        "criterion": "(a) Sets up $L=\\int_0^2\\sqrt{4t^2+4}\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "The speed is $\\sqrt{(2t)^2+2^2}=\\sqrt{4t^2+4}$, integrated from 0 to 2."
+            "At each time, speed is $\\sqrt{(2t)^2+2^2}=2\\sqrt{t^2+1}$."
           ],
-          "unacceptable": [
-            "$L=\\int_0^2(4t^2+4)\\,dt$."
-          ]
+          "unacceptable": ["Arc length is $\\int_0^2(4t^2+4)\\,dt$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(a), (b) Evaluates the integral and identifies its integrand as the curve’s speed.",
+        "criterion": "(b) Identifies the integrand as speed along the curve.",
         "scoringNotes": {
           "acceptable": [
-            "$\\sqrt{(2t)^2+2^2}$ is the speed, so $L=2\\sqrt5+\\operatorname{asinh}(2)$."
+            "The square root of the sum of squared coordinate rates is the speed."
           ],
-          "unacceptable": [
-            "$v(2)=2\\sqrt5$, so $L=2v(2)=4\\sqrt5$."
-          ]
+          "unacceptable": ["The integrand gives the signed displacement."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds the endpoint displacement magnitude.",
+        "criterion": "(c) Finds displacement magnitude $4\\sqrt2$.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoints are $(0,0)$ and $(4,4)$, so the displacement is $\\sqrt{4^2+4^2}=4\\sqrt2$."
+            "The endpoints are $(0,0)$ and $(4,4)$, so their separation is $\\sqrt{4^2+4^2}=4\\sqrt2$."
           ],
-          "unacceptable": [
-            "The endpoint displacement is $4+4=8$ units."
-          ]
+          "unacceptable": ["The displacement magnitude is $4+4=8$."]
         }
       }
     ],
@@ -317,7 +309,7 @@
     "id": "calculus-bc-9.3-q10",
     "topicId": "9.3",
     "kind": "frq",
-    "stem": "(a) A particle traces $x=3\\cos t$, $y=3\\sin t$ from $t=0$ to $t=\\pi$. Find path length. (b) Find displacement magnitude. (c) Explain their difference.",
+    "stem": "A particle traces $x=3\\cos t$, $y=3\\sin t$ from $t=0$ to $t=\\pi$. (a) What is the path length? (b) What is the magnitude of the displacement? (c) Why do the two values differ?",
     "rubric": [
       {
         "points": 1,
@@ -327,7 +319,7 @@
             "$v(t)=\\langle-3\\sin t,3\\cos t\\rangle$ has norm 3."
           ],
           "unacceptable": [
-            "$|v(t)|=3(|\\sin t|+|\\cos t|)$."
+            "Differentiating gives $v(t)=\\langle-3\\sin t,3\\cos t\\rangle$, so the speed is $3\\sin t+3\\cos t$."
           ]
         }
       },
@@ -338,9 +330,7 @@
           "acceptable": [
             "Constant speed 3 over $0\\le t\\le\\pi$ gives path length $3\\pi$."
           ],
-          "unacceptable": [
-            "The path length is 6."
-          ]
+          "unacceptable": ["Path length is 3, because the speed is 3."]
         }
       },
       {
@@ -351,7 +341,7 @@
             "The endpoints are $(3,0)$ and $(-3,0)$, so displacement magnitude is 6."
           ],
           "unacceptable": [
-            "At $t=\\pi$, the endpoint is $(-3,1)$."
+            "The displacement magnitude is $3\\pi$, the same as the path length, because the particle moves along the circle."
           ]
         }
       },
@@ -363,7 +353,7 @@
             "The arc accumulates motion along a semicircle, while displacement is the straight 6-unit chord."
           ],
           "unacceptable": [
-            "The trajectory is straight, so path length and displacement are equal."
+            "They differ because the particle speeds up near $t=\\pi$, so it travels farther than the chord."
           ]
         }
       }
@@ -375,27 +365,27 @@
     "id": "calculus-bc-9.3-q11",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "Use a graphing calculator to estimate the tool-tip path length in meters over the full parameter interval. Round to the nearest thousandth.",
+    "stem": "What is the estimated tool-tip path length over the full parameter interval, in meters and to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "1.853",
-        "rationale": "Not quite: Integrating only the horizontal speed gives $|x(1)-x(0)|=1.853$."
+        "text": "$1.853\\text{ m}$",
+        "rationale": "Not quite: Integrating only horizontal speed gives $|x(1)-x(0)|=1.853$ m."
       },
       {
         "key": "B",
-        "text": "2.289",
-        "rationale": "Not quite: Adding horizontal travel and total vertical travel gives $1.853+0.436=2.289$."
+        "text": "$2.289\\text{ m}$",
+        "rationale": "Not quite: Adding horizontal and vertical travel gives $1.853+0.436=2.289$ m, rather than integrating the speed."
       },
       {
         "key": "C",
-        "text": "1.921",
-        "rationale": "Correct: Integrating the speed sqrt((dx/dt)^2+(dy/dt)^2) from 0 to 1 gives 1.921 units."
+        "text": "$1.921\\text{ m}$",
+        "rationale": "Correct: The path length is $\\int_0^1\\sqrt{(dx/dt)^2+(dy/dt)^2}\\,dt$, which is approximately $1.921$ m."
       },
       {
         "key": "D",
-        "text": "1.888",
-        "rationale": "Not quite: The straight endpoint displacement is $\\sqrt{1.853^2+(0.4\\sin2)^2}=1.888$."
+        "text": "$1.888\\text{ m}$",
+        "rationale": "Not quite: This is the straight-line endpoint displacement, $\\sqrt{1.853^2+(0.4\\sin2)^2}\\approx1.888$ m."
       }
     ],
     "answer": "C",
@@ -408,27 +398,27 @@
     "id": "calculus-bc-9.3-q12",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "Use a graphing calculator to find the distance traveled in meters along the parameterized path from $t=0$ to $t=1$.",
+    "stem": "A sensor moves along the track $x(t)=3.406e^{-t}$, $y(t)=0.3t^2$ for $0\\le t\\le1$, where $x$ and $y$ are in meters. How far, in meters, does the sensor travel along the track?",
     "options": [
       {
         "key": "A",
-        "text": "2.153",
-        "rationale": "Not quite: Integrating only horizontal speed gives $|x(1)-x(0)|=2.153$."
+        "text": "The sensor travels $2.153$ m.",
+        "rationale": "Not quite: Integrating only horizontal speed gives $|x(1)-x(0)|=2.153$ m."
       },
       {
         "key": "B",
-        "text": "2.453",
-        "rationale": "Not quite: Adding horizontal and vertical travel gives $2.153+0.300=2.453$."
+        "text": "The sensor travels $2.453$ m.",
+        "rationale": "Not quite: Adding horizontal and vertical travel gives $2.153+0.300=2.453$ m, rather than integrating speed."
       },
       {
         "key": "C",
-        "text": "2.174",
-        "rationale": "Not quite: The straight endpoint displacement is $\\sqrt{(3.406\\,e^{-1}-3.406)^2+0.3^2}=2.174$."
+        "text": "The sensor travels $2.174$ m.",
+        "rationale": "Not quite: The straight-line endpoint displacement is $\\sqrt{(3.406e^{-1}-3.406)^2+0.3^2}\\approx2.174$ m."
       },
       {
         "key": "D",
-        "text": "2.190",
-        "rationale": "Correct: Integrating $\\sqrt{(dx/dt)^2+(dy/dt)^2}$ over the parameter interval gives $2.190$ units."
+        "text": "The sensor travels $2.190$ m.",
+        "rationale": "Correct: Integrating $\\sqrt{(dx/dt)^2+(dy/dt)^2}$ over $[0,1]$ gives approximately $2.190$ m."
       }
     ],
     "answer": "D",
@@ -441,7 +431,7 @@
     "id": "calculus-bc-9.3-q13",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "What is the cable centerline speed at $t=0.7$? Give the result to the nearest thousandth.",
+    "stem": "What is the cable centerline speed at $t=0.7$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",

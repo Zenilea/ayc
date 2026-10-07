@@ -3,27 +3,27 @@
     "id": "calculus-bc-8.3-q01",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Let A(x)=integral from 0 to x of $(3t^{2}-2t)dt.$ Find A(2). Use the displayed lower limit and the stated upper-limit value.",
+    "stem": "Water flows into a tank at rate $3t^2$ liters per minute and drains at rate $2t$ liters per minute, for $0\\le t\\le2$ minutes. What is the net change, in liters, in the amount of water in the tank over these two minutes?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: $A(2)=[t^3-t^2]_0^2=8-4=4$."
+        "text": "$4$",
+        "rationale": "Correct: The net change is $\\int_0^2(3t^2-2t)\\,dt=[t^3-t^2]_0^2=8-4=4$."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "Not quite: Omitting $-2t$ gives $\\int_0^2 3t^2dt=8$; the negative term contributes -4, so $A(2)=4$."
+        "text": "$8$",
+        "rationale": "Not quite: Leaving out the drain rate gives $\\int_0^2 3t^2dt=8$; the draining contributes $-4$, so the net change is $4$."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Not quite: Substituting the upper bound 2 without evaluating the accumulated integral gives 2; the endpoint difference is 4."
+        "text": "$12$",
+        "rationale": "Not quite: Adding the drain rate to the inflow rate gives $\\int_0^2(3t^2+2t)dt=8+4=12$; draining removes water, so it is subtracted."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: The integral accumulates to 4, not 0; the integrand changes sign but its positive contribution is larger."
+        "text": "$0$",
+        "rationale": "Not quite: Integrating $2t$ as $2t^2$, without dividing by 2, gives $[t^3-2t^2]_0^2=8-8=0$; the antiderivative of $2t$ is $t^2$."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-8.3-q02",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Water enters a tank at r(t)=5+2t liters/min. How much enters from t=1 to t=4?",
+    "stem": "What volume of water enters a tank from $t=1$ to $t=4$ when the rate is $r(t)=5+2t$ liters per minute?",
     "options": [
       {
         "key": "A",
-        "text": "20 liters",
-        "rationale": "Not quite: Adding the endpoint-rate numbers, $7+13=20$, does not integrate the rate over the three-minute interval; the accumulation is 30 L."
+        "text": "The volume is 20 liters.",
+        "rationale": "Not quite: Adding endpoint-rate values $7+13=20$ does not integrate the rate over three minutes."
       },
       {
         "key": "B",
-        "text": "30 liters",
-        "rationale": "Correct: $[5t+t^2]_1^4=(20+16)-(5+1)=30$ L."
+        "text": "The volume is 30 liters.",
+        "rationale": "Correct: $[5t+t^2]_1^4=(20+16)-(5+1)=30$ liters."
       },
       {
         "key": "C",
-        "text": "15 liters",
-        "rationale": "Not quite: Integrating only the changing term gives $\\int_1^4 2t\\,dt=15$ L; the constant 5 L/min also contributes."
+        "text": "The volume is 15 liters.",
+        "rationale": "Not quite: Integrating only $2t$ omits the constant rate of 5 liters per minute."
       },
       {
         "key": "D",
-        "text": "7 liters",
-        "rationale": "Not quite: The initial rate $r(1)=7$ L/min is one instantaneous reading, not the amount accumulated over three minutes."
+        "text": "The volume is 7 liters.",
+        "rationale": "Not quite: The value $r(1)=7$ is an instantaneous rate, not the amount accumulated over the interval."
       }
     ],
     "answer": "B",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.3-q03",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "A net rate is R(t)=4-t units/hour. Find the net change from t=0 to t=6.",
+    "stem": "A net rate is R(t)=4-t units/hour. What is the net change from t=0 to t=6?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.3-q04",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "For F(x)=integral from 1 to x of sin(t)dt, find F derivative at x=pi.",
+    "stem": "For $F(x)=\\int_1^{2x}\\cos t\\,dt$, what is $F'(\\pi/6)$?",
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: $\\cos(\\pi)=-1$ is the cosine value; the derivative is $\\sin(\\pi)=0$."
+        "text": "$1/2$",
+        "rationale": "Not quite: Evaluating $\\cos(2x)$ at $x=\\pi/6$ gives $\\cos(\\pi/3)=1/2$ but omits the chain-rule factor 2."
       },
       {
         "key": "B",
-        "text": "-1",
-        "rationale": "Not quite: $-1$ is not $\\sin(\\pi)$; the accumulation function has derivative equal to the integrand, whose value is 0 at $\\pi$."
+        "text": "$\\sqrt3/2$",
+        "rationale": "Not quite: Evaluating $\\cos x$ at $x=\\pi/6$ ignores that the upper limit is $2x$, not $x$."
       },
       {
         "key": "C",
-        "text": "pi",
-        "rationale": "Not quite: The input $\\pi$ is not the derivative value; the Fundamental Theorem gives $F\\prime(\\pi)=\\sin(\\pi)=0$."
+        "text": "$\\sqrt3$",
+        "rationale": "Not quite: Replacing $\\cos t$ by its antiderivative gives $2\\sin(\\pi/3)=\\sqrt3$ instead of evaluating the integrand."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Correct: Differentiating the accumulation function gives $F\\prime(x)=\\sin x$, so $F\\prime(\\pi)=0$."
+        "text": "$1$",
+        "rationale": "Correct: By the Fundamental Theorem and the chain rule, $F'(x)=2\\cos(2x)$, so $F'(\\pi/6)=2\\cos(\\pi/3)=1$."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-8.3-q05",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "A city has net population rate R(t)=100-20t people/year. Find net change from year 0 to year 5.",
+    "stem": "A city has net population rate R(t)=100-20t people/year. What is the net change from year 0 to year 5?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-8.3-q06",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Define G(x)=integral from 2 to x of $(t^{2}+1)dt.$ Find G(3). Use the displayed lower limit and the stated upper-limit value.",
+    "stem": "Let $G(x)=\\int_2^x(t^2+1)\\,dt$. What value does $G$ have at $x=3$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-8.3-q07",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Flow is 4 L/min from minute 0 to 3, then -2 L/min from minute 3 to 5. Find net volume change.",
+    "stem": "A tank receives water at 4 liters per minute from minute 0 to 3, then drains at 2 liters per minute from minute 3 to 5. What is the net volume change?",
     "options": [
       {
         "key": "A",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "4 liters",
-        "rationale": "Not quite: The second rate lasts 2 minutes, not 1; net change is $4(3)-2(2)=8$ L."
+        "rationale": "Not quite: This counts only the two-minute draining interval at 2 liters per minute, giving a 4-liter change."
       },
       {
         "key": "D",
@@ -227,12 +227,12 @@
     "id": "calculus-bc-8.3-q08",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "If H(t)=integral from 0 to t of (2u+1)du, find the instantaneous rate of H at t=3.",
+    "stem": "If $H(t)=\\int_0^t(2u+1)\\,du$, what is the instantaneous rate of change of $H$ at $t=3$?",
     "options": [
       {
         "key": "A",
         "text": "6",
-        "rationale": "Not quite: At $t=3$, the constant term contributes 1, so $H\\prime(3)=2(3)+1=7$, not 6."
+        "rationale": "Not quite: Dropping the constant 1 from $H'(t)=2t+1$ gives 6 at $t=3$."
       },
       {
         "key": "B",
@@ -242,12 +242,12 @@
       {
         "key": "C",
         "text": "7",
-        "rationale": "Correct: By the Fundamental Theorem, $H\\prime(3)=2(3)+1=7$."
+        "rationale": "Correct: By the Fundamental Theorem, $H'(3)=2(3)+1=7$."
       },
       {
         "key": "D",
         "text": "12",
-        "rationale": "Not quite: This is the accumulated value $H(3)=\\int_0^3(2u+1)\\,du=12$, not the instantaneous rate 7."
+        "rationale": "Not quite: The accumulated value is $H(3)=\\int_0^3(2u+1)\\,du=12$, not the instantaneous rate 7."
       }
     ],
     "answer": "C",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-8.3-q09",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A stream enters a pond at 12+3t liters/hour and leaves at 4 liters/hour, with t hours after noon. (a) Write net rate, (b) find net water change from t=0 to 4, (c) state whether level rises or falls overall.",
+    "stem": "Water enters a pond at a rate of $12-3t$ liters per hour and leaves at a constant 4 liters per hour, where $t$ is the number of hours after noon and $0\\le t\\le4$. The pond holds 100 liters at noon. (a) Write the net rate of change of the amount of water, and determine when the amount of water in the pond is greatest. Justify your answer. (b) Find the net change in the amount of water from noon to 4 p.m. (c) How many liters does the pond hold at 4 p.m.?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for subtracting the outflow to write the net rate $(12+3t)-4=8+3t$.",
+        "criterion": "(a) 1 point is earned for subtracting the outflow to write the net rate $(12-3t)-4=8-3t$.",
         "scoringNotes": {
           "acceptable": [
-            "Net flow is $(12+3t)-4=8+3t$ L/h."
+            "The net rate is inflow minus outflow, $(12-3t)-4=8-3t$ liters per hour."
           ],
           "unacceptable": [
-            "Combining 12 and 3 as constants gives a stated net rate of 15 L/h."
+            "The net rate is inflow plus outflow, $(12-3t)+4=16-3t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for integrating the net rate from 0 to 4 to find a 56-liter change.",
+        "criterion": "(a) 1 point is earned for finding $t=8/3$ and justifying a maximum because the net rate changes from positive to negative there.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^4(8+3t)dt=32+24=56$ L."
+            "The net rate $8-3t$ is zero at $t=8/3$, positive before that and negative after, so the amount of water is greatest at $t=8/3$ hours."
           ],
           "unacceptable": [
-            "Integrating only $3t$ gives 24 L over the four-hour interval."
+            "Setting the inflow $12-3t$ equal to 0 gives $t=4$, so the pond holds the most water at 4 p.m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for concluding that the pond level rises because the net change is positive.",
+        "criterion": "(b) 1 point is earned for integrating the net rate from 0 to 4 to find a net change of 8 liters.",
         "scoringNotes": {
           "acceptable": [
-            "A net gain of 56 L means the pond level rises over the interval."
+            "The net change is $\\int_0^4(8-3t)\\,dt=32-24=8$ liters."
           ],
           "unacceptable": [
-            "A net gain of 56 L means the pond level falls."
+            "Integrating only the inflow gives $\\int_0^4(12-3t)\\,dt=24$ liters as the net change."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) 1 point is earned for adding the net change to the initial amount to get 108 liters.",
+        "scoringNotes": {
+          "acceptable": [
+            "The amount at 4 p.m. is the starting amount plus the net change, $100+8=108$ liters."
+          ],
+          "unacceptable": [
+            "A student subtracts the net change from the starting amount and reports $100-8=92$ liters."
           ]
         }
       }
@@ -305,15 +317,13 @@
     "id": "calculus-bc-8.3-q10",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A medication concentration has rate 6-2t mg/L per hour. (a) Find net concentration change over the first 4 hours, (b) determine when rate changes sign, (c) explain the effect on accumulation after that time.",
+    "stem": "A medication concentration changes at a rate of $6-2t$ mg/L per hour. (a) What is the net concentration change over the first 4 hours? (b) When does the rate change sign? (c) What happens to the concentration after that time?",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) 1 point is earned for integrating the rate from 0 to 4 to find an 8 mg/L concentration change.",
         "scoringNotes": {
-          "acceptable": [
-            "The constant-rate contribution is 24 mg/L and the declining term removes 16 mg/L, leaving 8 mg/L."
-          ],
+          "acceptable": ["The rate integrates to $[6t-t^2]_0^4=8$ mg/L."],
           "unacceptable": [
             "Holding the ending rate of -2 mg/L per hour for four hours gives a change of -8 mg/L."
           ]
@@ -323,11 +333,9 @@
         "points": 1,
         "criterion": "(b) 1 point is earned for solving $6-2t=0$ to find the sign change at 3 hours.",
         "scoringNotes": {
-          "acceptable": [
-            "The rate reaches zero at the end of hour 3."
-          ],
+          "acceptable": ["Solving $6-2t=0$ gives $t=3$ hours."],
           "unacceptable": [
-            "The rate changes sign at hour 4."
+            "The rate changes sign at 3 hours, so concentration is lowest then."
           ]
         }
       },
@@ -336,10 +344,10 @@
         "criterion": "(c) 1 point is earned for explaining that concentration increases while the rate is positive and decreases after $t=3$.",
         "scoringNotes": {
           "acceptable": [
-            "The concentration rises while $6-2t$ is positive, then falls once the rate is negative after hour 3."
+            "The concentration rises before 3 hours and then falls because the rate becomes negative."
           ],
           "unacceptable": [
-            "The concentration rises after hour 3."
+            "The concentration continues rising after the rate becomes negative."
           ]
         }
       }
@@ -351,53 +359,107 @@
     "id": "calculus-bc-8.3-q12",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A solid has base $0\\le x\\le1$ under $y=e^{-x^2}$. Cross sections perpendicular to the $x$-axis are semicircles whose diameters run from the curve to the $x$-axis. (a) Write the cross-sectional area $A(x)$ in terms of the diameter. (b) Set up the volume integral. (c) Use a numerical definite integral to find the volume to three decimal places. (d) Find the volume if every diameter is doubled, to three decimal places, and explain the scale factor.",
+    "stem": "A base extends over $0\\le x\\le1$ under $y=e^{-x^2}$. Cross sections perpendicular to the $x$-axis are semicircles whose diameters run from the curve to the $x$-axis. (a) Express the diameter and cross-sectional area as functions of $x$. (b) Set up the volume integral. (c) Use a numerical definite integral to estimate the volume and report it to three decimals. (d) If every diameter doubles, find the new volume and explain why the volume changes by that factor.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Uses diameter $d=e^{-x^2}$ and semicircle area $A=\\pi d^2/8$.",
+        "points": 1,
+        "criterion": "(a) Gives diameter $d(x)=e^{-x^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "With diameter $d=e^{-x^2}$, a semicircle has $A=\\frac12\\pi(d/2)^2=\\pi d^2/8$."
+            "At each $x$, the vertical distance from the axis to the curve is $e^{-x^2}$."
           ],
           "unacceptable": [
-            "Using $\\pi d^2/4$ gives the full-circle area for each cross section."
+            "The diameter is half the curve height, $d(x)=e^{-x^2}/2$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Sets up $V=\\frac\\pi8\\int_0^1e^{-2x^2}\\,dx$.",
+        "points": 1,
+        "criterion": "(a) Uses semicircle area $A(x)=\\pi d(x)^2/8$.",
         "scoringNotes": {
-          "acceptable": [
-            "Squaring the diameter gives $V=\\frac\\pi8\\int_0^1e^{-2x^2}dx$."
-          ],
+          "acceptable": ["A semicircle is half a disk, so $A=\\pi d^2/8$."],
           "unacceptable": [
-            "Using $e^{-x^2}$ as the squared diameter leaves out one factor of $e^{-x^2}$."
+            "Treating each cross section as a full circle of diameter $d$ gives $A=\\pi d^2/4$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Evaluates the integral as $V\\approx0.235$ cubic units.",
+        "points": 1,
+        "criterion": "(b) Includes the constant factor $\\pi/8$ in the volume integral.",
         "scoringNotes": {
           "acceptable": [
-            "Numerical integration gives $V\\approx0.235$ cubic units."
+            "The semicircle area $\\pi e^{-2x^2}/8$ has the constant $\\pi/8$, which comes outside the integral."
           ],
           "unacceptable": [
-            "The full-circle factor gives a volume of about 0.470 cubic units."
+            "A student uses the full-disk factor $\\pi/4$ for the cross sections."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Gives $4V\\approx0.940$ cubic units because cross-sectional area scales with diameter squared.",
+        "points": 1,
+        "criterion": "(b) Uses the integrand $e^{-2x^2}$.",
+        "scoringNotes": {
+          "acceptable": ["Squaring the diameter $e^{-x^2}$ gives $e^{-2x^2}$."],
+          "unacceptable": [
+            "A student leaves the integrand as $e^{-x^2}$ without squaring."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Uses bounds $0$ and $1$.",
         "scoringNotes": {
           "acceptable": [
-            "Doubling each diameter multiplies its semicircle area by 4, giving volume $4(0.235)\\approx0.940$ cubic units."
+            "The base runs from $x=0$ to $x=1$, so those are the integration limits."
           ],
           "unacceptable": [
-            "Doubling the diameter gives a volume of about 0.470 cubic units."
+            "A student integrates from $-1$ to $1$ because $e^{-x^2}$ is an even function."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates $\\int_0^1e^{-2x^2}dx\\approx0.598$ numerically and reports $V\\approx0.235$ cubic units.",
+        "scoringNotes": {
+          "acceptable": [
+            "A graphing calculator gives $\\int_0^1e^{-2x^2}dx\\approx0.598$, so $V=(\\pi/8)(0.598)\\approx0.235$ cubic units."
+          ],
+          "unacceptable": [
+            "A student reports 0.598 as the volume and omits the factor $\\pi/8$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that doubling each diameter multiplies each semicircle area by 4.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since area is proportional to diameter squared, a doubled diameter gives four times the area."
+          ],
+          "unacceptable": [
+            "Replacing $d$ by $2d$ in $A=\\pi d^2/8$ gives $2\\pi d^2/8$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the same factor to the full volume.",
+        "scoringNotes": {
+          "acceptable": [
+            "Every cross-sectional area is four times as large, so the integrated volume is also four times as large."
+          ],
+          "unacceptable": [
+            "Each diameter is doubled, so the new volume is also doubled."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Reports the new volume as approximately 0.940 cubic units.",
+        "scoringNotes": {
+          "acceptable": ["Four times 0.235 is 0.940 cubic units."],
+          "unacceptable": [
+            "A student multiplies 0.598 by 4 and omits the factor $\\pi/8$, reporting 2.392 cubic units."
           ]
         }
       }

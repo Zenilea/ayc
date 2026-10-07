@@ -3,27 +3,27 @@
     "id": "calculus-bc-8.5-q01",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find the area between $x=9$ and $x=y^2$ for $-3\\le y\\le3$.",
+    "stem": "Using horizontal slices, which integral gives the area enclosed by $x=9$ and $x=y^2$ for $-3\\le y\\le3$?",
     "options": [
       {
         "key": "A",
-        "text": "54",
-        "rationale": "Not quite: The full rectangle has width 9 and height 6, so its area is 54; subtracting the area under $y^2$ gives 36."
+        "text": "$\\int_{-3}^{3}(9+y^2)\\,dy$",
+        "rationale": "Not quite: Adding the x-coordinates does not measure the slice width."
       },
       {
         "key": "B",
-        "text": "18",
-        "rationale": "Not quite: Integrating only from $y=0$ to 3 gives one half of the symmetric region, area 18; the requested interval includes both halves, totaling 36."
+        "text": "$\\int_{-3}^{3}(y^2-9)\\,dy$",
+        "rationale": "Not quite: This reverses right and left endpoints, producing negative widths."
       },
       {
         "key": "C",
-        "text": "36",
-        "rationale": "Correct: $\\int_{-3}^3(9-y^2)dy=54-18=36$."
+        "text": "$\\int_{-3}^{3}(9-y^2)\\,dy$",
+        "rationale": "Correct: Each horizontal slice runs from $x=y^2$ to $x=9$, so its width is $9-y^2$."
       },
       {
         "key": "D",
-        "text": "27",
-        "rationale": "Not quite: The half-interval rectangle has area $9(3)=27$; subtracting the curved boundary on that half gives area 18, then the other half adds another 18."
+        "text": "$\\int_0^3(9-y^2)\\,dy$",
+        "rationale": "Not quite: This integrates only the upper half of the symmetric region and omits the matching area for negative y."
       }
     ],
     "answer": "C",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-8.5-q02",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $0\\le y\\le2,$ curves are x=2y+1 and x=1. Find the area. Include the full region between the curves over the stated y-interval.",
+    "stem": "What area lies between $x=2y+1$ and $x=1$ for $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: The mean horizontal width is 2; using that number without multiplying by the interval height 2 gives 2 instead of area 4."
       },
       {
         "key": "B",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Correct: The horizontal width is $2y$ and $\\int_0^2 2y\\,dy=4$."
       },
       {
         "key": "C",
-        "text": "6",
+        "text": "$6$",
         "rationale": "Not quite: Integrating the right curve $2y+1$ without subtracting $x=1$ gives 6; the enclosed width integrates to 4."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: The curves meet at $y=0$, so the horizontal width there is $0$; a single endpoint width does not give the area across $0\\le y\\le2$."
+        "text": "$8$",
+        "rationale": "Not quite: This doubles the enclosed area by counting the same horizontal region twice."
       }
     ],
     "answer": "B",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.5-q03",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find area between x=3 and x=y+1 for $0\\le y\\le2.$ Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=3$ and $x=y+1$ on $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: Half of the correct triangular region is 1; the whole region over $0\\le y\\le2$ has area 2."
+        "rationale": "Not quite: Using the width at the midpoint $y=1$, which is 1, as the area without multiplying by the height 2 gives 1."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.5-q04",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $-1\\le y\\le1,$ x=2 and $x=y^{2}$ bound a region. Find its area. Include the full region between the curves over the stated y-interval.",
+    "stem": "For the region between $x=2$ and $x=y^2$ on $-1\\le y\\le1$, what is the greatest horizontal width of a slice?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Not quite: The full rectangle of width 2 and height 2 has area 4; the curved boundary removes part of it."
+        "text": "1",
+        "rationale": "Not quite: At either endpoint the width is $2-1=1$, but interior slices are wider."
       },
       {
         "key": "B",
-        "text": "2/3",
-        "rationale": "Not quite: $\\int_{-1}^1y^2dy=2/3$ is the curved-boundary area, not the region width $2-y^2$."
+        "text": "10/3",
+        "rationale": "Not quite: This is the total area, not the width of the widest individual slice."
       },
       {
         "key": "C",
-        "text": "5/3",
-        "rationale": "Not quite: The mean horizontal width is $5/3$; multiplying by height 2 gives area $10/3$."
+        "text": "4",
+        "rationale": "Not quite: This doubles the maximum width even though one horizontal slice extends only from 0 to 2."
       },
       {
         "key": "D",
-        "text": "10/3",
-        "rationale": "Correct: $\\int_{-1}^1(2-y^2)dy=4-2/3=10/3$ square units."
+        "text": "2",
+        "rationale": "Correct: The width is $2-y^2$, which reaches its maximum 2 at $y=0$."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-8.5-q05",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Between x=5-y and x=1 for $0\\le y\\le3,$ find area. Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=5-y$ and $x=1$ for $0\\le y\\le3$?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-8.5-q06",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find area between x=y+2 and x=2-y on $0\\le y\\le1.$ Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=y+2$ and $x=2-y$ on $0\\le y\\le1$?",
     "options": [
       {
         "key": "A",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Not quite: Adding the two curve positions and integrating gives $\\int_0^1[(y+2)+(2-y)]dy=4$; the area uses their difference."
       },
       {
         "key": "B",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: Holding the width 2 across height 1 gives area 2, while the actual width grows from 0 to 2."
       },
       {
         "key": "C",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Correct: The right-minus-left width is $(y+2)-(2-y)=2y$, whose integral from 0 to 1 is 1."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: At $y=0$ the curves meet, so the width there is 0; the full width integral gives area 1."
+        "text": "$1/2$",
+        "rationale": "Not quite: Dropping the factor 2 from the width gives $\\int_0^1y\\,dy=1/2$."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.5-q07",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $-2\\le y\\le0,$ x=4 and $x=2-y^{2}$ bound a region. Find its area. Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area of the region between $x=4$ and $x=2-y^2$ for $-2\\le y\\le0$?",
     "options": [
       {
         "key": "A",
-        "text": "-20/3",
-        "rationale": "Not quite: Reversing right and left gives $\\int_{-2}^0[-(2+y^2)]dy=-20/3$ square units."
+        "text": "$6$",
+        "rationale": "Not quite: Using the width 3 at $y=-1$ for the whole height 2 gives $3(2)=6$, but the width varies with $y$."
       },
       {
         "key": "B",
-        "text": "20/3",
-        "rationale": "Correct: The width is $4-(2-y^2)=2+y^2$; integrating from -2 to 0 gives $4+8/3=20/3$."
+        "text": "$20/3$",
+        "rationale": "Correct: The width is $4-(2-y^2)=2+y^2$, and $\\int_{-2}^0(2+y^2)dy=4+8/3=20/3$."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: The fixed width 2 contributes $2(2)=4$; the extra $y^2$ term contributes another $8/3$."
+        "text": "$4/3$",
+        "rationale": "Not quite: Using width $2-y^2$ instead of $2+y^2$ gives $\\int_{-2}^0(2-y^2)dy=4/3$."
       },
       {
         "key": "D",
-        "text": "8/3",
-        "rationale": "Not quite: $\\int_{-2}^0y^2dy=8/3$ is only the curved part of the width; the constant width adds 4."
+        "text": "$28/3$",
+        "rationale": "Not quite: Subtracting $y^2-2$ in place of $2-y^2$ gives width $6-y^2$ and area $\\int_{-2}^0(6-y^2)dy=28/3$."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.5-q08",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Between x=6 and x=2y+2 for $0\\le y\\le2,$ find the area. Include the full region between the curves over the stated y-interval.",
+    "stem": "A designer needs a horizontal opening of width 2 between $x=6$ and $x=2y+2$ for $0\\le y\\le2$. At what height $y$ does that opening occur?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: The width is $6-(2y+2)=4-2y$, and its integral from 0 to 2 is 4."
+        "text": "$1$",
+        "rationale": "Correct: Solving $6-(2y+2)=2$ gives $y=1$."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "Not quite: Holding the initial width 4 across height 2 gives rectangle area 8; the slanted boundary narrows the region to area 4."
+        "text": "$0$",
+        "rationale": "Not quite: At $y=0$, the horizontal width is $6-2=4$."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Not quite: The average width is 2; multiplying by the interval height 2 gives area 4, so 2 alone is not the area."
+        "text": "$2$",
+        "rationale": "Not quite: At $y=2$, the two x-values meet and the width is zero."
       },
       {
         "key": "D",
-        "text": "12",
-        "rationale": "Not quite: Integrating the fixed boundary $x=6$ across height 2 gives 12; subtracting the area under $x=2y+2$ leaves 4."
+        "text": "$1/2$",
+        "rationale": "Not quite: A width of 3 occurs at $y=1/2$; the requested width is 2."
       }
     ],
     "answer": "A",
@@ -259,88 +259,108 @@
     "id": "calculus-bc-8.5-q09",
     "topicId": "8.5",
     "kind": "frq",
-    "stem": "A region is bounded by x=5 and $x=y^{2},$ with horizontal boundaries y=0 and y=2. (a) Identify right and left curves, (b) set up the area integral, (c) evaluate it.",
+    "stem": "A region is bounded by $x=6-y^2$ and $x=y^2-2$. (a) Find the $y$-coordinates of the intersection points. (b) Write an integral for the area of the region. (c) Find the area.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for identifying $x=5$ as the right boundary and $x=y^2$ as the left boundary.",
+        "criterion": "(a) 1 point is earned for solving $6-y^2=y^2-2$ to find $y=-2$ and $y=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le y\\le2$, $x=5$ is right of $x=y^2$."
+            "Setting the curves equal gives $2y^2=8$, so $y=\\pm2$."
           ],
           "unacceptable": [
-            "The right boundary is $x=6$."
+            "The curves meet where $6-y^2=0$, at $y=\\pm\\sqrt6$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for setting up $\\int_0^2(5-y^2)dy$.",
+        "criterion": "(b) 1 point is earned for setting up $\\int_{-2}^{2}\\left[(6-y^2)-(y^2-2)\\right]dy$.",
         "scoringNotes": {
           "acceptable": [
-            "$A=\\int_0^2(5-y^2)dy$."
+            "At $y=0$ the curve $x=6-y^2$ is on the right, so the width is $(6-y^2)-(y^2-2)=8-2y^2$."
           ],
           "unacceptable": [
-            "$A=\\int_0^2(6-y^2)dy$ square units."
+            "Using $\\int_{-2}^{2}\\left[(y^2-2)-(6-y^2)\\right]dy$ subtracts in the wrong order and gives a negative area."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for evaluating the area as $22/3$ square units.",
+        "criterion": "(c) 1 point is earned for evaluating the area as $64/3$ square units.",
         "scoringNotes": {
           "acceptable": [
-            "Across the two-unit height, the antiderivative change is $10-8/3=22/3$ square units."
+            "Evaluating the antiderivative $8y-2y^3/3$ between $-2$ and $2$ gives $64/3$ square units."
           ],
           "unacceptable": [
-            "The enclosed area is 1 square unit."
+            "Integrating only from 0 to 2 gives $32/3$, half of the enclosed area."
           ]
         }
       }
     ],
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated"
   },
   {
     "id": "calculus-bc-8.5-q10",
     "topicId": "8.5",
     "kind": "frq",
-    "stem": "A region is enclosed by $x=4-y^{2}$ and x=y+2. (a) Find the y-coordinates of intersections, (b) identify the right curve between them, (c) compute the enclosed area.",
+    "stem": "A region is enclosed by $x=4-y^2$ and $x=y+2$. (a) What are the y-coordinates of the intersections? (b) Which curve forms the right boundary between them? (c) What is the enclosed area?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for solving $4-y^2=y+2$ to find $y=-2$ and $y=1$.",
+        "criterion": "(a) Solves $4-y^2=y+2$ to find $y=-2$ and $y=1$.",
         "scoringNotes": {
           "acceptable": [
             "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
           ],
           "unacceptable": [
-            "The upper intersection occurs at $y=2$."
+            "Rearranging gives $y^2+y+2=0$, so there are no intersections."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for identifying $4-y^2$ as the right boundary on $[-2,1]$.",
+        "criterion": "(b) Identifies $4-y^2$ as the right boundary on $[-2,1]$.",
         "scoringNotes": {
-          "acceptable": [
-            "At $y=0$, $4-y^2=4$ while $y+2=2$, so $x=4-y^2$ is the right curve."
-          ],
+          "acceptable": ["At $y=0$, $4-y^2=4$ is to the right of $y+2=2$."],
           "unacceptable": [
-            "The enclosed interval extends from $y=-2$ to $y=2$."
+            "The line $x=y+2$ is the right boundary because the parabola opens to the left."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for integrating the horizontal width to find area $9/2$.",
+        "criterion": "(c) Sets up the area integral $\\int_{-2}^{1}[(4-y^2)-(y+2)]\\,dy=\\int_{-2}^{1}(2-y-y^2)\\,dy$.",
         "scoringNotes": {
           "acceptable": [
-            "The width is $2-y-y^2$; integrating on [-2,1] gives $9/2$ square units."
+            "The width is right minus left, so the area is $\\int_{-2}^{1}(2-y-y^2)\\,dy$."
           ],
           "unacceptable": [
-            "$\\int_{-2}^1(2-y-y^2)dy=1$ square unit."
+            "The area is $\\int_{-2}^{1}[(y+2)-(4-y^2)]\\,dy$, with the curves in the wrong order."
           ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds the antiderivative $2y-y^2/2-y^3/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "An antiderivative of $2-y-y^2$ is $2y-\\frac{y^2}{2}-\\frac{y^3}{3}$."
+          ],
+          "unacceptable": [
+            "An antiderivative is $2y-y^2-y^3$, forgetting to divide by the new exponents."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the antiderivative from $-2$ to $1$ to get area $9/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The value at 1 is $7/6$ and at $-2$ is $-10/3$, so the area is $7/6+10/3=9/2$."
+          ],
+          "unacceptable": ["Evaluating only at $y=1$ gives an area of $7/6$."]
         }
       }
     ],

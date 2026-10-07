@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.5-q01",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For the positive-term series $\\sum_{n=1}^\\infty 1/n^{3/2}$, determine whether the sum is finite.",
+    "stem": "A model accumulates positive yearly costs $1/n^{3/2}$. Which conclusion best describes the long-run total?",
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because the p-series is harmonic.",
-        "rationale": "Not quite: This confuses all p-series with the harmonic case $p=1$."
+        "text": "The total diverges, because the partial sums increase from one year to the next.",
+        "rationale": "Not quite: Increasing partial sums do not force divergence; an increasing sequence that is bounded above converges, and here $p=3/2>1$."
       },
       {
         "key": "B",
-        "text": "The series diverges because its terms are positive.",
-        "rationale": "Not quite: Positive terms do not force divergence; the p-series test applies."
+        "text": "The total is finite, because the yearly costs decrease from one year to the next.",
+        "rationale": "Not quite: Decreasing yearly costs are not enough; the costs $1/n$ also decrease and their total diverges."
       },
       {
         "key": "C",
-        "text": "The series converges, but not absolutely.",
-        "rationale": "Not quite: Conditional convergence concerns signs; this positive p-series converges absolutely."
+        "text": "The total diverges, because the yearly costs are positive and add without a final term.",
+        "rationale": "Not quite: Adding infinitely many positive costs can still give a finite total, as it does when $p>1$."
       },
       {
         "key": "D",
-        "text": "The series converges.",
-        "rationale": "Correct: This is a p-series with $p=3/2>1$, so it converges."
+        "text": "The total is finite, because $3/2>1$ makes this a convergent p-series.",
+        "rationale": "Correct: This positive p-series has $p=3/2>1$, so the accumulated cost is finite."
       }
     ],
     "answer": "D",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The total approaches a finite limit.",
-        "rationale": "Not quite: This incorrectly applies the convergence rule for $p>1$ at the boundary $p=1$."
+        "text": "The partial sums approach a finite limit because the terms approach zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; the harmonic series diverges."
       },
       {
         "key": "B",
-        "text": "The partial sums grow without bound.",
-        "rationale": "Correct: The terms are $1/n$, the $p$-series with $p=1$, so the sum diverges."
+        "text": "The partial sums grow without bound even though the terms approach zero.",
+        "rationale": "Correct: The harmonic series diverges, although its terms $1/n$ approach zero and its partial sums grow only logarithmically."
       },
       {
         "key": "C",
-        "text": "The terms fail to approach zero.",
-        "rationale": "Not quite: The terms do approach zero; divergence follows from the harmonic-series test, not the nth-term test."
+        "text": "The series diverges because its terms fail to approach zero.",
+        "rationale": "Not quite: The terms $1/n$ do approach zero; divergence comes from the sum, not from the term limit."
       },
       {
         "key": "D",
-        "text": "The total alternates around a limit.",
-        "rationale": "Not quite: All terms are positive, so there is no alternating cancellation."
+        "text": "The partial sums approach a finite limit because $p=1$ lies on the convergence boundary.",
+        "rationale": "Not quite: The boundary case $p=1$ is included with the divergent exponents; the convergent range is $p>1$."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.5-q03",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For an infinite accumulated quantity, which conclusion follows for $\\sum_{n=1}^infty 1/\\sqrt n$?",
+    "stem": "A conservation team compares three yearly cost models: $1/n^{1/2}$, $1/n$, and $1/n^{3/2}$. Which statement correctly identifies the models with a finite lifetime total?",
     "options": [
       {
         "key": "A",
-        "text": "It converges because the denominator grows.",
-        "rationale": "Not quite: A growing denominator alone is not enough; for a p-series the exponent must exceed 1."
+        "text": "The models $1/n$ and $1/n^{3/2}$, because their exponents are at least 1.",
+        "rationale": "Not quite: The endpoint $p=1$ gives the divergent harmonic series, so only exponents above 1 converge."
       },
       {
         "key": "B",
-        "text": "It converges conditionally.",
-        "rationale": "Not quite: Every term is positive, so conditional convergence is impossible."
+        "text": "The three models, because each term approaches zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; $1/n^{1/2}$ and $1/n$ still diverge."
       },
       {
         "key": "C",
-        "text": "It diverges.",
-        "rationale": "Correct: Rewrite as $\\sum 1/n^{1/2}$; since $p=1/2\\le1$, it diverges."
+        "text": "The model $1/n^{3/2}$, because its exponent exceeds 1.",
+        "rationale": "Correct: The p-series converges only when its exponent exceeds 1, and $3/2$ is the only exponent above 1."
       },
       {
         "key": "D",
-        "text": "The nth-term test is inconclusive, so it converges.",
-        "rationale": "Not quite: A zero term limit is inconclusive by itself and cannot establish convergence."
+        "text": "The models $1/n^{1/2}$ and $1/n$, because their exponents are at most 1.",
+        "rationale": "Not quite: Exponents at most 1 give divergent p-series; this reverses the p-series test."
       }
     ],
     "answer": "C",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-10.5-q04",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For the series $\\sum_{n=1}^\\infty 1/(n\\ln n)$, which convergence conclusion follows from the integral test?",
+    "stem": "Which expression gives the value of $\\int_2^b1/(x(\\ln x)^2)\\,dx$ for $b>2$?",
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because $5/4<2$.",
-        "rationale": "Not quite: The threshold is $p=1$, not $p=2$."
+        "text": "$b/\\ln b-2/\\ln2$",
+        "rationale": "Not quite: Differentiating $x/\\ln x$ produces an extra term and does not recover the integrand."
       },
       {
         "key": "B",
-        "text": "The series diverges because the terms are not geometric.",
-        "rationale": "Not quite: A series need not be geometric to converge; the p-series test settles this one."
+        "text": "$\\ln b-\\ln2$",
+        "rationale": "Not quite: The endpoint difference $\\ln b-\\ln2$ comes from integrating $1/x$ and leaves out the logarithm-squared denominator."
       },
       {
         "key": "C",
-        "text": "The exponent does not determine convergence.",
-        "rationale": "Not quite: The p-series exponent directly determines convergence here."
+        "text": "$1/\\ln2-1/\\ln b$",
+        "rationale": "Correct: With $u=\\ln x$, the integral is $\\int_{\\ln2}^{\\ln b}u^{-2}\\,du=[-1/u]_{\\ln2}^{\\ln b}=1/\\ln2-1/\\ln b$."
       },
       {
         "key": "D",
-        "text": "The series converges.",
-        "rationale": "Correct: It is a p-series with $p=5/4>1$."
+        "text": "$\\ln(\\ln b)-\\ln(\\ln2)$",
+        "rationale": "Not quite: This antiderivative fits $1/(x\\ln x)$, which has one fewer factor of $\\ln x$ than the given integrand."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.5-q05",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/(n^2+3)$, which statement correctly describes its convergence?",
+    "stem": "How do the p-series $\\sum_{n=1}^{\\infty}1/n$ and $\\sum_{n=1}^{\\infty}1/n^{1.01}$ compare?",
     "options": [
       {
         "key": "A",
-        "text": "Both diverge because both exponents are near 1.",
-        "rationale": "Not quite: Being close to 1 does not change the strict p-series cutoff."
+        "text": "Both diverge because both exponents are at most 1.",
+        "rationale": "Not quite: The second exponent is 1.01, which exceeds the p-series threshold."
       },
       {
         "key": "B",
-        "text": "The first diverges, while the second converges.",
-        "rationale": "Correct: The harmonic case has $p=1$ and diverges; the second has $p=1.01>1$."
+        "text": "The harmonic series diverges, and the series with exponent 1.01 converges.",
+        "rationale": "Correct: The harmonic series is the boundary case $p=1$, while $1.01>1$ gives convergence."
       },
       {
         "key": "C",
         "text": "Both converge because their terms approach zero.",
-        "rationale": "Not quite: A zero term limit is necessary but not sufficient; the harmonic series diverges."
+        "rationale": "Not quite: A zero term limit does not establish convergence; the harmonic series diverges."
       },
       {
         "key": "D",
-        "text": "The first converges and the second diverges.",
-        "rationale": "Not quite: This reverses the p-series threshold."
+        "text": "The harmonic series converges, and the series with exponent 1.01 diverges.",
+        "rationale": "Not quite: This reverses the p-series outcomes on the two sides of $p=1$."
       }
     ],
     "answer": "B",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-10.5-q06",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/n^{2/3}$, determine whether the infinite total is finite or unbounded.",
+    "stem": "A student notes that $1/n^{2/3}\\ge1/n$ for every $n\\ge1$ and compares $\\sum_{n=1}^{\\infty}1/n^{2/3}$ with the harmonic series. Which conclusion about the partial sums of $\\sum_{n=1}^{\\infty}1/n^{2/3}$ follows?",
     "options": [
       {
         "key": "A",
-        "text": "The nth-term test gives convergence.",
-        "rationale": "Not quite: Terms tend to zero, which is inconclusive rather than proof of convergence."
+        "text": "The partial sums are unbounded, because each one is at least the corresponding partial sum of the harmonic series.",
+        "rationale": "Correct: Each partial sum is at least the corresponding partial sum of the divergent harmonic series, so the partial sums are unbounded (consistent with $p=2/3\\le1$)."
       },
       {
         "key": "B",
-        "text": "The geometric-series test gives convergence.",
-        "rationale": "Not quite: The terms are not powers of a fixed ratio; the p-series test is appropriate."
+        "text": "The partial sums are bounded, because each one is at most the corresponding partial sum of the harmonic series.",
+        "rationale": "Not quite: Reversing the inequality is the slip; $1/n^{2/3}\\ge1/n$ makes these partial sums larger than the harmonic ones, and the harmonic partial sums are not bounded either."
       },
       {
         "key": "C",
-        "text": "The p-series test gives divergence.",
-        "rationale": "Correct: The exponent is $2/3\\le1$, so the p-series diverges."
+        "text": "The comparison is inconclusive, because the harmonic series sits at the boundary between convergent and divergent p-series.",
+        "rationale": "Not quite: The inequality $1/n^{2/3}\\ge1/n$ runs in the useful direction, since a series that is at least a divergent series must diverge, so the comparison is conclusive."
       },
       {
         "key": "D",
-        "text": "The p-series test gives convergence because $2/3>0$.",
-        "rationale": "Not quite: The convergence condition is $p>1$, not merely $p>0$."
+        "text": "The partial sums are bounded, because the terms of the harmonic series approach zero as $n$ grows.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient for convergence; the harmonic series has terms approaching zero and still diverges."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.5-q07",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "A model assigns the nth contribution $a_n=1/(n^4)$. What can be said about $\\sum a_n$?",
+    "stem": "For $\\sum_{n=1}^{\\infty}1/n^4$, what upper bound does the integral test give for $R_4=\\sum_{n=5}^{\\infty}1/n^4$?",
     "options": [
       {
         "key": "A",
-        "text": "It converges.",
-        "rationale": "Correct: This is a p-series with $p=4>1$."
+        "text": "$R_4\\le\\int_4^{\\infty}x^{-4}\\,dx=1/192$",
+        "rationale": "Correct: Since $x^{-4}$ decreases, the tail from $n=5$ is at most the integral beginning at 4; its value is $1/(3\\cdot4^3)=1/192$."
       },
       {
         "key": "B",
-        "text": "It diverges because its terms remain positive.",
-        "rationale": "Not quite: Positive terms can still have a finite sum when they decrease sufficiently quickly; here $1/n^4$ is a convergent p-series."
+        "text": "$R_4\\le\\int_5^{\\infty}x^{-4}\\,dx=1/375$",
+        "rationale": "Not quite: Beginning at 5 omits the area that bounds the first tail rectangle, so it underestimates the tail."
       },
       {
         "key": "C",
-        "text": "The series converges to $0$.",
-        "rationale": "Not quite: Its terms approach $0$, but the positive series has a sum greater than $0$."
+        "text": "$R_4=1/192$",
+        "rationale": "Not quite: The improper integral supplies an upper bound, not the exact sum of the remaining terms."
       },
       {
         "key": "D",
-        "text": "It is harmonic.",
-        "rationale": "Not quite: The harmonic series has exponent 1, whereas this has exponent 4."
+        "text": "$R_4\\le\\int_4^{\\infty}x^{-3}\\,dx=1/32$",
+        "rationale": "Not quite: This uses a slower-decaying comparison function rather than integrating the given $x^{-4}$ terms."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.5-q08",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For a p-series with exponent $p=0.9$, choose the correct convergence conclusion.",
+    "stem": "Plan A has an operating cost of $1/n^{0.9}$ in year $n$, and Plan B has an operating cost of $1/n^{1.1}$ in year $n$. Which statement about the total cost over all years is correct?",
     "options": [
       {
         "key": "A",
-        "text": "$p=0.9\\le1$; diverges",
-        "rationale": "Correct: Since $0.9\\le1$, $\\sum 1/n^{0.9}$ diverges."
+        "text": "Plan A's total cost grows without bound, and Plan B's total cost approaches a finite value.",
+        "rationale": "Correct: Plan A is a p-series with $p=0.9\\le1$, so it diverges; Plan B has $p=1.1>1$, so it converges."
       },
       {
         "key": "B",
-        "text": "$p=0.9>0$; converges",
-        "rationale": "Not quite: Positivity of $p$ is insufficient; convergence requires $p>1$."
+        "text": "Both total costs approach finite values, because the yearly cost shrinks toward zero.",
+        "rationale": "Not quite: Yearly costs approaching zero is necessary but not sufficient; Plan A has $p=0.9\\le1$ and diverges."
       },
       {
         "key": "C",
-        "text": "$a_n\\downarrow0$; converges",
-        "rationale": "Not quite: The terms are positive, and decreasing to zero alone does not ensure convergence."
+        "text": "Both total costs grow without bound, because the exponents are close to the harmonic value of 1.",
+        "rationale": "Not quite: Closeness to 1 does not matter; the exponent $p=1.1>1$ puts Plan B in the convergent range."
       },
       {
         "key": "D",
-        "text": "$a_n\\not\\to0$; diverges",
-        "rationale": "Not quite: The terms decrease to zero; the divergence is due to the p-series threshold."
+        "text": "Plan A's total cost approaches a finite value, and Plan B's total cost grows without bound.",
+        "rationale": "Not quite: This reverses the threshold; the smaller exponent gives the larger terms and divergence, so Plan A diverges and Plan B converges."
       }
     ],
     "answer": "A",
@@ -259,43 +259,67 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "A materials researcher models successive normalized contributions by $a_n=1/n^p$, where $p$ is a positive parameter. (a) Determine the convergence behavior when $p=1$. (b) Determine it when $p=5/4$. (c) State the threshold on $p$ that separates convergence from divergence and explain how the two cases illustrate it.",
+    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $3/n^{3/2}$ mm for C in cycle $n$. (a) Does the lifetime drift of A stay finite? Justify your answer with the p-series test. (b) For $n>1$ each cycle of B adds less drift than the same cycle of A. Does B's lifetime drift stay finite? Explain how this fits with your answer to (a). (c) Is the lifetime drift of C finite? State all exponents $p$ for which a drift of $1/n^p$ mm per cycle has finite lifetime drift.",
     "rubric": [
       {
         "points": 1,
+        "criterion": "(a) Concludes A's lifetime drift is unbounded because $p=1/2\\le1$, even though each cycle's drift approaches zero.",
         "scoringNotes": {
           "acceptable": [
-            "At $p=1$ the terms are $1/n$, the harmonic series, so it diverges."
+            "Since $p=1/2\\le1$, the p-series diverges, so the drift grows without bound even though each cycle adds less and less."
           ],
           "unacceptable": [
-            "The p-series converges at $p=1$."
+            "Each cycle adds less than 1 mm, so the total drift of A stays finite."
           ]
-        },
-        "criterion": "(a) Identifies the $p=1$ case as divergent using the harmonic-series result."
+        }
       },
       {
         "points": 1,
+        "criterion": "(b) Classifies B as the harmonic series ($p=1$), which diverges.",
         "scoringNotes": {
           "acceptable": [
-            "$5/4>1$, so $\\sum n^{-5/4}$ converges."
+            "B has $p=1$, so it is the harmonic series and its lifetime drift is unbounded."
           ],
           "unacceptable": [
-            "$5/4<1$ makes it diverge."
+            "B has finite lifetime drift because its terms $1/n$ are smaller than A's terms."
           ]
-        },
-        "criterion": "(b) Classifies the $p=5/4$ series as convergent using the p-series criterion."
+        }
       },
       {
-        "points": 2,
+        "points": 1,
+        "criterion": "(b) Explains that smaller terms do not make B convergent: both diverge, and B's partial sums only grow more slowly.",
         "scoringNotes": {
           "acceptable": [
-            "For example, $p=2$ converges and $p=1/2$ diverges; the boundary belongs to divergence."
+            "Having smaller terms than a divergent series does not force convergence, so B still diverges, only more slowly than A."
           ],
           "unacceptable": [
-            "The p-series converges for $p\\ge1$."
+            "B diverges faster than A because its exponent $p=1$ is larger."
           ]
-        },
-        "criterion": "(c) States and applies the strict threshold: convergence for $p>1$ and divergence for $0<p\\le1$."
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Writes C's terms as $3\\cdot(1/n^{3/2})$ with $p=3/2>1$ and concludes the lifetime drift is finite.",
+        "scoringNotes": {
+          "acceptable": [
+            "The terms are $3\\cdot(1/n^{3/2})$; the factor 3 does not change convergence and $p=3/2>1$, so C's drift is finite."
+          ],
+          "unacceptable": [
+            "The factor 3 makes C's terms larger than $1/n$, so its drift is unbounded."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States that a drift of $1/n^p$ mm per cycle is finite exactly when $p>1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Any exponent above 1 gives a finite total, and $p\\le1$ gives an unbounded total."
+          ],
+          "unacceptable": [
+            "Any exponent above 0 gives a finite total because the terms shrink."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -312,10 +336,10 @@
         "criterion": "(a) Correctly classifies $A$ as divergent by the p-series threshold.",
         "scoringNotes": {
           "acceptable": [
-            "$2/3<1$, hence $A$ diverges by the p-series test."
+            "The exponent $2/3$ is at most 1, so the p-series $A$ diverges and its total is unbounded."
           ],
           "unacceptable": [
-            "$A$ has a finite total."
+            "Because the increments tend to zero, $A$ must have a finite total."
           ]
         }
       },
@@ -324,10 +348,10 @@
         "criterion": "(a) Correctly classifies $B$ as convergent by the p-series threshold.",
         "scoringNotes": {
           "acceptable": [
-            "$2>1$, so $B$ converges."
+            "Since the exponent 2 exceeds 1, $B$ has a finite sum."
           ],
           "unacceptable": [
-            "The series $B$ diverges."
+            "$B$ diverges because its terms $1/n^2$ get smaller but never reach zero."
           ]
         }
       },
@@ -336,10 +360,10 @@
         "criterion": "(b) Explains that a zero term limit is necessary but not sufficient for series convergence.",
         "scoringNotes": {
           "acceptable": [
-            "$a_n\\to0$ is necessary, but the harmonic example shows it is not sufficient."
+            "The harmonic series $\\sum1/n$ still has unbounded partial sums even though its individual terms tend to zero."
           ],
           "unacceptable": [
-            "A zero term limit guarantees convergence of the infinite sum."
+            "Since the terms tend to zero, both sums must converge."
           ]
         }
       },
@@ -348,10 +372,10 @@
         "criterion": "(c) Classifies $p=1$ as divergent and identifies it as the boundary case.",
         "scoringNotes": {
           "acceptable": [
-            "The $p=1$ case is harmonic and diverges at the boundary."
+            "At the boundary exponent 1, the harmonic total diverges, separating the divergent $A$ from the convergent $B$."
           ],
           "unacceptable": [
-            "$p=1$ lies on the convergent side of the threshold."
+            "At $p=1$ the series converges, since the terms go to zero and 1 is the threshold."
           ]
         }
       }

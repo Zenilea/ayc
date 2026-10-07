@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.11-q01",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For a local approximation near zero, find the degree-2 Maclaurin polynomial for $e^x$.",
+    "stem": "The degree-2 Maclaurin polynomial for $f(x)=e^{2x}$ is used to model a growth factor. What value does this polynomial give for $e^{0.2}$?",
     "options": [
       {
         "key": "A",
-        "text": "$1+x+x^2$.",
-        "rationale": "Not quite: Without $2!$, the quadratic term is $x^2$ rather than $x^2/2$."
+        "text": "$1.2400$",
+        "rationale": "Not quite: Using $(2x)^2=4x^2$ without dividing by $2!$ gives $1+0.2+4(0.01)=1.24$."
       },
       {
         "key": "B",
-        "text": "$1+x/2+x^2/2$.",
-        "rationale": "Not quite: This divides the linear coefficient by 2, though its derivative coefficient is 1."
+        "text": "$1.1200$",
+        "rationale": "Not quite: Omitting the factor 2 from the linear term gives $1+0.1+0.02=1.12$."
       },
       {
         "key": "C",
-        "text": "$1+x+x^2/6$.",
-        "rationale": "Not quite: The degree-2 coefficient uses $2!$, not $3!$."
+        "text": "$1.2213$",
+        "rationale": "Not quite: Adding the cubic term $(0.2)^3/6\\approx0.0013$ to $1.22$ gives $1.2213$, but the requested polynomial stops at degree 2."
       },
       {
         "key": "D",
-        "text": "$1+x+x^2/2$.",
-        "rationale": "Correct: Since every derivative of $e^x$ at 0 is 1, the terms through degree 2 are $1+x+x^2/2!$."
+        "text": "$1.2200$",
+        "rationale": "Correct: $P_2(x)=1+2x+2x^2$, and at $x=0.1$ this is $1+0.2+0.02=1.22$."
       }
     ],
     "answer": "D",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-10.11-q02",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For $f(x)=\\sin x$, what is its degree-3 Maclaurin polynomial?",
+    "stem": "A motion sensor uses $f(x)=\\sin x$ at a small input $x=0.2$. What value does the degree-3 Maclaurin model predict?",
     "options": [
       {
         "key": "A",
-        "text": "$x-x^3/6$.",
-        "rationale": "Correct: At 0, $f(0)=0$, $f' (0)=1$, $f''(0)=0$, and $f^{(3)}(0)=-1$, giving $x-x^3/3!$."
+        "text": "The model predicts a value of $0.2013$.",
+        "rationale": "Not quite: The cubic term has a negative sign in the sine expansion, so adding it gives an overestimate of 0.2013."
       },
       {
         "key": "B",
-        "text": "$x+x^3/6$.",
-        "rationale": "Not quite: This misses the negative third derivative of sine at 0."
+        "text": "The model predicts a value of $0.1987$.",
+        "rationale": "Correct: $0.2-(0.2)^3/6=0.198666\\ldots\\approx0.1987$."
       },
       {
         "key": "C",
-        "text": "$1+x-x^2/2$.",
-        "rationale": "Not quite: These are coefficients for neither the sine values nor its derivatives at 0."
+        "text": "The model predicts a value of $0.2000$.",
+        "rationale": "Not quite: This drops the cubic contribution and uses $x$ alone."
       },
       {
         "key": "D",
-        "text": "$x-x^3/3$.",
-        "rationale": "Not quite: Using 3 instead of $3!$ in the denominator produces $x-x^3/3$."
+        "text": "The model predicts a value of $0.1973$.",
+        "rationale": "Not quite: Using 3 in place of the factorial gives $0.2-(0.2)^3/3=0.197333\\ldots$, which rounds to 0.1973."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.11-q04",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "Use the degree-2 Maclaurin polynomial of $\\cos x$ to approximate $\\cos(0.2)$.",
+    "stem": "What approximation of $\\cos(0.2)$ does the degree-2 Maclaurin polynomial of $\\cos x$ give?",
     "options": [
       {
         "key": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.11-q05",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For $f(x)=e^x$ centered at $a=1$, what is the linear Taylor polynomial?",
+    "stem": "An engineer estimates $e^{1.04}$ with the tangent line to $f(x)=e^x$ at $x=1$. Which expression gives the linearization estimate?",
     "options": [
       {
         "key": "A",
-        "text": "$e+e(x-1)$.",
-        "rationale": "Correct: The function and first derivative both equal $e$ at 1, so $P_1=e+e(x-1)$."
+        "text": "$e+e(1.04-1)$",
+        "rationale": "Correct: At $x=1$, both $f(1)$ and $f'(1)$ equal $e$, so the tangent estimate is $e+e(1.04-1)$."
       },
       {
         "key": "B",
-        "text": "$1+e(x-1)$.",
-        "rationale": "Not quite: The constant term must be $f(1)=e$."
+        "text": "$1+e(1.04-1)$",
+        "rationale": "Not quite: This uses 1 for $f(1)$, though the slope $f'(1)=e$ is correct."
       },
       {
         "key": "C",
-        "text": "$e+(x-1)$.",
-        "rationale": "Not quite: The slope must be $f'(1)=e$, not 1."
+        "text": "$e+(1.04-1)$",
+        "rationale": "Not quite: This uses 1 for $f'(1)$, though the function value $f(1)=e$ is correct."
       },
       {
         "key": "D",
-        "text": "$e+e(x-1)^2$.",
-        "rationale": "Not quite: A linear polynomial uses a first-power increment, not a square."
+        "text": "$e+e(1.04-1)^2$",
+        "rationale": "Not quite: Squaring the increment gives a quadratic correction; the tangent-line estimate uses the first power."
       }
     ],
     "answer": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.11-q06",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "What is the degree-2 Maclaurin polynomial for $\\sqrt{1+x}$ about $x=0$?",
+    "stem": "An engineer estimates $\\sqrt{1.04}$ using a degree-2 Taylor model for $f(x)=\\sqrt{1+x}$ centered at 0. Which polynomial should the model use?",
     "options": [
       {
         "key": "A",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$1+x-x^2/4$.",
-        "rationale": "Not quite: This uses incorrect derivative coefficients; $f'(0)=1/2$ and Taylor divides $f''(0)$ by 2."
+        "rationale": "Not quite: This assigns slope 1 instead of $f'(0)=1/2$ and also omits the $2!$ in the quadratic Taylor coefficient."
       },
       {
         "key": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.11-q07",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "Approximate $\\ln(1.1)$ with the degree-2 Taylor polynomial of $\\ln x$ centered at 1.",
+    "stem": "A calibration ratio is 1.1. Using the degree-2 Taylor polynomial for $\\ln x$ centered at 1, what estimate does the model give for $\\ln(1.1)$?",
     "options": [
       {
         "key": "A",
-        "text": "$0.105$.",
-        "rationale": "Not quite: Adding the quadratic correction gives $.1+.005=.105$."
+        "text": "$0.1050$",
+        "rationale": "Not quite: Adding the quadratic term instead of subtracting it gives $0.1+0.005=0.1050$."
       },
       {
         "key": "B",
-        "text": "$0.05$.",
-        "rationale": "Not quite: This drops the linear term and keeps only half of $h^2$."
+        "text": "$0.1000$",
+        "rationale": "Not quite: Stopping at the linear term gives $P_1=h=0.1000$ and omits the quadratic term $-h^2/2$ required for degree 2."
       },
       {
         "key": "C",
-        "text": "$0.095$.",
-        "rationale": "Correct: With $h=0.1$, $P_2=h-h^2/2=0.1-0.005=0.095$."
+        "text": "$0.0950$",
+        "rationale": "Correct: With $h=0.1$, $P_2=h-h^2/2=0.1-0.005=0.0950$."
       },
       {
         "key": "D",
-        "text": "$0.0995$.",
-        "rationale": "Not quite: This uses a cubic-sized correction rather than $h^2/2=0.005$."
+        "text": "$0.0953$",
+        "rationale": "Not quite: Including the degree-3 term $h^3/3\\approx0.0003$ gives $0.0953$, which is the degree-3 polynomial rather than the degree-2 one."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.11-q08",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For $f(x)=\\cos x$ centered at $a=\\pi/2$, find the degree-2 Taylor polynomial.",
+    "stem": "For $f(x)=\\cos x$ centered at $a=\\pi/2$, what is the degree-2 Taylor polynomial?",
     "options": [
       {
         "key": "A",
@@ -259,18 +259,16 @@
     "id": "calculus-bc-10.11-q09",
     "topicId": "10.11",
     "kind": "frq",
-    "stem": "A small-change model uses $f(x)=\\ln x$ near $x=1$. (a) Find the degree-2 Taylor polynomial centered at 1. (b) Use it to estimate $\\ln(1.08)$. (c) State the function values and derivatives at the center that determine your polynomial.",
+    "stem": "The function $f(x)=\\ln x$ is approximated near $x=1$. (a) Find the degree-2 Taylor polynomial centered at 1. (b) Use it to estimate $\\ln(1.08)$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Uses $f(1)=0$ and $f'(1)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\ln1=0$ and $(\\ln x)\\prime|_{x=1}=1$."
+            "$f(1)=0$ and $f'(1)=1$, so these set the constant and linear terms."
           ],
-          "unacceptable": [
-            "At the center, the constant term is 1."
-          ]
+          "unacceptable": ["The constant term is $f(1)=1$."]
         }
       },
       {
@@ -278,10 +276,10 @@
         "criterion": "(a) Uses $f''(1)=-1$ with the Taylor factor $1/2!$ to form $P_2=(x-1)-(x-1)^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "$f(x)=-1/x^2$, so at 1 the quadratic contribution is $-(x-1)^2/2$."
+            "$f''(x)=-1/x^2$, so the quadratic term is $-(x-1)^2/2$."
           ],
           "unacceptable": [
-            "$f''(1)(x-1)^2/3=-(x-1)^2/3$."
+            "The quadratic term is $-(x-1)^2/3$ after dividing by 3."
           ]
         }
       },
@@ -290,22 +288,10 @@
         "criterion": "(b) Substitutes $x-1=0.08$ to obtain the estimate $0.08-0.08^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "With $h=.08$, $P_2=.08-.0032=.0768$."
+            "Substituting $h=0.08$ gives $P_2=0.08-0.0032=0.0768$."
           ],
           "unacceptable": [
-            "$P_2(1.08)=.0832$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Connects the polynomial coefficients to derivative values at the center.",
-        "scoringNotes": {
-          "acceptable": [
-            "The coefficient on $h^2$ is $f^{\\prime\\prime}(1)/2!=-1/2$."
-          ],
-          "unacceptable": [
-            "The quadratic coefficient is $f\\prime\\prime(1)=-1$."
+            "Adding the quadratic contribution gives $P_2(1.08)=0.0832$."
           ]
         }
       }
@@ -317,17 +303,17 @@
     "id": "calculus-bc-10.11-q10",
     "topicId": "10.11",
     "kind": "frq",
-    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) Explain which derivative determines the quadratic coefficient.",
+    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) The next term of the Maclaurin series is $x^3/16$. Use it to decide whether your estimate in (b) is an overestimate or an underestimate of $f(0.04)$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds $f(0)=1$ and $f'(0)=1/2$.",
         "scoringNotes": {
           "acceptable": [
-            "$f(0)=1$ and $f\\prime(0)=1/2$, so the constant and linear terms are $1+x/2$."
+            "$f(0)=1$ and $f'(0)=1/2$, so the constant and linear terms are $1+x/2$."
           ],
           "unacceptable": [
-            "$f\\prime(0)=1$ and $P_1(x)=x$."
+            "The derivative is $f'(0)=1$, so the linear term is $x$."
           ]
         }
       },
@@ -336,10 +322,10 @@
         "criterion": "(a) Finds $f''(0)=-1/4$ and includes its coefficient $f''(0)/2!=-1/8$.",
         "scoringNotes": {
           "acceptable": [
-            "$f\\prime\\prime(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
+            "$f''(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
           ],
           "unacceptable": [
-            "$P_2(x)=1+x/2-x^2/4$."
+            "The quadratic coefficient is $-1/4$, using $f''(0)$ without dividing by $2!$."
           ]
         }
       },
@@ -347,23 +333,19 @@
         "points": 1,
         "criterion": "(b) Evaluates $1+0.04/2-(0.04)^2/8$ for the estimate.",
         "scoringNotes": {
-          "acceptable": [
-            "$1+.02-.0002=1.0198$."
-          ],
-          "unacceptable": [
-            "$1+.02+.0002=1.0202$."
-          ]
+          "acceptable": ["The calculation gives $1+.02-.0002=1.0198$."],
+          "unacceptable": ["The calculation gives $1+.02+.0002=1.0202$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the second derivative at the center, divided by $2!$, as the quadratic coefficient.",
+        "criterion": "(c) Concludes the estimate is an underestimate because the next term, $(0.04)^3/16=0.000004$, is positive.",
         "scoringNotes": {
           "acceptable": [
-            "The $x^2$ coefficient is $f\\prime\\prime(0)/2!=-1/8$."
+            "The next term is $+0.000004$, and the alternating terms shrink, so the true value is slightly larger and $1.0198$ underestimates $f(0.04)$."
           ],
           "unacceptable": [
-            "$f\\prime\\prime(0)=-1/4$ directly gives the mistaken $1.0196$ estimate at $.04$."
+            "The next term is negative because the signs alternate, so the estimate is an overestimate."
           ]
         }
       }
@@ -375,53 +357,103 @@
     "id": "calculus-bc-10.11-q12",
     "topicId": "10.11",
     "kind": "frq",
-    "stem": "A small relative change is modeled by $f(x)=\\ln x$ near the reference value $x=1$. A Taylor polynomial can estimate the logarithm without a calculator. (a) Use derivatives at 1 to construct the degree-3 Taylor polynomial for $f$. (b) Use it to estimate $\\ln(1.2)$ exactly as a fraction. (c) Write the first omitted term when the Taylor series is evaluated at $x=1.2$. (d) Use the alternating-series estimate to bound the magnitude of the truncation error.",
+    "stem": "For $f(x)=\\ln x$ near $x=1$, (a) use derivatives at 1 to construct the degree-3 Taylor polynomial. (b) Use it to estimate $\\ln(1.2)$ as a fraction. (c) Find the first omitted term at $x=1.2$. (d) Use the alternating-series estimate to bound the truncation error.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives $P_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3$.",
+        "points": 1,
+        "criterion": "(a) Gives the constant and linear Taylor terms $0+(x-1)$.",
+        "scoringNotes": {
+          "acceptable": ["At the center, $\\ln1=0$ and the slope is 1."],
+          "unacceptable": ["The constant term is 1 because the center is 1."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Gives the quadratic term $-(x-1)^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "With $h=x-1$, the logarithm derivatives give $h-h^2/2+h^3/3$."
+            "The second derivative is $-1$, so its term has negative sign."
           ],
           "unacceptable": [
-            "$P_3(h)=h+h^2/2+h^3/3$."
+            "The quadratic term has positive sign because $\\ln x$ is positive near 1."
           ]
         }
       },
       {
-        "points": 2,
+        "points": 1,
+        "criterion": "(a) Gives the cubic term $(x-1)^3/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The third derivative is 2; dividing by $3!$ gives coefficient $1/3$."
+          ],
+          "unacceptable": [
+            "The cubic coefficient is $1/6$, using the third derivative without its value."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Substitutes $h=1/5$ in the polynomial.",
+        "scoringNotes": {
+          "acceptable": ["At 1.2 the displacement from 1 is $h=0.2=1/5$."],
+          "unacceptable": [
+            "The displacement is $1.2$ because the center is ignored."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(b) Evaluates $P_3(1.2)=137/750$.",
         "scoringNotes": {
           "acceptable": [
-            "At $h=1/5$: $1/5-1/50+1/375=(150-15+2)/750=137/750$."
+            "Substitution into the Taylor polynomial gives $1/5-1/50+1/375=137/750$."
           ],
           "unacceptable": [
-            "Using $h=1/10$ gives $.1-.005+.000333\\ldots=.0953$, for the wrong displacement."
+            "Substituting $x=1.2$ directly for the displacement gives $1.2-1.2^2/2+1.2^3/3=1.056$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Identifies the next term as $-(x-1)^4/4$, equal to $-1/2500$ at $x=1.2$.",
+        "points": 1,
+        "criterion": "(c) Identifies the next Taylor term as $-(x-1)^4/4$.",
         "scoringNotes": {
           "acceptable": [
-            "The next contribution is $-(1/5)^4/4=-1/2500$."
+            "The logarithm series alternates, so the fourth contribution is $-h^4/4$."
           ],
           "unacceptable": [
-            "The fourth term is $-(1/5)^4=-1/625$."
+            "The next term has positive sign because its power is even."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) States the error is at most $1/2500$ because later alternating terms decrease in magnitude.",
+        "points": 1,
+        "criterion": "(c) Evaluates the omitted term at 1.2 as $-1/2500$.",
+        "scoringNotes": {
+          "acceptable": ["Using $h=1/5$, the next term is $-h^4/4=-1/2500$."],
+          "unacceptable": ["At $h=1/5$, division by 5 gives $-1/3125$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the alternating terms decrease in magnitude at $h=1/5$.",
         "scoringNotes": {
           "acceptable": [
-            "Tail magnitudes decrease, so $|\\ln(1.2)-137/750|\\le1/2500$."
+            "At this input, each successive term magnitude becomes smaller."
           ],
           "unacceptable": [
-            "$|R_3|\\le1/625$."
+            "The alternating pattern stops after the cubic term, so later terms do not get smaller."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives error bound $|R_3|\\le1/2500$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The next-term estimate makes the error at most $1/2500$."
+          ],
+          "unacceptable": [
+            "The error bound is $1/3125$ from dividing the fourth power by 5."
           ]
         }
       }

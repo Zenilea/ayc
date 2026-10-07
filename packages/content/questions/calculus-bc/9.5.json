@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.5-q01",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "If $\\mathbf r'(t)=\\langle2t,3\\rangle$ and $\\mathbf r(0)=\\langle1,-1\\rangle$, find $\\mathbf r(2)$.",
+    "stem": "If $\\mathbf r'(t)=\\langle2t,3\\rangle$ and $\\mathbf r(0)=\\langle1,-1\\rangle$, what is the position vector at $t=2$?",
     "options": [
       {
         "key": "A",
@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$\\langle5,6\\rangle$",
-        "rationale": "Not quite: Adding 1 to both coordinates gives $\\langle5,6\\rangle$."
+        "rationale": "Not quite: Adding the initial x-coordinate 1 gives 5, but omitting the initial y-coordinate $-1$ leaves $3(2)=6$ for the vertical coordinate."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\langle3,5\\rangle$",
-        "rationale": "Not quite: Subtracts the initial x-coordinate."
+        "rationale": "Not quite: Subtracting the initial x-coordinate from the horizontal displacement gives 3; the vertical coordinate 5 is already correct."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.5-q02",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "An object has rate vector $\\mathbf v(t)=\\langle4,t\\rangle$ and starts at $\\langle0,2\\rangle$. Find position at t=3.",
+    "stem": "A particle has velocity vector $\\mathbf v(t)=\\langle4,t\\rangle$ and initial position $\\mathbf r(0)=\\langle0,2\\rangle$. What is its position at $t=3$?",
     "options": [
       {
         "key": "A",
@@ -44,8 +44,8 @@
       },
       {
         "key": "B",
-        "text": "$\\langle12,11/2\\rangle$",
-        "rationale": "Not quite: Subtracts rather than adds the y displacement."
+        "text": "$\\langle12,-5/2\\rangle$",
+        "rationale": "Not quite: Subtracting the vertical displacement gives $2-9/2=-5/2$."
       },
       {
         "key": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-9.5-q03",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "For $\\mathbf v(t)=\\langle6t,2t\\rangle$, an initial position is $\\mathbf r(0)=\\langle-1,3\\rangle$. Find $\\mathbf r(1)$.",
+    "stem": "For $\\mathbf v(t)=\\langle6t,2t\\rangle$ and initial position $\\mathbf r(0)=\\langle-1,3\\rangle$, which position vector is the particle at $t=1$?",
     "options": [
       {
         "key": "A",
         "text": "$\\langle-4,2\\rangle$",
-        "rationale": "Not quite: Subtracts the displacement."
+        "rationale": "Not quite: This subtracts the integrated displacement from the initial position."
       },
       {
         "key": "B",
         "text": "$\\langle2,4\\rangle$",
-        "rationale": "Correct: Integrals add displacements $3$ and $1$ to the initial coordinates."
+        "rationale": "Correct: Integrating the velocity gives displacement $\\langle3,1\\rangle$, which added to the initial position gives $\\langle2,4\\rangle$."
       },
       {
         "key": "C",
         "text": "$\\langle3,1\\rangle$",
-        "rationale": "Not quite: Reporting displacement alone gives $\\langle3,1\\rangle$."
+        "rationale": "Not quite: This is the displacement vector, before adding the initial position."
       },
       {
         "key": "D",
         "text": "$\\langle5,5\\rangle$",
-        "rationale": "Not quite: Using full endpoint rate rather than its integral gives $\\langle5,5\\rangle$."
+        "rationale": "Not quite: This uses the endpoint velocity components as changes instead of integrating velocity over time."
       }
     ],
     "answer": "B",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.5-q04",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "If $\\mathbf r'(t)=\\langle e^t,2\\rangle$ and $\\mathbf r(0)=\\langle0,1\\rangle$, find position at t=1.",
+    "stem": "If $\\mathbf r'(t)=\\langle e^t,2\\rangle$ and $\\mathbf r(0)=\\langle0,1\\rangle$, what is the position at t=1?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.5-q05",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "Velocity is $\\langle3t^2,4t\\rangle$, with $\\mathbf r(0)=\\langle2,0\\rangle$. Find position at t=2.",
+    "stem": "Velocity is $\\langle3t^2,4t\\rangle$, with $\\mathbf r(0)=\\langle2,0\\rangle$. What is the position at t=2?",
     "options": [
       {
         "key": "A",
@@ -140,18 +140,18 @@
       },
       {
         "key": "B",
-        "text": "$\\langle14,16\\rangle$",
-        "rationale": "Not quite: Using terminal rates as constant gives $\\langle14,16\\rangle$."
+        "text": "$\\langle26,16\\rangle$",
+        "rationale": "Not quite: Holding terminal rates 12 and 8 constant for two time units gives displacements 24 and 16, then adding the initial position gives $\\langle26,16\\rangle$."
       },
       {
         "key": "C",
-        "text": "$\\langle6,8\\rangle$",
-        "rationale": "Not quite: Replacing $3t^2$ by $3t$ gives horizontal change $\\int_0^2 3t\\,dt=6$; the correct change is $8$, then initial $x=2$ gives position $10$."
+        "text": "$\\langle8,8\\rangle$",
+        "rationale": "Not quite: These are the two displacement components, but the initial position $\\langle2,0\\rangle$ must also be added."
       },
       {
         "key": "D",
-        "text": "$\\langle8,8\\rangle$",
-        "rationale": "Not quite: Gives displacement but not position."
+        "text": "$\\langle10,16\\rangle$",
+        "rationale": "Not quite: Integrating the horizontal rate gives final x-coordinate 10, but holding terminal vertical rate 8 constant gives an incorrect vertical displacement 16."
       }
     ],
     "answer": "A",
@@ -163,12 +163,12 @@
     "id": "calculus-bc-9.5-q06",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "For constant rate vector $\\mathbf r'(t)=\\langle-2,5\\rangle$ and $\\mathbf r(1)=\\langle4,0\\rangle$, find $\\mathbf r(3)$.",
+    "stem": "A particle starts at $\\mathbf r(1)=\\langle4,0\\rangle$ and moves with constant velocity $\\langle-2,5\\rangle$. What is its position at $t=3$?",
     "options": [
       {
         "key": "A",
         "text": "$\\langle0,10\\rangle$",
-        "rationale": "Correct: Over two time units displacement is $\\langle-4,10\\rangle$."
+        "rationale": "Correct: The displacement from 1 to 3 is $\\langle-4,10\\rangle$; adding it to $\\mathbf r(1)=\\langle4,0\\rangle$ gives $\\langle0,10\\rangle$."
       },
       {
         "key": "B",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$\\langle-6,15\\rangle$",
-        "rationale": "Not quite: Using three time units rather than the interval from 1 to 3 gives $\\langle-6,15\\rangle$."
+        "rationale": "Not quite: Multiplying the velocity by $t=3$ and omitting $\\mathbf r(1)$ gives $\\langle-6,15\\rangle$."
       },
       {
         "key": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-9.5-q07",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "If $\\mathbf r'(t)=\\langle2t,\\cos t\\rangle$ and $\\mathbf r(0)=\\langle0,0\\rangle$, find $\\mathbf r(\\pi/2)$.",
+    "stem": "If $\\mathbf r'(t)=\\langle2t,\\cos t\\rangle$ and $\\mathbf r(0)=\\langle0,0\\rangle$, what is the position vector at $t=\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$\\langle\\pi^2/4,0\\rangle$",
-        "rationale": "Not quite: Using zero for the sine endpoint gives $\\langle\\pi^2/4,0\\rangle$."
+        "rationale": "Not quite: Using $\\cos(\\pi/2)=0$ for the vertical displacement gives 0; the integral of $\\cos t$ is $\\sin t$, which equals 1 at the endpoint."
       },
       {
         "key": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.5-q08",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "For $\\mathbf v(t)=\\langle2,3t^2\\rangle$ and $\\mathbf r(0)=\\langle-1,1\\rangle$, find position at t=2.",
+    "stem": "For $\\mathbf v(t)=\\langle2,3t^2\\rangle$ and $\\mathbf r(0)=\\langle-1,1\\rangle$, what is the position at t=2?",
     "options": [
       {
         "key": "A",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-9.5-q09",
     "topicId": "9.5",
     "kind": "frq",
-    "stem": "(a) A particle has velocity $\\mathbf v(t)=\\langle2t,3t^2\\rangle$ and position $\\mathbf r(0)=\\langle1,-2\\rangle$. Find its position function. (b) Find its position at t=2. (c) Explain how the initial condition determines constants.",
+    "stem": "(a) A particle has velocity $\\mathbf v(t)=\\langle2t,3t^2\\rangle$ and position $\\mathbf r(0)=\\langle1,-2\\rangle$. Find its position function. (b) Find its position at $t=2$. (c) Explain how the initial condition determines constants.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Integrates both velocity components to form a position antiderivative.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating separately gives $x=t^2+C_x$ and $y=t^3+C_y$."
+            "Integrating the two velocity components gives $\\mathbf r(t)=\\langle t^2+C_x,t^3+C_y\\rangle$."
           ],
           "unacceptable": [
-            "$x=\\int |v|dt+C_x$ and $y=\\int |v|dt+C_y$."
+            "Using velocity itself as position gives $\\mathbf r(t)=\\langle2t,3t^2\\rangle$."
           ]
         }
       },
@@ -278,11 +278,9 @@
         "criterion": "(a) Uses the initial vector to determine both constants of integration.",
         "scoringNotes": {
           "acceptable": [
-            "$x(0)=1$ gives $C_x=1$ and $y(0)=-2$ gives $C_y=-2$."
+            "Applying $\\mathbf r(0)=\\langle1,-2\\rangle$ gives $C_x=1$ and $C_y=-2$."
           ],
-          "unacceptable": [
-            "$C_x=C_y=1$."
-          ]
+          "unacceptable": ["The initial coordinates give $C_x=C_y=1$."]
         }
       },
       {
@@ -290,10 +288,10 @@
         "criterion": "(b) Obtains $\\mathbf r(2)=\\langle5,6\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=2, $r(2)=\\langle4+1,8-2\\rangle=\\langle5,6\\rangle$."
+            "Substituting $t=2$ into $\\langle t^2+1,t^3-2\\rangle$ gives $\\langle4+1,8-2\\rangle=\\langle5,6\\rangle$."
           ],
           "unacceptable": [
-            "$y(2)=7$."
+            "At $t=2$, the position is $\\langle5,9\\rangle$ because the initial y-coordinate was taken as positive 1."
           ]
         }
       },
@@ -305,7 +303,7 @@
             "The x starting coordinate fixes $C_x$ and the y starting coordinate fixes $C_y$."
           ],
           "unacceptable": [
-            "$r(0)=(1,1)$."
+            "Both constants come from the same number, so one initial value fixes $C_x$ and $C_y$ together."
           ]
         }
       }
@@ -317,7 +315,7 @@
     "id": "calculus-bc-9.5-q10",
     "topicId": "9.5",
     "kind": "frq",
-    "stem": "(a) A velocity vector is $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$ and $\\mathbf r(0)=\\langle0,3\\rangle$. Find $\\mathbf r(t)$. (b) Find displacement from 0 to 1. (c) Find position at 1.",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle e^t,2t-1\\rangle$ and initial position $\\mathbf r(0)=\\langle0,3\\rangle$. (a) Find $\\mathbf r(t)$. (b) Find the displacement from $t=0$ to $t=1$. (c) Find the position at $t=1$.",
     "rubric": [
       {
         "points": 1,
@@ -326,21 +324,15 @@
           "acceptable": [
             "Component antiderivatives are $e^t+C_x$ and $t^2-t+C_y$."
           ],
-          "unacceptable": [
-            "$y=\\int(2t-1)dt=t^3-t+C_y$."
-          ]
+          "unacceptable": ["The y-coordinate is $t^3-t+C_y$."]
         }
       },
       {
         "points": 1,
         "criterion": "(a) Applies initial data to obtain constants $-1$ and 3.",
         "scoringNotes": {
-          "acceptable": [
-            "$x(0)=0$ gives $C_x=-1$; $y(0)=3$ gives $C_y=3$."
-          ],
-          "unacceptable": [
-            "$C_x=0$."
-          ]
+          "acceptable": ["$x(0)=0$ gives $C_x=-1$; $y(0)=3$ gives $C_y=3$."],
+          "unacceptable": ["The initial x-coordinate gives $C_x=0$."]
         }
       },
       {
@@ -350,9 +342,7 @@
           "acceptable": [
             "Integrating velocity from 0 to 1 gives displacement $\\langle e-1,0\\rangle$."
           ],
-          "unacceptable": [
-            "$\\int_0^1(2t-1)dt=1$."
-          ]
+          "unacceptable": ["The y displacement from $t=0$ to $t=1$ is 1."]
         }
       },
       {
@@ -362,9 +352,7 @@
           "acceptable": [
             "Adding that change to $(0,3)$ gives position $\\langle e-1,3\\rangle$ at t=1."
           ],
-          "unacceptable": [
-            "$y(1)=4$."
-          ]
+          "unacceptable": ["At $t=1$, the y-coordinate is 4."]
         }
       }
     ],
@@ -378,50 +366,100 @@
     "stem": "A particle in the plane has velocity $\\mathbf v(t)=\\langle e^{-t^2},\\sin t\\rangle$ meters per second and position $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. (a) Use numerical definite integrals to find both coordinates of $\\mathbf r(1)$ to three decimal places. (b) State the particle's displacement vector on $[0,1]$. (c) Set up the speed integral and find total distance to three decimal places. (d) Explain why total distance exceeds the magnitude of displacement.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Finds $\\mathbf r(1)\\approx\\langle1.747,-0.540\\rangle$ meters.",
+        "points": 1,
+        "criterion": "(a) Finds the first coordinate of $\\mathbf r(1)$ as approximately 1.747 m.",
         "scoringNotes": {
           "acceptable": [
-            "Numerical component integrals give $\\int_0^1e^{-t^2}dt\\approx0.747$ and $\\int_0^1\\sin tdt\\approx0.460$; adding $(1,-1)$ gives $(1.747,-0.540)$ m."
+            "The first coordinate is $1+\\int_0^1e^{-t^2}dt\\approx1.747$ m."
           ],
           "unacceptable": [
-            "$r(1)=(0.747,0.460)$ m."
+            "The first coordinate is only the integral, 0.747 m."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Gives displacement $\\langle0.747,0.460\\rangle$ meters.",
+        "points": 1,
+        "criterion": "(a) Finds the second coordinate of $\\mathbf r(1)$ as approximately -0.540 m.",
         "scoringNotes": {
           "acceptable": [
-            "Final minus initial is $(1.747-1,-0.540-(-1))=(0.747,0.460)$ m."
+            "The second coordinate is $-1+\\int_0^1\\sin t\\,dt\\approx-0.540$ m."
           ],
           "unacceptable": [
-            "$\\Delta r=(1.747,-0.540)$ m."
+            "The second coordinate is 0.460 m without adding the initial coordinate."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Integrates $\\sqrt{e^{-2t^2}+\\sin^2t}$ from 0 to 1 and gets $0.932$ meters.",
+        "points": 1,
+        "criterion": "(b) Gives the first displacement coordinate as approximately 0.747 m.",
+        "scoringNotes": {
+          "acceptable": ["The horizontal change is $1.747-1=0.747$ m."],
+          "unacceptable": ["The horizontal displacement is 1.747 m."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Gives the second displacement coordinate as approximately 0.460 m.",
+        "scoringNotes": {
+          "acceptable": ["The vertical change is $-0.540-(-1)=0.460$ m."],
+          "unacceptable": ["The vertical displacement is -0.540 m."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Sets up distance as the integral of speed $\\sqrt{e^{-2t^2}+\\sin^2t}$.",
         "scoringNotes": {
           "acceptable": [
-            "Speed is $\\sqrt{e^{-2t^2}+\\sin^2t}$; numerical integration over one second gives 0.932 m."
+            "The distance integral is $\\int_0^1\\sqrt{e^{-2t^2}+\\sin^2t}\\,dt$."
           ],
           "unacceptable": [
-            "$D=\\int_0^1e^{-t^2}dt\\approx0.747$ m."
+            "The distance integral uses only the first velocity coordinate."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Distinguishes path length from straight-line displacement and gives consistent meter units.",
+        "points": 1,
+        "criterion": "(c) Finds total distance approximately 0.932 m.",
         "scoringNotes": {
           "acceptable": [
-            "The path bends between endpoints, so its 0.932-m length exceeds the approximately 0.877-m chord."
+            "Numerically integrating the speed gives approximately 0.932 m."
+          ],
+          "unacceptable": ["The total distance is 0.747 m."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies total distance as path length.",
+        "scoringNotes": {
+          "acceptable": [
+            "Total distance measures the length of the path traveled."
           ],
           "unacceptable": [
-            "Equal time intervals make path length equal displacement."
+            "Total distance is the particle’s displacement vector."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains the path length exceeds the straight endpoint separation.",
+        "scoringNotes": {
+          "acceptable": [
+            "The endpoint chord is about 0.877 m, shorter than the 0.932 m path followed by the particle."
+          ],
+          "unacceptable": [
+            "The path length equals the straight-line endpoint separation."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Supports the comparison numerically, noting $0.932>\\sqrt{0.747^2+0.460^2}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The displacement magnitude is about 0.877 m, less than the 0.932 m path length."
+          ],
+          "unacceptable": [
+            "Adding the displacement components gives $0.747+0.460=1.207$ m, which I call its magnitude."
           ]
         }
       }

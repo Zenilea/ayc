@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.1-q01",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=4-1/n.$ If it converges, what is its sum?",
+    "stem": "A fund begins with 3 units and adds $1/[n(n+1)]$ units in cycle $n$, for $n=1,2,\\ldots$. What is the fund’s limiting total?",
     "options": [
       {
         "key": "A",
-        "text": "3",
-        "rationale": "Not quite: Using a finite partial sum instead of its limit gives 3."
+        "text": "The total approaches 3 units.",
+        "rationale": "Not quite: This counts the initial amount but omits the positive cycle additions."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Correct: Partial sums approach 4 as n grows."
+        "text": "The total approaches 4 units.",
+        "rationale": "Correct: Since $1/[n(n+1)]=1/n-1/(n+1)$, the additions telescope to 1 unit; with the initial 3, the limit is 4."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: The terms are differences of consecutive partial sums; their limit is not the total sum."
+        "text": "The total approaches 1 unit.",
+        "rationale": "Not quite: The telescoping sum of the additions is 1, but the account also begins with 3 units."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: Treating the correction $1/n$ as a nonzero term limit gives the false classification Diverges."
+        "text": "The total grows without bound.",
+        "rationale": "Not quite: The additions telescope to a finite total because the remaining tail after cycle $N$ is $1/(N+1)$."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.1-q02",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=(-1)^n.$ Does it converge? The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A sequence of partial sums is $s_n=(-1)^n$. Do the partial sums approach a limit as n increases?",
     "options": [
       {
         "key": "A",
-        "text": "No, the series diverges.",
-        "rationale": "Correct: Partial sums alternate between 1 and $-1$ with no limit."
+        "text": "No, these partial sums do not approach a single limit.",
+        "rationale": "Correct: Even partial sums equal 1 while odd partial sums equal $-1$, so the sequence has no limit."
       },
       {
         "key": "B",
-        "text": "Yes, the series converges to 1.",
-        "rationale": "Not quite: Using only even partial sums gives Yes, the series converges to 1.."
+        "text": "Yes, the partial sums converge to 1 along even indices.",
+        "rationale": "Not quite: The even subsequence is 1, but odd partial sums remain $-1$."
       },
       {
         "key": "C",
-        "text": "Yes, the series converges to $-1$.",
-        "rationale": "Not quite: Using only odd partial sums gives Yes, the series converges to $-1$.."
+        "text": "Yes, the partial sums converge to $-1$ along odd indices.",
+        "rationale": "Not quite: The odd subsequence is $-1$, but even partial sums remain 1."
       },
       {
         "key": "D",
-        "text": "Yes, the series converges to 0.",
-        "rationale": "Not quite: Confusing terms with partial sums gives Yes, the series converges to 0.."
+        "text": "Yes, alternating terms make the partial sums approach 0.",
+        "rationale": "Not quite: The partial sums alternate between 1 and $-1$; averaging them does not give their limit."
       }
     ],
     "answer": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-10.1-q03",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are s_n=2+3/n. Find the sum if it converges. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A running total begins at 2 units and adds $3/[n(n+1)]$ units at each reading $n=1,2,\\ldots$. What value does the balance approach?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges",
-        "rationale": "Not quite: Treating $3/n$ as a nonzero term limit gives the answer Diverges."
+        "text": "The total grows without bound.",
+        "rationale": "Not quite: The positive additions telescope to a finite total; their remaining tail tends to zero."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Correct: Partial sums tend to 2."
+        "text": "The total approaches 2 units.",
+        "rationale": "Not quite: This keeps the initial balance but omits the accumulated additions."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Not quite: Reporting the correction numerator as sum gives 3."
+        "text": "The total approaches 3 units.",
+        "rationale": "Not quite: The numerator 3 scales a telescoping sum of 1, so the additions total 3 units before adding the starting 2."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Not quite: The first partial sum is 5, but later partial sums approach 2."
+        "text": "The total approaches 5 units.",
+        "rationale": "Correct: The additions sum to $3\\sum(1/n-1/(n+1))=3$ units; adding the initial 2 gives 5."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.1-q04",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "For $a_n=1/2^n$ with n starting at 1, what is the sum of the infinite series?",
+    "stem": "A water sensor records a correction of $2^{-n}$ units during cycle $n$, beginning with cycle 1. What is the total correction, in units, over the first four cycles?",
     "options": [
       {
         "key": "A",
-        "text": "2",
-        "rationale": "Not quite: Starts the series at n=0 instead."
+        "text": "$7/8$",
+        "rationale": "Not quite: Omitting the fourth-cycle term gives $1/2+1/4+1/8=7/8$."
       },
       {
         "key": "B",
-        "text": "1/2",
-        "rationale": "Not quite: Reporting first term only gives 1/2."
+        "text": "$31/32$",
+        "rationale": "Not quite: The four listed powers sum to $15/16$; using $1-2^{-5}=31/32$ adds a fifth cycle."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Correct: The geometric partial sums approach 1."
+        "text": "$15/16$",
+        "rationale": "Correct: $1/2+1/4+1/8+1/16=15/16$."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: Assuming every infinite sum of positive terms diverges gives Diverges."
+        "text": "$1/16$",
+        "rationale": "Not quite: This is only the fourth cycle’s correction, not the four-cycle total."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.1-q05",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "For a_n=1/[n(n+1)], n starts at 1. What limit do partial sums approach?",
+    "stem": "For $a_n=\\frac{1}{n(n+1)}$ with $n$ starting at 1, what value do the partial sums approach?",
     "options": [
       {
         "key": "A",
-        "text": "1/2",
-        "rationale": "Not quite: Reporting first partial sum gives 1/2."
+        "text": "$\\frac12$",
+        "rationale": "Not quite: The first partial sum is $a_1=1/2$, not the limit of the full sequence."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Not quite: Missing the telescoping cancellation gives the answer Diverges."
+        "text": "The partial sums are unbounded.",
+        "rationale": "Not quite: Writing $a_n=1/n-1/(n+1)$ shows cancellation leaves a bounded sequence."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: Using term limit rather than sum gives 0."
+        "text": "$0$",
+        "rationale": "Not quite: The terms tend to zero, but the sum of the terms has a different limit."
       },
       {
         "key": "D",
-        "text": "1",
-        "rationale": "Correct: Terms telescope to $s_N=1-1/(N+1),$ tending to 1."
+        "text": "$1$",
+        "rationale": "Correct: The telescoping sum is $S_N=1-1/(N+1)$, which approaches 1."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.1-q06",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=5-2^(-n).$ State its sum. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A sensor updates its reading by averaging its current value with a target of 5: $s_{n+1}=(s_n+5)/2$, starting from $s_0=0$. What value does the reading approach?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The correction 2^(-n) vanishes, while the partial sums approach 5."
+        "text": "The reading approaches 0.",
+        "rationale": "Not quite: Zero is the starting reading; repeated averaging moves it toward the fixed point."
       },
       {
         "key": "B",
-        "text": "$9/2$",
-        "rationale": "Not quite: The first partial sum is $s_1=5-2^{-1}=9/2$, not the limiting sum 5."
+        "text": "The reading approaches $5/2$.",
+        "rationale": "Not quite: $s_1=(0+5)/2=5/2$ is the first update, not the limiting value."
       },
       {
         "key": "C",
-        "text": "Diverges",
-        "rationale": "Not quite: Treating changing partial sums as proof of divergence gives Diverges."
+        "text": "The reading has no limit.",
+        "rationale": "Not quite: Each update halves the remaining difference from 5, so that difference tends to zero."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Correct: The decaying correction tends to zero."
+        "text": "The reading approaches 5.",
+        "rationale": "Correct: A limit $L$ satisfies $L=(L+5)/2$, which gives $L=5$; the averaging rule brings each reading closer to it."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.1-q07",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are $s_n=3+(-1)^n/n.$ Find the series sum. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A sensor records $s_n=3+(-1)^n/n$ after cycle $n$. Why does the reading approach 3?",
     "options": [
       {
         "key": "A",
-        "text": "3",
-        "rationale": "Correct: The oscillating correction has magnitude 1/n and tends to zero."
+        "text": "The correction vanishes because its absolute value is bounded by $1/n$.",
+        "rationale": "Correct: $|(-1)^n/n|=1/n\\to0$, so the reading approaches 3."
       },
       {
         "key": "B",
-        "text": "Does not converge",
-        "rationale": "Not quite: Treating the shrinking $1/n$ oscillation as constant gives Does not converge."
+        "text": "The correction keeps the sequence from converging because its sign alternates.",
+        "rationale": "Not quite: Alternating signs do not prevent convergence when the correction magnitude $1/n$ tends to zero."
       },
       {
         "key": "C",
-        "text": "$7/2$",
-        "rationale": "Not quite: The second partial sum is $s_2=3+1/2=7/2$; the series sum is the limit 3."
+        "text": "The correction settles at $1/2$, so the reading approaches $7/2$.",
+        "rationale": "Not quite: $1/n$ tends to zero, not $1/2$; $s_2=7/2$ is just one term."
       },
       {
         "key": "D",
-        "text": "2",
-        "rationale": "Not quite: Using an odd partial sum instead of limit gives 2."
+        "text": "The correction settles at $-1$, so the reading approaches 2.",
+        "rationale": "Not quite: The correction at $n=1$ is $-1$, but its magnitude shrinks toward zero."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.1-q08",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=n/(n+1)$ for positive integers n. To what value does the series converge?",
+    "stem": "A sensor’s normalized cumulative reading is $s_n=(2n^2+3n)/(2n^2+n+5)$. What value does the reading approach?",
     "options": [
       {
         "key": "A",
-        "text": "The sum is 0.",
-        "rationale": "Not quite: Confusing term limit with partial-sum limit gives The sum is 0.."
+        "text": "The reading approaches 0.",
+        "rationale": "Not quite: The numerator and denominator have the same degree and nonzero leading coefficients, so the ratio does not approach zero."
       },
       {
         "key": "B",
-        "text": "The sequence oscillates.",
-        "rationale": "Not quite: The partial sums are increasing."
+        "text": "The reading has no limit.",
+        "rationale": "Not quite: Dividing the numerator and denominator by $n^2$ gives a finite limit."
       },
       {
         "key": "C",
-        "text": "The sequence converges to 1.",
-        "rationale": "Correct: The partial sums approach 1."
+        "text": "The reading approaches 1.",
+        "rationale": "Correct: Dividing by $n^2$ gives $(2+3/n)/(2+1/n+5/n^2)\\to2/2=1$."
       },
       {
         "key": "D",
-        "text": "The sequence diverges because $s_n<1$.",
-        "rationale": "Not quite: A sequence can approach a limit without attaining it."
+        "text": "The reading grows without bound.",
+        "rationale": "Not quite: The leading quadratic terms in numerator and denominator balance, leaving a finite ratio."
       }
     ],
     "answer": "C",
@@ -259,53 +259,49 @@
     "id": "calculus-bc-10.1-q09",
     "topicId": "10.1",
     "kind": "frq",
-    "stem": "(a) A series has partial sums $s_n=6-2/(n+1).$ Decide convergence and find its sum. (b) Find s_1 and s_2. (c) Explain why these finite values need not equal the sum.",
+    "stem": "A process starts with 4 units and adds $2/[n(n+1)]$ units during cycle $n$, for $n=1,2,\\ldots$. (a) Rewrite the added amount using partial fractions and find the limiting total. (b) Find the total after cycles 1 and 2. (c) Explain why neither early total needs to equal the limiting total.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Takes the limit of the partial-sum formula.",
+        "criterion": "(a) Rewrites $2/[n(n+1)]$ as $2(1/n-1/(n+1))$.",
+        "scoringNotes": {
+          "acceptable": ["The partial fractions are $2/n-2/(n+1)$."],
+          "unacceptable": ["The decomposition is $2/n+2/(n+1)$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Uses telescoping to find the limiting total as 6 units.",
         "scoringNotes": {
           "acceptable": [
-            "$s_n=6-2/(n+1)\\to6$, so the series has sum 6."
+            "The additions approach 2 units in total, so the process approaches 6 units."
           ],
           "unacceptable": [
-            "$s_n\\to4$ after dropping the vanishing fraction."
+            "The additions total 1 unit, so the final amount is 5 units."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Concludes that the series converges to 6.",
+        "criterion": "(b) Finds totals after cycles 1 and 2 as 5 and $16/3$ units.",
         "scoringNotes": {
           "acceptable": [
-            "The partial sums approach 6, so the series converges to 6."
+            "Cycle 1 adds 1 for a total of 5; cycle 2 adds $2/(2\\cdot3)=1/3$, bringing the total to $16/3$."
           ],
           "unacceptable": [
-            "The partial sums approach 5, so the series converges to 5."
+            "A student takes the cycle 2 addition as $2/3$ and reports a total of $5+2/3=17/3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes $s_1=5$ and $s_2=16/3$.",
+        "criterion": "(c) Explains finite totals can differ from the limit because a nonzero tail remains.",
         "scoringNotes": {
           "acceptable": [
-            "The first two partial sums are $5$ and $16/3$."
+            "After any finite cycle, later positive additions remain, but their telescoping tail shrinks toward zero."
           ],
           "unacceptable": [
-            "The first two partial sums are 4 and 5."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains sum is the limiting value, not necessarily any finite partial sum.",
-        "scoringNotes": {
-          "acceptable": [
-            "A convergent series takes its sum from the limit of all partial sums, even when its first terms differ."
-          ],
-          "unacceptable": [
-            "$S=1$."
+            "The total after cycle 2 is already the limit because the remaining additions are small."
           ]
         }
       }
@@ -317,7 +313,7 @@
     "id": "calculus-bc-10.1-q10",
     "topicId": "10.1",
     "kind": "frq",
-    "stem": "(a) Let a_n=1/[n(n+1)] for $n\\ge1.$ Find s_N. (b) Decide convergence and sum. (c) State what partial sums approach. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "For $a_n=\\frac{1}{n(n+1)}$ with $n\\ge1$, (a) find the partial sum $s_{N}$. (b) Determine whether the series converges and give its sum. (c) For $N=4$, how far is $s_{4}$ below the limiting sum?",
     "rubric": [
       {
         "points": 1,
@@ -327,44 +323,36 @@
             "$1/[n(n+1)]=1/n-1/(n+1)$, since the difference has numerator 1."
           ],
           "unacceptable": [
-            "$1/[n(n+1)]=1/n+1/(n+1)$."
+            "Combining fractions gives $1/[n(n+1)]=1/n+1/(n+1)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Derives s_N=1−1/(N+1).",
+        "criterion": "(a) Derives $s_{N}=1-1/(N+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "$s_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)$."
+            "The partial fractions telescope, leaving $s_{N}=1-1/(N+1)$."
           ],
-          "unacceptable": [
-            "$s_N=1-1/(N+2)$."
-          ]
+          "unacceptable": ["$s_N=1-1/(N+2)$ after the final uncanceled term."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Concludes convergence to 1.",
         "scoringNotes": {
-          "acceptable": [
-            "$1/(N+1)\\to0$, leaving sum 1."
-          ],
-          "unacceptable": [
-            "The limit is 2."
-          ]
+          "acceptable": ["$1/(N+1)\\to0$, leaving sum 1."],
+          "unacceptable": ["The limit is 2."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the partial sums approach 1.",
+        "criterion": "(c) Finds the gap between the sum and $s_{4}$ as $1/5$.",
         "scoringNotes": {
           "acceptable": [
-            "As $N$ grows, the uncanceled remainder $1/(N+1)$ shrinks to zero."
+            "Since $s_{4}=4/5$ and the sum is 1, the gap is $1/5$."
           ],
-          "unacceptable": [
-            "The partial sums approach $1/2$."
-          ]
+          "unacceptable": ["$s_4=5/6$, so the gap is $1/6$."]
         }
       }
     ],

@@ -35,27 +35,27 @@
     "id": "calculus-bc-8.9-q02",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "The region under $y=\\sqrt{x}$ from $x=0$ to $x=4$ rotates about the x-axis. What volume does the resulting solid have?",
+    "stem": "The region under $y=\\sqrt{x}$ from $x=0$ to $x=4$ is rotated about the $x$-axis. What volume does the solid have?",
     "options": [
       {
         "key": "A",
         "text": "$8$",
-        "rationale": "Not quite: Integrating the squared radius gives 8 before multiplying by $\\pi$; this drops the disk-area factor $\\pi$."
+        "rationale": "Not quite: This computes the integral of the squared radius but omits the factor $\\pi$ in disk area."
       },
       {
         "key": "B",
         "text": "$16\\pi$",
-        "rationale": "Not quite: The terminal disk area describes one cross section; multiplying it by the length treats every disk as equally large."
+        "rationale": "Not quite: This treats every cross section as having the terminal radius 2."
       },
       {
         "key": "C",
         "text": "$16\\pi/3$",
-        "rationale": "Not quite: This integrates the radius $\\sqrt{x}$ instead of its square."
+        "rationale": "Not quite: This integrates $\\sqrt{x}$ as the radius instead of using its square for disk area."
       },
       {
         "key": "D",
         "text": "$8\\pi$",
-        "rationale": "Correct: The disc radius squared is $x$, so $V=\\pi\\int_0^4x dx=8\\pi$."
+        "rationale": "Correct: The disk radius squared is $x$, so $V=\\pi\\int_0^4x\\,dx=8\\pi$."
       }
     ],
     "answer": "D",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-8.9-q03",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "The rectangle bounded by $x=0$, $x=3$, the x-axis, and $y=2$ rotates about the x-axis. What total volume does this rotation produce for the region?",
+    "stem": "A solid is formed by rotating the region under $y=x$ for $0\\le x\\le3$ about the $x$-axis. What volume does this rotation sweep out?",
     "options": [
       {
         "key": "A",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: This reports one disc area and omits the length 3."
+        "text": "$9\\pi/2$ cubic units",
+        "rationale": "Not quite: Integrating the radius $x$ instead of its square gives $\\pi\\int_0^3x\\,dx=9\\pi/2$."
       },
       {
         "key": "B",
-        "text": "$6\\pi$",
-        "rationale": "Not quite: Halving each disk area gives half the solid volume; a disk of radius 2 has area $4\\pi$."
+        "text": "$9$ cubic units",
+        "rationale": "Not quite: This evaluates $\\int_0^3x^2dx=9$ but omits the factor $\\pi$ from the disk area."
       },
       {
         "key": "C",
-        "text": "$12\\pi$",
-        "rationale": "Correct: Radius is constantly 2, so $V=\\pi(2)^2(3)=12\\pi$."
+        "text": "$9\\pi$ cubic units",
+        "rationale": "Correct: Each disk has radius $x$, so $V=\\pi\\int_0^3x^2dx=\\pi(27/3)=9\\pi$."
       },
       {
         "key": "D",
-        "text": "$18\\pi$",
-        "rationale": "Not quite: This confuses radius 3 with radius 2."
+        "text": "$27\\pi$ cubic units",
+        "rationale": "Not quite: Holding the endpoint radius 3 constant over length 3 gives a cylinder, $\\pi(3)^2(3)=27\\pi$."
       }
     ],
     "answer": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-8.9-q04",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "The region under $y=2x$ on $0\\le x\\le1$ rotates about the x-axis. Compute its volume.",
+    "stem": "What volume is generated when the region under $y=2x$ from $x=0$ to $x=1$ is revolved about the $x$-axis?",
     "options": [
       {
         "key": "A",
@@ -168,25 +168,25 @@
       {
         "key": "A",
         "text": "$8\\pi$",
-        "rationale": "Not quite: Holding the initial radius 2 across the full length 2 gives a cylinder of volume $\\pi(2)^2(2)=8\\pi$."
+        "rationale": "Not quite: Holding the maximum radius 2 constant across length 2 gives a cylinder volume, not the cone-shaped solid."
       },
       {
         "key": "B",
         "text": "$8\\pi/3$",
-        "rationale": "Not quite: This halves the correct integral."
+        "rationale": "Correct: Disk area is $\\pi x^2$, so $V=\\pi\\int_0^2x^2dx=8\\pi/3$."
       },
       {
         "key": "C",
-        "text": "$16\\pi^2/3$",
-        "rationale": "Not quite: Multiplying the correct disk volume $16\\pi/3$ by an extra $\\pi$ gives $16\\pi^2/3$."
+        "text": "$8\\pi^2/3$",
+        "rationale": "Not quite: An extra factor of $\\pi$ after the disk integral gives $\\pi(8\\pi/3)=8\\pi^2/3$."
       },
       {
         "key": "D",
         "text": "$16\\pi/3$",
-        "rationale": "Correct: The primitive of $\\pi(4-x^2)$ is $\\pi(4x-x^3/3)$; between 0 and 2 the change is $16\\pi/3$."
+        "rationale": "Not quite: This integrates $4-x^2$ as though the radius were $\\sqrt{4-x^2}$; here the radius is $x$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.9-q07",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "The rectangle $0\\le x\\le2$, $0\\le y\\le1$ rotates about the y-axis. Using horizontal discs, what volume results?",
+    "stem": "The region between $y=x^2$ and $y=2$ for $0\\le x\\le1$ is rotated about the $x$-axis. What is the volume of the resulting solid?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: Using radius 1 and mistakenly treating the x-width 2 as the cylinder height gives $\\pi(1)^2(2)=2\\pi$."
+        "text": "$43\\pi/15$",
+        "rationale": "Not quite: Squaring the difference of the radii gives $\\pi\\int_0^1(2-x^2)^2dx=43\\pi/15$ instead of subtracting the squares."
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Correct: At height $y$, the disc radius is 2; volume is $\\pi(2)^2(1)=4\\pi$."
+        "text": "$19\\pi/5$",
+        "rationale": "Correct: The washers have outer radius 2 and inner radius $x^2$, so $V=\\pi\\int_0^1(4-x^4)dx=\\pi(4-1/5)=19\\pi/5$."
       },
       {
         "key": "C",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This doubles the interval height."
+        "text": "$4\\pi$",
+        "rationale": "Not quite: Using only the outer radius 2 ignores the hole, giving $\\pi\\int_0^1 4\\,dx=4\\pi$."
       },
       {
         "key": "D",
-        "text": "$\\pi$",
-        "rationale": "Not quite: This squares half the correct radius."
+        "text": "$21\\pi/5$",
+        "rationale": "Not quite: Adding the inner disk, $\\pi\\int_0^1(4+x^4)dx$, instead of subtracting it gives $21\\pi/5$."
       }
     ],
     "answer": "B",
@@ -227,22 +227,22 @@
     "id": "calculus-bc-8.9-q08",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "The region under $y=x^2$ on $0\\le x\\le1$ rotates about the x-axis. What volume does the resulting solid have?",
+    "stem": "The region under $y=x^2$ for $0\\le x\\le1$ is rotated about the $x$-axis. What is the volume of the solid generated by this rotation?",
     "options": [
       {
         "key": "A",
         "text": "$\\pi/4$",
-        "rationale": "Not quite: The antiderivative of $x^4$ divides by $5$; using a different denominator does not integrate the power correctly."
+        "rationale": "Not quite: This uses an antiderivative denominator of 4 instead of 5 for $x^4$."
       },
       {
         "key": "B",
         "text": "$\\pi$",
-        "rationale": "Not quite: This treats the endpoint radius as constant."
+        "rationale": "Not quite: This treats the endpoint radius 1 as constant, giving $\\pi(1)^2(1)$."
       },
       {
         "key": "C",
         "text": "$\\pi/5$",
-        "rationale": "Correct: Integrate $\\pi(x^2)^2=\\pi x^4$ to get $\\pi/5$."
+        "rationale": "Correct: Disk area is $\\pi(x^2)^2=\\pi x^4$, and $\\pi\\int_0^1x^4dx=\\pi/5$."
       },
       {
         "key": "D",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-8.9-q09",
     "topicId": "8.9",
     "kind": "frq",
-    "stem": "(a) The region under $y=x+2$ for $0\\le x\\le2$ is revolved about the x-axis. Find the volume. (b) Find the volume if the region instead lies under $y=\\sqrt{x+2}$. (c) Explain why the two integrands differ.",
+    "stem": "The region under $y=x+2$ on $0\\le x\\le2$ is revolved about the $x$-axis. (a) Find its volume. (b) Find the volume if the upper curve is instead $y=\\sqrt{x+2}$. (c) Explain how the two disk integrands differ and which solid has the larger volume.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Uses radius $x+2$ for the first rotation.",
         "scoringNotes": {
           "acceptable": [
-            "The first solid has radius $x+2$ at each position."
+            "At each $x$, the disk radius is the vertical distance $x+2$ from the axis."
           ],
           "unacceptable": [
-            "The first solid has radius $x+3$."
+            "The radius is the constant 2, the height of the curve at $x=0$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(a) Evaluates $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "The radial square integrates to $56/3$, giving a volume of $56\\pi/3$ cubic units."
+            "Expanding and integrating, $\\pi\\left[(x+2)^3/3\\right]_0^2=\\pi(64-8)/3=56\\pi/3$."
           ],
           "unacceptable": [
-            "Using the starting radius 2 for the full length gives $8\\pi$ cubic units."
+            "The volume of the first solid is $56/3$."
           ]
         }
       },
@@ -290,22 +290,22 @@
         "criterion": "(b) Squares the modified radius to use $x+2$ in the disk integral and obtains $6\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "For the second curve, squaring radius $\\sqrt{x+2}$ gives $r^2=x+2$."
+            "For the second curve, squaring radius $\\sqrt{x+2}$ gives $r^2=x+2$, and $\\pi\\int_0^2(x+2)dx=6\\pi$."
           ],
           "unacceptable": [
-            "$r^2=x+3$."
+            "The volume of the second solid is $\\pi\\int_0^2\\sqrt{x+2}\\,dx$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the two volume integrands differ because the second curve's squared radius is $x+2$.",
+        "criterion": "(c) Explains that the integrands differ, $(x+2)^2$ versus $x+2$, and concludes the first solid is larger.",
         "scoringNotes": {
           "acceptable": [
-            "The first solid has area factor $(x+2)^2$ in each disk, while the modified radius gives area factor $x+2$."
+            "The first solid has area factor $(x+2)^2$ and the second has $x+2$; since $x+2\\ge2>1$ on the interval, squaring makes the first bigger, so $56\\pi/3>6\\pi$."
           ],
           "unacceptable": [
-            "The second volume is $7\\pi$."
+            "Both disk integrands are $(x+2)^2$ because only the upper curve changes."
           ]
         }
       }
@@ -317,17 +317,17 @@
     "id": "calculus-bc-8.9-q10",
     "topicId": "8.9",
     "kind": "frq",
-    "stem": "(a) The region bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$ rotates about the x-axis. Find its volume. (b) Find the volume after replacing the top curve by $y=\\sqrt{2-x}$. (c) Explain the relationship.",
+    "stem": "The region bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$ is revolved about the $x$-axis. (a) Find the volume. (b) Find the volume when the upper curve is replaced by $y=\\sqrt{2-x}$. (c) Explain how the two volume integrands are related.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Sets up the first disc integral with radius $2-x$.",
+        "criterion": "(a) Sets up the first disk integral with radius $2-x$.",
         "scoringNotes": {
           "acceptable": [
             "The first disk radius is the vertical height $2-x$."
           ],
           "unacceptable": [
-            "The radius is $3-x$."
+            "The radius is $x$, the horizontal distance from the $y$-axis."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The squared-radius integral is $8/3$; multiplying by $\\pi$ gives $8\\pi/3$ cubic units."
           ],
           "unacceptable": [
-            "The volume is $2\\pi$."
+            "Forgetting to square the radius, $\\pi\\int_0^2(2-x)\\,dx$, gives $2\\pi$ for the first solid."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Squares the modified radius $\\sqrt{2-x}$ to obtain the disk integral and volume $2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "Each cross section has area $\\pi(2-x)$; adding these slices from 0 to 2 gives $2\\pi$."
+            "With radius $\\sqrt{2-x}$, the slice area is $\\pi(2-x)$, whose integral is $2\\pi$."
           ],
           "unacceptable": [
-            "The modified volume is $3\\pi$."
+            "Squaring the modified radius again gives $\\pi\\int_0^2(2-x)^2dx=8\\pi/3$."
           ]
         }
       },
@@ -375,27 +375,27 @@
     "id": "calculus-bc-8.9-q11",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "Compute the volume swept out by the stated line segment.",
+    "stem": "The engineer models the mold's radius with $r(x)=1+x$ for $0\\le x\\le1$. Using this model, what is the volume, in cubic units, of the mold?",
     "options": [
       {
         "key": "A",
         "text": "$4\\pi/3$",
-        "rationale": "Not quite: Expanding $(1+x)^2$ as $1+x^2$ drops the $2x$ term, so $\\pi\\int_0^1(1+x^2)dx=4\\pi/3$."
+        "rationale": "Not quite: Expanding $(1+x)^2$ as $1+x^2$ drops the $2x$ term, giving $4\\pi/3$."
       },
       {
         "key": "B",
         "text": "$7\\pi/3$",
-        "rationale": "Correct: Rotating y=1+x gives pi times the integral of (1+x)^2, or 7pi/3."
+        "rationale": "Correct: The disk volume is $\\pi\\int_0^1(1+x)^2dx=\\pi(7/3)=7\\pi/3$."
       },
       {
         "key": "C",
         "text": "$4\\pi$",
-        "rationale": "Not quite: Holding the endpoint radius $2$ across the full unit length gives a cylinder of volume $\\pi(2)^2(1)=4\\pi$."
+        "rationale": "Not quite: Holding the endpoint radius 2 over the full unit interval gives a cylinder volume."
       },
       {
         "key": "D",
         "text": "$3\\pi/2$",
-        "rationale": "Not quite: Integrating the radius rather than the disk area gives $\\pi\\int_0^1(1+x)dx=3\\pi/2$."
+        "rationale": "Not quite: Integrating the radius rather than its square gives $\\pi\\int_0^1(1+x)dx=3\\pi/2$."
       }
     ],
     "answer": "B",
@@ -408,7 +408,7 @@
     "id": "calculus-bc-8.9-q12",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "How much space does the rotated triangular region occupy?",
+    "stem": "What volume is generated by revolving the triangle bounded by $y=x$, the $x$-axis, $x=0$, and $x=2$ about the $x$-axis?",
     "options": [
       {
         "key": "A",
@@ -428,13 +428,12 @@
       {
         "key": "D",
         "text": "$16\\pi/3$",
-        "rationale": "Not quite: This doubles the disk integral by counting both sides of the axis."
+        "rationale": "Not quite: Doubling the disk integral gives $2\\pi\\int_0^2x^2dx=16\\pi/3$, but the region generates only one solid."
       }
     ],
     "answer": "B",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "none",
-    "stimulusId": "calculus-bc-s84"
+    "calculator": "none"
   }
 ]

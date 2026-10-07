@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.6-q01",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "A particle has $x(t)=3t$, $y(t)=4t$ for $0\\le t\\le2$. Find its speed.",
+    "stem": "A particle follows $x(t)=3t$ and $y(t)=4t$ for $0\\le t\\le2$. What is the magnitude of its velocity?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.6-q02",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=2t$, find acceleration at t=1. Position coordinates and time use consistent units.",
+    "stem": "For $x=t^2$, $y=2t$, what is the acceleration at t=1?",
     "options": [
       {
         "key": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-9.6-q03",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "A particle has velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ from t=0 to 2. Find displacement.",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ from $t=0$ to $t=2$. What is its displacement vector over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "$\\langle4,9\\rangle$",
-        "rationale": "Not quite: Using t=3 as upper limit gives $\\langle4,9\\rangle$."
+        "text": "$\\langle8,6\\rangle$",
+        "rationale": "Not quite: Antidifferentiating $2t$ as $2t^2$ instead of $t^2$ gives 8 for the horizontal component."
       },
       {
         "key": "B",
         "text": "$\\langle4,6\\rangle$",
-        "rationale": "Correct: Integrate each velocity component over the interval."
+        "rationale": "Correct: $\\int_0^2 2t\\,dt=\\left[t^2\\right]_0^2=4$ and $\\int_0^2 3\\,dt=\\left[3t\\right]_0^2=6$."
       },
       {
         "key": "C",
         "text": "$\\langle4,3\\rangle$",
-        "rationale": "Not quite: Using endpoint velocity rather than integrated vertical rate gives $\\langle4,3\\rangle$."
+        "rationale": "Not quite: Using the vertical velocity 3 as the vertical displacement skips the integration over the 2-second interval."
       },
       {
         "key": "D",
         "text": "$\\langle2,6\\rangle$",
-        "rationale": "Not quite: Using $t$ instead of $t^2$ as an antiderivative of $2t$ gives change $2$; the correct endpoint evaluation $[t^2]_0^2$ is $4$."
+        "rationale": "Not quite: Using $t$ instead of $t^2$ as an antiderivative of $2t$ gives 2; the correct evaluation $\\left[t^2\\right]_0^2$ is 4."
       }
     ],
     "answer": "B",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.6-q04",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "For $x=t$, $y=t^2$ on $0\\le t\\le1$, find speed at t=1. Position coordinates and time use consistent units.",
+    "stem": "For $x=t$, $y=t^2$ on $0\\le t\\le1$, what is the speed at t=1?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.6-q06",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "For $x=2\\cos t$, $y=2\\sin t$, find acceleration at t=0. Position coordinates and time use consistent units.",
+    "stem": "For $x=2\\cos t$, $y=2\\sin t$, what is the acceleration at t=0?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-9.6-q07",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "Velocity is $\\langle1,t\\rangle$ for $0\\le t\\le2$. Find displacement.",
+    "stem": "A particle has velocity $\\langle1,t\\rangle$ for $0\\le t\\le2$. What displacement vector does it have over the interval?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.6-q08",
     "topicId": "9.6",
     "kind": "mcq",
-    "stem": "A particle has $x=t^2$, $y=t^2$ for $0\\le t\\le1$. Find distance traveled.",
+    "stem": "A particle has $x=t^2$, $y=t^2$ for $0\\le t\\le1$. What is the distance traveled?",
     "options": [
       {
         "key": "A",
@@ -259,53 +259,65 @@
     "id": "calculus-bc-9.6-q09",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "(a) A particle moves with $x(t)=t^2$, $y(t)=t^3$ from t=0 to t=2. Find velocity and acceleration at t=1. (b) Find speed at t=1. (c) Set up distance traveled from 0 to 2.",
+    "stem": "(a) A particle moves with $x(t)=t^2$ and $y(t)=t^3$ for $0\\le t\\le2$. Find its velocity vector and its acceleration vector at $t=1$. (b) Find its speed at $t=1$ and decide whether the speed is increasing or decreasing at that time. (c) Set up an integral for the distance traveled from $t=0$ to $t=2$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates to velocity $\\langle2t,3t^2\\rangle$.",
+        "criterion": "(a) Finds the velocity vector $\\langle2t,3t^2\\rangle$, which is $\\langle2,3\\rangle$ at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "$x\\prime=2t$ and $y\\prime=3t^2$, so $v=\\langle2t,3t^2\\rangle$."
+            "$x'=2t$ and $y'=3t^2$, so $\\mathbf v(1)=\\langle2,3\\rangle$."
           ],
           "unacceptable": [
-            "$y'=3t^3$."
+            "The y-velocity is $3t^3$, giving $\\mathbf v(1)=\\langle2,1\\rangle$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Finds acceleration $\\langle2,6t\\rangle$.",
+        "criterion": "(a) Evaluates acceleration at $t=1$ as $\\langle2,6\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating again gives $a=\\langle2,6t\\rangle$."
+            "Differentiating the velocity gives $\\langle2,6t\\rangle$, which is $\\langle2,6\\rangle$ at $t=1$."
           ],
           "unacceptable": [
-            "$a_y=7t$."
+            "The acceleration at $t=1$ is $\\langle2,3\\rangle$ because the y-velocity is not differentiated."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates velocity and speed $\\sqrt{13}$ at t=1.",
+        "criterion": "(b) Computes speed at $t=1$ as $\\sqrt{13}$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=1, $v=\\langle2,3\\rangle$ and speed $\\sqrt{13}$."
+            "The velocity at $t=1$ is $\\langle2,3\\rangle$, whose magnitude is $\\sqrt{13}$."
           ],
           "unacceptable": [
-            "$|v(1)|=\\sqrt{2^2+3^2}=\\sqrt{14}$."
+            "Adding the components gives speed 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets distance integral to $\\int_0^2\\sqrt{4t^2+9t^4}dt$.",
+        "criterion": "(b) Concludes the speed is increasing because $\\mathbf v\\cdot\\mathbf a=22>0$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating speed gives $\\int_0^2\\sqrt{(2t)^2+(3t^2)^2}dt=\\int_0^2\\sqrt{4t^2+9t^4}dt$."
+            "Since $\\langle2,3\\rangle\\cdot\\langle2,6\\rangle=22$ is positive, the particle is speeding up."
           ],
           "unacceptable": [
-            "$D=\\int_0^2\\sqrt{4t^2+9t^5}\\,dt$."
+            "The speed is increasing because the acceleration is nonzero."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Sets distance integral to $\\int_0^2\\sqrt{4t^2+9t^4}\\,dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating speed gives $\\int_0^2\\sqrt{(2t)^2+(3t^2)^2}\\,dt$."
+          ],
+          "unacceptable": [
+            "The distance is $D=\\int_0^2\\sqrt{4t^2+9t^5}\\,dt$."
           ]
         }
       }
@@ -317,17 +329,17 @@
     "id": "calculus-bc-9.6-q10",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "(a) A particle has velocity $\\mathbf v(t)=\\langle2t,1-t\\rangle$ on $0\\le t\\le2$. Find displacement. (b) Find distance integral. (c) Explain why these quantities differ and how acceleration reflects the changing velocity.",
+    "stem": "(a) A particle has velocity $\\mathbf v(t)=\\langle2t,1-t\\rangle$ on $0\\le t\\le2$. Find its displacement. (b) Set up an integral for the distance it travels. (c) Explain why the distance traveled differs from the magnitude of the displacement.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Integrates components to displacement $\\langle4,0\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Component integrals give $\\int_0^2 2t dt=4$ and $\\int_0^2(1-t)dt=0$, hence displacement $(4,0)$."
+            "Integrating $2t$ and $1-t$ from 0 to 2 gives displacement $\\langle4,0\\rangle$."
           ],
           "unacceptable": [
-            "$\\Delta y=1$."
+            "The vertical displacement is 2 because the second velocity component starts at 1 and ends at -1."
           ]
         }
       },
@@ -339,7 +351,7 @@
             "Speed is $\\sqrt{(2t)^2+(1-t)^2}$, so distance is its integral from 0 to 2."
           ],
           "unacceptable": [
-            "$|v|=\\sqrt{(2t)^2+(1-t)^3}$."
+            "The speed is $2t+(1-t)$ because the component speeds add."
           ]
         }
       },
@@ -351,19 +363,19 @@
             "Displacement is the net vector $(4,0)$; path length adds the norm of velocity at every instant."
           ],
           "unacceptable": [
-            "The signed vertical change cancels the horizontal distance."
+            "The displacement is 4 units because the vertical component contributes no distance."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Computes acceleration $\\langle2,-1\\rangle$ or otherwise correctly interprets changing velocity.",
+        "criterion": "(c) Notes that $v_y=1-t$ changes sign at $t=1$, so the path turns back vertically and is longer than the straight segment.",
         "scoringNotes": {
           "acceptable": [
-            "$a(t)=v\\prime(t)=\\langle2,-1\\rangle$."
+            "The vertical velocity is positive until $t=1$ and negative after, so the particle rises and returns, and its path is longer than the net displacement."
           ],
           "unacceptable": [
-            "$a=\\langle2,0\\rangle$."
+            "The displacement is 4 units, so the distance is also 4."
           ]
         }
       }
@@ -375,53 +387,113 @@
     "id": "calculus-bc-9.6-q12",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "A drone moves in the plane with velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ meters per second for $0\\le t\\le2$, starting at $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. The coordinates are measured east and north from a fixed landing pad. (a) Integrate each component to find the position vector. (b) Find its exact position at $t=2$. (c) Find its speed at $t=1$. (d) Set up the total-distance integral on $[0,2]$ and explain why displacement magnitude is not the distance.",
+    "stem": "A drone moves in the plane with velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ meters per second for $0\\le t\\le2$, starting at $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. The coordinates are measured east and north from a fixed landing pad. (a) Integrate each component to find the position vector. (b) Find its exact position at $t=2$. (c) Find its velocity vector and its speed at $t=1$. (d) Set up the total-distance integral on $[0,2]$ and explain why displacement magnitude is not the distance.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives $\\mathbf r(t)=\\langle1+t^2,-1+3t\\rangle$.",
+        "points": 1,
+        "criterion": "(a) Gives the x-coordinate $1+t^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating and applying $r(0)=(1,-1)$ gives $r(t)=\\langle1+t^2,-1+3t\\rangle$."
+            "Integrating $2t$ gives $t^2+C_x$, and the initial x-coordinate makes $C_x=1$."
           ],
           "unacceptable": [
-            "$x(t)=1+2t$."
+            "The x-coordinate is $2t+1$, keeping velocity as position."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Evaluates $\\mathbf r(2)=\\langle5,5\\rangle$ meters.",
+        "points": 1,
+        "criterion": "(a) Gives the y-coordinate $-1+3t$.",
         "scoringNotes": {
           "acceptable": [
-            "At two seconds, the coordinates are $(1+4,-1+6)=(5,5)$ m."
+            "Integrating the constant northward velocity gives $3t+C_y$ with $C_y=-1$."
           ],
           "unacceptable": [
-            "At two seconds, the drone is at $(4,5)$ m."
+            "The y-coordinate is $-1+3t^2/2$ because the constant velocity is integrated as a changing one."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Computes speed $\\sqrt{(2)^2+3^2}=\\sqrt{13}$ meters per second.",
+        "points": 1,
+        "criterion": "(b) Gives the x-coordinate 5 at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=1 velocity is $(2,3)$ m/s, whose norm is $\\sqrt{13}$ m/s."
+            "Substitution gives $1+2^2=5$ meters east."
           ],
           "unacceptable": [
-            "$|v(1)|=2+3=5$ m/s."
+            "The x-coordinate at $t=2$ is 4 because the constant of integration is ignored."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Sets up $\\int_0^2\\sqrt{4t^2+9}\\,dt$ and explains that it accumulates path length.",
+        "points": 1,
+        "criterion": "(b) Gives the y-coordinate 5 at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^2\\sqrt{4t^2+9}dt$ accumulates speed along the path; the endpoint vector measures only the chord."
+            "Substitution gives $-1+3(2)=5$ meters north."
           ],
           "unacceptable": [
-            "$D=\\int_0^2\\sqrt{4t^2-9}\\,dt$."
+            "The y-coordinate at $t=2$ is 6 because the constant of integration is ignored."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds velocity $\\langle2,3\\rangle$ at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $t=1$, velocity is $\\langle2,3\\rangle$ meters per second."
+          ],
+          "unacceptable": [
+            "At $t=1$, velocity is $\\langle1,3\\rangle$ meters per second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Computes speed $\\sqrt{13}$ meters per second.",
+        "scoringNotes": {
+          "acceptable": [
+            "The speed is the vector norm $\\sqrt{2^2+3^2}=\\sqrt{13}$ m/s."
+          ],
+          "unacceptable": [
+            "The speed is $2+3=5$ m/s."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Sets up $\\int_0^2\\sqrt{4t^2+9}\\,dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The distance integral is $\\int_0^2\\sqrt{(2t)^2+3^2}\\,dt$."
+          ],
+          "unacceptable": [
+            "The distance integral is $\\int_0^2(2t+3)\\,dt$, adding the components."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the integral as accumulated path length.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating speed over time adds the lengths of the small path segments."
+          ],
+          "unacceptable": [
+            "Integrating speed over time gives the final position vector."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Distinguishes total distance from displacement magnitude.",
+        "scoringNotes": {
+          "acceptable": [
+            "The curved path can be longer than the straight-line displacement between its endpoints."
+          ],
+          "unacceptable": [
+            "The distance is the straight-line displacement from the start to the finish."
           ]
         }
       }

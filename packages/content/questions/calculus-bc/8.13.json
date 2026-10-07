@@ -3,31 +3,31 @@
     "id": "calculus-bc-8.13-q01",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For y=3x+1 on $0\\le x\\le2,$ find arc length. Assume the curve is smooth throughout the stated interval.",
+    "stem": "A cable hangs along the curve $y=\\frac{2}{3}x^{3/2}$ for $0\\le x\\le3$, with $x$ and $y$ in meters. What is the length of the cable?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\sqrt3$",
-        "rationale": "Not quite: A line with slope $\\sqrt2$ has length $2\\sqrt3$ on this interval; the stated slope 3 gives $2\\sqrt{10}$."
+        "text": "$\\frac{16}{3}$",
+        "rationale": "Not quite: This is $\\frac{2}{3}(1+3)^{3/2}$; it omits subtracting the lower-limit value $\\frac{2}{3}(1)^{3/2}$."
       },
       {
         "key": "B",
-        "text": "$2\\sqrt10$",
-        "rationale": "Correct: The integrand is $\\sqrt{1+3^2}=\\sqrt{10}$ over an interval of length 2, giving $2\\sqrt{10}$."
+        "text": "$\\frac{14}{3}$",
+        "rationale": "Correct: $y'=\\sqrt{x}$, so $L=\\int_0^3\\sqrt{1+x}\\,dx=\\frac{2}{3}\\left[(1+x)^{3/2}\\right]_0^3=\\frac{2}{3}(8-1)=\\frac{14}{3}$."
       },
       {
         "key": "C",
-        "text": "6",
-        "rationale": "Not quite: The vertical displacement is $y(2)-y(0)=6$; the line also spans 2 horizontal units, so its length is $2\\sqrt{10}$."
+        "text": "$7$",
+        "rationale": "Not quite: This is $(1+x)^{3/2}$ evaluated from 0 to 3; it omits the antiderivative factor $\\frac{2}{3}$."
       },
       {
         "key": "D",
-        "text": "$4\\sqrt10$",
-        "rationale": "Not quite: Doubling the interval length from 2 to 4 while keeping integrand $\\sqrt{10}$ gives $4\\sqrt{10}$."
+        "text": "$2\\sqrt{3}$",
+        "rationale": "Not quite: This integrates $y'=\\sqrt{x}$ alone, $\\int_0^3\\sqrt{x}\\,dx$, instead of $\\sqrt{1+(y')^2}$."
       }
     ],
     "answer": "B",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -35,31 +35,31 @@
     "id": "calculus-bc-8.13-q02",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For y=4x on $0\\le x\\le1,$ find arc length. Assume the curve is smooth throughout the stated interval.",
+    "stem": "What is the length of the curve $y=\\frac{x^2}{4}-\\frac{1}{2}\\ln x$ from $x=1$ to $x=e$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sqrt5$",
-        "rationale": "Not quite: A slope of 2 gives constant speed $\\sqrt5$ over unit width; the stated slope 4 gives length $\\sqrt{17}$."
+        "text": "$\\frac{e^2-1}{4}$",
+        "rationale": "Not quite: This is the contribution of $x/2$ alone; it leaves out the $\\frac{1}{2x}$ term, which adds $\\frac{1}{2}$."
       },
       {
         "key": "B",
-        "text": "17",
-        "rationale": "Not quite: Dropping the square root leaves $1+4^2=17$ as the integrand; the arc-length integrand is $\\sqrt{17}$, so length is $\\sqrt{17}$."
+        "text": "$\\frac{e^2-3}{4}$",
+        "rationale": "Not quite: This integrates $y'=\\frac{x}{2}-\\frac{1}{2x}$ itself instead of $\\sqrt{1+(y')^2}$."
       },
       {
         "key": "C",
-        "text": "$\\sqrt17$",
-        "rationale": "Correct: Constant integrand $\\sqrt{1+16}=\\sqrt17$ over unit length."
+        "text": "$\\frac{e^2+1}{4}$",
+        "rationale": "Correct: $1+(y')^2=\\left(\\frac{x}{2}+\\frac{1}{2x}\\right)^2$, so $L=\\int_1^e\\left(\\frac{x}{2}+\\frac{1}{2x}\\right)dx=\\frac{e^2-1}{4}+\\frac{1}{2}=\\frac{e^2+1}{4}$."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: The vertical displacement is 4; the slanted segment is longer, with length $\\sqrt{17}$."
+        "text": "$\\frac{e^2}{2}$",
+        "rationale": "Not quite: This antidifferentiates $\\frac{x}{2}$ as $\\frac{x^2}{2}$, giving $\\frac{e^2-1}{2}+\\frac{1}{2}$."
       }
     ],
     "answer": "C",
-    "difficulty": 1,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -67,27 +67,27 @@
     "id": "calculus-bc-8.13-q03",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For $y=x^{2}/2$ on $0\\le x\\le1,$ which integral is its length? Assume the curve is smooth throughout the stated interval.",
+    "stem": "The graph is $y=x^2/2$ on $0\\le x\\le1$. Which integral gives its arc length?",
     "options": [
       {
         "key": "A",
-        "text": "$\\int_{0}^{1}\\sqrt{1+x^{4}}dx$",
-        "rationale": "Not quite: Squares the function rather than its derivative."
+        "text": "$\\int_0^1\\sqrt{1+x^4/4}\\,dx$",
+        "rationale": "Not quite: Using the function value $y=x^2/2$ in place of slope gives $\\sqrt{1+y^2}=\\sqrt{1+x^4/4}$."
       },
       {
         "key": "B",
-        "text": "$\\int_{0}^{1}(1+x^{2})dx$",
-        "rationale": "Not quite: Dropping the square root makes the integrand $1+x^2$, whose integral is $4/3$; arc length uses $\\int_0^1\\sqrt{1+x^2}\\,dx$."
+        "text": "$\\int_0^1(1+x^2)\\,dx$",
+        "rationale": "Not quite: This omits the square root required by the arc-length element."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{1}\\sqrt{1+x}dx$",
-        "rationale": "Not quite: Replacing $(y\\prime)^2=x^2$ with $x$ gives integrand $\\sqrt{1+x}$; the derivative must be squared."
+        "text": "$\\int_0^1\\sqrt{1+x}\\,dx$",
+        "rationale": "Not quite: Squaring the derivative $x$ produces $x^2$, not $x$."
       },
       {
         "key": "D",
-        "text": "$\\int_{0}^{1}\\sqrt{1+x^{2}} dx$",
-        "rationale": "Correct: Derivative is x, so the arc integrand is $\\sqrt{1+x^{2}}.$"
+        "text": "$\\int_0^1\\sqrt{1+x^2}\\,dx$",
+        "rationale": "Correct: Since $y'=x$, the arc-length element is $\\sqrt{1+(y')^2}=\\sqrt{1+x^2}$."
       }
     ],
     "answer": "D",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.13-q04",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "A particle has x=3t, y=4t for $0\\le t\\le2.$ Find distance traveled.",
+    "stem": "A particle follows $x=3t$, $y=4t$ for $0\\le t\\le2$. How far does it travel?",
     "options": [
       {
         "key": "A",
-        "text": "10",
-        "rationale": "Correct: Speed is $\\sqrt{9+16}=5;$ times 2 gives 10."
+        "text": "The particle travels $10$ units.",
+        "rationale": "Correct: The constant speed is $\\sqrt{3^2+4^2}=5$, and over two time units the distance is 10."
       },
       {
         "key": "B",
-        "text": "14",
-        "rationale": "Not quite: Adding component speeds gives $(3+4)(2)=14$; speed is $\\sqrt{3^2+4^2}=5$, so distance is $10$."
+        "text": "The particle travels $14$ units.",
+        "rationale": "Not quite: Adding component speeds gives $(3+4)(2)=14$; path length uses the speed magnitude."
       },
       {
         "key": "C",
-        "text": "7",
-        "rationale": "Not quite: Adding component speeds gives $3+4=7$ per second; distance over 2 seconds uses speed $\\sqrt{3^2+4^2}=5$ and equals 10."
+        "text": "The particle travels $7$ units.",
+        "rationale": "Not quite: The sum of component speeds is 7, but the velocity magnitude is 5 per time unit."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Not quite: The speed is 5 units per second; omitting the two-second duration reports speed 5 instead of distance 10."
+        "text": "The particle travels $5$ units.",
+        "rationale": "Not quite: This is the speed; multiplying by the two-unit time interval gives distance 10."
       }
     ],
     "answer": "A",
@@ -131,26 +131,26 @@
     "id": "calculus-bc-8.13-q05",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For $y=x^(3/2)$ on $0\\le x\\le4,$ set up arc length. Assume the curve is smooth throughout the stated interval.",
+    "stem": "The curve is $y=x^{3/2}$ on $0\\le x\\le4$. Which integral gives its arc length?",
     "options": [
       {
         "key": "A",
-        "text": "$\\int_{0}^{4}(1+9x/4)dx$",
+        "text": "$\\int_0^4(1+9x/4)\\,dx$",
         "rationale": "Not quite: Removing the square root makes the proposed integral $\\int_0^4(1+9x/4)\\,dx$, which evaluates to 22; arc length needs the square-root integrand."
       },
       {
         "key": "B",
-        "text": "$\\int_{0}^{4}\\sqrt{1+x^{3}}dx$",
+        "text": "$\\int_0^4\\sqrt{1+x^3}\\,dx$",
         "rationale": "Not quite: Squares the original function."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{4}\\sqrt{1+9x/4} dx$",
+        "text": "$\\int_0^4\\sqrt{1+9x/4}\\,dx$",
         "rationale": "Correct: Derivative is $3\\sqrt{x}/2,$ whose square is 9x/4."
       },
       {
         "key": "D",
-        "text": "$\\int_{0}^{4}\\sqrt{1+3\\sqrt{x}/2}dx$",
+        "text": "$\\int_0^4\\sqrt{1+3\\sqrt{x}/2}\\,dx$",
         "rationale": "Not quite: Does not square the derivative."
       }
     ],
@@ -163,27 +163,27 @@
     "id": "calculus-bc-8.13-q06",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "A smooth graph has derivative 0 on $1\\le x\\le5.$ Find its arc length.",
+    "stem": "A taut cable rises at a constant rate $dy/dx=3/4$ over a horizontal span from $x=1$ to $x=5$. What is the cable length?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: Integrand is 1, so length equals $5-1.$"
+        "text": "$5$",
+        "rationale": "Correct: $L=\\int_1^5\\sqrt{1+(3/4)^2}\\,dx=(5/4)(4)=5$."
       },
       {
         "key": "B",
-        "text": "$\\sqrt5$",
-        "rationale": "Not quite: Adding the interval endpoint 5 inside the square root gives $\\sqrt{1+4}=\\sqrt5$; the zero derivative makes the integrand 1."
+        "text": "$4$",
+        "rationale": "Not quite: This uses the horizontal span alone and omits the cable rise."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: A zero derivative means a horizontal curve, not zero length; over width 4 its length is 4."
+        "text": "$3$",
+        "rationale": "Not quite: The vertical rise is $(3/4)(4)=3$, but the cable length includes horizontal and vertical change."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Not quite: The upper endpoint is 5, while the interval width is $5-1=4$."
+        "text": "$7$",
+        "rationale": "Not quite: Adding horizontal and vertical changes gives the Manhattan distance $4+3=7$, not the straight cable length."
       }
     ],
     "answer": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-8.13-q07",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For $y=\\sqrt3$ x on $0\\le x\\le2,$ find length. Assume the curve is smooth throughout the stated interval.",
+    "stem": "For $y=\\sqrt3x$ on $0\\le x\\le2$, what is the length of the curve?",
     "options": [
       {
         "key": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.13-q08",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "A particle has $x=t^{2},$ $y=t^{2}$ for $0\\le t\\le1.$ Find distance traveled.",
+    "stem": "A particle moves along $x=t^2$, $y=t^2$ for $0\\le t\\le1$. What is the total path length?",
     "options": [
       {
         "key": "A",
         "text": "$2\\sqrt2$",
-        "rationale": "Not quite: The terminal speed $2\\sqrt2$ held for one time unit gives $2\\sqrt2$; actual speed increases from 0 to that value, and its integral is $\\sqrt2$."
+        "rationale": "Not quite: The endpoint speed $2\\sqrt2$ is not constant; integrating speed gives $\\int_0^1 2\\sqrt2t\\,dt=\\sqrt2$."
       },
       {
         "key": "B",
         "text": "$\\sqrt2$",
-        "rationale": "Correct: Speed is $2\\sqrt2$ t; its integral from 0 to 1 equals $\\sqrt2.$"
+        "rationale": "Correct: Speed is $2\\sqrt2t$, so its integral on $[0,1]$ is $\\sqrt2$."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Not quite: The x-coordinate changes by 1; the y-coordinate also changes by 1, so path length is $\\sqrt2$."
+        "text": "$1$",
+        "rationale": "Not quite: This counts only the horizontal displacement and omits equal vertical motion."
       },
       {
         "key": "D",
-        "text": "2",
-        "rationale": "Not quite: Adding coordinate changes gives $1+1=2$; path length uses the speed magnitude and is $\\sqrt2$."
+        "text": "$2$",
+        "rationale": "Not quite: Adding coordinate changes gives Manhattan distance, not Euclidean path length."
       }
     ],
     "answer": "B",
@@ -259,54 +259,62 @@
     "id": "calculus-bc-8.13-q09",
     "topicId": "8.13",
     "kind": "frq",
-    "stem": "(a) Find the arc length of $y=x^{2}/2$ from x=0 to x=2. (b) A particle moves as x=3t, y=4t from t=0 to t=2; find its distance. (c) Explain the different integration variables.",
+    "stem": "(a) Find the arc length of $y=x^2/2$ from $x=0$ to $x=2$. (b) A particle follows $x=3t$, $y=4t$ from $t=0$ to $t=2$; find its speed and distance traveled. (c) Explain why the two calculations use different integration variables.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses y'=x and sets up ∫₀²√(1+x²)dx.",
+        "criterion": "(a) Uses $y'(x)=x$ and sets up $\\int_0^2\\sqrt{1+x^2}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $y\\prime=x$, the graph length is $\\int_0^2\\sqrt{1+x^2}dx$."
+            "For $y=x^2/2$, $y'=x$, so $ds=\\sqrt{1+x^2}\\,dx$ from 0 to 2."
           ],
           "unacceptable": [
-            "The expression under the radical is $2+x^2$."
+            "The length integral is $\\int_0^2(1+x^2)\\,dx$ for this curve."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates the graph arc length correctly, for example √5+asinh(2)/2.",
+        "criterion": "(a) Reports the arc length as approximately 2.958.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating gives $\\sqrt5+\\operatorname{asinh}(2)/2$."
+            "A calculator gives an arc length of about 2.958 units."
           ],
           "unacceptable": [
-            "The inverse-hyperbolic term has coefficient $1/3$."
+            "The arc length is 2 because only the horizontal change counts."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes particle speed 5 and distance 10.",
+        "criterion": "(b) Finds particle speed 5.",
         "scoringNotes": {
           "acceptable": [
-            "Velocity $(3,4)$ has speed 5, so the two-second distance is 10."
+            "The velocity components are 3 and 4, so the speed is 5."
+          ],
+          "unacceptable": ["Adding the components gives a speed of 7."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Finds distance traveled as 10.",
+        "scoringNotes": {
+          "acceptable": [
+            "At speed 5 for 2 seconds, the particle travels 10 units."
           ],
           "unacceptable": [
-            "Adding the component speeds gives a path distance of 14."
+            "The distance is 5 units, the speed without the elapsed time."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains graph arc length integrates over x while motion distance integrates speed over time.",
+        "criterion": "(c) Distinguishes integration over x for graph length from integration over time for motion.",
         "scoringNotes": {
           "acceptable": [
-            "Graph length sums along x; particle distance integrates speed over time t."
+            "Graph length accumulates arc elements along x, while particle distance accumulates speed over time."
           ],
-          "unacceptable": [
-            "The particle speed is integrated with respect to x."
-          ]
+          "unacceptable": ["Particle speed is integrated with respect to x."]
         }
       }
     ],
@@ -317,53 +325,51 @@
     "id": "calculus-bc-8.13-q10",
     "topicId": "8.13",
     "kind": "frq",
-    "stem": "(a) For $y=x^(3/2)$ on $0\\le x\\le4,$ write its arc-length integral. (b) For x=t, $y=t^{2}$ on $0\\le t\\le1,$ set up distance integral. (c) State a smoothness condition.",
+    "stem": "A profile follows $y=x^{3/2}$ for $0\\le x\\le4$, while a particle follows $x=t$, $y=t^2$ for $0\\le t\\le1$. (a) Set up the profile arc-length integral. (b) Set up the particle-distance integral. (c) Explain why each speed integrand is continuous on its interval.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes y'=3√x/2.",
+        "criterion": "(a) Computes $y'=(3/2)\\sqrt{x}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiation gives $y\\prime=(3/2)\\sqrt{x}$."
+            "Differentiating gives slope $3\\sqrt{x}/2$ on the profile interval $[0,4]$."
           ],
           "unacceptable": [
-            "The derivative of $x^{3/2}$ is $x^{3/2}$."
+            "The derivative is $y'=\\frac{3}{2}x^{3/2}$, since the exponent stays the same."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Sets up ∫₀⁴√(1+9x/4)dx.",
+        "criterion": "(a) Sets up $\\int_0^4\\sqrt{1+9x/4}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the derivative gives $9x/4$, so the setup is $\\int_0^4\\sqrt{1+9x/4}dx$."
+            "The speed along the graph is $\\sqrt{1+(3\\sqrt{x}/2)^2}$, integrated from 0 to 4."
           ],
           "unacceptable": [
-            "The squared derivative is $9x/5$."
+            "The written setup is $L=\\int_0^4\\sqrt{1+3\\sqrt{x}/2}\\,dx$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Sets up ∫₀¹√(1+4t²)dt for particle distance.",
+        "criterion": "(b) Sets up $\\int_0^1\\sqrt{1+4t^2}\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "The velocity components are 1 and $2t$, giving speed $\\sqrt{1+4t^2}$."
+            "The particle velocity is $(1,2t)$, whose magnitude gives the stated integral."
           ],
-          "unacceptable": [
-            "The distance integral includes vertical speed only and equals 1."
-          ]
+          "unacceptable": ["Using vertical speed alone gives a length of 1."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the graph derivative is continuous on the interval.",
+        "criterion": "(c) Verifies the graph slope and particle coordinate rates are continuous on the stated intervals, so their speed functions are continuous.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative $(3/2)\\sqrt{x}$ is continuous throughout $[0,4]$."
+            "The graph slope $3\\sqrt{x}/2$ is continuous on $[0,4]$, and the particle rates $1$ and $2t$ are continuous on $[0,1]$."
           ],
           "unacceptable": [
-            "The derivative is continuous only at the interval endpoints."
+            "The graph derivative is undefined at the endpoint, so the length cannot be computed."
           ]
         }
       }
@@ -375,27 +381,27 @@
     "id": "calculus-bc-8.13-q11",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "Use the arc-length integral to estimate the cable length in meters across the span.",
+    "stem": "A cable follows the curve shown in the stimulus from its left endpoint to its right endpoint. What length, in meters, does the arc-length integral give?",
     "options": [
       {
         "key": "A",
-        "text": "0.581",
-        "rationale": "Not quite: Uses the straight-line chord between the endpoints. That setup gives $0.581$, while the correct numerical result is $0.597$."
+        "text": "$0.581\\text{ m}$",
+        "rationale": "Not quite: The chord length uses only endpoint changes, $\\sqrt{(0.500)^2+(0.296)^2}\\approx0.581$, and does not follow the curve."
       },
       {
         "key": "B",
-        "text": "0.296",
-        "rationale": "Not quite: Adds only vertical change, omitting horizontal travel. That setup gives $0.296$, while the correct numerical result is $0.597$."
+        "text": "$0.296\\text{ m}$",
+        "rationale": "Not quite: This is the total vertical change, so it omits the horizontal contribution to arc length."
       },
       {
         "key": "C",
-        "text": "0.500",
-        "rationale": "Not quite: Uses the horizontal span and ignores the curve. That setup gives $0.500$, while the correct numerical result is $0.597$."
+        "text": "$0.500\\text{ m}$",
+        "rationale": "Not quite: This is the horizontal span, which treats the curved cable as a horizontal segment."
       },
       {
         "key": "D",
-        "text": "0.597",
-        "rationale": "Correct: The arc-length integral includes both horizontal and vertical change along the curve."
+        "text": "$0.597\\text{ m}$",
+        "rationale": "Correct: Using $L=\\int\\sqrt{1+(y')^2}\\,dx$ for the curve in the stimulus gives approximately $0.597$ m."
       }
     ],
     "answer": "D",
@@ -408,27 +414,27 @@
     "id": "calculus-bc-8.13-q12",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "Estimate the fiber length along this short curved segment.",
+    "stem": "A fiber follows the profile in the stimulus from $x=0$ to $x=0.5$. What is its path length, to the nearest thousandth of a meter?",
     "options": [
       {
         "key": "A",
-        "text": "0.102",
-        "rationale": "Not quite: Uses the straight-line chord between the endpoints. That setup gives $0.102$, while the correct numerical result is $0.103$."
+        "text": "$0.500\\text{ m}$",
+        "rationale": "Not quite: This uses only the horizontal span and ignores the fiber’s vertical change."
       },
       {
         "key": "B",
-        "text": "0.021",
-        "rationale": "Not quite: The vertical displacement alone is $|y(0.1)-y(0)|=0.021$, which omits horizontal travel."
+        "text": "$0.674\\text{ m}$",
+        "rationale": "Not quite: This is the straight chord between the endpoints, about $0.674$ m, which is shorter than the curved path."
       },
       {
         "key": "C",
-        "text": "0.100",
-        "rationale": "Not quite: Uses the horizontal span and ignores the curve. That setup gives $0.100$, while the correct numerical result is $0.103$."
+        "text": "$0.952\\text{ m}$",
+        "rationale": "Not quite: Adding horizontal and vertical changes gives about $0.952$ m, not the integral of speed along the curve."
       },
       {
         "key": "D",
-        "text": "0.103",
-        "rationale": "Correct: The arc-length integral includes both horizontal and vertical change along the curve."
+        "text": "$0.697\\text{ m}$",
+        "rationale": "Correct: Integrating $\\sqrt{1+(y')^2}$ from 0 to 0.5 for the profile gives approximately $0.697$ m."
       }
     ],
     "answer": "D",

@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.3-q01",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum n/(n+1) from n=1 to infinity, what does nth-term test show?",
+    "stem": "For the running total $\\sum_{n=1}^{\\infty}\\frac{n}{n+1}$, what does the nth-term test establish?",
     "options": [
       {
         "key": "A",
-        "text": "Converges",
-        "rationale": "Not quite: Bounded terms do not ensure series convergence."
+        "text": "The series converges.",
+        "rationale": "Not quite: Its terms approach 1 rather than zero, so the series cannot converge."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Correct: Term limit is 1, not zero."
+        "text": "The series diverges.",
+        "rationale": "Correct: Since $n/(n+1)\\to1$, its terms fail the necessary zero-limit condition."
       },
       {
         "key": "C",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Nonzero term limit proves divergence."
+        "text": "The nth-term test is inconclusive.",
+        "rationale": "Not quite: Here the term limit exists and is nonzero, which proves divergence."
       },
       {
         "key": "D",
-        "text": "Sum: $1$",
-        "rationale": "Not quite: The displayed terms approach 1; that limit is not the value of their infinite total."
+        "text": "The series has sum 1.",
+        "rationale": "Not quite: The term limit is 1, but confusing that limit with the total gives an incorrect sum."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.3-q02",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum $1/n^{2}$ from n=1 to infinity, what can nth-term test conclude?",
+    "stem": "Which of the following series can be shown to diverge by the nth-term test?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Correct: Terms approach zero, which alone does not establish convergence."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{n}{n+1}$",
+        "rationale": "Correct: $\\frac{n}{n+1}\\to1\\ne0$, so the terms do not approach zero and the series diverges."
       },
       {
         "key": "B",
-        "text": "Converges",
-        "rationale": "Not quite: Zero limit alone is insufficient proof."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{1}{n^2}$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; the series converges by the $p$-series test."
       },
       {
         "key": "C",
-        "text": "Sum: $0$",
-        "rationale": "Not quite: Confusing term limit and sum gives Sum: $0$."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt{n}}$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; divergence here comes from the $p$-series test."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: Zero limit is not a divergence condition."
+        "text": "$\\sum_{n=1}^{\\infty}\\left(\\frac12\\right)^n$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; this geometric series converges."
       }
     ],
     "answer": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.3-q03",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "Apply nth-term test to sum (3n+1)/(n+2). Here n is a positive integer and a_n denotes the displayed general term.",
+    "stem": "As $n$ increases, what value does $\\dfrac{3n^2+1}{\\sqrt{n^4+2n}}$ approach?",
     "options": [
       {
         "key": "A",
-        "text": "Sum: $3$",
-        "rationale": "Not quite: The terms approach 3, which cannot be their series sum when they fail to approach zero."
+        "text": "$1/3$",
+        "rationale": "Not quite: Reversing the ratio gives $\\sqrt{n^4+2n}/(3n^2+1)\\to1/3$, not the requested expression."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Correct: The term limit is 3, not zero."
+        "text": "$3$",
+        "rationale": "Correct: Dividing numerator and denominator by $n^2$ gives $(3+1/n^2)/\\sqrt{1+2/n^3}\\to3$."
       },
       {
         "key": "C",
-        "text": "Converges",
-        "rationale": "Not quite: A nonzero term limit rules out convergence."
+        "text": "$1$",
+        "rationale": "Not quite: Omitting the coefficient 3 in the numerator gives $n^2/n^2\\to1$."
       },
       {
         "key": "D",
-        "text": "Inconclusive",
-        "rationale": "Not quite: The test decides when limit is nonzero."
+        "text": "$\\infty$",
+        "rationale": "Not quite: Treating $\\sqrt{n^4}$ as $n$ instead of $n^2$ makes the denominator grow more slowly and suggests infinity."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.3-q04",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum $(-1)^n$ from n=1 to infinity, what does nth-term test establish?",
+    "stem": "A device alternates corrections of $-1$ and $1$ on successive cycles. Does the infinite sum of its corrections converge?",
     "options": [
       {
         "key": "A",
-        "text": "Converges by alternation",
-        "rationale": "Not quite: Alternation cannot compensate for terms that do not shrink."
+        "text": "The corrections have a finite sum because their signs alternate.",
+        "rationale": "Not quite: Alternation does not give convergence when the magnitudes remain 1."
       },
       {
         "key": "B",
-        "text": "Inconclusive",
-        "rationale": "Not quite: A nonzero or nonexistent limit proves divergence."
+        "text": "The partial sums settle at zero because positive and negative corrections cancel in pairs.",
+        "rationale": "Not quite: The partial sums alternate between -1 and 0, so they do not settle at zero."
       },
       {
         "key": "C",
-        "text": "Sum: $-1$",
-        "rationale": "Not quite: Using one term as total sum gives Sum: $-1$."
+        "text": "The correction series has sum $-1$.",
+        "rationale": "Not quite: This reports the first correction, while later partial sums alternate between -1 and 0."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Correct: Terms do not approach zero."
+        "text": "The correction series diverges because terms do not approach zero.",
+        "rationale": "Correct: The terms alternate between -1 and 1, so the necessary zero-limit condition fails."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.3-q05",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum $1/\\sqrt{n}$ from n=1 to infinity, what does nth-term test say?",
+    "stem": "A process adds positive contributions $a_n=1/\\sqrt{n}$ for $n=1,2,\\ldots$. Based on the nth-term test alone, which conclusion about the infinite sum is justified?",
     "options": [
       {
         "key": "A",
-        "text": "Converges",
-        "rationale": "Not quite: Zero limit is not sufficient."
+        "text": "The test shows convergence, because $a_n\\to0$.",
+        "rationale": "Not quite: A term limit of zero is necessary for convergence but does not guarantee a finite sum."
       },
       {
         "key": "B",
-        "text": "Sum: $0$",
-        "rationale": "Not quite: The zero term limit leaves the harmonic-type series conclusion undecided by this test."
+        "text": "The test shows divergence, because the terms shrink slowly.",
+        "rationale": "Not quite: The test looks only at $\\lim a_n$, not at how fast the terms shrink; with $\\lim a_n=0$ it gives no verdict."
       },
       {
         "key": "C",
-        "text": "Diverges by nth-term test",
-        "rationale": "Not quite: Zero limit does not prove divergence."
+        "text": "The test shows convergence, because the terms are positive and decreasing.",
+        "rationale": "Not quite: Positive decreasing terms are not what the nth-term test checks, and the test cannot prove convergence."
       },
       {
         "key": "D",
-        "text": "Inconclusive",
-        "rationale": "Correct: Terms approach zero, so this test decides nothing further."
+        "text": "The test is inconclusive, because $a_n\\to0$.",
+        "rationale": "Correct: Since $a_n=1/\\sqrt n\\to0$, the nth-term test cannot decide convergence or divergence."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.3-q06",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum (2+1/n) from n=1 to infinity, determine nth-term conclusion.",
+    "stem": "Let $S_N=\\sum_{n=1}^{N}(2+1/n)$. Which lower bound holds for every positive integer $N$ and shows that the partial sums $S_N$ are unbounded?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges",
-        "rationale": "Correct: The terms approach 2 rather than zero."
+        "text": "$S_N>2N$",
+        "rationale": "Correct: Each of the $N$ terms is greater than 2, so their sum exceeds $2N$, which grows without bound."
       },
       {
         "key": "B",
-        "text": "Sum: $2$",
-        "rationale": "Not quite: The terms approach 2, so this is not the sum of the displayed series."
+        "text": "$S_N\\ge3N$",
+        "rationale": "Not quite: Treating every term as at least the first term $3$ overlooks that $1/n$ shrinks; for $N=2$, $S_2=3+2.5=5.5<6$."
       },
       {
         "key": "C",
-        "text": "Converges",
-        "rationale": "Not quite: Nonzero term limit precludes convergence."
+        "text": "$S_N>2N+N/2$",
+        "rationale": "Not quite: This requires the harmonic part $\\sum_{n=1}^N1/n$ to exceed $N/2$, but it grows much more slowly; for $N=5$, $S_5=10+137/60\\approx12.28<12.5$."
       },
       {
         "key": "D",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Test is decisive for nonzero limit."
+        "text": "$S_N>2N+2$",
+        "rationale": "Not quite: This requires $\\sum_{n=1}^N1/n>2$, which fails for small $N$; for $N=3$, $S_3=6+11/6\\approx7.83<8$."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.3-q07",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum 1/(n+4) from n=1 to infinity, what is nth-term test result?",
+    "stem": "A process adds $1/(n+4)$ units after step $n$. What does the zero-limit test establish about the total accumulation?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges by nth-term test",
-        "rationale": "Not quite: Zero limit does not prove divergence."
+        "text": "The total converges because the contributions decrease.",
+        "rationale": "Not quite: Decreasing positive terms do not ensure a finite sum; this shifted harmonic series diverges."
       },
       {
         "key": "B",
-        "text": "Converges by nth-term test",
-        "rationale": "Not quite: Zero limit does not prove convergence."
+        "text": "The total converges by the zero-limit test.",
+        "rationale": "Not quite: A zero limit is necessary but not sufficient for convergence of a sum."
       },
       {
         "key": "C",
-        "text": "Inconclusive",
-        "rationale": "Correct: Term limit is zero, and this test cannot decide convergence."
+        "text": "The zero-limit test is inconclusive.",
+        "rationale": "Correct: Since the individual contributions approach zero, this test gives no final convergence decision."
       },
       {
         "key": "D",
-        "text": "Sum: $1/5$",
-        "rationale": "Not quite: Confusing first term with total gives Sum: $1/5$."
+        "text": "The total is $1/5$, its first contribution.",
+        "rationale": "Not quite: Treating the first contribution as the total ignores all later contributions."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.3-q08",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum $(n^{2}+1)/(2n^{2}-3)$ from n=1 to infinity, what does test show?",
+    "stem": "For $\\sum_{n=1}^{\\infty}\\frac{n^2+1}{2n^2-3}$, what does the nth-term test establish?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Nonzero limit is decisive."
+        "text": "The test is inconclusive.",
+        "rationale": "Not quite: The term limit exists and is nonzero, which decisively proves divergence."
       },
       {
         "key": "B",
-        "text": "Sum: $1/2$",
-        "rationale": "Not quite: Confusing term limit and sum gives Sum: $1/2$."
+        "text": "The series has sum $1/2$.",
+        "rationale": "Not quite: The terms approach $1/2$; confusing the term limit with the sum gives an incorrect total."
       },
       {
         "key": "C",
-        "text": "Diverges",
-        "rationale": "Correct: Term limit is 1/2, which is nonzero."
+        "text": "The series diverges.",
+        "rationale": "Correct: The terms approach $1/2$, not zero, so the nth-term test proves divergence."
       },
       {
         "key": "D",
-        "text": "Converges",
-        "rationale": "Not quite: Nonzero term limit rules out convergence."
+        "text": "The series converges.",
+        "rationale": "Not quite: Its terms have nonzero limit $1/2$, violating a necessary condition for convergence."
       }
     ],
     "answer": "C",
@@ -259,54 +259,40 @@
     "id": "calculus-bc-10.3-q09",
     "topicId": "10.3",
     "kind": "frq",
-    "stem": "(a) Apply nth-term test to sum (2n+3)/(n+1). (b) State exactly what it proves. (c) Explain what a zero term limit would imply.",
+    "stem": "An iterative process has an error term $a_{n}=(2n+3)/(n+1)$ after step $n$. (a) What limit does the error term approach? (b) What does this imply about the series $\\sum_{n=1}^\\infty a_{n}$? (c) If instead the error terms approached 0, would that alone establish convergence? Explain.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Evaluates term limit as 2.",
+        "criterion": "(a) Finds the limit of a_{n} as 2.",
         "scoringNotes": {
           "acceptable": [
-            "$(2n+3)/(n+1)=(2+3/n)/(1+1/n)\\to2$."
+            "Dividing numerator and denominator by $n$ gives $(2+3/n)/(1+1/n)\\to2$."
           ],
           "unacceptable": [
-            "Dividing only the numerator by $n$ gave me limit 3."
+            "The limit is 3, from retaining the numerator constant after division by $n$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Concludes divergence because terms do not approach zero.",
+        "criterion": "(b) Concludes the series diverges because its terms do not approach zero.",
         "scoringNotes": {
           "acceptable": [
-            "The terms approach 2 rather than 0, so the series diverges."
+            "Since $a_{n}\\to2$ rather than 0, the series diverges by the nth-term test."
           ],
           "unacceptable": [
-            "The terms approach 2, and the series converges."
+            "The series converges because the term limit exists."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) States this is a conclusive divergence result.",
+        "criterion": "(c) States that a zero term limit alone would be inconclusive.",
         "scoringNotes": {
           "acceptable": [
-            "The nth-term test proves divergence here because its limit is nonzero."
+            "A zero term limit is necessary but not sufficient; for example, harmonic terms approach zero while their series diverges."
           ],
-          "unacceptable": [
-            "The test proves convergence whenever the term limit exists."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains zero term limit would leave this test inconclusive.",
-        "scoringNotes": {
-          "acceptable": [
-            "If the terms had limit 0, this test alone would not decide convergence."
-          ],
-          "unacceptable": [
-            "A zero term limit would prove convergence by the nth-term test."
-          ]
+          "unacceptable": ["A zero term limit proves the series converges."]
         }
       }
     ],
@@ -317,18 +303,14 @@
     "id": "calculus-bc-10.3-q10",
     "topicId": "10.3",
     "kind": "frq",
-    "stem": "(a) For sum $n/(n^{2}+1),$ compute term limit. (b) State nth-term-test conclusion. (c) Give a separate valid test that decides convergence.",
+    "stem": "(a) For $\\sum_{n=1}^\\infty\\frac{n}{n^2+1}$, compute the term limit. (b) State the nth-term-test conclusion. (c) Compare the terms with the harmonic series to decide whether the positive series converges.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Computes term limit zero.",
         "scoringNotes": {
-          "acceptable": [
-            "$n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."
-          ],
-          "unacceptable": [
-            "The terms approach 1."
-          ]
+          "acceptable": ["The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."],
+          "unacceptable": ["The terms approach 1."]
         }
       },
       {
@@ -338,9 +320,7 @@
           "acceptable": [
             "A zero term limit only leaves the nth-term test inconclusive."
           ],
-          "unacceptable": [
-            "Zero terms force the sum to converge."
-          ]
+          "unacceptable": ["Zero terms force the sum to converge."]
         }
       },
       {
@@ -362,9 +342,7 @@
           "acceptable": [
             "The lower harmonic bound diverges, so the given positive series diverges."
           ],
-          "unacceptable": [
-            "The larger series converges."
-          ]
+          "unacceptable": ["The larger series converges."]
         }
       }
     ],

@@ -3,16 +3,16 @@
     "id": "calculus-bc-10.15-q01",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Starting from $1/(1-x)=\\sum_{n=0}^\\infty x^n$, derive a series for $1/(1-x)^2$ valid for $|x|<1$.",
+    "stem": "Starting from $1/(1-x)=\\sum_{n=0}^\\infty x^n$, which power series represents $1/(1-x)^2$ for $|x|<1$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum x^n/(n+1)$.",
+        "text": "$\\sum_{n=0}^\\infty x^n/(n+1)$.",
         "rationale": "Not quite: That series comes from integrating the geometric series, not differentiating."
       },
       {
         "key": "B",
-        "text": "$\\sum n x^n$.",
+        "text": "$\\sum_{n=0}^\\infty n x^n$.",
         "rationale": "Not quite: Reindexing the derivative shifts coefficient $n$ to $n+1$ at power $x^n$."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^n(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n(n+1)x^n$.",
         "rationale": "Not quite: Alternating signs correspond to differentiating $1/(1+x)$ instead."
       }
     ],
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.15-q03",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Use $e^u=\\sum_{n=0}^\\infty u^n/n!$ to write a power series for $e^{-3x}$.",
+    "stem": "Using $e^u=\\sum_{n=0}^\\infty u^n/n!$, which power series represents $e^{-3x}$?",
     "options": [
       {
         "key": "A",
@@ -103,7 +103,7 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^{2n+2}/(2n+2)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+2}/(2n+2)!$.",
         "rationale": "Not quite: This integrates or raises powers instead of differentiating."
       },
       {
@@ -113,12 +113,12 @@
       },
       {
         "key": "C",
-        "text": "$\\sum(-1)^n x^{2n}/(2n+1)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n+1)!$.",
         "rationale": "Not quite: Differentiating the power also multiplies the coefficient by $2n+1$."
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^{n+1}x^{2n}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^{n+1}x^{2n}/(2n)!$.",
         "rationale": "Not quite: Differentiation preserves the signs; it does not introduce an extra negative factor."
       }
     ],
@@ -135,17 +135,17 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
         "rationale": "Not quite: That follows from differentiation, not integration."
       },
       {
         "key": "B",
-        "text": "$\\sum x^n$.",
+        "text": "$\\sum_{n=0}^\\infty x^n$.",
         "rationale": "Not quite: This leaves the geometric series unchanged rather than integrating."
       },
       {
         "key": "C",
-        "text": "$-\\sum x^{n+1}/(n+1)$.",
+        "text": "$-\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
         "rationale": "Not quite: The integral from 0 to $x$ is $-\\ln(1-x)$ with positive power-series coefficients."
       },
       {
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.15-q06",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Replace $x$ by $x^2$ in $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}x^n/n$. What series represents $\\ln(1+x^2)$?",
+    "stem": "For the power series $\\sum_{n=1}^\\infty(-1)^{n-1}x^{2n}/n$ for $\\ln(1+x^2)$, which set is its interval of convergence?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{n=1}^\\infty(-1)^{n+1}x^{2n}/n$",
-        "rationale": "Correct: Substitution changes each power to $(x^2)^n=x^{2n}$ and leaves the coefficient and sign pattern intact."
+        "text": "$[-1,1]$",
+        "rationale": "Correct: For $|x|<1$ convergence is absolute; at $x=\\pm1$ the series is alternating harmonic."
       },
       {
         "key": "B",
-        "text": "$\\sum_{n=1}^\\infty(-1)^{n+1}x^n/n$",
-        "rationale": "Not quite: Keeping powers $x^n$ leaves the series for $\\ln(1+x)$, not the $x^{2n}$ series for $\\ln(1+x^2)$."
+        "text": "$(-1,1)$",
+        "rationale": "Not quite: This omits both endpoints, where the series is alternating harmonic and converges."
       },
       {
         "key": "C",
-        "text": "$\\sum_{n=1}^\\infty x^{2n}/(2n)$",
-        "rationale": "Not quite: The denominator remains $n$; substitution does not change it to $2n$."
+        "text": "$[-1,1)$",
+        "rationale": "Not quite: At $x=-1$, the factor $x^{2n}$ is 1, so the alternating harmonic series also converges there."
       },
       {
         "key": "D",
-        "text": "$\\sum_{n=1}^\\infty(-1)^n x^{2n}/n$",
-        "rationale": "Not quite: The original sign $(-1)^{n+1}$ is preserved."
+        "text": "$(-1,1]$",
+        "rationale": "Not quite: At $x=-1$, the terms are $(-1)^{n-1}/n$, which also converge."
       }
     ],
     "answer": "A",
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^n/(n+1)$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^n/(n+1)$.",
         "rationale": "Not quite: This is associated with integration and also does not match the squared denominator."
       },
       {
         "key": "B",
-        "text": "$\\sum(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
         "rationale": "Not quite: This drops the alternating factor from the original geometric series."
       },
       {
         "key": "C",
-        "text": "$\\sum(-1)^{n+1}(n+1)x^n$.",
-        "rationale": "Not quite: The negative from solving for $1/(1+x)^2$ cancels the derivative sign shift; the coefficients start positive."
+        "text": "$\\sum_{n=0}^\\infty(-1)^{n+1}(n+1)x^n$.",
+        "rationale": "Not quite: Differentiating the series for $1/(1+x)$ gives $-1/(1+x)^2$; solving for $1/(1+x)^2$ requires multiplying the differentiated series by $-1$."
       },
       {
         "key": "D",
@@ -227,16 +227,16 @@
     "id": "calculus-bc-10.15-q08",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "From $\\cos x=\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$, select the series representing $x\\cos(x^2)$.",
+    "stem": "From $\\cos x=\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$, which series represents $x\\cos(x^2)$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^{2n+1}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+1}/(2n)!$.",
         "rationale": "Not quite: This multiplies by $x$ but fails to substitute $x^2$ into cosine."
       },
       {
         "key": "B",
-        "text": "$\\sum(-1)^n x^{4n}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{4n}/(2n)!$.",
         "rationale": "Not quite: Omitting the outside $x$ leaves $\\cos(x^2)=\\sum(-1)^n x^{4n}/(2n)!$."
       },
       {
@@ -246,7 +246,7 @@
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^n x^{4n+1}/(4n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{4n+1}/(4n)!$.",
         "rationale": "Not quite: The factorial denominator stays $(2n)!$ under substitution; only the power changes."
       }
     ],
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.15-q09",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "For $|x|<1$, begin with the given expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$. (a) Find a power series representing $1/(1-x)^2$. (b) Find a power series for the antiderivative of $1/(1-x)$ that is zero at $x=0$. (c) Identify the function represented by your second series.",
+    "stem": "For $|x|<1$, begin with the given expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$. (a) Find a power series representing $1/(1-x)^2$. (b) Find a power series for the antiderivative of $1/(1-x)$ that is zero at $x=0$. (c) Differentiate the function represented by your second series and verify that it recovers the integrand.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "$d(x^n)/dx=x^n$."
+            "Differentiating $x^n$ gives $nx^n$ because the exponent is copied unchanged."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Setting $m=n-1$ gives coefficients $m+1$, hence $1+2x+3x^2+\\cdots$."
           ],
           "unacceptable": [
-            "The reindexed series begins with $x$."
+            "Reindexing with $m=n-1$ gives $m x^m$ and removes the constant term."
           ]
         }
       },
@@ -289,24 +289,18 @@
         "points": 1,
         "criterion": "(b) Integrates to $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
         "scoringNotes": {
-          "acceptable": [
-            "Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."
-          ],
-          "unacceptable": [
-            "$\\int x^n dx=x^n/n$."
-          ]
+          "acceptable": ["Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."],
+          "unacceptable": ["Integrating $x^n$ gives $x^n/n$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the integrated function as $-\\ln(1-x)$.",
+        "criterion": "(c) Differentiates the integrated series term by term to recover $1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative of $-\\ln(1-x)$ is $1/(1-x)$ and its value at zero is zero."
+            "Differentiating $x+x^2/2+x^3/3+\\cdots$ gives $1+x+x^2+\\cdots=1/(1-x)$."
           ],
-          "unacceptable": [
-            "The antiderivative is $\\ln(1-x)+C$."
-          ]
+          "unacceptable": ["Differentiating $-\\ln(1-x)$ gives $-1/(1-x)$."]
         }
       }
     ],
@@ -317,7 +311,7 @@
     "id": "calculus-bc-10.15-q10",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^\\infty u^n$ is valid for $|u|<1$. (a) Develop a series representing $1/(1+x^2)$. (b) From that expansion, derive a power series for the function whose derivative is $1/(1+x^2)$ and whose value at zero is zero. (c) State its full interval of convergence, including any endpoints.",
+    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^\\infty u^n$ is valid for $|u|<1$. (a) Develop a series representing $1/(1+x^2)$. (b) From that expansion, derive a power series for the function whose derivative is $1/(1+x^2)$ and whose value at zero is zero. (c) State its full interval of convergence, including any endpoints, and justify the behavior at each endpoint with a convergence test.",
     "rubric": [
       {
         "points": 1,
@@ -326,45 +320,39 @@
           "acceptable": [
             "Put $u=-x^2$ in $1+u+u^2+\\cdots$ to get $1-x^2+x^4-\\cdots$."
           ],
-          "unacceptable": [
-            "$u=x^2$ makes all terms positive."
-          ]
+          "unacceptable": ["$u=x^2$ makes all terms positive."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Integrates term by term to get $\\sum(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
-          "acceptable": [
-            "Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."
-          ],
+          "acceptable": ["Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."],
           "unacceptable": [
-            "$\\int x^{2n}dx=x^{2n+1}/(2n+1)$."
+            "Integration gives $x^{2n+1}/(2n+1)$ with every term positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies the function as $\\arctan x$.",
+        "criterion": "(c) Shows that both endpoint series converge by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "The antiderivative is zero at zero and its derivative is $1/(1+x^2)$, so it is $\\arctan x$."
+            "At $x=1$, the series is $1-1/3+1/5-1/7+\\cdots$; at $x=-1$ its sign reverses, and both converge."
           ],
           "unacceptable": [
-            "The function with derivative $1/(1+x^2)$ is $\\ln(1+x^2)$."
+            "At $x=1$, the positive odd-reciprocal series diverges."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Checks the endpoints $x=-1$ and $x=1$ and reports the interval $[-1,1]$.",
+        "criterion": "(c) Reports the full interval $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "At either endpoint the resulting terms alternate like $1/(2n+1)$, so both converge."
+            "The interval includes both endpoints because the alternating odd-reciprocal series converges at each."
           ],
-          "unacceptable": [
-            "At $x=1$ the terms make the divergent harmonic series."
-          ]
+          "unacceptable": ["Only the open interval $(-1,1)$ converges."]
         }
       }
     ],
@@ -375,53 +363,107 @@
     "id": "calculus-bc-10.15-q11",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "For $|x|<1$, the geometric series gives $1/(1+x^2)=\\sum_{n=0}^{\\infty}(-1)^n x^{2n}$. This expansion can approximate angles through the inverse tangent function. (a) Integrate term by term from 0 to $x$ to obtain a series for $\\arctan x$. (b) Write the first four nonzero terms. (c) Find the interval of convergence by checking the endpoints. (d) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
+    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^{\\infty}u^n$ is valid for $|u|<1$. (a) Use it to obtain a series for $1/(1+x^2)$, then integrate term by term from 0 to $x$ to get a series for $\\arctan x$ and write its first four nonzero terms. (b) Test both endpoints and give the interval of convergence. (c) Use the alternating-series estimate to bound the error after four terms at $x=1/2$, and write the bound as a single fraction.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
+        "points": 1,
+        "criterion": "(a) Substitutes $u=-x^2$ to obtain $1-x^2+x^4-\\cdots$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^x(-1)^n t^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
+            "Replacing $u$ with $-x^2$ gives $1/(1+x^2)=1-x^2+x^4-x^6+\\cdots$."
+          ],
+          "unacceptable": ["Using $u=x^2$ gives all positive powers."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Integrates term by term to obtain $\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating $1-x^2+x^4-\\cdots$ from 0 to $x$ gives $x-x^3/3+x^5/5-\\cdots$, so the general term is $(-1)^nx^{2n+1}/(2n+1)$."
           ],
           "unacceptable": [
-            "Integration leaves $t^{2n}$ unchanged."
+            "Integrating each term gives $x-x^2/2+x^3/3-\\cdots$, so the powers are not odd."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
+        "points": 1,
+        "criterion": "(a) Gives the first four nonzero terms $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
-            "The terms through degree seven are $x-x^3/3+x^5/5-x^7/7$."
+            "The first four nonzero terms are $x-\\dfrac{x^3}{3}+\\dfrac{x^5}{5}-\\dfrac{x^7}{7}$."
           ],
           "unacceptable": [
-            "The cubic coefficient in $\\ln(1-x)$ is positive."
+            "$\\arctan x\\approx x-x^3+x^5-x^7$, leaving out the denominators."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Includes both endpoints, giving $[-1,1]$ by alternating convergence.",
+        "points": 1,
+        "criterion": "(b) Shows convergence at $x=1$ by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=1$ the alternating odd reciprocals converge; at $-1$ the signs reverse and also converge."
+            "At $x=1$ the series is $1-1/3+1/5-\\cdots$; the terms $1/(2n+1)$ decrease to 0, so it converges by the alternating series test."
           ],
           "unacceptable": [
-            "At $1$ the series is positive harmonic and diverges."
+            "At $x=1$ the terms are $1/(2n+1)$, which behave like the harmonic series, so the series diverges."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Gives error at most $(1/2)^9/9=1/4608$.",
+        "points": 1,
+        "criterion": "(b) Shows convergence at $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The next omitted magnitude at $x=1/2$ is $(1/2)^9/9=1/4608$."
+            "At $x=-1$ every term changes sign, giving $-1+1/3-1/5+\\cdots$, the negative of the $x=1$ series, so it also converges."
           ],
           "unacceptable": [
-            "The fourth omitted term is $1/5632$."
+            "At $x=-1$ the odd powers are negative, so this is a negative harmonic-type series and it diverges."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Reports the interval of convergence $[-1,1]$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both endpoints converge and the radius is 1, so the interval is $[-1,1]$."
+          ],
+          "unacceptable": [
+            "The radius is 1, so the interval is $(-1,1)$ without checking the endpoints."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies the first omitted term as the degree-9 term and writes its magnitude at $x=1/2$ as $(1/2)^9/9$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The $x^7$ term is the fourth term, so the next term is $x^9/9$, which has size $(1/2)^9/9$ at $x=1/2$."
+          ],
+          "unacceptable": ["The next term after $x^7$ is the $x^8$ term."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Uses the alternating-series estimate to bound the error by the first omitted magnitude.",
+        "scoringNotes": {
+          "acceptable": [
+            "The terms alternate and their magnitudes decrease to 0, so the error is at most the size of the first omitted term."
+          ],
+          "unacceptable": ["The error equals the first omitted term exactly."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Simplifies the bound to $1/4608$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$2^9=512$ and $512\\cdot9=4608$, so the bound is $1/4608$."
+          ],
+          "unacceptable": [
+            "$(1/2)^9=1/512$, so the bound is $1/512$ without dividing by 9."
           ]
         }
       }

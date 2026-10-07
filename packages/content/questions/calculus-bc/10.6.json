@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.6-q01",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "A positive series has terms $1/(n^2+4)$ for $n=1,2,\\ldots$. Does its infinite total converge?",
+    "stem": "A positive series models repeated costs with terms $1/(n^2+4)$. Does the total cost converge?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges by comparison with $\\sum 1/n$.",
-        "rationale": "Not quite: The terms are bounded above by a convergent p-series; comparing with a divergent series this way proves nothing."
+        "text": "Comparison with $1/n$ shows that these terms have an infinite sum.",
+        "rationale": "Not quite: The terms are smaller than $1/n$, so that lower bound is not available."
       },
       {
         "key": "B",
-        "text": "Diverges because its terms are positive.",
-        "rationale": "Not quite: Positivity does not imply divergence."
+        "text": "The terms tend to zero, so the series has finite sum.",
+        "rationale": "Not quite: A zero term limit is necessary for convergence but does not prove it."
       },
       {
         "key": "C",
-        "text": "Converges by comparison with $\\sum 1/n^2$.",
-        "rationale": "Correct: For $n\\ge1$, $0<1/(n^2+4)\\le1/n^2$; the p-series on the right converges."
+        "text": "Each term is at most $1/n^2$, whose p-series has finite sum.",
+        "rationale": "Correct: Since $n^2+4\\ge n^2$, the terms are at most $1/n^2$ and comparison proves convergence."
       },
       {
         "key": "D",
-        "text": "The comparison is inconclusive because the denominator contains a constant.",
-        "rationale": "Not quite: The bound $n^2+4\\ge n^2$ is valid and sufficient."
+        "text": "Each term is at least $1/(5n^2)$, whose p-series has finite sum.",
+        "rationale": "Not quite: A lower bound by a convergent series says nothing; convergence needs an upper bound, as in $1/(n^2+4)\\le1/n^2$."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.6-q02",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (3n+1)/(n^3+2)$, determine whether its sum is finite.",
+    "stem": "For $\\sum_{n=1}^\\infty (3n+1)/(n^3+2)$, is the sum finite?",
     "options": [
       {
         "key": "A",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-10.6-q04",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "Determine whether $\\sum_{n=1}^\\infty 5/(n^2+1)$ has a finite sum.",
+    "stem": "Which comparison determines whether $\\sum_{n=1}^\\infty5/(n^2+1)$ has a finite sum?",
     "options": [
       {
         "key": "A",
-        "text": "It diverges because $5/(n^2+1)\\ge1/n^2$.",
-        "rationale": "Not quite: Even that lower bound is by a convergent series and cannot prove divergence."
+        "text": "The terms exceed $5/(2n^2)$, a convergent p-series, so the sum is finite.",
+        "rationale": "Not quite: Lying above a convergent series does not force convergence; only an upper bound does."
       },
       {
         "key": "B",
-        "text": "It converges because $5/(n^2+1)\\le5/n^2$.",
-        "rationale": "Correct: Since $n^2+1\\ge n^2$, the terms are bounded by the convergent multiple $5\\sum1/n^2$."
+        "text": "A zero term limit is sufficient to establish a finite sum.",
+        "rationale": "Not quite: A zero limit is necessary, but it does not prove convergence."
       },
       {
         "key": "C",
-        "text": "It diverges because the terms are positive.",
-        "rationale": "Not quite: Positive-term series can converge."
+        "text": "The terms are at most $5/n$, so the harmonic series shows divergence.",
+        "rationale": "Not quite: Being below a divergent series settles nothing; the sum converges by comparison with $5/n^2$."
       },
       {
         "key": "D",
-        "text": "It is inconclusive because the constant 5 changes the test.",
-        "rationale": "Not quite: A finite constant multiple does not change convergence."
+        "text": "Since $5/(n^2+1)<5/n^2$, the terms are bounded above by a convergent p-series.",
+        "rationale": "Correct: The terms are bounded above by $5/n^2$, a constant multiple of a convergent p-series."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,7 +131,7 @@
     "id": "calculus-bc-10.6-q05",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (2n^2+1)/(n^4+3)$, classify the sum as finite or divergent.",
+    "stem": "Does $\\sum_{n=1}^\\infty (2n^2+1)/(n^4+3)$ converge or diverge?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.6-q06",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/(n+\\sqrt n)$, decide whether its partial sums remain bounded.",
+    "stem": "For $\\sum_{n=1}^\\infty 1/(n+\\sqrt n)$, do the partial sums remain bounded?",
     "options": [
       {
         "key": "A",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "It converges because its terms tend to zero.",
-        "rationale": "Not quite: A zero term limit does not ensure convergence."
+        "rationale": "Not quite: Comparison with the harmonic series shows that these small terms still accumulate without bound."
       },
       {
         "key": "C",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-10.6-q07",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (-1)^{n-1}/n$, what behavior does the sequence of partial sums have?",
+    "stem": "A lab approximates $\\ln2$ with the alternating series $1-1/2+1/3-1/4+\\cdots$, using the partial sum $S_4=1-1/2+1/3-1/4$. By the alternating series error bound, what is the upper bound on $|\\ln2-S_4|$?",
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n^2)\\to\\infty$; converges",
-        "rationale": "Not quite: The ratio grows like $4n$, so this is not an upper bound by a convergent $1/n^2$ series."
+        "text": "$1/5$",
+        "rationale": "Correct: The error is at most the magnitude of the first omitted term, $a_5=1/5$."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n)\\to4$; converges",
-        "rationale": "Not quite: A finite positive comparison limit transfers the harmonic series behavior, which is divergence."
+        "text": "$1/4$",
+        "rationale": "Not quite: The last included term $a_4=1/4$ is not the bound; the bound uses the first omitted term $a_5$."
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n)\\to4$; diverges",
-        "rationale": "Correct: The ratio $a_n/(1/n)=n(4n+3)/(n^2+9n)\\to4$; the harmonic comparison diverges."
+        "text": "$1/6$",
+        "rationale": "Not quite: The term $a_6=1/6$ skips the first omitted term $a_5=1/5$."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/n^3)\\to\\infty$; converges",
-        "rationale": "Not quite: The ratio grows like $4n^2$; an infinite comparison limit with a convergent series does not establish convergence."
+        "text": "$11/30$",
+        "rationale": "Not quite: This adds the two omitted terms $1/5+1/6$; the bound is only the first omitted term."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.6-q08",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/(n^2+n)$, determine whether the sum converges.",
+    "stem": "Which comparison justifies convergence of $\\sum_{n=1}^\\infty1/(n^2+n)$?",
     "options": [
       {
         "key": "A",
-        "text": "It converges since $0<1/(n^2+n)\\le1/n^2$.",
-        "rationale": "Correct: Because $n^2+n\\ge n^2$, the terms are bounded above by a convergent p-series."
+        "text": "Because $n^2+n\\ge n^2$, the series is bounded above by a convergent p-series.",
+        "rationale": "Correct: $0<1/(n^2+n)\\le1/n^2$, and $\\sum1/n^2$ converges."
       },
       {
         "key": "B",
-        "text": "It diverges since $1/(n^2+n)\\ge1/n$.",
-        "rationale": "Not quite: The inequality points the other way: $n^2+n\\ge n$, so the terms are at most $1/n$."
+        "text": "Limit comparison with $1/n$ gives ratio zero, which proves divergence.",
+        "rationale": "Not quite: A ratio limit of zero in limit comparison with a divergent series is inconclusive, not a divergence proof."
       },
       {
         "key": "C",
-        "text": "The comparison proves divergence because $\\sum1/n^2$ converges.",
-        "rationale": "Not quite: An upper bound by a convergent positive series proves convergence, not divergence."
+        "text": "Being smaller than the harmonic terms proves the sum converges.",
+        "rationale": "Not quite: A smaller positive series than a divergent one may converge or diverge; this comparison does not settle it."
       },
       {
         "key": "D",
-        "text": "It is inconclusive because the denominator has two terms.",
-        "rationale": "Not quite: The simple valid bound by $1/n^2$ settles it."
+        "text": "The term test proves convergence since each term tends to zero.",
+        "rationale": "Not quite: The nth-term test can show divergence but never convergence; a zero limit is only necessary."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.6-q09",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "Consider the positive series $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$. (a) Choose a familiar comparison series. (b) Compute the relevant term ratio limit. (c) Use that limit and the comparison series to classify the given series.",
+    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Select a comparison series, based on the dominant behavior of the terms. (b) Name the comparison test you will use and state the condition the terms must satisfy for that test to apply. (c) Carry out the test and classify the given series.",
     "rubric": [
       {
         "points": 1,
@@ -275,25 +275,27 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Computes $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=3$.",
+        "criterion": "(b) Names limit comparison or direct comparison with $\\sum1/n^2$ and states its condition: a finite positive limit of the ratio of terms (limit comparison), or each term at most a constant multiple of $1/n^2$ (direct comparison).",
         "scoringNotes": {
           "acceptable": [
-            "$n^2(3n+2)/(n^3+5)=(3+2/n)/(1+5/n^3)\\to3$."
+            "Limit comparison with $\\sum1/n^2$ applies when the ratio of terms approaches a finite positive number.",
+            "Direct comparison applies when each term is at most a constant times $1/n^2$."
           ],
           "unacceptable": [
-            "Dividing the leading coefficients as $3/5$ gives the wrong limit."
+            "Limit comparison needs the ratio of terms to approach 0."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Uses the finite positive limit to transfer convergence from $\\sum1/n^2$.",
+        "criterion": "(c) Carries out the test: computes the ratio limit 3, or shows each term is at most $5/n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio limit is positive and finite; since $\\sum1/n^2$ converges, so does this series."
+            "$n^2(3n+2)/(n^3+5)\\to3$, which is finite and positive.",
+            "Since $3n+2\\le5n$ and $n^3+5>n^3$, each term is at most $5/n^2$."
           ],
           "unacceptable": [
-            "A finite positive ratio transfers divergence even when the comparison converges."
+            "The ratio limit is 3, so the given series diverges because 3 is greater than 1."
           ]
         }
       },
@@ -302,10 +304,10 @@
         "criterion": "(c) States that the original series converges.",
         "scoringNotes": {
           "acceptable": [
-            "It follows that the original sum is finite."
+            "Because the comparison series $\\sum1/n^2$ converges, the given series converges too."
           ],
           "unacceptable": [
-            "Positive terms guarantee that the series diverges."
+            "Positive terms alone imply the series diverges."
           ]
         }
       }
@@ -317,29 +319,29 @@
     "id": "calculus-bc-10.6-q10",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "A sensor produces total error $\\sum_{n=1}^\\infty 1/(n^2+4n)$. (a) Find a simple upper bound for each term that holds for all $n\\ge1$. (b) Identify the familiar series represented by those bounds. (c) State whether the sensor’s total error is finite, supporting the conclusion with the direction of your inequality.",
+    "stem": "A sensor produces total error $\\sum_{n=1}^\\infty 1/(n^2+4n)$. (a) Find a simple upper bound for each term that holds for all $n\\ge1$. (b) Use the exponent in your comparison series to decide whether that series converges. (c) State whether the sensor’s total error is finite, supporting the conclusion with the direction of your inequality.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Establishes $0<1/(n^2+4n)\\le1/n^2$ for positive integers.",
         "scoringNotes": {
           "acceptable": [
-            "$n^2+4n\\ge n^2$ gives $0<1/(n^2+4n)\\le1/n^2$."
+            "Because $n^2+4n$ is at least $n^2$, each positive term is at most $1/n^2$."
           ],
           "unacceptable": [
-            "$1/(n^2+4n)\\ge1/n^2$."
+            "The calculation gives $1/(n^2+4n)\\ge1/n^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies $\\sum1/n^2$ as a convergent p-series.",
+        "criterion": "(b) Uses $p=2>1$ to establish convergence of the comparison series.",
         "scoringNotes": {
           "acceptable": [
-            "$\\sum1/n^2$ converges because its p-value is 2."
+            "The comparison series is $1/n^2$, and its exponent $p=2$ is greater than 1."
           ],
           "unacceptable": [
-            "The comparison series $\\sum1/n^2$ diverges."
+            "An exponent above 1 makes a p-series divergent."
           ]
         }
       },
@@ -348,10 +350,10 @@
         "criterion": "(c) Applies the direct comparison theorem in the upper-bound direction.",
         "scoringNotes": {
           "acceptable": [
-            "The target sits below a convergent positive series, the direction needed for convergence."
+            "Each target term is below a convergent positive comparison term, which proves convergence."
           ],
           "unacceptable": [
-            "A smaller positive series cannot establish convergence when the target is larger."
+            "The target is larger than the comparison term, so it diverges by direct comparison."
           ]
         }
       },
@@ -360,10 +362,10 @@
         "criterion": "(c) Concludes the given positive series converges.",
         "scoringNotes": {
           "acceptable": [
-            "By direct comparison, the total error remains finite."
+            "The target series is bounded by a convergent p-series, so the accumulated error is finite."
           ],
           "unacceptable": [
-            "The total error diverges."
+            "A positive error at every step means the total cannot be finite."
           ]
         }
       }

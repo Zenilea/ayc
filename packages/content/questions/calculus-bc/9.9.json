@@ -3,26 +3,26 @@
     "id": "calculus-bc-9.9-q01",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "On $0\\le theta\\le \\pi/2,$ outer radius 2 and inner radius 1 bound a region. Find area.",
+    "stem": "Two concentric circles have radii 2 and 1. What is the area between them for $0\\le\\theta\\le\\pi/2$?",
     "options": [
       {
         "key": "A",
-        "text": "3pi/2",
+        "text": "$3\\pi/2$ square units",
         "rationale": "Not quite: Omitting the factor $1/2$ gives $\\int_0^{\\pi/2}3\\,d\\theta=3\\pi/2$."
       },
       {
         "key": "B",
-        "text": "3pi/4",
+        "text": "$3\\pi/4$ square units",
         "rationale": "Correct: $A=\\frac12\\int_0^{\\pi/2}(2^2-1^2)\\,d\\theta=\\frac12(3)(\\pi/2)=3\\pi/4$."
       },
       {
         "key": "C",
-        "text": "pi/4",
+        "text": "$\\pi/4$ square units",
         "rationale": "Not quite: This subtracts radii before squaring, using $\\frac12\\int_0^{\\pi/2}(2-1)^2\\,d\\theta$."
       },
       {
         "key": "D",
-        "text": "pi",
+        "text": "$\\pi$ square units",
         "rationale": "Not quite: This uses only the outer radius squared and fails to subtract the inner region."
       }
     ],
@@ -35,27 +35,27 @@
     "id": "calculus-bc-9.9-q02",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "Between r=2 and r=1 for $0\\le theta\\le \\pi,$ find annular-sector area.",
+    "stem": "A radar sensor covers the region between the circle $r=1$ and the spiral $r=\\theta$ for $1\\le\\theta\\le2$, where $r$ is measured in kilometers. What area does the region cover?",
     "options": [
       {
         "key": "A",
-        "text": "3pi/2",
-        "rationale": "Correct: Half of $(4-1)$ integrated across pi equals 3pi/2."
+        "text": "$2/3$ square kilometers",
+        "rationale": "Correct: The spiral is outer for $1\\le\\theta\\le2$, so $\\frac12\\int_1^2(\\theta^2-1)\\,d\\theta=\\frac12[\\theta^3/3-\\theta]_1^2=\\frac12(2/3+2/3)=2/3$."
       },
       {
         "key": "B",
-        "text": "pi/2",
-        "rationale": "Not quite: Using difference of radii gives pi/2."
+        "text": "$4/3$ square kilometers",
+        "rationale": "Not quite: Omitting the factor $\\frac12$ gives $\\int_1^2(\\theta^2-1)\\,d\\theta=4/3$."
       },
       {
         "key": "C",
-        "text": "2pi",
-        "rationale": "Not quite: Omitting inner region gives 2pi."
+        "text": "$1/2$ square kilometers",
+        "rationale": "Not quite: Subtracting the radii before integrating gives $\\int_1^2(\\theta-1)\\,d\\theta=1/2$ instead of subtracting the squared radii."
       },
       {
         "key": "D",
-        "text": "3pi",
-        "rationale": "Not quite: The annular sector is $\\frac12(2^2-1^2)\\pi=3\\pi/2$; omitting one-half doubles it to 3π."
+        "text": "$7/6$ square kilometers",
+        "rationale": "Not quite: Using only the spiral gives $\\frac12\\int_1^2\\theta^2\\,d\\theta=7/6$ and does not remove the inner circle."
       }
     ],
     "answer": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-9.9-q03",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "For $0\\le\\theta\\le\\pi/3$, outer $r=2\\cos\\theta$ and inner $r=1$. Find area.",
+    "stem": "What area lies between $r=2\\cos\\theta$ and $r=1$ from $\\theta=0$ to $\\theta=\\pi/3$?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-9.9-q04",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "Between r=3 and r=2 over $0\\le theta\\le \\pi/2,$ find area. Angles are in radians, with the listed radii nonnegative.",
+    "stem": "A radar sensor covers the region between the circle $r=1$ and the curve $r=\\sqrt{\\theta}$ for $1\\le\\theta\\le3$, where $r$ is measured in kilometers. What area, in square kilometers, does the region cover?",
     "options": [
       {
         "key": "A",
-        "text": "5pi/2",
-        "rationale": "Not quite: The integral of the squared-radius difference across angle $[0,\\pi/2]$ is $5\\pi/2$; polar area takes half of that value."
+        "text": "$2$",
+        "rationale": "Not quite: Omitting the factor $\\frac12$ gives $\\int_1^3(\\theta-1)\\,d\\theta=2$."
       },
       {
         "key": "B",
-        "text": "pi/4",
-        "rationale": "Not quite: Subtracts radii before squaring."
+        "text": "$3/4$",
+        "rationale": "Not quite: Evaluating the antiderivative only at $\\theta=3$ gives $\\frac12(3/2)=3/4$ and skips subtracting its value at $\\theta=1$."
       },
       {
         "key": "C",
-        "text": "9pi/4",
-        "rationale": "Not quite: Does not subtract inner curve."
+        "text": "$\\sqrt3-4/3$",
+        "rationale": "Not quite: Subtracting the radii without squaring gives $\\frac12\\int_1^3(\\sqrt\\theta-1)\\,d\\theta=\\sqrt3-4/3$."
       },
       {
         "key": "D",
-        "text": "5pi/4",
-        "rationale": "Correct: Half of $9-4$ times angular width pi/2 equals 5pi/4."
+        "text": "$1$",
+        "rationale": "Correct: The curve $r=\\sqrt\\theta$ is outer, so $\\frac12\\int_1^3(\\theta-1)\\,d\\theta=\\frac12[\\theta^2/2-\\theta]_1^3=\\frac12(3/2+1/2)=1$."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.9-q05",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "The curves $r=2\\sin\\theta$ and $r=1$ intersect at $\\theta=\\pi/6$ and $\\theta=5\\pi/6$. Which integral gives the area between them?",
+    "stem": "For $r=2\\sin\\theta$ and $r=1$ on $\\pi/6\\le\\theta\\le5\\pi/6$, which expression gives the area between the curves?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-9.9-q06",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "Between r=4 and r=3 over $0\\le theta\\le \\pi/2,$ find area. Angles are in radians, with the listed radii nonnegative.",
+    "stem": "A radar sensor covers the region inside the cardioid $r=1+\\cos\\theta$ and outside the circle $r=1$ for $0\\le\\theta\\le\\pi/2$, where $r$ is measured in kilometers. What area does the region cover?",
     "options": [
       {
         "key": "A",
-        "text": "7pi/4",
-        "rationale": "Correct: Half of $16-9$ times pi/2 is 7pi/4."
+        "text": "$1+\\pi/8$ square kilometers",
+        "rationale": "Correct: $\\frac12\\int_0^{\\pi/2}[(1+\\cos\\theta)^2-1]\\,d\\theta=\\frac12\\int_0^{\\pi/2}(2\\cos\\theta+\\cos^2\\theta)\\,d\\theta=\\frac12(2+\\pi/4)=1+\\pi/8$."
       },
       {
         "key": "B",
-        "text": "4pi",
-        "rationale": "Not quite: Using outer radius only gives 4pi."
+        "text": "$2+\\pi/4$ square kilometers",
+        "rationale": "Not quite: Omitting the factor $\\frac12$ doubles the result to $2+\\pi/4$."
       },
       {
         "key": "C",
-        "text": "7pi/2",
-        "rationale": "Not quite: The annular sector is $\\frac12(4^2-3^2)(\\pi/2)=7\\pi/4$; omitting one-half doubles it to 7π/2."
+        "text": "$\\pi/8$ square kilometers",
+        "rationale": "Not quite: Subtracting the radii first gives $\\frac12\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\pi/8$ and loses the cross term."
       },
       {
         "key": "D",
-        "text": "pi/4",
-        "rationale": "Not quite: Using difference in radii gives pi/4."
+        "text": "$1+3\\pi/8$ square kilometers",
+        "rationale": "Not quite: Using only the cardioid gives $\\frac12\\int_0^{\\pi/2}(1+\\cos\\theta)^2\\,d\\theta=1+3\\pi/8$ and does not remove the circle."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-9.9-q07",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "For r=2cos(theta) and r=1 on $0\\le theta\\le \\pi/3,$ identify the outer curve.",
+    "stem": "For $0<\\theta<\\pi/3$, which statement correctly compares the polar radii $2\\cos\\theta$ and $1$?",
     "options": [
       {
         "key": "A",
-        "text": "$r=1$",
-        "rationale": "Not quite: Treating inner constant radius as outer gives r=1."
+        "text": "$2\\cos\\theta$ is less than 1, because $\\cos\\theta\\le1/2$ on this interval.",
+        "rationale": "Not quite: Cosine decreases from 1 toward $1/2$ on $0<\\theta<\\pi/3$, so $\\cos\\theta>1/2$ there; the claim $\\cos\\theta\\le1/2$ mixes up the cosine with a small-angle sine value."
       },
       {
         "key": "B",
-        "text": "$r=2\\sin(\\theta)$",
-        "rationale": "Not quite: Using an unrelated curve gives r=2sin(theta)."
+        "text": "$2\\cos\\theta$ is greater than 1 near $\\theta=0$ and less than 1 near $\\theta=\\pi/3$.",
+        "rationale": "Not quite: It decreases toward 1 but reaches 1 only at $\\theta=\\pi/3$, so it stays above 1 on the stated interval."
       },
       {
         "key": "C",
-        "text": "$r=2$",
-        "rationale": "Not quite: Ignoring theta dependence gives r=2."
+        "text": "The curves cross at $\\theta=\\pi/6$, because $2\\sin(\\pi/6)=1$.",
+        "rationale": "Not quite: The value $2\\sin(\\pi/6)=1$ concerns the sine curve; for $r=2\\cos\\theta$ the crossing with $r=1$ is at $\\cos\\theta=1/2$, that is $\\theta=\\pi/3$."
       },
       {
         "key": "D",
-        "text": "$r=2\\cos(\\theta)$",
-        "rationale": "Correct: It begins at radius 2 and decreases to 1 at intersection."
+        "text": "$2\\cos\\theta$ is greater than 1, because $\\cos\\theta>1/2$ on this interval.",
+        "rationale": "Correct: For $0<\\theta<\\pi/3$, $\\cos\\theta>1/2$, so $2\\cos\\theta>1$."
       }
     ],
     "answer": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.9-q08",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "On $0\\le\\theta\\le\\pi/2$, the outer radius is 3 and the inner radius is $2\\sin\\theta$. Find area.",
+    "stem": "What is the area between the outer radius $3$ and inner radius $2\\sin\\theta$ for $0\\le\\theta\\le\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-9.9-q09",
     "topicId": "9.9",
     "kind": "frq",
-    "stem": "(a) Curves r=2cos(theta) and r=1 intersect in the first quadrant. Find their intersection angle. (b) Identify outer curve from theta=0 to the intersection. (c) Find area between them.",
+    "stem": "(a) The polar curves $r=2\\cos\\theta$ and $r=1$ intersect in the first quadrant. Find the intersection angle. (b) Justify which curve has the larger radius for $0\\le\\theta<$ the intersection angle. (c) Find the area of the region that lies inside $r=2\\cos\\theta$, outside $r=1$, and above the $x$-axis.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Solves 2cos(theta)=1 to get pi/3.",
+        "criterion": "(a) Solves $2\\cos\\theta=1$ to get $\\theta=\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
             "$2\\cos\\theta=1$ gives $\\cos\\theta=1/2$, hence $\\theta=\\pi/3$ in quadrant I."
           ],
           "unacceptable": [
-            "$\\theta=\\pi/4$."
+            "The first-quadrant intersection is at $\\theta=\\pi/6$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies 2cos(theta) as outer on [0,pi/3].",
+        "criterion": "(b) Justifies that $2\\cos\\theta$ is outer on $[0,\\pi/3]$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the radii are 2 and 1; until $\\pi/3$, $2\\cos\\theta$ remains the outer radius."
+            "At $\\theta=0$ the radii are 2 and 1, and $2\\cos\\theta$ decreases to 1 at $\\pi/3$ without crossing, so it stays outer."
           ],
           "unacceptable": [
-            "$2\\cos\\theta$ is outer on $[0,\\pi/4]$."
+            "The circle $r=1$ is outer because $2\\cos\\theta$ falls to 0 at $\\pi/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets up half integral of 4cos²(theta)−1.",
+        "criterion": "(c) Sets up the polar area integral with integrand $\\frac12[(2\\cos\\theta)^2-1^2]$.",
         "scoringNotes": {
           "acceptable": [
-            "The washer area element is $\\frac12[4\\cos^2\\theta-1]d\\theta$."
+            "Subtracting squared radii gives $\\frac12[4\\cos^2\\theta-1]d\\theta$."
           ],
           "unacceptable": [
-            "$A=\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-2)d\\theta$."
+            "The area element is $\\frac12[4\\cos^2\\theta+1]d\\theta$, adding the inner sector."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates area as pi/6+sqrt(3)/4.",
+        "criterion": "(c) Evaluates the area as $\\pi/6+\\sqrt3/4$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-1)d\\theta=\\pi/6+\\sqrt3/4$."
+            "The area is $\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-1)d\\theta=\\pi/6+\\sqrt3/4$."
           ],
           "unacceptable": [
-            "The area between the curves is $\\pi/6+\\sqrt3/5$."
+            "A student doubles the area for the full symmetric region and reports $\\pi/3+\\sqrt3/2$."
           ]
         }
       }
@@ -317,53 +317,67 @@
     "id": "calculus-bc-9.9-q10",
     "topicId": "9.9",
     "kind": "frq",
-    "stem": "(a) Curves r=2sin(theta) and r=1 intersect twice between 0 and pi. Find both angles. (b) Set up area where the sine curve is outer. (c) Evaluate that area.",
+    "stem": "The polar curves $r=2\\sin\\theta$ and $r=1$ intersect at two angles in $[0,\\pi]$. (a) Find the two angles. (b) Determine which curve has the larger radius between those angles. (c) Set up and evaluate an integral for the area of the region between the two curves for $\\theta$ between those two angles.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds intersections at pi/6 and 5pi/6.",
+        "criterion": "(a) Finds the first intersection angle $\\pi/6$.",
         "scoringNotes": {
           "acceptable": [
-            "$2\\sin\\theta=1$ gives $\\theta=\\pi/6$ and $5\\pi/6$ in $[0,\\pi]$."
+            "Solving $2\\sin\\theta=1$ gives the first angle $\\theta=\\pi/6$."
           ],
           "unacceptable": [
-            "$\\theta=\\pi/6$ and $5\\pi/7$."
+            "A student reports $\\pi/3$ for the first crossing, confusing the sine value $1/2$ with the cosine value $1/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies 2sin(theta) as outer between those intersections.",
+        "criterion": "(a) Finds the second intersection angle $5\\pi/6$.",
         "scoringNotes": {
-          "acceptable": [
-            "Between the two crossings, $2\\sin\\theta\\ge1$, so that curve is outer."
-          ],
+          "acceptable": ["The second solution in $[0,\\pi]$ is $5\\pi/6$."],
           "unacceptable": [
-            "$r=3\\sin\\theta$ is outer."
+            "A student adds $\\pi$ to the first angle and reports $7\\pi/6$ for the second crossing."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets up half integral of 4sin²(theta)−1.",
+        "criterion": "(b) Identifies $r=2\\sin\\theta$ as outer on $[\\pi/6,5\\pi/6]$.",
         "scoringNotes": {
           "acceptable": [
-            "The area element is $\\frac12[4\\sin^2\\theta-1]d\\theta$."
+            "Between crossings, $2\\sin\\theta\\ge1$, so the sine curve is outer."
           ],
+          "unacceptable": ["The circle is outer throughout the interval."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Uses one half the difference of squared radii in the area integrand.",
+        "scoringNotes": {
+          "acceptable": ["The integrand is $\\frac12[(2\\sin\\theta)^2-1]$."],
           "unacceptable": [
-            "$A=\\frac12\\int_{\\pi/6}^{5\\pi/6}(4\\sin^2\\theta-2)d\\theta$."
+            "Using $2\\sin\\theta-1$ as the integrand omits squaring both radii."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates area as pi/3+sqrt(3)/2.",
+        "criterion": "(c) Uses bounds $\\pi/6$ and $5\\pi/6$.",
+        "scoringNotes": {
+          "acceptable": ["The area is integrated from $\\pi/6$ to $5\\pi/6$."],
+          "unacceptable": ["The bounds are 0 and $\\pi$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the area as $\\pi/3+\\sqrt3/2$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating from $\\pi/6$ to $5\\pi/6$ gives $\\pi/3+\\sqrt3/2$."
+            "Evaluating the polar integral gives $\\pi/3+\\sqrt3/2$."
           ],
           "unacceptable": [
-            "The bounded region has area $\\pi/3+\\sqrt3/3$."
+            "A student omits the factor $1/2$ and reports $2\\pi/3+\\sqrt3$ for the area."
           ]
         }
       }

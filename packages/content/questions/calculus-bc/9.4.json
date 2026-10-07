@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.4-q01",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$, find $\\mathbf r'(2)$.",
+    "stem": "For $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$, what is the velocity vector at $t=2$?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\langle4,6\\rangle$",
-        "rationale": "Not quite: Doubling both component derivatives gives $\\langle4,6\\rangle$."
+        "rationale": "Not quite: Doubling the vertical rate 3 gives 6, but only the first component rate $2t$ depends on t."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.4-q02",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle\\sin t,\\cos t\\rangle$, find velocity at $t=0$.",
+    "stem": "For $\\mathbf r(t)=\\langle\\sin t,\\cos t\\rangle$, what is the velocity vector at $t=0$?",
     "options": [
       {
         "key": "A",
@@ -45,12 +45,12 @@
       {
         "key": "B",
         "text": "$\\langle1,1\\rangle$",
-        "rationale": "Not quite: Missing the negative derivative of cosine gives $\\langle1,1\\rangle$."
+        "rationale": "Not quite: Differentiating $\\cos t$ as $\\cos t$ instead of $-\\sin t$ gives second component $\\cos0=1$, so $\\langle1,1\\rangle$."
       },
       {
         "key": "C",
         "text": "$\\langle-1,0\\rangle$",
-        "rationale": "Not quite: Using negative cosine derivative in the first coordinate gives $\\langle-1,0\\rangle$."
+        "rationale": "Not quite: Attaching the negative sign to the derivative of $\\sin t$ instead of $\\cos t$ gives $\\langle-\\cos t,\\sin t\\rangle=\\langle-1,0\\rangle$ at $t=0$."
       },
       {
         "key": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-9.4-q03",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle t^3,t^2\\rangle$, find acceleration at $t=1$.",
+    "stem": "For $\\mathbf r(t)=\\langle t^3,t^2\\rangle$, what is the acceleration at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$\\langle6,1\\rangle$",
-        "rationale": "Not quite: Failing to differentiate second component twice gives $\\langle6,1\\rangle$."
+        "rationale": "Not quite: The second derivative of $t^2$ is 2; using its position value at 1 gives the incorrect second component 1."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-9.4-q04",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle e^t,t^2\\rangle$, find $\\mathbf r'(0)$.",
+    "stem": "A particle moves in the plane with position $\\mathbf r(t)=\\langle e^{2t},t^2+t\\rangle$. What is the velocity vector of the particle at $t=0$?",
     "options": [
       {
         "key": "A",
         "text": "$\\langle1,1\\rangle$",
-        "rationale": "Not quite: Using derivative of second component at t=1 gives $\\langle1,1\\rangle$."
+        "rationale": "Not quite: Differentiating $e^{2t}$ as $e^{2t}$, with no factor of 2 from the inner function, gives first component $e^0=1$; the second component 1 is correct."
       },
       {
         "key": "B",
-        "text": "$\\langle0,0\\rangle$",
-        "rationale": "Not quite: Substituting zero before differentiating gives $\\langle0,0\\rangle$."
+        "text": "$\\langle1,0\\rangle$",
+        "rationale": "Not quite: The vector $\\langle e^0,0\\rangle=\\langle1,0\\rangle$ is the position $\\mathbf r(0)$, not the derivative."
       },
       {
         "key": "C",
-        "text": "$\\langle1,2\\rangle$",
-        "rationale": "Not quite: Evaluates at t=1."
+        "text": "$\\langle2,0\\rangle$",
+        "rationale": "Not quite: Differentiating $t^2+t$ as $2t$ and dropping the derivative of $t$ gives second component 0."
       },
       {
         "key": "D",
-        "text": "$\\langle1,0\\rangle$",
-        "rationale": "Correct: Component derivatives are $e^t$ and $2t$."
+        "text": "$\\langle2,1\\rangle$",
+        "rationale": "Correct: The component derivatives are $2e^{2t}$ and $2t+1$, which equal 2 and 1 at $t=0$."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.4-q05",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle4t-2,5-t^2\\rangle$, find velocity at $t=2$.",
+    "stem": "For $\\mathbf r(t)=\\langle4t-2,5-t^2\\rangle$, what is the velocity at $t=2$?",
     "options": [
       {
         "key": "A",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$\\langle4,4\\rangle$",
-        "rationale": "Not quite: Differentiating $5-t^2$ gives $-2t$, so vertical velocity at $t=2$ is $-4$; dropping its sign gives $4$."
+        "rationale": "Not quite: Omitting the negative sign in $d(5-t^2)/dt=-2t$ gives vertical velocity $4$ at $t=2$."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$\\langle4,1\\rangle$",
-        "rationale": "Not quite: Returns position instead of rate."
+        "rationale": "Not quite: The first component 4 is the correct derivative, but the second is the position value $5-2^2=1$ instead of the derivative $-2t=-4$."
       }
     ],
     "answer": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.4-q06",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "If $\\mathbf r'(t)=\\langle2t,\\cos t\\rangle$, find acceleration at $t=0$.",
+    "stem": "If $\\mathbf r'(t)=\\langle2t,\\cos t\\rangle$, what is the acceleration at $t=0$?",
     "options": [
       {
         "key": "A",
@@ -195,22 +195,22 @@
     "id": "calculus-bc-9.4-q07",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle t^2+1,\\sqrt t\\rangle$, find velocity at $t=4$.",
+    "stem": "For $\\mathbf r(t)=\\langle t^2+1,\\sqrt t\\rangle$, what is the velocity at $t=4$?",
     "options": [
       {
         "key": "A",
         "text": "$\\langle8,1/2\\rangle$",
-        "rationale": "Not quite: Overlooking the factor 2 in square-root derivative gives $\\langle8,1/2\\rangle$."
+        "rationale": "Not quite: Using $1/\\sqrt{t}$ instead of $1/(2\\sqrt{t})$ doubles the second velocity component; the first remains 8."
       },
       {
         "key": "B",
-        "text": "$\\langle4,2\\rangle$",
-        "rationale": "Not quite: Returns position values."
+        "text": "$\\langle17,2\\rangle$",
+        "rationale": "Not quite: The vector $\\langle4^2+1,\\sqrt4\\rangle=\\langle17,2\\rangle$ is the position $\\mathbf r(4)$, not the velocity."
       },
       {
         "key": "C",
         "text": "$\\langle2,1/4\\rangle$",
-        "rationale": "Not quite: Evaluates first rate at t=1."
+        "rationale": "Not quite: Evaluating the first component rate at 1 gives 2, but at 4 it is 8; the second rate is 1/4."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.4-q08",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle2\\cos t,2\\sin t\\rangle$, find velocity at $t=\\pi/2$.",
+    "stem": "A particle has position $\\mathbf r(t)=\\langle2\\cos t,2\\sin t\\rangle$. What is its velocity vector at $t=\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "$\\langle-2,2\\rangle$",
-        "rationale": "Not quite: Does not evaluate trig values."
+        "rationale": "Not quite: The first component $-2$ is the correct derivative, but the second uses $2\\sin(\\pi/2)=2$ from the position instead of the derivative $2\\cos(\\pi/2)=0$."
       },
       {
         "key": "D",
@@ -259,53 +259,65 @@
     "id": "calculus-bc-9.4-q09",
     "topicId": "9.4",
     "kind": "frq",
-    "stem": "(a) A particle has position $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$. Find velocity and acceleration at $t=2$. (b) Find speed then. (c) State what vector gives its instantaneous direction.",
+    "stem": "A position sensor tracks a particle at $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$ meters. At $t=2$ seconds, (a) find the velocity, (b) find the acceleration, (c) find the speed, and (d) decide whether the particle is speeding up or slowing down, and justify your answer.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates components to velocity $\\langle2t,3\\rangle$.",
+        "criterion": "(a) Finds velocity $\\mathbf v(t)=\\langle2t,3\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the coordinates gives $v(t)=\\langle2t,3\\rangle$."
+            "The coordinate rates are $2t$ and 3, so the velocity has those components."
           ],
           "unacceptable": [
-            "$d(3t-1)/dt=4$."
+            "Differentiating $3t-1$ gives a vertical rate of $3-1=2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Finds velocity $\\langle4,3\\rangle$ and acceleration $\\langle2,0\\rangle$.",
+        "criterion": "(a) Evaluates velocity as $\\langle4,3\\rangle$ m/s at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=2, $v=\\langle4,3\\rangle$ and $a=\\langle2,0\\rangle$."
+            "Substituting $t=2$ into the component rates gives $(4,3)$ meters per second."
           ],
           "unacceptable": [
-            "The linear coordinate has acceleration 1."
+            "Substituting $t=2$ into the position gives the velocity $\\langle4,5\\rangle$ m/s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes speed 5.",
+        "criterion": "(b) Finds acceleration $\\mathbf a=\\langle2,0\\rangle$ m/s$^2$.",
         "scoringNotes": {
           "acceptable": [
-            "$|v|=\\sqrt{4^2+3^2}=5$."
+            "Differentiating velocity gives constant acceleration $\\langle2,0\\rangle$."
           ],
           "unacceptable": [
-            "$|v|=4+3=7$."
+            "The constant vertical velocity 3 gives vertical acceleration 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies velocity as the vector giving instantaneous direction.",
+        "criterion": "(c) Finds speed 5 m/s.",
         "scoringNotes": {
           "acceptable": [
-            "Instantaneous travel direction is along the velocity vector $\\langle4,3\\rangle$."
+            "The velocity magnitude is $\\sqrt{4^2+3^2}=5$ m/s."
           ],
           "unacceptable": [
-            "The position vector locates the particle."
+            "Adding the components gives speed 7 m/s."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes the particle is speeding up at $t=2$ because $\\mathbf v\\cdot\\mathbf a>0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$\\mathbf v\\cdot\\mathbf a=4\\cdot2+3\\cdot0=8>0$, so the speed is increasing at $t=2$."
+          ],
+          "unacceptable": [
+            "The speed is constant because the vertical velocity is constant at 3."
           ]
         }
       }
@@ -317,17 +329,17 @@
     "id": "calculus-bc-9.4-q10",
     "topicId": "9.4",
     "kind": "frq",
-    "stem": "(a) Given $\\mathbf r(t)=\\langle\\cos t,\\sin t\\rangle$, find velocity and acceleration at $t=\\pi/2$. (b) Determine speed. (c) Relate acceleration to position.",
+    "stem": "A particle has position $\\mathbf r(t)=\\langle\\cos t,\\sin t\\rangle$. (a) Find the velocity vector and the acceleration vector as functions of $t$. (b) Find the speed of the particle at $t=\\pi/2$. (c) How does the acceleration vector compare with the position vector, and what does this say about the direction of the acceleration?",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Computes velocity $\\langle-\\sin t,\\cos t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "$d\\langle\\cos t,\\sin t\\rangle/dt=\\langle-\\sin t,\\cos t\\rangle$."
+            "Differentiating each component gives $\\mathbf v(t)=\\langle-\\sin t,\\cos t\\rangle$, so $\\mathbf v(\\pi/2)=\\langle-1,0\\rangle$."
           ],
           "unacceptable": [
-            "$d(\\cos t)/dt=+\\sin t$."
+            "Differentiating $\\cos t$ gives $+\\sin t$, so $\\mathbf v(t)=\\langle\\sin t,\\cos t\\rangle$."
           ]
         }
       },
@@ -336,28 +348,28 @@
         "criterion": "(a) Computes acceleration $\\langle-\\cos t,-\\sin t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating again gives $a=\\langle-\\cos t,-\\sin t\\rangle$."
+            "Differentiating again gives $\\mathbf a(t)=\\langle-\\cos t,-\\sin t\\rangle$, so $\\mathbf a(\\pi/2)=\\langle0,-1\\rangle$."
           ],
           "unacceptable": [
-            "$a=\\langle+\\cos t,-\\sin t\\rangle$."
+            "The acceleration is $\\langle-\\sin t,\\cos t\\rangle$, the same as the velocity."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates speed as 1.",
+        "criterion": "(b) Evaluates the speed at $t=\\pi/2$ as 1.",
         "scoringNotes": {
           "acceptable": [
-            "At any t, $|v|=\\sqrt{\\sin^2t+\\cos^2t}=1$."
+            "At $t=\\pi/2$, $\\mathbf v=\\langle-1,0\\rangle$, so the speed is $|\\mathbf v|=1$."
           ],
           "unacceptable": [
-            "$|v|=|\\sin t|+|\\cos t|=2$."
+            "The speed is $-1$ because the $x$-component of the velocity is $-1$ at $t=\\pi/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Recognizes acceleration is opposite the position vector.",
+        "criterion": "(c) Recognizes the acceleration is the negative of the position vector, so it points opposite the position vector.",
         "scoringNotes": {
           "acceptable": [
             "$a=-r$, so acceleration points inward, opposite the position vector."

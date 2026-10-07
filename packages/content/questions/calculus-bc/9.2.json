@@ -3,27 +3,27 @@
     "id": "calculus-bc-9.2-q01",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^3$, find $d^2y/dx^2$ at $t=1$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "A particle moves along the curve given by $x=t^2$, $y=t^3$ for $t>0$. What is the value of $d^2y/dx^2$ at $t=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$3$",
-        "rationale": "Not quite: Stops after differentiating slope in t."
+        "text": "$6$",
+        "rationale": "Not quite: This is $y''(1)=6$ before converting the second derivative to x."
       },
       {
         "key": "B",
-        "text": "$3/2$",
-        "rationale": "Not quite: Using second t derivative over $dx/dt$ gives $3/2$."
+        "text": "$3$",
+        "rationale": "Not quite: Dividing $y''=6$ by $x'=2$ gives 3, a common incomplete conversion."
       },
       {
         "key": "C",
-        "text": "$1/4$",
-        "rationale": "Not quite: The slope is $3t/2$; its t-derivative is $3/2$, and dividing by $dx/dt=2t$ gives $3/(4t)$, or $3/4$ at t=1."
+        "text": "$3/2$",
+        "rationale": "Not quite: Differentiating the slope gives $3/2$, but this still must be divided by $dx/dt=2$."
       },
       {
         "key": "D",
         "text": "$3/4$",
-        "rationale": "Correct: Slope is $3t/2$; its derivative divided by $2t$ is $3/(4t)$."
+        "rationale": "Correct: Differentiate $dy/dx=3t/2$, then divide by $dx/dt=2t$ to obtain $3/(4t)$, or $3/4$ at 1."
       }
     ],
     "answer": "D",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.2-q02",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2+1$, $y=t^2+3t$, find second derivative at $t=1$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "For $x=t^2+1$, $y=t^2+3t$, what value does $d^2y/dx^2$ have at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: Treating the second x derivative as $-y\\prime\\prime/x\\prime\\prime$ gives $-2/2=-1$."
+        "rationale": "Not quite: This uses $-y''/x''=-2/2=-1$, but parametric second derivative requires differentiating $dy/dx$ and dividing by $dx/dt$."
       },
       {
         "key": "D",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-9.2-q03",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t$, $y=t^3-2t$, find second derivative at $t=2$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "A particle follows $x=t^2+1$, $y=t^3-2t$. What is $d^2y/dx^2$ at $t=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$12$",
-        "rationale": "Correct: Since $x=t$, the second derivative is $6t=12$."
+        "text": "$5/4$",
+        "rationale": "Correct: $dy/dx=(3t^2-2)/(2t)$; differentiating and dividing by $2t$ gives $5/4$ at 1."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: Differentiates $t^3$ incorrectly."
+        "text": "$5/2$",
+        "rationale": "Not quite: Differentiating the slope with respect to t gives $5/2$ at 1, before division by $dx/dt=2$."
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: Failing to evaluate at 2 gives $6$."
+        "text": "$3$",
+        "rationale": "Not quite: Using $y''/x'=6/2$ gives 3, but the second-derivative formula requires differentiating $dy/dx$ with respect to $t$ and then dividing by $dx/dt$."
       },
       {
         "key": "D",
-        "text": "$10$",
-        "rationale": "Not quite: Evaluates the first derivative instead."
+        "text": "$3/4$",
+        "rationale": "Not quite: Omitting the $-2t$ term in $dy/dt$ gives slope $3t/2$ and second derivative $3/4$."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.2-q04",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^2+t$, find second derivative at $t=1$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "For $x=t^2$, $y=t^2+t$, what value does $d^2y/dx^2$ take at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$1/4$",
-        "rationale": "Not quite: Differentiating $1+1/(2t)$ gives a negative value, not a positive one."
+        "rationale": "Not quite: Dropping the negative sign when differentiating $1/(2t)$ gives the positive value $1/4$."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: This keeps only the derivative of the reciprocal term in the first derivative."
+        "rationale": "Not quite: Keeping the negative derivative of $1/(2t)$ gives $-1/2$; the stated positive value comes from dropping that negative sign."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.2-q05",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^3$, $y=t^2$, find second derivative at $t=1$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "For $x=t^3$, $y=t^2$, what is $d^2y/dx^2$ when $t=1$?",
     "options": [
       {
         "key": "A",
@@ -141,12 +141,12 @@
       {
         "key": "B",
         "text": "$-2$",
-        "rationale": "Not quite: Omitting factors of 3 gives $-2$."
+        "rationale": "Not quite: The determinant numerator is $-6$ at $t=1$; dividing it by 3 yields $-2$, while the required denominator $(x')^3$ is 27."
       },
       {
         "key": "C",
         "text": "$-2/9$",
-        "rationale": "Correct: For $x=t^3$ and $y=t^2$, the second derivative is $(y\\prime\\prime x\\prime-y\\prime x\\prime\\prime)/(x\\prime)^3$; at 1 this is $(6-12)/27=-2/9$."
+        "rationale": "Correct: Using $x'=3t^2$, $x''=6t$, $y'=2t$, and $y''=2$ gives $(y''x'-y'x'')/(x')^3=-2/9$ at $t=1$."
       },
       {
         "key": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.2-q06",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "If $dy/dx=4t^2-1$ and $dx/dt=2t$, find second derivative at $t=1$.",
+    "stem": "If $dy/dx=4t^2-1$ and $dx/dt=2t$, what is the second derivative at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-9.2-q07",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=2t$, $y=t^3+t$, find second derivative at $t=1$. Assume dx/dt is nonzero at the specified parameter value.",
+    "stem": "For $x=2t$ and $y=t^3+t$, what is $d^2y/dx^2$ at $t=1$?",
     "options": [
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: For $x=2t$, $d^2y/dx^2$ requires dividing the slope derivative by 2."
+        "rationale": "Not quite: Differentiating the slope $(3t^2+1)/2$ with respect to $t$ gives $3t=3$, but this must still be divided by $dx/dt=2$."
       },
       {
         "key": "B",
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$1$",
-        "rationale": "Not quite: Differentiating $t^3+t$ must retain both terms before dividing by $dx/dt$."
+        "text": "$6$",
+        "rationale": "Not quite: This is $d^2y/dt^2=6t=6$ at $t=1$, which is not converted to a derivative with respect to $x$."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.2-q08",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=\\sin t$, $y=\\cos t$, find second derivative at $t=\\pi/4$.",
+    "stem": "For $x=\\sin t$ and $y=\\cos t$, what is $d^2y/dx^2$ when $t=\\pi/4$?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "$dy/dx=(3t^2-3)/(2t)$, and at 2 this is $9/4$."
           ],
           "unacceptable": [
-            "At $t=2$, $dy/dx=4$."
+            "Skipping the division by $dx/dt$ gives $dy/dx=3t^2-3=9$ at $t=2$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Differentiating the ratio gives $3/2+3/(2t^2)$; dividing by $dx/dt=2t$ converts it to an x derivative."
           ],
           "unacceptable": [
-            "The second derivative is $15/8$."
+            "Differentiating numerator and denominator separately gives $(6t)/2=6$ at $t=2$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "$d^2y/dx^2=\\frac{3}{4t}(1+t^{-2})$, so at 2 it is $15/32>0$."
           ],
           "unacceptable": [
-            "$15/8$."
+            "Dividing $15/8$ by $dx/dt=2$ gives $15/16$ for the second derivative."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "A positive second x derivative means the curve bends upward at t=2."
           ],
           "unacceptable": [
-            "A positive tangent slope means the graph is concave down."
+            "Since the tangent slope is positive, the curve is concave down at $t=2$."
           ]
         }
       },
@@ -314,10 +314,10 @@
         "criterion": "(c) Explains division by $dx/dt$ converts a $t$ derivative to an $x$ derivative.",
         "scoringNotes": {
           "acceptable": [
-            "$d/dt$ gives change per t; dividing by $dx/dt$ converts that rate to change per x."
+            "The slope changes per unit t; dividing by $dx/dt$ changes that rate to per unit x."
           ],
           "unacceptable": [
-            "$d^2y/dx^2=(d^2y/dt^2)/(dt/dx)=15/2$ at $t=2$."
+            "Dividing by $dx/dt$ is needed because the second derivative must be taken with respect to $t$."
           ]
         }
       }
@@ -329,53 +329,53 @@
     "id": "calculus-bc-9.2-q10",
     "topicId": "9.2",
     "kind": "frq",
-    "stem": "(a) For $x=t^2+1$, $y=t^3+t$ at $t=1$, compute both derivatives. (b) Give tangent slope. (c) Explain why $d^2y/dt^2$ alone is insufficient.",
+    "stem": "For $x=t^2+1$ and $y=t^3+t$, (a) find $dy/dx$ and $d^2y/dx^2$ as functions of $t$, (b) find the tangent slope at $t=1$, and (c) explain why $d^2y/dt^2$ alone is insufficient to determine $d^2y/dx^2$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes $dy/dx=(3t^2+1)/(2t)$.",
+        "criterion": "(a) Finds $dy/dx=(3t^2+1)/(2t)$.",
         "scoringNotes": {
           "acceptable": [
-            "$dy/dx=(3t^2+1)/(2t)$ from the ratio of component derivatives."
+            "The component derivatives give $dy/dx=(3t^2+1)/(2t)$."
           ],
           "unacceptable": [
-            "At $t=1$, the slope is 4."
+            "The tangent slope is $dy/dx=(2t)/(3t^2+1)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Differentiates that slope in t and divides by $2t$.",
+        "criterion": "(a) Finds $d^2y/dx^2=(3t^2-1)/(4t^3)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the slope gives $3/2-1/(2t^2)$; at t=1, $dx/dt=2$."
+            "Differentiating $(3t^2+1)/(2t)$ and dividing by $dx/dt=2t$ gives $(3t^2-1)/(4t^3)$."
           ],
           "unacceptable": [
-            "$dx/dt=3t$."
+            "The second derivative is $6t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Obtains first derivative $2$ and second derivative $1/2$ at $t=1$.",
+        "criterion": "(b) Gives the tangent slope $2$ at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=1, the slope is 2; its t derivative is 1, so the second x derivative is $1/2$."
+            "At $t=1$, the tangent slope is $2$."
           ],
           "unacceptable": [
-            "$t=2$."
+            "At $t=1$, the tangent slope is $4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains conversion to x derivative requires division by $dx/dt$.",
+        "criterion": "(c) Explains that conversion from a $t$ derivative to an $x$ derivative requires division by $dx/dt$.",
         "scoringNotes": {
           "acceptable": [
-            "The second x derivative needs the extra division by $dx/dt$, not just a second t derivative."
+            "The second $x$ derivative is the $t$ derivative of the slope divided by $dx/dt$."
           ],
           "unacceptable": [
-            "$d^2y/dx^2=d^2y/dt^2=6$ at $t=1$."
+            "The second $x$ derivative equals $d^2y/dt^2$."
           ]
         }
       }

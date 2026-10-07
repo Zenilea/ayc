@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.10-q01",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of the first four terms. What bound does the alternating-series error estimate give by its first-omitted-term rule?",
+    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of its first four terms. What upper bound does the alternating-series estimate give for $|S-S_4|$?",
     "options": [
       {
         "key": "A",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "No finite bound follows because the series alternates.",
-        "rationale": "Not quite: The terms decrease to zero, so the alternating-series error bound applies."
+        "text": "$|S-S_4|\\le1/5$.",
+        "rationale": "Not quite: Using $1/25$ without squaring the denominator gives $1/5$, which is five times larger than the first omitted magnitude $1/25$."
       }
     ],
     "answer": "B",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "The theorem gives no bound because the terms do not tend to zero.",
-        "rationale": "Not quite: Here $1/(2n+1)$ decreases to zero, satisfying the needed condition."
+        "text": "$|R_5|\\le1/7$.",
+        "rationale": "Not quite: Substituting the next index $n=6$ into the mistaken denominator $n+1$ gives $1/7$, rather than using the stated denominator $2n+1=13$."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.10-q03",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. Give the alternating-series error bound.",
+    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. What is the alternating-series error bound?",
     "options": [
       {
         "key": "A",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "No alternating-series bound applies because factorials increase.",
-        "rationale": "Not quite: The actual terms $1/(2n)!$ decrease for this fixed $x=1$."
+        "text": "$|R|\\le1/7!\\approx1/5040$.",
+        "rationale": "Not quite: This uses exponent 7 even though the even-power cosine series skips odd exponents; the first omitted term has exponent 6."
       }
     ],
     "answer": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Yes; $|R_4|\\le4/16$.",
-        "rationale": "Not quite: The n=4 term is already included. The next magnitude is $5/2^5=5/32$, not $4/16$."
+        "text": "Yes, the first-omitted-term bound is $4/16$.",
+        "rationale": "Not quite: The alternating-series estimate uses the fifth term, whose magnitude is $5/32$."
       },
       {
         "key": "B",
-        "text": "No, because $n/2^n$ initially increases.",
-        "rationale": "Not quite: A finite initial increase does not prevent eventual decrease; the tail from $n=2$ onward decreases."
+        "text": "No, because the term magnitudes are not strictly decreasing from the start.",
+        "rationale": "Not quite: The magnitudes are nonincreasing from the first term and decrease thereafter."
       },
       {
         "key": "C",
-        "text": "Yes; the error equals $5/32$.",
-        "rationale": "Not quite: The theorem supplies an upper bound, not necessarily exact error."
+        "text": "Yes, and the error equals $5/32$.",
+        "rationale": "Not quite: The theorem gives an upper bound, not the exact error."
       },
       {
         "key": "D",
-        "text": "Yes; $|R_4|\\le5/32$.",
-        "rationale": "Correct: The magnitudes $n/2^n$ decrease for $n\\ge2$ and tend to zero; the first omitted magnitude is $5/2^5=5/32$."
+        "text": "Yes, and the error is at most $5/32$.",
+        "rationale": "Correct: The fifth term has magnitude $5/32$, which bounds the error after four terms."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.10-q06",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "An alternating series has terms $(-1)^{n-1}b_n$ with $b_n=1/\\sqrt{n+1}$. A four-term partial sum is used. What bound is guaranteed for its remainder?",
+    "stem": "An alternating series has terms $(-1)^{n-1}b_n$, where $b_n=1/\\sqrt{n+1}$ for $n\\ge1$. A four-term partial sum is used. What is the alternating-series theorem bound from the first omitted term?",
     "options": [
       {
         "key": "A",
-        "text": "$|R_4|\\le1/\\sqrt5$.",
-        "rationale": "Not quite: That magnitude belongs to the fourth, included term."
+        "text": "The bound is $|R_4|\\le1/\\sqrt5$.",
+        "rationale": "Not quite: This uses $b_4=1/\\sqrt5$, the last included magnitude, instead of the first omitted $b_5=1/\\sqrt6$."
       },
       {
         "key": "B",
-        "text": "The error is exactly $1/\\sqrt6$.",
-        "rationale": "Not quite: The omitted term is only an upper bound for the full tail."
+        "text": "The error equals $1/\\sqrt6$, the next term magnitude.",
+        "rationale": "Not quite: The first omitted term bounds the remainder but need not equal it."
       },
       {
         "key": "C",
-        "text": "No bound is guaranteed since $b_n$ does not decrease.",
-        "rationale": "Not quite: The sequence $1/\\sqrt{n+1}$ decreases to zero."
+        "text": "No finite error bound follows because the absolute-value series diverges.",
+        "rationale": "Not quite: The alternating-series estimate needs decreasing magnitudes tending to zero, not absolute convergence."
       },
       {
         "key": "D",
-        "text": "$|R_4|\\le1/\\sqrt6$.",
-        "rationale": "Correct: The fifth included-index term in the stated sequence has magnitude $b_5=1/\\sqrt6$; because the magnitudes decrease to zero, it bounds the remaining tail."
+        "text": "The remainder bound is $|R_4|\\le1/\\sqrt6$.",
+        "rationale": "Correct: After four terms, $b_5=1/\\sqrt6$ is the first omitted magnitude and bounds the error."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.10-q07",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=0}^\\infty(-1)^n/(n+1)^3$, how many initial terms suffice to guarantee error below $0.01$ using the alternating-series bound?",
+    "stem": "For $\\sum_{n=0}^\\infty(-1)^n/(n+1)^{3}$, what is the smallest number of initial terms that guarantees an error below $0.01$ by the alternating-series estimate?",
     "options": [
       {
         "key": "A",
-        "text": "At least 3 terms.",
-        "rationale": "Not quite: After three terms indexed 0, 1, and 2, the next magnitude is $1/(3+1)^3=1/64$, which is larger than 0.01."
+        "text": "Two terms",
+        "rationale": "Not quite: After two terms the first omitted term is $1/3^{3}=1/27>0.01$, so two terms are too few."
       },
       {
         "key": "B",
-        "text": "At least 5 terms.",
-        "rationale": "Not quite: Four already suffice because $1/125<0.01$."
+        "text": "Three terms",
+        "rationale": "Not quite: With 3 terms, the first omitted term is $1/4^{3}=1/64>0.01$."
       },
       {
         "key": "C",
-        "text": "At least 4 terms.",
-        "rationale": "Correct: Four terms leave index 4 next, so the bound is $1/5^3=1/125<0.01$; with only three terms it would be $1/64>0.01$."
+        "text": "Four terms",
+        "rationale": "Correct: With 4 terms, the first omitted term is $1/5^{3}=1/125<0.01$; with 3 terms it is $1/4^{3}=1/64>0.01$."
       },
       {
         "key": "D",
-        "text": "No finite number suffices because the series alternates.",
-        "rationale": "Not quite: The terms decrease to zero, so sufficiently many terms make the bound arbitrarily small."
+        "text": "Five terms",
+        "rationale": "Not quite: Using the last included term $1/4^{3}=1/64$ as the bound wrongly suggests a fifth term is needed; the first omitted term $1/5^{3}=1/125$ is already below $0.01$."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.10-q08",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What is the largest error permitted by the alternating-series estimate?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What guaranteed upper bound does the alternating-series estimate give for the error?",
     "options": [
       {
         "key": "A",
-        "text": "$1/7$.",
-        "rationale": "Not quite: This mistakes the denominator index for the first omitted denominator $8$."
+        "text": "The error bound is $|R|\\le1/7$.",
+        "rationale": "Not quite: The term at $n=6$ is included; the next index is 7."
       },
       {
         "key": "B",
-        "text": "$1/8$.",
-        "rationale": "Correct: The partial sum ends at n=6. The next term has n=7 and magnitude $1/(7+1)=1/8$, which bounds the remaining error."
+        "text": "The error bound is $|R|\\le1/8$.",
+        "rationale": "Correct: The first omitted magnitude is $1/(7+1)=1/8$."
       },
       {
         "key": "C",
-        "text": "Exactly $1/8$.",
-        "rationale": "Not quite: It is an upper bound, not necessarily the exact tail."
+        "text": "The error is equal to $1/8$.",
+        "rationale": "Not quite: The first omitted term supplies an upper bound, but later terms alter the actual error."
       },
       {
         "key": "D",
-        "text": "No estimate is possible because the terms are shifted.",
-        "rationale": "Not quite: The shifted magnitudes still decrease to zero, so the theorem applies."
+        "text": "The error bound is $|R|\\le1/9$.",
+        "rationale": "Not quite: This uses the term after the first omitted term; the estimate uses $n=7$, whose magnitude is $1/8$."
       }
     ],
     "answer": "B",
@@ -266,10 +266,10 @@
         "criterion": "(a) Checks that $1/n^2$ decreases and tends to zero.",
         "scoringNotes": {
           "acceptable": [
-            "$b_n=1/n^2$ and $b_{n+1}<b_n$; also $b_n\\to0$."
+            "The magnitudes are $1/n^2$; each is smaller than the preceding term and they tend to zero."
           ],
           "unacceptable": [
-            "The term magnitudes approach 1."
+            "$1/n^2$ decreases, but its limit is 1."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "$b_6=1/36$, hence the alternating remainder is no larger than $1/36$."
           ],
           "unacceptable": [
-            "$|S-S_5|\\le1/25$."
+            "The calculation gives $|S-S_5|\\le1/25$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "(c) Explains the result is an upper bound and need not be equality.",
         "scoringNotes": {
           "acceptable": [
-            "The theorem bounds the error; equality would require a special tail, not just alternation."
+            "The alternating-series estimate is an upper bound; the actual tail also depends on later terms."
           ],
           "unacceptable": [
-            "The true error must equal $1/36$."
+            "The error must equal $1/36$ because that is the first omitted term."
           ]
         }
       }
@@ -317,38 +317,38 @@
     "id": "calculus-bc-10.10-q10",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "The convergent series $E=\\sum_{n=0}^\\infty(-1)^n/(n+1)^2$ is approximated by $E_3$, the sum of terms indexed $n=0,1,2$. (a) Find the sign of the next omitted term. (b) Give an interval guaranteed to contain $E$. (c) Give an absolute error bound for this approximation.",
+    "stem": "The convergent series $E=\\sum_{n=0}^\\infty(-1)^n/(n+1)^2$ is approximated by $E_3$, the sum of terms indexed $n=0,1,2$. (a) Give the sign and magnitude of the next omitted term. (b) Give an interval guaranteed to contain $E$. (c) State an absolute error bound for this approximation.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Recognizes that the next omitted term is negative, since it has index 3.",
+        "criterion": "(a) Gives the next omitted term’s sign as negative.",
         "scoringNotes": {
           "acceptable": [
-            "Index 3 has sign $(-1)^3=-1$."
+            "The index is 3, so the factor $(-1)^3$ makes the term negative."
           ],
           "unacceptable": [
-            "The term at $n=3$ is positive."
+            "The term at index 3 is positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Identifies its magnitude as $1/16$.",
+        "criterion": "(a) Gives the magnitude of the next omitted term as $1/16$.",
         "scoringNotes": {
           "acceptable": [
-            "At n=3 the omitted magnitude is $1/(3+1)^2=1/16$."
+            "Its magnitude is $1/(3+1)^2=1/16$."
           ],
           "unacceptable": [
-            "At $n=3$, the omitted magnitude is $1/9$."
+            "The magnitude is $1/9$, using the index rather than $n+1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses alternating-tail sign to place $E$ in $[E_3-1/16,E_3]$.",
+        "criterion": "(b) Gives $[E_3-1/16,E_3]$ as a guaranteed interval.",
         "scoringNotes": {
           "acceptable": [
-            "The tail begins negative, so $E_3-1/16\\le E\\le E_3$."
+            "Because the tail starts negative, $E_3-1/16\\le E\\le E_3$."
           ],
           "unacceptable": [
             "The interval is $[E_3,E_3+1/16]$."
@@ -357,13 +357,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States $|E-E_3|\\le1/16$.",
+        "criterion": "(c) Gives $|E-E_3|\\le1/16$.",
         "scoringNotes": {
           "acceptable": [
-            "$|E-E_3|\\le1/16$ from the first omitted magnitude."
+            "The alternating remainder is bounded by the first omitted magnitude, $1/16$."
           ],
           "unacceptable": [
-            "The error is exactly $1/16$."
+            "The approximation error equals exactly $1/16$."
           ]
         }
       }
@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.10-q12",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "A laboratory records a quantity whose normalized change is represented by $S=\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$. Let $S_5$ denote the sum of the first five terms. (a) Find $S_5$ and explain why the series converges. (b) Give the alternating-series error bound for $S_5$. (c) Locate $S$ in an interval using the sign of the first omitted term. (d) State whether the series converges absolutely or conditionally, with a test.",
+    "stem": "The alternating harmonic series $S=\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$ is approximated by its first five terms, $S_5$. (a) Find $S_5$ and explain why the series converges. (b) Give the alternating-series error bound for $S_5$. (c) Give an interval guaranteed to contain $S$. (d) Classify the convergence as absolute or conditional.",
     "rubric": [
       {
         "points": 2,
@@ -397,7 +397,7 @@
             "The next magnitude is $1/6$, so $|S-S_5|\\le1/6$."
           ],
           "unacceptable": [
-            "The next denominator is squared, giving $1/36$."
+            "The last term used is $1/5$, so $|S-S_5|\\le1/5$."
           ]
         }
       },
@@ -409,19 +409,43 @@
             "$S_6=47/60-1/6=37/60$ and the tail starts negative; thus $37/60\\le S\\le47/60$."
           ],
           "unacceptable": [
-            "$S>47/60$."
+            "Since the next term is added, $S$ lies in $[47/60,47/60+1/6]$."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Identifies conditional convergence because the absolute series is harmonic and diverges.",
+        "points": 1,
+        "criterion": "(d) Determines that the absolute-value series is the harmonic series.",
         "scoringNotes": {
           "acceptable": [
-            "$\\sum|(-1)^{n-1}/n|=\\sum1/n$ diverges, while the alternating series converges."
+            "Taking absolute values gives $\\sum 1/n$."
           ],
           "unacceptable": [
-            "$1/n\\to0$ proves that the absolute series converges."
+            "Taking absolute values leaves alternating signs, so the absolute-value series converges."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the absolute-value series diverges.",
+        "scoringNotes": {
+          "acceptable": [
+            "$\\sum 1/n$ has unbounded partial sums."
+          ],
+          "unacceptable": [
+            "The harmonic series converges because its terms $1/n$ tend to zero."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes that the original series converges conditionally.",
+        "scoringNotes": {
+          "acceptable": [
+            "The alternating series converges, but its absolute-value series does not, so convergence is conditional."
+          ],
+          "unacceptable": [
+            "The original series converges absolutely because its terms alternate."
           ]
         }
       }

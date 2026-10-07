@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "4/3",
-        "rationale": "Not quite: Using right-triangle area $x^2/2$ gives $\\int_0^2 x^2/2\\,dx=4/3$; the slices are equilateral."
+        "text": "$4/3$ cubic units",
+        "rationale": "Not quite: This uses right-triangle area $x^2/2$; an equilateral slice has area $\\sqrt3x^2/4$."
       },
       {
         "key": "B",
-        "text": "$4\\sqrt3/3$",
-        "rationale": "Not quite: This doubles the correct equilateral area coefficient."
+        "text": "$4\\sqrt3/3$ cubic units",
+        "rationale": "Not quite: This doubles the equilateral area coefficient, using $\\sqrt3x^2/2$ instead of $\\sqrt3x^2/4$."
       },
       {
         "key": "C",
-        "text": "$2\\sqrt3/3$",
-        "rationale": "Correct: The area is $\\sqrt3x^2/4$, whose integral on $[0,2]$ is $2\\sqrt3/3$."
+        "text": "$2\\sqrt3/3$ cubic units",
+        "rationale": "Correct: The cross-sectional area is $\\sqrt3x^2/4$, so its integral from 0 to 2 is $2\\sqrt3/3$."
       },
       {
         "key": "D",
-        "text": "$2\\sqrt3$",
-        "rationale": "Not quite: The terminal cross-sectional area applies at one endpoint; the requested volume accumulates changing areas over the whole interval."
+        "text": "$2\\sqrt3$ cubic units",
+        "rationale": "Not quite: This uses the endpoint slice area over the entire interval rather than integrating the changing area."
       }
     ],
     "answer": "C",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$\\pi/2$",
-        "rationale": "Not quite: Using the final square’s area for every slice ignores the changing side length along the solid."
+        "rationale": "Not quite: This treats the final semicircle area as constant for every slice, ignoring that the diameter $2x$ changes with $x$."
       },
       {
         "key": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-8.8-q03",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "For $0\\le x\\le3$, the base width is $3-x$ and each cross section is an isosceles right triangle with that width as a leg. What total volume do all of these triangular slices enclose?",
+    "stem": "A solid has triangular cross sections perpendicular to the $x$-axis on $0\\le x\\le3$. At position $x$, each triangle has base and height $3-x$. What is the volume of this solid?",
     "options": [
       {
         "key": "A",
         "text": "$9/2$",
-        "rationale": "Correct: Area is $(3-x)^2/2$; its integral is $9/2$."
+        "rationale": "Correct: The triangular cross-sectional area is $(3-x)^2/2$, whose integral from 0 to 3 is $9/2$."
       },
       {
         "key": "B",
         "text": "$27/2$",
-        "rationale": "Not quite: The square area at the endpoint is not constant over the interval of cross sections."
+        "rationale": "Not quite: This uses the initial triangular area $9/2$ as a constant across length 3, giving $27/2$ instead of integrating changing slices."
       },
       {
         "key": "C",
         "text": "$9$",
-        "rationale": "Not quite: A right-triangle cross section has area one-half base times height; omitting that factor doubles the area."
+        "rationale": "Not quite: This doubles the correct volume by using square area instead of the triangle area."
       },
       {
         "key": "D",
-        "text": "$9$",
-        "rationale": "Not quite: Ignoring the factor $1/2$ in the right-triangle area doubles the correct integral, producing $9$."
+        "text": "$3$",
+        "rationale": "Not quite: This uses the interval width alone and does not accumulate the changing cross-sectional areas."
       }
     ],
     "answer": "A",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-8.8-q05",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "Equilateral triangle slices have side length 2 throughout $0\\le x\\le5$. What volume do these cross sections enclose?",
+    "stem": "A solid extends from $x=0$ to $x=5$. Perpendicular cross sections are equilateral triangles with side length $2-x/5$. What is the volume of the solid, in cubic units?",
     "options": [
       {
         "key": "A",
-        "text": "$5\\sqrt3/2$",
-        "rationale": "Not quite: This halves the equilateral area twice."
+        "text": "$35\\sqrt3/12$ cubic units",
+        "rationale": "Correct: $V=\\frac{\\sqrt3}{4}\\int_0^5(2-x/5)^2dx=35\\sqrt3/12$."
       },
       {
         "key": "B",
-        "text": "20",
-        "rationale": "Not quite: Treating each side-2 equilateral triangle as a square gives area $2^2=4$ and volume 20."
+        "text": "$35\\sqrt3/6$ cubic units",
+        "rationale": "Not quite: This doubles the equilateral area factor from $\\sqrt3/4$ to $\\sqrt3/2$."
       },
       {
         "key": "C",
-        "text": "$10$",
-        "rationale": "Not quite: This sets the triangle height equal to its side in $bh/2$."
+        "text": "$35/3$ cubic units",
+        "rationale": "Not quite: This integrates the squared side lengths but omits the equilateral-area factor $\\sqrt3/4$."
       },
       {
         "key": "D",
-        "text": "$5\\sqrt3$",
-        "rationale": "Correct: Each area is $\\sqrt3$, so the volume is $5\\sqrt3$."
+        "text": "$5\\sqrt3$ cubic units",
+        "rationale": "Not quite: This treats the side length as the initial constant 2 throughout the length 5, giving $5\\sqrt3$, rather than integrating the shrinking slices."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.8-q07",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "On $[0,2]$, right-triangle slices have leg length $2x$ and area one-fourth the square of that leg. What volume do they enclose?",
+    "stem": "Cross sections perpendicular to the $x$-axis are isosceles right triangles with hypotenuse $2x$ for $0\\le x\\le2$. What is the volume of the solid with these cross sections?",
     "options": [
       {
         "key": "A",
-        "text": "$4/3$",
-        "rationale": "Not quite: This mistakenly halves the given area formula again."
+        "text": "$4/3$ cubic units",
+        "rationale": "Not quite: Taking a leg to be $x$ (instead of $\\sqrt2x$) gives area $x^2/2$ and $\\int_0^2x^2/2\\,dx=4/3$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: This integrates a linear width rather than the specified quadratic area."
+        "text": "$2$ cubic units",
+        "rationale": "Not quite: This accumulates a linear length instead of the changing triangular areas."
       },
       {
         "key": "C",
-        "text": "$16/3$",
-        "rationale": "Not quite: A square with diagonal $d$ has area $d^2/2$; the factor is one-half, not one-fourth."
+        "text": "$32/3$ cubic units",
+        "rationale": "Not quite: Using square area $h^2=(2x)^2$ instead of triangle area $h^2/4$ gives $\\int_0^2 4x^2dx=32/3$."
       },
       {
         "key": "D",
-        "text": "$8/3$",
-        "rationale": "Correct: The area is $(2x)^2/4=x^2$; integrating gives $8/3$."
+        "text": "$8/3$ cubic units",
+        "rationale": "Correct: With hypotenuse $2x$, the isosceles right triangle has area $(2x)^2/4=x^2$, and $\\int_0^2x^2dx=8/3$."
       }
     ],
     "answer": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-8.8-q08",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "On $[0,2]$, semicircular slices have diameter $3-x$. What is the resulting solid's volume?",
+    "stem": "A solid extends from $x=0$ to $x=2$ with semicircular cross sections perpendicular to the $x$-axis. Each diameter is $3-x$. What is the solid’s volume?",
     "options": [
       {
         "key": "A",
@@ -278,10 +278,10 @@
         "criterion": "(a) Evaluates the triangular-slice volume as $2\\sqrt3/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $\\frac{\\sqrt3}{4}\\int_0^2(2-x)^2dx=2\\sqrt3/3$."
+            "Integrating the slice area gives $\\frac{\\sqrt3}{4}\\int_0^2(2-x)^2dx=2\\sqrt3/3$."
           ],
           "unacceptable": [
-            "Using square cross sections gives $8/3$ cubic units."
+            "Using square slices gives $8/3$ cubic units."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(a) Converts hypotenuse $x$ to legs $x/\\sqrt2$ and area $x^2/4$.",
         "scoringNotes": {
           "acceptable": [
-            "An isosceles right triangle with hypotenuse $x$ has legs $x/\\sqrt2$ and area $x^2/4$."
+            "Hypotenuse $x$ gives legs $x/\\sqrt2$, so the area is $\\tfrac12(x/\\sqrt2)^2=x^2/4$."
           ],
           "unacceptable": [
-            "The hypotenuse is one leg of length $x$."
+            "The hypotenuse is $x$, so each leg is $x/2$ and the area is $x^2/8$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(a) Integrates $x^2/4$ to get $9/4$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $\\int_0^3x^2/4 dx=9/4$."
+            "Integrating the slice area from 0 to 3 gives $\\left[x^3/12\\right]_0^3=27/12=9/4$."
           ],
           "unacceptable": [
-            "The volume is $9/5$ cubic units."
+            "Integrating $x^2/4$ gives $x^3/4$, so the volume is $27/4$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Uses leg-area formula $x^2/2$ to obtain $9/2$.",
         "scoringNotes": {
           "acceptable": [
-            "When $x$ is a leg, the area is $x^2/2$ and volume is $\\int_0^3x^2/2 dx=9/2$."
+            "Each leg is $x$, so the area is $\\tfrac12x^2$ and $\\int_0^3\\tfrac12x^2\\,dx=27/6=9/2$."
           ],
           "unacceptable": [
-            "The volume with leg $x$ is 9 cubic units."
+            "Using area $x^2$ for a leg $x$ gives $\\int_0^3x^2\\,dx=9$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Explains the second volume is twice the first because the area coefficient doubles.",
         "scoringNotes": {
           "acceptable": [
-            "The area coefficient doubles from $1/4$ to $1/2$, so the second volume is twice the first."
+            "A leg-based slice has area $x^2/2$ versus $x^2/4$, so every slice is twice as large and $9/2=2\\cdot9/4$."
           ],
           "unacceptable": [
-            "The second volume is $3/2$ times the first."
+            "The second volume is larger because the base is wider in part (b)."
           ]
         }
       }
@@ -382,10 +382,10 @@
         "criterion": "(a) Identifies radius $y=\\sqrt{1+\\sin(x^2)}$ because the region touches the axis of rotation.",
         "scoringNotes": {
           "acceptable": [
-            "Each cross section touches the rotation axis, so it is a disk with radius $\\sqrt{1+\\sin(x^2)}$."
+            "The region touches the axis, so each cross section is a disk with radius $\\sqrt{1+\\sin(x^2)}$."
           ],
           "unacceptable": [
-            "The radius is half the distance from the curve to the x-axis."
+            "Washers are needed because the curve is above the axis, with outer radius $\\sqrt{1+\\sin(x^2)}$ and inner radius 1."
           ]
         }
       },
@@ -397,7 +397,7 @@
             "Squaring the radius gives $V=\\pi\\int_0^1(1+\\sin(x^2))dx$."
           ],
           "unacceptable": [
-            "The disk area retains a square root of $1+\\sin(x^2)$."
+            "Leaving the radius unsquared gives an integral with $\\sqrt{1+\\sin(x^2)}$ in the integrand."
           ]
         }
       },
@@ -409,19 +409,43 @@
             "Numerical integration gives approximately 4.116 cubic units."
           ],
           "unacceptable": [
-            "The volume is approximately 3.142 cubic units."
+            "Forgetting the factor $\\pi$ in the calculator entry gives about 1.310 cubic units."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Gives rectangle volume $\\pi\\approx3.142$ and states the curved solid is larger.",
+        "points": 1,
+        "criterion": "(d) Gives the rectangle solid volume as $\\pi$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "The curved solid has volume 4.116 cubic units; the unit-height cylinder has volume $\\pi\\approx3.142$ cubic units."
+            "The height-1 rectangle generates volume $\\pi$ cubic units."
           ],
           "unacceptable": [
-            "The curve falls below height 1 on part of the interval, so its solid has less volume than the cylinder."
+            "Revolving the rectangle gives volume 1 cubic unit, since its area is 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives the curved solid volume as about $4.116$ cubic units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Numerical integration gives about $4.116$ cubic units for the curved solid."
+          ],
+          "unacceptable": [
+            "The solid from the curve holds 1.310 cubic units, which is the integral before multiplying by $\\pi$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the curved solid has greater volume.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $4.116>3.142$, the curved solid encloses more volume."
+          ],
+          "unacceptable": [
+            "The curved profile stays below height 1, so its volume is smaller than the rectangular solid."
           ]
         }
       }
