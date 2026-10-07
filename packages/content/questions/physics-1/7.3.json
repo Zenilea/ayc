@@ -39,7 +39,7 @@
       {
         "key": "A",
         "text": "Both systems have the same predicted cycle time.",
-        "rationale": "Correct: The ideal period is $2\\pi\\sqrt{m/k}$ and does not depend on release amplitude."
+        "rationale": "Correct: The ideal spring period depends on mass and stiffness, not release amplitude."
       },
       {
         "key": "B",
@@ -75,7 +75,7 @@
       {
         "key": "B",
         "text": "It has a nonzero velocity directed back toward equilibrium.",
-        "rationale": "Not quite: Velocity and acceleration have different units, and velocity is zero at the endpoint."
+        "rationale": "Not quite: The block is at rest at the turning point; its acceleration, not velocity, points back toward equilibrium."
       },
       {
         "key": "C",
@@ -141,8 +141,8 @@
       },
       {
         "key": "C",
-        "text": "$0.040\\ \\text{m/s}^2$",
-        "rationale": "Not quite: Using $a=kx/m$ at $x=0.001\\,\\text{m}$ would give $0.10\\,\\text{m/s}^2$; $0.040$ simply copies the amplitude and is not an acceleration."
+        "text": "$0.10\\,\\text{m/s}^2$",
+        "rationale": "Not quite: Using $x=0.001$ m in $a=kx/m$ gives $(50)(0.001)/0.50=0.10$ m/s², but maximum acceleration uses the full 0.040 m amplitude."
       },
       {
         "key": "D",
@@ -162,23 +162,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Its velocity is zero and its acceleration is maximum.",
-        "rationale": "Not quite: That describes a turning point, not the equilibrium crossing."
+        "text": "At that instant, velocity is zero while acceleration points toward equilibrium.",
+        "rationale": "Not quite: That describes a turning point; at the zero crossing the block is moving fastest."
       },
       {
         "key": "B",
-        "text": "Its speed and acceleration are both maximum.",
-        "rationale": "Not quite: Acceleration is zero when the displacement is zero."
+        "text": "At that instant, speed is greatest and acceleration points toward equilibrium.",
+        "rationale": "Not quite: Acceleration is zero at equilibrium, even though speed is greatest."
       },
       {
         "key": "C",
-        "text": "Its velocity and acceleration are both zero.",
-        "rationale": "Not quite: The object is moving fastest at equilibrium."
+        "text": "At that instant, velocity and acceleration are both zero.",
+        "rationale": "Not quite: The block has maximum speed as it crosses equilibrium."
       },
       {
         "key": "D",
-        "text": "It moves fastest toward negative x; acceleration is zero.",
-        "rationale": "Correct: The downward slope gives maximum negative velocity, while $a=-\\omega^2x=0$ at the zero crossing."
+        "text": "At that instant, velocity is greatest toward negative $x$ and acceleration is zero.",
+        "rationale": "Correct: The downward slope means negative velocity, and $a=-\\omega^2x=0$ at the zero crossing."
       }
     ],
     "answer": "D",
@@ -316,10 +316,10 @@
         "criterion": "(a) Estimates the amplitude from the largest displacement as about $0.080\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
-            "The largest measured displacement is about 0.08 m from equilibrium."
+            "The peaks are about 0.08 m from equilibrium."
           ],
           "unacceptable": [
-            "The peak-to-peak distance is 0.16 m, so I report an amplitude of 0.16 m."
+            "For example, I use the peak-to-peak span, about 0.16 m, as the amplitude."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(a) Estimates the period as about 1.0 s and frequency as about 1.0 Hz.",
         "scoringNotes": {
           "acceptable": [
-            "The positive peaks are about one second apart, giving a frequency near 1 Hz."
+            "The positive peaks occur near 0.00 and 1.02 s, so the period is about 1.0 s and frequency about 1.0 Hz."
           ],
           "unacceptable": [
-            "The interval between a peak and a center crossing is one full period."
+            "For example, I use the 0.51 s between opposite peaks as a full period."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) Identifies the turning points near $t=0$, 0.50 s, and 1.0 s as instants of zero velocity.",
         "scoringNotes": {
           "acceptable": [
-            "At the positive and negative peaks, the block pauses before reversing."
+            "At the positive and negative extremes, the block pauses before reversing."
           ],
           "unacceptable": [
-            "The block is momentarily at rest at the center crossing."
+            "The block stops at the center crossing, where it moves fastest."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(c) Estimates velocity near $t=0.24$ s as about $-0.50\\,\\text{m/s}$ and acceleration as near zero.",
         "scoringNotes": {
           "acceptable": [
-            "Near equilibrium the block moves toward negative x at about 0.5 m/s, with acceleration near zero."
+            "Near 0.24 s it moves toward negative x near 0.5 m/s, and acceleration is close to zero."
           ],
           "unacceptable": [
-            "The block moves toward positive x at maximum speed and has maximum acceleration at equilibrium."
+            "Near the center it moves toward positive x and has its largest acceleration."
           ]
         }
       }
