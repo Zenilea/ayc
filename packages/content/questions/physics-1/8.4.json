@@ -3,7 +3,7 @@
     "id": "physics-1-8.4-q01",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "In a fluid at rest, what motion results from a pressure difference between two locations at the same height?",
+    "stem": "Water flows through a horizontal pipe from a wide section into a narrow section. What pressure change is predicted at equal height as the water speeds up in the narrow section?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "The fluid compresses until the pressures equalize.",
-        "rationale": "Not quite: An incompressible fluid moves rather than compressing."
+        "rationale": "For an ideal incompressible fluid at equal height, faster flow corresponds to lower pressure by Bernoulli’s equation."
       }
     ],
     "answer": "C",
@@ -44,7 +44,7 @@
       {
         "key": "B",
         "text": "It decreases because the pipe is narrow.",
-        "rationale": "Not quite: A smaller area requires a higher speed to keep the flow rate."
+        "rationale": "Continuity requires $A_1v_1=A_2v_2$, so a narrower cross-section means greater speed to maintain the same flow rate."
       },
       {
         "key": "C",
@@ -65,27 +65,27 @@
     "id": "physics-1-8.4-q03",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Water flows steadily through a horizontal pipe that narrows, and the water moves faster in the narrow section. Which energy relationship explains why the pressure there is lower?",
+    "stem": "Water flows steadily through a horizontal pipe. At section 2 the area is half the area at section 1. Which statement describes the speed and pressure at section 2 for ideal flow?",
     "options": [
       {
         "key": "A",
-        "text": "Continuity requires the pressure to decrease whenever the pipe area decreases.",
-        "rationale": "Not quite: Continuity relates area and speed to conserve mass flow rate, but it does not by itself determine pressure."
+        "text": "The water moves twice as fast and has lower pressure.",
+        "rationale": "Correct: Continuity doubles the speed, and Bernoulli at equal height gives lower pressure."
       },
       {
         "key": "B",
-        "text": "Bernoulli’s equation: the faster water must have greater pressure because it has greater kinetic energy.",
-        "rationale": "Not quite: For steady flow at the same height, the higher kinetic-energy term is balanced by a lower pressure term."
+        "text": "The water moves twice as fast and has higher pressure.",
+        "rationale": "The speed doubles by continuity, but the increased kinetic energy per volume means pressure is lower."
       },
       {
         "key": "C",
-        "text": "Pressure is the same in both sections because the water has the same density.",
-        "rationale": "Not quite: Equal density does not require equal pressure when flow speed changes along a horizontal pipe."
+        "text": "The water keeps the same speed and pressure.",
+        "rationale": "A smaller area requires greater speed for steady incompressible flow."
       },
       {
         "key": "D",
-        "text": "Bernoulli’s equation: at the same height, greater flow speed corresponds to lower pressure when mechanical energy per volume is conserved.",
-        "rationale": "Correct: In a horizontal flow, the increase in kinetic energy per volume is balanced by a decrease in pressure energy per volume."
+        "text": "The water moves half as fast and has lower pressure.",
+        "rationale": "This reverses the area-speed relationship; the narrow section has greater speed."
       }
     ],
     "answer": "D",
@@ -96,7 +96,7 @@
     "id": "physics-1-8.4-q04",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Water flows through a pipe at 2.0 m/s where its cross-sectional area is $0.040\\ \\text{m}^2$. It then enters a section with area $0.010\\ \\text{m}^2$. What is the water's speed in the narrow section?",
+    "stem": "Water flows steadily through a pipe. The area changes from $4.0\\times10^{-3}\\,\\text{m}^2$ to $2.0\\times10^{-3}\\,\\text{m}^2$. If its speed in the wider section is $1.5\\,\\text{m/s}$, what is its speed in the narrower section?",
     "options": [
       {
         "key": "A",
@@ -158,7 +158,7 @@
     "id": "physics-1-8.4-q06",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "An open tank has a small hole 5.0 m below the water surface. By Torricelli’s theorem, what is the exit speed for $g=10\\ \\text{m/s}^2$?",
+    "stem": "Water exits a small opening in a large tank at a depth of $1.8\\,\\text{m}$ below the surface. With negligible surface speed and $g=10\\,\\text{m/s}^2$, what exit speed follows from energy conservation?",
     "options": [
       {
         "key": "A",
@@ -224,22 +224,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The pressure rises by $2.0\\times10^4$ Pa.",
+        "text": "The pressure at point 2 is greater by $2.0\\times10^4$ Pa.",
         "rationale": "Not quite: Gaining height costs pressure, so the pressure is lower."
       },
       {
         "key": "B",
-        "text": "The pressure falls by $2.0\\times10^3$ Pa.",
+        "text": "The pressure at point 2 is lower by $2.0\\times10^3$ Pa.",
         "rationale": "Not quite: This misses a factor of 10 in the calculation of $\\rho g \\Delta h$."
       },
       {
         "key": "C",
-        "text": "The pressure stays constant because the speed is unchanged.",
+        "text": "The pressure at point 2 equals the pressure at point 1.",
         "rationale": "Not quite: Equal speeds do not cancel the height term; pressure is lower at the higher point."
       },
       {
         "key": "D",
-        "text": "The pressure falls by $2.0\\times10^4$ Pa.",
+        "text": "The pressure at point 2 is lower by $2.0\\times10^4$ Pa.",
         "rationale": "Correct: With equal speeds, Bernoulli gives $P_1-P_2=\\rho g\\Delta h=(1000)(10)(2.0)=2.0\\times10^4$ Pa."
       }
     ],
@@ -261,7 +261,7 @@
             "One second of flow carries $5.0\\,\\text{L}$, equal to $5.0\\times10^{-3}\\,\\text{m}^3$."
           ],
           "unacceptable": [
-            "$Q=A_1\\rho=(5.0\\times10^{-3})(1000)=5.0\\,\\text{kg/m}$."
+            "$Q=A_1\\rho=(5.0\\times10^{-3})(1000)=5.0\\,\\text{kg/m}$. The units do not describe volume per time."
           ]
         }
       },
@@ -273,7 +273,7 @@
             "The narrower section carries the same volume each second, so its speed is $2.5\\,\\text{m/s}$."
           ],
           "unacceptable": [
-            "$v_2=1.0\\,\\text{m/s}$."
+            "$v_2=1.0\\,\\text{m/s}$. The units do not describe volume per time."
           ]
         }
       },
@@ -285,7 +285,7 @@
             "In ten seconds, $0.050\\,\\text{m}^3$ passes through; at water density this is $50\\,\\text{kg}$."
           ],
           "unacceptable": [
-            "$m=0.050\\,\\text{kg}$."
+            "$m=0.050\\,\\text{kg}$. The units do not describe volume per time."
           ]
         }
       },
@@ -297,7 +297,7 @@
             "The same volume must cross each section per second, so the smaller area requires greater speed."
           ],
           "unacceptable": [
-            "The narrower section carries less water each second because it has less area."
+            "The narrower section carries less water each second because it has less area. The units do not describe volume per time."
           ]
         }
       }
@@ -315,60 +315,40 @@
         "points": 1,
         "criterion": "(a) Applies Bernoulli’s equation between the nearly stationary open surface and the hole, with equal atmospheric pressures, to obtain $v=\\sqrt{2gh}$.",
         "scoringNotes": {
-          "acceptable": [
-            "Bernoulli from the nearly still surface to the hole gives $P_{atm}+\\rho gh=P_{atm}+\\tfrac12\\rho v^2$, hence $v=\\sqrt{2gh}$."
-          ],
-          "unacceptable": [
-            "$v=gh=18\\,\\text{m/s}$."
-          ]
+          "acceptable": "Bernoulli’s equation relates the surface and outlet speeds through the height difference.",
+          "unacceptable": "The exit speed is set equal to the depth times gravity."
         }
       },
       {
         "points": 1,
         "criterion": "(a) Substitutes $h=1.8\\,\\text{m}$ and $g=10\\,\\text{m/s}^2$ to find $v=\\sqrt{36}=6.0\\,\\text{m/s}$, treating the tank’s surface speed as negligible.",
         "scoringNotes": {
-          "acceptable": [
-            "$v=\\sqrt{2(10)(1.8)}=\\sqrt{36}=6.0\\,\\text{m/s}$."
-          ],
-          "unacceptable": [
-            "$v=\\sqrt{2(10)(3.6)}=\\sqrt{72}=8.49\\,\\text{m/s}$."
-          ]
+          "acceptable": "Using twice the depth times gravity gives a six meter per second exit speed.",
+          "unacceptable": "The height is doubled twice, producing an 8.5 meter per second speed."
         }
       },
       {
         "points": 1,
         "criterion": "(b) Calculates volume flow rate as $Q=Av=(2.0\\times10^{-4})(6.0)=1.2\\times10^{-3}\\,\\text{m}^3/\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The outlet moves $1.2\\times10^{-3}\\,\\text{m}^3$ of water each second."
-          ],
-          "unacceptable": [
-            "$Q=A/v=(2.0\\times10^{-4})/6.0=3.3\\times10^{-5}\\,\\text{m}^2/\\text{s}$."
-          ]
+          "acceptable": "Area times outlet speed gives the volume passing each second.",
+          "unacceptable": "Dividing area by speed gives the volume flow rate."
         }
       },
       {
         "points": 1,
         "criterion": "(c) Uses $h=0.90\\,\\text{m}$ to calculate $v=\\sqrt{2(10)(0.90)}=\\sqrt{18}\\approx4.2\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "With half the original head, the outlet speed is about $4.2\\,\\text{m/s}$."
-          ],
-          "unacceptable": [
-            "$v=\\sqrt{2(10)(1.8)}=6.0\\,\\text{m/s}$."
-          ]
+          "acceptable": "Half the height gives a smaller energy drop and a speed near 4.2 m/s.",
+          "unacceptable": "The speed remains 6.0 m/s because only depth changed."
         }
       },
       {
         "points": 1,
         "criterion": "(c) Explains that the smaller height difference provides less gravitational potential energy per volume to convert into kinetic energy, so the exit speed is lower.",
         "scoringNotes": {
-          "acceptable": [
-            "The smaller height drop supplies less gravitational energy per volume, so the exit speed is lower."
-          ],
-          "unacceptable": [
-            "The shallower hole has more gravitational energy because it is closer to the surface."
-          ]
+          "acceptable": "The lower outlet has less gravitational energy per volume available for motion.",
+          "unacceptable": "A lower opening converts more gravitational energy into kinetic energy."
         }
       }
     ],
@@ -379,28 +359,28 @@
     "id": "physics-1-8.4-q11",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Using the section areas and speeds in the stimulus, what volume flow rate passes through either section?",
+    "stem": "A flow sensor records the volume passing section 1 as $0.030\\,\\text{m}^3/\\text{s}$. At section 2, area is $0.010\\,\\text{m}^2$ and speed is $3.1\\,\\text{m/s}$. What volume flow rate does the section 2 reading imply, and are the readings consistent within $0.002\\,\\text{m}^3/\\text{s}$?",
     "stimulusId": "physics-1-s10",
     "options": [
       {
         "key": "A",
         "text": "0.015 m$^3$/s",
-        "rationale": "Not quite: The measured flow rate is $A_1v_1=(0.020)(1.5)=0.030$ m$^3$/s, twice this value."
+        "rationale": "Section 2 gives $Q=A_2v_2=(0.010)(3.1)=0.031\\,\\text{m}^3/\\text{s}$, within 0.001 of the first reading and the stated tolerance."
       },
       {
         "key": "B",
         "text": "0.030 m$^3$/s",
-        "rationale": "Correct: The same flow rate is $0.020(1.5)=0.030$ m$^3$/s."
+        "rationale": "This divides area by speed instead of multiplying, producing incompatible units."
       },
       {
         "key": "C",
         "text": "0.045 m$^3$/s",
-        "rationale": "Not quite: This adds the flows through both sections using 1.5 m/s for each; flow rate through one section is its area times its own speed."
+        "rationale": "This doubles the section 2 product, but continuity requires area times speed only once."
       },
       {
         "key": "D",
         "text": "0.060 m$^3$/s",
-        "rationale": "Not quite: This doubles $A_1v_1$; the flow rate is area times speed, not twice that product."
+        "rationale": "This uses section 1’s value alone and does not calculate the flow rate implied by section 2."
       }
     ],
     "answer": "B",
@@ -482,50 +462,122 @@
     "points": 10,
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Derives $Q=Av$ for steady incompressible flow and evaluates $Q=A_1v_1=0.060\\,\\text{m}^3/\\text{s}$.",
+        "points": 1,
+        "criterion": "(a) Defines volume flow rate as volume per unit time.",
         "scoringNotes": {
           "acceptable": [
-            "For steady incompressible flow, $Q=Av$ and $Q=(0.030)(2.0)=0.060\\,\\text{m}^3/\\text{s}$."
+            "Flow rate measures how much volume passes each second."
           ],
           "unacceptable": [
-            "$A_1\\rho=(0.030)(2000)=60\\,\\text{kg/m}$."
+            "Flow rate is mass divided by pipe area."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Applies continuity to obtain $v_2=6.0\\,\\text{m/s}$.",
+        "points": 1,
+        "criterion": "(a) Relates flow rate to cross-sectional area and speed, $Q=Av$.",
         "scoringNotes": {
           "acceptable": [
-            "$v_2=Q/A_2=0.060/0.010=6.0\\,\\text{m/s}$."
+            "A section carries its area times the fluid speed each second."
           ],
           "unacceptable": [
-            "$v_2=2.0\\,\\text{m/s}$ and $Q=(0.010)(2.0)=0.020\\,\\text{m}^3/\\text{s}$."
+            "The flow rate is area divided by speed."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Uses Bernoulli’s equation to obtain $P_2=1.34\\times10^5\\,\\text{Pa}$.",
+        "points": 1,
+        "criterion": "(a) Substitutes $A_1=0.030\\,\\text{m}^2$ and $v_1=2.0\\,\\text{m/s}$.",
         "scoringNotes": {
           "acceptable": [
-            "At equal heights, $P_2=1.5\\times10^5+\\tfrac12(1000)(2.0^2-6.0^2)=1.34\\times10^5\\,\\text{Pa}$."
+            "Substitution uses 0.030 square meters and 2.0 meters per second."
           ],
           "unacceptable": [
-            "$P_2=1.5\\times10^5+1.6\\times10^4=1.66\\times10^5\\,\\text{Pa}$."
+            "The area is treated as 0.30 square meters."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Explains that the increase in kinetic energy per volume is balanced by a decrease in pressure energy per volume at equal height.",
+        "points": 1,
+        "criterion": "(a) Calculates $Q=0.060\\,\\text{m}^3/\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "The faster narrow section has greater kinetic energy per volume and lower pressure energy per volume."
+            "The first section carries 0.060 cubic meters each second."
           ],
           "unacceptable": [
-            "The faster section has both higher pressure and higher kinetic energy."
+            "The numerical product is reported as 0.0060 cubic meters per second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Applies steady incompressible continuity, $A_1v_1=A_2v_2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The same volume flow rate passes each pipe section."
+          ],
+          "unacceptable": [
+            "The speed stays equal in both sections despite different areas."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Solves for $v_2=Q/A_2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The narrow-section speed is flow rate divided by its area."
+          ],
+          "unacceptable": [
+            "The narrow-section speed is its area divided by flow rate."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Calculates $v_2=6.0\\,\\text{m/s}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Using 0.060 divided by 0.010 gives 6.0 meters per second."
+          ],
+          "unacceptable": [
+            "The speed is left at 2.0 meters per second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Applies Bernoulli at equal height to relate pressure and speed.",
+        "scoringNotes": {
+          "acceptable": [
+            "At equal height, pressure plus kinetic energy per volume is constant."
+          ],
+          "unacceptable": [
+            "The pressure difference is calculated from a height change."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Substitutes the two speeds and water density to obtain $P_2=1.34\\times10^5\\,\\text{Pa}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The pressure falls by $16{,}000$ Pa, giving $1.34\\times10^5$ Pa."
+          ],
+          "unacceptable": [
+            "The pressure rises by $16{,}000$ Pa to $1.66\\times10^5$ Pa."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains faster flow has lower pressure at equal height because kinetic energy per volume is higher.",
+        "scoringNotes": {
+          "acceptable": [
+            "More energy per volume is kinetic, leaving less as pressure energy."
+          ],
+          "unacceptable": [
+            "The faster section has greater pressure because speed increased."
           ]
         }
       }

@@ -48,8 +48,8 @@
       },
       {
         "key": "C",
-        "text": "Pressure is the total force on the patch, measured in newtons, and it points perpendicular to the wall.",
-        "rationale": "Not quite: Pressure is force per area measured in pascals, while the total force is measured in newtons."
+        "text": "Pressure is force per area, measured in pascals.",
+        "rationale": "Correct: Pressure equals perpendicular force divided by area; one pascal is one newton per square meter."
       },
       {
         "key": "D",
@@ -65,27 +65,27 @@
     "id": "physics-1-8.2-q03",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A pressure gauge on a scuba tank reads gauge pressure. How can the absolute pressure be determined?",
+    "stem": "A diver’s absolute pressure at depth is $150\\,\\text{kPa}$ while the atmospheric pressure at the surface is $100\\,\\text{kPa}$. How is gauge pressure related to these measurements?",
     "options": [
       {
         "key": "A",
-        "text": "Subtract atmospheric pressure from the gauge pressure.",
-        "rationale": "Not quite: Gauge pressure already omits atmospheric pressure. Subtracting it again makes the result about two atmospheric pressures below the tank's absolute pressure."
+        "text": "Gauge pressure is $50\\,\\text{kPa}$, the amount above atmospheric pressure.",
+        "rationale": "Correct: $P_g=P_{abs}-P_{atm}=150-100=50\\,\\text{kPa}$."
       },
       {
         "key": "B",
-        "text": "Multiply the gauge pressure by atmospheric pressure.",
-        "rationale": "Not quite: Multiplying two pressures gives pressure-squared units, not the absolute pressure in the tank."
+        "text": "Gauge pressure is $15{,}000\\,\\text{kPa}$ from multiplying the two pressures.",
+        "rationale": "Multiplying pressures does not give a pressure and is not the definition of gauge pressure."
       },
       {
         "key": "C",
-        "text": "Divide the gauge pressure by atmospheric pressure.",
-        "rationale": "Not quite: Dividing the readings gives a dimensionless ratio; absolute pressure is a sum of pressures."
+        "text": "Gauge pressure is $2.0\\,\\text{kPa}$ from dividing the two pressures.",
+        "rationale": "Dividing the measurements gives a ratio, not the pressure difference."
       },
       {
         "key": "D",
-        "text": "Add atmospheric pressure to the gauge pressure.",
-        "rationale": "Correct: $P=P_0+P_{gauge}$."
+        "text": "Gauge pressure is $250\\,\\text{kPa}$ from adding the two pressures.",
+        "rationale": "Adding atmospheric pressure to absolute pressure counts the baseline twice."
       }
     ],
     "answer": "D",
@@ -96,7 +96,7 @@
     "id": "physics-1-8.2-q04",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A 600 N force is spread uniformly and perpendicularly over a surface of area $0.030\\ \\text{m}^2$. What pressure does it exert?",
+    "stem": "A piston pushes downward on a fluid with a force of $120\\,\\text{N}$ over an area of $0.030\\,\\text{m}^2$. What pressure does the piston exert?",
     "options": [
       {
         "key": "A",
@@ -127,7 +127,7 @@
     "id": "physics-1-8.2-q05",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "What is the gauge pressure at a depth of 3.0 m in fresh water ($\\rho=1000\\ \\text{kg/m}^3$) for $g=10\\ \\text{m/s}^2$?",
+    "stem": "A swimmer is $3.0\\,\\text{m}$ below the surface of water with density $1000\\,\\text{kg/m}^3$. Take $g=10\\,\\text{m/s}^2$. What gauge pressure does the water exert?",
     "options": [
       {
         "key": "A",
@@ -147,7 +147,7 @@
       {
         "key": "D",
         "text": "$3.0\\times10^5$ Pa",
-        "rationale": "Not quite: This is off by a factor of 10; recompute 1000 × 10 × 3.0."
+        "rationale": "Using depth in centimeters instead of meters makes $1000(10)(300)=3.0\\times10^6$ Pa, not this value; consistent SI units give $3.0\\times10^4$ Pa."
       }
     ],
     "answer": "C",
@@ -158,7 +158,7 @@
     "id": "physics-1-8.2-q06",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A hiker’s weight produces a 600 N normal force on the ground. Her flat sole contacts $0.020\\,\\text{m}^2$ and a narrow heel contacts $0.0020\\,\\text{m}^2$. What pressures do the sole and heel exert, respectively?",
+    "stem": "A hiker stands with both feet on level snow. The hiker’s weight is $600\\,\\text{N}$, shared equally between the soles, and each sole has contact area $0.020\\,\\text{m}^2$. What average pressure does the hiker exert on the snow?",
     "options": [
       {
         "key": "A",
@@ -239,8 +239,8 @@
       },
       {
         "key": "D",
-        "text": "Neither has a gauge pressure, because the containers are open.",
-        "rationale": "Not quite: Gauge pressure is the pressure above the atmospheric pressure, which still comes from the liquid's depth."
+        "text": "At 2.0 m depth, each has gauge pressure $20\\,\\text{kPa}$.",
+        "rationale": "An open surface has zero gauge pressure, but pressure increases below the surface; equal depths give equal gauge pressures."
       }
     ],
     "answer": "C",
@@ -254,50 +254,146 @@
     "stem": "Water of density $1000\\,\\text{kg/m}^3$ is at rest in a tank open to the atmosphere. (a) Describe pressure forces on a small horizontal sensor at depth $h$, distinguishing absolute and gauge pressure. (b) Translate the fluid model into an equation for gauge pressure as a function of depth and describe its graph. (c) Find the absolute pressure at $h=4.0\\,\\text{m}$ when atmospheric pressure is $1.0\\times10^5\\,\\text{Pa}$. (d) Explain why equal-depth points have equal pressure even if the tank has a different shape.",
     "rubric": [
       {
-        "points": 3,
-        "criterion": "(a) Distinguishes equal atmospheric pressure on both sides at the surface from the depth-dependent pressure difference.",
+        "points": 1,
+        "criterion": "(a) Identifies atmospheric pressure as part of absolute pressure.",
         "scoringNotes": {
           "acceptable": [
-            "Gauge pressure is the extra downward-fluid effect; absolute pressure also includes the same atmospheric baseline present at the surface."
+            "Absolute pressure includes the atmospheric pressure baseline."
           ],
           "unacceptable": [
-            "Gauge pressure includes atmospheric pressure while absolute pressure excludes it."
+            "Absolute pressure excludes the atmosphere."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(b) Gives $P_g=\\rho gh$ and describes a straight line through the origin with slope $\\rho g$.",
+        "points": 1,
+        "criterion": "(a) Identifies gauge pressure as pressure above atmospheric pressure.",
         "scoringNotes": {
           "acceptable": [
-            "For a stationary fluid, pressure grows as $P_g=\\rho gh$; the graph against depth is linear with slope $10{,}000\\,\\text{Pa/m}$."
+            "Gauge pressure is the amount above atmospheric pressure."
           ],
           "unacceptable": [
-            "Pressure follows $P_g=\\rho g/h$ and falls with depth."
+            "Gauge pressure includes atmospheric and hydrostatic pressure together."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Finds $P_{abs}=1.4\\times10^5\\,\\text{Pa}$ at 4.0 m.",
+        "points": 1,
+        "criterion": "(a) Describes fluid pressure acting on the sensor at depth.",
         "scoringNotes": {
           "acceptable": [
-            "The water adds $1000(10)(4)=40{,}000$ Pa to atmospheric pressure, yielding $1.4\\times10^5$ Pa."
+            "Water presses on the sensor from the surrounding fluid."
           ],
           "unacceptable": [
-            "The absolute pressure is $4.0\\times10^4$ Pa because atmospheric pressure is not included."
+            "Only the water directly above the sensor exerts pressure."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Explains that hydrostatic pressure depends on vertical depth, density, and gravity, not container shape.",
+        "points": 1,
+        "criterion": "(b) States $P_g=\\rho gh$.",
         "scoringNotes": {
           "acceptable": [
-            "At the same depth in connected stationary water, the weight of fluid above per area is the same regardless of the vessel walls."
+            "The depth relation is density times gravity times depth."
           ],
           "unacceptable": [
-            "A wider tank always gives greater pressure at the same depth."
+            "Gauge pressure is density times gravity divided by depth."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Identifies depth as the independent variable and gauge pressure as dependent.",
+        "scoringNotes": {
+          "acceptable": [
+            "Pressure is the measured response as sensor depth changes."
+          ],
+          "unacceptable": [
+            "Depth is measured as the response to pressure."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Describes a straight-line graph through the origin.",
+        "scoringNotes": {
+          "acceptable": [
+            "Gauge pressure is zero at zero depth and rises linearly."
+          ],
+          "unacceptable": [
+            "The graph has a nonzero pressure intercept at zero depth."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Identifies graph slope as $\\rho g$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The pressure-versus-depth slope equals fluid density times gravity."
+          ],
+          "unacceptable": [
+            "The slope equals the tank’s cross-sectional area."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates gauge pressure $P_g=1000(10)(4.0)=4.0\\times10^4\\,\\text{Pa}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The water adds forty thousand pascals of gauge pressure."
+          ],
+          "unacceptable": [
+            "The gauge pressure is four thousand pascals."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Adds atmospheric pressure to obtain $P_{abs}=1.4\\times10^5\\,\\text{Pa}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Adding one hundred kilopascals gives 140 kilopascals absolute."
+          ],
+          "unacceptable": [
+            "The absolute pressure is only the 40 kilopascal gauge value."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States pressure is equal at the same depth in the stationary fluid.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both locations have the same vertical depth in the resting water."
+          ],
+          "unacceptable": [
+            "The wider container has higher pressure at that depth."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains pressure depends on fluid properties and vertical depth.",
+        "scoringNotes": {
+          "acceptable": [
+            "The hydrostatic pressure depends on density, gravity, and vertical depth."
+          ],
+          "unacceptable": [
+            "The pressure depends on the total volume of water in the tank."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains container shape does not determine hydrostatic pressure.",
+        "scoringNotes": {
+          "acceptable": [
+            "The tank wall shape does not change the fluid weight per unit area above a depth."
+          ],
+          "unacceptable": [
+            "A narrow tank always has greater pressure than a wide tank."
           ]
         }
       }
@@ -313,50 +409,122 @@
     "stem": "Students measure how gauge pressure in a liquid changes with depth using a pressure sensor and a clear tank. (a) Predict the relation and identify variables. (b) Describe a procedure that records multiple depths while controlling liquid and sensor orientation. (c) Analyze the measurements below using a linearized graph, estimate the slope, and identify the questionable point.\n\n| $h$ (m) | $P_g$ (kPa) |\n|---:|---:|\n| 0.20 | 2.1 |\n| 0.40 | 4.1 |\n| 0.60 | 5.8 |\n| 0.80 | 10.5 |\n| 1.00 | 9.9 |\n\n(d) State what the slope represents and one experimental limitation.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Predicts gauge pressure increases linearly with depth and identifies depth and pressure.",
+        "points": 1,
+        "criterion": "(a) Predicts gauge pressure increases with depth.",
         "scoringNotes": {
           "acceptable": [
-            "In the same stationary liquid, deeper sensor positions should have greater gauge pressure in direct proportion to depth."
+            "Deeper locations should have greater gauge pressure."
           ],
           "unacceptable": [
-            "Pressure is predicted to be independent of depth."
+            "Gauge pressure should decrease as depth increases."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(b) Describes zeroing the sensor at the surface, measuring several depths in the same liquid, and keeping the sensor level.",
+        "points": 1,
+        "criterion": "(a) Predicts a linear pressure-depth relation for one stationary liquid.",
         "scoringNotes": {
           "acceptable": [
-            "Zero the gauge at the free surface, lower it to marked depths without tilting, and record repeated readings in the same liquid."
+            "For a single liquid, pressure should rise linearly with depth."
           ],
           "unacceptable": [
-            "Switch liquids between depth readings without recording their densities."
+            "Pressure should grow exponentially with depth."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Plots $P_g$ against $h$, gives an inlier-fit slope from $9.5$ to $10.5\\,\\text{kPa/m}$, and identifies the 0.80 m reading as anomalously high.",
+        "points": 1,
+        "criterion": "(a) Identifies depth as independent variable and gauge pressure as dependent.",
         "scoringNotes": {
           "acceptable": [
-            "Leaving out the 0.80 m trial, the least-squares slope is $9.7\\,\\text{kPa/m}$; the 10.5 kPa reading lies well above that trend."
+            "The student varies sensor depth and records pressure."
           ],
           "unacceptable": [
-            "The slope is about 10 kPa and all points follow the trend, including 10.5 kPa at 0.80 m."
+            "The student varies pressure and measures the chosen depth."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Interprets slope as $\\rho g$ and names sensor calibration, meniscus/depth reading, or temperature as a limitation.",
+        "points": 1,
+        "criterion": "(b) Zeros the gauge sensor at the fluid surface.",
         "scoringNotes": {
           "acceptable": [
-            "For $P_g=\\rho gh$, slope is fluid weight density; a pressure-sensor zero offset could bias the graph."
+            "Set the sensor zero at the free surface before lowering it."
           ],
           "unacceptable": [
-            "The graph slope gives atmospheric pressure and is unaffected by fluid density."
+            "Set the gauge zero at the tank bottom."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Records readings at several measured depths in the same liquid.",
+        "scoringNotes": {
+          "acceptable": [
+            "Take pressure readings at several marked depths in the same water."
+          ],
+          "unacceptable": [
+            "Change liquids between depths without noting their densities."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Keeps the sensor level and consistently oriented.",
+        "scoringNotes": {
+          "acceptable": [
+            "Keep the sensor level at each measured depth."
+          ],
+          "unacceptable": [
+            "Tilt the sensor differently at each depth."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Plots gauge pressure against depth.",
+        "scoringNotes": {
+          "acceptable": [
+            "Place depth on the horizontal axis and gauge pressure vertically."
+          ],
+          "unacceptable": [
+            "Plot depth against elapsed time instead of pressure."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates the inlier slope near $10\\,\\text{kPa/m}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The points other than the outlier give about 10 kilopascals per meter."
+          ],
+          "unacceptable": [
+            "The slope is about 1 kilopascal per meter."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies the 0.80 m, 10.5 kPa reading as anomalously high.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 10.5 kilopascal reading at 0.80 meter lies above the trend."
+          ],
+          "unacceptable": [
+            "The 0.80 meter reading is the closest point to the fitted line."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Interprets slope as $\\rho g$ and names a measurement limitation.",
+        "scoringNotes": {
+          "acceptable": [
+            "The slope is fluid weight density; sensor zero error could bias the result."
+          ],
+          "unacceptable": [
+            "The slope is atmospheric pressure and has no measurement uncertainty."
           ]
         }
       }
