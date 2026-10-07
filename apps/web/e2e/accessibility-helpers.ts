@@ -5,17 +5,29 @@ import { expect, type Page, type TestInfo } from '@playwright/test';
 import type { AxeSummary } from '../src/lib/axe-summary';
 import { gotoReady, saveAfter } from './helpers';
 
-const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+const WCAG_TAGS = [
+  'wcag2a',
+  'wcag2aa',
+  'wcag21a',
+  'wcag21aa',
+  'wcag22aa',
+  'best-practice',
+];
+
+const courseSlugs = ['physics-1', 'biology', 'calculus-bc', 'psychology'];
+const courseSweepPages = courseSlugs.flatMap((course) => [
+  `/c/${course}`,
+  `/c/${course}/u/1`,
+  `/c/${course}/u/1/t/1.1`,
+  `/c/${course}/u/1/t/1.1/practice`,
+  `/c/${course}/mock-exam`,
+]);
 
 export const accessibilityPages = [
   '/',
-  '/c/biology',
-  '/c/biology/u/1',
-  '/c/biology/u/1/t/1.1',
-  '/c/biology/u/1/t/1.1/practice',
+  ...courseSweepPages,
   '/c/biology/u/1/t/1.1/flashcards',
   '/c/biology/flashcards',
-  '/c/biology/mock-exam',
   '/c/biology/mock-exam?kind=unit&unit=1',
   '/me',
   '/me/mistakes',
@@ -151,6 +163,10 @@ export async function checkAccessibleStudyStates(
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   await expectAccessible(page, testInfo, 'mock exam in progress');
 
+  await gotoReady(page, '/me/mistakes');
+  await expect(page.getByText('No mistakes to revisit.')).toBeVisible();
+  await expectAccessible(page, testInfo, 'mistakes empty state');
+
   await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
   const question = page
     .getByRole('region', { name: 'Multiple choice' })
@@ -165,6 +181,7 @@ export async function checkAccessibleStudyStates(
 
   await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
   await page.getByText('Practice options', { exact: true }).click();
+  await expectAccessible(page, testInfo, 'practice options open');
   await page.getByRole('checkbox', { name: 'All questions' }).check();
   const frq = page
     .locator('article')
@@ -188,6 +205,8 @@ export async function checkAccessibleStudyStates(
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
   await page.getByRole('button', { name: 'Submit Section I' }).click();
   const sectionOne = page.getByRole('dialog', { name: 'Submit Section I?' });
+  await expect(sectionOne).toBeVisible();
+  await expectAccessible(page, testInfo, 'submit Section I dialog');
   await saveAfter(
     page,
     () =>
@@ -208,6 +227,13 @@ export async function checkAccessibleStudyStates(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
   await expectAccessible(page, testInfo, 'submitted mock exam report');
+  await expect(page).toHaveURL(/\/c\/biology\/mock-exam\/[^/?]+$/);
+  const reportUrl = new URL(page.url()).pathname;
+  await gotoReady(page, reportUrl);
+  await expect(
+    page.getByRole('heading', { name: 'Mock exam report' }),
+  ).toBeVisible();
+  await expectAccessible(page, testInfo, 'mock exam report by URL');
 }
 
 async function readSummary(path: string): Promise<AxeSummary[]> {

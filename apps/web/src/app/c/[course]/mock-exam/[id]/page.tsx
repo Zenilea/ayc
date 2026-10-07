@@ -267,7 +267,7 @@ export default async function MockExamReportPage({
                 : 'MCQ-only estimate until grading is complete'}
           </p>
           <ol className="space-y-4">
-            {frqRows.map(({ questionId, question, grade }) => (
+            {frqRows.map(({ questionId, question, grade }, frqIndex) => (
               <li
                 key={questionId}
                 className="rounded-panel border border-line bg-paper p-5"
@@ -287,7 +287,10 @@ export default async function MockExamReportPage({
                 </h3>
                 {question && (
                   <div className="mt-2">
-                    <QuestionStem stem={question.stem} />
+                    <QuestionStem
+                      stem={question.stem}
+                      label={`free-response question ${frqIndex + 1}`}
+                    />
                   </div>
                 )}
                 <p className="mt-3 whitespace-pre-wrap text-sm">

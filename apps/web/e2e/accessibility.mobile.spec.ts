@@ -23,7 +23,11 @@ test('Pixel 7 pages and saved study states pass WCAG 2 A and AA checks', async (
     'mock exam in progress',
     'practice answer revealed',
     'graded free-response answer',
+    'submit Section I dialog',
+    'practice options open',
+    'mistakes empty state',
     'submitted mock exam report',
+    'mock exam report by URL',
   ]);
 });
 

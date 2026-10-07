@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-2xl">
-      <EmptyState title="We couldn’t find that page">
+      <EmptyState pageHeading title="We couldn’t find that page">
         The link may be out of date, or the page may have moved.
       </EmptyState>
       <div className="mt-5 flex flex-wrap justify-center gap-3">

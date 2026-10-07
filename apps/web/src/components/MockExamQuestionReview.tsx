@@ -17,7 +17,12 @@ function ReviewStimulus({
   if (!stimulus) return null;
 
   if (firstQuestionIndex === currentIndex)
-    return <QuestionStimulus stimulus={stimulus} />;
+    return (
+      <QuestionStimulus
+        stimulus={stimulus}
+        forQuestion={`question ${currentIndex + 1}`}
+      />
+    );
 
   return (
     <details className="mb-4 text-sm">
@@ -26,7 +31,10 @@ function ReviewStimulus({
         Show it again
       </summary>
       <div className="mt-3">
-        <QuestionStimulus stimulus={stimulus} />
+        <QuestionStimulus
+          stimulus={stimulus}
+          forQuestion={`question ${currentIndex + 1}`}
+        />
       </div>
     </details>
   );
@@ -99,7 +107,10 @@ export function MockExamQuestionReview({
                 />
               )}
               <div className="font-semibold">
-                <QuestionStem stem={question.stem} />
+                <QuestionStem
+                  stem={question.stem}
+                  label={`question ${index + 1}`}
+                />
               </div>
               <p className="mt-3">
                 Your answer:{' '}

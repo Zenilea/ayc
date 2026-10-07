@@ -2,11 +2,14 @@ export function EmptyState({
   title,
   children,
   compact = false,
+  pageHeading = false,
 }: {
   title: string;
   children?: React.ReactNode;
   compact?: boolean;
+  pageHeading?: boolean;
 }) {
+  const Heading = pageHeading ? 'h1' : 'h2';
   if (compact) return <p className="text-sm text-muted">{title}</p>;
   return (
     <section
@@ -26,7 +29,7 @@ export function EmptyState({
           />
         </svg>
       </div>
-      <h2 className="font-display text-xl font-bold">{title}</h2>
+      <Heading className="font-display text-xl font-bold">{title}</Heading>
       {children && (
         <p className="mx-auto mt-2 max-w-lg leading-7 text-muted">{children}</p>
       )}

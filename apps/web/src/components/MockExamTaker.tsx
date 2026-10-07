@@ -7,6 +7,7 @@ import { MockExamFrqSection } from '@/components/MockExamFrqSection';
 import type { MockExamState } from '@/components/mock-exam-types';
 import {
   QuestionStimulus,
+  questionLabel,
   renderFrqStem,
 } from '@/components/PracticeItemShared';
 import { useRouter } from 'next/navigation';
@@ -244,7 +245,11 @@ export function MockExamTaker({
             )}
           </>
         )}
-        <QuestionStimulus stimulus={question.stimulus} />
+        <QuestionStimulus
+          stimulus={question.stimulus}
+          forQuestion={questionLabel(question.id)}
+          headingLevel={2}
+        />
         <fieldset className="space-y-3">
           <legend className="mb-6 text-xl font-semibold leading-8">
             {renderFrqStem(question.stem)}

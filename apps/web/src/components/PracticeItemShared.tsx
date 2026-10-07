@@ -76,8 +76,14 @@ export function RetrySave({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-export function QuestionStem({ stem }: { stem: string }) {
-  return <TutorMarkdown text={stem} />;
+export function QuestionStem({
+  stem,
+  label,
+}: {
+  stem: string;
+  label?: string;
+}) {
+  return <TutorMarkdown text={stem} label={label} />;
 }
 
 export function renderFrqStem(stem: string) {
@@ -163,19 +169,32 @@ function mathRanges(stem: string): Array<[number, number]> {
   return ranges;
 }
 
+export function questionLabel(questionId: string): string {
+  const match = /q(\d+)$/.exec(questionId);
+  return match ? `question ${match[1]}` : questionId;
+}
+
 export function QuestionStimulus({
   stimulus,
+  forQuestion,
+  headingLevel = 3,
 }: {
   stimulus?: { title: string; body: string; note?: string };
+  forQuestion: string;
+  headingLevel?: 2 | 3;
 }) {
   if (!stimulus) return null;
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <section
       className="mb-4 rounded-control bg-soft p-4"
-      aria-label="Question stimulus"
+      aria-label={`Question stimulus for ${forQuestion}`}
     >
-      <h3 className="mb-2 font-semibold">{stimulus.title}</h3>
-      <TutorMarkdown text={stimulus.body} />
+      <Heading className="mb-2 font-semibold">{stimulus.title}</Heading>
+      <TutorMarkdown
+        text={stimulus.body}
+        label={`stimulus for ${forQuestion}`}
+      />
       {stimulus.note && (
         <p className="mt-2 text-xs leading-5 text-muted">{stimulus.note}</p>
       )}

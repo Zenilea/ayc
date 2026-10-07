@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Math } from './Math';
 import {
   QuestionStimulus,
+  questionLabel,
   RetrySave,
   saveAttempt,
   TutorQuestionLink,
@@ -129,7 +130,10 @@ export function FrqItem({
           onReported={onReported}
         />
       </div>
-      <QuestionStimulus stimulus={question.stimulus} />
+      <QuestionStimulus
+        stimulus={question.stimulus}
+        forQuestion={questionLabel(question.id)}
+      />
       <div
         id={`${question.id}-stem`}
         className="mb-4 text-base font-semibold leading-7"

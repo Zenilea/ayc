@@ -83,7 +83,13 @@ function markdownHeadingLevel(markerCount: number): 3 | 4 | 5 | 6 {
   return 6;
 }
 
-export function TutorMarkdown({ text }: { text: string }) {
+export function TutorMarkdown({
+  text,
+  label,
+}: {
+  text: string;
+  label?: string;
+}) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const blocks: Array<
     | { kind: 'paragraph' | 'ul' | 'ol'; lines: string[] }
@@ -144,6 +150,8 @@ export function TutorMarkdown({ text }: { text: string }) {
     previousWasBlank = false;
   }
 
+  const tableCount = blocks.filter((block) => block.kind === 'table').length;
+  let tableNumber = 0;
   return (
     <div className="space-y-3 leading-7">
       {blocks.map((block, index) => {
@@ -158,6 +166,13 @@ export function TutorMarkdown({ text }: { text: string }) {
         }
         if (block.kind === 'table') {
           const [headers = [], ...rows] = block.rows;
+          tableNumber += 1;
+          const tableLabel = [
+            block.label ?? 'Scrollable table',
+            tableCount > 1 && !block.label ? String(tableNumber) : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
           return (
             <div
               key={index}
@@ -165,7 +180,7 @@ export function TutorMarkdown({ text }: { text: string }) {
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable tables must be keyboard reachable.
               tabIndex={0}
               role="region"
-              aria-label={block.label ?? 'Scrollable table'}
+              aria-label={label ? `${tableLabel}, ${label}` : tableLabel}
             >
               <table className="min-w-full border-collapse text-left text-sm">
                 <thead>
