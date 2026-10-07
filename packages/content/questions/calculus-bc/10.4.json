@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The integral test cannot decide this series’ convergence.",
-        "rationale": "Not quite: The associated function $1/x$ is positive, continuous, and decreasing, so the test applies."
+        "text": "The test is inconclusive because $1/x$ is not decreasing.",
+        "rationale": "Not quite: $1/x$ is positive, continuous, and decreasing on $[1,\\infty)$; its improper integral diverges."
       },
       {
         "key": "B",
-        "text": "The harmonic series converges to a finite sum.",
-        "rationale": "Not quite: Its related integral $\\int_1^\\infty1/x\\,dx$ diverges."
+        "text": "The integral converges, so the harmonic series converges.",
+        "rationale": "Not quite: The integral $\\int_1^\\infty 1/x\\,dx$ diverges, rather than converges."
       },
       {
         "key": "C",
-        "text": "The harmonic series diverges by the integral test.",
-        "rationale": "Correct: The integral $\\int_1^\\infty1/x\\,dx$ diverges, so the series diverges."
+        "text": "The integral diverges, so the harmonic series diverges.",
+        "rationale": "Correct: The integral of $1/x$ from 1 to infinity diverges, so the harmonic series diverges."
       },
       {
         "key": "D",
-        "text": "The harmonic series converges because its terms approach zero.",
-        "rationale": "Not quite: A zero term limit is necessary but not sufficient for convergence."
+        "text": "The terms approach zero, which proves convergence.",
+        "rationale": "Not quite: A zero term limit is necessary but does not prove convergence; the integral diverges."
       }
     ],
     "answer": "C",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Yes; taking absolute values preserves the same signed series.",
-        "rationale": "Not quite: Taking absolute values changes the terms; the original series alternates and is not positive."
+        "text": "Yes; taking absolute values preserves the signed series.",
+        "rationale": "Not quite: Absolute values change the alternating terms; the integral test applies to positive terms."
       },
       {
         "key": "B",
-        "text": "No; the alternating terms are not all positive.",
-        "rationale": "Correct: The integral test requires positive terms, but $(-1)^n/n^2$ changes sign."
+        "text": "No; the alternating terms fail the positivity condition.",
+        "rationale": "Correct: The terms $(-1)^n/n^2$ change sign, so the integral test does not apply directly."
       },
       {
         "key": "C",
         "text": "Yes; the integral test shows that the series diverges.",
-        "rationale": "Not quite: The integral of $1/x^2$ converges, and the test does not apply directly to the alternating sequence."
+        "rationale": "Not quite: The positive comparison integral converges, and the test does not apply directly to the signed terms."
       },
       {
         "key": "D",
         "text": "Yes; the integral test shows that the series converges.",
-        "rationale": "Not quite: The positive comparison integral converges, but the integral test requires positive terms in the series."
+        "rationale": "Not quite: Although $\\int_1^\\infty1/x^2\\,dx$ converges, the test requires positive terms."
       }
     ],
     "answer": "B",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$f$ is positive and continuous, with no monotonicity condition.",
-        "rationale": "Not quite: Without eventual decrease, the integral test hypotheses are incomplete."
+        "text": "The function is positive and continuous, with no eventual decrease.",
+        "rationale": "Not quite: The integral test also requires the function to decrease eventually."
       },
       {
         "key": "B",
-        "text": "$f$ is continuous and eventually decreasing, but may take negative values.",
-        "rationale": "Not quite: The sampled terms must be positive; continuity and decrease do not replace positivity."
+        "text": "The function is continuous and eventually decreasing, but positivity is not required.",
+        "rationale": "Not quite: The sampled terms must be positive for the integral test."
       },
       {
         "key": "C",
-        "text": "$f$ is positive and eventually decreasing, but may be discontinuous.",
-        "rationale": "Not quite: Continuity is also required on the interval where the improper integral is evaluated."
+        "text": "The function is positive and eventually decreasing, but continuity is not required.",
+        "rationale": "Not quite: Continuity on the interval is one of the integral-test hypotheses."
       },
       {
         "key": "D",
-        "text": "$f$ is positive, continuous, and decreasing for all sufficiently large $x$.",
-        "rationale": "Correct: These conditions allow the improper integral to test convergence of the positive sampled series."
+        "text": "The function is positive, continuous, and eventually decreasing.",
+        "rationale": "Correct: These conditions make the integral test applicable to the positive sampled series."
       }
     ],
     "answer": "D",

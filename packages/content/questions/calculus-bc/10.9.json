@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges absolutely because its terms alternate.",
-        "rationale": "Not quite: Alternation alone does not give absolute convergence; $\\sum1/\\sqrt n$ diverges."
+        "text": "The signed series and its magnitude series both converge.",
+        "rationale": "Not quite: The magnitude series is a p-series with exponent $1/2<1$, so it diverges."
       },
       {
         "key": "B",
-        "text": "The series diverges because its term magnitudes increase.",
-        "rationale": "Not quite: The magnitudes $1/\\sqrt n$ decrease to zero."
+        "text": "The alternating series diverges because its terms approach zero.",
+        "rationale": "Not quite: A zero term limit makes the nth-term test inconclusive; the decreasing magnitudes establish conditional convergence."
       },
       {
         "key": "C",
-        "text": "The series converges absolutely because its absolute terms form a p-series.",
-        "rationale": "Not quite: This p-series has $p=1/2<1$, so it diverges."
+        "text": "The magnitude series diverges, so the alternating series diverges.",
+        "rationale": "Not quite: Divergence of the magnitude series still allows conditional convergence."
       },
       {
         "key": "D",
-        "text": "The series converges conditionally by the alternating-series test.",
-        "rationale": "Correct: The magnitudes decrease to zero, so the alternating series converges; the absolute p-series diverges."
+        "text": "The signed sum converges, while the magnitude sum diverges.",
+        "rationale": "Correct: The magnitudes decrease to zero, while the absolute-value p-series with $p=1/2$ diverges."
       }
     ],
     "answer": "D",
@@ -71,8 +71,8 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally.",
-        "rationale": "Correct: The alternating test gives convergence and limit comparison with $1/n$ shows absolute divergence."
+        "text": "The series converges conditionally because the signed terms alternate.",
+        "rationale": "Correct: The alternating test proves convergence, while limit comparison with $1/n$ shows absolute divergence."
       },
       {
         "key": "B",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "The series diverges because its absolute-value series diverges.",
-        "rationale": "Not quite: Divergence of absolute values does not rule out conditional convergence."
+        "rationale": "Not quite: Absolute divergence does not rule out conditional convergence."
       },
       {
         "key": "D",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally because the signs alternate.",
-        "rationale": "Not quite: Alternation does not make a series conditional when the absolute series converges."
+        "text": "Conditional convergence",
+        "rationale": "Not quite: The absolute-value series is bounded by the convergent p-series $1/n^2$."
       },
       {
         "key": "B",
-        "text": "The series converges absolutely by comparison with $1/n^2$.",
-        "rationale": "Correct: Since $1/(n^2+1)\\le1/n^2$, the absolute series converges by comparison."
+        "text": "Absolute convergence",
+        "rationale": "Correct: Because $1/(n^2+1)\\le1/n^2$, the absolute-value series converges by comparison."
       },
       {
         "key": "C",
-        "text": "The series diverges because adding 1 changes the p-series behavior.",
-        "rationale": "Not quite: The added 1 leaves the terms bounded above by the convergent p-series $1/n^2$."
+        "text": "Divergence",
+        "rationale": "Not quite: Adding 1 to $n^2$ still leaves each absolute term below $1/n^2$."
       },
       {
         "key": "D",
-        "text": "The series converges conditionally because the terms are nonzero.",
-        "rationale": "Not quite: Nonzero terms can sum to a finite value; the absolute comparison establishes convergence."
+        "text": "Inconclusive convergence",
+        "rationale": "Not quite: The direct comparison with $1/n^2$ decides absolute convergence."
       }
     ],
     "answer": "B",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges absolutely by comparison with $1/n^2$.",
-        "rationale": "Not quite: The absolute terms are asymptotic to $2/n$, not a summable $1/n^2$ bound."
+        "text": "The magnitudes shrink to zero faster than a geometric sequence.",
+        "rationale": "Not quite: $(2n+1)/(n^2+4)$ is asymptotic to $2/n$, not geometric decay."
       },
       {
         "key": "B",
-        "text": "The series diverges because its absolute-value series diverges.",
-        "rationale": "Not quite: Absolute divergence is compatible with conditional convergence of the alternating series."
+        "text": "The absolute terms behave like $2/n$, so the original series diverges.",
+        "rationale": "Not quite: The magnitude series diverges, but eventual decrease to zero lets the alternating-series test establish convergence."
       },
       {
         "key": "C",
-        "text": "The series converges, but its absolute convergence cannot be determined from the alternating signs.",
-        "rationale": "Not quite: The magnitudes are asymptotic to $2/n$, so the absolute-value series diverges."
+        "text": "Alternation does not help because magnitudes behave like $2/n$, so the series diverges.",
+        "rationale": "Not quite: The magnitudes eventually decrease to zero, so the alternating-series test gives convergence despite harmonic-like size."
       },
       {
         "key": "D",
-        "text": "The series converges conditionally: its terms alternate and decrease to zero, while magnitudes are harmonic-like.",
-        "rationale": "Correct: The alternating terms decrease to zero; their magnitudes are asymptotic to $2/n$, so the absolute series diverges."
+        "text": "After its first terms, magnitudes decrease to zero; their size is harmonic-like.",
+        "rationale": "Correct: The magnitudes eventually decrease to zero, while their asymptotic size $2/n$ makes the absolute series diverge."
       }
     ],
     "answer": "D",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally because its signs alternate.",
-        "rationale": "Not quite: The ratio test also applies to absolute values, so the convergence is absolute."
+        "text": "Conditional convergence",
+        "rationale": "Not quite: The ratio test also proves convergence of the absolute-value series."
       },
       {
         "key": "B",
-        "text": "The series diverges because $n/3^n$ is not a p-series.",
-        "rationale": "Not quite: The ratio test applies even though the terms are not a p-series."
+        "text": "Divergence",
+        "rationale": "Not quite: The absolute-term ratio tends to $1/3<1$, which proves convergence."
       },
       {
         "key": "C",
-        "text": "The series converges absolutely by the ratio test.",
-        "rationale": "Correct: For absolute terms the ratio tends to $1/3<1$, proving convergence."
+        "text": "Absolute convergence",
+        "rationale": "Correct: For absolute terms the ratio tends to $1/3<1$, so the ratio test proves convergence."
       },
       {
         "key": "D",
-        "text": "The series diverges because its terms do not approach zero.",
-        "rationale": "Not quite: Exponential growth in the denominator makes $n/3^n$ tend to zero."
+        "text": "Inconclusive convergence",
+        "rationale": "Not quite: A ratio limit below 1 is decisive; the test is not inconclusive here."
       }
     ],
     "answer": "C",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally, while its absolute-value series diverges.",
+        "text": "The signed series converges conditionally, while its magnitude series diverges.",
         "rationale": "Correct: Alternation with decreasing terms tending to zero gives convergence, while the absolute series is a shifted harmonic series."
       },
       {
         "key": "B",
-        "text": "The series converges absolutely because its terms approach zero.",
-        "rationale": "Not quite: A zero term limit is necessary but does not prove absolute convergence."
+        "text": "The signed series converges absolutely because its terms approach zero.",
+        "rationale": "Not quite: A zero term limit does not prove absolute convergence; the magnitudes form a shifted harmonic series."
       },
       {
         "key": "C",
-        "text": "The series diverges because alternating partial sums cannot settle on one value.",
-        "rationale": "Not quite: Alternating series can converge when their terms shrink to zero; these terms satisfy that condition."
+        "text": "Alternation makes the signed series diverge because its partial sums separate.",
+        "rationale": "Not quite: The magnitudes decrease to zero, so the signed series converges by the alternating-series test."
       },
       {
         "key": "D",
-        "text": "The series converges absolutely by comparison with $1/n^2$.",
-        "rationale": "Not quite: For large $n$, $1/(n+5)$ is larger than $1/(2n)$, so comparison with $1/n^2$ cannot prove convergence."
+        "text": "A comparison with $1/n^2$ proves the magnitude series converges.",
+        "rationale": "Not quite: For large $n$, $1/(n+5)>1/(2n)$, so the magnitude series cannot be bounded above by a summable $1/n^2$ series."
       }
     ],
     "answer": "A",

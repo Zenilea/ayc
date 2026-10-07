@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum (-1)^n(3x)^{2n}/(2n)!$.",
-        "rationale": "Not quite: Those are even powers from the cosine pattern."
+        "text": "$\\sum_{n=0}^\\infty \\frac{(-1)^n(3x)^{2n}}{(2n)!}$",
+        "rationale": "Not quite: These are the even powers in the cosine series, not the sine series."
       },
       {
         "key": "B",
-        "text": "$\\sum_{n=0}^\\infty (-1)^n(3x)^{2n+1}/(2n+1)!$.",
-        "rationale": "Correct: Substitute $3x$ for $x$ in the sine series; its odd powers and alternating signs remain."
+        "text": "$\\sum_{n=0}^\\infty \\frac{(-1)^n(3x)^{2n+1}}{(2n+1)!}$",
+        "rationale": "Correct: Substituting $3x$ into the sine Maclaurin series gives these odd powers and factorials."
       },
       {
         "key": "C",
-        "text": "$\\sum (3x)^n/n!$.",
-        "rationale": "Not quite: The coefficients of $e^x$ stay positive, while the sine series alternates and contains only odd powers."
+        "text": "$\\sum_{n=0}^\\infty \\frac{(-1)^n(3x)^{2n+1}}{(2n)!}$",
+        "rationale": "Not quite: The sine-series coefficient for power $2n+1$ has denominator $(2n+1)!$."
       },
       {
         "key": "D",
-        "text": "$\\sum (-1)^n3x^{2n+1}/(2n+1)!$.",
-        "rationale": "Not quite: Substitution scales the full odd power by $3^{2n+1}$, not just by 3."
+        "text": "$\\sum_{n=0}^\\infty \\frac{(-1)^n3x^{2n+1}}{(2n+1)!}$",
+        "rationale": "Not quite: Substitution raises the entire $3x$ to the power $2n+1$, not just the coefficient 3."
       }
     ],
     "answer": "B",

@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The first omitted term has magnitude $1/\\sqrt5$.",
-        "rationale": "Not quite: After four terms, the first omitted index is $n=5$, so its magnitude is $1/\\sqrt6$, not $1/\\sqrt5$."
+        "text": "The omitted-term magnitude is $1/\\sqrt5$, so it bounds the remainder.",
+        "rationale": "Not quite: After four terms the next index is 5, and $b_5=1/\\sqrt6$."
       },
       {
         "key": "B",
-        "text": "The error is exactly $1/\\sqrt6$.",
-        "rationale": "Not quite: The first omitted term supplies an upper bound; the actual remainder need not equal it."
+        "text": "The error equals $1/\\sqrt6$, since that is the next term.",
+        "rationale": "Not quite: The next term is an upper bound; the actual remainder need not equal it."
       },
       {
         "key": "C",
-        "text": "No finite error bound follows.",
-        "rationale": "Not quite: The sequence $b_n$ decreases to zero, so the alternating-series estimate applies."
+        "text": "The alternating terms decrease, but no finite error bound follows.",
+        "rationale": "Not quite: Because $b_n$ decreases to zero, the alternating-series estimate gives a finite bound."
       },
       {
         "key": "D",
-        "text": "$|R_4|\\le1/\\sqrt6$.",
-        "rationale": "Correct: The first omitted index is 5, so the remainder is at most $b_5=1/\\sqrt6$."
+        "text": "The remainder satisfies $|R_4|\\le1/\\sqrt6$ by the alternating-series estimate.",
+        "rationale": "Correct: The first omitted term is $b_5=1/\\sqrt6$, which bounds $|R_4|$."
       }
     ],
     "answer": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$1/7$",
-        "rationale": "Not quite: This is the last included term at $n=6$, not the first omitted term."
+        "rationale": "Not quite: The term at $n=6$ is $1/7$; the estimate uses the next term at $n=7$."
       },
       {
         "key": "B",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "The error is exactly $1/8$.",
-        "rationale": "Not quite: The first omitted term gives an upper bound; equality is not guaranteed."
+        "text": "The error equals $1/8$.",
+        "rationale": "Not quite: The first omitted term supplies an upper bound; it need not equal the error."
       },
       {
         "key": "D",
