@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.11-q03",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A piecewise sensor has $S(t)=2t+1$ for $t<4$ and $S(t)=t+5$ for $t\\ge4$. What are $\\lim_{t\\to4^-}S(t)$, $\\lim_{t\\to4^+}S(t)$, and $S(4)$, in that order?",
+    "stem": "A sensor reading is $S(t)=t+5$ for $t<4$ and $S(t)=2t+1$ for $t>4$, and $S(4)=7$. Which statement about $S$ at $t=4$ is true?",
     "options": [
       {
         "key": "A",
-        "text": "$9$, $9$, and $9$",
-        "rationale": "Correct: The left rule approaches $2(4)+1=9$, and the rule defined at and to the right of 4 gives $4+5=9$ for both the right limit and $S(4)$."
+        "text": "$\\lim_{t\\to4}S(t)=9$, but $S$ is not continuous at $t=4$.",
+        "rationale": "Correct: Both one-sided limits equal 9 ($4+5=9$ and $2(4)+1=9$), so the limit is 9, but $S(4)=7$ differs from it, so continuity fails."
       },
       {
         "key": "B",
-        "text": "$9$, $5$, and $5$",
-        "rationale": "Not quite: This drops the input term from the right rule, using 5 instead of $4+5=9$ for both the right limit and $S(4)$."
+        "text": "$\\lim_{t\\to4}S(t)=7$, so $S$ is continuous at $t=4$.",
+        "rationale": "Not quite: This uses the function value $S(4)=7$ as the limit; the limit depends on nearby values and is 9."
       },
       {
         "key": "C",
-        "text": "$8$, $9$, and $8$",
-        "rationale": "Not quite: This drops the added 1 from the left rule, $2(4)=8$, and then uses the left rule for $S(4)$ although $t\\ge4$ uses $t+5$."
+        "text": "$\\lim_{t\\to4}S(t)$ does not exist, because $S(4)\\ne9$.",
+        "rationale": "Not quite: This lets the value at 4 decide whether the limit exists; both one-sided limits equal 9, so the limit exists."
       },
       {
         "key": "D",
-        "text": "$9$, $9$, and $18$",
-        "rationale": "Not quite: This adds the two one-sided limits, $9+9=18$, to get the value; $S(4)$ is given by the rule for $t\\ge4$, $4+5=9$."
+        "text": "$S$ is continuous at $t=4$, because both one-sided limits equal 9.",
+        "rationale": "Not quite: This ignores the function value; continuity needs the limit 9 to equal $S(4)=7$, and it does not."
       }
     ],
     "answer": "A",
@@ -265,8 +265,12 @@
         "points": 1,
         "criterion": "For $x\\ne2$, factors $x^2-4=(x-2)(x+2)$ and identifies the nearby rule $x+2$.",
         "scoringNotes": {
-          "acceptable": ["For $x\\ne2$, canceling $x-2$ leaves $g(x)=x+2$."],
-          "unacceptable": ["At $x=2$, the nearby output is $0/0$."]
+          "acceptable": [
+            "For $x\\ne2$, canceling $x-2$ leaves $g(x)=x+2$."
+          ],
+          "unacceptable": [
+            "At $x=2$, the nearby output is $0/0$."
+          ]
         },
         "unacceptable": [
           "Keeping the uncanceled denominator at the target gives a zero denominator, so I report no nearby rule."
@@ -279,7 +283,9 @@
           "acceptable": [
             "The reduced expression approaches $2+2=4$, so the limit is 4."
           ],
-          "unacceptable": ["The output limit is 2."]
+          "unacceptable": [
+            "The output limit is 2."
+          ]
         }
       },
       {
@@ -308,16 +314,24 @@
         "points": 1,
         "criterion": "Finds the left-hand limit at 3 as 1.",
         "scoringNotes": {
-          "acceptable": ["The readings just below 3 approach an output of 1."],
-          "unacceptable": ["The left-side limit is 5."]
+          "acceptable": [
+            "The readings just below 3 approach an output of 1."
+          ],
+          "unacceptable": [
+            "The left-side limit is 5."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "Finds the right-hand limit at 3 as 5.",
         "scoringNotes": {
-          "acceptable": ["The readings just above 3 approach an output of 5."],
-          "unacceptable": ["The right-hand limit is 1."]
+          "acceptable": [
+            "The readings just above 3 approach an output of 5."
+          ],
+          "unacceptable": [
+            "The right-hand limit is 1."
+          ]
         }
       },
       {
@@ -351,7 +365,9 @@
           "acceptable": [
             "Changing one point value cannot make the two different side limits agree."
           ],
-          "unacceptable": ["Setting $f(3)=5$ changes the left-hand limit to 5."]
+          "unacceptable": [
+            "Setting $f(3)=5$ changes the left-hand limit to 5."
+          ]
         }
       }
     ],

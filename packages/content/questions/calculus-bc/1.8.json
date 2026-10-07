@@ -268,7 +268,9 @@
           "acceptable": [
             "The term $(t-5)^2$ tends to zero, so the lower bound tends to 6."
           ],
-          "unacceptable": ["The lower bound approaches 0."]
+          "unacceptable": [
+            "The lower bound approaches 0."
+          ]
         }
       },
       {
@@ -278,7 +280,9 @@
           "acceptable": [
             "The distance $|t-5|$ tends to zero, leaving the upper bound approaching 6."
           ],
-          "unacceptable": ["The upper-bound value is the signal limit."]
+          "unacceptable": [
+            "The upper-bound value is the signal limit."
+          ]
         }
       },
       {
@@ -288,7 +292,9 @@
           "acceptable": [
             "Both bounds tend to 6, so the signal between them must also tend to 6."
           ],
-          "unacceptable": ["The signal limit is 0."]
+          "unacceptable": [
+            "The signal limit is 0."
+          ]
         }
       },
       {
@@ -311,29 +317,29 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both expressions by constant multiples of $x^2$. (b) Find the limits of these outer bounds as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain whether the squeeze theorem tells you the value of $r(0)$.",
+    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Show that $-2x^2\\le r(x)\\le 2x^2$ for $x\\ne0$, and state the property of $\\sin^2(1/x)$ and $\\cos^2(1/x)$ you used. (b) Find the limits of $-2x^2$ and $2x^2$ as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain whether the squeeze theorem tells you the value of $r(0)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Bounds the lower expression between $-2x^2$ and $-x^2$ and the upper between $x^2$ and $2x^2$.",
+        "criterion": "States that $0\\le\\sin^2(1/x)\\le1$ and $0\\le\\cos^2(1/x)\\le1$, and uses it to show $-2x^2\\le r(x)\\le2x^2$ for $x\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "Since each squared trig factor is between 0 and 1, the lower expression lies between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$."
+            "Since each squared trig factor is between 0 and 1, $1+\\sin^2(1/x)\\le2$ and $1+\\cos^2(1/x)\\le2$, so $-2x^2\\le r(x)\\le2x^2$."
           ],
           "unacceptable": [
-            "Since $\\sin^2$ and $\\cos^2$ are at most 1, both outer expressions are bounded by $x^2$ in absolute value."
+            "Since $\\sin^2$ and $\\cos^2$ are at most 1, $r(x)$ is bounded by $x^2$ in absolute value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds that each outer bound approaches 0 as $x\\to0$.",
+        "criterion": "Finds that $-2x^2$ and $2x^2$ each approach 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $x^2\\to0$, multiplying by 1 or 2 still gives 0, so $-2x^2$, $-x^2$, $x^2$ and $2x^2$ all go to 0."
+            "Since $x^2\\to0$, multiplying by 2 or $-2$ still gives 0, so $-2x^2$ and $2x^2$ both go to 0."
           ],
           "unacceptable": [
-            "The outer bounds $-2x^2$ and $2x^2$ go to 0, but $\\sin^2(1/x)$ oscillates and has no limit, so the bounds have no limit."
+            "Concludes the limit does not exist because $\\sin(1/x)$ oscillates near 0, without using the bounds."
           ]
         }
       },
@@ -345,7 +351,7 @@
             "Both outer functions go to 0 near $x=0$ and $r$ is trapped between them, so $r$ approaches 0."
           ],
           "unacceptable": [
-            "The squeeze theorem does not apply because $\\sin^2(1/x)$ and $\\cos^2(1/x)$ have no limit as $x\\to0$, so the limit of $r$ does not exist."
+            "The squeeze theorem does not apply because $\\sin^2(1/x)$ and $\\cos^2(1/x)$ have no limit as $x\\to0$, so $r$ has no limit."
           ]
         }
       },

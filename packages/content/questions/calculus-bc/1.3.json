@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "The limit, if it exists, lies in the open interval $(6.9,8.1)$.",
-        "rationale": "Not quite: Strict inequalities on the values do not make the limit strict; a function such as $6.9+(x-2)^2$ has limit 6.9."
+        "text": "The limit exists and equals 7.5, the midpoint of the interval $[6.9,8.1]$.",
+        "rationale": "Not quite: The bounds do not fix a single value; $6.9+(x-2)^2$ satisfies them and has limit 6.9, not 7.5."
       },
       {
         "key": "B",
@@ -113,8 +113,8 @@
       },
       {
         "key": "C",
-        "text": "The limit, if it exists, equals 6.9 or 8.1, since the values are squeezed toward the bounds.",
-        "rationale": "Not quite: The bounds do not force the values toward either bound; the constant function 7.5 satisfies them and has limit 7.5."
+        "text": "If the limit exists, it lies strictly between 6.9 and 8.1, because the values of $f$ do.",
+        "rationale": "Not quite: Strict inequalities on the values become non-strict for the limit; values strictly above 6.9 can still approach 6.9, as $6.9+(x-2)^2$ does."
       },
       {
         "key": "D",
@@ -265,8 +265,12 @@
         "points": 1,
         "criterion": "Finds the left-hand limit at 1 as 2.",
         "scoringNotes": {
-          "acceptable": ["From the left, the branch approaches height 2."],
-          "unacceptable": ["The solid point at $(1,5)$ gives the limit as 5."]
+          "acceptable": [
+            "From the left, the branch approaches height 2."
+          ],
+          "unacceptable": [
+            "The solid point at $(1,5)$ gives the limit as 5."
+          ]
         }
       },
       {
@@ -276,7 +280,9 @@
           "acceptable": [
             "The right branch also approaches 2, so the common two-sided limit is 2."
           ],
-          "unacceptable": ["The shared two-sided limit is 5."]
+          "unacceptable": [
+            "The shared two-sided limit is 5."
+          ]
         }
       },
       {
@@ -298,7 +304,9 @@
           "acceptable": [
             "Replacing the solid point’s output with 2 would match the limit."
           ],
-          "unacceptable": ["The assigned output at 1 is 5."]
+          "unacceptable": [
+            "The assigned output at 1 is 5."
+          ]
         }
       }
     ],
