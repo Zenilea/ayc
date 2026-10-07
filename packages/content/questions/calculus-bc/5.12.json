@@ -3,7 +3,7 @@
     "id": "calculus-bc-5.12-q01",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "A point moves along the circle $x^2+y^2=25$. What slope does implicit differentiation give for $dy/dx$ at a point $(x,y)$ on the circle?",
+    "stem": "A circle has equation $x^2+y^2=25$. What slope formula follows from implicit differentiation at a point $(x,y)$ where $y\\ne0$?",
     "options": [
       {
         "key": "A",
@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$x/y$",
-        "rationale": "Not quite: The derivative equation gives $y'=-x/y,$ including a negative sign."
+        "rationale": "Not quite: This applies the correct quotient but loses the negative sign when moving $2x$ to the other side."
       },
       {
         "key": "D",
@@ -35,12 +35,12 @@
     "id": "calculus-bc-5.12-q02",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "On $x^{2}+y^{2}=25,$ at (3,4), what is the tangent slope?",
+    "stem": "A circle $x^2+y^2=25$ passes through $(3,4)$. What is the slope of its tangent there?",
     "options": [
       {
         "key": "A",
         "text": "$-4/3$",
-        "rationale": "Not quite: The formula is $-x/y,$ so the coordinates give $-3/4.$"
+        "rationale": "Not quite: This uses the reciprocal $-y/x$ instead of substituting into the implicit slope formula $-x/y$."
       },
       {
         "key": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-5.12-q03",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "The curve is $x^2+xy+y^2=7$. What derivative $dy/dx$ follows from implicit differentiation?",
+    "stem": "A curve is defined by $x^2+xy+y^2=7$. Which derivative equation results from implicit differentiation?",
     "options": [
       {
         "key": "A",
         "text": "$-(2x+y)/(x+2y)$",
-        "rationale": "Correct: Differentiating gives $2x+y+xy'+2yy'=0$ and solving yields the expression."
+        "rationale": "Correct: Differentiating gives $2x+y+xy\\prime+2yy\\prime=0$, which solves to this quotient."
       },
       {
         "key": "B",
-        "text": "$-(2x+y)/(y+2)$",
-        "rationale": "Not quite: The coefficient of $y'$ is x+2y, since $d(xy)/dx=y+xy'.$"
+        "text": "$(2x+y)/(x+2y)$",
+        "rationale": "Not quite: This moves $2x+y$ to the other side without changing its sign."
       },
       {
         "key": "C",
-        "text": "$(2x+y)/(x+2y)$",
-        "rationale": "Not quite: Moving $2x+y$ across the equals sign changes its sign."
+        "text": "$-(2x+y)/(x+y)$",
+        "rationale": "Not quite: This comes from differentiating $y^2$ as $yy\\prime$ and omitting its factor of 2."
       },
       {
         "key": "D",
-        "text": "$-(2x+2y)/(x+y)$",
-        "rationale": "Not quite: Differentiating the product $xy$ gives $y+xy'$, not $2y+xy'$."
+        "text": "$-(2x+2y)/(x+2y)$",
+        "rationale": "Not quite: This comes from differentiating the product $xy$ as $2y+xy\\prime$, counting its $y$ term twice."
       }
     ],
     "answer": "A",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "$-4$",
-        "rationale": "Not quite: The derivative ratio is $-x^2/y^2$; substituting $(1,2)$ gives $-1/4$."
+        "rationale": "Not quite: This inverts the ratio after implicit differentiation; the correct value is $-x^2/y^2=-1/4$."
       },
       {
         "key": "B",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$-1/2$",
-        "rationale": "Not quite: The powers in the derivative ratio remain squared, giving $-1/4.$"
+        "rationale": "Not quite: This treats $y^2=4$ as 2 when evaluating $-x^2/y^2$ at $(1,2)$; the denominator is 4."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-5.12-q05",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "A circle is defined by $x^2+y^2=16$. At which points does its tangent line become vertical?",
+    "stem": "A circle has equation $x^2+y^2=16$. Which point locations have vertical tangent lines?",
     "options": [
       {
         "key": "A",
         "text": "At points with $y=0$ and $x=\\pm4$.",
-        "rationale": "Correct: The slope $-x/y$ is undefined there, and these points satisfy the circle equation."
+        "rationale": "Correct: The slope $-x/y$ is undefined at these points on the circle."
       },
       {
         "key": "B",
         "text": "At points with $x=0$ and $y=\\pm4$.",
-        "rationale": "Not quite: There the slope formula gives 0, a horizontal tangent."
+        "rationale": "Not quite: At these points the slope is zero, giving horizontal tangents."
       },
       {
         "key": "C",
-        "text": "At the point $(2,2)$.",
-        "rationale": "Not quite: This point is not on $x^{2}+y^{2}=16.$"
+        "text": "At points with $x=\\pm2\\sqrt2$ and $y=\\pm2\\sqrt2$.",
+        "rationale": "Not quite: These points lie on the circle and have finite nonzero tangent slopes."
       },
       {
         "key": "D",
-        "text": "At $(\\pm4,0)$, where the tangent is horizontal.",
-        "rationale": "Not quite: These points lie on the circle, but the horizontal radius makes the tangent vertical."
+        "text": "At points with $y=0$ and $x=\\pm4$, where the tangent is horizontal.",
+        "rationale": "Not quite: These are the correct vertical-tangent locations, but their tangent direction is not horizontal."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.12-q06",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "On the curve $x^2+xy=6$, what is the tangent slope in terms of $x$ and $y$?",
+    "stem": "A curve is defined by $x^2+xy=6$. Which expression gives its tangent slope $dy/dx$?",
     "options": [
       {
         "key": "A",
-        "text": "The slope is $-(2x+y)/y$.",
-        "rationale": "Not quite: The derivative coefficient on $y'$ is x from $xy'.$"
+        "text": "$-(2x+y)/y$",
+        "rationale": "Not quite: The coefficient of $y'$ after differentiating is $x$, not $y$."
       },
       {
         "key": "B",
-        "text": "The slope is $-2x-y$.",
-        "rationale": "Not quite: This fails to divide by x when solving for $y'.$"
+        "text": "$-(2x+y)$",
+        "rationale": "Not quite: This moves the remaining terms but does not divide by the coefficient $x$ of $y'$."
       },
       {
         "key": "C",
-        "text": "The slope is $-(2x+y)/x$.",
-        "rationale": "Correct: Differentiation gives $2x+y+xy'=0$, so $y'=-(2x+y)/x$ for $x\\ne0$."
+        "text": "$-(2x+y)/x$",
+        "rationale": "Correct: $2x+y+xy'=0$ gives $y'=-(2x+y)/x$."
       },
       {
         "key": "D",
-        "text": "The slope is $(2x+y)/x$.",
-        "rationale": "Not quite: The terms move across the equation with a negative sign."
+        "text": "$(2x+y)/x$",
+        "rationale": "Not quite: This changes the sign incorrectly when moving $2x+y$ to the other side."
       }
     ],
     "answer": "C",
@@ -281,7 +281,7 @@
             "At $(1,2)$, the numerator is 4 and denominator 5, so the tangent slope is $-4/5$."
           ],
           "unacceptable": [
-            "Using $-(2x+y)/y$ at $(1,2)$ gives the slope $-5/2$."
+            "Substitution gives $-(2+2)/2=-2$ at $(1,2)$."
           ]
         }
       },
@@ -387,113 +387,113 @@
     "id": "calculus-bc-5.12-q11",
     "topicId": "5.12",
     "kind": "frq",
-    "stem": "A differentiable function $f$ models a sensor reading. Its derivative is positive on $(-2,0)$, zero at 0, negative on $(0,4)$, zero at 4, and positive on $(4,6)$. The measured values are $f(-2)=1$ and $f(6)=9$. (a) Give the intervals where $f$ increases and decreases. (b) Identify and classify the critical points at 0 and 4. (c) Apply the Mean Value Theorem on $[-2,6]$ and find the slope guaranteed at some interior point. (d) Explain why the theorem applies.",
+    "stem": "A sensor reading $f$ is continuous on $[-2,6]$ and differentiable on $(-2,6)$, with $f(-2)=1$ and $f(6)=9$. (a) State where the model increases and decreases. (b) Identify its critical inputs and classify each as a local maximum or minimum. (c) Find the average rate of change on $[-2,6]$ and state what the Mean Value Theorem guarantees. (d) Explain why the theorem applies.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States that $f$ increases on $(-2,0)$.",
+        "criterion": "States that $f$ increases on $(-2,0)$.",
         "scoringNotes": {
           "acceptable": [
-            "The positive derivative from minus two to zero means the function rises there."
+            "The positive derivative on the first interval means the reading rises there."
           ],
           "unacceptable": [
-            "The graph falls on $(-2,0)$ because its derivative is positive."
+            "The reading falls on $(-2,0)$ because its derivative is positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) States that $f$ decreases on $(0,4)$ and increases on $(4,6)$.",
+        "criterion": "States that $f$ decreases on $(0,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "After zero the function falls to four, then rises from four to six."
+            "Between 0 and 4 the derivative is negative, so the reading falls."
           ],
           "unacceptable": [
-            "The function keeps falling after four because it has reached a critical input."
+            "A negative derivative means the reading increases on $(0,4)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Classifies $x=0$ as a local maximum.",
+        "criterion": "States that $f$ increases on $(4,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "The graph turns from rising to falling at zero, making a local high."
+            "After 4 the derivative is positive, so the reading rises to 6."
           ],
           "unacceptable": [
-            "The change from positive to negative derivative at zero gives a local minimum."
+            "The reading keeps falling after its critical input at 4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Classifies $x=4$ as a local minimum.",
+        "criterion": "Identifies $x=0$ and $x=4$ as critical inputs.",
         "scoringNotes": {
           "acceptable": [
-            "The graph turns from falling to rising at four, making a local low."
+            "The derivative is zero at 0 and 4."
           ],
           "unacceptable": [
-            "The change from negative to positive derivative at four gives a local maximum."
+            "The stationary inputs are found by solving $f\\prime(x)=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Computes the average slope on $[-2,6]$ as $(9-1)/(6-(-2))=1$.",
+        "criterion": "Classifies $x=0$ as a local maximum.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint change is 8 over an interval of length 8, so the secant slope is 1."
+            "The reading changes from rising to falling at 0, making a nearby high."
           ],
           "unacceptable": [
-            "Using the interval length 6 gives the average slope $8/6$."
+            "The positive-to-negative derivative change at 0 gives a local minimum."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Applies the Mean Value Theorem to guarantee an interior point with derivative equal to the average slope.",
+        "criterion": "Classifies $x=4$ as a local minimum.",
         "scoringNotes": {
           "acceptable": [
-            "The theorem guarantees that the tangent slope matches the secant somewhere inside the interval."
+            "The reading falls before 4 and rises afterward, making a nearby low."
           ],
           "unacceptable": [
-            "The theorem guarantees the matching slope at an endpoint."
+            "The negative-to-positive derivative change at 4 gives a local maximum."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States that $f'(c)=1$ for some $c\\in(-2,6)$.",
+        "criterion": "Computes the average rate of change as $(9-1)/(6-(-2))=1$.",
         "scoringNotes": {
           "acceptable": [
-            "At some interior input the derivative equals one."
+            "The output changes by 8 over an input change of 8, giving rate 1."
           ],
           "unacceptable": [
-            "The interior derivative equals the endpoint change, which is 8."
+            "Dividing the output change by 6 gives average rate $8/6$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that $f$ is continuous on $[-2,6]$.",
+        "criterion": "Applies the Mean Value Theorem to guarantee some $c\\in(-2,6)$ with $f\\prime(c)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The model has no breaks on the full closed interval."
+            "An interior tangent slope equals the endpoint secant slope of 1."
           ],
           "unacceptable": [
-            "Continuity is only needed at the two endpoints."
+            "The matching derivative value is guaranteed at an endpoint."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that $f$ is differentiable on $(-2,6)$.",
+        "criterion": "States that continuity on $[-2,6]$ and differentiability on $(-2,6)$ satisfy the theorem hypotheses.",
         "scoringNotes": {
           "acceptable": [
-            "At every interior input, the derivative exists."
+            "The reading is continuous on the closed interval and differentiable at every interior input."
           ],
           "unacceptable": [
-            "The derivative only needs to exist at the endpoints."
+            "Continuity at the endpoints alone is enough for the theorem."
           ]
         }
       }

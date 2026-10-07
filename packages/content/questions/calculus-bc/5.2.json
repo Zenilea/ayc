@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "It reaches a local maximum at some time strictly between 0 and 6 hours.",
-        "rationale": "Not quite: The Extreme Value Theorem guarantees absolute extrema on $[-2,4]$, but an absolute maximum may occur at an endpoint; it does not guarantee an interior local maximum."
+        "rationale": "Not quite: An absolute maximum can occur at an endpoint, so continuity does not guarantee an interior local maximum."
       },
       {
         "key": "B",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "Its rate of change exists at every time in the 6-hour interval.",
-        "rationale": "Not quite: Continuity does not imply differentiability, as a corner can still attain extrema."
+        "text": "Its rate of change exists at each interior time.",
+        "rationale": "Not quite: Continuity does not ensure differentiability; a continuous model can have a corner and still attain its extremes."
       }
     ],
     "answer": "B",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$-4$",
-        "rationale": "Correct: The only interior critical number is $x=2$; $f(2)=-4,$ while $f(0)=0$ and $f(5)=5$."
+        "rationale": "Correct: The interior critical input is $x=2$, where $f(2)=-4$; the endpoint values are $f(0)=0$ and $f(5)=5$."
       },
       {
         "key": "B",
-        "text": "0",
-        "rationale": "Not quite: At the left endpoint, $f(0)=0$; the interior vertex at $x=2$ has the lower value $f(2)=-4$."
+        "text": "$0$",
+        "rationale": "Not quite: This is the left endpoint value $f(0)=0$; the vertex at $x=2$ gives the lower value $-4$."
       },
       {
         "key": "C",
-        "text": "5",
-        "rationale": "Not quite: The right endpoint gives $f(5)=5$; comparing it with the vertex value $f(2)=-4$ rules out $5$ as the minimum."
+        "text": "$5$",
+        "rationale": "Not quite: This is the right endpoint value $f(5)=5$, which is greater than the vertex value $f(2)=-4$."
       },
       {
         "key": "D",
         "text": "$-2$",
-        "rationale": "Not quite: Completing the square as $(x-2)^2-2$ drops 2 from the constant and gives this minimum."
+        "rationale": "Not quite: This results from using $(x-2)^2-2$ instead of the correct identity $x^2-4x=(x-2)^2-4$."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.2-q06",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A differentiable position model has zero slope at time $c$ and is increasing just before and just after $c$. Which conclusion follows about an extremum there?",
+    "stem": "A position curve has $f'(c)=0$, but its values rise on both sides of $c$. What local behavior is consistent with those data?",
     "options": [
       {
         "key": "A",
-        "text": "The position has a local minimum at time $c$.",
-        "rationale": "Not quite: A positive derivative on both sides means the position keeps increasing through the stationary time."
+        "text": "$f\\prime$ changes $-\\to+$ at $c$ (local minimum).",
+        "rationale": "Not quite: The position rises on both sides of $c$, so the derivative does not change from negative to positive."
       },
       {
         "key": "B",
-        "text": "The stationary time $c$ need not be a local extremum.",
-        "rationale": "Correct: For example, a position curve can flatten at $c$ while increasing on both sides, with no local extremum."
+        "text": "The curve flattens at $c$ while continuing upward.",
+        "rationale": "Correct: A stationary point can occur as the curve continues upward, with neither a local maximum nor a local minimum."
       },
       {
         "key": "C",
-        "text": "The position has a local maximum at time $c$.",
-        "rationale": "Not quite: The function increases on both sides, so the derivative data do not show a maximum."
+        "text": "$f\\prime$ changes $+\\to-$ at $c$ (local maximum).",
+        "rationale": "Not quite: The position rises just after $c$, so it does not change from increasing to decreasing."
       },
       {
         "key": "D",
-        "text": "The time $c$ is not a critical number.",
-        "rationale": "Not quite: $f'(c)=0$ directly meets the definition of a critical number."
+        "text": "The model changes concavity at $c$ because its slope is zero.",
+        "rationale": "Not quite: A zero first derivative does not establish a concavity change; the stem gives no second-derivative information."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.2-q07",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A continuous temperature model is defined on the closed time interval $[a,b]$. Which assumption guarantees the model attains both a highest and lowest temperature there?",
+    "stem": "A greenhouse model describes temperature over a closed time interval, but its smoothness is unknown. Which condition guarantees that both a highest and a lowest temperature are attained?",
     "options": [
       {
         "key": "A",
-        "text": "The model has a derivative at every interior time.",
-        "rationale": "Not quite: Interior differentiability alone does not ensure continuity at the endpoints."
+        "text": "Differentiability at interior times.",
+        "rationale": "Not quite: Differentiability inside the interval does not ensure continuity at its endpoints or attainment."
       },
       {
         "key": "B",
-        "text": "A stationary time ensures both extreme readings are attained.",
-        "rationale": "Not quite: A derivative zero does not guarantee continuity or extrema on the full closed interval."
+        "text": "A stationary time in the interval.",
+        "rationale": "Not quite: A stationary point alone does not guarantee that both absolute extremes are attained."
       },
       {
         "key": "C",
-        "text": "The model changes without jumps at every input from $a$ through $b$.",
-        "rationale": "Correct: Continuity on the whole closed interval ensures that both extreme temperatures occur."
+        "text": "Continuity across the closed interval.",
+        "rationale": "Correct: The Extreme Value Theorem guarantees attained extrema when a model is continuous on a closed interval."
       },
       {
         "key": "D",
-        "text": "The readings stay below a fixed bound at interior times.",
-        "rationale": "Not quite: Boundedness on an open interval does not ensure endpoint values are attained."
+        "text": "Bounded readings at interior times.",
+        "rationale": "Not quite: Bounded interior values do not ensure that endpoint extrema are attained."
       }
     ],
     "answer": "C",
@@ -262,64 +262,59 @@
     "stem": "Let $f(x)=x^3-3x$ on $[-2,2]$. (a) Find its critical numbers. (b) Evaluate the function at each critical number and endpoint. (c) State the absolute extrema and identify which attained interior values are local extrema.",
     "rubric": [
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(a) Finds f'(x)=3x²−3 and identifies critical numbers $x=−1$ and $x=1$.",
-        "scoringNotes": {
-          "acceptable": [
-            "$f'=3x^2-3=3(x-1)(x+1)$, so the stationary inputs are $-1$ and 1."
-          ],
-          "unacceptable": [
-            "The critical numbers are $x=\\pm\\sqrt3$."
-          ]
-        }
+        "criterion": "Finds the critical numbers $x=-1$ and $x=1$.",
+        "acceptableNotes": [
+          "$f'(x)=3x^2-3=0$ gives $x=\\pm1$."
+        ],
+        "unacceptableNotes": [
+          "The critical number is $x=0$ because that is where the second derivative is zero."
+        ]
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(b) Evaluates the two critical values as $f(-1)=2$ and $f(1)=-2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "At the stationary inputs the output values are 2 and negative 2."
-          ],
-          "unacceptable": [
-            "Mistaking the critical inputs for outputs gives $f(-1)=-1$ and $f(1)=1$."
-          ]
-        }
+        "criterion": "Evaluates $f(-1)=2$ and $f(1)=-2$.",
+        "acceptableNotes": [
+          "Substitution gives $f(-1)=2$ and $f(1)=-2$."
+        ],
+        "unacceptableNotes": [
+          "The critical values are $-1$ and $1$, the inputs themselves."
+        ]
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(b) Identifies absolute minimum $-2$ at $x=-2$ and $x=1$, and absolute maximum $2$ at $x=-1$ and $x=2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoint outputs are negative two at minus two and positive two at two."
-          ],
-          "unacceptable": [
-            "Using only the endpoint values misses the lower output at $x=1$."
-          ]
-        }
+        "criterion": "Evaluates the endpoint values $f(-2)=-2$ and $f(2)=2$.",
+        "acceptableNotes": [
+          "At the endpoints, $f(-2)=-2$ and $f(2)=2$."
+        ],
+        "unacceptableNotes": [
+          "The endpoint values are found by evaluating the derivative instead of $f$."
+        ]
       },
       {
+        "part": "c",
         "points": 1,
-        "criterion": "(b) Concludes the absolute minimum is $-2$ at $x=-2$ and $x=1$, and the absolute maximum is 2 at $x=-1$ and $x=2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Comparing the four outputs identifies the lowest and highest attained values."
-          ],
-          "unacceptable": [
-            "The absolute extrema must occur only at the critical inputs."
-          ]
-        }
+        "criterion": "Identifies the absolute minimum value $-2$ at $x=1$ and $x=-2$.",
+        "acceptableNotes": [
+          "The lowest entries in the comparison are $f(1)=f(-2)=-2$."
+        ],
+        "unacceptableNotes": [
+          "The absolute minimum is $-2$ at $x=-2$ only."
+        ]
       },
       {
+        "part": "c",
         "points": 1,
-        "criterion": "(c) Identifies $x=−1$ as a local maximum and $x=1$ as a local minimum in the interior.",
-        "scoringNotes": {
-          "acceptable": [
-            "Inside the interval, the graph turns downward at $-1$ and upward at 1, giving a local maximum then a local minimum."
-          ],
-          "unacceptable": [
-            "Both critical points are local minima."
-          ]
-        }
+        "criterion": "Identifies the absolute maximum value $2$ at $x=-1$ and $x=2$.",
+        "acceptableNotes": [
+          "The highest entries are $f(-1)=f(2)=2$."
+        ],
+        "unacceptableNotes": [
+          "The absolute maximum is $2$ at $x=2$ only."
+        ]
       }
     ],
     "difficulty": 2,
@@ -360,10 +355,10 @@
         "criterion": "(c) Identifies the absolute minimum value 1 at $x=2$ after comparing all listed candidates.",
         "scoringNotes": {
           "acceptable": [
-            "Among the four listed candidates, the smallest value is 1 at time 2."
+            "Among $f(0)=4$, $f(2)=1$, $f(5)=7$, and $f(6)=3$, the least output is 1 at $x=2$."
           ],
           "unacceptable": [
-            "The endpoint value 4 at time 0 is smaller than all interior values."
+            "The endpoint value $f(0)=4$ is taken as the minimum without comparing it with $f(2)=1$."
           ]
         }
       },
@@ -372,10 +367,10 @@
         "criterion": "(c) Identifies the absolute maximum value 7 at $x=5$ after comparing all listed candidates.",
         "scoringNotes": {
           "acceptable": [
-            "The largest listed value is 7, attained at time 5."
+            "The greatest candidate output is $f(5)=7$ at $x=5$."
           ],
           "unacceptable": [
-            "The endpoint value 3 at time 6 is the greatest listed value."
+            "Comparing only the endpoint outputs, 4 and 3, misses the larger interior value $f(5)=7$."
           ]
         }
       }

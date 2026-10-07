@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The position increases on $(0,2)$ and $(2,\\infty)$.",
-        "rationale": "Not quite: $3x(x-2)$ is negative between 0 and 2, so the machine position is decreasing there."
+        "text": "The sign chart gives $(0,2)$ and $(2,\\infty)$ as increasing intervals.",
+        "rationale": "Not quite: $f\\prime=3x(x-2)$ is negative on $(0,2)$, so the model decreases there."
       },
       {
         "key": "B",
-        "text": "The position increases on $(-\\infty,0)$ and $(2,\\infty)$.",
+        "text": "The sign chart gives $(-\\infty,0)$ and $(2,\\infty)$ as increasing intervals.",
         "rationale": "Correct: $3x(x-2)$ is positive when both factors have the same sign, for $x<0$ or $x>2$."
       },
       {
         "key": "C",
-        "text": "The position increases on $(-\\infty,0)$ and $(0,2)$.",
-        "rationale": "Not quite: This includes $(0,2)$, where the derivative is negative."
+        "text": "The derivative test gives $(-\\infty,0)$ and $(0,2)$ as intervals of increase.",
+        "rationale": "Not quite: The derivative is negative on $(0,2)$, so that interval is not increasing."
       },
       {
         "key": "D",
-        "text": "The position increases on $(-\\infty,2)$ and $(2,\\infty)$.",
-        "rationale": "Not quite: This includes $(0,2)$, where the derivative is negative, and omits $x<0$."
+        "text": "The increasing intervals are $(-\\infty,0)$ and $(0,\\infty)$ if the break at 2 is ignored.",
+        "rationale": "Not quite: The derivative also changes sign at 2, so $(0,2)$ is not increasing."
       }
     ],
     "answer": "B",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The altitude decreases on $(-1,3)$ and $(3,\\infty)$.",
-        "rationale": "Not quite: Between the roots the product is negative, making $f'$ positive."
+        "text": "$(-1,3)$",
+        "rationale": "Not quite: This is the interval where the product is negative before the leading minus is applied; there $f'$ is positive."
       },
       {
         "key": "B",
-        "text": "The altitude decreases on $(-\\infty,-1)$ and $(-1,3)$.",
-        "rationale": "Not quite: This includes $(-1,3),$ where $f'$ is positive."
+        "text": "$(-\\infty,-1)$",
+        "rationale": "Not quite: This omits the other decreasing interval to the right of 3."
       },
       {
         "key": "C",
-        "text": "The altitude decreases on $(-\\infty,-1)$ and $(1,3)$.",
-        "rationale": "Not quite: This includes $(1,3)$ where the derivative is positive and omits $(3,\\infty)$, where it is negative."
+        "text": "$(-1,3)\\cup(3,\\infty)$",
+        "rationale": "Not quite: This includes the middle interval, where the leading minus makes the derivative positive."
       },
       {
         "key": "D",
-        "text": "The altitude decreases on $(-\\infty,-1)$ and $(3,\\infty)$.",
-        "rationale": "Correct: The negative sign makes the derivative negative outside the roots, so altitude falls on these two intervals."
+        "text": "$(-\\infty,-1)\\cup(3,\\infty)$",
+        "rationale": "Correct: $-(x+1)(x-3)$ is negative outside its roots and positive between them."
       }
     ],
     "answer": "D",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The model predicts an increase to a local maximum at time 1, then a decrease.",
-        "rationale": "Correct: The positive rate makes altitude rise before time 1, and the negative rate makes it fall afterward."
+        "text": "The altitude is rising to a local high at $t=1$, then it falls.",
+        "rationale": "Correct: Positive velocity before 1 means rising altitude, and negative velocity after 1 means falling altitude."
       },
       {
         "key": "B",
-        "text": "The model predicts a decrease to a local minimum at time 1, then an increase.",
-        "rationale": "Not quite: This reverses both signs; the positive rate before time 1 means altitude increases."
+        "text": "The altitude is falling to a local low at $t=1$, then it rises.",
+        "rationale": "Not quite: This reverses both velocity signs: the altitude rises before 1 and falls after it."
       },
       {
         "key": "C",
-        "text": "The model predicts an increase on both intervals with no turn at time 1.",
-        "rationale": "Not quite: The negative rate after time 1 means altitude decreases then."
+        "text": "A positive altitude means the drone continues gaining height after $t=1$.",
+        "rationale": "Not quite: The negative velocity on $(1,4)$ means the altitude falls after time 1."
       },
       {
         "key": "D",
-        "text": "The model predicts no change on either interval, with no turn at time 1.",
-        "rationale": "Not quite: Both given rates are nonzero, so the altitude changes on both intervals."
+        "text": "A negative rate means the drone was already losing height before $t=1$.",
+        "rationale": "Not quite: The positive velocity on $(-2,1)$ means the altitude rises before time 1."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.3-q07",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "For $f(x)=x^4-4x^2$, which interval of positive $x$-values is an interval where $f$ is decreasing?",
+    "stem": "For $f(x)=x^4-4x^2$, on which positive interval is $f$ decreasing?",
     "options": [
       {
         "key": "A",
-        "text": "$(-\\sqrt2,0)$",
-        "rationale": "Not quite: There $x<0$ and $x^{2}-2<0,$ so $f'$ is positive."
+        "text": "$(0,2)$",
+        "rationale": "Not quite: This uses the root of $x^2-2$ as 2 rather than $\\sqrt2$; the derivative is positive for part of this interval."
       },
       {
         "key": "B",
         "text": "$(\\sqrt2,\\infty)$",
-        "rationale": "Not quite: Both x and $x^{2}-2$ are positive, making $f'$ positive."
+        "rationale": "Not quite: For $x>\\sqrt2$, both factors in $4x(x^2-2)$ are positive, so the function increases."
       },
       {
         "key": "C",
         "text": "$(0,\\sqrt2)$",
-        "rationale": "Correct: $f'=4x(x^{2}-2)$ is negative for $0<x<\\sqrt2.$"
+        "rationale": "Correct: $f'=4x(x^2-2)<0$ for $0<x<\\sqrt2$."
       },
       {
         "key": "D",
         "text": "$(0,\\infty)$",
-        "rationale": "Not quite: The derivative becomes positive after $x=\\sqrt2$, so it is not decreasing on the whole positive axis."
+        "rationale": "Not quite: The derivative changes from negative to positive at $x=\\sqrt2$, so the whole positive axis is not decreasing."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-5.3-q09",
     "topicId": "5.3",
     "kind": "frq",
-    "stem": "A particle has velocity $v(t)=(t+2)(t-1)$ for $-3\\le t\\le3$. (a) Identify the times when velocity is zero and its sign on each interval. (b) State when the particle moves forward and backward. (c) Describe what happens to its direction at each zero.",
+    "stem": "A particle moves along a track with velocity $v(t)=(t+2)(t-1)$ for $-3\\le t\\le3$. (a) Find when it is momentarily at rest and determine the velocity signs between those times. (b) State when it moves forward and backward. (c) Determine whether it reverses direction at each time it is at rest.",
     "rubric": [
       {
         "points": 1,
@@ -278,10 +278,10 @@
         "criterion": "(b) States the particle moves forward on $(-3,-2)$ and $(1,3)$ and backward on $(-2,1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The particle travels forward where velocity is positive and backward where it is negative."
+            "The velocity is positive on $(-3,-2)$ and $(1,3)$, and negative on $(-2,1)$."
           ],
           "unacceptable": [
-            "The particle moves forward on $(-2,1)$ because the velocity is negative there."
+            "The negative velocity on $(-2,1)$ means the particle moves forward there."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) States the particle reverses direction at both $t=-2$ and $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The velocity changes sign at each zero, so the particle reverses at both times."
+            "The signs switch at both roots, so motion changes direction at each stop."
           ],
           "unacceptable": [
-            "The particle pauses at $t=-2$ but keeps moving in the same direction afterward."
+            "The particle pauses at $t=-2$ and resumes moving forward without a reversal."
           ]
         }
       }
@@ -321,7 +321,7 @@
       },
       {
         "points": 2,
-        "criterion": "(b) Correctly notes f′ is positive on (−∞,−1), negative on (−1,0), and positive on (0,2) and (2,∞), with no sign change at 2.",
+        "criterion": "(b) Correctly notes f' is positive on (−∞,−1), negative on (−1,0), and positive on (0,2) and (2,∞), with no sign change at 2.",
         "scoringNotes": {
           "acceptable": [
             "The squared factor stays nonnegative and does not flip sign across 2; the product signs are $+,-,+,+$."
@@ -351,27 +351,27 @@
     "id": "calculus-bc-5.3-q11",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "A response model is given in the stimulus. At which input in $[0,0.5]$ is its slope $0.25$, to the nearest thousandth?",
+    "stem": "Which input in the stated interval makes the response function’s instantaneous rate equal to $0.25$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "$0.414$",
-        "rationale": "Not quite: At input 0.414, substitution into the derivative gives about 0.407, above 0.25."
+        "rationale": "Not quite: This value comes from omitting the product-rule term $-e^{-x}\\sin(2x)$ when differentiating the response."
       },
       {
         "key": "B",
         "text": "$0.464$",
-        "rationale": "Correct: Solving the model slope equation on the stated interval gives $x\\approx0.464$."
+        "rationale": "Correct: $f'(x)=e^{-x}(2\\cos(2x)-\\sin(2x))$; solving $f'(x)=0.25$ gives $x\\approx0.464$."
       },
       {
         "key": "C",
-        "text": "$0.514$",
-        "rationale": "Not quite: Input 0.514 gives a derivative near 0.106, below the target."
+        "text": "$0.484$",
+        "rationale": "Not quite: This is a later input than the solution; substituting it into the differentiated model gives a rate below 0.25."
       },
       {
         "key": "D",
-        "text": "$0.564$",
-        "rationale": "Not quite: At 0.564, the derivative is about -0.027, so the target was passed."
+        "text": "$0.364$",
+        "rationale": "Not quite: This is an earlier input than the solution; substituting it into the differentiated model gives a rate above 0.25."
       }
     ],
     "answer": "B",

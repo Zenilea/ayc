@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "The graph is concave up on $(0,\\infty)$.",
-        "rationale": "Correct: $f''=6x$ is positive for $x>0$."
+        "rationale": "Correct: $f''(x)=6x$ is positive for positive inputs."
       },
       {
         "key": "B",
         "text": "The graph is concave up on $(-\\infty,0)$.",
-        "rationale": "Not quite: $f''=6x$ is negative for $x<0$, indicating concave down."
+        "rationale": "Not quite: For negative inputs $6x<0$, so the graph is concave down there."
       },
       {
         "key": "C",
         "text": "The graph is concave up on $(-\\infty,\\infty)$.",
-        "rationale": "Not quite: The second derivative changes sign at 0."
+        "rationale": "Not quite: The second derivative is negative for $x<0$ and positive for $x>0$."
       },
       {
         "key": "D",
-        "text": "The graph is concave up on $\\{0\\}$.",
-        "rationale": "Not quite: Concavity describes intervals; $f''=6x$ is positive for all $x>0$."
+        "text": "The graph is concave up on $(-\\infty,-1)\\cup(1,\\infty)$.",
+        "rationale": "Not quite: This uses the zeros $x=\\pm1$ of $f'$ instead of the zero $x=0$ of $f''$."
       }
     ],
     "answer": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "There is an inflection point at $x=0$.",
-        "rationale": "Not quite: $f''(0)=-8$ and remains negative nearby, so concavity does not change at zero."
+        "text": "The inflection points occur at $x=0$.",
+        "rationale": "Not quite: The derivative $f'=4x(x^2-2)$ vanishes at 0, but $f''(0)=-8$ and concavity does not change there."
       },
       {
         "key": "B",
-        "text": "The inflection points occur at $x=-\\sqrt2$ and $x=\\sqrt2$.",
-        "rationale": "Not quite: These values solve $f'=0$; inflection points require a concavity change, which occurs where $f''=0$."
+        "text": "The inflection points occur at $x=-2$ and $x=2$.",
+        "rationale": "Not quite: These are not solutions of $12x^2-8=0$; solving it gives $x=\\pm\\sqrt{2/3}$."
       },
       {
         "key": "C",
         "text": "The inflection points occur at $x=-\\sqrt{2/3}$ and $x=\\sqrt{2/3}$.",
-        "rationale": "Correct: $f''=12x^2-8$ changes sign where $x^2=2/3$, giving both inputs."
+        "rationale": "Correct: $f''=12x^2-8$ changes sign at both solutions of $12x^2-8=0$."
       },
       {
         "key": "D",
-        "text": "The inflection points occur at $x=-2$ and $x=2$.",
-        "rationale": "Not quite: Solving $12x^2-8=0$ gives $x=\\pm\\sqrt{2/3}$, not $\\pm2$."
+        "text": "The inflection points occur at $x=-\\sqrt2$ and $x=\\sqrt2$.",
+        "rationale": "Not quite: These inputs solve $f'=0$, not $f''=0$; the second derivative changes sign at $\\pm\\sqrt{2/3}$."
       }
     ],
     "answer": "C",
@@ -71,26 +71,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The height graph is concave up.",
-        "rationale": "Not quite: Concave up corresponds to an increasing first derivative."
+        "text": "The height graph is concave up because the height is increasing.",
+        "rationale": "Not quite: A positive first derivative would mean increasing height, but concavity depends on whether the rate increases or decreases."
       },
       {
         "key": "B",
-        "text": "The height graph has an inflection point at every time.",
-        "rationale": "Not quite: An inflection requires a change in concavity, not simply decreasing $f'.$"
+        "text": "Its curvature is downward throughout the interval.",
+        "rationale": "Correct: A decreasing first derivative means the graph bends downward across the interval."
       },
       {
         "key": "C",
-        "text": "The height graph is linear.",
-        "rationale": "Not quite: Whether $f'$ rises or falls directly describes the concavity of f."
+        "text": "The height graph changes concavity when its rate decreases.",
+        "rationale": "Not quite: A decreasing rate gives concave down on the interval; an inflection point requires a change in concavity."
       },
       {
         "key": "D",
-        "text": "The height graph is concave down.",
-        "rationale": "Correct: A decreasing first derivative means $f''<0$ where the second derivative exists."
+        "text": "The height graph is linear because its rate decreases.",
+        "rationale": "Not quite: A linear graph has constant rate, whereas the given rate is changing."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-5.6-q04",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A response follows $f(x)=\\ln x$ for positive inputs. Is its graph concave up or concave down?",
+    "stem": "A response follows $f(x)=\\ln x$ for positive inputs. Which statement correctly describes its concavity?",
     "options": [
       {
         "key": "A",
-        "text": "The function is concave up on $(0,\\infty)$.",
-        "rationale": "Not quite: The second derivative is negative, not positive."
+        "text": "The tangent slope gets larger as positive inputs increase.",
+        "rationale": "Not quite: For $\\ln x$, the tangent slope is $1/x$, which decreases on positive inputs."
       },
       {
         "key": "B",
-        "text": "The function is concave down on $(0,\\infty)$.",
-        "rationale": "Correct: $f''=-1/x^{2}<0$ for every $x>0$."
+        "text": "The tangent slope gets smaller as positive inputs increase.",
+        "rationale": "Correct: The derivative $1/x$ decreases throughout the positive domain, so the graph is concave down."
       },
       {
         "key": "C",
-        "text": "The function is concave up when $x>1$.",
-        "rationale": "Not quite: For $x>1$, $f''(x)=-1/x^2<0$, so the graph bends downward rather than upward."
+        "text": "The tangent slope is greatest at input $x=1$.",
+        "rationale": "Not quite: The slope $1/x$ continues to grow as positive inputs approach zero."
       },
       {
         "key": "D",
-        "text": "The function changes concavity at $x=1$.",
-        "rationale": "Not quite: $f''$ is negative on both sides of 1, so no change occurs."
+        "text": "The tangent slope changes from rising to falling at $x=1$.",
+        "rationale": "Not quite: The slope decreases on both sides of 1; its trend does not reverse there."
       }
     ],
     "answer": "B",
@@ -278,10 +278,10 @@
         "criterion": "(b) States concave up on $(-\\infty,0)$ and $(2,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "Testing the outside intervals gives a positive second derivative on each side."
+            "For a negative test input and a test input greater than 2, $12x(x-2)$ is positive."
           ],
           "unacceptable": [
-            "The outside intervals have negative second derivative, so the curve bends down there."
+            "Testing the outside regions gives negative second-derivative values."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "(c) Identifies the inflection points as the ordered pairs (0,0) and (2,−16).",
         "scoringNotes": {
           "acceptable": [
-            "Because the sign goes positive-to-negative at zero and negative-to-positive at two, the graph changes its bending at both inputs."
+            "Substitution gives $f(0)=0$ and $f(2)=16-32=-16$, so the points are $(0,0)$ and $(2,-16)$."
           ],
           "unacceptable": [
-            "The candidate inflection point at $x=2$ is assigned the coordinate $(2,8)$."
+            "At input 2 the output is recorded as 8 rather than $16-32=-16$."
           ]
         }
       },
@@ -333,61 +333,61 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds acceleration s'′(t)=12t²−48t=12t(t−4).",
+        "criterion": "Finds acceleration $s''(t)=12t^2-48t=12t(t-4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating position twice gives acceleration $12t^2-48t=12t(t-4)$."
+            "Differentiating position twice gives $12t^2-48t$."
           ],
           "unacceptable": [
-            "The acceleration is $s''(t)=12t^2-24t$."
+            "Differentiating position twice gives $12t^2-24t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) States the position graph is concave down for $0<t<4$.",
+        "criterion": "States the position graph is concave down for $0<t<4$.",
         "scoringNotes": {
           "acceptable": [
-            "Before four, the acceleration expression is negative because $t-4<0$."
+            "On this interval, $t>0$ and $t-4<0$, so acceleration is negative."
           ],
           "unacceptable": [
-            "The acceleration is positive for times between zero and four."
+            "For $0<t<4$, both factors in $12t(t-4)$ are positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies $t=4$ as the inflection time because acceleration changes sign.",
+        "criterion": "States the position graph is concave up for $t>4$.",
         "scoringNotes": {
           "acceptable": [
-            "After four, both factors in $12t(t-4)$ are positive."
+            "For $t>4$, both factors in $12t(t-4)$ are positive."
           ],
           "unacceptable": [
-            "After four the acceleration remains negative because the position is negative."
+            "Acceleration stays negative after four because position is negative."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the position graph changes from concave down to concave up at that time.",
+        "criterion": "Identifies $t=4$ as the inflection time because acceleration changes sign there.",
         "scoringNotes": {
           "acceptable": [
-            "The particle position changes its bending direction at four seconds."
+            "Acceleration changes from negative before four to positive after four."
           ],
           "unacceptable": [
-            "The particle reverses direction at four seconds because acceleration is zero."
+            "Acceleration is zero at four, so the particle reverses direction."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies $t=4$ as an inflection time because acceleration changes sign there.",
+        "criterion": "Explains that the position graph changes from bending down to bending up at $t=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The change in acceleration sign at 4 marks an inflection time on the position graph."
+            "The position curve changes its bending direction from down to up at four seconds."
           ],
           "unacceptable": [
-            "The inflection time is $t=0$."
+            "The position changes direction at four seconds because its acceleration is zero."
           ]
         }
       }

@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$A(x)=x(60-x)$",
-        "rationale": "Not quite: Two widths use 2x of fencing, so the remaining side is $60-2x.$"
+        "rationale": "Not quite: This leaves one width out of the fence constraint; two perpendicular sides use $2x$, so the remaining side is $60-2x$."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$P(x)=100x+2/x$",
-        "rationale": "Not quite: This multiplies the area relation by $x$ instead of using the second side length $100/x$."
+        "rationale": "Not quite: This multiplies the side lengths by $x$ instead of adding them; perimeter is $2x+2(100/x)=2x+200/x$."
       }
     ],
     "answer": "A",
@@ -237,7 +237,7 @@
       {
         "key": "B",
         "text": "$S(r)=2\\pi r^{2}+2V/r^{2}$",
-        "rationale": "Not quite: Dividing $2\\pi rh$ by the volume equation without substituting $h=V/(\\pi r^2)$ leaves an extra factor of $r$ in the denominator."
+        "rationale": "Not quite: Substituting $h=V/(\\pi r^2)$ into $2\\pi rh$ gives $2V/r$; keeping $r^2$ in the denominator skips cancellation of one factor of $r$."
       },
       {
         "key": "C",
@@ -299,13 +299,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Justifies a maximum using A' sign change or concavity and gives maximum area 200 m².",
+        "criterion": "Justifies the maximum using the downward-opening area function and gives $A(10)=200$ m$^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The quadratic opens downward and at dimensions 10 m by 20 m its area is 200 m²."
+            "The quadratic opens downward, and $10(20)=200$ square meters."
           ],
           "unacceptable": [
-            "The calculated surface area is thirty square meters."
+            "A rectangle with sides 10 m and 20 m has area 30 square meters."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "Expanding or using the product rule gives $V'=(16-2x)(16-6x)$."
           ],
           "unacceptable": [
-            "The product rule gives $V'=(16-2x)(16-4x)$ after differentiating $x$ as 2."
+            "Differentiating $x(16-2x)^2$ gives $V'=(16-2x)(16-4x)$ because the derivative of $x$ is taken as 2."
           ]
         }
       },
@@ -385,7 +385,7 @@
             "The first zero of the velocity in the interval is about 0.449 seconds."
           ],
           "unacceptable": [
-            "The first reversal is at $t\\approx0.201$ s, from solving $t=0.2$."
+            "The velocity is set to zero by solving $\\sin(t)-0.2=0$, dropping the square on time."
           ]
         }
       },
@@ -406,7 +406,7 @@
         "criterion": "(b) Uses the signed integral $\\int_0^2v(t)\\,dt$ for displacement.",
         "scoringNotes": {
           "acceptable": [
-            "Keeping the negative velocity signed gives a net change of about 0.405 m."
+            "The signed integral over the full interval gives net displacement about 0.405 m."
           ],
           "unacceptable": [
             "The absolute integral gives displacement of about 0.807 m."
@@ -454,7 +454,7 @@
         "criterion": "(d) Distinguishes signed displacement from total path length.",
         "scoringNotes": {
           "acceptable": [
-            "Displacement describes the net change from start to finish, while distance counts all motion."
+            "The cart ends about 0.405 m from its start, although it travels about 0.807 m along the track."
           ],
           "unacceptable": [
             "Displacement counts every traveled meter, but distance keeps the direction signs."
@@ -466,7 +466,7 @@
         "criterion": "(d) Explains that the reversals make the total distance exceed the displacement magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "After turning around, some of the cart’s travel cancels in its net position change."
+            "The backward segment subtracts from net displacement but adds its length to distance."
           ],
           "unacceptable": [
             "The cart reverses, so its signed displacement is larger than its path length."

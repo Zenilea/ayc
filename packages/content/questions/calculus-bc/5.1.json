@@ -3,7 +3,7 @@
     "id": "calculus-bc-5.1-q01",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2$ on [1,3], which value c satisfies the Mean Value Theorem conclusion?",
+    "stem": "A calibration model $f(x)=x^2$ is used for inputs from $1$ to $3$. Which input $c$ has an instantaneous rate equal to the average rate over this interval?",
     "options": [
       {
         "key": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Yes; it is continuous everywhere.",
-        "rationale": "Not quite: Continuity alone is insufficient; differentiability on the open interval is also required."
+        "text": "It applies because $f$ is continuous on $[-1,1]$.",
+        "rationale": "Not quite: Continuity on the closed interval is necessary, but the corner at the interior input 0 violates differentiability."
       },
       {
         "key": "B",
-        "text": "Yes, because the function has finite slopes at both endpoints.",
-        "rationale": "Not quite: The issue is the corner at zero, where the two one-sided derivatives disagree."
+        "text": "It applies because the endpoint slopes are finite.",
+        "rationale": "Not quite: Finite endpoint slopes do not address differentiability at every interior input; $|x|$ has a corner at 0."
       },
       {
         "key": "C",
-        "text": "Yes; the endpoint values are equal.",
-        "rationale": "Not quite: Equal endpoint values do not remove the nondifferentiability at 0."
+        "text": "It does not apply because the endpoint values match.",
+        "rationale": "Not quite: Equal endpoint values do not prevent the theorem from applying; the interior corner is the failed hypothesis."
       },
       {
         "key": "D",
-        "text": "No; f is not differentiable at 0.",
-        "rationale": "Correct: The function is continuous on the closed interval but has a corner at an interior point."
+        "text": "It does not apply because $f$ is not differentiable at $x=0$.",
+        "rationale": "Correct: $|x|$ is continuous on $[-1,1]$, but its left and right derivatives at 0 differ, so it is not differentiable throughout $(-1,1).$"
       }
     ],
     "answer": "D",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Every $c$ in $(2,7)$ has $f'(c)=3$.",
-        "rationale": "Not quite: The theorem guarantees at least one such interior point, not that every point has this derivative."
+        "text": "The sensor rate is $3$ throughout the interval.",
+        "rationale": "Not quite: The hypotheses guarantee a matching rate at some interior input, not a constant rate throughout the interval."
       },
       {
         "key": "B",
         "text": "At least one $c$ in $(2,7)$ has $f'(c)=3$.",
-        "rationale": "Correct: The endpoint secant slope is $(25-10)/(7-2)=3$, and the theorem guarantees an interior tangent with that slope."
+        "rationale": "Correct: The average rate is $(25-10)/(7-2)=3$, so the Mean Value Theorem gives an interior input with that derivative."
       },
       {
         "key": "C",
         "text": "At least one $c$ in $[2,7]$ has $f'(c)=3$.",
-        "rationale": "Not quite: The point is guaranteed in the open interval, excluding endpoints."
+        "rationale": "Not quite: The Mean Value Theorem point is strictly inside the interval, so neither endpoint is included."
       },
       {
         "key": "D",
-        "text": "The sensor reading is constant on $[2,7]$.",
-        "rationale": "Not quite: That conclusion requires equal endpoint values and does not follow in general."
+        "text": "The sensor reading changes by $3$ from $t=2$ to $t=7$.",
+        "rationale": "Not quite: The net change is $25-10=15$; 3 is the average rate per unit time, not the total change."
       }
     ],
     "answer": "B",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "5",
-        "rationale": "Not quite: Subtracting the endpoint inputs gives interval length $7-2=5$; the guaranteed average rate is $15/5=3$."
+        "text": "$5$",
+        "rationale": "Not quite: This is the input interval length, $7-2=5$, rather than the average rate."
       },
       {
         "key": "B",
-        "text": "15",
-        "rationale": "Not quite: Subtracting endpoint outputs gives total change $25-10=15$; dividing by the five-unit input change gives rate $3$."
+        "text": "$15$",
+        "rationale": "Not quite: This is the output change, $25-10=15$, before dividing by the input change."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Correct: The secant slope is $(25-10)/(7-2)=15/5=3$."
+        "text": "$3$",
+        "rationale": "Correct: The secant slope is $(25-10)/(7-2)=15/5=3$, so the theorem guarantees this derivative value."
       },
       {
         "key": "D",
         "text": "$35$",
-        "rationale": "Not quite: This adds the endpoint values, $10+25=35$, instead of dividing their difference by the input interval length."
+        "rationale": "Not quite: This adds the endpoint outputs, $10+25=35$, instead of taking their difference and dividing by 5."
       }
     ],
     "answer": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Some interior point has a derivative of 4.",
-        "rationale": "Not quite: Equal endpoint readings guarantee a zero derivative somewhere, but that point need not be a maximum."
+        "text": "The derivative is zero at a local maximum inside the interval.",
+        "rationale": "Not quite: Rolle’s Theorem guarantees a zero derivative somewhere inside; it does not identify that point as a local maximum."
       },
       {
         "key": "B",
-        "text": "The function has equal values at all points of the interval.",
-        "rationale": "Not quite: Matching readings at the two endpoints do not force the sensor reading to be constant between them."
+        "text": "The sensor has the same reading throughout the interval.",
+        "rationale": "Not quite: Equal endpoint readings do not imply equal readings at every intermediate time."
       },
       {
         "key": "C",
-        "text": "The derivative equals zero at one of the endpoints.",
-        "rationale": "Not quite: The theorem gives an interior point, not a derivative condition at an endpoint."
+        "text": "The derivative is zero at an endpoint of the interval.",
+        "rationale": "Not quite: The conclusion gives an interior point, not an endpoint derivative."
       },
       {
         "key": "D",
-        "text": "The derivative equals zero at some point strictly between the endpoints.",
-        "rationale": "Correct: Equal endpoint readings make the secant slope zero, so Rolle’s Theorem gives an interior point with zero derivative."
+        "text": "The derivative is zero at some interior time.",
+        "rationale": "Correct: Equal endpoint readings make the secant slope zero, so Rolle’s Theorem gives an interior point where the derivative is zero."
       }
     ],
     "answer": "D",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-5.1-q08",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2-4x$ on [0,4], which statement gives the MVT point?",
+    "stem": "A sensor response is modeled by $f(x)=x^2-4x$ for inputs from $0$ to $4$. At which input does its instantaneous rate equal its average rate over this range?",
     "options": [
       {
         "key": "A",
-        "text": "The MVT point is $c=2$.",
-        "rationale": "Correct: Endpoint values are both 0, so the secant slope is 0; $f'=2x-4=0$ at $c=2$."
+        "text": "$x=0$",
+        "rationale": "Not quite: This is an endpoint, and the MVT point must be interior."
       },
       {
         "key": "B",
-        "text": "The MVT point is $c=0$.",
-        "rationale": "Not quite: The theorem point lies inside (0,4), not at an endpoint."
+        "text": "$x=4$",
+        "rationale": "Not quite: This is an endpoint; also $f'(4)=4$, not the average rate of 0."
       },
       {
         "key": "C",
-        "text": "The MVT point is $c=4$.",
-        "rationale": "Not quite: The derivative at the endpoint is 4, not the secant slope 0."
+        "text": "$x=2$",
+        "rationale": "Correct: The endpoint secant slope is 0, while $f'(x)=2x-4$; solving $2x-4=0$ gives the interior input $x=2$."
       },
       {
         "key": "D",
-        "text": "There is no MVT point in $(0,4)$.",
-        "rationale": "Not quite: Equal endpoints give slope zero, and Rolle’s Theorem guarantees an interior point."
+        "text": "No such input exists",
+        "rationale": "Not quite: The derivative equals the secant slope at $x=2$, so an interior MVT input exists."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,43 +259,40 @@
     "id": "calculus-bc-5.1-q09",
     "topicId": "5.1",
     "kind": "frq",
-    "stem": "Let $f(x)=x^2-2x$ on [0,4]. (a) Verify the MVT hypotheses. (b) Find the average rate of change. (c) Find all c in (0,4) where $f'(c)$ equals that rate.",
+    "stem": "A sensor response is modeled by $f(x)=x^2-2x$ for inputs from $0$ to $4$. (a) Verify that the Mean Value Theorem applies. (b) Find the average rate of change over this interval. (c) Find all inputs $c$ in $(0,4)$ where the instantaneous rate equals that average rate, and show the equation used.",
     "rubric": [
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(a) States polynomial f is continuous on [0,4] and differentiable on (0,4), so MVT applies.",
-        "scoringNotes": {
-          "acceptable": [
-            "A polynomial has no breaks or corners, so it is continuous on $[0,4]$ and differentiable inside; MVT applies."
-          ],
-          "unacceptable": [
-            "The MVT does not apply because the endpoint values differ."
-          ]
-        }
+        "criterion": "States that the polynomial is continuous on $[0,4]$ and differentiable on $(0,4)$.",
+        "acceptableNotes": [
+          "A polynomial has both properties on this interval."
+        ],
+        "unacceptableNotes": [
+          "The theorem applies because the endpoint readings match."
+        ]
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(b) Finds average rate $[f(4)-f(0)]/4=(8-0)/4=2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoint outputs are 8 and 0, making the rise 8 across four input units."
-          ],
-          "unacceptable": [
-            "Using the input interval as the total change gives an average rate of 1."
-          ]
-        }
+        "criterion": "Computes the average rate as $((8)-(0))/(4-0)=2$.",
+        "acceptableNotes": [
+          "The endpoint outputs are $f(4)=8$ and $f(0)=0$, so the average rate is $8/4=2$."
+        ],
+        "unacceptableNotes": [
+          "The average rate is the endpoint difference $8-0=8$."
+        ]
       },
       {
+        "part": "c",
         "points": 1,
-        "criterion": "(c) Solves $2c-2=2$ to find $c=2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Setting the tangent rate equal to 2 gives an interior input of 2."
-          ],
-          "unacceptable": [
-            "Setting $2c-2=0$ gives $c=1$, which I use as the MVT point."
-          ]
-        }
+        "criterion": "Solves $f'(c)=2c-2=2$ and gives $c=2$.",
+        "acceptableNotes": [
+          "Setting $2c-2=2$ gives $2c=4$, so $c=2$."
+        ],
+        "unacceptableNotes": [
+          "Setting $2c-2=0$ gives the stationary input $c=1$."
+        ]
       }
     ],
     "difficulty": 2,
