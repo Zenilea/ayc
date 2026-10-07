@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.3-q02",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For $a_n=1/n^2$, which statement gives $\\lim_{n\\to\\infty}a_n$ and the conclusion the nth-term test supports?",
+    "stem": "For the positive series $\\sum_{n=1}^\\infty1/n^2$, what does the nth-term test establish?",
     "options": [
       {
         "key": "A",
-        "text": "$\\lim a_n=0$, so the test is inconclusive.",
-        "rationale": "Correct: A zero term limit is necessary for convergence, but this test alone does not decide this series."
+        "text": "The term limit is zero, so the nth-term test leaves convergence undecided.",
+        "rationale": "Correct: Since $1/n^2\\to0$, the nth-term test does not decide this series."
       },
       {
         "key": "B",
-        "text": "$\\lim a_n=0$, so the series converges.",
-        "rationale": "Not quite: A zero limit is necessary, not sufficient; another convergence test is needed."
+        "text": "The sum is finite because its terms are positive and decrease.",
+        "rationale": "Not quite: Positive decreasing terms tending to zero do not alone prove convergence."
       },
       {
         "key": "C",
-        "text": "$\\lim a_n=0$, so the series diverges.",
-        "rationale": "Not quite: For $a_n=1/n^2$, the terms approach zero, so the nth-term test cannot establish divergence."
+        "text": "Each positive term is below 1, so the infinite sum is bounded.",
+        "rationale": "Not quite: Bounding each term by 1 does not bound the partial sums by a fixed number."
       },
       {
         "key": "D",
-        "text": "$\\lim a_n=0$, so its sum is zero.",
-        "rationale": "Not quite: A zero term limit does not mean the sum of all terms is zero."
+        "text": "The terms shrink to zero, which proves that the series is divergent.",
+        "rationale": "Not quite: A zero term limit does not prove divergence."
       }
     ],
     "answer": "A",
@@ -71,8 +71,8 @@
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The numerator and denominator have the same degree, so their leading coefficients give a nonzero finite limit."
+        "text": "$1/3$",
+        "rationale": "Not quite: Reversing the ratio gives $(n+2)/(3n+1)\\to1/3$, not the requested expression."
       },
       {
         "key": "B",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: Dividing the denominator by $n$ but not the numerator leaves the wrong ratio; both leading coefficients give limit 3."
+        "rationale": "Not quite: Omitting the leading coefficient 3 in the numerator gives $n/n\\to1$; retaining it gives a limit of 3."
       },
       {
         "key": "D",
-        "text": "Does not exist",
-        "rationale": "Not quite: This rational sequence has a finite limit because its leading denominator coefficient is nonzero."
+        "text": "$\\infty$",
+        "rationale": "Not quite: Keeping the numerator’s growth but omitting the denominator’s linear growth suggests infinity; both have degree 1, so their ratio has a finite limit."
       }
     ],
     "answer": "B",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The total converges.",
-        "rationale": "Not quite: A zero term limit alone does not prove convergence of the sum."
+        "text": "A zero term limit proves that the accumulated total is finite.",
+        "rationale": "Not quite: A zero term limit alone does not prove a finite sum."
       },
       {
         "key": "B",
-        "text": "The total diverges because the terms approach zero.",
-        "rationale": "Not quite: The nth-term test cannot infer divergence from a zero term limit."
+        "text": "Shrinking contributions force the partial sums to decrease.",
+        "rationale": "Not quite: Positive contributions make partial sums increase, even as terms shrink."
       },
       {
         "key": "C",
-        "text": "The total is zero.",
-        "rationale": "Not quite: The terms approach zero, but the test does not identify the sum with that limit."
+        "text": "The infinite total equals zero since individual contributions vanish.",
+        "rationale": "Not quite: Individual terms approaching zero does not make their sum zero."
       },
       {
         "key": "D",
-        "text": "The test is inconclusive.",
-        "rationale": "Correct: The terms approach zero, so this necessary-term test gives no convergence decision."
+        "text": "The nth-term test gives no conclusion when $a_n\\to0$.",
+        "rationale": "Correct: $a_n=1/\\sqrt n\\to0$, so the nth-term test is inconclusive."
       }
     ],
     "answer": "D",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "$S_N>2N$",
-        "rationale": "Correct: Each term is $2+1/n>2$, so summing $N$ terms gives $S_N>2N$."
+        "rationale": "Correct: Each of the $N$ terms is greater than 2, so their sum exceeds $2N$."
       },
       {
         "key": "B",
-        "text": "$S_N=2N+1$",
-        "rationale": "Not quite: The harmonic contribution $\\sum_{n=1}^N1/n$ changes with $N$ and is not always 1."
+        "text": "$S_N>3N$",
+        "rationale": "Not quite: This would require $\\sum_{n=1}^N1/n>N$; for $N=1$, the sum is 3, not greater than 3."
       },
       {
         "key": "C",
-        "text": "$S_N<N$",
-        "rationale": "Not quite: Every term exceeds 2, so the sum exceeds $2N$."
+        "text": "$S_N>2N+N/2$",
+        "rationale": "Not quite: This would require each harmonic contribution to average above $1/2$; for sufficiently large $N$, the harmonic sum grows more slowly than $N/2$."
       },
       {
         "key": "D",
-        "text": "$S_N=2+1/N$",
-        "rationale": "Not quite: This is not the sum; it resembles a single term with its index changed."
+        "text": "$S_N>2N+1$",
+        "rationale": "Not quite: At $N=1$, $S_1=3$, so it does not exceed $2N+1=3$."
       }
     ],
     "answer": "A",

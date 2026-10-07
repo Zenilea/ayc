@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.8-q01",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "The ratio test for a series gives $L=3$. What does the test conclude?",
+    "stem": "A lab records geometric contributions $a_n=3^n$ and defines $L=\\lim|a_{n+1}/a_n|$. What does the ratio test conclude?",
     "options": [
       {
         "key": "A",
-        "text": "The ratio test proves convergence.",
-        "rationale": "Not quite: A limiting ratio greater than 1 implies divergence."
+        "text": "The series converges because $L=3>1$.",
+        "rationale": "Not quite: A ratio limit above 1 indicates divergence."
       },
       {
         "key": "B",
-        "text": "The ratio test proves divergence.",
-        "rationale": "Correct: Since $L=3>1$, the ratio test proves that the series diverges."
+        "text": "The series diverges because $L=3>1$.",
+        "rationale": "Correct: $|a_{n+1}/a_n|=3$, so $L=3>1$ and the series diverges."
       },
       {
         "key": "C",
-        "text": "The ratio test is inconclusive.",
-        "rationale": "Not quite: The inconclusive case occurs when $L=1$, not when $L=3$."
+        "text": "The test is inconclusive because $L$ is finite.",
+        "rationale": "Not quite: The inconclusive case is $L=1$, not $L=3$."
       },
       {
         "key": "D",
-        "text": "Positive terms are required before this ratio limit can show convergence.",
-        "rationale": "Not quite: The ratio test applies to signed terms as well; $L=3>1$ proves divergence."
+        "text": "The ratio test gives convergence when terms alternate in sign.",
+        "rationale": "Not quite: The ratio test applies to absolute values; here its limit is 3, which proves divergence."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.8-q03",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "For the positive-term series $\\sum_{n=1}^\\infty n^2/4^n$, what conclusion follows from the ratio test?",
+    "stem": "For $\\sum_{n=1}^\\infty n^2/4^n$, which conclusion follows from the ratio test?",
     "options": [
       {
         "key": "A",
-        "text": "The quotient approaches $1/4$, placing the series in the convergent case.",
-        "rationale": "Correct: The ratio $((n+1)/n)^2/4$ approaches $1/4<1$."
+        "text": "Since the forward ratio approaches $1/4$, the series has a finite sum.",
+        "rationale": "Correct: $a_{n+1}/a_n=((n+1)/n)^2/4\\to1/4<1$."
       },
       {
         "key": "B",
-        "text": "Reversing the quotient gives 4, so the original series diverges.",
-        "rationale": "Not quite: The ratio test takes the forward quotient, whose limit is $1/4$."
+        "text": "The reciprocal ratio approaches 4, so the given series grows without bound.",
+        "rationale": "Not quite: The ratio test uses the forward quotient, with limit $1/4$."
       },
       {
         "key": "C",
-        "text": "A quotient below 1 gives no conclusion about this series.",
-        "rationale": "Not quite: A ratio limit below 1 establishes convergence."
+        "text": "The quotient approaches $1/4$, so its terms approach a nonzero constant.",
+        "rationale": "Not quite: A quotient limit does not give the term limit; here the ratio test proves convergence."
       },
       {
         "key": "D",
-        "text": "The terms exceed $1/n^2$, which establishes divergence.",
-        "rationale": "Not quite: A lower bound by a convergent series does not establish divergence."
+        "text": "A positive quotient limit leaves the convergence question unresolved.",
+        "rationale": "Not quite: A positive limit below 1 is decisive."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The backward quotient approaches $1/2$, so convergence follows.",
-        "rationale": "Not quite: The forward ratio $2(n/(n+1))^2$ approaches 2."
+        "text": "The backward ratio tends to $1/2$, which predicts a finite sum.",
+        "rationale": "Not quite: The ratio test uses the forward quotient, whose limit is 2."
       },
       {
         "key": "B",
-        "text": "A lower bound by $1/n^2$ proves the series diverges.",
-        "rationale": "Not quite: A lower bound by a convergent series gives no divergence conclusion."
+        "text": "A lower bound by $1/n^2$ does not prove divergence.",
+        "rationale": "Not quite: $1/n^2$ itself converges, so being larger than it does not establish divergence."
       },
       {
         "key": "C",
-        "text": "The forward quotient approaches 2, which establishes divergence.",
-        "rationale": "Correct: The ratio $2(n/(n+1))^2$ tends to 2, greater than 1."
+        "text": "Its forward ratio tends to 2, so the terms fail to approach zero.",
+        "rationale": "Correct: $a_{n+1}/a_n=2(n/(n+1))^2\\to2>1$, so the terms fail to approach zero."
       },
       {
         "key": "D",
-        "text": "The reciprocal terms vanish, so the given terms vanish too.",
-        "rationale": "Not quite: $n^2/2^n$ tends to zero, while the original terms grow."
+        "text": "Positive terms make the ratio test inconclusive.",
+        "rationale": "Not quite: Positivity does not prevent the ratio test; its limit is greater than 1."
       }
     ],
     "answer": "C",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The factorial quotient is $n+1$, so the terms grow without bound.",
-        "rationale": "Not quite: The forward quotient is $1/(n+1)$, which tends to zero."
+        "text": "Using $a_n/a_{n+1}=n+1$ as the ratio limit predicts divergence.",
+        "rationale": "Not quite: The test uses $a_{n+1}/a_n=1/(n+1)$, not its reciprocal."
       },
       {
         "key": "B",
-        "text": "Each new term is a fraction $1/(n+1)$ of its predecessor; the series converges.",
-        "rationale": "Correct: Since $a_{n+1}/a_n=1/(n+1)\\to0<1$, the ratio test proves convergence."
+        "text": "The forward quotient tends to zero, so the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=1/(n+1)\\to0<1$."
       },
       {
         "key": "C",
-        "text": "The successive-term quotient tends to 1, leaving the test unresolved.",
-        "rationale": "Not quite: The forward quotient is $1/(n+1)$ and tends to zero."
+        "text": "The quotient tends to 1 because factorials grow at similar rates.",
+        "rationale": "Not quite: The factorial quotient simplifies to $1/(n+1)$, whose limit is zero."
       },
       {
         "key": "D",
-        "text": "Positivity prevents the ratio test from deciding convergence.",
-        "rationale": "Not quite: The ratio test applies, and its limit is zero."
+        "text": "Positive terms make the ratio test inconclusive.",
+        "rationale": "Not quite: Positivity does not make the test inconclusive; the quotient tends to zero."
       }
     ],
     "answer": "B",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Ignoring both factorials leaves a quotient of $1/7$ and predicts convergence.",
-        "rationale": "Not quite: The factorial squares contribute a factor of $(n+1)^2$ to the ratio."
+        "text": "Ignoring the factorials gives a quotient near $1/7$ and suggests convergence.",
+        "rationale": "Not quite: The factorials contribute $(n+1)^2$ to the quotient."
       },
       {
         "key": "B",
-        "text": "The exact quotient tends to 1, so the ratio test is inconclusive.",
-        "rationale": "Not quite: The ratio is $(n+1)^2/7$ and increases without bound."
+        "text": "The quotient tends to 1, leaving the ratio test unresolved.",
+        "rationale": "Not quite: The quotient is $(n+1)^2/7$, which grows without bound."
       },
       {
         "key": "C",
-        "text": "The quotient $(n+1)^2/7$ eventually exceeds 1, so the series diverges.",
-        "rationale": "Correct: The ratio $(n+1)^2/7$ grows without bound, proving divergence."
+        "text": "The quotient eventually exceeds 1, so terms do not approach zero.",
+        "rationale": "Correct: The ratio eventually exceeds 1, so terms fail to approach zero and the series diverges."
       },
       {
         "key": "D",
-        "text": "Any finite quotient limit would establish convergence here.",
-        "rationale": "Not quite: This ratio has no finite limit; it grows without bound."
+        "text": "A quotient above 1 is the ratio test condition for convergence.",
+        "rationale": "Not quite: A ratio eventually greater than 1 indicates divergence."
       }
     ],
     "answer": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The central-binomial quotient contributes 4; dividing by 10 gives $L=2/5<1$.",
-        "rationale": "Correct: The central-binomial quotient contributes 4 and the denominator contributes 10, giving $L=4/10=2/5<1$."
+        "text": "The ratio limit is $2/5<1$, so the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=((2n+2)(2n+1))/(10(n+1)^2)\\to2/5<1$."
       },
       {
         "key": "B",
-        "text": "Reversing the quotient gives $5/2$, indicating divergence.",
-        "rationale": "Not quite: The ratio test uses the forward quotient, whose limit is $2/5$."
+        "text": "The reversed quotient tends to $5/2$, so the series diverges.",
+        "rationale": "Not quite: The forward quotient limit is $2/5$."
       },
       {
         "key": "C",
-        "text": "Removing the base factor leaves $L=4$, indicating divergence.",
-        "rationale": "Not quite: The denominator factor 10 reduces the full limit from 4 to $2/5$."
+        "text": "Omitting $10^{-n}$ gives ratio limit 4 and predicts divergence.",
+        "rationale": "Not quite: The binomial factor tends to 4, but the base contributes a factor of 10."
       },
       {
         "key": "D",
-        "text": "The base factor alone gives $L=1/10$, indicating convergence.",
-        "rationale": "Not quite: The central-binomial quotient tends to 4, so the full ratio is $2/5$."
+        "text": "The denominator factor gives ratio limit $1/10$, so the series converges.",
+        "rationale": "Not quite: The numerator contributes a limiting ratio of 4, so the full limit is $4/10$."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.8-q08",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "For a different series, the ratio test gives $L=1/3$. What does this result show about convergence?",
+    "stem": "A lab records contributions $a_n=3^n/n!$. What conclusion follows from the ratio test?",
     "options": [
       {
         "key": "A",
-        "text": "The ratio test proves divergence.",
-        "rationale": "Not quite: A ratio limit below 1 proves convergence."
+        "text": "The series diverges because its terms are positive.",
+        "rationale": "Not quite: Positive terms can form a convergent series."
       },
       {
         "key": "B",
-        "text": "The ratio test is inconclusive.",
-        "rationale": "Not quite: The inconclusive case occurs at a ratio limit of 1."
+        "text": "The test is inconclusive because the ratio limit is finite.",
+        "rationale": "Not quite: A finite limit below 1 is decisive."
       },
       {
         "key": "C",
-        "text": "The ratio test is inconclusive because a finite limit gives no decision.",
-        "rationale": "Not quite: A finite limit below 1 is decisive; here $L=1/3$ proves convergence."
+        "text": "The series diverges because the ratio limit is positive.",
+        "rationale": "Not quite: A positive ratio limit can establish convergence when it is below 1."
       },
       {
         "key": "D",
-        "text": "The ratio test proves convergence.",
-        "rationale": "Correct: Since $L=1/3<1$, the ratio test establishes convergence."
+        "text": "The series converges because $a_{n+1}/a_n=3/(n+1)\\to0$.",
+        "rationale": "Correct: The ratio is $3/(n+1)\\to0<1$, so the series converges."
       }
     ],
     "answer": "D",
@@ -290,10 +290,10 @@
         "criterion": "Applies the ratio-test condition $0<1$ to establish convergence.",
         "scoringNotes": {
           "acceptable": [
-            "A ratio limit below 1 is the convergence case."
+            "For n at least 7, each new contribution is at most half the previous one, so the remaining tail is bounded by a geometric series."
           ],
           "unacceptable": [
-            "A ratio limit below 1 is the divergence case."
+            "The first contribution is large, so later shrinking ratios cannot make the total finite."
           ]
         }
       },

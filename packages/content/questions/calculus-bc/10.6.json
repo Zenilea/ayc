@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Diverges by comparison with $\\sum 1/n$.",
-        "rationale": "Not quite: The terms are bounded above by a convergent p-series; comparing with a divergent series this way proves nothing."
+        "text": "Comparison with $1/n$ shows that these terms have an infinite sum.",
+        "rationale": "Not quite: The terms are smaller than $1/n$, so that lower bound is not available."
       },
       {
         "key": "B",
-        "text": "The series converges because its terms are positive and decrease to zero.",
-        "rationale": "Not quite: Those properties alone do not imply convergence; compare with the convergent p-series $1/n^2$."
+        "text": "A decreasing sequence of positive terms with limit zero has finite sum.",
+        "rationale": "Not quite: Positivity, decrease, and a zero limit do not by themselves prove convergence."
       },
       {
         "key": "C",
-        "text": "Converges by comparison with $\\sum 1/n^2$.",
-        "rationale": "Correct: For $n\\ge1$, $0<1/(n^2+4)\\le1/n^2$; the p-series on the right converges."
+        "text": "Each term is at most $1/n^2$, whose p-series has finite sum.",
+        "rationale": "Correct: Since $n^2+4\\ge n^2$, the terms are at most $1/n^2$ and comparison proves convergence."
       },
       {
         "key": "D",
-        "text": "The comparison with $1/n^2$ is inconclusive because of the added 4.",
-        "rationale": "Not quite: Since $1/(n^2+4)\\le1/n^2$, the convergent p-series comparison proves convergence."
+        "text": "Adding 4 to the denominator makes each term larger than $1/n^2$.",
+        "rationale": "Not quite: The added 4 makes the denominator larger and the fraction smaller."
       }
     ],
     "answer": "C",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-10.6-q04",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "Does $\\sum_{n=1}^\\infty 5/(n^2+1)$ have a finite sum?",
+    "stem": "Which comparison determines whether $\\sum_{n=1}^\\infty5/(n^2+1)$ has a finite sum?",
     "options": [
       {
         "key": "A",
-        "text": "Divergent by direct comparison",
-        "rationale": "Not quite: A lower bound by the convergent series $1/n^2$ does not prove divergence."
+        "text": "The denominator $n^2+1$ gives terms at least as large as $5/n^2$.",
+        "rationale": "Not quite: The denominator $n^2+1$ is larger than $n^2$, reversing that inequality."
       },
       {
         "key": "B",
-        "text": "Convergent by direct comparison",
-        "rationale": "Correct: Since $5/(n^2+1)\\le5/n^2$ and $\\sum 5/n^2$ converges, the given series converges."
+        "text": "A zero term limit is sufficient to establish a finite sum.",
+        "rationale": "Not quite: A zero limit is necessary, but it does not prove convergence."
       },
       {
         "key": "C",
-        "text": "Inconclusive by the nth-term test",
-        "rationale": "Not quite: A zero term limit alone is inconclusive, but direct comparison settles the series."
+        "text": "The term test gives no answer, so no comparison can settle this sum.",
+        "rationale": "Not quite: The nth-term test is inconclusive here, but comparison with $5/n^2$ works."
       },
       {
         "key": "D",
-        "text": "Divergent by p-series comparison",
-        "rationale": "Not quite: The terms are bounded above by the convergent p-series $5/n^2$."
+        "text": "Since $5/(n^2+1)\\le5/n^2$, comparison with the p-series proves convergence.",
+        "rationale": "Correct: The terms are bounded above by a convergent p-series."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,30 +195,30 @@
     "id": "calculus-bc-10.6-q07",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "What happens to the partial sums of the alternating harmonic series $\\sum_{n=1}^\\infty (-1)^{n-1}/n$?",
+    "stem": "A lab approximates $\\ln2=\\int_0^1(1+x)^{-1}dx$ with the alternating expansion $1-1/2+1/3-1/4+\\cdots$. What bracket for $\\ln2$ follows from its fourth and fifth partial sums?",
     "options": [
       {
         "key": "A",
-        "text": "They approach $0$.",
-        "rationale": "Not quite: The terms approach zero, but the partial sums approach the series sum rather than the term limit."
+        "text": "$7/12<\\ln2<47/60$",
+        "rationale": "Correct: $S_4=1-1/2+1/3-1/4=7/12$ and $S_5=S_4+1/5=47/60$, so the alternating sum lies between them."
       },
       {
         "key": "B",
-        "text": "They approach $\\ln 2$.",
-        "rationale": "Correct: The alternating series test gives convergence, and the alternating harmonic series sums to $\\ln 2$."
+        "text": "$47/60<\\ln2<7/12$",
+        "rationale": "Not quite: $S_4=7/12$ is the lower partial sum and $S_5=7/12+1/5=47/60$ is the upper partial sum."
       },
       {
         "key": "C",
-        "text": "They do not approach a limit because the absolute-value series diverges.",
-        "rationale": "Not quite: Failure of absolute convergence does not rule out conditional convergence; the alternating terms decrease to zero."
+        "text": "$7/12<\\ln2<41/60$",
+        "rationale": "Not quite: The next term is $1/5$, not $1/6$; the fifth partial sum is $47/60$."
       },
       {
         "key": "D",
-        "text": "They do not approach a limit because the terms fail to approach zero.",
-        "rationale": "Not quite: The terms $(-1)^{n-1}/n$ do approach zero, and their alternating partial sums converge."
+        "text": "$47/60<\\ln2<1$",
+        "rationale": "Not quite: The fourth partial sum $7/12$ is the lower bound, and $47/60$ is the upper bound."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.6-q08",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty1/(n^2+n)$, what does comparison with a p-series show?",
+    "stem": "Which comparison justifies convergence of $\\sum_{n=1}^\\infty1/(n^2+n)$?",
     "options": [
       {
         "key": "A",
-        "text": "The series converges because $0<1/(n^2+n)\\le1/n^2$.",
-        "rationale": "Correct: Since $n^2+n\\ge n^2$, $1/(n^2+n)\\le1/n^2$; the comparison p-series converges."
+        "text": "Because $n^2+n\\ge n^2$, the series is bounded above by a convergent p-series.",
+        "rationale": "Correct: $0<1/(n^2+n)\\le1/n^2$, and $\\sum1/n^2$ converges."
       },
       {
         "key": "B",
-        "text": "The series diverges because $1/(n^2+n)\\ge1/n$.",
-        "rationale": "Not quite: For positive $n$, the denominator is greater than $n$, so the stated inequality is reversed."
+        "text": "Limit comparison with $1/n$ gives ratio zero, which proves divergence.",
+        "rationale": "Not quite: A ratio limit of zero in limit comparison with a divergent series is inconclusive, not a divergence proof."
       },
       {
         "key": "C",
-        "text": "The series diverges because its terms exceed $1/n^2$.",
-        "rationale": "Not quite: A lower bound by a convergent p-series does not imply divergence."
+        "text": "Being smaller than the harmonic terms proves the sum converges.",
+        "rationale": "Not quite: A smaller positive series than a divergent one may converge or diverge; this comparison does not settle it."
       },
       {
         "key": "D",
-        "text": "The denominator prevents comparison with a p-series.",
-        "rationale": "Not quite: For $n\\ge1$, the denominator is at least $n^2$, giving a direct comparison with $1/n^2$."
+        "text": "The term test proves divergence since each term tends to zero.",
+        "rationale": "Not quite: The nth-term test proves divergence only when the term limit is nonzero."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.6-q09",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "Consider the positive series $\\sum_{n=1}^\\infty (3n+2)/(n^3+5)$. (a) Choose a familiar comparison series. (b) Compute the relevant term ratio limit. (c) Use that limit and the comparison series to classify the given series.",
+    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Choose a familiar comparison series. (b) Compute the limit of the ratio of terms. (c) Use that limit and the comparison series to classify the given series.",
     "rubric": [
       {
         "points": 1,
@@ -293,7 +293,7 @@
             "The term ratio approaches 3, strictly between zero and infinity, so limit comparison with $1/n^2$ gives convergence."
           ],
           "unacceptable": [
-            "A positive finite ratio can transfer divergence even though the comparison series converges."
+            "The ratio limit is 3, so the given series diverges because 3 is greater than 1."
           ]
         }
       },
@@ -302,7 +302,7 @@
         "criterion": "(c) States that the original series converges.",
         "scoringNotes": {
           "acceptable": [
-            "The direct comparison proves the original positive sum is finite."
+            "A positive finite ratio limit means both series share convergence behavior, so this total is finite."
           ],
           "unacceptable": [
             "Positive terms alone imply the series diverges."

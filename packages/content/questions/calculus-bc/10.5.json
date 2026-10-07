@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.5-q01",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "A model accumulates positive yearly costs given by $1/n^{3/2}$. Does the total cost remain finite?",
+    "stem": "A model accumulates positive yearly costs $1/n^{3/2}$. Which conclusion best describes the long-run total?",
     "options": [
       {
         "key": "A",
-        "text": "Divergent",
-        "rationale": "Not quite: For this series the exponent is $3/2>1$, above the divergence range."
+        "text": "The annual-cost total is unbounded because $p=3/2$ exceeds 1.",
+        "rationale": "Not quite: A p-series converges when its exponent exceeds 1."
       },
       {
         "key": "B",
-        "text": "Conditionally convergent",
-        "rationale": "Not quite: All terms are positive, so conditional convergence does not apply."
+        "text": "The sum is conditional because its positive terms tend to zero.",
+        "rationale": "Not quite: Conditional convergence requires sign changes; these costs are positive."
       },
       {
         "key": "C",
-        "text": "Inconclusive by the term test",
-        "rationale": "Not quite: The p-series test directly classifies this sum; its exponent is greater than 1."
+        "text": "The nth-term test decides convergence from the zero term limit.",
+        "rationale": "Not quite: The nth-term test is inconclusive when terms approach zero."
       },
       {
         "key": "D",
-        "text": "Absolutely convergent",
-        "rationale": "Correct: The p-series test gives convergence because $p=3/2>1$; positive-term convergence is absolute."
+        "text": "The cost total is finite because the p-series exponent is $3/2>1$.",
+        "rationale": "Correct: This positive p-series has $p=3/2>1$, so the accumulated cost is finite."
       }
     ],
     "answer": "D",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The total approaches a finite limit.",
-        "rationale": "Not quite: This incorrectly applies the convergence rule for $p>1$ at the boundary $p=1$."
+        "text": "The partial sums approach a finite limit.",
+        "rationale": "Not quite: The harmonic series diverges, so its partial sums do not approach a finite limit."
       },
       {
         "key": "B",
-        "text": "The partial sums grow without bound.",
-        "rationale": "Correct: The terms are $1/n$, the $p$-series with $p=1$, so the sum diverges."
+        "text": "The partial sums grow without bound, at a slow rate.",
+        "rationale": "Correct: The harmonic series diverges, although its partial sums grow logarithmically rather than rapidly."
       },
       {
         "key": "C",
         "text": "The terms fail to approach zero.",
-        "rationale": "Not quite: The terms do approach zero; divergence follows from the harmonic-series test, not the nth-term test."
+        "rationale": "Not quite: Its terms $1/n$ approach zero; the series still diverges."
       },
       {
         "key": "D",
-        "text": "The partial sums grow slowly but without a finite limit.",
-        "rationale": "Not quite: The partial sums increase without bound; the fact that the increments shrink does not make their total finite."
+        "text": "The partial sums grow roughly in proportion to the number of terms.",
+        "rationale": "Not quite: Harmonic partial sums grow on the order of $\\ln n$, not in proportion to $n$."
       }
     ],
     "answer": "B",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.5-q03",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "A cost model charges $1/n^p$ units in year $n$. For which values of $p$ does the total cost over all years converge?",
+    "stem": "A conservation team compares three yearly cost models: $1/n^{1/2}$, $1/n$, and $1/n^{3/2}$. Which exponent model has a finite lifetime total, and why?",
     "options": [
       {
         "key": "A",
@@ -104,25 +104,25 @@
       {
         "key": "A",
         "text": "$b/\\ln b-2/\\ln2$",
-        "rationale": "Not quite: Differentiating $x/\\ln x$ produces an additional term and does not equal the integrand."
+        "rationale": "Not quite: Differentiating $x/\\ln x$ produces an extra term and does not recover the integrand."
       },
       {
         "key": "B",
         "text": "$\\ln b-\\ln2$",
-        "rationale": "Not quite: This drops the factor $1/\\ln x$; differentiating the proposed expression gives $1/x$."
+        "rationale": "Not quite: The endpoint difference $\\ln b-\\ln2$ comes from integrating $1/x$ and leaves out the logarithm-squared denominator."
       },
       {
         "key": "C",
-        "text": "$1/\\ln b-1/\\ln2$",
-        "rationale": "Not quite: The derivative of $-1/\\ln x$ introduces an extra factor $1/(\\ln x)^2$."
+        "text": "$1/\\ln2-1/\\ln b$",
+        "rationale": "Correct: With $u=\\ln x$, the integral is $\\int_{\\ln2}^{\\ln b}u^{-2}\\,du=[-1/u]_{\\ln2}^{\\ln b}=1/\\ln2-1/\\ln b$."
       },
       {
         "key": "D",
         "text": "$\\ln(\\ln b)-\\ln(\\ln2)$",
-        "rationale": "Correct: With $u=\\ln x$, the integrand becomes $du/u$, giving the stated endpoint difference."
+        "rationale": "Not quite: This antiderivative fits $1/(x\\ln x)$, which has one fewer factor of $\\ln x$ than the given integrand."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -172,8 +172,8 @@
       },
       {
         "key": "B",
-        "text": "The partial sums are bounded because the terms approach zero.",
-        "rationale": "Not quite: A zero term limit does not guarantee a finite sum; here $p=2/3$ is below the convergence threshold."
+        "text": "The partial sums are bounded because each term is at most $1/n^{1/2}$.",
+        "rationale": "Not quite: Being smaller than a divergent p-series does not establish bounded partial sums."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "The test is inapplicable because $p$ is fractional.",
-        "rationale": "Not quite: The p-series test applies to real exponents; it classifies this series as divergent."
+        "text": "The series converges because $2/3$ exceeds the threshold $1/2$.",
+        "rationale": "Not quite: The p-series convergence threshold is 1; here $2/3<1$ and the partial sums are unbounded."
       }
     ],
     "answer": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "The test is inconclusive because $p$ is not an integer.",
-        "rationale": "Not quite: The p-series test applies to noninteger exponents as well."
+        "text": "The ratio test is inconclusive because successive-term ratios approach 1.",
+        "rationale": "Not quite: A ratio limit of 1 does not decide convergence, but the p-series test does; $p=0.9<1$ gives divergence."
       }
     ],
     "answer": "A",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "A simulation accumulates contributions proportional to $1/n^p$ at step $n$. (a) Determine whether the total is finite when $p=1$. (b) Determine whether it is finite when $p=5/4$. (c) State the threshold in $p$ and relate the two cases to it.",
+    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $1/n^{3/2}$ mm for C. (a) Classify the lifetime drift for A. (b) Classify it for B and identify the comparison with A. (c) Classify it for C and state the exponent threshold for finite lifetime drift.",
     "rubric": [
       {
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "At $p=1$, the terms form the harmonic series, whose partial sums are unbounded."
+            "For A, $p=1/2$, so the positive drift accumulates without bound."
           ],
           "unacceptable": [
-            "At $p=1$, the series approaches a finite sum."
+            "A has finite total drift because each cycle adds less than one millimeter."
           ]
         },
-        "criterion": "(a) Identifies the $p=1$ case as divergent using the harmonic-series result."
+        "criterion": "(a) Classifies actuator A as having unbounded total drift because its p-exponent is below 1."
       },
       {
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Because $5/4$ exceeds 1, the sum of $n^{-5/4}$ is finite."
+            "B is the harmonic case; its partial sums keep growing, though each new correction shrinks."
           ],
           "unacceptable": [
-            "Since $5/4$ is below 1, the series diverges."
+            "B has finite total drift because $p=1$ is in the convergent range."
           ]
         },
-        "criterion": "(b) Classifies the $p=5/4$ series as convergent using the p-series criterion."
+        "criterion": "(b) Classifies actuator B as having unbounded harmonic total drift."
       },
       {
         "points": 1,
-        "criterion": "(c) States that the series converges when $p>1$.",
+        "criterion": "(b) Relates B to A by the boundary exponent $p=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The sum is finite for exponents greater than 1."
+            "B sits at the boundary $p=1$, while A has a smaller exponent and also diverges."
           ],
           "unacceptable": [
-            "The series converges for $p\\ge1$."
+            "B diverges more slowly because its exponent is above A’s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States that the series diverges when $0<p\\le1$, including the case $p=1$.",
+        "criterion": "(c) Classifies actuator C as having finite total drift and states the threshold $p>1$.",
         "scoringNotes": {
           "acceptable": [
-            "At $p=1$ the harmonic series diverges, and every positive exponent below 1 also gives divergence."
+            "For C, $p=3/2>1$, so the lifetime drift is finite; this is the p-series convergence range."
           ],
           "unacceptable": [
-            "At $p=1$, the harmonic series has a finite sum."
+            "C has unbounded drift because its terms stay near $1/n$."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "Since the exponent 2 exceeds 1, $B$ has a finite sum."
           ],
           "unacceptable": [
-            "The $p=2$ terms are larger than $1/n$, so the series diverges."
+            "Because $p=2$ is above 1, the total $B$ grows without bound."
           ]
         }
       },
@@ -348,7 +348,7 @@
         "criterion": "(b) Explains that a zero term limit is necessary but not sufficient for series convergence.",
         "scoringNotes": {
           "acceptable": [
-            "A term limit of zero is necessary, but it does not distinguish these two totals."
+            "The harmonic series $\\sum1/n$ still has unbounded partial sums even though its individual terms tend to zero."
           ],
           "unacceptable": [
             "Every sequence of increments tending to zero has a finite sum."

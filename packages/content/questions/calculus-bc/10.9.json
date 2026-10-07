@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "The signed series converges conditionally, while its absolute-value series diverges.",
-        "rationale": "Not quite: Treating the series as conditional overlooks that $\\sum1/n^{3/2}$ converges."
+        "rationale": "Not quite: Since $p=3/2>1$, the absolute-value p-series converges."
       },
       {
         "key": "B",
         "text": "The signed series converges absolutely, and its absolute-value series converges.",
-        "rationale": "Correct: The absolute-value series is a p-series with $p=3/2>1$, so it converges."
+        "rationale": "Correct: The absolute-value series $\\sum1/n^{3/2}$ converges."
       },
       {
         "key": "C",
-        "text": "The signed series diverges because its terms do not approach zero, and its absolute-value series diverges.",
-        "rationale": "Not quite: Here the absolute terms are $1/n^{3/2}$, which tend to zero."
+        "text": "The series diverges because its terms do not approach zero.",
+        "rationale": "Not quite: $1/n^{3/2}$ tends to zero, and the alternating series converges."
       },
       {
         "key": "D",
-        "text": "The signed series converges conditionally, while its absolute-value series converges.",
-        "rationale": "Not quite: The absolute-value p-series converges, so the signed series is absolutely convergent."
+        "text": "The series converges conditionally, while its absolute-value series converges.",
+        "rationale": "Not quite: Conditional convergence requires absolute divergence; here the absolute-value series converges."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.9-q02",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/\\sqrt n$, how does the series converge?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/\\sqrt n$, which classification is correct?",
     "options": [
       {
         "key": "A",
         "text": "The signed series and its magnitude series both converge.",
-        "rationale": "Not quite: The magnitude series is a p-series with exponent $1/2<1$, so it diverges."
+        "rationale": "Not quite: The positive p-series with $p=1/2$ diverges."
       },
       {
         "key": "B",
-        "text": "The alternating series diverges because its terms approach zero.",
-        "rationale": "Not quite: A zero term limit makes the nth-term test inconclusive; the decreasing magnitudes establish conditional convergence."
+        "text": "The signed series diverges because the alternating-series test requires $p>1$.",
+        "rationale": "Not quite: The alternating-series test requires decreasing magnitudes tending to zero, not $p>1$."
       },
       {
         "key": "C",
-        "text": "The magnitude series diverges, so the alternating series diverges.",
-        "rationale": "Not quite: Divergence of the magnitude series still allows conditional convergence."
+        "text": "The magnitude series diverges, so the signed series also diverges.",
+        "rationale": "Not quite: Divergence of the magnitude series still permits conditional convergence."
       },
       {
         "key": "D",
-        "text": "The signed sum converges, while the magnitude sum diverges.",
-        "rationale": "Correct: The magnitudes decrease to zero, while the absolute-value p-series with $p=1/2$ diverges."
+        "text": "The signed series converges, while the magnitude series diverges.",
+        "rationale": "Correct: The alternating series converges, while its absolute-value p-series diverges for $p=1/2<1$."
       }
     ],
     "answer": "D",
@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally because the signed terms alternate.",
-        "rationale": "Correct: The alternating test proves convergence, while limit comparison with $1/n$ shows absolute divergence."
+        "text": "The signed sum converges, but its absolute-value sum diverges.",
+        "rationale": "Correct: The alternating-series test proves convergence, while the absolute terms are asymptotic to $1/n$."
       },
       {
         "key": "B",
-        "text": "The series converges absolutely by comparison with $1/n^2$.",
-        "rationale": "Not quite: The absolute terms are asymptotic to $1/n$, not bounded by a constant multiple of $1/n^2$."
+        "text": "Comparison with $1/n^2$ makes the absolute-value sum finite.",
+        "rationale": "Not quite: $(n+2)/(n^2+1)$ is asymptotic to $1/n$, not bounded by a multiple of $1/n^2$."
       },
       {
         "key": "C",
-        "text": "The series diverges because its absolute-value series diverges.",
+        "text": "A divergent absolute-value series forces the signed total to diverge.",
         "rationale": "Not quite: Absolute divergence does not rule out conditional convergence."
       },
       {
         "key": "D",
-        "text": "The series converges absolutely by the alternating-series test.",
+        "text": "Alternation proves that the absolute-value sum also converges.",
         "rationale": "Not quite: The alternating-series test proves ordinary convergence, not absolute convergence."
       }
     ],
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.9-q04",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n^2+1)$, which convergence classification is correct?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n^2+1)$, which statement correctly classifies the series?",
     "options": [
       {
         "key": "A",
-        "text": "Conditional convergence",
-        "rationale": "Not quite: The absolute-value series is bounded by the convergent p-series $1/n^2$."
+        "text": "The sign changes make this convergence conditional.",
+        "rationale": "Not quite: The absolute terms have a convergent comparison, so convergence is absolute."
       },
       {
         "key": "B",
-        "text": "Absolute convergence",
-        "rationale": "Correct: Because $1/(n^2+1)\\le1/n^2$, the absolute-value series converges by comparison."
+        "text": "The absolute terms are bounded by $1/n^2$, so the sum converges absolutely.",
+        "rationale": "Correct: $1/(n^2+1)\\le1/n^2$, and the comparison proves absolute convergence."
       },
       {
         "key": "C",
-        "text": "Divergence",
-        "rationale": "Not quite: Adding 1 to $n^2$ still leaves each absolute term below $1/n^2$."
+        "text": "Alternating signs make the terms fail to approach zero.",
+        "rationale": "Not quite: The absolute terms tend to zero and are summable."
       },
       {
         "key": "D",
-        "text": "Inconclusive convergence",
-        "rationale": "Not quite: The direct comparison with $1/n^2$ decides absolute convergence."
+        "text": "Adding 1 to $n^2$ changes the p-series threshold and causes divergence.",
+        "rationale": "Not quite: The denominator still grows quadratically, so comparison with $1/n^2$ applies."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.9-q05",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}(2n+1)/(n^2+4)$, which classification follows from its term behavior?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}(2n+1)/(n^2+4)$, which statement correctly classifies the series?",
     "options": [
       {
         "key": "A",
-        "text": "The magnitudes shrink to zero faster than a geometric sequence.",
-        "rationale": "Not quite: $(2n+1)/(n^2+4)$ is asymptotic to $2/n$, not geometric decay."
+        "text": "The absolute terms are bounded by $2/n^2$, giving absolute convergence.",
+        "rationale": "Not quite: The magnitudes are asymptotic to $2/n$, not bounded by a multiple of $1/n^2$."
       },
       {
         "key": "B",
-        "text": "The absolute terms behave like $2/n$, so the original series diverges.",
-        "rationale": "Not quite: The magnitude series diverges, but eventual decrease to zero lets the alternating-series test establish convergence."
+        "text": "Harmonic-size magnitudes force the signed series to diverge.",
+        "rationale": "Not quite: Absolute divergence does not prevent alternating convergence."
       },
       {
         "key": "C",
-        "text": "Alternation does not help because magnitudes behave like $2/n$, so the series diverges.",
-        "rationale": "Not quite: The magnitudes eventually decrease to zero, so the alternating-series test gives convergence despite harmonic-like size."
+        "text": "Alternation causes divergence when the terms approach zero.",
+        "rationale": "Not quite: Decreasing alternating terms tending to zero satisfy the alternating-series test."
       },
       {
         "key": "D",
-        "text": "After its first terms, magnitudes decrease to zero; their size is harmonic-like.",
-        "rationale": "Correct: The magnitudes eventually decrease to zero, while their asymptotic size $2/n$ makes the absolute series diverge."
+        "text": "The signed sum converges, while its magnitude sum diverges.",
+        "rationale": "Correct: The alternating-series test proves signed convergence, while limit comparison with $1/n$ proves absolute divergence."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.9-q06",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "For the signal series $\\sum_{n=1}^\\infty(-1)^n n/3^n$, which classification and test are appropriate?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^n n/3^n$, which statement correctly classifies the series?",
     "options": [
       {
         "key": "A",
-        "text": "Conditional convergence",
-        "rationale": "Not quite: The ratio test also proves convergence of the absolute-value series."
+        "text": "Alternation gives conditional convergence of this sum.",
+        "rationale": "Not quite: The ratio test establishes convergence of the absolute-value series."
       },
       {
         "key": "B",
-        "text": "Divergence",
-        "rationale": "Not quite: The absolute-term ratio tends to $1/3<1$, which proves convergence."
+        "text": "The terms fail to approach zero, so the series diverges.",
+        "rationale": "Not quite: The terms approach zero exponentially."
       },
       {
         "key": "C",
-        "text": "Absolute convergence",
-        "rationale": "Correct: For absolute terms the ratio tends to $1/3<1$, so the ratio test proves convergence."
+        "text": "The absolute-term ratio tends to $1/3$, proving absolute convergence.",
+        "rationale": "Correct: For $b_n=n/3^n$, $b_{n+1}/b_n=(n+1)/(3n)\\to1/3<1$."
       },
       {
         "key": "D",
-        "text": "Inconclusive convergence",
-        "rationale": "Not quite: A ratio limit below 1 is decisive; the test is not inconclusive here."
+        "text": "A positive ratio limit leaves the ratio test inconclusive.",
+        "rationale": "Not quite: A positive ratio limit below 1 is decisive."
       }
     ],
     "answer": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally because its signs alternate.",
-        "rationale": "Not quite: Alternation cannot ensure convergence when term magnitudes do not approach zero."
+        "text": "Alternation proves conditional convergence of this series.",
+        "rationale": "Not quite: The term magnitudes approach 1, so alternation does not give convergence."
       },
       {
         "key": "B",
-        "text": "The series converges absolutely because its terms are bounded.",
-        "rationale": "Not quite: Bounded terms are necessary but not sufficient; here the terms do not approach zero."
+        "text": "Bounded terms make the infinite sum finite.",
+        "rationale": "Not quite: A bounded term sequence need not have a convergent sum; these terms approach 1."
       },
       {
         "key": "C",
-        "text": "The series diverges because its terms fail to approach zero.",
-        "rationale": "Correct: Since $n/(n+1)\\to1$, the necessary term-limit condition fails."
+        "text": "The term magnitudes approach 1, so the series diverges.",
+        "rationale": "Correct: $n/(n+1)\\to1$, so the terms fail to approach zero."
       },
       {
         "key": "D",
-        "text": "The series converges absolutely because $n/(n+1)$ is less than 1.",
-        "rationale": "Not quite: Being less than 1 does not make the terms approach zero; the limit is 1."
+        "text": "Since $n/(n+1)<1$, the alternating series converges absolutely.",
+        "rationale": "Not quite: The absolute terms approach 1, so their sum diverges."
       }
     ],
     "answer": "C",
@@ -266,10 +266,10 @@
         "criterion": "(a) Verifies the magnitudes $1/n^{3/4}$ decrease to zero and applies the alternating series test.",
         "scoringNotes": {
           "acceptable": [
-            "The magnitudes $1/n^{3/4}$ decrease to zero, so the alternating-series test gives convergence."
+            "For n at least 1, the next magnitude is smaller, and these magnitudes tend to zero."
           ],
           "unacceptable": [
-            "$n^{-3/4}$ grows without bound."
+            "Because the exponent is below 1, the magnitudes increase with n."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Identifies the absolute-value series as a p-series with $p=3/4$.",
         "scoringNotes": {
           "acceptable": [
-            "Removing signs leaves a p-series with exponent $3/4$."
+            "The integral of x^{-3/4} grows like $4N^{1/4}$, so the absolute partial sums are unbounded."
           ],
           "unacceptable": [
-            "Removing signs changes the exponent to $4/3$."
+            "The p-series converges because $3/4$ is close to 1."
           ]
         }
       },
@@ -317,7 +317,7 @@
     "id": "calculus-bc-10.9-q10",
     "topicId": "10.9",
     "kind": "frq",
-    "stem": "Let $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$. (a) Determine the ordinary convergence behavior. (b) Compare the absolute-value terms with a familiar benchmark using a limit. (c) Classify $U$ as absolute, conditional, or divergent.",
+    "stem": "Let $U=\\sum_{n=1}^\\infty (-1)^{n-1}(2n+1)/(n^2+2)$. (a) Use the alternating-series test to decide whether the signed series converges. (b) Compare the absolute-value terms with a familiar benchmark using a limit. (c) Classify $U$ as absolute, conditional, or divergent.",
     "rubric": [
       {
         "points": 1,
@@ -327,7 +327,7 @@
             "The term magnitudes are asymptotic to $2/n$ and decrease to zero eventually."
           ],
           "unacceptable": [
-            "The linear numerator eventually exceeds the quadratic denominator."
+            "The numerator grows, so the term magnitudes increase with n."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(b) Computes the limit comparison ratio to $1/n$ as 2.",
         "scoringNotes": {
           "acceptable": [
-            "The comparison ratio is $b_n/(1/n)=n(2n+1)/(n^2+2)\\to2$."
+            "$n(2n+1)/(n^2+2)$ has leading-term ratio $2n^2/n^2$, which tends to 2."
           ],
           "unacceptable": [
             "Dividing by $1/n$ gives limit 1 after dropping the leading 2."

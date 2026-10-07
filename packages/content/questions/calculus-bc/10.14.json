@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$1/30$.",
-        "rationale": "Not quite: Changing the sign of the $x^3$ contribution gives the wrong combined coefficient; the product coefficient is $1/24-1/12+1/120=-1/30$."
+        "text": "$1/8$.",
+        "rationale": "Not quite: Reversing the sign of the $x^3$ contribution gives $1/24+1/12+1/120=1/8$, not the product coefficient."
       },
       {
         "key": "B",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$-x+x^2/2-x^3/3$.",
-        "rationale": "Not quite: This is $-\\ln(1-x)$; the requested series for $\\ln(1-x)$ has negative coefficients for all positive powers."
+        "rationale": "Not quite: The displayed polynomial is $-\\ln(1+x)$; the requested series is $\\ln(1-x)=-x-x^2/2-x^3/3+\\cdots$."
       },
       {
         "key": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.14-q07",
     "topicId": "10.14",
     "kind": "mcq",
-    "stem": "In the degree-6 Maclaurin approximation of $\\cos(0.2)$, what contribution comes from the $x^6$ term?",
+    "stem": "For $f(x)=\\cos x$, what is the contribution of its degree-6 Taylor term at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.14-q08",
     "topicId": "10.14",
     "kind": "mcq",
-    "stem": "The Maclaurin series for $\\arctan x$ is used at $x=1/2$. What contribution does its degree-7 term make?",
+    "stem": "A calculator evaluates the degree-7 Taylor approximation to $\\arctan(0.5)$. What contribution comes from its degree-7 term?",
     "options": [
       {
         "key": "A",
@@ -263,10 +263,10 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes relevant terms $e^x=1+x+x^2/2+x^3/6+x^4/24+\\cdots$ and $\\cos x=1-x^2/2+x^4/24+\\cdots$.",
+        "criterion": "(a) Writes the relevant terms of both factor series through degree 4.",
         "scoringNotes": {
           "acceptable": [
-            "The factors through degree 4 are $1+x+x^2/2+x^3/6+x^4/24$ and $1-x^2/2+x^4/24$."
+            "The factors are $1+x+x^2/2+x^3/6+x^4/24$ and $1-x^2/2+x^4/24$."
           ],
           "unacceptable": [
             "The cosine factor has a linear term $-x$."
@@ -275,37 +275,37 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Forms product coefficients by matching powers rather than copying a single factor.",
+        "criterion": "(b) Finds the quadratic coefficient by matching powers as $1/2-1/2=0$.",
         "scoringNotes": {
           "acceptable": [
-            "The cubic coefficient combines $x^3/6$ with $x(-x^2/2)$, giving $-1/3$."
+            "The two quadratic contributions cancel: $1/2-1/2=0$."
           ],
           "unacceptable": [
-            "Copying only the exponential factor gives the product coefficients."
+            "The product has $x^2$ coefficient $1/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Obtains $1+x+0x^2- x^3/3- x^4/6$ through degree 4.",
+        "criterion": "(b) Finds the cubic coefficient by matching powers as $1/6-1/2=-1/3$.",
         "scoringNotes": {
           "acceptable": [
-            "After collecting equal powers, the quartic coefficient is $-1/6$."
+            "The cubic contributions give $x^3/6-x^3/2=-x^3/3$."
+          ],
+          "unacceptable": [
+            "The cubic coefficient is $1/6$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States $P_4(x)=1+x-x^3/3-x^4/6$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Collecting the coefficients gives $P_4(x)=1+x-x^3/3-x^4/6$."
           ],
           "unacceptable": [
             "The quartic coefficient is $-1/7$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Presents a polynomial that agrees with the collected coefficients.",
-        "scoringNotes": {
-          "acceptable": [
-            "$P_4(x)=1+x-x^3/3-x^4/6$ after the zero quadratic term is removed."
-          ],
-          "unacceptable": [
-            "The product has quadratic coefficient $1/2$."
           ]
         }
       }
@@ -390,47 +390,59 @@
     "stem": "Near $x=0$, consider $g(x)=e^x\\cos x$. (a) Write the Maclaurin expansions of both factors through degree 4. (b) Find the coefficient of $x^2$ in their product. (c) Find the coefficient of $x^3$. (d) Use the product polynomial to estimate $g(0.1)$ to four decimal places.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Writes $e^x=1+x+x^2/2+x^3/6+x^4/24+\\cdots$ and $\\cos x=1-x^2/2+x^4/24+\\cdots$.",
+        "points": 1,
+        "criterion": "(a) Writes the $e^x$ expansion through degree 4.",
         "scoringNotes": {
           "acceptable": [
-            "From derivatives at zero: $e^x=1+x+x^2/2+x^3/6+x^4/24$ and $\\cos x=1-x^2/2+x^4/24$."
+            "The exponential terms are $1+x+x^2/2+x^3/6+x^4/24$."
           ],
           "unacceptable": [
-            "The calculation gives $\\cos x=1-x^2/2+\\cdots$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Shows that the coefficient of $x^2$ is $1/2-1/2=0$.",
-        "scoringNotes": {
-          "acceptable": [
-            "$x^2/2$ from the exponential cancels $-x^2/2$ from cosine."
-          ],
-          "unacceptable": [
-            "The product has $x^2$ coefficient $1/2$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Finds the coefficient of $x^3$ as $1/6-1/2=-1/3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The coefficient is $x^3/6+x(-x^2/2)=(1/6-1/2)x^3=-x^3/3$."
-          ],
-          "unacceptable": [
-            "The cubic coefficient is $1/6$."
+            "The $x^2$ term of $e^x$ is negative."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses constant and linear terms $1+x$ in the product polynomial.",
+        "criterion": "(a) Writes the $\\cos x$ expansion through degree 4.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=0.1$, the constant and linear contributions total $1.1$."
+            "The cosine terms are $1-x^2/2+x^4/24$."
+          ],
+          "unacceptable": [
+            "Cosine has a linear term $-x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Combines the $x^2$ contributions to obtain coefficient 0.",
+        "scoringNotes": {
+          "acceptable": [
+            "In the product, $x^2/2$ from $e^x$ cancels $-x^2/2$ from cosine."
+          ],
+          "unacceptable": [
+            "The product has quadratic coefficient $1/2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Combines the $x^3$ contributions to obtain coefficient $-1/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$1/6-1/2=-1/3$ is the cubic coefficient."
+          ],
+          "unacceptable": [
+            "The cubic coefficient stays $1/6$ because only the exponential contributes."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses constant and linear terms $1+x$ at $x=0.1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $0.1$, those two contributions total 1.1."
           ],
           "unacceptable": [
             "The linear contribution is $2x$."
@@ -439,7 +451,7 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Includes cubic contribution $-x^3/3$ at $x=0.1$.",
+        "criterion": "(d) Includes the cubic term $-x^3/3$ at $x=0.1$.",
         "scoringNotes": {
           "acceptable": [
             "The cubic contribution is $-(0.1)^3/3$."
@@ -451,13 +463,37 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Includes quartic contribution $-x^4/6$ and obtains approximately 1.0997.",
+        "criterion": "(d) Includes the quartic contribution $-x^4/6$.",
         "scoringNotes": {
           "acceptable": [
-            "Including $-(0.1)^4/6$ gives approximately 1.0997."
+            "The quartic contribution is $-(0.1)^4/6$."
           ],
           "unacceptable": [
-            "The quadratic term contributes $0.005$."
+            "The quartic contribution is positive."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Evaluates the polynomial estimate as approximately 1.0997.",
+        "scoringNotes": {
+          "acceptable": [
+            "At 0.1, adding the retained contributions gives $1.1-0.0003333-0.0000167\\approx1.0997$."
+          ],
+          "unacceptable": [
+            "The estimate is approximately 1.0197."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Reports the estimate to four decimal places.",
+        "scoringNotes": {
+          "acceptable": [
+            "Rounding the estimate to four decimal places yields 1.0997."
+          ],
+          "unacceptable": [
+            "The estimate is rounded to two decimal places as 1.10."
           ]
         }
       }

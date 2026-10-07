@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.12-q02",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A cosine response is approximated near $x=0$ by its degree-1 Taylor polynomial. On $[0,0.3]$, $|f^{(2)}(t)|\\le1$. Does the Lagrange bound guarantee an error no larger than $(0.3)^2/2$ at $x=0.3$?",
+    "stem": "For a degree-1 Taylor approximation to a cosine response centered at $a=0$, suppose $|f^{(2)}(t)|\\le1$ on $[0,0.3]$. What upper bound does the Lagrange theorem give for $|R_1|$ at $x=0.3$?",
     "options": [
       {
         "key": "A",
-        "text": "$|R_1|\\le0.3$.",
-        "rationale": "Not quite: A degree-1 approximation has a second-order remainder."
+        "text": "$0.300$",
+        "rationale": "Not quite: This omits the second-order distance factor; $M|x-a|^2/2!=1(0.3)^2/2=0.045$."
       },
       {
         "key": "B",
-        "text": "$|R_1|\\le2(0.3)^2/2$.",
-        "rationale": "Not quite: The given maximum is 1, not 2."
+        "text": "$0.090$",
+        "rationale": "Not quite: This omits division by $2!$ in the degree-1 remainder bound."
       },
       {
         "key": "C",
-        "text": "$|R_1|\\le(0.3)^2/2$.",
-        "rationale": "Correct: Lagrange gives $M|x-a|^2/2!$ with $M=1$."
+        "text": "$0.045$",
+        "rationale": "Correct: $M|x-a|^2/2!=1(0.3)^2/2=0.045$."
       },
       {
         "key": "D",
-        "text": "$|R_1|\\le(0.3)^2/3!$",
-        "rationale": "Not quite: A degree-1 polynomial uses the second-order remainder and divides by $2!$, not $3!$."
+        "text": "$0.015$",
+        "rationale": "Not quite: Dividing by $3!$ uses the next remainder order; degree 1 requires $2!$."
       }
     ],
     "answer": "C",
@@ -375,77 +375,113 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "(a) Find the largest $x$ in the stimulus interval for which the approximation error is below $0.010$. (b) Estimate the error. (c) Use a Taylor remainder bound to decide whether the approximation is guaranteed to meet the tolerance.",
+    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$ on $[0,1]$. (a) Write the equation whose solution gives the largest $b$ such that $e^x-P_4(x)<0.005$ for every $x$ in $[0,b]$, and use a calculator to find $b$. (b) State the interval on which the error is below $0.005$ and find the actual error at $x=1$. (c) Use a Lagrange remainder bound to determine whether the error at $x=0.7$ is guaranteed to be below $0.005.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Solves the boundary equation and reports $x\\approx0.876$.",
+        "points": 1,
+        "criterion": "(a) Uses the equation $e^b-P_4(b)=0.005$.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $e^x-P_4(x)=.005$ numerically gives $x\\approx.876$."
+            "The boundary equation is $e^b-(1+b+b^2/2+b^3/6+b^4/24)=0.005$."
           ],
           "unacceptable": [
-            "Solving the polynomial itself equal to $.005$ gives an unrelated boundary."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Gives $0\\le x<0.876$ for error below $0.005$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The error rises from zero, reaching the threshold at .876; thus $[0,.876)$."
-          ],
-          "unacceptable": [
-            "The error is below $0.005$ on $(0.876,2]$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Evaluates $e-P_4(1)\\approx0.010$.",
-        "scoringNotes": {
-          "acceptable": [
-            "$e-P_4(1)=2.71828-2.70833=.009948$, which rounds to $.010$."
-          ],
-          "unacceptable": [
-            "The calculation gives $P_4(1)-e\\approx-0.009948$."
+            "The boundary comes from setting $P_4(b)=0.005$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses $e^{0.7}$ as an upper bound for the fifth derivative on $[0,0.7]$.",
+        "criterion": "(a) Reports the boundary value $b\\approx0.876$.",
         "scoringNotes": {
           "acceptable": [
-            "On this interval, the fifth derivative $e^x$ is at most $e^{0.7}$."
+            "The calculator gives the threshold at about $b=0.876$."
           ],
           "unacceptable": [
-            "The fifth derivative is bounded by 1 on $[0,0.7]$."
+            "The threshold is about $b=1.2$, beyond the interval."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Computes a Lagrange remainder bound below $0.005$.",
+        "criterion": "(a) Identifies $b$ as the largest endpoint with error below the tolerance on the whole interval.",
         "scoringNotes": {
           "acceptable": [
-            "The bound $e^{0.7}(0.7)^5/5!$ is less than $0.005$."
+            "The remainder grows on $[0,1]$, so values before this crossing stay below the tolerance."
           ],
           "unacceptable": [
-            "The bound $e^{0.7}(0.7)^4/4!$ is less than $0.005$."
+            "The error is below the tolerance after the crossing."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Concludes that the theorem guarantees the requested accuracy at $x=0.7$.",
+        "criterion": "(b) Gives the interval $[0,0.876)$, to the reported precision.",
         "scoringNotes": {
           "acceptable": [
-            "The Lagrange bound is below the tolerance, so the error is guaranteed to be below $0.005$."
+            "The error stays under the threshold from zero up to, but not including, about 0.876."
           ],
           "unacceptable": [
-            "The polynomial error is guaranteed below $0.005$ because its value at $x=1$ is about $0.010$."
+            "The interval is $(0.876,1]$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Computes $e-P_4(1)\\approx0.009948$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At x=1, the error is $e-P_4(1)\\approx0.009948$."
+          ],
+          "unacceptable": [
+            "At 1, $P_4(1)-e\\approx-0.009948$, so the error magnitude is negative."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Bounds the fifth derivative by $e^{0.7}$ on $[0,0.7]$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $f^{(5)}(x)=e^x$, its maximum on this interval is $e^{0.7}$."
+          ],
+          "unacceptable": [
+            "The fifth derivative is bounded by 1 throughout $[0,0.7]$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Sets up the bound $e^{0.7}(0.7)^5/5!$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The remainder bound is $e^{0.7}(0.7)^5/120$."
+          ],
+          "unacceptable": [
+            "The remainder estimate is $e^{0.7}(0.7)^4/4!$ for degree four."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the bound as approximately $0.00282$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The bound is about $2.82\\times10^{-3}$."
+          ],
+          "unacceptable": [
+            "The bound is about $0.0282$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Concludes that the Lagrange theorem guarantees error below $0.005$ at $x=0.7$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Because $0.00282<0.005$, the theorem guarantees the requested accuracy there."
+          ],
+          "unacceptable": [
+            "The actual error at 1 exceeds the tolerance, so the bound at 0.7 cannot guarantee accuracy."
           ]
         }
       }
@@ -458,7 +494,7 @@
     "id": "calculus-bc-10.12-q13",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "The stimulus gives a cubic Maclaurin approximation to $\\sin x$ and a tolerance of 0.003. At what positive input does the absolute approximation error first reach that tolerance?",
+    "stem": "For the cubic Maclaurin model $P_3(x)=x-x^3/6$ of $\\sin x$, what positive input first gives absolute error $0.003$?",
     "options": [
       {
         "key": "A",
@@ -491,7 +527,7 @@
     "id": "calculus-bc-10.12-q14",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "The stimulus gives a polynomial approximation to $\\cos x$ and an error tolerance of 0.004. At what positive angle does the absolute error first reach the tolerance?",
+    "stem": "For $P_4(x)=1-x^2/2+x^4/24$ as a model for $\\cos x$, what positive angle first gives absolute error $0.004$?",
     "options": [
       {
         "key": "A",
@@ -524,7 +560,7 @@
     "id": "calculus-bc-10.12-q15",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A calculator compares the exponential function with the polynomial model given in the stimulus. At what positive input does their absolute difference first reach 0.005?",
+    "stem": "For $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ as a model for $e^x$, what positive input first gives absolute error $0.005$?",
     "options": [
       {
         "key": "A",
@@ -623,7 +659,7 @@
     "id": "calculus-bc-10.12-q18",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For the degree-4 Taylor polynomial of $f(x)=\\cos x$ centered at $a=0$, estimate the error at $x=1.15$ using the maximum value of $|f^{(5)}|$ on $[0,1.15]$. Which bound results to the nearest thousandth?",
+    "stem": "For the degree-4 Taylor polynomial of $f(x)=\\cos x$ at 0, use the bound $M=1$ on $[0,1.15]$. Which Lagrange bound results to the nearest thousandth?",
     "options": [
       {
         "key": "A",
@@ -689,7 +725,7 @@
     "id": "calculus-bc-10.12-q20",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "The degree-2 Maclaurin polynomial $P_2(x)=x$ approximates $f(x)=\\arctan x$ at $x=0.55$. If $|f^{(3)}(t)|\\le2$ on $[0,0.55]$, does the Lagrange bound certify error below 0.060?",
+    "stem": "For $P_2(x)=x$ approximating $\\arctan x$ at $x=0.55$, suppose $|f^{(3)}(t)|\\le2$ on $[0,0.55]$. Does the Lagrange bound certify error below $0.060?",
     "options": [
       {
         "key": "A",
