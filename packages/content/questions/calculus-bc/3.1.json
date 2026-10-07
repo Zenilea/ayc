@@ -35,27 +35,27 @@
     "id": "calculus-bc-3.1-q02",
     "topicId": "3.1",
     "kind": "mcq",
-    "stem": "As the input changes, what is the derivative of $\\sin(5x)$?",
+    "stem": "A signal is modeled by $s(t)=\\sin(5t)$. What is its instantaneous rate of change at $t=\\pi/10$?",
     "options": [
       {
         "key": "A",
-        "text": "$5\\cos(5x)$",
-        "rationale": "Correct: The chain rule multiplies by the inner derivative 5, giving $f\\prime(x)=5\\cos(5x)$."
+        "text": "$0$",
+        "rationale": "Correct: $s'(t)=5\\cos(5t)$, so $s'(\\pi/10)=5\\cos(\\pi/2)=0$."
       },
       {
         "key": "B",
-        "text": "$-5\\sin(5x)$",
-        "rationale": "Not quite: A negative sine appears when differentiating cosine; the chain rule applied to $\\sin(5x)$ gives $5\\cos(5x)$."
+        "text": "$-5$",
+        "rationale": "Not quite: This applies the derivative of cosine, $-5\\sin(5t)$, rather than differentiating the given sine signal."
       },
       {
         "key": "C",
-        "text": "$5\\cos x$",
-        "rationale": "Not quite: The outer cosine must retain the inner input $5x$."
+        "text": "$5$",
+        "rationale": "Not quite: This keeps the chain-rule factor 5 but omits that $\\cos(\\pi/2)=0$."
       },
       {
         "key": "D",
-        "text": "$\\cos(5x)$",
-        "rationale": "Not quite: $\\cos(5x)$ omits the factor $5$ from differentiating the inner input $5x$."
+        "text": "$1$",
+        "rationale": "Not quite: This treats $\\cos(\\pi/2)$ as 1 rather than 0."
       }
     ],
     "answer": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-3.1-q03",
     "topicId": "3.1",
     "kind": "mcq",
-    "stem": "What is the derivative of $\\sqrt{2x+7}$?",
+    "stem": "A processor's output is modeled by $p(x)=\\sqrt{2x+7}$. What is the instantaneous rate of change of the output with respect to $x$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-3.1-q04",
     "topicId": "3.1",
     "kind": "mcq",
-    "stem": "What is the derivative of $e^{x^2-1}$?",
+    "stem": "For the function $g(x)=e^{x^2-1}$, which expression gives $g'(x)$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-3.1-q05",
     "topicId": "3.1",
     "kind": "mcq",
-    "stem": "For $y=\\ln(4x-1)$, what is $y'(1)$?",
+    "stem": "For $y=\\ln(4x-1)$, what slope does the graph have at $x=1$?",
     "options": [
       {
         "key": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$4$",
-        "rationale": "Not quite: At x=1 the logarithm input is 3, so the chain-rule value is $4/3$."
+        "rationale": "Not quite: This drops the denominator $4(1)-1=3$ after differentiating the logarithm, leaving only the numerator 4."
       },
       {
         "key": "D",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$135$",
-        "rationale": "Not quite: This differentiates the outer power but loses the factor $(x^3+2)^4=81$."
+        "rationale": "Not quite: Replacing $(x^3+2)^4$ by $(x^3+2)^3$ gives $5(3^3)(3)=405$; the value 135 also omits the inner factor 3."
       },
       {
         "key": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-3.1-q08",
     "topicId": "3.1",
     "kind": "mcq",
-    "stem": "For $H(x)=\\frac{1}{(2x-3)^2}$, what is $H\\prime(2)$?",
+    "stem": "For $H(x)=\\frac{1}{(2x-3)^2}$, what slope does the graph have at $x=2$?",
     "options": [
       {
         "key": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "$-4(2x-3)^{-2}$",
-        "rationale": "Not quite: Differentiating the outer power reduces its exponent to $-3$."
+        "text": "$-8$",
+        "rationale": "Not quite: This multiplies by the inner derivative 2 twice; the chain rule contributes that factor once, giving $-4$ at 2."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-3.1-q09",
     "topicId": "3.1",
     "kind": "frq",
-    "stem": "Let $f(x)=\\sqrt{1+3x^2}$. (a) Find $f'(x)$. (b) Evaluate $f'(1)$. (c) Identify the outer and inner functions in the chain rule.",
+    "stem": "A sensor reading is modeled by $f(x)=\\sqrt{1+3x^2}$. (a) Find its rate of change $f'(x)$. (b) Evaluate the rate at $x=1$. (c) Explain how the rates of the outer and inner functions combine to give your expression for $f'(x)$.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Differentiating the square root gives $\\frac12(1+3x^2)^{-1/2}(6x)=\\frac{3x}{\\sqrt{1+3x^2}}$."
           ],
           "unacceptable": [
-            "The chain rule gives $f\\prime(x)=1/(2\\sqrt{1+3x^2})$ after omitting the inner derivative."
+            "The chain rule gives $f'(x)=1/(2\\sqrt{1+3x^2})$ after omitting the inner derivative."
           ]
         }
       },
@@ -281,16 +281,16 @@
             "At 1 the numerator is 3 and the denominator is $\\sqrt4=2$, so the slope is $3/2$."
           ],
           "unacceptable": [
-            "At 1, the derivative evaluates to $f\\prime(1)=3/4$."
+            "At 1, the derivative evaluates to $f'(1)=3/4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies outer function $u^{1/2}$ and inner function $u=1+3x^2$, with inner derivative $6x$.",
+        "criterion": "(c) Explains that the outer derivative is $1/(2\\sqrt{u})$ and the inner rate is $6x$, so their product gives $3x/\\sqrt{1+3x^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The outer map takes $u$ to $\\sqrt u$ with slope $1/(2\\sqrt u)$; here $u=1+3x^2$ changes at rate $6x$."
+            "The inner quantity $1+3x^2$ changes at rate $6x$, and the square-root map has rate $1/(2\\sqrt{u})$, giving $3x/\\sqrt{1+3x^2}$."
           ],
           "unacceptable": [
             "The inner function is $u=3x^2$."
@@ -305,7 +305,7 @@
     "id": "calculus-bc-3.1-q10",
     "topicId": "3.1",
     "kind": "frq",
-    "stem": "A medication concentration is modeled by $M(t)=\\ln(2+t^2)$ for $t\\ge0$. (a) Find $M'(t)$. (b) Find the rate at $t=2$. (c) State whether the model is increasing at that time.",
+    "stem": "A medication concentration is modeled by $M(t)=\\ln(2+t^2)$ for $t\\ge0$, with time measured in hours. (a) Find $M'(t)$. (b) Find the concentration rate at $t=2$ hours, including units. (c) Use the sign of this rate to explain whether concentration is rising or falling then.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "The logarithm's input changes at rate $2t$, so $M'(t)=2t/(2+t^2)$."
           ],
           "unacceptable": [
-            "The chain rule gives $M\\prime(t)=1/(2+t^2)$ after dropping the factor from differentiating $t^2$."
+            "The chain rule gives $M'(t)=1/(2+t^2)$ after dropping the factor from differentiating $t^2$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(b) Finds $M'(2)=2/3$.",
         "scoringNotes": {
           "acceptable": [
-            "At the specified time, the rate is two thirds."
+            "At 2 hours the rate is $2/3$ concentration units per hour."
           ],
           "unacceptable": [
-            "At two seconds the calculated rate is two."
+            "At 2 hours I get 2 concentration units per hour by using $2+t^2=4$ as the denominator."
           ]
         }
       },

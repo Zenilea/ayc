@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "$-2x/2$",
-        "rationale": "Not quite: Implicit differentiation gives $2x+2y(dy/dx)=0$; solving for $dy/dx$ requires the factor $y$ in the denominator."
+        "text": "$-x/y^2$",
+        "rationale": "Not quite: This comes from differentiating $y^2$ as $2y$ and omitting the chain factor $dy/dx$; solving the correct equation gives $-x/y$."
       },
       {
         "key": "D",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$-1$",
-        "rationale": "Not quite: At $(1,2)$ the product term contributes $y+xy\\prime=2+y\\prime$; keeping that contribution gives slope $-4/5$, not $-1$."
+        "rationale": "Not quite: Using $x+y=3$ as the denominator instead of the product-rule coefficient $x+2y=5$ gives $-(2+2)/3=-4/3$, not $-1$."
       }
     ],
     "answer": "C",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-3.2-q03",
     "topicId": "3.2",
     "kind": "mcq",
-    "stem": "If $y^3+x=10$, what is $dy/dx$?",
+    "stem": "For the relation $y^3+x=10$, what derivative equation results when both sides are differentiated with respect to $x$?",
     "options": [
       {
         "key": "A",
-        "text": "$-3y^2$",
-        "rationale": "Not quite: $-3y^{2}$ is an intermediate coefficient relation; solving for dy/dx requires dividing by $3y^{2}.$"
+        "text": "$3y^2 y'+1=0$",
+        "rationale": "Correct: Differentiating $y^3$ gives $3y^2y'$, and differentiating $x$ gives 1."
       },
       {
         "key": "B",
-        "text": "$-1/(3y^2)$",
-        "rationale": "Correct: Differentiating gives $3y^{2}(dy/dx)+1=0,$ hence $dy/dx=-1/(3y^{2}).$"
+        "text": "$3y^2+y'=0$",
+        "rationale": "Not quite: This omits the chain factor $y'$ from differentiating $y^3$ and moves the derivative of $x$ to the wrong side."
       },
       {
         "key": "C",
-        "text": "$1/(3y^2)$",
-        "rationale": "Not quite: The $+1$ moves across as a negative value."
+        "text": "$3y'+1=0$",
+        "rationale": "Not quite: This omits the factor $y^2$ from the power rule for $y^3$."
       },
       {
         "key": "D",
-        "text": "$-1/(3x^2)$",
-        "rationale": "Not quite: The power 3 belongs to $y$, so the denominator uses $y^2$."
+        "text": "$3x^2y'+1=0$",
+        "rationale": "Not quite: This applies the power rule to $x^3$ rather than to the term $y^3$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$-x/y^2$",
-        "rationale": "Not quite: In the second derivative, differentiating $-x/y$ creates both a numerator term and a $y\\prime$ term; $-x/y^2$ alone is not the result."
+        "rationale": "Not quite: In the second derivative, differentiating $-x/y$ creates both a numerator term and a $y'$ term; $-x/y^2$ alone is not the result."
       },
       {
         "key": "D",
         "text": "$-10/y^2$",
-        "rationale": "Not quite: The simplification uses $x^2+y^2=10$ and division by an additional factor of $y$."
+        "rationale": "Not quite: Stopping at $-10/y^2$ omits the final division by $y$ when solving $y y''=-10/y^2$; the result is $-10/y^3$."
       }
     ],
     "answer": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$-3/4$",
-        "rationale": "Not quite: The common factor 3 cancels, leaving $-1/4$ at $(1,2)$."
+        "rationale": "Not quite: Keeping the coefficient 3 in the numerator after canceling it from the denominator gives $-3(1)^2/(2)^2=-3/4$; the factors of 3 cancel in both terms."
       },
       {
         "key": "B",
@@ -227,12 +227,12 @@
     "id": "calculus-bc-3.2-q08",
     "topicId": "3.2",
     "kind": "mcq",
-    "stem": "The point $(1,1)$ lies on the curve $x^2+xy+y^2=3$. Given that $y\\prime=-1$ at this point, what is the value of $y\\prime\\prime$ there?",
+    "stem": "The point $(1,1)$ lies on the curve $x^2+xy+y^2=3$. Given that $y'=-1$ at this point, what is the value of $y''$ there?",
     "options": [
       {
         "key": "A",
         "text": "$2/3$",
-        "rationale": "Not quite: Substitution gives $3y\\prime\\prime+2=0$; changing the sign while isolating $y\\prime\\prime$ produces $2/3$."
+        "rationale": "Not quite: Substitution gives $3y''+2=0$; changing the sign while isolating $y''$ produces $2/3$."
       },
       {
         "key": "B",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: Differentiating the implicit equation again introduces nonzero constant terms even when $y'=-1$."
+        "rationale": "Not quite: Omitting the constant 2 from differentiating the $2x$ term leaves $3y''=0$ at the point, but the full equation is $3y''+2=0$."
       }
     ],
     "answer": "B",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-3.2-q09",
     "topicId": "3.2",
     "kind": "frq",
-    "stem": "The curve $x^2+xy+y^2=7$ passes through $(1,2)$. (a) Find $dy/dx$ implicitly. (b) Find the tangent slope at $(1,2)$. (c) Write the tangent line there.",
+    "stem": "The curve $x^2+xy+y^2=7$ passes through $(1,2)$. (a) Differentiate implicitly and write the resulting equation before solving for the derivative. (b) Find the tangent slope at $(1,2)$. (c) Write the tangent line there.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Differentiates to $2x+y+xy'+2yy'=0$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating each term in $x^2+xy+y^2=7$ gives $2x+y+xy'+2yy'=0$."
+            "Differentiating each term in $x^2+xy+y^2=7$ gives $2x+y+xy' +2yy'=0$."
           ],
           "unacceptable": [
-            "Implicit differentiation leaves $2x+y=0$ and omits both terms containing $y\\prime$."
+            "Omitting the $xy'$ term gives $2x+y+2yy'=0$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Collecting $y'$ gives $y'=-(2x+y)/(x+2y)$; at $(1,2)$ this is $-4/5$."
           ],
           "unacceptable": [
-            "At $(1,2)$, the slope is $y\\prime(1,2)=-4/3$ after using $y$ as the denominator."
+            "Using only $y=2$ in the denominator gives slope $-2$ at $(1,2)$."
           ]
         }
       },
@@ -305,41 +305,53 @@
     "id": "calculus-bc-3.2-q10",
     "topicId": "3.2",
     "kind": "frq",
-    "stem": "A circle is given implicitly by $x^2+y^2=25$. At a point with $x=3,y=4$, (a) find $dy/dx$, (b) find the tangent line, and (c) explain why $y$ must be treated as a function of $x$ while differentiating.",
+    "stem": "A circle is given by $x^2+y^2=25$. At $(3,4)$, (a) differentiate implicitly and write the resulting equation, (b) find the tangent slope, (c) write the tangent line, and (d) explain why differentiating $y^2$ requires a factor of $dy/dx$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Differentiates to $2x+2y\\,dy/dx=0$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $x^2+y^2=25$ gives $2x+2y y'=0$."
+            "Differentiating the two squares gives $2x+2y y'=0$."
           ],
           "unacceptable": [
-            "Differentiating gives $2x+2y=0$ after treating $y$ as a constant."
+            "Treating $y$ as constant gives $2x=0$ when differentiating the circle."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds slope $-3/4$ and tangent line $y-4=-\\frac34(x-3)$.",
+        "criterion": "(b) Finds slope $-3/4$ at $(3,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $(3,4)$ the slope is $-3/4$; the line through that point is $y-4=-\\frac34(x-3)$."
+            "At point $(3,4)$, solving $2x+2yy'=0$ for the slope gives $-3/4$."
           ],
           "unacceptable": [
-            "At $(3,4)$, the slope is $-4/3$, giving $y-4=-\\frac43(x-3)$."
+            "Reversing the slope ratio gives $-4/3$ at $(3,4)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the chain rule gives $d(y^2)/dx=2y\\,dy/dx$ because $y$ depends on $x$.",
+        "criterion": "(c) Writes tangent line $y-4=-\\frac34(x-3)$.",
         "scoringNotes": {
           "acceptable": [
-            "As $x$ changes, $y$ changes along the circle too, so differentiating $y^2$ requires the factor $dy/dx$."
+            "The tangent through $(3,4)$ with slope $-3/4$ is $y-4=-\\frac34(x-3)$."
           ],
           "unacceptable": [
-            "Treating $y$ as a constant gives $d(y^2)/dx=0$."
+            "Using slope $-3/4$ through the origin gives $y=-\\frac34x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that $y$ changes with $x$, so the chain rule gives $d(y^2)/dx=2y(dy/dx)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "As a point moves along the circle, $y$ depends on $x$, so differentiating $y^2$ brings down both $2y$ and $dy/dx$."
+          ],
+          "unacceptable": [
+            "Differentiating $y^2$ as $2y$ treats $y$ as independent of $x$."
           ]
         }
       }
