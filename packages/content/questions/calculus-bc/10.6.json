@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.6-q09",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Select a comparison series, based on the dominant behavior of the terms. (b) Decide which comparison test to apply and carry it out. (c) Verify the test's condition and classify the given series.",
+    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Select a comparison series, based on the dominant behavior of the terms. (b) Name the comparison test you will use and state the condition the terms must satisfy for that test to apply. (c) Carry out the test and classify the given series.",
     "rubric": [
       {
         "points": 1,
@@ -268,29 +268,31 @@
           "acceptable": [
             "The leading terms have ratio $(3n)/(n^3)=3/n^2$, so comparison with $1/n^2$ applies."
           ],
-          "unacceptable": ["The matching comparison is $\\sum1/n^3$."]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) Applies a valid comparison with $\\sum1/n^2$: the ratio of terms has limit 3, or each term is at most $5/n^2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Limit comparison gives $n^2(3n+2)/(n^3+5)\\to3$.",
-            "Since $3n+2\\le5n$ and $n^3+5>n^3$, each term is at most $5/n^2$."
-          ],
           "unacceptable": [
-            "The ratio $n^2(3n+2)/(n^3+5)$ approaches 0, so limit comparison does not apply."
+            "The matching comparison is $\\sum1/n^3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Verifies the condition of the test used in (b): a finite positive limit of the ratio (limit comparison), or a term-by-term bound by a convergent series (direct comparison).",
+        "criterion": "(b) Names limit comparison or direct comparison with $\\sum1/n^2$ and states its condition: a finite positive limit of the ratio of terms (limit comparison), or each term at most a constant multiple of $1/n^2$ (direct comparison).",
         "scoringNotes": {
           "acceptable": [
-            "The limit 3 is finite and positive, so limit comparison applies.",
-            "Every term is at most $5/n^2$ for $n\\ge1$, so direct comparison applies."
+            "Limit comparison with $\\sum1/n^2$ applies when the ratio of terms approaches a finite positive number.",
+            "Direct comparison applies when each term is at most a constant times $1/n^2$."
+          ],
+          "unacceptable": [
+            "Limit comparison needs the ratio of terms to approach 0."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Carries out the test: computes the ratio limit 3, or shows each term is at most $5/n^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$n^2(3n+2)/(n^3+5)\\to3$, which is finite and positive.",
+            "Since $3n+2\\le5n$ and $n^3+5>n^3$, each term is at most $5/n^2$."
           ],
           "unacceptable": [
             "The ratio limit is 3, so the given series diverges because 3 is greater than 1."
@@ -304,7 +306,9 @@
           "acceptable": [
             "Because the comparison series $\\sum1/n^2$ converges, the given series converges too."
           ],
-          "unacceptable": ["Positive terms alone imply the series diverges."]
+          "unacceptable": [
+            "Positive terms alone imply the series diverges."
+          ]
         }
       }
     ],
@@ -324,7 +328,9 @@
           "acceptable": [
             "Because $n^2+4n$ is at least $n^2$, each positive term is at most $1/n^2$."
           ],
-          "unacceptable": ["The calculation gives $1/(n^2+4n)\\ge1/n^2$."]
+          "unacceptable": [
+            "The calculation gives $1/(n^2+4n)\\ge1/n^2$."
+          ]
         }
       },
       {
@@ -334,7 +340,9 @@
           "acceptable": [
             "The comparison series is $1/n^2$, and its exponent $p=2$ is greater than 1."
           ],
-          "unacceptable": ["An exponent above 1 makes a p-series divergent."]
+          "unacceptable": [
+            "An exponent above 1 makes a p-series divergent."
+          ]
         }
       },
       {

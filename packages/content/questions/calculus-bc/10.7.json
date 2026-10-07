@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.7-q01",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "Which statement correctly classifies $\\sum_{n=1}^\\infty(-1)^{n-1}/n$?",
+    "stem": "Which statement correctly classifies $\\sum_{n=1}^\\infty(-1)^n/(2n+1)$?",
     "options": [
       {
         "key": "A",
-        "text": "The series converges absolutely, because its terms decrease in magnitude to zero.",
-        "rationale": "Not quite: Decreasing magnitudes give ordinary convergence by the alternating-series test, but the series of magnitudes $1/n$ is the harmonic series, which diverges."
+        "text": "The series converges absolutely, because its terms alternate in sign and decrease in magnitude to zero.",
+        "rationale": "Not quite: Decreasing magnitudes give ordinary convergence by the alternating-series test, but the magnitudes $1/(2n+1)$ compare with the harmonic series $\\sum 1/n$ and diverge, so the convergence is not absolute."
       },
       {
         "key": "B",
-        "text": "The series diverges, because the series of magnitudes $1/n$ diverges.",
+        "text": "The series diverges, because the series of magnitudes $1/(2n+1)$ behaves like the harmonic series and diverges.",
         "rationale": "Not quite: Divergence of the magnitudes does not make the signed series diverge; the alternating signs allow conditional convergence."
       },
       {
         "key": "C",
-        "text": "The series diverges, because the partial sums switch between increasing and decreasing.",
+        "text": "The series diverges, because the partial sums switch between increasing and decreasing as terms are added.",
         "rationale": "Not quite: Partial sums that switch direction can still approach a limit, and these do."
       },
       {
         "key": "D",
-        "text": "The series converges, but the series of magnitudes diverges.",
-        "rationale": "Correct: The alternating-series test gives convergence, while the harmonic series of magnitudes diverges, so the convergence is conditional."
+        "text": "The series converges conditionally, because the terms alternate and decrease to zero while the magnitudes diverge.",
+        "rationale": "Correct: The alternating-series test gives convergence, while limit comparison with $\\sum1/n$ shows the magnitudes diverge, so the convergence is conditional."
       }
     ],
     "answer": "D",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "The series converges, because consecutive terms have opposite signs and nearly cancel in pairs.",
-        "rationale": "Not quite: Cancelling pairs leave a difference near 1 in magnitude each time, and a series whose terms do not approach 0 diverges."
+        "rationale": "Not quite: Nearly cancelling neighbors only shows the pair sums shrink; each term still has magnitude near 1, so the partial sums keep alternating about 1 apart, and a series whose terms do not approach 0 diverges."
       },
       {
         "key": "B",
@@ -268,7 +268,9 @@
           "acceptable": [
             "$(-1)^{n-1}$ alternates the signs; the positive magnitude is $(n+2)/(n^2+3)$."
           ],
-          "unacceptable": ["$b_n=(-1)^{n-1}/n$ is the term magnitude."]
+          "unacceptable": [
+            "$b_n=(-1)^{n-1}/n$ is the term magnitude."
+          ]
         }
       },
       {
@@ -290,7 +292,9 @@
           "acceptable": [
             "$b_{n+1}-b_n$ has numerator $-n^2-5n+1$ over positive denominators, so it is negative for $n\\ge1$."
           ],
-          "unacceptable": ["The magnitude sequence $b_n$ increases."]
+          "unacceptable": [
+            "The magnitude sequence $b_n$ increases."
+          ]
         }
       },
       {
@@ -300,7 +304,9 @@
           "acceptable": [
             "The signs alternate, magnitudes decrease, and their limit is zero; the alternating test applies."
           ],
-          "unacceptable": ["Alternating signs alone prove convergence."]
+          "unacceptable": [
+            "Alternating signs alone prove convergence."
+          ]
         }
       }
     ],
@@ -317,7 +323,9 @@
         "points": 1,
         "criterion": "(a) Gives correction magnitude $n/(n+1)$.",
         "scoringNotes": {
-          "acceptable": ["For each step, $|a_n|=n/(n+1)$."],
+          "acceptable": [
+            "For each step, $|a_n|=n/(n+1)$."
+          ],
           "unacceptable": [
             "The magnitude is $-n/(n+1)$ because the sign alternates."
           ]
