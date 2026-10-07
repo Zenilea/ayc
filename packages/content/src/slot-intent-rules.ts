@@ -12,6 +12,13 @@ type IntentDocument = {
   stimulus: string;
 };
 
+type UnlinkedDocument = {
+  id: string;
+  topicId: string;
+  stemTokens: Set<string>;
+  slipConcepts: Set<string>;
+};
+
 type IntentSignature = {
   id: string;
   stimulusId: string;
@@ -43,6 +50,7 @@ const frameStopWords = new Set([
   'of',
   'on',
   'the',
+  'that',
   'to',
   'was',
   'were',
@@ -86,6 +94,98 @@ function linkedIntentDocuments(
       },
     ];
   });
+}
+
+function unlinkedDocuments(questions: Question[]): UnlinkedDocument[] {
+  return mcqs(questions)
+    .filter((question) => !question.stimulusId)
+    .map((question) => {
+      const normalized = question.stem
+        .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/gu, ' ')
+        .replace(/\d+(?:\.\d+)?/gu, ' ')
+        .replace(/\b(?:find|choose|determine|identify)\b/giu, ' determine ')
+        .replace(/\b(?:continuity|continuously|joins?)\b/giu, ' continuous ')
+        .replace(/\b(?:value|k)\b/giu, ' value ');
+      const stemTokens = new Set(
+        contentWordTokens(normalized).filter(
+          (token) =>
+            token.length > 1 &&
+            !frameStopWords.has(token) &&
+            !['let', 'pieces', 'set'].includes(token),
+        ),
+      );
+      if (stemTokens.has('continuous')) stemTokens.add('value');
+      const distractors = question.options
+        .filter((option) => option.key !== question.answer)
+        .map((option) => option.rationale.toLowerCase());
+      const slipConcepts = new Set<string>();
+      const rationaleText = distractors.join(' ');
+      if (
+        /drop(?:s|ped)?|omit(?:s|ted)?|leav(?:e|es|ing) out/u.test(
+          rationaleText,
+        )
+      )
+        slipConcepts.add('omitted-term');
+      if (/input|join|branch|function value|output/u.test(rationaleText))
+        slipConcepts.add('input-output-confusion');
+      if (/constant|term|expression/u.test(rationaleText))
+        slipConcepts.add('expression-component');
+      if (/limit|continu/u.test(rationaleText))
+        slipConcepts.add('continuity-evaluation');
+      return {
+        id: question.id,
+        topicId: question.topicId,
+        stemTokens,
+        slipConcepts,
+      };
+    });
+}
+
+function unlinkedTwinFindings(
+  course: string,
+  questions: Question[],
+): ContentQualityFinding[] {
+  const docsById = new Map(
+    unlinkedDocuments(questions).map((document) => [document.id, document]),
+  );
+  const questionById = new Map(
+    mcqs(questions).map((question) => [question.id, question]),
+  );
+  const findings: ContentQualityFinding[] = [];
+  const documents = [...docsById.values()];
+  for (let left = 0; left < documents.length; left++) {
+    const first = documents[left];
+    if (!first) continue;
+    for (let right = left + 1; right < documents.length; right++) {
+      const second = documents[right];
+      if (
+        !second ||
+        first.topicId !== second.topicId ||
+        jaccard(first.stemTokens, second.stemTokens) < 0.8
+      )
+        continue;
+      const sharedSlips = [...first.slipConcepts].filter((slip) =>
+        second.slipConcepts.has(slip),
+      );
+      if (sharedSlips.length < 2) continue;
+      const pair = [first, second];
+      for (const document of pair) {
+        const question = questionById.get(document.id);
+        if (!question) continue;
+        findings.push({
+          rule: 'slot-intent',
+          course,
+          questionId: question.id,
+          questionIds: pair.map((item) => item.id).sort(),
+          message:
+            `unlinked stems in topic ${first.topicId} have Jaccard ` +
+            `${jaccard(first.stemTokens, second.stemTokens).toFixed(2)} and ` +
+            `${sharedSlips.length} matching distractor-slip concepts`,
+        });
+      }
+    }
+  }
+  return findings;
 }
 
 function maskedFrameTokens(document: IntentDocument): Set<string> {
@@ -209,5 +309,5 @@ export function checkSlotIntentQuality(
         `${stimulusIds.length} stimulus sets (limit ${limit}); frame: ${sample.frame}`,
     });
   }
-  return findings;
+  return [...findings, ...unlinkedTwinFindings(course, questions)];
 }

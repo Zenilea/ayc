@@ -16,6 +16,7 @@ import { checkStringWhitespaceQuality } from './string-whitespace-rules';
 import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
 import { checkMathDelimiterQuality } from './math-delimiters-rules';
 import { checkMathMarkup } from './math-markup-rules';
+import { checkStructuralContentQuality } from './structural-content-rules';
 import type { ContentStringSources } from './content-string-values';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
@@ -386,6 +387,7 @@ export function checkContentQuality(
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
     ...checkMcqFormQuality(course, input.questions),
+    ...checkStructuralContentQuality(course, input.questions, input.stimuli),
     ...checkSlotIntentQuality(course, input.questions, input.stimuli),
     ...checkStringWhitespaceQuality(
       course,

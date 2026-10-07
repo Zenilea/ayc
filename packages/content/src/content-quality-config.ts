@@ -127,7 +127,13 @@ export type ContentQualityRule =
   | 'math-markup'
   | 'mcq-stem-form'
   | 'mcq-option-form'
-  | 'rationale-arithmetic';
+  | 'rationale-arithmetic'
+  | 'tex-paren-script'
+  | 'stale-referent'
+  | 'closing-repeat'
+  | 'note-substance'
+  | 'lumped-criterion'
+  | 'giveaway';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;
