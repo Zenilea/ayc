@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.5-q01",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Euler step for y'=x+y starts at (0,1) with h=0.2. What is the next y estimate?",
+    "stem": "An engineer estimates a changing temperature with Euler’s method for $yprime=x+y$, starting at $(0,1)$ with step size 0.2. What is the estimate at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -12,8 +12,8 @@
       },
       {
         "key": "B",
-        "text": "1.4",
-        "rationale": "Not quite: At the initial point $(0,1)$, the slope is 1. Euler therefore gives $1+0.2(1)=1.2$; the choice 1.4 uses a later x value."
+        "text": "1.28",
+        "rationale": "Not quite: Using the slope at the next point $(0.2,1.2)$ gives $1+0.2(1.4)=1.28$, not 1.4; the Euler estimate is 1.2."
       },
       {
         "key": "C",
@@ -35,12 +35,12 @@
     "id": "calculus-bc-7.5-q02",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Starting from $(1,2)$, what value does one Euler step of size $h=0.5$ give for $y(1.5)$ when $y\\prime=y-x$?",
+    "stem": "A numerical model starts at $(1,2)$ and follows $yprime=y-x$. What does one forward Euler step of size 0.5 estimate for $y(1.5)$?",
     "options": [
       {
         "key": "A",
         "text": "1.5",
-        "rationale": "Not quite: The slope is $2-1=1$, so one step gives $2+0.5(1)=2.5$, not 1.5."
+        "rationale": "Not quite: Subtracting the step increment from the starting value gives $2-0.5(1)=1.5$; the slope is positive, so the increment is added."
       },
       {
         "key": "B",
@@ -67,26 +67,26 @@
     "id": "calculus-bc-7.5-q03",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Starting from $y(0)=3$, what estimate for $y(2)$ results from two Euler steps of size 1 when $y\\prime=2x$?",
+    "stem": "A trajectory estimate starts at $y(0)=3$ and follows $y\\prime=2x$. What numerical value does Euler’s method give for $y(2)$ after two steps of size 1?",
     "options": [
       {
         "key": "A",
-        "text": "5",
+        "text": "$5$",
         "rationale": "Correct: Slopes at x=0 and 1 are 0 and 2, giving 3 then 5."
       },
       {
         "key": "B",
-        "text": "7",
+        "text": "$7$",
         "rationale": "Not quite: Reusing the second slope 2 gives $3+2+2=7$."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: Averaging slopes 0 and 2 gives 1 per step, so one update gives $3+1=4$."
+        "text": "$4$",
+        "rationale": "Not quite: Averaging the two slopes gives an increment of 1 for the whole interval, so the estimate would be 4; forward Euler uses slope 0 for the first step and 2 for the second, giving 5."
       },
       {
         "key": "D",
-        "text": "3",
+        "text": "$3$",
         "rationale": "Not quite: The initial slope is 0 and the next slope at $x=1$ is 2, so reusing 0 leaves the estimate at 3 instead of 5."
       }
     ],
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.5-q04",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For $y\\prime=y$ with $y(0)=1$, Euler's method uses step size 0.1. What value does the two-step approximation give at $x=0.2$?",
+    "stem": "For $y'=y$ with $y(0)=1$, Euler's method uses step size 0.1. What value does the two-step approximation give at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "1.22",
-        "rationale": "Not quite: The second update starts at y=1.1; its slope is 1.1, so a step of 0.1 adds 0.11 and gives 1.21."
+        "rationale": "Not quite: Using a second-step slope of 1.2 gives $1.1+0.1(1.2)=1.22$, but the updated value at $x=0.1$ is 1.1, so the slope there is 1.1."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.5-q05",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For $y\\prime=x-y$, what value results from one forward Euler step of width 0.25 starting at $(0,2)$?",
+    "stem": "A solution estimate begins at $(0,2)$ for $yprime=x-y$. What does one forward Euler step of width 0.25 give for the next y-value?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.5-q06",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "$y\\prime=y+1$ with $y(0)=0$. What solution estimate results after the second Euler update with step size $\\frac12$?",
+    "stem": "A numerical solution starts at $y(0)=0$ and follows $yprime=y+1$. What does Euler’s method with step size $1/2$ estimate after two updates?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.5-q07",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For $y'=x^2+y,$ take one step h=0.2 from (1,1). What is the new y estimate?",
+    "stem": "A numerical solution starts at $(1,1)$ and follows $yprime=x^2+y$. What y-value does one forward Euler step of width 0.2 estimate?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.5-q08",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "$y\\prime=1-x$ with $y(0)=2$. What solution estimate results after the second Euler update with step size $\\frac12$?",
+    "stem": "For the initial-value problem $yprime=1-x$, $y(0)=2$, what does Euler’s method with step size $1/2$ estimate after two updates?",
     "options": [
       {
         "key": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.5-q09",
     "topicId": "7.5",
     "kind": "frq",
-    "stem": "Use Euler method for y'=x+y from (0,1) with h=0.2. (a) Show two updates, (b) give y(0.4), (c) compare second and first slopes.",
+    "stem": "An engineer uses Euler’s method on $yprime=x+y$ from $(0,1)$ with step size 0.2. (a) Show both updates. (b) Report the estimate at $x=0.4$. (c) Compare the slopes used in the two updates.",
     "rubric": [
       {
         "points": 2,
@@ -269,7 +269,7 @@
             "From $(0,1)$ the slope 1 advances $y$ to 1.2; at $(0.2,1.2)$ the slope is 1.4 and the next value is 1.48."
           ],
           "unacceptable": [
-            "$1.2+1.4=2.6$ is the result after two updates."
+            "At the second point, the slope is 1.4 and the step contributes $0.2(1.4)=0.28$; adding 1.4 directly to 1.2 skips the step-size factor."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The second update ends at $y(0.4)=1.48$."
           ],
           "unacceptable": [
-            "The estimate at $0.4$ is 2.48."
+            "The value 1.28 uses the right-endpoint slope on the second step rather than the forward Euler slope at the left endpoint."
           ]
         }
       },
@@ -315,7 +315,7 @@
             "At each $x_n=0,1/3,2/3$, the update is $y_{n+1}=y_n+(y_n-x_n^2)/3$."
           ],
           "unacceptable": [
-            "On the last update I use $x=1$."
+            "After applying the recurrence at all three left endpoints, I obtain $y_3=74/27$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(b) Obtains successive values $4/3$, $47/27$, and $176/81\\approx2.173$.",
         "scoringNotes": {
           "acceptable": [
-            "The values after the three updates are $4/3$, $47/27$, and $176/81\\approx2.173$."
+            "The successive estimates are $4/3$, $47/27$, and $176/81$, about 2.173."
           ],
           "unacceptable": [
-            "After three updates, the estimate is $y_3=74/27$."
+            "I get $y_3=74/27$ after the three updates."
           ]
         }
       },
@@ -351,7 +351,7 @@
     "id": "calculus-bc-7.5-q12",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Using the initial-value problem defined above, what value does the eight-step forward Euler estimate give for the solution at $x=0.8$?",
+    "stem": "From the stimulus table, what value does eight forward Euler steps give for $y(0.8)$?",
     "options": [
       {
         "key": "A",
@@ -384,7 +384,7 @@
     "id": "calculus-bc-7.5-q13",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "What estimate at $t=1.2$ results from eight forward Euler updates starting at the initial value stated above?",
+    "stem": "For the second initial-value problem in the stimulus, what value does eight forward Euler steps give for $y(1.2)$?",
     "options": [
       {
         "key": "A",

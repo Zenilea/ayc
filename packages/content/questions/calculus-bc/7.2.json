@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "No; the derivative is $3e^{2x}$, so the two sides differ.",
-        "rationale": "Not quite: The chain rule gives $y\\prime=6e^{2x}$, not $3e^{2x}$."
+        "text": "No; differentiating gives $3e^{2x}$, which is not $2y$.",
+        "rationale": "Not quite: The chain rule gives $y'=6e^{2x}$, not $3e^{2x}$."
       },
       {
         "key": "B",
@@ -17,7 +17,7 @@
       },
       {
         "key": "C",
-        "text": "Yes; $y\\prime=6e^{2x}=2y$ for every real x.",
+        "text": "Yes; differentiating gives $6e^{2x}$, equal to $2y$.",
         "rationale": "Correct: Differentiation gives $6e^{2x}$, and $2y$ is also $6e^{2x}$ for every real x."
       },
       {
@@ -35,11 +35,11 @@
     "id": "calculus-bc-7.2-q02",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Does $y=x^2+1$ satisfy the differential equation $y\\prime=2x$ for every real $x$?",
+    "stem": "A model candidate is $y=x^2+1$ for the equation $y'=2x$. Which statement correctly checks whether it satisfies the equation?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative matches the right side for all inputs.",
+        "text": "It satisfies the equation because its derivative equals $2x$ for every input.",
         "rationale": "Correct: Its derivative is 2x, exactly the right side."
       },
       {
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "It solves the equation because $y$ is positive.",
-        "rationale": "Not quite: A positive value of $y$ does not verify the required equality $y'=2x$."
+        "text": "It satisfies the equation because its values are positive.",
+        "rationale": "Not quite: Positive function values alone do not establish the derivative relation, even though this candidate does satisfy it."
       }
     ],
     "answer": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.2-q03",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Which function satisfies $y\\prime+y=0$ for every real value of $x$?",
+    "stem": "Which function satisfies $y'+y=0$ for every real value of $x$?",
     "options": [
       {
         "key": "A",
@@ -86,7 +86,7 @@
       },
       {
         "key": "D",
-        "text": "5-x",
+        "text": "$5-x$",
         "rationale": "Not quite: This linear form has y'=-1, so y'+y=4-x, not identically 0."
       }
     ],
@@ -99,26 +99,26 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For every real $x$, does $y=\\sin x$ satisfy $y\\prime=\\cos x$?",
+    "stem": "A position model is $y=\\sin x$. Does it satisfy the rate equation $y'=\\cos x$ for every real x?",
     "options": [
       {
         "key": "A",
-        "text": "No; its derivative is -cos(x)",
+        "text": "No; its derivative is $-\\cos x$.",
         "rationale": "Not quite: Since $d(\\sin x)/dx=\\cos x$, this claimed negative derivative has the sign reversed."
       },
       {
         "key": "B",
-        "text": "No; its derivative is sin(x)",
+        "text": "No; its derivative is $\\sin x$.",
         "rationale": "Not quite: Differentiating $\\sin x$ produces $\\cos x$, not the original function $\\sin x$."
       },
       {
         "key": "C",
-        "text": "Yes; sine equals cosine",
-        "rationale": "Not quite: Sine and cosine are not equal for every input, so that claim does not verify the differential equation."
+        "text": "No; $\\sin x$ and $\\cos x$ differ at some inputs.",
+        "rationale": "Not quite: The equation compares $y'$ with $\\cos x$, not y itself with its derivative; differentiating sine gives cosine."
       },
       {
         "key": "D",
-        "text": "Yes; its derivative is cos(x)",
+        "text": "Yes; its derivative is $\\cos x$.",
         "rationale": "Correct: Sine changes at rate cosine for every real x, so this candidate satisfies the stated equation."
       }
     ],
@@ -131,26 +131,26 @@
     "id": "calculus-bc-7.2-q05",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Does $y=e^{x^2/2}$ satisfy $y\\prime=xy$ for every real $x$?",
+    "stem": "Does $y=e^{x^2/2}$ satisfy $y'=xy$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "It fails because $y'=2xe^{x^2/2}$",
-        "rationale": "Not quite: The chain rule gives $y\\prime=xe^{x^2/2}$ because the exponent derivative is $x$, not $2x$."
+        "text": "It fails because $y'=2xe^{x^2/2}$.",
+        "rationale": "Not quite: The chain rule gives $y'=xe^{x^2/2}$ because the exponent derivative is $x$, not $2x$."
       },
       {
         "key": "B",
-        "text": "It fails because $xy=x^2e^{x^2/2}$",
-        "rationale": "Not quite: Substitution gives $y\\prime=xe^{x^2/2}$, whereas $xy=xe^{x^2/2}$; the extra x in the choice makes the two sides unequal."
+        "text": "It fails because $xy=x^2e^{x^2/2}$.",
+        "rationale": "Not quite: Substitution gives $y'=xe^{x^2/2}$, whereas $xy=xe^{x^2/2}$; the extra x in the choice makes the two sides unequal."
       },
       {
         "key": "C",
-        "text": "It solves because y(0)=1",
-        "rationale": "Not quite: Matching $y(0)=1$ checks one value only; the equation also requires $y\\prime=xy$ throughout the domain."
+        "text": "It satisfies the equation at $x=0$, but that alone does not verify the equation for all x.",
+        "rationale": "Not quite: Matching $y(0)=1$ checks one value only; the equation also requires $y'=xy$ throughout the domain."
       },
       {
         "key": "D",
-        "text": "It solves because $y'=xe^{x^2/2}=xy$",
+        "text": "It satisfies the equation because $yprime=xe^{x^2/2}=xy$.",
         "rationale": "Correct: The chain rule gives y'=x $e^{x^2/2},$ matching xy."
       }
     ],
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.2-q06",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For $x>0$, does $y=x^3$ satisfy $y\\prime=3y/x$ for every $x$?",
+    "stem": "For $x>0$, does $y=x^3$ satisfy $y'=3y/x$ for every $x$?",
     "options": [
       {
         "key": "A",
-        "text": "No; left side is 3x",
+        "text": "No; left side is 3x.",
         "rationale": "Not quite: Differentiating the candidate gives $3x^2$; the right side also simplifies to $3x^2$, so this option drops an x when it reports the derivative."
       },
       {
         "key": "B",
-        "text": "Yes; both sides are $3x^2$",
+        "text": "Yes; both sides are $3x^2$.",
         "rationale": "Correct: $y'=3x^2$ and $3y/x=3x^3/x=3x^2.$"
       },
       {
         "key": "C",
-        "text": "No; x=0 is excluded",
-        "rationale": "Not quite: The equation is defined and can be checked for every $x>0$; excluding $x=0$ does not rule out a solution."
+        "text": "No; differentiating $x^3$ gives $3x$, not $3x^2$.",
+        "rationale": "Not quite: The power rule gives $3x^2$; then $3y/x=3x^2$ as well, so the candidate satisfies the equation for all $x>0$."
       },
       {
         "key": "D",
-        "text": "Yes; both sides equal $x^3$",
-        "rationale": "Not quite: The equation asks for $y'$, so comparing $y$ with the right side does not test the candidate."
+        "text": "No; a function must equal its derivative to solve a differential equation.",
+        "rationale": "Not quite: The equation compares the derivative with $3y/x$, not with y itself; both sides equal $3x^2$."
       }
     ],
     "answer": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.2-q07",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Which family of functions satisfies $y\\prime=y+2$ for every real $x$?",
+    "stem": "Which family of functions satisfies $y'=y+2$ for every real $x$?",
     "options": [
       {
         "key": "A",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$Cx-2$",
-        "rationale": "Not quite: For $y=Cx-2$, $y\\prime=C$ while $y+2=Cx$, so the two sides differ for general $x$."
+        "rationale": "Not quite: For $y=Cx-2$, $y'=C$ while $y+2=Cx$, so the two sides differ for general $x$."
       }
     ],
     "answer": "A",
@@ -227,11 +227,11 @@
     "id": "calculus-bc-7.2-q08",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Which pair of functions both satisfies the differential equation $y\\prime=2x$ for every real $x$?",
+    "stem": "Which pair of functions both satisfies the differential equation $y'=2x$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "$x^2+1$ and 2x+1",
+        "text": "$x^2+1$ and $2x+1$",
         "rationale": "Not quite: The second function differentiates to 2, not $2x$, so the pair does not both solve the equation."
       },
       {
@@ -241,7 +241,7 @@
       },
       {
         "key": "C",
-        "text": "2x+1 and 2x-4",
+        "text": "$2x+1$ and $2x-4$",
         "rationale": "Not quite: Both linear functions differentiate to 2, not 2x, so neither solves y'=2x."
       },
       {
@@ -259,17 +259,17 @@
     "id": "calculus-bc-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "For $y\\prime=2y-3$, consider $y=Ce^{2x}+3/2$. (a) Differentiate the candidate. (b) Simplify $2y-3$. (c) Determine the values of $C$ for which it solves the equation.",
+    "stem": "For $y'=2y-3$, consider $y=Ce^{2x}+3/2$. (a) Differentiate the candidate. (b) Simplify $2y-3$. (c) Determine the values of $C$ for which it solves the equation.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates the candidate to obtain $y\\prime=2Ce^{2x}$.",
+        "criterion": "(a) Differentiates the candidate to obtain $y'=2Ce^{2x}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the exponential term gives $y\\prime=2Ce^{2x}$."
+            "Differentiating the exponential term gives $y'=2Ce^{2x}$."
           ],
           "unacceptable": [
-            "Differentiating the candidate function gives $y\\prime=3Ce^{2x}$."
+            "Differentiating the candidate function gives $y'=3Ce^{2x}$."
           ]
         }
       },
@@ -305,17 +305,17 @@
     "id": "calculus-bc-7.2-q10",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A candidate for $y\\prime=x+y$ is $y=2e^x-x-1$. (a) Find its derivative. (b) Simplify $x+y$. (c) Does the candidate solve the equation for every real $x$?",
+    "stem": "A candidate for $y'=x+y$ is $y=2e^x-x-1$. (a) Find its derivative. (b) Simplify $x+y$. (c) Does the candidate solve the equation for every real $x$?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates the candidate to obtain $y\\prime=2e^x-1$.",
+        "criterion": "(a) Differentiates the candidate to obtain $y'=2e^x-1$.",
         "scoringNotes": {
           "acceptable": [
             "The derivative of the candidate is $2e^x-1$."
           ],
           "unacceptable": [
-            "Differentiating the candidate function gives $y\\prime=2e^x-2$."
+            "Differentiating the candidate function gives $y'=2e^x-2$."
           ]
         }
       },

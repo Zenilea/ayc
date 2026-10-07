@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.9-q01",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For the logistic model $dP/dt=0.4P(1-P/1000)$, what is the carrying capacity?",
+    "stem": "A wildlife reserve models population by $\\frac{dP}{dt}=0.4P(1-P/1000)$. At what population does the growth rate return to zero after the population has grown?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-7.9-q02",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For dP/dt=0.2P(1-P/800), at what population is growth fastest?",
+    "stem": "A fish population follows $\\frac{dP}{dt}=0.2P(1-P/800)$. At what population is the growth rate greatest?",
     "options": [
       {
         "key": "A",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-7.9-q03",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For $dP/dt=0.5P(1-P/600)$, what is the growth rate when $P=600$?",
+    "stem": "For $\\frac{dP}{dt}=0.5P(1-P/600)$, what is the growth rate when $P=600$?",
     "options": [
       {
         "key": "A",
         "text": "300",
-        "rationale": "Not quite: 300 is half the capacity, but at $P=600$ the factor $1-P/600$ is zero and the rate is 0."
+        "rationale": "Not quite: 300 is the population halfway to capacity, not the rate; at capacity $P=600$, the factor $1-P/600$ makes the rate zero."
       },
       {
         "key": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.9-q04",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A logistic population has P=120 and capacity K=500. If k>0, is P increasing or decreasing?",
+    "stem": "A logistic population follows $\\frac{dP}{dt}=kP(1-P/K)$ with $k>0$, and currently $P=120$ while $K=500$. Is the population increasing or decreasing?",
     "options": [
       {
         "key": "A",
-        "text": "The population is decreasing.",
+        "text": "Because $P>K$, the rate is negative.",
         "rationale": "Not quite: At 120, both factors $P=120$ and $1-120/500=0.76$ are positive, so the population increases."
       },
       {
         "key": "B",
-        "text": "The population is increasing.",
+        "text": "Since $0<P<K$, both factors are positive and the population grows.",
         "rationale": "Correct: Both P and 1-P/K are positive below capacity."
       },
       {
         "key": "C",
-        "text": "The population is at equilibrium.",
+        "text": "At a nonzero equilibrium, the population remains constant.",
         "rationale": "Not quite: Equilibrium requires $P=0$ or $P=500$; 120 lies between those roots and has positive growth."
       },
       {
         "key": "D",
-        "text": "The direction depends on the current population.",
-        "rationale": "Not quite: With $P=120$ and $K=500$, the rate sign is determined: $P>0$ and $1-P/K=0.76>0$."
+        "text": "The sign cannot be fixed without knowing how P changes.",
+        "rationale": "Not quite: With $P=120$ and $K=500$, both factors are already known to be positive, so the population is increasing."
       }
     ],
     "answer": "B",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.9-q05",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For $dP/dt=0.3P(1-P/900)$, what is the growth rate when $P=450$?",
+    "stem": "For $\\frac{dP}{dt}=0.3P(1-P/900)$, what is the growth rate when $P=450$?",
     "options": [
       {
         "key": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "450",
-        "rationale": "Not quite: 450 is the population; including the coefficient and half-capacity factor gives rate $0.3(450)(0.5)=67.5$."
+        "rationale": "Not quite: The value 450 is the current population, not its growth rate; substituting gives $0.3(450)(1-450/900)=67.5$."
       },
       {
         "key": "D",
@@ -163,12 +163,12 @@
     "id": "calculus-bc-7.9-q06",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For dP/dt=kP(1-P/K), k,K>0, what does the model predict for positive initial P over time?",
+    "stem": "A logistic model has $k,K>0$ and obeys $\\frac{dP}{dt}=kP(1-P/K)$. What long-term population does it predict for a positive initial population below K?",
     "options": [
       {
         "key": "A",
         "text": "The population approaches 0 from a positive initial value.",
-        "rationale": "Not quite: Zero is an equilibrium, but for positive initial population below K the stable long-term level is K."
+        "rationale": "Not quite: Starting below K gives positive growth, so the population moves away from zero and toward K."
       },
       {
         "key": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.9-q07",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For $dP/dt=0.1P(1-P/400)$, at what population level is the growth rate zero?",
+    "stem": "A population follows $\\frac{dP}{dt}=0.1P(1-P/400)$. At which population levels is it in equilibrium?",
     "options": [
       {
         "key": "A",
@@ -209,13 +209,13 @@
       },
       {
         "key": "C",
-        "text": "$P=40$",
-        "rationale": "Not quite: $P=40$ leaves both factors positive; zero growth occurs at 0 and 400."
+        "text": "$P=40$ and $P=400$",
+        "rationale": "Not quite: At $P=40$, both factors are positive, so the rate is not zero; equilibrium occurs at the roots 0 and 400."
       },
       {
         "key": "D",
         "text": "$P=1$ and $P=400$",
-        "rationale": "Not quite: The coefficient 0.1 scales the rate but is not a root; setting the factors to zero gives P=0 or 400."
+        "rationale": "Not quite: The coefficient 0.1 scales the rate but is not a root; setting the population factors to zero gives 0 and 400."
       }
     ],
     "answer": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.9-q08",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A population follows dP/dt=0.02P(1-P/300). As P rises from 10 toward 300, how does its growth rate change?",
+    "stem": "A population follows $\\frac{dP}{dt}=0.02P(1-P/300)$. As it grows from 10 toward capacity, how does its growth rate change?",
     "options": [
       {
         "key": "A",
@@ -236,12 +236,12 @@
       },
       {
         "key": "B",
-        "text": "The growth rate stays constant until the population reaches $P=300$.",
-        "rationale": "Not quite: The product $P(1-P/300)$ changes with P and reaches zero at 300; it is not constant."
+        "text": "The growth rate increases until $P=300$ and then becomes zero.",
+        "rationale": "Not quite: This overlooks the maximum at the quadratic vertex $P=150$; growth decreases after that point."
       },
       {
         "key": "C",
-        "text": "The growth rate rises to a maximum at $P=150$, then falls to zero at $P=300$.",
+        "text": "The growth rate increases to a maximum at $P=150$, then decreases to zero at $P=300$.",
         "rationale": "Correct: The logistic rate peaks at K/2=150 and vanishes at K."
       },
       {
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.9-q09",
     "topicId": "7.9",
     "kind": "frq",
-    "stem": "A fish population follows $dP/dt=0.25P(1-P/1200)$. (a) Find the equilibrium population levels. (b) Determine the population at which the growth rate is greatest. (c) Calculate that maximum growth rate.",
+    "stem": "A fish population follows $\\frac{dP}{dt}=0.25P(1-P/1200)$. (a) Find the equilibrium population levels. (b) Find the population at which growth is greatest. (c) Calculate that maximum rate.",
     "rubric": [
       {
         "points": 1,
@@ -281,7 +281,7 @@
             "The product is a downward-opening quadratic with roots 0 and 1200; its midpoint is 600 fish."
           ],
           "unacceptable": [
-            "At zero fish, the population rate is zero."
+            "At zero fish the rate is zero, but the question asks where the maximum occurs; the quadratic peaks midway between 0 and 1200."
           ]
         }
       },
@@ -305,7 +305,7 @@
     "id": "calculus-bc-7.9-q10",
     "topicId": "7.9",
     "kind": "frq",
-    "stem": "A town models app users by dP/dt=0.3P(1-P/20000), with P(0)=1000. (a) Interpret both population factors, (b) find the level of maximum growth, (c) describe the predicted long-term population.",
+    "stem": "A town models app users by $\\frac{dP}{dt}=0.3P(1-P/20000)$, starting with 1000 users. (a) Explain the two population factors. (b) Find the user count at maximum growth. (c) Describe the long-term user count.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "P counts current users, while $1-P/20000$ measures the unfilled share of carrying capacity."
           ],
           "unacceptable": [
-            "$1-P/20000=0.5$ users at $P=10000$."
+            "The second factor counts users, while P measures the fraction of capacity remaining."
           ]
         }
       },
@@ -324,7 +324,7 @@
         "criterion": "(b) Finds the population value at the peak of the rate function.",
         "scoringNotes": {
           "acceptable": [
-            "The rate product is largest halfway to the 20000-user capacity, at 10000 users."
+            "The growth-rate quadratic has zeros at 0 and 20000, so its vertex is halfway between them, at 10000 users."
           ],
           "unacceptable": [
             "The population reaches its capacity of 20000 users."
