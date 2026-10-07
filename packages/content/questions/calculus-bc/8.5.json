@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The integrand must use horizontal width, not a mixture of a y expression with x limits."
+        "text": "$\\int_0^3(9-y^2)\\,dy$",
+        "rationale": "Not quite: This integrates only the upper half of the symmetric region and omits the matching area for negative y."
       }
     ],
     "answer": "C",
@@ -39,17 +39,17 @@
     "options": [
       {
         "key": "A",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: The mean horizontal width is 2; using that number without multiplying by the interval height 2 gives 2 instead of area 4."
       },
       {
         "key": "B",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Correct: The horizontal width is $2y$ and $\\int_0^2 2y\\,dy=4$."
       },
       {
         "key": "C",
-        "text": "6",
+        "text": "$6$",
         "rationale": "Not quite: Integrating the right curve $2y+1$ without subtracting $x=1$ gives 6; the enclosed width integrates to 4."
       },
       {
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: Using the midpoint height 1 as a constant over width 2 gives 2; the triangular width decreases linearly from 2 to 0, so the area is 2, not 1."
+        "rationale": "Not quite: Treating the horizontal strip as a triangle with height 1 gives $2(1)/2=1$; the width is a trapezoid-like linear gap with average 1."
       }
     ],
     "answer": "A",
@@ -167,17 +167,17 @@
     "options": [
       {
         "key": "A",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Not quite: Adding the two curve positions and integrating gives $\\int_0^1[(y+2)+(2-y)]dy=4$; the area uses their difference."
       },
       {
         "key": "B",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: Holding the width 2 across height 1 gives area 2, while the actual width grows from 0 to 2."
       },
       {
         "key": "C",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Correct: The right-minus-left width is $(y+2)-(2-y)=2y$, whose integral from 0 to 1 is 1."
       },
       {
@@ -227,21 +227,21 @@
     "id": "calculus-bc-8.5-q08",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "At what $y$-value is the horizontal width 2 for the region between $x=6$ and $x=2y+2$ on $0\\le y\\le2$?",
+    "stem": "A designer needs a horizontal opening of width 2 between $x=6$ and $x=2y+2$ for $0\\le y\\le2$. At what height $y$ does that opening occur?",
     "options": [
       {
         "key": "A",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Correct: Solving $6-(2y+2)=2$ gives $y=1$."
       },
       {
         "key": "B",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: At $y=0$, the horizontal width is $6-2=4$."
       },
       {
         "key": "C",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: At $y=2$, the two x-values meet and the width is zero."
       },
       {
@@ -290,7 +290,7 @@
         "criterion": "(c) 1 point is earned for evaluating the area as $22/3$ square units.",
         "scoringNotes": {
           "acceptable": [
-            "Across the two-unit height, the antiderivative change is $10-8/3=22/3$ square units."
+            "The width is $5-y^2$ for each height from 0 to 2, so its integral accumulates the full area."
           ],
           "unacceptable": [
             "Using the maximum width for the full height gives an area of 1."
@@ -315,7 +315,7 @@
             "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
           ],
           "unacceptable": [
-            "Solving the intersection equation gives an upper y-value of 2."
+            "The right boundary stays at $x=5$, while the left curve is $x=y^2$."
           ]
         }
       },

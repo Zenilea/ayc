@@ -39,17 +39,17 @@
     "options": [
       {
         "key": "A",
-        "text": "$54$",
+        "text": "$54$ cubic units",
         "rationale": "Not quite: The cross-sectional area at $x=3$ is 18; treating that maximum slice as constant gives 54."
       },
       {
         "key": "B",
-        "text": "$18$",
+        "text": "$18$ cubic units",
         "rationale": "Correct: Area is $2x^2$, so $\\int_0^3 2x^2dx=18$."
       },
       {
         "key": "C",
-        "text": "9/2",
+        "text": "$9/2$ cubic units",
         "rationale": "Not quite: Integrating the base alone gives $\\int_0^3x dx=9/2$; volume uses rectangular area $2x^2$."
       },
       {
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "26/3",
+        "text": "$26/3$ cubic units",
         "rationale": "Not quite: Integrating only the base-square term gives $\\int_1^3x^2dx=26/3$; the rectangle area also includes $2x$."
       },
       {
         "key": "B",
-        "text": "30",
+        "text": "$30$ cubic units",
         "rationale": "Not quite: At $x=3$, the slice area is 15; holding it over length 2 gives 30."
       },
       {
         "key": "C",
-        "text": "$50/3$",
+        "text": "$50/3$ cubic units",
         "rationale": "Correct: An antiderivative of $x^2+2x$ is $x^3/3+x^2$; evaluating at 3 and 1 gives $18-4/3=50/3$."
       },
       {
         "key": "D",
-        "text": "$-50/3$ cubic units",
-        "rationale": "Not quite: Reversing the endpoint subtraction gives a negative integral, but the cross-sectional areas and accumulated volume are nonnegative."
+        "text": "$18$ cubic units",
+        "rationale": "Not quite: Evaluating the antiderivative $x^3/3+x^2$ at 3 but omitting its value at 1 gives 18."
       }
     ],
     "answer": "C",
@@ -172,13 +172,13 @@
       },
       {
         "key": "B",
-        "text": "-6",
-        "rationale": "Not quite: Subtracting endpoint areas gives $3(0)-3(2)=-6$, but accumulated volume is the integral of positive cross-sectional areas."
+        "text": "$0$",
+        "rationale": "Not quite: Using the zero-area slice at the right endpoint as constant across the interval gives zero volume."
       },
       {
         "key": "C",
-        "text": "$3$",
-        "rationale": "Not quite: This integrates only the base, $\\int_0^2(2-x)\\,dx=2$, and omits the stated height factor 3."
+        "text": "$2$",
+        "rationale": "Not quite: This integrates only the base, $\\int_0^2(2-x)dx=2$, without multiplying by height 3."
       },
       {
         "key": "D",
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$4$ cubic units",
-        "rationale": "Not quite: This uses the endpoint area at $x=1$ across the full interval instead of integrating the changing slices."
+        "text": "$8$ cubic units",
+        "rationale": "Not quite: Using endpoint area 4 as constant across length 2 gives 8, rather than integrating the changing square areas."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$18$",
-        "rationale": "Not quite: Multiplying the endpoint cross-sectional area at $x=2$ multiplied by the interval length; the area varies with $x$."
+        "rationale": "Not quite: This reports the endpoint cross-sectional area $18$ without integrating the area over the full interval."
       },
       {
         "key": "B",
@@ -351,7 +351,7 @@
             "With height twice the base, $\\int_0^2 2(2-x)^2dx=16/3$."
           ],
           "unacceptable": [
-            "The second volume is $8/3$ cubic units."
+            "The first volume is 8 and the second is $16/3$, so the ratio is $2:3$."
           ]
         }
       },
@@ -481,7 +481,7 @@
             "The integrand is in square centimeters and dx is in centimeters, producing cubic centimeters."
           ],
           "unacceptable": [
-            "Integrating cross-sectional area over x leaves the result in square centimeters."
+            "The volume unit is square centimeters because the cross-sectional area is measured in square centimeters."
           ]
         }
       }
@@ -498,22 +498,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$7/3$ m$^3$",
+        "text": "$7/3\\,\\mathrm{m}^3$",
         "rationale": "Correct: The square cross-sectional area is $(1+x)^2$, and its integral over zero to one is $7/3$ cubic meters."
       },
       {
         "key": "B",
-        "text": "4/3 m$^3$",
+        "text": "$4/3\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Dropping the $2x$ cross term gives $\\int_0^1(1+x^2)\\,dx=4/3$."
       },
       {
         "key": "C",
-        "text": "4 m$^3$",
+        "text": "$4\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Holding the endpoint square area $2^2=4$ across the unit interval gives 4."
       },
       {
         "key": "D",
-        "text": "3/2 m$^3$",
+        "text": "$3/2\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Integrating the side length instead of its square gives $\\int_0^1(1+x)\\,dx=3/2$."
       }
     ],
@@ -527,7 +527,7 @@
     "id": "calculus-bc-8.7-q13",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Using the square cross sections described in the stimulus, what volume does the roof have?",
+    "stem": "A roof is modeled by square cross sections perpendicular to the $x$-axis, with side length $1+x^2$ for $0\\le x\\le1$. What is its volume?",
     "options": [
       {
         "key": "A",

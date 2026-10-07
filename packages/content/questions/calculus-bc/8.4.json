@@ -7,12 +7,12 @@
     "options": [
       {
         "key": "A",
-        "text": "8/3",
+        "text": "$8/3$",
         "rationale": "Not quite: The area under the line is 6 and the area under $x^2$ is $8/3$; subtracting gives $10/3$, so 8/3 leaves out the line."
       },
       {
         "key": "B",
-        "text": "10/3",
+        "text": "$10/3$",
         "rationale": "Correct: On [0,2], the line is above the parabola; $\\int_0^2(x+2-x^2)dx=10/3$."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: The interval width is 2; the area is the integral of the changing gap $x+2-x^2$, which is $10/3$."
       }
     ],
@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "16",
-        "rationale": "Not quite: The rectangle under $y=4$ has area 16; subtracting the parabola area $16/3$ leaves $32/3$."
+        "text": "$16$",
+        "rationale": "Not quite: A rectangle of height 4 over width 4 has area 16, but the curved lower boundary removes area."
       },
       {
         "key": "B",
-        "text": "8/3",
+        "text": "$8/3$",
         "rationale": "Not quite: Dividing the correct area $32/3$ by width 4 gives average gap $8/3$; the question asks for the total area."
       },
       {
         "key": "C",
-        "text": "16/3",
+        "text": "$16/3$",
         "rationale": "Not quite: The integral $16/3$ covers only [0,2]; symmetry doubles that half-region to $32/3$."
       },
       {
         "key": "D",
-        "text": "32/3",
+        "text": "$32/3$",
         "rationale": "Correct: $\\int_{-2}^2(4-x^2)dx=16-16/3=32/3$."
       }
     ],
@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "1/2",
+        "text": "$1/2$",
         "rationale": "Not quite: $1/2$ is the area under the lower line $y=x$ alone; the full gap is $x+1$, whose integral is $3/2$."
       },
       {
         "key": "B",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Not quite: Integrating only the constant gap 1 gives area 1; the additional triangular gap from $y=2x+1$ over $y=x$ contributes $1/2$."
       },
       {
         "key": "C",
-        "text": "3/2",
+        "text": "$3/2$",
         "rationale": "Correct: The curves differ by $x+1$, and $\\int_0^1(x+1)dx=3/2$."
       },
       {
         "key": "D",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: The endpoint gap is 2 at $x=1$; integrating the gap from 0 to 1 gives area $3/2$."
       }
     ],
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\int_0^3(3-x)\\,dx$",
-        "rationale": "Not quite: This uses only the linear curve’s distance from zero; the area requires the vertical gap $3x-x^2$ between the two curves."
+        "rationale": "Not quite: This uses $3-x$ instead of the actual vertical gap $3x-x^2$, omitting the factor $x$ from the line and curve."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.4-q09",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "A region is bounded by $y=6-x$, $y=x^2$, $x=0$, and $x=2$. (a) Which curve is above the other on the interval? (b) What is the area between the curves? (c) If each coordinate is measured in meters, what are the area units?",
+    "stem": "A region is bounded by $y=6-x$, $y=x^2$, $x=0$, and $x=2$. (a) Which curve is above the other on the interval? (b) What is the area between the curves? (c) Explain why the area unit is square meters when both coordinates are measured in meters.",
     "rubric": [
       {
         "points": 1,
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for reporting area in square meters.",
+        "criterion": "(c) Explains that integrating vertical distance in meters over horizontal distance in meters produces square meters.",
         "scoringNotes": {
           "acceptable": [
-            "The area is measured in m² because each coordinate is in meters."
+            "Each slice has a height in meters and a width in meters, so their product has square-meter units."
           ],
           "unacceptable": [
-            "The area unit is cubic meters."
+            "Area uses meters because only the vertical coordinate contributes a unit."
           ]
         }
       }
@@ -321,13 +321,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses bounds -2 and 2 with upper curve 4-x squared.",
+        "criterion": "(b) Sets up $\\int_{-2}^2(4-x^2)\\,dx$ using the ground as the lower curve.",
         "scoringNotes": {
           "acceptable": [
-            "The arch stays above ground between the two endpoints, so its height is $4-x^2$."
+            "The arch height above ground is $4-x^2$, so integrate it from -2 to 2."
           ],
           "unacceptable": [
-            "A student uses $x^2-4$ as the height above ground."
+            "The height is $4-x$ because the square is outside the exponent."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Uses the bounds $0$ and $\\pi/2$.",
         "scoringNotes": {
           "acceptable": [
-            "The area setup is $\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]\\,d\\theta$."
+            "On this interval $2-(1+\\cos\\theta)=1-\\cos\\theta\\ge0$, so the constant-radius curve stays outside."
           ],
           "unacceptable": [
-            "The bounds are $0$ and $\\pi$."
+            "The outer curve changes where the radii are equal, although $1+\\cos\\theta\\le2$ here."
           ]
         }
       },
@@ -490,7 +490,7 @@
       {
         "key": "D",
         "text": "1.242",
-        "rationale": "Not quite: This crossing comes from a different coefficient; the stimulus uses 0.675."
+        "rationale": "Not quite: Substituting a different response coefficient changes the equation and produces this crossing instead."
       }
     ],
     "answer": "C",
@@ -508,7 +508,7 @@
       {
         "key": "A",
         "text": "1.355",
-        "rationale": "Not quite: Replacing the stated slope 0.79 with 0.69 moves the nonzero crossing to about 1.355."
+        "rationale": "Not quite: Replacing the stated slope threshold 0.79 by 0.69 gives this later crossing."
       },
       {
         "key": "B",
@@ -569,7 +569,7 @@
     "id": "calculus-bc-8.4-q20",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "What is the area between the response curve and its threshold, from the vertical axis to their crossing, in normalized response-input units?",
+    "stem": "What is the area between the response curve and its threshold from the vertical axis to their positive crossing, in normalized response-input units?",
     "options": [
       {
         "key": "A",
