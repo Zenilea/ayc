@@ -34,27 +34,27 @@
     "id": "physics-1-1.4-q02",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "The same passenger now walks toward the back of the train at 2.0 m/s relative to the train, which still moves at 20 m/s east relative to the ground. What is her velocity relative to the ground?",
+    "stem": "A train travels east at 20 m/s relative to the ground. A passenger walks toward the back of the train at 2.0 m/s relative to the train. What is the passenger’s velocity relative to the ground?",
     "options": [
       {
         "key": "A",
-        "text": "22 m/s west",
-        "rationale": "Not quite: She is still carried eastward by the train."
+        "text": "$22\\,\\text{m/s}$ east",
+        "rationale": "Not quite: This adds $20+2.0$, treating the passenger’s backward walking velocity as if it were in the train’s direction."
       },
       {
         "key": "B",
-        "text": "18 m/s east",
-        "rationale": "Correct: Take east positive, so $20 + (-2.0) = +18$ m/s, east."
+        "text": "$18\\,\\text{m/s}$ east",
+        "rationale": "Correct: Taking east as positive gives $20+(-2.0)=18$ m/s, so the passenger still moves east relative to the ground."
       },
       {
         "key": "C",
-        "text": "18 m/s west",
-        "rationale": "Not quite: The train's 20 m/s is larger than her walking speed, so the result points east."
+        "text": "$18\\,\\text{m/s}$ west",
+        "rationale": "Not quite: The passenger’s backward motion reduces the train’s eastward speed but does not reverse the ground direction."
       },
       {
         "key": "D",
-        "text": "2.0 m/s west",
-        "rationale": "Not quite: That is her velocity relative to the train."
+        "text": "$2.0\\,\\text{m/s}$ west",
+        "rationale": "Not quite: This $2.0$ m/s value is measured relative to the train, not the ground."
       }
     ],
     "answer": "B",
@@ -69,23 +69,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The passenger measures the pole as moving at 10 m/s east.",
-        "rationale": "Not quite: The passenger sees the pole moving opposite the train's motion."
+        "text": "The passenger measures the pole as moving at $10\\,\\text{m/s}$ east.",
+        "rationale": "Not quite: This gives the pole the train's velocity, $+10$ m/s, forgetting that the passenger's frame reverses the sign of the ground-frame velocity."
       },
       {
         "key": "B",
         "text": "The passenger measures the pole as stationary.",
-        "rationale": "Not quite: It is at rest only in the ground's frame."
+        "rationale": "Not quite: This carries the pole's zero velocity in the ground frame over to the train frame, though the passenger measures velocities relative to the moving train."
       },
       {
         "key": "C",
-        "text": "The passenger measures the pole as moving at 10 m/s west.",
-        "rationale": "Correct: Relative to the train the ground and pole move at $-10$ m/s, 10 m/s west."
+        "text": "The passenger measures the pole as moving at $10\\,\\text{m/s}$ west.",
+        "rationale": "Correct: Relative to the train, the ground and pole move at $-10$ m/s, which is $10$ m/s west."
       },
       {
         "key": "D",
-        "text": "The passenger measures the pole as moving at 20 m/s west because the ground and pole each move west relative to the train.",
-        "rationale": "Not quite: The pole and ground share one motion in the train frame; they are not two separate 10 m/s motions to add."
+        "text": "The passenger measures the pole as moving at $20\\,\\text{m/s}$ west.",
+        "rationale": "Not quite: The pole’s relative velocity is the negative of the train’s $10$ m/s ground velocity, not twice as large."
       }
     ],
     "answer": "C",
@@ -273,7 +273,7 @@
             "$v_{p/2}=26.5-30=-3.5\\,\\text{m/s}$, or 3.5 m/s west"
           ],
           "unacceptable": [
-            "$v_{p/2}=26.5+30=56.5\\,\\text{m/s}$ east"
+            "The passenger moves 56.5 meters per second east relative to the second train."
           ]
         }
       },
@@ -309,59 +309,132 @@
     "id": "physics-1-1.4-q10",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction and identify the measured quantities. (b) Describe a procedure with repeated trials and one controlled variable. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope, noting the anomalous reading.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.82 |\n| 1.50 | 0.91 |\n\n(d) Explain what the slope means physically and give one limitation of the data.",
+    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction for how the cart's position depends on time, and identify the quantities that are measured. (b) Describe a procedure that uses the sensor and timer to collect data that test your prediction, including how you reduce the effect of variation between trials. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope. (d) Explain what the slope means physically, use it to estimate acceleration, and give one limitation of the data.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.67 |\n| 1.50 | 0.91 |",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Predicts $x\\propto t^2$ for release from rest with constant acceleration and identifies time and position.",
+        "points": 1,
+        "criterion": "(a) Predicts position is proportional to $t^2$ for release from rest at constant acceleration.",
         "scoringNotes": {
           "acceptable": [
-            "If acceleration is constant from rest, position should scale with squared elapsed time; record $t$ and $x$."
+            "If the acceleration is constant and the cart starts from rest, doubling the time should make it go four times as far, so a graph of $x$ against $t^2$ should be a straight line."
           ],
           "unacceptable": [
-            "A constant-acceleration cart should travel equal distances in equal time intervals."
+            "The cart should go the same distance every second, so position grows linearly with time."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(b) Describes releasing from the same point without a push, measuring positions at set times, and repeating with fixed cart/track.",
+        "points": 1,
+        "criterion": "(a) Identifies elapsed time as the independent variable and position as the measured quantity.",
         "scoringNotes": {
           "acceptable": [
-            "Start the cart from rest at the marked location, log sensor position at each time, repeat runs, and keep the track tilt unchanged."
+            "The times are set in advance, such as $0.50$ s and $0.75$ s, and the sensor gives the cart's position at each one."
           ],
           "unacceptable": [
-            "Change the track angle for every reading so the acceleration varies."
+            "Speed is measured at several chosen positions, so position is the variable that is changed."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Plots $x$ against $t^2$, identifies 1.25 s, 0.82 m as an anomalously high measurement, and gives an inlier-fit slope from $0.38$ to $0.42\\,\\text{m/s}^2$.",
+        "points": 1,
+        "criterion": "(b) Releases the cart from rest at the same marked position.",
         "scoringNotes": {
           "acceptable": [
-            "With the 1.25 s trial set aside, the line through the remaining $x$ versus $t^2$ readings rises about $0.40\\,\\text{m}$ per $\\text{s}^2$."
+            "The front of the cart is lined up with a tape mark and let go without a push on every run."
           ],
           "unacceptable": [
-            "The 1.25 s position confirms the trend, so the $x$ versus $t$ plot is a straight line with slope 0.40 m/s."
+            "The cart is released from a different spot each run so the data cover more positions."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Relates the slope of $x$ versus $t^2$ to $a/2$ and notes sensor timing or residual friction as limitations.",
+        "points": 1,
+        "criterion": "(b) Records several position readings at known times using the sensor and timer.",
         "scoringNotes": {
           "acceptable": [
-            "Since $x=\\frac12at^2$, the fitted slope estimates half the acceleration; sensor resolution can limit this estimate."
+            "The sensor and timer start together, and $x$ is read at $0.50$ s, $0.75$ s, $1.00$ s, and so on."
           ],
           "unacceptable": [
-            "The slope of the $x$ versus $t^2$ graph is the cart velocity."
+            "The cart is timed once over the whole track and only where it stops is recorded."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Repeats the run several times under the same setup and averages the position at each time.",
+        "scoringNotes": {
+          "acceptable": [
+            "Three runs are done, and the three positions recorded at each time are averaged before graphing."
+          ],
+          "unacceptable": [
+            "The run is repeated three times, and the run that looks smoothest is kept while the others are discarded."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Plots $x$ versus $t^2$ and checks for a linear pattern.",
+        "scoringNotes": {
+          "acceptable": [
+            "Each time is squared ($0.25$, $0.56$, $1.00$, $1.56$, $2.25\\,\\text{s}^2$) and $x$ is plotted against it; points near a straight line support constant acceleration."
+          ],
+          "unacceptable": [
+            "$x$ is plotted against $t$ and checked for a straight line."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates the best-fit slope as about $0.40\\,\\text{m/s}^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "From the first to the last point the rise is $0.80$ m over $2.0\\,\\text{s}^2$, so the slope is about $0.40\\,\\text{m/s}^2$."
+          ],
+          "unacceptable": [
+            "The slope is $(0.91-0.11)/(1.50-0.50)=0.80$, using the change in $t$ rather than in $t^2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Relates the slope to half the acceleration through $x=\\frac12at^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $x=\\frac12at^2$, the slope of $x$ against $t^2$ equals $a/2$."
+          ],
+          "unacceptable": [
+            "The slope of $x$ against $t^2$ is the cart's velocity."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies a limitation such as sensor resolution or residual friction.",
+        "scoringNotes": {
+          "acceptable": [
+            "The sensor only reads to about $\\pm0.05$ m, which is large next to the first position of $0.11$ m."
+          ],
+          "unacceptable": [
+            "The data are limited because the cart's mass was not measured."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses the measured slope to estimate $a\\approx0.80\\,\\text{m/s}^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Acceleration is twice the slope: $2(0.40)=0.80\\,\\text{m/s}^2$."
+          ],
+          "unacceptable": [
+            "The acceleration is the slope itself, about $0.40\\,\\text{m/s}^2$."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "experimental-design-analysis"
+    "frqType": "experimental-design-analysis",
+    "points": 10
   }
 ]
