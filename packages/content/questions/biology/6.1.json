@@ -329,13 +329,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Predicts the mutated template as $3'-AAGCG-5'$ and the complementary product as $5'-TTCGC-3'$, explaining antiparallel base pairing.",
+        "criterion": "(b) Predicts the complementary sequence $5'-TTCGC-3'$ from the mutated template.",
         "scoringNotes": {
           "acceptable": [
-            "Changing the template to 3'-AAGCG-5' gives a complementary strand of 5'-TTCGC-3'; each base pairs with its complement, and the strands are antiparallel."
+            "The complementary sequence is 5'-TTCGC-3'."
           ],
           "unacceptable": [
-            "The new strand is 5'-AATCG-3' because the copy has the same orientation as the template."
+            "The product is 3'-TTCGC-5'."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Explains that the product is antiparallel to the template, with the product running 5' to 3' as the template runs 3' to 5'.",
+        "scoringNotes": {
+          "acceptable": [
+            "The template runs 3' to 5', so its complementary strand runs 5' to 3' with bases paired antiparallel."
+          ],
+          "unacceptable": [
+            "The product runs 3' to 5' so both strands point in the same direction."
           ]
         }
       },
@@ -359,7 +371,7 @@
             "About half remain: DNase destroys the DNA genomes of Virus S, but the RNA genomes of Virus R are not DNA, so they stay intact."
           ],
           "unacceptable": [
-            "None remain, because DNase destroys the genomes of every virus in the mixture."
+            "About half remain, but the DNA genome of Virus R survives while Virus S RNA is degraded."
           ]
         }
       }
