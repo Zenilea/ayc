@@ -39,11 +39,17 @@ const rationaleFixture = JSON.parse(
   ),
 ) as { biology: string[]; calculus: string[]; physics: string[] };
 
-function rationaleItems(texts: string[], prefix: string): Question[] {
+function rationaleItems(
+  texts: string[],
+  prefix: string,
+  subjectPhrase?: string,
+): Question[] {
   return texts.map((rationale, index) =>
     mcq(
       `${prefix}-${index}`,
-      `Which explanation fits evidence set ${index}?`,
+      subjectPhrase
+        ? `The ${subjectPhrase} in example ${index} determines the result.`
+        : `Which explanation fits evidence set ${index}?`,
       ['The evidence supports this explanation.', 'Another possible choice.'],
       undefined,
       ['Correct: The evidence supports this answer.', rationale],
@@ -485,6 +491,7 @@ describe('round 9 quality rules', () => {
     expect(biologyFindings).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
+          message: expect.stringContaining('describes a different process'),
           questionIds: expect.arrayContaining([
             'bio-template-1',
             'bio-template-2',
@@ -493,15 +500,50 @@ describe('round 9 quality rules', () => {
       ]),
     );
 
-    for (const [course, phrases] of [
-      ['calculus-bc', rationaleFixture.calculus],
-      ['physics-1', rationaleFixture.physics],
+    for (const [course, phrases, subjectPhrase] of [
+      ['calculus-bc', rationaleFixture.calculus, 'rate of change'],
+      ['physics-1', rationaleFixture.physics, 'net force on the cart'],
     ] as const) {
       expect(
-        checkMcqFrameQuality(course, rationaleItems(phrases, course)).filter(
-          (finding) => finding.rule === 'rationale-phrase-frame',
-        ),
+        checkMcqFrameQuality(
+          course,
+          rationaleItems(phrases, course, subjectPhrase),
+        ).filter((finding) => finding.rule === 'rationale-phrase-frame'),
       ).toHaveLength(0);
     }
+  });
+
+  it('exempts a repeated phrase when each item names that subject', () => {
+    const questions = Array.from({ length: 11 }, (_, index) =>
+      mcq(
+        `center-mass-${index}`,
+        index % 2 === 0
+          ? `Where is the center of mass in example ${index}?`
+          : `Which motion follows from this setup ${index}?`,
+        ['The evidence supports this answer.', 'Another possible choice.'],
+        index % 2 === 0 ? undefined : `center-mass-stimulus-${index}`,
+        [
+          'Correct: The system follows the stated conservation rule.',
+          'Not quite: The center of mass.',
+        ],
+      ),
+    );
+    const stimuli = questions.flatMap((question, index) =>
+      question.stimulusId
+        ? [
+            {
+              id: question.stimulusId,
+              title: `Motion setup ${index}`,
+              body: 'The center of mass starts at rest before the interaction.',
+            },
+          ]
+        : [],
+    );
+
+    expect(
+      checkMcqFrameQuality('physics-1', questions, stimuli).filter(
+        (finding) => finding.rule === 'rationale-phrase-frame',
+      ),
+    ).toEqual([]);
   });
 });

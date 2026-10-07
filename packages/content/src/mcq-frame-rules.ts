@@ -4,7 +4,7 @@ import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
 import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
-import type { Question } from './schema';
+import type { Question, Stimulus } from './schema';
 
 type RationaleDocument = { id: string; questionId: string; text: string };
 
@@ -20,6 +20,23 @@ const MATH_OPTION_TOKENS = new Set([
   'sin',
   'sqrt',
   'tan',
+]);
+
+const PHRASE_FUNCTION_WORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'at',
+  'by',
+  'for',
+  'from',
+  'in',
+  'of',
+  'on',
+  'or',
+  'the',
+  'to',
+  'with',
 ]);
 
 function rationaleDocuments(questions: Question[]): RationaleDocument[] {
@@ -311,13 +328,16 @@ function wordWindows(tokens: string[], width: number): string[] {
 
 function phraseMatches(
   documents: RationaleDocument[],
+  subjectWords: Map<string, Set<string>>,
 ): Map<string, Set<string>> {
   const matches = new Map<string, Set<string>>();
   const width = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.words;
   for (const document of documents) {
     const phrases = new Set(
-      wordWindows(contentWordTokens(document.text), width).filter((phrase) =>
-        isReusableRationaleFrame(phrase),
+      wordWindows(contentWordTokens(document.text), width).filter(
+        (phrase) =>
+          isReusableRationaleFrame(phrase) &&
+          !namesItemSubject(phrase, document.questionId, subjectWords),
       ),
     );
     for (const phrase of phrases) {
@@ -330,15 +350,25 @@ function phraseMatches(
   return matches;
 }
 
+function namesItemSubject(
+  phrase: string,
+  questionId: string,
+  subjectWords: Map<string, Set<string>>,
+): boolean {
+  const contentWords = phrase
+    .split(' ')
+    .filter(
+      (word) => isRealContentWord(word, 2) && !PHRASE_FUNCTION_WORDS.has(word),
+    );
+  const itemWords = subjectWords.get(questionId);
+  return (
+    contentWords.length > 0 &&
+    contentWords.every((word) => itemWords?.has(word) === true)
+  );
+}
+
 function isReusableRationaleFrame(phrase: string): boolean {
   const tokens = phrase.split(' ');
-  const domainPairs = [
-    ['rate', 'change'],
-    ['chain', 'rule'],
-    ['net', 'force'],
-  ];
-  if (domainPairs.some((pair) => pair.every((token) => tokens.includes(token))))
-    return false;
   return (
     tokens.filter((token) => isRealContentWord(token, 2)).length >=
     CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumRealWords
@@ -348,6 +378,7 @@ function isReusableRationaleFrame(phrase: string): boolean {
 function rationalePhraseFindings(
   course: string,
   questions: Question[],
+  stimuli: Stimulus[],
 ): ContentQualityFinding[] {
   const documents = mcqs(questions).flatMap((question) =>
     question.options
@@ -358,22 +389,14 @@ function rationalePhraseFindings(
         text: option.rationale.replace(/^(?:correct|not quite):\s*/iu, ''),
       })),
   );
-  const rationaleMatches = phraseMatches(documents);
-  const stemDocuments = mcqs(questions).map((question) => ({
-    id: question.id,
-    text: question.stem,
-  }));
-  const stemMatches = phraseMatches(
-    stemDocuments.map((document) => ({
-      ...document,
-      questionId: document.id,
-    })),
+  const rationaleMatches = phraseMatches(
+    documents,
+    itemSubjectWords(questions, stimuli),
   );
   const minimum = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumQuestions;
   return [...rationaleMatches].flatMap(([phrase, rationaleIds]) => {
-    const stemIds = stemMatches.get(phrase) ?? new Set();
     const ids = [...rationaleIds].sort();
-    return ids.length >= minimum && stemIds.size < minimum
+    return ids.length >= minimum
       ? [
           {
             rule: 'rationale-phrase-frame' as const,
@@ -387,13 +410,37 @@ function rationalePhraseFindings(
   });
 }
 
+function itemSubjectWords(
+  questions: Question[],
+  stimuli: Stimulus[],
+): Map<string, Set<string>> {
+  const stimuliById = new Map(
+    stimuli.map((stimulus) => [stimulus.id, stimulus]),
+  );
+  return new Map(
+    mcqs(questions).map((question) => {
+      const stimulus = question.stimulusId
+        ? stimuliById.get(question.stimulusId)
+        : undefined;
+      const text = [question.stem, stimulus?.title, stimulus?.body]
+        .filter((part): part is string => Boolean(part))
+        .join(' ');
+      const words = contentWordTokens(text).filter((word) =>
+        isRealContentWord(word, 2),
+      );
+      return [question.id, new Set(words)];
+    }),
+  );
+}
+
 export function checkMcqFrameQuality(
   course: string,
   questions: Question[],
+  stimuli: Stimulus[] = [],
 ): ContentQualityFinding[] {
   return [
     ...optionSetSkeletonFindings(course, questions),
     ...rationaleSkeletonFindings(course, questions),
-    ...rationalePhraseFindings(course, questions),
+    ...rationalePhraseFindings(course, questions, stimuli),
   ];
 }
