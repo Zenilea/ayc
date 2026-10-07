@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$5$",
-        "rationale": "Not quite: This adds 2 to the input 3 rather than evaluating the reduced rule at the target input 2."
+        "rationale": "Not quite: This evaluates the reduced rule $x+2$ at $x=3$ instead of at the target input 2."
       },
       {
         "key": "C",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: Substituting $x=-1$ into the reduced rule gives $-1+2=1$, not 2."
+        "rationale": "Not quite: This keeps only the constant term of the reduced rule $x+2$; at $x=-1$ the rule gives $-1+2=1$."
       },
       {
         "key": "C",
@@ -227,26 +227,26 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which choice makes $p$ continuous at $x=3$?",
+    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which statement about making $p$ continuous at $x=3$ is correct?",
     "options": [
       {
         "key": "A",
-        "text": "Assigning $k=8$ still leaves a jump.",
-        "rationale": "Not quite: The left limit is 8 but the right limit is 9, so assigning 8 leaves the right side unmatched."
+        "text": "Setting $k=8$ makes $p$ continuous at 3 because it matches the left-hand limit.",
+        "rationale": "Not quite: The left limit is 8, but the right limit is 9, so $k=8$ still leaves a jump on the right."
       },
       {
         "key": "B",
-        "text": "Assigning $k=9$ still leaves a jump.",
-        "rationale": "Not quite: The right limit is 9 but the left limit is 8, so assigning 9 leaves the left side unmatched."
+        "text": "Setting $k=9$ makes $p$ continuous at 3 because it matches the right-hand limit.",
+        "rationale": "Not quite: The right limit is 9, but the left limit is 8, so $k=9$ still leaves a jump on the left."
       },
       {
         "key": "C",
-        "text": "Assigning $k=8.5$ misses both side limits.",
-        "rationale": "Not quite: The midpoint 8.5 matches neither one-sided limit, so it cannot make the function continuous."
+        "text": "Setting $k=8.5$ makes $p$ continuous at 3 because it lies between the one-sided limits.",
+        "rationale": "Not quite: The midpoint 8.5 matches neither one-sided limit, so a jump remains on both sides."
       },
       {
         "key": "D",
-        "text": "No assignment of $k$ removes this jump.",
+        "text": "No value of $k$ makes $p$ continuous at 3 because the one-sided limits differ.",
         "rationale": "Correct: The one-sided limits are $3^2-1=8$ and $2(3)+3=9$; since they differ, no point value can make the function continuous."
       }
     ],

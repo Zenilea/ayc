@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "Left limit 9; right limit 9; value $S(4)=8$",
-        "rationale": "Not quite: This omits the added 1 from the left rule when assigning its limiting value, which is 9."
+        "text": "Left limit 9; right limit 9; $S(4)$ is undefined",
+        "rationale": "Not quite: The condition $t\\ge4$ includes $t=4$, so the right rule defines $S(4)=4+5=9$; the join is not a missing point."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "A jump is present between the two side limits.",
-        "rationale": "Not quite: The left and right readings approach the same finite value, so they do not form a jump."
+        "text": "Because the denominator is zero at $x=2$, $S$ has no limit there and is discontinuous.",
+        "rationale": "Not quite: A zero denominator in the original quotient does not prevent a limit; canceling $x-2$ leaves $x+2$, which approaches 4."
       },
       {
         "key": "B",
-        "text": "The assigned output equals the two-sided limit.",
-        "rationale": "Correct: Factoring and canceling gives nearby outputs approaching 4, which matches the assigned value 4."
+        "text": "$S$ is continuous at $x=2$ because $S(2)$ matches the value the outputs approach.",
+        "rationale": "Correct: Factoring and canceling gives nearby outputs $x+2$ approaching 4, which matches the assigned value $S(2)=4$."
       },
       {
         "key": "C",
-        "text": "An infinite limit is present near the target.",
-        "rationale": "Not quite: Cancellation gives the finite nearby rule $x+2$, so the output does not become unbounded."
+        "text": "Because the numerator is zero at $x=2$, $S$ approaches 0 there and is discontinuous.",
+        "rationale": "Not quite: Substituting 2 into only the numerator ignores the denominator; the limit of $x+2$ is 4, not 0."
       },
       {
         "key": "D",
-        "text": "A removable hole is present despite the assigned value.",
-        "rationale": "Not quite: The assigned value fills the hole because it equals the limit of the nearby rule."
+        "text": "$S$ approaches 2 near $x=2$, so the assigned value leaves it discontinuous.",
+        "rationale": "Not quite: Canceling $x-2$ leaves $x+2$, not $x-2$ or $x$; its limit at 2 is 4, which equals the assigned value."
       }
     ],
     "answer": "B",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The limit is undefined because the original quotient has denominator zero at 3.",
-        "rationale": "Not quite: Factoring gives $(x-3)(x+3)/(x-3)=x+3$ for nearby $x$, so the limit exists."
+        "text": "Because the denominator is zero at 3, $R$ has no limit there and is discontinuous.",
+        "rationale": "Not quite: Factoring gives $(x-3)(x+3)/(x-3)=x+3$ for nearby $x$, so the limit exists and equals 6."
       },
       {
         "key": "B",
-        "text": "The limit is 6, but the assigned value 6 does not establish continuity.",
-        "rationale": "Not quite: This assumes the denominator being zero in the uncanceled expression leaves a hole, even though the assigned value fills it."
+        "text": "$R$ approaches 6 near $x=3$, yet it is discontinuous because the quotient is undefined at 3.",
+        "rationale": "Not quite: $R(3)$ is assigned separately as 6, so the value exists and equals the limit; the undefined quotient does not matter."
       },
       {
         "key": "C",
-        "text": "The limit and assigned value are both 6, so continuity holds.",
-        "rationale": "Correct: For $x\\nee3$, cancellation leaves $x+3$, which approaches 6 at 3; this equals the assigned value $R(3)=6$."
+        "text": "$R$ approaches 6 near $x=3$ and $R(3)=6$, so $R$ is continuous at 3.",
+        "rationale": "Correct: For $x\\ne3$, cancellation leaves $x+3$, which approaches 6 at 3; this equals the assigned value $R(3)=6$."
       },
       {
         "key": "D",
-        "text": "The limit is 9, so it differs from the assigned value 6.",
-        "rationale": "Not quite: The limit is found by evaluating the remaining factor $x+3$ at the target 3, giving 6 rather than 9."
+        "text": "$R$ approaches 9 near $x=3$, which differs from $R(3)=6$, so $R$ is discontinuous.",
+        "rationale": "Not quite: The value 9 is $3^2$, found by substituting 3 into only part of the expression; the limit of $x+3$ at 3 is 6."
       }
     ],
     "answer": "C",

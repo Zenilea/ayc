@@ -317,7 +317,7 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both expressions by constant multiples of $x^2$. (b) Find the limits of these outer bounds as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain why the trigonometric oscillation does not change that limit.",
+    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both expressions by constant multiples of $x^2$. (b) Find the limits of these outer bounds as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain whether the squeeze theorem tells you the value of $r(0)$.",
     "rubric": [
       {
         "points": 1,
@@ -327,7 +327,7 @@
             "Since each squared trig factor is between 0 and 1, the lower expression lies between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$."
           ],
           "unacceptable": [
-            "The upper multiplier stays between 1 and 2, so I use $x^2$ as the lower expression."
+            "Since $\\sin^2$ and $\\cos^2$ are at most 1, both outer expressions are bounded by $x^2$ in absolute value."
           ]
         }
       },
@@ -357,13 +357,13 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that the bounded trigonometric factors are multiplied by $x^2$, which shrinks to zero.",
+        "criterion": "Explains that the squeeze theorem gives only the limit as $x\\to0$ and does not determine $r(0)$, because the bounds hold only for $x\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "Although the sine and cosine terms oscillate, their factors stay bounded while $x^2$ tends to zero."
+            "No. The bounds are only given for $x\\ne0$ and a limit describes nearby values, so $r(0)$ could be anything or undefined."
           ],
           "unacceptable": [
-            "The oscillation prevents the residual from having a limit."
+            "Yes, since the limit is 0, the residual at 0 must also be 0."
           ]
         }
       }
