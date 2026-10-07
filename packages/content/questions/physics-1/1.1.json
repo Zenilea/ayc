@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$17,\\text{N}$ at $45^\\circ$ north of east",
-        "rationale": "Adding the force magnitudes gives 17 N, and averaging the perpendicular directions gives 45°."
+        "text": "$17\\,\\text{N}$ at $45^\\circ$ north of east",
+        "rationale": "Not quite: Adding magnitudes gives 17 N, while averaging the directions does not account for the perpendicular components."
       },
       {
         "key": "B",
-        "text": "$13,\\text{N}$ at $67^\\circ$ north of east",
-        "rationale": "The perpendicular components give $\\sqrt{5.0^2+12^2}=13$ N, with direction $\\tan^{-1}(12/5.0)=67^\\circ$ north of east."
+        "text": "$13\\,\\text{N}$ at $67^\\circ$ north of east",
+        "rationale": "Correct: The magnitude is $\\sqrt{5.0^2+12^2}=13$ N and the direction is $\\tan^{-1}(12/5.0)=67^\\circ$ north of east."
       },
       {
         "key": "C",
-        "text": "$7.0,\\text{N}$ at $67^\\circ$ north of east",
-        "rationale": "Subtracting the component magnitudes gives 7.0 N, while the direction comes from their ratio."
+        "text": "$7.0\\,\\text{N}$ at $67^\\circ$ north of east",
+        "rationale": "Not quite: Subtracting the perpendicular magnitudes gives 7.0 N, but perpendicular components combine by the Pythagorean theorem."
       },
       {
         "key": "D",
-        "text": "$13,\\text{N}$ at $67^\\circ$ south of east",
-        "rationale": "The magnitude is correct, but treating the northward component as negative reverses the vertical direction."
+        "text": "$13\\,\\text{N}$ at $67^\\circ$ south of east",
+        "rationale": "Not quite: The magnitude is right, but assigning the northward component a negative sign reverses the direction."
       }
     ],
     "answer": "B",
@@ -65,27 +65,27 @@
     "id": "physics-1-1.1-q03",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A car travels along a road that curves to the left. At one instant its speedometer reads 18 m/s. Which additional measurement would specify the car’s instantaneous velocity at that moment?",
+    "stem": "A car rounds a left-hand curve while its speedometer reads 18 m/s. Which additional observation is needed to specify its instantaneous velocity?",
     "options": [
       {
         "key": "A",
-        "text": "The car’s mass, because mass is needed to calculate momentum.",
-        "rationale": "Mass would be needed for momentum, but it does not give the direction of this car’s motion."
+        "text": "The car’s mass, because momentum depends on mass and velocity.",
+        "rationale": "Not quite: Mass would be needed to calculate momentum, but it does not specify the direction of the car’s motion."
       },
       {
         "key": "B",
-        "text": "The distance traveled during the next second, because that gives its direction.",
-        "rationale": "A distance gives a magnitude and does not show whether the car is moving left or right along the curve."
+        "text": "Its distance traveled in the next second, because path length gives its direction.",
+        "rationale": "Not quite: A path length gives a distance, while velocity direction is tangent to the path at the instant considered."
       },
       {
         "key": "C",
-        "text": "The direction in which the car is moving at that instant, because velocity includes direction.",
-        "rationale": "The speedometer supplies the magnitude; pairing it with the instantaneous direction specifies the velocity."
+        "text": "Its direction of motion at that instant, paired with the speed reading.",
+        "rationale": "Correct: The speedometer gives the magnitude, and the tangent direction at that instant completes the velocity."
       },
       {
         "key": "D",
-        "text": "The car’s acceleration, because acceleration and velocity point in the same direction.",
-        "rationale": "During a turn, acceleration can point toward the inside of the curve rather than along the instantaneous velocity."
+        "text": "Its acceleration, because acceleration points along the velocity on a curve.",
+        "rationale": "Not quite: For a curve, acceleration can point toward the curve’s center while velocity points along the tangent."
       }
     ],
     "answer": "C",
@@ -96,27 +96,27 @@
     "id": "physics-1-1.1-q04",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "On a field diagram, a 20 N force is represented by a 4.0 cm arrow. An engineer uses the same scale to draw a 30 N force in the same direction. Which statement gives the length of the new arrow?",
+    "stem": "A field diagram uses a 4.0 cm arrow for a 20 N force. An engineer draws a 30 N force to the same scale. How long should the new arrow be?",
     "options": [
       {
         "key": "A",
-        "text": "A 5.0 cm arrow represents the force.",
-        "rationale": "Adding 1.0 cm to the first arrow confuses a fixed length change with the scale ratio."
+        "text": "The new arrow is 5.0 cm long.",
+        "rationale": "Not quite: Adding the 10 N increase as 1.0 cm ignores that the scale is 0.20 cm/N."
       },
       {
         "key": "B",
-        "text": "An 8.0 cm arrow represents the force.",
-        "rationale": "An 8.0 cm arrow is twice as long and would represent 40 N on this scale."
+        "text": "The new arrow is 8.0 cm long.",
+        "rationale": "Not quite: Doubling the original arrow would represent 40 N, not 30 N."
       },
       {
         "key": "C",
-        "text": "A 4.0 cm arrow represents the force.",
-        "rationale": "Keeping the original arrow length would represent 20 N, not the larger force."
+        "text": "The new arrow is 4.0 cm long.",
+        "rationale": "Not quite: Keeping the original arrow length would still represent 20 N."
       },
       {
         "key": "D",
-        "text": "A 6.0 cm arrow represents the force.",
-        "rationale": "The scale is $4.0/20=0.20$ cm/N, so $30(0.20)=6.0$ cm."
+        "text": "The new arrow is 6.0 cm long.",
+        "rationale": "Correct: The scale is $4.0/20=0.20$ cm/N, so $30(0.20)=6.0$ cm."
       }
     ],
     "answer": "D",
@@ -127,30 +127,30 @@
     "id": "physics-1-1.1-q05",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "Take east as positive. A robot moves 6 m east along a straight track, then 4 m west. What is its net displacement?",
+    "stem": "Take east as positive. A robot moves 6 m east, 4 m west, and then 3 m north. What are the magnitude and direction of its net displacement?",
     "options": [
       {
         "key": "A",
-        "text": "$+2\\,\\text{m}$, or 2 m east",
-        "rationale": "The signed displacements add: $+6+(-4)=+2$ m, so the final position is east of the start."
+        "text": "$13\\,\\text{m}$ at $23^\\circ$ north of east",
+        "rationale": "Not quite: Adding all three path lengths gives 13 m, which is distance rather than a vector displacement."
       },
       {
         "key": "B",
-        "text": "$+10\\,\\text{m}$, or 10 m east",
-        "rationale": "Adding the distances without their directions gives 10 m, which is the total distance rather than displacement."
+        "text": "$3.6\\,\\text{m}$ at $56^\\circ$ north of east",
+        "rationale": "Correct: The signed east component is $6-4=2$ m and the north component is 3 m, so the resultant is 3.6 m at $\\tan^{-1}(3/2)=56^\\circ$ north of east."
       },
       {
         "key": "C",
-        "text": "$-2\\,\\text{m}$, or 2 m west",
-        "rationale": "This subtraction puts the smaller westward leg first, reversing the sign of the net displacement."
+        "text": "$3.6\\,\\text{m}$ at $34^\\circ$ north of east",
+        "rationale": "Not quite: The correct components give 3.6 m, but the direction is $\\tan^{-1}(3/2)=56^\\circ$, not 34 degrees."
       },
       {
         "key": "D",
-        "text": "$+24\\,\\text{m}$, or 24 m east",
-        "rationale": "Multiplying the two leg lengths does not combine displacements and gives the wrong units."
+        "text": "$7.0\\,\\text{m}$ at $31^\\circ$ south of east",
+        "rationale": "Not quite: Treating the westward segment as eastward gives a 10 m east component, so this direction and magnitude do not follow."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -225,22 +225,22 @@
       {
         "key": "A",
         "text": "42 N",
-        "rationale": "Adding 30 N and 12 N treats the measured net force as another rightward force instead of the result."
+        "rationale": "Not quite: Adding 30 N and 12 N treats the measured net force as another rightward force instead of the result."
       },
       {
         "key": "B",
         "text": "12 N",
-        "rationale": "The sensor reading is the net force, not the magnitude of the opposing cable force."
+        "rationale": "Not quite: The sensor reading is the net force, not the magnitude of the opposing cable force."
       },
       {
         "key": "C",
         "text": "30 N",
-        "rationale": "Equal opposing cable forces would produce zero net force, not the measured 12 N rightward."
+        "rationale": "Not quite: Equal opposing cable forces would produce zero net force, not the measured 12 N rightward."
       },
       {
         "key": "D",
         "text": "18 N",
-        "rationale": "Taking right as positive gives $30-F=12$, so the leftward force has magnitude 18 N."
+        "rationale": "Correct: Taking right as positive gives $30-F=12$, so the leftward force has magnitude 18 N."
       }
     ],
     "answer": "D",
@@ -313,51 +313,51 @@
     "rubric": [
       {
         "points": 1,
+        "criterion": "(a) Gives speeds 3.0 m/s and 5.0 m/s and distinguishes scalar speed from vector velocity.",
         "scoringNotes": {
           "acceptable": [
-            "A has speed 3.0 m/s without a direction; B has speed 5.0 m/s, while velocity includes each direction."
+            "A’s speed is 3.0 m/s and B’s is 5.0 m/s; velocity includes a direction. This includes direction in velocity, not speed."
           ],
           "unacceptable": [
-            "Cart B has a speed of 5.0 m/s to the left."
+            "A’s speed is 3.0 m/s east and B’s speed is 5.0 m/s west. Speed has no direction."
           ]
-        },
-        "criterion": "(a) Identifies velocities as vectors and speeds as scalars; gives speeds 3.0 m/s and 5.0 m/s."
+        }
       },
       {
         "points": 1,
+        "criterion": "(b) Describes A’s arrow to the right and B’s arrow to the left, with B’s arrow 5/3 as long.",
         "scoringNotes": {
           "acceptable": [
-            "A points right; B points left, and B’s arrow is five-thirds as long."
+            "Draw A rightward and B leftward; B’s arrow is about 1.67 times as long."
           ],
           "unacceptable": [
-            "Both arrows point right and have equal lengths."
+            "Draw both arrows rightward, with B’s arrow shorter."
           ]
-        },
-        "criterion": "(b) Describes A’s velocity arrow pointing right and B’s pointing left, with B’s arrow 5/3 as long as A’s."
+        }
       },
       {
         "points": 1,
+        "criterion": "(c) Computes B’s change in velocity as $-3.0\\,\\text{m/s}$.",
         "scoringNotes": {
           "acceptable": [
-            "B’s velocity change is 3.0 m/s toward the left."
+            "$-8.0-(-5.0)=-3.0$ m/s."
           ],
           "unacceptable": [
-            "B’s velocity change is 13.0 m/s toward the left."
+            "$-8.0-(-5.0)=+3.0$ m/s."
           ]
-        },
-        "criterion": "(c) Computes $\\Delta v$ = -8.0 - (-5.0) = -3.0 m/s."
+        }
       },
       {
         "points": 1,
+        "criterion": "(c) Interprets the negative change as leftward, in the direction B is moving.",
         "scoringNotes": {
           "acceptable": [
-            "The negative change points left, matching B’s direction as its speed increases."
+            "The negative sign means the change is leftward, so B is speeding up to the left."
           ],
           "unacceptable": [
-            "A negative velocity means that B is slowing down."
+            "A negative velocity means B is slowing down."
           ]
-        },
-        "criterion": "(c) Explains the negative sign means the change in velocity points left, the same direction as B's motion, consistent with speeding up."
+        }
       }
     ],
     "difficulty": 3,
@@ -367,30 +367,30 @@
     "id": "physics-1-1.1-q11",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A motion sensor records a cart’s position at several times. Which procedure would best reduce the effect of random variation when estimating the position-time trend?",
+    "stem": "A motion sensor records a cart’s position at several times. The cart is released from rest and may accelerate. Which procedure best reduces random variation in the estimated position-time trend?",
     "options": [
       {
         "key": "A",
-        "text": "Calibrate the sensor before every run and apply one fixed correction.",
-        "rationale": "A fixed calibration correction can reduce systematic offset, but repeating it does not average random variation."
+        "text": "Repeat the same run and average independent readings at each time.",
+        "rationale": "Correct: Averaging repeated readings at matching times reduces random scatter while preserving a trend that may curve."
       },
       {
         "key": "B",
-        "text": "Repeat measurements at the same times and average independent readings.",
-        "rationale": "Independent repeats at each time reduce the effect of random scatter in the fitted trend."
+        "text": "Calibrate the sensor before each run and use the calibration to correct a fixed offset.",
+        "rationale": "Not quite: Calibration can address a systematic offset, but repeated calibration does not average random variation."
       },
       {
         "key": "C",
-        "text": "Use only readings from the beginning and end of the run.",
-        "rationale": "Using two endpoints discards intermediate information and leaves both readings’ random variation in the estimate."
+        "text": "Take one reading near the start and one near the end and fit a line through them.",
+        "rationale": "Not quite: Endpoint-only sampling discards information about curvature and retains the random error in both readings."
       },
       {
         "key": "D",
-        "text": "Shift the position origin before each run and combine the readings.",
-        "rationale": "Changing the origin between runs adds a run-to-run offset rather than reducing random variation."
+        "text": "Choose a different position origin for each run and average the reported coordinates.",
+        "rationale": "Not quite: Changing origins introduces a run-dependent shift, so the coordinate readings cannot be averaged directly."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s15"
@@ -404,22 +404,22 @@
       {
         "key": "A",
         "text": "$0.75\\,\\text{m/s}$",
-        "rationale": "Dividing the final position by the previous timestamp, 4.0 s, gives about 0.75 m/s instead of using the 5.0 s elapsed time."
+        "rationale": "Not quite: Dividing 3.01 m by 4.0 s, a time that is not the elapsed interval, gives about 0.75 m/s."
       },
       {
         "key": "B",
         "text": "$3.01\\,\\text{m/s}$",
-        "rationale": "Dividing the final position by 1.0 s ignores that the cart took 5.0 s to reach that position."
+        "rationale": "Not quite: Dividing the displacement by 1.0 s ignores that the cart took 5.0 s."
       },
       {
         "key": "C",
         "text": "$0.60\\,\\text{m/s}$",
-        "rationale": "The displacement is $3.01-0.00=3.01$ m over 5.0 s, which is about 0.60 m/s."
+        "rationale": "Correct: The displacement is 3.01 m over 5.0 s, so the average velocity is $3.01/5.0=0.602$, or 0.60 m/s."
       },
       {
         "key": "D",
         "text": "$1.50\\,\\text{m/s}$",
-        "rationale": "Using half the total time as the elapsed interval doubles the average velocity."
+        "rationale": "Not quite: Dividing 3.01 m by half the elapsed time, 2.0 s, gives 1.50 m/s; the average uses the full 5.0 s interval."
       }
     ],
     "answer": "C",
@@ -436,22 +436,22 @@
       {
         "key": "A",
         "text": "$2.40\\,\\text{m}$",
-        "rationale": "This uses the measured position at 4.0 s and stops the prediction half a second early."
+        "rationale": "Not quite: This uses the measured position at 4.0 s and stops the prediction half a second early."
       },
       {
         "key": "B",
         "text": "$3.01\\,\\text{m}$",
-        "rationale": "This uses the measured position at 5.0 s, which is later than the requested time."
+        "rationale": "Not quite: This uses the measured position at 5.0 s, which is later than the requested time."
       },
       {
         "key": "C",
         "text": "$2.80\\,\\text{m}$",
-        "rationale": "Using the last 1.0 s change, $3.01-2.39=0.62$ m, as if that rate held throughout gives $0.62(4.5)=2.79$ m, about 2.80 m."
+        "rationale": "Not quite: Using the last 1.0 s change, $3.01-2.39=0.62$ m, as if that rate held throughout gives $0.62(4.5)=2.79$ m, about 2.80 m."
       },
       {
         "key": "D",
         "text": "$2.70\\,\\text{m}$",
-        "rationale": "At 0.60 m/s for 4.5 s, the predicted displacement is $0.60(4.5)=2.70$ m."
+        "rationale": "Correct: At 0.60 m/s for 4.5 s, the predicted displacement is $0.60(4.5)=2.70$ m."
       }
     ],
     "answer": "D",
@@ -463,27 +463,27 @@
     "id": "physics-1-1.1-q14",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A position sensor is found to report every position 0.10 m too high. After correcting both endpoint readings, a cart’s position changes from 0.00 m at 0 s to 3.01 m at 5.0 s. What average velocity do the corrected readings give?",
+    "stem": "A position sensor reports every position 0.10 m too high. Before correction, the cart is recorded at 0.10 m at t=0 s and 3.11 m at t=5.0 s. What average velocity do the corrected readings give?",
     "options": [
       {
         "key": "A",
         "text": "$0.60\\,\\text{m/s}$",
-        "rationale": "Subtracting the same 0.10 m offset from both endpoints leaves their 3.01 m difference unchanged; $3.01/5.0=0.602$ m/s."
+        "rationale": "Correct: Subtracting the same 0.10 m offset from both endpoints leaves their 3.01 m difference unchanged; $3.01/5.0=0.602$ m/s."
       },
       {
         "key": "B",
         "text": "$0.62\\,\\text{m/s}$",
-        "rationale": "This subtracts the offset from the initial reading but leaves it in the final reading, changing the difference by 0.10 m."
+        "rationale": "Not quite: This subtracts the offset from the initial reading but leaves it in the final reading, changing the difference by 0.10 m."
       },
       {
         "key": "C",
         "text": "$0.02\\,\\text{m/s}$",
-        "rationale": "This uses only the 0.10 m correction over 5.0 s and omits the cart’s measured displacement."
+        "rationale": "Not quite: This uses only the 0.10 m correction over 5.0 s and omits the cart’s measured displacement."
       },
       {
         "key": "D",
         "text": "$3.01\\,\\text{m/s}$",
-        "rationale": "This divides the displacement by 1.0 s rather than the 5.0 s elapsed time."
+        "rationale": "Not quite: This divides the displacement by 1.0 s rather than the 5.0 s elapsed time."
       }
     ],
     "answer": "A",
@@ -495,27 +495,27 @@
     "id": "physics-1-1.1-q15",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A cart’s position-time measurements appear nearly linear, with one point 0.04 m above the neighboring trend and an uncertainty of $\\pm0.05$ m. What is the best next step before rejecting a constant-velocity model?",
+    "stem": "A cart’s position readings follow an almost straight trend. One reading is 0.04 m above the trend, and the sensor uncertainty is ±0.05 m. Which model evaluation is best supported?",
     "options": [
       {
         "key": "A",
-        "text": "Fit a line to all readings and compare the residuals with the stated uncertainty.",
-        "rationale": "A residual smaller than the measurement uncertainty is not by itself strong evidence against the linear model."
+        "text": "Retain a constant-velocity model unless residuals show a pattern larger than the uncertainty.",
+        "rationale": "Correct: A 0.04 m residual is within the stated ±0.05 m uncertainty; residuals across the run should be checked for a systematic pattern."
       },
       {
         "key": "B",
-        "text": "Remove every reading collected after the elevated point.",
-        "rationale": "Later readings still provide evidence about the trend, so one small residual does not justify removing them."
+        "text": "Exclude the later measurements and estimate the trend from the earlier readings.",
+        "rationale": "Not quite: Removing later readings because one point is high would bias the estimate and discard useful evidence."
       },
       {
         "key": "C",
-        "text": "Conclude the cart stopped when it passed the elevated point.",
-        "rationale": "A position above the trend does not show that the cart stopped, especially when later positions continue to change."
+        "text": "Add a stopping interval at the high reading before fitting the remaining points.",
+        "rationale": "Not quite: One position offset within uncertainty does not indicate that the cart stopped."
       },
       {
         "key": "D",
-        "text": "Replace the linear model with an exponential model.",
-        "rationale": "A single small deviation within uncertainty does not establish the systematic curvature an exponential model predicts."
+        "text": "Replace the linear model with a quadratic model because one point is above the trend.",
+        "rationale": "Not quite: A curve should be supported by a systematic pattern in residuals, not a single deviation within uncertainty."
       }
     ],
     "answer": "A",
