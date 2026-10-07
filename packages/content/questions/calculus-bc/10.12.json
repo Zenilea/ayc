@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$|R_2|\\le(0.4)^2/2$.",
-        "rationale": "Not quite: A degree-two term estimates the polynomial itself; a remainder bound must use the next derivative and a third power of distance."
+        "rationale": "Not quite: The degree-2 model has a third-order remainder, so the error uses the next derivative and a third power, not the quadratic term itself."
       },
       {
         "key": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.12-q06",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A degree-3 model for $\\ln x$ is centered at $x=1$. If $|f^{(4)}(t)|\\le6$ on $[1,1.05]$, which expression bounds the model error at $x=1.05$?",
+    "stem": "A sensor calibration uses the degree-3 Taylor polynomial for $f(x)=\\ln x$ centered at 1 to estimate $\\ln(1.05)$. What Lagrange expression bounds the error on $[1,1.05]$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.12-q08",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A degree-2 model for $e^x$ is centered at 0. On $[-0.2,0]$, the third derivative has maximum magnitude 1. Which Lagrange expression gives a valid error bound at $x=-0.2$?",
+    "stem": "For the degree-2 Maclaurin model of $e^x$ on $[-0.2,0]$, the maximum third-derivative magnitude is 1. What bound results from the Lagrange remainder formula at $x=-0.2$?",
     "options": [
       {
         "key": "A",
@@ -305,7 +305,7 @@
             "Substituting $M=e^{0.1}$ gives about $0.000184$."
           ],
           "unacceptable": [
-            "Using $M=1$ gives approximately $0.000142$."
+            "Using $M=1$ gives $(0.1)^3/6\\approx0.000167$."
           ]
         }
       }
@@ -317,7 +317,7 @@
     "id": "calculus-bc-10.12-q10",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "A control system approximates its cosine response near zero with a cubic Taylor model. (a) Give the degree-3 Maclaurin polynomial for $f(x)=\\cos x$. (b) If $|f^{(4)}(x)|\\le1$ on $[0,0.3]$, give a Lagrange error bound at $x=0.3$. (c) Explain why the fourth derivative determines the remainder.",
+    "stem": "A control system approximates $f(x)=\\cos x$ near zero with a cubic Taylor model. (a) Give the degree-3 Maclaurin polynomial. (b) Determine the maximum magnitude of the fourth derivative on $[0,0.3]$ and use a Lagrange bound at $x=0.3$. (c) Explain why the fourth derivative determines the remainder.",
     "rubric": [
       {
         "points": 1,
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses the supplied maximum derivative magnitude $M=1$.",
+        "criterion": "(b) Determines $M=1$ because $|f^{(4)}(x)|=|\\cos x|\\le1$ on $[0,0.3]$.",
         "scoringNotes": {
           "acceptable": [
-            "The stated fourth-derivative bound supplies $M=1$."
+            "The fourth derivative is $\\cos x$, whose magnitude has maximum 1 on this interval."
           ],
           "unacceptable": [
-            "The maximum derivative magnitude is 1/2."
+            "The maximum magnitude is $1/2$, the quadratic coefficient."
           ]
         }
       },

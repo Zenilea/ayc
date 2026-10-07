@@ -269,7 +269,7 @@
             "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "The calculation gives $d(x^n)/dx=x^n$."
+            "Differentiating $x^n$ leaves $x^n$ because the exponent stays unchanged."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Setting $m=n-1$ gives coefficients $m+1$, hence $1+2x+3x^2+\\cdots$."
           ],
           "unacceptable": [
-            "The reindexed series begins with $x$."
+            "Reindexing from n=1 leaves the constant term 1 as the first term."
           ]
         }
       },
@@ -299,13 +299,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Verifies that the derivative of the represented function is $1/(1-x)$.",
+        "criterion": "(c) Differentiates the integrated series term by term to recover $1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=-\\ln(1-x)$, $F'(x)=1/(1-x)$, matching the integrand."
+            "Differentiating $x+x^2/2+x^3/3+\\cdots$ gives $1+x+x^2+\\cdots=1/(1-x)$."
           ],
           "unacceptable": [
-            "The derivative of $F(x)=-\\ln(1-x)$ is $-1/(1-x)$."
+            "Differentiating $-\\ln(1-x)$ gives $-1/(1-x)$."
           ]
         }
       }
@@ -351,7 +351,7 @@
             "At $x=1$, the series is $1-1/3+1/5-1/7+\\cdots$; at $x=-1$ its sign reverses, and both converge."
           ],
           "unacceptable": [
-            "At $x=1$, the terms form the positive harmonic series."
+            "At $x=1$, alternating signs make the positive harmonic series converge."
           ]
         }
       },
@@ -360,7 +360,7 @@
         "criterion": "(c) Reports the full interval $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "Since both endpoints converge, the interval is $[-1,1]$."
+            "The interval includes both endpoints because the alternating odd-reciprocal series converges at each."
           ],
           "unacceptable": [
             "Only the open interval $(-1,1)$ converges."
@@ -378,74 +378,110 @@
     "stem": "For $|x|<1$, the geometric series gives $1/(1+x^2)=\\sum_{n=0}^{\\infty}(-1)^n x^{2n}$. This expansion can approximate angles through the inverse tangent function. (a) Integrate term by term from 0 to $x$ to obtain a series for $\\arctan x$. (b) Write the first four nonzero terms. (c) Find the interval of convergence by checking the endpoints. (d) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
+        "points": 1,
+        "criterion": "(a) Substitutes $u=-x^2$ in the geometric expansion.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating from 0 to $x$ gives $\\int_0^x(-1)^nt^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
+            "Replacing $u$ with $-x^2$ generates alternating even powers."
           ],
           "unacceptable": [
-            "Integration leaves $t^{2n}$ unchanged."
+            "Using $u=x^2$ makes the terms alternate."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
+        "points": 1,
+        "criterion": "(a) Obtains $1-x^2+x^4-x^6+\\cdots$ for $1/(1+x^2)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reciprocal series begins $1-x^2+x^4-x^6+\\cdots$."
+          ],
+          "unacceptable": [
+            "Positive powers would result from substituting $u=x^2$ rather than $u=-x^2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Integrates each term from 0 to $x$ to form $\\sum(-1)^n x^{2n+1}/(2n+1)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating $t^{2n}$ from zero produces $x^{2n+1}/(2n+1)$."
+          ],
+          "unacceptable": [
+            "Integration leaves each even power unchanged."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Writes the first four nonzero terms $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
             "The terms are $x$, $-x^3/3$, $x^5/5$, and $-x^7/7$."
           ],
           "unacceptable": [
-            "The terms are $x$, $-x^2/3$, $x^3/5$, and $-x^4/7$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Includes both endpoints, giving $[-1,1]$ by alternating convergence.",
-        "scoringNotes": {
-          "acceptable": [
-            "At $x=1$ the alternating odd reciprocals converge; at $-1$ the signs reverse and also converge."
-          ],
-          "unacceptable": [
-            "The center is zero, so both endpoints are included without testing."
+            "The third term is $x^5/3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies $(1/2)^9/9$ as the magnitude of the first omitted term.",
+        "criterion": "(c) Finds radius 1 from the geometric condition $|x|<1$.",
         "scoringNotes": {
           "acceptable": [
-            "The next term has magnitude $(1/2)^9/9$."
+            "The original geometric series requires $|x|<1$, so the radius is 1."
           ],
           "unacceptable": [
-            "The next term has magnitude $(1/2)^8/8$."
+            "The radius is 2 because the powers are even."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses that subsequent alternating terms decrease in magnitude at $x=1/2$.",
+        "criterion": "(c) Shows convergence at $x=1$ by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=1/2$, each later term is smaller than the preceding one."
+            "At 1 the terms are alternating odd reciprocals and decrease to zero."
           ],
           "unacceptable": [
-            "At $x=1/2$, the later terms increase in magnitude."
+            "At 1 the series is positive harmonic."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives the error bound $1/4608$.",
+        "criterion": "(c) Shows convergence at $x=-1$ and reports interval $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "The next omitted term has magnitude $(1/2)^9/9=1/4608$."
+            "At $-1$ the signs reverse, giving another convergent alternating odd-reciprocal series; both endpoints are included."
           ],
           "unacceptable": [
-            "The next term is obtained by using exponent 8 and denominator 8."
+            "The interval is $(-1,1)$ because endpoint tests are unnecessary."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the first omitted term magnitude $(1/2)^9/9=1/4608$.",
+        "scoringNotes": {
+          "acceptable": [
+            "After the $x^7$ term, the next magnitude at $1/2$ is $(1/2)^9/9=1/4608$."
+          ],
+          "unacceptable": [
+            "The omitted term is $(1/2)^8/8$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the alternating-series estimate to bound the error by $1/4608$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The later magnitudes decrease, so the error is at most $1/4608$."
+          ],
+          "unacceptable": [
+            "The error equals the omitted term exactly."
           ]
         }
       }

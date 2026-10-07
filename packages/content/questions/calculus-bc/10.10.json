@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.10-q01",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of the first four terms. What bound does the alternating-series error estimate give by its first-omitted-term rule?",
+    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of its first four terms. What upper bound does the alternating-series estimate give for $|S-S_4|$?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$|S-S_4|\\le1/5$.",
-        "rationale": "Not quite: This uses the first omitted term $1/25$ without squaring its denominator, giving a bound five times too large."
+        "rationale": "Not quite: Using $1/25$ without squaring the denominator gives $1/5$, which is five times larger than the first omitted magnitude $1/25$."
       }
     ],
     "answer": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$|R_5|\\le1/7$.",
-        "rationale": "Not quite: This shifts the index to 7 but uses the denominator $2n-5$ instead of $2n+1$ for the next term at $n=6$."
+        "rationale": "Not quite: Substituting the next index $n=6$ into the mistaken denominator $n+1$ gives $1/7$, rather than using the stated denominator $2n+1=13$."
       }
     ],
     "answer": "C",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "$|R|\\le1/7!$.",
-        "rationale": "Not quite: The next term after the degree-4 partial sum uses exponent 6, not exponent 7."
+        "text": "$|R|\\le1/7!\\approx1/5040$.",
+        "rationale": "Not quite: This uses exponent 7 even though the even-power cosine series skips odd exponents; the first omitted term has exponent 6."
       }
     ],
     "answer": "A",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The omitted-term magnitude is $1/\\sqrt5$, so it bounds the remainder.",
-        "rationale": "Not quite: After four terms the next index is 5, and $b_5=1/\\sqrt6$."
+        "text": "The bound is $|R_4|\\le1/\\sqrt5$.",
+        "rationale": "Not quite: The fifth term of this indexed sequence has magnitude $b_5=1/\\sqrt6$."
       },
       {
         "key": "B",
-        "text": "The error equals $1/\\sqrt6$, since that is the next term.",
-        "rationale": "Not quite: The next term is an upper bound; the actual remainder need not equal it."
+        "text": "The error equals $1/\\sqrt6$, the next term magnitude.",
+        "rationale": "Not quite: The first omitted term bounds the remainder but need not equal it."
       },
       {
         "key": "C",
-        "text": "The alternating terms decrease, but no finite error bound follows.",
-        "rationale": "Not quite: Because $b_n$ decreases to zero, the alternating-series estimate gives a finite bound."
+        "text": "No finite error bound follows from these alternating terms.",
+        "rationale": "Not quite: Since $b_n$ decreases to zero, the alternating-series estimate gives a finite bound."
       },
       {
         "key": "D",
-        "text": "The remainder satisfies $|R_4|\\le1/\\sqrt6$ by the alternating-series estimate.",
-        "rationale": "Correct: The first omitted term is $b_5=1/\\sqrt6$, which bounds $|R_4|$."
+        "text": "The remainder bound is $|R_4|\\le1/\\sqrt6$.",
+        "rationale": "Correct: After four terms, $b_5=1/\\sqrt6$ is the first omitted magnitude and bounds the error."
       }
     ],
     "answer": "D",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.10-q08",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What is the largest error permitted by the alternating-series estimate?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What guaranteed upper bound does the alternating-series estimate give for the error?",
     "options": [
       {
         "key": "A",
-        "text": "$1/7$",
-        "rationale": "Not quite: The term at $n=6$ is $1/7$; the estimate uses the next term at $n=7$."
+        "text": "The error bound is $|R|\\le1/7$.",
+        "rationale": "Not quite: The term at $n=6$ is included; the next index is 7."
       },
       {
         "key": "B",
-        "text": "$1/8$",
-        "rationale": "Correct: The first omitted term has index 7 and magnitude $1/(7+1)=1/8$."
+        "text": "The error bound is $|R|\\le1/8$.",
+        "rationale": "Correct: The first omitted magnitude is $1/(7+1)=1/8$."
       },
       {
         "key": "C",
-        "text": "The error equals $1/8$.",
-        "rationale": "Not quite: The first omitted term supplies an upper bound; it need not equal the error."
+        "text": "The error is equal to $1/8$.",
+        "rationale": "Not quite: The first omitted term supplies an upper bound, but later terms alter the actual error."
       },
       {
         "key": "D",
-        "text": "No estimate follows.",
-        "rationale": "Not quite: The shifted index does not change the alternating-series error rule."
+        "text": "No finite estimate follows for this alternating sum.",
+        "rationale": "Not quite: The alternating terms decrease to zero, so the estimate applies."
       }
     ],
     "answer": "B",
@@ -421,7 +421,7 @@
             "Taking absolute values gives $\\sum 1/n$."
           ],
           "unacceptable": [
-            "Taking absolute values gives the geometric series $\\sum (1/2)^n$."
+            "Removing the alternating signs leaves $1+1/2+1/3+\\cdots$, whose partial sums grow like a geometric sequence."
           ]
         }
       },
@@ -433,7 +433,7 @@
             "$\\sum 1/n$ has unbounded partial sums."
           ],
           "unacceptable": [
-            "$\\sum 1/n$ has a finite sum."
+            "The harmonic partial sums increase without bound, but their limit is a large finite number."
           ]
         }
       },

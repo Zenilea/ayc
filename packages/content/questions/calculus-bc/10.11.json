@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "The model predicts a factor of $1.2013$.",
-        "rationale": "Not quite: This includes a cubic contribution even though the model stops at degree 2."
+        "text": "The model predicts a factor of $1.2213$.",
+        "rationale": "Not quite: Adding the cubic term gives $1.22+(0.2)^3/6\\approx1.2213$, but the requested model stops at degree 2."
       },
       {
         "key": "D",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-10.11-q02",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For small angles, a sensor uses $f(x)=\\sin x$. What degree-3 Maclaurin polynomial gives its approximation?",
+    "stem": "A motion sensor uses $f(x)=\\sin x$ at a small input $x=0.2$. What value does the degree-3 Maclaurin model predict?",
     "options": [
       {
         "key": "A",
-        "text": "$x-x^3/6$.",
-        "rationale": "Correct: At 0, $f(0)=0$, $f' (0)=1$, $f''(0)=0$, and $f^{(3)}(0)=-1$, giving $x-x^3/3!$."
+        "text": "The model predicts a value of $0.2013$.",
+        "rationale": "Not quite: This adds the cubic correction instead of subtracting it."
       },
       {
         "key": "B",
-        "text": "$x+x^3/6$.",
-        "rationale": "Not quite: This misses the negative third derivative of sine at 0."
+        "text": "The model predicts a value of $0.1987$.",
+        "rationale": "Correct: $0.2-(0.2)^3/6=0.198666\\ldots\\approx0.1987$."
       },
       {
         "key": "C",
-        "text": "$1+x-x^2/2$.",
-        "rationale": "Not quite: These are coefficients for neither the sine values nor its derivatives at 0."
+        "text": "The model predicts a value of $0.2000$.",
+        "rationale": "Not quite: This drops the cubic contribution and uses $x$ alone."
       },
       {
         "key": "D",
-        "text": "$x-x^3/3$.",
-        "rationale": "Not quite: Using 3 instead of $3!$ in the denominator produces $x-x^3/3$."
+        "text": "The model predicts a value of $0.1973$.",
+        "rationale": "Not quite: This divides the cubic contribution by 3 instead of $3!$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$1+x-x^2/4$.",
-        "rationale": "Not quite: This uses $f(0)=1$ but assigns slope 1; the actual slope is $f\\prime(0)=1/2$."
+        "rationale": "Not quite: This assigns slope 1 instead of $f'(0)=1/2$ and also omits the $2!$ in the quadratic Taylor coefficient."
       },
       {
         "key": "C",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$0.05$.",
-        "rationale": "Not quite: Keeping only half of $h^2$ omits the linear term $h=0.1$; it does not give the degree-2 polynomial value."
+        "rationale": "Not quite: Taking $h/2=0.05$ confuses the linear term with its coefficient; the polynomial is $h-h^2/2=0.095$."
       },
       {
         "key": "C",
@@ -315,7 +315,7 @@
             "$f(0)=1$ and $f'(0)=1/2$, so the constant and linear terms are $1+x/2$."
           ],
           "unacceptable": [
-            "The calculation gives $f'(0)=1$ and $P_1(x)=x$."
+            "The derivative is $f'(0)=1$, so the linear term is $x$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "The $x^2$ coefficient is $f''(0)/2!=-1/8$."
           ],
           "unacceptable": [
-            "$f''(0)=-1/4$ directly gives the mistaken $1.0196$ estimate at $.04$."
+            "At $x=0.04$, I used $1+0.04/2+(0.04)^2/8=1.0202$."
           ]
         }
       }
@@ -366,74 +366,110 @@
     "stem": "For $f(x)=\\ln x$ near $x=1$, (a) use derivatives at 1 to construct the degree-3 Taylor polynomial. (b) Use it to estimate $\\ln(1.2)$ as a fraction. (c) Find the first omitted term at $x=1.2$. (d) Use the alternating-series estimate to bound the truncation error.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives $P_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3$.",
+        "points": 1,
+        "criterion": "(a) Gives the constant and linear Taylor terms $0+(x-1)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $h=x-1$, the derivative values give the coefficients $1,-1/2,1/3$ through degree 3."
+            "At the center, $\\ln1=0$ and the slope is 1."
           ],
           "unacceptable": [
-            "The quadratic coefficient is positive because the second derivative of $\\ln x$ is positive at 1."
+            "The constant term is 1 because the center is 1."
           ]
         }
       },
       {
-        "points": 2,
+        "points": 1,
+        "criterion": "(a) Gives the quadratic term $-(x-1)^2/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The second derivative is $-1$, so its term has negative sign."
+          ],
+          "unacceptable": [
+            "The quadratic term has positive sign because $\\ln x$ is positive near 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Gives the cubic term $(x-1)^3/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The third derivative is 2; dividing by $3!$ gives coefficient $1/3$."
+          ],
+          "unacceptable": [
+            "The cubic coefficient is $1/6$, using the third derivative without its value."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Substitutes $h=1/5$ in the polynomial.",
+        "scoringNotes": {
+          "acceptable": [
+            "At 1.2 the displacement from 1 is $h=0.2=1/5$."
+          ],
+          "unacceptable": [
+            "The displacement is $1.2$ because the center is ignored."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(b) Evaluates $P_3(1.2)=137/750$.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting $h=1/5$ into $h-h^2/2+h^3/3$ gives $137/750$."
+            "Substitution into the Taylor polynomial gives $1/5-1/50+1/375=137/750$."
           ],
           "unacceptable": [
-            "Using $h=1/10$ gives about 0.0953, which corresponds to the wrong change from the center."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Identifies the next term as $-(x-1)^4/4$, equal to $-1/2500$ at $x=1.2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "At $h=1/5$, the next contribution is $-h^4/4=-1/2500$."
-          ],
-          "unacceptable": [
-            "The next power is $h^4$, but dividing by 5 gives $-1/3125$."
+            "Using $h=1/5$ gives about 0.0953."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses that the omitted terms alternate and decrease in magnitude.",
+        "criterion": "(c) Identifies the next Taylor term as $-(x-1)^4/4$.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating terms continue to shrink in magnitude for this positive input."
+            "The logarithm series alternates, so the fourth contribution is $-h^4/4$."
           ],
           "unacceptable": [
-            "At $x=1.2$, the polynomial approximation is 0.2227."
+            "The next term has positive sign because its power is even."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies $1/2500$ as the magnitude of the first omitted term.",
+        "criterion": "(c) Evaluates the omitted term at 1.2 as $-1/2500$.",
         "scoringNotes": {
           "acceptable": [
-            "The first omitted term has magnitude $1/2500$."
+            "Using $h=1/5$, the next term is $-h^4/4=-1/2500$."
           ],
           "unacceptable": [
-            "The next term is $-(1/5)^4/5=-1/3125$."
+            "At $h=1/5$, division by 5 gives $-1/3125$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Bounds the truncation error by $1/2500$.",
+        "criterion": "(d) States that the alternating terms decrease in magnitude at $h=1/5$.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating-series estimate gives error at most $1/2500$."
+            "At this input, each successive term magnitude becomes smaller."
           ],
           "unacceptable": [
-            "The approximation error is about $0.003$."
+            "The terms grow because each denominator gets larger."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives error bound $|R_3|\\le1/2500$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The next-term estimate makes the error at most $1/2500$."
+          ],
+          "unacceptable": [
+            "The error bound is $1/3125$ from dividing the fourth power by 5."
           ]
         }
       }
