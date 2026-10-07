@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
-        "text": "If samples are larger, airflow will change the room temperature more quickly.",
-        "rationale": "Not quite: Sample size and room temperature are not the response compared in this setup."
+        "text": "Water in still air will cool faster because the boundary layer retains more heat.",
+        "rationale": "Not quite: The boundary layer can slow heat and water-vapor exchange; moving air removes humid air and supports faster evaporation."
       },
       {
         "key": "B",
-        "text": "If the air is moving, water will gain mass because the fan adds water vapor.",
-        "rationale": "Not quite: The airflow treatment does not add water to the sample, so this does not predict evaporative cooling."
-      },
-      {
-        "key": "D",
-        "text": "Water in 1.0 m/s airflow will cool faster than water in still air because evaporation removes heat from the surface.",
-        "rationale": "Correct: The predicted direction follows from replacing humid air near the surface and allowing more evaporation."
+        "text": "Water in moving air will gain mass because the fan supplies additional vapor.",
+        "rationale": "Not quite: A fan moves room air but does not add water vapor to the sample."
       },
       {
         "key": "C",
-        "text": "Still air will cool water faster because the surface boundary layer remains undisturbed.",
-        "rationale": "Not quite: This reverses the prediction that moving air removes the humid boundary layer and speeds evaporation."
+        "text": "Water in moving air will cool faster because airflow increases evaporation at the surface.",
+        "rationale": "Correct: Moving air replaces humid air near the surface, allowing evaporation to continue and carry heat away."
+      },
+      {
+        "key": "D",
+        "text": "Water in moving air will cool faster because the fan lowers the room temperature.",
+        "rationale": "Not quite: The room temperature is held constant, so this prediction assigns the cooling to a change the setup does not make."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "stimulusId": "biology-s13"
@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
-        "text": "A grouped bar graph could show mean temperature at each time point for both airflow conditions.",
-        "rationale": "Not quite: Bars can compare means, but separate line traces show changes over time more clearly."
-      },
-      {
-        "key": "C",
-        "text": "A line graph plots elapsed time against separate temperature traces for still and fan air.",
-        "rationale": "Correct: Separate lines preserve each airflow condition’s temperature trajectory across elapsed time."
+        "text": "A grouped bar graph compares the mean temperature for each condition at the final time point.",
+        "rationale": "Not quite: A final-time comparison omits how each condition changed across the earlier readings."
       },
       {
         "key": "B",
-        "text": "A scatterplot could show final temperature against sample volume.",
-        "rationale": "Not quite: Water volume stays constant in this setup; plotting it against final temperature would discard the measurements over time."
+        "text": "A line graph shows temperature against elapsed time with a separate trace for each condition.",
+        "rationale": "Correct: Separate traces preserve both temperature trajectories across the full measurement period."
+      },
+      {
+        "key": "C",
+        "text": "A scatterplot shows final temperature against the starting temperature for each sample.",
+        "rationale": "Not quite: This compares starting and final values but does not display the trajectories over time."
       },
       {
         "key": "D",
-        "text": "A pie chart could show the proportion of samples assigned to each airflow condition.",
-        "rationale": "Not quite: A pie chart summarizes group proportions rather than repeated temperature measurements."
+        "text": "A histogram shows the distribution of all temperatures recorded in each condition.",
+        "rationale": "Not quite: A histogram can show distributions, but it does not preserve the order of repeated measurements over time."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "biology-s13"
@@ -67,27 +67,27 @@
     "id": "biology-1.1-q03",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "Compare the endpoint summaries for water temperatures above room temperature. Which interpretation is justified by the reported variation?",
+    "stem": "The two water samples began above room temperature. Which conclusion is supported by the endpoint means and standard deviations?",
     "options": [
       {
         "key": "A",
-        "text": "Nonoverlapping endpoint SD spans support a sample difference, not a significance test.",
-        "rationale": "Correct: The final water-temperature summaries are 8.0 ± 0.6 °C in still air and 5.4 ± 0.7 °C in moving air. Their sample spreads are separate, but this is not a significance test."
+        "text": "The separated mean ± SD spans describe different sample spreads, but do not by themselves establish statistical significance.",
+        "rationale": "Correct: The reported spans are 8.0 ± 0.6 °C and 5.4 ± 0.7 °C. They summarize replicate variation; a significance test would require an inferential analysis."
       },
       {
         "key": "B",
-        "text": "Each SD gives the exact minimum and maximum value of water temperatures above room temperature in its group.",
-        "rationale": "Not quite: The SDs summarize spread around the group means for cooling of the water samples; individual extremes are not listed."
+        "text": "The standard deviations estimate the uncertainty in each group mean, so the means cannot be compared.",
+        "rationale": "Not quite: Standard deviation describes variation among observations; standard error, not SD, estimates uncertainty in a mean."
       },
       {
         "key": "C",
-        "text": "Different means prove the treatment caused the change in water temperatures above room temperature through the proposed pathway.",
-        "rationale": "Not quite: Airflow treatment was assigned, but a difference in cooling of the water samples does not establish the proposed causal pathway."
+        "text": "The separated means show that airflow caused cooling specifically by increasing evaporation.",
+        "rationale": "Not quite: The means show a difference between assigned conditions, but evaporation was not measured and the mechanism was not isolated."
       },
       {
         "key": "D",
-        "text": "Replicate variation makes comparisons of water temperatures above room temperature between groups invalid.",
-        "rationale": "Not quite: Replicate scatter affects confidence in cooling of the water samples; it does not erase the two cooling traces."
+        "text": "The standard deviations show that individual temperatures in the two groups overlap.",
+        "rationale": "Not quite: The displayed mean ± SD spans are separated; the SDs do not show overlap between these groups."
       }
     ],
     "answer": "A",
@@ -99,30 +99,30 @@
     "id": "biology-1.1-q04",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "At later readings, water in moving air was closer to room temperature than water in still air. Which physical process could explain that difference?",
+    "stem": "At later readings, water in moving air was closer to room temperature than water in still air. Which process most directly transfers energy out of the liquid?",
     "options": [
       {
         "key": "A",
-        "text": "The fan cooled the water mainly by lowering the room-air temperature.",
-        "rationale": "Not quite: The room remained at 24 °C; the moving air changed evaporation at the water surface."
-      },
-      {
-        "key": "C",
-        "text": "Moving air warms the sample by transferring heat from the room into the water.",
-        "rationale": "Not quite: Airflow moves the heated boundary layer and accelerates evaporation; it does not warm the water by adding heat."
-      },
-      {
-        "key": "D",
-        "text": "Water molecules evaporating carry thermal energy away from the liquid.",
-        "rationale": "Not quite: Evaporation is the heat-transfer mechanism; airflow does not directly remove heat from individual molecules by stirring them."
+        "text": "Conduction transfers energy from the liquid to the cooler room air.",
+        "rationale": "Not quite: Conduction can transfer energy at the interface, but it does not identify the loss of energetic water molecules that most directly explains evaporative cooling."
       },
       {
         "key": "B",
-        "text": "Faster airflow is consistent with evaporation removing heat, although evaporation was not measured.",
-        "rationale": "Correct: Evaporating water carries latent heat away, and moving air replaces humid air at the surface so evaporation continues faster."
+        "text": "Convection carries the warmed air away from the water surface.",
+        "rationale": "Not quite: Convection moves air and can support cooling, but the energy leaves the liquid directly when water molecules evaporate."
+      },
+      {
+        "key": "C",
+        "text": "Radiation transfers energy from the water to nearby objects.",
+        "rationale": "Not quite: Radiation can occur, but the item’s airflow comparison is most directly explained by evaporation at the exposed surface."
+      },
+      {
+        "key": "D",
+        "text": "Evaporation carries thermal energy away as water molecules leave the liquid.",
+        "rationale": "Correct: Molecules that escape during evaporation carry energy away; moving air can replace humid air above the surface and sustain this process."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "biology-s13"
@@ -131,27 +131,27 @@
     "id": "biology-1.1-q05",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "Why does a water molecule have partial charges even though its total charge is zero?",
+    "stem": "A student maps electron density in an intact water molecule and finds more density near oxygen than near either hydrogen. Which explanation accounts for this pattern while the molecule remains neutral overall?",
     "options": [
       {
         "key": "A",
-        "text": "Unequal electron sharing makes water polar.",
-        "rationale": "Correct: Polar covalent O-H bonds leave oxygen partially negative and hydrogens partially positive."
+        "text": "Unequal sharing in the polar O-H bonds gives oxygen a partial negative charge and the hydrogens partial positive charges.",
+        "rationale": "Correct: Oxygen attracts the shared electrons more strongly, creating partial charges without transferring electrons or changing the molecule’s total charge."
       },
       {
         "key": "B",
-        "text": "Hydrogen atoms transfer protons to oxygen and become ions.",
-        "rationale": "Not quite: Water’s O-H bonds are polar covalent; they do not require proton transfer to create partial charges."
+        "text": "Complete electron transfer makes oxygen negative and the hydrogens positive ions within the molecule.",
+        "rationale": "Not quite: This is the ionic-bond model; the electrons remain shared in water’s polar covalent O-H bonds."
       },
       {
         "key": "C",
-        "text": "Hydrogen bonds within one molecule separate its charges.",
-        "rationale": "Not quite: Hydrogen bonds form between molecules, while partial charges arise from unequal sharing within O-H bonds."
+        "text": "Hydrogen bonds within the molecule pull electrons toward oxygen and create the observed charges.",
+        "rationale": "Not quite: Hydrogen bonds are attractions between molecules; the uneven electron density here comes from the polar covalent O-H bonds."
       },
       {
         "key": "D",
-        "text": "The O-H bonds are nonpolar, but the molecule has an ionic center.",
-        "rationale": "Not quite: The O-H bonds are polar because oxygen attracts shared electrons more strongly."
+        "text": "Equal sharing in each O-H bond leaves the molecule neutral and concentrates electrons at oxygen.",
+        "rationale": "Not quite: Equal sharing would not concentrate electron density near oxygen; oxygen’s greater electronegativity makes sharing unequal."
       }
     ],
     "answer": "A",
@@ -166,23 +166,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Water’s ability to dissolve polar solutes.",
-        "rationale": "Not quite: Water’s solvent properties do not account for the cohesive surface film."
+        "text": "Water dissolves many polar solutes, which supports transport of dissolved substances.",
+        "rationale": "Not quite: Solvent ability helps transport solutes but does not account for the force supporting the insect at the interface."
       },
       {
         "key": "B",
-        "text": "Cohesion creates surface tension at water's surface.",
-        "rationale": "Correct: Cohesive hydrogen bonds at the surface produce surface tension."
+        "text": "Water molecules cohere at the interface, producing surface tension that can support the insect.",
+        "rationale": "Correct: Cohesion among water molecules creates surface tension at the air-water interface."
       },
       {
         "key": "C",
-        "text": "High heat capacity of the pond water.",
-        "rationale": "Not quite: Heat capacity slows temperature change but does not directly support an insect at the surface."
+        "text": "Water has a high specific heat, which limits temperature change in the pond.",
+        "rationale": "Not quite: High specific heat affects temperature change, not the mechanical support at the water surface."
       },
       {
         "key": "D",
-        "text": "Adhesion between water and the insect’s nonpolar legs.",
-        "rationale": "Not quite: Cohesion among water molecules creates surface tension; adhesion to insect legs is not the main cause."
+        "text": "Water adheres to the insect’s nonpolar legs, anchoring them to the pond.",
+        "rationale": "Not quite: Nonpolar legs interact weakly with water; cohesion among surface water molecules is the main source of surface tension."
       }
     ],
     "answer": "B",
@@ -197,23 +197,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Water’s strong intermolecular attractions absorb heat before its molecules gain kinetic energy.",
-        "rationale": "Not quite: Water does warm as its molecules gain kinetic energy; hydrogen bonding accounts for its relatively small temperature rise."
+        "text": "Water warms less because its larger molecules divide the heat among more atoms.",
+        "rationale": "Not quite: Heat capacity here is not explained by water molecules being larger; the equal-mass comparison concerns energy absorbed as intermolecular attractions are disrupted."
       },
       {
         "key": "B",
-        "text": "Oil is polar and uses energy to form hydrogen bonds.",
-        "rationale": "Not quite: Oil is generally nonpolar and does not form water’s hydrogen-bond network."
+        "text": "Oil warms less because its nonpolar molecules form a stronger hydrogen-bond network.",
+        "rationale": "Not quite: Nonpolar oil molecules do not form water’s hydrogen-bond network."
       },
       {
         "key": "C",
-        "text": "Water warms less because its molecules are heavier than oil molecules.",
-        "rationale": "Not quite: Equal heat input produces a smaller rise in water temperature because disrupting its hydrogen bonds absorbs energy."
+        "text": "Water warms more because hydrogen bonds release energy as the liquid is heated.",
+        "rationale": "Not quite: Disrupting hydrogen bonds absorbs energy; it does not release energy to produce a larger temperature rise."
       },
       {
         "key": "D",
-        "text": "Hydrogen bonds absorb heat before water molecules speed up.",
-        "rationale": "Correct: Hydrogen bonding lets water absorb more energy per degree of temperature increase."
+        "text": "Water warms less because some input energy disrupts hydrogen bonds rather than increasing molecular kinetic energy.",
+        "rationale": "Correct: Energy used to disrupt water’s intermolecular hydrogen bonds contributes less to an immediate rise in molecular kinetic energy and temperature."
       }
     ],
     "answer": "D",
@@ -228,26 +228,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Water will lose its high specific heat around the protein.",
-        "rationale": "Not quite: A protein’s side chains do not remove water’s bulk high specific heat."
+        "text": "The protein will interact more strongly with water because nonpolar side chains form hydrogen bonds.",
+        "rationale": "Not quite: Nonpolar side chains cannot form the same hydrogen-bond interactions with water as polar side chains."
       },
       {
         "key": "B",
-        "text": "The protein will form more hydrogen bonds with water because nonpolar groups share electrons evenly.",
-        "rationale": "Not quite: Nonpolar groups do not share electrons unevenly with water and therefore do not form more hydrogen bonds."
+        "text": "The protein’s exterior will become less compatible with water as polar interaction sites are replaced.",
+        "rationale": "Correct: Removing polar groups reduces favorable interactions with aqueous cytoplasm; nonpolar groups tend to avoid exposure to water."
       },
       {
         "key": "C",
-        "text": "Fewer polar surface groups weaken interactions with water.",
-        "rationale": "Correct: Polar groups can interact with water, whereas nonpolar groups do not form comparable hydrogen bonds."
+        "text": "The surrounding water will lose its high specific heat because the protein has changed.",
+        "rationale": "Not quite: A local protein mutation does not remove the bulk thermal property of water."
       },
       {
         "key": "D",
-        "text": "The protein will become an ion because nonpolar groups gain charge.",
-        "rationale": "Not quite: Replacing polar groups with nonpolar ones does not make the protein ionized."
+        "text": "The protein will become charged because nonpolar side chains attract extra protons.",
+        "rationale": "Not quite: Replacing side chains with nonpolar ones does not by itself add charge or attract protons."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated"
   },
@@ -255,13 +255,13 @@
     "id": "biology-1.1-q09",
     "topicId": "1.1",
     "kind": "frq",
-    "stem": "An aquatic insect lives in water that warms slowly during a sunny afternoon, while a nearby nonpolar liquid warms more quickly. The insect also loses water from its surface to the air. (a) Explain how the partial charges in neighboring water molecules form hydrogen bonds. (b) Use the difference in warming rates to explain how these interactions affect the insect’s temperature. (c) Describe how evaporation from the insect’s surface removes heat.",
+    "stem": "An aquatic insect lives in water that warms slowly during a sunny afternoon, while a nearby nonpolar liquid warms more quickly. The insect also loses water from its surface to the air. A change to the water molecule prevents its partial positive hydrogen from interacting with oxygen atoms on neighboring molecules. (a) Explain which molecular attraction is disrupted. (b) Use the difference in warming rates to predict how this change would affect the water’s temperature response to the same heat input. (c) Describe how evaporation from the insect’s surface removes heat.",
     "rubric": [
       {
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Oxygen pulls the shared electrons closer; its partial negative charge attracts a neighboring water molecule's partial positive hydrogen."
+            "The partial positive hydrogen is attracted to a neighboring molecule’s partial negative oxygen; this attraction is a hydrogen bond."
           ],
           "unacceptable": [
             "Hydrogen bonds are covalent bonds within one water molecule, formed when oxygen and hydrogen share electrons equally."
@@ -288,7 +288,7 @@
             "The fastest water molecules evaporate and carry heat away."
           ],
           "unacceptable": [
-            "Water molecules repel one another and disperse heat."
+            "Water molecules repel each other, so heat spreads away from the insect."
           ]
         },
         "criterion": "(c) Explains that energetic water molecules escape, removing heat from the surface."
@@ -301,13 +301,13 @@
     "id": "biology-1.1-q10",
     "topicId": "1.1",
     "kind": "frq",
-    "stem": "Water moves through xylem in a young plant, and water vapor leaves its leaves on a hot, dry afternoon. The xylem walls and the water column remain in contact as water rises from the roots. (a) Explain how cohesion helps maintain a continuous water column. (b) Distinguish cohesion between water molecules from adhesion between water and xylem walls. (c) Explain how evaporation from leaves can cool the plant.",
+    "stem": "A dye marks water molecules in a young plant. As water rises through xylem, the marked molecules remain together in the water column and some are observed along the xylem walls. On a hot, dry afternoon, water vapor leaves the leaves. (a) Use the observation of marked molecules remaining together to explain the role of cohesion. (b) Identify which observation is evidence of adhesion and explain how adhesion differs from cohesion. (c) Explain how evaporation from leaves can cool the plant.",
     "rubric": [
       {
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Cohesion from hydrogen bonding helps water molecules remain connected."
+            "Hydrogen bonding between water molecules holds the continuous column together as water rises."
           ],
           "unacceptable": [
             "The water column holds together because water molecules stick to the waxy tube wall."
@@ -319,7 +319,7 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Cohesion is attraction between water molecules, while adhesion is attraction between water and xylem walls."
+            "Water along the xylem wall shows adhesion to a different surface; cohesion is attraction among water molecules."
           ],
           "unacceptable": [
             "Cohesion is water sticking to xylem walls, while adhesion is water molecules sticking to one another."
@@ -331,7 +331,7 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "Evaporation removes heat because the highest-energy water molecules escape from the leaf surface."
+            "Water molecules with more kinetic energy escape as vapor and carry heat away from the leaf."
           ],
           "unacceptable": [
             "Water has low heat of vaporization, so little energy leaves the leaf."
