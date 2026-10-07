@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Cultures at 0 and 50 µM that were exposed to the labeled thymidine for different lengths of time.",
-        "rationale": "Not quite: Different labeling times change how much label can be incorporated, so time is confounded with nucleotide supply."
+        "text": "Cultures at each supply level, with the labeling time lengthened for the groups given more nucleotides.",
+        "rationale": "Not quite: Longer labeling lets more label be incorporated, so labeling time is confounded with nucleotide supply."
       },
       {
         "key": "B",
-        "text": "Cultures at each supply level that were started at different cell densities.",
-        "rationale": "Not quite: Cell density changes the total DNA made, so it is confounded with nucleotide supply."
+        "text": "Cultures at each supply level, with more cells seeded in the groups given more nucleotides.",
+        "rationale": "Not quite: More cells make more total DNA, so cell number is confounded with nucleotide supply."
       },
       {
         "key": "C",
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "One culture's signal before and after nucleotides are added, with no unsupplemented culture.",
+        "text": "One culture measured before and after nucleotides are added, with no culture kept at 0 µM.",
         "rationale": "Not quite: Without a culture left unsupplemented, changes over time cannot be separated from the effect of nucleotides."
       }
     ],
@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Raising the supply to 50 µM produced a clear increase in DNA synthesis, because its mean is higher.",
+        "text": "The 50 µM cultures made more DNA than the 25 µM cultures, because the mean at 50 µM is higher.",
         "rationale": "Not quite: A higher mean is not enough here: the difference is about the size of the SE, and the SE ranges overlap."
       },
       {
         "key": "B",
-        "text": "The difference is about the size of the SE, so the data do not show that 50 µM increases synthesis.",
+        "text": "The difference of 0.2 units is about the size of the SE, so the data do not demonstrate a difference in synthesis.",
         "rationale": "Correct: The difference of $0.2$ is about the size of each SE ($0.18$ and $0.22$), and the ranges $4.92$ to $5.28$ and $5.08$ to $5.52$ overlap."
       },
       {
         "key": "C",
-        "text": "Because the SE ranges overlap, the data show that both conditions produce the same DNA synthesis.",
+        "text": "The overlapping SE ranges show that the true mean DNA synthesis is the same at 25 and 50 µM.",
         "rationale": "Not quite: Overlap means a difference is not demonstrated, not that the two conditions are identical."
       },
       {
         "key": "D",
-        "text": "The smaller SE at 25 µM shows that 25 µM supply is more effective than 50 µM.",
+        "text": "The smaller SE at 25 µM shows that this supply level is more effective than 50 µM at driving synthesis.",
         "rationale": "Not quite: SE reflects variation among replicates, not how effective a condition is."
       }
     ],
@@ -99,17 +99,17 @@
     "id": "biology-6.1-q01",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Cultures supplied with 50 µM nucleotides show a higher labeled-thymidine signal than cultures given none, and they also end the assay with a larger population. Which analysis best distinguishes a faster rate of DNA synthesis in each individual cell from a greater population size?",
+    "stem": "Cultures supplied with 50 µM nucleotides show a higher labeled-thymidine signal than cultures given none, and they also end the assay with a larger population. Which analysis best separates a faster per-cell rate of DNA synthesis from the effect of a larger culture?",
     "options": [
       {
         "key": "A",
-        "text": "Divide each culture's signal by the volume of medium in its dish.",
-        "rationale": "Not quite: Medium volume does not reflect how many cells contribute to the signal."
+        "text": "Subtract the signal of the 0 µM cultures from the signal of each supplied culture.",
+        "rationale": "Not quite: Subtracting the background signal leaves the larger culture's extra cells in the difference, so cell number is not removed."
       },
       {
         "key": "B",
-        "text": "Compare each culture's signal with the amount of DNA polymerase protein it contains.",
-        "rationale": "Not quite: Polymerase amount does not separate the rate per cell from the number of cells."
+        "text": "Divide each culture's signal by the nucleotide concentration supplied to that culture.",
+        "rationale": "Not quite: Dividing by dose scales the signal by the treatment, not by how many cells contribute to it."
       },
       {
         "key": "C",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "Compare each culture's signal with the nucleotide left unused in its medium.",
-        "rationale": "Not quite: Leftover nucleotide reflects total consumption by all cells, so it cannot separate rate per cell from cell number."
+        "text": "Double the labeling time in each culture and compare the new signals across groups.",
+        "rationale": "Not quite: A longer labeling time raises the signal of each culture, including its cell-number effect, so it does not separate rate from population size."
       }
     ],
     "answer": "C",
@@ -193,27 +193,27 @@
     "id": "biology-6.1-q07",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Heating a purified DNA sample to 95°C separates its two strands, and the strands pair again when the sample is cooled slowly. Which interaction is disrupted by heating and re-forms on cooling?",
+    "stem": "Two DNA fragments of equal length are heated slowly. Fragment 1, which is 70% G-C base pairs, has strands that separate at a higher temperature than those of fragment 2, which is 30% G-C base pairs. Which explanation best accounts for the difference?",
     "options": [
       {
         "key": "A",
-        "text": "Phosphodiester bonds between adjacent nucleotides",
-        "rationale": "Not quite: These covalent bonds hold each strand together and do not re-form on cooling."
+        "text": "G-C pairs are joined by two hydrogen bonds and A-T pairs by three, so G-C-rich DNA is held together more loosely.",
+        "rationale": "Not quite: The counts are reversed. G-C pairs have three hydrogen bonds and A-T pairs have two, and fewer bonds would make G-C-rich DNA separate more easily."
       },
       {
         "key": "B",
-        "text": "Hydrogen bonds between complementary bases",
-        "rationale": "Correct: Heat breaks the weak hydrogen bonds holding the strands together, and complementary bases can pair again on cooling."
+        "text": "G-C pairs are joined by three hydrogen bonds and A-T pairs by two, so G-C-rich DNA requires more thermal energy to denature.",
+        "rationale": "Correct: More hydrogen bonds per base pair means more energy is needed to separate the strands."
       },
       {
         "key": "C",
-        "text": "Glycosidic bonds between each base and its sugar",
-        "rationale": "Not quite: These covalent bonds stay intact on heating, so each base remains attached to its sugar."
+        "text": "G-C-rich strands have more phosphodiester bonds per nucleotide, so each strand is harder to pull away from the other.",
+        "rationale": "Not quite: Each nucleotide has one phosphodiester linkage regardless of its base, and these covalent bonds are not what separates on heating."
       },
       {
         "key": "D",
-        "text": "Covalent bonds joining the two strands at each base pair",
-        "rationale": "Not quite: Base pairs are held by hydrogen bonds, not covalent bonds between the strands."
+        "text": "G-C pairs are joined by covalent bonds between the bases, whereas A-T pairs are joined by hydrogen bonds.",
+        "rationale": "Not quite: Complementary bases of both types are joined by hydrogen bonds, not covalent bonds."
       }
     ],
     "answer": "B",
@@ -224,7 +224,7 @@
     "id": "biology-6.1-q08",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A DNA molecule has an uncorrected mismatch at one position, with a G on one strand opposite a T on the other. The cell replicates this DNA and then divides. Which statement best explains how the mismatch can become a permanent sequence change in descendant cells?",
+    "stem": "A DNA molecule has a mismatch at one position, with a G on strand 1 opposite a T on strand 2. The T arose when a C on strand 2 was chemically changed, and the mismatch is not repaired. The cell replicates this DNA and then divides. Which statement best explains how the mismatch can become a permanent sequence change in descendant cells?",
     "options": [
       {
         "key": "A",
@@ -238,13 +238,13 @@
       },
       {
         "key": "C",
-        "text": "The changed base is copied into mRNA first, and that mRNA is then used as the template for the daughter DNA.",
-        "rationale": "Not quite: DNA replication uses DNA as the template; mRNA is not an intermediate."
+        "text": "Replication copies the mismatched pair as a unit, so both daughter molecules keep a G opposite a T.",
+        "rationale": "Not quite: Each strand is copied separately by base pairing, so each daughter molecule has complementary bases at that position."
       },
       {
         "key": "D",
         "text": "Each parental strand directs a new strand, so the strand with the changed base is copied into one daughter molecule.",
-        "rationale": "Correct: The T-containing strand templates an A, producing an A-T pair in one daughter molecule that is passed on."
+        "rationale": "Correct: The T-containing strand templates an A, producing an A-T pair in one daughter molecule that is passed on, while the G strand templates a C."
       }
     ],
     "answer": "D",
@@ -255,14 +255,14 @@
     "id": "biology-6.1-q09",
     "topicId": "6.1",
     "kind": "frq",
-    "stem": "A replication lab tests a short DNA template with the sequence $5'-GATTAC-3'$. In one reaction, a polymerase sometimes pairs G with T instead of C. In a separate assay, an exonuclease that removes nucleotides starting from free DNA ends is added to a linear chromosome preparation and to a circular chromosome preparation. (a) Write the complementary strand for the template, show its orientation, and explain which base pairs it uses. (b) Predict how the pairing error could affect the daughter DNA sequence after another round of replication. (c) Predict which chromosome preparation resists the exonuclease and justify your prediction.",
+    "stem": "A replication lab tests a short DNA template with the sequence $5'-GATTAC-3'$. In one reaction, the polymerase inserts T instead of C opposite the template G at the first position. In a separate assay, an exonuclease that removes nucleotides starting from free DNA ends is added to a linear chromosome preparation and to a circular chromosome preparation. (a) Write the correctly paired complementary strand for the template and state its orientation. (b) Write the strand made when the polymerase makes the error at the first position. (c) Predict the sequence of the strand made when the error-containing strand is copied in the next round, and state how it differs from the original template. (d) Predict which chromosome preparation resists the exonuclease and justify your prediction.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $3'-CTAATG-5'$ as the antiparallel complementary strand, pairing A with T and G with C.",
+        "criterion": "(a) Writes $3'-CTAATG-5'$ as the antiparallel complementary strand.",
         "scoringNotes": {
           "acceptable": [
-            "The new strand is 3'-CTAATG-5', antiparallel to the template, with A pairing with T and G with C."
+            "The new strand is 3'-CTAATG-5', antiparallel to the template."
           ],
           "unacceptable": [
             "The new strand is 5'-CTAATG-3', parallel to the template."
@@ -271,19 +271,31 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Predicts that an uncorrected mismatch can become a permanent base-pair substitution in one daughter lineage.",
+        "criterion": "(b) Writes $3'-TTAATG-5'$ for the strand made with the T-for-C error at the first position.",
         "scoringNotes": {
           "acceptable": [
-            "If the mismatch remains, the next copy can preserve the changed base as a mutation in one descendant molecule."
+            "With T opposite the first G, the new strand is 3'-TTAATG-5'."
           ],
           "unacceptable": [
-            "The mismatch makes every DNA molecule in the cell change to the same sequence immediately."
+            "The new strand is 3'-CTAATG-5' because the error is corrected as it is made."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Predicts the circular preparation resists because it has no free ends for the exonuclease to begin removing nucleotides, while the linear one is shortened.",
+        "criterion": "(c) Predicts $5'-AATTAC-3'$ for the next-round copy, a G-to-A substitution relative to the original template.",
+        "scoringNotes": {
+          "acceptable": [
+            "Copying 3'-TTAATG-5' gives 5'-AATTAC-3', so the first base has changed from G to A in this lineage."
+          ],
+          "unacceptable": [
+            "The copy is 5'-GATTAC-3' because the original sequence is restored every time DNA is copied."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Predicts the circular preparation resists because it has no free ends for the exonuclease to begin removing nucleotides, while the linear one is shortened.",
         "scoringNotes": {
           "acceptable": [
             "The circular chromosome has no free ends, so it stays intact, while the linear chromosome is shortened from its ends."
@@ -301,29 +313,29 @@
     "id": "biology-6.1-q10",
     "topicId": "6.1",
     "kind": "frq",
-    "stem": "A sequencing team studies the hereditary material of two viruses and of bacterial and animal cells. Treatment with RNase destroys the genome of Virus R but not Virus S. Treatment with DNase destroys the genome of Virus S and the genomes of both cell samples but not Virus R. (a) A mutation changes one base in a cellular gene. Explain why this can change inherited information. (b) A DNA copy is made from each separated strand of a cellular DNA molecule. Explain how base pairing supports this copying. (c) Predict which viral sample would be copied by an RNA-dependent RNA polymerase and justify your prediction using the nuclease results. (d) Explain what the nuclease results show about the nucleic acids used as viral genomes.",
+    "stem": "Researchers test the genetic material of two viruses and of bacterial and animal cells with nucleases. Treatment with RNase destroys the genome of Virus R but not Virus S. Treatment with DNase destroys the genome of Virus S and the genomes of both cell samples but not Virus R. (a) Predict whether RNase treatment would destroy the genomes of the animal cells and justify your prediction using the results. (b) A cellular DNA strand has the sequence $5'-TTAGC-3'$. Predict the sequence and orientation of the strand made by copying it, and justify your prediction using base-pairing rules. (c) Predict which viral sample would be copied by an RNA-dependent RNA polymerase and justify your prediction using the nuclease results. (d) Predict the result of treating a mixture of Virus R and Virus S with both RNase and DNase, and justify your prediction.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Explains that the order of bases carries information, so changing a base can change the instructions passed to descendant cells.",
+        "criterion": "(a) Predicts that RNase would not destroy the animal cell genomes, because DNase destroyed them, showing that they are DNA.",
         "scoringNotes": {
           "acceptable": [
-            "The order of bases encodes information, so a changed base can alter the instructions inherited by descendants."
+            "No, because the cell genomes were destroyed by DNase, so they are DNA and RNase does not degrade DNA."
           ],
           "unacceptable": [
-            "A changed base has no effect on inheritance because the sugar-phosphate backbone carries the information."
+            "Yes, because every nucleic acid is destroyed by any nuclease."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Explains that each DNA strand templates a complementary strand through specific base pairing.",
+        "criterion": "(b) Predicts the new strand is $3'-AATCG-5'$ (written $5'-GCTAA-3'$), because A pairs with T and G with C in an antiparallel strand.",
         "scoringNotes": {
           "acceptable": [
-            "A pairs with T and G with C, so each old strand guides the sequence of a new strand."
+            "A pairs with T and C with G, so the copy is 3'-AATCG-5', which is 5'-GCTAA-3'."
           ],
           "unacceptable": [
-            "Each new strand has the same bases in the same order as its template strand."
+            "The new strand is 5'-AATCG-3' because the copy has the same orientation as the template."
           ]
         }
       },
@@ -341,13 +353,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that the viruses differ in their genomes, with one using RNA and the other using DNA.",
+        "criterion": "(d) Predicts both viral genomes would be destroyed, because Virus R has an RNA genome that RNase degrades and Virus S has a DNA genome that DNase degrades.",
         "scoringNotes": {
           "acceptable": [
-            "One virus is degraded only by RNase and the other only by DNase, so viral genomes can be RNA or DNA."
+            "Both would be destroyed: RNase degrades the RNA genome of Virus R and DNase degrades the DNA genome of Virus S."
           ],
           "unacceptable": [
-            "Both viruses use DNA because both genomes were degraded by a nuclease."
+            "Neither would be destroyed because each enzyme blocks the action of the other."
           ]
         }
       }

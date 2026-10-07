@@ -43,13 +43,13 @@
       },
       {
         "key": "B",
-        "text": "Unwinding the paired sticky ends so the strands can re-anneal.",
-        "rationale": "Not quite: Unwinding separates strands, which is the opposite of stabilizing the join."
+        "text": "Adding more of the same restriction enzyme to strengthen base pairing between the sticky ends.",
+        "rationale": "Not quite: Restriction enzymes cut DNA at recognition sites; they do not strengthen pairing, and the hydrogen bonds between the sticky ends still melt when heated."
       },
       {
         "key": "C",
-        "text": "Cutting both strands again at the recognition site of the enzyme.",
-        "rationale": "Not quite: Cutting would regenerate the separate pieces and never joins them."
+        "text": "Adding primers that anneal at the junction so each strand is copied by a thermostable polymerase.",
+        "rationale": "Not quite: Primers and polymerase make copies of strands but do not form the covalent bond that joins the insert to the vector."
       },
       {
         "key": "D",
@@ -110,13 +110,13 @@
       },
       {
         "key": "C",
-        "text": "Comparing the staining intensity of the two bands to see which has more base pairs.",
-        "rationale": "Not quite: Intensity reflects the amount of DNA, and the fragments have the same number of base pairs."
+        "text": "Digesting both fragments with a restriction enzyme and counting the cut fragments.",
+        "rationale": "Not quite: Digestion reveals a difference only if the substitution happens to change a recognition site, and it does not show the position of the substituted base."
       },
       {
         "key": "D",
-        "text": "Comparing how many PCR cycles each allele needs before a band appears.",
-        "rationale": "Not quite: Cycle number reflects the starting amount of template, not the position of a base difference."
+        "text": "Running both fragments on a gel with a higher agarose percentage to separate them by sequence.",
+        "rationale": "Not quite: A higher agarose percentage improves separation by length, not by base sequence, so same-length fragments still migrate together."
       }
     ],
     "answer": "B",
@@ -162,8 +162,8 @@
     "options": [
       {
         "key": "A",
-        "text": "A target-size band appears, because each heating-and-cooling cycle copies the template on its own.",
-        "rationale": "Not quite: Heating and cooling separate and re-pair strands, but copying requires an enzyme to add nucleotides."
+        "text": "A target-size band appears, because primers that anneal to the template are extended using the template's sequence.",
+        "rationale": "Not quite: The template directs which nucleotides are added, but an enzyme must form the phosphodiester bonds to extend the primer."
       },
       {
         "key": "B",
@@ -177,8 +177,8 @@
       },
       {
         "key": "D",
-        "text": "A target-size band appears, because free nucleotides pair with the template and join spontaneously at 72°C.",
-        "rationale": "Not quite: Nucleotides do not form phosphodiester bonds on their own; an enzyme is required."
+        "text": "No band appears, because the repeated 95°C heating without polymerase degrades the template DNA.",
+        "rationale": "Not quite: Brief heating to 95°C separates strands but does not destroy the template; the missing band is due to the missing enzyme."
       }
     ],
     "answer": "B",
@@ -258,10 +258,10 @@
         "criterion": "(a) Explains primers bind on either side of the target and define the region amplified.",
         "scoringNotes": {
           "acceptable": [
-            "The primers flank this gene segment, so each PCR cycle copies the DNA between their binding sites."
+            "The primers pair with the sequences flanking the gene, so the polymerase copies only the 420-bp segment between them in each cycle."
           ],
           "unacceptable": [
-            "PCR amplifies every region in the sample at the same rate without using primers."
+            "Primers cut the DNA at the ends of the gene so that only this region remains in the tube."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) Explains restriction enzymes cut DNA at selected sites and ligase seals compatible DNA ends.",
         "scoringNotes": {
           "acceptable": [
-            "The enzyme cuts the insert and plasmid at the chosen site, then ligase seals their compatible ends together."
+            "The enzyme cuts the 420-bp fragment and the plasmid so they have matching sticky ends, and ligase then forms bonds in the backbone that hold the insert in the plasmid."
           ],
           "unacceptable": [
-            "PCR primers join the insert to the plasmid without any cutting or ligation step."
+            "Ligase cuts the plasmid and the insert at the same site so that their ends match."
           ]
         }
       },

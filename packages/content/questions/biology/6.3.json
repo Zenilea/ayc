@@ -67,17 +67,17 @@
     "id": "biology-6.3-q03",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "In yeast, RNA output levels off at high activator concentrations (see table). Which follow-up assay would best distinguish saturation of activator binding at the promoter from a later limit on RNA output?",
+    "stem": "In yeast, RNA output levels off at high activator concentrations (see table). Which follow-up experiment would best test whether the plateau occurs because the promoter cannot bind any more activator?",
     "options": [
       {
         "key": "A",
         "text": "Measure target-protein abundance at each activator concentration.",
-        "rationale": "Not quite: Protein abundance is downstream and cannot show whether activator binding sites at the promoter are occupied."
+        "rationale": "Not quite: Protein abundance is downstream and cannot show whether activator binding sites at the promoter are all occupied."
       },
       {
         "key": "B",
-        "text": "Use chromatin immunoprecipitation to quantify activator at the promoter.",
-        "rationale": "Correct: Quantifying bound activator across the range tests whether binding levels off before RNA output does."
+        "text": "Measure RNA output at each concentration in strains whose promoter has twice as many activator-binding sites.",
+        "rationale": "Correct: If binding sites were limiting, adding sites should raise the plateau, whereas an unchanged plateau points to a later limit."
       },
       {
         "key": "C",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "Sequence the promoter in cultures grown at each activator concentration.",
-        "rationale": "Not quite: The promoter sequence is the same in all cultures, so sequencing does not reveal how much activator is bound."
+        "text": "Measure RNA output after 30 minutes instead of 15 minutes at each activator concentration.",
+        "rationale": "Not quite: A longer collection time raises RNA totals at every concentration but does not show whether the promoter's binding sites are full."
       }
     ],
     "answer": "B",
@@ -103,22 +103,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Measure transcription across several activator doses while the original region stays intact.",
+        "text": "Raise the dose of activator A in cells that keep the region intact and measure RNA output at each dose.",
         "rationale": "Not quite: Dose response alone does not test whether the candidate region is required."
       },
       {
         "key": "B",
-        "text": "Mutate the start codon of the coding sequence and measure protein amount from the altered gene.",
+        "text": "Mutate the start codon of the coding sequence and measure the amount of protein made by the altered gene.",
         "rationale": "Not quite: A start-codon change tests translation of the protein, not the role of an upstream regulatory region."
       },
       {
         "key": "C",
-        "text": "Delete the candidate region, then measure RNA output relative to the unaltered promoter with activator A present.",
+        "text": "Delete the candidate region and measure RNA output relative to the unaltered promoter with activator A present.",
         "rationale": "Correct: The comparison isolates the candidate region while keeping the activator and a matched control."
       },
       {
         "key": "D",
-        "text": "Delete the candidate region, then measure RNA output relative to an unrelated gene's promoter in the same cells.",
+        "text": "Delete the candidate region and measure RNA output relative to an unrelated gene's promoter in the same cells.",
         "rationale": "Not quite: A different promoter differs in many ways besides the candidate region, so the comparison lacks a matched control."
       }
     ],
@@ -262,10 +262,10 @@
         "criterion": "(a) Justifies that RNA polymerase synthesizes pre-mRNA from the DNA template before processing, so blocking processing does not change its synthesis.",
         "scoringNotes": {
           "acceptable": [
-            "RNA polymerase copies the DNA into pre-mRNA before processing steps occur, so blocking a later step leaves pre-mRNA synthesis unchanged."
+            "RNA polymerase transcribes the gene into pre-mRNA in the nucleus before any processing. The drug acts afterward on that transcript, so it changes what happens to the mRNA, not how much pre-mRNA is made."
           ],
           "unacceptable": [
-            "The drug stops RNA polymerase from reading the DNA, but pre-mRNA stays the same because the gene is intact."
+            "RNA polymerase makes pre-mRNA only after processing is complete, so blocking processing would lower pre-mRNA."
           ]
         }
       },
@@ -277,7 +277,7 @@
             "The mRNA is capped and spliced, so the poly-A tail is missing, and without it the mRNA is degraded faster."
           ],
           "unacceptable": [
-            "The cap is missing because capped mRNA is degraded faster than mRNA with a tail."
+            "The 5' cap is missing, because mRNA without a cap is degraded faster."
           ]
         }
       },
@@ -323,7 +323,7 @@
             "The mRNA is present, but ribosomes cannot start translating it, so little enzyme is made."
           ],
           "unacceptable": [
-            "Less enzyme is made because the drug lowered the amount of mRNA available."
+            "The drug blocks ribosomes from elongating, so peptide bonds stop forming and less enzyme is made."
           ]
         }
       },
@@ -359,7 +359,7 @@
             "With less enzyme, ATP production falls, so an ATP-requiring process such as active transport or growth would slow."
           ],
           "unacceptable": [
-            "Reduced translation raises ATP production because fewer proteins use energy."
+            "ATP production would fall, but ATP-requiring processes would be unchanged because cells store extra ATP."
           ]
         }
       }
