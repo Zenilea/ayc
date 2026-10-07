@@ -14,8 +14,15 @@ import { checkMcqFormQuality } from './mcq-form-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
 import { checkStringWhitespaceQuality } from './string-whitespace-rules';
 import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
+import {
+  checkMathCommandQuality,
+  checkMathPercentQuality,
+  checkOptionDuplicateQuality,
+  checkRepeatedPhraseQuality,
+} from './item-text-defect-rules';
 import { checkMathDelimiterQuality } from './math-delimiters-rules';
 import { checkMathMarkup } from './math-markup-rules';
+import { checkStructuralContentQuality } from './structural-content-rules';
 import type { ContentStringSources } from './content-string-values';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
@@ -386,6 +393,7 @@ export function checkContentQuality(
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
     ...checkMcqFormQuality(course, input.questions),
+    ...checkStructuralContentQuality(course, input.questions, input.stimuli),
     ...checkSlotIntentQuality(course, input.questions, input.stimuli),
     ...checkStringWhitespaceQuality(
       course,
@@ -400,6 +408,25 @@ export function checkContentQuality(
       input.sourceValues,
     ),
     ...checkMathDelimiterQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkOptionDuplicateQuality(course, input.questions),
+    ...checkRepeatedPhraseQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathPercentQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathCommandQuality(
       course,
       input.questions,
       input.stimuli,

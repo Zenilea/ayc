@@ -71,6 +71,7 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   duplicateRationaleInItem: {},
   unacceptableCloseToAcceptable: { minimumJaccard: 0.7, minimumWords: 4 },
   noteCase: {},
+  repeatedPhrase: { minimumWords: 2 },
   headerPaste: {},
   stimulusFrame: {
     minimumTokenShare: 0.25,
@@ -127,7 +128,17 @@ export type ContentQualityRule =
   | 'math-markup'
   | 'mcq-stem-form'
   | 'mcq-option-form'
-  | 'rationale-arithmetic';
+  | 'rationale-arithmetic'
+  | 'tex-paren-script'
+  | 'stale-referent'
+  | 'closing-repeat'
+  | 'note-substance'
+  | 'lumped-criterion'
+  | 'giveaway'
+  | 'option-duplicate'
+  | 'repeated-phrase'
+  | 'math-percent'
+  | 'math-mangled-command';
 
 export type ContentQualityFinding = {
   rule: ContentQualityRule;

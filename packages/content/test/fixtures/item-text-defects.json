@@ -1,0 +1,610 @@
+{
+  "sources": {
+    "calculus-bc-3.5-q01": "git r12-Fcalc-a2",
+    "biology-1.6-q07": "git commit 2dc87473 (r12-Fbio-a history)",
+    "calculus-bc-7.5-q12": "git commit cac7476e (r12-Fcalc-b)",
+    "others": "positives and negatives copied from questions/ on r12-CHECK2"
+  },
+  "positive": {
+    "repeated-phrase": [
+      {
+        "id": "calculus-bc-3.5-q01",
+        "topicId": "3.5",
+        "kind": "mcq",
+        "stem": "For $f(x)=(x^2+1)^3$, how fast is $f$ changing at $x=1$?",
+        "options": [
+          {
+            "key": "A",
+            "text": "The derivative is The derivative is $24$..",
+            "rationale": "Correct: $f'(x)=3(x^2+1)^2(2x)$, so $f'(1)=3(4)(2)=24$."
+          },
+          {
+            "key": "B",
+            "text": "The derivative is The derivative is $12$..",
+            "rationale": "Not quite: This uses the outer derivative $3(x^2+1)^2$ but omits the inner factor $2x$, giving 12 at 1."
+          },
+          {
+            "key": "C",
+            "text": "The derivative is The derivative is $6$..",
+            "rationale": "Not quite: This lowers the outer exponent but omits the factor $2x$ and evaluates $(x^2+1)^2$ as 2 rather than 4."
+          },
+          {
+            "key": "D",
+            "text": "The derivative is The derivative is $16$..",
+            "rationale": "Not quite: This evaluates $(x^2+1)^3$ at 1 instead of differentiating it."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 1,
+        "source": "generated",
+        "calculator": "none"
+      }
+    ],
+    "math-percent": [
+      {
+        "id": "biology-1.6-q07",
+        "topicId": "1.6",
+        "kind": "mcq",
+        "stem": "A double-stranded DNA sample contains $18%$ adenine. What percentage of the sample is cytosine?",
+        "options": [
+          {
+            "key": "A",
+            "text": "$64%$, because all remaining bases are cytosine.",
+            "rationale": "Not quite: After $18%$ adenine and $18%$ thymine, the remaining $64%$ is split between guanine and cytosine."
+          },
+          {
+            "key": "B",
+            "text": "$18%$, because cytosine pairs with adenine.",
+            "rationale": "Not quite: Adenine pairs with thymine; cytosine pairs with guanine."
+          },
+          {
+            "key": "C",
+            "text": "$46%$, because guanine equals thymine and the remaining bases are cytosine.",
+            "rationale": "Not quite: In double-stranded DNA, guanine equals cytosine; the $64%$ remainder is split evenly."
+          },
+          {
+            "key": "D",
+            "text": "$32%$, because $A=T=18%$ leaves $64%$ for $G$ and $C$.",
+            "rationale": "Correct: Complementary pairing gives $T=18%$, leaving $64%$; $G=C$, so cytosine is $32%$."
+          }
+        ],
+        "answer": "D",
+        "difficulty": 3,
+        "source": "generated"
+      }
+    ],
+    "math-mangled-command": [
+      {
+        "id": "calculus-bc-7.5-q12",
+        "topicId": "7.5",
+        "kind": "mcq",
+        "stem": "A differential-equation model starts at $y(0)=1$ and has rate $y'=0.1t+y$. What value does eight forward Euler steps of width 0.1 give for $y(0.8)$?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1.628",
+            "rationale": "Correct: Repeated left-endpoint updates $y_{n+1}=y_n+0.1(0.1t_n+y_n)$ from $y_0=1$ give $y_8\\approxpprox1.628$."
+          },
+          {
+            "key": "B",
+            "text": "1.581",
+            "rationale": "Not quite: Four updates of width 0.2 use a different partition; eight updates of width 0.1 give 1.628."
+          },
+          {
+            "key": "C",
+            "text": "1.699",
+            "rationale": "Not quite: Using right-endpoint time values but keeping the previous y-value gives about 1.699; forward Euler evaluates the full slope at each left endpoint."
+          },
+          {
+            "key": "D",
+            "text": "1.140",
+            "rationale": "Not quite: This accumulates only the explicit t-squared part of the slope."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 2,
+        "source": "generated",
+        "calculator": "required",
+        "stimulusId": "calculus-bc-s57"
+      }
+    ],
+    "option-duplicate": [
+      {
+        "id": "calculus-bc-2.8-q07",
+        "topicId": "2.8",
+        "kind": "mcq",
+        "stem": "For $f(x)=x^2\\ln x$, $x>0$, what is $f'(1)$?",
+        "options": [
+          {
+            "key": "A",
+            "text": "$1$",
+            "rationale": "Correct: Product rule gives $2x\\ln x+x$; at 1 this is 1."
+          },
+          {
+            "key": "B",
+            "text": "$0$",
+            "rationale": "Not quite: The term $x^2(1/x)=x$ contributes 1 at $x=1$ even though $\\ln 1=0$."
+          },
+          {
+            "key": "C",
+            "text": "$2$",
+            "rationale": "Not quite: The $2x\\ln x$ term is zero at 1, and the remaining contribution is 1."
+          },
+          {
+            "key": "D",
+            "text": "$2$",
+            "rationale": "Not quite: Replacing $\\ln 1$ by $1$ and dropping the derivative of $\\ln x$ gives $2(1)(1)=2$. Since $\\ln 1=0$, that substitution is invalid."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 3,
+        "source": "generated",
+        "calculator": "none"
+      },
+      {
+        "id": "calculus-bc-8.8-q03",
+        "topicId": "8.8",
+        "kind": "mcq",
+        "stem": "For $0\\le x\\le3$, the base width is $3-x$ and each cross section is an isosceles right triangle with that width as a leg. What total volume do all of these triangular slices enclose?",
+        "options": [
+          {
+            "key": "A",
+            "text": "$9/2$",
+            "rationale": "Correct: Area is $(3-x)^2/2$; its integral is $9/2$."
+          },
+          {
+            "key": "B",
+            "text": "$27/2$",
+            "rationale": "Not quite: The square area at the endpoint is not constant over the interval of cross sections."
+          },
+          {
+            "key": "C",
+            "text": "$9$",
+            "rationale": "Not quite: A right-triangle cross section has area one-half base times height; omitting that factor doubles the area."
+          },
+          {
+            "key": "D",
+            "text": "$9$",
+            "rationale": "Not quite: Ignoring the factor $1/2$ in the right-triangle area doubles the correct integral, producing $9$."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 1,
+        "source": "generated",
+        "calculator": "none"
+      }
+    ]
+  },
+  "negative": {
+    "option-duplicate": [
+      {
+        "id": "biology-5.3-q02",
+        "topicId": "5.3",
+        "kind": "mcq",
+        "stem": "Which observed cross produced recessive offspring in exactly half of its 200 offspring?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tt × tt",
+            "rationale": "Correct: The table records 100 of 200 offspring as recessive for this cross, which is one half."
+          },
+          {
+            "key": "B",
+            "text": "Tt × Tt",
+            "rationale": "Not quite: This cross produced 50 of 200 recessive offspring, or one quarter."
+          },
+          {
+            "key": "C",
+            "text": "AaBb × AaBb",
+            "rationale": "Not quite: This cross produced 12 of 200 double-recessive offspring, close to one sixteenth."
+          },
+          {
+            "key": "D",
+            "text": "Rr × RR",
+            "rationale": "Not quite: This cross produced zero recessive offspring because the RR parent always contributes a dominant allele."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 2,
+        "source": "generated",
+        "stimulusId": "biology-s31"
+      },
+      {
+        "id": "calculus-bc-9.3-q11",
+        "topicId": "9.3",
+        "kind": "mcq",
+        "stem": "Use a graphing calculator to estimate the tool-tip path length in meters over the full parameter interval. Round to the nearest thousandth.",
+        "options": [
+          {
+            "key": "A",
+            "text": "1.853",
+            "rationale": "Not quite: Integrating only the horizontal speed gives $|x(1)-x(0)|=1.853$."
+          },
+          {
+            "key": "B",
+            "text": "2.289",
+            "rationale": "Not quite: Adding horizontal travel and total vertical travel gives $1.853+0.436=2.289$."
+          },
+          {
+            "key": "C",
+            "text": "1.921",
+            "rationale": "Correct: Integrating the speed sqrt((dx/dt)^2+(dy/dt)^2) from 0 to 1 gives 1.921 units."
+          },
+          {
+            "key": "D",
+            "text": "1.888",
+            "rationale": "Not quite: The straight endpoint displacement is $\\sqrt{1.853^2+(0.4\\sin2)^2}=1.888$."
+          }
+        ],
+        "answer": "C",
+        "difficulty": 2,
+        "source": "generated",
+        "calculator": "required",
+        "stimulusId": "calculus-bc-s93"
+      }
+    ],
+    "repeated-phrase": [
+      {
+        "id": "calculus-bc-6.7-q06",
+        "topicId": "6.7",
+        "kind": "mcq",
+        "stem": "Evaluate $\\int_{0}^{2}(4-x)dx$.",
+        "options": [
+          {
+            "key": "A",
+            "text": "6",
+            "rationale": "Correct: Evaluating $4x-x^2/2$ at 2 and 0 gives $(8-2)-0=6$."
+          },
+          {
+            "key": "B",
+            "text": "4",
+            "rationale": "Not quite: A single right-endpoint rectangle has area $2\\cdot2=4$; integrating the decreasing height across the interval gives 6."
+          },
+          {
+            "key": "C",
+            "text": "8",
+            "rationale": "Not quite: 8 integrates only the constant term and omits the contribution from $-x.$"
+          },
+          {
+            "key": "D",
+            "text": "2",
+            "rationale": "Not quite: This is only the integral of x over [0,2], without the constant term."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 2,
+        "source": "generated",
+        "calculator": "none"
+      },
+      {
+        "id": "calculus-bc-5.10-q10",
+        "topicId": "5.10",
+        "kind": "frq",
+        "stem": "An open-top box is made by cutting squares of side x from a 16 cm square sheet and folding the sides. (a) Write the volume function and domain. (b) Find the critical value in the physical domain that maximizes volume. (c) State maximum volume, with suitable exact or approximate value.",
+        "rubric": [
+          {
+            "points": 1,
+            "criterion": "(a) Writes $V(x)=x(16−2x)²$ and domain $0<x<8$.",
+            "scoringNotes": {
+              "acceptable": [
+                "The box dimensions after cutting are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^2$ and $0<x<8$."
+              ],
+              "unacceptable": ["$V(x)=x(16-x)^2$."]
+            }
+          },
+          {
+            "points": 2,
+            "criterion": "(b) Finds V′=(16−2x)(16−6x), identifies $x=8/3$ as the interior critical point, and rejects $x=8$ as a boundary with zero volume.",
+            "scoringNotes": {
+              "acceptable": [
+                "Factoring $V'$ gives roots 8 and $8/3$; 8 is the zero-volume boundary, leaving $8/3$ as the physical interior candidate."
+              ],
+              "unacceptable": ["$x=3/8$."]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "(c) Gives maximum volume $V(8/3)=8192/27$ cm³ (approximately 303.41 cm³) and supports it by endpoint comparison or derivative sign.",
+            "scoringNotes": {
+              "acceptable": [
+                "At $x=8/3$, the volume is $(8/3)(32/3)^2=8192/27\\approx303.407$ cm³, larger than the zero-volume endpoints."
+              ],
+              "unacceptable": ["$V(8/3)=256/27$ cm$^3$."]
+            }
+          }
+        ],
+        "difficulty": 3,
+        "source": "generated"
+      },
+      {
+        "id": "calculus-bc-5.3-q10",
+        "topicId": "5.3",
+        "kind": "frq",
+        "stem": "Suppose $f'(x)=x(x-2)^{2}(x+1).$ (a) Find all critical numbers. (b) Determine the sign of $f'$ on the resulting intervals. (c) State the intervals where f increases and decreases.",
+        "rubric": [
+          {
+            "points": 1,
+            "criterion": "(a) Finds critical numbers $x=−1$, 0, and 2.",
+            "scoringNotes": {
+              "acceptable": [
+                "The factors vanish at $x=-1$, 0, and 2, giving the critical set."
+              ],
+              "unacceptable": ["The critical inputs are -1 and 0."]
+            }
+          },
+          {
+            "points": 2,
+            "criterion": "(b) Correctly notes f′ is positive on (−∞,−1), negative on (−1,0), and positive on (0,2) and (2,∞), with no sign change at 2.",
+            "scoringNotes": {
+              "acceptable": [
+                "The squared factor stays nonnegative and does not flip sign across 2; the product signs are $+,-,+,+$."
+              ],
+              "unacceptable": ["The derivative changes sign at 2."]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "(c) States f increases on (−∞,−1) and (0,∞), and decreases on (−1,0).",
+            "scoringNotes": {
+              "acceptable": [
+                "The curve rises on $(-\\infty,-1)$ and $(0,\\infty)$ and falls only between $-1$ and 0."
+              ],
+              "unacceptable": ["The function changes direction at 2."]
+            }
+          }
+        ],
+        "difficulty": 3,
+        "source": "generated"
+      }
+    ],
+    "math-percent": [
+      {
+        "id": "physics-1-4.4-q07",
+        "topicId": "4.4",
+        "kind": "mcq",
+        "stem": "Assuming air resistance is negligible, a ball dropped from 1.0 m rebounds to 0.64 m. What percentage of its mechanical energy is lost in the bounce?",
+        "options": [
+          {
+            "key": "A",
+            "text": "36%",
+            "rationale": "Correct: Energy is proportional to height, so it keeps $0.64/1.0=64\\%$ and loses 36%."
+          },
+          {
+            "key": "B",
+            "text": "64%",
+            "rationale": "Not quite: The 64% ratio is the energy retained at rebound height, so the lost fraction is 36%."
+          },
+          {
+            "key": "C",
+            "text": "20%",
+            "rationale": "Not quite: 20% is the drop in speed (the speed ratio is 0.8), not in energy."
+          },
+          {
+            "key": "D",
+            "text": "0%",
+            "rationale": "Not quite: The ball does not return to its original height, so energy was lost."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 3,
+        "source": "generated"
+      },
+      {
+        "id": "psychology-1.2-q11",
+        "topicId": "1.2",
+        "kind": "frq",
+        "frqType": "article-analysis",
+        "stem": "A practice summary of a fictional study: Researchers recruited 72 adults ages 18 to 34 through campus announcements at one community college. Volunteers received $10. In a randomized experiment, participants completed six minutes of paced breathing, inhaling for four seconds and exhaling for six, or sat quietly for the same period before giving a two-minute speech to two evaluators. The independent variable was the assigned preparation condition. A wrist monitor recorded heart rate during the final minute of the speech; this was the dependent variable. The breathing group had a mean of 88 beats per minute (SD = 11), while the quiet-sitting group had a mean of 101 (SD = 14), a difference of 13 beats per minute, t(70) = 4.21, p < .001. Before the task, participants signed consent forms explaining the speech and observation. They could stop at any time without losing compensation, and researchers debriefed them afterward. The researchers predicted that paced breathing would reduce speech-related arousal. Because participants volunteered from one college and gave a short speech, the authors cautioned that the result may not extend to all adults or other stressful situations.\n\n(a) Identify the research method used. (b) State the operational definition of the independent variable. (c) Describe what the 13-beat-per-minute mean difference shows. (d) Identify an ethical guideline the researchers applied and the procedure that shows it. (e) Explain how far the result can be generalized, using a specific feature of the sample. (f) Explain how at least one of the research findings supports or refutes the researchers’ hypothesis that paced breathing would lower heart rate during the speech compared with quiet sitting.",
+        "rubric": [
+          {
+            "points": 1,
+            "criterion": "The response identifies the randomized study as an experiment.",
+            "scoringNotes": {
+              "acceptable": [
+                "The team randomly placed speakers in paced breathing or quiet sitting, so it tested an experiment."
+              ],
+              "unacceptable": [
+                "Since heart rates were recorded, the study was correlational."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response defines the independent variable by the two assigned preparation conditions.",
+            "scoringNotes": {
+              "acceptable": [
+                "The assigned preparation was six minutes of timed breathing or six minutes sitting quietly."
+              ],
+              "unacceptable": [
+                "The independent variable was the speakers’ heart rate during the speech."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response interprets the mean difference in relation to the study and its groups.",
+            "scoringNotes": {
+              "acceptable": [
+                "Speakers in the breathing group averaged 88 bpm, 13 below the quiet group’s 101 bpm mean."
+              ],
+              "unacceptable": [
+                "Every breathing participant had a heart rate exactly 13 beats lower."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response identifies an ethical guideline and the procedure that demonstrates it.",
+            "scoringNotes": {
+              "acceptable": [
+                "Participants signed consent forms after learning they would give a short speech to evaluators."
+              ],
+              "unacceptable": [
+                "The researchers protected confidentiality by hiding participants’ identities from the evaluators."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response makes a qualified generalization tied to the recruited sample.",
+            "scoringNotes": {
+              "acceptable": [
+                "Because all 72 volunteers came from one college, the result may not fit all adults."
+              ],
+              "unacceptable": [
+                "The 72 volunteers represent every adult because the sample included both men and women."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response cites a specific finding from the source that is relevant to the researchers’ hypothesis.",
+            "scoringNotes": {
+              "acceptable": [
+                "The breathing group averaged 88 bpm compared with 101 after quiet sitting."
+              ],
+              "unacceptable": [
+                "The quiet group’s mean was 88 bpm, below the breathing group’s 101 bpm."
+              ]
+            }
+          },
+          {
+            "points": 1,
+            "criterion": "The response explains how the cited finding supports or refutes the researchers’ hypothesis.",
+            "scoringNotes": {
+              "acceptable": [
+                "That lower mean is consistent with the prediction that paced breathing reduces speech arousal."
+              ],
+              "unacceptable": [
+                "A 13 bpm gap proves breathing will lower heart rate in every stressful situation."
+              ]
+            }
+          }
+        ],
+        "difficulty": 3,
+        "source": "generated"
+      }
+    ],
+    "math-mangled-command": [
+      {
+        "id": "calculus-bc-7.5-q12",
+        "topicId": "7.5",
+        "kind": "mcq",
+        "stem": "Using the initial-value problem defined above, estimate $y(0.8)$ with eight forward Euler steps of width $0.1$. Round to the nearest thousandth.",
+        "options": [
+          {
+            "key": "A",
+            "text": "1.628",
+            "rationale": "Correct: Applying eight forward Euler updates from the given initial value gives 1.628."
+          },
+          {
+            "key": "B",
+            "text": "1.581",
+            "rationale": "Not quite: Four updates of width 0.2 use a different partition; eight updates of width 0.1 give 1.628."
+          },
+          {
+            "key": "C",
+            "text": "1.699",
+            "rationale": "Not quite: Using each step’s right-endpoint slope evaluates the derivative after the step, while the stated Euler method uses the left endpoint."
+          },
+          {
+            "key": "D",
+            "text": "1.140",
+            "rationale": "Not quite: This accumulates only the explicit t-squared part of the slope."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 2,
+        "source": "generated",
+        "calculator": "required",
+        "stimulusId": "calculus-bc-s57"
+      },
+      {
+        "id": "physics-1-4.4-q07",
+        "topicId": "4.4",
+        "kind": "mcq",
+        "stem": "Assuming air resistance is negligible, a ball dropped from 1.0 m rebounds to 0.64 m. What percentage of its mechanical energy is lost in the bounce?",
+        "options": [
+          {
+            "key": "A",
+            "text": "36%",
+            "rationale": "Correct: Energy is proportional to height, so it keeps $0.64/1.0=64\\%$ and loses 36%."
+          },
+          {
+            "key": "B",
+            "text": "64%",
+            "rationale": "Not quite: The 64% ratio is the energy retained at rebound height, so the lost fraction is 36%."
+          },
+          {
+            "key": "C",
+            "text": "20%",
+            "rationale": "Not quite: 20% is the drop in speed (the speed ratio is 0.8), not in energy."
+          },
+          {
+            "key": "D",
+            "text": "0%",
+            "rationale": "Not quite: The ball does not return to its original height, so energy was lost."
+          }
+        ],
+        "answer": "A",
+        "difficulty": 3,
+        "source": "generated"
+      },
+      {
+        "id": "calculus-bc-10.15-q11",
+        "topicId": "10.15",
+        "kind": "frq",
+        "stem": "For $|x|<1$, the geometric series gives $1/(1+x^2)=\\sum_{n=0}^{\\infty}(-1)^n x^{2n}$. This expansion can approximate angles through the inverse tangent function. (a) Integrate term by term from 0 to $x$ to obtain a series for $\\arctan x$. (b) Write the first four nonzero terms. (c) Find the interval of convergence by checking the endpoints. (d) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
+        "rubric": [
+          {
+            "points": 2,
+            "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
+            "scoringNotes": {
+              "acceptable": [
+                "$\\int_0^x(-1)^n t^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
+              ],
+              "unacceptable": ["Integration leaves $t^{2n}$ unchanged."]
+            }
+          },
+          {
+            "points": 2,
+            "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
+            "scoringNotes": {
+              "acceptable": [
+                "The terms through degree seven are $x-x^3/3+x^5/5-x^7/7$."
+              ],
+              "unacceptable": [
+                "The cubic coefficient in $\\ln(1-x)$ is positive."
+              ]
+            }
+          },
+          {
+            "points": 2,
+            "criterion": "(c) Includes both endpoints, giving $[-1,1]$ by alternating convergence.",
+            "scoringNotes": {
+              "acceptable": [
+                "At $x=1$ the alternating odd reciprocals converge; at $-1$ the signs reverse and also converge."
+              ],
+              "unacceptable": [
+                "At $1$ the series is positive harmonic and diverges."
+              ]
+            }
+          },
+          {
+            "points": 3,
+            "criterion": "(d) Gives error at most $(1/2)^9/9=1/4608$.",
+            "scoringNotes": {
+              "acceptable": [
+                "The next omitted magnitude at $x=1/2$ is $(1/2)^9/9=1/4608$."
+              ],
+              "unacceptable": ["The fourth omitted term is $1/5632$."]
+            }
+          }
+        ],
+        "difficulty": 3,
+        "source": "generated",
+        "frqType": "no-calculator"
+      }
+    ]
+  }
+}
