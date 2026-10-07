@@ -195,27 +195,27 @@
     "id": "calculus-bc-9.3-q07",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A particle moves along a straight line at constant velocity 2 units per second for $\\pi$ seconds. How far does it travel?",
+    "stem": "A sensor cart follows the parametric path $x(t)=3t$, $y(t)=4t^2$ for $0\\le t\\le1$. Which integral gives the cart’s path length?",
     "options": [
       {
         "key": "A",
-        "text": "It travels $\\pi$ units.",
-        "rationale": "Not quite: Using a speed of 1 unit per second gives $1\\cdot\\pi=\\pi$ units."
+        "text": "$\\int_0^1(3+8t)\\,dt$",
+        "rationale": "Not quite: Adding the component rates gives $3+8t$; path length integrates their Euclidean magnitude."
       },
       {
         "key": "B",
-        "text": "It travels $4\\pi$ units.",
-        "rationale": "Not quite: Doubling the stated speed gives $4\\cdot\\pi=4\\pi$ units."
+        "text": "$\\int_0^1\\sqrt{9+16t^2}\\,dt$",
+        "rationale": "Not quite: This uses $4t$ instead of the vertical velocity $dy/dt=8t$."
       },
       {
         "key": "C",
-        "text": "It travels 4 units.",
-        "rationale": "Not quite: Using 2 seconds instead of the stated duration gives $2\\cdot2=4$ units."
+        "text": "$\\int_0^1\\sqrt{3+8t}\\,dt$",
+        "rationale": "Not quite: The velocity components must be squared and added before taking the square root."
       },
       {
         "key": "D",
-        "text": "It travels $2\\pi$ units.",
-        "rationale": "Correct: Distance is speed times time, $2\\cdot\\pi=2\\pi$ units."
+        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
+        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$ and path length is its integral."
       }
     ],
     "answer": "D",

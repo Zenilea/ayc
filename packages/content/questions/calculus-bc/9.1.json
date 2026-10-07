@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: At $t=2$, $dy/dt=1$; using that alone gives $1$, while $dx/dt=2$ makes the slope $(dy/dt)/(dx/dt)=1/2$."
+        "text": "$3/2$",
+        "rationale": "Not quite: Differentiating the slope with respect to $t$ gives $3/2$; dividing by $dx/dt=2$ is still required."
       },
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: Using $dx/dt$ alone gives $2$."
+        "rationale": "Not quite: This is $dx/dt=2$ at $t=1$, not the second derivative."
       },
       {
         "key": "C",
-        "text": "$-1/2$",
-        "rationale": "Not quite: Reversing the quotient gives $2/1=2$, not $-1/2$; the negative sign comes from $dy/dt=2t-3$."
+        "text": "$-3/4$",
+        "rationale": "Not quite: Reversing the sign of the derivative of $3t/2$ gives $-3/4$."
       },
       {
         "key": "D",
-        "text": "$1/2$",
-        "rationale": "Correct: $(2t-3)/2$ at 2 equals $1/2$."
+        "text": "$3/4$",
+        "rationale": "Correct: $dy/dx=3t/2$, so $d^2y/dx^2=(d/dt)(3t/2)/(2t)=3/(4t)$, which is $3/4$ at $t=1$."
       }
     ],
     "answer": "D",
@@ -327,7 +327,7 @@
             "At $t=\\pi/3$, the position is $(1,3\\sqrt3/2)$."
           ],
           "unacceptable": [
-            "The tangent is horizontal because $dy/dt=0$ at the point."
+            "At $t=\\pi/3$, $dy/dt=0$, so the tangent is horizontal."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(a) Computes the derivative ratio $(3\\cos t)/(-2\\sin t)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=\\pi/3$, the quotient is $(-3\\sin t)/(-2\\sin t)=3/2$; the point is $(1,3\\sqrt3/2)$."
+            "At $t=\\pi/3$, the coordinate rates are $dy/dt=3/2$ and $dx/dt=-\\sqrt3$, giving slope $-\\sqrt3/2$."
           ],
           "unacceptable": [
             "The ratio calculation is $dy/dx=-\\sqrt3/3$."

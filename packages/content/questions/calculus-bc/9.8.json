@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: This omits the one-half in $A=\\frac12\\int r^2d\\theta$, doubling the area."
+        "text": "$2\\pi\\text{ m}^2$",
+        "rationale": "Not quite: Omitting the factor $1/2$ doubles $\\frac12(2^2)(\\pi/2)=\\pi$ to $2\\pi$."
       },
       {
         "key": "B",
-        "text": "$\\pi/2$",
-        "rationale": "Not quite: This uses $r^2=1$ instead of the stated radius squared, 4."
+        "text": "$\\pi/4\\text{ m}^2$",
+        "rationale": "Not quite: Using unit radius gives $\\frac12(1^2)(\\pi/2)=\\pi/4$ instead of the stated radius 2."
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: Using $r=2$ as the integrand and integrating over width $\\pi/2$ gives $2(\\pi/2)=\\pi$, not 2; polar area requires $r^2$."
+        "text": "$2\\text{ m}^2$",
+        "rationale": "Not quite: Treating a quarter-turn as an angular width of 1 radian gives $\\frac12(2^2)(1)=2$."
       },
       {
         "key": "D",
-        "text": "$\\pi$",
-        "rationale": "Correct: $A=\\frac12(2^2)(\\pi/2)=\\pi$."
+        "text": "$\\pi\\text{ m}^2$",
+        "rationale": "Correct: $\\frac12(2^2)(\\pi/2)=\\pi$ square meters."
       }
     ],
     "answer": "D",
@@ -281,7 +281,7 @@
             "Evaluating $2\\int_0^{\\pi/2}\\sin^2\\theta d\\theta$ gives an area of $\\pi/2$."
           ],
           "unacceptable": [
-            "The antiderivative gives $\\pi/2$ on $[0,\\pi/2]$, since $2\\int_0^{\\pi/2}\\sin^2\\theta\\,d\\theta=\\pi/2$."
+            "Using angular width $1/2$ in the sector formula gives area $\\pi/4$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "The integral over $[0,\\pi]$ has two equal halves, so its area is $\\pi$."
           ],
           "unacceptable": [
-            "On $[0,\\pi]$, the two equal half-intervals each contribute $\\pi/2$, for total area $\\pi$."
+            "The second half contributes negative area because the radius changes sign, so the two halves cancel."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "Because $\\sin^2\\theta$ mirrors across $\\pi/2$, each half contributes equal area."
           ],
           "unacceptable": [
-            "The integrand $\\sin^2\\theta$ has equal integrals on $[0,\\pi/2]$ and $[\\pi/2,\\pi]$, so the second half adds another $\\pi/2$."
+            "The radius is negative in the second half, so that part cancels the first half."
           ]
         }
       }
@@ -378,38 +378,74 @@
     "stem": "A sprinkler follows the polar path $r=1+\\cos\\theta$ while its angle increases at 2 radians per second. Consider the motion from $\\theta=0$ to $\\theta=\\pi/3$. (a) Find the radius and $dr/d\\theta$ when $\\theta=\\pi/3$. (b) Find the instantaneous rate of change of the radius. (c) Find the exact area swept out from $\\theta=0$ to $\\theta=\\pi/3$. (d) Find the instantaneous rate at which swept area is increasing at $\\theta=\\pi/3$, and give square units per second.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Finds $r=3/2$ and $dr/d\\theta=-\\sqrt3/2$ at $\\theta=\\pi/3$.",
+        "points": 1,
+        "criterion": "(a) Finds $r=3/2$ at $\\theta=\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "At $\\pi/3$, $r=1+1/2=3/2$ and $dr/d\\theta=-\\sin(\\pi/3)=-\\sqrt3/2$."
+            "Substituting $\\theta=\\pi/3$ into $r=1+\\cos\\theta$ gives $r=3/2$."
           ],
           "unacceptable": [
-            "At $\\theta=\\pi/3$, the radius is $3/2$ and its angle derivative is $-\\sqrt3/2$."
+            "At $\\pi/3$, I take the radius to be $1/2$ and omit the constant 1."
           ]
         }
       },
       {
-        "points": 2,
+        "points": 1,
+        "criterion": "(a) Finds $dr/d\\theta=-\\sqrt3/2$ at $\\theta=\\pi/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Differentiating gives $dr/d\\theta=-\\sin\\theta=-\\sqrt3/2$ there."
+          ],
+          "unacceptable": [
+            "The radius derivative is positive $\\sqrt3/2$ because I drop the negative sign."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(b) Uses the chain rule to find $dr/dt=-\\sqrt3$ units per second.",
         "scoringNotes": {
           "acceptable": [
-            "The rate requested is $dr/dt=(dr/d\\theta)(d\\theta/dt)$, so the angular rate must be included."
+            "Multiplying $-\\sqrt3/2$ by the angular rate 2 gives $dr/dt=-\\sqrt3$ units per second."
           ],
           "unacceptable": [
-            "The calculation gives $dr/dt=-\\sqrt3/2$."
+            "Reporting $-\\sqrt3/2$ per second leaves out the angular rate 2."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Sets up and evaluates $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\frac{\\pi}{4}+\\frac{9\\sqrt3}{16}$ square units.",
+        "points": 1,
+        "criterion": "(c) Expands $(1+\\cos\\theta)^2$ as $1+2\\cos\\theta+\\cos^2\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "The polar sweep covers $A=\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta=\\pi/4+9\\sqrt3/16$ square units."
+            "Expanding the squared radius gives $1+2\\cos\\theta+\\cos^2\\theta$."
           ],
           "unacceptable": [
-            "Leaving out the outer one-half doubles the answer to $\\pi/2+9\\sqrt3/8$ square units."
+            "The cross term is omitted, leaving $1+\\cos^2\\theta$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Sets up $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The swept area setup is $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta$."
+          ],
+          "unacceptable": [
+            "The area integral $\\int_0^{\\pi/3}(1+\\cos\\theta)d\\theta$ keeps the radius to its first power."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the area as $\\pi/4+9\\sqrt3/16$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Evaluating the setup gives $\\pi/4+9\\sqrt3/16$ square units."
+          ],
+          "unacceptable": [
+            "Leaving out the outer one-half doubles the result to $\\pi/2+9\\sqrt3/8$."
           ]
         }
       },
@@ -418,22 +454,22 @@
         "criterion": "(d) Uses $dA/dt=\\frac12r^2(d\\theta/dt)$.",
         "scoringNotes": {
           "acceptable": [
-            "For a moving radius, the swept-area rate is $\\frac12r^2(d\\theta/dt)$."
+            "For a changing angle, $dA/dt=\\frac12r^2(d\\theta/dt)$."
           ],
           "unacceptable": [
-            "The swept-area rate is $r(d\\theta/dt)$."
+            "The area rate is $r(d\\theta/dt)$ without squaring the radius."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Substitutes the radius and angular speed to obtain $9/4$.",
+        "criterion": "(d) Substitutes values to obtain $dA/dt=9/4$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $r=3/2$ and $d\\theta/dt=2$ gives $dA/dt=9/4$."
+            "With $r=3/2$ and angular speed 2, the rate is $9/4$."
           ],
           "unacceptable": [
-            "Using $r=3/2$ and $d\\theta/dt=2$ gives $dA/dt=3/2$."
+            "Using $r=3/2$ directly as the area rate gives $3/2$."
           ]
         }
       },
@@ -442,10 +478,10 @@
         "criterion": "(d) Gives square units per second.",
         "scoringNotes": {
           "acceptable": [
-            "The area rate is $9/4$ square units per second."
+            "The rate is $9/4$ square units per second."
           ],
           "unacceptable": [
-            "The rate of increase is $9/4$ cubic units each second."
+            "The rate is measured in cubic units per second."
           ]
         }
       }
