@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.5-q01",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "A moving platform has height $f(x)=5x^4-3x^2+7$ meters at position parameter $x$. Which expression gives the instantaneous height change per unit of $x$?",
+    "stem": "A platform follows $f(x)=5x^4-3x^2+7$. Which equation is tangent to the path at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$20x^3-6x$",
-        "rationale": "Correct: Using $\\frac{d}{dx}x^n=nx^{n-1}$ gives $20x^3-6x+0$."
+        "text": "$y=14x-5$",
+        "rationale": "Correct: $f(1)=9$ and $f'(1)=20-6=14$, so $y-9=14(x-1)$, or $y=14x-5$."
       },
       {
         "key": "B",
-        "text": "$20x^3-3x$",
-        "rationale": "Not quite: The coefficient $-3$ stays, but differentiating $x^2$ also multiplies it by 2."
+        "text": "$y=5x+4$",
+        "rationale": "Not quite: This uses the point height 9 as the slope instead of evaluating the derivative."
       },
       {
         "key": "C",
-        "text": "$5x^3-6x$",
-        "rationale": "Not quite: The first term must be multiplied by its exponent 4, not merely lower the exponent."
+        "text": "$y=14x+9$",
+        "rationale": "Not quite: This uses the correct slope but adds the point height as the intercept without applying point-slope form."
       },
       {
         "key": "D",
-        "text": "$20x^4-6x^2$",
-        "rationale": "Not quite: This keeps the original exponents instead of reducing each exponent by one."
+        "text": "$y=0$",
+        "rationale": "Not quite: A constant line has slope zero, while the derivative at 1 is 14."
       }
     ],
     "answer": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-2.5-q03",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "Which is the derivative of $h(x)=4x^{-2}+3\\sqrt{x}$ for $x>0$?",
+    "stem": "A curve is given by $h(x)=4x^{-2}+3\\sqrt{x}$. What is the equation of its tangent at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$-8x^{-3}+3x^{-1/2}$",
-        "rationale": "Not quite: The coefficient 3 must also be multiplied by the exponent $1/2$."
+        "text": "$y=-\\frac{13}{2}x+\\frac{27}{2}$",
+        "rationale": "Correct: $h(1)=7$ and $h'(1)=-8+3/2=-13/2$, so $y-7=-13(x-1)/2$."
       },
       {
         "key": "B",
-        "text": "$-8x^{-3}+\\frac32x^{-1/2}$",
-        "rationale": "Correct: Rewrite $\\sqrt{x}=x^{1/2}$ and apply the power rule: $4(-2)x^{-3}+3(1/2)x^{-1/2}$."
+        "text": "$y=-\\frac{13}{2}x+7$",
+        "rationale": "Not quite: This uses the correct slope but uses the function value 7 as the vertical intercept."
       },
       {
         "key": "C",
-        "text": "$-8x^{-1}+\\frac32x^{1/2}$",
-        "rationale": "Not quite: This raises the exponent $-2$ to $-1$ instead of subtracting 1 to get $-3$, and leaves the square-root exponent at $1/2$ instead of $-1/2$."
+        "text": "$y=\\frac{13}{2}x+\\frac12$",
+        "rationale": "Not quite: This reverses the sign of the derivative contribution from $4x^{-2}$."
       },
       {
         "key": "D",
-        "text": "$8x^{-3}+\\frac32x^{-1/2}$",
-        "rationale": "Not quite: This loses the negative sign from the exponent $-2$: the coefficient is $4(-2)=-8$, not $+8$."
+        "text": "$y=-8x+15$",
+        "rationale": "Not quite: This differentiates the power term but omits the derivative $3/(2\\sqrt{x})$ of the radical term."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -259,41 +259,53 @@
     "id": "calculus-bc-2.5-q09",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "A height profile is $f(x)=x^4-2x^2+3$ meters. (a) Find the slope function. (b) Find the slope at $x=-1$. (c) Use $f(-1)$ and that slope to give the tangent-line model for nearby heights.",
+    "stem": "Let $f(x)=x^4-2x^2+3$. (a) Find $f'(-1)$. (b) Write the tangent line at $x=-1$. (c) Use that line to estimate $f(-0.9)$, then compare with the exact value and explain the difference.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds $f'(x)=4x^3-4x$.",
         "scoringNotes": {
           "acceptable": [
-            "The changing terms contribute $4x^3$ and $-4x$; the constant 3 has zero slope."
+            "Differentiating termwise gives $4x^3-4x$."
           ],
           "unacceptable": [
-            "Applying the power rule gives $f'(x)=4x^4-4x^2$."
+            "The calculation differentiates $-2x^2$ as $-2x$, leaving $4x^3-2x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Evaluates $f'(-1)=0$.",
+        "criterion": "Finds $f'(-1)=0$ and $f(-1)=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-1$, the two slope terms cancel: $-4+4=0$."
+            "At $-1$, the slope is $-4+4=0$ and the point height is $1-2+3=2$."
           ],
           "unacceptable": [
-            "Substitution into the derivative gives $f'(-1)=8$."
+            "The calculation substitutes $-1$ into the derivative and get slope $-8$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses $f(-1)=2$ and slope $f'(-1)=0$ to give tangent-line model $y=2$ meters near $x=-1$.",
+        "criterion": "Writes the tangent line $y=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-1$ the profile is 2 meters high and has zero slope, so its tangent model is the horizontal line $y=2$."
+            "Using point $(-1,2)$ and slope 0 gives $y=2$."
           ],
           "unacceptable": [
-            "The tangent line is $y=-1$."
+            "The calculation uses the point height 2 as the slope and write $y-2=2(x+1)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Uses the tangent line to estimate $f(-0.9)=2$ and compares with exact value $2.0361$, noting the tangent line is a local approximation.",
+        "scoringNotes": {
+          "acceptable": [
+            "The horizontal tangent predicts 2; direct substitution gives $0.9^4-2(0.9^2)+3=2.0361$, close but not equal."
+          ],
+          "unacceptable": [
+            "The calculation uses the exact value 2.0361 as the tangent-line estimate, though the line is $y=2$."
           ]
         }
       }
@@ -312,7 +324,7 @@
         "criterion": "(a) Computes $P'(x)=4x^3-8x$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $x^4-4x^2$ produces $4x^3-8x$."
+            "Differentiating each polynomial term separately gives the slope function $4x^3-8x$."
           ],
           "unacceptable": [
             "Applying the power rule gives $P'(x)=4x^3-4x$."
@@ -324,7 +336,7 @@
         "criterion": "(b) Evaluates $P'(1)=-4$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution into the derivative gives $P'(1)=4-8=-4$."
+            "At $x=1$, evaluating every term of $P'(x)$ gives $4-8=-4$."
           ],
           "unacceptable": [
             "Substituting 1 into the derivative gives $P'(1)=12$."
@@ -333,13 +345,13 @@
       },
       {
         "points": 1,
-        "criterion": "Finds horizontal tangents at $x=0$ and $x=\\pm\\sqrt2$ and explains that the profile has zero instantaneous slope at each.",
+        "criterion": "Explains that zeros of $P'(x)=4x^3-8x=4x(x^2-2)$ are inputs where the tangent is horizontal.",
         "scoringNotes": {
           "acceptable": [
-            "At these inputs the profile briefly has a horizontal tangent, so its height has zero instantaneous rate with respect to $x$."
+            "A zero derivative makes the tangent horizontal at each listed input. Factoring identifies them as $0$ and $\\pm\\sqrt2$."
           ],
           "unacceptable": [
-            "The slope is zero at $x=0$ and $x=\\pm2$."
+            "The calculation solves $x^2-4=0$ and report $x=\\pm2$, without setting the factored derivative equal to zero."
           ]
         }
       }

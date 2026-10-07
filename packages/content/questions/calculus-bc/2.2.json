@@ -35,30 +35,30 @@
     "id": "calculus-bc-2.2-q02",
     "topicId": "2.2",
     "kind": "mcq",
-    "stem": "A curve is $y=x^3+4x$. What is its slope function $dy/dx$?",
+    "stem": "For the curve $y=x^3+4x$, which limit gives its slope function from first principles?",
     "options": [
       {
         "key": "A",
-        "text": "$x^2+4$",
-        "rationale": "Not quite: This drops the factor 3 from the cubic derivative."
+        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4(x+h)-(x^3+4x)}{h}$",
+        "rationale": "Correct: The full difference quotient includes the change in both terms; expansion gives $3x^2+3xh+h^2+4$, with limit $3x^2+4$."
       },
       {
         "key": "B",
-        "text": "$3x^2$",
-        "rationale": "Not quite: The term $4x$ contributes a constant $4$ to $dy/dx$, so $3x^2$ is incomplete."
+        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3-x^3}{h}$",
+        "rationale": "Not quite: This includes the cubic change but leaves out the change in $4x$."
       },
       {
         "key": "C",
-        "text": "$3x^2+4$",
-        "rationale": "Correct: The difference quotient expands to $3x^2+3xh+h^2+4$, whose limit as $h\\to0$ is $3x^2+4$."
+        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4x-(x^3+4x)}{h}$",
+        "rationale": "Not quite: This omits the change in $4x$, so its limit misses the constant contribution 4."
       },
       {
         "key": "D",
-        "text": "$3x+4$",
-        "rationale": "Not quite: This treats the derivative of $x^3$ as $3x$ rather than $3x^2$, then adds the correct derivative 4 from $4x$."
+        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4(x+h)}{h}$",
+        "rationale": "Not quite: This divides the new function value by $h$ without subtracting the original value, so the numerator does not approach zero."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -108,8 +108,8 @@
       },
       {
         "key": "B",
-        "text": "$y=2t+2$",
-        "rationale": "Not quite: This uses only the derivative $2t$ of $t^2$ and omits the derivative 3 from $3t$."
+        "text": "$y=-2t-2$",
+        "rationale": "Not quite: Using only the derivative $2t$ gives slope $-2$ at $t=-1$; through $(-1,0)$ that line is $y=-2t-2$."
       },
       {
         "key": "C",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$y=-2x+5$",
-        "rationale": "Not quite: The coefficient $-1$ is not the derivative at 2; $F'(2)=-4$."
+        "rationale": "Not quite: Using slope $-2$ from differentiating $-x^2$ as $-x$, then passing through $(2,1)$, gives $y=-2x+5$."
       },
       {
         "key": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-2.2-q06",
     "topicId": "2.2",
     "kind": "mcq",
-    "stem": "A cubic calibration curve is $y=2x^3-x^2$. Which expression gives the slope at a general input?",
+    "stem": "A calibration curve has output $y=2x^3-x^2$. After expanding its difference quotient and taking the limit as the input increment approaches zero, what slope function results?",
     "options": [
       {
         "key": "A",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$6x^2-2x$",
-        "rationale": "Correct: The limit quotient has terms $6x^2+6xh+2h^2-2x-h$; as $h\\to0$, this becomes $6x^2-2x$."
+        "rationale": "Correct: Expanding the full difference quotient gives $6x^2+6xh+2h^2-2x-h$; its limit is $6x^2-2x$."
       },
       {
         "key": "C",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-2.2-q07",
     "topicId": "2.2",
     "kind": "mcq",
-    "stem": "A height model is $p(t)=4t-t^2$. What is its rate of change $p'(t)$ at a general time $t$?",
+    "stem": "A height model is $p(t)=4t-t^2$. At what time is the modeled height momentarily stationary?",
     "options": [
       {
         "key": "A",
-        "text": "$4-t$",
-        "rationale": "Not quite: This misses the factor 2 from $t^2$."
+        "text": "$t=1$ second",
+        "rationale": "Not quite: Solving $4-t=0$ reflects omitting the factor 2 in the derivative of $t^2$."
       },
       {
         "key": "B",
-        "text": "$4+2t$",
-        "rationale": "Not quite: This loses the negative sign on $-t^2$."
+        "text": "$t=2$ seconds",
+        "rationale": "Correct: The rate is $p'(t)=4-2t$; setting it to zero gives $t=2$ seconds."
       },
       {
         "key": "C",
-        "text": "$4t-2t$",
-        "rationale": "Not quite: This leaves the linear term undifferentiated."
+        "text": "$t=4$ seconds",
+        "rationale": "Not quite: This sets the height $4t-t^2$ equal to zero; the question asks when its rate is zero."
       },
       {
         "key": "D",
-        "text": "$4-2t$",
-        "rationale": "Correct: Differentiating $4t-t^2$ gives $p'(t)=4-2t$."
+        "text": "$t=0$ seconds",
+        "rationale": "Not quite: The initial rate is $p'(0)=4$, so the height is not stationary at time zero."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -269,7 +269,7 @@
             "The numerator expansion is $(x+h)^2+3(x+h)-1-(x^2+3x-1)=h(2x+3)+h^2$; division leaves $2x+3+h$."
           ],
           "unacceptable": [
-            "The difference quotient is $(f(x+h)-f(x))/h$, which leaves out the fixed input 2."
+            "The calculation expands $(x+h)^2$ as $x^2+h^2$, leaving out the cross term $2xh$."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "Takes the limit to obtain the derivative function $f'(x)=2x+3$.",
         "scoringNotes": {
           "acceptable": [
-            "Letting the increment vanish removes the final $h$, giving slope function $2x+3$."
+            "After cancellation the quotient is $2x+3+h$; as $h$ approaches 0, the last term vanishes and the derivative is $2x+3$."
           ],
           "unacceptable": [
             "Using the point height 9 as the slope gives a tangent line with slope 9."
@@ -293,7 +293,7 @@
             "At 2 the point is $(2,9)$ and the slope is $2(2)+3=7$."
           ],
           "unacceptable": [
-            "The slope at 2 is recorded as $f'(2)=5$ after substituting into the wrong derivative."
+            "The calculation substitutes 2 into $2x+1$ and get slope 5, after dropping the derivative contribution from $3x$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "Using that point and slope, $y-9=7(x-2)$ simplifies to $y=7x-5$."
           ],
           "unacceptable": [
-            "Using slope 7 with intercept $-61$ gives the line $y=7x-61$."
+            "Using the point $(2,9)$ with slope 7, I write $y-9=7(x+2)$, using the wrong horizontal displacement."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "$f(4)=2$ and $f(6)=14$, so the rise $12$ across two units gives average rate $6$."
           ],
           "unacceptable": [
-            "Across the two-unit interval, the secant rate is two."
+            "The average rate over inputs 4 to 6 is $(14-2)/6=2$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "At 4 the quotient is $\\lim_{h\\to0}[(4+h)^2-4(4+h)+2-2]/h=\\lim(4+h)=4$."
           ],
           "unacceptable": [
-            "The difference quotient at 4 gives $f'(4)=12$ after differentiating the original function incorrectly."
+            "The calculation uses the average rate 6 on the shrinking interval and report $f'(4)=6$."
           ]
         }
       },

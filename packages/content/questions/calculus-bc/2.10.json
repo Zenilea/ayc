@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.10-q01",
     "topicId": "2.10",
     "kind": "mcq",
-    "stem": "A rotating camera angle is $T(x)=\\tan(2x)$. What is its rate of change at an input where it is defined?",
+    "stem": "For $T(x)=\\tan(2x)$, what is the slope of its graph at $x=\\pi/8$?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\csc^2(2x)$",
-        "rationale": "Not quite: This uses the cosecant identity for a different trigonometric function."
+        "text": "The slope is $2$, from the inner derivative.",
+        "rationale": "Not quite: Using the inner derivative alone gives 2; the chain rule also includes $\\sec^2(2x)$."
       },
       {
         "key": "B",
-        "text": "$\\sec(2x)\\tan(2x)$",
-        "rationale": "Not quite: This differentiates secant rather than tangent and omits the inner factor 2."
+        "text": "The slope is $1$, the function value at $x=\\pi/8$.",
+        "rationale": "Not quite: This reports $T(\\pi/8)=\\tan(\\pi/4)=1$ as a slope instead of differentiating the function."
       },
       {
         "key": "C",
-        "text": "$2\\sec^2(2x)$",
-        "rationale": "Correct: The chain rule gives $T'(x)=2\\sec^2(2x)$."
+        "text": "The slope is $4$.",
+        "rationale": "Correct: $T'(x)=2\\sec^2(2x)$, and at $x=\\pi/8$, $2\\sec^2(\\pi/4)=2(2)=4$."
       },
       {
         "key": "D",
-        "text": "$-2\\sec^2(2x)$",
-        "rationale": "Not quite: Tangent has positive derivative $\\sec^2$, and the inner derivative is positive 2."
+        "text": "The slope is $-4$.",
+        "rationale": "Not quite: The slope is positive because both the inner derivative and the secant-squared factor are positive."
       }
     ],
     "answer": "C",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$-6\\csc^2(3x)$",
-        "rationale": "Not quite: This uses the derivative pattern for cotangent and loses a cosecant factor."
+        "rationale": "Not quite: This differentiates as if the function were $2\\cot(3x)$, whose derivative is $-6\\csc^2(3x)$; cosecant instead gives a $\\csc(3x)\\cot(3x)$ product."
       },
       {
         "key": "D",
@@ -266,7 +266,7 @@
         "criterion": "(a) Finds $f'(x)=\\sec^2x+2\\sec x\\tan x$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the two terms gives $\\sec^2x+2\\sec x\\tan x$."
+            "The tangent term contributes $\\sec^2x$ and the doubled secant contributes $2\\sec x\\tan x$, so $f'(x)=\\sec^2x+2\\sec x\\tan x$."
           ],
           "unacceptable": [
             "The secant contribution is differentiated without a tangent multiplier."
@@ -293,7 +293,7 @@
             "Since $\\cos0=1$, neither denominator vanishes near zero, and both terms have a derivative at 0."
           ],
           "unacceptable": [
-            "The derivative does not exist at zero."
+            "Since $\\cos0=1$, I conclude tangent and secant are undefined at zero."
           ]
         }
       }

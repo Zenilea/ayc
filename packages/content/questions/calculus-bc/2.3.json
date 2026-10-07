@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.3-q01",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table of a sensor response gives $f(1)=4$ and $f(3)=8$. What symmetric secant estimate does the table give for the instantaneous rate at $x=2$?",
+    "stem": "A sensor table records $f(1)=3$, $f(2)=4$, and $f(3)=8$. What centered secant estimate does it give for the local rate at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: This assumes the two endpoint outputs are equal, even though the table gives 4 and 8."
+        "text": "$1$",
+        "rationale": "Not quite: The backward difference alone is $(4-3)/(2-1)=1$; a centered estimate also uses the reading at 3."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Correct: The secant slope is (8-4)/2=2."
+        "text": "$2.5$",
+        "rationale": "Correct: The symmetric secant uses the outer readings, $(8-3)/(3-1)=2.5$."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: 4 is a function value, not a rate."
+        "text": "$4$",
+        "rationale": "Not quite: This is the forward difference $(8-4)/(3-2)=4$, not the centered estimate."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: This adds 1 to the correct quotient 2 without changing either table reading or the interval width."
+        "text": "$5$",
+        "rationale": "Not quite: This adds the forward and backward slopes, $1+4=5$, without averaging them."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab quantity rises from 20 units at input 2 to 26 units at input 4. What average rate does the secant line predict over this interval?",
+    "stem": "A lab table records 20 units at input 2, 24 units at input 3, and 26 units at input 4. What is the average rate over the full interval from 2 to 4?",
     "options": [
       {
         "key": "A",
-        "text": "-$3$ units per input unit",
-        "rationale": "Not quite: The output increased, so its secant slope is positive."
+        "text": "$-3$",
+        "rationale": "Not quite: This reverses the subtraction order even though the output increases from 20 to 26."
       },
       {
         "key": "B",
-        "text": "$2$ units per input unit",
-        "rationale": "Not quite: This uses only the input change 2 and omits the output change 6."
+        "text": "$2$",
+        "rationale": "Not quite: This uses only the two-unit input change and omits the six-unit output change."
       },
       {
         "key": "C",
-        "text": "$3$ units per input unit",
-        "rationale": "Correct: $(26-20)/(4-2)=6/2=3$ units per input unit."
+        "text": "$3$",
+        "rationale": "Correct: The full-interval quotient is $(26-20)/(4-2)=6/2=3$."
       },
       {
         "key": "D",
-        "text": "$5$ units per input unit",
-        "rationale": "Not quite: This adds the output and input changes, rather than dividing them."
+        "text": "$6$",
+        "rationale": "Not quite: This reports the total output change without dividing by the two-unit input interval."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-2.3-q03",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A measurement table gives $f(4)=7$ and $f(4.1)=7.6$. What forward secant slope estimates the local rate near 4?",
+    "stem": "A measurement table records $f(3.9)=6.92$, $f(4)=7.02$, and $f(4.1)=7.61$. What centered secant estimate gives the local rate near 4?",
     "options": [
       {
         "key": "A",
-        "text": "6",
-        "rationale": "Correct: The quotient is (7.6-7)/0.1=6."
+        "text": "$3.45$",
+        "rationale": "Correct: The centered quotient is $(7.61-6.92)/(4.1-3.9)=0.69/0.2=3.45$."
       },
       {
         "key": "B",
-        "text": "0.6",
-        "rationale": "Not quite: 0.6 is output change without division by the 0.1 input change."
+        "text": "$0.69$",
+        "rationale": "Not quite: 0.69 is the change between outer outputs, before division by their 0.2 input separation."
       },
       {
         "key": "C",
-        "text": "7",
-        "rationale": "Not quite: 7 is a function value, not a slope."
+        "text": "$1$",
+        "rationale": "Not quite: This is the backward slope $(7.02-6.92)/0.1=1$, not the centered estimate."
       },
       {
         "key": "D",
-        "text": "-6",
-        "rationale": "Not quite: The output increases from 7 to 7.6 as the input increases, so the slope is positive."
+        "text": "$5.9$",
+        "rationale": "Not quite: This uses the forward output change 0.59 and divides by 0.1, rather than using the two outer readings."
       }
     ],
     "answer": "A",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-2.3-q04",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Near $x=2$, a tangent model rises 3 units for each 2-unit increase in input. What derivative does this give?",
+    "stem": "A table records $f(1.8)=10.2$, $f(2)=10.7$, and $f(2.2)=11.6$. What centered secant estimate gives the local rate at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac{2}{3}$",
-        "rationale": "Not quite: This reverses rise and run; the stated slope is $3/2$, not $2/3$."
+        "text": "$2.5$",
+        "rationale": "Not quite: This is the backward slope $(10.7-10.2)/0.2=2.5$."
       },
       {
         "key": "B",
-        "text": "$\\frac{5}{2}$",
-        "rationale": "Not quite: This adds the rise and run, then divides by the run: $(3+2)/2=5/2$."
+        "text": "$3.5$",
+        "rationale": "Correct: The centered quotient is $(11.6-10.2)/(2.2-1.8)=1.4/0.4=3.5$."
       },
       {
         "key": "C",
-        "text": "$-\\frac{3}{2}$",
-        "rationale": "Not quite: The input increases to the right and the tangent rises, so its slope is positive."
+        "text": "$4.5$",
+        "rationale": "Not quite: This is the forward slope $(11.6-10.7)/0.2=4.5$."
       },
       {
         "key": "D",
-        "text": "$\\frac{3}{2}$",
-        "rationale": "Correct: Tangent slope is rise over run, 3/2."
+        "text": "$7$",
+        "rationale": "Not quite: This adds the one-sided slopes 2.5 and 4.5 to get 7 instead of averaging them."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,30 +195,30 @@
     "id": "calculus-bc-2.3-q07",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A tangent at $(2,6)$ also passes through $(4,1)$. What is the slope of the tangent, and thus the value of $f'(2)$?",
+    "stem": "A tangent line to $y=f(x)$ passes through $(2,6)$ and $(4,1)$. Which equation represents this tangent line?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac{5}{2}$",
-        "rationale": "Not quite: This reverses the sign of the downward rise."
+        "text": "$y=\\frac52x+1$",
+        "rationale": "Not quite: This reverses the sign of the downward change, so it has positive slope."
       },
       {
         "key": "B",
-        "text": "$-\\frac{2}{5}$",
-        "rationale": "Not quite: This divides horizontal change by vertical change."
+        "text": "$y=-\\frac25x+\\frac{34}{5}$",
+        "rationale": "Not quite: This uses run over rise instead of rise over run."
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: This reports the point height instead of the tangent slope."
+        "text": "$y=-\\frac52x+11$",
+        "rationale": "Correct: Its slope is $(1-6)/(4-2)=-5/2$; through $(2,6)$ the line is $y=-5x/2+11$."
       },
       {
         "key": "D",
-        "text": "$-\\frac{5}{2}$",
-        "rationale": "Correct: The slope through $(2,6)$ and $(4,1)$ is $(1-6)/(4-2)=-5/2$, so $f'(2)=-5/2$."
+        "text": "$y=-\\frac52x+6$",
+        "rationale": "Not quite: This uses the correct slope but sets the vertical intercept to the point height 6 instead of solving for the intercept."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -266,10 +266,10 @@
         "criterion": "(a) Computes (8-3)/(2-1)=5.",
         "scoringNotes": {
           "acceptable": [
-            "The backward secant rises $8-3=5$ over one unit, giving slope 5."
+            "The backward quotient is $(8-3)/(2-1)=5$; the output rises five units over the one-unit step."
           ],
           "unacceptable": [
-            "The backward difference is $-5$."
+            "The calculation reverses the output subtraction and get $(3-8)/1=-5$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The forward secant rises $14-8=6$ over one input unit, giving slope 6."
           ],
           "unacceptable": [
-            "The forward estimate is 7, using the output at input 3 divided by the input change."
+            "The calculation divides the final output 14 by the one-unit step and report 14."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and explains it is an estimate because finite secants use distinct inputs.",
         "scoringNotes": {
           "acceptable": [
-            "The centered estimate is $(5+6)/2=5.5$; finite secants on either side approximate the local rate but do not determine it exactly."
+            "The outer-point quotient is $(14-3)/2=5.5$; it averages finite secants and so estimates, rather than fixes, the instantaneous slope."
           ],
           "unacceptable": [
-            "The symmetric estimate is 5."
+            "The calculation adds the endpoint outputs, $14+3=17$, then divide by the two-unit span."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Using the outer points, $(34-2)/(5-1)=32/4=8$ is the centered secant estimate."
           ],
           "unacceptable": [
-            "The symmetric secant estimate is $32/3$."
+            "The calculation uses the input 3 as the denominator and get $(34-2)/3=32/3$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "The left slope is $(10-2)/(3-1)=4$ and the right is $(34-10)/(5-3)=12$."
           ],
           "unacceptable": [
-            "The left and right secant slopes are $8/3$ and $24/5$."
+            "The left and right estimates are $(10-2)/3=8/3$ and $(34-10)/5=24/5$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The two secants have slopes 4 and 12, so the symmetric value 8 is an estimate between distinct nearby rates."
           ],
           "unacceptable": [
-            "The exact derivative is 10 because the center input is 3."
+            "The calculation treats the centered secant value 8 as an exact derivative even though the two one-sided estimates, 4 and 12, differ."
           ]
         }
       }
@@ -404,7 +404,7 @@
       {
         "key": "D",
         "text": "-0.470",
-        "rationale": "Not quite: This uses the reading at 0.50 as if it were at 0.40; the table has no 0.40 reading."
+        "rationale": "Not quite: The one-sided difference from inputs 0.50 and 0.60 is $(4.300-4.347)/0.10=-0.470$; a centered estimate uses readings on both sides."
       }
     ],
     "answer": "A",
@@ -454,7 +454,7 @@
       {
         "key": "A",
         "text": "0.121",
-        "rationale": "Correct: Differentiating gives $R'(x)=-1.2e^{-0.3x}+2x\\cos(x^2)$; at 0.6 this is approximately $0.121$."
+        "rationale": "Correct: Differentiate the position: $s'(t)=-1.2e^{-0.3t}+2t\\cos(t^2)$. At $t=0.6$, this is about $-0.999+1.120=0.121$."
       },
       {
         "key": "B",

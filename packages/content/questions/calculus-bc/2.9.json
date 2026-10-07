@@ -35,12 +35,12 @@
     "id": "calculus-bc-2.9-q02",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "For a rational response $g(x)=3x/(x+2)$, what tangent slope occurs at input 1?",
+    "stem": "A response follows $g(x)=\\frac{3x}{x+2}$. What is the tangent slope to its graph at $x=1$?",
     "options": [
       {
         "key": "A",
         "text": "$2$",
-        "rationale": "Not quite: This omits the square on the denominator limit and computes $6/3=2$ instead of $6/9$."
+        "rationale": "Not quite: Omitting the square on the denominator gives $6/(1+2)=2$; the quotient rule requires $(x+2)^2$, giving $6/9$."
       },
       {
         "key": "B",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: The denominator derivative is zero at zero, so no extra factor of 2 appears."
+        "text": "$\\frac12$",
+        "rationale": "Not quite: This treats $0^2+1$ as 2, then divides the quotient-rule numerator 1 by 2."
       }
     ],
     "answer": "B",
@@ -266,10 +266,10 @@
         "criterion": "(a) Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "For numerator $u=x^2+2$ and denominator $v=x+1$, the top is $u' v-uv'$ and the bottom is $v^2$."
+            "The quotient-rule numerator is $2x(x+1)-(x^2+2)=x^2+2x-2$; dividing by $(x+1)^2$ gives the stated derivative."
           ],
           "unacceptable": [
-            "The denominator is left at its first power."
+            "The calculation uses $[2x(x+1)-(x^2+2)]/(x+1)$, forgetting to square the denominator."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "At $x=-1$, the original denominator is zero, so the model is not defined there."
           ],
           "unacceptable": [
-            "The derivative domain excludes $x=1$."
+            "The calculation solves $x+1=0$ as $x=1$, so I exclude the wrong input."
           ]
         }
       }
@@ -309,37 +309,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $C'(t)=\\frac{t^2+4t-1}{(t+2)^2}$.",
+        "criterion": "Finds $C'(t)=\\frac{t^2+4t-1}{(t+2)^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Quotient rule yields $C'(t)=[2t(t+2)-(t^2+1)]/(t+2)^2=(t^2+4t-1)/(t+2)^2$."
+            "Quotient rule gives $[2t(t+2)-(t^2+1)]/(t+2)^2=(t^2+4t-1)/(t+2)^2$."
           ],
           "unacceptable": [
-            "Applying the quotient rule gives $C'(t)=\\frac{3t^2+4t+1}{(t+2)^2}$."
+            "The calculation adds the quotient-rule products and get $[2t(t+2)+t^2+1]/(t+2)^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $C'(1)=4/9$.",
+        "criterion": "Finds $C'(1)=4/9$ mg/L per hour.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=1$, the numerator is $1+4-1=4$ and denominator is 9, giving rate $4/9$ mg/L per hour."
+            "At 1 the numerator is $1+4-1=4$ and denominator is 9, so the rate is $4/9$ mg/L per hour."
           ],
           "unacceptable": [
-            "At one, substituting gives numerator 4 and denominator 9, so the rate is $4/9$."
+            "The calculation adds the numerator terms $1+4+1$ and get $6/9$ mg/L per hour."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States concentration is increasing at 4/9 mg/L per hour at $t=1$ hour.",
+        "criterion": "Interprets the positive derivative as concentration increasing at $4/9$ mg/L per hour at $t=1$ hour.",
         "scoringNotes": {
           "acceptable": [
-            "The positive derivative means concentration is rising at $4/9$ mg/L for each hour at $t=1$."
+            "At one hour the concentration is rising by about $4/9$ mg/L for each additional hour."
           ],
           "unacceptable": [
-            "At one hour, the concentration is $4/9$ mg/L."
+            "The calculation reports $4/9$ mg/L as the concentration value rather than its rate of change."
           ]
         }
       }

@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "4.",
-        "rationale": "Not quite: This drops one of the two factors arising from differentiating $-2t^2$."
+        "text": "$4$",
+        "rationale": "Not quite: Differentiating $-2t^2$ as $-2t$ instead of $-4t$ gives $6-2=4$ at $t=1$."
       },
       {
         "key": "B",
-        "text": "The linear term contributes 6, and the quadratic term adds $-4$.",
-        "rationale": "Not quite: The rate includes the quadratic contribution $-4$ as well as the linear contribution 6."
+        "text": "$6$",
+        "rationale": "Not quite: This uses only the derivative of the linear term and omits the quadratic contribution."
       },
       {
         "key": "C",
-        "text": "2.",
-        "rationale": "Correct: $[V(1+h)-V(1)]/h=6-2(2)-2h=2-2h$, whose limit is $2$."
+        "text": "$2$",
+        "rationale": "Correct: The quotient simplifies to $2-2h$, whose limit as $h$ approaches zero is 2."
       },
       {
         "key": "D",
-        "text": "34.",
-        "rationale": "Not quite: Substitution into $V$ gives $V(1)=34$, an amount; differentiating the model at $1$ gives the instantaneous rate $V'(1)=2$."
+        "text": "$34$",
+        "rationale": "Not quite: Substituting $t=1$ into $V$ gives the amount $V(1)=34$, not the rate."
       }
     ],
     "answer": "C",
@@ -259,41 +259,29 @@
     "id": "calculus-bc-2.1-q09",
     "topicId": "2.1",
     "kind": "frq",
-    "stem": "A particle has measured positions $s(1)=5$ m and $s(3)=27$ m. (a) Compute its average velocity from 1 to 3 seconds. (b) A student uses an elapsed time of 1 second instead of the actual interval; compute the resulting quotient using the same displacement and explain the error.",
+    "stem": "A particle is at positions $s(1)=5$ m and $s(3)=27$ m. (a) What is its average velocity from 1 to 3 seconds? (b) If a student divides the same displacement by an elapsed time of 1 second, what quotient results, and why is that not the average velocity over the stated interval?",
     "rubric": [
       {
         "points": 1,
         "criterion": "Computes average velocity $(27-5)/(3-1)=11$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "$s(1)=2+3=5$ and $s(3)=18+9=27$; the change $22$ over two seconds is $11$ m/s."
+            "The particle moves 22 m over 2 s, so its average velocity is 11 m/s."
           ],
           "unacceptable": [
-            "The average velocity is $(27-5)/\\,?=13$ m/s after using the wrong elapsed time."
+            "The calculation uses 3 seconds as the elapsed time and get $22/3$ m/s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes the mistaken quotient $(27-5)/1=22$ m/s and identifies that it uses the wrong elapsed time.",
+        "criterion": "Computes the mistaken quotient $(27-5)/1=22$ m/s and explains it uses the wrong elapsed time for the interval from 1 to 3.",
         "scoringNotes": {
           "acceptable": [
-            "Replacing $t$ with $1+h$ gives $s(1+h)=5+7h+2h^2$; the difference quotient is $7+2h$."
+            "Dividing 22 m by 1 s gives 22 m/s, but the interval actually lasts 2 s."
           ],
           "unacceptable": [
-            "The incorrect rate is 13 m/s because the student divides by an unspecified elapsed time."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Takes the limit as $h$ approaches zero to obtain instantaneous velocity $7$ m/s.",
-        "scoringNotes": {
-          "acceptable": [
-            "As $h$ approaches zero, $7+2h$ approaches $7$ m/s; the one-second interval average was $11$ m/s."
-          ],
-          "unacceptable": [
-            "The instantaneous velocity is $11$ m/s because that is the average over the full interval."
+            "The quotient 22 m/s is the average velocity from 1 to 3 because the student used a one-second interval."
           ]
         }
       }

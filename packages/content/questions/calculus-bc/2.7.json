@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.7-q01",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A sensor signal is $r(x)=\\sin x+e^x$. Which expression gives the instantaneous rate of change of the signal?",
+    "stem": "A sensor combines two signals as $r(x)=\\sin(x^2)+e^x$. What is the instantaneous rate of change at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$-\\cos x+e^x$",
-        "rationale": "Not quite: Sine differentiates to positive cosine, not negative cosine."
+        "text": "$3.259$",
+        "rationale": "Not quite: This uses $2\\cos(1)+e$ with the inner factor 2 omitted from differentiating $\\sin(x^2)$, giving $\\cos1+e\\approx3.259$."
       },
       {
         "key": "B",
-        "text": "$\\cos x+xe^{x-1}$",
-        "rationale": "Not quite: The derivative of $e^x$ is $e^x$, not a power-rule expression."
+        "text": "$4.401$",
+        "rationale": "Not quite: This uses $2\\sin1+e$, treating the derivative of sine as sine."
       },
       {
         "key": "C",
-        "text": "$\\cos x+e^x$",
-        "rationale": "Correct: Differentiate termwise: sine gives cosine and $e^x$ gives itself."
+        "text": "$3.799$",
+        "rationale": "Correct: The chain rule gives $r'(1)=2\\cos1+e\\approx3.799$."
       },
       {
         "key": "D",
-        "text": "$-\\sin x+e^x$",
-        "rationale": "Not quite: $-\\sin x$ is the derivative of cosine, not sine."
+        "text": "$2.081$",
+        "rationale": "Not quite: This uses $2\\cos1+1$ by replacing the derivative of $e^x$ at 1 with 1."
       }
     ],
     "answer": "C",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-2.7-q04",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $g(x)=3\\sin x-4\\cos x$, which expression gives the rate function $g'(x)$?",
+    "stem": "For $g(x)=3\\sin x-4\\cos x$, what is the slope at $x=\\pi/4$?",
     "options": [
       {
         "key": "A",
-        "text": "$3\\cos x-4\\sin x$",
-        "rationale": "Not quite: The derivative of $-4\\cos x$ has a positive sign."
+        "text": "$\\frac{3\\sqrt2}{2}$",
+        "rationale": "Not quite: This accounts for $3\\cos(\\pi/4)$ but leaves out the positive contribution from differentiating $-4\\cos x$."
       },
       {
         "key": "B",
-        "text": "$-3\\cos x+4\\sin x$",
-        "rationale": "Not quite: The derivative of $3\\sin x$ is positive $3\\cos x$."
+        "text": "$-\\frac{7\\sqrt2}{2}$",
+        "rationale": "Not quite: This makes both derivative contributions negative, although differentiating the two terms gives a positive total."
       },
       {
         "key": "C",
-        "text": "$3\\sin x+4\\cos x$",
-        "rationale": "Not quite: This keeps sine unchanged and changes the sign on cosine; differentiating $-4\\cos x$ instead gives $+4\\sin x$."
+        "text": "$\\frac{7\\sqrt2}{2}$",
+        "rationale": "Correct: $g'(x)=3\\cos x+4\\sin x$; at $\\pi/4$ this is $7\\sqrt2/2$."
       },
       {
         "key": "D",
-        "text": "$3\\cos x+4\\sin x$",
-        "rationale": "Correct: Sine differentiates to cosine, and the negative cosine term differentiates to positive sine."
+        "text": "$-\\frac{\\sqrt2}{2}$",
+        "rationale": "Not quite: This uses a negative contribution from differentiating $-4\\cos x$, but that term differentiates to $+4\\sin x$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -266,7 +266,7 @@
         "criterion": "(a) Finds $f'(x)=\\cos x+e^x-1/x$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $f'(x)=\\cos x+e^x-1/x$, since the log term differentiates to a negative reciprocal."
+            "Differentiating each term gives $f'(x)=\\cos x+e^x-1/x$."
           ],
           "unacceptable": [
             "The logarithm term is assigned a positive reciprocal."
@@ -293,7 +293,7 @@
             "The positive slope means nearby outputs rise as the input increases through 1."
           ],
           "unacceptable": [
-            "The difference quotient has no finite limit."
+            "Because the derivative is positive, I conclude the function is decreasing as inputs increase near 1."
           ]
         }
       }
@@ -309,37 +309,25 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Writes the forward quotient $[G(2+h)-G(2)]/h$ whose limit is $G'(2)=-3$.",
+        "criterion": "Forms the forward difference quotient and identifies its limit as $G'(2)=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "At input 2 the derivative definition uses $[G(2+h)-G(2)]/h$ as $h$ tends to zero."
+            "The quotient $[G(2+h)-G(2)]/h$ tends to $-3$ as positive $h$ approaches zero."
           ],
           "unacceptable": [
-            "$G(2+h)/h$ is the derivative quotient."
+            "The calculation divides $G(2+h)$ by $h$ without subtracting the starting value 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States that these forward secant slopes approach $-3$.",
+        "criterion": "Explains that increasing behavior would make these forward secants nonnegative, contradicting their negative limit.",
         "scoringNotes": {
           "acceptable": [
-            "Since $G'(2)=-3$, the difference quotient tends to $-3$."
+            "If the response increased to the right of 2, each forward quotient would be nonnegative, so it could not approach $-3$."
           ],
           "unacceptable": [
-            "The quotient approaches 5 because that is the response value at $x=2$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains that if G were increasing throughout an interval containing 2, then for small positive h the quotient [G(2+h)-G(2)]/h would be nonnegative, contradicting its limit $G'(2)=-3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "An increasing function has nonnegative forward secants from 2; those cannot approach the stated negative slope $-3$."
-          ],
-          "unacceptable": [
-            "$G$ can be increasing because $G(2)=5$."
+            "Since $G(2)=5$ is positive, I conclude the response is increasing."
           ]
         }
       }
