@@ -69,23 +69,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The water moves twice as fast and has lower pressure than at section 1.",
-        "rationale": "Correct: Continuity doubles speed when area halves; Bernoulli at equal height then gives lower pressure."
+        "text": "At section 2, continuity gives twice the speed; equal-height Bernoulli predicts lower pressure.",
+        "rationale": "Correct: Halving area doubles the speed by continuity, and at equal height Bernoulli gives lower pressure where speed is higher."
       },
       {
         "key": "B",
-        "text": "The water moves twice as fast and has higher pressure than at section 1.",
-        "rationale": "Not quite: The speed increase is correct, but the higher speed corresponds to lower pressure at equal height."
+        "text": "The smaller section doubles the speed and also raises pressure.",
+        "rationale": "Not quite: Continuity gives the doubled speed, but Bernoulli predicts lower pressure at that higher speed."
       },
       {
         "key": "C",
-        "text": "The water keeps the same speed and pressure as it passes section 2.",
-        "rationale": "Not quite: Steady incompressible flow requires speed to increase when cross-sectional area decreases."
+        "text": "Reversing the area ratio gives half the speed at section 2, with higher pressure.",
+        "rationale": "Not quite: Reversing the area ratio predicts half speed; the lower speed would be paired with higher pressure, but continuity requires twice the speed when area is halved."
       },
       {
         "key": "D",
-        "text": "The fluid slows to half speed while pressure rises above its section 1 value.",
-        "rationale": "Not quite: This reverses the continuity relationship; halving area requires twice the speed."
+        "text": "Unchanged speed at section 2 means unchanged pressure.",
+        "rationale": "Not quite: The water cannot keep the same speed when the pipe area halves and flow remains steady."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "B",
         "text": "It increases by a factor of 4.",
-        "rationale": "Not quite: This treats the speed as proportional to the depth, but $v\\propto\\sqrt{h}$, so quadrupling $h$ only doubles $v$."
+        "rationale": "Not quite: Treating  the speed as proportional to the depth, but $v\\propto\\sqrt{h}$, so quadrupling $h$ only doubles $v$."
       },
       {
         "key": "C",
         "text": "It increases by a factor of $\\sqrt{2}$.",
-        "rationale": "Not quite: This takes the square root of the factor $2$; the depth ratio is $4$, whose square root is $2$."
+        "rationale": "Not quite: Treating  the depth ratio $7.2/1.8$ as 2 instead of 4, then takes $\\sqrt2$; the actual square-root ratio is $\\sqrt4=2$."
       },
       {
         "key": "D",
@@ -235,7 +235,7 @@
       {
         "key": "C",
         "text": "The pressure at point 2 is lower by $2.0\\times10^3$ Pa.",
-        "rationale": "Not quite: This misses a factor of 10 in the calculation of $\\rho g \\Delta h$."
+        "rationale": "Not quite: Using $g=1.0\\,\\text{m/s}^2$ instead of the stated $10\\,\\text{m/s}^2$ gives $P_1-P_2=(1000)(1.0)(2.0)=2.0\\times10^3$ Pa."
       },
       {
         "key": "D",
@@ -258,7 +258,7 @@
         "criterion": "(a) $Q=A_1v_1=(5.0\\times10^{-3})(1.0)=5.0\\times10^{-3}\\,\\text{m}^3/\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "One second of flow carries $5.0\\,\\text{L}$, equal to $5.0\\times10^{-3}\\,\\text{m}^3$."
+            "The wide section carries $(5.0\\times10^{-3})(1.0)=5.0\\times10^{-3}$ cubic meters each second."
           ],
           "unacceptable": [
             "$Q=A_1\\rho=(5.0\\times10^{-3})(1000)=5.0\\,\\text{kg/m}$. The units do not describe volume per time."
@@ -273,7 +273,7 @@
             "The narrower section carries the same volume each second, so its speed is $2.5\\,\\text{m/s}$."
           ],
           "unacceptable": [
-            "$v_2=1.0\\,\\text{m/s}$. The units do not describe volume per time."
+            "Using the area ratio upside down gives $v_2=(2.0/5.0)(1.0)=0.40$ m/s."
           ]
         }
       },
@@ -285,7 +285,7 @@
             "In ten seconds, $0.050\\,\\text{m}^3$ passes through; at water density this is $50\\,\\text{kg}$."
           ],
           "unacceptable": [
-            "$m=0.050\\,\\text{kg}$. The units do not describe volume per time."
+            "Using the 10-second interval as though it were $1.0$ second gives $m=(1000)(5.0\\times10^{-3})=5.0$ kg."
           ]
         }
       },
@@ -297,7 +297,7 @@
             "The same volume must cross each section per second, so the smaller area requires greater speed."
           ],
           "unacceptable": [
-            "The narrower section carries less water each second because it has less area. The units do not describe volume per time."
+            "The flow slows in the narrow section because the smaller area is assumed to carry less volume each second."
           ]
         }
       }
@@ -443,28 +443,28 @@
     "id": "physics-1-8.4-q13",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Using the measured flow rate in the stimulus, what speed should the water have if section 2 is narrowed to $0.0050 \\,\\text{m}^2$ while the flow remains steady?",
+    "stem": "Water flows steadily through a horizontal pipe. At section 1, the area is $0.020\\,\\text{m}^2$ and the measured speed is $1.5\\,\\text{m/s}$. If section 2 is narrowed to $0.0050\\,\\text{m}^2$, what speed should the water have there?",
     "stimulusId": "physics-1-s10",
     "options": [
       {
         "key": "A",
-        "text": "1.5 m/s",
-        "rationale": "Not quite: This keeps the section 1 speed even though the cross-sectional area is one quarter as large."
+        "text": "$1.5\\,\\text{m/s}$",
+        "rationale": "Not quite: Keeping  the section 1 speed even though the cross-sectional area is one quarter as large."
       },
       {
         "key": "B",
-        "text": "3.0 m/s",
+        "text": "$3.0\\,\\text{m/s}$",
         "rationale": "Not quite: At area $0.010\\,\\text{m}^2$, continuity gives $3.0\\,\\text{m/s}$; the narrowed section has half that area."
       },
       {
         "key": "C",
-        "text": "6.0 m/s",
-        "rationale": "Correct: The stimulus gives $Q=(0.020)(1.5)=0.030\\,\\text{m}^3/\\text{s}$. At $0.0050\\,\\text{m}^2$, continuity gives $v=Q/A=6.0\\,\\text{m/s}$."
+        "text": "$6.0\\,\\text{m/s}$",
+        "rationale": "Correct: Section 1 gives $Q=(0.020)(1.5)=0.030\\,\\text{m}^3/\\text{s}$; continuity gives $v_2=Q/A_2=0.030/0.0050=6.0\\,\\text{m/s}$."
       },
       {
         "key": "D",
-        "text": "12 m/s",
-        "rationale": "Not quite: Adding the two section flow rates instead of using one gives $Q=0.060\\,\\text{m}^3/\\text{s}$; dividing by $0.0050\\,\\text{m}^2$ then gives $12\\,\\text{m/s}$."
+        "text": "$12.2\\,\\text{m/s}$",
+        "rationale": "Not quite: Adding the two measured section rates, $0.030+0.031=0.061\\,\\text{m}^3/\\text{s}$, gives $0.061/0.0050=12.2$ m/s, but steady flow has one rate through both sections."
       }
     ],
     "answer": "C",
