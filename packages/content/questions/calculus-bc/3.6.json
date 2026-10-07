@@ -99,7 +99,7 @@
     "id": "calculus-bc-3.6-q04",
     "topicId": "3.6",
     "kind": "mcq",
-    "stem": "At $x=1$, what value does the second derivative of $p(x)=x^3-2x^2+4x$ have?",
+    "stem": "For $p(x)=x^{3}-2x^{2}+4x$, what is the value of $p''(1)$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-3.6-q06",
     "topicId": "3.6",
     "kind": "mcq",
-    "stem": "For the rotating signal $g(x)=x\\cos x$, what value results for the third derivative at $x=\\pi/2$?",
+    "stem": "For the signal $g(x)=x\\cos x$, what is $g'''(\\pi/2)$?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-3.6-q09",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle moves along a track with position $s(t)=t^5-2t^3+4t+5$ meters. (a) Find its velocity at $t=1$. (b) Find its acceleration at $t=1$. (c) Use the rate of change of acceleration at $t=1$ to state whether acceleration is rising or falling then.",
+    "stem": "A particle moves along a track with position $s(t)=t^{5}-2t^{3}+4t+5$ meters. (a) Find its velocity at $t=1$. (b) Find its acceleration at $t=1$. (c) Find the rate of change of acceleration at $t=1$ and state whether acceleration is rising or falling then.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds velocity $s'(1)=3$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "$s'(t)=5t^4-6t^2+4$, so $s'(1)=5-6+4=3$ m/s."
+            "Differentiating gives $s'(t)=5t^{4}-6t^{2}+4$, so the rate at 1 is 3 m/s."
           ],
           "unacceptable": [
-            "Using the position $s(1)=8$ meters as the velocity confuses position with rate."
+            "Using the position value $s(1)=8$ meters as the velocity confuses the output with its rate."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds acceleration $s''(1)=8$ m/s$^2$.",
+        "criterion": "(b) Finds acceleration $s''(1)=8$ m/s$^{2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating velocity gives $s''(t)=20t^3-12t$, so $s''(1)=8$."
+            "Differentiating velocity gives $s''(t)=20t^{3}-12t$, which equals 8 at 1."
           ],
           "unacceptable": [
-            "Stopping after one derivative gives $5-6+4=3$ as acceleration."
+            "Stopping after one derivative reports the velocity value 3 as the acceleration."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $s'''(1)=48$ m/s$^3$ and states that acceleration is increasing at that instant.",
+        "criterion": "(c) Finds $s'''(1)=48$ m/s$^{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $s'''(1)=48>0$, the acceleration is increasing at one second."
+            "Differentiating $s''(t)=20t^{3}-12t$ gives $s'''(t)=60t^{2}-12$, so the value at 1 is 48."
           ],
           "unacceptable": [
-            "A negative rate of change means the acceleration is increasing."
+            "Differentiating $20t^{3}$ as $20t^{2}$ omits the power-rule factor of 3."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States that acceleration is increasing at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "A positive rate of change means the acceleration is rising at one second."
+          ],
+          "unacceptable": [
+            "Since the rate is positive, acceleration is falling at one second."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-3.6-q10",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle moves along a track with position $s(t)=t^4-6t^3+8t^2$ meters. (a) Find the velocity function. (b) Find the acceleration function. (c) Find the rate of change of acceleration at $t=1$ and interpret its sign.",
+    "stem": "A particle moves along a track with position $s(t)=t^{4}-6t^{3}+8t^{2}$ meters. (a) Find the velocity function. (b) Find the acceleration function. (c) Find the rate of change of acceleration at $t=1$ and state whether acceleration is increasing or decreasing then.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $v(t)=4t^3-18t^2+16t$.",
+        "criterion": "(a) Finds $v(t)=4t^{3}-18t^{2}+16t$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $s(t)$ gives $v(t)=4t^3-18t^2+16t$ m/s."
+            "Differentiating $s(t)$ gives $v(t)=4t^{3}-18t^{2}+16t$ m/s."
           ],
           "unacceptable": [
-            "Using $-6t^2$ as the derivative of $-6t^3$ omits the factor 3."
+            "Using $-6t^{2}$ as the derivative of $-6t^{3}$ omits the factor 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $a(t)=12t^2-36t+16$.",
+        "criterion": "(b) Finds $a(t)=12t^{2}-36t+16$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating velocity gives $a(t)=12t^2-36t+16$ m/s$^2$."
+            "Differentiating velocity gives $a(t)=12t^{2}-36t+16$ m/s$^{2}$."
           ],
           "unacceptable": [
-            "Differentiating $-18t^2$ as $-18t$ gives $12t^2-18t+16$."
+            "Differentiating $-18t^{2}$ as $-18t$ gives the incorrect expression $12t^{2}-18t+16$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $a'(1)=-12$ m/s$^3$ and states that acceleration is decreasing at that instant.",
+        "criterion": "(c) Finds $a'(1)=-12$ m/s$^{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $a'(1)=-12<0$, acceleration is decreasing at one second."
+            "Since $a'(t)=24t-36$, its value at one second is $24-36=-12$."
           ],
           "unacceptable": [
-            "A positive rate of change means the acceleration is decreasing."
+            "Using $a(1)$ instead of differentiating again gives 12 rather than the rate of change of acceleration."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States that acceleration is decreasing at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The negative rate means acceleration is falling at one second."
+          ],
+          "unacceptable": [
+            "A negative rate means acceleration is increasing at one second."
           ]
         }
       }

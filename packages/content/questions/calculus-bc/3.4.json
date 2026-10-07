@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$2/\\sqrt3$",
-        "rationale": "Not quite: At $x=1/4$, the reciprocal square root is $2/\\sqrt3$; multiplying by $d(2x)/dx=2$ is still required."
+        "text": "$2/\\sqrt{3}$",
+        "rationale": "Not quite: This is the reciprocal square-root factor but omits the chain-rule factor $d(2x)/dx=2$."
       },
       {
         "key": "B",
-        "text": "$4/\\sqrt3$",
-        "rationale": "Correct: $g'(1/4)=\\frac{2}{\\sqrt{1-4(1/4)^2}}=\\frac{4}{\\sqrt3}$."
+        "text": "$4/\\sqrt{3}$",
+        "rationale": "Correct: $g'(1/4)=2/\\sqrt{1-4(1/4)^{2}}=4/\\sqrt{3}$. "
       },
       {
         "key": "C",
-        "text": "$4/3$",
-        "rationale": "Not quite: Approximating $\\sqrt3$ by 3 in the denominator gives $4/3$."
+        "text": "$8/3$",
+        "rationale": "Not quite: Using $1-4(1/4)^2=3/4$ directly as the denominator, without taking its square root, gives $2/(3/4)=8/3$."
       },
       {
         "key": "D",
-        "text": "$-4/\\sqrt3$",
-        "rationale": "Not quite: The arcsine derivative is positive for this input."
+        "text": "$-4/\\sqrt{3}$",
+        "rationale": "Not quite: This introduces a negative sign even though the arcsine derivative and inner derivative are positive at $x=1/4$."
       }
     ],
     "answer": "B",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-3.4-q09",
     "topicId": "3.4",
     "kind": "frq",
-    "stem": "Let $h(x)=\\arcsin(2x)+\\arctan x$. (a) Find $h'(x)$. (b) Evaluate $h'(0)$. (c) State the shared real domain.",
+    "stem": "An angle response is modeled by $h(x)=\\arcsin(2x)+\\arctan x$. (a) Use differentiation rules to find $h'(x)$. (b) Find the instantaneous rate $h'(0)$. (c) Give, in interval notation, the set of real inputs for which both terms are defined.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $h'(x)=2/\\sqrt{1-4x^2}+1/(1+x^2)$.",
+        "criterion": "(a) Finds $h'(x)=2/\\sqrt{1-4x^{2}}+1/(1+x^{2})$.",
         "scoringNotes": {
           "acceptable": [
-            "Chain rule gives $2/\\sqrt{1-4x^2}$ for the arcsine term, and the arctangent contributes $1/(1+x^2)$."
+            "Differentiating the arcsine term by the chain rule gives $2/\\sqrt{1-4x^{2}}$, and the arctangent term gives $1/(1+x^{2})$."
           ],
           "unacceptable": [
-            "Omitting the inner factor 2 gives $h'(x)=1/\\sqrt{1-4x^2}+1/(1+x^2)$."
+            "Omitting the inner factor 2 gives $h'(x)=1/\\sqrt{1-4x^{2}}+1/(1+x^{2})$."
           ]
         }
       },
@@ -278,22 +278,22 @@
         "criterion": "(b) Finds $h'(0)=3$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, the two derivative contributions are 2 and 1, totaling 3."
+            "At zero the two rate contributions are 2 and 1, which add to 3."
           ],
           "unacceptable": [
-            "Treating the derivative of $2x$ as 1 gives $1+1=2$ at zero."
+            "Taking the derivative of $2x$ as 1 gives the incorrect rate 2 at zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the shared real domain is $-1/2\\le x\\le1/2$.",
+        "criterion": "(c) Gives the shared real domain as $[-1/2,1/2]$.",
         "scoringNotes": {
           "acceptable": [
-            "The arcsine term requires $|2x|\\le1$, or $|x|\\le1/2$; arctangent is real for all real inputs, so the shared domain is $[-1/2,1/2]$."
+            "The arcsine input must lie from $-1$ to 1, so $x$ lies from $-1/2$ to $1/2$; arctangent accepts every real input."
           ],
           "unacceptable": [
-            "The shared domain is $-1<x<1$."
+            "The shared domain is $(-1,1)$ because that is the usual interval used for inverse trigonometric functions."
           ]
         }
       }

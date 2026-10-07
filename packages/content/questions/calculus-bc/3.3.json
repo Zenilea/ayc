@@ -104,22 +104,22 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Not quite: Solving $f(x)=2$ gives $x=1$, where $f'(1)=4$; the inverse graph therefore has slope $1/4$."
+        "rationale": "Not quite: This reports the forward slope $f'(1)=4$ instead of taking its reciprocal for the inverse slope."
       },
       {
         "key": "B",
         "text": "$1/3$",
-        "rationale": "Not quite: 1/3 omits the +1 in $f'(1)=3(1)^{2}+1=4.$"
+        "rationale": "Not quite: Omitting the $+1$ when differentiating $f(x)=x^{3}+x$ gives the mistaken forward slope 3 and reciprocal $1/3$."
       },
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: Dropping the coefficient 3 when differentiating $x^3$ gives $f'(1)=1+1=2$ and reciprocal slope $1/2$."
+        "rationale": "Not quite: Dropping the coefficient 3 when differentiating $x^{3}$ gives the mistaken forward slope 2 and reciprocal $1/2$."
       },
       {
         "key": "D",
         "text": "$1/4$",
-        "rationale": "Correct: $f(1)=2$ and $f'(1)=4$, so $(f^{-1})'(2)=1/4$."
+        "rationale": "Correct: $f(1)=2$ and $f'(1)=3(1)^{2}+1=4$, so $(f^{-1})'(2)=1/4$."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-3.3-q05",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "A one-to-one calibration function has $f(a)=b$ and $f'(a)=0$. Which statement correctly describes the inverse derivative formula at input $b$?",
+    "stem": "A calibration maps an input setting $a$ to a reading $b$, and its inverse $g$ maps readings back to settings. At the operating point, $f(a)=b$ and $f'(a)=0$. Which conclusion follows from the inverse derivative formula?",
     "options": [
       {
         "key": "A",
-        "text": "The formula gives no finite inverse slope because it requires division by zero.",
-        "rationale": "Correct: The formula would require $1/f'(a)=1/0$, which is undefined."
+        "text": "The formula gives no finite value for $g'(b)$ because its denominator is zero.",
+        "rationale": "Correct: $g'(b)=1/f'(a)=1/0$ is undefined, so the formula gives no finite inverse slope there."
       },
       {
         "key": "B",
-        "text": "The formula gives an inverse slope of zero because the original slope is zero.",
-        "rationale": "Not quite: A zero original slope is not inverted to zero; its reciprocal is undefined."
+        "text": "The formula gives $g'(b)=0$ because the forward slope is zero.",
+        "rationale": "Not quite: The formula takes the reciprocal of the forward slope; it does not return that slope."
       },
       {
         "key": "C",
-        "text": "The inverse slope is finite because the function value is $b$.",
-        "rationale": "Not quite: The value $f(a)=b$ identifies the paired input and output; it does not make the zero denominator finite."
+        "text": "The formula gives $g'(b)=b$ because $f(a)=b$.",
+        "rationale": "Not quite: The value $b$ identifies the inverse input, while the derivative formula uses $f'(a)$."
       },
       {
         "key": "D",
-        "text": "The formula gives a finite inverse slope whenever the function is one-to-one.",
-        "rationale": "Not quite: One-to-one behavior identifies an inverse, but the derivative formula still requires a nonzero derivative at $a$."
+        "text": "The formula gives a finite value because the calibration map is one-to-one.",
+        "rationale": "Not quite: One-to-one behavior supplies an inverse map, but the derivative formula still has a zero denominator here."
       }
     ],
     "answer": "A",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-3.3-q08",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "For the inverse derivative formula $(f^{-1})'(f(a))=1/f'(a)$, what is the weakest condition on $f'(a)$ that guarantees a finite value?",
+    "stem": "Let $f(x)=x^{3}+2x$ and $g=f^{-1}$. What is $g'(3)$?",
     "options": [
       {
         "key": "A",
-        "text": "The original function has value 0 at the relevant input.",
-        "rationale": "Not quite: The formula depends on the derivative value, not on $f$ being zero."
+        "text": "$1/3$",
+        "rationale": "Not quite: The input $x=1$ satisfies $f(1)=3$, but differentiating $x^{3}+2x$ gives $f'(1)=5$, not 3."
       },
       {
         "key": "B",
-        "text": "The original derivative equals 1 at the relevant input.",
-        "rationale": "Not quite: Any nonzero derivative can be used; the inverse slope is its reciprocal."
+        "text": "$1/5$",
+        "rationale": "Correct: Since $f(1)=3$ and $f'(1)=3(1)^{2}+2=5$, the inverse derivative is $g'(3)=1/5$."
       },
       {
         "key": "C",
-        "text": "The derivative is zero at the relevant input.",
-        "rationale": "Not quite: A zero denominator makes the inverse derivative formula undefined."
+        "text": "$5$",
+        "rationale": "Not quite: This gives the forward slope $f'(1)$ without taking its reciprocal."
       },
       {
         "key": "D",
-        "text": "The derivative of the calibration curve at $a$ is nonzero.",
-        "rationale": "Correct: The inverse slope is $1/f'(a)$, so it is finite when the denominator is nonzero."
+        "text": "$1/2$",
+        "rationale": "Not quite: Omitting the derivative contribution $3x^{2}$ leaves the incorrect forward slope 2 and reciprocal $1/2$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,41 +259,41 @@
     "id": "calculus-bc-3.3-q09",
     "topicId": "3.3",
     "kind": "frq",
-    "stem": "A calibration function maps an input setting to a measured output and has $f(2)=5$ and $f'(2)=-4$. Let $g=f^{-1}$. (a) Which setting corresponds to output 5? (b) Near output 5, estimate the input change for an output increase of 0.2 units. (c) What does the sign of this rate imply about nearby outputs?",
+    "stem": "A calibration function maps an input setting to a measured output, with $f(2)=5$ and $f'(2)=-4$. Let $g=f^{-1}$. (a) When the output is 5, state the corresponding setting and explain how the inverse relation gives it. (b) Near output 5, estimate the setting change for an output increase of 0.2 units. (c) Describe whether the inverse map is increasing or decreasing near output 5, using the sign of $g'(5)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses the inverse relation to state $g(5)=2$.",
+        "criterion": "(a) Uses $f(2)=5$ to state $g(5)=2$, explaining that the inverse reverses the input-output pair.",
         "scoringNotes": {
           "acceptable": [
-            "Since $f(2)=5$, the inverse sends 5 back to 2: $g(5)=2$."
+            "Because 2 maps to 5 under $f$, the reverse map sends 5 back to 2."
           ],
           "unacceptable": [
-            "The paired input and output have the same value, so $g(5)=5$."
+            "The matching input is 5 because the input and output are the same number."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $g'(5)=1/f'(2)=-1/4$ to estimate the input change as $-0.05$ for an output increase of 0.2.",
+        "criterion": "(b) Uses $g'(5)=1/f'(2)=-1/4$ to estimate the setting change as $-0.05$ for an output increase of 0.2.",
         "scoringNotes": {
           "acceptable": [
-            "The local change is $(-1/4)(0.2)=-0.05$ input units."
+            "The local estimate is $(-1/4)(0.2)=-0.05$ setting units."
           ],
           "unacceptable": [
-            "Multiplication by the forward rate gives an input change of $-0.8$."
+            "Multiplying the output change by the forward rate gives a setting change of $-0.8$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the inverse is decreasing locally at input 5 because its derivative is negative.",
+        "criterion": "(c) States the inverse map is decreasing near output 5 because $g'(5)<0$.",
         "scoringNotes": {
           "acceptable": [
-            "The negative inverse slope means nearby increases in input correspond to decreases in the inverse output."
+            "As nearby readings increase, the corresponding settings decrease because the inverse slope is negative."
           ],
           "unacceptable": [
-            "A negative inverse slope means nearby output increases make the required input increase too."
+            "A negative inverse slope means an increase in reading requires a larger setting."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Reversing $f(1)=3$ gives $g(3)=1$."
           ],
           "unacceptable": [
-            "Copying the output 3 as input gives $g'(3)=3$."
+            "Copying the output as the input gives $g(3)=3$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Reversing $f(4)=9$ gives $g(9)=4$."
           ],
           "unacceptable": [
-            "Copying the output 9 as input gives $g'(9)=9$."
+            "Copying the output as the input gives $g(9)=9$."
           ]
         }
       },
@@ -351,19 +351,19 @@
             "The reciprocal of the forward slope 6 is $g'(9)=1/6$."
           ],
           "unacceptable": [
-            "Copying the forward slope gives $g'(9)=6$"
+            "Copying the forward slope gives $g'(9)=6$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Compares the two inverse slopes and states that the slope at output 9 is smaller because its forward slope is larger.",
+        "criterion": "(c) States that the inverse slope at output 9 is smaller than the inverse slope at output 3.",
         "scoringNotes": {
           "acceptable": [
-            "The inverse slope at 9 is $1/6$ and at 3 is $1/2$, so the slope at 9 is smaller."
+            "The inverse slopes are $1/6$ at 9 and $1/2$ at 3, so the first is smaller."
           ],
           "unacceptable": [
-            "The inverse slope at 9 is larger."
+            "The inverse slope at output 9 is larger than the inverse slope at output 3."
           ]
         }
       }
