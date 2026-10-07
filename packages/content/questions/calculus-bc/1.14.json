@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.14-q01",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "As $x$ approaches 1, what extended-real limit does $1/(x-1)^2$ have?",
+    "stem": "A sensor's gain is modeled by $G(x)=\\frac{x+1}{(x-1)^2}$ near setting 1. What behavior does the gain have as $x$ approaches 1 from either side?",
     "options": [
       {
         "key": "A",
         "text": "$-\\infty$",
-        "rationale": "Not quite: A square cannot be negative, so the quotient is not negative."
+        "rationale": "Not quite: Near 1 the numerator is positive and the squared denominator is positive, so the quotient is positive."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: A nonzero numerator over a denominator approaching zero is unbounded."
+        "rationale": "Not quite: The numerator approaches 2 while the denominator approaches zero, so the quotient is unbounded."
       },
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Correct: The denominator is positive and approaches zero from either side, so the quotient grows without bound positively."
+        "rationale": "Correct: The numerator approaches 2 and $(x-1)^2$ approaches zero through positive values from either side."
       },
       {
         "key": "D",
-        "text": "Does not exist",
-        "rationale": "Not quite: Both one-sided limits are $+\\infty$, so the two-sided infinite limit exists."
+        "text": "$2$",
+        "rationale": "Not quite: This uses the numerator limit $1+1=2$ as the quotient limit and ignores the denominator approaching zero."
       }
     ],
     "answer": "C",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.14-q02",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "What are the left-hand and right-hand limits of $1/(x-1)$ as $x$ approaches 1?",
+    "stem": "A signed sensor response is $S(x)=\\frac{1}{x-1}$. What are the one-sided limits as $x$ approaches 1?",
     "options": [
       {
         "key": "A",
-        "text": "On the left of 1, $1/(x-1)$ is positive and unbounded; on the right, it is negative and unbounded.",
-        "rationale": "Not quite: Just left of 1 the denominator is negative, and just right it is positive, so this choice has both signs reversed."
+        "text": "$\\lim_{x\\to1^-}S(x)=-\\infty$ and $\\lim_{x\\to1^+}S(x)=+\\infty$",
+        "rationale": "Correct: Left of 1 the denominator is negative and small; right of 1 it is positive and small."
       },
       {
         "key": "B",
-        "text": "The quotient is negative and unbounded on the left of 1, then positive and unbounded on the right.",
-        "rationale": "Correct: The denominator is negative just left of c and positive just right, with magnitude approaching zero."
+        "text": "$\\lim_{x\\to1^-}S(x)=+\\infty$ and $\\lim_{x\\to1^+}S(x)=-\\infty$",
+        "rationale": "Not quite: This reverses the denominator signs on the two sides."
       },
       {
         "key": "C",
-        "text": "Both sides of 1 produce positive unbounded values for the quotient.",
-        "rationale": "Not quite: The left-side quotient is negative, not positive."
+        "text": "$\\lim_{x\\to1^-}S(x)=+\\infty$ and $\\lim_{x\\to1^+}S(x)=+\\infty$",
+        "rationale": "Not quite: The denominator remains negative on the left side, so that limit is negative."
       },
       {
         "key": "D",
-        "text": "The quotient is negative and unbounded on both sides of 1.",
-        "rationale": "Not quite: The right-side quotient is positive, not negative."
+        "text": "$\\lim_{x\\to1^-}S(x)=-\\infty$ and $\\lim_{x\\to1^+}S(x)=-\\infty$",
+        "rationale": "Not quite: The denominator is positive on the right side, so that limit is positive."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.14-q03",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "For $q(x)=-3/(x-1)^2$, what is its limit as x approaches 1?",
+    "stem": "A signed response is modeled by $R(x)=-\\frac{x+1}{(x-1)^2}$ near setting 1. What behavior does the response have from either side?",
     "options": [
       {
         "key": "A",
         "text": "$+\\infty$",
-        "rationale": "Not quite: The negative numerator keeps the quotient below zero."
+        "rationale": "Not quite: The numerator approaches $-2$ and the squared denominator is positive, so the quotient remains negative."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: The quotient is unbounded, not zero."
+        "rationale": "Not quite: A numerator approaching $-2$ divided by a denominator approaching zero is unbounded."
       },
       {
         "key": "C",
         "text": "$-\\infty$",
-        "rationale": "Correct: The squared denominator approaches zero positively, and the negative numerator drives the quotient to negative infinity."
+        "rationale": "Correct: The numerator approaches $-2$ and $(x-1)^2$ approaches zero positively, so the response decreases without bound."
       },
       {
         "key": "D",
-        "text": "Does not exist",
-        "rationale": "Not quite: Both sides approach $-\\infty$."
+        "text": "$-2$",
+        "rationale": "Not quite: This reports the numerator limit $-(1+1)=-2$ without accounting for the denominator approaching zero."
       }
     ],
     "answer": "C",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.14-q04",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "Which vertical asymptote corresponds to an infinite limit of $1/(x+4)$?",
+    "stem": "A sensor response is $S(x)=\\frac{x+4}{x^2-16}$ for $x\\ne\\pm4$. Which vertical line is an asymptote?",
     "options": [
       {
         "key": "A",
-        "text": "$x=-4$",
-        "rationale": "Correct: The denominator is zero at $x=-4$ and values become unbounded there."
+        "text": "The vertical asymptote is $x=4$.",
+        "rationale": "Correct: At 4 the denominator is zero while the numerator is 8, so no factor cancels and the quotient is unbounded."
       },
       {
         "key": "B",
-        "text": "$x=4$",
-        "rationale": "Not quite: Solving $x+4=0$ gives $-4$, not $4$."
+        "text": "The vertical asymptote is $x=-4$.",
+        "rationale": "Not quite: At $x=-4$, the factor $x+4$ cancels, leaving a removable hole rather than an asymptote."
       },
       {
         "key": "C",
-        "text": "$y=-4$",
-        "rationale": "Not quite: A vertical asymptote is written $x=c$, not $y=c$."
+        "text": "The vertical asymptote is $x=0$.",
+        "rationale": "Not quite: The denominator $x^2-16$ is nonzero at 0, so the function remains finite there."
       },
       {
         "key": "D",
-        "text": "no vertical asymptote",
-        "rationale": "Not quite: The denominator zero creates unbounded behavior."
+        "text": "The function has no vertical asymptote.",
+        "rationale": "Not quite: Canceling $x+4$ leaves denominator factor $x-4$, which produces a vertical asymptote at 4."
       }
     ],
     "answer": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-1.14-q05",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "For $f(x)=3/(x+1)$, what are the one-sided limits as $x$ approaches the denominator zero at -1?",
+    "stem": "For $f(x)=3/(x+1)$, what are the one-sided limits as $x$ approaches $-1$?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.14-q07",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "The denominator of $R(x)=5/(2x-6)$ vanishes at a single input. Which vertical line and right-hand sign follow?",
+    "stem": "A response is modeled by $R(x)=5/(2x-6)$. Where is its vertical asymptote, and what sign does $R(x)$ have as $x$ approaches the asymptote from the right?",
     "options": [
       {
         "key": "A",
-        "text": "$x=6$; right $+\\infty$",
-        "rationale": "Not quite: This forgets to divide 6 by 2 when locating the zero."
+        "text": "The asymptote is $x=6$, and the right-hand limit is $+\\infty$.",
+        "rationale": "Not quite: Solving $2x-6=0$ gives 3, not 6."
       },
       {
         "key": "B",
-        "text": "$x=3$; right $+\\infty$",
-        "rationale": "Correct: Solve $2x-6=0$ to get $x=3$; for $x>3$ the denominator is small positive, so $R(x)\\to+\\infty$."
+        "text": "The asymptote is $x=3$, and the right-hand limit is $+\\infty$.",
+        "rationale": "Correct: The denominator is zero at 3 and positive just to its right, so the quotient grows positively."
       },
       {
         "key": "C",
-        "text": "$x=3$; right $-\\infty$",
-        "rationale": "Not quite: The denominator is positive to the right of 3."
+        "text": "The asymptote is $x=3$, and the right-hand limit is $-\\infty$.",
+        "rationale": "Not quite: The denominator is positive just right of 3, so the quotient is positive."
       },
       {
         "key": "D",
-        "text": "$x=-3$; right $+\\infty$",
-        "rationale": "Not quite: This changes the sign while solving $2x-6=0$."
+        "text": "The asymptote is $x=-3$, and the right-hand limit is $+\\infty$.",
+        "rationale": "Not quite: Solving $2x-6=0$ gives positive 3."
       }
     ],
     "answer": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.14-q08",
     "topicId": "1.14",
     "kind": "mcq",
-    "stem": "Consider $H(t)=-(t+2)/(t-1)^2$ near $t=1$. What vertical asymptote and two-sided infinite limit does its local sign give?",
+    "stem": "For $H(t)=-\\frac{t+2}{(t-1)^2}$, what are the vertical asymptote and the two-sided limit as $t$ approaches 1?",
     "options": [
       {
         "key": "A",
@@ -259,11 +259,11 @@
     "id": "calculus-bc-1.14-q09",
     "topicId": "1.14",
     "kind": "frq",
-    "stem": "Consider $f(x)=2/(x-3)$. (a) Evaluate the left-hand limit at 3. (b) Evaluate the right-hand limit. (c) Identify the vertical asymptote and explain the one-sided signs.",
+    "stem": "A sensor has response $f(x)=2/(x-3)$. (a) Explain the sign and unbounded behavior of readings just below 3. (b) Explain the behavior just above 3. (c) State the vertical asymptote and connect it to the denominator.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives negative infinity from the left.",
+        "criterion": "Explains that just left of 3, $x-3$ is negative and approaches zero, so the quotient tends to $-\\infty$.",
         "scoringNotes": {
           "acceptable": [
             "Just left of 3, $x-3$ is a small negative number, so $2/(x-3)$ decreases without bound."
@@ -275,25 +275,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives positive infinity from the right.",
+        "criterion": "Explains that just right of 3, $x-3$ is positive and approaches zero, so the quotient tends to $+\\infty$.",
         "scoringNotes": {
           "acceptable": [
             "Just right of 3, the denominator is small and positive, making the quotient grow toward $+\\infty$."
           ],
           "unacceptable": [
-            "On approach from the right, the output is claimed to fall without bound."
+            "Just right of 3, the denominator is positive, so the quotient approaches $-\\infty$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies $x=3$ and ties signs to denominator sign.",
+        "criterion": "Identifies vertical asymptote $x=3$ because the denominator is zero there.",
         "scoringNotes": {
           "acceptable": [
             "The denominator is zero at 3, and its sign changes there, so the vertical asymptote is $x=3$ with opposite one-sided signs."
           ],
           "unacceptable": [
-            "The vertical asymptote is $y=3$."
+            "The horizontal asymptote is $y=3$."
           ]
         }
       }
@@ -305,11 +305,11 @@
     "id": "calculus-bc-1.14-q10",
     "topicId": "1.14",
     "kind": "frq",
-    "stem": "Consider $g(x)=-1/(x+2)^2$. (a) Find its limit as $x$ approaches $-2$. (b) State the vertical asymptote. (c) Explain why both sides have the same unbounded sign.",
+    "stem": "For a response $g(x)=-1/(x+2)^2$, (a) describe the behavior near $x=-2$; (b) identify the vertical asymptote; (c) explain why readings on both sides have the same unbounded sign.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives negative infinity.",
+        "criterion": "Uses the negative numerator and positive denominator approaching zero to conclude the two-sided limit is $-\\infty$.",
         "scoringNotes": {
           "acceptable": [
             "As $x$ nears $-2$, $(x+2)^2$ is positive and tiny while the numerator remains $-1$, so the quotient tends to $-\\infty$."
@@ -321,10 +321,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies $x=-2$.",
+        "criterion": "Identifies the vertical asymptote $x=-2$.",
         "scoringNotes": {
           "acceptable": [
-            "The denominator is zero at $x=-2$, so the vertical asymptote is that vertical line."
+            "Solving $x+2=0$ gives $x=-2$, so the vertical asymptote is $x=-2$."
           ],
           "unacceptable": [
             "The vertical asymptote is $x=2$."
@@ -333,7 +333,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Notes the squared denominator is positive on both sides while numerator is negative.",
+        "criterion": "Explains that squaring keeps $(x+2)^2$ positive on both sides, while the numerator stays negative.",
         "scoringNotes": {
           "acceptable": [
             "Squaring makes the denominator positive from either side; dividing the fixed negative numerator by it sends both sides downward."

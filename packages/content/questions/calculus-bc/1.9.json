@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.9-q01",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "A graph has both branches approaching $y=3$ as $x$ approaches 2, while $f(2)=6$. Which statement correctly distinguishes the limit from the function value?",
+    "stem": "A graph approaches height $3$ from both sides of $x=2$, while a filled point marks $f(2)=6$. Which statement gives both the limit and the function value?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is $3$.",
-        "rationale": "Correct: The graph describes nearby y-values approaching $3$; the isolated function value does not change the limit."
+        "text": "The limit is 3, and $f(2)=6$.",
+        "rationale": "Correct: The branches approach height 3, while the filled point separately assigns $f(2)=6$."
       },
       {
         "key": "B",
-        "text": "The function value is $3$ at $x=2$.",
-        "rationale": "Not quite: This confuses the function value with its limit."
+        "text": "The limit is 6, and $f(2)=3$.",
+        "rationale": "Not quite: This swaps the nearby branch height and the value marked by the filled point."
       },
       {
         "key": "C",
-        "text": "The limit is $6$.",
-        "rationale": "Not quite: The filled point value is not the branch limit."
+        "text": "The limit is 3, and $f(2)=3$.",
+        "rationale": "Not quite: Both branches approach the same finite height, so a two-sided limit exists."
       },
       {
         "key": "D",
-        "text": "The limit does not exist.",
-        "rationale": "Not quite: The two branches approach the same finite value."
+        "text": "The limit does not exist, and $f(2)=6$.",
+        "rationale": "Not quite: This gives the filled-point value but misses the common branch height approached nearby."
       }
     ],
     "answer": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The two-sided limit is $3$",
+        "text": "The two-sided limit is $3$.",
         "rationale": "Not quite: This gives only the left-side trend."
       },
       {
         "key": "B",
-        "text": "The two-sided limit does not exist",
-        "rationale": "Correct: Unequal one-sided trends in the table mean there is no common two-sided limit."
+        "text": "The two-sided limit does not exist.",
+        "rationale": "Correct: The table approaches 3 from the left and 4 from the right, so no single value describes both trends."
       },
       {
         "key": "C",
-        "text": "The two-sided limit is $4$",
+        "text": "The two-sided limit is $4$.",
         "rationale": "Not quite: This gives only the right-side trend."
       },
       {
         "key": "D",
-        "text": "The function value is necessarily $3$",
-        "rationale": "Not quite: Nearby table trends do not specify the function value at c."
+        "text": "The two-sided limit is $3.5$, the average of the one-sided limits.",
+        "rationale": "Not quite: A two-sided limit is not found by averaging the separate branch heights; the unequal values 3 and 4 mean no common limit exists."
       }
     ],
     "answer": "B",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-1.9-q03",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "Which verbal statement matches $\\lim_{x\\to2}g(x)=3$?",
+    "stem": "A sensor has $F(3)=8$, while nearby outputs from both sides approach 3. What does this information imply about continuity at $t=3$?",
     "options": [
       {
         "key": "A",
-        "text": "The limit statement says $g(2)=3$.",
-        "rationale": "Not quite: The statement does not assert g(c) equals the limit."
+        "text": "The sensor output is discontinuous at $t=3$.",
+        "rationale": "Correct: The nearby limit is 3, which differs from the assigned value $F(3)=8$, so continuity fails."
       },
       {
         "key": "B",
-        "text": "As $x$ approaches 3, $g(x)$ approaches 2.",
-        "rationale": "Not quite: This reverses input and output roles."
+        "text": "The sensor output is continuous because nearby values approach 3.",
+        "rationale": "Not quite: Continuity also requires the assigned value at the target to equal the nearby limit; here 8 differs from 3."
       },
       {
         "key": "C",
-        "text": "As $x$ approaches 2, $g(x)$ approaches 3.",
-        "rationale": "Correct: In this limit statement, inputs near $2$ produce outputs near $3$; it makes no claim about the value $g(2)$."
+        "text": "The limit does not exist because $F(3)$ differs from nearby outputs.",
+        "rationale": "Not quite: The two-sided limit exists and equals 3 even though the assigned value is 8."
       },
       {
         "key": "D",
-        "text": "$g(2)=3$.",
-        "rationale": "Not quite: A limit does not assert constancy on a neighborhood."
+        "text": "The sensor is differentiable at $t=3$.",
+        "rationale": "Not quite: Differentiability would imply continuity, which fails because the assigned value and limit differ."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.9-q04",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "An algebraic simplification gives $g(x)=x+2$ for $x\\ne2$. What limit should agree with a graph and table near $x=2$?",
+    "stem": "For $x\\ne2$, a model is $h(x)=\\frac{x^3-8}{x-2}$. What value does the model approach as $x$ approaches 2?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Correct: The simplified expression approaches $2$+$2$=$4$; the graph and table should show the same trend."
+        "text": "$12$",
+        "rationale": "Correct: Factoring $x^3-8=(x-2)(x^2+2x+4)$ and canceling gives $4+4+4=12$ at the limit."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: The reasoning uses $x\\to c$ rather than the output $x+c\\to2c$."
+        "text": "$4$",
+        "rationale": "Not quite: This keeps only the $x^2$ term in the reduced expression and omits $2x+4$."
       },
       {
         "key": "C",
-        "text": "$3$",
-        "rationale": "Not quite: As x approaches 2, the expression x+2 approaches 4; the number 3 does not follow from this limit."
+        "text": "$8$",
+        "rationale": "Not quite: This evaluates only $x^2+2x$ at 2 and omits the constant 4 in the reduced expression."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: The nearby expression has a common finite limit."
+        "text": "$10$",
+        "rationale": "Not quite: This treats $2x$ at $x=2$ as 2 rather than 4, so it adds $4+2+4=10$."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.9-q07",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "For nonzero $x-5$, the algebraic rule is $G(x)=(x^2-25)/(x-5)$. A graph has a hole at its approach input. Which table trend should agree with the graph?",
+    "stem": "For $x\\ne5$, a model is $G(x)=\\frac{x^2-25}{x-5}$. Which table trend should appear for inputs just below and just above 5?",
     "options": [
       {
         "key": "A",
         "text": "Outputs from both sides approach 0.",
-        "rationale": "Not quite: This substitutes into the uncancelled numerator."
+        "rationale": "Not quite: Substitution into the uncanceled numerator gives 0, but the quotient has a removable factor."
       },
       {
         "key": "B",
         "text": "Outputs from both sides approach 5.",
-        "rationale": "Not quite: This drops the constant $5$ after cancellation."
+        "rationale": "Not quite: Canceling leaves $x+5$, so dropping the constant 5 gives the wrong nearby output."
       },
       {
         "key": "C",
         "text": "Outputs from both sides approach 10.",
-        "rationale": "Correct: Factoring gives $G(x)=x+5$ for $x\\ne5$; values on either side of $5$ therefore trend to $10$."
+        "rationale": "Correct: For $x\\ne5$, factoring and canceling gives $G(x)=x+5$, which approaches 10 from either side."
       },
       {
         "key": "D",
-        "text": "Left outputs approach -10 while right outputs approach 10.",
-        "rationale": "Not quite: The simplified line $x+5$ approaches the same $10$ from each side."
+        "text": "Outputs from both sides approach 9.",
+        "rationale": "Not quite: This evaluates $x+5$ at the sample input 4 rather than following inputs toward 5."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.9-q08",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "A plotted curve near $x=2$ has left heights tending to $-1$ and right heights tending to $3$. Which verbal report matches a table sampled on both sides?",
+    "stem": "A table near $x=2$ shows outputs near $-1$ for inputs just below 2 and near $3$ for inputs just above 2. Which conclusion is supported by the table?",
     "options": [
       {
         "key": "A",
-        "text": "Outputs from both sides approach 1.",
-        "rationale": "Not quite: This averages -1 and 3 instead of preserving one-sided behavior."
+        "text": "The two-sided limit is 1, midway between the trends.",
+        "rationale": "Not quite: The midpoint of $-1$ and 3 is not approached by either side."
       },
       {
         "key": "B",
-        "text": "Left outputs approach 3 while right outputs approach -1.",
-        "rationale": "Not quite: This reverses the graph directions."
+        "text": "The two-sided limit is 3 because the right-hand trend approaches 3.",
+        "rationale": "Not quite: The left-hand trend approaches $-1$, so the two sides do not share limit 3."
       },
       {
         "key": "C",
-        "text": "Outputs from both sides approach 3.",
-        "rationale": "Not quite: This copies the right branch onto the left side."
+        "text": "The two-sided limit is $-1$ because the left-hand trend approaches $-1$.",
+        "rationale": "Not quite: The right-hand trend approaches 3, so the two sides do not share limit $-1$."
       },
       {
         "key": "D",
-        "text": "Left outputs approach -1 while right outputs approach 3.",
-        "rationale": "Correct: The two graph branches dictate left table trend $-1$ and right table trend $3$."
+        "text": "The two-sided limit does not exist because the side trends differ.",
+        "rationale": "Correct: The left side approaches $-1$ and the right side approaches 3, so no common two-sided limit exists."
       }
     ],
     "answer": "D",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.9-q09",
     "topicId": "1.9",
     "kind": "frq",
-    "stem": "A function is described by a graph with both branches approaching $y=3$ near $x=2$, while a table shows values $2.9$, $2.99$, $3.01$, and $3.1$ near $2$. (a) Estimate the limit. (b) Write it analytically. (c) Explain how the graph and table agree.",
+    "stem": "A display table for $f$ gives $f(2.9)=2.81$, $f(2.99)=2.99$, $f(3)=5$, $f(3.01)=3.03$, and $f(3.1)=3.19$. (a) Estimate the two-sided limit of $f$ as $x\\to3$. (b) Identify the closest readings from each side and explain how they support your estimate. (c) Does the display value $f(3)=5$ change your estimate of the limit? Explain.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Estimates 3.",
+        "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The curve approaches 3 and the nearby table entries straddle 3, so the estimated value is 3."
+            "The readings 2.99 and 3.03 are close to 3 on opposite sides of 3, so I estimate the limit as 3."
           ],
           "unacceptable": [
-            "The input coordinate is copied as the output value."
+            "The limit is 2.99 because the closest reading below the target determines the value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $\\lim_{x\\to2}f(x)=3$.",
+        "criterion": "Identifies $f(2.99)=2.99$ and $f(3.01)=3.03$ as the closest readings on opposite sides of 3 and explains that they support an estimate near 3.",
         "scoringNotes": {
           "acceptable": [
-            "In symbols, $\\lim_{x\\to2}f(x)=3$."
+            "The closest readings are $f(2.99)=2.99$ from the left and $f(3.01)=3.03$ from the right; both are near 3, so the limit is about 3."
           ],
           "unacceptable": [
-            "The written limit gives output 2 as x approaches 2."
+            "The readings at 2.9 and 3.1 are 2.81 and 3.19, and they average to 3.00, so they are the closest pair."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Notes both representations show nearby outputs approaching 3.",
+        "criterion": "States that the estimate stays near 3 because limits depend on nearby readings, not on the display value $f(3)=5$.",
         "scoringNotes": {
           "acceptable": [
-            "On each side, the graph height tends to 3, and the entries 2.9, 2.99, 3.01, 3.1 are near that same height."
+            "No. The limit depends on the readings near 3, which stay close to 3, so the value $f(3)=5$ does not change my estimate."
           ],
           "unacceptable": [
-            "The graph approaches 3, but the table approaches 2."
+            "Yes, the limit is 5 because the display shows $f(3)=5$."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "Values from either side follow $x+1$; for example, $x=0.99$ gives 1.99 and $x=1.01$ gives 2.01."
           ],
           "unacceptable": [
-            "$h(0.99)=7$ and $h(1.01)=7$."
+            "The table shows $h(0.99)=7$ and $h(1.01)=7$ on the two sides of 1."
           ]
         }
       }
@@ -351,7 +351,7 @@
     "id": "calculus-bc-1.9-q11",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "A storage level is modeled by $C(t)=28-7e^{-0.25t}+1.4\\sin(0.6t)$ for $0\\le t\\le8$. Use a graphing calculator to estimate the first time the level reaches $26$.",
+    "stem": "A storage level is modeled by $C(t)=28-7e^{-0.25t}+1.4\\sin(0.6t)$ for $0\\le t\\le8$. When does the level first reach 26?",
     "options": [
       {
         "key": "A",

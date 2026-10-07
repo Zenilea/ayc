@@ -3,7 +3,7 @@
     "id": "calculus-bc-1.8-q01",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "For $x$ near $0$, $-2x^2\\le g(x)\\le3x^2$. Determine $\\lim_{x\\to0}g(x)$.",
+    "stem": "For $x$ near $0$, $-2x^2\\le g(x)\\le3x^2$, what is $\\lim_{x\\to0}g(x)$?",
     "options": [
       {
         "key": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: Zero is the vanishing error bound, not the center value."
+        "text": "$0$",
+        "rationale": "Not quite: This reports the vanishing error width instead of the center value 4."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Correct: The inequality gives $4-(t-1)^2\\le r(t)\\le4+(t-1)^2$; both bounds tend to $4$."
+        "text": "$4$",
+        "rationale": "Correct: The inequality traps $r(t)$ between $4-(t-1)^2$ and $4+(t-1)^2$, and both bounds approach 4."
       },
       {
         "key": "C",
-        "text": "5",
-        "rationale": "Not quite: This adds the prelimit error $1$ after it has shrunk to zero."
+        "text": "$5$",
+        "rationale": "Not quite: This substitutes a point one unit from 1, where the error bound is 1, instead of letting the error shrink near 1."
       },
       {
         "key": "D",
-        "text": "-4",
-        "rationale": "Not quite: This changes the sign of the center value."
+        "text": "$-4$",
+        "rationale": "Not quite: This reverses the sign of the center value in $|r(t)-4|$."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.8-q03",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "If $-|x-5|\\le r(x)\\le|x-5|$, find $\\lim_{x\\to5}r(x)$.",
+    "stem": "A signal $r(x)$ remains between $-|x-5|$ and $|x-5|$ near input 5. Which value do its outputs approach at that input?",
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: The bounds do not approach 1; both approach 0."
+        "text": "$5$",
+        "rationale": "Not quite: The input approaches 5, but the bounds approach zero output."
       },
       {
         "key": "B",
-        "text": "-1",
-        "rationale": "Not quite: The lower bound approaching 0 does not force the function to approach -1."
+        "text": "$-1$",
+        "rationale": "Not quite: The lower bound $-|x-5|$ approaches 0, not -1."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Correct: Both bounds approach 0, so the squeeze theorem gives a limit of 0."
+        "text": "$0$",
+        "rationale": "Correct: The lower and upper bounds both approach 0, so the squeeze theorem forces the signal to approach 0."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: The matching limits of the two bounds guarantee a limit."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: Although the signal’s formula is unknown, the matching limits of its bounds determine its limit."
       }
     ],
     "answer": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-1.8-q04",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "A function obeys $7-|x+2|^3\\le H(x)\\le7+|x+2|^3$ around $x=-2$. Find its limit there.",
+    "stem": "A function obeys $7-|x+2|^3\\le H(x)\\le7+|x+2|^3$ for inputs near $-2$. What value does $H(x)$ approach as $x$ approaches $-2$?",
     "options": [
       {
         "key": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: Bounding $\\sin x$ by 1 discards the factor $x^2$, which forces the product toward zero near the origin."
+        "text": "$1$",
+        "rationale": "Not quite: This removes the factor $x^2$ and reports a possible sine value as the product limit."
       },
       {
         "key": "B",
-        "text": "-1",
-        "rationale": "Not quite: Replacing $\\sin x$ by its lower bound -1 still leaves the multiplier $x^2$; the product approaches zero rather than -1."
+        "text": "$-1$",
+        "rationale": "Not quite: This uses the sine lower bound but omits the factor $x^2$, which shrinks the product to zero."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Correct: Because $-1\\le\\sin(1/x)\\le1$, we have $-x^2\\le u(x)\\le x^2$; both bounds tend to $0$."
+        "text": "$0$",
+        "rationale": "Correct: Because $-1\\le\\sin(1/x)\\le1$, the product lies between $-x^2$ and $x^2$, both tending to zero."
       },
       {
         "key": "D",
         "text": "$+\\infty$",
-        "rationale": "Not quite: This treats the unbounded argument $1/x$ as if it made sine unbounded; sine remains between $-1$ and $1$."
+        "rationale": "Not quite: Although $1/x$ is unbounded, sine stays between $-1$ and 1 and the factor $x^2$ tends to zero."
       }
     ],
     "answer": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-1.8-q07",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "If $x\\ne0$ and $|w(x)+3|\\le4|x|$, what is $\\lim_{x\\to0}w(x)$?",
+    "stem": "A response $w(x)$ stays within $4|x|$ units of $-3$ near $x=0$. What limiting output is forced by this information?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.8-q08",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "For $x$ close to $2$, $9-(x-2)^2\\le S(x)\\le9+2|x-2|$. Evaluate the trapped limit.",
+    "stem": "For $x$ close to 2, $9-(x-2)^2\\le S(x)\\le9+2|x-2|$. Which number is the common limiting value of the bounds?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-1.8-q09",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "A sensor output $F(t)$ is unknown, but for $t$ near $5$ it satisfies $6-3(t-5)^2\\le F(t)\\le6+|t-5|$. Determine its limit at $5$ and justify which theorem applies.",
+    "stem": "A sensor signal $F(t)$ is unknown, but for $t$ near 5 it satisfies $6-3(t-5)^2\\le F(t)\\le6+|t-5|$. (a) Evaluate the limits of the lower and upper bounds as $t\\to5$. (b) Use these bounds to determine $\\lim_{t\\to5}F(t)$. (c) Explain why the result does not depend on knowing the sensor’s formula.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Computes the lower bound limit $6-3(0)^2=6$.",
+        "criterion": "Finds that the lower bound approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "As t approaches 5, the squared distance from 5 vanishes, leaving the lower expression at 6."
+            "The term $(t-5)^2$ tends to zero, so the lower bound tends to 6."
           ],
           "unacceptable": [
-            "The lower expression is said to approach negative six."
+            "The lower bound approaches 0."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes the upper bound limit $6+|0|=6$.",
+        "criterion": "Finds that the upper bound approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "The upper expression approaches $6+|0|=6$."
+            "The distance $|t-5|$ tends to zero, leaving the upper bound approaching 6."
           ],
           "unacceptable": [
-            "$6+|0|=7$."
+            "The upper-bound value is the signal limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses the squeeze theorem with the stated inequalities to conclude $\\lim_{t\\to5}F(t)=6$.",
+        "criterion": "Applies the squeeze theorem to conclude $\\lim_{t\\to5}F(t)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $F(t)$ stays between bounds with common limit 6, its limiting value is also 6."
+            "Both bounds tend to 6, so the signal between them must also tend to 6."
           ],
           "unacceptable": [
-            "The trapped function is expected to approach zero."
+            "The signal limit is 0."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that the common limit follows from the bounds even though the formula for $F$ is unknown.",
+        "scoringNotes": {
+          "acceptable": [
+            "The inequalities alone trap every nearby output between values approaching 6."
+          ],
+          "unacceptable": [
+            "No limit exists unless an explicit formula is supplied."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "For x not equal to 0, $-|x|^2\\le r(x)\\le |x|^2$. (a) Find the limits of both bounds as x approaches 0. (b) Apply a theorem to determine the limit of r. (c) Explain why no formula for r is needed.",
+    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Show that $-2x^2\\le r(x)\\le 2x^2$ for $x\\ne0$, and state the property of $\\sin^2(1/x)$ and $\\cos^2(1/x)$ you used. (b) Find the limits of $-2x^2$ and $2x^2$ as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain whether the squeeze theorem tells you the value of $r(0)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States both bounds approach 0.",
+        "criterion": "States that $0\\le\\sin^2(1/x)\\le1$ and $0\\le\\cos^2(1/x)\\le1$, and uses it to show $-2x^2\\le r(x)\\le2x^2$ for $x\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "The lower and upper expressions are $-|x|^2=-x^2$ and $|x|^2=x^2$, each tending to 0."
+            "Since each squared trig factor is between 0 and 1, $1+\\sin^2(1/x)\\le2$ and $1+\\cos^2(1/x)\\le2$, so $-2x^2\\le r(x)\\le2x^2$."
           ],
           "unacceptable": [
-            "$-|0|^2=-1$ and $|0|^2=1$."
+            "Since $\\sin^2$ and $\\cos^2$ are at most 1, $r(x)$ is bounded by $x^2$ in absolute value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies squeeze theorem and concludes limit 0.",
+        "criterion": "Finds that $-2x^2$ and $2x^2$ each approach 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "The squeeze theorem pins the unknown output to a limit of 0 between the two bounds."
+            "Since $x^2\\to0$, multiplying by 2 or $-2$ still gives 0, so $-2x^2$ and $2x^2$ both go to 0."
           ],
           "unacceptable": [
-            "$\\lim_{x\\to0}r(x)=1$."
+            "Concludes the limit does not exist because $\\sin(1/x)$ oscillates near 0, without using the bounds."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains r is trapped between functions sharing the same limit.",
+        "criterion": "Concludes $r(x)\\to0$ by the squeeze theorem.",
         "scoringNotes": {
           "acceptable": [
-            "For any input near zero, $r(x)$ is trapped between two expressions whose magnitudes vanish; that is enough without a formula."
+            "Both outer functions go to 0 near $x=0$ and $r$ is trapped between them, so $r$ approaches 0."
           ],
           "unacceptable": [
-            "The limit cannot be determined without a formula."
+            "The squeeze theorem does not apply because $\\sin^2(1/x)$ and $\\cos^2(1/x)$ have no limit as $x\\to0$, so $r$ has no limit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that the squeeze theorem gives only the limit as $x\\to0$ and does not determine $r(0)$, because the bounds hold only for $x\\ne0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "No. The bounds are only given for $x\\ne0$ and a limit describes nearby values, so $r(0)$ could be anything or undefined."
+          ],
+          "unacceptable": [
+            "Yes, since the limit is 0, the residual at 0 must also be 0."
           ]
         }
       }
@@ -351,7 +375,7 @@
     "id": "calculus-bc-1.8-q11",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "A sensor response is $R(x)=\\frac{\\sqrt{x+2}}{\\cos(x^2)+0.3\\sin x-0.55}$ for $0<x<2$. Use a graphing calculator to estimate its first positive discontinuity.",
+    "stem": "A sensor response is $R(x)=\\frac{\\sqrt{x+2}}{\\cos(x^2)+0.3\\sin x-0.55}$ for $0<x<2$. At what positive input does the denominator first equal zero?",
     "options": [
       {
         "key": "A",

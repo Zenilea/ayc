@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.15-q01",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "Evaluate $\\lim_{x\\to\\infty}(5x^2+1)/(2x^2-3)$.",
+    "stem": "A ratio model is $R(x)=\\frac{5x^2+1}{2x^2-3}$. As the input grows without bound, which horizontal asymptote describes the output?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The limit is not zero because the degrees match."
+        "text": "$y=0$",
+        "rationale": "Not quite: A zero horizontal asymptote applies when the numerator degree is lower than the denominator degree; here both degrees are 2."
       },
       {
         "key": "B",
-        "text": "5",
-        "rationale": "Not quite: 5 is not divided by the denominator leading coefficient 2."
+        "text": "$y=5$",
+        "rationale": "Not quite: This uses the numerator’s leading coefficient alone rather than dividing it by the denominator’s leading coefficient."
       },
       {
         "key": "C",
-        "text": "infinity",
-        "rationale": "Not quite: The degree ratio is finite, not unbounded."
+        "text": "$y=2$",
+        "rationale": "Not quite: This uses the denominator’s leading coefficient alone rather than the ratio of leading coefficients."
       },
       {
         "key": "D",
-        "text": "5/2",
-        "rationale": "Correct: Equal degrees give the ratio of leading coefficients, 5/2."
+        "text": "$y=\\frac52$",
+        "rationale": "Correct: The degrees match, so the horizontal asymptote is the ratio of leading coefficients, $5/2$."
       }
     ],
     "answer": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.15-q02",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "Evaluate $\\lim_{x\\to-\\infty}(3x+1)/(x-4)$.",
+    "stem": "What output does the model $M(x)=(3x+1)/(x-4)$ approach as $x$ decreases without bound?",
     "options": [
       {
         "key": "A",
-        "text": "3",
+        "text": "$3$",
         "rationale": "Correct: For equal-degree linear polynomials, the end limit is the leading coefficient ratio 3/1."
       },
       {
         "key": "B",
-        "text": "-3",
+        "text": "$-3$",
         "rationale": "Not quite: Both numerator and denominator change sign at negative infinity, so the ratio remains positive."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: The degrees match, so the ratio does not approach zero."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: The leading terms have a finite ratio, rather than an unbounded quotient."
       },
       {
         "key": "D",
-        "text": "infinity",
-        "rationale": "Not quite: The leading-term ratio is finite."
+        "text": "$0$",
+        "rationale": "Not quite: The numerator and denominator have the same degree, so their ratio approaches 3."
       }
     ],
     "answer": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-1.15-q03",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "What horizontal asymptote does $f(x)=(2x^2+1)/(x^3+1)$ have?",
+    "stem": "A model is $f(x)=\\frac{2x^2+1}{x^3+1}$. Which horizontal asymptote describes its output for large $|x|$?",
     "options": [
       {
         "key": "A",
         "text": "$y=2$",
-        "rationale": "Not quite: The degree comparison forces a zero limit, not leading coefficient $2$."
+        "rationale": "Not quite: The denominator degree is greater, so its growth eventually makes the ratio approach zero rather than 2."
       },
       {
         "key": "B",
-        "text": "$y=1$",
-        "rationale": "Not quite: The degrees differ, so the ratio of leading coefficients alone does not give $1$."
+        "text": "$y=0$",
+        "rationale": "Correct: The denominator degree 3 exceeds the numerator degree 2, so the quotient approaches zero."
       },
       {
         "key": "C",
-        "text": "$x=0$",
-        "rationale": "Not quite: A horizontal asymptote has the form $y=L$, not $x=L$."
+        "text": "$y=-1$",
+        "rationale": "Not quite: This uses the degree difference as a horizontal height, but the denominator has larger degree so the ratio approaches zero."
       },
       {
         "key": "D",
-        "text": "$y=0$",
-        "rationale": "Correct: The denominator degree is larger, so the function approaches $0$ as x grows in magnitude."
+        "text": "$y=1$",
+        "rationale": "Not quite: This uses the degree difference 1 as the horizontal height; the larger denominator degree makes the limit 0."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,31 +99,31 @@
     "id": "calculus-bc-1.15-q04",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "As $x$ approaches infinity, which of $x^2$ and $3^x$ eventually grows faster?",
+    "stem": "A lab compares a total response $4x^3+2^x$ with a reference signal $3^x+x^5$ as the input grows. What value does the ratio $\\frac{4x^3+2^x}{3^x+x^5}$ approach as $x\\to\\infty$?",
     "options": [
       {
         "key": "A",
-        "text": "$x^2$.",
-        "rationale": "Not quite: The polynomial $x^2$ grows more slowly than $3^x$."
+        "text": "$0$",
+        "rationale": "Correct: Dividing numerator and denominator by $3^x$ gives $\\frac{4x^3/3^x+(2/3)^x}{1+x^5/3^x}$; each term in the numerator tends to 0 and the denominator tends to 1."
       },
       {
         "key": "B",
-        "text": "$3^x$.",
-        "rationale": "Correct: An exponential with base greater than $1$ eventually grows faster than any fixed power of $x$."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: This lets the growing numerator win, but $3^x$ in the denominator outgrows both $2^x$ and any polynomial."
       },
       {
         "key": "C",
-        "text": "Same growth.",
-        "rationale": "Not quite: The ratio $3^x/x^2$ grows without bound instead of approaching a finite, nonzero constant."
+        "text": "$1$",
+        "rationale": "Not quite: This treats $2^x$ and $3^x$ as equal growth because both are exponentials, but $(2/3)^x\\to0$."
       },
       {
         "key": "D",
-        "text": "The ratio $3^x/x^2$ approaches $0$.",
-        "rationale": "Not quite: Since $3^x$ grows faster than $x^2$, the ratio $3^x/x^2$ grows without bound."
+        "text": "$\\frac{2}{3}$",
+        "rationale": "Not quite: This divides the bases 2 and 3 but ignores that $(2/3)^x$ tends to 0 as $x\\to\\infty$."
       }
     ],
-    "answer": "B",
-    "difficulty": 2,
+    "answer": "A",
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,7 +131,7 @@
     "id": "calculus-bc-1.15-q05",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "Compute the right-end limit of $R(x)=(7x^3-2x)/(2x^3+5)$ and identify its horizontal level.",
+    "stem": "For $R(x)=\\frac{7x^3-2x}{2x^3+5}$, what value does $R(x)$ approach as $x$ grows without bound?",
     "options": [
       {
         "key": "A",
@@ -145,12 +145,12 @@
       },
       {
         "key": "C",
-        "text": "7",
+        "text": "$7$",
         "rationale": "Not quite: This ignores the denominator leading coefficient $2$."
       },
       {
         "key": "D",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: The numerator and denominator have equal degree, so their ratio does not vanish."
       }
     ],
@@ -195,11 +195,11 @@
     "id": "calculus-bc-1.15-q07",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "The model $H(t)=(6t+1)/(t^2+4)$ is studied for large positive $t$. What horizontal value is approached?",
+    "stem": "A response model is $H(t)=\\frac{6t+1}{t^2+4}$. For large positive time, what output does the model approach?",
     "options": [
       {
         "key": "A",
-        "text": "6",
+        "text": "$6$",
         "rationale": "Not quite: The leading coefficient does not set the limit when the denominator has higher degree; its faster growth drives the ratio toward zero."
       },
       {
@@ -209,12 +209,12 @@
       },
       {
         "key": "C",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Correct: The numerator has degree $1$ and denominator degree $2$; dividing by $t^2$ gives $(6/t+1/t^2)/(1+4/t^2)\\to0$."
       },
       {
         "key": "D",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Not quite: This treats the denominator leading coefficient as the limit."
       }
     ],
@@ -227,16 +227,16 @@
     "id": "calculus-bc-1.15-q08",
     "topicId": "1.15",
     "kind": "mcq",
-    "stem": "For large positive $x$, compare $x^4$ with $x^5+1$ through the ratio $x^4/(x^5+1)$. What limit records their relative growth?",
+    "stem": "As $x$ grows without bound, what value does the ratio $\\frac{x^4}{x^5+1}$ approach?",
     "options": [
       {
         "key": "A",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Not quite: $1$ assumes fourth- and fifth-degree terms grow at equal rates."
       },
       {
         "key": "B",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Correct: Divide numerator and denominator by $x^5$ to get $(1/x)/(1+1/x^5)$; both small terms vanish, so the ratio tends to $0$."
       },
       {
@@ -246,7 +246,7 @@
       },
       {
         "key": "D",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Not quite: $4$ reads the numerator degree as a limit rather than comparing degrees."
       }
     ],
@@ -259,7 +259,7 @@
     "id": "calculus-bc-1.15-q09",
     "topicId": "1.15",
     "kind": "frq",
-    "stem": "For $R(x)=(4x^2-1)/(2x^2+3x)$. (a) Find the limit as $x$ approaches $\\infty$. (b) Find the limit as x approaches negative infinity. (c) State the horizontal asymptote.",
+    "stem": "A model’s output is $R(x)=\\frac{4x^2-1}{2x^2+3x}$. (a) Find its limit as $x$ grows without bound. (b) Find its limit as $x$ decreases without bound. (c) State the horizontal asymptote and explain how the two end limits support it.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Dividing top and bottom by $x^2$ leaves $(4-1/x^2)/(2+3/x)$, which tends to $4/2=2$."
           ],
           "unacceptable": [
-            "The polynomial ratio is claimed to settle at one half."
+            "Keeping only the denominator coefficient gives a limiting value of $1/2$."
           ]
         }
       },
@@ -280,21 +280,17 @@
           "acceptable": [
             "For large negative inputs the lower-order terms still vanish after division by $x^2$, leaving $4/2=2$."
           ],
-          "unacceptable": [
-            "The limit is $-2$."
-          ]
+          "unacceptable": ["The limit is $-2$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $y=2$.",
+        "criterion": "States the horizontal asymptote $y=2$ and links it to both end limits.",
         "scoringNotes": {
           "acceptable": [
             "Both end behaviors approach height 2, making $y=2$ the horizontal asymptote."
           ],
-          "unacceptable": [
-            "The horizontal asymptote is $x=2$."
-          ]
+          "unacceptable": ["The horizontal asymptote is $x=2$."]
         }
       }
     ],
@@ -305,41 +301,39 @@
     "id": "calculus-bc-1.15-q10",
     "topicId": "1.15",
     "kind": "frq",
-    "stem": "Compare $p(x)=x^3$ and $q(x)=2^x$ as $x$ approaches $\\infty$. (a) State which grows faster. (b) Describe the limit of p(x)/q(x). (c) Identify the implication for relative growth.",
+    "stem": "Compare $P(x)=x^3$ and $E(x)=2^x$ as $x\\to\\infty$. (a) Use L'Hôpital's rule three times to evaluate $P(x)/E(x)$. (b) State which function eventually grows faster and connect your conclusion to the limit. (c) Explain what the limit says about the ratio of the polynomial output to the exponential output.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies 2^x as faster growing.",
+        "criterion": "Applies L'Hôpital's rule three times and obtains $6/((\\ln2)^3 2^x)$ before concluding the limit is 0.",
         "scoringNotes": {
           "acceptable": [
-            "Exponential growth eventually overtakes every fixed power, so $2^x$ grows faster than $x^3$."
+            "Differentiating numerator and denominator three times gives $6/((\\ln2)^3 2^x)$, which approaches 0."
+          ],
+          "unacceptable": ["Three differentiations give the ratio $6/2^x$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies $E(x)=2^x$ as eventually growing faster than $P(x)=x^3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The ratio $P(x)/E(x)$ approaches 0, so the exponential eventually outgrows the cubic."
           ],
           "unacceptable": [
-            "The exponential is treated as a lower-order term."
+            "The cubic grows faster because its exponent is larger."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives limit $0$ for $x^{3}/2^{x}$.",
+        "criterion": "Explains that $P(x)/E(x)\\to0$ means the cubic output is a vanishing fraction of the exponential output for large $x$.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio $x^3/2^x$ shrinks to 0 as the denominator eventually outpaces the cubic numerator."
+            "For large inputs, the cubic is small compared with the exponential because their ratio approaches zero."
           ],
           "unacceptable": [
-            "A positive quotient is expected to grow without bound."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains the exponential eventually dominates the polynomial.",
-        "scoringNotes": {
-          "acceptable": [
-            "Since the quotient tends to zero, the cubic becomes negligible relative to the exponential for large $x$."
-          ],
-          "unacceptable": [
-            "The cubic term is treated as the dominant end behavior."
+            "The ratio approaching zero means the cubic output approaches zero."
           ]
         }
       }

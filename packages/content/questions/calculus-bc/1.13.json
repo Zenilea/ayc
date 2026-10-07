@@ -3,31 +3,31 @@
     "id": "calculus-bc-1.13-q01",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $F(x)=(x^2-4)/(x-2)$ when x is not 2, what value of F(2) makes F continuous?",
+    "stem": "For $x\\ne3$, a model is $F(x)=\\frac{x^2-x-6}{x-3}$. What output should be assigned at 3 so the model is continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Correct: Cancel $x-2$ to get $x+2$, whose limit at $2$ is $4$; define $F(2)$ to equal that limit."
+        "text": "$5$",
+        "rationale": "Correct: For $x\\ne3$, factoring gives $(x-3)(x+2)/(x-3)=x+2$, whose limit at 3 is 5."
       },
       {
         "key": "B",
-        "text": "$5$",
-        "rationale": "Not quite: $5$ is not the limit; cancellation gives $x+2$, which approaches $4$."
+        "text": "$1$",
+        "rationale": "Not quite: This treats the indeterminate form $0/0$ at $x=3$ as 1 instead of canceling and finding the limit, which is 5."
       },
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Not quite: A zero value would not match the limiting value."
+        "rationale": "Not quite: This evaluates the numerator at the excluded input, $3^2-3-6=0$, and reports it; but $0/0$ is indeterminate, and cancelling gives nearby outputs tending to 5."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: The finite limit exists, so the hole can be removed."
+        "text": "$3$",
+        "rationale": "Not quite: This copies the target input as the output, while the reduced nearby rule approaches $3+2=5$."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.13-q02",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "Let $g(x)=((x-2)(4))/ (x-2)$ for x not 2. What should g(2) be for continuity?",
+    "stem": "For $x\\ne3$, a model is $g(x)=\\frac{x^2-9}{x-3}$. Which assigned value $g(3)$ makes the model continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$2$",
-        "rationale": "Not quite: Cancellation leaves the constant 4, so assigning 2 misses the nearby output."
+        "text": "$3$",
+        "rationale": "Not quite: Cancellation leaves $x+3$, which approaches 6 rather than 3."
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Not quite: A zero assignment would disagree with the nearby constant value."
+        "text": "$6$",
+        "rationale": "Correct: For nearby inputs, $g(x)=x+3$, so the limit at 3 is $3+3=6$."
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Correct: For $x\\ne2$, $g(x)=4$, so the limit and required value are $4$."
+        "text": "$9$",
+        "rationale": "Not quite: This computes $3^2$ from the numerator term but omits the $-9$ and the cancellation with the denominator."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: The limit exists, so a matching value removes the discontinuity."
+        "text": "$0$",
+        "rationale": "Not quite: The numerator is zero at 3, but the nearby quotient approaches 6 after canceling $x-3$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.13-q03",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For the piecewise function $p(x)=x+1$ when $x<2$, $p(2)=k$, and $p(x)=2x-1$ when $x>2$, can $k$ make $p$ continuous at $x=2$?",
+    "stem": "A piecewise calibration model uses $p(x)=x+1$ below 2 and $p(x)=2x-1$ above 2, with $p(2)=k$. Which value of $k$ makes the model continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$3$",
-        "rationale": "Correct: Both one-sided limits equal $3$; choosing $p(2)=k=3$ makes $p$ continuous."
+        "text": "$k=3$",
+        "rationale": "Correct: The left and right rules both approach 3, so assigning $p(2)=3$ matches their common limit."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: This value does not match the common one-sided limit."
+        "text": "$k=4$",
+        "rationale": "Not quite: This uses the right-hand formula $2x-1$ at 2 but omits its $-1$, giving 4 instead of the shared limit 3."
       },
       {
         "key": "C",
-        "text": "no value",
-        "rationale": "Not quite: Since both one-sided limits agree, a matching value exists."
+        "text": "$k=0$",
+        "rationale": "Not quite: The two side rules approach 3, not 0."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: Either branch approaches 3 at the join, so the assigned point value must be 3."
+        "text": "$k=2$",
+        "rationale": "Not quite: The input is 2, but both nearby rules approach output 3."
       }
     ],
     "answer": "A",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.13-q04",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "A function has a finite limit $7$ at $x=2$, but its assigned value is $f(2)=-2$. What change makes it continuous there?",
+    "stem": "For $h(x)=\\frac{x^2-49}{x-7}$ when $x\\ne7$, measurements near 7 are 13.82, 13.96, 14.03, and 14.17 at inputs 6.8, 6.98, 7.02, and 7.2, respectively. Which value assigned to $h(7)$ makes the function continuous?",
     "options": [
       {
         "key": "A",
-        "text": "Redefine $f(2)=-2$",
-        "rationale": "Not quite: Keeping the mismatched value leaves the discontinuity."
+        "text": "$7$",
+        "rationale": "Not quite: This copies the input 7 as the output instead of using the nearby output trend."
       },
       {
         "key": "B",
-        "text": "Change nearby values so the limit is $-2$",
-        "rationale": "Not quite: Nearby values already determine limit $7$; the point value should match it."
+        "text": "$14$",
+        "rationale": "Correct: Factoring gives $(x-7)(x+7)/(x-7)$, so nearby outputs approach 14; assigning 14 fills the hole."
       },
       {
         "key": "C",
-        "text": "No redefinition can help",
-        "rationale": "Not quite: A finite limit exists, so redefining the point value works."
+        "text": "$0$",
+        "rationale": "Not quite: This uses the numerator value at 7 without accounting for cancellation."
       },
       {
         "key": "D",
-        "text": "Redefine $f(2)=7$",
-        "rationale": "Correct: A removable discontinuity is fixed by defining the point value to equal the existing limit $7$."
+        "text": "$49$",
+        "rationale": "Not quite: This is the square of the input, while the canceled expression approaches $x+7=14$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.13-q05",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $x\\ne-1$, define $F(x)=(x^2+3x+2)/(x+1)$, and let $F(-1)=k$. Which $k$ repairs the hole?",
+    "stem": "For $x\\ne-1$, let $F(x)=\\frac{x^2+3x+2}{x+1}$, and assign $F(-1)=k$. Which value of $k$ makes $F$ continuous at $x=-1$?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: This substitutes into the original numerator but ignores its zero denominator."
+        "text": "$0$",
+        "rationale": "Not quite: The zero numerator at $x=-1$ does not give the limit; canceling the common factor leaves $x+2$."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Not quite: This keeps only the constant from $x+2$."
+        "text": "$2$",
+        "rationale": "Not quite: This keeps only the constant term of the reduced rule $x+2$; at $x=-1$ the rule gives $-1+2=1$."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Correct: Factor the numerator as $(x+1)(x+2)$; nearby values approach $-1+2=1$, so set $k=1$."
+        "text": "$1$",
+        "rationale": "Correct: For nearby inputs the quotient reduces to $x+2$, which approaches $-1+2=1$."
       },
       {
         "key": "D",
-        "text": "-1",
-        "rationale": "Not quite: A hole’s x-coordinate identifies the missing input, while the output at that hole comes from the simplified rule’s limit."
+        "text": "$-1$",
+        "rationale": "Not quite: The input value itself is not the required output; the nearby rule $x+2$ tends to 1."
       }
     ],
     "answer": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.13-q06",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "Let $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$. Find the value that joins the pieces continuously.",
+    "stem": "A piecewise model uses $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$. What value of $k$ makes the model continuous at 2?",
     "options": [
       {
         "key": "A",
@@ -227,31 +227,31 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $x<3$, $p(x)=x^2-1$; at $x=3$ set $p(3)=k$; for $x>3$, $p(x)=2x+2$. Choose $k$ for continuity.",
+    "stem": "Let $f(x)=kx+1$ for $x<3$ and $f(x)=x^2-k$ for $x\\ge3$. For what value of $k$ is $f$ continuous at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "6",
-        "rationale": "Not quite: This drops the +2 in the right expression."
+        "text": "$4$",
+        "rationale": "Not quite: This writes the right piece as $9+k$, a sign slip, giving $3k+1=9+k$ instead of $3k+1=9-k$."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "Correct: The left expression tends to $3^2-1=8$ and the right to $2(3)+2=8$; set the middle value to $8$."
+        "text": "$8/3$",
+        "rationale": "Not quite: This drops the $-k$ in the right piece, solving $3k+1=9$ instead of $3k+1=9-k$."
       },
       {
         "key": "C",
-        "text": "9",
-        "rationale": "Not quite: Dropping the $-1$ from $x^2-1$ at $x=3$ changes the branch value from 8 to 9."
+        "text": "$9/4$",
+        "rationale": "Not quite: This drops the $+1$ in the left piece, solving $3k=9-k$ instead of $3k+1=9-k$."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: This takes the join input as the function value."
+        "text": "$2$",
+        "rationale": "Correct: Continuity needs $3k+1=9-k$, so $4k=8$ and $k=2$."
       }
     ],
-    "answer": "B",
-    "difficulty": 3,
+    "answer": "D",
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -259,7 +259,7 @@
     "id": "calculus-bc-1.13-q09",
     "topicId": "1.13",
     "kind": "frq",
-    "stem": "For $h(x)=(x^2-9)/(x-3)$ when $x\\ne3$, with $h(3)=c$, (a) find the limit at 3. (b) Choose c for continuity. (c) Verify the continuity conditions.",
+    "stem": "For a sensor model $h(x)=\\frac{x^2-9}{x-3}$ when $x\\ne3$, with $h(3)=c$, (a) find the nearby limit at 3; (b) choose $c$ for continuity; (c) explain how your choice meets the continuity conditions.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Factoring gives $(x-3)(x+3)/(x-3)$ for nearby inputs, leaving a value that tends to 6."
           ],
           "unacceptable": [
-            "The limit is 0."
+            "Substituting 3 into the quotient gives a zero denominator, so I call the limit zero."
           ]
         }
       },
@@ -278,22 +278,22 @@
         "criterion": "(b) Chooses $c=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The hole is filled by assigning $h(3)=c=6$."
+            "The reduced rule approaches 6 as $x$ approaches 3, so continuity requires assigning $h(3)=6$."
           ],
           "unacceptable": [
-            "$c=3$."
+            "The model should use 3 because the missing point is at input 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States h(3) exists, the limit exists, and both equal 6.",
+        "criterion": "Explains that $h(3)=6$ is defined and equals the limit 6, so continuity holds.",
         "scoringNotes": {
           "acceptable": [
-            "At 3, the assigned value is 6, the nearby rule has limit 6, and both are defined, so continuity holds."
+            "The input is 3, the assigned value is 6, and the nearby rule approaches 6, so the conditions match."
           ],
           "unacceptable": [
-            "$h(3)=5$ while the limit is 6."
+            "Assigning $h(3)=5$ uses a nearby reading even though the reduced rule approaches 6."
           ]
         }
       }
@@ -305,41 +305,41 @@
     "id": "calculus-bc-1.13-q10",
     "topicId": "1.13",
     "kind": "frq",
-    "stem": "A piecewise function has left limit $5$ and right limit $5$ at $x=2$, and $f(2)=k$. (a) Does the two-sided limit exist? (b) Find $k$ for continuity. (c) Explain why other $k$ values fail.",
+    "stem": "A display records outputs 4.81, 4.97, 5.04, and 5.18 at inputs 1.9, 1.99, 2.01, and 2.1, respectively; its assigned output at 2 is $k$. (a) Estimate the common limit. (b) Choose $k$ to make the display continuous. (c) Explain why a different assigned value fails.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Says the two-sided limit exists and equals 5.",
+        "criterion": "Estimates the common limit as 5.",
         "scoringNotes": {
           "acceptable": [
-            "Both sides settle at 5, so their shared limiting value exists and equals 5."
+            "The two readings closest to input 2, 4.97 and 5.04, lie on either side of 5, so I estimate the nearby limit as 5."
           ],
           "unacceptable": [
-            "The two-sided limit does not exist."
+            "The limit is 4.97 because the nearest reading below input 2 controls the estimate."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Sets $k=5$.",
+        "criterion": "Chooses $k=5$ so the assigned display value matches the estimated limit.",
         "scoringNotes": {
           "acceptable": [
-            "To match the common nearby height, choose $k=5$."
+            "The display value should be 5 because that is the common height approached by the two sides."
           ],
           "unacceptable": [
-            "$k=2$."
+            "Setting $k=4.97$ uses the nearest measured output below input 2 as the assigned value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Notes continuity requires function value to equal the limit.",
+        "criterion": "Explains that any assigned value other than 5 differs from the estimated limit and fails continuity.",
         "scoringNotes": {
           "acceptable": [
-            "If $k$ is anything other than 5, the point's output and the nearby value disagree."
+            "If the assigned height differs from 5, the value at the point will not match the nearby limit, leaving a discontinuity."
           ],
           "unacceptable": [
-            "$k=4$ also gives continuity."
+            "If $k=5.04$, the model stays continuous because that value is close to 5."
           ]
         }
       }

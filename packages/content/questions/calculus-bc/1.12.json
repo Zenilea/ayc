@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.12-q01",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "On what interval is the polynomial $p(x)=x^3-2x$ continuous?",
+    "stem": "A sensor model follows $p(x)=x^3-2x$ near $x=0$. Measurements are $0.205$ at $x=-0.1$, $0.017$ at $x=-0.01$, $-0.022$ at $x=0.01$, and $-0.194$ at $x=0.1$; the assigned value is $p(0)=0$. Which conclusion is supported by the formula and readings?",
     "options": [
       {
         "key": "A",
-        "text": "all real numbers",
-        "rationale": "Correct: Polynomials are continuous for every real input."
+        "text": "The formula shows that the assigned output agrees with the nearby limit.",
+        "rationale": "Correct: The polynomial is continuous and $p(0)=0$; its nearby values approach 0, consistent with the noisy readings."
       },
       {
         "key": "B",
-        "text": "$x>0$",
-        "rationale": "Not quite: No restriction on x is needed for a polynomial."
+        "text": "The sign change means that the formula has a break at the origin.",
+        "rationale": "Not quite: A continuous polynomial can change sign as it passes through zero; here the formula has no break at the origin."
       },
       {
         "key": "C",
-        "text": "x not equal to $0$",
-        "rationale": "Not quite: A polynomial has no denominator that excludes $x=0$."
+        "text": "Opposite signs show that the two-sided limit fails to exist.",
+        "rationale": "Not quite: The readings on both sides are close to 0, so opposite signs do not imply different one-sided limits."
       },
       {
         "key": "D",
-        "text": "[$0$,infinity)",
-        "rationale": "Not quite: Polynomials also remain continuous for negative x."
+        "text": "The noisy readings support continuity even without the formula.",
+        "rationale": "Not quite: Noisy measurements can support an estimate, but continuity follows here from the polynomial formula."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-1.12-q02",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "Determine the real interval on which $f(x)=\\sqrt{7-2x}$ is continuous.",
+    "stem": "What is the real interval on which $f(x)=\\sqrt{7-2x}$ is continuous?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-1.12-q04",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "For $r(x)=(x+1)/[(x-2)(x+5)]$, list its maximal continuity intervals.",
+    "stem": "For $r(x)=(x+1)/[(x-2)(x+5)]$, what are the maximal intervals on which $r$ is continuous?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-1.12-q05",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "Identify the interval of continuity for $H(x)=\\sqrt{\\ln(x-1)}$.",
+    "stem": "For which real inputs is $H(x)=\\sqrt{\\ln(x-1)}$ defined and continuous?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.12-q06",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "Find the continuity domain of $P(x)=1/\\sqrt{9-x^2}$.",
+    "stem": "For which real inputs is $P(x)=1/\\sqrt{9-x^2}$ defined and continuous?",
     "options": [
       {
         "key": "A",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$(-\\infty,3)$",
-        "rationale": "Not quite: This misses the lower boundary at -3."
+        "rationale": "Not quite: This includes inputs less than $-3$, where $9-x^2$ is negative and the square root is not real."
       }
     ],
     "answer": "B",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.12-q08",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "State all real intervals of continuity for $J(x)=\\tan(x)$ within $[-\\pi,\\pi]$.",
+    "stem": "The function $f$ is given by $f(x)=\\tan x$ for every $x$ in $[-\\pi,\\pi]$ at which $\\tan x$ is defined. Which of the following lists the largest intervals on which $f$ is continuous?",
     "options": [
       {
         "key": "A",
-        "text": "$[-\\pi,\\pi]$",
-        "rationale": "Not quite: This includes the two denominator zeros at $\\pm\\pi/2$."
+        "text": "$[-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi]$",
+        "rationale": "Correct: The singular inputs $-\\pi/2$ and $\\pi/2$ are excluded, and the valid endpoints $-\\pi$ and $\\pi$ are included in the maximal intervals."
       },
       {
         "key": "B",
-        "text": "$(-\\pi,0)\\cup(0,\\pi)$",
-        "rationale": "Not quite: This excludes zero but retains the tangent poles."
+        "text": "$[-\\pi,-\\pi/2]$, $(-\\pi/2,\\pi/2)$, and $[\\pi/2,\\pi]$",
+        "rationale": "Not quite: The closed intervals $[-\\pi,-\\pi/2]$ and $[\\pi/2,\\pi]$ include the inputs $-\\pi/2$ and $\\pi/2$, where $\\tan x$ is undefined."
       },
       {
         "key": "C",
-        "text": "$[-\\pi/2,\\pi/2]$",
-        "rationale": "Not quite: This includes both tangent poles and drops valid outer subintervals."
+        "text": "$[-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi)$",
+        "rationale": "Not quite: The last interval omits $\\pi$, where $\\tan\\pi=0$ is defined, so $(\\pi/2,\\pi)$ is not the largest interval."
       },
       {
         "key": "D",
-        "text": "$[-\\pi,-\\pi/2)\\cup(-\\pi/2,\\pi/2)\\cup(\\pi/2,\\pi]$",
-        "rationale": "Correct: Tangent equals $\\sin x/\\cos x$ and is undefined where $\\cos x=0$, at $\\pm\\pi/2$ in this range."
+        "text": "$[-\\pi,\\pi]$",
+        "rationale": "Not quite: This treats $f$ as continuous on the whole interval, but $\\tan x$ is undefined at $-\\pi/2$ and $\\pi/2$, which lie inside it."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,7 +259,7 @@
     "id": "calculus-bc-1.12-q09",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "Determine the intervals of continuity for $F(x)=(x^2-4)/(x-2)$. (a) Identify the input excluded from the original function. (b) Simplify for other inputs. (c) State all intervals of continuity.",
+    "stem": "For $F(x)=\\frac{x^2-4}{x-2}$, (a) identify the input excluded from the original domain and explain why; (b) simplify the rule for allowed inputs; (c) state the intervals on which the original function is continuous.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "The denominator vanishes at 2, so the original quotient has no value there."
           ],
           "unacceptable": [
-            "The excluded input is $x=0$."
+            "The denominator is zero at $x=-2$, so that input is excluded."
           ]
         }
       },
@@ -277,23 +277,21 @@
         "points": 1,
         "criterion": "(b) Factors and cancels to $x+2$ for $x\\ne2$.",
         "scoringNotes": {
-          "acceptable": [
-            "For $x\\ne2$, $(x^2-4)/(x-2)$ reduces to $x+2$."
-          ],
+          "acceptable": ["For $x\\ne2$, $(x^2-4)/(x-2)$ reduces to $x+2$."],
           "unacceptable": [
-            "For $x\\ne2$, $F(x)=x-2$."
+            "Factoring $x^2-4$ as $(x-2)^2$ gives $F(x)=x-2$ for $x\\ne2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States F is continuous on (-infinity,2) and (2,infinity).",
+        "criterion": "States that $F$ is continuous on $(-\\infty,2)$ and $(2,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "The reduced polynomial is continuous on each side of the missing input, giving $(-\\infty,2)$ and $(2,\\infty)$."
+            "The graph is the line $y=x+2$ with a hole at input 2, so the original domain splits into $(-\\infty,2)$ and $(2,\\infty)$."
           ],
           "unacceptable": [
-            "$F$ is continuous on $(-\\infty,2]$."
+            "The canceled formula gives a value at 2, so that input remains in the original domain."
           ]
         }
       }
@@ -305,41 +303,53 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "Determine the real domain and continuity interval(s) of $G(x)=\\sqrt{5-x}$. (a) Find the domain inequality. (b) Give the domain. (c) State where G is continuous.",
+    "stem": "A safety system uses the clearance model $G(x)=\\sqrt{5-x}$ meters for a control setting $x$. (a) Determine which real settings give a real clearance. (b) Find the average rate of change in clearance from settings 1 to 4. (c) Decide whether the model is continuous as the setting approaches the largest allowed value from within its domain, and justify your answer.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Requires 5-x to be nonnegative.",
+        "criterion": "Finds the domain $x\\le5$ by requiring the radicand to be nonnegative.",
         "scoringNotes": {
           "acceptable": [
-            "For a real square root, $5-x\\ge0$, hence $x\\le5$."
+            "For real clearance, $5-x\\ge0$, so the input must satisfy $x\\le5$."
           ],
           "unacceptable": [
-            "$5-x\\le0$, so $x\\ge5$."
+            "The radicand only needs to be nonzero, so the settings are all $x\\ne5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives x less than or equal to 5.",
+        "criterion": "Evaluates the model at both endpoints of the stated interval.",
         "scoringNotes": {
           "acceptable": [
-            "The allowable inputs are $(-\\infty,5]$."
+            "Substitution gives $\\sqrt{5-1}=2$ m and $\\sqrt{5-4}=1$ m."
           ],
           "unacceptable": [
-            "The domain is $[5,\\infty)$."
+            "Substitution gives $\\sqrt5-1$ m and $\\sqrt5-4$ m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States continuity on (-infinity,5], including the endpoint.",
+        "criterion": "Finds the average rate of change from 1 to 4 as $-1/3$ meter per input unit.",
         "scoringNotes": {
           "acceptable": [
-            "The square-root function is continuous for every allowed input, including the endpoint 5 where $G(5)=0$."
+            "The average rate is $(1-2)/(4-1)=-1/3$ meter per input unit."
           ],
           "unacceptable": [
-            "$G$ is continuous on $(-\\infty,5)$."
+            "The output difference is 1 meter over 4 input units."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States that the model is continuous from within its domain at 5 because the limit equals $G(5)=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "As $x$ approaches 5 from below, the square root approaches 0, matching the model value at 5."
+          ],
+          "unacceptable": [
+            "The graph stops at 5 and has no values beyond it, so the model is not continuous at 5."
           ]
         }
       }

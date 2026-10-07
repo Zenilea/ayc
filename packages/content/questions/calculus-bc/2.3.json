@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.3-q01",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table gives $f(1)=4$ and $f(3)=8$. Estimate $f'(2)$ with the symmetric secant.",
+    "stem": "A sensor table records $f(1)=3$, $f(2)=4$, and $f(3)=8$. What centered secant estimate does it give for the local rate at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$f(1)=4$",
-        "rationale": "Not quite: The stated value $f(1)=4$ is a function height, not the secant rate."
+        "text": "$1$",
+        "rationale": "Not quite: The backward difference alone is $(4-3)/(2-1)=1$; a centered estimate also uses the reading at 3."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Correct: The secant slope is (8-4)/2=2."
+        "text": "$2.5$",
+        "rationale": "Correct: The symmetric secant uses the outer readings, $(8-3)/(3-1)=2.5$."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: 4 is a function value, not a rate."
+        "text": "$4$",
+        "rationale": "Not quite: This is the forward difference $(8-4)/(3-2)=4$, not the centered estimate."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: 3 adds an unsupported 1; the quotient is 2."
+        "text": "$5$",
+        "rationale": "Not quite: This adds the forward and backward slopes, $1+4=5$, without averaging them."
       }
     ],
     "answer": "B",
@@ -35,31 +35,31 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Near $x=3$, a curve rises 3 units per 1-unit increase in x. Estimate its derivative.",
+    "stem": "A lab records output $10$, $18$, and $24$ units at inputs 1, 2, and 4. Over which interval is the average rate of change greatest?",
     "options": [
       {
         "key": "A",
-        "text": "-3",
-        "rationale": "Not quite: A negative rate contradicts the stated increase of 3."
+        "text": "From 1 to 2, where the average rate is 8 units per input unit",
+        "rationale": "Correct: $(18-10)/(2-1)=8$, which exceeds $(24-18)/(4-2)=3$ and $(24-10)/(4-1)=14/3\\approx4.7$."
       },
       {
         "key": "B",
-        "text": "1",
-        "rationale": "Not quite: 1 confuses horizontal change with vertical change per unit."
+        "text": "From 2 to 4, where the average rate is 3 units per input unit",
+        "rationale": "Not quite: This chooses the interval ending at the largest output, 24, assuming higher outputs mean a faster rate; the rate is $(24-18)/(4-2)=3$, below 8."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Correct: Derivative is local change in output per input unit, so the estimate is 3."
+        "text": "From 1 to 4, where the average rate is 14 units per input unit",
+        "rationale": "Not quite: The total change $24-10=14$ was not divided by the 3-unit width; the rate is $14/3\\approx4.7$."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Not quite: Adding 2 to the stated rate 3 has no basis."
+        "text": "From 1 to 4, where the average rate is about 4.7 units per input unit",
+        "rationale": "Not quite: This assumes the longest interval, spanning all the data, has the greatest rate; it is $14/3\\approx4.7$, below 8, because the output grows more slowly after input 2."
       }
     ],
-    "answer": "C",
-    "difficulty": 1,
+    "answer": "A",
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -67,27 +67,27 @@
     "id": "calculus-bc-2.3-q03",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table gives $f(4)=7$ and $f(4+.1)=7.6$. Estimate the forward secant slope.",
+    "stem": "A measurement table records $f(3.9)=6.92$, $f(4)=7.02$, and $f(4.1)=7.61$. What centered secant estimate gives the local rate near 4?",
     "options": [
       {
         "key": "A",
-        "text": "6",
-        "rationale": "Correct: The quotient is (7.6-7)/0.1=6."
+        "text": "$3.45$",
+        "rationale": "Correct: The centered quotient is $(7.61-6.92)/(4.1-3.9)=0.69/0.2=3.45$."
       },
       {
         "key": "B",
-        "text": "0.6",
-        "rationale": "Not quite: 0.6 is output change without division by the 0.1 input change."
+        "text": "$0.69$",
+        "rationale": "Not quite: 0.69 is the change between outer outputs, before division by their 0.2 input separation."
       },
       {
         "key": "C",
-        "text": "7",
-        "rationale": "Not quite: 7 is a function value, not a slope."
+        "text": "$1$",
+        "rationale": "Not quite: This is the backward slope $(7.02-6.92)/0.1=1$, not the centered estimate."
       },
       {
         "key": "D",
-        "text": "-6",
-        "rationale": "Not quite: The output increases, so the forward slope is positive."
+        "text": "$5.9$",
+        "rationale": "Not quite: This uses the forward output change 0.59 and divides by 0.1, rather than using the two outer readings."
       }
     ],
     "answer": "A",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-2.3-q04",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A described tangent line at $x=2$ rises 3 units for a 2-unit move right. Estimate $f'(2).$",
+    "stem": "A table records $f(1.8)=10.2$, $f(2)=10.7$, and $f(2.2)=11.6$. What centered secant estimate gives the local rate at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "2/3",
-        "rationale": "Not quite: 2/3 reverses rise and run."
+        "text": "$2.5$",
+        "rationale": "Not quite: This is the backward slope $(10.7-10.2)/0.2=2.5$."
       },
       {
         "key": "B",
-        "text": "5",
-        "rationale": "Not quite: 5 adds instead of taking their ratio."
+        "text": "$3.5$",
+        "rationale": "Correct: The centered quotient is $(11.6-10.2)/(2.2-1.8)=1.4/0.4=3.5$."
       },
       {
         "key": "C",
-        "text": "-3/2",
-        "rationale": "Not quite: Both rise and run are positive, so the slope is positive."
+        "text": "$4.5$",
+        "rationale": "Not quite: This is the forward slope $(11.6-10.7)/0.2=4.5$."
       },
       {
         "key": "D",
-        "text": "3/2",
-        "rationale": "Correct: Tangent slope is rise over run, 3/2."
+        "text": "$7$",
+        "rationale": "Not quite: This adds the one-sided slopes 2.5 and 4.5 to get 7 instead of averaging them."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.3-q05",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table near $x=5$ shows $f(4.8)=7.4$, $f(5)=8.0$, and $f(5.2)=8.2$. Estimate $f\\prime(5)$ with a symmetric difference.",
+    "stem": "A table near $x=5$ shows $f(4.8)=7.4$, $f(5)=8.0$, and $f(5.2)=8.2$. What does the symmetric difference estimate for $f'(5)$?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-2.3-q06",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. What forward-difference estimate does it give for $g\\prime(1)$?",
+    "stem": "A sensor's output $g$, in volts, is recorded at time $x$ seconds: $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. Using the readings at $x=0.9$ and $x=1.1$, which is the best estimate of the rate at which the output is changing at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: Forward difference uses $(g(1.1)-g(1))/(1.1-1)=(4.5-4.1)/0.1=4$."
+        "text": "$3.5$ volts per second",
+        "rationale": "Correct: The symmetric difference is $(g(1.1)-g(0.9))/(1.1-0.9)=(4.5-3.8)/0.2=3.5$."
       },
       {
         "key": "B",
-        "text": "3",
-        "rationale": "Not quite: 3 uses the backward pair $(4.1-3.8)/0.1$."
+        "text": "$7$ volts per second",
+        "rationale": "Not quite: This divides the change $4.5-3.8=0.7$ by 0.1 instead of by the 0.2-second width."
       },
       {
         "key": "C",
-        "text": "$7/2$",
-        "rationale": "Not quite: 7/2 uses the symmetric pair $(4.5-3.8)/0.2$."
+        "text": "$4$ volts per second",
+        "rationale": "Not quite: This uses the readings at 1 and 1.1, giving $(4.5-4.1)/0.1=4$, which skips the reading at 0.9."
       },
       {
         "key": "D",
-        "text": "$2/5$",
-        "rationale": "Not quite: 2/5 uses the output change 0.4 without dividing by 0.1."
+        "text": "$0.7$ volts per second",
+        "rationale": "Not quite: This is the output change $4.5-3.8=0.7$ without dividing by the 0.2-second width."
       }
     ],
     "answer": "A",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-2.3-q07",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A graph near $(2,6)$ has a tangent that also passes through $(4,1)$. Estimate the derivative at $x=2$ from this line.",
+    "stem": "A motion sensor records an object at position 6 m after 2 s and 1 m after 4 s. Assuming constant velocity between those measurements, which equation models its position $s$ as a function of time $t$?",
     "options": [
       {
         "key": "A",
-        "text": "$5/2$",
-        "rationale": "Not quite: This reverses the sign of the downward rise."
+        "text": "$s=\\frac52t+1$",
+        "rationale": "Not quite: This reverses the negative change in position, giving a positive rate even though the measured position decreases."
       },
       {
         "key": "B",
-        "text": "$-2/5$",
-        "rationale": "Not quite: This divides horizontal change by vertical change."
+        "text": "$s=-\\frac25t+\\frac{34}{5}$",
+        "rationale": "Not quite: This uses elapsed time divided by position change rather than position change divided by elapsed time."
       },
       {
         "key": "C",
-        "text": "6",
-        "rationale": "Not quite: This reports the point height instead of the tangent slope."
+        "text": "$s=-\\frac52t+11$",
+        "rationale": "Correct: The velocity is $(1-6)/(4-2)=-5/2$ m/s; using $(2,6)$ gives intercept 11."
       },
       {
         "key": "D",
-        "text": "$-5/2$",
-        "rationale": "Correct: The tangent slope is $(1-6)/(4-2)=-5/2$, which estimates $f\\prime(2)$."
+        "text": "$s=-\\frac52t+6$",
+        "rationale": "Not quite: This uses the correct rate but treats the position 6 at $t=2$ as the vertical intercept."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.3-q08",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Table entries near $t=0$ are $H(-0.05)=10.2$, $H(0)=10.0$, and $H(0.05)=9.9$. What backward-difference estimate applies at zero?",
+    "stem": "Table entries near $t=0$ are $H(-0.05)=10.2$, $H(0)=10.0$, and $H(0.05)=9.9$. What backward-difference estimate does the first two entries give for $H'(0)$?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,47 @@
     "id": "calculus-bc-2.3-q09",
     "topicId": "2.3",
     "kind": "frq",
-    "stem": "A table gives $f(1)=3$, $f(2)=8$, $f(3)=15$. (a) Estimate $f'(2)$ with a backward difference. (b) Estimate it with a forward difference. (c) Give a symmetric secant estimate and explain why it is an estimate.",
+    "stem": "A lab tracks a changing concentration $f(t)$ and records $f(1)=3$, $f(2)=8$, and $f(3)=14$. (a) Estimate the rate at $t=2$ from the preceding interval. (b) Estimate it from the following interval. (c) Find a symmetric estimate at $t=2$ and compare the two one-sided rates. (d) Explain why the symmetric estimate may differ from the instantaneous rate.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes (8-3)/(2-1)=5.",
+        "criterion": "Computes the preceding-interval rate as $(8-3)/(2-1)=5$.",
         "scoringNotes": {
           "acceptable": [
-            "The backward secant rises $8-3=5$ over one unit, giving slope 5."
+            "The concentration rises 5 units from time 1 to time 2, so the backward rate is 5 units per time unit."
           ],
-          "unacceptable": [
-            "The backward difference is $-5$."
-          ]
+          "unacceptable": ["Computing $(3-8)/(2-1)$ gives a rate of $-5$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes (15-8)/(3-2)=7.",
+        "criterion": "Computes the following-interval rate as $(14-8)/(3-2)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The forward pair rises $15-8=7$ over one unit, so its secant slope is 7."
+            "From time 2 to time 3 the concentration rises 6 units, giving a forward rate of 6."
           ],
-          "unacceptable": [
-            "The forward estimate is $7/3$."
-          ]
+          "unacceptable": ["The forward rate is 14 units per time unit."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Averages the secant slopes to get 6 and identifies it as an estimate of local slope.",
+        "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and notes the forward rate exceeds the backward rate.",
         "scoringNotes": {
           "acceptable": [
-            "The symmetric estimate is $(5+7)/2=6$; two finite secants bracket the local slope but do not determine it exactly."
+            "The two secant rates are 5 before time 2 and 6 after it, so their centered estimate is 5.5 and the later secant is steeper."
+          ],
+          "unacceptable": ["The symmetric estimate is $(14-3)/(3-2)=11$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that finite secants over intervals do not determine the instantaneous rate at exactly $t=2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The symmetric slope uses data at times 1 and 3, so it averages behavior across an interval instead of measuring the change at exactly time 2."
           ],
           "unacceptable": [
-            "The symmetric estimate is 5."
+            "The symmetric estimate equals the instantaneous rate at $t=2$ because it uses points on both sides of 2."
           ]
         }
       }
@@ -315,7 +321,7 @@
             "Using the outer points, $(34-2)/(5-1)=32/4=8$ is the centered secant estimate."
           ],
           "unacceptable": [
-            "The symmetric secant estimate is $32/3$."
+            "The calculation uses the input 3 as the denominator and get $(34-2)/3=32/3$."
           ]
         }
       },
@@ -327,19 +333,19 @@
             "The left slope is $(10-2)/(3-1)=4$ and the right is $(34-10)/(5-3)=12$."
           ],
           "unacceptable": [
-            "The left and right secant slopes are $8/3$ and $24/5$."
+            "The left and right estimates are $(10-2)/3=8/3$ and $(34-10)/5=24/5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Notes symmetric estimate 8 and differing secants indicate the local derivative is being estimated.",
+        "criterion": "Explains that different left and right secant slopes suggest the local slope may vary, while finite secants do not determine the exact derivative.",
         "scoringNotes": {
           "acceptable": [
             "The two secants have slopes 4 and 12, so the symmetric value 8 is an estimate between distinct nearby rates."
           ],
           "unacceptable": [
-            "The exact derivative is $f\\prime(3)=10$."
+            "The calculation treats the centered secant value 8 as an exact derivative even though the two one-sided estimates, 4 and 12, differ."
           ]
         }
       }
@@ -351,7 +357,7 @@
     "id": "calculus-bc-2.3-q13",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Use the neighboring readings in the table to approximate the rate of change of lift with respect to speed at $x=1.2$.",
+    "stem": "What is the approximate rate of change of lift with respect to speed at $x=1.2$?",
     "options": [
       {
         "key": "A",
@@ -384,7 +390,7 @@
     "id": "calculus-bc-2.3-q14",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "Estimate the local response rate at $x=0.6$ from the two table entries on either side.",
+    "stem": "A river-level transducer records the readings shown in its calibration table near input 0.6. What centered difference estimate gives the local response rate?",
     "options": [
       {
         "key": "A",
@@ -404,7 +410,7 @@
       {
         "key": "D",
         "text": "-0.470",
-        "rationale": "Not quite: This divides the measured change by the wrong input interval."
+        "rationale": "Not quite: The one-sided difference from inputs 0.50 and 0.60 is $(4.300-4.347)/0.10=-0.470$; a centered estimate uses readings on both sides."
       }
     ],
     "answer": "A",
@@ -417,12 +423,12 @@
     "id": "calculus-bc-2.3-q15",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "For $L(x)=18e^{-0.2x}+2\\sin(x^2)$, use a graphing calculator to estimate $L\\prime(1.2)$. Round to the nearest thousandth.",
+    "stem": "A response model is $L(x)=18e^{-0.2x}+2\\sin(x^2)$. What is the instantaneous response rate $L'(1.2)$?",
     "options": [
       {
         "key": "A",
         "text": "-2.206",
-        "rationale": "Correct: Numerical differentiation of $L(x)$ at $1.2$ gives $-2.206$ response units per input unit."
+        "rationale": "Correct: Differentiating gives $L'(x)=-3.6e^{-0.2x}+4x\\cos(x^2)$; at 1.2 this is approximately $-2.206$."
       },
       {
         "key": "B",
@@ -449,27 +455,27 @@
     "id": "calculus-bc-2.3-q16",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "For $R(x)=4e^{-0.3x}+\\sin(x^2)$, use a graphing calculator to estimate $R\\prime(0.6)$. Round to the nearest thousandth.",
+    "stem": "A particle’s position is modeled by $s(t)=4e^{-0.3t}+\\sin(t^2)$ meters. What is the particle’s velocity at $t=0.6$ seconds?",
     "options": [
       {
         "key": "A",
-        "text": "0.121",
-        "rationale": "Correct: Numerical differentiation of $R(x)$ at $0.6$ gives a positive slope of $0.121$."
+        "text": "$0.121$ m/s",
+        "rationale": "Correct: $s'(t)=-1.2e^{-0.3t}+2t\\cos(t^2)$. At $t=0.6$, the terms are about $-1.0023$ and $1.1231$, so the velocity is about $0.1208$, or $0.121$ m/s."
       },
       {
         "key": "B",
-        "text": "2.125",
-        "rationale": "Not quite: Reversing the sign of the exponential derivative gives $2.125$."
+        "text": "$2.125$ m/s",
+        "rationale": "Not quite: Reversing the sign of the exponential derivative gives $1.0023+1.1231=2.1254$ m/s."
       },
       {
         "key": "C",
-        "text": "1.123",
-        "rationale": "Not quite: Omitting the derivative of the exponential term leaves the sine-term rate $1.123$."
+        "text": "$1.123$ m/s",
+        "rationale": "Not quite: This includes the derivative of the sine term but omits the exponential contribution $-1.0023$."
       },
       {
         "key": "D",
-        "text": "-0.066",
-        "rationale": "Not quite: Omitting the $2x$ chain factor in the sine derivative gives $-0.066$."
+        "text": "$-0.066$ m/s",
+        "rationale": "Not quite: Omitting the chain factor $2t=1.2$ gives $-1.0023+\\cos(0.36)\\approx-0.0664$ m/s."
       }
     ],
     "answer": "A",

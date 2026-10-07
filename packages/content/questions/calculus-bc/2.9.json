@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.9-q01",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "For $f(x)=\\frac{x^2+1}{x}$, what is $f'(x)$ for $x\\ne0$?",
+    "stem": "Let $f(x)=\\frac{x^2+1}{x}$ for $x\\ne0$. Which expression gives $f'(x)$?",
     "options": [
       {
         "key": "A",
@@ -13,17 +13,17 @@
       {
         "key": "B",
         "text": "$\\frac{x^2+1}{x^2}$",
-        "rationale": "Not quite: This keeps $uv\\prime=x^2+1$ as the quotient-rule numerator and drops $u\\prime v=2x^2$; the required numerator is $x^2-1$."
+        "rationale": "Not quite: This keeps $uv'=x^2+1$ as the quotient-rule numerator and drops $u' v=2x^2$; the required numerator is $x^2-1$."
       },
       {
         "key": "C",
         "text": "$\\frac{1-x^2}{x^2}$",
-        "rationale": "Not quite: The quotient-rule numerator is $u'v-uv'$, yielding $x^2-1$."
+        "rationale": "Not quite: This reverses the quotient-rule numerator to $uv'-u'v=1-x^2$ instead of $u'v-uv'=x^2-1$."
       },
       {
         "key": "D",
         "text": "$2x$",
-        "rationale": "Not quite: This differentiates only the numerator and treats the denominator as constant."
+        "rationale": "Not quite: This differentiates only the numerator $x^2+1$ and drops the denominator $x$."
       }
     ],
     "answer": "A",
@@ -35,12 +35,12 @@
     "id": "calculus-bc-2.9-q02",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "If $g(x)=\\frac{3x}{x+2}$, find $g'(1)$.",
+    "stem": "A response follows $g(x)=\\frac{3x}{x+2}$. What is the tangent slope to its graph at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac13$",
-        "rationale": "Not quite: At $x=1$, the quotient-rule numerator is 6 and denominator is 9, not 3."
+        "text": "$2$",
+        "rationale": "Not quite: Omitting the square on the denominator gives $6/(1+2)=2$; the quotient rule requires $(x+2)^2$, giving $6/9$."
       },
       {
         "key": "B",
@@ -49,8 +49,8 @@
       },
       {
         "key": "C",
-        "text": "$\\frac34$",
-        "rationale": "Not quite: The quotient rule gives $6/9$ at 1; the distractor $3/4$ results from miscomputing $(1+2)^2$ as 8."
+        "text": "$\\frac{3}{2}$",
+        "rationale": "Not quite: This inverts the quotient-rule result $2/3$ rather than preserving the derivative value."
       },
       {
         "key": "D",
@@ -99,17 +99,17 @@
     "id": "calculus-bc-2.9-q04",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "For $r(x)=\\frac{x^2}{x-1}$, what is the value of $r\\prime(2)$?",
+    "stem": "For $r(x)=\\frac{x^2}{x-1}$, what is the value of $r'(2)$?",
     "options": [
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Not quite: Evaluating just $2x$ at $x=2$ gives $4$, but the quotient rule subtracts a denominator contribution, leaving $r\\prime(2)=0$."
+        "rationale": "Not quite: Evaluating just $2x$ at $x=2$ gives $4$, but the quotient rule subtracts a denominator contribution, leaving $r'(2)=0$."
       },
       {
         "key": "B",
-        "text": "$-4$",
-        "rationale": "Not quite: At 2 the quotient-rule numerator is $4-4=0$."
+        "text": "$8$",
+        "rationale": "Not quite: This adds the two quotient-rule numerator terms at 2, $4+4=8$, instead of subtracting them."
       },
       {
         "key": "C",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: This differentiates the simplified quotient incorrectly; the numerator is exactly zero at 2."
+        "text": "$-4$",
+        "rationale": "Not quite: This subtracts the denominator contribution twice, giving $4-2(4)=-4$ instead of cancellation."
       }
     ],
     "answer": "C",
@@ -131,17 +131,17 @@
     "id": "calculus-bc-2.9-q05",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "Differentiate $\\frac{x+1}{x^2+1}$.",
+    "stem": "Which expression represents the derivative of $\\frac{x+1}{x^2+1}$?",
     "options": [
       {
         "key": "A",
         "text": "$\\frac{x^2+2x-1}{(x^2+1)^2}$",
-        "rationale": "Not quite: This reverses the quotient-rule numerator order and changes its sign."
+        "rationale": "Not quite: This reverses the quotient-rule numerator order, using $u v'-u'v$ instead of $u'v-u v'$, which flips the correct sign."
       },
       {
         "key": "B",
-        "text": "$\\frac{1}{2x}$",
-        "rationale": "Not quite: This treats the quotient as a logarithm or misapplies the power rule to the denominator."
+        "text": "$\\frac{2x}{(x^2+1)^2}$",
+        "rationale": "Not quite: This differentiates the denominator but omits the numerator contribution and quotient-rule subtraction."
       },
       {
         "key": "C",
@@ -163,12 +163,12 @@
     "id": "calculus-bc-2.9-q06",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "For $p(x)=\\frac{e^x}{x^2+1}$, find $p'(0)$.",
+    "stem": "A response model is $p(x)=\\frac{e^x}{x^2+1}$. What is its instantaneous rate of change at the input $x=0$?",
     "options": [
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Not quite: At zero the numerator derivative $e^0=1$ contributes; the denominator derivative term is zero."
+        "rationale": "Not quite: At zero, $u' v=1$ and $uv'=0$, so the quotient derivative is not zero."
       },
       {
         "key": "B",
@@ -178,12 +178,12 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: The numerator of the quotient rule is $u'v-uv'$, which equals 1 at zero."
+        "rationale": "Not quite: The quotient-rule numerator equals 1 at zero, not $-1$; the negative sign would come from reversing its terms."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: The denominator is 1 at zero and its derivative is 0, so no factor of 2 appears."
+        "text": "$\\frac12$",
+        "rationale": "Not quite: This treats $0^2+1$ as 2, then divides the quotient-rule numerator 1 by 2."
       }
     ],
     "answer": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-2.9-q07",
     "topicId": "2.9",
     "kind": "mcq",
-    "stem": "For $q(x)=\\frac{x^3+1}{x^2}$, $x\\ne0$, which simplified derivative is correct?",
+    "stem": "For $q(x)=\\frac{x^3+1}{x^2}$, where $x\\ne0$, what is the simplified expression for $q'(x)$?",
     "options": [
       {
         "key": "A",
@@ -214,8 +214,8 @@
       },
       {
         "key": "D",
-        "text": "$\\frac{3x^2}{x^2}$",
-        "rationale": "Not quite: This differentiates only the numerator and ignores the changing denominator."
+        "text": "$3$",
+        "rationale": "Not quite: This differentiates only $x^3$ in the numerator, giving $3x^2/x^2=3$, and omits the derivative of the denominator."
       }
     ],
     "answer": "C",
@@ -259,41 +259,65 @@
     "id": "calculus-bc-2.9-q09",
     "topicId": "2.9",
     "kind": "frq",
-    "stem": "Let $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate $f'(1)$. (c) State the domain restriction relevant to your derivative.",
+    "stem": "A concentration model is $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate the rate at $x=1$. (c) Identify the input excluded by the original model. (d) Describe the model’s one-sided behavior near that input and explain why it cannot be assigned a finite value there.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
+        "criterion": "Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The numerator combines cross-products of the two original terms; the bottom is squared."
+            "The quotient-rule numerator is $2x(x+1)-(x^2+2)=x^2+2x-2$, over $(x+1)^2$."
           ],
           "unacceptable": [
-            "The denominator is left at its first power."
+            "The derivative denominator is $x+1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates $f'(1)=1/4$.",
+        "criterion": "Evaluates $f'(1)=1/4$.",
         "scoringNotes": {
           "acceptable": [
-            "At one, the top is $1+2-2=1$ and the bottom is $2^2=4$, so slope is $1/4$."
+            "At 1 the numerator is 1 and the denominator is $2^2=4$, so the rate is $1/4$."
           ],
           "unacceptable": [
-            "$f'(1)=1/2$."
+            "At 1, the derivative denominator is 2 and the rate is $1/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $x\\ne-1$, where the original denominator is zero.",
+        "criterion": "Identifies $x=-1$ as the excluded input because the original denominator is zero there.",
         "scoringNotes": {
           "acceptable": [
-            "The original denominator vanishes at $x=-1$, so neither the function nor its derivative is defined there."
+            "At $x=-1$, the original denominator $x+1$ is zero."
           ],
           "unacceptable": [
-            "The derivative domain excludes $x=1$."
+            "The excluded input is 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Finds that $f(x)$ approaches $-\\infty$ from the left of $-1$ and $+\\infty$ from the right.",
+        "scoringNotes": {
+          "acceptable": [
+            "The numerator stays positive near $-1$, while the denominator changes from negative to positive across it."
+          ],
+          "unacceptable": [
+            "The limit at $x=-1$ is finite."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that unbounded one-sided behavior prevents assigning a finite value at $x=-1$ to make the model continuous.",
+        "scoringNotes": {
+          "acceptable": [
+            "The outputs are unbounded on either side, so no finite assigned value can match a limit."
+          ],
+          "unacceptable": [
+            "The assigned output at $x=-1$ is zero."
           ]
         }
       }
@@ -309,37 +333,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $C'(t)=\\frac{t^2+4t-1}{(t+2)^2}$.",
+        "criterion": "Finds $C'(t)=\\frac{t^2+4t-1}{(t+2)^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Quotient rule yields $C'(t)=[2t(t+2)-(t^2+1)]/(t+2)^2=(t^2+4t-1)/(t+2)^2$."
+            "Quotient rule gives $[2t(t+2)-(t^2+1)]/(t+2)^2=(t^2+4t-1)/(t+2)^2$."
           ],
           "unacceptable": [
-            "$C'(t)=\\frac{3t^2+4t+1}{(t+2)^2}$."
+            "The calculation adds the quotient-rule products and get $[2t(t+2)+t^2+1]/(t+2)^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $C'(1)=4/9$.",
+        "criterion": "Finds $C'(1)=4/9$ mg/L per hour.",
         "scoringNotes": {
           "acceptable": [
-            "At 1, numerator $1+4-1=4$ and denominator $3^2=9$, giving $4/9$."
+            "At 1 the numerator is $1+4-1=4$ and denominator is 9, so the rate is $4/9$ mg/L per hour."
           ],
           "unacceptable": [
-            "$C'(1)=2/3$."
+            "The calculation adds the numerator terms $1+4+1$ and get $6/9$ mg/L per hour."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States concentration is increasing at 4/9 mg/L per hour at $t=1$ hour.",
+        "criterion": "Interprets the positive derivative as concentration increasing at $4/9$ mg/L per hour at $t=1$ hour.",
         "scoringNotes": {
           "acceptable": [
-            "The positive derivative means concentration is rising at $4/9$ mg/L for each hour at $t=1$."
+            "At one hour the concentration is rising by about $4/9$ mg/L for each additional hour."
           ],
           "unacceptable": [
-            "At one hour, the concentration is $4/9$ mg/L."
+            "The calculation reports $4/9$ mg/L as the concentration value rather than its rate of change."
           ]
         }
       }

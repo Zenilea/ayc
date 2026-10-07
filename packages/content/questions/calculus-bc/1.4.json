@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.4-q01",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A table lists $f(6-0.1)=7.8$, $f(6-0.01)=7.98$, $f(6+0.01)=8.02$, and $f(6+0.1)=8.2$. Estimate the limit at $6$.",
+    "stem": "A table of test readings lists $f(5.9)=7.50$, $f(5.99)=7.94$, $f(6.01)=8.06$, and $f(6.1)=8.90$. What value do the closest readings suggest for $\\lim_{x\\to6}f(x)$?",
     "options": [
       {
         "key": "A",
-        "text": "$9$",
-        "rationale": "Not quite: The table trends to L, not L+$1$."
+        "text": "$7.94$",
+        "rationale": "Not quite: This uses only the closest reading from below and ignores the reading from above."
       },
       {
         "key": "B",
-        "text": "$7.8$",
-        "rationale": "Not quite: The reading $7.8$ comes from $x=5.9$, farther from $6$ than the inner samples; values from both sides approach $8$."
+        "text": "$8.20$",
+        "rationale": "Not quite: The outer readings have midpoint $(7.50+8.90)/2=8.20$, not the midpoint of the closest pair."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Correct: Values from both sides move toward $8$ as x approaches $6$."
+        "text": "$8.00$",
+        "rationale": "Correct: The closest pair has midpoint $(7.94+8.06)/2=8.00$, supporting a limit near 8.00."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: Both sides show the same estimated trend."
+        "text": "$8.06$",
+        "rationale": "Not quite: This uses only the closest reading from above and ignores the reading from below."
       }
     ],
     "answer": "C",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.4-q02",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A table shows values from the left approaching 8, and from the right approaching 9. What is the two-sided limit?",
+    "stem": "A pressure display uses $P(x)=2x+4$ for inputs below 2 and $P(x)=x+7$ for inputs above 2. What ordered pair gives the left- and right-hand limiting pressures at input 2, in kilopascals?",
     "options": [
       {
         "key": "A",
-        "text": "8",
-        "rationale": "Not quite: This reports only the left-hand trend."
+        "text": "$(8,8)$",
+        "rationale": "Not quite: The left branch gives 8, but the right branch gives $2+7=9$."
       },
       {
         "key": "B",
-        "text": "9",
-        "rationale": "Not quite: This reports only the right-hand trend."
+        "text": "$(8,9)$",
+        "rationale": "Correct: The left limit is $2(2)+4=8$ and the right limit is $2+7=9$, so the ordered pair is $(8,9)$."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: The values approach finite nonzero levels, not zero."
+        "text": "$(9,8)$",
+        "rationale": "Not quite: This reverses the left- and right-hand values calculated from the two branches."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Correct: The samples approach different heights from the two sides, ruling out one shared limit."
+        "text": "$(8.5,8.5)$",
+        "rationale": "Not quite: Averaging the two side values does not give either one-sided limit."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,30 +67,30 @@
     "id": "calculus-bc-1.4-q03",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "Near $x=6$, table values on both sides approach $8$, while $f(6)=13$. Estimate the limit.",
+    "stem": "Near $x=6$, table values on both sides approach $8$, while the recorded value is $f(6)=13$. What value do the nearby outputs suggest for $\\lim_{x\\to6}f(x)$?",
     "options": [
       {
         "key": "A",
-        "text": "$8$",
-        "rationale": "Correct: Nearby values trend to $8$; the isolated value f($6$) does not determine the limit."
+        "text": "$13$",
+        "rationale": "Not quite: This is the recorded value at $x=6$, while the question asks what nearby outputs approach."
       },
       {
         "key": "B",
-        "text": "$13$",
-        "rationale": "Not quite: At the single input $x=6$, the assigned value is $13$; nearby values approach $8$, which sets the limit."
+        "text": "$10.5$",
+        "rationale": "Not quite: This averages the recorded value 13 and nearby trend 8, but a limit is not their average."
       },
       {
         "key": "C",
-        "text": "$7$",
-        "rationale": "Not quite: One sample below the limit is not the limiting value."
+        "text": "$8$",
+        "rationale": "Correct: The outputs on each side approach 8; the separate value $f(6)=13$ does not determine the limit."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: Both sides approach the same finite value."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: The values on both sides approach the same finite height, 8, even though the assigned value is 13."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The right-hand limit is 8, but the two-sided limit is unknown.",
-        "rationale": "Correct: Right-side entries establish only the right-hand limit; the left side is unknown."
+        "text": "The right-hand limit is 8, while the left-side trend is unknown.",
+        "rationale": "Correct: Only inputs greater than 6 are listed, so the table supports a right-hand limit of 8 and says nothing about the left."
       },
       {
         "key": "B",
-        "text": "The two-sided limit is 8.",
-        "rationale": "Not quite: One-sided samples cannot establish a two-sided limit."
+        "text": "The two-sided limit is 8 because the right-side trend approaches 8.",
+        "rationale": "Not quite: A right-hand table does not determine what values approach from the left."
       },
       {
         "key": "C",
-        "text": "There is no limit information.",
-        "rationale": "Not quite: The right-hand limit is determined by the given trend."
+        "text": "The left-hand limit is 8, while the right-side trend is unknown.",
+        "rationale": "Not quite: The listed inputs are greater than 6, so they show the right-hand trend."
       },
       {
         "key": "D",
-        "text": "The left-hand limit is 8.",
-        "rationale": "Not quite: No left-side samples are supplied."
+        "text": "The right-hand limit is 6, while the left-side trend is unknown.",
+        "rationale": "Not quite: The right-side readings approach 8, not 6."
       }
     ],
     "answer": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.4-q06",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "For a table centered at $x=-3$, left inputs $-3.1,-3.01$ give outputs $8.9,8.99$; right inputs $-2.99,-2.9$ give outputs $9.01,9.1$. Which estimate uses both sides?",
+    "stem": "For a table centered at $x=-3$, outputs immediately to the left are $8.99$ and those immediately to the right are $9.01$. What value do the two sides suggest for $\\lim_{x\\to-3}f(x)$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-1.4-q07",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A table for $g$ lists $g(0.1)=6.1$, $g(0.01)=6.01$, $g(-0.01)=5.99$, and $g(-0.1)=5.9$. A separate row gives $g(0)=20$. What is the nearby-output estimate?",
+    "stem": "A table for $g$ lists $g(0.1)=6.1$, $g(0.01)=6.01$, $g(-0.01)=5.99$, and $g(-0.1)=5.9$. A separate row gives $g(0)=20$. What value do the nearby outputs suggest for $\\lim_{x\\to0}g(x)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.4-q08",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "All inputs and outputs in this numerical table are dimensionless. It samples $x=4.1,4.01,4.001$ with outputs $-1.9,-1.99,-1.999$ and has no entries below $4$. Which estimate is directly supported by these rows?",
+    "stem": "A table for $f$ contains inputs $4.1,4.01,4.001$ with outputs $-1.9,-1.99,-1.999$, and no entries below $4$. Which limit estimate is supported by these rows?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.4-q09",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "For a function $f$, the values near $x=4$ are: $f(3.9)=5.9$, $f(3.99)=5.99$, $f(4.01)=6.01$, and $f(4.1)=6.1$. (a) Estimate $\\lim_{x\\to4}f(x)$. (b) Give evidence from both sides using these values. (c) Explain why these finite samples do not prove the limit.",
+    "stem": "A field sensor is sampled near input 4: $f(3.8)=5.62$, $f(3.95)=5.94$, $f(4.04)=6.08$, and $f(4.2)=6.39$. (a) Estimate the nearby limit. (b) Cite the nearest reading below 4 and above 4. (c) Explain why four samples cannot establish the behavior at every nearby input.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Estimates $\\lim_{x\\to4}f(x)=6$.",
+        "criterion": "Estimates $\\lim_{x\\to4}f(x)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The outputs 5.9, 5.99, 6.01, and 6.1 are centered near $6$ as their inputs approach $4$."
+            "The readings on both sides get close to 6, so I estimate the limit as 6."
           ],
           "unacceptable": [
-            "The estimated limit is 4."
+            "The estimated output limit is 4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $f(3.9)=5.9$ and $f(3.99)=5.99$ below 4, and $f(4.01)=6.01$ and $f(4.1)=6.1$ above 4, to support values approaching 6 from both sides.",
+        "criterion": "Names $f(3.95)=5.94$ and $f(4.04)=6.08$ as the closest samples on opposite sides.",
         "scoringNotes": {
           "acceptable": [
-            "Below 4 the listed outputs are $5.9,5.99$; above 4 they are $6.01,6.1$, placing both sides near $6$."
+            "The closest input below 4 gives 5.94 and the closest input above 4 gives 6.08."
           ],
           "unacceptable": [
-            "The left-side outputs approach 5."
+            "The closest readings are 5.62 and 6.39."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that finitely many samples do not establish behavior for every input sufficiently close to 4.",
+        "criterion": "Explains that four samples cannot establish behavior at every nearby input.",
         "scoringNotes": {
           "acceptable": [
-            "Four sampled input-output pairs provide evidence for a limit but leave unlisted inputs unchecked."
+            "There could be an unsampled input closer to 4 where the output behaves differently."
           ],
           "unacceptable": [
-            "The four samples prove the limit."
+            "The four samples establish the pattern at all nearby inputs."
           ]
         }
       }
@@ -352,7 +352,7 @@
     "id": "calculus-bc-1.4-q11",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A tank temperature is modeled by $T(t)=22+5(1-e^{-0.4t})+1.2\\sin t$ for $0\\le t\\le4$. Use a graphing calculator to estimate the first time $T$ reaches $24.8$ degrees.",
+    "stem": "A tank temperature is modeled by $T(t)=22+5(1-e^{-0.4t})+1.2\\sin t$ for $0\\le t\\le4$. When does $T$ first reach $24.8$ degrees?",
     "options": [
       {
         "key": "A",
@@ -384,7 +384,7 @@
     "id": "calculus-bc-1.4-q12",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "Two sensor outputs are $U(x)=e^{-x^2}+0.15\\sin(3x)$ and $V(x)=0.35+0.1x$ on $[0,2]$. Use a graphing calculator to estimate their positive intersection.",
+    "stem": "Two sensor outputs are $U(x)=e^{-x^2}+0.15\\sin(3x)$ and $V(x)=0.35+0.1x$ on $[0,2]$. At what positive input do the two outputs intersect, to the nearest thousandth?",
     "options": [
       {
         "key": "A",

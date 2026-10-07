@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.7-q01",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "Which expression is the derivative of $\\sin x+e^x$?",
+    "stem": "A sensor combines two signals as $r(x)=\\sin(x^2)+e^x$. What exact expression gives the instantaneous rate of change at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$-\\cos x+e^x$",
-        "rationale": "Not quite: Sine differentiates to positive cosine, not negative cosine."
+        "text": "$\\cos1+e$",
+        "rationale": "Not quite: This omits the chain factor 2 from differentiating $\\sin(x^2)$."
       },
       {
         "key": "B",
-        "text": "$\\cos x+xe^{x-1}$",
-        "rationale": "Not quite: The derivative of $e^x$ is $e^x$, not a power-rule expression."
+        "text": "$2\\sin1+e$",
+        "rationale": "Not quite: This uses sine itself instead of its derivative cosine."
       },
       {
         "key": "C",
-        "text": "$\\cos x+e^x$",
-        "rationale": "Correct: Differentiate termwise: sine gives cosine and $e^x$ gives itself."
+        "text": "$2\\cos1+e$",
+        "rationale": "Correct: The chain rule gives $r'(x)=2x\\cos(x^2)+e^x$, so $r'(1)=2\\cos1+e$."
       },
       {
         "key": "D",
-        "text": "$-\\sin x+e^x$",
-        "rationale": "Not quite: $-\\sin x$ is the derivative of cosine, not sine."
+        "text": "$2\\cos1+1$",
+        "rationale": "Not quite: The derivative of $e^x$ at 1 is $e$, not 1."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.7-q02",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $f(x)=\\cos x+2\\ln x$ on $x>0$, find $f'(1)$.",
+    "stem": "For $f(x)=\\cos x+2\\ln x$ on $x>0$, what is $f'(1)$?",
     "options": [
       {
         "key": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-2.7-q03",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "Evaluate $\\lim_{h\\to0}\\frac{e^{2+h}-e^2}{h}$.",
+    "stem": "A response model is $E(x)=e^{2x}$. What is its instantaneous rate of change at $x=1$?",
     "options": [
       {
         "key": "A",
         "text": "$2e^2$",
-        "rationale": "Not quite: A factor of 2 would arise from an exponent increment of $2h$, not $h$."
+        "rationale": "Correct: The chain rule gives $E'(x)=2e^{2x}$, so at 1 the rate is $2e^2$."
       },
       {
         "key": "B",
         "text": "$e^2$",
-        "rationale": "Correct: Taking this quotient to its $h$-limit gives the derivative of $e^x$ at $x=2$, namely $e^2$."
+        "rationale": "Not quite: This differentiates the exponential but omits the factor 2 from the inner function $2x$."
       },
       {
         "key": "C",
-        "text": "$e$",
-        "rationale": "Not quite: The quotient is based at input 2, so the derivative value is $e^2$."
+        "text": "$2e$",
+        "rationale": "Not quite: The input is 1, so the exponent is $2(1)=2$, not 1."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: Although numerator and denominator tend to zero, their quotient tends to the derivative $e^2$."
+        "rationale": "Not quite: The exponential response is increasing, and the chain rule gives a positive rate at 1."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,30 +99,30 @@
     "id": "calculus-bc-2.7-q04",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $g(x)=3\\sin x-4\\cos x$, find $g'(x)$.",
+    "stem": "For $g(x)=3\\sin x-4\\cos x$, what is the slope at $x=\\pi/4$?",
     "options": [
       {
         "key": "A",
-        "text": "$3\\cos x-4\\sin x$",
-        "rationale": "Not quite: The derivative of $-4\\cos x$ has a positive sign."
+        "text": "$\\frac{3\\sqrt2}{2}$",
+        "rationale": "Not quite: This accounts for $3\\cos(\\pi/4)$ but leaves out the positive contribution from differentiating $-4\\cos x$."
       },
       {
         "key": "B",
-        "text": "$-3\\cos x+4\\sin x$",
-        "rationale": "Not quite: The derivative of $3\\sin x$ is positive $3\\cos x$."
+        "text": "$-\\frac{7\\sqrt2}{2}$",
+        "rationale": "Not quite: This makes both derivative contributions negative, although differentiating the two terms gives a positive total."
       },
       {
         "key": "C",
-        "text": "$3\\sin x+4\\cos x$",
-        "rationale": "Not quite: This leaves the original trig functions unchanged instead of differentiating them."
+        "text": "$\\frac{7\\sqrt2}{2}$",
+        "rationale": "Correct: $g'(x)=3\\cos x+4\\sin x$; at $\\pi/4$ this is $7\\sqrt2/2$."
       },
       {
         "key": "D",
-        "text": "$3\\cos x+4\\sin x$",
-        "rationale": "Correct: Sine differentiates to cosine, and the negative cosine term differentiates to positive sine."
+        "text": "$-\\frac{\\sqrt2}{2}$",
+        "rationale": "Not quite: This uses a negative contribution from differentiating $-4\\cos x$, but that term differentiates to $+4\\sin x$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.7-q05",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $h(x)=e^x+\\ln x$ on $x>0$, find $h'(1)$.",
+    "stem": "For $h(x)=e^x+\\ln x$ on $x>0$, what is $h'(1)$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-2.7-q07",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $F(x)=\\ln x+e^x+\\sin x$, find $F'(1)$.",
+    "stem": "A combined signal is $F(x)=\\ln x+e^x+\\sin x$. What is its instantaneous rate at $x=1$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.7-q08",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For $L=\\lim_{h\\to0}\\frac{\\ln(3+h)-\\ln 3}{h}$, which value does the limit approach?",
+    "stem": "What value does $\\lim_{h\\to0}[\\ln(3+h)-\\ln3]/h$ equal?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-2.7-q09",
     "topicId": "2.7",
     "kind": "frq",
-    "stem": "Let $f(x)=\\sin x+e^x-\\ln x$ for $x>0$. (a) Find $f'(x)$. (b) Find $f'(1)$. (c) Evaluate and identify $\\lim_{h\\to0}[f(1+h)-f(1)]/h$.",
+    "stem": "A sensor signal is modeled by $f(x)=\\sin x+e^x-\\ln x$ for positive inputs. (a) Find its rate function. (b) Evaluate the rate at $x=1$. (c) Use that rate to estimate the output change for an input increase of 0.05 from 1. (d) Decide whether the signal is increasing or decreasing near 1 and justify your conclusion.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $f'(x)=\\cos x+e^x-1/x$.",
+        "criterion": "Finds $f'(x)=\\cos x+e^x-1/x$.",
         "scoringNotes": {
           "acceptable": [
-            "Sine contributes a cosine; the logarithm contributes a negative reciprocal."
+            "Differentiating the three terms gives cosine, $e^x$, and $-1/x$."
           ],
           "unacceptable": [
-            "The logarithm term is assigned a positive reciprocal."
+            "The derivative of $-\\ln x$ is $1/x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $f'(1)=\\cos 1+e-1$.",
+        "criterion": "Evaluates $f'(1)=\\cos1+e-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At 1 the rate is $\\cos 1+e-1$, approximately 2.259."
+            "At 1, the derivative is $\\cos1+e-1$."
           ],
           "unacceptable": [
-            "$f'(1)=e$."
+            "The derivative at 1 is $e$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the limit as $f'(1)$ and gives $\\cos 1+e-1$.",
+        "criterion": "Uses the differential estimate $\\Delta f\\approx f'(1)(0.05)=0.05(\\cos1+e-1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The defining difference quotient is exactly the derivative at 1, so its limit is $\\cos 1+e-1\\approx2.258$."
+            "For a small input change of 0.05, the estimated output change is $0.05(\\cos1+e-1)$."
           ],
           "unacceptable": [
-            "The difference quotient has no finite limit."
+            "The estimated output change is $f'(1)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes that $f$ is increasing locally at 1 because $f'(1)>0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The rate is positive, so nearby outputs rise as the input increases through 1."
+          ],
+          "unacceptable": [
+            "A positive derivative means the output decreases as the input increases."
           ]
         }
       }
@@ -305,41 +317,29 @@
     "id": "calculus-bc-2.7-q10",
     "topicId": "2.7",
     "kind": "frq",
-    "stem": "A differentiable function $G$ satisfies $G(2)=5$ and $G'(2)=-3$. (a) Write the derivative as a limit. (b) Evaluate $\\lim_{h\\to0}[G(2+h)-G(2)]/h$. (c) Can $G$ be increasing throughout an interval containing 2 and have the stated derivative? Explain using the derivative definition.",
+    "stem": "A differentiable response satisfies $G(2)=5$ and $G'(2)=-3$. Could it be increasing throughout an interval containing 2? Explain using forward secant slopes for small positive $h$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $G'(2)=\\lim_{h\\to0}\\frac{G(2+h)-G(2)}{h}$.",
+        "criterion": "Forms the forward difference quotient and identifies its limit as $G'(2)=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "At input 2 the derivative definition uses $[G(2+h)-G(2)]/h$ as $h$ tends to zero."
+            "The quotient $[G(2+h)-G(2)]/h$ tends to $-3$ as positive $h$ approaches zero."
           ],
           "unacceptable": [
-            "$G(2+h)/h$ is the derivative quotient."
+            "The calculation divides $G(2+h)$ by $h$ without subtracting the starting value 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the limit as $-3$.",
+        "criterion": "Explains that increasing behavior would make these forward secants nonnegative, contradicting their negative limit.",
         "scoringNotes": {
           "acceptable": [
-            "The supplied derivative states that this limit equals $-3$."
+            "If the response increased to the right of 2, each forward quotient would be nonnegative, so it could not approach $-3$."
           ],
           "unacceptable": [
-            "The limit is 5."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Explains that if G were increasing throughout an interval containing 2, then for small positive h the quotient [G(2+h)-G(2)]/h would be nonnegative, contradicting its limit $G'(2)=-3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "An increasing function has nonnegative forward secants from 2; those cannot approach the stated negative slope $-3$."
-          ],
-          "unacceptable": [
-            "$G$ can be increasing because $G(2)=5$."
+            "Since $G(2)=5$ is positive, I conclude the response is increasing."
           ]
         }
       }

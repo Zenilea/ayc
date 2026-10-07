@@ -3,31 +3,31 @@
     "id": "calculus-bc-1.5-q01",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "Suppose $\\lim_{x\\to2}a(x)=4$ and $\\lim_{x\\to2}b(x)=-3$. Find the limit of $2a(x)+b(x)$.",
+    "stem": "A lab table records a signal near input 4: $a(3.9)=4.82$, $a(3.99)=4.98$, $a(4.01)=5.03$, and $a(4.1)=5.17$. What output is suggested as the input approaches 4?",
     "options": [
       {
         "key": "A",
-        "text": "-5",
-        "rationale": "Not quite: This subtracts $a$ from $b$ instead of forming $2a+b$."
+        "text": "$5.00$",
+        "rationale": "Correct: The readings closest to input 4 are 4.98 from the left and 5.03 from the right, and the readings on both sides trend toward about 5.00."
       },
       {
         "key": "B",
-        "text": "5",
-        "rationale": "Correct: The sum law gives $2(4)+(-3)=5$."
+        "text": "$4.90$",
+        "rationale": "Not quite: This averages the two left readings, $(4.82+4.98)/2=4.90$, ignoring the right side."
       },
       {
         "key": "C",
-        "text": "8",
-        "rationale": "Not quite: This drops the contribution of $b$, keeping only $2a$."
+        "text": "$5.10$",
+        "rationale": "Not quite: This averages the two right readings, $(5.03+5.17)/2=5.10$, ignoring the left side."
       },
       {
         "key": "D",
-        "text": "-24",
-        "rationale": "Not quite: This multiplies $2a$ by $b$ instead of adding."
+        "text": "$5.03$",
+        "rationale": "Not quite: This uses only the closest right reading, 5.03, and ignores the left-side readings that approach 5."
       }
     ],
-    "answer": "B",
-    "difficulty": 1,
+    "answer": "A",
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.5-q02",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "A data model has $\\lim_{t\\to1}u(t)=6$ and $\\lim_{t\\to1}v(t)=2$. What does the product law give for $\\lim_{t\\to1}u(t)v(t)$?",
+    "stem": "Two normalized sensor signals $U(t)$ and $V(t)$ approach 6 and 2 as $t$ approaches 1. A controller forms $W(t)=U(t)V(t)+U(t)$. What output limit does the controller formula predict?",
     "options": [
       {
         "key": "A",
-        "text": "8",
-        "rationale": "Not quite: 8 adds the component limits."
+        "text": "The limit is $36$.",
+        "rationale": "Not quite: This multiplies the limit of $U$ by itself and omits $V$ and the added $U$ term."
       },
       {
         "key": "B",
-        "text": "3",
-        "rationale": "Not quite: 3 divides 6 by 2 instead of multiplying."
+        "text": "The limit is $12$.",
+        "rationale": "Not quite: This is the product limit $6(2)$ but omits the additional term whose limit is 6."
       },
       {
         "key": "C",
-        "text": "12",
-        "rationale": "Correct: Both component limits are finite, so the product limit is $6\\cdot2=12$."
+        "text": "The limit is $18$.",
+        "rationale": "Correct: The product term approaches $6(2)=12$, and the added signal approaches 6, giving $12+6=18$."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: 4 subtracts the limits."
+        "text": "The limit is $14$.",
+        "rationale": "Not quite: This adds the two signal limits twice, using $6+2+6$ instead of multiplying them in the first term."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.5-q03",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "Given $\\lim_{z\\to-1}P(z)=15$ and $\\lim_{z\\to-1}Q(z)=5$, evaluate the limit of $P(z)/Q(z)$.",
+    "stem": "As $z$ approaches $-1$, three normalized calibration signals $P,Q,R$ approach 15, 5, and 2. An index uses $J(z)=\\frac{P(z)-2Q(z)}{Q(z)+R(z)}$. What limit does this rule predict?",
     "options": [
       {
         "key": "A",
-        "text": "20",
-        "rationale": "Not quite: $20$ adds numerator and denominator limits."
+        "text": "The limit is $5$.",
+        "rationale": "Not quite: This evaluates only the numerator limit $15-2(5)=5$, without dividing by the denominator limit 7."
       },
       {
         "key": "B",
-        "text": "$1/3$",
-        "rationale": "Not quite: This reverses the quotient to $5/15$."
+        "text": "The limit is $-5/3$.",
+        "rationale": "Not quite: Reversing the denominator combination gives $2-5=-3$, so $5/(-3)=-5/3$."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Correct: Since the denominator limit is $5\\ne0$, the quotient law gives $15/5=3$."
+        "text": "The limit is $5/7$.",
+        "rationale": "Correct: The numerator tends to 5 and denominator to 7, so the quotient tends to $5/7$."
       },
       {
         "key": "D",
-        "text": "75",
-        "rationale": "Not quite: $75$ multiplies the limits."
+        "text": "The limit is $15/7$.",
+        "rationale": "Not quite: This keeps $P$ alone in the numerator and leaves out the subtraction of $2Q=10$."
       }
     ],
     "answer": "C",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.5-q04",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "If $\\lim_{x\\to3}p(x)=3$ and $\\lim_{x\\to3}q(x)=2$, find $\\lim_{x\\to3}[p(x)+q(x)]$.",
+    "stem": "Two normalized signals $P$ and $Q$ approach 3 and 2 as $x$ approaches 3. A controller computes $J(x)=(P(x)+Q(x))^2-2P(x)$. What limit does the controller output approach?",
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: 1 subtracts even though the functions are added."
+        "text": "$25$",
+        "rationale": "Not quite: The expression includes a subtraction after the square, so $25$ is only an intermediate value."
       },
       {
         "key": "B",
-        "text": "6",
-        "rationale": "Not quite: 6 applies a product idea instead of the sum law."
+        "text": "$19$",
+        "rationale": "Correct: The sum approaches 5 and $P$ approaches 3, so $(P+Q)^2-2P$ approaches $5^2-2(3)=25-6=19$."
       },
       {
         "key": "C",
-        "text": "1.5",
-        "rationale": "Not quite: 1.5 applies a quotient idea instead of the sum law."
+        "text": "$1$",
+        "rationale": "Not quite: This squares the difference $3-2$ instead of the stated sum and also omits the $-2P$ term."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Correct: By the sum law, the limit is 3+2=5."
+        "text": "$7$",
+        "rationale": "Not quite: This distributes the square across the sum, calculating $3^2+2^2-2(3)=9+4-6=7$ instead of squaring $3+2$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.5-q05",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "If $m(x)$ approaches $-2$ at $x=4$, determine the limit of $m(x)^2+3m(x)$.",
+    "stem": "For $m\\ne-1$, let $H(m)=\\frac{m^2+2m+1}{m+1}$. Which value is approached as $m\\to-1$?",
     "options": [
       {
         "key": "A",
-        "text": "-2",
-        "rationale": "Correct: The polynomial limit laws allow substitution of the inner limit: $(-2)^2+3(-2)=4-6=-2$."
+        "text": "$0$",
+        "rationale": "Correct: Factor the numerator as $(m+1)^2$ and cancel one factor for $m\\ne-1$; the remaining expression $m+1$ approaches 0."
       },
       {
         "key": "B",
-        "text": "10",
-        "rationale": "Not quite: $10$ loses the negative sign in the linear term."
+        "text": "$1$",
+        "rationale": "Not quite: This cancels the $m$ terms incorrectly and keeps the constant 1 in the numerator over the constant 1 in the denominator."
       },
       {
         "key": "C",
-        "text": "-10",
-        "rationale": "Not quite: $-10$ treats the square of $-2$ as $-4$."
+        "text": "$-1$",
+        "rationale": "Not quite: This copies the approach input rather than evaluating the reduced expression $m+1$ at that input."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: $4$ keeps only $(-2)^2$ and drops the contribution $3(-2)=-6$."
+        "text": "Does not exist",
+        "rationale": "Not quite: After cancellation the nearby rule is $m+1$, which has the finite limit 0."
       }
     ],
     "answer": "A",
@@ -163,16 +163,16 @@
     "id": "calculus-bc-1.5-q06",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "Let $L(x)$ tend to $9$ as $x$ tends to $0$. Find the limit of $\\sqrt{L(x)+7}$.",
+    "stem": "A model output $L(x)$ approaches 9 as $x$ approaches 0. What is the resulting limit of $\\sqrt{L(x)+7}$?",
     "options": [
       {
         "key": "A",
-        "text": "16",
+        "text": "$16$",
         "rationale": "Not quite: $16$ stops before applying the square root."
       },
       {
         "key": "B",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Correct: As the inputs approach their stated values, the radicand approaches $9+7=16$; continuity of square root then gives $\\sqrt{16}=4$."
       },
       {
@@ -182,7 +182,7 @@
       },
       {
         "key": "D",
-        "text": "9",
+        "text": "$9$",
         "rationale": "Not quite: $9$ ignores the added $7$ and outer square root."
       }
     ],
@@ -195,30 +195,30 @@
     "id": "calculus-bc-1.5-q07",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "Near $x=5$, $A(x)\\to-4$ and $B(x)\\to3$. What is the limit of $[A(x)-2B(x)]^2$?",
+    "stem": "A signal is $S(x)=A(x)B(x)$, where near $x=2$ the measured values are $A(2)= -2$, $A'(2)=3$, $B(2)=4$, and $B'(2)=-1$. What is $S'(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "-10",
-        "rationale": "Not quite: $-10$ stops before applying the outer square."
+        "text": "$-8$",
+        "rationale": "Not quite: This multiplies the factor values $A(2)B(2)=(-2)(4)=-8$ but does not differentiate the product."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: $4$ ignores the $-2B$ contribution before squaring."
+        "text": "$14$",
+        "rationale": "Correct: $S'=A'B+AB'$, so $S'(2)=3(4)+(-2)(-1)=12+2=14$."
       },
       {
         "key": "C",
-        "text": "10",
-        "rationale": "Not quite: $10$ changes the negative inner result to positive without squaring."
+        "text": "$10$",
+        "rationale": "Not quite: This changes the product-rule sum to a difference: $A'B-AB'=12-2=10$."
       },
       {
         "key": "D",
-        "text": "100",
-        "rationale": "Correct: The inner expression tends to $-4-2(3)=-10$; squaring gives $100$."
+        "text": "$2$",
+        "rationale": "Not quite: This includes only $A(2)B'(2)=(-2)(-1)=2$ and omits the term $A'(2)B(2)=12$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.5-q08",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "As $t$ tends to $-2$, $r(t)\\to8$ and $s(t)\\to-2$. Evaluate $[r(t)+s(t)]/[r(t)-s(t)]$.",
+    "stem": "As $t$ approaches $-2$, $r(t)$ approaches $8$ and $s(t)$ approaches $-2$. Which value does $\\frac{r(t)+s(t)}{r(t)-s(t)}$ approach?",
     "options": [
       {
         "key": "A",
@@ -259,42 +259,56 @@
     "id": "calculus-bc-1.5-q09",
     "topicId": "1.5",
     "kind": "frq",
-    "stem": "Functions $p$ and $q$ have limits $-3$ and $4$, respectively, as $x$ approaches $1$. Use limit laws to find the limits of $p(x)q(x)-2q(x)$ and $[p(x)+q(x)]/[q(x)-p(x)]$. Identify the denominator check needed for the quotient.",
+    "stem": "A traffic model records two normalized flow signals, $p(x)$ and $q(x)$, near $x=1$. The table shows $p(0.9)=-3.12$, $p(0.99)=-3.02$, $p(1.01)=-2.97$, $p(1.1)=-2.87$, and $q(0.9)=3.91$, $q(0.99)=4.02$, $q(1.01)=3.99$, $q(1.1)=4.10$. (a) Estimate the limits of $p$ and $q$ at 1. (b) Use those estimates to find the limit of $p(x)q(x)-2q(x)$. (c) Find the numerator and denominator limits of $\\frac{p(x)+q(x)}{q(x)-p(x)}$, check the denominator, and determine the quotient limit.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Applies the product and difference laws to get $(-3)(4)-2(4)=-20$.",
+        "criterion": "Estimates $\\lim_{x\\to1}p(x)=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "The product term contributes $(-3)(4)=-12$ and the subtraction contributes $-2(4)=-8$; together the result is $-20$."
+            "The readings for $p$ approach $-3$ from the left and right, so I estimate its limit as $-3$."
           ],
-          "unacceptable": [
-            "The product and subtraction give negative four."
-          ]
+          "unacceptable": ["The limiting value of $p$ is 3."]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes numerator limit $-3+4=1$ and denominator limit $4-(-3)=7$.",
+        "criterion": "Estimates $\\lim_{x\\to1}q(x)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The top tends to $-3+4=1$ and the bottom to $4-(-3)=7$."
+            "The values 4.02 and 3.99 near 1 support a limit of 4 for $q$."
           ],
-          "unacceptable": [
-            "$4-(-3)=1$."
-          ]
+          "unacceptable": ["The limiting values of $q$ are near $-3$."]
         }
       },
       {
         "points": 1,
-        "criterion": "Notes that denominator limit $7\\ne0$ and concludes quotient limit $1/7$.",
+        "criterion": "Uses the product and difference laws to obtain $\\lim[pq-2q]=-20$.",
         "scoringNotes": {
           "acceptable": [
-            "With denominator limit 7, the quotient law gives $1/7$."
+            "The product tends to $(-3)(4)=-12$ and $-2q$ tends to $-8$, giving $-20$."
           ],
-          "unacceptable": [
-            "With denominator limit 7, the quotient is assigned value 1."
-          ]
+          "unacceptable": ["The product term alone gives the limit $-12$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Finds numerator limit 1 and denominator limit 7 for the quotient in part (c).",
+        "scoringNotes": {
+          "acceptable": [
+            "The numerator approaches $-3+4=1$ and the denominator approaches $4-(-3)=7$."
+          ],
+          "unacceptable": ["The denominator limit is $-7$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Checks that the denominator limit is nonzero and concludes the quotient limit is $1/7$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since the denominator approaches 7, not zero, the quotient approaches $1/7$."
+          ],
+          "unacceptable": ["The quotient limit is $7$."]
         }
       }
     ],
@@ -305,41 +319,65 @@
     "id": "calculus-bc-1.5-q10",
     "topicId": "1.5",
     "kind": "frq",
-    "stem": "Suppose $a(t)\\to5$ and $b(t)\\to-1$ as $t\\to2$. Find the limits of $\\sqrt{a(t)+4}$ and $[a(t)^2-b(t)]/[a(t)+b(t)]$, showing each law and its domain or denominator condition.",
+    "stem": "A calibration table for two normalized signals near $t=2$ gives $a(1.9)=4.91$, $a(1.99)=5.02$, $a(2.01)=4.98$, $a(2.1)=5.12$, and $b(1.9)=-1.08$, $b(1.99)=-1.01$, $b(2.01)=-0.97$, $b(2.1)=-0.89$. (a) Estimate the limits of $a$ and $b$ at 2. (b) Use these estimates to find the limit of $\\sqrt{a(t)+4}$. (c) Find the numerator and denominator limits of $\\frac{a(t)^2-b(t)}{a(t)+b(t)}$, then check the denominator and give the quotient limit.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses sum and root continuity to obtain $\\sqrt{5+4}=3$, with radicand limit positive.",
+        "criterion": "Estimates $\\lim_{t\\to2}a(t)=5$.",
         "scoringNotes": {
           "acceptable": [
-            "The radicand tends to $5+4=9$, and its nonnegative square root tends to $3$."
+            "The readings 5.02 and 4.98 near 2 sit on either side of 5."
           ],
           "unacceptable": [
-            "$\\sqrt{5+4}=\\sqrt5+2$."
+            "The calculation uses 2 for the output limit because the input approaches 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes $a^2-b\\to25-(-1)=26$ and $a+b\\to5+(-1)=4$.",
+        "criterion": "Estimates $\\lim_{t\\to2}b(t)=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For the quotient, the numerator tends to $5^2-(-1)=26$ and the denominator to $5+(-1)=4$."
+            "The nearby values $-1.01$ and $-0.97$ support an estimated limit of $-1$ for $b$."
           ],
           "unacceptable": [
-            "$25-(-1)=24$."
+            "The calculation uses the first limit $a=5$ in place of the second limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Checks the denominator limit is nonzero and obtains $26/4=13/2$.",
+        "criterion": "Uses the estimated $a$ limit and continuity of square root to obtain $\\lim\\sqrt{a(t)+4}=3$.",
         "scoringNotes": {
           "acceptable": [
-            "The bottom approaches 4, so it is nonzero; the resulting value is $26/4=13/2$."
+            "The radicand tends to $5+4=9$, so its square root tends to 3."
           ],
           "unacceptable": [
-            "The quotient limit is $24/4=6$."
+            "The calculation takes the square root of each term and get $\\sqrt5+2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Computes numerator limit 26 and denominator limit 4 for the quotient.",
+        "scoringNotes": {
+          "acceptable": [
+            "The numerator tends to $5^2-(-1)=26$ and the denominator to $5+(-1)=4$."
+          ],
+          "unacceptable": [
+            "The calculation treats $b$ as positive 1 and get numerator 24 and denominator 6."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Checks that the denominator limit is nonzero and obtains quotient limit $26/4=13/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The numerator approaches $25-(-1)=26$ and the denominator approaches $4$, so the quotient is $26/4=13/2$."
+          ],
+          "unacceptable": [
+            "The calculation shows subtract the denominator limit from the numerator and report $26-4=22$."
           ]
         }
       }

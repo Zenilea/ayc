@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.1-q01",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "A runner's position is $s(t)=t^2+2t$ meters. Find the average velocity from $t=1$ to $t=4$.",
+    "stem": "A runner’s position is $s(t)=t^2+2t$ meters, where $t$ is measured in seconds. What is the runner’s average velocity from $t=1$ to $t=4$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-2.1-q04",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "A car's distance is $d(t)=20t-t^2$ kilometers. Which number is its instantaneous rate at $t=6$ from a difference quotient?",
+    "stem": "A car’s distance after $t$ hours is $d(t)=20t-t^2$ kilometers. What is its instantaneous rate of change at $t=6$ hours?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.1-q05",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "For $q(x)=4x^2+1$, find the average change per unit input on $[-1,2]$.",
+    "stem": "For $q(x)=4x^2+1$, what is the average change per unit input on $[-1,2]$?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-2.1-q06",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "A reservoir amount is $V(t)=30+6t-2t^2$. Evaluate the limit of its average-rate quotient over $[1,1+h]$ as $h\\to0$.",
+    "stem": "A reservoir amount is $V(t)=30+6t-2t^2$. What is the limit of its average-rate quotient on $[1,1+h]$ as $h\\to0$?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Not quite: This drops one of the two factors arising from differentiating $-2t^2$."
+        "text": "$4$",
+        "rationale": "Not quite: Differentiating $-2t^2$ as $-2t$ instead of $-4t$ gives $6-2=4$ at $t=1$."
       },
       {
         "key": "B",
-        "text": "6",
-        "rationale": "Not quite: This keeps only the linear contribution."
+        "text": "$6$",
+        "rationale": "Not quite: This uses only the derivative of the linear term and omits the quadratic contribution."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Correct: $[V(1+h)-V(1)]/h=6-2(2)-2h=2-2h$, whose limit is $2$."
+        "text": "$2$",
+        "rationale": "Correct: The quotient simplifies to $2-2h$, whose limit as $h$ approaches zero is 2."
       },
       {
         "key": "D",
-        "text": "34",
-        "rationale": "Not quite: Substitution into $V$ gives $V(1)=34$, an amount; differentiating the model at $1$ gives the instantaneous rate $V'(1)=2$."
+        "text": "$34$",
+        "rationale": "Not quite: Substituting $t=1$ into $V$ gives the amount $V(1)=34$, not the rate."
       }
     ],
     "answer": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-2.1-q07",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "The profit model $P(t)=5t^2-3t+7$ is observed from $t=2$ to $t=2+h$. Which expression is its nonzero-width average-rate quotient?",
+    "stem": "A profit model is $P(t)=5t^2-3t+7$. What is the average rate of change from time $t=2$ to $t=2+h$, for nonzero $h$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.1-q08",
     "topicId": "2.1",
     "kind": "mcq",
-    "stem": "A particle follows $x(t)=t^3$ centimeters. At $t=-1$, what instantaneous velocity is defined by the shrinking secant limit?",
+    "stem": "A particle’s position is $x(t)=t^3$ centimeters, where $t$ is in seconds. What is its instantaneous velocity at $t=-1$ second?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-2.1-q09",
     "topicId": "2.1",
     "kind": "frq",
-    "stem": "A cart has position $s(t)=2t^2+3t$ meters. Find its average velocity from $t=1$ to $t=3$, then use a difference quotient to find its instantaneous velocity at $t=1$.",
+    "stem": "A motion sensor records a particle at $s(1)=5$ m, $s(2)=12$ m, and $s(3)=27$ m. (a) Find the average velocity from 1 to 3 seconds. (b) Find the average velocities from 1 to 2 seconds and from 2 to 3 seconds. (c) What do the two shorter-interval rates suggest about the particle’s motion?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Computes $s(1)=5$ and $s(3)=27$, so the average velocity is $(27-5)/2=11$ m/s.",
+        "criterion": "Computes the average velocity from 1 to 3 seconds as $(27-5)/(3-1)=11$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "$s(1)=2+3=5$ and $s(3)=18+9=27$; the change $22$ over two seconds is $11$ m/s."
+            "The particle moves 22 m in 2 s, so the average velocity over the full interval is 11 m/s."
           ],
           "unacceptable": [
-            "$13$ m/s."
+            "The average rate is $22/3$ m/s over the stated interval."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Forms $[s(1+h)-s(1)]/h$ and simplifies it to $7+2h$ for $h\\ne0$.",
+        "criterion": "Finds the average velocities as 7 m/s from 1 to 2 seconds and 15 m/s from 2 to 3 seconds.",
         "scoringNotes": {
           "acceptable": [
-            "Replacing $t$ with $1+h$ gives $s(1+h)=5+7h+2h^2$; the difference quotient is $7+2h$."
+            "The first rate is $(12-5)/1=7$ m/s and the second is $(27-12)/1=15$ m/s."
           ],
           "unacceptable": [
-            "$[s(1+h)-s(1)]/h=3+2h$."
+            "The rates are $12/1=12$ m/s and $27/1=27$ m/s, using the positions at 2 and 3 seconds."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Lets $h\\to0$ to obtain instantaneous velocity $7$ m/s and distinguishes it from the interval average.",
+        "criterion": "Explains that the larger later average velocity suggests the particle is speeding up over the measured intervals.",
         "scoringNotes": {
           "acceptable": [
-            "As $h$ approaches zero, $7+2h$ approaches $7$ m/s; the one-second interval average was $11$ m/s."
+            "The particle covers 15 m in the third second but only 7 m in the second, so it is going faster later."
           ],
           "unacceptable": [
-            "The instantaneous velocity is $11$ m/s."
+            "The average over the whole interval is 11 m/s, so the particle moves at a constant speed."
           ]
         }
       }

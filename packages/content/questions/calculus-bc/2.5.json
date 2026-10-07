@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.5-q01",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "If $f(x)=5x^4-3x^2+7$, what is $f'(x)$?",
+    "stem": "A platform follows $f(x)=5x^4-3x^2+7$. Which equation is tangent to the path at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$20x^3-6x$",
-        "rationale": "Correct: Using $\\frac{d}{dx}x^n=nx^{n-1}$ gives $20x^3-6x+0$."
+        "text": "$y=14x-5$",
+        "rationale": "Correct: Since $f(1)=9$ and $f'(1)=14$, point-slope form gives $y-9=14(x-1)$, or $y=14x-5$."
       },
       {
         "key": "B",
-        "text": "$20x^3-3x$",
-        "rationale": "Not quite: The coefficient $-3$ stays, but differentiating $x^2$ also multiplies it by 2."
+        "text": "$y=9x$",
+        "rationale": "Not quite: This uses the point height 9 as the slope and also forces the tangent through the origin."
       },
       {
         "key": "C",
-        "text": "$5x^3-6x$",
-        "rationale": "Not quite: The first term must be multiplied by its exponent 4, not merely lower the exponent."
+        "text": "$y=14x+9$",
+        "rationale": "Not quite: This uses the correct slope but uses the point height 9 directly as the vertical intercept; substituting $(1,9)$ gives intercept $-5$."
       },
       {
         "key": "D",
-        "text": "$20x^4-6x^2$",
-        "rationale": "Not quite: This keeps the original exponents instead of reducing each exponent by one."
+        "text": "$y=9$",
+        "rationale": "Not quite: This uses the point height as a constant horizontal line and ignores the nonzero tangent slope 14."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.5-q02",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "For $g(x)=7x^5+2x^3$, find $g'(-1)$.",
+    "stem": "A curve has height $y=7x^5+2x^3$. What is its tangent slope at $x=-1$?",
     "options": [
       {
         "key": "A",
@@ -45,12 +45,12 @@
       {
         "key": "B",
         "text": "$-29$",
-        "rationale": "Not quite: This both subtracts the terms and assigns a negative value to even powers at $-1$."
+        "rationale": "Not quite: This changes the sign of the $7x^5$ contribution but not the $2x^3$ contribution: at $x=-1$, $-35+6=-29$. The negative sign on the first term is the error."
       },
       {
         "key": "C",
         "text": "$41$",
-        "rationale": "Correct: Here $g'=35x^4+6x^2$, so $g'(-1)=35+6=41$."
+        "rationale": "Correct: For the curve y, $y'=35x^4+6x^2$, so at $-1$ the slope is $35+6=41$."
       },
       {
         "key": "D",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-2.5-q03",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "Which is the derivative of $h(x)=4x^{-2}+3\\sqrt{x}$ for $x>0$?",
+    "stem": "A curve is given by $h(x)=4x^{-2}+3\\sqrt{x}$. What is the equation of its tangent at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$-8x^{-3}+3x^{-1/2}$",
-        "rationale": "Not quite: The coefficient 3 must also be multiplied by the exponent $1/2$."
+        "text": "$y=-\\frac{13}{2}x+\\frac{27}{2}$",
+        "rationale": "Correct: $h(1)=7$ and $h'(1)=-8+3/2=-13/2$, so the tangent line has the stated point and slope."
       },
       {
         "key": "B",
-        "text": "$-8x^{-3}+\\frac32x^{-1/2}$",
-        "rationale": "Correct: Rewrite $\\sqrt{x}=x^{1/2}$ and apply the power rule: $4(-2)x^{-3}+3(1/2)x^{-1/2}$."
+        "text": "$y=-\\frac{13}{2}x+7$",
+        "rationale": "Not quite: This uses the correct slope but treats the point height 7 as the vertical intercept."
       },
       {
         "key": "C",
-        "text": "$-8x^{-1}+\\frac32x^{1/2}$",
-        "rationale": "Not quite: The powers were not reduced by one after multiplying by the exponents."
+        "text": "$y=\\frac{13}{2}x+\\frac12$",
+        "rationale": "Not quite: This reverses the sign of the full derivative, using slope $13/2$ instead of $-13/2$; its intercept then makes the line pass through $(1,7)$."
       },
       {
         "key": "D",
-        "text": "$8x^{-3}+\\frac32x^{-1/2}$",
-        "rationale": "Not quite: Differentiating $x^{-2}$ introduces the negative exponent as a negative coefficient."
+        "text": "$y=-8x+15$",
+        "rationale": "Not quite: This differentiates the power term but omits the derivative $3/(2\\sqrt{x})$ of the radical term."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -163,7 +163,7 @@
     "id": "calculus-bc-2.5-q06",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "For $F(x)=3x^{8/3}-6x^{1/3}$, what is $F'(x)$ for $x>0$?",
+    "stem": "For positive inputs, which expression represents the rate of change of $F(x)=3x^{8/3}-6x^{1/3}$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$10$",
-        "rationale": "Not quite: At x=1 the negative-power term contributes derivative 6; combining it with the other term gives slope 16."
+        "rationale": "Not quite: This drops the $6x^{-3}$ term from differentiating $-3x^{-2}$, leaving only $10x^4$; at 1 that is 10."
       },
       {
         "key": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-2.5-q08",
     "topicId": "2.5",
     "kind": "mcq",
-    "stem": "For $r(x)=x^{10}-2x^5+3x^2$, find $r^{(3)}(x)$.",
+    "stem": "A model $r(x)=x^{10}-2x^5+3x^2$ is differentiated three times. What is the third derivative?",
     "options": [
       {
         "key": "A",
@@ -259,41 +259,65 @@
     "id": "calculus-bc-2.5-q09",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "Let $f(x)=x^4-2x^2+3$. (a) Find $f'(x)$. (b) Find the slope at $x=-1$. (c) Write the tangent line equation at $x=-1$.",
+    "stem": "Let $f(x)=x^4-x^2+3$. (a) Find $f'(-1)$. (b) Write the tangent line at $x=-1$. (c) Use the line to estimate $f(-0.9)$. (d) Find the exact value and compare it with the estimate, explaining why they differ.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $f'(x)=4x^3-4x$ using the power rule.",
+        "criterion": "Finds $f'(x)=4x^3-2x$.",
         "scoringNotes": {
           "acceptable": [
-            "Termwise differentiation gives $4x^3-4x$."
+            "Differentiating term by term gives $4x^3-2x$."
           ],
           "unacceptable": [
-            "$f'(x)=4x^4-4x^2$."
+            "The derivative is $4x^3-2x^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the slope as $f'(-1)=0$.",
+        "criterion": "Evaluates $f'(-1)=-2$ and $f(-1)=3$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-1$, $4(-1)^3-4(-1)=-4+4=0$."
+            "At $-1$, the slope is $-4+2=-2$ and the point height is $1-1+3=3$."
           ],
           "unacceptable": [
-            "$f'(-1)=8$."
+            "The slope at $x=-1$ is 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $f(-1)=2$ and gives tangent line $y=2$.",
+        "criterion": "Writes the tangent line as $y=-2x+1$.",
         "scoringNotes": {
           "acceptable": [
-            "The point is $(-1,2)$ and the tangent is horizontal, so its equation is $y=2$."
+            "Through $(-1,3)$ with slope $-2$, the tangent is $y-3=-2(x+1)$, or $y=-2x+1$."
           ],
           "unacceptable": [
-            "The tangent line is $y=-1$."
+            "The tangent line is $y=-2x+3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Uses the tangent line to estimate $f(-0.9)$ as 2.8.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=-0.9$, the tangent line gives $-2(-0.9)+1=2.8$."
+          ],
+          "unacceptable": [
+            "The tangent-line estimate is the exact function value."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Finds the exact value $f(-0.9)=2.8461$ and explains that the tangent estimate is lower because the graph is concave up near $x=-1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The exact value is $2.8461$, above the tangent estimate $2.8$; the positive second derivative near $-1$ makes the curve bend above its tangent."
+          ],
+          "unacceptable": [
+            "The values differ because the tangent estimate is close but not exact."
           ]
         }
       }
@@ -305,41 +329,53 @@
     "id": "calculus-bc-2.5-q10",
     "topicId": "2.5",
     "kind": "frq",
-    "stem": "Let $P(x)=x^4-4x^2$. (a) Find $P'(x)$. (b) Find $P'(1)$. (c) Determine all x-values where the tangent is horizontal.",
+    "stem": "A path has profile $P(x)=x^4-4x^2$. (a) Find the slope function. (b) Find the slope at $x=1$. (c) Determine every input where the path has a horizontal tangent. (d) At the positive horizontal-tangent input, classify the point as a local maximum, local minimum, or neither, and justify your classification using the sign of $P'(x)$ on either side of that input.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes $P'(x)=4x^3-8x$.",
+        "criterion": "Computes $P'(x)=4x^3-8x$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $x^4-4x^2$ produces $4x^3-8x$."
+            "Differentiating each polynomial term gives $4x^3-8x$."
           ],
           "unacceptable": [
-            "$P'(x)=4x^3-4x$."
+            "The derivative is $4x^3-4x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates $P'(1)=-4$.",
+        "criterion": "Evaluates $P'(1)=-4$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $P'(1)=4-8=-4$."
+            "At 1, the derivative is $4-8=-4$."
           ],
           "unacceptable": [
-            "$P'(1)=12$."
+            "At 1, the derivative is 12."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Sets $4x(x^2-2)=0$ and identifies all horizontal-tangent inputs $x=0,\\pm\\sqrt2$.",
+        "points": 1,
+        "criterion": "Solves $P'(x)=0$ and identifies $x=0,\\sqrt2,-\\sqrt2$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $4x(x^2-2)=0$ gives $x=0$ or $x=\\pm\\sqrt2$."
+            "Factoring gives $4x(x^2-2)=0$, so the inputs are $0$ and $\\pm\\sqrt2$."
           ],
           "unacceptable": [
-            "Horizontal tangents occur at $x=0,\\pm2$."
+            "The horizontal tangents occur at $x=\\pm2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Classifies the point at $x=\\sqrt2$ as a local minimum using the sign change of $P'(x)$ from negative to positive.",
+        "scoringNotes": {
+          "acceptable": [
+            "The slope changes from negative to positive as $x$ passes through $\\sqrt2$, so the path decreases then increases and has a local minimum there."
+          ],
+          "unacceptable": [
+            "The slope is negative before $\\sqrt2$ and positive after it, so the point is a local maximum."
           ]
         }
       }

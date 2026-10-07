@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.4-q01",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "For the graph $y=|x-2|+1$, what is the slope behavior at its minimum?",
+    "stem": "A ramp profile is $y=|x-2|+1$. What do the left- and right-hand slopes show at its lowest point?",
     "options": [
       {
         "key": "A",
-        "text": "The slope approaches 1 from both sides, so the graph has one tangent slope.",
-        "rationale": "Not quite: This treats $|h|$ as $h$ for negative increments."
+        "text": "The left and right slopes are $1$ and $-1$, so the derivative does not exist.",
+        "rationale": "Not quite: These one-sided slopes have the signs reversed from the branches in the stem."
       },
       {
         "key": "B",
-        "text": "The slopes approach -1 from both sides, so the graph has one tangent slope.",
-        "rationale": "Not quite: This treats $|h|$ as $-h$ for positive increments."
+        "text": "The left slope is $-1$ and the right slope is $0$, so the derivative does not exist.",
+        "rationale": "Not quite: The stated right-hand branch has slope 1, not 0."
       },
       {
         "key": "C",
-        "text": "The slopes approach -1 on the left and 1 on the right, so no single tangent slope exists.",
-        "rationale": "Correct: $f(2)=1$ and $[f(2+h)-f(2)]/h=|h|/h$; it tends to -1 from left and 1 from right, so the derivative fails."
+        "text": "The left slope is $-1$ and the right slope is $1$, so the derivative does not exist.",
+        "rationale": "Correct: The one-sided slopes are $-1$ and $1$; their unequal values mean there is no derivative at the join."
       },
       {
         "key": "D",
-        "text": "The graph has slope 0 on both sides because the minimum is horizontal.",
-        "rationale": "Not quite: This mistakes the corner minimum for a horizontal tangent."
+        "text": "The left and right slopes are both $0$, so the derivative exists and equals $0$.",
+        "rationale": "Not quite: The graph’s minimum does not make either linear branch have slope 0."
       }
     ],
     "answer": "C",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.4-q02",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A piecewise function is $g(x)=2x+3$ for $x<1$ and $g(x)=x+4$ for $x\\ge1$. Evaluate its one-sided derivatives at the join.",
+    "stem": "A piecewise function is $g(x)=2x+3$ for $x<1$ and $g(x)=x+4$ for $x\\ge1$. What are the one-sided derivative values at $x=1$, and is $g$ differentiable there?",
     "options": [
       {
         "key": "A",
-        "text": "The two branch slopes at the join are each 2, so the derivative equals 2.",
-        "rationale": "Not quite: This extends the left slope into the right branch."
+        "text": "The one-sided slopes are 2 and 1, so $g$ is differentiable at 1 because $g$ is continuous there.",
+        "rationale": "Not quite: $g$ is continuous at 1 since both branches equal 5, but continuity does not make the unequal slopes 2 and 1 agree."
       },
       {
         "key": "B",
-        "text": "Each branch has slope 1 at the join, giving derivative 1.",
-        "rationale": "Not quite: This extends the right slope into the left branch."
+        "text": "The one-sided slopes are 3 and 4, so the derivative at 1 does not exist.",
+        "rationale": "Not quite: The constants 3 and 4 are not slopes; the left branch has slope 2 and the right branch has slope 1."
       },
       {
         "key": "C",
-        "text": "Both branch slopes are zero, so the function has derivative zero there.",
-        "rationale": "Not quite: Meeting values do not force a horizontal tangent."
+        "text": "The one-sided slopes are 2 and 1, so their average is the derivative, $3/2$.",
+        "rationale": "Not quite: Unequal one-sided difference-quotient limits cannot be averaged to define a derivative."
       },
       {
         "key": "D",
-        "text": "The left branch slope is 2 and the right branch slope is 1; no derivative exists.",
-        "rationale": "Correct: $g(1)=5$ and both pieces meet at 5; difference quotients from the left and right give slopes 2 and 1, so $g\\prime(1)$ fails."
+        "text": "The one-sided slopes are 2 and 1, so the derivative at 1 does not exist.",
+        "rationale": "Correct: The left and right difference quotients approach 2 and 1, respectively, so there is no common derivative at the join."
       }
     ],
     "answer": "D",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-2.4-q03",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "Let $u(x)=x^2$ for $x\\le0$ and $u(x)=3x$ for $x>0$. What do the difference quotients say at zero?",
+    "stem": "Let $u(x)=x^2$ for $x\\le0$ and $u(x)=3x$ for $x>0$. Do the one-sided difference quotients at 0 agree?",
     "options": [
       {
         "key": "A",
         "text": "The left piece yields slope 3, and the right piece yields slope 3 at zero.",
-        "rationale": "Not quite: This applies the right formula on negative inputs."
+        "rationale": "Not quite: This applies the right-hand rule $3x$ to negative increments, even though the left branch is $x^2$."
       },
       {
         "key": "B",
@@ -81,12 +81,12 @@
       },
       {
         "key": "C",
-        "text": "The left quotient tends to 0, whereas the right quotient tends to -3; they do not agree.",
-        "rationale": "Not quite: This introduces a minus sign absent from the right branch."
+        "text": "The left quotient tends to $0$, and the right quotient tends to $-3$; they differ.",
+        "rationale": "Not quite: The right rule gives $3h/h=3$ for positive $h$, not $-3$."
       },
       {
         "key": "D",
-        "text": "From the left the quotient tends to 0; from the right it tends to 3, so differentiability fails.",
+        "text": "The left quotient tends to $0$, and the right quotient tends to $3$; they differ.",
         "rationale": "Correct: $u(0)=0$; for negative increments the quotient is $h^2/h=h\\to0$, while for positive increments it is $3h/h=3$."
       }
     ],
@@ -99,7 +99,7 @@
     "id": "calculus-bc-2.4-q04",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "For $p(x)=|x|^{2/3}$ with $p(0)=0$, inspect the derivative quotients as $x\\to0$ from both sides.",
+    "stem": "For $p(x)=|x|^{2/3}$ with $p(0)=0$, what do the one-sided difference quotients show about differentiability at $x=0$?",
     "options": [
       {
         "key": "A",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-2.4-q05",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A function is $R(x)=x+2$ for $x\\ne3$ but $R(3)=9$. What happens to its derivative difference quotient at $x=3$?",
+    "stem": "For $f(x)=|x|+x^2$, which statement about differentiability at $x=0$ follows from the one-sided difference quotients?",
     "options": [
       {
         "key": "A",
-        "text": "Both one-sided slopes of the nearby line equal 1.",
-        "rationale": "Not quite: This differentiates the nearby line but ignores the assigned value 9."
+        "text": "The left quotient tends to $0$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
+        "rationale": "Not quite: For $h<0$, $|h|/h=-1$ and $h^2/h\\to0$, so the left quotient tends to $-1$, not 0."
       },
       {
         "key": "B",
-        "text": "The left quotient diverges to $+\\infty$ and the right to $-\\infty$.",
-        "rationale": "Correct: $[R(3+h)-R(3)]/h=[(5+h)-9]/h=1-4/h$; left $h<0$ gives $+\\infty$, right $h>0$ gives $-\\infty$."
+        "text": "The left quotient tends to $1$ and the right quotient tends to $1$, so $f'(0)=1$.",
+        "rationale": "Not quite: For $h<0$, the absolute-value term contributes $-1$, so the left quotient does not tend to 1."
       },
       {
         "key": "C",
-        "text": "The left quotient diverges to $-\\infty$ and the right to $+\\infty$.",
-        "rationale": "Not quite: This reverses the sign of $-4/h$ on each side."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
+        "rationale": "Correct: For negative $h$, the quotient tends to $-1$; for positive $h$, it tends to 1, so no two-sided derivative exists."
       },
       {
         "key": "D",
-        "text": "The assigned value makes both quotient limits zero.",
-        "rationale": "Not quite: An isolated value mismatch does not create a horizontal tangent."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $-1$, so $f'(0)=-1$.",
+        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\to0$, so the right quotient tends to 1."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-2.4-q07",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "The function $f(x)=|x|$ is continuous at 0. What is true about its derivative at 0?",
+    "stem": "A technician models a sensor reading by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about $f'(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative at 0 does not exist.",
-        "rationale": "Correct: The left and right slopes are -1 and 1, so the corner makes the derivative fail to exist."
+        "text": "$f'(2)$ does not exist because the left and right difference quotients approach $-1$ and 1.",
+        "rationale": "Correct: The left and right difference quotients approach $-1$ and 1, so there is no single derivative at input 2."
       },
       {
         "key": "B",
-        "text": "The derivative at 0 exists and equals 0.",
-        "rationale": "Not quite: The left difference quotient tends to -1 and the right quotient to 1, so there is no common derivative."
+        "text": "$f'(2)=0$ because the left and right difference quotients average to 0 at the minimum.",
+        "rationale": "Not quite: The derivative requires one common limit of the quotients; averaging $-1$ and 1 is not a derivative, since the side slopes differ."
       },
       {
         "key": "C",
-        "text": "$f$ is discontinuous at 0.",
-        "rationale": "Not quite: The graph has a corner, not a horizontal tangent."
+        "text": "$f'(2)=1$ because the right difference quotients approach 1 and that side decides the slope.",
+        "rationale": "Not quite: The right-side quotients approach 1, but the left-side quotients approach $-1$, so neither side alone decides the derivative."
       },
       {
         "key": "D",
-        "text": "The derivative at 0 exists and equals 1.",
-        "rationale": "Not quite: A right-hand slope of 1 alone does not give a two-sided derivative."
+        "text": "$f'(2)$ does not exist because the difference quotients grow without bound near 2.",
+        "rationale": "Not quite: The quotients are $-1$ on the left and 1 on the right, so they stay bounded; the derivative fails to exist because the side limits differ."
       }
     ],
     "answer": "A",
@@ -259,54 +259,50 @@
     "id": "calculus-bc-2.4-q09",
     "topicId": "2.4",
     "kind": "frq",
-    "stem": "Let $f(x)=|x+1|+2$ near $x=-1$. Check continuity at the point, compute the left and right difference-quotient limits, and decide whether $f\\prime(-1)$ exists.",
+    "stem": "Let $f(x)=|x+1|+2$ near $x=-1$. Check continuity at the point, compute the left and right difference-quotient limits, and decide whether $f'(-1)$ exists.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds $f(-1)=2$ and the two-sided function limit 2, establishing continuity.",
+        "criterion": "Finds $f(-1)=2$ and the two-sided limit 2, establishing continuity.",
         "scoringNotes": {
           "acceptable": [
-            "At $-1$, $f(-1)=2$; approaching the point from either side also gives outputs tending to 2."
+            "At the join, $|{-1}+1|+2=2$, and nearby values approach 2 as well."
           ],
           "unacceptable": [
-            "$\\lim_{x\\to-1}f(x)=0$."
+            "Substituting gives $f(-1)=|{-1}+1|=0$ and nearby values approach 0, so $f$ is continuous with value 0."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Forms $[f(-1+h)-f(-1)]/h=|h|/h$ for nonzero $h$.",
+        "criterion": "Evaluates the left difference quotient limit as $-1$.",
         "scoringNotes": {
           "acceptable": [
-            "For a nonzero increment, $f(-1+h)=|h|+2$, so the quotient reduces to $|h|/h$."
+            "For a small negative increment $h$, the quotient is $|h|/h=-1$, giving the left-hand rate."
           ],
           "unacceptable": [
-            "$[f(-1+h)-f(-1)]/h=|h|/h=1$ for every nonzero $h$."
+            "For positive increments the quotient is $|h|/h=-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes left derivative limit -1 and right derivative limit 1.",
+        "criterion": "Evaluates the right difference quotient limit as $1$.",
         "scoringNotes": {
           "acceptable": [
-            "From the left $|h|/h=-1$, while from the right it is 1."
+            "For a small positive increment $h$, the quotient is $|h|/h=1$, giving the right-hand rate."
           ],
-          "unacceptable": [
-            "The left derivative is 1."
-          ]
+          "unacceptable": ["For negative increments the quotient is $|h|/h=1$."]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes $f\\prime(-1)$ does not exist because the one-sided slopes differ.",
+        "criterion": "Concludes $f'(-1)$ does not exist because the one-sided difference-quotient limits differ.",
         "scoringNotes": {
           "acceptable": [
-            "The two one-sided slopes disagree, so there is no single derivative at the corner."
+            "The side slopes are $-1$ and 1, so there is no single derivative at the corner."
           ],
-          "unacceptable": [
-            "The derivative at the corner is 0."
-          ]
+          "unacceptable": ["The derivative at the corner is 0."]
         }
       }
     ],
@@ -324,23 +320,19 @@
         "criterion": "Computes $g(2)=5$ and both one-sided function limits as 5, so $g$ is continuous.",
         "scoringNotes": {
           "acceptable": [
-            "At the join, the right rule gives $g(2)=5$; the left rule tends to $2^2+1=5$ as well."
+            "The right rule gives $5(2)-5=5$, and the left rule approaches $2^2+1=5$."
           ],
-          "unacceptable": [
-            "The left-hand function limit is 4."
-          ]
+          "unacceptable": ["The assigned output at 2 is 10."]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses the left difference quotient to get slope $2(2)=4$.",
+        "criterion": "Uses the left difference quotient to get slope 4.",
         "scoringNotes": {
           "acceptable": [
-            "For $x<2$, the slope of $x^2+1$ approaches $2(2)=4$ at the join."
+            "For $h<0$, simplifying the quotient gives $4+h$, which approaches 4."
           ],
-          "unacceptable": [
-            "The left-hand slope is 2."
-          ]
+          "unacceptable": ["The left-side slope is 5."]
         }
       },
       {
@@ -348,23 +340,19 @@
         "criterion": "Uses the right difference quotient to get slope 5.",
         "scoringNotes": {
           "acceptable": [
-            "The right-hand line has constant slope 5."
+            "For $h>0$, the linear right rule changes by $5h$, so its quotient is 5."
           ],
-          "unacceptable": [
-            "The right-hand slope is $-5$."
-          ]
+          "unacceptable": ["The right-side slope is 4."]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes $g\\prime(2)$ does not exist because 4 and 5 differ, despite continuity.",
+        "criterion": "Concludes $g'(2)$ does not exist because the one-sided slopes 4 and 5 differ, despite continuity.",
         "scoringNotes": {
           "acceptable": [
-            "Although both pieces meet at 5, their slopes 4 and 5 differ, so no two-sided derivative exists."
+            "The pieces meet at 5, but their slopes 4 and 5 differ at the join."
           ],
-          "unacceptable": [
-            "$g'(2)$ exists."
-          ]
+          "unacceptable": ["The derivative at the join is 4.5."]
         }
       }
     ],

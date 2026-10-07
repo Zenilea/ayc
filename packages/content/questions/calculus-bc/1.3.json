@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.3-q01",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A described graph has both branches approaching $y=7$ near $x=5$; a filled point is at $(5,9)$. Estimate the limit.",
+    "stem": "A graph has both branches approaching $y=7$ as $x$ approaches $5$, while the filled point is $(5,9)$. What is $\\lim_{x\\to5}f(x)$?",
     "options": [
       {
         "key": "A",
         "text": "$9$",
-        "rationale": "Not quite: The filled point is the function value, not the limit."
+        "rationale": "Not quite: The filled point gives $f(5)=9$, while the approaching branches head toward 7."
       },
       {
         "key": "B",
         "text": "$7$",
-        "rationale": "Correct: Both branches approach $7$; the filled point gives only f($5$)."
+        "rationale": "Correct: Both one-sided branches approach height 7, so the two-sided limit is 7; the filled point gives the separate value 9."
       },
       {
         "key": "C",
-        "text": "DNE",
-        "rationale": "Not quite: Matching one-sided approaches give a limit."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: The matching finite branch heights give a common limit of 7."
       },
       {
         "key": "D",
-        "text": "Infinity",
-        "rationale": "Not quite: The described branches remain bounded."
+        "text": "$8$",
+        "rationale": "Not quite: This averages the branch height 7 and the separate function value 9, but a limit is determined by nearby outputs."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.3-q02",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A graph branch approaches $y=7$ from the left of $x=5$ and $y=8$ from the right. What is the two-sided limit?",
+    "stem": "A graphing display shows the left branch approaching $y=7$ and the right branch approaching $y=8$ as $x$ approaches $5$. What can be concluded about $\\lim_{x\\to5}f(x)$?",
     "options": [
       {
         "key": "A",
         "text": "$7$",
-        "rationale": "Not quite: The behavior for inputs below the target does not determine the branch above it."
+        "rationale": "Not quite: The right branch approaches 8, so the left-hand value 7 does not describe both sides."
       },
       {
         "key": "B",
         "text": "$8$",
-        "rationale": "Not quite: The right branch alone leaves the left-hand behavior unresolved."
+        "rationale": "Not quite: The left branch approaches 7, so the right-hand value 8 does not describe both sides."
       },
       {
         "key": "C",
-        "text": "DNE",
-        "rationale": "Correct: The branches approach different heights, so there is no common value approached from both directions."
+        "text": "$\\text{DNE}$",
+        "rationale": "Correct: The left and right branches approach different finite heights, 7 and 8, so there is no common two-sided limit."
       },
       {
         "key": "D",
-        "text": "Infinity",
-        "rationale": "Not quite: The branches approach finite values."
+        "text": "$7.5$",
+        "rationale": "Not quite: Averaging the two branch heights gives 7.5, but unequal one-sided limits do not produce a two-sided limit."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.3-q03",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "The graph rises without bound on both sides of $x=5$. What extended-real limit do its branch values approach?",
+    "stem": "A graph has the form $f(x)=1/(x-5)^2$ near $x=5$. What happens to $f(x)$ as $x$ approaches 5 from either side?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The described values grow rather than approach zero."
+        "text": "The outputs approach 0 from both sides.",
+        "rationale": "Not quite: The denominator approaches zero, so the quotient does not approach zero."
       },
       {
         "key": "B",
-        "text": "$+\\infty$",
-        "rationale": "Correct: On either branch, the output grows without bound as the input nears 5, so the extended-real limit is $+\\infty$."
+        "text": "The outputs increase without bound from both sides.",
+        "rationale": "Correct: The squared denominator is positive and approaches zero, so the function grows without bound on both sides."
       },
       {
         "key": "C",
-        "text": "5",
-        "rationale": "Not quite: A limit describes y-values, not the input coordinate."
+        "text": "The left outputs decrease without bound and the right outputs increase without bound.",
+        "rationale": "Not quite: Squaring makes the denominator positive from both sides, so both outputs grow positive."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: Unbounded behavior is represented by an infinite limit."
+        "text": "The outputs approach 1 from both sides.",
+        "rationale": "Not quite: The numerator remains 1 while the denominator approaches 0, so the ratio does not approach 1."
       }
     ],
     "answer": "B",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.3-q04",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A graph oscillates repeatedly between $y=7$ and $y=8$ near $x=5$. Does the graph approach a single limit there?",
+    "stem": "For every $x\\ne2$ sufficiently close to 2, a function satisfies $6.9<f(x)<8.1$. Which conclusion about $\\lim_{x\\to2}f(x)$ is justified by these bounds?",
     "options": [
       {
         "key": "A",
-        "text": "DNE",
-        "rationale": "Correct: The repeated oscillation does not settle toward a single value."
+        "text": "The limit exists and equals 7.5, the midpoint of the interval $[6.9,8.1]$.",
+        "rationale": "Not quite: The bounds do not fix a single value; $6.9+(x-2)^2$ satisfies them and has limit 6.9, not 7.5."
       },
       {
         "key": "B",
-        "text": "$7$",
-        "rationale": "Not quite: The graph does not settle at $y=L$."
+        "text": "The limit exists and lies in $[6.9,8.1]$, because the values are bounded near 2.",
+        "rationale": "Not quite: Bounded values do not guarantee a limit; $7.5+0.5\\sin\\left(\\frac{1}{x-2}\\right)$ satisfies the bounds but oscillates and has no limit at 2."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Not quite: The graph does not settle at $y=L+1$."
+        "text": "If the limit exists, it lies strictly between 6.9 and 8.1, because the values of $f$ do.",
+        "rationale": "Not quite: Strict inequalities on the values become non-strict for the limit; values strictly above 6.9 can still approach 6.9, as $6.9+(x-2)^2$ does."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The oscillating values do not approach zero."
+        "text": "The limit, if it exists, lies in the closed interval $[6.9,8.1]$.",
+        "rationale": "Correct: If the limit $L$ existed with $L<6.9$, values of $f$ near 2 would eventually fall below 6.9, contradicting the bounds; the same argument rules out $L>8.1$. An endpoint is still possible, as $6.9+(x-2)^2$ shows."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,26 +131,26 @@
     "id": "calculus-bc-1.3-q05",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "On a graph, a left branch ends in an open circle at $(2,4)$ and a right branch begins in an open circle at $(2,9)$; a filled dot is at $(2,6)$. Which pair of one-sided heights is read from the graph?",
+    "stem": "A graph has a left branch approaching height $4$ and a right branch approaching height $9$ as $x$ approaches $2$. A filled point at $(2,6)$ marks the function value. What ordered pair gives the left-hand and right-hand limits, in that order?",
     "options": [
       {
         "key": "A",
-        "text": "(6, 6)",
+        "text": "$(6,6)$",
         "rationale": "Not quite: This reads the filled dot on both sides instead of following the branches."
       },
       {
         "key": "B",
-        "text": "(9, 4)",
+        "text": "$(9,4)$",
         "rationale": "Not quite: This reverses left and right branches."
       },
       {
         "key": "C",
-        "text": "(4, 9)",
+        "text": "$(4,9)$",
         "rationale": "Correct: The left branch tends to $4$ and the right branch to $9$, giving the ordered pair $(4,9)$."
       },
       {
         "key": "D",
-        "text": "(4, 6)",
+        "text": "$(4,6)$",
         "rationale": "Not quite: This replaces the right approaching height with the filled-dot value."
       }
     ],
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.3-q06",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "The plotted curve near $x=-1$ has two branches that approach the open point $(-1,3)$; a vertical axis tick spacing of $0.5$ makes a filled point at $(-1,3.5)$ look close. What limit height does the graph indicate?",
+    "stem": "On a graph near $x=-1$, both branches approach the open point $(-1,3)$, while the filled point is $(-1,3.5)$. What is the limit of the function as $x$ approaches $-1$?",
     "options": [
       {
         "key": "A",
-        "text": "3",
-        "rationale": "Correct: Following either branch to the open point gives height $3$; the filled value $3.5$ is separate."
+        "text": "$3$",
+        "rationale": "Correct: Both branches approach height 3, while the solid point marks the separate value $f(-1)=3.5$."
       },
       {
         "key": "B",
-        "text": "3.5",
-        "rationale": "Not quite: This reads the filled point instead of the height approached by both branches."
+        "text": "$3.5$",
+        "rationale": "Not quite: The filled value is 3.5, but the approaching branches head toward height 3."
       },
       {
         "key": "C",
-        "text": "-1",
-        "rationale": "Not quite: This reports the input coordinate as the output limit."
+        "text": "$-1$",
+        "rationale": "Not quite: This reports the input coordinate instead of the output height approached by the branches."
       },
       {
         "key": "D",
-        "text": "0.5",
-        "rationale": "Not quite: This mistakes the axis tick spacing for the approaching height."
+        "text": "$0.5$",
+        "rationale": "Not quite: The difference $3.5-3=0.5$ separates the filled point from the limiting height; it is not the limit."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.3-q08",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A plotted signal $w$ near $x=0$ crosses the line $y=2$ infinitely often. Its peaks remain at height $5$ and troughs at height $-1$ arbitrarily close to zero. What is its two-sided limit behavior?",
+    "stem": "As $x$ approaches 0 from the left, a signal output approaches 5; as $x$ approaches 0 from the right, it approaches $-1$. Which equation describes the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "2",
-        "rationale": "Not quite: This takes the midline as a limit even though peaks and troughs persist."
+        "text": "$\\lim_{x\\to0}f(x)=5$",
+        "rationale": "Not quite: This uses the left-hand trend alone and does not account for the right-hand limit $-1$."
       },
       {
         "key": "B",
-        "text": "5",
-        "rationale": "Not quite: This selects only the peak subsequence and ignores troughs at $-1$."
+        "text": "$\\lim_{x\\to0}f(x)=-1$",
+        "rationale": "Not quite: This uses the right-hand trend alone and does not account for the left-hand limit 5."
       },
       {
         "key": "C",
-        "text": "-1",
-        "rationale": "Not quite: This selects only the trough subsequence and ignores peaks at $5$."
+        "text": "$\\lim_{x\\to0}f(x)=2$",
+        "rationale": "Not quite: This averages the side heights, but neither side approaches 2."
       },
       {
         "key": "D",
-        "text": "no finite limit; two persistent cluster heights",
-        "rationale": "Correct: Sequences of peak inputs give outputs $5$ and sequences of trough inputs give $-1$ arbitrarily near zero; one common limit is impossible."
+        "text": "$\\lim_{x\\to0}f(x)=\\text{DNE}$",
+        "rationale": "Correct: The side limits are 5 and $-1$, so the two-sided limit does not exist."
       }
     ],
     "answer": "D",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-1.3-q09",
     "topicId": "1.3",
     "kind": "frq",
-    "stem": "A described graph has branches approaching $y=2$ from both sides of $x=1$, with a filled point at $(1,5)$. (a) Give the left limit. (b) Give the right and two-sided limits. (c) State $f(1)$ and compare.",
+    "stem": "A graph has branches approaching height 2 from both sides of $x=1$, while its filled point is $(1,5)$. (a) Find the two-sided limit and explain how the branch behavior supports it. (b) Decide whether the graph is continuous at 1. (c) State what output should be assigned at 1 to make the graph continuous.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives left-hand limit 2.",
+        "criterion": "Finds the left-hand limit at 1 as 2.",
         "scoringNotes": {
           "acceptable": [
-            "Following the curve toward $x=1$ from smaller inputs, its height approaches $2$."
+            "From the left, the branch approaches height 2."
           ],
           "unacceptable": [
-            "The left-hand limit is 5."
+            "The solid point at $(1,5)$ gives the limit as 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives right-hand and two-sided limits 2.",
+        "criterion": "Finds the right-hand limit at 1 as 2 and concludes the two-sided limit is 2.",
         "scoringNotes": {
           "acceptable": [
-            "The branch from the right also tends to $2$; since both sides meet at that height, the two-sided limit is $2$."
+            "The right branch also approaches 2, so the common two-sided limit is 2."
           ],
           "unacceptable": [
-            "Both branches are said to meet at height 5."
+            "The shared two-sided limit is 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Gives $f(1)=5$ and notes it differs from the limit.",
+        "criterion": "Concludes the graph is not continuous at 1 because its assigned value 5 differs from the limit 2.",
         "scoringNotes": {
           "acceptable": [
-            "The solid dot gives $f(1)=5$, while the open curve approaches height $2$ there."
+            "The nearby limit is 2 but the solid point assigns 5, so continuity fails."
           ],
           "unacceptable": [
-            "$f(1)=2$."
+            "The graph is continuous because the branches share a limit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States that assigning output 2 at input 1 would make the graph continuous.",
+        "scoringNotes": {
+          "acceptable": [
+            "Replacing the solid point’s output with 2 would match the limit."
+          ],
+          "unacceptable": [
+            "The assigned output at 1 is 5."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-1.3-q10",
     "topicId": "1.3",
     "kind": "frq",
-    "stem": "Near $x=3$, a graph rises without bound from the left and falls without bound from the right. (a) State each one-sided limit. (b) Does the two-sided limit exist? (c) Describe the behavior.",
+    "stem": "A response is $R(x)=-1/(x-3)$ for $x\\ne3$. (a) State the sign of $R(x)$ on each side of 3 and find both one-sided limits. (b) Determine whether the two-sided limit exists. (c) Explain why the behavior on the two sides leads to that conclusion.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives left limit $+\\infty$ and right limit $-\\infty$.",
+        "criterion": "States that $R(x)$ is positive for $x<3$ near 3 and negative for $x>3$ near 3.",
         "scoringNotes": {
           "acceptable": [
-            "On approach from smaller $x$, the graph rises without bound, so the left-hand limit is $+\\infty$."
+            "For $x<3$, the denominator is negative and the numerator is negative; for $x>3$, the denominator is positive."
           ],
           "unacceptable": [
-            "The left-hand limit is $-\\infty$."
+            "The denominator has the same sign on both sides, so the response has the same sign on both sides."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Says the two-sided limit does not exist because the sides differ.",
+        "criterion": "Finds $\\lim_{x\\to3^-}R(x)=+\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "The left side tends to $+\\infty$ and the right to $-\\infty$; they disagree, so one two-sided limit does not exist."
+            "The negative numerator is divided by a negative denominator approaching zero, so the left-hand values grow without bound positively."
           ],
           "unacceptable": [
-            "Averaging the opposite infinities gives zero."
+            "On the left, the denominator is negative, so the quotient approaches $-\\infty$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Describes unbounded behavior on both sides.",
+        "criterion": "Finds $\\lim_{x\\to3^+}R(x)=-\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "Outputs grow arbitrarily large positive on one side and negative on the other; neither side stays bounded near 3."
+            "On the right the denominator is positive and approaches zero, so the negative quotient decreases without bound."
           ],
           "unacceptable": [
-            "Both branches approach finite heights."
+            "On the right, the denominator is positive, so the quotient approaches $+\\infty$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes that the two-sided limit does not exist because the one-sided limits differ.",
+        "scoringNotes": {
+          "acceptable": [
+            "The left side grows to $+\\infty$ while the right side decreases to $-\\infty$, so there is no common two-sided limit."
+          ],
+          "unacceptable": [
+            "Both sides approach $+\\infty$, so the two-sided limit is $+\\infty$."
           ]
         }
       }
@@ -351,17 +375,17 @@
     "id": "calculus-bc-1.3-q11",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A response is modeled by $M(t)=3+2e^{-0.35t}\\sin(1.8t)$ for $0\\le t\\le2$. Use a graphing calculator to estimate the maximum value of $M$ to the nearest thousandth.",
+    "stem": "A response is modeled by $M(t)=3+2e^{-0.35t}\\sin(1.8t)$ for $0\\le t\\le2$. What is the maximum value of $M$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "3.000",
-        "rationale": "Not quite: The value at $t=0$ is a single endpoint measurement; a secant estimate at $t=1$ must use the nearby measurements on both sides."
+        "rationale": "Not quite: $M(0)=3$, but the interior value near $t=0.766$ is larger."
       },
       {
         "key": "B",
         "text": "2.561",
-        "rationale": "Not quite: The value at $t=2$ is only the far endpoint; it cannot stand in for the slope estimated around $t=1$."
+        "rationale": "Not quite: $M(2)\\approx2.561$ is the endpoint value, while an interior value near $0.766$ is larger."
       },
       {
         "key": "C",
@@ -371,7 +395,7 @@
       {
         "key": "D",
         "text": "5.000",
-        "rationale": "Not quite: This ignores the exponential decay and uses $3+2\\max(\\sin(1.8t))=5.000$."
+        "rationale": "Not quite: This uses the sine peak without accounting for the exponential factor $e^{-0.35t}$."
       }
     ],
     "answer": "C",

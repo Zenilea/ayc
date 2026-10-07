@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.8-q01",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2\\sin x$, find $f'(x)$.",
+    "stem": "A surface area model is $y=x^2\\sin x$. Which expression gives its instantaneous rate of change with respect to $x$?",
     "options": [
       {
         "key": "A",
         "text": "$2x\\cos x+x^2\\sin x$",
-        "rationale": "Not quite: This differentiates the sine factor incorrectly and pairs terms with the wrong factors."
+        "rationale": "Not quite: The product rule terms should be $2x\\sin x$ and $x^2\\cos x$; this choice switches the trigonometric factors."
       },
       {
         "key": "B",
         "text": "$2x\\sin x+x^2\\sin x$",
-        "rationale": "Not quite: The derivative of the second factor $\\sin x$ is $\\cos x$."
+        "rationale": "Not quite: The derivative of the second factor $\\sin x$ is $\\cos x$, not $\\sin x$."
       },
       {
         "key": "C",
         "text": "$2x\\sin x$",
-        "rationale": "Not quite: The product rule also includes $x^2\\cos x$ from differentiating sine."
+        "rationale": "Not quite: This omits the product-rule contribution from differentiating $\\sin x$."
       },
       {
         "key": "D",
         "text": "$2x\\sin x+x^2\\cos x$",
-        "rationale": "Correct: Use $u=x^2$, $v=\\sin x$: $u'v+uv'=2x\\sin x+x^2\\cos x$."
+        "rationale": "Correct: With $u=x^2$ and $v=\\sin x$, the product rule gives $u'v+uv'=2x\\sin x+x^2\\cos x$."
       }
     ],
     "answer": "D",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-2.8-q02",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "If $p(x)=(x+3)(x^2-1)$, what is $p'(1)$?",
+    "stem": "A curve is $p(x)=(x+3)(x^2-1)$. What is its tangent slope at $x=1$?",
     "options": [
       {
         "key": "A",
@@ -44,18 +44,18 @@
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: The product derivative also includes $(x+3)(2x)$, which contributes 8 at x=1."
+        "text": "$6$",
+        "rationale": "Not quite: This drops the $x$ in the factor $x+3$, using $2(3)=6$ instead of $2(1)(1+3)=8$."
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: The first product-rule term vanishes at 1, while the second is $2(1)(4)=8$."
+        "text": "$4$",
+        "rationale": "Not quite: This treats the derivative of $x^2$ as $x$; at 1 that gives $1(1+3)=4$."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: Although $x^2-1=0$ at 1, its factor derivative gives a nonzero product-rule contribution."
+        "rationale": "Not quite: This sets the product derivative to zero because one factor vanishes at 1, but the derivative of $x^2-1$ contributes $(1+3)(2)=8$."
       }
     ],
     "answer": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-2.8-q03",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "Which is the derivative of $x^3e^x$?",
+    "stem": "A growth model is $F(x)=x^3e^x$. What is its instantaneous growth rate at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$3x^2e^x$",
-        "rationale": "Not quite: Differentiating the exponential factor contributes another $x^3e^x$ term alongside $3x^2e^x$."
+        "text": "$3e$",
+        "rationale": "Not quite: This keeps the derivative of the polynomial factor and leaves out the contribution from differentiating $e^x$."
       },
       {
         "key": "B",
-        "text": "$e^x(3x^2-x^3)$",
-        "rationale": "Not quite: The product rule adds the two contributions instead of subtracting."
+        "text": "$2e$",
+        "rationale": "Not quite: This subtracts the product-rule contributions instead of adding them."
       },
       {
         "key": "C",
-        "text": "$e^x(3x^2+x^3)$",
-        "rationale": "Correct: Product rule gives $3x^2e^x+x^3e^x$, then factor out $e^x$."
+        "text": "$4e$",
+        "rationale": "Correct: The product rule gives $F'(1)=3e+e=4e$."
       },
       {
         "key": "D",
-        "text": "$3x^3e^x+x^2e^x$",
-        "rationale": "Not quite: This multiplies original factors by the wrong derivatives: $(x^3)'=3x^2$ and $(e^x)'=e^x$."
+        "text": "$4$",
+        "rationale": "Not quite: This replaces $e^1$ with 1 in both product-rule contributions, giving 4."
       }
     ],
     "answer": "C",
@@ -99,12 +99,12 @@
     "id": "calculus-bc-2.8-q04",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "A rectangle has side lengths $x$ and $x^2+1$. If $A(x)=x(x^2+1)$, find $A'(2)$.",
+    "stem": "A rectangle has side lengths $x$ and $x^2+1$, so its area is $A(x)=x(x^2+1)$. What is the rate of change of area at $x=2$?",
     "options": [
       {
         "key": "A",
         "text": "$9$",
-        "rationale": "Not quite: This differentiates the expanded cubic incorrectly; $A=x^3+x$ has derivative $3x^2+1$."
+        "rationale": "Not quite: This treats the derivative of the factor $x^2+1$ as $x$ rather than $2x$, giving $(x^2+1)+x^2=9$ at 2."
       },
       {
         "key": "B",
@@ -131,12 +131,12 @@
     "id": "calculus-bc-2.8-q05",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "For $H(x)=(2x-1)\\cos x$, find $H'(0)$.",
+    "stem": "At $x=0$, what is the slope of $H(x)=(2x-1)\\cos x$?",
     "options": [
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Not quite: The first product-rule term is $2\\cos 0=2$."
+        "rationale": "Not quite: This treats $\\cos0$ as 0, so the first product-rule contribution $2\\cos0$ is incorrectly set to zero."
       },
       {
         "key": "B",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: At zero the second product-rule term vanishes, and the first equals 2."
+        "rationale": "Not quite: This uses only the original product value $(2x-1)\\cos x$ at zero, which is $-1$, rather than its derivative."
       },
       {
         "key": "D",
-        "text": "$1$",
-        "rationale": "Not quite: This evaluates $(2x-1)\\cos x$ rather than its derivative at zero."
+        "text": "$4$",
+        "rationale": "Not quite: This multiplies the coefficient 2 by the derivative of $2x-1$, incorrectly using 4 as the first product-rule contribution."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-2.8-q06",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "Find $\\frac{d}{dx}[(x^2+1)(x^3-2x)]$.",
+    "stem": "A product model is $Q(x)=(x^2+1)(x^3-2x)$. What is $Q'(x)$?",
     "options": [
       {
         "key": "A",
         "text": "$5x^4-3x^2+2$",
-        "rationale": "Not quite: The constant term comes from $-4x^2-2$, which combines to $-2$, not $+2$."
+        "rationale": "Not quite: Differentiating the expanded product gives $5x^4-3x^2-2$; this changes the derivative of $-2x$ from $-2$ to $+2$."
       },
       {
         "key": "B",
-        "text": "$2x(x^3-2x)$",
-        "rationale": "Not quite: Differentiating the first factor alone gives $2x(x^3-2x)$; the product rule also differentiates the second factor."
+        "text": "$3x^4+x^2-2$",
+        "rationale": "Not quite: This differentiates only the second factor and multiplies by the unchanged first factor: $(x^2+1)(3x^2-2)=3x^4+x^2-2$."
       },
       {
         "key": "C",
         "text": "$5x^4-3x^2-2$",
-        "rationale": "Correct: Product rule gives $2x(x^3-2x)+(x^2+1)(3x^2-2)=5x^4-3x^2-2$."
+        "rationale": "Correct: The product rule gives $Q'(x)=2x(x^3-2x)+(x^2+1)(3x^2-2)=5x^4-3x^2-2$."
       },
       {
         "key": "D",
-        "text": "$6x^4-4x^2-2$",
-        "rationale": "Not quite: This incorrectly differentiates both factors as though each product term included both derivatives."
+        "text": "$6x^3-4x$",
+        "rationale": "Not quite: This multiplies the two derivatives, $2x(3x^2-2)=6x^3-4x$, instead of applying the product rule."
       }
     ],
     "answer": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-2.8-q07",
     "topicId": "2.8",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2\\ln x$, $x>0$, what is $f'(1)$?",
+    "stem": "For $f(x)=x^2\\ln x$, what is the rate of change with respect to $x$ at $x=1$?",
     "options": [
       {
         "key": "A",
@@ -209,13 +209,13 @@
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: The $2x\\ln x$ term is zero at 1, and the remaining contribution is 1."
+        "text": "$3$",
+        "rationale": "Not quite: This treats $\\ln1$ as 1, so the product-rule terms are incorrectly evaluated as $2(1)(1)+1=3$."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: Replacing $\\ln 1$ by $1$ and dropping the derivative of $\\ln x$ gives $2(1)(1)=2$. Since $\\ln 1=0$, that substitution is invalid."
+        "text": "$-1$",
+        "rationale": "Not quite: This gives the logarithm derivative contribution with the wrong sign; $x^2(1/x)=1$ is positive at 1."
       }
     ],
     "answer": "A",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: The derivative is $\\ln x+1$, which equals 1 at $x=1$, not 2."
+        "rationale": "Not quite: This substitutes $\\ln1=1$ instead of 0, then adds the $+1$ product-rule contribution to get 2."
       },
       {
         "key": "C",
-        "text": "$\\ln1$",
-        "rationale": "Not quite: Since $\\ln 1=0$, this is $f(1)$; differentiating $x\\ln x$ gives $f\\prime(1)=\\ln 1+1=1$."
+        "text": "$-1$",
+        "rationale": "Not quite: This gives the positive logarithm derivative contribution $x(1/x)$ a negative sign."
       },
       {
         "key": "D",
@@ -259,18 +259,16 @@
     "id": "calculus-bc-2.8-q09",
     "topicId": "2.8",
     "kind": "frq",
-    "stem": "Let $F(x)=(x^2+1)e^x$. (a) Find $F'(x)$. (b) Find $F'(0)$. (c) Explain which two differentiated factors contribute at zero.",
+    "stem": "Let $F(x)=(x^2+1)e^x$. (a) Differentiate using the product rule. (b) Evaluate the rate at $x=0$. (c) Explain which product-rule term contributes the nonzero rate at 0.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Uses the product rule to obtain $F'(x)=2xe^x+(x^2+1)e^x$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating each factor supplies one term to the sum."
+            "The polynomial derivative contributes $2xe^x$ and the exponential derivative contributes $(x^2+1)e^x$; together they give $F'(x)=(x^2+2x+1)e^x$."
           ],
-          "unacceptable": [
-            "Only the polynomial factor is differentiated."
-          ]
+          "unacceptable": ["Using only the polynomial factor gives $2xe^x$."]
         }
       },
       {
@@ -281,13 +279,13 @@
             "At zero the first summand vanishes and the second is $(0^2+1)e^0=1$."
           ],
           "unacceptable": [
-            "$F'(0)=0$."
+            "Substitution into the product derivative gives $F'(0)=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies that the first term vanishes at 0 while $(x^2+1)(e^x)'$ contributes 1.",
+        "criterion": "Explains that the polynomial derivative term is zero at 0, while differentiating $e^x$ contributes 1.",
         "scoringNotes": {
           "acceptable": [
             "The derivative of $x^2+1$ contributes $2xe^x=0$ at zero; differentiating the exponential contributes $(0^2+1)e^0=1$."
@@ -305,42 +303,46 @@
     "id": "calculus-bc-2.8-q10",
     "topicId": "2.8",
     "kind": "frq",
-    "stem": "A sensor output is $S(t)=t^2\\cos t$ for $t$ in seconds. (a) Find $S'(t)$. (b) Evaluate $S'(\\pi)$. (c) Find all terms in $S'$ and state their values at $t=\\pi$.",
+    "stem": "A sensor output is $S(t)=t^2\\cos t$ for time $t$ in seconds. (a) Find its rate function. (b) Evaluate the rate at $t=\\pi$. (c) State whether the output is increasing or decreasing at that instant and explain using the rate sign. (d) Identify the contributions from the changing power and changing cosine factors at $t=\\pi$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
+        "criterion": "Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
         "scoringNotes": {
           "acceptable": [
-            "One term comes from the changing power of time, the other from the changing trigonometric factor."
+            "Differentiating each factor gives $2t\\cos t-t^2\\sin t$."
           ],
-          "unacceptable": [
-            "The derivative omits the contribution from changing cosine."
-          ]
+          "unacceptable": ["The rate is $2t\\cos t$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $S'(\\pi)=-2\\pi$.",
+        "criterion": "Finds $S'(\\pi)=-2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "At the special angle, the cosine contribution is $-2\\pi$ and the sine contribution disappears."
+            "At $t=\\pi$, the first term is $-2\\pi$ and the sine term is zero."
           ],
-          "unacceptable": [
-            "At pi radians, the computed slope points upward with magnitude two pi."
-          ]
+          "unacceptable": ["The rate at $t=\\pi$ is $2\\pi$."]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Evaluates the terms as $2\\pi\\cos\\pi=-2\\pi$ and $-\\pi^2\\sin\\pi=0$.",
+        "points": 1,
+        "criterion": "Concludes that the output is decreasing at $t=\\pi$ because its derivative is negative.",
         "scoringNotes": {
           "acceptable": [
-            "The first summand is $2\\pi(-1)=-2\\pi$; the second is $-\\pi^2(0)=0$."
+            "The rate $-2\\pi$ is negative, so the output is decreasing at that instant."
           ],
-          "unacceptable": [
-            "At $t=\\pi$, the derivative terms are $-2\\pi$ and $-\\pi^2$."
-          ]
+          "unacceptable": ["A negative rate means the output is increasing."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the power-factor contribution as $2t\\cos t=-2\\pi$ and the cosine-factor contribution as $-t^2\\sin t=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The changing power contributes $-2\\pi$, while the changing cosine contributes 0."
+          ],
+          "unacceptable": ["The cosine contribution at $t=\\pi$ is $2\\pi$."]
         }
       }
     ],
