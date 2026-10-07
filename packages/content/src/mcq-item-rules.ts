@@ -1,3 +1,4 @@
+import { jaccard, mcqs } from './mcq-shared';
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
@@ -6,8 +7,6 @@ import {
   hasShortTupleShape,
 } from './option-variation-words';
 import type { Question } from './schema';
-
-type Mcq = Extract<Question, { kind: 'mcq' }>;
 
 const CLAIM_FILLER_WORDS = new Set([
   'a',
@@ -41,20 +40,8 @@ const CLAIM_FILLER_WORDS = new Set([
   'runner',
 ]);
 
-function mcqs(questions: Question[]): Mcq[] {
-  return questions.filter(
-    (question): question is Mcq => question.kind === 'mcq',
-  );
-}
-
 function proseTokens(text: string): string[] {
   return contentWordTokens(text.replace(/\$\$?[\s\S]*?\$\$?/gu, ' '));
-}
-
-function jaccard(left: Set<string>, right: Set<string>): number {
-  const union = new Set([...left, ...right]);
-  if (!union.size) return 0;
-  return [...left].filter((word) => right.has(word)).length / union.size;
 }
 
 function normalizedClaimTokens(text: string): string[] {

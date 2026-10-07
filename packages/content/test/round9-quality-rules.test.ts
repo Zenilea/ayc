@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Question, Stimulus } from '../src/schema.js';
 import { checkMcqReuseQuality } from '../src/mcq-reuse-rules.js';
 import { checkSlotIntentQuality } from '../src/slot-intent-rules.js';
+import { checkMcqFrameQuality } from '../src/mcq-frame-rules.js';
 
 function mcq(
   id: string,
@@ -31,56 +32,160 @@ function mcq(
   };
 }
 
-type HistoricalSlotFixture = {
-  stimuli: Stimulus[];
-  groups: {
-    physicsScalarRead: Question[];
-    physicsGraphSelection: Question[];
-    biologyProcedureTest: Question[];
-  };
-};
-
-const historicalSlotFixture = JSON.parse(
+const rationaleFixture = JSON.parse(
   readFileSync(
-    new URL('./fixtures/slot-intent-regression.json', import.meta.url),
+    new URL('./fixtures/rationale-phrase-regressions.json', import.meta.url),
     'utf8',
   ),
-) as HistoricalSlotFixture;
+) as { biology: string[]; calculus: string[]; physics: string[] };
+
+function rationaleItems(texts: string[], prefix: string): Question[] {
+  return texts.map((rationale, index) =>
+    mcq(
+      `${prefix}-${index}`,
+      `Which explanation fits evidence set ${index}?`,
+      ['The evidence supports this explanation.', 'Another possible choice.'],
+      undefined,
+      ['Correct: The evidence supports this answer.', rationale],
+    ),
+  );
+}
 
 describe('round 9 quality rules', () => {
-  it('finds real Physics and Biology task slots from the historical bank', () => {
-    const physicsQuestions = [
-      ...historicalSlotFixture.groups.physicsScalarRead,
-      ...historicalSlotFixture.groups.physicsGraphSelection,
+  it('finds held-out Biology and Psychology frame repeats by similarity', () => {
+    const biologyStems = [
+      'How did the measured response change when the stimulus increased?',
+      'How did the recorded response change when the stimulus increased?',
+      'How did the observed response change when the stimulus increased?',
+      'How did the measured outcome change when the stimulus increased?',
+      'How did the recorded outcome change when the stimulus increased?',
     ];
-    const physicsFindings = checkSlotIntentQuality(
-      'physics-1',
-      physicsQuestions,
-      historicalSlotFixture.stimuli,
-    );
-    expect(physicsFindings).toHaveLength(2);
-    expect(physicsFindings[0]?.questionIds).toEqual(
-      expect.arrayContaining(
-        historicalSlotFixture.groups.physicsScalarRead.map(({ id }) => id),
+    const biologyQuestions = biologyStems.map((stem, index) =>
+      mcq(
+        `heldout-bio-${index}`,
+        stem,
+        [
+          'It increased.',
+          'It decreased.',
+          'It stayed constant.',
+          'It varied randomly.',
+        ],
+        `heldout-bio-stimulus-${index}`,
       ),
     );
-    expect(physicsFindings[1]?.questionIds).toEqual(
-      expect.arrayContaining(
-        historicalSlotFixture.groups.physicsGraphSelection.map(({ id }) => id),
-      ),
+    const biologyStimuli: Stimulus[] = biologyQuestions.map(
+      (question, index) => ({
+        id: question.stimulusId!,
+        title: `Light trial ${index}`,
+        body: `A distinct plant sample was measured in chamber ${index}.`,
+      }),
     );
+    expect(
+      checkSlotIntentQuality('biology', biologyQuestions, biologyStimuli),
+    ).toHaveLength(1);
 
-    const biologyFindings = checkSlotIntentQuality(
-      'biology',
-      historicalSlotFixture.groups.biologyProcedureTest,
-      historicalSlotFixture.stimuli,
-    );
-    expect(biologyFindings).toHaveLength(1);
-    expect(biologyFindings[0]?.questionIds).toEqual(
-      expect.arrayContaining(
-        historicalSlotFixture.groups.biologyProcedureTest.map(({ id }) => id),
+    const psychologyStems = [
+      'How did memory performance change when practice increased?',
+      'How did recall performance change when practice increased?',
+      'How did memory performance change when rehearsal increased?',
+      'How did recall performance change when rehearsal increased?',
+      'How did memory performance change when practice increased?',
+    ];
+    const psychologyQuestions = psychologyStems.map((stem, index) =>
+      mcq(
+        `heldout-psych-${index}`,
+        stem,
+        [
+          'It increased.',
+          'It decreased.',
+          'It stayed constant.',
+          'It varied randomly.',
+        ],
+        `heldout-psych-stimulus-${index}`,
       ),
     );
+    const psychologyStimuli: Stimulus[] = psychologyQuestions.map(
+      (question, index) => ({
+        id: question.stimulusId!,
+        title: `Recall study ${index}`,
+        body: `A separate participant group completed study ${index}.`,
+      }),
+    );
+    expect(
+      checkSlotIntentQuality(
+        'psychology',
+        psychologyQuestions,
+        psychologyStimuli,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('keeps near-miss task frames separate in every course', () => {
+    const cases = [
+      [
+        'biology',
+        [
+          'Which condition increases enzyme activity in this sample?',
+          'Which result identifies a mutation in the sequence?',
+          'Which pathway transports water across the membrane?',
+          'Which evidence supports natural selection in a population?',
+          'Which molecule stores energy after photosynthesis?',
+        ],
+      ],
+      [
+        'calculus-bc',
+        [
+          'Which interval contains the largest derivative value?',
+          'Which function has a discontinuity at the endpoint?',
+          'Which integral represents the enclosed area?',
+          'Which series converges for the stated values?',
+          'Which limit gives the tangent slope?',
+        ],
+      ],
+      [
+        'physics-1',
+        [
+          'Which force changes the direction of the moving cart?',
+          'Which graph represents constant acceleration?',
+          'Which energy transfer occurs during the collision?',
+          'Which circuit component limits the current?',
+          'Which wave property changes across the boundary?',
+        ],
+      ],
+      [
+        'psychology',
+        [
+          'Which memory process improves recall after practice?',
+          'Which research method protects participant privacy?',
+          'Which schedule produces the highest response rate?',
+          'Which brain region supports emotional regulation?',
+          'Which result demonstrates an observer bias?',
+        ],
+      ],
+    ] as const;
+    for (const [course, stems] of cases) {
+      const questions = stems.map((stem, index) =>
+        mcq(
+          `${course}-near-miss-${index}`,
+          `${stem} Give the reason for setup ${index}.`,
+          [
+            'The sample shows one specific mechanism.',
+            'The result follows a separate mechanism.',
+            'The evidence supports another mechanism.',
+            'The setup rules out this mechanism.',
+          ],
+          `${course}-near-miss-stimulus-${index}`,
+        ),
+      );
+      const stimuli: Stimulus[] = questions.map((question, index) => ({
+        id: question.stimulusId!,
+        title: `Independent setup ${index}`,
+        body: `Conditions and measured variables differ in setup ${index}.`,
+      }));
+      expect(checkSlotIntentQuality(course, questions, stimuli)).toHaveLength(
+        0,
+      );
+    }
   });
 
   it('keeps varied linked questions separate even when their stems share a frame', () => {
@@ -370,5 +475,33 @@ describe('round 9 quality rules', () => {
           finding.questionIds?.some((id) => id.startsWith('frame-')),
       ),
     ).toBe(false);
+  });
+
+  it('finds repeated generic distractor wording without flagging subject phrases', () => {
+    const biology = rationaleItems(rationaleFixture.biology, 'bio-template');
+    const biologyFindings = checkMcqFrameQuality('biology', biology).filter(
+      (finding) => finding.rule === 'rationale-phrase-frame',
+    );
+    expect(biologyFindings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          questionIds: expect.arrayContaining([
+            'bio-template-1',
+            'bio-template-2',
+          ]),
+        }),
+      ]),
+    );
+
+    for (const [course, phrases] of [
+      ['calculus-bc', rationaleFixture.calculus],
+      ['physics-1', rationaleFixture.physics],
+    ] as const) {
+      expect(
+        checkMcqFrameQuality(course, rationaleItems(phrases, course)).filter(
+          (finding) => finding.rule === 'rationale-phrase-frame',
+        ),
+      ).toHaveLength(0);
+    }
   });
 });

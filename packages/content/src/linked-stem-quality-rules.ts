@@ -1,3 +1,4 @@
+import { mcqs } from './mcq-shared';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import type { Question, Stimulus } from './schema';
@@ -96,10 +97,6 @@ const DESIGN_STEM_INTENT = new RegExp(
     ')\\b',
   'u',
 );
-
-function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
-  return questions.filter((question) => question.kind === 'mcq');
-}
 
 function normalizeExactStem(text: string): string {
   return text

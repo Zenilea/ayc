@@ -7,6 +7,7 @@ import {
   symmetricDifference,
 } from './option-variation-words';
 import type { Question } from './schema';
+import { jaccard } from './mcq-shared';
 
 type Note = {
   questionId: string;
@@ -128,7 +129,7 @@ function noteFrameFindings(
   return findings;
 }
 
-function jaccard(leftText: string, rightText: string): number {
+function noteSimilarity(leftText: string, rightText: string): number {
   const minimumWords =
     CONTENT_QUALITY_THRESHOLDS.noteSimilarity.minimumRealWords;
   if (
@@ -136,11 +137,7 @@ function jaccard(leftText: string, rightText: string): number {
     realContentWords(rightText).length < minimumWords
   )
     return 0;
-  const left = new Set(normalize(leftText));
-  const right = new Set(normalize(rightText));
-  const union = new Set([...left, ...right]);
-  if (union.size === 0) return 0;
-  return [...left].filter((token) => right.has(token)).length / union.size;
+  return jaccard(new Set(normalize(leftText)), new Set(normalize(rightText)));
 }
 
 function hasOpposingMagnitude(text: string, comparison: string): boolean {
@@ -190,7 +187,7 @@ function correctionFindings(
         comparedTexts.some(
           (text) =>
             !hasOpposingMagnitude(clause, text) &&
-            jaccard(clause, text) >=
+            noteSimilarity(clause, text) >=
               CONTENT_QUALITY_THRESHOLDS.noteCorrection.minimumJaccard,
         )
       );
@@ -229,7 +226,7 @@ function unacceptableSimilarityFindings(
           !isAllowedVariantDifference(symmetricDifference(note.text, text)) &&
           realContentWords(note.text).length >= minimumWords &&
           realContentWords(text).length >= minimumWords &&
-          jaccard(note.text, text) >= threshold) ||
+          noteSimilarity(note.text, text) >= threshold) ||
         (normalizedSymbols(note.text).length >= 16 &&
           normalizedSymbols(note.text) === normalizedSymbols(text)),
     );
