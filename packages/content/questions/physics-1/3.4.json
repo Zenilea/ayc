@@ -195,8 +195,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Record the largest bottom speed measured from each release height.",
-        "rationale": "Not quite: Keeping only the largest value biases the result upward and does not reduce the release-to-release scatter."
+        "text": "Release the cart once from each height and test more heights.",
+        "rationale": "Not quite: More heights add data points, but each speed still carries its own release-to-release scatter; repeating releases at one height is what allows averaging."
       },
       {
         "key": "B",
@@ -264,7 +264,9 @@
           "acceptable": [
             "Energy conservation gives $mgh=\\frac12mv^2$, so $v=\\sqrt{2(10)(0.80)}=4.0\\,\\text{m/s}$."
           ],
-          "unacceptable": ["Squaring the value 16 gives a speed of 16 m/s."]
+          "unacceptable": [
+            "Squaring the value 16 gives a speed of 16 m/s."
+          ]
         }
       },
       {
@@ -274,7 +276,9 @@
           "acceptable": [
             "At 2.0 m/s, kinetic energy corresponds to 0.20 m of height; the bob is then $0.80-0.20=0.60\\,\\text{m}$ above bottom."
           ],
-          "unacceptable": ["Adding the two heights gives a value of 1.0 m."]
+          "unacceptable": [
+            "Adding the two heights gives a value of 1.0 m."
+          ]
         }
       },
       {
@@ -284,7 +288,9 @@
           "acceptable": [
             "Doubling bob mass does not change the bottom speed because mass cancels from the energy equation."
           ],
-          "unacceptable": ["Twice the bob mass gives twice the speed."]
+          "unacceptable": [
+            "Twice the bob mass gives twice the speed."
+          ]
         }
       },
       {
@@ -382,23 +388,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The data are consistent with energy conservation, because $v^2/2$ ranges from $7.2$ to $8.0\\,\\text{J/kg}$ and includes $gh=8.0\\,\\text{J/kg}$.",
-        "rationale": "Correct: $gh=10(0.80)=8.0$ J/kg, and speeds from $3.8$ to $4.0$ m/s give $v^2/2$ from $7.2$ to $8.0$ J/kg, so $gh$ falls within the uncertainty."
+        "text": "The data are consistent with energy conservation, because the predicted speed $\\sqrt{2gh}=4.0\\,\\text{m/s}$ is within $0.1\\,\\text{m/s}$ of $3.9\\,\\text{m/s}$.",
+        "rationale": "Correct: $\\sqrt{2gh}=\\sqrt{2(10)(0.80)}=4.0$ m/s, and the measured $3.9\\pm0.1$ m/s spans $3.8$ to $4.0$ m/s, so the prediction lies within the uncertainty."
       },
       {
         "key": "B",
-        "text": "The data show energy was lost, because $v^2/2=7.6\\,\\text{J/kg}$ is less than $gh=8.0\\,\\text{J/kg}$.",
-        "rationale": "Not quite: The $7.6$ J/kg value is right, but a difference of $0.4$ J/kg is smaller than the spread from the $\\pm0.1$ m/s speed uncertainty, so it does not show a loss."
+        "text": "The data show energy was lost, because the measured speed $3.9\\,\\text{m/s}$ is less than the predicted speed $\\sqrt{2gh}=4.0\\,\\text{m/s}$.",
+        "rationale": "Not quite: The measured speed is below $4.0$ m/s, but the $0.1$ m/s difference is no larger than the $\\pm0.1$ m/s uncertainty, so it does not show a loss."
       },
       {
         "key": "C",
-        "text": "The data show energy was gained, because $v^2=15.2\\,\\text{J/kg}$ is nearly twice $gh=8.0\\,\\text{J/kg}$.",
-        "rationale": "Not quite: This compares $v^2$ with $gh$; the kinetic quantity per kilogram is $v^2/2=7.6$ J/kg, which is close to $gh$."
+        "text": "The data show energy was gained, because $v^2=15.2\\,\\text{m}^2/\\text{s}^2$ is nearly twice $gh=8.0\\,\\text{m}^2/\\text{s}^2$.",
+        "rationale": "Not quite: Comparing $v^2$ with $gh$ leaves out the factor of $\\tfrac12$; $v^2/2=7.6$ J/kg is close to $gh=8.0$ J/kg."
       },
       {
         "key": "D",
-        "text": "The data are consistent with energy conservation, because $v^2/2=7.6\\,\\text{J/kg}$ is within $0.1\\,\\text{J/kg}$ of $gh$.",
-        "rationale": "Not quite: The conclusion is right, but the $0.1$ m/s uncertainty is in speed, not in $v^2/2$; $7.6$ differs from $8.0$ by $0.4$ J/kg, and the consistency comes from propagating the speed uncertainty."
+        "text": "The data are not comparable with energy conservation, because one speed with a $\\pm0.1\\,\\text{m/s}$ uncertainty is too imprecise to test $gh$.",
+        "rationale": "Not quite: A single measurement can be tested by checking whether the predicted $4.0$ m/s falls within the measured $3.8$ to $4.0$ m/s range, and it does."
       }
     ],
     "answer": "A",
@@ -543,7 +549,9 @@
         "points": 1,
         "criterion": "(b) Calculates bottom speed as $6.0$ m/s.",
         "scoringNotes": {
-          "acceptable": ["Using $14.4=\\frac12(0.80)v^2$ gives $v=6.0$ m/s."],
+          "acceptable": [
+            "Using $14.4=\\frac12(0.80)v^2$ gives $v=6.0$ m/s."
+          ],
           "unacceptable": [
             "For example, I take the square root of 14.4 alone and report 3.8 m/s."
           ]
@@ -565,7 +573,9 @@
         "points": 1,
         "criterion": "(c) Calculates the intermediate speed as $\\sqrt{2(10)(1.0)}=4.47$ m/s.",
         "scoringNotes": {
-          "acceptable": ["The 1.0 m drop gives $v=\\sqrt{20}=4.47$ m/s."],
+          "acceptable": [
+            "The 1.0 m drop gives $v=\\sqrt{20}=4.47$ m/s."
+          ],
           "unacceptable": [
             "For example, I use the full 1.8 m height and get 6.0 m/s at the intermediate point."
           ]
