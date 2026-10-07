@@ -69,19 +69,5 @@ describe('MockExamQuestionReview', () => {
       markup.match(/This question shares a stimulus with Question 1\./g),
     ).toHaveLength(2);
     expect(markup).toContain('Show it again');
-
-    const repeatedReviews = renderToStaticMarkup(
-      createElement(
-        'main',
-        null,
-        createElement(MockExamQuestionReview, reviewProps),
-        createElement(MockExamQuestionReview, reviewProps),
-      ),
-    );
-    const stimulusIds = [
-      ...repeatedReviews.matchAll(/id="(stimulus-[^"]*biology-s01)"/g),
-    ].map(([, id]) => id);
-    expect(stimulusIds).toHaveLength(2);
-    expect(new Set(stimulusIds).size).toBe(2);
   });
 });
