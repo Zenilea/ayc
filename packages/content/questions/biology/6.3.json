@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Measure target-protein abundance at each activator concentration.",
+        "text": "Measure the abundance of the target protein in cultures grown at each activator concentration.",
         "rationale": "Not quite: Protein abundance is downstream and cannot show whether activator binding sites at the promoter are all occupied."
       },
       {
         "key": "B",
-        "text": "Measure RNA output at each concentration in strains whose promoter has twice as many activator-binding sites.",
+        "text": "Measure RNA output at each concentration in strains with twice as many activator-binding sites.",
         "rationale": "Correct: If binding sites were limiting, adding sites should raise the plateau, whereas an unchanged plateau points to a later limit."
       },
       {
         "key": "C",
-        "text": "Measure the half-life of the target RNA at each activator concentration.",
+        "text": "Measure the half-life of the target RNA at each activator concentration in the same strains.",
         "rationale": "Not quite: RNA stability affects how much RNA accumulates but does not show whether activator binding has saturated."
       },
       {
         "key": "D",
-        "text": "Measure RNA output after 30 minutes instead of 15 minutes at each activator concentration.",
+        "text": "Measure RNA output at each concentration after 30 minutes of growth instead of 15 minutes.",
         "rationale": "Not quite: A longer collection time raises RNA totals at every concentration but does not show whether the promoter's binding sites are full."
       }
     ],
@@ -265,7 +265,7 @@
             "RNA polymerase transcribes the gene into pre-mRNA in the nucleus before any processing. The drug acts afterward on that transcript, so it changes what happens to the mRNA, not how much pre-mRNA is made."
           ],
           "unacceptable": [
-            "RNA polymerase makes pre-mRNA only after processing is complete, so blocking processing would lower pre-mRNA."
+            "Pre-mRNA levels stay the same because the drug blocks RNA polymerase, which also carries out the processing steps."
           ]
         }
       },
@@ -277,7 +277,7 @@
             "The mRNA is capped and spliced, so the poly-A tail is missing, and without it the mRNA is degraded faster."
           ],
           "unacceptable": [
-            "The 5' cap is missing, because mRNA without a cap is degraded faster."
+            "Transcription termination is blocked, so the longer transcripts are degraded faster."
           ]
         }
       },
@@ -313,11 +313,11 @@
     "id": "biology-6.3-q10",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "Cells treated with a drug that inhibits translation initiation show a 90% drop in synthesis of an enzyme required for ATP production, while its mRNA level is unchanged. In separate cells, a mutant tRNA with an altered anticodon is charged with its original amino acid. (a) Explain why enzyme synthesis falls although mRNA level is unchanged. (b) Predict how the mutant tRNA would change the amino acid sequence of a protein, and justify your prediction using codon-anticodon pairing. (c) Predict the effect on peptide-bond formation if the catalytic site of the ribosomal RNA were mutated, and justify your prediction. (d) Predict how the reduced enzyme synthesis would affect an ATP-requiring cell process, and justify your prediction.",
+    "stem": "Cells treated with a drug show a 90% drop in synthesis of an ATP synthase subunit, although its mRNA level is unchanged and few ribosomes are bound to that mRNA. In separate cells, a tRNA that carries lysine and has the anticodon 3'-UUU-5' mutates to 3'-UAC-5' and is still charged with lysine. (a) Explain why synthesis of the subunit falls although its mRNA level is unchanged, using the ribosome observation. (b) Predict how the mutant tRNA would change the amino acid sequence of a protein, and justify your prediction using codon-anticodon pairing. (c) A mutation alters the catalytic site of the rRNA in the large ribosomal subunit. Predict the effect on peptide-bond formation, and justify your prediction. (d) Predict how the reduced synthesis of the ATP synthase subunit would affect the cell's active transport of ions, and justify your prediction.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Explains that inhibited initiation prevents ribosomes from beginning translation, so protein synthesis falls even though mRNA is present.",
+        "criterion": "(a) Explains that few ribosomes are bound to the mRNA, so ribosomes are not beginning translation (initiation is impaired), and protein synthesis falls even though mRNA is present.",
         "scoringNotes": {
           "acceptable": [
             "The mRNA is present, but ribosomes cannot start translating it, so little enzyme is made."
@@ -329,13 +329,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Predicts the original amino acid would be inserted at a different codon, justified by the anticodon pairing with that codon.",
+        "criterion": "(b) Predicts that lysine would be inserted at AUG codons (where methionine belonged), justified by the anticodon 3'-UAC-5' pairing with 5'-AUG-3'.",
         "scoringNotes": {
           "acceptable": [
-            "The tRNA would pair with a different codon and place its original amino acid at the wrong position in the protein."
+            "The mutant anticodon pairs with AUG, so lysine would be placed at positions where methionine belonged."
           ],
           "unacceptable": [
-            "The tRNA would still read its original codon but carry a different amino acid."
+            "The tRNA would still read AAA codons but carry a different amino acid."
           ]
         }
       },
@@ -353,13 +353,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Predicts reduced ATP production and a decline in an ATP-requiring process, justified by the enzyme's role.",
+        "criterion": "(d) Predicts reduced ATP production, so ATP-requiring active transport slows, justified by the subunit's role in ATP synthase.",
         "scoringNotes": {
           "acceptable": [
-            "With less enzyme, ATP production falls, so an ATP-requiring process such as active transport or growth would slow."
+            "With less ATP synthase, less ATP is made, so ion pumps that use ATP would move ions more slowly."
           ],
           "unacceptable": [
-            "ATP production would fall, but ATP-requiring processes would be unchanged because cells store extra ATP."
+            "ATP production would fall, but active transport would be unchanged because cells store extra ATP."
           ]
         }
       }

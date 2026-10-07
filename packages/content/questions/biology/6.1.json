@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Cultures at each supply level, with the labeling time lengthened for the groups given more nucleotides.",
+        "text": "Replicate cultures at each supply level, seeded at the same density, with labeling time lengthened for the groups given more nucleotides.",
         "rationale": "Not quite: Longer labeling lets more label be incorporated, so labeling time is confounded with nucleotide supply."
       },
       {
         "key": "B",
-        "text": "Cultures at each supply level, with more cells seeded in the groups given more nucleotides.",
+        "text": "Replicate cultures at each supply level, labeled for the same time, with more cells seeded in the groups given more nucleotides.",
         "rationale": "Not quite: More cells make more total DNA, so cell number is confounded with nucleotide supply."
       },
       {
         "key": "C",
-        "text": "Cultures at each supply level that share cell type, cell density and labeling time.",
+        "text": "Replicate cultures at each supply level, including 0 µM, that share cell type, cell density and labeling time.",
         "rationale": "Correct: Only nucleotide supply differs among the groups, so a change in incorporation can be attributed to it."
       },
       {
         "key": "D",
-        "text": "One culture measured before and after nucleotides are added, with no culture kept at 0 µM.",
+        "text": "Replicate cultures measured before and after nucleotides are added, with no culture kept at 0 µM for comparison.",
         "rationale": "Not quite: Without a culture left unsupplemented, changes over time cannot be separated from the effect of nucleotides."
       }
     ],
@@ -76,7 +76,7 @@
       },
       {
         "key": "B",
-        "text": "The difference of 0.2 units is about the size of the SE, so the data do not demonstrate a difference in synthesis.",
+        "text": "A 0.2-unit difference is about one SE, so these data do not demonstrate a difference in synthesis.",
         "rationale": "Correct: The difference of $0.2$ is about the size of each SE ($0.18$ and $0.22$), and the ranges $4.92$ to $5.28$ and $5.08$ to $5.52$ overlap."
       },
       {
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "The smaller SE at 25 µM shows that this supply level is more effective than 50 µM at driving synthesis.",
-        "rationale": "Not quite: SE reflects variation among replicates, not how effective a condition is."
+        "text": "Because each SE is under 0.25 units, the means are precise enough to show higher synthesis at 50 µM.",
+        "rationale": "Not quite: Small SEs matter only relative to the difference between means; here the 0.2-unit difference is about the size of the SE, so precision does not establish a difference."
       }
     ],
     "answer": "B",
@@ -193,27 +193,27 @@
     "id": "biology-6.1-q07",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Two DNA fragments of equal length are heated slowly. Fragment 1, which is 70% G-C base pairs, has strands that separate at a higher temperature than those of fragment 2, which is 30% G-C base pairs. Which explanation best accounts for the difference?",
+    "stem": "Two DNA fragments of 40 base pairs each are heated slowly. Fragment 1 has 28 G-C pairs and 12 A-T pairs, and fragment 2 has 12 G-C pairs and 28 A-T pairs. The strands of fragment 1 separate at a higher temperature than those of fragment 2. Which explanation best accounts for the difference?",
     "options": [
       {
         "key": "A",
-        "text": "G-C pairs are joined by two hydrogen bonds and A-T pairs by three, so G-C-rich DNA is held together more loosely.",
-        "rationale": "Not quite: The counts are reversed. G-C pairs have three hydrogen bonds and A-T pairs have two, and fewer bonds would make G-C-rich DNA separate more easily."
+        "text": "Fragment 1 has 92 hydrogen bonds between its strands and fragment 2 has 108, so fragment 1 needs more thermal energy to separate.",
+        "rationale": "Not quite: The counts are reversed. Fragment 1 has $28\\times3+12\\times2=108$ hydrogen bonds and fragment 2 has $12\\times3+28\\times2=92$; the reversed counts would also predict that fragment 1 separates more easily."
       },
       {
         "key": "B",
-        "text": "G-C pairs are joined by three hydrogen bonds and A-T pairs by two, so G-C-rich DNA requires more thermal energy to denature.",
-        "rationale": "Correct: More hydrogen bonds per base pair means more energy is needed to separate the strands."
+        "text": "Fragment 1 has 108 hydrogen bonds between its strands and fragment 2 has 92, so fragment 1 needs more thermal energy to separate.",
+        "rationale": "Correct: G-C pairs have three hydrogen bonds and A-T pairs have two, so $28\\times3+12\\times2=108$ versus $12\\times3+28\\times2=92$; more bonds mean more energy is needed to separate the strands."
       },
       {
         "key": "C",
-        "text": "G-C-rich strands have more phosphodiester bonds per nucleotide, so each strand is harder to pull away from the other.",
-        "rationale": "Not quite: Each nucleotide has one phosphodiester linkage regardless of its base, and these covalent bonds are not what separates on heating."
+        "text": "Fragment 1 has more phosphodiester bonds, because each G-C pair adds a linkage to its strands, so fragment 1 needs more thermal energy to separate.",
+        "rationale": "Not quite: Both fragments have the same number of nucleotides and so the same number of phosphodiester bonds, and these covalent bonds are not what breaks when the strands separate."
       },
       {
         "key": "D",
-        "text": "G-C pairs are joined by covalent bonds between the bases, whereas A-T pairs are joined by hydrogen bonds.",
-        "rationale": "Not quite: Complementary bases of both types are joined by hydrogen bonds, not covalent bonds."
+        "text": "Both fragments have 80 hydrogen bonds because each has 40 base pairs, so the difference comes from the order of the bases and not the number of bonds.",
+        "rationale": "Not quite: Base pairs do not all have the same number of hydrogen bonds; G-C pairs have three and A-T pairs have two, so the fragments differ ($108$ versus $92$)."
       }
     ],
     "answer": "B",
@@ -313,7 +313,7 @@
     "id": "biology-6.1-q10",
     "topicId": "6.1",
     "kind": "frq",
-    "stem": "Researchers test the genetic material of two viruses and of bacterial and animal cells with nucleases. Treatment with RNase destroys the genome of Virus R but not Virus S. Treatment with DNase destroys the genome of Virus S and the genomes of both cell samples but not Virus R. (a) Predict whether RNase treatment would destroy the genomes of the animal cells and justify your prediction using the results. (b) A cellular DNA strand has the sequence $5'-TTAGC-3'$. Predict the sequence and orientation of the strand made by copying it, and justify your prediction using base-pairing rules. (c) Predict which viral sample would be copied by an RNA-dependent RNA polymerase and justify your prediction using the nuclease results. (d) Predict the result of treating a mixture of Virus R and Virus S with both RNase and DNase, and justify your prediction.",
+    "stem": "Researchers test the genetic material of two viruses and of bacterial and animal cells with nucleases. Treatment with RNase destroys the genome of Virus R but not Virus S. Treatment with DNase destroys the genome of Virus S and the genomes of both cell samples but not Virus R. (a) Predict whether RNase treatment would destroy the genomes of the animal cells and justify your prediction using the results. (b) A cellular DNA strand has the sequence $5'-TTAGC-3'$. Predict the sequence and orientation of the strand made by copying it, and justify your prediction using base-pairing rules. (c) Predict which viral sample would be copied by an RNA-dependent RNA polymerase and justify your prediction using the nuclease results. (d) A mixture containing equal numbers of Virus R and Virus S particles is treated with DNase alone. Predict the approximate fraction of the viral genomes that remain intact afterward, and justify your prediction.",
     "rubric": [
       {
         "points": 1,
@@ -323,7 +323,7 @@
             "No, because the cell genomes were destroyed by DNase, so they are DNA and RNase does not degrade DNA."
           ],
           "unacceptable": [
-            "Yes, because every nucleic acid is destroyed by any nuclease."
+            "Yes, because cells use RNA to make proteins, so RNase would destroy their genome."
           ]
         }
       },
@@ -347,19 +347,19 @@
             "Virus R, because only RNase destroyed its genome, so its genome is RNA, which this polymerase copies."
           ],
           "unacceptable": [
-            "Virus S, because it was destroyed by a nuclease and RNA polymerases copy any nucleic acid."
+            "Virus S, because DNase destroyed its genome, which shows that it is the sample containing RNA."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Predicts both viral genomes would be destroyed, because Virus R has an RNA genome that RNase degrades and Virus S has a DNA genome that DNase degrades.",
+        "criterion": "(d) Predicts that about one half of the viral genomes remain, because the Virus S DNA genomes are destroyed by DNase while the Virus R RNA genomes are unaffected.",
         "scoringNotes": {
           "acceptable": [
-            "Both would be destroyed: RNase degrades the RNA genome of Virus R and DNase degrades the DNA genome of Virus S."
+            "About half remain: DNase destroys the DNA genomes of Virus S, but the RNA genomes of Virus R are not DNA, so they stay intact."
           ],
           "unacceptable": [
-            "Neither would be destroyed because each enzyme blocks the action of the other."
+            "None remain, because DNase destroys the genomes of every virus in the mixture."
           ]
         }
       }

@@ -131,8 +131,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Human and bacterial ribosomes have identical structures, so bacteria read the human mRNA in the same way.",
-        "rationale": "Not quite: Bacterial and eukaryotic ribosomes differ in structure; the correct protein results from shared codon assignments, not from identical ribosomes."
+        "text": "Bacteria add a 5' cap and poly-A tail to the human mRNA, so ribosomes begin translation at the correct start codon.",
+        "rationale": "Not quite: Bacteria do not cap or polyadenylate transcripts in the eukaryotic way, and these modifications do not determine which amino acid each codon specifies."
       },
       {
         "key": "B",
@@ -146,8 +146,8 @@
       },
       {
         "key": "D",
-        "text": "Codon meanings differ between the species, but bacterial proofreading corrects the mismatched residues.",
-        "rationale": "Not quite: Ribosomal accuracy checks tRNA pairing; it cannot convert codons with different meanings into the human amino acids."
+        "text": "Bacterial and human tRNAs have different anticodons, and wobble pairing lets the bacterial tRNAs insert the human amino acids.",
+        "rationale": "Not quite: Wobble allows flexible pairing at the third codon position but does not determine which amino acid a codon specifies; the match arises because both organisms assign the same amino acid to each codon."
       }
     ],
     "answer": "C",
@@ -198,13 +198,13 @@
       },
       {
         "key": "B",
-        "text": "A change in the 5′ untranslated region slowed translation initiation, so each enzyme molecule works more slowly.",
-        "rationale": "Not quite: Slower initiation would lower how much enzyme is made, which is unchanged; it would not lower the rate of each finished molecule."
+        "text": "A silent substitution created a synonymous codon read by a scarcer tRNA, which slowed catalysis by each finished enzyme molecule.",
+        "rationale": "Not quite: A scarcer tRNA can slow translation of the mRNA, but the finished enzyme has the same amino acid sequence, so the catalytic rate of each molecule is unchanged."
       },
       {
         "key": "C",
-        "text": "A nonsense substitution shortened the enzyme, which lowered the rate of each molecule without changing its abundance.",
-        "rationale": "Not quite: A nonsense substitution creates a stop codon and a shorter protein, but the variant has the same length as the reference."
+        "text": "A silent substitution lowered the stability of the enzyme's mRNA, so each finished enzyme molecule works more slowly.",
+        "rationale": "Not quite: mRNA stability affects how much enzyme is made, not the catalytic rate of a finished molecule, whose amino acid sequence is unchanged by a silent substitution."
       },
       {
         "key": "D",
@@ -220,7 +220,7 @@
     "id": "biology-6.4-q08",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "In a cell-free system, an antibiotic leaves ribosomes holding a dipeptide attached to a tRNA in the A site at the second codon, and no longer chains form. Which step does the antibiotic most likely block?",
+    "stem": "In a cell-free translation system, an antibiotic causes ribosomes to accumulate with a dipeptide attached to the tRNA in the A site while the second codon of the mRNA is still in the A site, and no longer polypeptides form. Which step does the antibiotic most likely block?",
     "options": [
       {
         "key": "A",
@@ -229,18 +229,18 @@
       },
       {
         "key": "B",
-        "text": "Formation of the peptide bond between the first and second amino acids.",
-        "rationale": "Not quite: The dipeptide already exists, so peptide bond formation has occurred."
+        "text": "Formation of the second peptide bond, which joins the dipeptide to a third amino acid.",
+        "rationale": "Not quite: A third aminoacyl-tRNA has not been delivered, because the A site is still occupied by the dipeptidyl-tRNA; a block at this step would leave the dipeptidyl-tRNA in the P site with a new tRNA in the A site."
       },
       {
         "key": "C",
-        "text": "Translocation of the ribosome along the mRNA by one codon.",
+        "text": "Translocation of the ribosome by three nucleotides toward the 3' end of the message.",
         "rationale": "Correct: Without translocation, the dipeptidyl-tRNA stays in the A site, the third codon is not positioned for a new aminoacyl-tRNA, and no third residue is added."
       },
       {
         "key": "D",
-        "text": "Recognition of the start codon by the initiator tRNA.",
-        "rationale": "Not quite: Initiation must have succeeded for the ribosome to have made a dipeptide."
+        "text": "Binding of the third aminoacyl-tRNA to the A site.",
+        "rationale": "Not quite: If this binding were blocked, the dipeptidyl-tRNA would already have moved to the P site; here it remains in the A site, so the block lies before this step."
       }
     ],
     "answer": "C",
@@ -309,7 +309,7 @@
     "id": "biology-6.4-q10",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "A single-nucleotide change converts GAA to GAG in a gene, and the protein’s amino acid sequence and activity are identical to the original. A second variant changes TGG to TGA on the coding strand at another position and produces only a short protein fragment. (a) GAA and GAG both specify glutamate. Explain how the first change can leave the amino acid sequence unchanged. (b) Identify the type of mutation in the second variant and explain why it yields a short fragment. (c) A third variant changes GAA to GAC, which specifies aspartate instead of glutamate. Predict whether this change is as likely as the first to preserve protein function, and justify your prediction. (d) Explain one reason two substitutions can have different effects on the protein.",
+    "stem": "A single-nucleotide change converts GAA to GAG in a gene, and the protein’s amino acid sequence and activity are identical to the original. A second variant changes TGG to TGA on the coding strand at another position and produces only a short protein fragment. (a) Explain how the first change can leave the amino acid sequence unchanged. (b) Identify the type of mutation in the second variant and explain why it yields a short fragment. (c) A third variant changes GAA to GAC, which specifies aspartate instead of glutamate. Predict whether this change is as likely as the first to preserve protein function, and justify your prediction. (d) Explain one reason two substitutions can have different effects on the protein.",
     "rubric": [
       {
         "points": 1,
@@ -319,7 +319,7 @@
             "More than one codon specifies glutamate, so GAA and GAG give the same residue."
           ],
           "unacceptable": [
-            "GAA and GAG encode different amino acids because their last bases differ."
+            "The change affected only the DNA, so the mRNA and the protein were not changed."
           ]
         }
       },
@@ -331,7 +331,7 @@
             "TGA is read as UGA, a stop codon, so release factors end translation before the full protein is made."
           ],
           "unacceptable": [
-            "TGA codes for a different amino acid, so a full-length protein forms with one changed residue."
+            "It is a missense mutation, because one nucleotide changed and the codon now specifies a different amino acid."
           ]
         }
       },
