@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Correct: Applying L’Hospital gives $G(x)/1=1/e^{x}$, which tends to 0 as $x$ increases without bound."
+        "rationale": "Correct: By L’Hospital’s rule, $\\lim_{x\\to\\infty}x/e^x=\\lim_{x\\to\\infty}1/e^x=0$."
       },
       {
         "key": "C",
@@ -310,65 +310,39 @@
       {
         "part": "a",
         "points": 1,
-        "criterion": "(a) Uses $\\sin x=x-x^3/6+O(x^5)$ near zero.",
+        "criterion": "Uses $\\sin x=x-x^3/6+O(x^5)$ near zero.",
         "scoringNotes": {
           "acceptable": [
-            "Near zero, the expansion begins $\\sin x=x-x^3/6+O(x^5)$."
+            "The Maclaurin series begins $x-x^3/6+O(x^5)$."
           ],
           "unacceptable": [
-            "Using the cubic coefficient as positive gives $\\sin x=x+x^3/6+O(x^5)$."
+            "The cubic term in the sine series is $+x^3/6$."
           ]
         }
       },
       {
         "part": "a",
         "points": 1,
-        "criterion": "(a) Subtracts $x$ and divides by $x^3$ to obtain $-1/6+O(x^2)$.",
+        "criterion": "Subtracts $x$ and divides by $x^3$ to find the limit $-1/6$.",
         "scoringNotes": {
           "acceptable": [
-            "Subtracting $x$ leaves $-x^3/6+O(x^5)$, and division by $x^3$ gives $-1/6+O(x^2)$."
+            "After subtracting $x$, the numerator is $-x^3/6+O(x^5)$, so the quotient tends to $-1/6$."
           ],
           "unacceptable": [
-            "Keeping the linear term after subtracting $x$ produces a quotient that diverges near zero."
-          ]
-        }
-      },
-      {
-        "part": "a",
-        "points": 1,
-        "criterion": "(a) Evaluates the limiting correction as $-1/6$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The remaining $O(x^2)$ term tends to zero, so the limit is $-1/6$."
-          ],
-          "unacceptable": [
-            "For the third quotient, changing the sign from differentiating $-\\sin x$ gives $\\cos x/6$."
+            "After subtracting $x$, the numerator still contains a linear term."
           ]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "Evaluates the limit as $-1/6$.",
+        "criterion": "Interprets the negative correction as the sensor response lying below its linear reference for small positive $x$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, the last quotient is $-\\cos(0)/6=-1/6$."
+            "For small positive input, the measured sine response is slightly below the linear reference value."
           ],
           "unacceptable": [
-            "The final value is $1/6$ after changing the sign of the third derivative."
-          ]
-        }
-      },
-      {
-        "part": "b",
-        "points": 1,
-        "criterion": "Interprets the negative limit as a negative normalized correction near the reference input.",
-        "scoringNotes": {
-          "acceptable": [
-            "For small positive $x$, the residual $\\sin x-x$ is approximately $-x^{3}/6$, so the sine response lies slightly below its linear reference."
-          ],
-          "unacceptable": [
-            "The correction approaches a positive value near the reference input."
+            "A negative correction means the response is slightly above the linear reference."
           ]
         }
       }

@@ -363,17 +363,17 @@
     "id": "calculus-bc-4.5-q11",
     "topicId": "4.5",
     "kind": "frq",
-    "stem": "A spherical weather balloon has radius $r(t)=1+0.2e^{-t^2}$ meters for $0\\le t\\le2$ minutes, and volume $V=\\frac43\\pi r^3$. (a) Find the average radius change per minute from $t=0$ to $t=1$ and the radius at $t=1$, each to three decimal places. (b) Differentiate the volume equation and solve for $dr/dt$ in terms of $dV/dt$ and $r$. (c) Use a centered numerical derivative at $t=1$ to find $dr/dt$ and $dV/dt$, both to three decimal places. (d) State whether radius and volume are increasing or decreasing and give units for both rates.",
+    "stem": "A spherical weather balloon has radius $r(t)=1+0.2e^{-t^2}$ meters for $0\\le t\\le2$ minutes, and volume $V=\\frac43\\pi r^3$. (a) Find the average radius change per minute from $t=0$ to $t=1$ and the radius at $t=1$, each to three decimal places. (b) Differentiate the volume equation and solve for $dr/dt$ in terms of $dV/dt$ and $r$. (c) Use the centered difference with $h=0.05$ at $t=1$, namely $[r(1.05)-r(0.95)]/0.10$ to find $dr/dt$ and $dV/dt$, both to three decimal places. (d) State whether radius and volume are increasing or decreasing and give units for both rates.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds the average radius change from 0 to 1 minute as approximately 0.074 m/min.",
+        "criterion": "(a) Finds the average radius change as $(r(1)-r(0))/1\\approx-0.126$ m/min.",
         "scoringNotes": {
           "acceptable": [
-            "The radius changes from 1.200 m to about 1.074 m, so its average rate is $(1.074-1.200)/1\\approx-0.126$ m/min."
+            "The change is $(1.074-1.200)/1\\approx-0.126$ m/min."
           ],
           "unacceptable": [
-            "“At one minute, the average rate equals the radius $1.074$ divided by one minute.”"
+            "The average change is $1.074/1=1.074$ m/min."
           ]
         }
       },
@@ -382,94 +382,94 @@
         "criterion": "(a) Finds $r(1)\\approx1.074$ m.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting one minute gives $1+0.2e^{-1}\\approx1.074$ m."
+            "Substitution gives $1+0.2e^{-1}\\approx1.074$ m."
           ],
           "unacceptable": [
-            "Using a positive exponent gives $r(1)=1+0.2e\\approx1.544$ m."
+            "The value at one minute is $1+0.2e\\approx1.544$ m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Differentiates volume to obtain $dV/dt=4\\pi r^{2}(dr/dt)$.",
+        "criterion": "(b) Differentiates $V=\\frac43\\pi r^3$ to obtain $dV/dt=4\\pi r^2(dr/dt)$.",
         "scoringNotes": {
           "acceptable": [
-            "Applying the chain rule to $V=\\frac43\\pi r^{3}$ gives $dV/dt=4\\pi r^{2}(dr/dt)$."
+            "The chain rule gives $dV/dt=4\\pi r^2(dr/dt)$."
           ],
           "unacceptable": [
-            "Differentiating the volume formula gives $3r^{2}$ but omits the radius-rate factor."
+            "Differentiation gives $dV/dt=\\frac43\\pi(3r^2)$ without a radius-rate factor."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Solves for $dr/dt=(dV/dt)/(4\\pi r^{2})$.",
+        "criterion": "(b) Solves for $dr/dt=(dV/dt)/(4\\pi r^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing $dV/dt=4\\pi r^{2}(dr/dt)$ by $4\\pi r^{2}$ isolates the radius rate."
+            "Dividing by $4\\pi r^2$ isolates the radius rate."
           ],
           "unacceptable": [
-            "The radius rate is $(dV/dt)(4\\pi r^{2})$."
+            "The radius rate is $(dV/dt)(4\\pi r^2)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $dr/dt\\approx-0.147$ m/min at $t=1$.",
+        "criterion": "(c) Uses the specified centered difference to find $dr/dt\\approx-0.147$ m/min.",
         "scoringNotes": {
           "acceptable": [
-            "The centered estimate $[r(1.05)-r(0.95)]/0.10$ is about $-0.147$ m/min."
+            "The centered quotient $[r(1.05)-r(0.95)]/0.10$ is about $-0.147$ m/min."
           ],
           "unacceptable": [
-            "Using the forward difference $[r(1.05)-r(1)]/0.05$ gives a less negative estimate than the centered rate."
+            "The quotient $[r(1.05)-r(1)]/0.05$ is used."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $dV/dt\\approx-2.131$ m$^{3}$/min at $t=1$.",
+        "criterion": "(c) Finds $dV/dt\\approx-2.131$ m$^3$/min at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $r(1)\\approx1.074$ m and $r'(1)\\approx-0.147$ m/min gives $4\\pi r^{2}r'\\approx-2.131$ m$^{3}$/min."
+            "Using $r(1)\\approx1.074$ and $r'(1)\\approx-0.147$ gives $4\\pi r^2r'\\approx-2.131$."
           ],
           "unacceptable": [
-            "Multiplying the positive radius by the negative rate but dropping the negative sign gives $2.131$ m$^{3}$/min."
+            "Substitution gives a volume rate of $2.131$ m$^3$/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies the radius as decreasing, so the balloon is contracting.",
+        "criterion": "(d) States the radius is decreasing near $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Its radius is shrinking by about $0.147$ meter per minute at this instant."
+            "The radius rate is negative, so the balloon is contracting near one minute."
           ],
           "unacceptable": [
-            "A negative radius rate means the balloon is expanding at that time."
+            "The radius rate is negative, so the radius is increasing."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies the volume as decreasing.",
+        "criterion": "(d) States the volume is decreasing near $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The negative volume rate means the balloon encloses less space as time passes near one minute."
+            "The negative volume rate means the enclosed volume is shrinking."
           ],
           "unacceptable": [
-            "A negative volume rate means the balloon encloses more space each minute."
+            "The volume rate is negative while the balloon volume is growing."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives rate units of m/min for radius and m$^{3}$/min for volume.",
+        "criterion": "(d) Gives units of m/min for radius rate and m$^3$/min for volume rate.",
         "scoringNotes": {
           "acceptable": [
-            "The radius changes in meters per minute, while volume changes in cubic meters per minute."
+            "Radius rate uses meters per minute; volume rate uses cubic meters per minute."
           ],
           "unacceptable": [
-            "Both radius and volume rates are measured in meters per minute."
+            "Both rates have units of m$^3$/min."
           ]
         }
       }
@@ -482,7 +482,7 @@
     "id": "calculus-bc-4.5-q12",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "A weather balloon’s measured radii appear in the stimulus. Using a centered difference with the two measurements immediately surrounding $t=0.8$ minute, what is the balloon’s volume rate at that time, to the nearest thousandth of a cubic meter per minute?",
+    "stem": "A hot-air balloon’s measured radii appear in the stimulus. Using a centered difference with the two measurements immediately surrounding $t=0.8$ minute, what is the balloon’s volume rate at that time, to the nearest thousandth of a cubic meter per minute?",
     "options": [
       {
         "key": "A",
