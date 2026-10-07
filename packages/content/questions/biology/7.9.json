@@ -3,30 +3,30 @@
     "id": "biology-7.9-q01",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A tree shows M and N joining at a more recent branch point than either joins P. Which pair shares the most recent common ancestor?",
+    "stem": "A rooted tree is written in nested form as (outgroup,(P,(M,N))), where each pair of parentheses marks a clade. Which statement about the relationships among M, N, and P is best supported?",
     "options": [
       {
         "key": "A",
-        "text": "M and P.",
-        "rationale": "Not quite: M and P share an older branch point than M and N."
+        "text": "M and N share a more recent common ancestor with each other than either does with P.",
+        "rationale": "Correct: The pair (M,N) is a clade nested inside the group that also contains P, so M and N share the most recent node."
       },
       {
         "key": "B",
-        "text": "N and P.",
-        "rationale": "Not quite: N and P share an older branch point than N and M."
+        "text": "P is the closest relative of M, because P is listed first in the notation.",
+        "rationale": "Not quite: Order within parentheses does not show relatedness; only the nesting of clades does."
       },
       {
         "key": "C",
-        "text": "All equally related.",
-        "rationale": "Not quite: The tree’s different branch points indicate different recency of common ancestry."
+        "text": "P and the outgroup form a group that is separate from M and N.",
+        "rationale": "Not quite: The outgroup branches off first and is not nested with P, so P and the outgroup are not a clade."
       },
       {
         "key": "D",
-        "text": "M and N.",
-        "rationale": "Correct: A more recent shared branch point indicates a more recent common ancestor."
+        "text": "M, N, and P are equally related to one another, because the three descend from one ancestor.",
+        "rationale": "Not quite: M and N form a clade within the larger group, so P is less closely related to them than they are to each other."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated"
   },
@@ -34,30 +34,30 @@
     "id": "biology-7.9-q02",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A derived trait appears in A, B, C but not outgroup D. What can it help identify?",
+    "stem": "Four taxa are scored for two traits. Trait X is present in A, B, and C, and trait Y is present in A and B. Taxon D has neither trait and is used as the outgroup. In nested notation, each pair of parentheses marks a clade. Which rooted tree is best supported by these data?",
     "options": [
       {
         "key": "A",
-        "text": "A clade containing A, B, and C.",
-        "rationale": "Correct: A shared derived character marks a lineage inherited by the grouped taxa."
+        "text": "(D,(A,(B,C)))",
+        "rationale": "Not quite: B and C are grouped, but A also has trait X; only A and B share trait Y, so A and B are the pair."
       },
       {
         "key": "B",
-        "text": "A group containing only D.",
-        "rationale": "Not quite: The derived character is absent from D and shared by A, B, and C."
+        "text": "(D,(C,(A,B)))",
+        "rationale": "Correct: Trait X unites A, B, and C, and trait Y further unites A and B as a nested clade."
       },
       {
         "key": "C",
-        "text": "Which species is most fit.",
-        "rationale": "Not quite: A shared derived trait informs relatedness, not fitness."
+        "text": "((A,B),(C,D))",
+        "rationale": "Not quite: This pairs C with D, but D lacks trait X, which C shares with A and B."
       },
       {
         "key": "D",
-        "text": "The exact age of each species.",
-        "rationale": "Not quite: A character distribution alone does not date species."
+        "text": "(D,((A,C),B))",
+        "rationale": "Not quite: This pairs A with C, but trait Y is shared by A and B and not by C."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated"
   },
@@ -65,30 +65,30 @@
     "id": "biology-7.9-q03",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "Why use both DNA and skeletal data to infer a tree?",
+    "stem": "A tree based on DNA sequences groups birds X and Y as closest relatives, but X and Z share one skeletal character that Y lacks. Which next step would best evaluate this disagreement?",
     "options": [
       {
         "key": "A",
-        "text": "Every trait must give the same tree.",
-        "rationale": "Not quite: Evolutionary data can conflict; multiple characters help test relationships."
+        "text": "Score several additional independent characters, then identify which grouping most of them indicate.",
+        "rationale": "Correct: Independent characters can test whether the DNA tree or the skeletal character reflects ancestry, including cases of convergence."
       },
       {
         "key": "B",
-        "text": "Independent data improve the inferred tree.",
-        "rationale": "Correct: Molecular and morphological characters provide complementary evidence."
+        "text": "Repeat the DNA sequencing of X and Y several times, then keep the grouping if the sequences match.",
+        "rationale": "Not quite: Repeating the sequencing checks the accuracy of the DNA data but does not test whether the skeletal character reflects a different ancestry, such as through convergence."
       },
       {
         "key": "C",
-        "text": "Skeletal traits determine DNA.",
-        "rationale": "Not quite: Morphology does not directly determine nucleotide sequences."
+        "text": "Count the skeletal differences between X and Y and between X and Z, then group by overall similarity.",
+        "rationale": "Not quite: Overall similarity can reflect convergence or shared ancestral traits, and it uses the same skeletal data that created the conflict rather than independent evidence."
       },
       {
         "key": "D",
-        "text": "DNA proves a species is alive.",
-        "rationale": "Not quite: Sequence data do not establish whether a taxon is currently living."
+        "text": "Move Z next to X in the tree, then check that the new tree still matches the skeletal character.",
+        "rationale": "Not quite: Redrawing the tree to fit one character and then checking it against that same character is circular; the grouping must be evaluated against independent evidence."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated"
   },
@@ -96,58 +96,27 @@
     "id": "biology-7.9-q04",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "What does a phylogenetic branch point represent?",
+    "stem": "A tree maps a shared derived scale pattern to the branch leading to species K and L; species M branches earlier. Which inference about K and L is best supported?",
     "options": [
       {
         "key": "A",
-        "text": "A branch point shows one living species turning into another living species.",
-        "rationale": "Not quite: Branch points represent inferred shared ancestors rather than direct transformation between modern species."
+        "text": "K evolved directly from the modern species L, which shares the scale pattern.",
+        "rationale": "Not quite: A shared derived trait supports a common ancestral lineage, not descent of one living species from another."
       },
       {
         "key": "B",
-        "text": "A branch point means every descendant receives the same mutation.",
-        "rationale": "Not quite: Descendants inherit variation, and a branch point does not imply one shared new mutation."
+        "text": "The scale pattern was inherited from the common ancestor of K and L.",
+        "rationale": "Correct: A derived character mapped to the branch leading to K and L was present in their common ancestor and passed to both."
       },
       {
         "key": "C",
-        "text": "A branch point ranks descendant species by complexity.",
-        "rationale": "Not quite: Branching order represents relationships, not a ladder of complexity."
+        "text": "M is less evolved than K and L because its lineage branches earlier.",
+        "rationale": "Not quite: Branching order does not rank lineages; M has also been evolving since the split."
       },
       {
         "key": "D",
-        "text": "A branch point represents a hypothesized common ancestor.",
-        "rationale": "Correct: The node marks the lineage from which the descendant branches diverged."
-      }
-    ],
-    "answer": "D",
-    "difficulty": 2,
-    "source": "generated"
-  },
-  {
-    "id": "biology-7.9-q05",
-    "topicId": "7.9",
-    "kind": "mcq",
-    "stem": "Taxa share several derived traits. What is a useful next step?",
-    "options": [
-      {
-        "key": "A",
-        "text": "Rank taxa as more advanced.",
-        "rationale": "Not quite: Derived-trait counts do not rank taxa as more advanced."
-      },
-      {
-        "key": "B",
-        "text": "Use other evidence to infer a clade.",
-        "rationale": "Correct: Multiple characters provide stronger support for a clade than one pattern alone."
-      },
-      {
-        "key": "C",
-        "text": "Assume all traits are ancestral.",
-        "rationale": "Not quite: A shared derived character is new within the relevant clade."
-      },
-      {
-        "key": "D",
-        "text": "Ignore molecular evidence.",
-        "rationale": "Not quite: Molecular data can test competing tree hypotheses."
+        "text": "The scale pattern passed to K and L from the lineage of M.",
+        "rationale": "Not quite: M branched earlier and is not an ancestor; the pattern arose on the branch leading to K and L."
       }
     ],
     "answer": "B",
@@ -155,33 +124,64 @@
     "source": "generated"
   },
   {
-    "id": "biology-7.9-q06",
+    "id": "biology-7.9-q05",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "Branches rotate around a node while all connections remain the same. What feature of the represented evolutionary relationships changes?",
+    "stem": "A first tree groups three fossil taxa using one shared jaw character. Which new evidence would provide the strongest independent test of that grouping?",
     "options": [
       {
         "key": "A",
-        "text": "Rotating branches around a node changes the inferred ancestors.",
-        "rationale": "Not quite: Rotating branches without changing connections preserves the same ancestry relationships."
+        "text": "Measure the jaw character in additional specimens of each taxon.",
+        "rationale": "Not quite: More specimens improve confidence in that trait but do not provide an independent character."
       },
       {
         "key": "B",
-        "text": "Rotating branches makes the taxa more closely related.",
-        "rationale": "Not quite: Relatedness depends on shared nodes, which remain unchanged during rotation."
+        "text": "Rank the taxa by how complex their jaw structures appear to be.",
+        "rationale": "Not quite: Perceived complexity does not establish branching relationships."
       },
       {
         "key": "C",
-        "text": "The represented relationships remain unchanged after rotation.",
-        "rationale": "Correct: Branch rotation changes the drawing layout but not the branching connections."
+        "text": "Order the taxa by geologic age and place the oldest at the base of the group.",
+        "rationale": "Not quite: A fossil's age does not show its branching position, and a fossil taxon is not necessarily an ancestor of the others."
       },
       {
         "key": "D",
-        "text": "Rotating branches doubles the mutations assigned to the taxa.",
-        "rationale": "Not quite: A visual rotation does not change the evolutionary events represented."
+        "text": "Score additional skeletal characters from other regions of the body.",
+        "rationale": "Correct: Independent characters can support or challenge the grouping without relying on the original jaw trait."
       }
     ],
-    "answer": "C",
+    "answer": "D",
+    "difficulty": 2,
+    "source": "generated"
+  },
+  {
+    "id": "biology-7.9-q06",
+    "topicId": "7.9",
+    "kind": "mcq",
+    "stem": "An illustrator swaps the left-right positions of two branches that meet at the same node on a cladogram. Which feature of the tree changes?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The identity of the taxa sharing that node.",
+        "rationale": "Not quite: Rotating branches around a node keeps the same descendants connected to it."
+      },
+      {
+        "key": "B",
+        "text": "The visual layout of the tree.",
+        "rationale": "Correct: The drawing changes, while the node connections and inferred relationships remain the same."
+      },
+      {
+        "key": "C",
+        "text": "The inferred sequence of branching events.",
+        "rationale": "Not quite: Branch rotation changes layout rather than the order of divergences."
+      },
+      {
+        "key": "D",
+        "text": "The number of evolutionary changes on each branch.",
+        "rationale": "Not quite: Repositioning branches does not add or remove character changes."
+      }
+    ],
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -189,30 +189,30 @@
     "id": "biology-7.9-q07",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A DNA tree conflicts with one anatomical trait. What is a sound response?",
+    "stem": "A phylogenetic tree built from DNA sequences of many genes conflicts with one anatomical character, but several other anatomical traits support the molecular grouping. Which interpretation best accounts for the conflict?",
     "options": [
       {
         "key": "A",
-        "text": "Check more traits and consider convergence.",
-        "rationale": "Correct: Additional characters and convergent evolution help evaluate relationships."
+        "text": "The conflicting trait is a shared derived character, supporting the grouping found from the DNA sequences.",
+        "rationale": "Not quite: A derived trait shared only by the conflicting taxa would support their grouping, contrary to the other anatomical traits and molecular tree described."
       },
       {
         "key": "B",
-        "text": "Choose the most familiar tree.",
-        "rationale": "Not quite: Familiarity is not evidence of evolutionary relationships."
+        "text": "The trait evolved independently in separate lineages, so it need not mark their closest ancestry.",
+        "rationale": "Correct: Convergent evolution can produce a similar anatomical feature in lineages whose relationships are better represented by many gene sequences and other traits."
       },
       {
         "key": "C",
-        "text": "One trait always outweighs sequence data.",
-        "rationale": "Not quite: No character type is automatically decisive in every case."
+        "text": "The trait is ancestral for the entire group, so it provides no evidence about relationships within that group.",
+        "rationale": "Not quite: A trait ancestral to the entire group cannot by itself explain the particular conflicting grouping."
       },
       {
         "key": "D",
-        "text": "Evolution did not occur.",
-        "rationale": "Not quite: Uncertainty in a tree does not reject evolution."
+        "text": "The anatomical trait should outweigh the molecular tree because visible structures change less than DNA.",
+        "rationale": "Not quite: Anatomical traits can evolve convergently; agreement among many genes and several other traits is stronger evidence than one conflicting character."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated"
   },
@@ -220,30 +220,30 @@
     "id": "biology-7.9-q08",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A group includes an ancestor and every descendant of that ancestor. What taxonomic grouping does the group form?",
+    "stem": "A rooted tree is written (D,((A,B),C)), where each pair of parentheses marks a clade. What is the smallest clade that contains both A and C?",
     "options": [
       {
         "key": "A",
-        "text": "A grade.",
-        "rationale": "Not quite: A grade can group by similarity while excluding some descendants of an ancestor."
+        "text": "A, B, and C",
+        "rationale": "Correct: The smallest clade with A and C is ((A,B),C), which also contains B."
       },
       {
         "key": "B",
-        "text": "A population.",
-        "rationale": "Not quite: A population is a local group of one species, not a multi-lineage clade."
+        "text": "A and C",
+        "rationale": "Not quite: A and C are not a clade on their own; B is nested with A and must be included."
       },
       {
         "key": "C",
-        "text": "A clade.",
-        "rationale": "Correct: A clade is a common ancestor together with all descendants."
+        "text": "A, B, C, and D",
+        "rationale": "Not quite: This is the whole tree; a smaller clade, ((A,B),C), already contains A and C."
       },
       {
         "key": "D",
-        "text": "An outgroup.",
-        "rationale": "Not quite: An outgroup lies outside the focal clade."
+        "text": "B and C",
+        "rationale": "Not quite: B and C are not sister taxa; B is paired with A, and this set omits A."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated"
   },
@@ -251,53 +251,53 @@
     "id": "biology-7.9-q09",
     "topicId": "7.9",
     "kind": "frq",
-    "stem": "A cladogram groups species A and B at a recent node and marks a shared derived trait on the branch leading to both. The branch tips can be rotated around a node without changing their connections. (a) Explain what the node represents. (b) Explain how the shared derived trait supports grouping A and B. (c) Apply the tree shown: which tips belong in the clade descended from the marked ancestor? (d) Explain why rotating branches around a node does not change the tree topology.",
+    "stem": "Researchers build a rooted phylogeny of four island lizard populations (A through D) from DNA sequences, using D as the outgroup. Percent sequence differences between populations are A-B 1.2, A-C 3.4, B-C 3.1, A-D 6.8, B-D 6.5, and C-D 6.9. A derived scale trait is shared by A and B. Researchers redraw the tree by rotating branches around a node. (a) Use the sequence differences to identify the sister taxa and justify your choice. (b) Explain what the shared derived scale trait suggests about their history. (c) If the trait is also found in D, give one evolutionary explanation for that distribution. (d) Explain why the branch rotation does or does not change the inferred relationships.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies node as hypothesized common ancestor.",
+        "criterion": "(a) Identifies A and B as sister taxa and justifies with their smallest sequence difference (1.2%), which indicates the most recent common ancestor.",
         "scoringNotes": {
           "acceptable": [
-            "The node represents a hypothesized common ancestor of A and B."
+            "A and B differ by only 1.2%, the smallest difference, so they share the most recent ancestor."
           ],
           "unacceptable": [
-            "Tip A is an ancestor of tip B because A appears closer to the root in the drawing."
+            "A and C are sister taxa because C is the next closest to A."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Explains shared derived trait supports grouping A and B.",
+        "criterion": "(b) Explains the shared derived trait may have been inherited from the common ancestor of A and B.",
         "scoringNotes": {
           "acceptable": [
-            "Shared derived traits support grouping taxa that inherited them from a common ancestor."
+            "Their common ancestor could have had the scale trait and passed it to both descendant populations."
           ],
           "unacceptable": [
-            "The shared trait must have evolved separately in A and B, so it cannot indicate common ancestry."
+            "The trait proves A directly descended from the living population B."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Defines clade as ancestor and all descendants.",
+        "criterion": "(c) Gives convergence or an evolutionary reversal as an explanation for the trait in D.",
         "scoringNotes": {
           "acceptable": [
-            "A clade is a common ancestor together with all descendants."
+            "The similar scale pattern could have evolved independently in D."
           ],
           "unacceptable": [
-            "A clade includes only living species because extinct ancestors are excluded from the group."
+            "D must be part of the A-B clade because one trait matches."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States rotation preserving connections does not change topology.",
+        "criterion": "(d) Explains rotating branches changes the drawing but preserves node connections and topology.",
         "scoringNotes": {
           "acceptable": [
-            "Swapping branches around a node leaves the same taxa connected to the same ancestor."
+            "The tips move on the page, but the same taxa remain connected at each branching point."
           ],
           "unacceptable": [
-            "Rotating branches changes the relationships because the left-to-right order shows relatedness."
+            "A branch on the left is more closely related than one on the right."
           ]
         }
       }
@@ -309,53 +309,53 @@
     "id": "biology-7.9-q10",
     "topicId": "7.9",
     "kind": "frq",
-    "stem": "A DNA-based tree and a morphology-based tree show different relationships among several reptile species. Researchers can collect additional genes and anatomical characters from more individuals. (a) Describe what DNA evidence and morphological evidence compare. (b) Explain one reason the two trees may conflict. (c) Propose an additional data set that could test the competing trees. (d) Explain how combining independent evidence can refine a relationship hypothesis.",
+    "stem": "Two evolutionary trees of reptile species disagree. A tree built from DNA sequences groups species P with species Q. A tree built from anatomical traits groups P with species R, based on body armor and limb proportions; P and R live in similar desert habitats, while Q lives in a forest. (a) Explain how the anatomical tree could group P with R even if P and Q are the closest relatives. (b) Explain one limitation of the DNA tree that could place P incorrectly. (c) Propose a data collection that could compare the competing hypotheses. (d) Predict how confidence in the P-Q grouping would change if several new independent characters also grouped P with Q, and justify the prediction.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States DNA compares sequences and morphology compares traits.",
+        "criterion": "(a) Explains that similar habitats can favor similar traits in unrelated lineages (convergence), so shared armor and limbs may not reflect close ancestry.",
         "scoringNotes": {
           "acceptable": [
-            "Sequence data compare inherited bases, while anatomical data compare structures."
+            "Living in similar deserts could have led P and R to evolve similar armor independently, even though P is closer to Q."
           ],
           "unacceptable": [
-            "Morphology compares DNA letters, while sequencing compares visible structures."
+            "P and R must be closest relatives because they share the same body armor."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives convergence, limited characters, or sampling as possible reason.",
+        "criterion": "(b) Gives one limitation of the DNA tree, such as few genes sampled, few individuals, or sequence errors.",
         "scoringNotes": {
           "acceptable": [
-            "Similar anatomy can evolve independently, and a small sample of traits may mislead."
+            "If only one short gene was sequenced, it may not reflect the full ancestry of P."
           ],
           "unacceptable": [
-            "Anatomical similarity proves common ancestry because convergence cannot occur."
+            "The DNA tree must be correct because molecules cannot evolve convergently."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Proposes additional independent characters or genes.",
+        "criterion": "(c) Proposes additional independent characters or genes from P, Q, and R.",
         "scoringNotes": {
           "acceptable": [
-            "Comparing more genes or anatomical features could help resolve the disagreement."
+            "Sequence several independent genes and score more anatomical characters in P, Q, and R to see which grouping they support."
           ],
           "unacceptable": [
-            "One gene always gives the true tree because adding genes only introduces noise."
+            "Sequence the same gene again in the same individuals of P, Q, and R."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains multiple evidence can refine a relationship hypothesis.",
+        "criterion": "(d) Predicts increased confidence in the P-Q grouping because independent evidence agrees.",
         "scoringNotes": {
           "acceptable": [
-            "If DNA and anatomy agree, the proposed branching pattern is better supported."
+            "Confidence would increase because several independent characters now support the same grouping."
           ],
           "unacceptable": [
-            "If two methods disagree, neither can add evidence about evolutionary relationships."
+            "Confidence would stay the same because the first DNA tree already proved the relationship."
           ]
         }
       }
