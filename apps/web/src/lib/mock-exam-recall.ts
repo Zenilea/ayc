@@ -16,12 +16,13 @@ const RECALL_CLOSINGS = [
   /^(?:which|what)\b[^.?]*\brefers?\s+to\?$/i,
 ];
 
-function closingSentence(stem: string): string {
-  const sentences = stem.trim().split(/(?<=[.?!])\s+/);
-  return sentences[sentences.length - 1] ?? '';
-}
-
 export function isRecallStem(stem: string): boolean {
-  const closing = closingSentence(stem);
-  return RECALL_CLOSINGS.some((pattern) => pattern.test(closing));
+  // A vocabulary-recall clause can sit mid-stem ("... the structure. What is it called? Explain."),
+  // so inspect every sentence, not just the closing one.
+  return stem
+    .trim()
+    .split(/(?<=[.?!])\s+/)
+    .some((sentence) =>
+      RECALL_CLOSINGS.some((pattern) => pattern.test(sentence)),
+    );
 }

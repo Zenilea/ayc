@@ -9,6 +9,7 @@ describe('isRecallStem', () => {
     'What term describes the lowest stimulus intensity detected half the time?',
     'Which term describes salivation that occurs naturally when food appears, without prior conditioning?',
     'Across several decades, adults in a country earn higher average scores on the same standardized reasoning test. Which term names this population-level rise?',
+    'Consider this experimental result. What is that effect called? Explain the mechanism.',
   ])('flags recall stem: %s', (stem) => {
     expect(isRecallStem(stem)).toBe(true);
   });

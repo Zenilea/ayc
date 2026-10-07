@@ -85,6 +85,12 @@ same date gave 70 of 70 exactly (round 4), 69 of 70 (round 6) and 69 of 70 after
 rewrite, in which unacceptable examples were cut to only the wrong answer. CI cannot run it, because CI has no Google Cloud credentials, so it is run by
 hand after rubric or prompt changes.
 
+Last attempt 2026-10-07 (after the round 13 integration): the eval could not run. Vertex AI
+currently returns HTTP 403 "Request rejected in accordance with our terms of use and policies"
+for the project, so no fresh criterion-agreement score was recorded. The 2026-10-06 numbers
+above remain the last successful run. Do not treat any newer pass as the current state until the
+owner resolves the Vertex block and a fresh eval is run.
+
 ```sh
 AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
 ```
