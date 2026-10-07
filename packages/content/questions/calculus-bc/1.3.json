@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.3-q04",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "For every $x$ near 2, a function satisfies $7-0.1< f(x)<8+0.1$, while values continue to move between the lower and upper bounds. Which conclusion is justified as $x$ approaches 2?",
+    "stem": "For every $x$ sufficiently close to 2, a function satisfies $6.9<f(x)<8.1$. Which conclusion about $\\lim_{x\\to2}f(x)$ is justified by these bounds?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is 7 because the lower bound is closer to the input.",
-        "rationale": "Not quite: A lower bound alone does not determine the value approached."
+        "text": "The limit is 6.9.",
+        "rationale": "Not quite: The lower bound does not show that outputs approach 6.9."
       },
       {
         "key": "B",
-        "text": "The limit is 8 because the upper bound is larger.",
-        "rationale": "Not quite: The upper bound alone does not determine the value approached."
+        "text": "The limit is 8.1.",
+        "rationale": "Not quite: The upper bound does not show that outputs approach 8.1."
       },
       {
         "key": "C",
         "text": "The limit is 7.5, the midpoint of the bounds.",
-        "rationale": "Not quite: Being between bounds around 7 and 8 does not force the midpoint."
+        "rationale": "Not quite: Staying between 6.9 and 8.1 does not force outputs to approach their midpoint."
       },
       {
         "key": "D",
-        "text": "The given bounds do not force a single limiting value.",
-        "rationale": "Correct: The interval between these fixed bounds does not shrink to one value, so it does not determine a unique limit."
+        "text": "The bounds do not determine a single limiting value.",
+        "rationale": "Correct: The interval between the fixed bounds does not shrink as $x$ approaches 2, so these bounds alone do not force one limit."
       }
     ],
     "answer": "D",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.3-q08",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A signal continues to vary near $x=0$; values near 5 and near $-1$ both occur arbitrarily close to zero. Which conclusion describes its limiting behavior?",
+    "stem": "As $x$ approaches 0 from the left, a signal output approaches 5; as $x$ approaches 0 from the right, it approaches $-1$. Which equation describes the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "The outputs approach 5 from both sides.",
-        "rationale": "Not quite: The item gives separated side heights, so the outputs do not approach 5 from both sides."
+        "text": "$\\lim_{x\\to0}f(x)=5$",
+        "rationale": "Not quite: This uses the left-hand trend alone and does not account for the right-hand limit $-1$."
       },
       {
         "key": "B",
-        "text": "The outputs approach 5 from the left and 5 from the right, so the limit is 5.",
-        "rationale": "Not quite: The stem gives different one-sided heights, not a shared value of 5."
+        "text": "$\\lim_{x\\to0}f(x)=-1$",
+        "rationale": "Not quite: This uses the right-hand trend alone and does not account for the left-hand limit 5."
       },
       {
         "key": "C",
-        "text": "The left and right outputs approach different heights, so the two-sided limit does not exist.",
-        "rationale": "Correct: Since the one-sided limits are unequal, the two-sided limit does not exist."
+        "text": "$\\lim_{x\\to0}f(x)=2$",
+        "rationale": "Not quite: This averages the side heights, but neither side approaches 2."
       },
       {
         "key": "D",
-        "text": "The outputs approach 2 from both sides.",
-        "rationale": "Not quite: The stem gives no repeated crossings of 2; the issue is the mismatch between the side limits."
+        "text": "$\\lim_{x\\to0}f(x)=\\text{DNE}$",
+        "rationale": "Correct: The side limits are 5 and $-1$, so the two-sided limit does not exist."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,53 +259,53 @@
     "id": "calculus-bc-1.3-q09",
     "topicId": "1.3",
     "kind": "frq",
-    "stem": "A graph has branches approaching height $2$ from both sides of $x=1$, with a filled point at $(1,5)$. (a) What is the left-hand limit? (b) What is the right-hand limit, and what two-sided limit follows? (c) Is $f$ continuous at $1$? Justify your answer using the assigned value.",
+    "stem": "A graph has branches approaching height 2 from both sides of $x=1$, while its filled point is $(1,5)$. (a) Find the two-sided limit and explain how the branch behavior supports it. (b) Decide whether the graph is continuous at 1. (c) State what output should be assigned at 1 to make the graph continuous.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds the left-hand limit at 1 as 2.",
         "scoringNotes": {
           "acceptable": [
-            "From the left branch the outputs approach 2 as $x$ approaches 1."
+            "From the left, the branch approaches height 2."
           ],
           "unacceptable": [
-            "The calculation uses the right branch on the left and report 5."
+            "The solid point at $(1,5)$ gives the limit as 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds the right-hand limit at 1 as 2.",
+        "criterion": "Finds the right-hand limit at 1 as 2 and concludes the two-sided limit is 2.",
         "scoringNotes": {
           "acceptable": [
-            "The right branch also approaches 2."
+            "The right branch also approaches 2, so the common two-sided limit is 2."
           ],
           "unacceptable": [
-            "The calculation uses the left branch on the right and report 5."
+            "The shared two-sided limit is 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes that the two-sided limit is 2 because both one-sided limits equal 2.",
+        "criterion": "Concludes the graph is not continuous at 1 because its assigned value 5 differs from the limit 2.",
         "scoringNotes": {
           "acceptable": [
-            "Both side limits are 2, so the shared two-sided limit is 2."
+            "The nearby limit is 2 but the solid point assigns 5, so continuity fails."
           ],
           "unacceptable": [
-            "The calculation averages 2 and 2 but report 5."
+            "The graph is continuous because the branches share a limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the function is not continuous at 1 because its assigned value 5 differs from the limit 2.",
+        "criterion": "States that assigning output 2 at input 1 would make the graph continuous.",
         "scoringNotes": {
           "acceptable": [
-            "The limit is 2 but the assigned value is 5, so continuity fails."
+            "Replacing the solid point’s output with 2 would match the limit."
           ],
           "unacceptable": [
-            "The calculation shows change the limit to 5 because that is the assigned value."
+            "The assigned output at 1 is 5."
           ]
         }
       }
@@ -317,53 +317,53 @@
     "id": "calculus-bc-1.3-q10",
     "topicId": "1.3",
     "kind": "frq",
-    "stem": "A response is $R(x)=-1/(x-3)$ for $x\\ne3$. (a) Explain the denominator sign on each side of 3. (b) Find the left- and right-hand limits. (c) Explain whether a two-sided limit exists.",
+    "stem": "A response is $R(x)=-1/(x-3)$ for $x\\ne3$. (a) State the sign of $R(x)$ on each side of 3 and find both one-sided limits. (b) Determine whether the two-sided limit exists. (c) Explain why the behavior on the two sides leads to that conclusion.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds the left-hand limit at the target as $+\\infty$.",
+        "criterion": "States that $R(x)$ is positive for $x<3$ near 3 and negative for $x>3$ near 3.",
         "scoringNotes": {
           "acceptable": [
-            "On the left, the denominator approaches zero through positive values, so the quotient grows to $+\\infty$."
+            "For $x<3$, the denominator is negative and the numerator is negative; for $x>3$, the denominator is positive."
           ],
           "unacceptable": [
-            "The calculation reports $-\\infty$ on the left because I ignore the squared denominator."
+            "The denominator has the same sign on both sides, so the response has the same sign on both sides."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds the right-hand limit at the target as $+\\infty$.",
+        "criterion": "Finds $\\lim_{x\\to3^-}R(x)=+\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "On the right, the squared denominator is positive and approaches zero, so the quotient grows to $+\\infty$."
+            "The negative numerator is divided by a negative denominator approaching zero, so the left-hand values grow without bound positively."
           ],
           "unacceptable": [
-            "The calculation reports $-\\infty$ on the right from the sign of the unsquared difference."
+            "On the left, the denominator is negative, so the quotient approaches $-\\infty$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the two-sided limit is $+\\infty$ because both one-sided limits agree.",
+        "criterion": "Finds $\\lim_{x\\to3^+}R(x)=-\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "Both one-sided limits are $+\\infty$, so the two-sided limit is also $+\\infty$."
+            "On the right the denominator is positive and approaches zero, so the negative quotient decreases without bound."
           ],
           "unacceptable": [
-            "The calculation concludes the two-sided limit does not exist because the denominator is zero at the target."
+            "On the right, the denominator is positive, so the quotient approaches $+\\infty$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains the function is unbounded near the target and has no finite two-sided limit.",
+        "criterion": "Concludes that the two-sided limit does not exist because the one-sided limits differ.",
         "scoringNotes": {
           "acceptable": [
-            "The values grow without bound from both sides, so there is no finite limit."
+            "The left side grows to $+\\infty$ while the right side decreases to $-\\infty$, so there is no common two-sided limit."
           ],
           "unacceptable": [
-            "The calculation says the finite limit equals 0 because the denominator becomes small."
+            "Both sides approach $+\\infty$, so the two-sided limit is $+\\infty$."
           ]
         }
       }

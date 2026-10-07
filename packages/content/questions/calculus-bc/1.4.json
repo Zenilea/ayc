@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$7.84$",
-        "rationale": "Not quite: This uses the outer reading at 5.9 instead of the inputs nearest 6."
+        "text": "$7.95$",
+        "rationale": "Not quite: This uses only the closest reading from below and ignores the reading from above."
       },
       {
         "key": "B",
         "text": "$8.21$",
-        "rationale": "Not quite: This uses the outer reading at 6.1 instead of combining the closest readings on each side."
+        "rationale": "Not quite: This uses the outer reading at 6.1, which is farther from the target than the readings near 6."
       },
       {
         "key": "C",
         "text": "$8.00$",
-        "rationale": "Correct: The nearest readings are 7.95 and 8.06, whose midpoint is 8.005, approximately 8.00."
+        "rationale": "Correct: The closest readings, 7.95 and 8.06, bracket a value near 8; their midpoint is 8.005, about 8.00."
       },
       {
         "key": "D",
         "text": "$8.06$",
-        "rationale": "Not quite: This reports only the nearest value from above rather than using nearby readings from both sides."
+        "rationale": "Not quite: This reports only the closest reading from above rather than considering both sides."
       }
     ],
     "answer": "C",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.4-q02",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "A piecewise function has left-hand limit 8 and right-hand limit 9 at $x=4$. What jump size separates the two one-sided limits?",
+    "stem": "A pressure display shows limiting readings of 8 kPa from the left and 9 kPa from the right as the control input approaches 4. Which ordered pair gives the left-hand and right-hand limits, in kilopascals?",
     "options": [
       {
         "key": "A",
-        "text": "$0$",
-        "rationale": "Not quite: A jump is present because the two side limits differ."
+        "text": "$(8,8)$",
+        "rationale": "Not quite: This assigns the left-hand reading to both sides and misses the right-side value 9."
       },
       {
         "key": "B",
-        "text": "$1$",
-        "rationale": "Correct: The difference in one-sided heights is $9-8=1$."
+        "text": "$(8,9)$",
+        "rationale": "Correct: The left-side reading is 8 kPa and the right-side reading is 9 kPa, so the ordered pair is $(8,9)$."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Not quite: This reports the left-side height, not the distance between limits."
+        "text": "$(9,8)$",
+        "rationale": "Not quite: This reverses the order of the left- and right-hand readings."
       },
       {
         "key": "D",
-        "text": "$9$",
-        "rationale": "Not quite: This reports the right-side height, not the jump size."
+        "text": "$(8.5,8.5)$",
+        "rationale": "Not quite: This replaces both measured side trends with their average."
       }
     ],
     "answer": "B",
@@ -266,10 +266,10 @@
         "criterion": "Estimates $\\lim_{x\\to4}f(x)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The readings on each side get close to 6, so I estimate the limit as 6."
+            "The readings on both sides get close to 6, so I estimate the limit as 6."
           ],
           "unacceptable": [
-            "The limit is 4 because 4 is the input being approached."
+            "The estimated output limit is 4."
           ]
         }
       },
@@ -278,22 +278,22 @@
         "criterion": "Names $f(3.95)=5.94$ and $f(4.04)=6.08$ as the closest samples on opposite sides.",
         "scoringNotes": {
           "acceptable": [
-            "The two readings nearest 4 are 5.94 and 6.08, suggesting a value near 6."
+            "The closest input below 4 gives 5.94 and the closest input above 4 gives 6.08."
           ],
           "unacceptable": [
-            "The calculation uses the two nearest outputs 5.94 and 6.08 but report their midpoint as 7."
+            "The closest readings are 5.62 and 6.39."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that finitely many samples leave behavior at unsampled inputs unknown.",
+        "criterion": "Explains that four samples cannot establish behavior at every nearby input.",
         "scoringNotes": {
           "acceptable": [
-            "A value at an unmeasured input closer to 4 could depart from this pattern."
+            "There could be an unsampled input closer to 4 where the output behaves differently."
           ],
           "unacceptable": [
-            "Measurements on both sides prove every unmeasured nearby output is also near 6."
+            "The four samples establish the pattern at all nearby inputs."
           ]
         }
       }

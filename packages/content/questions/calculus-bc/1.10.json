@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.10-q04",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A sensor has readings on both sides of input 1 that approach 7. Which value should be assigned at input 1 to make the model continuous?",
+    "stem": "A display omits the output at input 1. Its readings are $6.8$ at 0.9, $6.98$ at 0.99, $7.02$ at 1.01, and $7.2$ at 1.1. Which replacement output is best supported for a continuous model at input 1?",
     "options": [
       {
         "key": "A",
-        "text": "$7$",
-        "rationale": "Correct: The nearby readings approach 7, so assigning 7 makes the function value equal the limit."
+        "text": "$7.00$",
+        "rationale": "Correct: The readings closest to input 1 lie on opposite sides and are 6.98 and 7.02, supporting a limiting output of 7.00."
       },
       {
         "key": "B",
-        "text": "$6.8$",
-        "rationale": "Not quite: This copies one reading from below the target instead of using the shared limiting value."
+        "text": "$6.80$",
+        "rationale": "Not quite: This copies the outer reading at 0.9 instead of using the trend of readings closest to input 1."
       },
       {
         "key": "C",
-        "text": "$1$",
-        "rationale": "Not quite: The input coordinate is not the output value approached by the sensor."
+        "text": "$7.20$",
+        "rationale": "Not quite: This copies the outer reading at 1.1, which is farther from the omitted input than the readings 6.98 and 7.02."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The nearby readings approach 7, so assigning 0 would not match the limit."
+        "text": "$1.00$",
+        "rationale": "Not quite: This uses the missing input as the output, while the nearby readings are around 7."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.10-q08",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A two-sided table of sensor readings gives values approaching 4 from below the target and 5 from above it. What is the two-sided limit?",
+    "stem": "A sensor model is $g(x)=4$ for inputs just below 2 and $g(x)=5$ for inputs just above 2. Which statement describes the two-sided limit at 2?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Not quite: The left-hand trend approaches 4, but the right-hand readings approach 5."
+        "text": "It equals 4 because the left-hand values approach 4.",
+        "rationale": "Not quite: A two-sided limit must also agree with the right-hand trend, which approaches 5."
       },
       {
         "key": "B",
-        "text": "$5$",
-        "rationale": "Not quite: The right-hand trend approaches 5, but the left-hand readings approach 4."
+        "text": "It equals 5 because the right-hand values approach 5.",
+        "rationale": "Not quite: A two-sided limit must also agree with the left-hand trend, which approaches 4."
       },
       {
         "key": "C",
-        "text": "$4.5$",
-        "rationale": "Not quite: Averaging unequal one-sided limits does not create a two-sided limit."
+        "text": "It equals 4.5, the mean of the two side limits.",
+        "rationale": "Not quite: Averaging unequal one-sided limits does not create a shared limit."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Correct: Since the left and right readings approach different values, no two-sided limit exists."
+        "text": "It does not exist because the side limits differ.",
+        "rationale": "Correct: The left-hand limit is 4 and the right-hand limit is 5, so no common two-sided limit exists."
       }
     ],
     "answer": "D",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-1.10-q09",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "A measurement table has readings approaching the same value from both sides of $x=2$. A technician applies the squeeze theorem using a lower and upper bound that approach 5. (a) What limit is forced for the measured function? (b) If the current assigned value is 9, by how much must it change to make the function continuous? (c) State the new value.",
+    "stem": "For $x$ near 2, a sensor output satisfies $5-(x-2)^2\\le g(x)\\le5+(x-2)^2$, and $g(2)=9$. (a) Find the limits of the lower and upper bounds as $x\\to2$. (b) Use the squeeze theorem to determine $\\lim_{x\\to2}g(x)$. (c) What value should replace $g(2)$ for continuity, and by how much would the recorded value change?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses the squeeze theorem to conclude the limit is 5.",
+        "criterion": "Finds that both bounds approach 5 as $x\\to2$.",
         "scoringNotes": {
           "acceptable": [
-            "Since both bounds approach 5, the squeezed function approaches 5 as well."
+            "As $x$ approaches 2, $(x-2)^2$ approaches 0, so each bound approaches 5."
           ],
           "unacceptable": [
-            "The function limit is 9 because that is its assigned value at 2."
+            "The two bound limits are both 9."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes the required change as $5-9=-4$.",
+        "criterion": "Applies the squeeze theorem to conclude $\\lim_{x\\to2}g(x)=5$.",
         "scoringNotes": {
           "acceptable": [
-            "The value must decrease by 4, since $9-4=5$."
+            "Since both outer expressions approach 5, the output between them approaches 5."
           ],
           "unacceptable": [
-            "Assigning $f(2)=4$ changes the value by the wrong amount and leaves it unequal to 5."
+            "The function limit is 9 because that is its assigned value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States that the new assigned value should be 5.",
+        "criterion": "States that $g(2)$ should be reassigned to 5 for continuity.",
         "scoringNotes": {
           "acceptable": [
-            "Assigning 5 makes the point value match the limiting height."
+            "The point value must match the limit, so I would set $g(2)=5$."
           ],
           "unacceptable": [
-            "Keeping $f(2)=9$ leaves the assigned value different from the limiting height 5."
+            "The assigned point value stays 9."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Computes the change in assigned output as $5-9=-4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The revised output is 4 units lower, since $5-9=-4$."
+          ],
+          "unacceptable": [
+            "The change is an increase of 4."
           ]
         }
       }
@@ -305,17 +317,17 @@
     "id": "calculus-bc-1.10-q10",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "A function has outputs approaching 3 from inputs below 2 and 8 from inputs above 2. (a) State the left-hand limit. (b) State the right-hand limit. (c) Explain why no assignment to $f(2)$ can make this function continuous.",
+    "stem": "A sensor is modeled by $f(x)=x+1$ for $x<2$, $f(2)=3$, and $f(x)=3x+2$ for $x>2$. (a) Find both one-sided limits at 2. (b) Determine whether a two-sided limit exists. (c) Explain whether changing the recorded value $f(2)$ can make the sensor continuous.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds the left-hand limit at 2 as 3.",
         "scoringNotes": {
           "acceptable": [
-            "From the left branch, outputs approach 3 as inputs approach 2."
+            "Using the left rule, $x+1$ approaches $2+1=3$."
           ],
           "unacceptable": [
-            "The right branch gives 8, which is used for inputs below 2."
+            "The left-hand limit is 8."
           ]
         }
       },
@@ -324,22 +336,34 @@
         "criterion": "Finds the right-hand limit at 2 as 8.",
         "scoringNotes": {
           "acceptable": [
-            "On the right side, the output trend approaches 8."
+            "Using the right rule, $3x+2$ approaches $3(2)+2=8$."
           ],
           "unacceptable": [
-            "The left-side trend of 3 is used for inputs above 2."
+            "The right-hand limit is 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the two-sided limit does not exist, so no assignment to $f(2)$ can make the function continuous.",
+        "criterion": "Concludes the two-sided limit does not exist because 3 and 8 differ.",
         "scoringNotes": {
           "acceptable": [
-            "Since the side limits 3 and 8 differ, there is no common limit to match with any assigned value."
+            "The one-sided limits are unequal, so they do not define one common limit."
           ],
           "unacceptable": [
-            "Setting $f(2)=3$ changes the left limit but leaves the right limit at 8."
+            "The shared limit is 5.5, the mean of the side values."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that changing $f(2)$ cannot make the function continuous because the two-sided limit does not exist.",
+        "scoringNotes": {
+          "acceptable": [
+            "Changing the point value cannot make the left and right limits equal."
+          ],
+          "unacceptable": [
+            "The assignment $f(2)=8$ changes the left-hand limit to 8."
           ]
         }
       }

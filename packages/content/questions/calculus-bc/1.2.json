@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.2-q02",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph has left-hand limit 4 and right-hand limit 7 at $x=2$. Which statement describes the two-sided limit?",
+    "stem": "A graphing display traces a curve toward $x=2$: its left-hand branch approaches height 4 and its right-hand branch approaches height 7. What should the display report for the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "It does not exist because the one-sided limits differ.",
-        "rationale": "Correct: The two-sided limit exists only when the one-sided limits agree; 4 and 7 are different."
+        "text": "The two-sided limit does not exist because the side heights differ.",
+        "rationale": "Correct: A two-sided limit requires the left- and right-hand branches to approach the same value; here they approach 4 and 7."
       },
       {
         "key": "B",
-        "text": "It equals the assigned function value at 2.",
-        "rationale": "Not quite: The assigned value does not make unequal one-sided limits agree."
+        "text": "The two-sided limit equals the assigned function value at 2.",
+        "rationale": "Not quite: The point value does not reconcile the unequal one-sided limits."
       },
       {
         "key": "C",
-        "text": "It is the average of the one-sided limits, 5.5.",
-        "rationale": "Not quite: A two-sided limit is not defined by averaging the one-sided values."
+        "text": "The two-sided limit is 5.5, the average of the side heights.",
+        "rationale": "Not quite: Averaging 4 and 7 does not make either branch approach 5.5."
       },
       {
         "key": "D",
-        "text": "It exists and equals 4 because the left branch approaches 4.",
-        "rationale": "Not quite: The right-hand limit is 7, so the left-hand value alone cannot give a two-sided limit."
+        "text": "The two-sided limit is 4, the height approached by the left branch.",
+        "rationale": "Not quite: The right branch also determines the two-sided limit and approaches 7."
       }
     ],
     "answer": "A",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Nearby outputs approach $-2$, while the assigned output is $5$.",
-        "rationale": "Correct: The branches approach the open-circle height $-2$, while the solid point assigns $g(3)=5$."
+        "text": "Nearby outputs approach $-2$, while the assigned output is 5.",
+        "rationale": "Correct: Both branches approach the open-circle height $-2$, while the solid point assigns $g(3)=5$."
       },
       {
         "key": "B",
-        "text": "Nearby outputs approach $5$, while the assigned output is $-2$.",
-        "rationale": "Not quite: The open circle marks the approached height, not the solid point’s assigned output."
+        "text": "Nearby outputs approach 5, while the assigned output is $-2$.",
+        "rationale": "Not quite: This swaps the open-circle limit height with the solid point’s assigned output."
       },
       {
         "key": "C",
-        "text": "The left and right limits differ, so no two-sided limit exists.",
-        "rationale": "Not quite: Both branches approach the same open-circle height."
+        "text": "Nearby outputs and the assigned output are both $-2$.",
+        "rationale": "Not quite: This treats the open circle as an assigned value and overlooks the solid point at height 5."
       },
       {
         "key": "D",
-        "text": "The assigned output equals the common limit, so the function is continuous.",
-        "rationale": "Not quite: The assigned value 5 differs from the common limit $-2$."
+        "text": "Nearby outputs approach $-2$, and there is no assigned output at 3.",
+        "rationale": "Not quite: The solid point shows that the assigned output is 5."
       }
     ],
     "answer": "A",
@@ -232,12 +232,12 @@
       {
         "key": "A",
         "text": "$\\lim_{z\\to-2}F(z)=7$",
-        "rationale": "Correct: Inputs on both sides of $-2$ have outputs near 7, supporting this two-sided limit without assigning $F(-2)$."
+        "rationale": "Correct: Outputs on both sides of input $-2$ are near 7, supporting this two-sided limit."
       },
       {
         "key": "B",
         "text": "$F(-2)=7$",
-        "rationale": "Not quite: The trace omits the input $-2$ itself, so it cannot establish $F(-2)=7$."
+        "rationale": "Not quite: The trace omits the input $-2$ itself, so it supports a limit but not an assigned function value."
       },
       {
         "key": "C",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$\\lim_{z\\to-2}F(z)=-2$",
-        "rationale": "Not quite: The stem says outputs just below the target are near 7, so this reverses that left-hand trend."
+        "rationale": "Not quite: This copies the approach input as the limiting output rather than using the trace’s nearby outputs near 7."
       }
     ],
     "answer": "A",
@@ -313,10 +313,10 @@
         "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The nearby outputs 2.97 and 3.04 lie on opposite sides of 3."
+            "The closest measurements, 2.97 and 3.04, are both near 3."
           ],
           "unacceptable": [
-            "The calculation uses the input 2 as the output limit because the readings are close to that input."
+            "The limit equals the approach input, 2."
           ]
         }
       },
@@ -325,10 +325,10 @@
         "criterion": "Cites $f(1.99)=2.97$ and $f(2.01)=3.04$ as the closest readings on opposite sides.",
         "scoringNotes": {
           "acceptable": [
-            "At 1.99 the display reads 2.97, and at 2.01 it reads 3.04, one on each side."
+            "The closest sample below 2 is 2.97, and the closest above 2 is 3.04."
           ],
           "unacceptable": [
-            "The readings at 1.9 and 2.1 are closest because their inputs are listed first and last."
+            "The nearest readings are 2.86 at 1.9 and 3.15 at 2.1."
           ]
         }
       },
@@ -337,10 +337,10 @@
         "criterion": "Explains that four samples do not determine outputs at every input arbitrarily close to 2.",
         "scoringNotes": {
           "acceptable": [
-            "There may be unsampled inputs closer to 2 whose outputs differ from these four readings."
+            "An unlisted input closer to 2 could have a different output from the four displayed readings."
           ],
           "unacceptable": [
-            "The four readings are near 3, so every unlisted input near 2 must also have output 3."
+            "Every unlisted input near 2 has output 3."
           ]
         }
       }

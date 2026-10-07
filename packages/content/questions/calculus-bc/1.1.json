@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$36$ output units per setting unit",
-        "rationale": "Not quite: This reports the starting output $f(3)=36$ as the rate instead of finding the output change per input unit."
+        "rationale": "Not quite: This reports the starting output $f(3)=36$ as the rate instead of dividing the output change by the input change."
       },
       {
         "key": "B",
         "text": "$40$ output units per setting unit",
-        "rationale": "Correct: Compute $[f(4)-f(3)]/(4-3)=[76-36]/1=40$ output units per setting unit."
+        "rationale": "Correct: $[f(4)-f(3)]/(4-3)=[76-36]/1=40$ output units per setting unit."
       },
       {
         "key": "C",
-        "text": "$112$",
-        "rationale": "Not quite: Adding the endpoint outputs gives $f(3)+f(4)=36+76=112$, not the average rate."
+        "text": "$112$ output units per setting unit",
+        "rationale": "Not quite: Adding the endpoint outputs gives $36+76=112$, but an average rate uses their difference divided by the input change."
       },
       {
         "key": "D",
         "text": "$76$ output units per setting unit",
-        "rationale": "Not quite: This uses the ending output $f(4)=76$ as a rate without subtracting the starting output and dividing by the input change."
+        "rationale": "Not quite: This uses the ending output as the rate without subtracting the starting output and dividing by the input change."
       }
     ],
     "answer": "B",
@@ -40,12 +40,12 @@
       {
         "key": "A",
         "text": "The rate is $14$ liters per second.",
-        "rationale": "Not quite: This treats the current volume $q(2)=14$ as an hourly rate instead of finding its change at that instant."
+        "rationale": "Not quite: This treats the current volume $q(2)=14$ liters as a rate instead of finding how volume changes with time."
       },
       {
         "key": "B",
         "text": "The rate is $4$ liters per second.",
-        "rationale": "Not quite: Differentiating only $t^2$ gives $2(2)=4$, leaving the $5t$ contribution out."
+        "rationale": "Not quite: Differentiating only $t^2$ gives $2(2)=4$ and omits the derivative of $5t$."
       },
       {
         "key": "C",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "The rate is $7$ liters per second.",
-        "rationale": "Not quite: The average amount since time zero, $q(2)/2=14/2=7$, is not the instantaneous rate."
+        "rationale": "Not quite: $q(2)/2=14/2=7$ is the average volume per elapsed second from time zero, not the instantaneous rate at $t=2$."
       }
     ],
     "answer": "C",
@@ -72,25 +72,25 @@
       {
         "key": "A",
         "text": "$-1.8$ meters per second",
-        "rationale": "Not quite: This divides the displacement $-1.8$ by 1 second instead of the actual 0.2-second interval."
+        "rationale": "Not quite: This uses the displacement $-1.8$ as the rate and does not divide by the elapsed $0.2$ seconds."
       },
       {
         "key": "B",
-        "text": "$1.8$ meters per second.",
-        "rationale": "Not quite: This divides the positive displacement magnitude $1.8$ by the 0.2-second interval and loses the direction sign."
+        "text": "$1.8$ meters per second",
+        "rationale": "Not quite: This divides the displacement magnitude by $0.2$ but drops the negative direction of the change in position."
       },
       {
         "key": "C",
-        "text": "$9$ meters per second",
-        "rationale": "Not quite: This has the correct magnitude but loses the negative sign from the particle moving toward lower position."
+        "text": "$-9$ meters per second",
+        "rationale": "Correct: In chronological order, the displacement is $12.1-10.3=1.8$ meters over $5.1-4.9=0.2$ seconds, so the average velocity is $1.8/0.2=9$ m/s."
       },
       {
         "key": "D",
-        "text": "$-9$ meters per second",
-        "rationale": "Correct: The displacement is $10.3-12.1=-1.8$ meters over $5.1-4.9=0.2$ seconds, so the average velocity is $-9$ m/s."
+        "text": "$9$ meters per second",
+        "rationale": "Not quite: The positions increase from 10.3 m to 12.1 m as time increases, so the average velocity is positive."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.1-q06",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A sensor output follows $f(x)=x^2-4x$. Secant intervals end at $x=2$ and begin closer and closer to 2. What value do their slopes approach?",
+    "stem": "A sensor output follows $f(x)=x^2-4x$. A secant line joins the point at $x=2$ to a point at $x=2+h$, where $h$ approaches 0. What value do the secant slopes approach?",
     "options": [
       {
         "key": "A",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-1.1-q09",
     "topicId": "1.1",
     "kind": "frq",
-    "stem": "A particle has position $s(t)=t^2+3t$ meters. (a) Find the average velocity from $t=1$ to $t=1+h$. (b) Simplify the quotient for $h\\ne0$. (c) Take the limit as $h\\to0$ to find the instantaneous velocity.",
+    "stem": "A particle moves along a track with position $s(t)=t^2+3t$ meters. (a) Find its average velocity from $t=1$ to $t=1+h$. (b) Simplify the quotient for $h\\ne0$. (c) Use the limit as $h\\to0$ to find its velocity at $t=1$. (d) Interpret the sign of this velocity in terms of the particle’s motion.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Forms the average-velocity quotient $[s(1+h)-s(1)]/h$.",
         "scoringNotes": {
           "acceptable": [
-            "The average-velocity quotient is $[s(1+h)-s(1)]/h=[(1+h)^2+3(1+h)-4]/h$."
+            "The quotient is $[(1+h)^2+3(1+h)-4]/h$."
           ],
           "unacceptable": [
-            "The average velocity is calculated as $s(1+h)/h$ without subtracting the starting position."
+            "At one second, the particle position is 4 meters."
           ]
         }
       },
@@ -278,22 +278,34 @@
         "criterion": "Simplifies the quotient to $5+h$.",
         "scoringNotes": {
           "acceptable": [
-            "Expanding and canceling the quotient gives $(5h+h^2)/h=5+h$."
+            "Expanding and canceling gives $(5h+h^2)/h=5+h$."
           ],
           "unacceptable": [
-            "Expanding $(1+h)^2$ as $1+h^2$ leaves the quotient as $3+h$."
+            "The quotient becomes $3+h$ after expansion."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Takes the limit to obtain instantaneous velocity $5$ m/s.",
+        "criterion": "Finds the instantaneous velocity at $t=1$ as 5 meters per second.",
         "scoringNotes": {
           "acceptable": [
-            "As $h$ approaches zero, $5+h$ approaches 5 meters per second."
+            "As $h$ approaches 0, $5+h$ approaches 5 meters per second."
           ],
           "unacceptable": [
-            "Substituting $h=1$ into $5+h$ gives average velocity 6 m/s."
+            "The limit as $h$ approaches 0 is 3."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Interprets the positive velocity to mean the particle is moving in the positive direction at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At that instant the particle is moving forward along the track at 5 meters per second."
+          ],
+          "unacceptable": [
+            "Positive velocity means motion toward decreasing position."
           ]
         }
       }

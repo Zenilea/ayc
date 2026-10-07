@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$-\\infty$",
-        "rationale": "Not quite: A square cannot be negative, so the quotient is not negative."
+        "rationale": "Not quite: Near 1 the numerator is positive and the squared denominator is positive, so the quotient is positive."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: A nonzero numerator over a denominator approaching zero is unbounded."
+        "rationale": "Not quite: The numerator approaches 2 while the denominator approaches zero, so the quotient is unbounded."
       },
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Correct: The numerator approaches 2 while the squared denominator approaches zero positively, so the gain grows without bound."
+        "rationale": "Correct: The numerator approaches 2 and $(x-1)^2$ approaches zero through positive values from either side."
       },
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: This evaluates only the denominator limit $x-1=0$ and ignores that the numerator approaches $1+1=2$, so the quotient grows without bound."
+        "rationale": "Not quite: This uses the numerator limit $1+1=2$ as the quotient limit and ignores the denominator approaching zero."
       }
     ],
     "answer": "C",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "$+\\infty$",
-        "rationale": "Not quite: The negative numerator keeps the quotient below zero."
+        "rationale": "Not quite: The numerator approaches $-2$ and the squared denominator is positive, so the quotient remains negative."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: The quotient is unbounded, not zero."
+        "rationale": "Not quite: A numerator approaching $-2$ divided by a denominator approaching zero is unbounded."
       },
       {
         "key": "C",
         "text": "$-\\infty$",
-        "rationale": "Correct: The numerator approaches $-2$ and the squared denominator approaches zero positively, so the response decreases without bound."
+        "rationale": "Correct: The numerator approaches $-2$ and $(x-1)^2$ approaches zero positively, so the response decreases without bound."
       },
       {
         "key": "D",
         "text": "$-2$",
-        "rationale": "Not quite: This uses the denominator limit $x-1=0$ as the quotient value and ignores that the numerator approaches $-(1+1)=-2$."
+        "rationale": "Not quite: This reports the numerator limit $-(1+1)=-2$ without accounting for the denominator approaching zero."
       }
     ],
     "answer": "C",
@@ -104,22 +104,22 @@
       {
         "key": "A",
         "text": "The vertical asymptote is $x=4$.",
-        "rationale": "Correct: The denominator vanishes at 4 while the numerator remains nonzero, so $x=4$ is a vertical asymptote."
+        "rationale": "Correct: At 4 the denominator is zero but the numerator is 8, so no factor cancels and the quotient is unbounded."
       },
       {
         "key": "B",
         "text": "The vertical asymptote is $x=-4$.",
-        "rationale": "Not quite: The sign in the denominator is $x-4$, so its zero is at 4, not $-4$."
+        "rationale": "Not quite: At $x=-4$, both numerator and denominator contain a zero factor $x+4$, so this point is removable after cancellation."
       },
       {
         "key": "C",
-        "text": "The vertical asymptote is $x=0$.",
-        "rationale": "Not quite: The denominator does not vanish at 0."
+        "text": "The function has a removable hole at $x=-4$.",
+        "rationale": "Not quite: This identifies the canceled zero correctly, but it is a hole, not the vertical asymptote asked for."
       },
       {
         "key": "D",
-        "text": "There is no vertical asymptote because the factor cancels.",
-        "rationale": "Not quite: The numerator is nonzero at 4, so the denominator zero does not cancel."
+        "text": "There is no vertical asymptote because a denominator factor cancels.",
+        "rationale": "Not quite: Canceling $x+4$ leaves a denominator factor $x-4$, which still produces a vertical asymptote."
       }
     ],
     "answer": "A",

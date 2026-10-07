@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "$\\lim_{t\\to3}F(t)=3$",
-        "rationale": "Correct: The two-sided limit records the value approached from nearby inputs, which the measurements suggest is 3."
+        "rationale": "Correct: This notation records that nearby outputs approach 3 as the input approaches 3."
       },
       {
         "key": "B",
-        "text": "$F(3)=3$",
-        "rationale": "Not quite: The assigned output is given as 8; this notation instead assigns a value of 3 at the target."
+        "text": "$\\lim_{t\\to3}F(t)=8$",
+        "rationale": "Not quite: The value 8 is assigned at the target; the nearby readings approach 3."
       },
       {
         "key": "C",
-        "text": "The two-sided limit is 3 because readings from both sides approach 3.",
-        "rationale": "Not quite: The readings approach 3, but $F(3)=8$; this notation asserts the limit, not the assigned value."
+        "text": "$F(3)=3$",
+        "rationale": "Not quite: This assigns the value 3 at the target, although the stem gives $F(3)=8$."
       },
       {
         "key": "D",
         "text": "$F(3)=8$",
-        "rationale": "Not quite: This gives the assigned output, not the value approached by nearby inputs."
+        "rationale": "Not quite: This correctly states the assigned value but does not represent the nearby limiting output."
       }
     ],
     "answer": "A",
@@ -109,17 +109,17 @@
       {
         "key": "B",
         "text": "$4$",
-        "rationale": "Not quite: This retains the $x^2$ contribution after cancellation and leaves out the other surviving terms."
+        "rationale": "Not quite: This keeps only the $x^2$ term in the reduced expression and omits $2x+4$."
       },
       {
         "key": "C",
         "text": "$8$",
-        "rationale": "Not quite: This adds the input 2 to the value 6 from the other surviving terms, although the expression has no such added input term."
+        "rationale": "Not quite: This evaluates only $x^2+2x$ at 2 and omits the constant 4 in the reduced expression."
       },
       {
         "key": "D",
         "text": "$10$",
-        "rationale": "Not quite: This adds only two of the three contributions after simplifying the expression."
+        "rationale": "Not quite: This treats $2x$ at $x=2$ as 2 rather than 4, so it adds $4+2+4=10$."
       }
     ],
     "answer": "A",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "The two-sided limit is 1, midway between the trends.",
-        "rationale": "Not quite: The midpoint of $-1$ and 3 is not approached by either side of the table."
+        "rationale": "Not quite: The midpoint of $-1$ and 3 is not approached by either side."
       },
       {
         "key": "B",
-        "text": "The outputs approach 3 from both sides, so the limit is 3.",
-        "rationale": "Not quite: The right-hand trend in the stem approaches $-1$, not 3."
+        "text": "The two-sided limit is 3 because the right-hand trend approaches 3.",
+        "rationale": "Not quite: The left-hand trend approaches $-1$, so the two sides do not share limit 3."
       },
       {
         "key": "C",
-        "text": "The two-sided limit is 3, based on the right-side trend.",
-        "rationale": "Not quite: The left-side outputs also matter and approach $-1$, not 3."
+        "text": "The two-sided limit is $-1$ because the left-hand trend approaches $-1$.",
+        "rationale": "Not quite: The right-hand trend approaches 3, so the two sides do not share limit $-1$."
       },
       {
         "key": "D",
         "text": "The two-sided limit does not exist because the side trends differ.",
-        "rationale": "Correct: The left-side trend approaches $-1$ while the right-side trend approaches 3, so there is no common two-sided limit."
+        "rationale": "Correct: The left side approaches $-1$ and the right side approaches 3, so no common two-sided limit exists."
       }
     ],
     "answer": "D",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.9-q09",
     "topicId": "1.9",
     "kind": "frq",
-    "stem": "A display table gives values near $x=3$: from the left, $2.82$ at 2.9 and $2.96$ at 2.99; from the right, $3.06$ at 3.01 and $3.17$ at 3.1. (a) Estimate the two-sided limit. (b) State the closest readings from each side and explain how they support your estimate. (c) Is the display value at 3 needed to estimate this limit?",
+    "stem": "A display table for $f$ gives values near $x=3$: from the left, $2.82$ at 2.9 and $2.96$ at 2.99; from the right, $3.06$ at 3.01 and $3.17$ at 3.1. (a) Estimate the two-sided limit. (b) State the closest readings from each side and explain how they support your estimate. (c) Is the display value at 3 needed to estimate this limit?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Estimates the left-hand limit as 3.",
+        "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The readings from both sides approach 3, so I estimate the two-sided limit as 3."
+            "The nearby readings from both sides move toward 3, so I estimate the limit as 3."
           ],
           "unacceptable": [
-            "The calculation uses the leftmost reading 2.82 as the limit without looking at values closer to 3."
+            "The limit is the outer left reading, 2.82."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Estimates the right-hand limit as 3, citing the closest reading $f(2.01)=3.06$.",
+        "criterion": "Identifies $f(2.99)=2.96$ and $f(3.01)=3.06$ as the closest readings on opposite sides of 3.",
         "scoringNotes": {
           "acceptable": [
-            "The closest values are 2.96 from the left and 3.06 from the right, both near 3."
+            "The closest pair is 2.96 just below 3 and 3.06 just above it."
           ],
           "unacceptable": [
-            "The calculation shows cite the readings 2.81 and 3.18, which are not the closest entries in the table."
+            "The closest readings are 2.82 and 3.17."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Writes $\\lim_{x\\to2}f(x)=3$ and explains that the left and right estimates both approach 3.",
+        "criterion": "States that an assigned display value at 3 is not needed to estimate the limit from nearby inputs.",
         "scoringNotes": {
           "acceptable": [
-            "No assigned display value at 3 is needed; a limit depends on nearby inputs, and the table shows those trends."
+            "A limit describes nearby outputs, so a reading exactly at 3 is not needed for this estimate."
           ],
           "unacceptable": [
-            "The calculation uses a value at input 2 as the display value at 3."
+            "A value at input 3 determines the limit."
           ]
         }
       }

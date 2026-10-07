@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.12-q01",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "A sensor model follows $p(x)=x^3-2x$ near $x=0$. The measurements are $p(-0.1)=0.199$, $p(-0.01)=0.019999$, $p(0.01)=-0.019999$, and $p(0.1)=-0.199$, with $p(0)=0$. Which continuity conclusion is supported by the formula and readings?",
+    "stem": "A sensor model follows $p(x)=x^3-2x$ near $x=0$. Measurements are $0.205$ at $x=-0.1$, $0.017$ at $x=-0.01$, $-0.022$ at $x=0.01$, and $-0.194$ at $x=0.1$; the assigned value is $p(0)=0$. Which conclusion is supported by the formula and readings?",
     "options": [
       {
         "key": "A",
-        "text": "The model is continuous at 0 because $p(0)=0$ and the readings approach 0.",
-        "rationale": "Correct: The polynomial is continuous, and the readings on both sides approach its assigned value 0."
+        "text": "The polynomial output at the origin matches the height approached nearby.",
+        "rationale": "Correct: The formula approaches 0 as $x$ approaches 0, matching $p(0)=0$; the noisy measurements are also close to 0 near the target."
       },
       {
         "key": "B",
         "text": "The model is discontinuous because its nearby outputs change sign.",
-        "rationale": "Not quite: A sign change across 0 is consistent with continuity; it does not indicate a break."
+        "rationale": "Not quite: A sign change is consistent with a continuous function crossing through output 0."
       },
       {
         "key": "C",
-        "text": "The model is discontinuous because some nearby outputs are positive.",
-        "rationale": "Not quite: Positive readings on one side do not prevent the limit from matching the value."
+        "text": "The two-sided limit does not exist because the readings have opposite signs.",
+        "rationale": "Not quite: Opposite signs on either side do not imply different side limits; the readings approach 0 from both sides."
       },
       {
         "key": "D",
-        "text": "The model is continuous at inputs where the output is positive.",
-        "rationale": "Not quite: Polynomial continuity holds for negative, zero, and positive output values."
+        "text": "The formula does not determine continuity because the measurements are not exact.",
+        "rationale": "Not quite: The polynomial formula determines continuity, and measurement noise does not change the formula’s limit."
       }
     ],
     "answer": "A",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "$[-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi]$",
-        "rationale": "Correct: Tangent is continuous on each interval between the excluded inputs $-\\pi/2$ and $\\pi/2$, with endpoints $\\pm\\pi$ included."
+        "rationale": "Correct: These intervals partition the domain at the excluded inputs $-\\pi/2$ and $\\pi/2$, while including the valid endpoints $-\\pi$ and $\\pi$."
       },
       {
         "key": "B",
         "text": "$[-\\pi,-\\pi/2]$, $[-\\pi/2,\\pi/2]$, and $[\\pi/2,\\pi]$",
-        "rationale": "Not quite: These intervals include $x=\\pm\\pi/2$, where cosine is zero and tangent is undefined."
+        "rationale": "Not quite: Each interval includes at least one endpoint where $\\cos x=0$, so tangent is undefined there."
       },
       {
         "key": "C",
         "text": "$[-\\pi,0)$ and $(0,\\pi]$",
-        "rationale": "Not quite: The exclusion at 0 is unnecessary because tangent is defined and continuous there; this misses the breaks at $\\pm\\pi/2$."
+        "rationale": "Not quite: This splits at 0, where tangent is defined, and includes both inputs $-\\pi/2$ and $\\pi/2$, where it is undefined."
       },
       {
         "key": "D",
-        "text": "$(-\\pi/2,0)$ and $(0,\\pi/2)$",
-        "rationale": "Not quite: These omit valid portions of the domain and exclude 0 despite tangent being continuous there."
+        "text": "$[-\\pi/2,0)$ and $(0,\\pi/2]$",
+        "rationale": "Not quite: These intervals include $-\\pi/2$ and $\\pi/2$, where cosine is zero and tangent is undefined."
       }
     ],
     "answer": "A",
@@ -305,41 +305,53 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "Let $G(x)=\\sqrt{5-x}$. (a) Find the domain of the model. (b) Evaluate $G(1)$. (c) Explain whether $G$ is continuous at the endpoint of its domain.",
+    "stem": "A safety model gives the remaining clearance $G(x)=\\sqrt{5-x}$ meters for $x\\le5$. (a) State the physically allowed inputs. (b) Find the average rate of change in clearance from $x=1$ to $x=4$. (c) Explain whether the model is continuous as the input approaches the endpoint $x=5$ from within its domain.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds the domain $x\\le5$ by requiring the radicand to be nonnegative.",
         "scoringNotes": {
           "acceptable": [
-            "For a real square root, $5-x\\ge0$, so inputs satisfy $x\\le5$."
+            "For real clearance, $5-x\\ge0$, so the input must satisfy $x\\le5$."
           ],
           "unacceptable": [
-            "The calculation solves $5-x\\le0$ and allow only inputs $x\\ge5$."
+            "A negative radicand still produces real clearance."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Evaluates $G(1)=2$.",
+        "criterion": "Evaluates the model at both endpoints of the stated interval.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting 1 gives $\\sqrt{5-1}=2$."
+            "Substitution gives $\\sqrt{5-1}=2$ m and $\\sqrt{5-4}=1$ m."
           ],
           "unacceptable": [
-            "The calculation shows subtract the input from the root and get $\\sqrt5-1$."
+            "Substitution gives $\\sqrt5-1$ m and $\\sqrt5-4$ m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States that $G$ is continuous from the left at 5 because its values approach $G(5)=0$.",
+        "criterion": "Finds the average rate of change from 1 to 4 as $-1/3$ meter per input unit.",
         "scoringNotes": {
           "acceptable": [
-            "As $x$ approaches 5 from within the domain, $\\sqrt{5-x}$ approaches 0, equal to $G(5)$."
+            "The average rate is $(1-2)/(4-1)=-1/3$ meter per input unit."
           ],
           "unacceptable": [
-            "The model is discontinuous at 5 because the graph has no inputs greater than 5."
+            "The output difference is 1 meter over 4 input units."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States that the model is continuous from within its domain at 5 because the limit equals $G(5)=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "As $x$ approaches 5 from below, the square root approaches 0, matching the model value at 5."
+          ],
+          "unacceptable": [
+            "The graph continues into inputs greater than 5."
           ]
         }
       }

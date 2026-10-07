@@ -305,17 +305,17 @@
     "id": "calculus-bc-1.7-q10",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "A sensor residual is bounded by $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Bound each trigonometric factor. (b) Find the limits of the resulting lower and upper bounds as $x\\to0$. (c) Use the squeeze theorem to determine $\\lim_{x\\to0}r(x)$.",
+    "stem": "A sensor residual is bounded by $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use the ranges of the trigonometric factors to bound each full expression by constant multiples of $x^2$. (b) Find the limits of the lower and upper expressions as $x\\to0$. (c) Use the squeeze theorem to determine $\\lim_{x\\to0}r(x)$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Uses $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound the lower expression between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Since each square lies from 0 to 1, the lower expression lies from $-2x^2$ to $-x^2$, and the upper lies from $x^2$ to $2x^2$."
+            "Because each squared trigonometric factor lies from 0 to 1, the lower and upper expressions have the stated bounds."
           ],
           "unacceptable": [
-            "The calculation treats a negative coefficient as making the lower bound approach $-1$ at zero."
+            "The lower expression is bounded by $-1$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Finds that both the lower and upper expressions approach 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "Each bounding expression is a factor between constants times $x^2$, so both tend to zero."
+            "Each expression stays between constant multiples of $x^2$, which tends to 0."
           ],
           "unacceptable": [
-            "The calculation substitutes $x=0$ into $1/x$ and conclude neither bound has a limit."
+            "The bounds have no limit because they contain $1/x$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Applies the squeeze theorem to conclude $r(x)\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "Because both bounds approach 0, the trapped residual also approaches 0."
+            "Since both bounds approach zero, the trapped residual approaches zero too."
           ],
           "unacceptable": [
-            "The calculation chooses the upper bound as the residual limit without checking the lower bound."
+            "The residual limit equals the upper-bound limit."
           ]
         }
       }

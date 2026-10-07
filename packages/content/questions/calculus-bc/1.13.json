@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Correct: Canceling gives $x+2$, whose limit at 2 is 4; assigning 4 matches that limit."
+        "rationale": "Correct: For $x\\ne2$, cancellation gives $x+2$, which approaches 4 as $x\\to2$."
       },
       {
         "key": "B",
         "text": "$5$",
-        "rationale": "Not quite: This substitutes $x=3$ into the canceled expression $x+2$ and reports 5 as the limit, but the original function assigns a different value at 3."
+        "rationale": "Not quite: This evaluates the reduced expression $x+2$ at 3 rather than at the target input 2."
       },
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Not quite: This uses the zero numerator at the excluded input rather than the limit of nearby outputs."
+        "rationale": "Not quite: The numerator is 0 at the excluded input, but the canceled quotient approaches 4."
       },
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: The input coordinate is 2, but the nearby outputs approach 4."
+        "rationale": "Not quite: This copies the target input instead of evaluating the nearby output rule $x+2$."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.13-q02",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "A removable gap occurs in the rule $g(x)=\\frac{x^2-9}{x-3}$ for $x\\ne3$. Which assigned value $g(3)$ fills the gap continuously?",
+    "stem": "For $x\\ne3$, a model is $g(x)=\\frac{x^2-9}{x-3}$. Which assigned value $g(3)$ makes the model continuous?",
     "options": [
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: Cancellation gives $x+3$, which approaches 6, not the input value 3."
+        "rationale": "Not quite: Cancellation leaves $x+3$, which approaches 6 rather than 3."
       },
       {
         "key": "B",
         "text": "$6$",
-        "rationale": "Correct: For nearby inputs the rule simplifies to $x+3$, so its limit at 3 is 6."
+        "rationale": "Correct: For nearby inputs, $g(x)=x+3$, so the limit at 3 is $3+3=6$."
       },
       {
         "key": "C",
         "text": "$9$",
-        "rationale": "Not quite: This uses $3^2=9$ as the limit of the numerator alone and fails to account for the denominator also approaching zero."
+        "rationale": "Not quite: This computes $3^2$ from the numerator term but omits the $-9$ and the cancellation with the denominator."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: The canceled rule approaches 6, so assigning zero does not match its limit."
+        "rationale": "Not quite: The numerator is zero at 3, but the nearby quotient approaches 6 after canceling $x-3$."
       }
     ],
     "answer": "B",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-1.13-q04",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $h(x)=\\frac{x^2-49}{x-7}$ when $x\\ne7$, measurements near 7 approach the heights 13.8, 13.98, 14.02, and 14.2. Which value assigned to $h(7)$ makes the function continuous?",
+    "stem": "For $h(x)=\\frac{x^2-49}{x-7}$ when $x\\ne7$, measurements near 7 are 13.82, 13.96, 14.03, and 14.17 at inputs 6.8, 6.98, 7.02, and 7.2, respectively. Which value assigned to $h(7)$ makes the function continuous?",
     "options": [
       {
         "key": "A",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Not quite: This substitutes the target into the numerator alone and does not simplify the quotient before taking the limit."
+        "rationale": "Not quite: Substituting $x=-1$ into the numerator gives 0, but the quotient must first be simplified for nearby inputs."
       },
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: This takes the limit of the numerator without dividing by the matching factor."
+        "rationale": "Not quite: This evaluates the reduced expression $x+2$ at 0, rather than at the target input $x=-1$."
       },
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Correct: Factor and cancel the common factor, then evaluate the reduced expression at the target input to obtain 1."
+        "rationale": "Correct: Factor $x^2+3x+2=(x+1)(x+2)$ and cancel $x+1$; the reduced rule approaches $-1+2=1$."
       },
       {
         "key": "D",
         "text": "$-1$",
-        "rationale": "Not quite: This changes the sign of the reduced expression."
+        "rationale": "Not quite: This copies the target input as the output instead of evaluating the reduced rule $x+2$."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which conclusion about continuity at $x=3$ is correct?",
+    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which choice makes $p$ continuous at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "Choosing $k=8$ matches the left limit, but the right limit remains 9.",
-        "rationale": "Not quite: The right-hand limit is 9, so assigning 8 does not make the function continuous."
+        "text": "$k=8$",
+        "rationale": "Not quite: The left-hand limit is 8, but the right-hand limit is 9, so setting the point value to 8 leaves a jump."
       },
       {
         "key": "B",
-        "text": "Choosing $k=9$ matches the right limit, but the left limit remains 8.",
-        "rationale": "Not quite: The left-hand limit is 8, so assigning 9 does not make the function continuous."
+        "text": "$k=9$",
+        "rationale": "Not quite: The right-hand limit is 9, but the left-hand limit is 8, so setting the point value to 9 leaves a jump."
       },
       {
         "key": "C",
-        "text": "Choosing $k=8.5$ averages the unequal side limits.",
-        "rationale": "Not quite: Averaging 8 and 9 does not change either limiting value."
+        "text": "$k=8.5$",
+        "rationale": "Not quite: The midpoint of the two side limits matches neither one, so the function cannot be continuous for this choice."
       },
       {
         "key": "D",
-        "text": "No choice of $k$ makes the unequal side limits agree.",
-        "rationale": "Correct: The one-sided limits are 8 and 9, so no single assigned value can match both."
+        "text": "No value of $k$",
+        "rationale": "Correct: The one-sided limits are $3^2-1=8$ and $2(3)+3=9$. Since they differ, no single value assigned at $x=3$ can make the function continuous."
       }
     ],
     "answer": "D",
@@ -305,41 +305,41 @@
     "id": "calculus-bc-1.13-q10",
     "topicId": "1.13",
     "kind": "frq",
-    "stem": "A display records $4.81,4.97,5.04,5.18$ at inputs $1.9,1.99,2.01,2.1$, respectively; its assigned output at 2 is $k$. (a) Estimate the common limit from the readings. (b) Choose $k$ to make the display continuous. (c) Explain why another value fails.",
+    "stem": "A display records outputs 4.81, 4.97, 5.04, and 5.18 at inputs 1.9, 1.99, 2.01, and 2.1, respectively; its assigned output at 2 is $k$. (a) Estimate the common limit. (b) Choose $k$ to make the display continuous. (c) Explain why a different assigned value fails.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Uses readings from both sides to estimate a common limit of 5.",
+        "criterion": "Estimates the common limit as 5.",
         "scoringNotes": {
           "acceptable": [
-            "The outputs 4.97 and 5.04 sit close to 5 on opposite sides of input 2."
+            "The readings from either side get close to 5, supporting an estimate of 5."
           ],
           "unacceptable": [
-            "The calculation uses the first reading 4.8 as the limit without comparing measurements from both sides."
+            "The limit is the first listed reading, 4.81."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Sets $k=5$.",
+        "criterion": "Chooses $k=5$ so the assigned display value matches the estimated limit.",
         "scoringNotes": {
           "acceptable": [
-            "The readings approach 5 from each side, so the limiting value is 5."
+            "Setting $k=5$ makes the assigned output match the nearby limiting height."
           ],
           "unacceptable": [
-            "The calculation shows would set $k=4.97$ because that is the closest reading, even though it comes from an input below 2."
+            "The assigned display value is $k=4.97$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that continuity requires the assigned output to equal the limit.",
+        "criterion": "Explains that any assigned value other than 5 differs from the estimated limit and fails continuity.",
         "scoringNotes": {
           "acceptable": [
-            "If the display assigns a value other than 5 at 2, that point disagrees with the output trend around it."
+            "A different point value would not equal the estimated nearby limit of 5."
           ],
           "unacceptable": [
-            "The display is continuous for any setting of $k$ because readings exist on each side."
+            "A value such as $k=4$ makes the display continuous."
           ]
         }
       }

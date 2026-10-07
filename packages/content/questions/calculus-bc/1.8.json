@@ -259,29 +259,29 @@
     "id": "calculus-bc-1.8-q09",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "A sensor signal $F(t)$ is unknown, but for $t$ near 5 it satisfies $6-3(t-5)^2\\le F(t)\\le6+|t-5|$. (a) What does the lower bound approach as $t$ approaches 5? (b) What does the upper bound approach? (c) What limit for $F$ follows from the squeeze theorem?",
+    "stem": "A sensor signal $F(t)$ is unknown, but for $t$ near 5 it satisfies $6-3(t-5)^2\\le F(t)\\le6+|t-5|$. (a) Evaluate the limits of the lower and upper bounds as $t\\to5$. (b) Use these bounds to determine $\\lim_{t\\to5}F(t)$. (c) Explain why the result does not depend on knowing the sensor’s formula.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds that $6-3(t-5)^2$ approaches 6 as $t$ approaches 5.",
+        "criterion": "Finds that the lower bound approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "As $t$ gets close to 5, $(t-5)^2$ shrinks to zero, leaving the lower expression near 6."
+            "The term $(t-5)^2$ tends to zero, so the lower bound tends to 6."
           ],
           "unacceptable": [
-            "The calculation substitutes $t=5$ into the lower bound and give the value 6 without checking the upper bound."
+            "The lower bound approaches 0."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds that $6+|t-5|$ approaches 6 as $t$ approaches 5.",
+        "criterion": "Finds that the upper bound approaches 6 as $t$ approaches 5.",
         "scoringNotes": {
           "acceptable": [
-            "The distance $|t-5|$ shrinks toward zero, so the upper expression approaches 6."
+            "The distance $|t-5|$ tends to zero, leaving the upper bound approaching 6."
           ],
           "unacceptable": [
-            "The calculation substitutes $t=5$ into the upper expression and report its value as the limit of the original function."
+            "The upper-bound value is the signal limit."
           ]
         }
       },
@@ -290,10 +290,22 @@
         "criterion": "Applies the squeeze theorem to conclude $\\lim_{t\\to5}F(t)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "Both outer expressions approach 6, so the signal trapped between them also approaches 6."
+            "Both bounds tend to 6, so the signal between them must also tend to 6."
           ],
           "unacceptable": [
-            "The signal limit is 0 because the changing terms vanish, ignoring the shared constant 6."
+            "The signal limit is 0."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that the common limit follows from the bounds even though the formula for $F$ is unknown.",
+        "scoringNotes": {
+          "acceptable": [
+            "The inequalities alone trap every nearby output between values approaching 6."
+          ],
+          "unacceptable": [
+            "No limit exists unless an explicit formula is supplied."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both sides by multiples of $x^2$. (b) Find the limits of those outer bounds as $x\\to0$. (c) Conclude the residual limit and explain why oscillation does not change it.",
+    "stem": "A sensor residual satisfies $-x^2(1+\\sin^2(1/x))\\le r(x)\\le x^2(1+\\cos^2(1/x))$ for $x\\ne0$. (a) Use $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound both expressions by constant multiples of $x^2$. (b) Find the limits of these outer bounds as $x\\to0$. (c) Use the squeeze theorem to find the residual limit. (d) Explain why the trigonometric oscillation does not change that limit.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Bounds the expressions using $-2x^2\\le -x^2(1+\\sin^2(1/x))\\le -x^2$ and $x^2\\le x^2(1+\\cos^2(1/x))\\le2x^2$.",
+        "criterion": "Bounds the lower expression between $-2x^2$ and $-x^2$ and the upper between $x^2$ and $2x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Each squared trig factor is between 0 and 1, so the lower expression is bounded by multiples $-2x^2$ and $-x^2$, and the upper by $x^2$ and $2x^2$."
+            "Since each squared trig factor is between 0 and 1, the lower expression lies between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$."
           ],
           "unacceptable": [
-            "The calculation sets the lower expression equal to zero because its value at the target is zero."
+            "The lower expression approaches zero at the target."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds that the outer bounds approach 0 as $x\\to0$.",
+        "criterion": "Finds that each outer bound approaches 0 as $x\\to0$.",
         "scoringNotes": {
           "acceptable": [
-            "All four bounding multiples contain $x^2$, which tends to zero."
+            "Each outer multiple contains $x^2$, which approaches zero."
           ],
           "unacceptable": [
-            "The calculation shows decide the upper bound controls the limit because it is positive."
+            "The upper expression determines the residual limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes $r(x)\\to0$ by the squeeze theorem and explains bounded oscillating factors are multiplied by $x^2$.",
+        "criterion": "Concludes $r(x)\\to0$ by the squeeze theorem.",
         "scoringNotes": {
           "acceptable": [
-            "The sine and cosine factors stay between 0 and 1 while $x^2$ shrinks to zero, so both sides squeeze the residual to zero."
+            "The lower and upper bounds share limit zero, so the residual has limit zero."
           ],
           "unacceptable": [
-            "The calculation says the residual has no limit because sine and cosine oscillate, ignoring the shrinking $x^2$ factor."
+            "The residual limit equals the upper-bound coefficient."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that the bounded trigonometric factors are multiplied by $x^2$, which shrinks to zero.",
+        "scoringNotes": {
+          "acceptable": [
+            "Although the sine and cosine terms oscillate, their factors stay bounded while $x^2$ tends to zero."
+          ],
+          "unacceptable": [
+            "The oscillation prevents the residual from having a limit."
           ]
         }
       }

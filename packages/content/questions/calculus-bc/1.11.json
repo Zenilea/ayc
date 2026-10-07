@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "The limit is 5, the assigned value is 9, and the function is discontinuous.",
-        "rationale": "Correct: The polynomial values near 2 approach $2^2+1=5$, which differs from the assigned value 9."
+        "rationale": "Correct: Nearby polynomial outputs approach $2^2+1=5$, while the assigned output is 9."
       },
       {
         "key": "B",
         "text": "The limit is 9, the assigned value is 9, and the function is continuous.",
-        "rationale": "Not quite: This uses the assigned point value as the nearby polynomial limit."
+        "rationale": "Not quite: This uses the assigned point value as the limit instead of evaluating the nearby rule $x^2+1$ at 2."
       },
       {
         "key": "C",
-        "text": "The function is continuous because its nearby outputs approach 9.",
-        "rationale": "Not quite: The assigned value is 9, but the stem gives a different nearby limit, so the limit condition fails."
+        "text": "The limit is 5, the assigned value is 9, and the function is continuous.",
+        "rationale": "Not quite: The nearby limit and assigned value differ, so the function is not continuous at 2."
       },
       {
         "key": "D",
         "text": "The limit is 4, the assigned value is 9, and the function is discontinuous.",
-        "rationale": "Not quite: This omits the constant 1 when evaluating the nearby polynomial."
+        "rationale": "Not quite: This omits the constant 1 when evaluating the nearby polynomial at 2."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.11-q02",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "The branches of a function approach height 5 from both sides of $x=3$, but no value is assigned at 3. Which classification fits this behavior?",
+    "stem": "For $x\\ne3$, a display model is $g(x)=\\frac{x^2-9}{x-3}$, and the display has no assigned output at $x=3$. Which value would fill the gap so the model is continuous?",
     "options": [
       {
         "key": "A",
-        "text": "Removable discontinuity",
-        "rationale": "Correct: The common finite limit exists, but no function value is assigned at 3, so the hole is removable."
+        "text": "$6$",
+        "rationale": "Correct: For nearby inputs, canceling $x-3$ leaves $x+3$, whose limit at 3 is 6."
       },
       {
         "key": "B",
-        "text": "Jump discontinuity",
-        "rationale": "Not quite: A jump requires different one-sided limits, while these branches approach the same height."
+        "text": "$3$",
+        "rationale": "Not quite: This copies the input 3 instead of evaluating the reduced expression $x+3$ at the target."
       },
       {
         "key": "C",
-        "text": "Infinite discontinuity",
-        "rationale": "Not quite: An infinite discontinuity would require unbounded outputs near 3."
+        "text": "$9$",
+        "rationale": "Not quite: This computes $3^2=9$ and stops before simplifying the quotient for nearby inputs."
       },
       {
         "key": "D",
-        "text": "Continuous at $x=3$",
-        "rationale": "Not quite: Without an assigned value at 3, the function is not continuous there."
+        "text": "$0$",
+        "rationale": "Not quite: The original numerator is 0 at 3, but the quotient for nearby inputs approaches 6 after cancellation."
       }
     ],
     "answer": "A",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "Left limit 9; right limit 9; value $S(4)=9$",
-        "rationale": "Correct: The left rule approaches $2(4)+1=9$, while the assigned right-rule value is $4+5=9$."
+        "rationale": "Correct: The left rule approaches $2(4)+1=9$ and the rule used at 4 gives $4+5=9$."
       },
       {
         "key": "B",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "Left limit 9; right limit 5; value $S(4)=9$",
-        "rationale": "Not quite: This omits the input 4 in the right rule $t+5$."
+        "rationale": "Not quite: This omits the input contribution in the right rule, since $4+5=9$."
       },
       {
         "key": "D",
         "text": "Left limit 9; right limit 9; value $S(4)=8$",
-        "rationale": "Not quite: This uses the right-hand rule $t+5$ at 4 as the assigned value 9, but the function assigns the value shown separately in the stem."
+        "rationale": "Not quite: This computes the left-rule term $2(4)=8$ but omits its added 1 when assigning the value at 4."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.11-q04",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A function has left limit 3, right limit 3, and assigned value 3 at $x=2$. Which conclusion follows?",
+    "stem": "A monitoring system reports that outputs from either side of $x=2$ approach 3 and that the recorded output at $x=2$ is also 3. Which property is established by these measurements?",
     "options": [
       {
         "key": "A",
-        "text": "The function has a jump at 2.",
-        "rationale": "Not quite: Equal one-sided limits do not make a jump, and the assigned value matches them."
+        "text": "A corner at $x=2$",
+        "rationale": "Not quite: The measurements give no information about the one-sided slopes needed to establish a corner."
       },
       {
         "key": "B",
-        "text": "The function is continuous at 2.",
-        "rationale": "Correct: Both side limits and the function value equal 3, which is the continuity condition."
+        "text": "Continuity at $x=2$",
+        "rationale": "Correct: The shared nearby output and the recorded value are both 3, so the function is continuous at the target."
       },
       {
         "key": "C",
-        "text": "The limit exists but differs from the function value.",
-        "rationale": "Not quite: The common limit and assigned value are both 3."
+        "text": "Differentiability at $x=2$",
+        "rationale": "Not quite: Matching limits and value establish continuity but do not establish differentiability."
       },
       {
         "key": "D",
-        "text": "The function is undefined at 2.",
-        "rationale": "Not quite: The stem provides an assigned value at 2."
+        "text": "A local maximum at $x=2$",
+        "rationale": "Not quite: The measurements do not show whether nearby outputs lie below or above 3."
       }
     ],
     "answer": "B",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "Left limit 1; right limit 1; value $h(1)=1$.",
-        "rationale": "Not quite: This uses the left rule $x-1$ on both sides, giving 1, while the right rule approaches 5."
+        "rationale": "Not quite: This applies the left rule $3x-2$ on both sides and at 1, even though the right rule $x+4$ applies at and above 1."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "Left limit 1; right limit 5; value $h(1)=1$.",
-        "rationale": "Not quite: The branch used at $x=1$ is $x+4$, so the assigned value is 5, not 1."
+        "rationale": "Not quite: The branch used at $x=1$ is $x+4$, so the assigned value is 5."
       }
     ],
     "answer": "C",
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "The limit does not exist because the original quotient is undefined at 3.",
-        "rationale": "Not quite: The quotient simplifies to $x+3$ for nearby inputs, so the limit exists even though the original expression is undefined at 3."
+        "rationale": "Not quite: For nearby inputs the quotient cancels to $x+3$, which has a limit at 3."
       },
       {
         "key": "B",
         "text": "The assigned value is 6, the limit is 3, so continuity fails.",
-        "rationale": "Not quite: This evaluates the canceled factor $x+3$ at input 0 rather than at target 3."
+        "rationale": "Not quite: This evaluates the reduced expression $x+3$ at input 0 rather than at the target input 3."
       },
       {
         "key": "C",
         "text": "The assigned value and limit are both 6, so continuity holds.",
-        "rationale": "Correct: For $x\\ne3$, cancellation gives $x+3$, whose limit at 3 is 6; this matches $R(3)=6$."
+        "rationale": "Correct: Cancellation gives the nearby rule $x+3$, whose limit at 3 is 6, matching $R(3)=6$."
       },
       {
         "key": "D",
-        "text": "The nearby outputs approach a value different from the assigned output, so the function is not continuous.",
-        "rationale": "Not quite: The left and right limits differ from each other, so there is no single nearby limit to compare with the assigned value."
+        "text": "The limit is 3, so the function is not continuous at 3.",
+        "rationale": "Not quite: This substitutes 0 into the reduced expression $x+3$; at the target 3, that expression approaches 6."
       }
     ],
     "answer": "C",
@@ -199,26 +199,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The model is continuous because its assigned output matches one side.",
-        "rationale": "Not quite: Continuity requires the two-sided limit; the right-hand readings approach $-4$, not 4."
+        "text": "The graph has a removable discontinuity because the assigned output matches the left-hand limit.",
+        "rationale": "Not quite: The right-hand limit is $-4$, so the side limits do not agree and the discontinuity is not removable."
       },
       {
         "key": "B",
-        "text": "The model is continuous because the two side readings have a finite average.",
-        "rationale": "Not quite: Averaging unequal side limits does not create a two-sided limit."
+        "text": "The graph has a jump discontinuity because the one-sided limits differ.",
+        "rationale": "Correct: The left-hand limit is 4 and the right-hand limit is $-4$, so the function has a jump at $-2$."
       },
       {
         "key": "C",
-        "text": "The model fails continuity because the one-sided limits differ.",
-        "rationale": "Correct: The one-sided limits are 4 and $-4$, so no common limit exists."
+        "text": "The graph is continuous because the two side limits have a finite average.",
+        "rationale": "Not quite: Their average does not supply a common two-sided limit; the side limits remain 4 and $-4$."
       },
       {
         "key": "D",
-        "text": "The function is continuous because its assigned value matches the left-hand limit.",
-        "rationale": "Not quite: Continuity requires agreement with the two-sided limit, and the right-hand limit is different."
+        "text": "The graph has an infinite discontinuity because the output changes sign.",
+        "rationale": "Not quite: Both one-sided limits are finite; their difference creates a jump, not an infinite discontinuity."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -266,22 +266,22 @@
         "criterion": "For $x\\ne2$, factors $x^2-4=(x-2)(x+2)$ and identifies the nearby rule $x+2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x\\ne2$, cancel $x-2$ from $(x-2)(x+2)/(x-2)$, leaving $g(x)=x+2$."
+            "For $x\\ne2$, canceling $x-2$ leaves $g(x)=x+2$."
           ],
           "unacceptable": [
-            "The calculation substitutes 2 into the uncanceled numerator and take zero as the nearby output."
+            "At $x=2$, the nearby output is $0/0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Uses $x+2$ to find the nearby limit 4 at $x=2$.",
+        "criterion": "Uses $x+2$ to find the limit 4 at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The reduced rule approaches $2+2=4$, so $\\lim_{x\\to2}g(x)=4$."
+            "The reduced expression approaches $2+2=4$, so the limit is 4."
           ],
           "unacceptable": [
-            "The limit is 2 because that is the input where the original denominator vanishes."
+            "The output limit is 2."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "Concludes that the model is continuous because the limit 4 equals the assigned value $g(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The assigned value is also 4, so it matches the limit and the display is continuous at 2."
+            "The nearby limit and assigned output are both 4, so the display is continuous at 2."
           ],
           "unacceptable": [
-            "The model is discontinuous because the original quotient has denominator zero at 2, even though an output is assigned there."
+            "The model is discontinuous because its denominator is zero at 2."
           ]
         }
       }
@@ -305,17 +305,17 @@
     "id": "calculus-bc-1.11-q10",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "A sensor assigns $f(3)=1$, while its readings approach 1 from inputs below 3 and 5 from inputs above 3. (a) Compare the one-sided limits and state whether a two-sided limit exists. (b) Identify the continuity condition affected. (c) Decide whether the assigned value can make the sensor continuous and explain.",
+    "stem": "A sensor assigns $f(3)=1$; readings from inputs below 3 approach 1, while readings from inputs above 3 approach 5. (a) State both one-sided limits and whether a two-sided limit exists. (b) Identify the continuity condition that fails. (c) Explain whether changing the assigned value at 3 can make the sensor continuous.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Finds the left-hand limit at 3 as 1.",
         "scoringNotes": {
           "acceptable": [
-            "From the left branch, $2-x$ approaches 1 at 3."
+            "The readings just below 3 approach an output of 1."
           ],
           "unacceptable": [
-            "The calculation uses $x+2$ on the left and get 5."
+            "The left-side limit is 5."
           ]
         }
       },
@@ -324,34 +324,46 @@
         "criterion": "Finds the right-hand limit at 3 as 5.",
         "scoringNotes": {
           "acceptable": [
-            "From the right branch, $x+2$ approaches 5 at 3."
+            "The readings just above 3 approach an output of 5."
           ],
           "unacceptable": [
-            "The calculation says $f(3)$ is undefined even though it is assigned as 1."
+            "The right-hand limit is 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Concludes the two-sided limit does not exist because 1 and 5 differ.",
+        "criterion": "Concludes the two-sided limit does not exist because the one-sided limits differ.",
         "scoringNotes": {
           "acceptable": [
-            "The one-sided limits disagree, so there is no shared limit."
+            "The side limits are 1 and 5, so they do not form a common limit."
           ],
           "unacceptable": [
-            "The calculation averages the two side limits and call 3 the limit."
+            "The shared limit is 3, the mean of the side values."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "States the function is not continuous at 3 because the two-sided limit does not exist.",
+        "criterion": "Identifies existence of the two-sided limit as the continuity condition that fails.",
         "scoringNotes": {
           "acceptable": [
-            "Since there is no two-sided limit, the continuity condition fails regardless of the assigned value."
+            "Continuity requires a two-sided limit, and the unequal side limits prevent one here."
           ],
           "unacceptable": [
-            "The calculation shows change the assigned value to 5 and claim the left-hand limit changes."
+            "The function is continuous after assigning $f(3)=5$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that changing $f(3)$ cannot make the sensor continuous because the two-sided limit does not exist.",
+        "scoringNotes": {
+          "acceptable": [
+            "Changing one point value cannot make the two different side limits agree."
+          ],
+          "unacceptable": [
+            "Setting $f(3)=5$ changes the left-hand limit to 5."
           ]
         }
       }
