@@ -30,35 +30,58 @@ describe('MockExamQuestionReview', () => {
       id: 'biology-1.1-q03',
       stem: 'Which pattern is supported?',
     };
+    const reviewProps = {
+      questionIds: [first.id, second.id, third.id],
+      examId: 'exam',
+      answers: {},
+      byId: new Map([
+        [first.id, first],
+        [second.id, second],
+        [third.id, third],
+      ]),
+      stimuli: [
+        {
+          id: 'biology-s01',
+          title: 'Trial results',
+          body: '| Trial | Result |',
+          note: 'Fictional study written for practice.',
+        },
+      ],
+    };
     const markup = renderToStaticMarkup(
-      createElement(MockExamQuestionReview, {
-        questionIds: [first.id, second.id, third.id],
-        examId: 'exam',
-        answers: {},
-        byId: new Map([
-          [first.id, first],
-          [second.id, second],
-          [third.id, third],
-        ]),
-        stimuli: [
-          {
-            id: 'biology-s01',
-            title: 'Trial results',
-            body: '| Trial | Result |',
-            note: 'Fictional study written for practice.',
-          },
-        ],
-      }),
+      createElement(MockExamQuestionReview, reviewProps),
     );
+    const disclosures = [
+      ...markup.matchAll(/<details[\s\S]*?<\/details>/g),
+    ].map(([disclosure]) => disclosure);
+    const beforeDisclosure = markup.slice(0, markup.indexOf('<details'));
 
     expect(
-      markup.match(/Fictional study written for practice\./g),
+      beforeDisclosure.match(/Fictional study written for practice\./g),
     ).toHaveLength(1);
-    expect(markup.match(/Trial results/g)).toHaveLength(1);
+    expect(beforeDisclosure.match(/Trial results/g)).toHaveLength(1);
+    expect(disclosures).toHaveLength(2);
+    for (const disclosure of disclosures) {
+      expect(disclosure).toContain('Fictional study written for practice.');
+      expect(disclosure).toContain('Trial results');
+    }
     expect(
       markup.match(/This question shares a stimulus with Question 1\./g),
     ).toHaveLength(2);
     expect(markup).toContain('Show it again');
-    expect(markup).toContain('<details');
+
+    const repeatedReviews = renderToStaticMarkup(
+      createElement(
+        'main',
+        null,
+        createElement(MockExamQuestionReview, reviewProps),
+        createElement(MockExamQuestionReview, reviewProps),
+      ),
+    );
+    const stimulusIds = [
+      ...repeatedReviews.matchAll(/id="(stimulus-[^"]*biology-s01)"/g),
+    ].map(([, id]) => id);
+    expect(stimulusIds).toHaveLength(2);
+    expect(new Set(stimulusIds).size).toBe(2);
   });
 });

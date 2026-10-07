@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { Question, Stimulus } from '@ayc/content';
 import { mockExamOptions } from '@/lib/mock-exam';
 import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
@@ -5,11 +6,13 @@ import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
 function ReviewStimulus({
   stimulusId,
   stimuli,
+  stimulusAnchorId,
   firstQuestionIndex,
   currentIndex,
 }: {
   stimulusId: string;
   stimuli: Stimulus[];
+  stimulusAnchorId: string;
   firstQuestionIndex: number;
   currentIndex: number;
 }) {
@@ -18,7 +21,7 @@ function ReviewStimulus({
 
   if (firstQuestionIndex === currentIndex) {
     return (
-      <div id={`stimulus-${stimulusId}`}>
+      <div id={stimulusAnchorId}>
         <QuestionStimulus stimulus={stimulus} />
       </div>
     );
@@ -30,9 +33,9 @@ function ReviewStimulus({
         This question shares a stimulus with Question {firstQuestionIndex + 1}.{' '}
         Show it again
       </summary>
-      <a className="mt-2 inline-block" href={`#stimulus-${stimulusId}`}>
-        Go to the stimulus
-      </a>
+      <div className="mt-3">
+        <QuestionStimulus stimulus={stimulus} />
+      </div>
     </details>
   );
 }
@@ -50,6 +53,7 @@ export function MockExamQuestionReview({
   byId: Map<string, Question>;
   stimuli: Stimulus[];
 }) {
+  const reviewId = useId();
   const firstQuestionByStimulus = new Map<string, number>();
   questionIds.forEach((id, index) => {
     const question = byId.get(id);
@@ -97,6 +101,7 @@ export function MockExamQuestionReview({
                 <ReviewStimulus
                   stimulusId={question.stimulusId}
                   stimuli={stimuli}
+                  stimulusAnchorId={`stimulus-${reviewId}-${question.stimulusId}`}
                   firstQuestionIndex={
                     firstQuestionByStimulus.get(question.stimulusId) ?? index
                   }
