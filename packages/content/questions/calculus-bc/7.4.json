@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The tangent line at $(2,3)$ is horizontal, so the solution is flat there.",
-        "rationale": "Not quite: A horizontal tangent needs $x-y=0$, but the slope is $2-3=-1$, which is not zero."
+        "text": "The solution falls and bends downward because its slope is $-1$.",
+        "rationale": "Not quite: This treats a negative first derivative as negative concavity; the second derivative is $y''=2>0$."
       },
       {
         "key": "B",
-        "text": "The solution has a local maximum at $(2,3)$, so the slope there is zero.",
-        "rationale": "Not quite: A local maximum needs slope 0 there, but the slope is $-1$, so $(2,3)$ is not a critical point."
+        "text": "The solution rises and bends upward because its slope is $3-2=1$.",
+        "rationale": "Not quite: This swaps the coordinates in $x-y$; at $(2,3)$ the slope is $2-3=-1$."
       },
       {
         "key": "C",
-        "text": "The solution falls through $(2,3)$, curving above its tangent.",
-        "rationale": "Correct: The slope is $2-3=-1$, and $y''=1-y'=2>0$, so the curve is concave up and stays above its tangent."
+        "text": "The solution falls and bends upward because its slope is $2-3=-1$.",
+        "rationale": "Correct: Along the solution, $y''=1-y'=1-(-1)=2>0$, so it falls while curving upward."
       },
       {
         "key": "D",
-        "text": "The solution rises through $(2,3)$ with a positive slope.",
-        "rationale": "Not quite: This swaps $x$ and $y$ to get slope $1$; the actual slope is $2-3=-1$, so the solution falls."
+        "text": "The solution falls in a straight line because its slope is $-1$.",
+        "rationale": "Not quite: The slope gives the tangent line at the point, not a constant slope nearby; $y''=2$ shows the curve bends upward."
       }
     ],
     "answer": "C",
@@ -265,8 +265,12 @@
         "points": 1,
         "criterion": "(a) Evaluates the initial slope as $y\\prime(0)=2-5=-3$.",
         "scoringNotes": {
-          "acceptable": ["At $y=5$, the equation gives $y\\prime=2-5=-3$."],
-          "unacceptable": ["$2-5=-2$ is the initial slope."]
+          "acceptable": [
+            "At $y=5$, the equation gives $y\\prime=2-5=-3$."
+          ],
+          "unacceptable": [
+            "$2-5=-2$ is the initial slope."
+          ]
         }
       },
       {
@@ -276,7 +280,9 @@
           "acceptable": [
             "Above 2, $2-y$ is negative; below 2, it is positive, so motion points toward the level 2."
           ],
-          "unacceptable": ["The slope is negative whenever $y<2$."]
+          "unacceptable": [
+            "The slope is negative whenever $y<2$."
+          ]
         }
       },
       {
@@ -286,7 +292,9 @@
           "acceptable": [
             "The constant solution is $y=2$, and signs on both sides direct nearby solutions toward it."
           ],
-          "unacceptable": ["$y=3$ is an equilibrium."]
+          "unacceptable": [
+            "$y=3$ is an equilibrium."
+          ]
         }
       }
     ],
@@ -297,38 +305,54 @@
     "id": "calculus-bc-7.4-q10",
     "topicId": "7.4",
     "kind": "frq",
-    "stem": "For $y'=y^2-1$, a solution satisfies $y(0)=0$. (a) Determine the initial slope and direction of the solution. (b) Identify the equilibrium levels. (c) Use the signs of $y'$ to describe the motion in each interval the equilibria create.",
+    "stem": "A model’s state follows the autonomous differential equation $y'=y^2-1$. (a) Find both equilibrium levels. (b) Classify each equilibrium as stable or unstable by using the direction of nearby solutions on either side.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Evaluates the initial slope as $y'(0)=0^2-1=-1$ and states that the solution initially decreases.",
+        "criterion": "(a) Finds the equilibrium $y=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At the starting value, $y'=0^2-1=-1$, so the solution begins by decreasing."
+            "Solving $y^2-1=0$ gives the root $y=-1$."
           ],
           "unacceptable": [
-            "At $y=0$, the slope is $0^2-1=1$, so the solution begins by increasing."
+            "Factoring gives $y=1$ as the equilibrium and leaves out the negative root."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies $y=-1$ and $y=1$ as equilibrium levels.",
+        "criterion": "(a) Finds the equilibrium $y=1$.",
         "scoringNotes": {
-          "acceptable": ["$(y-1)(y+1)=0$ has roots $y=\\pm1$."],
+          "acceptable": [
+            "The other root of $(y-1)(y+1)=0$ is $y=1$."
+          ],
           "unacceptable": [
-            "The only equilibrium level is $y=1$, because I took the positive root of $y^2=1$."
+            "The positive root is $y=1/2$ after taking the square root."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Gives positive slopes outside $[-1,1]$ and negative slopes between the equilibria.",
+        "points": 1,
+        "criterion": "(b) Classifies $y=-1$ as stable, with nearby rates pointing toward it.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=2$ and $y=-2$ the slope is $3>0$, while at $y=0$ it is $-1<0$, so slopes are positive outside $[-1,1]$ and negative between $-1$ and $1$."
+            "At $y=-1.1$, $y'=0.21>0$; at $y=-0.9$, $y'=-0.19<0$, so both directions point toward $-1$."
           ],
-          "unacceptable": ["Slopes are negative for $y<-1$ and $y>1$."]
+          "unacceptable": [
+            "At $y=-1.1$ the rate is negative and at $y=-0.9$ it is positive, so nearby states move away."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Classifies $y=1$ as unstable, with nearby rates pointing away from it.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $y=0.9$, $y'=-0.19<0$; at $y=1.1$, $y'=0.21>0$, so nearby states move away from 1."
+          ],
+          "unacceptable": [
+            "The rates on both sides point toward $y=1$, making that equilibrium stable."
+          ]
         }
       }
     ],

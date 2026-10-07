@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The population is decreasing because it is below capacity.",
-        "rationale": "Not quite: Below capacity, both $P$ and $1-P/K$ are positive, so the rate is positive."
+        "text": "The population decreases because the capacity factor is negative below $K$.",
+        "rationale": "Not quite: At $P=120$, $1-P/K=1-120/500=0.76>0$, so the capacity factor is positive."
       },
       {
         "key": "B",
-        "text": "The population is increasing because both factors are positive.",
-        "rationale": "Correct: At 120, $P>0$ and $1-120/500>0$, making $dP/dt$ positive."
+        "text": "The population increases because both factors in the rate are positive.",
+        "rationale": "Correct: $P=120>0$ and $1-120/500=0.76>0$, so $dP/dt=k(120)(0.76)>0$."
       },
       {
         "key": "C",
-        "text": "The population is decreasing because the factor $1-P/K$ shrinks as $P$ increases.",
-        "rationale": "Not quite: A shrinking factor $1-P/K$ lowers the size of the rate, but the rate stays positive while $0<P<K$, so the population is increasing."
+        "text": "The population is stationary because the growth rate is greatest at $P=K/2$.",
+        "rationale": "Not quite: $K/2=250$ is where growth is greatest, not where it is zero; at 120 the rate is positive."
       },
       {
         "key": "D",
-        "text": "The population is constant because it has not yet reached the point of maximum growth, $P=K/2$.",
-        "rationale": "Not quite: The rate is largest at $P=K/2$, but it is already positive at $P=120$ because both $P$ and $1-P/K$ are positive, so the population is not constant."
+        "text": "The population decreases because its growth rate falls as it approaches capacity.",
+        "rationale": "Not quite: The rate can rise more slowly and still remain positive; here $k(120)(0.76)>0$, so the population increases."
       }
     ],
     "answer": "B",
@@ -275,13 +275,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Finds maximum growth at $P=600$ fish and justifies it with the vertex of the rate quadratic.",
+        "criterion": "(b) Finds maximum growth at $P=600$ fish and gives a valid justification.",
         "scoringNotes": {
           "acceptable": [
-            "The rate is a downward-opening quadratic in $P$, so its maximum is at the midpoint of its roots 0 and 1200, namely 600 fish."
+            "Writing $g(P)=0.25P(1-P/1200)$ gives $g'(P)=0.25(1-P/600)$, which changes from positive to negative at $P=600$."
           ],
           "unacceptable": [
-            "Growth is greatest when the population reaches the 1200-fish capacity."
+            "The growth rate is largest at $P=1200$ because that is the carrying capacity."
           ]
         }
       },

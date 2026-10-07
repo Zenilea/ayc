@@ -317,53 +317,53 @@
     "id": "calculus-bc-7.5-q10",
     "topicId": "7.5",
     "kind": "frq",
-    "stem": "For $y'=y-x^2$, approximate $y(1)$ from $y(0)=1$ using three steps of width $1/3$. (a) Write the Euler recurrence and list the three $x$-values at which the slope is evaluated. (b) Compute the successive estimates and report the resulting estimate of $y(1)$. (c) Explain why the result is approximate using the finite step width.",
+    "stem": "A numerical model follows $y'=y-x^2$ and starts at $y(0)=1$. Use forward Euler with step size $1/2$ to estimate $y(1)$. (a) State the recurrence. (b) Find the estimate after the first step. (c) Find the estimate after the second step. (d) Explain why the estimate need not equal the exact value.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes the recurrence $y_{n+1}=y_n+\\frac13(y_n-x_n^2)$.",
+        "criterion": "(a) States $y_{n+1}=y_n+\\frac12(y_n-x_n^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "Starting from $y_0=1$, the first update is $y_1=1+\\frac13(1-0)=\\frac43$, so each new value is the old value plus one-third of the slope."
+            "Each Euler update adds half the current slope: $y_{n+1}=y_n+\\frac12(y_n-x_n^2)$."
           ],
           "unacceptable": [
-            "The recurrence is $y_{n+1}=y_n+(y_n-x_n^2)$, adding the slope directly."
+            "The recurrence is $y_{n+1}=y_n+(y_n-x_n^2)$, adding the full slope."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Identifies the left endpoints $x_n=0,1/3,2/3$ as the slope inputs.",
+        "criterion": "(b) Finds $y_1=1.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The slopes are evaluated at $x=0$, $1/3$ and $2/3$, the left end of each subinterval."
+            "At $(0,1)$ the slope is 1, so $y_1=1+\\frac12(1)=1.5$."
           ],
           "unacceptable": [
-            "The slopes are evaluated at the right endpoints $x=1/3,2/3,1$."
+            "At $(0,1)$ I use slope $0-1=-1$, giving $y_1=0.5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Obtains successive values $4/3$, $47/27$ and $176/81\\approx2.173$, so $y(1)\\approx2.173$.",
+        "criterion": "(c) Finds $y_2=2.125$.",
         "scoringNotes": {
           "acceptable": [
-            "The successive estimates are $4/3$, $47/27$ and $176/81$, so $y(1)\\approx2.173$."
+            "At $(0.5,1.5)$ the slope is $1.5-0.25=1.25$, so $y_2=1.5+\\frac12(1.25)=2.125$."
           ],
           "unacceptable": [
-            "Using the initial slope $1$ for all three steps gives $y(1)\\approx1+3\\left(\\frac13\\right)(1)=2$."
+            "At $(0.5,1.5)$ I use slope $1.5-0.5=1$, so $y_2=2.0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that finite tangent-line steps introduce discretization error.",
+        "criterion": "(d) Explains that finite steps use a tangent slope over an interval, so the estimate may differ from the exact solution.",
         "scoringNotes": {
           "acceptable": [
-            "The slope $y-x^2$ keeps changing as $x$ and $y$ change, but each Euler step holds the slope from the start of the step fixed, so the line drifts away from the true curve."
+            "Each straight Euler segment holds its starting slope fixed, while the true slope changes along the curve."
           ],
           "unacceptable": [
-            "The estimate is approximate only because $176/81$ is rounded to $2.173$."
+            "Using the final slope $1.25$ across the full interval gives $1+1(1.25)=2.25$."
           ]
         }
       }
@@ -375,26 +375,26 @@
     "id": "calculus-bc-7.5-q12",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "A differential-equation model starts at $y(0)=1$ and has rate $y'=t^2+0.5y$. Which of the following is the approximation of $y(0.8)$ from eight forward Euler steps of equal width?",
+    "stem": "At the endpoint specified in the stimulus, which value does the eight-step Euler estimate give?",
     "options": [
       {
         "key": "A",
-        "text": "1.628",
+        "text": "$1.628$",
         "rationale": "Correct: Repeated left-endpoint updates $y_{n+1}=y_n+0.1(t_n^2+0.5y_n)$ from $y_0=1$ give $y_8\\approx1.628$."
       },
       {
         "key": "B",
-        "text": "1.581",
+        "text": "$1.581$",
         "rationale": "Not quite: Four updates of width 0.2 use a different partition and give about 1.581; eight updates of width 0.1 give 1.628."
       },
       {
         "key": "C",
-        "text": "1.699",
+        "text": "$1.699$",
         "rationale": "Not quite: Using the right-endpoint time $t_{n+1}$ in $t^2$ but keeping the previous $y$-value gives about 1.699; forward Euler evaluates the full slope at each left endpoint."
       },
       {
         "key": "D",
-        "text": "1.140",
+        "text": "$1.140$",
         "rationale": "Not quite: This accumulates only the $t^2$ part of the slope and drops $0.5y$, giving about 1.140."
       }
     ],
@@ -408,26 +408,26 @@
     "id": "calculus-bc-7.5-q13",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For a differential equation with rate $y'=\\sin t+0.2y^2$ and initial value $y(0)=1$, which of the following is the approximation of $y(1.2)$ from eight forward Euler steps of equal width?",
+    "stem": "What numerical estimate results from applying the Euler updates in the stimulus?",
     "options": [
       {
         "key": "A",
-        "text": "2.178",
+        "text": "$2.178$",
         "rationale": "Not quite: This evaluates $\\sin t$ at the right endpoint while retaining the old $y$-value, giving about 2.178; forward Euler evaluates both components at the left endpoint."
       },
       {
         "key": "B",
-        "text": "1.977",
-        "rationale": "Correct: Applying $y_{n+1}=y_n+0.15(\\sin t_n+0.2y_n^2)$ for eight steps from $y_0=1$ gives approximately 1.9775."
+        "text": "$1.977$",
+        "rationale": "Correct: Applying $y_{n+1}=y_n+0.15(\\sin t_n+0.2y_n^2)$ for eight steps from $y_0=1$ gives approximately $1.977$."
       },
       {
         "key": "C",
-        "text": "1.567",
+        "text": "$1.567$",
         "rationale": "Not quite: Dropping the $0.2y^2$ term and accumulating only $\\sin t$ gives about 1.567; the update must include the term involving the current solution value."
       },
       {
         "key": "D",
-        "text": "1.564",
+        "text": "$1.564$",
         "rationale": "Not quite: This stops after six updates, giving about 1.564, and does not reach $t=1.2$."
       }
     ],

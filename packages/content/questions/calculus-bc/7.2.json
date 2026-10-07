@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$y=e^{2x}$",
-        "rationale": "Not quite: Here $y'=2e^{2x}$ but $y+e^x=e^{2x}+e^x$; these differ for every real $x$."
+        "rationale": "Not quite: At $x=0$, both expressions equal 2, but at $x=1$ they are $2e^2$ and $e^2+e$, which differ by $e^2-e>0$. The equation must hold for every real $x$."
       },
       {
         "key": "C",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A particle's position at time $x$ is $y=x\\sin(x^2)$. Which of the following is its velocity $y'$?",
+    "stem": "A particle’s position at time $t$ is $s(t)=t\\sin(t^2)$. Which expression gives its velocity $s'(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "$y'=\\sin(x^2)+2x\\cos(x^2)$",
-        "rationale": "Not quite: The chain rule gives the factor $2x$ from $x^2$, but the product rule's second term is $x\\cdot2x\\cos(x^2)$; the leading factor $x$ was dropped."
+        "text": "$s'(t)=\\sin(t^2)+2t\\cos(t^2)$",
+        "rationale": "Not quite: Differentiating the sine gives $2t$, but the product-rule term also keeps the outer factor $t$, so it should be $2t^2\\cos(t^2)$."
       },
       {
         "key": "B",
-        "text": "$y'=\\sin(x^2)+x\\cos(x^2)$",
-        "rationale": "Not quite: Differentiating $x^2$ inside the sine gives $2x$, but this keeps only $x\\cos(x^2)$ and never multiplies by that $2x$ in the second term."
+        "text": "$s'(t)=\\sin(t^2)+t\\cos(t^2)$",
+        "rationale": "Not quite: This differentiates $t^2$ as $t$, missing the factor 2 in the chain rule."
       },
       {
         "key": "C",
-        "text": "$y'=\\sin(x^2)+2x^2\\cos(x^2)$",
-        "rationale": "Correct: The product rule gives $1\\cdot\\sin(x^2)+x\\cdot\\cos(x^2)\\cdot2x$."
+        "text": "$s'(t)=\\sin(t^2)+2t^2\\cos(t^2)$",
+        "rationale": "Correct: The product rule gives $1\\cdot\\sin(t^2)+t\\cdot2t\\cos(t^2)$."
       },
       {
         "key": "D",
-        "text": "$y'=2x^2\\cos(x^2)$",
-        "rationale": "Not quite: This differentiates only $\\sin(x^2)$ and leaves out the product-rule term $1\\cdot\\sin(x^2)$ from the leading $x$."
+        "text": "$s'(t)=2t^2\\cos(t^2)$",
+        "rationale": "Not quite: This differentiates the sine factor but omits the product-rule term from differentiating the leading $t$."
       }
     ],
     "answer": "C",
@@ -280,15 +280,21 @@
           "acceptable": [
             "Substituting gives $2Ce^{2x}+3-3=2Ce^{2x}$, which equals $y'$ for every value of $C$."
           ],
-          "unacceptable": ["Substituting the function gives $2y-3=2Ce^{2x}+3$."]
+          "unacceptable": [
+            "Substituting the function gives $2y-3=2Ce^{2x}+3$."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Uses $y(0)=4$ to find $C=5/2$.",
         "scoringNotes": {
-          "acceptable": ["At zero, $C+3/2=4$ gives $C=5/2$."],
-          "unacceptable": ["Since $y(0)=C+3/2=4$, I get $C=4+3/2=11/2$."]
+          "acceptable": [
+            "At zero, $C+3/2=4$ gives $C=5/2$."
+          ],
+          "unacceptable": [
+            "Since $y(0)=C+3/2=4$, I get $C=4+3/2=11/2$."
+          ]
         }
       },
       {
@@ -298,7 +304,9 @@
           "acceptable": [
             "At zero, $C+3/2=3/2$ gives $C=0$, so $y=3/2$ for all $x$."
           ],
-          "unacceptable": ["At zero, $C=3/2$, so $y=\\frac32e^{2x}+\\frac32$."]
+          "unacceptable": [
+            "At zero, $C=3/2$, so $y=\\frac32e^{2x}+\\frac32$."
+          ]
         }
       },
       {
@@ -330,7 +338,9 @@
           "acceptable": [
             "The exponential term keeps its form, the linear term contributes $-1$, and the constant contributes zero."
           ],
-          "unacceptable": ["Differentiating $-x-1$ gives $-x$, so $y'=Ce^x-x$."]
+          "unacceptable": [
+            "Differentiating $-x-1$ gives $-x$, so $y'=Ce^x-x$."
+          ]
         }
       },
       {
@@ -340,7 +350,9 @@
           "acceptable": [
             "The input term cancels the candidate's $-x$ term, leaving $Ce^x-1$."
           ],
-          "unacceptable": ["Adding the terms gives $x+y=Ce^x-2x-1$."]
+          "unacceptable": [
+            "Adding the terms gives $x+y=Ce^x-2x-1$."
+          ]
         }
       },
       {
@@ -359,7 +371,9 @@
         "points": 1,
         "criterion": "(d) Uses $y(0)=1$ to find $C=2$.",
         "scoringNotes": {
-          "acceptable": ["At $x=0$, $C-0-1=1$, so $C=2$."],
+          "acceptable": [
+            "At $x=0$, $C-0-1=1$, so $C=2$."
+          ],
           "unacceptable": [
             "Since $y(0)=C+1$, setting it equal to 1 gives $C=0$."
           ]

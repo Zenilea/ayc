@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.3-q07",
     "topicId": "7.3",
     "kind": "mcq",
-    "stem": "A slope field uses $y'=1-y^2$. Which listed height has the most negative slope?",
+    "stem": "In a slope-field model, the state $y$ changes at rate $y'=1-y^2$. Which listed state has the fastest downward motion, based on the segment slopes?",
     "options": [
       {
         "key": "A",
         "text": "$y=2$",
-        "rationale": "Correct: The slope is $1-2^2=-3$."
+        "rationale": "Correct: At $y=2$, the slope is $1-2^2=-3$, which is more negative than the slopes at the other listed states."
       },
       {
         "key": "B",
         "text": "$y=-3/2$",
-        "rationale": "Not quite: The slope is $1-9/4=-5/4$, which is negative but greater than $-3$; the lowest height does not give the most negative slope."
+        "rationale": "Not quite: The slope is $1-9/4=-5/4$, so this state decreases, but less rapidly than the state with slope $-3$."
       },
       {
         "key": "C",
         "text": "$y=1$",
-        "rationale": "Not quite: The slope is $1-1=0$, so the segment is horizontal."
+        "rationale": "Not quite: The slope is $1-1^2=0$, so the field segment is horizontal at this state."
       },
       {
         "key": "D",
         "text": "$y=0$",
-        "rationale": "Not quite: The slope is $1-0=1$, which is positive."
+        "rationale": "Not quite: The slope is $1-0^2=1$, so the state increases instead of decreasing."
       }
     ],
     "answer": "A",
@@ -265,8 +265,12 @@
         "points": 1,
         "criterion": "(a) Evaluates the slopes at $(0,0)$ and $(1,0)$ as $0$ and $1$.",
         "scoringNotes": {
-          "acceptable": ["$0-0=0$ and $1-0=1$, so the slopes are $0$ and $1$."],
-          "unacceptable": ["At $(1,0)$ the slope is $0-1=-1$."]
+          "acceptable": [
+            "$0-0=0$ and $1-0=1$, so the slopes are $0$ and $1$."
+          ],
+          "unacceptable": [
+            "At $(1,0)$ the slope is $0-1=-1$."
+          ]
         }
       },
       {
@@ -276,7 +280,9 @@
           "acceptable": [
             "Substituting gives $1-2=-1$ at the first point and $2-2=0$ at the second."
           ],
-          "unacceptable": ["At $(1,2)$ the slope is $1+2=3$."]
+          "unacceptable": [
+            "At $(1,2)$ the slope is $1+2=3$."
+          ]
         }
       },
       {
@@ -286,7 +292,9 @@
           "acceptable": [
             "Solving $x-y=0$ gives $y=x$, where the segments are horizontal."
           ],
-          "unacceptable": ["Solving $x-y=0$ gives $y=-x$."]
+          "unacceptable": [
+            "Solving $x-y=0$ gives $y=-x$."
+          ]
         }
       },
       {
@@ -296,7 +304,9 @@
           "acceptable": [
             "Since $0<1$, the point $(1,0)$ is below the line $y=x$."
           ],
-          "unacceptable": ["The point $(1,0)$ is above the line because $x>0$."]
+          "unacceptable": [
+            "The point $(1,0)$ is above the line because $x>0$."
+          ]
         }
       },
       {
@@ -319,51 +329,53 @@
     "id": "calculus-bc-7.3-q10",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "A slope field is defined by $y'=y(2-y)$. (a) Find the slopes at $y=-1$, $y=1$, and $y=3$. (b) Identify the equilibrium levels. (c) Describe the solution motion in each interval separated by the equilibria. (d) For the solution with $y(0)=1$, determine $\\lim_{x\\to\\infty}y$ and justify your answer.",
+    "stem": "A population measured in hundreds follows the autonomous model $y'=y(2-y)$. (a) Find the two equilibrium levels. (b) For a population starting at $y(0)=1$, determine its direction of change and its long-term value, with justification.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Evaluates the slopes at $y=-1,1,3$ as $-3,1,-3$.",
+        "criterion": "(a) Identifies $y=0$ as an equilibrium level.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating $y(2-y)$ gives $(-1)(3)=-3$, $(1)(1)=1$, and $(3)(-1)=-3$."
+            "At $y=0$, the rate $y(2-y)$ is 0, so the empty-population level is an equilibrium."
           ],
           "unacceptable": [
-            "At $y=-1$, $(-1)(2-1)=-1$, and at $y=3$, $3(2-3)=3$."
+            "Setting the second factor to zero gives the only equilibrium, $y=2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies $y=0$ and $y=2$ as equilibrium levels.",
+        "criterion": "(a) Identifies $y=2$ as an equilibrium level.",
         "scoringNotes": {
           "acceptable": [
-            "Setting $y(2-y)=0$ gives $y=0$ or $y=2$, where the segments are horizontal."
+            "At $y=2$, the factor $2-y$ is zero, so the rate is 0."
           ],
           "unacceptable": [
-            "The only equilibrium level is $y=2$, because $2-y=0$ there."
+            "At $y=2$, the rate is $2(2-2)=2$ and the population continues increasing."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Describes downward motion for $y<0$, upward motion for $0<y<2$, and downward motion for $y>2$.",
+        "criterion": "(b) Concludes the population initially increases from $y=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The product is negative below 0, positive between 0 and 2, and negative above 2."
+            "At $y=1$, the rate is $1(2-1)=1>0$, so the population begins to rise."
           ],
-          "unacceptable": ["Solutions rise whenever $y>2$."]
+          "unacceptable": [
+            "At $y=1$, the rate is $1(2-1)=-1$, so the population decreases."
+          ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Concludes the limit is 2, because the solution starts in $0<y<2$, increases, and cannot cross the equilibrium $y=2$.",
+        "criterion": "(b) Concludes that the population approaches $y=2$ as $t\\to\\infty$.",
         "scoringNotes": {
           "acceptable": [
-            "The slope at $y=1$ is positive, so the solution rises but stays below the horizontal line $y=2$, giving $y\\to2$."
+            "For $0<y<2$ the rate is positive, and the solution cannot cross the equilibrium at 2, so it rises toward 2."
           ],
           "unacceptable": [
-            "The slope at $y=1$ is positive, so the solution increases without bound."
+            "A positive rate at $y=1$ means the population grows without bound."
           ]
         }
       }
@@ -375,73 +387,113 @@
     "id": "calculus-bc-7.3-q12",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "A solution follows $y'=x-y$ with $y(0)=1$. (a) Find the initial slope and tangent-line estimate at $x=0.2$. (b) Use Euler updates of size 0.5 to estimate $y(1)$. (c) Repeat with four updates of size 0.25. A numerical solver reports $y(1)\\approx0.7358$. (d) Compare the two Euler estimates with this reference, identify the closer estimate, and explain how the step size relates to the accuracy.",
+    "stem": "A solution follows $y'=x-y$ with $y(0)=1$. (a) Find the initial slope and the tangent-line estimate at $x=0.2$. (b) Use two Euler steps of size 0.5 to estimate $y(1)$. (c) Use four Euler steps of size 0.25 to estimate $y(1)$. A numerical solver gives $y(1)\\approx0.7358$. (d) Which Euler estimate is closer to this reference? Justify by comparing errors.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Finds slope  -1 at $(0,1)$ and tangent estimate $y(0.2)\\approx0.8$.",
+        "points": 1,
+        "criterion": "(a) Finds the initial slope $y'(0)=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At $(0,1)$, $x-y=-1$; moving 0.2 along that tangent gives $1-0.2=0.8$."
-          ],
-          "unacceptable": ["At $(0,1)$, I calculate the slope as $x-y=1$."]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Performs two Euler updates of size 0.5 to obtain $y(1)=0.5$.",
-        "scoringNotes": {
-          "acceptable": [
-            "A half-step reaches $(0.5,0.5)$, whose slope is zero, so the two-step estimate is 0.5."
+            "At $(0,1)$, the differential equation gives $y'=0-1=-1$."
           ],
           "unacceptable": [
-            "Using slope $-1$ for both half-steps gives $1-0.5-0.5=0$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Performs four updates of size 0.25 to obtain $y(1)=0.6328125$.",
-        "scoringNotes": {
-          "acceptable": ["The four forward updates give $y_4=0.6328125$."],
-          "unacceptable": [
-            "Using slope $-1$ on all four quarter-steps gives $y(1)=0$."
+            "Substituting the point as $y-x$ gives $1-0=1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Computes or compares the absolute differences between both Euler estimates and 0.7358.",
+        "criterion": "(a) Finds the tangent-line estimate $y(0.2)=0.8$.",
         "scoringNotes": {
           "acceptable": [
-            "The half-step estimate differs by about 0.236, while the quarter-step estimate differs by about 0.103."
+            "Starting at 1 with slope $-1$ for 0.2 units gives $1+0.2(-1)=0.8$."
           ],
           "unacceptable": [
-            "The difference from 0.7358 is calculated using the two-step estimate only."
+            "Using the slope as a full change gives $1+(-1)=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Concludes the four-step Euler estimate is closer to the supplied numerical reference.",
+        "criterion": "(b) The first Euler step gives $y(0.5)=0.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The quarter-step estimate is closer because its absolute difference from 0.7358 is smaller."
+            "The initial slope is $-1$, so the half-step gives $1+0.5(-1)=0.5$."
           ],
           "unacceptable": [
-            "The estimates are equally close because both reach x=1."
+            "A quarter-step gives $1+0.25(-1)=0.75$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that the smaller step size gives the more accurate estimate in this computation.",
+        "criterion": "(b) The second Euler step gives $y(1)=0.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The four smaller updates give an estimate closer to the reference, so the smaller step size gave the more accurate result here."
+            "At $(0.5,0.5)$ the slope is zero, so the next update leaves the estimate at 0.5."
           ],
           "unacceptable": [
-            "Smaller steps make the estimate less accurate, because the errors add up over more updates."
+            "Reusing the initial slope for both half-steps gives $1-0.5-0.5=0$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) The first quarter-step gives $y(0.25)=0.75$.",
+        "scoringNotes": {
+          "acceptable": [
+            "With slope $-1$ at $(0,1)$, the first update is $1+0.25(-1)=0.75$."
+          ],
+          "unacceptable": [
+            "Adding the step size times the slope with the wrong sign gives $1+0.25=1.25$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) The second quarter-step gives $y(0.5)=0.625$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $(0.25,0.75)$ the slope is $-0.5$, giving $0.75+0.25(-0.5)=0.625$."
+          ],
+          "unacceptable": [
+            "Using the initial slope again gives $0.75+0.25(-1)=0.5$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) The third quarter-step gives $y(0.75)=0.59375$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $(0.5,0.625)$ the slope is $-0.125$, so the next estimate is $0.625-0.03125=0.59375$."
+          ],
+          "unacceptable": [
+            "Swapping $x-y$ to $y-x$ at $(0.5,0.625)$ gives a slope of $0.125$ and an estimate of $0.65625$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) The fourth quarter-step gives $y(1)=0.6328125$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $(0.75,0.59375)$ the slope is $0.15625$, giving $0.59375+0.25(0.15625)=0.6328125$."
+          ],
+          "unacceptable": [
+            "Using the right-endpoint time 1 with the old value $0.59375$ gives slope $0.40625$ and estimate $0.6953125$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the four-step estimate as closer to 0.7358 by comparing absolute errors.",
+        "scoringNotes": {
+          "acceptable": [
+            "The errors are about $|0.5-0.7358|=0.2358$ and $|0.6328125-0.7358|=0.103$, so the four-step value is closer."
+          ],
+          "unacceptable": [
+            "The signed errors are $-0.2358$ and $-0.103$, so I compare the negative numbers directly and choose the half-step value."
           ]
         }
       }
