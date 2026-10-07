@@ -3,27 +3,27 @@
     "id": "calculus-bc-3.4-q01",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "What is $\\frac{d}{dx}(\\arcsin x)$ for inputs in the domain of $\\arcsin x$?",
+    "stem": "A ramp angle $\\theta$ satisfies $\\sin(\\theta)=x$. During an adjustment, $x$ increases at 0.4 units per second when $x=0.6$. What is $d\\theta/dt$ at that instant?",
     "options": [
       {
         "key": "A",
-        "text": "$-1/\\sqrt{1-x^2}$",
-        "rationale": "Not quite: Arcsine has a positive derivative on its interior domain."
+        "text": "$-0.5$ radians per second",
+        "rationale": "Not quite: This gives the right magnitude but reverses the positive direction of change in $x$."
       },
       {
         "key": "B",
-        "text": "$1/(1+x^2)$",
-        "rationale": "Not quite: $1/(1+x^2)$ differentiates $\\arctan x$; the derivative of $\\arcsin x$ instead has denominator $\\sqrt{1-x^2}$."
+        "text": "$0.4$ radians per second",
+        "rationale": "Not quite: This uses $dx/dt$ directly and omits the inverse sine rate factor $1/\\sqrt{1-x^2}=1/0.8$."
       },
       {
         "key": "C",
-        "text": "$1/\\sqrt{1-x^2}$",
-        "rationale": "Correct: For $-1<x<1$, $\\frac{d}{dx}\\arcsin x=1/\\sqrt{1-x^2}$."
+        "text": "$0.5$ radians per second",
+        "rationale": "Correct: Since $d\\theta/dx=1/\\sqrt{1-x^2}=1/0.8$, the chain rule gives $d\\theta/dt=(1/0.8)(0.4)=0.5$."
       },
       {
         "key": "D",
-        "text": "$\\sqrt{1-x^2}$",
-        "rationale": "Not quite: The square root belongs in the denominator."
+        "text": "$0.32$ radians per second",
+        "rationale": "Not quite: Multiplying by $\\sqrt{1-x^2}=0.8$ gives $(0.8)(0.4)=0.32$ instead of dividing."
       }
     ],
     "answer": "C",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-3.4-q02",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "How does $y=\\arctan(3x)$ change per unit increase in $x$?",
+    "stem": "A camera angle is modeled by $y=\\arctan(3x)$. What is the rate $y'(1)$?",
     "options": [
       {
         "key": "A",
-        "text": "$3/(1+9x^2)$",
-        "rationale": "Correct: Chain rule gives $3/[1+(3x)^2]$."
+        "text": "$3/10$",
+        "rationale": "Correct: $y'=3/(1+9x^2)$, so $y'(1)=3/10$."
       },
       {
         "key": "B",
-        "text": "$1/(1+9x^2)$",
-        "rationale": "Not quite: The result is one third of the correct value because the input $3x$ changes at rate 3."
+        "text": "$1/10$",
+        "rationale": "Not quite: This omits the inner derivative 3 and gives $1/(1+9)=1/10$."
       },
       {
         "key": "C",
-        "text": "$3/(1+3x^2)$",
-        "rationale": "Not quite: The formula squares the entire input $3x$, giving $9x^2$."
+        "text": "$3/4$",
+        "rationale": "Not quite: Using $1+3x^2$ instead of $1+(3x)^2$ gives $3/(1+3)=3/4$."
       },
       {
         "key": "D",
-        "text": "$-3/(1+9x^2)$",
-        "rationale": "Not quite: Arctangent has a positive derivative."
+        "text": "$-3/10$",
+        "rationale": "Not quite: The derivative of arctangent is positive, so the rate has the same positive sign as the inner rate."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-3.4-q04",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "What is the derivative of $\\arctan(x^2)$?",
+    "stem": "For $r(x)=\\arctan(x^2)$, which expression gives the instantaneous rate $r'(x)$?",
     "options": [
       {
         "key": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$2/\\sqrt3$",
-        "rationale": "Not quite: The denominator is $\\sqrt3/2$, so division doubles 2."
+        "text": "$2/\\sqrt{3}$",
+        "rationale": "Not quite: This is the reciprocal square-root factor but omits the chain-rule factor $d(2x)/dx=2$."
       },
       {
         "key": "B",
-        "text": "$4/\\sqrt3$",
-        "rationale": "Correct: $g'(1/4)=\\frac{2}{\\sqrt{1-4(1/4)^2}}=\\frac{4}{\\sqrt3}$."
+        "text": "$4/\\sqrt{3}$",
+        "rationale": "Correct: $g'(1/4)=2/\\sqrt{1-4(1/4)^{2}}=4/\\sqrt{3}$."
       },
       {
         "key": "C",
-        "text": "$4/3$",
-        "rationale": "Not quite: 4/3 drops the square root; the denominator is $\\sqrt{3/4}=\\sqrt3/2.$"
+        "text": "$8/3$",
+        "rationale": "Not quite: Using $1-4(1/4)^2=3/4$ directly as the denominator, without taking its square root, gives $2/(3/4)=8/3$."
       },
       {
         "key": "D",
-        "text": "$-4/\\sqrt3$",
-        "rationale": "Not quite: The arcsine derivative is positive for this input."
+        "text": "$-4/\\sqrt{3}$",
+        "rationale": "Not quite: This introduces a negative sign even though the arcsine derivative and inner derivative are positive at $x=1/4$."
       }
     ],
     "answer": "B",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-3.4-q06",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "Which expression is $\\frac{d}{dx}(\\arctan x+\\arcsin x)$?",
+    "stem": "A sensor reports combined angle $H(x)=\\arctan x+\\arcsin x$. What is its rate of change at $x=1/2$?",
     "options": [
       {
         "key": "A",
-        "text": "$1/(1+x^2)-1/\\sqrt{1-x^2}$",
-        "rationale": "Not quite: The arcsine derivative is positive, so the terms add."
+        "text": "$4/5+2/\\sqrt3$",
+        "rationale": "Correct: The two rates are $1/(1+1/4)=4/5$ and $1/\\sqrt{1-1/4}=2/\\sqrt3$, so they add."
       },
       {
         "key": "B",
-        "text": "$1/(1+x^2)+\\sqrt{1-x^2}$",
-        "rationale": "Not quite: The arcsine factor is the reciprocal of the square root."
+        "text": "$4/5-2/\\sqrt3$",
+        "rationale": "Not quite: This subtracts the arcsine rate even though the sensor model adds both angle terms."
       },
       {
         "key": "C",
-        "text": "$-2x/(1+x^2)^2+1/\\sqrt{1-x^2}$",
-        "rationale": "Not quite: This differentiates the arctangent derivative a second time."
+        "text": "$1/5+2/\\sqrt3$",
+        "rationale": "Not quite: This substitutes the reciprocal input 2 into the arctangent rate, giving $1/(1+2^2)=1/5$, rather than using $x=1/2$."
       },
       {
         "key": "D",
-        "text": "$1/(1+x^2)+1/\\sqrt{1-x^2}$",
-        "rationale": "Correct: Add the two inverse-trig derivative formulas."
+        "text": "$4/5+\\sqrt3/2$",
+        "rationale": "Not quite: This uses the square root itself for the arcsine rate instead of its reciprocal."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -259,17 +259,17 @@
     "id": "calculus-bc-3.4-q09",
     "topicId": "3.4",
     "kind": "frq",
-    "stem": "Let $h(x)=\\arcsin(2x)+\\arctan x$. (a) Find $h'(x)$. (b) Evaluate $h'(0)$. (c) State the shared real domain.",
+    "stem": "An angle response is modeled by $h(x)=\\arcsin(2x)+\\arctan x$. (a) Use differentiation rules to find $h'(x)$. (b) Find the instantaneous rate $h'(0)$. (c) Give, in interval notation, the set of real inputs for which both terms are defined.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $h'(x)=2/\\sqrt{1-4x^2}+1/(1+x^2)$.",
+        "criterion": "(a) Finds $h'(x)=2/\\sqrt{1-4x^{2}}+1/(1+x^{2})$.",
         "scoringNotes": {
           "acceptable": [
-            "Chain rule gives $2/\\sqrt{1-4x^2}$ for the arcsine term, and the arctangent contributes $1/(1+x^2)$."
+            "Differentiating the arcsine term by the chain rule gives $2/\\sqrt{1-4x^{2}}$, and the arctangent term gives $1/(1+x^{2})$."
           ],
           "unacceptable": [
-            "The chain rule gives $h\\prime(x)=1/\\sqrt{1-4x^2}+1/(1+x^2)$ after omitting the factor from $2x$."
+            "Omitting the inner factor 2 gives $h'(x)=1/\\sqrt{1-4x^{2}}+1/(1+x^{2})$."
           ]
         }
       },
@@ -278,22 +278,22 @@
         "criterion": "(b) Finds $h'(0)=3$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, the two derivative contributions are 2 and 1, totaling 3."
+            "At zero the two rate contributions are 2 and 1, which add to 3."
           ],
           "unacceptable": [
-            "At zero, the derivative is $h\\prime(0)=3/2$."
+            "Taking the derivative of $2x$ as 1 gives the incorrect rate 2 at zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the shared real domain is $-1/2\\le x\\le1/2$.",
+        "criterion": "(c) Gives the shared real domain as $[-1/2,1/2]$.",
         "scoringNotes": {
           "acceptable": [
-            "The arcsine term requires $|2x|\\le1$, or $|x|\\le1/2$; arctangent is real for all real inputs, so the shared domain is $[-1/2,1/2]$."
+            "The arcsine input must lie from $-1$ to 1, so $x$ lies from $-1/2$ to $1/2$; arctangent accepts every real input."
           ],
           "unacceptable": [
-            "The shared domain is $-1<x<1$."
+            "The shared domain is $(-1,1)$ because that is the usual interval used for inverse trigonometric functions."
           ]
         }
       }
@@ -305,17 +305,17 @@
     "id": "calculus-bc-3.4-q10",
     "topicId": "3.4",
     "kind": "frq",
-    "stem": "Let $p(x)=\\arctan(x^2)$. (a) Find $p'(x)$. (b) Evaluate $p'(1)$. (c) Identify the chain-rule factor.",
+    "stem": "A controller uses the response model $p(x)=\\arctan(x^2)$. (a) Find the response rate $p'(x)$. (b) Find the rate at $x=1$. (c) Use the tangent-line approximation at $x=1$ to estimate the response at $x=1.1$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds $p'(x)=2x/(1+x^4)$.",
         "scoringNotes": {
           "acceptable": [
-            "The outside arctangent contributes $1/(1+x^4)$, multiplied by the inside rate $2x$."
+            "The chain rule gives the inner rate $2x$ times $1/(1+(x^2)^2)$, so $p'(x)=2x/(1+x^4)$."
           ],
           "unacceptable": [
-            "The chain rule gives $p\\prime(x)=1/(1+x^4)$ after dropping the factor $2x$."
+            "Omitting the inner rate gives $p'(x)=1/(1+x^4)$."
           ]
         }
       },
@@ -324,22 +324,22 @@
         "criterion": "(b) Finds $p'(1)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "At one, numerator and denominator are both 2, so $p'(1)=1$."
+            "At 1 the numerator and denominator are both 2, so $p'(1)=1$."
           ],
           "unacceptable": [
-            "At 1, the derivative is $p\\prime(1)=1/2$."
+            "Using $1/(1+1^4)$ at 1 gives $1/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies inner derivative $2x$ multiplying the outer derivative $1/(1+(x^2)^2)$.",
+        "criterion": "(c) Uses $p(1)=\\pi/4$ and $p'(1)=1$ to estimate $p(1.1)\\approx\\pi/4+0.1$.",
         "scoringNotes": {
           "acceptable": [
-            "The inner expression $x^2$ changes at rate $2x$, which multiplies the arctangent derivative."
+            "The tangent estimate is $p(1)+p'(1)(0.1)=\\pi/4+0.1$."
           ],
           "unacceptable": [
-            "The chain factor is $x^2$."
+            "Using $p(1)$ as the slope gives the tangent estimate $p(1)+p(1)(0.1)$."
           ]
         }
       }

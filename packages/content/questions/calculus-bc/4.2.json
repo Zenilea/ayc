@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$6$ $m/s^{2}$",
+        "text": "$6$ $\\mathrm{m/s^2}$",
         "rationale": "Correct: Velocity is $3t^2-6t$ and acceleration is $6t-6$, which equals 6 at 2."
       },
       {
         "key": "B",
-        "text": "$0$ $m/s^{2}$",
-        "rationale": "Not quite: Differentiating $s(t)=t^3-3t^2$ twice gives $a(t)=6t-6$, so $a(2)=6\\text{ m/s}^2$, not zero."
+        "text": "$0$ $\\mathrm{m/s^2}$",
+        "rationale": "Not quite: The velocity at 2 is $v(2)=3(2)^2-6(2)=0$; this reports velocity instead of acceleration."
       },
       {
         "key": "C",
-        "text": "$12$ $m/s^{2}$",
+        "text": "$12$ $\\mathrm{m/s^2}$",
         "rationale": "Not quite: Differentiating the velocity's linear term removes its $-6$ contribution to acceleration."
       },
       {
         "key": "D",
-        "text": "$6$ m/s",
+        "text": "$6$ $\\mathrm{m/s}$",
         "rationale": "Not quite: The derivative of velocity has units $m/s^{2}.$"
       }
     ],
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$2$ m/s",
-        "rationale": "Not quite: The velocity formula at 4 is $5-8=-3$, whose magnitude is 3."
+        "rationale": "Not quite: This is the magnitude of the acceleration $v'(t)=-2$ m/s$^2$, not the particle’s speed at $t=4$."
       }
     ],
     "answer": "C",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$12$ $m/s^{2}$",
+        "text": "$12$ $\\mathrm{m/s^2}$",
         "rationale": "Correct: Differentiate twice: $v=6t^2-1$, $a=12t$, so $a(1)=12$."
       },
       {
         "key": "B",
         "text": "$1$ m",
-        "rationale": "Not quite: Position substitution gives $s(1)=1$ m; differentiating twice gives acceleration $s\\prime\\prime(1)=12$ m/s$^2$."
+        "rationale": "Not quite: Substitution into position gives $s(1)=1$ meter, while differentiating twice gives $s''(1)=12$ m/s$^2$."
       },
       {
         "key": "C",
-        "text": "$6$ $m/s^{2}$",
-        "rationale": "Not quite: Differentiating $6t^2$ without the power coefficient gives $6t$ and the distractor value $6$; the correct second derivative is $12t$, so $s\\prime\\prime(1)=12$."
+        "text": "$6$ $\\mathrm{m/s^2}$",
+        "rationale": "Not quite: Treating the derivative of $6t^2$ as $6t$ instead of $12t$ gives 6 at $t=1$."
       },
       {
         "key": "D",
-        "text": "$12$ m/s",
-        "rationale": "Not quite: Acceleration units are meters per second squared."
+        "text": "$12$ $\\mathrm{m/s}$",
+        "rationale": "Not quite: Meters per second are velocity units; the second derivative of position has units meters per second squared."
       }
     ],
     "answer": "A",
@@ -136,12 +136,12 @@
       {
         "key": "A",
         "text": "$t=6$ s",
-        "rationale": "Not quite: Rest occurs when velocity $s\\prime(t)=2t-6$ is zero, which gives $t=3$; 6 is the coefficient, not the time."
+        "rationale": "Not quite: The velocity is $s'(t)=2t-6$; setting it to zero gives $t=3$, not the coefficient 6."
       },
       {
         "key": "B",
-        "text": "$t=0$",
-        "rationale": "Not quite: At time zero, $s\\prime(0)=-6$ m/s, so the particle is moving rather than at rest."
+        "text": "$t=0$ s",
+        "rationale": "Not quite: At $t=0$ s, the velocity $2t-6$ is $-6$ m/s, so the particle is moving."
       },
       {
         "key": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-4.2-q06",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "If $s(t)=t^3-6t^2+9t$, when is velocity negative?",
+    "stem": "A particle has position $s(t)=t^3-6t^2+9t$ for $t\\ge0$. Which interval is the entire set of times when its velocity is negative?",
     "options": [
       {
         "key": "A",
-        "text": "The particle moves with negative velocity for $t<1$ or $t>3$.",
-        "rationale": "Not quite: The quadratic velocity is positive outside its roots, not negative."
+        "text": "$(-\\infty,1)\\cup(3,\\infty)$",
+        "rationale": "Not quite: The factored velocity is positive outside its roots and negative between them."
       },
       {
         "key": "B",
-        "text": "The particle moves with negative velocity for $1<t<3$.",
-        "rationale": "Correct: Velocity is $3(t-1)(t-3)$, negative between its roots."
+        "text": "$(1,3)$",
+        "rationale": "Correct: Since $v(t)=3(t-1)(t-3)$, its factors have opposite signs between 1 and 3."
       },
       {
         "key": "C",
-        "text": "Velocity is negative at $t=1$ and $t=3$.",
-        "rationale": "Not quite: These are times when velocity is zero."
+        "text": "$(3,\\infty)$",
+        "rationale": "Not quite: Both factors are positive after 3, so velocity is positive there."
       },
       {
         "key": "D",
-        "text": "The particle moves with negative velocity for $t>0$.",
-        "rationale": "Not quite: Velocity changes sign at 1 and 3, so it is not negative for all positive t."
+        "text": "$(0,1)$",
+        "rationale": "Not quite: Both factors are negative before 1, so velocity is positive there."
       }
     ],
     "answer": "B",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-4.2-q07",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A particle’s position is $s(t)=4t-t^2$. On what time interval is it moving in the positive direction?",
+    "stem": "A particle has position $s(t)=4t-t^{2}$ for $t\\ge0$. On which interval is its velocity positive?",
     "options": [
       {
         "key": "A",
-        "text": "The particle moves in the positive direction for $t>2$.",
-        "rationale": "Not quite: After $t=2$ velocity is negative."
+        "text": "$0\\le t<2$",
+        "rationale": "Correct: $v(t)=s'(t)=4-2t$, which is positive from the starting time through times strictly below 2."
       },
       {
         "key": "B",
-        "text": "The particle moves in the positive direction at $t=2$.",
-        "rationale": "Not quite: At $t=2$ velocity is zero, not positive."
+        "text": "$t>2$",
+        "rationale": "Not quite: For $t>2$, $4-2t<0$, so the particle moves in the negative direction."
       },
       {
         "key": "C",
-        "text": "The particle moves in the positive direction for $t>0$.",
-        "rationale": "Not quite: Velocity becomes negative after $t=2$."
+        "text": "$t>0$",
+        "rationale": "Not quite: The velocity becomes zero at 2 and negative after 2, so it is not positive for all positive times."
       },
       {
         "key": "D",
-        "text": "The particle moves in the positive direction for $0\\le t<2$.",
-        "rationale": "Correct: Velocity $4-2t$ is positive before 2 (for nonnegative time)."
+        "text": "$0<t<4$",
+        "rationale": "Not quite: The velocity changes sign at 2, so it is already negative on the portion $2<t<4$."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Velocity and speed are both $-3$ m/s.",
-        "rationale": "Not quite: Speed is an absolute value and cannot be negative."
+        "text": "At $t=1$, velocity is $-3$ m/s and speed is $1$ m/s.",
+        "rationale": "Not quite: This uses the time value $1$ as the speed instead of taking the magnitude of the velocity."
       },
       {
         "key": "B",
-        "text": "Velocity is $-3$ m/s and speed is 3 m/s.",
-        "rationale": "Correct: Substitution gives signed velocity $1-4=-3$; speed is $|-3|=3$."
+        "text": "At $t=1$, velocity is $-3$ m/s and speed is $3$ m/s.",
+        "rationale": "Correct: $v(1)=1^{2}-4=-3$ m/s, and speed is $|v(1)|=3$ m/s."
       },
       {
         "key": "C",
-        "text": "Velocity is 3 m/s and speed is 3 m/s.",
-        "rationale": "Not quite: The signed velocity at 1 is -3, not +3."
+        "text": "At $t=1$, velocity is $3$ m/s and speed is $3$ m/s.",
+        "rationale": "Not quite: This uses the magnitude as the signed velocity; substitution gives $1-4=-3$ m/s."
       },
       {
         "key": "D",
-        "text": "Velocity is $-3$ m/s and speed is $-3$ $m/s^2$.",
-        "rationale": "Not quite: Speed has velocity units and equals positive 3 m/s."
+        "text": "At $t=1$, velocity is $-4$ m/s and speed is $4$ m/s.",
+        "rationale": "Not quite: This omits the $t^{2}=1$ term and uses only the constant term in $v(1)=t^{2}-4$."
       }
     ],
     "answer": "B",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-4.2-q09",
     "topicId": "4.2",
     "kind": "frq",
-    "stem": "A particle’s position is $s(t)=t^3-6t^2+9t$ meters for $t\\ge0$. (a) Find velocity and acceleration. (b) Find times when the particle is at rest. (c) Determine when it moves in the positive direction.",
+    "stem": "A particle’s position is $s(t)=t^{3}-6t^{2}+9t$ meters for $t\\ge0$. (a) Find velocity and acceleration. (b) Find times when the particle is at rest. (c) State when the particle moves in the positive direction.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $v(t)=3t^2-12t+9$ m/s and $a(t)=6t-12$ m/s$^2$.",
+        "criterion": "(a) Finds $v(t)=3t^{2}-12t+9$ m/s and $a(t)=6t-12$ m/s$^{2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating position gives velocity $3t^2-12t+9$ m/s, then acceleration $6t-12$ m/s²."
+            "Differentiating position gives velocity $3t^{2}-12t+9$ m/s, then acceleration $6t-12$ m/s²."
           ],
           "unacceptable": [
-            "Differentiating position gives $v(t)=3t-12t+9$ and $a(t)=6t-15$."
+            "Differentiating the $-12t$ term in velocity as $-6$ gives the mistaken acceleration $6t-6$."
           ]
         }
       },
@@ -281,19 +281,19 @@
             "Setting $3(t-1)(t-3)=0$ gives rest times 1 s and 3 s."
           ],
           "unacceptable": [
-            "The rest times are $t=\\pm1,\\pm3$."
+            "Factoring velocity gives $3(t-1)(t-3)$, and I report only the later rest time, $t=3$ s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Factors $v=3(t-1)(t-3)$ and states motion is positive for $0\\le t<1$ and $t>3$.",
+        "criterion": "(c) States motion is positive for $0\\le t<1$ and $t>3$.",
         "scoringNotes": {
           "acceptable": [
-            "The factored velocity is positive before 1 and after 3, so on the stated domain motion is positive for $0\\le t<1$ and $t>3$."
+            "The velocity is positive before the first root and after the second, giving $0\\le t<1$ and $t>3$ on the stated time domain."
           ],
           "unacceptable": [
-            "Motion is positive for $1<t<3$."
+            "Between the two roots the factors have opposite signs, so I conclude velocity is positive for $1<t<3$."
           ]
         }
       }
@@ -305,17 +305,17 @@
     "id": "calculus-bc-4.2-q10",
     "topicId": "4.2",
     "kind": "frq",
-    "stem": "A cart moves along a line with position $x(t)=t^3-3t^2-9t$ meters. (a) Find $v(t)$ and $a(t)$. (b) Evaluate velocity and speed at $t=1$. (c) State whether the cart is moving in the positive or negative direction then.",
+    "stem": "A cart moves along a line with position $x(t)=t^3-3t^2-9t$ meters. (a) Find $v(t)$ and $a(t)$. (b) Find the cart’s velocity and speed at $t=1$. (c) Use the local linear model at $t=1$ to estimate its position at $t=1.1$ seconds.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $v(t)=3t^2-6t-9$ and $a(t)=6t-6$.",
+        "criterion": "(a) Finds $v(t)=3t^{2}-6t-9$ and $a(t)=6t-6$.",
         "scoringNotes": {
           "acceptable": [
-            "Position differentiates to $v=3t^2-6t-9$; differentiating once more gives $a=6t-6$."
+            "Differentiating $x(t)$ gives $v(t)=3t^{2}-6t-9$; differentiating again gives $a(t)=6t-6$."
           ],
           "unacceptable": [
-            "Differentiating the position twice gives $a(t)=6t-15$."
+            "The linear position term is left as $-9t$ after differentiation."
           ]
         }
       },
@@ -324,22 +324,34 @@
         "criterion": "(b) Finds $v(1)=-12$ m/s and speed $12$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "At one second, $v(1)=3-6-9=-12$ m/s, whose magnitude is speed $12$ m/s."
+            "At one second, $v(1)=3-6-9=-12$ m/s, so its magnitude, the speed, is $12$ m/s."
           ],
           "unacceptable": [
-            "The cart is assigned a negative speed with magnitude 12 m/s."
+            "The speed at one second is $-12$ m/s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the cart moves in the negative direction because its velocity is negative.",
+        "criterion": "(c) Uses $x(1)=-11$ m and $v(1)=-12$ m/s in the linear estimate.",
         "scoringNotes": {
           "acceptable": [
-            "The negative velocity points along the negative direction of the line."
+            "The model gives $x(1)=-11$ m and $v(1)=-12$ m/s, the tangent slope for the local estimate."
           ],
           "unacceptable": [
-            "The cart moves in the positive direction."
+            "The cart is estimated at $-11$ m because the acceleration at $t=1$ is zero."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates $x(1.1)\\approx-12.2$ m.",
+        "scoringNotes": {
+          "acceptable": [
+            "Using the linear estimate $x(1.1)\\approx x(1)+v(1)(0.1)=-11-1.2=-12.2$ m."
+          ],
+          "unacceptable": [
+            "The estimated position is $-11.2$ m, adding the velocity value without scaling it by the time change."
           ]
         }
       }
@@ -361,7 +373,7 @@
       {
         "key": "B",
         "text": "-0.780",
-        "rationale": "Not quite: The reasoning uses a shorter position change than the two table entries support."
+        "rationale": "Not quite: The forward difference is $(4.961-5.000)/0.05=-0.780$ m/s, using only the interval to the right of 0.9."
       },
       {
         "key": "C",
@@ -371,7 +383,7 @@
       {
         "key": "D",
         "text": "-1.180",
-        "rationale": "Not quite: This divides the change by a shorter interval than the two readings span."
+        "rationale": "Not quite: The backward difference is $(5.000-5.059)/0.05=-1.180$ m/s, using only the interval to the left of 0.9."
       }
     ],
     "answer": "C",
@@ -384,27 +396,27 @@
     "id": "calculus-bc-4.2-q13",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "According to the position model in the stimulus, when does the cart first come to rest after $t=0$?",
+    "stem": "For the position function $s(t)=2+0.7e^{-t}\\sin(2.2t)$, what is the first positive time at which the cart velocity is zero, to the nearest thousandth of a second?",
     "options": [
       {
         "key": "A",
-        "text": "0.714",
-        "rationale": "Not quite: Omitting the product-rule term from $e^{-t}$ makes the derivative zero when $\\cos(2.2t)=0$."
+        "text": "$0.714$ s",
+        "rationale": "Not quite: Omitting the derivative of $e^{-t}$ leaves a cosine factor; its first zero occurs at $t=\\pi/(2(2.2))\\approx0.714$ s."
       },
       {
         "key": "B",
-        "text": "1.040",
-        "rationale": "Not quite: This solves $s\\prime\\prime(t)=0$, locating zero acceleration rather than zero velocity."
+        "text": "$1.040$ s",
+        "rationale": "Not quite: This solves for zero acceleration rather than solving $s'(t)=0$ for a stop."
       },
       {
         "key": "C",
-        "text": "0.520",
-        "rationale": "Correct: Solving $s\\prime(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
+        "text": "$0.520$ s",
+        "rationale": "Correct: $s'(t)=0.7e^{-t}(2.2\\cos(2.2t)-\\sin(2.2t))$; the first positive solution of $\\tan(2.2t)=2.2$ is $t\\approx0.520$ s."
       },
       {
         "key": "D",
-        "text": "1.948",
-        "rationale": "Not quite: At $t=1.948$, the model has passed the first zero of $s\\prime(t)$ near $0.520$; this is a later stop."
+        "text": "$1.948$ s",
+        "rationale": "Not quite: This is a later positive zero of $s'(t)$; the first occurs near $0.520$ s."
       }
     ],
     "answer": "C",
@@ -450,7 +462,7 @@
     "id": "calculus-bc-4.2-q15",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Which expression gives its velocity $s\\prime(t)$?",
+    "stem": "A cart position is $s(t)=5+2e^{-t^2}+\\sin(3t)$ meters. Which expression gives its velocity $s'(t)$?",
     "options": [
       {
         "key": "A",
@@ -487,7 +499,7 @@
       {
         "key": "A",
         "text": "-0.157",
-        "rationale": "Not quite: Omitting the derivative of $\\sin(2t)$ leaves $0.8e^{-t}\\cos(2t)=-0.157$."
+        "rationale": "Not quite: This drops the product-rule contribution from differentiating $e^{-t}$; the remaining term $0.8e^{-t}\\cos(2t)$ is about $-0.157$."
       },
       {
         "key": "B",
@@ -502,7 +514,7 @@
       {
         "key": "D",
         "text": "-0.264",
-        "rationale": "Correct: Numerical differentiation of $h(t)$ at $1.1$ gives $-0.264$ meters per second."
+        "rationale": "Correct: $h'(t)=0.4e^{-t}(2\\cos(2t)-\\sin(2t))$, so at $1.1$ the velocity is about $-0.264$ m/s."
       }
     ],
     "answer": "D",

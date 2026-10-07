@@ -3,7 +3,7 @@
     "id": "calculus-bc-4.6-q01",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2$, linearize at $a=3$ and what is the estimated $f(3.1)$?",
+    "stem": "A calibration curve is $f(x)=x^2$. Using its tangent at $x=3$, which value estimates the response at input $3.1$?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$10.8$",
-        "rationale": "Not quite: The change estimate is $6(0.1)=0.6$, not 1.8."
+        "rationale": "Not quite: This uses an input change of 0.3 instead of $3.1-3=0.1$, giving $9+6(0.3)=10.8$."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-4.6-q02",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For $f(x)=\\sqrt{x}$, what value does the linearization at $a=4$ give for $f(4.2)$?",
+    "stem": "A sensor calibration is modeled by $f(x)=\\sqrt{x}$. What response does its tangent at $x=4$ estimate for input $4.2$?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$2.05$",
-        "rationale": "Correct: $L(4.2)=2$+(1/4)(0.2)=2.05."
+        "rationale": "Correct: $L(4.2)=2+(1/4)(0.2)=2.05$."
       }
     ],
     "answer": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-4.6-q03",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For $f(x)=x^3$ near $a=2$, what tangent-line estimate does linearization give for $f(2.05)$?",
+    "stem": "A calibration curve is $f(x)=x^3$. What value does the tangent line at input 2 estimate for the response at input 2.05?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-4.6-q04",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "If $f''(x)>0$ near a, is the tangent line at a an overestimate or underestimate nearby?",
+    "stem": "A calibration function $f$ has $f(2)=5$, $f'(2)=3$, and $f''(x)>0$ for $x$ near 2. The tangent line at $x=2$ is used to estimate $f(2.1)$ as $5.3$. Which statement about the estimate is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The tangent line is an overestimate.",
-        "rationale": "Not quite: A concave-up graph lies above its tangent near the point."
+        "text": "$f(2.1)<5.3$, since concave-up graphs lie below their tangent lines.",
+        "rationale": "Not quite: A positive second derivative makes the graph concave up, so the curve lies above its tangent line; this reverses the concavity rule."
       },
       {
         "key": "B",
-        "text": "The tangent line is an underestimate.",
-        "rationale": "Correct: Positive second derivative means the graph is concave up and lies above its tangent line locally."
+        "text": "$f(2.1)>5.3$, since $f''>0$ places the curve above the tangent.",
+        "rationale": "Correct: Since $f''>0$ near 2, the graph is concave up and lies above its tangent line, so $f(2.1)$ exceeds the tangent estimate $5.3$."
       },
       {
         "key": "C",
-        "text": "The tangent line matches the function nearby.",
-        "rationale": "Not quite: Positive second derivative means the function is curved, not generally identical to its tangent."
+        "text": "$f(2.1)<5.3$, since $f'$ is increasing and $f$ gains less than $0.3$ from $x=2$ to $x=2.1$.",
+        "rationale": "Not quite: An increasing derivative means the slope grows after $x=2$, so $f$ gains more than the tangent line predicts, not less."
       },
       {
         "key": "D",
-        "text": "Concavity does not determine the tangent-line comparison.",
-        "rationale": "Not quite: Concavity up determines the local tangent-line comparison as an underestimate."
+        "text": "$f(2.1)\\approx5.3$, since the step is small and concavity has no effect on the estimate.",
+        "rationale": "Not quite: The tangent line matches $f$ only at $x=2$; positive curvature separates the curve from the line at $x=2.1$, so the estimate is too small."
       }
     ],
     "answer": "B",
@@ -131,22 +131,22 @@
     "id": "calculus-bc-4.6-q05",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "Use linearization of $f(x)=\\ln x$ at $a=1$ to what is the estimated $\\ln(1.02)$?",
+    "stem": "For $f(x)=\\ln x$, what value does the tangent line at $x=1$ give as an estimate of $\\ln(1.02)$?",
     "options": [
       {
         "key": "A",
         "text": "$0.02$",
-        "rationale": "Correct: L(1.02)=ln(1)+1·0.02=0.02."
+        "rationale": "Correct: $L(x)=\\ln(1)+1(x-1)$, so $L(1.02)=0+1(0.02)=0.02$."
       },
       {
         "key": "B",
         "text": "$0.01$",
-        "rationale": "Not quite: The tangent adjustment uses the full input change: $f\\prime(1)(0.02)=1(0.02)=0.02$."
+        "rationale": "Not quite: This uses half the input change, $0.01$, so the linear estimate is $0+1(0.01)=0.01$."
       },
       {
         "key": "C",
-        "text": "$0.02^2$",
-        "rationale": "Not quite: Linearization uses the first derivative term, not a squared input change."
+        "text": "$0.0004$",
+        "rationale": "Not quite: This squares the input change $0.02$ instead of using the first-degree tangent term."
       },
       {
         "key": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-4.6-q06",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "A function has $f(5)=12$ and $f'(5)=-3$. What is its linear approximation at $x=4.8$?",
+    "stem": "A sensor has response $f(5)=12$ and local rate $f'(5)=-3$ units per input unit. What value does the tangent model estimate at input $4.8$?",
     "options": [
       {
         "key": "A",
         "text": "$11.4$",
-        "rationale": "Not quite: The input change is negative and the slope is negative, so the estimated change is positive."
+        "rationale": "Not quite: Using $+0.2$ instead of the input change $4.8-5=-0.2$ gives $12+(-3)(0.2)=11.4$."
       },
       {
         "key": "B",
         "text": "$12.6$",
-        "rationale": "Correct: The tangent approximation is $12-3(4.8-5)=12.6$."
+        "rationale": "Correct: The tangent approximation is $12+(-3)(4.8-5)=12.6$."
       },
       {
         "key": "C",
         "text": "$12$",
-        "rationale": "Not quite: The tangent estimate changes by $f\\prime(5)(4.8-5)=(-3)(-0.2)=0.6$, so the value rises above 12."
+        "rationale": "Not quite: This carries the response value forward without applying the slope to the input change."
       },
       {
         "key": "D",
-        "text": "$13.5$",
-        "rationale": "Not quite: The change is 0.2 units from 5, not 0.5."
+        "text": "$-2.4$",
+        "rationale": "Not quite: Using $4.8$ itself as the input change gives $12+(-3)(4.8)=-2.4$ instead of using $4.8-5$."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.6-q07",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "The graph of $f$ is concave down near a. How does its tangent line compare with the function nearby?",
+    "stem": "For $g(x)=x^3$, the tangent line at $x=1$ is used to estimate $g(1.02)$ as $1.06$. Which statement about the estimate is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The tangent line overestimates the function.",
-        "rationale": "Correct: A concave-down graph lies below its tangent line near the point of tangency."
+        "text": "The tangent estimate falls short of $g(1.02)$, because $g''(1)=6>0$ places the curve above the tangent line.",
+        "rationale": "Correct: The tangent line at $x=1$ is $1+3(x-1)$, giving $1.06$. Since $g''(x)=6x>0$, the graph is concave up and lies above the tangent, and $g(1.02)=1.061208$."
       },
       {
         "key": "B",
-        "text": "The tangent line underestimates.",
-        "rationale": "Not quite: That comparison is associated with concavity up."
+        "text": "The tangent estimate exceeds $g(1.02)$, because the slope $3x^2$ is increasing and the line stays ahead of the curve.",
+        "rationale": "Not quite: A growing slope means the curve gains more than the line after $x=1$, so the line falls below the curve."
       },
       {
         "key": "C",
-        "text": "The tangent line exactly matches the function.",
-        "rationale": "Not quite: A concave-down graph has nonzero curvature and generally differs from its tangent."
+        "text": "The tangent estimate exceeds $g(1.02)$, because concave-up graphs lie below their tangent lines.",
+        "rationale": "Not quite: This reverses the concavity rule: a concave-up graph lies above its tangent line, so the estimate is too small."
       },
       {
         "key": "D",
-        "text": "The comparison depends on the sign of $f(a)$.",
-        "rationale": "Not quite: The local comparison is determined by concavity, not the vertical location."
+        "text": "The tangent estimate agrees with $g(1.02)$, because the line and curve share the point and slope at $x=1$.",
+        "rationale": "Not quite: Sharing a point and slope at $x=1$ gives agreement only there; $g(1.02)=1.061208$ differs from $1.06$ because of the curvature."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-4.6-q08",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For $f(x)=1/x$, linearize at $a=2$ to what is the estimated $f(1.9)$?",
+    "stem": "For $f(x)=1/x$, which value estimates $f(1.9)$ using the tangent line at $x=2$?",
     "options": [
       {
         "key": "A",
@@ -236,7 +236,7 @@
       },
       {
         "key": "B",
-        "text": "$0.5$",
+        "text": "$0.500$",
         "rationale": "Not quite: The tangent correction is $0.025$, so the estimate is not unchanged."
       },
       {
@@ -246,7 +246,7 @@
       },
       {
         "key": "D",
-        "text": "$0.5263$",
+        "text": "$0.526$",
         "rationale": "Not quite: This approximates the exact reciprocal; linearization specifically gives 0.525."
       }
     ],
@@ -259,7 +259,7 @@
     "id": "calculus-bc-4.6-q09",
     "topicId": "4.6",
     "kind": "frq",
-    "stem": "Let $f(x)=\\sqrt{x+5}$. (a) Find the linearization at $x=4$. (b) Use it to estimate $f(3.9)$. (c) Determine whether the tangent line over- or underestimates nearby values.",
+    "stem": "A sensor response is modeled by $f(x)=\\sqrt{x+5}$. (a) Find its tangent-line model at $x=4$. (b) Use it to estimate the response at input $3.9$. (c) Use the model’s concavity to determine whether the estimate is above or below the actual response.",
     "rubric": [
       {
         "points": 1,
@@ -268,9 +268,7 @@
           "acceptable": [
             "At 4, $f=3$ and $f'=1/(2\\sqrt9)=1/6$, giving tangent approximation $L(x)=3+(x-4)/6$."
           ],
-          "unacceptable": [
-            "A rate of one third is assigned to the tangent."
-          ]
+          "unacceptable": ["A rate of one third is assigned to the tangent."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "At 3.9, the linear estimate is $L=3-0.1/6=3-1/60\\approx2.9833$."
           ],
-          "unacceptable": [
-            "At input 3.9 the estimated height is 3.0167."
-          ]
+          "unacceptable": ["At input 3.9 the estimated height is 3.0167."]
         }
       },
       {
@@ -292,9 +288,7 @@
           "acceptable": [
             "The second derivative is negative, so the graph bends below its tangent line near 4; the line estimates above it."
           ],
-          "unacceptable": [
-            "The tangent underestimates the function."
-          ]
+          "unacceptable": ["The tangent underestimates the function."]
         }
       }
     ],
@@ -305,7 +299,7 @@
     "id": "calculus-bc-4.6-q10",
     "topicId": "4.6",
     "kind": "frq",
-    "stem": "Let $g(x)=x^2+1/x$ near $a=1$. (a) Find the linearization. (b) Use it to estimate $g(1.1)$. (c) Use concavity to state whether the estimate is above or below the actual value.",
+    "stem": "Let $g(x)=x^2+1/x$ near $a=1$. (a) Find the linearization. (b) Use it to estimate $g(1.1)$. (c) Find $g''(1)$, determine local concavity, and state whether the estimate is above or below the actual value.",
     "rubric": [
       {
         "points": 1,
@@ -314,18 +308,14 @@
           "acceptable": [
             "At 1, $g=2$ and $g'=2x-x^{-2}=1$, so the linearization is $2+(x-1)$."
           ],
-          "unacceptable": [
-            "At the base point, the tangent has slope 3."
-          ]
+          "unacceptable": ["At the base point, the tangent has slope 3."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Finds $L(1.1)=2.1$.",
         "scoringNotes": {
-          "acceptable": [
-            "The linear model at 1 gives $L(1.1)=2+0.1=2.1$."
-          ],
+          "acceptable": ["The linear model at 1 gives $L(1.1)=2+0.1=2.1$."],
           "unacceptable": [
             "Using $g(1)=3$ in the tangent estimate gives $L(1.1)=3.1$."
           ]
@@ -333,13 +323,37 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $g''(1)=4>0$, so the graph is locally concave up and the tangent estimate is below the actual value sufficiently near 1.",
+        "criterion": "(c) Identifies $g''$ as positive near 1, so $g$ is locally concave up.",
         "scoringNotes": {
           "acceptable": [
-            "Here $g''(1)=2+2=4>0$, so the graph is locally convex and lies above its tangent estimate."
+            "The second derivative is positive near 1, so the graph is concave up there."
           ],
           "unacceptable": [
-            "The second derivative is evaluated as $g\\prime\\prime(1)=0$, so the tangent estimate is treated as exact."
+            "A positive second derivative means the graph is concave down."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States the tangent estimate is below the actual nearby value.",
+        "scoringNotes": {
+          "acceptable": [
+            "For a concave-up graph, nearby function values lie above the tangent estimate."
+          ],
+          "unacceptable": [
+            "The tangent estimate lies above a concave-up graph."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds $g''(1)=4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Differentiating twice gives $g''(x)=2+2/x^3$, so $g''(1)=4$."
+          ],
+          "unacceptable": [
+            "Using $g'(x)=2x-1/x^2$ as the second derivative gives 1 at the base point."
           ]
         }
       }

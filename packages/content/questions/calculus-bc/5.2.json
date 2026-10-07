@@ -3,27 +3,27 @@
     "id": "calculus-bc-5.2-q01",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A function is continuous on $[-2,4].$ Which conclusion is guaranteed by the Extreme Value Theorem?",
+    "stem": "A medication concentration is modeled by a function continuous over the first 6 hours. Which conclusion is guaranteed about the concentration during that time?",
     "options": [
       {
         "key": "A",
-        "text": "It attains a local maximum at an interior point.",
-        "rationale": "Not quite: The Extreme Value Theorem guarantees absolute extrema on $[-2,4]$, but an absolute maximum may occur at an endpoint; it does not guarantee an interior local maximum."
+        "text": "It reaches a local maximum at some time strictly between 0 and 6 hours.",
+        "rationale": "Not quite: An absolute maximum can occur at an endpoint, so continuity does not guarantee an interior local maximum."
       },
       {
         "key": "B",
-        "text": "It attains both an absolute minimum and an absolute maximum on $[-2,4]$.",
-        "rationale": "Correct: The EVT applies because the function is continuous on the entire closed interval, so it attains both an absolute minimum and maximum."
+        "text": "It reaches both a highest and a lowest value during the 6-hour interval.",
+        "rationale": "Correct: Continuity on the closed time interval lets the Extreme Value Theorem guarantee an attained highest and lowest concentration."
       },
       {
         "key": "C",
-        "text": "It has a critical point in $(-2,4)$.",
+        "text": "It reaches an interior time when its rate of change is zero.",
         "rationale": "Not quite: The theorem guarantees attained extrema but does not require an interior critical point."
       },
       {
         "key": "D",
-        "text": "It is differentiable on $[-2,4]$.",
-        "rationale": "Not quite: Continuity does not imply differentiability, as a corner can still attain extrema."
+        "text": "Its rate of change exists at each interior time.",
+        "rationale": "Not quite: Continuity does not ensure differentiability; a continuous model can have a corner and still attain its extremes."
       }
     ],
     "answer": "B",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-5.2-q02",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "For $f(x)=x^3-3x,$ which x-values are critical numbers?",
+    "stem": "$f(x)=x^3-3x$ is a cubic calibration model. Which inputs make its derivative zero or undefined?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$x=0$",
-        "rationale": "Not quite: At $x=0$, $f'(0)=-3\\ne0,$ while $f'$ vanishes at $x=-1$ and $x=1$, so zero is not the only critical number."
+        "rationale": "Not quite: This treats the point where $f''(0)=0$ as critical, although $f'(0)=-3$ is nonzero."
       },
       {
         "key": "C",
@@ -99,26 +99,26 @@
     "id": "calculus-bc-5.2-q04",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "Which bounded function fails to attain its supremum?",
+    "stem": "Which bounded function has no absolute maximum on its domain?",
     "options": [
       {
         "key": "A",
-        "text": "f(x)=x on [0,2]",
+        "text": "$f(x)=x$ on $[0,2]$",
         "rationale": "Not quite: This continuous function on a closed interval attains its maximum 2."
       },
       {
         "key": "B",
-        "text": "$f(x)=1-x$ on [0,2]",
+        "text": "$f(x)=1-x$ on $[0,2]$",
         "rationale": "Not quite: This function attains its maximum 1 at the included endpoint $x=0$."
       },
       {
         "key": "C",
-        "text": "$f(x)=x^{2}$ on [0,2]",
+        "text": "$f(x)=x^2$ on $[0,2]$",
         "rationale": "Not quite: This function attains its maximum 4 at the included endpoint $x=2$."
       },
       {
         "key": "D",
-        "text": "f(x)=x for $0\\le x<2$",
+        "text": "$f(x)=x$ on $[0,2)$",
         "rationale": "Correct: Its supremum is 2, but $x=2$ is excluded, so the value is never attained."
       }
     ],
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$-4$",
-        "rationale": "Correct: The only interior critical number is $x=2$; $f(2)=-4,$ while $f(0)=0$ and $f(5)=5$."
+        "rationale": "Correct: The interior critical input is $x=2$, where $f(2)=-4$; the endpoint values are $f(0)=0$ and $f(5)=5$."
       },
       {
         "key": "B",
-        "text": "0",
-        "rationale": "Not quite: At the left endpoint, $f(0)=0$; the interior vertex at $x=2$ has the lower value $f(2)=-4$."
+        "text": "$0$",
+        "rationale": "Not quite: This is the left endpoint value $f(0)=0$; the vertex at $x=2$ gives the lower value $-4$."
       },
       {
         "key": "C",
-        "text": "5",
-        "rationale": "Not quite: The right endpoint gives $f(5)=5$; comparing it with the vertex value $f(2)=-4$ rules out $5$ as the minimum."
+        "text": "$5$",
+        "rationale": "Not quite: This is the right endpoint value $f(5)=5$, which is greater than the vertex value $f(2)=-4$."
       },
       {
         "key": "D",
         "text": "$-2$",
-        "rationale": "Not quite: This confuses the minimizing input $x=2$ with its function value $f(2)=-4.$"
+        "rationale": "Not quite: This results from using $(x-2)^2-2$ instead of the correct identity $x^2-4x=(x-2)^2-4$."
       }
     ],
     "answer": "A",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-5.2-q06",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A differentiable function has $f\\prime(c)=0$ and $f\\prime$ is positive on both sides of $c$. What can be concluded about an extremum at $c$?",
+    "stem": "A calibration system has error cost $E(x)=x^2(x^2+1)$ near the setting $x=0$. Which local classification follows at that setting?",
     "options": [
       {
         "key": "A",
-        "text": "$c$ is a local minimum.",
-        "rationale": "Not quite: A local minimum requires an appropriate change in behavior; positive derivative on both sides gives increase."
+        "text": "Local maximum",
+        "rationale": "Not quite: Since $E'(x)=2x(2x^2+1)$ is negative just left of 0 and positive just right, the error decreases then increases, so 0 is not a maximum."
       },
       {
         "key": "B",
-        "text": "c need not be a local extremum.",
-        "rationale": "Correct: A stationary point without a derivative sign change, such as $x^{3}$ at 0, is not an extremum."
+        "text": "Stationary inflection",
+        "rationale": "Not quite: Having $E'(0)=0$ does not make a stationary inflection; $E'$ changes sign at 0 and $E''(0)=2>0$, so the graph is concave up there."
       },
       {
         "key": "C",
-        "text": "$c$ is a local maximum.",
-        "rationale": "Not quite: The function increases on both sides, so the derivative data do not show a maximum."
+        "text": "Local minimum",
+        "rationale": "Correct: Differentiating gives $E'(x)=2x(2x^2+1)$; its sign changes from negative to positive at 0, so the error has a local minimum."
       },
       {
         "key": "D",
-        "text": "$c$ is not a critical number.",
-        "rationale": "Not quite: $f'(c)=0$ directly meets the definition of a critical number."
+        "text": "No local extremum",
+        "rationale": "Not quite: The factor $x^2$ in $E$ does not change sign, but that is the function, not its derivative. $E'(x)=2x(2x^2+1)$ has the odd factor $2x$, so it does change sign at 0."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.2-q07",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "Which condition is enough to invoke the Extreme Value Theorem on an interval [a,b]?",
+    "stem": "For $T(t)=|t-2|$ on $[0,4]$, the graph has a corner at $t=2$. Which conclusion follows from the Extreme Value Theorem?",
     "options": [
       {
         "key": "A",
-        "text": "f is differentiable on (a,b).",
-        "rationale": "Not quite: Interior differentiability alone does not ensure continuity at the endpoints."
+        "text": "The model is differentiable throughout the interval.",
+        "rationale": "Not quite: The corner at 2 means differentiability fails there, though the theorem does not require it."
       },
       {
         "key": "B",
-        "text": "$f'$ has a zero in (a,b).",
-        "rationale": "Not quite: A derivative zero does not guarantee continuity or extrema on the full closed interval."
+        "text": "The endpoint values are the greatest and least values.",
+        "rationale": "Not quite: Both endpoints give 2, while the interior value at 2 is 0."
       },
       {
         "key": "C",
-        "text": "f is continuous at every point of [a,b].",
-        "rationale": "Correct: Continuity on the closed bounded interval is exactly the EVT hypothesis."
+        "text": "The model attains a greatest and a least value on $[0,4]$.",
+        "rationale": "Correct: The model is continuous on the closed interval $[0,4]$, so both extrema are attained."
       },
       {
         "key": "D",
-        "text": "f is bounded on (a,b).",
-        "rationale": "Not quite: Boundedness on an open interval does not ensure endpoint values are attained."
+        "text": "The model’s greatest value occurs at an interior input.",
+        "rationale": "Not quite: The theorem guarantees attainment, and this model’s greatest value occurs at the endpoints."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-5.2-q08",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A continuous function on $[1,7]$ has one critical number, $c=4$, where $f\\prime$ changes from negative to positive. What does this establish on the closed interval?",
+    "stem": "A continuous function on $[1,7]$ has one critical number, $c=4$, where $f'$ changes from negative to positive. What does this establish on the closed interval?",
     "options": [
       {
         "key": "A",
@@ -259,53 +259,70 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "Let $f(x)=x^3-3x$ on $[-2,2].$ (a) Find the critical numbers. (b) Use endpoint and critical values to find the absolute extrema. (c) State which attained values are also local extrema.",
+    "stem": "Consider $f(x)=x^3-3x$ on $[-2,2]$. (a) Find the critical inputs. (b) State the absolute maximum value and all inputs where it occurs. (c) State the absolute minimum value and all inputs where it occurs. (d) Explain why comparing the endpoint and critical-input values suffices.",
     "rubric": [
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(a) Finds f′(x)=3x²−3 and identifies critical numbers $x=−1$ and $x=1$.",
+        "criterion": "Finds the critical inputs by solving $f'(x)=3x^2-3=0$ to obtain $x=-1$ and $x=1$.",
         "scoringNotes": {
           "acceptable": [
-            "$f'=3x^2-3=3(x-1)(x+1)$, so the stationary inputs are $-1$ and 1."
+            "Differentiating gives $f'(x)=3x^2-3=3(x-1)(x+1)$. Setting this equal to zero gives $x=-1$ and $x=1$."
           ],
           "unacceptable": [
-            "The critical numbers are $x=\\pm\\sqrt3$."
+            "Setting $f(x)=0$ gives $x=0$ and $x=\\pm\\sqrt{3}$ as the critical inputs."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Evaluates f at −2, −1, 1, and 2 as −2, 2, −2, and 2, respectively.",
+        "part": "b",
+        "points": 1,
+        "criterion": "Identifies the absolute maximum value as $2$, occurring at $x=-1$ and $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The candidate values are $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$."
+            "Evaluating the endpoints and critical inputs gives $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$; the maximum is $2$ at $x=-1$ and $x=2$."
           ],
           "unacceptable": [
-            "At the endpoint, the function value is recorded as $f(2)=5$."
+            "The maximum occurs at $x=-1$ and $x=1$ after checking only the critical inputs."
           ]
         }
       },
       {
+        "part": "c",
         "points": 1,
-        "criterion": "(b) Concludes the absolute minimum is −2 at $x=−2$ and $x=1$, and the absolute maximum is 2 at $x=−1$ and $x=2$.",
+        "criterion": "Identifies the absolute minimum value as $-2$, occurring at $x=-2$ and $x=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The lowest candidate value $-2$ occurs at $-2$ and 1; the highest value 2 occurs at $-1$ and 2."
+            "Evaluating the endpoints and critical inputs gives $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$; the minimum is $-2$ at $x=-2$ and $x=1$."
           ],
           "unacceptable": [
-            "The absolute extrema occur only at the critical points."
+            "The minimum value is $-1$."
           ]
         }
       },
       {
+        "part": "d",
         "points": 1,
-        "criterion": "(c) Identifies $x=−1$ as a local maximum and $x=1$ as a local minimum in the interior.",
+        "criterion": "Uses continuity on the closed interval to justify that absolute extrema exist.",
         "scoringNotes": {
           "acceptable": [
-            "Inside the interval, the graph turns downward at $-1$ and upward at 1, giving a local maximum then a local minimum."
+            "The function is a polynomial, so it is continuous on the closed interval $[-2,2]$; the Extreme Value Theorem therefore guarantees absolute extrema."
           ],
           "unacceptable": [
-            "Both critical points are local minima."
+            "The maximum and minimum must occur at interior points of the interval."
+          ]
+        }
+      },
+      {
+        "part": "d",
+        "points": 1,
+        "criterion": "Explains that any interior extremum must occur at a critical input, so the endpoints and critical inputs are the candidates to compare.",
+        "scoringNotes": {
+          "acceptable": [
+            "At an interior extremum, Fermat's theorem gives $f'(x)=0$; solving $3x^2-3=0$ gives $x=-1,1$, so compare those values with $f(-2)$ and $f(2)$."
+          ],
+          "unacceptable": [
+            "Only the critical inputs need checking because the endpoints are included in the interval."
           ]
         }
       }
@@ -339,19 +356,31 @@
             "The sign pattern is falling then rising at 2, and rising then falling at 5, so these are a local low and local high."
           ],
           "unacceptable": [
-            "At 2 the graph turns from falling to rising."
+            "At 2, the graph changes from rising to falling, so it has a local maximum there."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Compares the listed values and gives absolute minimum 1 at $x=2$ and absolute maximum 7 at $x=5$.",
+        "points": 1,
+        "criterion": "(c) Identifies the absolute minimum value 1 at $x=2$ after comparing all listed candidates.",
         "scoringNotes": {
           "acceptable": [
-            "Among endpoint and critical values, the smallest is 1 at 2 and the largest is 7 at 5."
+            "Among $f(0)=4$, $f(2)=1$, $f(5)=7$, and $f(6)=3$, the least output is 1 at $x=2$."
           ],
           "unacceptable": [
-            "The absolute minimum is 4 at $x=0$."
+            "The endpoint value $f(0)=4$ is taken as the minimum without comparing it with $f(2)=1$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies the absolute maximum value 7 at $x=5$ after comparing all listed candidates.",
+        "scoringNotes": {
+          "acceptable": [
+            "The greatest candidate output is $f(5)=7$ at $x=5$."
+          ],
+          "unacceptable": [
+            "Comparing only the endpoint outputs, 4 and 3, misses the larger interior value $f(5)=7$."
           ]
         }
       }

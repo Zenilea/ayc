@@ -67,7 +67,7 @@
     "id": "calculus-bc-5.10-q03",
     "topicId": "5.10",
     "kind": "mcq",
-    "stem": "A farmer has 60 m of fencing for a rectangular pen along a river, so only three sides need fencing. If x is each perpendicular width, what is the area function?",
+    "stem": "A farmer has 60 m of fencing for a rectangular pen beside a river. If each perpendicular width is $x$, what expression gives the pen area?",
     "options": [
       {
         "key": "A",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$A(x)=x(60-x)$",
-        "rationale": "Not quite: Two widths use 2x of fencing, so the remaining side is $60-2x.$"
+        "rationale": "Not quite: This leaves one width out of the fence constraint; two perpendicular sides use $2x$, so the remaining side is $60-2x$."
       },
       {
         "key": "C",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$A(x)=60-2x$",
-        "rationale": "Not quite: The remaining side length is $60-2x$; multiplying it by width $x$ gives area $A(x)=x(60-2x)$."
+        "rationale": "Not quite: This expression is only the river-parallel side length; area also multiplies it by width $x$."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-5.10-q04",
     "topicId": "5.10",
     "kind": "mcq",
-    "stem": "For a 24 cm perimeter rectangle with sides x and $12-x,$ where does area attain its maximum?",
+    "stem": "A rectangle has perimeter 24 cm and side lengths $x$ and $12-x$. At what value of $x$ does its area reach a maximum?",
     "options": [
       {
         "key": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-5.10-q05",
     "topicId": "5.10",
     "kind": "mcq",
-    "stem": "A 100 $cm^{2}$ rectangle has one side x and the other 100/x. What is the perimeter function?",
+    "stem": "A rectangle has area $100\\,\\mathrm{cm}^{2}$ and side lengths $x$ cm and $100/x$ cm. Which expression gives its perimeter in centimeters?",
     "options": [
       {
         "key": "A",
-        "text": "$P(x)=2$x+200/x",
-        "rationale": "Correct: Perimeter is 2(x+100/x), which simplifies to 2x+200/x."
+        "text": "$P(x)=2x+200/x$",
+        "rationale": "Correct: The perimeter is twice the sum of the sides, $2(x+100/x)=2x+200/x$."
       },
       {
         "key": "B",
-        "text": "P(x)=x+100/x",
-        "rationale": "Not quite: Adding the two side lengths gives $x+100/x$; the perimeter counts each length twice, so $P(x)=2x+200/x$."
+        "text": "$P(x)=x+100/x$",
+        "rationale": "Not quite: This adds adjacent side lengths once, giving half the perimeter."
       },
       {
         "key": "C",
-        "text": "$P(x)=2$x+100/x",
-        "rationale": "Not quite: Only one contribution of the shorter side appears; perimeter includes it twice."
+        "text": "$P(x)=2x+100/x$",
+        "rationale": "Not quite: This counts the side of length $x$ twice but the side $100/x$ once."
       },
       {
         "key": "D",
-        "text": "$P(x)=100$x+2/x",
-        "rationale": "Not quite: The fixed area relation is $y=100$/x, not $y=100$x."
+        "text": "$P(x)=4x+200/x$",
+        "rationale": "Not quite: This counts four sides of length $x$ rather than the two such sides in a rectangle."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-5.10-q08",
     "topicId": "5.10",
     "kind": "mcq",
-    "stem": "A cylindrical can has fixed volume V and radius r, with height $h=V/(\\pi r^{2}).$ Which surface area function includes top, bottom, and side?",
+    "stem": "A closed cylindrical can has fixed volume $V$, radius $r$, and height $h=V/(\\pi r^2)$. Which formula gives its total surface area, including both circular ends and the side?",
     "options": [
       {
         "key": "A",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$S(r)=2\\pi r^{2}+2V/r^{2}$",
-        "rationale": "Not quite: The side term $2\\pi rh$ becomes 2V/r after substituting h."
+        "rationale": "Not quite: Substituting $h=V/(\\pi r^2)$ into $2\\pi rh$ gives $2V/r$; keeping $r^2$ in the denominator skips cancellation of one factor of $r$."
       },
       {
         "key": "C",
         "text": "$S(r)=2\\pi r^{2}+V/r$",
-        "rationale": "Not quite: The side area has factor $2\\pi$ and becomes 2V/r."
+        "rationale": "Not quite: This uses the correct powers of $r$ but counts only half the cylindrical side area."
       },
       {
         "key": "D",
@@ -259,41 +259,66 @@
     "id": "calculus-bc-5.10-q09",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "A rectangle is built against a wall and uses 40 m of fencing on its other three sides. Let x be either perpendicular side. (a) Write area A(x). (b) Find dimensions that maximize area. (c) Justify the maximum and state its value.",
+    "stem": "A rectangular garden is built along a wall using 40 m of fencing for its three exposed sides. Let $x$ be the length of each side perpendicular to the wall. (a) Write the area $A(x)$. (b) Find the dimensions that give the greatest area and identify the critical value of $x$. (c) Justify that the area is maximized and state the maximum area.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses $2x+y=40$ and writes $A(x)=x(40−2x)$, with $0<x<20$.",
+        "criterion": "(a) Uses $2x+y=40$ and writes $A(x)=x(40-2x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The side parallel to the wall gets $40-2x$ meters, so $A=x(40-2x)$ with $0<x<20$."
+            "The two short sides use $2x$ meters, leaving $y=40-2x$ for the third side, so $A=x(40-2x)$."
           ],
           "unacceptable": [
-            "Counting only one short side leaves $A=x(40-x)$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Finds A′=40−4x=0 at $x=10$, giving $y=20$.",
-        "scoringNotes": {
-          "acceptable": [
-            "$A'=40-4x=0$ gives width 10 and remaining side $40-20=20$ m."
-          ],
-          "unacceptable": [
-            "Setting the area derivative to zero gives $x=40$ as the rectangle width."
+            "Using one perpendicular side gives $x+y=40$, so $A(x)=x(40-x)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Justifies a maximum using A′ sign change or concavity and gives maximum area 200 m².",
+        "criterion": "(b) Differentiates to obtain $A'=40-4x$.",
         "scoringNotes": {
           "acceptable": [
-            "The quadratic opens downward and at dimensions 10 m by 20 m its area is 200 m²."
+            "Expanding $A=40x-2x^{2}$ and differentiating gives $A'=40-4x$."
           ],
           "unacceptable": [
-            "The calculated surface area is thirty square meters."
+            "Differentiating $-2x^2$ as $-2x$ gives $A'(x)=40-2x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Solves $A'=0$ to get $x=10$ m and the remaining side $y=20$ m.",
+        "scoringNotes": {
+          "acceptable": [
+            "Setting $40-4x=0$ gives $x=10$, and then $y=40-2(10)=20$ m."
+          ],
+          "unacceptable": [
+            "Solving $40-4x=0$ gives $-4x=40$, so the width is $x=-10$ m."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) On the feasible domain $0<x<20$, justifies a maximum at $x=10$ with a sign change of $A'$ from positive to negative or with $A''(10)=-4<0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The fencing constraint gives $0<x<20$, and $A''(x)=-4<0$ throughout that domain, so the critical point $x=10$ gives a maximum.",
+            "The fencing constraint gives $0<x<20$; $A'(x)=40-4x$ is positive for $x<10$ and negative for $x>10$, so the area has a maximum at $x=10$."
+          ],
+          "unacceptable": [
+            "$A'(10)=0$, so the area has a maximum at $x=10$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States the maximum area is $200$ m$^2$ for a 10 m by 20 m design.",
+        "scoringNotes": {
+          "acceptable": [
+            "With perpendicular sides 10 m and a third side 20 m, the area is $10(20)=200$ m$^2$."
+          ],
+          "unacceptable": [
+            "Using $A=x(40-x)$ after counting one perpendicular side gives $A'=40-2x$, so the reported maximum is $400$ m$^2$ at $x=20$."
           ]
         }
       }
@@ -305,41 +330,65 @@
     "id": "calculus-bc-5.10-q10",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "An open-top box is made by cutting squares of side x from a 16 cm square sheet and folding the sides. (a) Write the volume function and domain. (b) Find the critical value in the physical domain that maximizes volume. (c) State maximum volume, with suitable exact or approximate value.",
+    "stem": "An open-top box is made by cutting squares of side $x$ cm from a 16 cm square sheet and folding the sides. (a) Write the volume function and physical domain. (b) Find the critical value in that domain and justify why it maximizes volume. (c) Give the maximum volume.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $V(x)=x(16−2x)²$ and domain $0<x<8$.",
+        "criterion": "(a) Writes $V(x)=x(16-2x)^{2}$ with domain $0<x<8$.",
         "scoringNotes": {
           "acceptable": [
-            "The box dimensions after cutting are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^2$ and $0<x<8$."
+            "The box dimensions are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^{2}$ and $0<x<8$."
           ],
           "unacceptable": [
-            "The volume model is $V(x)=x(16-x)^2$ for the cut-square construction."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Finds V′=(16−2x)(16−6x), identifies $x=8/3$ as the interior critical point, and rejects $x=8$ as a boundary with zero volume.",
-        "scoringNotes": {
-          "acceptable": [
-            "Factoring $V'$ gives roots 8 and $8/3$; 8 is the zero-volume boundary, leaving $8/3$ as the physical interior candidate."
-          ],
-          "unacceptable": [
-            "The critical value is reported as $x=3/8$ after reversing the factors in the derivative."
+            "Using a cut size of $x$ on each side gives $V=x(16-x)^{2}$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Gives maximum volume $V(8/3)=8192/27$ cm³ (approximately 303.41 cm³) and supports it by endpoint comparison or derivative sign.",
+        "criterion": "(b) Differentiates to obtain $V'(x)=(16-2x)(16-6x)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=8/3$, the volume is $(8/3)(32/3)^2=8192/27\\approx303.407$ cm³, larger than the zero-volume endpoints."
+            "Expanding or using the product rule gives $V'=(16-2x)(16-6x)$."
           ],
           "unacceptable": [
-            "At $x=8/3$, dropping one factor of $16-2x$ gives $V(8/3)=256/27$ cm$^3$."
+            "Differentiating the first factor as constant gives $V'=-4x(16-2x)$ and omits a product-rule term."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Identifies $x=8/3$ as the interior critical value and excludes $x=8$ as a zero-volume boundary.",
+        "scoringNotes": {
+          "acceptable": [
+            "The roots are 8 and $8/3$; only $8/3$ is interior, while at 8 the box has zero height."
+          ],
+          "unacceptable": [
+            "The interior critical value is $x=3/8$ after reversing the factors in the derivative."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Justifies the maximum by showing $V'$ changes from positive to negative at $x=8/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Volume increases before $8/3$ and decreases afterward within the physical domain, so this critical value gives the maximum."
+          ],
+          "unacceptable": [
+            "A positive derivative after $8/3$ means volume continues increasing to the boundary."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Gives the maximum volume $V(8/3)=8192/27$ cm$^{3}$ (about 303.41 cm$^{3}$).",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=8/3$, $V=(8/3)(32/3)^{2}=8192/27\\approx303.407$ cm$^{3}$."
+          ],
+          "unacceptable": [
+            "Omitting one factor of $16-2x$ gives $(8/3)(32/3)=256/9$ cm$^{3}$."
           ]
         }
       }
@@ -351,77 +400,113 @@
     "id": "calculus-bc-5.10-q11",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "A test cart moves along a straight track with velocity $v(t)=\\sin(t^2)-0.2$ meters per second, where $t$ is in seconds and $0\\le t\\le2$. At $t=0$, its position is 0 meters. (a) Use a graph or numerical equation solve to find each time its direction changes, to three decimal places. (b) Find its displacement on $[0,2]$ to three decimal places. (c) Find its total distance on the interval to three decimal places. (d) Explain why displacement and distance differ and include units.",
+    "stem": "A test cart moves along a straight track with velocity $v(t)=\\sin(t^2)-0.2$ meters per second, where $t$ is in seconds and $0\\le t\\le2$. At $t=0$, its position is 0 meters. (a) Use a graph or numerical equation solve to find each time its direction changes, to three decimal places. (b) Find its displacement on $[0,2]$ to three decimal places. (c) Find its total distance on the interval to three decimal places. (d) Using your values from (b) and (c), explain why displacement and distance differ and include units.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Solves $\\sin(t^2)-0.2=0$ and reports $t\\approx0.449$ and $t\\approx1.715$ seconds.",
+        "points": 1,
+        "criterion": "(a) Finds the first direction change at $t\\approx0.449$ s.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $\\sin(t^2)=0.2$ on $[0,2]$ gives direction changes at $t\\approx0.449$ s and $t\\approx1.715$ s."
+            "The first zero of $\\sin(t^{2})-0.2$ in $[0,2]$ is $t\\approx0.449$ s."
           ],
           "unacceptable": [
-            "The direction changes occur at $t\\approx0.201$ s."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Evaluates $\\int_0^2v(t)\\,dt\\approx0.405$ meters.",
-        "scoringNotes": {
-          "acceptable": [
-            "The signed integral over the full interval is approximately $0.405$ m."
-          ],
-          "unacceptable": [
-            "Displacement is $0.807$ m."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Splits at both zeros and integrates $|v|$, obtaining $0.807$ meters.",
-        "scoringNotes": {
-          "acceptable": [
-            "Splitting at both zeros and summing absolute integrals gives travel distance about $0.807$ m."
-          ],
-          "unacceptable": [
-            "Total distance is $0.405$ m."
+            "The first reversal is at $t\\approx0.201$ s, from solving $\\sin t=0.2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Distinguishes displacement as signed net change from distance as total path length.",
+        "criterion": "(a) Finds the second direction change at $t\\approx1.715$ s.",
         "scoringNotes": {
           "acceptable": [
-            "Displacement keeps the sign of motion, while distance adds the lengths of all parts of the path."
+            "The later solution of $\\sin(t^{2})=0.2$ in the interval is about 1.715 s."
           ],
           "unacceptable": [
-            "Displacement adds every traveled length without regard to direction."
+            "Solving $\\sin(t^{2})=0$ gives $t=\\sqrt{\\pi}\\approx1.772$ s, omitting the offset 0.2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that a change in direction makes distance and displacement differ on this interval.",
+        "criterion": "(b) Uses the signed integral $\\int_{0}^{2}v(t)\\,dt$ for displacement.",
         "scoringNotes": {
           "acceptable": [
-            "The cart reverses direction, so travel along the track exceeds its net change in position."
+            "Evaluating $\\int_{0}^{2}(\\sin(t^{2})-0.2)\\,dt$ gives a net displacement near 0.405 m."
           ],
           "unacceptable": [
-            "The cart never reverses, so distance and displacement differ."
+            "The displacement is $0.807$ m after integrating $|v(t)|$ over the interval."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that both displacement and distance are measured in meters.",
+        "criterion": "(b) Reports displacement about $0.405$ m.",
         "scoringNotes": {
           "acceptable": [
-            "Both quantities describe lengths along the track, so their units are meters."
+            "The signed changes across all three motion intervals sum to about $0.405$ m."
           ],
           "unacceptable": [
-            "Distance is measured in m/s."
+            "The displacement is reported as $0.807$ m after adding the magnitudes of the interval changes."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Splits the total-distance calculation at both direction changes.",
+        "scoringNotes": {
+          "acceptable": [
+            "The cart reverses at each zero of velocity, so I add the magnitudes of the three interval changes."
+          ],
+          "unacceptable": [
+            "The total distance is found from the net change, about $0.405$ m."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Reports total distance about $0.807$ m.",
+        "scoringNotes": {
+          "acceptable": [
+            "Adding the absolute changes on the three pieces gives about $0.807$ m."
+          ],
+          "unacceptable": [
+            "The total distance is found by subtracting the backward segment, giving about $0.405$ m."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Compares the displacement and total distance from (b) and (c), noting that the distance is larger.",
+        "scoringNotes": {
+          "acceptable": [
+            "The distance of about 0.807 m is larger than the displacement of about 0.405 m."
+          ],
+          "unacceptable": [
+            "The displacement is larger than the distance because it includes the direction."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that the reversal makes the backward segment subtract from net displacement but add to total distance.",
+        "scoringNotes": {
+          "acceptable": [
+            "The backward segment subtracts from net displacement but adds its length to the trip distance."
+          ],
+          "unacceptable": [
+            "After a reversal, the signed displacement is used as the total distance traveled."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives meters as units for displacement and distance.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both net position change and path length are measured in meters."
+          ],
+          "unacceptable": [
+            "The total distance is $0.807$ m/s."
           ]
         }
       }

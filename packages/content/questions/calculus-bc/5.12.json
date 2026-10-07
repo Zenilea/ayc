@@ -3,27 +3,27 @@
     "id": "calculus-bc-5.12-q01",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^2+y^2=25$, what is $dy/dx$?",
+    "stem": "A circle has equation $x^2+y^2=25$. What slope formula follows from implicit differentiation at a point $(x,y)$ where $y\\ne0$?",
     "options": [
       {
         "key": "A",
         "text": "$-y/x$",
-        "rationale": "Not quite: Solving 2x+2y $y'=0$ for $y'$ divides by y, not x."
+        "rationale": "Not quite: This swaps the coefficients of the differentiated terms when solving $2x+2yy'=0$."
       },
       {
         "key": "B",
         "text": "$-x/y$",
-        "rationale": "Correct: Implicit differentiation gives 2x+2y $y'=0,$ so $y'=-x/y$ when $y\\ne0.$"
+        "rationale": "Correct: Implicit differentiation gives $2x+2yy'=0$, so $y'=-x/y$ when $y\\ne0$."
       },
       {
         "key": "C",
-        "text": "x/y",
-        "rationale": "Not quite: The derivative equation gives $y'=-x/y,$ including a negative sign."
+        "text": "$x/y$",
+        "rationale": "Not quite: This applies the correct quotient but loses the negative sign when moving $2x$ to the other side."
       },
       {
         "key": "D",
-        "text": "$-2x/2$",
-        "rationale": "Not quite: Differentiating $y^2$ gives $2y(dy/dx)$; solving the resulting equation requires division by $y$, not just by 2."
+        "text": "$-x/(2y)$",
+        "rationale": "Not quite: Differentiating $x^2$ as $x$ instead of $2x$ creates an extra factor of 2 in the denominator."
       }
     ],
     "answer": "B",
@@ -35,21 +35,21 @@
     "id": "calculus-bc-5.12-q02",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "On $x^{2}+y^{2}=25,$ at (3,4), what is the tangent slope?",
+    "stem": "A circle $x^2+y^2=25$ passes through $(3,4)$. What is the slope of its tangent there?",
     "options": [
       {
         "key": "A",
         "text": "$-4/3$",
-        "rationale": "Not quite: The formula is $-x/y,$ so the coordinates give $-3/4.$"
+        "rationale": "Not quite: This uses the reciprocal $-y/x$ instead of substituting into the implicit slope formula $-x/y$."
       },
       {
         "key": "B",
-        "text": "3/4",
+        "text": "$3/4$",
         "rationale": "Not quite: The derivative is negative because x and y are positive."
       },
       {
         "key": "C",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: The slope $-3/4$ is finite and nonzero at (3,4)."
       },
       {
@@ -67,27 +67,27 @@
     "id": "calculus-bc-5.12-q03",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^{2}+xy+y^{2}=7,$ what is dy/dx?",
+    "stem": "A curve is defined by $x^2+xy+y^2=7$. Which derivative equation results from implicit differentiation?",
     "options": [
       {
         "key": "A",
-        "text": "$-(2x+y)/(x+2y)$",
-        "rationale": "Correct: Differentiating gives $2x+y+xy'+2yy'=0$ and solving yields the expression."
+        "text": "$dy/dx=-\\frac{2x+y}{x+2y}$",
+        "rationale": "Correct: Differentiating gives $2x+y+xy'+2y y'=0$, which solves to this quotient."
       },
       {
         "key": "B",
-        "text": "$-(2x+y)/(y+2)$",
-        "rationale": "Not quite: The coefficient of $y'$ is x+2y, since $d(xy)/dx=y+xy'.$"
+        "text": "$dy/dx=\\frac{2x+y}{x+2y}$",
+        "rationale": "Not quite: This moves $2x+y$ to the other side without changing its sign."
       },
       {
         "key": "C",
-        "text": "(2x+y)/(x+2y)",
-        "rationale": "Not quite: Moving the $non-y'$ terms to the other side introduces a negative sign."
+        "text": "$dy/dx=-\\frac{2x+y}{x+y}$",
+        "rationale": "Not quite: This comes from differentiating $y^{2}$ as $yy'$ and omitting its factor of 2."
       },
       {
         "key": "D",
-        "text": "$-(2x+2y)/(x+y)$",
-        "rationale": "Not quite: The product xy differentiates to $y+xy',$ not $2y+xy'.$"
+        "text": "$dy/dx=-\\frac{2x+2y}{x+2y}$",
+        "rationale": "Not quite: This comes from differentiating the product $xy$ as $2y+xy'$, counting its $y$ term twice."
       }
     ],
     "answer": "A",
@@ -99,16 +99,16 @@
     "id": "calculus-bc-5.12-q04",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^{3}+y^{3}=9,$ at (1,2), what is dy/dx?",
+    "stem": "A curve is defined by $x^{3}+y^{3}=9$. What is the slope of its tangent at $(1,2)$?",
     "options": [
       {
         "key": "A",
         "text": "$-4$",
-        "rationale": "Not quite: The derivative ratio is $-1^{2}/2^{2},$ not $-4.$"
+        "rationale": "Not quite: This inverts the ratio after implicit differentiation; the correct value is $-x^2/y^2=-1/4$."
       },
       {
         "key": "B",
-        "text": "1/4",
+        "text": "$1/4$",
         "rationale": "Not quite: The implicit equation gives a negative slope."
       },
       {
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$-1/2$",
-        "rationale": "Not quite: The powers in the derivative ratio remain squared, giving $-1/4.$"
+        "rationale": "Not quite: This treats $y^2=4$ as 2 when evaluating $-x^2/y^2$ at $(1,2)$; the denominator is 4."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-5.12-q05",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For the circle $x^{2}+y^{2}=16,$ where is the tangent vertical?",
+    "stem": "A sensor tip moves along the circular path $x^2+y^2=16$. At which points does implicit differentiation show that the tangent is vertical?",
     "options": [
       {
         "key": "A",
-        "text": "At points with $y=0$ and x=±4",
-        "rationale": "Correct: The slope $-x/y$ is undefined there, and these points satisfy the circle equation."
+        "text": "The tangent is vertical at $(4,0)$ and $(-4,0)$.",
+        "rationale": "Correct: Implicit differentiation gives $y'=-x/y$, which is undefined at these points on the circle."
       },
       {
         "key": "B",
-        "text": "At points with $x=0$ and y=±4",
-        "rationale": "Not quite: There the slope formula gives 0, a horizontal tangent."
+        "text": "The tangent is vertical at $(0,4)$ and $(0,-4)$.",
+        "rationale": "Not quite: At these points $y'=-x/y=0$, so the tangent is horizontal."
       },
       {
         "key": "C",
-        "text": "At (2,2)",
-        "rationale": "Not quite: This point is not on $x^{2}+y^{2}=16.$"
+        "text": "The tangent is vertical at $(2\\sqrt3,2)$ and $(-2\\sqrt3,-2)$.",
+        "rationale": "Not quite: At these points $y'=-x/y$ is finite, so the tangents are not vertical."
       },
       {
         "key": "D",
-        "text": "Nowhere",
-        "rationale": "Not quite: At $y=0$ the implicit relation has a vertical tangent."
+        "text": "The tangent is vertical at $(2,2\\sqrt3)$ and $(-2,-2\\sqrt3)$.",
+        "rationale": "Not quite: Substituting these coordinates into $y^2=16-x^2$ gives points on the circle, but the slope $-x/y$ is finite."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.12-q06",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "On the curve $x^2+xy=6$, what is the tangent slope in terms of $x$ and $y$?",
+    "stem": "A curve is defined by $x^2+xy=6$. Which expression gives its tangent slope $dy/dx$?",
     "options": [
       {
         "key": "A",
         "text": "$-(2x+y)/y$",
-        "rationale": "Not quite: The derivative coefficient on $y'$ is x from $xy'.$"
+        "rationale": "Not quite: The coefficient of $y'$ after differentiating is $x$, not $y$."
       },
       {
         "key": "B",
-        "text": "$-2x-y$",
-        "rationale": "Not quite: This fails to divide by x when solving for $y'.$"
+        "text": "$-(2x+y)$",
+        "rationale": "Not quite: This moves the remaining terms but does not divide by the coefficient $x$ of $y'$."
       },
       {
         "key": "C",
-        "text": "$-(2x+y)/(x)$",
-        "rationale": "Correct: Differentiation gives $2x+y+xy'=0,$ so $y'=-(2x+y)/x$ for $x\\ne0.$"
+        "text": "$-(2x+y)/x$",
+        "rationale": "Correct: $2x+y+xy'=0$ gives $y'=-(2x+y)/x$."
       },
       {
         "key": "D",
-        "text": "(2x+y)/x",
-        "rationale": "Not quite: The terms move across the equation with a negative sign."
+        "text": "$(2x+y)/x$",
+        "rationale": "Not quite: This changes the sign incorrectly when moving $2x+y$ to the other side."
       }
     ],
     "answer": "C",
@@ -204,8 +204,8 @@
       },
       {
         "key": "B",
-        "text": "The point $(5,0)$ is not on the circle.",
-        "rationale": "Not quite: The point satisfies the relation because $5^2+0^2=25$."
+        "text": "The radius and tangent both point horizontally at $(5,0)$.",
+        "rationale": "Not quite: A tangent is perpendicular to the radius, so a horizontal radius gives a vertical tangent."
       },
       {
         "key": "C",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$-1/y$",
-        "rationale": "Not quite: Differentiating $dy/dx=-x/y$ also differentiates $1/y$; using $x^2+y^2=10$ gives $d^2y/dx^2=-10/y^3$."
+        "rationale": "Not quite: Treating $y$ as constant when differentiating $-x/y$ gives the incomplete derivative $-1/y$."
       },
       {
         "key": "B",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "$-10/x^{3}$",
-        "rationale": "Not quite: The denominator arises from differentiating with respect to y in the slope formula, so it is $y^{3}.$"
+        "text": "$-10/x^3$",
+        "rationale": "Not quite: This swaps the variables in the denominator; the simplified second derivative has denominator $y^3$."
       },
       {
         "key": "D",
@@ -259,41 +259,65 @@
     "id": "calculus-bc-5.12-q09",
     "topicId": "5.12",
     "kind": "frq",
-    "stem": "For $x^{2}+xy+y^{2}=7,$ (a) find dy/dx, (b) evaluate the slope at (1,2), and (c) find $d^{2}y/dx^{2}$ at that point or in terms of $x,y,y'.$",
+    "stem": "For the curve $x^2+xy+y^2=7$, (a) find $dy/dx$, (b) evaluate the slope at $(1,2)$, and (c) find the second derivative at that point.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates implicitly and obtains y′=−(2x+y)/(x+2y).",
+        "criterion": "(a) Differentiates implicitly and obtains $y' = -(2x+y)/(x+2y)$.",
         "scoringNotes": {
           "acceptable": [
             "Implicit differentiation gives $2x+y+xy'+2yy'=0$, so $y'=-(2x+y)/(x+2y)$."
           ],
           "unacceptable": [
-            "Implicit differentiation gives $y\\prime=-(2x+y)/y$."
+            "Using $y$ rather than $x+2y$ as the coefficient of $y'$ gives $y'=-(2x+y)/y$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Substitutes (1,2) to get slope −4/5.",
+        "criterion": "(b) Substitutes $(1,2)$ to get slope $-4/5$.",
         "scoringNotes": {
           "acceptable": [
             "At $(1,2)$, the numerator is 4 and denominator 5, so the tangent slope is $-4/5$."
           ],
           "unacceptable": [
-            "At $(1,2)$, the slope is $y\\prime(1,2)=-1$."
+            "Substitution gives $-(2+2)/2=-2$ at $(1,2)$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Differentiates (x+2y)y′=−(2x+y) to obtain (x+2y)y′′+(1+2y′)y′=−(2+y′), then substitutes (1,2) and y′=−4/5 to find y′′=−42/125.",
+        "points": 1,
+        "criterion": "(c) Differentiates $(x+2y)y'=-(2x+y)$ to obtain $(x+2y)y''+(1+2y')y'=-(2+y')$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $(x+2y)y'=-(2x+y)$ gives $5y''+12/25=-6/5$ at $(1,2)$, so $y''=-42/125$."
+            "Applying the product rule to the left side gives $(x+2y)y''+(1+2y')y'=-(2+y')$."
           ],
           "unacceptable": [
-            "At the point, the second derivative is $y\\prime\\prime=-6/25$."
+            "Differentiating the left side as $(x+2y)y''$ omits the product-rule term $(1+2y')y'$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Substitutes $(1,2)$ and $y'=-4/5$ to get $5y''+12/25=-6/5$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At the point, substitution gives $5y''+12/25=-6/5$."
+          ],
+          "unacceptable": [
+            "Using $y'=-4/5$ in the product-rule term gives $-12/25$ rather than $12/25$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Solves to obtain $y''=-42/125$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Solving $5y''=-42/25$ gives $y''=-42/125$."
+          ],
+          "unacceptable": [
+            "Dividing $-42/25$ by 5 gives $y''=-42/25$."
           ]
         }
       }
@@ -305,41 +329,53 @@
     "id": "calculus-bc-5.12-q10",
     "topicId": "5.12",
     "kind": "frq",
-    "stem": "For the circle $x^{2}+y^{2}=16,$ (a) find dy/dx, (b) find the tangent slope at $(3,\\sqrt7),$ and (c) identify all horizontal and vertical tangent points.",
+    "stem": "For the circle $x^2+y^2=16$, (a) find $dy/dx$, (b) find the tangent slope at $(3,\\sqrt7)$, and (c) identify all horizontal and vertical tangent points.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates x²+y²=16 to obtain 2x+2yy′=0 and solves y′=−x/y.",
+        "criterion": "(a) Differentiates $x^2+y^2=16$ to obtain $2x+2yy'=0$ and solves $y'=-x/y$.",
         "scoringNotes": {
           "acceptable": [
             "Differentiation yields $2x+2yy'=0$, hence $y'=-x/y$ when $y\\ne0$."
           ],
           "unacceptable": [
-            "Differentiation gives $y\\prime=-x$ after dropping the factor of $y$ in the denominator."
+            "Differentiating $y^2$ as $2y$ without multiplying by $y'$ gives an incomplete equation."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) At (3,√7), computes slope −3/√7.",
+        "criterion": "(b) At $(3,\\sqrt7)$, computes slope $-3/\\sqrt7$.",
         "scoringNotes": {
           "acceptable": [
             "At $(3,\\sqrt7)$ the slope is $-3/\\sqrt7$."
           ],
           "unacceptable": [
-            "At $(3,\\sqrt7)$, the slope is $y\\prime(3,\\sqrt7)=-3/7$."
+            "Using the squared y-coordinate in the slope denominator gives $-3/7$ at $(3,\\sqrt7)$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Uses the derivative to identify horizontal tangents where $x=0$ and vertical tangents where $y=0$, giving points (0,±4) and (±4,0).",
+        "points": 1,
+        "criterion": "(c) Identifies horizontal tangents where $x=0$, at $(0,4)$ and $(0,-4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Horizontal tangents occur at $(0,4)$ and $(0,-4)$; vertical tangents occur at $(4,0)$ and $(-4,0)$."
+            "When $x=0$, the circle gives $y=\\pm4$, and the slope is zero at both points."
           ],
           "unacceptable": [
-            "Setting $y=0$ gives horizontal tangencies at $(\\pm4,0)$, and setting $x=0$ gives vertical ones at $(0,\\pm4)$."
+            "The horizontal tangent points are $(4,0)$ and $(-4,0)$, where the slope is undefined."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies vertical tangents where $y=0$, at $(4,0)$ and $(-4,0)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Setting $y=0$ in the circle gives $x=\\pm4$, where the tangent is vertical."
+          ],
+          "unacceptable": [
+            "At $y=0$, the slope formula gives zero and the tangent is horizontal."
           ]
         }
       }
@@ -351,77 +387,113 @@
     "id": "calculus-bc-5.12-q11",
     "topicId": "5.12",
     "kind": "frq",
-    "stem": "A differentiable function $f$ models a sensor reading. Its derivative is positive on $(-2,0)$, zero at 0, negative on $(0,4)$, zero at 4, and positive on $(4,6)$. The measured values are $f(-2)=1$ and $f(6)=9$. (a) Give the intervals where $f$ increases and decreases. (b) Identify and classify the critical points at 0 and 4. (c) Apply the Mean Value Theorem on $[-2,6]$ and find the slope guaranteed at some interior point. (d) Explain why the theorem applies.",
+    "stem": "A sensor reading $f$ is continuous on $[-2,6]$ and differentiable on $(-2,6)$, with $f(-2)=1$ and $f(6)=9$. Its derivative is positive on $(-2,0)$, negative on $(0,4)$, and positive on $(4,6)$, with zeros only at $x=0$ and $x=4$. (a) State where the model increases and decreases. (b) Identify its critical inputs and classify each as a local maximum or minimum. (c) Find the average rate of change on $[-2,6]$ and state what the Mean Value Theorem guarantees. (d) Explain why the theorem applies.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) States increasing on $(-2,0)$ and $(4,6)$, decreasing on $(0,4)$.",
+        "points": 1,
+        "criterion": "States that $f$ increases on $(-2,0)$.",
         "scoringNotes": {
           "acceptable": [
-            "The supplied sign chart gives rising intervals $(-2,0)$ and $(4,6)$ and a falling interval $(0,4)$."
+            "The positive derivative on the first interval means the reading rises there."
           ],
           "unacceptable": [
-            "The function decreases where $f\\prime>0$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Classifies $x=0$ as a local maximum and $x=4$ as a local minimum.",
-        "scoringNotes": {
-          "acceptable": [
-            "The derivative turns positive-to-negative at 0, then negative-to-positive at 4, giving a local high and then a local low."
-          ],
-          "unacceptable": [
-            "The point $x=0$ is a local minimum."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Computes average slope $(9-1)/(6-(-2))=1$ and concludes $f\\prime(c)=1$ for some $c\\in(-2,6)$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoint secant is $(9-1)/(6-(-2))=8/8=1$, so MVT guarantees $f'(c)=1$ inside."
-          ],
-          "unacceptable": [
-            "The guaranteed slope is 2."
+            "Because $f(6)>f(-2)$, the reading increases on the whole interval $(-2,6)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that $f$ is continuous on $[-2,6]$.",
+        "criterion": "States that $f$ decreases on $(0,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiability on the interval ensures no breaks between the endpoints."
+            "Between 0 and 4 the derivative is negative, so the reading falls."
           ],
           "unacceptable": [
-            "The function is continuous only at the endpoints."
+            "The reading decreases on $(0,6)$ because $f'(0)=0$ marks where it starts falling."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that $f$ is differentiable on $(-2,6)$.",
+        "criterion": "States that $f$ increases on $(4,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative exists throughout the interior from $-2$ to $6$."
+            "After 4 the derivative is positive, so the reading rises to 6."
           ],
           "unacceptable": [
-            "The function is differentiable at the two endpoints only."
+            "The reading decreases on $(4,6)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Connects these interval conditions to the hypotheses of the Mean Value Theorem.",
+        "criterion": "Identifies $x=0$ and $x=4$ as critical inputs.",
         "scoringNotes": {
           "acceptable": [
-            "These closed-interval continuity and open-interval differentiability conditions allow the Mean Value Theorem to apply."
+            "The derivative is zero at 0 and 4."
           ],
           "unacceptable": [
-            "A positive derivative is the only condition needed for the Mean Value Theorem."
+            "The critical inputs are reported as $-2$, 0, 4, and 6, including the interval endpoints."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Classifies $x=0$ as a local maximum.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reading changes from rising to falling at 0, making a nearby high."
+          ],
+          "unacceptable": [
+            "The positive derivative before 0 is used to classify the point as a local minimum."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Classifies $x=4$ as a local minimum.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reading falls before 4 and rises afterward, making a nearby low."
+          ],
+          "unacceptable": [
+            "The reading has a local maximum at $x=4$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Computes the average rate of change as $(9-1)/(6-(-2))=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The output changes by 8 over an input change of 8, giving rate 1."
+          ],
+          "unacceptable": [
+            "Dividing the output change by 6 gives average rate $8/6$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Applies the Mean Value Theorem to guarantee some $c\\in(-2,6)$ with $f'(c)=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "An interior tangent slope equals the endpoint secant slope of 1."
+          ],
+          "unacceptable": [
+            "The matching derivative value is guaranteed at an endpoint."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "States that continuity on $[-2,6]$ and differentiability on $(-2,6)$ satisfy the theorem hypotheses.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reading is continuous on the closed interval and differentiable at every interior input."
+          ],
+          "unacceptable": [
+            "Continuity at the endpoints alone is enough for the theorem."
           ]
         }
       }

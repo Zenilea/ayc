@@ -3,27 +3,27 @@
     "id": "calculus-bc-3.5-q01",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "For $f(x)=(x^2+1)^3$, which rules are needed to differentiate directly?",
+    "stem": "For $f(x)=(x^2+1)^3$, how fast is $f$ changing at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "Power rule and chain rule",
-        "rationale": "Correct: Differentiate the outer cube with the power rule and the inner expression with the chain rule."
+        "text": "The rate is $24$.",
+        "rationale": "Correct: $f'(x)=3(x^{2}+1)^{2}(2x)$, so $f'(1)=24$."
       },
       {
         "key": "B",
-        "text": "Quotient rule",
-        "rationale": "Not quite: There is no denominator in the expression."
+        "text": "The rate is $12$.",
+        "rationale": "Not quite: Omitting the inner factor $2x$ gives $3(1^{2}+1)^{2}=12$."
       },
       {
         "key": "C",
-        "text": "The product rule",
-        "rationale": "Not quite: The displayed expression is a composition, not a product of two factors."
+        "text": "The rate is $8$.",
+        "rationale": "Not quite: This evaluates $f(1)=(1^{2}+1)^{3}=8$ instead of its derivative."
       },
       {
         "key": "D",
-        "text": "Implicit differentiation",
-        "rationale": "Not quite: The function is explicitly defined in terms of x."
+        "text": "The rate is $48$.",
+        "rationale": "Not quite: Using $4x$ instead of $2x$ for the inner derivative doubles the correct value."
       }
     ],
     "answer": "A",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-3.5-q02",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "To differentiate $x^2\\cos x$, which rule handles its overall structure?",
+    "stem": "For $r(x)=x^2\\cos x$, what is the value of $r'(\\pi)$?",
     "options": [
       {
         "key": "A",
-        "text": "The chain rule",
-        "rationale": "Not quite: Neither factor is an outer function applied to the other."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: Using $\\cos\\pi=1$ instead of $-1$ changes the sign of the nonzero product-rule term."
       },
       {
         "key": "B",
-        "text": "Quotient rule",
-        "rationale": "Not quite: The expression has no denominator."
+        "text": "$-\\pi^2$",
+        "rationale": "Not quite: This reports the function value $r(\\pi)=\\pi^2\\cos\\pi=-\\pi^2$ instead of its derivative."
       },
       {
         "key": "C",
-        "text": "Implicit differentiation",
-        "rationale": "Not quite: The expression explicitly defines a function of x."
+        "text": "$-2\\pi$",
+        "rationale": "Correct: $r'=2x\\cos x-x^2\\sin x$, so at $\\pi$ the sine term is 0 and $2\\pi\\cos\\pi=-2\\pi$."
       },
       {
         "key": "D",
-        "text": "Product rule",
-        "rationale": "Correct: The two functions are multiplied, so apply the product rule to their derivatives."
+        "text": "$0$",
+        "rationale": "Not quite: Treating the product as if both factors had zero derivative at $\\pi$ would omit the nonzero derivative of $x^{2}$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,30 +67,30 @@
     "id": "calculus-bc-3.5-q03",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "For $y=\\ln(1+x^2)$, what is the key differentiation procedure?",
+    "stem": "A sensor response follows $y=\\ln(1+x^2)$. At input 1, what value does its derivative take?",
     "options": [
       {
         "key": "A",
-        "text": "Use product rule on $\\ln x$ and $1+x^2$.",
-        "rationale": "Not quite: The argument is inside a logarithm; the expression is not a product."
+        "text": "$1$",
+        "rationale": "Correct: $y'=2x/(1+x^2)$, so $y'(1)=2/2=1$."
       },
       {
         "key": "B",
-        "text": "Apply the chain rule to the logarithm.",
-        "rationale": "Correct: The logarithm is an outer function of the inner expression $1+x^2$."
+        "text": "$2$",
+        "rationale": "Not quite: This differentiates only the inside $1+x^2$ and omits the logarithm factor $1/(1+x^2)$."
       },
       {
         "key": "C",
-        "text": "Differentiate the inside function and omit the factor $1/(1+x^2)$.",
-        "rationale": "Not quite: The outer logarithm contributes a reciprocal factor."
+        "text": "$1/2$",
+        "rationale": "Not quite: This uses $2x/(1+x^2)^2$ at 1, adding a denominator factor that the logarithm rule does not produce."
       },
       {
         "key": "D",
-        "text": "Use implicit differentiation.",
-        "rationale": "Not quite: The function is explicit, so implicit differentiation is not needed."
+        "text": "$-1$",
+        "rationale": "Not quite: The logarithm derivative and inner derivative are both positive at 1, so their product is positive."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,30 +99,30 @@
     "id": "calculus-bc-3.5-q04",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "For $R(x)=\\frac{x^3+1}{x^2-4}$, which rule directly handles the outer structure?",
+    "stem": "For $R(x)=\\frac{x^3+1}{x^2-4}$, how fast is $R$ changing at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "The chain rule",
-        "rationale": "Not quite: A quotient is not a single composition; the quotient rule matches the displayed structure."
+        "text": "The rate is $-13/9$.",
+        "rationale": "Correct: The quotient rule gives $[3(1)^{2}(-3)-2(1)(2)]/(-3)^{2}=-13/9$."
       },
       {
         "key": "B",
-        "text": "The product rule",
-        "rationale": "Not quite: The ratio can be rewritten as a product, but quotient rule directly matches its structure."
+        "text": "The rate is $-5/9$.",
+        "rationale": "Not quite: Adding the quotient-rule numerator terms gives $(-9+4)/9=-5/9$."
       },
       {
         "key": "C",
-        "text": "Quotient rule",
-        "rationale": "Correct: The function is a quotient, so the quotient rule directly handles its outer structure."
+        "text": "The rate is $13/9$.",
+        "rationale": "Not quite: Reversing the quotient-rule subtraction changes the sign of the correct result."
       },
       {
         "key": "D",
-        "text": "Implicit differentiation",
-        "rationale": "Not quite: R is explicitly given rather than defined by a relation with y."
+        "text": "The rate is $-1$.",
+        "rationale": "Not quite: Using only the numerator derivative over the denominator gives $3/(-3)=-1$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -131,27 +131,27 @@
     "id": "calculus-bc-3.5-q05",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "The curve is $x^2+xy=8$. Which method is required to find $dy/dx$?",
+    "stem": "For the curve $x^2+xy=8$, which expression gives $dy/dx$ after solving in terms of $x$?",
     "options": [
       {
         "key": "A",
-        "text": "Implicit differentiation",
-        "rationale": "Correct: Differentiate the relation with y treated as a function of x, then solve for its derivative."
+        "text": "$-1-8/x^2$",
+        "rationale": "Correct: Implicit differentiation gives $2x+y+xy'=0$, so $y'=-(2x+y)/x$. With $y=8/x-x$, this simplifies to $-1-8/x^2$."
       },
       {
         "key": "B",
-        "text": "Product rule alone",
-        "rationale": "Not quite: Product rule handles $xy$, but the full relation also requires implicit differentiation."
+        "text": "$-1+8/x^2$",
+        "rationale": "Not quite: This changes the sign of the $8/x^2$ term when differentiating $8/x-x$."
       },
       {
         "key": "C",
-        "text": "Quotient rule",
-        "rationale": "Not quite: No quotient appears in the relation."
+        "text": "$1-8/x^2$",
+        "rationale": "Not quite: This changes the sign of the derivative of the $-x$ term in $y=8/x-x$."
       },
       {
         "key": "D",
-        "text": "Power rule alone",
-        "rationale": "Not quite: Differentiating y terms requires the chain rule factor $dy/dx$."
+        "text": "$1+8/x^2$",
+        "rationale": "Not quite: This reverses both signs in the derivative of $8/x-x$."
       }
     ],
     "answer": "A",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "$e^{3x}(2+3x)$",
-        "rationale": "Not quite: The derivative of $x^2$ is $2x$, not 2."
+        "text": "$e^{3x}(2+3x^2)$",
+        "rationale": "Not quite: This uses 2 as the derivative of $x^2$ instead of $2x$; the product rule term should be $2xe^{3x}$."
       }
     ],
     "answer": "B",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-3.5-q07",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "For $F(x)=\\frac{\\sin x}{x^2+1}$, which procedure yields its derivative?",
+    "stem": "A sensor signal is $F(x)=\\sin x/(x^2+1)$. What is its rate of change at $x=0$?",
     "options": [
       {
         "key": "A",
-        "text": "Product rule with derivative values $-\\sin x$ and $2x$.",
-        "rationale": "Not quite: The overall form is a quotient; also, $-\\sin x$ is the derivative of cosine."
+        "text": "$1$",
+        "rationale": "Correct: The quotient rule gives $[\\cos x(x^2+1)-2x\\sin x]/(x^2+1)^2$, which is 1 at zero."
       },
       {
         "key": "B",
-        "text": "The chain rule with numerator derivative $\\cos x$.",
-        "rationale": "Not quite: The denominator $x^2+1$ also changes with $x$; differentiating the quotient needs its $2x$ contribution."
+        "text": "$-1$",
+        "rationale": "Not quite: This uses $-\\cos x$ as the derivative of $\\sin x$, reversing the numerator derivative at zero."
       },
       {
         "key": "C",
-        "text": "Implicit differentiation with $dy/dx$ on both sides.",
-        "rationale": "Not quite: The function is explicit, so no implicit relation needs differentiating."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes the function value $F(0)=0$ for its derivative, instead of differentiating the numerator."
       },
       {
         "key": "D",
-        "text": "Quotient rule with numerator derivative $\\cos x$ and denominator derivative $2x$.",
-        "rationale": "Correct: The function is a quotient and its two factor derivatives are cosine and $2x$."
+        "text": "$1/2$",
+        "rationale": "Not quite: This uses 2 for the denominator value $x^2+1$ at zero, giving $1/2$ instead of dividing by 1."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,30 +227,30 @@
     "id": "calculus-bc-3.5-q08",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "For $G(x)=(\\ln x)^2$, $x>0$, which rules give $G'(x)$?",
+    "stem": "A sensor response is modeled by $G(x)=(\\ln x)^2$ for $x>0$. What is its instantaneous rate of change at input $e$?",
     "options": [
       {
         "key": "A",
-        "text": "Power rule alone, giving $2\\ln x$.",
-        "rationale": "Not quite: At $x=e$ this gives 2 instead of $2/e$, since it treats $\\ln x$ as if its rate were 1."
+        "text": "$2/e$",
+        "rationale": "Correct: $G'(x)=2\\ln(x)/x$, so $G'(e)=2/e$."
       },
       {
         "key": "B",
-        "text": "Quotient rule.",
-        "rationale": "Not quite: The function is a squared composition, not a quotient."
+        "text": "$2$",
+        "rationale": "Not quite: Omitting the inner derivative $1/x$ gives $2\\ln(e)=2$."
       },
       {
         "key": "C",
-        "text": "Chain rule and power rule, giving $2\\ln x/x$.",
-        "rationale": "Correct: The outer square gives $2\\ln x$ and the inner logarithm gives $1/x$."
+        "text": "$1/e$",
+        "rationale": "Not quite: Omitting the factor 2 from differentiating the square gives $\\ln(e)/e=1/e$."
       },
       {
         "key": "D",
-        "text": "Implicit differentiation.",
-        "rationale": "Not quite: G is explicitly given as a function of x."
+        "text": "$-2/e$",
+        "rationale": "Not quite: Using $d(\\ln x)/dx=-1/x$ instead of $1/x$ introduces a negative sign and gives $-2/e$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,41 +259,41 @@
     "id": "calculus-bc-3.5-q09",
     "topicId": "3.5",
     "kind": "frq",
-    "stem": "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, (a) identify the main rule for the overall structure, (b) find $F'(x)$, and (c) identify the additional rule needed for $(x^2+1)^3$.",
+    "stem": "For $F(x)=\\frac{(x^2+1)^3}{e^x}$, (a) find the derivative of the numerator $U(x)=(x^2+1)^3$, (b) use the quotient rule to find $F'(x)$, and (c) explain how the chain rule enters your expression for $U'(x)$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies the quotient rule for the ratio.",
+        "criterion": "(a) Finds $U'(x)=6x(x^2+1)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The function is a quotient of $(x^2+1)^3$ by $e^x$, so I organize the derivative with quotient rule."
+            "The cube differentiates to $3(x^2+1)^2$ and the inside rate $2x$ gives $U'=6x(x^2+1)^2$."
           ],
           "unacceptable": [
-            "Differentiate the numerator and denominator as a product."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Finds $F'(x)=\\frac{6x(x^2+1)^2e^x-(x^2+1)^3e^x}{e^{2x}}$ or an equivalent expression.",
-        "scoringNotes": {
-          "acceptable": [
-            "Let $U=(x^2+1)^3$, so $U'=6x(x^2+1)^2$; then $F'=(U'e^x-Ue^x)/e^{2x}$."
-          ],
-          "unacceptable": [
-            "Using $U=(x^2+1)^3$, the quotient rule gives $F\\prime(x)=(U\\prime e^x+Ue^x)/e^{2x}$."
+            "Omitting the inner rate gives $U'=3(x^2+1)^2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the chain rule with power rule for differentiating $(x^2+1)^3$.",
+        "criterion": "(b) Finds $F'(x)=[6x(x^2+1)^2e^x-(x^2+1)^3e^x]/e^{2x}$ or an equivalent expression.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the cube first gives $3(x^2+1)^2$, then the inner derivative contributes another factor $2x$."
+            "The quotient rule gives $(U'e^x-Ue^x)/e^{2x}$ for the derivative."
           ],
           "unacceptable": [
-            "The inner derivative of $x^2+1$ is 1."
+            "Adding the quotient-rule terms gives $(U'e^x+Ue^x)/e^{2x}$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that the derivative of the inner expression $x^2+1$ contributes the factor $2x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $x^2+1$ changes at rate $2x$, the outer cube derivative is multiplied by $2x$."
+          ],
+          "unacceptable": [
+            "Using 1 as the rate of $x^2+1$ gives $U'=3(x^2+1)^2$."
           ]
         }
       }
@@ -308,14 +308,26 @@
     "stem": "Let $y=x^2\\ln(3x+1)$. (a) Find $y'$. (b) Evaluate $y'(0)$. (c) Explain why product and chain rules are needed.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Finds $y'=2x\\ln(3x+1)+3x^2/(3x+1)$ using product and chain rules.",
+        "points": 1,
+        "criterion": "(a) Differentiates the $x^2$ factor to obtain the contribution $2x\\ln(3x+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $2x\\ln(3x+1)+x^2\\,3/(3x+1)$."
+            "Differentiating the first factor gives $2x$ times the unchanged logarithm, or $2x\\ln(3x+1)$."
           ],
           "unacceptable": [
-            "The product rule gives $y\\prime=2x\\ln(3x+1)+x^2/(3x+1)$ after omitting the inner factor 3."
+            "The logarithm rate is $1/(3x+1)$ with the inner rate left out."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Differentiates the logarithm factor to obtain $3x^2/(3x+1)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The logarithm's inside rate is 3, so the second product term is $x^2\\cdot3/(3x+1)$."
+          ],
+          "unacceptable": [
+            "Omitting the inner factor 3 gives $x^2/(3x+1)$."
           ]
         }
       },
@@ -324,22 +336,22 @@
         "criterion": "(b) Evaluates $y'(0)=0$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero both terms contain a factor $x$ or $x^2$, so their sum is 0."
+            "At zero, the first term has factor $2x=0$ and the second has factor $x^2=0$, so the total is 0."
           ],
           "unacceptable": [
-            "At zero, the derivative is evaluated as $y\\prime(0)=1$ from the logarithm term alone."
+            "Dropping the $x^2$ factor in the logarithm product term gives me $y'(0)=3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the factors require product rule and the logarithm argument $3x+1$ requires chain rule.",
+        "criterion": "(c) Explains that both factors vary and the inner expression $3x+1$ also varies, requiring product and chain rules.",
         "scoringNotes": {
           "acceptable": [
-            "The two factors $x^2$ and $\\ln(3x+1)$ vary together, while the logarithm also has an inside expression with derivative 3."
+            "The two factors change together, and the logarithm's input changes at rate 3, so the product and chain rules are both needed."
           ],
           "unacceptable": [
-            "The logarithm argument has derivative 1."
+            "Using only the product rule treats the logarithm's input as $x$."
           ]
         }
       }
@@ -355,23 +367,23 @@
     "options": [
       {
         "key": "A",
-        "text": "1.000",
-        "rationale": "Not quite: This reverses the subtraction order for pressure at the two neighboring settings."
+        "text": "$1.500$",
+        "rationale": "Not quite: Reversing the centered subtraction gives a positive rate instead of a decrease."
       },
       {
         "key": "B",
-        "text": "-1.000",
-        "rationale": "Correct: The centered quotient is (204.9-205.1)/0.2, or -1.000 kilopascals per input unit."
+        "text": "$-1.500$",
+        "rationale": "Correct: The centered estimate is $(204.8-205.1)/(0.6-0.4)=-0.3/0.2=-1.500$ kilopascals per input unit."
       },
       {
         "key": "C",
-        "text": "-0.500",
-        "rationale": "Not quite: This halves the centered rate by dividing by the wrong input width."
+        "text": "$-0.500$",
+        "rationale": "Not quite: Dividing the centered output change by the input value 0.6 instead of the interval width 0.2 gives $-0.3/0.6=-0.500$."
       },
       {
         "key": "D",
-        "text": "-1.500",
-        "rationale": "Not quite: The reasoning uses a one-sided interval instead of the readings on both sides of 0.5."
+        "text": "$-1.000$",
+        "rationale": "Not quite: This uses only the backward interval, $(205.0-205.1)/0.1=-1.000$, instead of both neighboring readings."
       }
     ],
     "answer": "B",
@@ -384,7 +396,7 @@
     "id": "calculus-bc-3.5-q14",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "Use the table to what is the estimated how quickly panel output is changing at the central setting $x=1.3$?",
+    "stem": "A table gives panel output near the setting $x=1.3$. What is the estimated rate of change at that setting?",
     "options": [
       {
         "key": "A",
@@ -399,12 +411,12 @@
       {
         "key": "C",
         "text": "-1.400",
-        "rationale": "Not quite: The reasoning uses only one neighboring panel reading rather than both sides."
+        "rationale": "Not quite: This is the forward difference $(43.86-44.00)/0.1=-1.400$ from $x=1.3$ to $x=1.4$, rather than a centered estimate."
       },
       {
         "key": "D",
         "text": "-2.000",
-        "rationale": "Not quite: This divides the output change by a smaller input width than the table gives."
+        "rationale": "Not quite: The backward difference is $(44.00-44.20)/0.1=-2.000$; it uses only the left neighboring interval rather than a centered estimate."
       }
     ],
     "answer": "B",
@@ -417,7 +429,7 @@
     "id": "calculus-bc-3.5-q15",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "Pressure is modeled by $P(x)=205+2e^{-x}\\sin(3x)$. What is the estimated rate of pressure change at $x=0.5$?",
+    "stem": "Pressure follows $P(x)=205+2e^{-x}\\sin(3x)$. What is the instantaneous pressure rate at $x=0.5$?",
     "options": [
       {
         "key": "A",
@@ -427,7 +439,7 @@
       {
         "key": "B",
         "text": "-0.953",
-        "rationale": "Correct: Numerical differentiation of $P(x)$ at $0.5$ gives $-0.953$ pressure units per input unit."
+        "rationale": "Correct: $P'(x)=2e^{-x}(3\\cos(3x)-\\sin(3x))$, so $P'(0.5)=2e^{-0.5}(3\\cos1.5-\\sin1.5)\\approx-0.953$."
       },
       {
         "key": "C",
@@ -449,7 +461,7 @@
     "id": "calculus-bc-3.5-q16",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "Panel output is modeled by $W(x)=44+3e^{-0.2x}\\cos(x^2)$. What is the estimated rate of change at $x=1.3$?",
+    "stem": "Panel output follows $W(x)=44+3e^{-0.2x}\\cos(x^2)$. What is the instantaneous output rate at $x=1.3$?",
     "options": [
       {
         "key": "A",
@@ -459,7 +471,7 @@
       {
         "key": "B",
         "text": "-5.917",
-        "rationale": "Correct: Numerical differentiation of $W(x)$ at $1.3$ gives $-5.917$ watts per input unit."
+        "rationale": "Correct: $W'(x)=3e^{-0.2x}[-0.2\\cos(x^2)-2x\\sin(x^2)]$, so at 1.3 the rate is approximately $-5.917$ watts per input unit."
       },
       {
         "key": "C",
