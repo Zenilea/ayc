@@ -34,6 +34,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Question bank, rounds 11 and 12: every changed item in all four courses was re-solved by an independent verifier until it reported no wrong key, computation error or other objective defect. Items flagged twice were rebuilt from a written design, for example a biology item whose old "follow-up" question had two defensible answers. Biology 1.1-q09 now asks about heat removed per gram of evaporating water, because the old rubric rejected the standard heat-of-vaporization answer. Answer positions are back to 25% per letter in every course, and `content:check` reports no violation in any course.
 - Practice shows one question at a time with Previous and Next and a "Question 3 of 10" label. An "All questions" checkbox brings back the whole set on one page. You can choose an answer with 1 to 4 or A to D and press Enter, and a checkbox turns the shortcuts off. The options sit in a "Practice options" disclosure and the keyboard hints are hidden on touch screens. After you answer, the page explains your choice and the correct choice, and "Show all explanations" opens the other two.
 - Unit exam weights in `course.yaml` are numeric ranges instead of text, and the Calculus BC weights were corrected to the course framework, for example unit 6 is now 17 to 20%.
 - Progress bars use the success colour, and pages no longer scroll sideways on mobile. The mock exam timer stays visible on mobile.
