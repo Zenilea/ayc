@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.10-q03",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. Give the alternating-series error bound.",
+    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. What is the alternating-series error bound?",
     "options": [
       {
         "key": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Yes; $|R_4|\\le4/16$.",
-        "rationale": "Not quite: The n=4 term is already included. The next magnitude is $5/2^5=5/32$, not $4/16$."
+        "text": "Yes, the first-omitted-term bound is $4/16$.",
+        "rationale": "Not quite: The alternating-series estimate uses the fifth term, whose magnitude is $5/32$."
       },
       {
         "key": "B",
-        "text": "No, because $n/2^n$ initially increases.",
-        "rationale": "Not quite: A finite initial increase does not prevent eventual decrease; the tail from $n=2$ onward decreases."
+        "text": "No, because the term magnitudes are not strictly decreasing from the start.",
+        "rationale": "Not quite: The magnitudes are nonincreasing from the first term and decrease thereafter."
       },
       {
         "key": "C",
-        "text": "Yes; the error equals $5/32$.",
-        "rationale": "Not quite: The theorem supplies an upper bound, not necessarily exact error."
+        "text": "Yes, and the error equals $5/32$.",
+        "rationale": "Not quite: The theorem gives an upper bound, not the exact error."
       },
       {
         "key": "D",
-        "text": "Yes; $|R_4|\\le5/32$.",
-        "rationale": "Correct: The magnitudes $n/2^n$ decrease for $n\\ge2$ and tend to zero; the first omitted magnitude is $5/2^5=5/32$."
+        "text": "Yes, and the error is at most $5/32$.",
+        "rationale": "Correct: The fifth term has magnitude $5/32$, which bounds the error after four terms."
       }
     ],
     "answer": "D",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At least 3 terms.",
-        "rationale": "Not quite: After three terms indexed 0, 1, and 2, the next magnitude is $1/(3+1)^3=1/64$, which is larger than 0.01."
+        "text": "At least 3 terms are required.",
+        "rationale": "Not quite: With three terms, the next omitted term has magnitude $1/64$, above $0.01$."
       },
       {
         "key": "B",
-        "text": "At least 5 terms.",
-        "rationale": "Not quite: Four already suffice because $1/125<0.01$."
+        "text": "At least 5 terms are required.",
+        "rationale": "Not quite: After four terms, the next term is $1/125<0.01$."
       },
       {
         "key": "C",
-        "text": "At least 4 terms.",
-        "rationale": "Correct: Four terms leave index 4 next, so the bound is $1/5^3=1/125<0.01$; with only three terms it would be $1/64>0.01$."
+        "text": "At least 4 terms are required.",
+        "rationale": "Correct: The next term after four is $1/125<0.01$, while after three it is $1/64>0.01$."
       },
       {
         "key": "D",
-        "text": "No finite number suffices because the series alternates.",
-        "rationale": "Not quite: The terms decrease to zero, so sufficiently many terms make the bound arbitrarily small."
+        "text": "No finite number of terms can guarantee that error.",
+        "rationale": "Not quite: The alternating-series bound tends to zero as more terms are included."
       }
     ],
     "answer": "C",
@@ -293,7 +293,7 @@
             "$b_6=1/36$, hence the alternating remainder is no larger than $1/36$."
           ],
           "unacceptable": [
-            "$|S-S_5|\\le1/25$."
+            "The calculation gives $|S-S_5|\\le1/25$."
           ]
         }
       },
@@ -409,19 +409,43 @@
             "$S_6=47/60-1/6=37/60$ and the tail starts negative; thus $37/60\\le S\\le47/60$."
           ],
           "unacceptable": [
-            "$S>47/60$."
+            "The calculation gives $S>47/60$."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Identifies conditional convergence because the absolute series is harmonic and diverges.",
+        "points": 1,
+        "criterion": "(d) Determines that the absolute-value series is the harmonic series.",
         "scoringNotes": {
           "acceptable": [
-            "$\\sum|(-1)^{n-1}/n|=\\sum1/n$ diverges, while the alternating series converges."
+            "Taking absolute values gives $\\sum 1/n$."
           ],
           "unacceptable": [
-            "$1/n\\to0$ proves that the absolute series converges."
+            "Taking absolute values gives the geometric series $\\sum (1/2)^n$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the absolute-value series diverges.",
+        "scoringNotes": {
+          "acceptable": [
+            "$\\sum 1/n$ has unbounded partial sums."
+          ],
+          "unacceptable": [
+            "$\\sum 1/n$ has a finite sum."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes that the original series converges conditionally.",
+        "scoringNotes": {
+          "acceptable": [
+            "The alternating series converges, but its absolute-value series does not, so convergence is conditional."
+          ],
+          "unacceptable": [
+            "The original series converges absolutely because its terms alternate."
           ]
         }
       }

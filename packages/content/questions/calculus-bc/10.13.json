@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.13-q01",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (x-2)^n/(n3^n)$, determine its interval of convergence.",
+    "stem": "For $\\sum_{n=1}^\\infty (x-2)^n/(n3^n)$, what is its interval of convergence?",
     "options": [
       {
         "key": "A",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$[-5,3]$.",
-        "rationale": "Not quite: At both endpoints the geometric terms do not approach zero."
+        "rationale": "Not quite: Each endpoint leaves geometric terms of magnitude 1, so the terms do not shrink to zero."
       },
       {
         "key": "B",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-10.13-q03",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "Determine radius and interval for $\\sum_{n=1}^\\infty n(x-1)^n/2^n$.",
+    "stem": "What are the radius and interval of convergence of $\\sum_{n=1}^\\infty n(x-1)^n/2^n$?",
     "options": [
       {
         "key": "A",
         "text": "Radius 2; interval $[-1,3]$.",
-        "rationale": "Not quite: At either endpoint terms fail to approach zero."
+        "rationale": "Not quite: At either endpoint the term magnitudes equal $n$, which prevents the terms from tending to zero."
       },
       {
         "key": "B",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.13-q04",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (x-3)^n/n^2$, identify the convergence interval.",
+    "stem": "What is the interval of convergence of $\\sum_{n=1}^\\infty (x-3)^n/n^2$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-10.13-q05",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "Find the radius and endpoint behavior of $\\sum_{n=1}^\\infty (x+2)^n/n$.",
+    "stem": "What is the radius and endpoint behavior of $\\sum_{n=1}^\\infty (x+2)^n/n$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.13-q06",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=0}^\\infty (x-4)^n/(n+1)$, choose the interval of convergence.",
+    "stem": "What is the interval of convergence of $\\sum_{n=0}^\\infty (x-4)^n/(n+1)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.13-q08",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=0}^\\infty (x-1)^n/2^n$, identify the radius and interval.",
+    "stem": "What are the radius and interval of convergence of $\\sum_{n=0}^\\infty (x-1)^n/2^n$?",
     "options": [
       {
         "key": "A",
@@ -266,7 +266,7 @@
         "criterion": "(a) Uses the ratio test to obtain $|x-2|<5$ and radius 5.",
         "scoringNotes": {
           "acceptable": [
-            "$|a_{n+1}/a_n|=|x-2|n/[5(n+1)]\\to|x-2|/5$, hence $R=5$."
+            "The radius of convergence is $|a_{n+1}/a_n|=|x-2|n/[5(n+1)]\\to|x-2|/5$, hence $R=5$."
           ],
           "unacceptable": [
             "The center-to-endpoint distance is 2, so $R=2$."
@@ -327,7 +327,7 @@
             "The ratio test gives $|x+1|<1$: center $-1$, radius 1."
           ],
           "unacceptable": [
-            "$R=0$."
+            "The calculation gives $R=0$."
           ]
         }
       },
@@ -385,7 +385,7 @@
             "$|a_{n+1}/a_n|\\to|x-1|/3$, so the boundary distance is 3."
           ],
           "unacceptable": [
-            "$R=1$."
+            "The radius of convergence is $R=1$."
           ]
         }
       },
@@ -414,14 +414,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Includes $-2$ by the alternating-series test and excludes 4 by harmonic divergence.",
+        "points": 1,
+        "criterion": "(d) Includes $x=-2$ in the interval of convergence.",
         "scoringNotes": {
           "acceptable": [
-            "At $-2$ the alternating terms decrease to zero; at 4 the harmonic series diverges."
+            "At $x=-2$, the endpoint series alternates and converges."
           ],
           "unacceptable": [
-            "At $x=4$, the terms tend to zero, so the endpoint converges."
+            "At $x=-2$, the endpoint series is harmonic and diverges."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Excludes $x=4$ from the interval of convergence.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=4$, the terms form the divergent harmonic series."
+          ],
+          "unacceptable": [
+            "At $x=4$, the endpoint series alternates and converges."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses the distinct endpoint tests to justify the inclusion decision.",
+        "scoringNotes": {
+          "acceptable": [
+            "The alternating-series test admits the left endpoint, while harmonic divergence rejects the right."
+          ],
+          "unacceptable": [
+            "Both endpoints use the same alternating-series test, so both belong."
           ]
         }
       }

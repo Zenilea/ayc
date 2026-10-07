@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.15-q01",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Starting from $1/(1-x)=\\sum_{n=0}^\\infty x^n$, derive a series for $1/(1-x)^2$ valid for $|x|<1$.",
+    "stem": "Starting from $1/(1-x)=\\sum_{n=0}^\\infty x^n$, which power series represents $1/(1-x)^2$ for $|x|<1$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.15-q03",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Use $e^u=\\sum_{n=0}^\\infty u^n/n!$ to write a power series for $e^{-3x}$.",
+    "stem": "Using $e^u=\\sum_{n=0}^\\infty u^n/n!$, which power series represents $e^{-3x}$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.15-q08",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "From $\\cos x=\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$, select the series representing $x\\cos(x^2)$.",
+    "stem": "From $\\cos x=\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$, which series represents $x\\cos(x^2)$?",
     "options": [
       {
         "key": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.15-q09",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "For $|x|<1$, begin with the given expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$. (a) Find a power series representing $1/(1-x)^2$. (b) Find a power series for the antiderivative of $1/(1-x)$ that is zero at $x=0$. (c) Identify the function represented by your second series.",
+    "stem": "For $|x|<1$, begin with the given expansion $1/(1-x)=\\sum_{n=0}^\\infty x^n$. (a) Find a power series representing $1/(1-x)^2$. (b) Find a power series for the antiderivative of $1/(1-x)$ that is zero at $x=0$. (c) Differentiate the function represented by your second series and verify that it recovers the integrand.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "$d(x^n)/dx=x^n$."
+            "The calculation gives $d(x^n)/dx=x^n$."
           ]
         }
       },
@@ -293,19 +293,19 @@
             "Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."
           ],
           "unacceptable": [
-            "$\\int x^n dx=x^n/n$."
+            "Integrating $x^n$ gives $x^n/n$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the integrated function as $-\\ln(1-x)$.",
+        "criterion": "(c) Verifies that the derivative of the represented function is $1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative of $-\\ln(1-x)$ is $1/(1-x)$ and its value at zero is zero."
+            "For $F(x)=-\\ln(1-x)$, $F\\prime(x)=1/(1-x)$, matching the integrand."
           ],
           "unacceptable": [
-            "The antiderivative is $\\ln(1-x)+C$."
+            "The derivative of $F(x)=-\\ln(1-x)$ is $-1/(1-x)$."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."
           ],
           "unacceptable": [
-            "$\\int x^{2n}dx=x^{2n+1}/(2n+1)$."
+            "Integration gives $x^{2n+1}/(2n+1)$ with every term positive."
           ]
         }
       },
@@ -382,7 +382,7 @@
         "criterion": "(a) Integrates to $\\arctan x=\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_0^x(-1)^n t^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
+            "Integrating from 0 to $x$ gives $\\int_0^x(-1)^nt^{2n}dt=(-1)^nx^{2n+1}/(2n+1)$."
           ],
           "unacceptable": [
             "Integration leaves $t^{2n}$ unchanged."
@@ -414,14 +414,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Gives error at most $(1/2)^9/9=1/4608$.",
+        "points": 1,
+        "criterion": "(d) Identifies $(1/2)^9/9$ as the magnitude of the first omitted term.",
         "scoringNotes": {
           "acceptable": [
-            "The next omitted magnitude at $x=1/2$ is $(1/2)^9/9=1/4608$."
+            "The next term has magnitude $(1/2)^9/9$."
           ],
           "unacceptable": [
-            "The fourth omitted term is $1/5632$."
+            "The next term has magnitude $(1/2)^8/8$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses that subsequent alternating terms decrease in magnitude at $x=1/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=1/2$, each later term is smaller than the preceding one."
+          ],
+          "unacceptable": [
+            "At $x=1/2$, the later terms increase in magnitude."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives the error bound $1/4608$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The four-term approximation has error at most $1/4608$."
+          ],
+          "unacceptable": [
+            "The corrected approximation is $x-x^3/3+x^5/5-x^7/7+1/4608$ at $x=1/2$."
           ]
         }
       }

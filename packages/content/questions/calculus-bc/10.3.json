@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.3-q02",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum $1/n^{2}$ from n=1 to infinity, what can nth-term test conclude?",
+    "stem": "For $a_n=1/n^2$, which statement gives $\\lim_{n\\to\\infty}a_n$ and the conclusion the nth-term test supports?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Correct: Terms approach zero, which alone does not establish convergence."
+        "text": "$\\lim a_n=0$, so the test is inconclusive.",
+        "rationale": "Correct: A zero term limit is necessary for convergence, but this test alone does not decide this series."
       },
       {
         "key": "B",
-        "text": "Converges",
-        "rationale": "Not quite: Zero limit alone is insufficient proof."
+        "text": "$\\lim a_n=0$, so the series converges.",
+        "rationale": "Not quite: A zero limit is necessary, not sufficient; another convergence test is needed."
       },
       {
         "key": "C",
-        "text": "Sum: $0$",
-        "rationale": "Not quite: Confusing term limit and sum gives Sum: $0$."
+        "text": "$\\lim a_n=1$, so the series diverges.",
+        "rationale": "Not quite: The denominator grows without bound, making each term approach zero rather than one."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: Zero limit is not a divergence condition."
+        "text": "$\\lim a_n=0$, so the series has sum zero.",
+        "rationale": "Not quite: A vanishing term sequence can still have a positive sum; the term limit is not the series sum."
       }
     ],
     "answer": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.3-q03",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "Apply nth-term test to sum (3n+1)/(n+2). Here n is a positive integer and a_n denotes the displayed general term.",
+    "stem": "As $n$ increases, what value does $\\frac{3n+1}{n+2}$ approach?",
     "options": [
       {
         "key": "A",
-        "text": "Sum: $3$",
-        "rationale": "Not quite: The terms approach 3, which cannot be their series sum when they fail to approach zero."
+        "text": "0",
+        "rationale": "Not quite: The numerator and denominator both grow linearly, so their ratio approaches the quotient of their leading coefficients."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Correct: The term limit is 3, not zero."
+        "text": "3",
+        "rationale": "Correct: Dividing numerator and denominator by $n$ leaves $(3+1/n)/(1+2/n)$, whose limit is 3."
       },
       {
         "key": "C",
-        "text": "Converges",
-        "rationale": "Not quite: A nonzero term limit rules out convergence."
+        "text": "1",
+        "rationale": "Not quite: Comparing the constant terms ignores the dominant terms $3n$ and $n$."
       },
       {
         "key": "D",
-        "text": "Inconclusive",
-        "rationale": "Not quite: The test decides when limit is nonzero."
+        "text": "Does not exist",
+        "rationale": "Not quite: This rational sequence has a finite limit because its leading denominator coefficient is nonzero."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.3-q06",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For sum (2+1/n) from n=1 to infinity, determine nth-term conclusion.",
+    "stem": "Let $S_N=\\sum_{n=1}^{N}(2+1/n)$. Which lower bound holds for every positive integer $N$?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges",
-        "rationale": "Correct: The terms approach 2 rather than zero."
+        "text": "$S_N>2N$",
+        "rationale": "Correct: Each of the $N$ summands is greater than 2, so their total exceeds $2N$."
       },
       {
         "key": "B",
-        "text": "Sum: $2$",
-        "rationale": "Not quite: The terms approach 2, so this is not the sum of the displayed series."
+        "text": "$S_N=2N+1$",
+        "rationale": "Not quite: The extra contribution is the $N$th harmonic partial sum, not the fixed value 1."
       },
       {
         "key": "C",
-        "text": "Converges",
-        "rationale": "Not quite: Nonzero term limit precludes convergence."
+        "text": "$S_N<N$",
+        "rationale": "Not quite: Every summand exceeds 2, so the sum is already greater than $2N$."
       },
       {
         "key": "D",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Test is decisive for nonzero limit."
+        "text": "$S_N=2+1/N$",
+        "rationale": "Not quite: This is only the final summand; $S_N$ adds all $N$ terms."
       }
     ],
     "answer": "A",
@@ -266,7 +266,7 @@
         "criterion": "(a) Evaluates term limit as 2.",
         "scoringNotes": {
           "acceptable": [
-            "$(2n+3)/(n+1)=(2+3/n)/(1+1/n)\\to2$."
+            "The calculation gives $(2n+3)/(n+1)=(2+3/n)/(1+1/n)\\to2$."
           ],
           "unacceptable": [
             "Dividing only the numerator by $n$ gave me limit 3."
@@ -324,7 +324,7 @@
         "criterion": "(a) Computes term limit zero.",
         "scoringNotes": {
           "acceptable": [
-            "$n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."
+            "The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."
           ],
           "unacceptable": [
             "The terms approach 1."

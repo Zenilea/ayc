@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Absolutely convergent.",
-        "rationale": "Not quite: The absolute-value p-series has exponent $1/2\\le1$ and diverges."
+        "text": "The series converges absolutely because its terms alternate.",
+        "rationale": "Not quite: Alternation can give conditional convergence even when the absolute-value series diverges."
       },
       {
         "key": "B",
-        "text": "Divergent.",
-        "rationale": "Not quite: Alternation with decreasing magnitudes tending to zero gives ordinary convergence."
+        "text": "The series diverges because its terms do not decrease.",
+        "rationale": "Not quite: The term magnitudes decrease to zero, which supports alternating convergence."
       },
       {
         "key": "C",
-        "text": "Convergent by the p-series test applied to signed terms.",
-        "rationale": "Not quite: The p-series test on magnitudes shows absolute divergence, not ordinary convergence."
+        "text": "The series converges absolutely because $1/\\sqrt n$ is a p-series.",
+        "rationale": "Not quite: The absolute-value p-series has exponent $1/2$, so it diverges."
       },
       {
         "key": "D",
-        "text": "Conditionally convergent.",
-        "rationale": "Correct: Taking absolute values produces $1/\\sqrt n$, a p-series with exponent $1/2$ that diverges; the alternating series itself converges by its decreasing terms."
+        "text": "The series converges conditionally by the alternating-series test.",
+        "rationale": "Correct: The magnitudes decrease to zero, while their p-series with exponent $1/2$ diverges."
       }
     ],
     "answer": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.9-q03",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "Give the convergence type of $\\sum_{n=1}^\\infty (-1)^n(n+2)/(n^2+1)$ by checking its absolute series.",
+    "stem": "What is the convergence type of $\\sum_{n=1}^\\infty (-1)^n(n+2)/(n^2+1)$ by checking its absolute series?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.9-q04",
     "topicId": "10.9",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (-1)^{n-1}/(n^2+1)$, choose its classification.",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n^2+1)$, what is its convergence classification?",
     "options": [
       {
         "key": "A",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Conditionally convergent by alternation.",
-        "rationale": "Not quite: Alternating signs cannot yield convergence when terms fail to approach zero."
+        "text": "The series converges conditionally because the signs alternate.",
+        "rationale": "Not quite: Alternation cannot overcome terms whose magnitudes approach 1."
       },
       {
         "key": "B",
-        "text": "Absolutely convergent by comparison with $1/n$.",
-        "rationale": "Not quite: The magnitude approaches 1, not a quantity bounded by $1/n$."
+        "text": "The series converges absolutely by comparison with $1/n$.",
+        "rationale": "Not quite: The term magnitudes approach 1, so they are not bounded by a vanishing $1/n$ sequence."
       },
       {
         "key": "C",
-        "text": "Divergent.",
-        "rationale": "Correct: The term magnitude $n/(n+1)\\to1$, so the series fails the nth-term test."
+        "text": "The series diverges because its terms do not approach zero.",
+        "rationale": "Correct: $n/(n+1)$ approaches 1, violating the necessary zero-limit condition."
       },
       {
         "key": "D",
-        "text": "Absolutely convergent because its terms are bounded.",
-        "rationale": "Not quite: Bounded terms need not have a convergent sum; here the term limit is nonzero."
+        "text": "The series converges absolutely because its terms are bounded.",
+        "rationale": "Not quite: Bounded terms need not have a convergent sum, and these terms do not approach zero."
       }
     ],
     "answer": "C",
@@ -336,7 +336,7 @@
         "criterion": "(b) Computes the limit comparison ratio to $1/n$ as 2.",
         "scoringNotes": {
           "acceptable": [
-            "$b_n/(1/n)=n(2n+1)/(n^2+2)\\to2$."
+            "The comparison ratio is $b_n/(1/n)=n(2n+1)/(n^2+2)\\to2$."
           ],
           "unacceptable": [
             "Dividing by $1/n$ gives limit 1 after dropping the leading 2."

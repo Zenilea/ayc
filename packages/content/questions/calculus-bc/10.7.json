@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "No; the terms have a nonzero limit.",
-        "rationale": "Not quite: The terms approach zero, which is necessary but not sufficient; the alternating-series test also requires decreasing magnitudes."
+        "rationale": "Not quite: The terms $1/n$ vanish, so a nonzero-limit argument cannot establish divergence here."
       },
       {
         "key": "B",
@@ -131,12 +131,12 @@
     "id": "calculus-bc-10.7-q05",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (-1)^n(n+1)/(2n+1)$, choose the correct test conclusion.",
+    "stem": "What does the nth-term test show for $\\sum_{n=1}^\\infty (-1)^n(n+1)/(2n+1)$?",
     "options": [
       {
         "key": "A",
         "text": "The series converges because the signs alternate.",
-        "rationale": "Not quite: Alternation does not overcome terms whose magnitudes fail to approach zero."
+        "rationale": "Not quite: The alternating-series test also requires term magnitudes to approach zero; these magnitudes tend to 1/2."
       },
       {
         "key": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.7-q07",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (-1)^{n-1}/(3n+1)$, assess the alternating-series hypotheses.",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(3n+1)$, do the alternating-series test conditions hold?",
     "options": [
       {
         "key": "A",
@@ -324,7 +324,7 @@
         "criterion": "(a) Identifies magnitude $b_n=n/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "$|(-1)^n n/(n+1)|=n/(n+1)$."
+            "Removing the sign gives $|(-1)^nn/(n+1)|=n/(n+1)$."
           ],
           "unacceptable": [
             "$b_n=(-1)^n/(n+1)$ is the term magnitude."
@@ -336,10 +336,10 @@
         "criterion": "(a) Computes $\\lim b_n=1$.",
         "scoringNotes": {
           "acceptable": [
-            "$n/(n+1)=1/(1+1/n)\\to1$."
+            "Dividing numerator and denominator by $n$ gives $n/(n+1)=1/(1+1/n)\\to1$."
           ],
           "unacceptable": [
-            "$\\lim_{n\\to\\infty}1/(1+1/n)=0$."
+            "The limit is 0 because the numerator and denominator differ by 1."
           ]
         }
       },

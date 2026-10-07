@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.11-q01",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For a local approximation near zero, find the degree-2 Maclaurin polynomial for $e^x$.",
+    "stem": "For a local approximation near zero, what is the degree-2 Maclaurin polynomial for $e^x$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.11-q04",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "Use the degree-2 Maclaurin polynomial of $\\cos x$ to approximate $\\cos(0.2)$.",
+    "stem": "What approximation of $\\cos(0.2)$ does the degree-2 Maclaurin polynomial of $\\cos x$ give?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.11-q07",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "Approximate $\\ln(1.1)$ with the degree-2 Taylor polynomial of $\\ln x$ centered at 1.",
+    "stem": "Using the degree-2 Taylor polynomial of $\\ln x$ centered at 1, what is the approximation of $\\ln(1.1)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.11-q08",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "For $f(x)=\\cos x$ centered at $a=\\pi/2$, find the degree-2 Taylor polynomial.",
+    "stem": "For $f(x)=\\cos x$ centered at $a=\\pi/2$, what is the degree-2 Taylor polynomial?",
     "options": [
       {
         "key": "A",
@@ -281,7 +281,7 @@
             "$f(x)=-1/x^2$, so at 1 the quadratic contribution is $-(x-1)^2/2$."
           ],
           "unacceptable": [
-            "$f''(1)(x-1)^2/3=-(x-1)^2/3$."
+            "The polynomial is $f''(1)(x-1)^2/3=-(x-1)^2/3$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(b) Substitutes $x-1=0.08$ to obtain the estimate $0.08-0.08^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "With $h=.08$, $P_2=.08-.0032=.0768$."
+            "For $h=.08$, the degree-2 estimate is $P_2=.08-.0032=.0768$."
           ],
           "unacceptable": [
-            "$P_2(1.08)=.0832$."
+            "The calculation gives $P_2(1.08)=.0832$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "$f(0)=1$ and $f\\prime(0)=1/2$, so the constant and linear terms are $1+x/2$."
           ],
           "unacceptable": [
-            "$f\\prime(0)=1$ and $P_1(x)=x$."
+            "The calculation gives $f\\prime(0)=1$ and $P_1(x)=x$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "$f\\prime\\prime(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
           ],
           "unacceptable": [
-            "$P_2(x)=1+x/2-x^2/4$."
+            "The coefficient is $P_2(x)=1+x/2-x^2/4$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Evaluates $1+0.04/2-(0.04)^2/8$ for the estimate.",
         "scoringNotes": {
           "acceptable": [
-            "$1+.02-.0002=1.0198$."
+            "The calculation gives $1+.02-.0002=1.0198$."
           ],
           "unacceptable": [
-            "$1+.02+.0002=1.0202$."
+            "The calculation gives $1+.02+.0002=1.0202$."
           ]
         }
       },
@@ -385,7 +385,7 @@
             "With $h=x-1$, the logarithm derivatives give $h-h^2/2+h^3/3$."
           ],
           "unacceptable": [
-            "$P_3(h)=h+h^2/2+h^3/3$."
+            "The calculation gives $P_3(h)=h+h^2/2+h^3/3$."
           ]
         }
       },
@@ -394,7 +394,7 @@
         "criterion": "(b) Evaluates $P_3(1.2)=137/750$.",
         "scoringNotes": {
           "acceptable": [
-            "At $h=1/5$: $1/5-1/50+1/375=(150-15+2)/750=137/750$."
+            "At $h=1/5$, the approximation is $1/5-1/50+1/375=137/750$."
           ],
           "unacceptable": [
             "Using $h=1/10$ gives $.1-.005+.000333\\ldots=.0953$, for the wrong displacement."
@@ -414,14 +414,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) States the error is at most $1/2500$ because later alternating terms decrease in magnitude.",
+        "points": 1,
+        "criterion": "(d) Uses that the omitted terms alternate and decrease in magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "Tail magnitudes decrease, so $|\\ln(1.2)-137/750|\\le1/2500$."
+            "After the first omitted term, the alternating terms keep decreasing in magnitude."
           ],
           "unacceptable": [
-            "$|R_3|\\le1/625$."
+            "At $x=1.2$, the approximation is $0.2227$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies $1/2500$ as the magnitude of the first omitted term.",
+        "scoringNotes": {
+          "acceptable": [
+            "The first omitted term has magnitude $1/2500$."
+          ],
+          "unacceptable": [
+            "The next term is $-(1/5)^4/5=-1/3125$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Bounds the truncation error by $1/2500$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The alternating-series estimate gives error at most $1/2500$."
+          ],
+          "unacceptable": [
+            "The approximation error is about $0.003$."
           ]
         }
       }

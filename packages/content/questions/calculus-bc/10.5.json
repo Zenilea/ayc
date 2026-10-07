@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.5-q01",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For the positive-term series $\\sum_{n=1}^\\infty 1/n^{3/2}$, determine whether the sum is finite.",
+    "stem": "For the positive-term series $\\sum_{n=1}^\\infty 1/n^{3/2}$, is the sum finite?",
     "options": [
       {
         "key": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.5-q03",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For an infinite accumulated quantity, which conclusion follows for $\\sum_{n=1}^infty 1/\\sqrt n$?",
+    "stem": "For which values of $p$ does the p-series $\\sum_{n=1}^{\\infty}1/n^p$ converge?",
     "options": [
       {
         "key": "A",
-        "text": "It converges because the denominator grows.",
-        "rationale": "Not quite: A growing denominator alone is not enough; for a p-series the exponent must exceed 1."
+        "text": "$0<p<1$",
+        "rationale": "Not quite: These exponents leave the terms tending to zero but below the p-series convergence threshold."
       },
       {
         "key": "B",
-        "text": "It converges conditionally.",
-        "rationale": "Not quite: Every term is positive, so conditional convergence is impossible."
+        "text": "$p\\ge1$",
+        "rationale": "Not quite: At $p=1$ the harmonic series diverges, so equality is excluded."
       },
       {
         "key": "C",
-        "text": "It diverges.",
-        "rationale": "Correct: Rewrite as $\\sum 1/n^{1/2}$; since $p=1/2\\le1$, it diverges."
+        "text": "$p>1$",
+        "rationale": "Correct: The p-series test gives convergence exactly when the exponent exceeds 1."
       },
       {
         "key": "D",
-        "text": "The nth-term test is inconclusive, so it converges.",
-        "rationale": "Not quite: A zero term limit is inconclusive by itself and cannot establish convergence."
+        "text": "Every $p>0$",
+        "rationale": "Not quite: Positive exponents include values at and below 1, for which the p-series diverges."
       }
     ],
     "answer": "C",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.5-q04",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For the series $\\sum_{n=1}^\\infty 1/(n\\ln n)$, which convergence conclusion follows from the integral test?",
+    "stem": "Which antiderivative evaluates $\\int_2^b\\frac{dx}{x\\ln x}$ for $b>2$?",
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because $5/4<2$.",
-        "rationale": "Not quite: The threshold is $p=1$, not $p=2$."
+        "text": "$b/\\ln b-2/\\ln2$",
+        "rationale": "Not quite: Differentiating $x/\\ln x$ produces an additional term and does not equal the integrand."
       },
       {
         "key": "B",
-        "text": "The series diverges because the terms are not geometric.",
-        "rationale": "Not quite: A series need not be geometric to converge; the p-series test settles this one."
+        "text": "$\\ln b-\\ln2$",
+        "rationale": "Not quite: This drops the factor $1/\\ln x$; differentiating the proposed expression gives $1/x$."
       },
       {
         "key": "C",
-        "text": "The exponent does not determine convergence.",
-        "rationale": "Not quite: The p-series exponent directly determines convergence here."
+        "text": "$1/\\ln b-1/\\ln2$",
+        "rationale": "Not quite: The derivative of $-1/\\ln x$ introduces an extra factor $1/(\\ln x)^2$."
       },
       {
         "key": "D",
-        "text": "The series converges.",
-        "rationale": "Correct: It is a p-series with $p=5/4>1$."
+        "text": "$\\ln(\\ln b)-\\ln(\\ln2)$",
+        "rationale": "Correct: With $u=\\ln x$, the integrand becomes $du/u$, giving the stated endpoint difference."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.5-q05",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/(n^2+3)$, which statement correctly describes its convergence?",
+    "stem": "How do the p-series $\\sum_{n=1}^{\\infty}1/n$ and $\\sum_{n=1}^{\\infty}1/n^{1.01}$ compare?",
     "options": [
       {
         "key": "A",
-        "text": "Both diverge because both exponents are near 1.",
-        "rationale": "Not quite: Being close to 1 does not change the strict p-series cutoff."
+        "text": "Both diverge because both exponents are at most 1.",
+        "rationale": "Not quite: The second exponent is 1.01, which exceeds the p-series threshold."
       },
       {
         "key": "B",
-        "text": "The first diverges, while the second converges.",
-        "rationale": "Correct: The harmonic case has $p=1$ and diverges; the second has $p=1.01>1$."
+        "text": "The harmonic series diverges, and the series with exponent 1.01 converges.",
+        "rationale": "Correct: The harmonic series is the boundary case $p=1$, while $1.01>1$ gives convergence."
       },
       {
         "key": "C",
         "text": "Both converge because their terms approach zero.",
-        "rationale": "Not quite: A zero term limit is necessary but not sufficient; the harmonic series diverges."
+        "rationale": "Not quite: A zero term limit does not establish convergence; the harmonic series diverges."
       },
       {
         "key": "D",
-        "text": "The first converges and the second diverges.",
-        "rationale": "Not quite: This reverses the p-series threshold."
+        "text": "The harmonic series converges, and the series with exponent 1.01 diverges.",
+        "rationale": "Not quite: This reverses the p-series outcomes on the two sides of $p=1$."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.5-q06",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/n^{2/3}$, determine whether the infinite total is finite or unbounded.",
+    "stem": "What does the p-series test conclude about the partial sums of $\\sum_{n=1}^{\\infty}1/n^{2/3}$?",
     "options": [
       {
         "key": "A",
-        "text": "The nth-term test gives convergence.",
-        "rationale": "Not quite: Terms tend to zero, which is inconclusive rather than proof of convergence."
+        "text": "They remain bounded because the terms approach zero.",
+        "rationale": "Not quite: A zero term limit is necessary for convergence but does not bound these partial sums."
       },
       {
         "key": "B",
-        "text": "The geometric-series test gives convergence.",
-        "rationale": "Not quite: The terms are not powers of a fixed ratio; the p-series test is appropriate."
+        "text": "They remain bounded because the exponent is positive.",
+        "rationale": "Not quite: Positive exponents below 1 still produce divergent p-series."
       },
       {
         "key": "C",
-        "text": "The p-series test gives divergence.",
-        "rationale": "Correct: The exponent is $2/3\\le1$, so the p-series diverges."
+        "text": "They grow without bound because $p=2/3\\le1$.",
+        "rationale": "Correct: The p-series test gives divergence when $p\\le1$, so its partial sums are unbounded."
       },
       {
         "key": "D",
-        "text": "The p-series test gives convergence because $2/3>0$.",
-        "rationale": "Not quite: The convergence condition is $p>1$, not merely $p>0$."
+        "text": "The test cannot decide because p-series exponents must be integers.",
+        "rationale": "Not quite: The p-series test applies to every real exponent, including $2/3$."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.5-q07",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "A model assigns the nth contribution $a_n=1/(n^4)$. What can be said about $\\sum a_n$?",
+    "stem": "For $\\sum_{n=1}^{\\infty}1/n^4$, what upper bound does the integral test give for $R_4=\\sum_{n=5}^{\\infty}1/n^4$?",
     "options": [
       {
         "key": "A",
-        "text": "It converges.",
-        "rationale": "Correct: This is a p-series with $p=4>1$."
+        "text": "$R_4\\le\\int_4^{\\infty}x^{-4}\\,dx=1/192$",
+        "rationale": "Correct: Since $x^{-4}$ decreases, the tail from $n=5$ is at most the integral beginning at 4; its value is $1/(3\\cdot4^3)=1/192$."
       },
       {
         "key": "B",
-        "text": "It diverges because its terms remain positive.",
-        "rationale": "Not quite: Positive terms can still have a finite sum when they decrease sufficiently quickly; here $1/n^4$ is a convergent p-series."
+        "text": "$R_4\\le\\int_5^{\\infty}x^{-4}\\,dx=1/375$",
+        "rationale": "Not quite: Beginning at 5 omits the area that bounds the first tail rectangle, so it underestimates the tail."
       },
       {
         "key": "C",
-        "text": "The series converges to $0$.",
-        "rationale": "Not quite: Its terms approach $0$, but the positive series has a sum greater than $0$."
+        "text": "$R_4=1/192$",
+        "rationale": "Not quite: The improper integral supplies an upper bound, not the exact sum of the remaining terms."
       },
       {
         "key": "D",
-        "text": "It is harmonic.",
-        "rationale": "Not quite: The harmonic series has exponent 1, whereas this has exponent 4."
+        "text": "$R_4\\le\\int_4^{\\infty}x^{-3}\\,dx=1/32$",
+        "rationale": "Not quite: This uses a slower-decaying comparison function rather than integrating the given $x^{-4}$ terms."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.5-q08",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For a p-series with exponent $p=0.9$, choose the correct convergence conclusion.",
+    "stem": "For a p-series with exponent $p=0.9$, which convergence conclusion is correct?",
     "options": [
       {
         "key": "A",
@@ -259,16 +259,16 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "A materials researcher models successive normalized contributions by $a_n=1/n^p$, where $p$ is a positive parameter. (a) Determine the convergence behavior when $p=1$. (b) Determine it when $p=5/4$. (c) State the threshold on $p$ that separates convergence from divergence and explain how the two cases illustrate it.",
+    "stem": "Let $a_n=1/n^p$ for positive integers $n$, where $p>0$. (a) Does the series converge or diverge when $p=1$? (b) Does it converge or diverge when $p=5/4$? (c) For which values of $p$ does the series converge, and how do the two cases in parts (a) and (b) fit that threshold?",
     "rubric": [
       {
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "At $p=1$ the terms are $1/n$, the harmonic series, so it diverges."
+            "At $p=1$, the terms form the harmonic series, whose partial sums are unbounded."
           ],
           "unacceptable": [
-            "The p-series converges at $p=1$."
+            "At $p=1$, the series approaches a finite sum."
           ]
         },
         "criterion": "(a) Identifies the $p=1$ case as divergent using the harmonic-series result."
@@ -277,25 +277,37 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "$5/4>1$, so $\\sum n^{-5/4}$ converges."
+            "Because $5/4$ exceeds 1, the sum of $n^{-5/4}$ is finite."
           ],
           "unacceptable": [
-            "$5/4<1$ makes it diverge."
+            "Since $5/4$ is below 1, the series diverges."
           ]
         },
         "criterion": "(b) Classifies the $p=5/4$ series as convergent using the p-series criterion."
       },
       {
-        "points": 2,
+        "points": 1,
+        "criterion": "(c) States that the series converges when $p>1$.",
         "scoringNotes": {
           "acceptable": [
-            "For example, $p=2$ converges and $p=1/2$ diverges; the boundary belongs to divergence."
+            "The sum is finite for exponents greater than 1."
           ],
           "unacceptable": [
-            "The p-series converges for $p\\ge1$."
+            "The series converges for $p\\ge1$."
           ]
-        },
-        "criterion": "(c) States and applies the strict threshold: convergence for $p>1$ and divergence for $0<p\\le1$."
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States that the series diverges when $0<p\\le1$, including the case $p=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $p=1$ the harmonic series diverges, and every positive exponent below 1 also gives divergence."
+          ],
+          "unacceptable": [
+            "At $p=1$, the harmonic series has a finite sum."
+          ]
+        }
       }
     ],
     "difficulty": 2,

@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.4-q01",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Use integral test for sum $1/n^{2}$ from n=1 to infinity. The associated function is evaluated for real x on its stated domain.",
+    "stem": "What conclusion does the integral test give for $\\sum_{n=1}^\\infty 1/n^2$?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges",
-        "rationale": "Not quite: Integral from 1 to infinity is finite."
+        "text": "The series diverges because the improper integral is unbounded.",
+        "rationale": "Not quite: The integral of $x^{-2}$ from 1 to infinity equals 1, so it is finite."
       },
       {
         "key": "B",
-        "text": "Converges",
-        "rationale": "Correct: Positive decreasing $x^-2$ has a finite improper integral."
+        "text": "The series converges because $x^{-2}$ is positive, decreasing, and has a finite improper integral.",
+        "rationale": "Correct: The integrand meets the integral-test conditions, and its improper integral converges."
       },
       {
         "key": "C",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Function is positive decreasing and integrable."
+        "text": "The test is inconclusive because $x^{-2}$ is not decreasing.",
+        "rationale": "Not quite: For $x\\ge1$, $x^{-2}$ is positive and decreasing."
       },
       {
         "key": "D",
-        "text": "Sum: $1$",
-        "rationale": "Not quite: Confusing integral and series sum gives Sum: $1$."
+        "text": "The integral test applies, and the series has sum 1.",
+        "rationale": "Not quite: The integral equals 1, but the integral test does not identify the series sum."
       }
     ],
     "answer": "B",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.4-q02",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For sum 1/n from n=1 to infinity, what does integral test show?",
+    "stem": "For sum 1/n from n=1 to infinity, what does the integral test show?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.4-q03",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Can integral test apply directly to sum $(-1)^n/n^{2}$ using $f(x)=1/x^{2}?$",
+    "stem": "Can integral test apply directly to sum $(-1)^n/n^{2}$ using $f(x)=1/x^{2}?$?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.4-q04",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Use integral test on sum $1/n^{3}.$ The associated function is evaluated for real x on its stated domain.",
+    "stem": "What is the value of $\\int_1^{\\infty}x^{-3}\\,dx$, the improper integral used to test $\\sum_{n=1}^{\\infty}1/n^3$?",
     "options": [
       {
         "key": "A",
-        "text": "Converges",
-        "rationale": "Correct: Improper integral of $x^-3$ from 1 to infinity is finite."
+        "text": "$1/2$",
+        "rationale": "Correct: The antiderivative is $-1/(2x^2)$, giving limit $0-(-1/2)=1/2$."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Not quite: Its antiderivative has a finite limit."
+        "text": "$1/3$",
+        "rationale": "Not quite: Evaluating $x^{-3}$ as though its antiderivative were $x^{-2}/3$ gives the wrong power and sign."
       },
       {
         "key": "C",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Function is positive decreasing and integral converges."
+        "text": "$1$",
+        "rationale": "Not quite: This is the value of $\\int_1^\\infty x^{-2}\\,dx$, not the integral with exponent 3."
       },
       {
         "key": "D",
-        "text": "Sum: $1/3$",
-        "rationale": "Not quite: For p=3, the improper integral evaluates to $1/(p-1)=1/2$; the exponent reciprocal gives a different quantity."
+        "text": "The integral diverges.",
+        "rationale": "Not quite: The antiderivative approaches a finite limit at infinity because the exponent is greater than 1."
       }
     ],
     "answer": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.4-q05",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For sum 1/(n ln n) starting n=2, determine integral-test result.",
+    "stem": "For $f(x)=1/(x\\ln x)$, which derivative shows that $f$ is decreasing for $x\\ge2$?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Positive decreasing function has divergent integral."
+        "text": "$f'(x)=\\frac{\\ln x-1}{x^2(\\ln x)^2}$",
+        "rationale": "Not quite: Differentiating the reciprocal denominator requires a negative sign and produces $\\ln x+1$ in the numerator."
       },
       {
         "key": "B",
-        "text": "Terms fail to approach zero",
-        "rationale": "Not quite: They do approach zero; integral still proves divergence."
+        "text": "$f'(x)=\\frac{1}{x\\ln x}$",
+        "rationale": "Not quite: This repeats $f$ rather than differentiating it, and it is positive on this domain."
       },
       {
         "key": "C",
-        "text": "Converges",
-        "rationale": "Not quite: Log-log integral is unbounded."
+        "text": "$f'(x)=-\\frac{1}{x(\\ln x)^2}$",
+        "rationale": "Not quite: This omits the derivative of the factor $x$ in the denominator."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Correct: Associated integral grows as ln(ln x) without bound."
+        "text": "$f'(x)=-\\frac{\\ln x+1}{x^2(\\ln x)^2}$",
+        "rationale": "Correct: Differentiating $x\\ln x$ gives $\\ln x+1$, and the reciprocal derivative is negative."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.4-q06",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Which combination of properties is sufficient to apply the integral test to $\\sum f(n)$? The associated function is evaluated for real x on its stated domain.",
+    "stem": "Which combination of properties is sufficient to apply the integral test to $\\sum f(n)$?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.4-q07",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Use integral test on sum $1/(n+1)^{2}.$ The associated function is evaluated for real x on its stated domain.",
+    "stem": "For $a_n=1/(n+1)^2$, which expression is an upper bound for the remainder $R_4=\\sum_{n=5}^{\\infty}a_n$ from the integral test?",
     "options": [
       {
         "key": "A",
-        "text": "Converges",
-        "rationale": "Correct: Shifted positive decreasing function has a finite improper integral."
+        "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{(x+1)^2}=1/5$",
+        "rationale": "Correct: For a positive decreasing function, the tail beginning at $n=5$ is bounded above by the integral beginning at $x=4$."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Not quite: A shifted p-series with p=2 has finite integral."
+        "text": "$R_4\\le\\int_5^{\\infty}\\frac{dx}{(x+1)^2}=1/6$",
+        "rationale": "Not quite: Starting the integral at 5 omits the rectangle for $n=5$, so it is not an upper bound for the stated tail."
       },
       {
         "key": "C",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Test applies and integral converges."
+        "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{x+1}=\\infty$",
+        "rationale": "Not quite: The comparison must use the same squared denominator as the series terms."
       },
       {
         "key": "D",
-        "text": "Sum: $1$",
-        "rationale": "Not quite: Test does not give an exact sum."
+        "text": "$R_4=1/5$",
+        "rationale": "Not quite: The integral provides an upper bound for the tail, not its exact sum."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.4-q08",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For sum $1/\\sqrt{n}$ from n=1 to infinity, use integral test. The associated function is evaluated for real x on its stated domain.",
+    "stem": "Which expression equals $\\int_1^b x^{-1/2}\\,dx$ for $b\\ge1$?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Positive decreasing function has divergent integral."
+        "text": "$b-1$",
+        "rationale": "Not quite: This integrates $1$ rather than $x^{-1/2}$. The antiderivative must contain $2\\sqrt{x}$."
       },
       {
         "key": "B",
-        "text": "Terms fail to approach zero",
-        "rationale": "Not quite: Terms approach zero; integral proves divergence."
+        "text": "$2-2\\sqrt{b}$",
+        "rationale": "Not quite: This reverses the endpoint subtraction; evaluating at $b$ then subtracting the value at 1 gives $2\\sqrt{b}-2$."
       },
       {
         "key": "C",
-        "text": "Diverges",
-        "rationale": "Correct: Integral of $x^{-1/2}$ grows as $2\\sqrt{x}.$"
+        "text": "$2\\sqrt{b}-2$",
+        "rationale": "Correct: An antiderivative is $2\\sqrt{x}$, so the endpoint difference is $2\\sqrt{b}-2$."
       },
       {
         "key": "D",
-        "text": "Converges",
-        "rationale": "Not quite: The antiderivative has no finite limit."
+        "text": "$1-1/\\sqrt{b}$",
+        "rationale": "Not quite: This omits the factor 2 in an antiderivative of $x^{-1/2}$."
       }
     ],
     "answer": "C",
@@ -281,7 +281,7 @@
             "The finite improper integral establishes convergence of $\\sum1/n^2$."
           ],
           "unacceptable": [
-            "The series diverges."
+            "The series has unbounded partial sums."
           ]
         }
       },
@@ -290,7 +290,7 @@
         "criterion": "(b) Computes integral from 1 to infinity as 1.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_1^b x^{-2}dx=1-1/b\\to1$."
+            "The integral is $\\int_1^b x^{-2}dx=1-1/b\\to1$."
           ],
           "unacceptable": [
             "Using $-1/x$ as the antiderivative gives 2 at the infinite endpoint."

@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.1-q02",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=(-1)^n.$ Does it converge? The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A series has partial sums $s_n=(-1)^n.$ Does it converge?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.1-q03",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are s_n=2+3/n. Find the sum if it converges. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "Partial sums are s_n=2+3/n. What is the sum if it converges?",
     "options": [
       {
         "key": "A",
@@ -163,12 +163,12 @@
     "id": "calculus-bc-10.1-q06",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=5-2^(-n).$ State its sum. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "A series has partial sums $s_n=5-2^{-n}$. What is the sum of the series?",
     "options": [
       {
         "key": "A",
         "text": "0",
-        "rationale": "Not quite: The correction 2^(-n) vanishes, while the partial sums approach 5."
+        "rationale": "Not quite: The correction $2^{-n}$ vanishes, so the partial sums approach 5 rather than 0."
       },
       {
         "key": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.1-q07",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are $s_n=3+(-1)^n/n.$ Find the series sum. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "Partial sums are $s_n=3+(-1)^n/n.$ What is the series sum?",
     "options": [
       {
         "key": "A",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The sum is 0.",
-        "rationale": "Not quite: Confusing term limit with partial-sum limit gives The sum is 0.."
+        "text": "The series sums to 0.",
+        "rationale": "Not quite: The partial sums approach 1, so their limit is not 0."
       },
       {
         "key": "B",
-        "text": "The sequence oscillates.",
-        "rationale": "Not quite: The partial sums are increasing."
+        "text": "The partial sums alternate between values.",
+        "rationale": "Not quite: $n/(n+1)$ increases toward 1 without oscillating."
       },
       {
         "key": "C",
-        "text": "The sequence converges to 1.",
-        "rationale": "Correct: The partial sums approach 1."
+        "text": "The series has sum 1.",
+        "rationale": "Correct: The partial sums $s_n=n/(n+1)$ approach 1."
       },
       {
         "key": "D",
-        "text": "The sequence diverges because $s_n<1$.",
-        "rationale": "Not quite: A sequence can approach a limit without attaining it."
+        "text": "The series diverges because each partial sum is less than 1.",
+        "rationale": "Not quite: Partial sums may all stay below their limit; here they approach 1."
       }
     ],
     "answer": "C",
@@ -305,7 +305,7 @@
             "A convergent series takes its sum from the limit of all partial sums, even when its first terms differ."
           ],
           "unacceptable": [
-            "$S=1$."
+            "The series converges to $S=1$."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "$1/[n(n+1)]=1/n-1/(n+1)$, since the difference has numerator 1."
           ],
           "unacceptable": [
-            "$1/[n(n+1)]=1/n+1/(n+1)$."
+            "Combining fractions gives $1/[n(n+1)]=1/n+1/(n+1)$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(a) Derives s_N=1−1/(N+1).",
         "scoringNotes": {
           "acceptable": [
-            "$s_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)$."
+            "The partial fractions telescope, so $s_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)$."
           ],
           "unacceptable": [
-            "$s_N=1-1/(N+2)$."
+            "The series converges to $s_N=1-1/(N+2)$."
           ]
         }
       },
