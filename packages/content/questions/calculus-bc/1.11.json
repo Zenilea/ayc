@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "Left limit 9; right limit 9; value $S(4)=9$",
-        "rationale": "Correct: The left rule approaches $2(4)+1=9$ and the rule used at 4 gives $4+5=9$."
+        "rationale": "Correct: The left rule approaches $2(4)+1=9$, and the rule defined at and to the right of 4 gives $4+5=9$."
       },
       {
         "key": "B",
         "text": "Left limit 8; right limit 9; value $S(4)=9$",
-        "rationale": "Not quite: The left rule gives $2(4)+1=9$, not 8."
+        "rationale": "Not quite: This drops the added 1 when evaluating the left rule, using $2(4)=8$ instead of $2(4)+1=9$."
       },
       {
         "key": "C",
         "text": "Left limit 9; right limit 5; value $S(4)=9$",
-        "rationale": "Not quite: This omits the input contribution in the right rule, since $4+5=9$."
+        "rationale": "Not quite: This drops the input term from the right rule; at the join, $4+5=9$, not 5."
       },
       {
         "key": "D",
         "text": "Left limit 9; right limit 9; value $S(4)=8$",
-        "rationale": "Not quite: This computes the left-rule term $2(4)=8$ but omits its added 1 when assigning the value at 4."
+        "rationale": "Not quite: This omits the added 1 from the left rule when assigning its limiting value, which is 9."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.11-q04",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A monitoring system reports that outputs from either side of $x=2$ approach 3 and that the recorded output at $x=2$ is also 3. Which property is established by these measurements?",
+    "stem": "A sensor uses $S(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$ and assigns $S(2)=4$. Which conclusion follows at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "A corner at $x=2$",
-        "rationale": "Not quite: The measurements give no information about the one-sided slopes needed to establish a corner."
+        "text": "A jump is present between the two side limits.",
+        "rationale": "Not quite: The left and right readings approach the same finite value, so they do not form a jump."
       },
       {
         "key": "B",
-        "text": "Continuity at $x=2$",
-        "rationale": "Correct: The shared nearby output and the recorded value are both 3, so the function is continuous at the target."
+        "text": "The assigned output equals the two-sided limit.",
+        "rationale": "Correct: Factoring and canceling gives nearby outputs approaching 4, which matches the assigned value 4."
       },
       {
         "key": "C",
-        "text": "Differentiability at $x=2$",
-        "rationale": "Not quite: Matching limits and value establish continuity but do not establish differentiability."
+        "text": "An infinite limit is present near the target.",
+        "rationale": "Not quite: Cancellation gives the finite nearby rule $x+2$, so the output does not become unbounded."
       },
       {
         "key": "D",
-        "text": "A local maximum at $x=2$",
-        "rationale": "Not quite: The measurements do not show whether nearby outputs lie below or above 3."
+        "text": "A removable hole is present despite the assigned value.",
+        "rationale": "Not quite: The assigned value fills the hole because it equals the limit of the nearby rule."
       }
     ],
     "answer": "B",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "Left limit 5; right limit 5; value $h(1)=5$.",
-        "rationale": "Not quite: The left rule gives $3(1)-2=1$, not 5."
+        "rationale": "Not quite: This uses the right-hand branch $x+4$ to compute the left limit; approaching from below uses $3x-2$, which tends to 1."
       },
       {
         "key": "B",
         "text": "Left limit 1; right limit 1; value $h(1)=1$.",
-        "rationale": "Not quite: This applies the left rule $3x-2$ on both sides and at 1, even though the right rule $x+4$ applies at and above 1."
+        "rationale": "Not quite: This extends the left branch across the join; for inputs at and above 1, the rule is $x+4$ and gives 5."
       },
       {
         "key": "C",
         "text": "Left limit 1; right limit 5; value $h(1)=5$.",
-        "rationale": "Correct: Below 1 the first rule approaches 1; at and above 1 the second rule gives 5."
+        "rationale": "Correct: The left branch tends to $3(1)-2=1$, while the right branch and assigned value give $1+4=5$."
       },
       {
         "key": "D",
         "text": "Left limit 1; right limit 5; value $h(1)=1$.",
-        "rationale": "Not quite: The branch used at $x=1$ is $x+4$, so the assigned value is 5."
+        "rationale": "Not quite: The branch used at $x=1$ assigns the value 5, while this option lists 1."
       }
     ],
     "answer": "C",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The limit does not exist because the original quotient is undefined at 3.",
-        "rationale": "Not quite: For nearby inputs the quotient cancels to $x+3$, which has a limit at 3."
+        "text": "The limit is undefined because the original quotient has denominator zero at 3.",
+        "rationale": "Not quite: Factoring gives $(x-3)(x+3)/(x-3)=x+3$ for nearby $x$, so the limit exists."
       },
       {
         "key": "B",
-        "text": "The assigned value is 6, the limit is 3, so continuity fails.",
-        "rationale": "Not quite: This evaluates the reduced expression $x+3$ at input 0 rather than at the target input 3."
+        "text": "The limit is 6, but the assigned value 6 does not establish continuity.",
+        "rationale": "Not quite: This assumes the denominator being zero in the uncanceled expression leaves a hole, even though the assigned value fills it."
       },
       {
         "key": "C",
-        "text": "The assigned value and limit are both 6, so continuity holds.",
-        "rationale": "Correct: Cancellation gives the nearby rule $x+3$, whose limit at 3 is 6, matching $R(3)=6$."
+        "text": "The limit and assigned value are both 6, so continuity holds.",
+        "rationale": "Correct: For $x\\nee3$, cancellation leaves $x+3$, which approaches 6 at 3; this equals the assigned value $R(3)=6$."
       },
       {
         "key": "D",
-        "text": "The limit is 3, so the function is not continuous at 3.",
-        "rationale": "Not quite: This substitutes 0 into the reduced expression $x+3$; at the target 3, that expression approaches 6."
+        "text": "The limit is 9, so it differs from the assigned value 6.",
+        "rationale": "Not quite: The limit is found by evaluating the remaining factor $x+3$ at the target 3, giving 6 rather than 9."
       }
     ],
     "answer": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The graph has a removable discontinuity because the assigned output matches the left-hand limit.",
-        "rationale": "Not quite: The right-hand limit is $-4$, so the side limits do not agree and the discontinuity is not removable."
+        "text": "The discontinuity is removable because the assigned value matches the left-hand limit.",
+        "rationale": "Not quite: A removable discontinuity requires the two-sided limit to exist; the right-hand limit is $-4$, not 4."
       },
       {
         "key": "B",
-        "text": "The graph has a jump discontinuity because the one-sided limits differ.",
-        "rationale": "Correct: The left-hand limit is 4 and the right-hand limit is $-4$, so the function has a jump at $-2$."
+        "text": "The discontinuity is a jump because the two finite one-sided limits differ.",
+        "rationale": "Correct: The finite side limits are 4 and $-4$, so they differ and create a jump discontinuity."
       },
       {
         "key": "C",
-        "text": "The graph is continuous because the two side limits have a finite average.",
-        "rationale": "Not quite: Their average does not supply a common two-sided limit; the side limits remain 4 and $-4$."
+        "text": "The function is continuous because its assigned value matches the limit from the left.",
+        "rationale": "Not quite: Continuity requires agreement with the two-sided limit, and the right-hand limit $-4$ differs from both $T(-2)$ and the left-hand limit."
       },
       {
         "key": "D",
-        "text": "The graph has an infinite discontinuity because the output changes sign.",
-        "rationale": "Not quite: Both one-sided limits are finite; their difference creates a jump, not an infinite discontinuity."
+        "text": "The discontinuity is infinite because the one-sided limits have opposite signs.",
+        "rationale": "Not quite: Opposite signs do not make the limits infinite; both side limits are finite."
       }
     ],
     "answer": "B",
@@ -271,7 +271,10 @@
           "unacceptable": [
             "At $x=2$, the nearby output is $0/0$."
           ]
-        }
+        },
+        "unacceptable": [
+          "Keeping the uncanceled denominator at the target gives a zero denominator, so I report no nearby rule."
+        ]
       },
       {
         "points": 1,

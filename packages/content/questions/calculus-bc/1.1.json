@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$-1.8$ meters per second",
-        "rationale": "Not quite: This uses the displacement $-1.8$ as the rate and does not divide by the elapsed $0.2$ seconds."
+        "text": "$1.8$ meters per second",
+        "rationale": "Not quite: This reports the chronological displacement, $12.1-10.3=1.8$ meters, without dividing by the elapsed $0.2$ seconds."
       },
       {
         "key": "B",
-        "text": "$1.8$ meters per second",
-        "rationale": "Not quite: This divides the displacement magnitude by $0.2$ but drops the negative direction of the change in position."
+        "text": "$0.11$ meters per second",
+        "rationale": "Not quite: This reverses the quotient to time over displacement: $0.2/1.8\\approx0.11$ meters per second."
       },
       {
         "key": "C",
-        "text": "$-9$ meters per second",
-        "rationale": "Correct: In chronological order, the displacement is $12.1-10.3=1.8$ meters over $5.1-4.9=0.2$ seconds, so the average velocity is $1.8/0.2=9$ m/s."
+        "text": "$9$ meters per second",
+        "rationale": "Correct: In chronological order, displacement is $12.1-10.3=1.8$ meters over $5.1-4.9=0.2$ seconds, so the average velocity is $1.8/0.2=9$ meters per second."
       },
       {
         "key": "D",
-        "text": "$9$ meters per second",
-        "rationale": "Not quite: The positions increase from 10.3 m to 12.1 m as time increases, so the average velocity is positive."
+        "text": "$-9$ meters per second",
+        "rationale": "Not quite: This subtracts positions in the listed order, $10.3-12.1=-1.8$, while using the chronological time difference $0.2$ seconds."
       }
     ],
     "answer": "C",
@@ -271,7 +271,10 @@
           "unacceptable": [
             "At one second, the particle position is 4 meters."
           ]
-        }
+        },
+        "unacceptable": [
+          "Using $s(1)=4$ as the average velocity gives 4 meters per second."
+        ]
       },
       {
         "points": 1,

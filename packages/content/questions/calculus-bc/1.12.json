@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The polynomial output at the origin matches the height approached nearby.",
-        "rationale": "Correct: The formula approaches 0 as $x$ approaches 0, matching $p(0)=0$; the noisy measurements are also close to 0 near the target."
+        "text": "The formula shows that the assigned output agrees with the nearby limit.",
+        "rationale": "Correct: The polynomial is continuous and $p(0)=0$; its nearby values approach 0, consistent with the noisy readings."
       },
       {
         "key": "B",
-        "text": "The model is discontinuous because its nearby outputs change sign.",
-        "rationale": "Not quite: A sign change is consistent with a continuous function crossing through output 0."
+        "text": "The sign change means that the formula has a break at the origin.",
+        "rationale": "Not quite: A continuous polynomial can change sign as it passes through zero; here the formula has no break at the origin."
       },
       {
         "key": "C",
-        "text": "The two-sided limit does not exist because the readings have opposite signs.",
-        "rationale": "Not quite: Opposite signs on either side do not imply different side limits; the readings approach 0 from both sides."
+        "text": "Opposite signs show that the two-sided limit fails to exist.",
+        "rationale": "Not quite: The readings on both sides are close to 0, so opposite signs do not imply different one-sided limits."
       },
       {
         "key": "D",
-        "text": "The formula does not determine continuity because the measurements are not exact.",
-        "rationale": "Not quite: The polynomial formula determines continuity, and measurement noise does not change the formula’s limit."
+        "text": "The noisy readings support continuity even without the formula.",
+        "rationale": "Not quite: Noisy measurements can support an estimate, but continuity follows here from the polynomial formula."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.12-q08",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "The function $y=\\tan x$ is undefined where $\\cos x=0$. Which intervals in $[-\\pi,\\pi]$ contain no such input?",
+    "stem": "The tangent function is defined when its cosine denominator is nonzero. Which intervals are the maximal continuous pieces that partition $[-\\pi,\\pi]$?",
     "options": [
       {
         "key": "A",
         "text": "$[-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi]$",
-        "rationale": "Correct: These intervals partition the domain at the excluded inputs $-\\pi/2$ and $\\pi/2$, while including the valid endpoints $-\\pi$ and $\\pi$."
+        "rationale": "Correct: The singular inputs $-\\pi/2$ and $\\pi/2$ are excluded, and the valid endpoints $-\\pi$ and $\\pi$ are included in the maximal intervals."
       },
       {
         "key": "B",
         "text": "$[-\\pi,-\\pi/2]$, $[-\\pi/2,\\pi/2]$, and $[\\pi/2,\\pi]$",
-        "rationale": "Not quite: Each interval includes at least one endpoint where $\\cos x=0$, so tangent is undefined there."
+        "rationale": "Not quite: These closed intervals include the singular endpoints $-\\pi/2$ and $\\pi/2$."
       },
       {
         "key": "C",
-        "text": "$[-\\pi,0)$ and $(0,\\pi]$",
-        "rationale": "Not quite: This splits at 0, where tangent is defined, and includes both inputs $-\\pi/2$ and $\\pi/2$, where it is undefined."
+        "text": "$(-\\pi,-\\pi/2)$, $(-\\pi/2,\\pi/2)$, and $(\\pi/2,\\pi)$",
+        "rationale": "Not quite: The open endpoints omit the valid domain endpoints $-\\pi$ and $\\pi$, so these do not partition all of the stated interval."
       },
       {
         "key": "D",
-        "text": "$[-\\pi/2,0)$ and $(0,\\pi/2]$",
-        "rationale": "Not quite: These intervals include $-\\pi/2$ and $\\pi/2$, where cosine is zero and tangent is undefined."
+        "text": "$[-\\pi,0)$ and $(0,\\pi]$",
+        "rationale": "Not quite: Splitting at 0 is unnecessary, while both singular inputs remain inside these intervals."
       }
     ],
     "answer": "A",
@@ -305,7 +305,7 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "A safety model gives the remaining clearance $G(x)=\\sqrt{5-x}$ meters for $x\\le5$. (a) State the physically allowed inputs. (b) Find the average rate of change in clearance from $x=1$ to $x=4$. (c) Explain whether the model is continuous as the input approaches the endpoint $x=5$ from within its domain.",
+    "stem": "A safety system uses the clearance model $G(x)=\\sqrt{5-x}$ meters for a control setting $x$. (a) Determine which real settings give a real clearance. (b) Find the average rate of change in clearance from settings 1 to 4. (c) Decide whether the model is continuous as the setting approaches the largest allowed value from within its domain, and justify your answer.",
     "rubric": [
       {
         "points": 1,

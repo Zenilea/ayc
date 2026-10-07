@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Correct: For $x\\ne2$, cancellation gives $x+2$, which approaches 4 as $x\\to2$."
+        "rationale": "Correct: For $x\\ne2$, the quotient reduces to $x+2$, whose limit at 2 is 4."
       },
       {
         "key": "B",
         "text": "$5$",
-        "rationale": "Not quite: This evaluates the reduced expression $x+2$ at 3 rather than at the target input 2."
+        "rationale": "Not quite: This adds 2 to the input 3 rather than evaluating the reduced rule at the target input 2."
       },
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Not quite: The numerator is 0 at the excluded input, but the canceled quotient approaches 4."
+        "rationale": "Not quite: The zero numerator at the excluded input is part of an indeterminate form; cancellation gives a nearby output tending to 4."
       },
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: This copies the target input instead of evaluating the nearby output rule $x+2$."
+        "rationale": "Not quite: This copies the target input as the output, while the reduced nearby rule approaches $2+2=4$."
       }
     ],
     "answer": "A",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Not quite: Substituting $x=-1$ into the numerator gives 0, but the quotient must first be simplified for nearby inputs."
+        "rationale": "Not quite: The zero numerator at $x=-1$ does not give the limit; canceling the common factor leaves $x+2$."
       },
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: This evaluates the reduced expression $x+2$ at 0, rather than at the target input $x=-1$."
+        "rationale": "Not quite: Substituting $x=-1$ into the reduced rule gives $-1+2=1$, not 2."
       },
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Correct: Factor $x^2+3x+2=(x+1)(x+2)$ and cancel $x+1$; the reduced rule approaches $-1+2=1$."
+        "rationale": "Correct: For nearby inputs the quotient reduces to $x+2$, which approaches $-1+2=1$."
       },
       {
         "key": "D",
         "text": "$-1$",
-        "rationale": "Not quite: This copies the target input as the output instead of evaluating the reduced rule $x+2$."
+        "rationale": "Not quite: The input value itself is not the required output; the nearby rule $x+2$ tends to 1."
       }
     ],
     "answer": "C",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$k=8$",
-        "rationale": "Not quite: The left-hand limit is 8, but the right-hand limit is 9, so setting the point value to 8 leaves a jump."
+        "text": "Assigning $k=8$ still leaves a jump.",
+        "rationale": "Not quite: The left limit is 8 but the right limit is 9, so assigning 8 leaves the right side unmatched."
       },
       {
         "key": "B",
-        "text": "$k=9$",
-        "rationale": "Not quite: The right-hand limit is 9, but the left-hand limit is 8, so setting the point value to 9 leaves a jump."
+        "text": "Assigning $k=9$ still leaves a jump.",
+        "rationale": "Not quite: The right limit is 9 but the left limit is 8, so assigning 9 leaves the left side unmatched."
       },
       {
         "key": "C",
-        "text": "$k=8.5$",
-        "rationale": "Not quite: The midpoint of the two side limits matches neither one, so the function cannot be continuous for this choice."
+        "text": "Assigning $k=8.5$ misses both side limits.",
+        "rationale": "Not quite: The midpoint 8.5 matches neither one-sided limit, so it cannot make the function continuous."
       },
       {
         "key": "D",
-        "text": "No value of $k$",
-        "rationale": "Correct: The one-sided limits are $3^2-1=8$ and $2(3)+3=9$. Since they differ, no single value assigned at $x=3$ can make the function continuous."
+        "text": "No assignment of $k$ removes this jump.",
+        "rationale": "Correct: The one-sided limits are $3^2-1=8$ and $2(3)+3=9$; since they differ, no point value can make the function continuous."
       }
     ],
     "answer": "D",
@@ -312,10 +312,10 @@
         "criterion": "Estimates the common limit as 5.",
         "scoringNotes": {
           "acceptable": [
-            "The readings from either side get close to 5, supporting an estimate of 5."
+            "The two readings closest to input 2, 4.97 and 5.04, lie on either side of 5, so I estimate the nearby limit as 5."
           ],
           "unacceptable": [
-            "The limit is the first listed reading, 4.81."
+            "The limit is 4.97 because the nearest reading below input 2 controls the estimate."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "Chooses $k=5$ so the assigned display value matches the estimated limit.",
         "scoringNotes": {
           "acceptable": [
-            "Setting $k=5$ makes the assigned output match the nearby limiting height."
+            "The display value should be 5 because that is the common height approached by the two sides."
           ],
           "unacceptable": [
-            "The assigned display value is $k=4.97$."
+            "Setting $k=4.97$ uses the nearest measured output below input 2 as the assigned value."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "Explains that any assigned value other than 5 differs from the estimated limit and fails continuity.",
         "scoringNotes": {
           "acceptable": [
-            "A different point value would not equal the estimated nearby limit of 5."
+            "If the assigned height differs from 5, the value at the point will not match the nearby limit, leaving a discontinuity."
           ],
           "unacceptable": [
-            "A value such as $k=4$ makes the display continuous."
+            "If $k=5.04$, the model stays continuous because that value is close to 5."
           ]
         }
       }

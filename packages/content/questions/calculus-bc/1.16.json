@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "A temperature of $0^\\circ$C is reached at some time between the recorded endpoints.",
-        "rationale": "Correct: The continuous model has opposite-sign endpoint temperatures, so it attains the intermediate value 0."
+        "text": "The model reaches $0^\\circ$C at some time between the recorded endpoints.",
+        "rationale": "Correct: Continuity and endpoint values on opposite sides of 0 imply that the model takes the value 0 at an intermediate time."
       },
       {
         "key": "B",
-        "text": "The temperature is increasing throughout the entire interval from 8 to 10.",
-        "rationale": "Not quite: The IVT ensures an intermediate temperature is attained but does not establish that the model is increasing."
+        "text": "The model increases throughout the full interval from 8 a.m. to 10 a.m.",
+        "rationale": "Not quite: The endpoint change does not determine the direction of change at every intermediate time."
       },
       {
         "key": "C",
-        "text": "The model reaches its lowest temperature at the midpoint, at 9 a.m.",
-        "rationale": "Not quite: The theorem guarantees a time with temperature 0 but does not locate it at the midpoint."
+        "text": "The model reaches $0^\\circ$C at the midpoint, 9 a.m.",
+        "rationale": "Not quite: The Intermediate Value Theorem ensures some time with temperature 0 but does not identify the midpoint time."
       },
       {
         "key": "D",
-        "text": "The temperature stays at or below $5^\\circ$C throughout the full measurement interval.",
-        "rationale": "Not quite: The IVT guarantees intermediate values but does not rule out temperatures above the endpoint value."
+        "text": "The model stays between $-2^\\circ$C and $5^\\circ$C throughout the interval.",
+        "rationale": "Not quite: Continuity guarantees intermediate values, but the model could rise above 5 or fall below -2 between the endpoints."
       }
     ],
     "answer": "A",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The theorem gives no conclusion about whether a zero exists.",
-        "rationale": "Correct: The jump means the function is not continuous throughout the interval, so the IVT cannot guarantee a zero."
+        "text": "The endpoint data and the jump do not determine whether a zero occurs.",
+        "rationale": "Correct: Since the function has a jump, the continuity condition for the Intermediate Value Theorem fails; the given facts do not settle whether a zero occurs."
       },
       {
         "key": "B",
-        "text": "A zero is guaranteed because the endpoint outputs have opposite signs.",
-        "rationale": "Not quite: Opposite endpoint signs give the IVT guarantee only when the function is continuous on the interval."
+        "text": "The opposite endpoint signs ensure a zero somewhere in the interval.",
+        "rationale": "Not quite: Opposite endpoint signs imply an IVT conclusion only when continuity holds across the full interval."
       },
       {
         "key": "C",
-        "text": "A zero occurs at the jump input where the output changes sign.",
-        "rationale": "Not quite: A jump can pass from negative to positive without taking the value zero."
+        "text": "The jump input has output zero because the sign changes there.",
+        "rationale": "Not quite: A jump can change from a negative value to a positive value without assigning the value zero at the jump."
       },
       {
         "key": "D",
         "text": "A zero occurs on one of the continuous pieces.",
-        "rationale": "Not quite: The continuous portions may stay on opposite sides of zero while the jump skips it."
+        "rationale": "Not quite: Each continuous piece can remain on one side of zero while the jump skips from negative to positive."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The model reaches 0 at least once between 1 and 3.",
-        "rationale": "Correct: The continuous model takes every value between its endpoint outputs, including 0."
+        "text": "The model reaches 0 at some input strictly between 1 and 3.",
+        "rationale": "Correct: Continuity and endpoint values on opposite sides of zero guarantee at least one intermediate input with output 0."
       },
       {
         "key": "B",
-        "text": "The model reaches 0 at the midpoint $x=2$.",
-        "rationale": "Not quite: The IVT guarantees some input with output 0, but it does not identify that input as the midpoint."
+        "text": "The model reaches 0 at the midpoint input 2.",
+        "rationale": "Not quite: The theorem guarantees an intermediate input, but the zero need not occur at the midpoint."
       },
       {
         "key": "C",
-        "text": "The model reaches 0 at two distinct inputs.",
-        "rationale": "Not quite: The theorem guarantees existence of an input with output 0, not two distinct inputs."
+        "text": "The model reaches 0 at two or more inputs in the interval.",
+        "rationale": "Not quite: The endpoint data guarantee existence but give no lower bound of two on the number of zeros."
       },
       {
         "key": "D",
-        "text": "The model has one zero and no other zeros in the interval.",
-        "rationale": "Not quite: The endpoint information guarantees at least one zero but does not determine how many zeros occur."
+        "text": "The model reaches 0 at a single input in the interval.",
+        "rationale": "Not quite: The endpoint data do not establish uniqueness; the model may cross zero more than once."
       }
     ],
     "answer": "A",
@@ -315,7 +315,7 @@
             "The model is continuous on the time interval and $2<5<9$."
           ],
           "unacceptable": [
-            "The target temperature 5 is outside the interval from 2 to 9."
+            "Because the model begins at 2 degrees and ends at 9 degrees, the target lies beyond the warmer endpoint."
           ]
         }
       },

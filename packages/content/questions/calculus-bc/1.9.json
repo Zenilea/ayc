@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.9-q03",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "A sensor output $F(t)$ has nearby readings that approach 3 from both sides of $t=3$, while $F(3)=8$. Which notation represents the nearby limiting output?",
+    "stem": "A sensor has $F(3)=8$, while nearby outputs from both sides approach 3. What does this information imply about continuity at $t=3$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\lim_{t\\to3}F(t)=3$",
-        "rationale": "Correct: This notation records that nearby outputs approach 3 as the input approaches 3."
+        "text": "The sensor output is discontinuous at $t=3$.",
+        "rationale": "Correct: The nearby limit is 3, which differs from the assigned value $F(3)=8$, so continuity fails."
       },
       {
         "key": "B",
-        "text": "$\\lim_{t\\to3}F(t)=8$",
-        "rationale": "Not quite: The value 8 is assigned at the target; the nearby readings approach 3."
+        "text": "The sensor output is continuous because nearby values approach 3.",
+        "rationale": "Not quite: Continuity also requires the assigned value at the target to equal the nearby limit; here 8 differs from 3."
       },
       {
         "key": "C",
-        "text": "$F(3)=3$",
-        "rationale": "Not quite: This assigns the value 3 at the target, although the stem gives $F(3)=8$."
+        "text": "The limit does not exist because $F(3)$ differs from nearby outputs.",
+        "rationale": "Not quite: The two-sided limit exists and equals 3 even though the assigned value is 8."
       },
       {
         "key": "D",
-        "text": "$F(3)=8$",
-        "rationale": "Not quite: This correctly states the assigned value but does not represent the nearby limiting output."
+        "text": "The sensor is differentiable at $t=3$.",
+        "rationale": "Not quite: Differentiability would imply continuity, which fails because the assigned value and limit differ."
       }
     ],
     "answer": "A",
@@ -259,29 +259,29 @@
     "id": "calculus-bc-1.9-q09",
     "topicId": "1.9",
     "kind": "frq",
-    "stem": "A display table for $f$ gives values near $x=3$: from the left, $2.82$ at 2.9 and $2.96$ at 2.99; from the right, $3.06$ at 3.01 and $3.17$ at 3.1. (a) Estimate the two-sided limit. (b) State the closest readings from each side and explain how they support your estimate. (c) Is the display value at 3 needed to estimate this limit?",
+    "stem": "A display table for $f$ gives values near $x=3$: $f(2.9)=2.81$, $f(2.99)=2.99$, $f(3.01)=3.03$, and $f(3.1)=3.19$. (a) Estimate the two-sided limit. (b) Identify the closest readings from each side and explain how they support your estimate. (c) Is the display value at 3 needed to estimate this limit?",
     "rubric": [
       {
         "points": 1,
         "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The nearby readings from both sides move toward 3, so I estimate the limit as 3."
+            "The inner readings 2.99 and 3.03 lie close to 3 on opposite sides, so I estimate the limit as 3."
           ],
           "unacceptable": [
-            "The limit is the outer left reading, 2.82."
+            "The limit is 2.99 because the closest reading below the target determines the value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Identifies $f(2.99)=2.96$ and $f(3.01)=3.06$ as the closest readings on opposite sides of 3.",
+        "criterion": "Identifies $f(2.99)=2.99$ and $f(3.01)=3.03$ as the closest readings on opposite sides of 3 and explains that they support an estimate near 3.",
         "scoringNotes": {
           "acceptable": [
-            "The closest pair is 2.96 just below 3 and 3.06 just above it."
+            "The closest pair is 2.99 and 3.03; both are near 3 and lie on opposite sides of the target."
           ],
           "unacceptable": [
-            "The closest readings are 2.82 and 3.17."
+            "The closest pair is 2.81 and 3.19 because those readings are farther from the target."
           ]
         }
       },
