@@ -131,27 +131,27 @@
     "id": "calculus-bc-7.8-q05",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "A culture satisfies $dQ/dt=3Q$. By how much does its instantaneous rate of growth increase as $Q$ goes from 7 to 14 units?",
+    "stem": "A culture satisfies $dQ/dt=3Q$ with $Q(0)=7$ units. What is the instantaneous rate of growth of the culture at $t=\\ln 2$?",
     "options": [
       {
         "key": "A",
-        "text": "$21$ units per time",
-        "rationale": "Correct: At Q=14 the rate is 42, and at Q=7 it is 21. The rate increase is 42-21=21 units per time."
+        "text": "$168$ units per time",
+        "rationale": "Correct: The solution is $Q=7e^{3t}$, so $Q(\\ln 2)=7e^{3\\ln 2}=7(8)=56$ and $dQ/dt=3(56)=168$ units per time."
       },
       {
         "key": "B",
-        "text": "$3$ units per time",
-        "rationale": "Not quite: The coefficient 3 is the growth constant, not a change in rate; the rates are $3(7)=21$ and $3(14)=42$, so the increase is 21."
+        "text": "$56$ units per time",
+        "rationale": "Not quite: $56$ is the amount $Q(\\ln 2)$, not the rate; the rate is $3Q=3(56)=168$."
       },
       {
         "key": "C",
-        "text": "$7$ units per time",
-        "rationale": "Not quite: The value 7 is the change in $Q$, not in the rate; the rate changes by $3(14-7)=21$."
+        "text": "$21$ units per time",
+        "rationale": "Not quite: $3(7)=21$ is the rate at $t=0$; at $t=\\ln 2$ the culture has grown to $56$, so the rate is $3(56)=168$."
       },
       {
         "key": "D",
         "text": "$42$ units per time",
-        "rationale": "Not quite: This is the rate at $Q=14$ alone; subtracting the rate $3(7)=21$ at $Q=7$ gives an increase of 21."
+        "rationale": "Not quite: Using $Q=7e^{t}$ and omitting the $3$ in the exponent gives $Q(\\ln 2)=14$ and rate $3(14)=42$; the exponent is $3t$, so $Q=56$."
       }
     ],
     "answer": "A",
@@ -268,7 +268,9 @@
           "acceptable": [
             "Separating gives $dP/P=k\\,dt$, so $P=Ce^{kt}$, and $P(0)=200$ gives $P(t)=200e^{kt}$."
           ],
-          "unacceptable": ["Growth at a constant rate gives $P(t)=200+kt$."]
+          "unacceptable": [
+            "Growth at a constant rate gives $P(t)=200+kt$."
+          ]
         }
       },
       {
@@ -287,7 +289,9 @@
         "points": 1,
         "criterion": "(c) Evaluates $P(4)=200e^{4k}=200(1.5)^2=450$ cells.",
         "scoringNotes": {
-          "acceptable": ["Since $e^{2k}=1.5$, $P(4)=200(1.5)^2=450$ cells."],
+          "acceptable": [
+            "Since $e^{2k}=1.5$, $P(4)=200(1.5)^2=450$ cells."
+          ],
           "unacceptable": [
             "The culture gains 100 cells in two hours, so it has 400 cells after four hours."
           ]
@@ -307,15 +311,21 @@
         "points": 1,
         "criterion": "(a) Uses $60=120e^{3k}$ to determine $k=-\\ln(2)/3$.",
         "scoringNotes": {
-          "acceptable": ["From $60=120e^{3k}$, $k=-\\ln2/3$ per hour."],
-          "unacceptable": ["The half-life is 3 hours, so $k=-1/3$ per hour."]
+          "acceptable": [
+            "From $60=120e^{3k}$, $k=-\\ln2/3$ per hour."
+          ],
+          "unacceptable": [
+            "The half-life is 3 hours, so $k=-1/3$ per hour."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Writes $A(t)=120e^{-t\\ln(2)/3}$.",
         "scoringNotes": {
-          "acceptable": ["The decay curve is $A(t)=120e^{-(\\ln2)t/3}$."],
+          "acceptable": [
+            "The decay curve is $A(t)=120e^{-(\\ln2)t/3}$."
+          ],
           "unacceptable": [
             "The amount drops 60 mg in 3 hours, so $A(t)=120-20t$."
           ]
@@ -360,7 +370,7 @@
         "criterion": "(b) Finds the contribution of the first minute as $(4+5)/2=4.5$ L.",
         "scoringNotes": {
           "acceptable": [
-            "Over $[0,1]$ the net rate is linear from 4 to 5, so the area is $4.5$ L."
+            "Net rate goes linearly from 4 to 5 over the first minute, so the area is a trapezoid of width 1 and height averaging $4.5$ L."
           ],
           "unacceptable": [
             "Using the left value 4 for the whole minute gives 4 L."
@@ -395,16 +405,24 @@
         "points": 1,
         "criterion": "(b) Sums the contributions to obtain a volume change of $11$ L.",
         "scoringNotes": {
-          "acceptable": ["The total is $4.5+4+2.5=11$ L."],
-          "unacceptable": ["Left rectangles give $4+5+3=12$ L."]
+          "acceptable": [
+            "The total is $4.5+4+2.5=11$ L."
+          ],
+          "unacceptable": [
+            "Left rectangles give $4+5+3=12$ L."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Adds the change to the initial 80 L to find 91 L.",
         "scoringNotes": {
-          "acceptable": ["The initial 80 L plus the 11-L increase gives 91 L."],
-          "unacceptable": ["Subtracting the gain gives 69 L."]
+          "acceptable": [
+            "The initial 80 L plus the 11-L increase gives 91 L."
+          ],
+          "unacceptable": [
+            "Subtracting the gain gives 69 L."
+          ]
         }
       },
       {
@@ -424,7 +442,7 @@
         "criterion": "(d) States continuity and endpoint amounts 80 L and 91 L, which straddle 90 L.",
         "scoringNotes": {
           "acceptable": [
-            "The amount changes continuously from 80 L to 91 L, with 90 L between the endpoints."
+            "The amount $A(t)$ is continuous with $A(0)=80<90$ and $A(3)=91>90$."
           ],
           "unacceptable": [
             "The amount is continuous, so it must reach 90 L at some time."
@@ -436,9 +454,11 @@
         "criterion": "(d) Applies the Intermediate Value Theorem to conclude the tank reaches 90 L.",
         "scoringNotes": {
           "acceptable": [
-            "The Intermediate Value Theorem guarantees an intermediate time when the amount is 90 L."
+            "Because the amount is continuous on $[0,3]$ and 90 lies between $80$ and $91$, the Intermediate Value Theorem gives a time with exactly 90 L."
           ],
-          "unacceptable": ["The amount jumps directly from 80 L to 91 L."]
+          "unacceptable": [
+            "The net rate is positive throughout, so the amount keeps increasing and eventually reaches 90 L."
+          ]
         }
       }
     ],

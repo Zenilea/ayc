@@ -268,7 +268,9 @@
           "acceptable": [
             "Dividing by y gives $dy/y=x\\,dx$, provided $y$ is nonzero."
           ],
-          "unacceptable": ["Multiplying by $y$ gives $y\\,dy=x\\,dx$."]
+          "unacceptable": [
+            "Multiplying by $y$ gives $y\\,dy=x\\,dx$."
+          ]
         }
       },
       {
@@ -288,17 +290,19 @@
         "criterion": "(b) Uses $y(0)=2$ to obtain $y=2e^{x^2/2}$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the exponential equals 1, so the initial value makes the multiplier 2."
+            "Since $e^0=1$, $y(0)=Ce^0=C=2$, so $y=2e^{x^2/2}$."
           ],
-          "unacceptable": ["Using $y(0)=2$ gives $y=e^{x^2/2}+2$."]
+          "unacceptable": [
+            "Using $y(0)=2$ gives $y=e^{x^2/2}+2$."
+          ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that division by $y$ excludes $y=0$, which also solves the original equation.",
+        "criterion": "(c) Explains that division by $y$ excludes $y=0$, which also solves the original equation but cannot satisfy $y(0)=2$, so no solution is lost here.",
         "scoringNotes": {
           "acceptable": [
-            "The division step omits $y=0$, which also solves the original equation."
+            "Dividing by $y$ assumes $y\\ne0$ and $y=0$ does solve $y'=xy$, but it fails $y(0)=2$, so the particular solution is still $y=2e^{x^2/2}$."
           ],
           "unacceptable": [
             "Dividing by $y$ never loses a solution, because $y=0$ does not satisfy $y'=xy$."
@@ -346,7 +350,9 @@
           "acceptable": [
             "Because $y(0)=2$ is positive, the solution is $y=\\sqrt{x^2+4}$."
           ],
-          "unacceptable": ["The explicit solution is $y=\\pm\\sqrt{x^2+4}$."]
+          "unacceptable": [
+            "The explicit solution is $y=\\pm\\sqrt{x^2+4}$."
+          ]
         }
       }
     ],
@@ -366,7 +372,9 @@
           "acceptable": [
             "Separating $P'/P=2t$ and integrating gives $\\ln|P|=t^2+C$."
           ],
-          "unacceptable": ["The integral of $2t$ is $2t^2+C$."]
+          "unacceptable": [
+            "The integral of $2t$ is $2t^2+C$."
+          ]
         }
       },
       {
@@ -376,7 +384,9 @@
           "acceptable": [
             "The initial count fixes the multiplier at 3, giving $P(t)=3e^{t^2}$."
           ],
-          "unacceptable": ["The population is $P(t)=3+t^2$."]
+          "unacceptable": [
+            "The population is $P(t)=3+t^2$."
+          ]
         }
       },
       {

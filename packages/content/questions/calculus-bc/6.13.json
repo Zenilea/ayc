@@ -81,8 +81,8 @@
       },
       {
         "key": "C",
-        "text": "It increases linearly with $b$, because the rate stays positive.",
-        "rationale": "Not quite: Linear growth would need a constant rate; the accumulated exposure $\\ln b$ grows far more slowly than $b$."
+        "text": "It approaches $1$, because $\\int_1^b x^{-2}\\,dx$ approaches $1$ and $1/x$ decays in a similar way.",
+        "rationale": "Not quite: This applies the $p$-test result for $x^{-2}$ to $1/x$; with $p=1$ the accumulated exposure $\\ln b$ is unbounded."
       },
       {
         "key": "D",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "It diverges to $-\\infty$, because the antiderivative $-1/x$ is negative near $0$.",
-        "rationale": "Not quite: For $x<0$, $-1/x$ is positive, and the integrand is positive, so the accumulation is $+\\infty$."
+        "text": "It converges to $-1$, because $-1/x$ evaluates to $0$ near $x=0$ and to $1$ at $x=-1$.",
+        "rationale": "Not quite: $-1/a$ grows without bound as $a\\to0^-$ rather than approaching $0$, and a positive integrand cannot give a negative value."
       }
     ],
     "answer": "C",
@@ -268,7 +268,9 @@
           "acceptable": [
             "For finite $b>1$, the accumulated cost is $\\int_1^b3x^{-2}\\,dx$; the improper value is its limit as $b\\to\\infty$."
           ],
-          "unacceptable": ["The evaluation is $[-3/x]_1^\\infty$."]
+          "unacceptable": [
+            "The evaluation is $[-3/x]_1^\\infty$."
+          ]
         }
       },
       {
@@ -278,7 +280,9 @@
           "acceptable": [
             "At finite $b$, the value is $3-3/b$, which approaches 3 as the bound increases."
           ],
-          "unacceptable": ["The limit of $3-3/b$ is 0."]
+          "unacceptable": [
+            "The limit of $3-3/b$ is 0."
+          ]
         }
       },
       {
@@ -288,7 +292,9 @@
           "acceptable": [
             "The model accumulates 3 total cost units over the entire unbounded range."
           ],
-          "unacceptable": ["The total accumulated cost is infinite."]
+          "unacceptable": [
+            "The total accumulated cost is infinite."
+          ]
         }
       }
     ],
@@ -308,7 +314,9 @@
           "acceptable": [
             "Because the integrand is unbounded at its right endpoint, take $b$ upward to 4 from below in $\\int_0^b(4-x)^{-1/2}\\,dx$."
           ],
-          "unacceptable": ["The endpoint is approached with $b>4$."]
+          "unacceptable": [
+            "The endpoint is approached with $b>4$."
+          ]
         }
       },
       {
@@ -318,7 +326,9 @@
           "acceptable": [
             "Evaluating $-2\\sqrt{4-x}$ at the bounds and taking $b\\to4^-$ gives 4."
           ],
-          "unacceptable": ["$2\\sqrt{4-x}$ is an antiderivative."]
+          "unacceptable": [
+            "$2\\sqrt{4-x}$ is an antiderivative."
+          ]
         }
       },
       {
@@ -328,7 +338,9 @@
           "acceptable": [
             "The antiderivative has a finite limit at 4, so the unbounded integrand still has a finite accumulated value."
           ],
-          "unacceptable": ["The improper integral diverges."]
+          "unacceptable": [
+            "The improper integral diverges."
+          ]
         }
       }
     ],

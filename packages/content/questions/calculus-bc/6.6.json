@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$35$",
-        "rationale": "Not quite: This adds the initial 20 to $15$, which is the final rate 6 times half the interval width, rather than integrating the changing rate."
+        "text": "$50$",
+        "rationale": "Not quite: This adds the initial 20 to the final rate times the width, $6\\cdot5=30$, treating the rate as constant at its final value."
       },
       {
         "key": "D",
@@ -259,29 +259,29 @@
     "id": "calculus-bc-6.6-q09",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "A fluid level changes by 3 L from minute 0 to 2 and then by -1 L from minute 2 to 5. (a) Show how the adjacent interval changes combine to give the net change from 0 to 5. (b) Explain the signed change from minute 5 back to minute 0. (c) If the rate is $f(t)$, evaluate $\\int_0^5(2f(t)+1)\\,dt$.",
+    "stem": "The volume of a tank changes by $3$ L from minute 0 to 2 and by $-1$ L from minute 2 to 5, and the tank holds 12 L at minute 0. Let $f(t)$ be the rate of change of the volume in liters per minute. (a) Find the volume at minute 5 and justify combining the two intervals. (b) A student evaluates $\\int_5^0 f(t)\\,dt$ and concludes that the tank lost volume between minute 0 and minute 5. Is the conclusion correct? Justify. (c) A second tank has rate $2f(t)+1$ over the same 5 minutes. Find its net change over $[0,5]$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses additivity to combine $3+(-1)=2$ L over $[0,5]$.",
+        "criterion": "(a) Uses additivity to find the net change $3+(-1)=2$ L and the volume $12+2=14$ L.",
         "scoringNotes": {
           "acceptable": [
-            "The two adjacent intervals cover $[0,5]$ without overlap, so the net change is $3+(-1)=2$ L."
+            "The two intervals meet at minute 2 without overlap, so the net change is $3+(-1)=2$ L and the volume is 14 L."
           ],
           "unacceptable": [
-            "Adding the magnitudes, $3+1=4$ L, gives the net change from 0 to 5."
+            "Adding the magnitudes, $3+1=4$ L, gives a volume of 16 L."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Explains that reversing the interval changes the sign, giving $-2$ L.",
+        "criterion": "(b) Explains that $\\int_5^0 f(t)\\,dt=-2$ comes from reversed bounds, so the conclusion is incorrect because the tank gained 2 L.",
         "scoringNotes": {
           "acceptable": [
-            "Going from minute 5 back to minute 0 reverses the bounds, so the signed change is $-2$ L."
+            "Reversing the bounds flips the sign, so $\\int_5^0 f(t)\\,dt=-2$; the tank actually gained 2 L from minute 0 to 5."
           ],
           "unacceptable": [
-            "Going backward still gives 2 L, because the fluid amounts do not depend on direction."
+            "The integral is negative, so the tank lost 2 L."
           ]
         }
       },
@@ -290,22 +290,22 @@
         "criterion": "(c) Uses linearity to find $\\int_0^5 2f(t)\\,dt=2(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The constant 2 comes out of the integral, so $\\int_0^5 2f(t)\\,dt=2\\cdot 2=4$."
+            "The constant 2 comes out of the integral, so $\\int_0^5 2f(t)\\,dt=2\\cdot2=4$."
           ],
           "unacceptable": [
-            "Multiplying the rate by 2 doubles the interval, so the integral is $2\\cdot 5=10$."
+            "Multiplying the rate by 2 doubles the interval, so the integral is $2\\cdot5=10$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates $\\int_0^5 1\\,dt=5$ and adds to obtain $4+5=9$.",
+        "criterion": "(c) Evaluates $\\int_0^5 1\\,dt=5$ and adds to obtain $4+5=9$ L.",
         "scoringNotes": {
           "acceptable": [
-            "The constant 1 integrates to the interval length 5, so the total is $4+5=9$."
+            "The constant 1 integrates to the interval length 5, so the net change is $4+5=9$ L."
           ],
           "unacceptable": [
-            "The constant term adds 1, giving $4+1=5$."
+            "The constant term adds 1, giving $4+1=5$ L."
           ]
         }
       }

@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$2\\sqrt{3}$",
-        "rationale": "Correct: Integration gives $y^{2}=x^{2}+C;$ C=3, hence y(3)=sqrt(12)=2sqrt(3)."
+        "rationale": "Correct: Separating gives $y\\,dy=x\\,dx$, so $y^{2}=x^{2}+C$. Then $y(1)=2$ gives $4=1+C$, so $C=3$ and $y(3)=\\sqrt{12}=2\\sqrt{3}$."
       },
       {
         "key": "D",
         "text": "$2\\sqrt{2}$",
-        "rationale": "Not quite: Using the incorrect constant $-1$ gives $y^2=8$ and $2\\sqrt2$; the initial point requires constant 3."
+        "rationale": "Not quite: Finding the constant as $1-2=-1$ (the $x$-value minus the $y$-value instead of $y^2-x^2=3$) gives $y^2=9-1=8$ and $2\\sqrt2$."
       }
     ],
     "answer": "C",
@@ -204,8 +204,8 @@
       },
       {
         "key": "B",
-        "text": "$0.625$",
-        "rationale": "Not quite: Using the initial slope $0.25$ for both steps gives $0.5+2(0.25)(0.25)=0.625$; Euler updates the slope after the first step."
+        "text": "$0.563$",
+        "rationale": "Not quite: Stopping after the first step gives $y_1=0.5+0.25(0.25)=0.5625\\approx0.563$; two steps are required to reach $x=0.5$."
       },
       {
         "key": "C",
@@ -214,8 +214,8 @@
       },
       {
         "key": "D",
-        "text": "$0.438$",
-        "rationale": "Not quite: Subtracting the first Euler increment instead of adding it gives $0.5-0.0625=0.4375$ and moves in the wrong direction."
+        "text": "$0.376$",
+        "rationale": "Not quite: Subtracting each Euler increment instead of adding it gives $y_1=0.5-0.0625=0.4375$ and $y_2=0.4375-0.25(0.4375)(0.5625)\\approx0.376$, moving in the wrong direction both times."
       }
     ],
     "answer": "A",
@@ -292,7 +292,9 @@
           "acceptable": [
             "Evaluating the solution at $x=0$ gives $y(0)=2e^{-1}=2/e\\approx0.74$."
           ],
-          "unacceptable": ["At $x=0$ the exponential is 1, so $y(0)=2$."]
+          "unacceptable": [
+            "At $x=0$ the exponential is 1, so $y(0)=2$."
+          ]
         }
       },
       {

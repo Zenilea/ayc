@@ -3,27 +3,27 @@
     "id": "calculus-bc-7.2-q01",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For real $x$, does $y=3e^{2x}$ satisfy the differential equation $y'=2y$ for every $x$?",
+    "stem": "Which of the following functions satisfies the differential equation $y'=2y$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "The candidate fails because its derivative is $3e^{2x}$.",
-        "rationale": "Not quite: This differentiates the outside coefficient but omits the factor 2 from the chain rule."
+        "text": "$y=2e^{x}$",
+        "rationale": "Not quite: Here $y'=2e^x$ but $2y=4e^x$; the coefficient 2 was matched to the equation instead of the exponent rate."
       },
       {
         "key": "B",
-        "text": "The candidate fails because its derivative is $6xe^{2x}$.",
-        "rationale": "Not quite: This applies the power rule to the exponent as if $e^{2x}$ were $x^2$; the chain rule gives $6e^{2x}$."
+        "text": "$y=e^{2x}+2$",
+        "rationale": "Not quite: Here $y'=2e^{2x}$ but $2y=2e^{2x}+4$, so the added constant breaks the equation."
       },
       {
         "key": "C",
-        "text": "The candidate works because both sides simplify to $6e^{2x}$.",
+        "text": "$y=3e^{2x}$",
         "rationale": "Correct: The chain rule gives $y'=6e^{2x}$, and $2y=6e^{2x}$ for every real $x$."
       },
       {
         "key": "D",
-        "text": "The candidate fails because $2y$ simplifies to $3e^{4x}$.",
-        "rationale": "Not quite: Multiplying by 2 doubles the coefficient to give $6e^{2x}$; the exponent $2x$ is unchanged."
+        "text": "$y=e^{x^2}$",
+        "rationale": "Not quite: Here $y'=2xe^{x^2}$ but $2y=2e^{x^2}$; the two sides agree only at $x=1$."
       }
     ],
     "answer": "C",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-7.2-q02",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A candidate $y=xe^x$ is proposed for the equation $y'=y+e^x$. Which statement correctly checks the candidate?",
+    "stem": "Which of the following functions satisfies the differential equation $y'=y+e^x$ for every real $x$?",
     "options": [
       {
         "key": "A",
-        "text": "It satisfies the equation, since the product rule gives $y'=e^x+xe^x=y+e^x$.",
+        "text": "$y=xe^{x}$",
         "rationale": "Correct: The product rule gives $y'=e^x+xe^x$, and $y+e^x=xe^x+e^x$, so the sides match for every real $x$."
       },
       {
         "key": "B",
-        "text": "It fails because $y'=e^x$, the product of the derivatives of the two factors.",
-        "rationale": "Not quite: This multiplies the derivatives of the two factors; the product rule adds two terms, giving $e^x+xe^x$."
+        "text": "$y=e^{2x}$",
+        "rationale": "Not quite: Here $y'=2e^{2x}$ but $y+e^x=e^{2x}+e^x$; these differ for every real $x$."
       },
       {
         "key": "C",
-        "text": "It fails because $y'=xe^x$, since the derivative of the factor $x$ was dropped.",
-        "rationale": "Not quite: This differentiates only $e^x$ and drops the term $e^x\\cdot 1$ from differentiating the factor $x$."
+        "text": "$y=e^{x}$",
+        "rationale": "Not quite: Here $y'=e^x$ but $y+e^x=2e^x$; the sides differ by $e^x$."
       },
       {
         "key": "D",
-        "text": "It fails because $y'=2xe^x$, since both product-rule terms were taken as $xe^x$.",
-        "rationale": "Not quite: This adds $xe^x$ to itself; the second product-rule term is $e^x\\cdot 1=e^x$, not $xe^x$."
+        "text": "$y=x^{2}e^{x}$",
+        "rationale": "Not quite: The product rule gives $y'=2xe^x+x^2e^x$ but $y+e^x=x^2e^x+e^x$; they agree only where $2x=1$."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A position model is $y=\\sin(x^2)$. Which of the following is $y'$?",
+    "stem": "A particle's position at time $x$ is $y=x\\sin(x^2)$. Which of the following is its velocity $y'$?",
     "options": [
       {
         "key": "A",
-        "text": "$y'=-2x\\sin(x^2)$",
-        "rationale": "Not quite: This differentiates cosine rather than the stated sine position."
+        "text": "$y'=\\sin(x^2)+2x\\cos(x^2)$",
+        "rationale": "Not quite: The chain rule gives the factor $2x$ from $x^2$, but the product rule's second term is $x\\cdot2x\\cos(x^2)$; the leading factor $x$ was dropped."
       },
       {
         "key": "B",
-        "text": "$y'=2x\\sin(x^2)$",
-        "rationale": "Not quite: This uses the derivative of $-\\cos(x^2)$; the derivative of sine is cosine."
+        "text": "$y'=\\sin(x^2)+x\\cos(x^2)$",
+        "rationale": "Not quite: This omits the chain-rule factor $2x$ from differentiating $x^2$ in the second term."
       },
       {
         "key": "C",
-        "text": "$y'=2x\\cos(x^2)$",
-        "rationale": "Correct: The derivative of sine is cosine, and the inner function $x^2$ contributes the factor $2x$."
+        "text": "$y'=\\sin(x^2)+2x^2\\cos(x^2)$",
+        "rationale": "Correct: The product rule gives $1\\cdot\\sin(x^2)+x\\cdot\\cos(x^2)\\cdot2x$."
       },
       {
         "key": "D",
-        "text": "$y'=\\cos(x^2)$",
-        "rationale": "Not quite: This omits the factor $2x$ that comes from differentiating the inner function $x^2$."
+        "text": "$y'=2x^2\\cos(x^2)$",
+        "rationale": "Not quite: This differentiates only $\\sin(x^2)$ and omits the product-rule term $1\\cdot\\sin(x^2)$."
       }
     ],
     "answer": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.2-q06",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "For $x>0$, does $y=x^3$ satisfy $y'=3y/x$ for every $x$?",
+    "stem": "Which of the following functions satisfies the differential equation $y'=3y/x$ for every $x>0$?",
     "options": [
       {
         "key": "A",
-        "text": "It fails because $y'=3x$.",
-        "rationale": "Not quite: The power rule gives $y'=3x^2$, not $3x$."
+        "text": "$y=x^{2}$",
+        "rationale": "Not quite: Here $y'=2x$ but $3y/x=3x$; the exponent was not matched to 3."
       },
       {
         "key": "B",
-        "text": "It works because $y'=3x^2$ and $3y/x=3x^2$.",
-        "rationale": "Correct: Since $y=x^3$, both sides simplify to $3x^2$ for $x>0$."
+        "text": "$y=x^{3}$",
+        "rationale": "Correct: Here $y'=3x^2$ and $3y/x=3x^2$ for $x>0$."
       },
       {
         "key": "C",
-        "text": "It fails because $3y/x=3x^3$.",
-        "rationale": "Not quite: Dividing $3x^3$ by $x$ lowers the power to $3x^2$."
+        "text": "$y=x^{3}+1$",
+        "rationale": "Not quite: Here $y'=3x^2$ but $3y/x=3x^2+3/x$; the added constant breaks the equation."
       },
       {
         "key": "D",
-        "text": "It fails because $y'=3x^2$ but $3y/x=3x$.",
-        "rationale": "Not quite: Dividing $3x^3$ by $x$ gives $3x^2$, not $3x$; the sides are equal."
+        "text": "$y=3x$",
+        "rationale": "Not quite: Here $y'=3$ but $3y/x=9$; the coefficient was matched instead of the exponent."
       }
     ],
     "answer": "B",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A family of models is proposed for $y'=2y-3$: $y=Ce^{2x}+3/2$. (a) Differentiate the family. (b) Simplify the right side. (c) If an experiment gives $y(0)=4$, find $C$. (d) Verify that the resulting model satisfies the differential equation.",
+    "stem": "A family of models is proposed for $y'=2y-3$: $y=Ce^{2x}+3/2$. (a) Show that every member of the family satisfies the differential equation. (b) If an experiment gives $y(0)=4$, find $C$. (c) A second experiment gives $y(0)=3/2$. Find the resulting model. (d) Compare the long-term behavior of the models in (b) and (c), and explain the difference.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Differentiates the candidate to obtain $y'=2Ce^{2x}$.",
         "scoringNotes": {
           "acceptable": [
-            "The chain rule multiplies the exponential term by its exponent rate 2, leaving the constant term derivative zero."
+            "The chain rule multiplies the exponential term by its exponent rate 2, and the constant term has derivative zero."
           ],
           "unacceptable": [
             "The derivative of $e^{2x}$ is $e^{2x}$, so $y'=Ce^{2x}$."
@@ -275,37 +275,41 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Simplifies the right side to $2y-3=2Ce^{2x}$.",
+        "criterion": "(a) Shows that $2y-3=2Ce^{2x}$, matching $y'$ for every $C$.",
         "scoringNotes": {
           "acceptable": [
-            "The constant terms $3$ and $-3$ cancel after substituting the candidate."
+            "Substituting gives $2Ce^{2x}+3-3=2Ce^{2x}$, which equals $y'$ for every value of $C$."
           ],
-          "unacceptable": [
-            "Substituting the function gives $2y-3=2Ce^{2x}+3$."
-          ]
+          "unacceptable": ["Substituting the function gives $2y-3=2Ce^{2x}+3$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Uses $y(0)=4$ to find $C=5/2$.",
+        "criterion": "(b) Uses $y(0)=4$ to find $C=5/2$.",
         "scoringNotes": {
-          "acceptable": [
-            "At zero, $C+3/2=4$ gives $C=5/2$."
-          ],
-          "unacceptable": [
-            "Since $y(0)=C+3/2=4$, I get $C=4+3/2=11/2$."
-          ]
+          "acceptable": ["At zero, $C+3/2=4$ gives $C=5/2$."],
+          "unacceptable": ["Since $y(0)=C+3/2=4$, I get $C=4+3/2=11/2$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Confirms with $C=5/2$ that $y'$ and $2y-3$ both equal $5e^{2x}$.",
+        "criterion": "(c) Uses $y(0)=3/2$ to find $C=0$, so the model is the constant function $y=3/2$.",
         "scoringNotes": {
           "acceptable": [
-            "With $C=5/2$, $y'=5e^{2x}$ and $2y-3=5e^{2x}$, so the two sides agree."
+            "At zero, $C+3/2=3/2$ gives $C=0$, so $y=3/2$ for all $x$."
+          ],
+          "unacceptable": ["At zero, $C=3/2$, so $y=\\frac32e^{2x}+\\frac32$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the model in (b) grows without bound while the model in (c) stays at the equilibrium $y=3/2$, because the term $Ce^{2x}$ vanishes only when $C=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The model from (b) has $\\frac52e^{2x}\\to\\infty$, so it moves away from $3/2$, while the model from (c) never changes."
           ],
           "unacceptable": [
-            "Since $y(0)=4$ matches the given value, the model is verified."
+            "Both models approach $y=3/2$ as $x$ increases, because the exponential term fades."
           ]
         }
       }
@@ -326,9 +330,7 @@
           "acceptable": [
             "The exponential term keeps its form, the linear term contributes $-1$, and the constant contributes zero."
           ],
-          "unacceptable": [
-            "Differentiating $-x-1$ gives $-x$, so $y'=Ce^x-x$."
-          ]
+          "unacceptable": ["Differentiating $-x-1$ gives $-x$, so $y'=Ce^x-x$."]
         }
       },
       {
@@ -338,9 +340,7 @@
           "acceptable": [
             "The input term cancels the candidate's $-x$ term, leaving $Ce^x-1$."
           ],
-          "unacceptable": [
-            "Adding the terms gives $x+y=Ce^x-2x-1$."
-          ]
+          "unacceptable": ["Adding the terms gives $x+y=Ce^x-2x-1$."]
         }
       },
       {
@@ -359,9 +359,7 @@
         "points": 1,
         "criterion": "(d) Uses $y(0)=1$ to find $C=2$.",
         "scoringNotes": {
-          "acceptable": [
-            "At $x=0$, $C-0-1=1$, so $C=2$."
-          ],
+          "acceptable": ["At $x=0$, $C-0-1=1$, so $C=2$."],
           "unacceptable": [
             "Since $y(0)=C+1$, setting it equal to 1 gives $C=0$."
           ]

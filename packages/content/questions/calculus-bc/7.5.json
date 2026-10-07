@@ -81,8 +81,8 @@
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Not quite: Averaging the slopes 0 and 2 gives 1, and applying that average over a single width-1 step gives $3+1(1)=4$; two Euler steps use the slopes 0 and 2 separately and give 5."
+        "text": "$9$",
+        "rationale": "Not quite: Evaluating each slope at the right endpoint of its step uses 2 and 4, so the estimate is $3+1(2)+1(4)=9$; forward Euler uses the left endpoints $x=0$ and $x=1$, giving 5."
       },
       {
         "key": "D",
@@ -324,7 +324,7 @@
         "criterion": "(a) Writes the recurrence $y_{n+1}=y_n+\\frac13(y_n-x_n^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "Each step adds the step width times the slope: $y_{n+1}=y_n+(y_n-x_n^2)/3$."
+            "Starting from $y_0=1$, the first update is $y_1=1+\\frac13(1-0)=\\frac43$, so each new value is the old value plus one-third of the slope."
           ],
           "unacceptable": [
             "The recurrence is $y_{n+1}=y_n+(y_n-x_n^2)$, adding the slope directly."
@@ -360,7 +360,7 @@
         "criterion": "(c) Explains that finite tangent-line steps introduce discretization error.",
         "scoringNotes": {
           "acceptable": [
-            "Each straight Euler segment follows a tangent for a finite interval, so it need not lie on the exact curved solution."
+            "The slope $y-x^2$ keeps changing as $x$ and $y$ change, but each Euler step holds the slope from the start of the step fixed, so the line drifts away from the true curve."
           ],
           "unacceptable": [
             "The estimate is approximate only because $176/81$ is rounded to $2.173$."
@@ -375,7 +375,7 @@
     "id": "calculus-bc-7.5-q12",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "A differential-equation model starts at $y(0)=1$ and has rate $y'=t^2+0.5y$. What value do eight forward Euler steps of width 0.1 give for $y(0.8)$?",
+    "stem": "A differential-equation model starts at $y(0)=1$ and has rate $y'=t^2+0.5y$. Which of the following is the approximation of $y(0.8)$ from eight forward Euler steps of equal width?",
     "options": [
       {
         "key": "A",
@@ -408,7 +408,7 @@
     "id": "calculus-bc-7.5-q13",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For the differential equation $y'=\\sin t+0.2y^2$ with initial value $y(0)=1$, what value do eight forward Euler steps of width 0.15 give for $y(1.2)$?",
+    "stem": "For a differential equation with rate $y'=\\sin t+0.2y^2$ and initial value $y(0)=1$, which of the following is the approximation of $y(1.2)$ from eight forward Euler steps of equal width?",
     "options": [
       {
         "key": "A",

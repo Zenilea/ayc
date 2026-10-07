@@ -195,12 +195,12 @@
     "id": "calculus-bc-6.1-q07",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A machine has 10 units in storage at $t=0$. Its output rate, in units per hour, is $3$ on $[0,2]$, $-2$ on $(2,5]$, and $1$ on $(5,6]$. How many units are in storage at $t=6$?",
+    "stem": "A storage bin holds 10 units at $t=0$. The net rate of change of the amount in the bin, in units per hour, is $3$ on $[0,2]$, $-2$ on $(2,5]$, and $1$ on $(5,6]$. How many units are in the bin at $t=6$?",
     "options": [
       {
         "key": "A",
         "text": "$9$ units",
-        "rationale": "Not quite: This subtracts the 1 unit gained in the last hour, $10-1=9$, which reverses the sign of the net change."
+        "rationale": "Not quite: This subtracts the net change, $10-1=9$, instead of adding it to the starting amount."
       },
       {
         "key": "B",
@@ -549,27 +549,27 @@
     "id": "calculus-bc-6.1-q18",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Hatchery staff recorded the rates in the table at equally spaced times. A trapezoidal sum with the four subintervals of the table is used to estimate the net change in the population, added minus removed, over the 1.8-day window. What is the estimate, in thousands of fish?",
+    "stem": "Hatchery staff recorded the addition and removal rates in the list at equally spaced times. A trapezoidal sum with the four subintervals of the list estimates the net change, added minus removed, over the 1.8-day window. What is the estimated population at $t=1.8$, in thousands of fish?",
     "options": [
       {
         "key": "A",
-        "text": "$4.951$ thousand fish",
-        "rationale": "Not quite: This is the right-endpoint sum, $0.45(2.937+2.866+3.047+2.152)=4.951$, not the trapezoidal estimate."
+        "text": "$40.951$ thousand fish",
+        "rationale": "Not quite: This adds the right-endpoint sum, $0.45(2.937+2.866+3.047+2.152)=4.951$, to the initial 36.0 instead of using the trapezoidal sum."
       },
       {
         "key": "B",
-        "text": "$5.155$ thousand fish",
-        "rationale": "Not quite: This is the left-endpoint sum, $0.45(2.606+2.937+2.866+3.047)=5.155$, not the trapezoidal estimate."
+        "text": "$41.155$ thousand fish",
+        "rationale": "Not quite: This adds the left-endpoint sum, $0.45(2.606+2.937+2.866+3.047)=5.155$, to the initial 36.0 instead of using the trapezoidal sum."
       },
       {
         "key": "C",
-        "text": "$2.807$ thousand fish",
-        "rationale": "Not quite: This divides the trapezoidal estimate $5.053$ by $1.8$ days, giving an average rate instead of a net change."
+        "text": "$38.807$ thousand fish",
+        "rationale": "Not quite: This adds the average net rate, $5.053/1.8\\approx2.807$, to 36.0 instead of adding the net change."
       },
       {
         "key": "D",
-        "text": "$5.053$ thousand fish",
-        "rationale": "Correct: The net rates are $2.606, 2.937, 2.866, 3.047, 2.152$, so the sum is $\\frac{0.45}{2}[2.606+2(2.937+2.866+3.047)+2.152]=5.053$."
+        "text": "$41.053$ thousand fish",
+        "rationale": "Correct: The net rates are $2.606, 2.937, 2.866, 3.047, 2.152$, so the net change is $\\frac{0.45}{2}[2.606+2(2.937+2.866+3.047)+2.152]=5.053$ and the population is $36.0+5.053=41.053$."
       }
     ],
     "answer": "D",

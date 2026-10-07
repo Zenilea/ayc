@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.4-q07",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "What is the derivative of $g(x)=\\int_0^x te^t\\,dt$?",
+    "stem": "Let $g(x)=\\int_0^{x^2}te^t\\,dt$. What is $g'(x)$?",
     "options": [
       {
         "key": "A",
-        "text": "$xe^x$",
-        "rationale": "Correct: The Fundamental Theorem of Calculus gives $g'(x)=xe^x$."
+        "text": "$2x^3e^{x^2}$",
+        "rationale": "Correct: By the Fundamental Theorem with the chain rule, $g'(x)=x^2e^{x^2}\\cdot2x=2x^3e^{x^2}$."
       },
       {
         "key": "B",
-        "text": "$e^x+xe^x$",
-        "rationale": "Not quite: This differentiates the integrand $te^t$ with the product rule instead of evaluating it at $x$."
+        "text": "$x^2e^{x^2}$",
+        "rationale": "Not quite: This evaluates the integrand at the upper limit but omits the chain-rule factor $2x$."
       },
       {
         "key": "C",
-        "text": "$xe^x-e^x$",
-        "rationale": "Not quite: This is an antiderivative of $te^t$ found by parts, so it is $g$ up to a constant rather than $g'$."
+        "text": "$(1+x^2)e^{x^2}$",
+        "rationale": "Not quite: This differentiates the integrand $te^t$ with the product rule and substitutes $t=x^2$, instead of evaluating the integrand at the upper limit."
       },
       {
         "key": "D",
-        "text": "$-xe^x$",
-        "rationale": "Not quite: A variable upper endpoint contributes no negative sign."
+        "text": "$(x^2-1)e^{x^2}$",
+        "rationale": "Not quite: This is an antiderivative of $te^t$ evaluated at $x^2$, which is $g$ up to a constant, not $g'$."
       }
     ],
     "answer": "A",

@@ -259,35 +259,23 @@
     "id": "calculus-bc-6.8-q09",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "A rate is $f(x)=6x^5-4x^3+2/x$ for $x>0$. Find the function $F$ with $F'(x)=f(x)$ and $F(1)=4$. (a) Integrate the polynomial terms. (b) Integrate the reciprocal term and combine the terms with a constant of integration. (c) Use $F(1)=4$ to find the constant. (d) Verify the result by differentiation.",
+    "stem": "The depth of a reservoir, in meters, changes at the rate $f(x)=6x^5-4x^3+\\frac2x$ meters per day for $x>0$, where $x$ is measured in days, and $F(1)=4$ with $F'(x)=f(x)$. (a) Find a general antiderivative of $f$. (b) Find $F(x)$. (c) Find the depth at $x=e$. (d) Justify that the depth at $x=e$ is greater than the depth at $x=1$ using the rate.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $x^6-x^4$ for the polynomial terms.",
+        "criterion": "(a) Finds $x^6-x^4+2\\ln x+C$ for $x>0$.",
         "scoringNotes": {
           "acceptable": [
-            "The power rule gives $x^6-x^4$ for the first two terms."
+            "The power rule gives $x^6-x^4$ and the reciprocal term gives $2\\ln x$, so the antiderivative is $x^6-x^4+2\\ln x+C$."
           ],
           "unacceptable": [
-            "$6x^6-4x^4$ is an antiderivative of $6x^5-4x^3$."
+            "$6x^6-4x^4+2\\ln x+C$, applying the power rule to the exponent only."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Adds $2\\ln x$ to obtain $F(x)=x^6-x^4+2\\ln x+C$ for $x>0$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Since $\\frac{d}{dx}(2\\ln x)=2/x$, the reciprocal term contributes $2\\ln x$."
-          ],
-          "unacceptable": [
-            "The antiderivative is $x^6-x^4+C$ with no logarithm term."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Uses $F(1)=1-1+2\\ln1+C=4$ to find $C=4$ and $F(x)=x^6-x^4+2\\ln x+4$.",
+        "criterion": "(b) Uses $F(1)=4$ to find $C=4$ and $F(x)=x^6-x^4+2\\ln x+4$.",
         "scoringNotes": {
           "acceptable": [
             "Because $1^6-1^4=0$ and $\\ln1=0$, $F(1)=C$, so $C=4$."
@@ -299,13 +287,25 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Differentiates $F(x)=x^6-x^4+2\\ln x+4$ to recover $6x^5-4x^3+2/x$.",
+        "criterion": "(c) Evaluates $F(e)=e^6-e^4+2+4=e^6-e^4+6$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating gives $6x^5-4x^3+2/x+0$, matching the given rate."
+            "Since $\\ln e=1$, the depth is $F(e)=e^6-e^4+2+4=e^6-e^4+6$."
           ],
           "unacceptable": [
-            "Differentiating $2\\ln x$ gives $2/x^2$, so the reciprocal term has not been recovered."
+            "$F(e)=e^6-e^4+2e+4$, treating $\\ln e$ as $e$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Shows $f(x)>0$ on $[1,e]$ (for $x\\ge1$, $6x^5>4x^3$ and $2/x>0$), so $F$ is increasing and $F(e)>F(1)=4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "On $[1,e]$, $6x^5>4x^3$ and $2/x>0$, so $f>0$ and $F$ increases from $F(1)=4$ to $F(e)$."
+          ],
+          "unacceptable": [
+            "$F(e)$ is larger because $e^6$ is a big number."
           ]
         }
       }
@@ -375,53 +375,29 @@
     "id": "calculus-bc-6.8-q12",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 |\n\nAssume the rates vary linearly between listed times. (a) Find the net rate at each listed time. (b) Find the exact volume change over three minutes. (c) Find the final volume and average net rate. (d) Explain why the tank reaches 70 liters during this interval.",
+    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 |\n\nAssume the rates vary linearly between listed times. (a) Find the net rate at each listed time. (b) Find the exact volume change over three minutes. (c) Find the final volume and average net rate. (d) Explain why the tank reaches 70 liters during this interval. (e) Explain why the tank reaches 70 liters at only one time in this interval.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds the net rate at $t=0$ as 4 L/min.",
+        "criterion": "(a) Finds net rates $I-O$ of 4, 4, 5, 3 L/min at $t=0,1,2,3$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, inflow 5 minus outflow 1 gives 4 L/min."
+            "The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."
           ],
           "unacceptable": [
-            "Adds the rates: $5+1=6$ L/min."
+            "Adds the rates instead, getting 6, 8, 9, 9 L/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Finds the net rate at $t=1$ as 4 L/min.",
+        "criterion": "(b) Sets up trapezoids on each minute using the linear net rate, such as $\\frac{4+5}{2}(1)=4.5$.",
         "scoringNotes": {
           "acceptable": [
-            "At one minute, the difference is $6-2=4$ L/min."
+            "Each minute is a trapezoid with the average of its two net rates, giving 4, 4.5, 4."
           ],
           "unacceptable": [
-            "Adds the rates: $6+2=8$ L/min."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(a) Finds the net rate at $t=2$ as 5 L/min.",
-        "scoringNotes": {
-          "acceptable": [
-            "At two minutes, inflow exceeds outflow by $7-2=5$ L/min."
-          ],
-          "unacceptable": [
-            "Adds the rates: $7+2=9$ L/min."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(a) Finds the net rate at $t=3$ as 3 L/min.",
-        "scoringNotes": {
-          "acceptable": [
-            "At three minutes, the difference is $6-3=3$ L/min."
-          ],
-          "unacceptable": [
-            "Adds the rates: $6+3=9$ L/min."
+            "Uses only the left net rates, $4+4+5$."
           ]
         }
       },
@@ -463,10 +439,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) States that the accumulated amount is continuous and its endpoints are 60 L and 72.5 L, which straddle 70 L.",
+        "criterion": "(d) States that the volume is continuous and its endpoint values 60 L and 72.5 L straddle 70 L.",
         "scoringNotes": {
           "acceptable": [
-            "Linear rates give a continuous volume curve from 60 L to 72.5 L, with 70 L between those amounts."
+            "Linear rates give a continuous volume from 60 L to 72.5 L, with 70 L between those amounts."
           ],
           "unacceptable": [
             "The tank ends at 72.5 L, which is above 70 L, so it must reach 70 L."
@@ -482,6 +458,30 @@
           ],
           "unacceptable": [
             "The average net rate is positive, so the volume must pass through 70 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(e) Shows the net rate is positive throughout, since it varies linearly between listed values that are all at least 3 L/min.",
+        "scoringNotes": {
+          "acceptable": [
+            "The net rate is linear between 4, 4, 5 and 3, so it never drops below 3 L/min and stays positive."
+          ],
+          "unacceptable": [
+            "The net rate is positive at the listed times, so it is positive at every time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(e) Concludes the volume is strictly increasing, so it equals 70 L at exactly one time.",
+        "scoringNotes": {
+          "acceptable": [
+            "A positive rate means the volume only increases, so it passes 70 L once."
+          ],
+          "unacceptable": [
+            "The volume crosses 70 L once because it ends above 70 L."
           ]
         }
       }

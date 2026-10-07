@@ -67,27 +67,27 @@
     "id": "calculus-bc-7.9-q03",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "At a fish farm, growth follows $dP/dt=0.5P(1-P/600)$, where $P$ is the number of fish and $t$ is in months. What is the growth rate when the population is 300 fish?",
+    "stem": "At a fish farm, growth follows $dP/dt=0.5P(1-P/600)$, where $P$ is the number of fish and $t$ is in months. What is the greatest rate at which the population can grow?",
     "options": [
       {
         "key": "A",
         "text": "$150$ fish per month",
-        "rationale": "Not quite: $0.5(300)=150$ omits the factor $1-300/600=0.5$."
+        "rationale": "Not quite: $0.5(300)=150$ drops the factor $1-P/600$, which equals $0.5$ at the population that gives the greatest rate."
       },
       {
         "key": "B",
-        "text": "$37.5$ fish per month",
-        "rationale": "Not quite: Including the factor $1-P/600=0.5$ twice gives $0.5(300)(0.5)(0.5)=37.5$; it appears only once."
+        "text": "$300$ fish per month",
+        "rationale": "Not quite: $0.5(600)=300$ ignores the factor $1-P/600$ and treats the capacity as the population."
       },
       {
         "key": "C",
         "text": "$0$ fish per month",
-        "rationale": "Not quite: The rate is zero at capacity $P=600$, but at $P=300$ the factor $1-300/600=0.5$ is not zero."
+        "rationale": "Not quite: The rate is zero at capacity $P=600$, which is the smallest growth, not the greatest."
       },
       {
         "key": "D",
         "text": "$75$ fish per month",
-        "rationale": "Correct: $0.5(300)(1-300/600)=0.5(300)(0.5)=75$ fish per month."
+        "rationale": "Correct: The rate is largest at $P=300$, half of capacity, where $0.5(300)(1-300/600)=0.5(300)(0.5)=75$ fish per month."
       }
     ],
     "answer": "D",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "The population is not increasing because it has not reached the point of maximum growth, $P=K/2$.",
-        "rationale": "Not quite: The rate is largest at $P=K/2$, but it is already positive at $P=120$ because both $P$ and $1-P/K$ are positive."
+        "text": "The population is constant because it has not yet reached the point of maximum growth, $P=K/2$.",
+        "rationale": "Not quite: The rate is largest at $P=K/2$, but it is already positive at $P=120$ because both $P$ and $1-P/K$ are positive, so the population is not constant."
       }
     ],
     "answer": "B",
@@ -167,18 +167,18 @@
     "options": [
       {
         "key": "A",
-        "text": "It decreases toward zero because the population is below capacity.",
-        "rationale": "Not quite: For $0<P<K$, the rate is positive, so the population moves away from zero."
+        "text": "It decreases toward zero because the rate is negative while the population is below capacity.",
+        "rationale": "Not quite: For $0<P<K$ the rate is positive, not negative, so the population moves away from zero."
       },
       {
         "key": "B",
-        "text": "It increases without bound because the rate is positive at $P=K/4$.",
-        "rationale": "Not quite: The rate is positive at $K/4$, but as $P$ approaches $K$ the factor $1-P/K$ approaches zero and prevents unbounded increase."
+        "text": "It increases without bound because the rate is positive and the population has no limiting value.",
+        "rationale": "Not quite: The rate is positive at $K/4$, but as $P$ approaches $K$ the factor $1-P/K$ approaches zero, so the population is limited by $K$."
       },
       {
         "key": "C",
-        "text": "It stays near $K/4$ because the rate is proportional to the population.",
-        "rationale": "Not quite: The positive capacity factor gives a positive rate at $K/4$, so the amount changes."
+        "text": "It stays near $K/4$ because the rate is proportional to the population and starts small.",
+        "rationale": "Not quite: The positive capacity factor gives a positive rate at $K/4$, so the amount changes rather than staying near $K/4$."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "(a) Gives equilibrium populations $P=0$ and $P=1200$ fish.",
         "scoringNotes": {
           "acceptable": [
-            "Setting each population factor equal to zero gives zero fish or the 1200-fish capacity."
+            "The rate is zero when $P=0$, with no fish, and when $1-P/1200=0$, which is a full habitat of 1200 fish."
           ],
           "unacceptable": [
-            "The capacity gives one steady level, and the small coefficient $0.25$ gives the other."
+            "Setting $dP/dt=0$ gives only $P=0$, because the factor $1-P/1200$ cannot vanish."
           ]
         }
       },
@@ -350,7 +350,9 @@
           "acceptable": [
             "For a positive start below capacity, P rises toward 20000 as the remaining-capacity factor approaches zero."
           ],
-          "unacceptable": ["The population grows exponentially without bound."]
+          "unacceptable": [
+            "The population grows exponentially without bound."
+          ]
         }
       }
     ],

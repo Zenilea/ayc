@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.3-q02",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A sensor records a rate on $[0,4]$. The interval is partitioned into $n=8$ equal panels. What is the width of each panel, and what is the $i$th right-endpoint sample point $t_i$?",
+    "stem": "A sensor records a rate $r(t)$, in units per minute, on $[0,4]$. A right Riemann sum with $n=8$ equal subintervals is used to approximate the total accumulation. Which of the following expressions is that sum?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac12$ and $t_i=\\frac{i}{2}$",
-        "rationale": "Correct: Eight equal panels have width $\\frac48=\\frac12$, and the right endpoints are $0+i\\cdot\\frac12$."
+        "text": "$\\frac12\\sum_{i=1}^{8}r\\left(\\frac{i}{2}\\right)$",
+        "rationale": "Correct: The width is $\\frac48=\\frac12$ and the right endpoints are $t_i=\\frac{i}{2}$ for $i=1,\\dots,8$."
       },
       {
         "key": "B",
-        "text": "$\\frac12$ and $t_i=\\frac{i-1}{2}$",
-        "rationale": "Not quite: The width is correct, but $\\frac{i-1}{2}$ is the left endpoint of the $i$th panel."
+        "text": "$\\frac12\\sum_{i=0}^{7}r\\left(\\frac{i}{2}\\right)$",
+        "rationale": "Not quite: Starting at $i=0$ samples the left endpoints $0,\\frac12,\\dots,\\frac72$."
       },
       {
         "key": "C",
-        "text": "$2$ and $t_i=2i$",
-        "rationale": "Not quite: This inverts the ratio, using $\\frac84=2$ for the width, which puts samples beyond $t=4$."
+        "text": "$\\frac12\\sum_{i=1}^{8}r(i)$",
+        "rationale": "Not quite: The sample points are $i$ rather than $\\frac{i}{2}$, so they run past $t=4$."
       },
       {
         "key": "D",
-        "text": "$\\frac12$ and $t_i=\\frac{i+1}{2}$",
-        "rationale": "Not quite: The width is correct, but $\\frac{i+1}{2}$ shifts every sample one panel to the right of the $i$th right endpoint."
+        "text": "$\\frac12\\sum_{i=1}^{8}r\\left(\\frac{i}{2}-\\frac14\\right)$",
+        "rationale": "Not quite: Subtracting $\\frac14$ moves each sample to the midpoint of its panel."
       }
     ],
     "answer": "A",

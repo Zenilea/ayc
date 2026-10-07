@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$P'=0.04t$",
-        "rationale": "Not quite: At $t=0$ this gives $P'=0$ for every population size, because time replaces the current population."
+        "text": "$P'=0.04$",
+        "rationale": "Not quite: This reads 4% as a fixed rate of 0.04 cells per hour; the rate must scale with the current population $P$."
       },
       {
         "key": "B",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "$P'=P/0.04$",
-        "rationale": "Not quite: Dividing by 0.04 would make the rate 25 times the population; proportional growth multiplies by 0.04."
+        "text": "$P'=1.04P$",
+        "rationale": "Not quite: The factor $1.04$ is the one-hour growth multiplier for $P$, not the rate; the rate of change is 4% of $P$, which is $0.04P$."
       }
     ],
     "answer": "B",
@@ -323,7 +323,7 @@
     "id": "calculus-bc-7.1-q10",
     "topicId": "7.1",
     "kind": "frq",
-    "stem": "A drone at position $s$ moves with velocity proportional to its displacement from a beacon at $s=10$, with constant $k>0$. (a) Write a differential equation for the drone's velocity $s'$. (b) Write the drone's acceleration $s''$ in terms of $s'$. (c) What is the velocity when $s=10$?",
+    "stem": "A drone at position $s$ moves with velocity proportional to its displacement from a beacon at $s=10$, with constant $k>0$. (a) Write a differential equation for the drone's velocity $s'$. (b) Write the drone's acceleration $s''$ in terms of $s'$. (c) The drone's velocity is $3$ when $s=12$. Find $k$. (d) Use $s'$ and $s''$ to explain whether the drone's speed increases or decreases while $s>10$.",
     "rubric": [
       {
         "points": 1,
@@ -342,17 +342,29 @@
         "criterion": "(b) Differentiates the velocity model to obtain acceleration $s''=ks'$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $s'=k(s-10)$ in time gives $s''=ks'$, since k is constant."
+            "Differentiating $s'=k(s-10)$ in time gives $s''=ks'$, since $k$ is constant."
           ],
           "unacceptable": ["The acceleration is $s''=k$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the velocity at $s=10$ as $s'=0$.",
+        "criterion": "(c) Substitutes $s=12$ and $s'=3$ to find $k=3/2$.",
         "scoringNotes": {
-          "acceptable": ["Substituting $s=10$ gives $s'=k(10-10)=0$."],
-          "unacceptable": ["At $s=10$, the velocity is $k$."]
+          "acceptable": ["Then $3=k(12-10)=2k$, so $k=3/2$."],
+          "unacceptable": ["Then $3=k(12)$, so $k=1/4$."]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes the speed increases, because for $s>10$ both $s'>0$ and $s''=ks'>0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "For $s>10$ the velocity is positive and the acceleration has the same sign, so the drone speeds up as it moves away from the beacon."
+          ],
+          "unacceptable": [
+            "The drone moves toward the beacon while $s>10$, so it slows down."
+          ]
         }
       }
     ],

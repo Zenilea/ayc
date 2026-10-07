@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.4-q04",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "For the autonomous field $y'=y+2$, which statement describes the segments along the lines $y=-3$, $y=-2$, and $y=0$?",
+    "stem": "A solution of $y'=y+2$ satisfies $y(0)=-3$. Which of the following statements about the solution for $x>0$ is true?",
     "options": [
       {
         "key": "A",
-        "text": "They fall at $y=-3$, are horizontal at $y=-2$, and rise at $y=0$.",
-        "rationale": "Correct: The slopes are $-3+2=-1$, $-2+2=0$, and $0+2=2$."
+        "text": "The solution decreases and moves away from the line $y=-2$.",
+        "rationale": "Correct: At $y=-3$ the slope is $-3+2=-1$, and as $y$ falls the slope becomes more negative, so the solution leaves $y=-2$."
       },
       {
         "key": "B",
-        "text": "They rise at $y=-3$, are horizontal at $y=-2$, and rise at $y=0$.",
-        "rationale": "Not quite: At $y=-3$, the slope is $-3+2=-1$; getting a rising segment comes from dropping the negative sign."
+        "text": "The solution increases and approaches the line $y=-2$.",
+        "rationale": "Not quite: The slope at $y=-3$ is $-3+2=-1$, which is negative, so the solution cannot increase."
       },
       {
         "key": "C",
-        "text": "They fall at $y=-3$ and $y=-2$, and are horizontal at $y=0$.",
-        "rationale": "Not quite: This uses $y'=y$ and ignores the constant 2; the slopes are $-1$, $0$, $2$."
+        "text": "The solution decreases and approaches the line $y=-2$.",
+        "rationale": "Not quite: Falling from $y=-3$ moves the solution farther below $y=-2$; the slope $y+2$ grows more negative there."
       },
       {
         "key": "D",
-        "text": "They fall at $y=-3$ and $y=-2$, and rise at $y=0$.",
-        "rationale": "Not quite: At $y=-2$ the slope is $-2+2=0$, so the segments there are horizontal, not falling."
+        "text": "The solution increases and moves away from the line $y=-2$.",
+        "rationale": "Not quite: The slope at $y=-3$ is $-3+2=-1$, so the solution starts decreasing, not increasing."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.4-q07",
     "topicId": "7.4",
     "kind": "mcq",
-    "stem": "A solution is below the equilibrium level 1, at $y=0.5$, for the equation $y'=y-1$. What is its initial direction?",
+    "stem": "A solution of $y'=y-1$ passes through the point $(0,0.5)$. Which of the following statements about the graph of the solution near that point is true?",
     "options": [
       {
         "key": "A",
-        "text": "Downward, with slope $-0.5$.",
-        "rationale": "Correct: The slope is $0.5-1=-0.5$."
+        "text": "Decreasing and concave down",
+        "rationale": "Correct: $y'=0.5-1=-0.5<0$, and $y''=y'=-0.5<0$."
       },
       {
         "key": "B",
-        "text": "Upward, with slope $0.5$.",
-        "rationale": "Not quite: Reversing the subtraction gives $1-0.5=0.5$; the equation uses $y-1$, which is negative."
+        "text": "Decreasing and concave up",
+        "rationale": "Not quite: Differentiating $y'=y-1$ gives $y''=y'$, which is $-0.5$ here, not the positive constant 1."
       },
       {
         "key": "C",
-        "text": "Horizontal, with slope $0$.",
-        "rationale": "Not quite: The slope is zero only at the equilibrium $y=1$; at $y=0.5$ it is $-0.5$."
+        "text": "Increasing and concave down",
+        "rationale": "Not quite: The slope $0.5-1=-0.5$ is negative, so the graph is decreasing."
       },
       {
         "key": "D",
-        "text": "Downward, with slope $-1$.",
-        "rationale": "Not quite: Setting $y=0$ would give slope $-1$; at the stated value, $0.5-1=-0.5$."
+        "text": "Increasing and concave up",
+        "rationale": "Not quite: The slope is $0.5-1=-0.5$ and $y''=y'=-0.5$, so both signs are reversed."
       }
     ],
     "answer": "A",
@@ -265,12 +265,8 @@
         "points": 1,
         "criterion": "(a) Evaluates the initial slope as $y\\prime(0)=2-5=-3$.",
         "scoringNotes": {
-          "acceptable": [
-            "At $y=5$, the equation gives $y\\prime=2-5=-3$."
-          ],
-          "unacceptable": [
-            "$2-5=-2$ is the initial slope."
-          ]
+          "acceptable": ["At $y=5$, the equation gives $y\\prime=2-5=-3$."],
+          "unacceptable": ["$2-5=-2$ is the initial slope."]
         }
       },
       {
@@ -280,9 +276,7 @@
           "acceptable": [
             "Above 2, $2-y$ is negative; below 2, it is positive, so motion points toward the level 2."
           ],
-          "unacceptable": [
-            "The slope is negative whenever $y<2$."
-          ]
+          "unacceptable": ["The slope is negative whenever $y<2$."]
         }
       },
       {
@@ -292,9 +286,7 @@
           "acceptable": [
             "The constant solution is $y=2$, and signs on both sides direct nearby solutions toward it."
           ],
-          "unacceptable": [
-            "$y=3$ is an equilibrium."
-          ]
+          "unacceptable": ["$y=3$ is an equilibrium."]
         }
       }
     ],
@@ -323,11 +315,9 @@
         "points": 1,
         "criterion": "(b) Identifies $y=-1$ and $y=1$ as equilibrium levels.",
         "scoringNotes": {
-          "acceptable": [
-            "$(y-1)(y+1)=0$ has roots $y=\\pm1$."
-          ],
+          "acceptable": ["$(y-1)(y+1)=0$ has roots $y=\\pm1$."],
           "unacceptable": [
-            "The equilibrium levels are $y=0$ and $y=1$, from confusing the roots with the factors."
+            "The only equilibrium level is $y=1$, because I took the positive root of $y^2=1$."
           ]
         }
       },
@@ -336,11 +326,9 @@
         "criterion": "(c) Gives positive slopes outside $[-1,1]$ and negative slopes between the equilibria.",
         "scoringNotes": {
           "acceptable": [
-            "Outside the two roots, the factors have matching signs; between them their product is negative."
+            "At $y=2$ and $y=-2$ the slope is $3>0$, while at $y=0$ it is $-1<0$, so slopes are positive outside $[-1,1]$ and negative between $-1$ and $1$."
           ],
-          "unacceptable": [
-            "Slopes are negative for $y<-1$ and $y>1$."
-          ]
+          "unacceptable": ["Slopes are negative for $y<-1$ and $y>1$."]
         }
       }
     ],
