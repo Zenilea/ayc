@@ -259,44 +259,44 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "A chemical sensor response is $f(x)=x^3-3x$ on $[-2,2]$. (a) State the absolute maximum value. (b) Give all inputs where it occurs. (c) State the absolute minimum value. (d) Give all inputs where it occurs. (e) Explain why comparing the endpoint and critical-input values suffices.",
+    "stem": "Consider $f(x)=x^3-3x$ on $[-2,2]$. (a) Find the critical inputs. (b) State the absolute maximum value and all inputs where it occurs. (c) State the absolute minimum value. (d) Give all inputs where it occurs. (e) Explain why comparing the endpoint and critical-input values suffices.",
     "rubric": [
       {
         "part": "a",
         "points": 1,
-        "criterion": "States that the absolute maximum value is 2.",
+        "criterion": "Finds the critical inputs by solving $f'(x)=3x^2-3=0$ to obtain $x=-1$ and $x=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The candidate values are $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$; the greatest is $2$."
+            "Differentiating gives $f'(x)=3x^2-3=3(x-1)(x+1)$. Setting this equal to zero gives $x=-1$ and $x=1$."
           ],
           "unacceptable": [
-            "The absolute maximum response is reported as $x=2$."
+            "Setting $f(x)=0$ gives $x=0$ and $x=\\pm\\sqrt{3}$ as the critical inputs."
           ]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "Identifies $x=-1$ and $x=2$ as all inputs where the absolute maximum occurs.",
+        "criterion": "Identifies the absolute maximum value as $2$, occurring at $x=-1$ and $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The value 2 occurs at inputs -1 and 2."
+            "Evaluating the endpoints and critical inputs gives $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$; the maximum is $2$ at $x=-1$ and $x=2$."
           ],
           "unacceptable": [
-            "The highest response is placed at the two critical inputs, $x=-1$ and $x=1$."
+            "The maximum occurs at $x=-1$ and $x=1$ after checking only the critical inputs."
           ]
         }
       },
       {
         "part": "c",
         "points": 1,
-        "criterion": "States that the absolute minimum value is -2.",
+        "criterion": "States that the absolute minimum value is $-2$.",
         "scoringNotes": {
           "acceptable": [
-            "The candidate values are $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$; the least is $-2$."
+            "Comparing $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$ gives the least value, $-2$."
           ],
           "unacceptable": [
-            "At the low point, $f'(1)=0$, so the sensor reading is reported as 0."
+            "Using $f'(1)=0$ as the sensor response gives a minimum value of 0."
           ]
         }
       },
@@ -306,10 +306,10 @@
         "criterion": "Identifies $x=-2$ and $x=1$ as all inputs where the absolute minimum occurs.",
         "scoringNotes": {
           "acceptable": [
-            "The value -2 occurs at inputs -2 and 1."
+            "Evaluating gives $f(-2)=-2$ and $f(1)=-2$, while $f(-1)=f(2)=2$; the minimum occurs at $x=-2$ and $x=1$."
           ],
           "unacceptable": [
-            "The minimum is reported at $x=1$ after comparing the interior critical inputs, with the endpoint $x=-2$ omitted."
+            "The minimum occurs at $x=1$ after comparing the two critical inputs."
           ]
         }
       },
@@ -319,10 +319,10 @@
         "criterion": "Explains that continuity on the closed interval ensures extrema occur, and any interior extremum must be at a critical input.",
         "scoringNotes": {
           "acceptable": [
-            "The Extreme Value Theorem ensures extrema exist, and any interior extremum occurs at a critical input, so the endpoints and listed critical inputs suffice."
+            "Because $f$ is continuous on $[-2,2]$, the Extreme Value Theorem ensures absolute extrema exist; interior extrema occur at critical inputs, so compare those values with both endpoints."
           ],
           "unacceptable": [
-            "Only the critical inputs need checking because an endpoint cannot be an absolute extremum."
+            "The endpoints do not need checking; the critical inputs determine the absolute extrema."
           ]
         }
       }
