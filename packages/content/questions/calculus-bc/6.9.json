@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$\\sin(3x)+C$",
-        "rationale": "Not quite: The chain rule contributes a factor 3: $d(\\sin 3x)/dx=3\\cos 3x$, so this primitive is three times too large."
+        "rationale": "Not quite: Since $d(\\sin 3x)/dx=3\\cos 3x$, this primitive is three times too large; the coefficient 3 inside was never divided out."
       },
       {
         "key": "B",
@@ -326,9 +326,7 @@
           "acceptable": [
             "With $u=x^2+1$, $du=2x\\,dx$ and $x\\,dx=\\frac12du$."
           ],
-          "unacceptable": [
-            "With $u=x^2+1$, $du=2x\\,dx$, so $x\\,dx=2\\,du$."
-          ]
+          "unacceptable": ["With $u=x^2+1$, $du=2x\\,dx$, so $x\\,dx=2\\,du$."]
         }
       },
       {

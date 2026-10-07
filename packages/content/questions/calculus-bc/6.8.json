@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$2\\sin t+t^3$",
-        "rationale": "Not quite: This has $s(0)=0$ and omits the initial position of 5."
+        "rationale": "Not quite: This has $s(0)=0$ because the initial position of 5 was never added."
       },
       {
         "key": "C",
@@ -292,9 +292,7 @@
           "acceptable": [
             "Since $\\ln e=1$, the depth is $F(e)=e^6-e^4+2+4=e^6-e^4+6$."
           ],
-          "unacceptable": [
-            "$F(e)=e^6-e^4+2e+4$, treating $\\ln e$ as $e$."
-          ]
+          "unacceptable": ["$F(e)=e^6-e^4+2e+4$, treating $\\ln e$ as $e$."]
         }
       },
       {
@@ -304,9 +302,7 @@
           "acceptable": [
             "On $[1,e]$, $6x^5>4x^3$ and $2/x>0$, so $f>0$ and $F$ increases from $F(1)=4$ to $F(e)$."
           ],
-          "unacceptable": [
-            "$F(e)$ is larger because $e^6$ is a big number."
-          ]
+          "unacceptable": ["$F(e)$ is larger because $e^6$ is a big number."]
         }
       }
     ],
@@ -326,9 +322,7 @@
           "acceptable": [
             "The antiderivative of $3\\cos x$ is $3\\sin x$, and $2e^x$ is its own antiderivative."
           ],
-          "unacceptable": [
-            "The antiderivative of $3\\cos x$ is $-3\\sin x$."
-          ]
+          "unacceptable": ["The antiderivative of $3\\cos x$ is $-3\\sin x$."]
         }
       },
       {
@@ -362,9 +356,7 @@
           "acceptable": [
             "Differentiating each term of $F$ gives back $3\\cos x$, $2e^x$, and $-x^{-2}$."
           ],
-          "unacceptable": [
-            "Differentiating $x^{-1}$ gives $-x^{-1}$."
-          ]
+          "unacceptable": ["Differentiating $x^{-1}$ gives $-x^{-1}$."]
         }
       }
     ],
@@ -381,12 +373,8 @@
         "points": 1,
         "criterion": "(a) Finds net rates $I-O$ of 4, 4, 5, 3 L/min at $t=0,1,2,3$.",
         "scoringNotes": {
-          "acceptable": [
-            "The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."
-          ],
-          "unacceptable": [
-            "Adds the rates instead, getting 6, 8, 9, 9 L/min."
-          ]
+          "acceptable": ["The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."],
+          "unacceptable": ["Adds the rates instead, getting 6, 8, 9, 9 L/min."]
         }
       },
       {
@@ -396,18 +384,14 @@
           "acceptable": [
             "Each minute is a trapezoid with the average of its two net rates, giving 4, 4.5, 4."
           ],
-          "unacceptable": [
-            "Uses only the left net rates, $4+4+5$."
-          ]
+          "unacceptable": ["Uses only the left net rates, $4+4+5$."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Finds the exact volume change as 12.5 L.",
         "scoringNotes": {
-          "acceptable": [
-            "The three trapezoid areas sum to $4+4.5+4=12.5$ L."
-          ],
+          "acceptable": ["The three trapezoid areas sum to $4+4.5+4=12.5$ L."],
           "unacceptable": [
             "Adding only the left rates gives an increase of 13 L."
           ]
