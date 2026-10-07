@@ -259,40 +259,70 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "A chemical sensor response is $f(x)=x^3-3x$ on $[-2,2]$. (a) State the absolute maximum value and all inputs where it occurs. (b) State the absolute minimum value and all inputs where it occurs. (c) Explain why comparing the critical-input and endpoint values suffices.",
+    "stem": "A chemical sensor response is $f(x)=x^3-3x$ on $[-2,2]$. Its critical inputs are $x=-1$ and $x=1$, and the values at the critical inputs and endpoints are $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$. (a) State the absolute maximum value. (b) Give all inputs where it occurs. (c) State the absolute minimum value. (d) Give all inputs where it occurs. (e) Explain why these candidate values suffice.",
     "rubric": [
       {
         "part": "a",
         "points": 1,
-        "criterion": "Finds the critical inputs $x=\\pm1$ from $f'(x)=3x^2-3=0$ and states the absolute maximum value is $2$, attained at $x=-1$ and $x=2$.",
+        "criterion": "States that the absolute maximum value is 2.",
         "scoringNotes": {
           "acceptable": [
-            "Setting $f'(x)=3x^2-3=0$ gives $x=\\pm1$. Comparing $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, $f(2)=2$ shows the maximum is 2 at $x=-1$ and $x=2$."
+            "The largest candidate value is 2."
           ],
-          "unacceptable": ["The maximum is reported as 2 at $x=1$ and $x=2$."]
+          "unacceptable": [
+            "At the left endpoint, $f(-2)=-2$ is selected as the greatest sensor response."
+          ]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "States the absolute minimum value is $-2$, attained at $x=-2$ and $x=1$, from comparing the candidate values.",
+        "criterion": "Identifies $x=-1$ and $x=2$ as all inputs where the absolute maximum occurs.",
         "scoringNotes": {
           "acceptable": [
-            "Of the values $-2,2,-2,2$ at $x=-2,-1,1,2$, the smallest is $-2$, occurring at $x=-2$ and $x=1$."
+            "The value 2 occurs at inputs -1 and 2."
           ],
-          "unacceptable": ["The minimum is reported as -2 at $x=-1$ and $x=1$."]
+          "unacceptable": [
+            "The response value 2 is assigned to $x=1$ and $x=2$ after reading the candidate list."
+          ]
         }
       },
       {
         "part": "c",
         "points": 1,
-        "criterion": "Explains that continuity on the closed interval ensures extrema occur, and an interior extremum must occur at a critical input.",
+        "criterion": "States that the absolute minimum value is -2.",
         "scoringNotes": {
           "acceptable": [
-            "The function is continuous on the closed interval, and its interior extrema can occur only at critical inputs, so comparing these candidates is sufficient."
+            "The smallest candidate value is -2."
           ],
           "unacceptable": [
-            "Only the critical inputs need comparison because endpoint values cannot be extrema."
+            "The endpoint value $f(2)=2$ is selected as the least response because 2 is the largest input."
+          ]
+        }
+      },
+      {
+        "part": "d",
+        "points": 1,
+        "criterion": "Identifies $x=-2$ and $x=1$ as all inputs where the absolute minimum occurs.",
+        "scoringNotes": {
+          "acceptable": [
+            "The value -2 occurs at inputs -2 and 1."
+          ],
+          "unacceptable": [
+            "The minimum is placed at $x=-2$ and $x=-1$, matching the negative responses with negative inputs."
+          ]
+        }
+      },
+      {
+        "part": "e",
+        "points": 1,
+        "criterion": "Explains that continuity on the closed interval ensures extrema occur, and any interior extremum must be at a critical input.",
+        "scoringNotes": {
+          "acceptable": [
+            "The Extreme Value Theorem ensures extrema exist, and any interior extremum occurs at a critical input, so the endpoints and listed critical inputs suffice."
+          ],
+          "unacceptable": [
+            "Only the critical inputs need checking because an endpoint cannot be an absolute extremum."
           ]
         }
       }
@@ -313,7 +343,9 @@
           "acceptable": [
             "The derivative changes sign at the interior inputs 2 and 5, making them the critical locations under the given differentiability."
           ],
-          "unacceptable": ["The interior critical numbers are $0,2,5,6$."]
+          "unacceptable": [
+            "The interior critical numbers are $0,2,5,6$."
+          ]
         }
       },
       {
@@ -344,7 +376,9 @@
         "points": 1,
         "criterion": "(c) Identifies the absolute maximum value 7 at $x=5$ after comparing all listed candidates.",
         "scoringNotes": {
-          "acceptable": ["The greatest candidate output is $f(5)=7$ at $x=5$."],
+          "acceptable": [
+            "The greatest candidate output is $f(5)=7$ at $x=5$."
+          ],
           "unacceptable": [
             "Comparing only the endpoint outputs, 4 and 3, misses the larger interior value $f(5)=7$."
           ]
