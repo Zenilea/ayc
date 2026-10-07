@@ -259,50 +259,42 @@
     "id": "calculus-bc-6.8-q09",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "The depth of a reservoir, in meters, changes at the rate $f(x)=6x^5-4x^3+\\frac2x$ meters per day for $x>0$, where $x$ is measured in days, and $F(1)=4$ with $F'(x)=f(x)$. (a) Find a general antiderivative of $f$. (b) Find $F(x)$. (c) Find the depth at $x=e$. (d) Justify that the depth at $x=e$ is greater than the depth at $x=1$ using the rate.",
+    "stem": "A reservoir has depth $F(x)$ meters, with $F(1)=4$. Its depth changes at rate $F'(x)=6x^5-4x^3+\\frac2x$ meters per day for $x>0$. (a) Find the net depth change from day 1 to day $e$. (b) Find the depth at day $e$. (c) Is the depth increasing throughout this interval? Support your conclusion using the rate.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $x^6-x^4+2\\ln x+C$ for $x>0$.",
+        "criterion": "(a) Finds the net depth change as $e^6-e^4+2$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "The power rule gives $x^6-x^4$ and the reciprocal term gives $2\\ln x$, so the antiderivative is $x^6-x^4+2\\ln x+C$."
+            "An antiderivative is $x^6-x^4+2\\ln x$, so its change from 1 to $e$ is $e^6-e^4+2$."
           ],
           "unacceptable": [
-            "$6x^6-4x^4+2\\ln x+C$, applying the power rule to the exponent only."
+            "Evaluating only at the upper endpoint gives $e^6-e^4+2$, but this is a change, not the final depth."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $F(1)=4$ to find $C=4$ and $F(x)=x^6-x^4+2\\ln x+4$.",
+        "criterion": "(b) Finds $F(e)=e^6-e^4+6$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "Because $1^6-1^4=0$ and $\\ln1=0$, $F(1)=C$, so $C=4$."
+            "Starting from 4 meters, add the change $e^6-e^4+2$ to get $F(e)=e^6-e^4+6$."
           ],
           "unacceptable": [
-            "$F(1)=1-1+2\\ln1+C=4$ gives $C=2$, because $2\\ln1=2$."
+            "Subtracting the accumulated change from the initial depth gives $2-e^6+e^4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates $F(e)=e^6-e^4+2+4=e^6-e^4+6$.",
+        "criterion": "(c) Concludes that the depth increases throughout $[1,e]$ because $F'(x)>0$ there.",
         "scoringNotes": {
           "acceptable": [
-            "Since $\\ln e=1$, the depth is $F(e)=e^6-e^4+2+4=e^6-e^4+6$."
+            "For $x\\ge1$, $6x^5>4x^3$ and $2/x>0$, so the rate stays positive and the depth rises."
           ],
-          "unacceptable": ["$F(e)=e^6-e^4+2e+4$, treating $\\ln e$ as $e$."]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(d) Shows $f(x)>0$ on $[1,e]$ (for $x\\ge1$, $6x^5>4x^3$ and $2/x>0$), so $F$ is increasing and $F(e)>F(1)=4$.",
-        "scoringNotes": {
-          "acceptable": [
-            "On $[1,e]$, $6x^5>4x^3$ and $2/x>0$, so $f>0$ and $F$ increases from $F(1)=4$ to $F(e)$."
-          ],
-          "unacceptable": ["$F(e)$ is larger because $e^6$ is a big number."]
+          "unacceptable": [
+            "The depth rises only near $e$ because the $2/x$ term is positive there."
+          ]
         }
       }
     ],
@@ -322,7 +314,9 @@
           "acceptable": [
             "The antiderivative of $3\\cos x$ is $3\\sin x$, and $2e^x$ is its own antiderivative."
           ],
-          "unacceptable": ["The antiderivative of $3\\cos x$ is $-3\\sin x$."]
+          "unacceptable": [
+            "The antiderivative of $3\\cos x$ is $-3\\sin x$."
+          ]
         }
       },
       {
@@ -356,7 +350,9 @@
           "acceptable": [
             "Differentiating each term of $F$ gives back $3\\cos x$, $2e^x$, and $-x^{-2}$."
           ],
-          "unacceptable": ["Differentiating $x^{-1}$ gives $-x^{-1}$."]
+          "unacceptable": [
+            "Differentiating $x^{-1}$ gives $-x^{-1}$."
+          ]
         }
       }
     ],
@@ -373,8 +369,12 @@
         "points": 1,
         "criterion": "(a) Finds net rates $I-O$ of 4, 4, 5, 3 L/min at $t=0,1,2,3$.",
         "scoringNotes": {
-          "acceptable": ["The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."],
-          "unacceptable": ["Adds the rates instead, getting 6, 8, 9, 9 L/min."]
+          "acceptable": [
+            "The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."
+          ],
+          "unacceptable": [
+            "Adds the rates instead, getting 6, 8, 9, 9 L/min."
+          ]
         }
       },
       {
@@ -384,14 +384,18 @@
           "acceptable": [
             "Each minute is a trapezoid with the average of its two net rates, giving 4, 4.5, 4."
           ],
-          "unacceptable": ["Uses only the left net rates, $4+4+5$."]
+          "unacceptable": [
+            "Uses only the left net rates, $4+4+5$."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Finds the exact volume change as 12.5 L.",
         "scoringNotes": {
-          "acceptable": ["The three trapezoid areas sum to $4+4.5+4=12.5$ L."],
+          "acceptable": [
+            "The three trapezoid areas sum to $4+4.5+4=12.5$ L."
+          ],
           "unacceptable": [
             "Adding only the left rates gives an increase of 13 L."
           ]

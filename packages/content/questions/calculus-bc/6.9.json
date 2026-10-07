@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.9-q05",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "What is an antiderivative of $\\cos(3x)$?",
+    "stem": "What is the value of $\\int_0^{\\pi/3}x\\cos(3x)\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sin(3x)+C$",
-        "rationale": "Not quite: Since $d(\\sin 3x)/dx=3\\cos 3x$, this primitive is three times too large; the coefficient 3 inside was never divided out."
+        "text": "$\\frac29$",
+        "rationale": "Not quite: Reversing the endpoint subtraction changes the correct value $-2/9$ to $2/9$."
       },
       {
         "key": "B",
-        "text": "$3\\sin(3x)+C$",
-        "rationale": "Not quite: Differentiating this expression introduces a factor of $9$."
+        "text": "$-\\frac19$",
+        "rationale": "Not quite: Evaluating the antiderivative only at $x=\\pi/3$ gives $-1/9$; the lower-end value $1/9$ must also be subtracted."
       },
       {
         "key": "C",
-        "text": "$-(1/3)\\sin(3x)+C$",
-        "rationale": "Not quite: The chain-rule factor is $1/3$, but the negative sign is incorrect because the derivative of cosine is already negative."
+        "text": "$-\\frac23$",
+        "rationale": "Not quite: This omits one factor of $1/3$ when integrating the remaining $\\sin(3x)$ term by parts."
       },
       {
         "key": "D",
-        "text": "$(1/3)\\sin(3x)+C$",
-        "rationale": "Correct: With $u=3x$, $dx=du/3$, so the antiderivative includes a factor of $1/3$."
+        "text": "$-\\frac29$",
+        "rationale": "Correct: Integration by parts gives $[x\\sin(3x)/3+\\cos(3x)/9]_0^{\\pi/3}=-1/9-1/9=-2/9$."
       }
     ],
     "answer": "D",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-6.9-q09",
     "topicId": "6.9",
     "kind": "frq",
-    "stem": "Oil leaks from a pipe at the rate $r(t)=t\\sqrt{t^2+5}$ liters per hour for $0\\le t\\le2$, where $t$ is in hours. Find the total amount that leaks in the first 2 hours. Give an exact value and show your work.",
+    "stem": "Oil leaks from a pipe at rate $r(t)=t\\sqrt{t^2+5}$ liters per hour for $0\\le t\\le2$, where $t$ is in hours. A collection tray holds 6 liters. Find the exact amount leaked in the first 2 hours, then decide whether the tray can contain it and justify your decision.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Sets $u=t^2+5$ and $du=2t\\,dt$, so $t\\,dt=\\frac12\\,du$.",
+        "criterion": "Represents the leaked amount by $\\int_0^2 t\\sqrt{t^2+5}\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "Let $u=t^2+5$; then $du=2t\\,dt$, so $t\\,dt$ equals $\\frac12du$."
+            "The total is the rate accumulated over time, $\\int_0^2 t\\sqrt{t^2+5}\\,dt$."
           ],
           "unacceptable": [
-            "Let $u=t^2+5$, so $du=t\\,dt$ and no factor $\\frac12$ is needed."
+            "The endpoint rate is $r(2)=2\\sqrt9=6$ liters per hour, not the total leaked amount."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Changes the bounds to $u=5$ and $u=9$ and writes $\\frac12\\int_5^9u^{1/2}\\,du$.",
+        "criterion": "Evaluates the exact amount as $\\frac13(27-5\\sqrt5)$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=0$ and $t=2$ the values are $u=5$ and $u=9$, giving $\\frac12\\int_5^9u^{1/2}\\,du$."
+            "With $u=t^2+5$, the integral becomes $\\frac12\\int_5^9u^{1/2}\\,du=\\frac13(27-5\\sqrt5)$ liters."
           ],
           "unacceptable": [
-            "Keeps the bounds 0 and 2 and writes $\\frac12\\int_0^2u^{1/2}\\,du$."
+            "Using $u=t^2+5$ with $du=t\\,dt$ omits the factor $1/2$ because differentiating $t^2$ gives $2t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Finds the antiderivative $\\frac13u^{3/2}$.",
+        "criterion": "Concludes that the 6-liter tray can contain the leak.",
         "scoringNotes": {
           "acceptable": [
-            "Multiplying $\\frac12$ by $\\frac23u^{3/2}$ gives the antiderivative $\\frac13u^{3/2}$."
+            "The exact amount is less than 6 liters, so the tray has enough capacity."
           ],
           "unacceptable": [
-            "$\\frac12\\cdot\\frac32u^{3/2}=\\frac34u^{3/2}$, using the wrong factor from the power rule."
+            "Because the pipe leaks for two hours, the total must exceed the 6-liter capacity."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Evaluates as $\\frac13(27-5\\sqrt5)$ liters.",
+        "criterion": "Justifies the comparison $\\frac13(27-5\\sqrt5)<6$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $9^{3/2}=27$ and $5^{3/2}=5\\sqrt5$, the total is $\\frac13(27-5\\sqrt5)$ liters."
+            "The inequality reduces to $9<5\\sqrt5$; squaring gives $81<125$, so the exact amount is below 6 liters."
           ],
           "unacceptable": [
-            "Evaluates only at the upper bound, $\\frac13(27)=9$ liters, and forgets the lower bound."
+            "Comparing $27-5\\sqrt5$ directly with 6 leaves out the factor of 3 in the denominator."
           ]
         }
       }
@@ -321,47 +321,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses $u=x^2+1$ with $du=2x\\,dx$, so $x\\,dx=\\frac12\\,du$.",
+        "criterion": "(a) Represents the total amount by $\\int_0^2\\frac{x}{x^2+1}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "With $u=x^2+1$, $du=2x\\,dx$ and $x\\,dx=\\frac12du$."
-          ],
-          "unacceptable": ["With $u=x^2+1$, $du=2x\\,dx$, so $x\\,dx=2\\,du$."]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(a) Changes bounds to $u=1$ and $u=5$ and writes $\\frac12\\int_1^5\\frac1u\\,du$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoints 0 and 2 become 1 and 5, so the integral is $\\frac12\\int_1^5\\frac1u\\,du$."
+            "The amount accumulated is $\\int_0^2 x/(x^2+1)\\,dx$ milligrams."
           ],
           "unacceptable": [
-            "The new bounds are $u=0$ and $u=2$, the same as the original $x$-values."
+            "Using the endpoint rate $r(2)=2/5$ milligrams per minute as the total confuses a rate with accumulated amount."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates $\\frac12\\ln u\\Big|_1^5=\\frac12\\ln5$ milligrams.",
+        "criterion": "(a) Evaluates the total amount as $\\frac12\\ln5$ milligrams.",
         "scoringNotes": {
           "acceptable": [
-            "Since $\\ln1=0$, the total is $\\frac12(\\ln5-\\ln1)=\\frac12\\ln5$ milligrams."
+            "An antiderivative is $\\frac12\\ln(x^2+1)$, so the endpoint difference is $\\frac12\\ln5$."
           ],
           "unacceptable": [
-            "The antiderivative is $\\ln u$ with the factor $\\frac12$ dropped, giving $\\ln5$."
+            "The factor $1/2$ is dropped, giving $\\ln5$ milligrams."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Concludes the nurse is not correct because $\\ln5<2$ (since $5<e^2$), so $\\frac12\\ln5<1$.",
+        "criterion": "(b) Concludes the nurse is incorrect because $\\frac12\\ln5<1$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $e^2>5$, $\\ln5<2$, so $\\frac12\\ln5<1$ and the nurse is not correct."
+            "Since $e^2>5$, $\\ln5<2$, making half of $\\ln5$ less than 1 milligram."
           ],
           "unacceptable": [
-            "$\\ln5$ is about 1.6, so the amount is about 1.6 milligrams, more than 1."
+            "Because $\\ln5>1$, the total amount must exceed 1 milligram."
           ]
         }
       }

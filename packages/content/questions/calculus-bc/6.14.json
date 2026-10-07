@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: This uses $-e^{-2t}$ as the antiderivative, omitting the factor $\\frac12$."
+        "rationale": "Not quite: This uses $-e^{-2t}$ as the antiderivative and omits the factor $1/2$."
       },
       {
         "key": "B",
-        "text": "$1/2$",
-        "rationale": "Correct: $\\lim_{b\\to\\infty}\\int_0^be^{-2t}\\,dt=\\lim_{b\\to\\infty}\\frac12(1-e^{-2b})=\\frac12$."
+        "text": "$\\frac12$",
+        "rationale": "Correct: $\\lim_{b\\to\\infty}\\int_0^b e^{-2t}\\,dt=\\lim_{b\\to\\infty}\\frac12(1-e^{-2b})=\\frac12$."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Not quite: This multiplies by $2$, the inner coefficient of $-2t$, when integrating requires dividing by it."
+        "rationale": "Not quite: Multiplying by the inner coefficient instead of dividing gives 2."
       },
       {
         "key": "D",
-        "text": "The total is unbounded.",
-        "rationale": "Not quite: A positive rate does not force divergence; $e^{-2b}\\to0$, so the accumulation approaches $1/2$."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes the integrand limit $e^{-2t}\\to0$ for the accumulated integral; the integral approaches $1/2$."
       }
     ],
     "answer": "B",
@@ -305,63 +305,53 @@
     "id": "calculus-bc-6.14-q10",
     "topicId": "6.14",
     "kind": "frq",
-    "stem": "Evaluate $\\int_1^e x\\ln x\\,dx$ using integration by parts. (a) Show the parts assignment. (b) Find an antiderivative. (c) Evaluate the definite integral and verify by differentiating your antiderivative.",
+    "stem": "A machine’s power output is modeled by $p(x)=x\\ln x$ kilowatts for $1\\le x\\le e$, with $x$ measured in hours. How much energy does it deliver over this interval? Give an exact value and show your work.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Chooses $u=\\ln x$ and $dv=x\\,dx$.",
+        "criterion": "Finds an antiderivative $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$.",
         "scoringNotes": {
           "acceptable": [
-            "This gives $du=dx/x$ and $v=x^2/2$, reducing the remaining integral to a power."
+            "Using parts with $u=\\ln x$ and $dv=x\\,dx$ gives $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
           ],
           "unacceptable": [
-            "Takes $u=x$ and $dv=\\ln x\\,dx$, since $x$ is simpler to differentiate."
+            "The antiderivative is $\\frac{x^2}{2}\\ln x-\\frac{x^2}{2}$, leaving out the factor $1/2$ in the remaining integral."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $\\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\int\\frac{x}{2}\\,dx$.",
+        "criterion": "Evaluates the antiderivative at $x=e$ as $e^2/4$.",
         "scoringNotes": {
           "acceptable": [
-            "The parts formula gives $\\frac{x^2}{2}\\ln x-\\int\\frac{x^2}{2}\\cdot\\frac1x\\,dx$, which simplifies to $\\frac{x^2}{2}\\ln x-\\frac12\\int x\\,dx$."
+            "At the upper endpoint, $F(e)=e^2/2-e^2/4=e^2/4$."
           ],
           "unacceptable": [
-            "$\\frac{x^2}{2}\\ln x-\\int\\frac{x^2}{2}\\,dx$, forgetting to multiply by $du=dx/x$."
+            "At $x=e$, I get $F(e)=e^2/2+e^2/4=3e^2/4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Obtains antiderivative $x^2\\ln x/2-x^2/4$.",
+        "criterion": "Evaluates the antiderivative at $x=1$ as $-1/4$.",
         "scoringNotes": {
           "acceptable": [
-            "The remaining integral is $\\frac12\\int x\\,dx=x^2/4$, which is subtracted from the boundary product."
+            "At the lower endpoint, $F(1)=0-1/4=-1/4$ because $\\ln1=0$."
           ],
           "unacceptable": [
-            "The antiderivative is $\\frac{x^2}{2}\\ln x-\\frac{x^2}{2}$, treating the remaining integral as $\\int x\\,dx$ with no factor of $\\frac12$."
+            "At $x=1$, I use $\\ln1=1$, so $F(1)=1/4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the endpoint difference as $e^2/4+1/4$.",
+        "criterion": "Finds the delivered energy as $(e^2+1)/4$ kilowatt-hours.",
         "scoringNotes": {
           "acceptable": [
-            "At $e$ the antiderivative is $e^2/4$ and at 1 it is $-1/4$, giving $e^2/4+1/4$."
-          ],
-          "unacceptable": ["$e^2/4-1/4$, treating the value at 1 as $+1/4$."]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Verifies that the derivative of the antiderivative is $x\\ln x$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The derivative of $\\frac{x^2}{2}\\ln x$ is $x\\ln x+\\frac x2$, and subtracting the derivative $\\frac x2$ of $\\frac{x^2}{4}$ leaves $x\\ln x$."
+            "The endpoint difference is $F(e)-F(1)=e^2/4-(-1/4)=(e^2+1)/4$ kWh."
           ],
           "unacceptable": [
-            "Differentiating $\\frac{x^2}{2}\\ln x$ gives $x\\ln x$, so the antiderivative checks."
+            "Subtracting in the opposite order gives $F(1)-F(e)=-(e^2+1)/4$ kWh."
           ]
         }
       }
