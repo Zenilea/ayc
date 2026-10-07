@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "1.4",
-        "rationale": "Not quite: Using $x=1$ instead of the starting $x=0$ makes the slope $1+1=2$, so Euler gives $1+0.2(2)=1.4$."
+        "rationale": "Not quite: At the initial point $(0,1)$, the slope is 1. Euler therefore gives $1+0.2(1)=1.2$; the choice 1.4 uses a later x value."
       },
       {
         "key": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.5-q04",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For y'=y, y(0)=1, Euler with h=0.1 for two steps gives y(0.2) approximately what?",
+    "stem": "For $y\\prime=y$ with $y(0)=1$, Euler's method uses step size 0.1. What value does the two-step approximation give at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "1.22",
-        "rationale": "Not quite: Using second slope 1.2 gives $1.1+0.1(1.2)=1.22$; at $x=0.1$ the slope is 1.1."
+        "rationale": "Not quite: After the first step y=1.1, so the second slope is also 1.1 and the update is 1.21; 1.2 is not the value of y at the second step's start."
       },
       {
         "key": "D",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "1.75",
-        "rationale": "Not quite: Using $x=1$ instead of $x=0$ gives slope $1-2=-1$, so the step is $2+0.25(-1)=1.75$."
+        "rationale": "Not quite: At $(0,2)$ the slope $x-y$ is -2, which gives $2+0.25(-2)=1.5$; this choice substitutes the wrong x-coordinate."
       },
       {
         "key": "D",
         "text": "2.5",
-        "rationale": "Not quite: Reversing the slope sign gives $2+0.25(2)=2.5$ instead of a decrease."
+        "rationale": "Not quite: The initial slope is -2, so the Euler increment is negative. A positive increment of 0.5 reverses the sign of the field."
       }
     ],
     "answer": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "1.6",
-        "rationale": "Not quite: Differentiating $x^2+y$ as though it were the right-hand side gives $2x+y=3$ at $(1,1)$, then $1+0.2(3)=1.6$."
+        "rationale": "Not quite: Euler uses the field value $1^2+1=2$ at $(1,1)$, producing $1+0.2(2)=1.4$; differentiating the right-hand expression is not part of this update."
       },
       {
         "key": "B",

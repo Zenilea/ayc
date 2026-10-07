@@ -40,12 +40,12 @@
       {
         "key": "A",
         "text": "$-\\sin x+C$",
-        "rationale": "Not quite: Differentiating $-\\sin x$ gives $-\\cos x$, so the sign is wrong."
+        "rationale": "Not quite: The minus sign is essential: the slope of $-\\sin x$ is $-\\cos x$, so it cannot produce a positive cosine integrand."
       },
       {
         "key": "B",
         "text": "$-\\cos x+C$",
-        "rationale": "Not quite: Differentiating $-\\cos x$ gives $\\sin x$, not $\\cos x$."
+        "rationale": "Not quite: The slope of $-\\cos x$ is $\\sin x$, so this candidate recovers sine rather than the cosine integrand."
       },
       {
         "key": "C",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$\\cos x+C$",
-        "rationale": "Not quite: This treats cosine as its own antiderivative, but its derivative is $-\\sin x$, so it would not recover the integrand."
+        "rationale": "Not quite: Cosine differentiates to $-\\sin x$, so cosine itself cannot be its own primitive."
       }
     ],
     "answer": "C",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "ln x+C",
-        "rationale": "Correct: The derivative of ln x is 1/x on x>0."
+        "rationale": "Correct: On x>0, $\\ln x$ changes at rate $1/x$, exactly the displayed integrand."
       },
       {
         "key": "C",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$e^{x}+C$",
-        "rationale": "Not quite: Its derivative is $e^{x},$ not 1/x."
+        "rationale": "Not quite: The exponential function changes at rate $e^x$, not at the reciprocal rate $1/x$."
       }
     ],
     "answer": "B",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "ln x+C",
-        "rationale": "Not quite: The derivative of ln x is 1/x."
+        "rationale": "Not quite: For positive x, $\\ln x$ changes at rate $1/x$."
       },
       {
         "key": "D",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "$x^{-1}+C$",
-        "rationale": "Not quite: Differentiating $x^{-1}$ gives $-x^{-2}.$"
+        "rationale": "Not quite: The power rule gives $d(x^{-1})/dx=-x^{-2}$; the proposed sign would integrate to the opposite integrand."
       },
       {
         "key": "B",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$4\\cos x$",
-        "rationale": "Not quite: Differentiating $4\\cos x$ gives $-4\\sin x$, the negative of the stated integrand $4\\sin x$."
+        "rationale": "Not quite: The slope of $4\\cos x$ is $-4\\sin x$, opposite the required positive sine term."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$-4\\cos x$",
-        "rationale": "Correct: Differentiating $-4\\cos x$ gives $4\\sin x$."
+        "rationale": "Correct: Since $d(-4\\cos x)/dx=4\\sin x$, this candidate differentiates back to the stated integrand."
       }
     ],
     "answer": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "Yes, $e^{-x^2}+C$",
-        "rationale": "Not quite: Differentiation gives $-2xe^{-x^2}$, not $e^{-x^2}$."
+        "rationale": "Not quite: Differentiating this candidate introduces the factor $-2x$, producing $-2xe^{-x^2}$ rather than $e^{-x^2}$."
       },
       {
         "key": "B",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "Yes, $\\ln|e^{-x^2}|+C$",
-        "rationale": "Not quite: Differentiating $\\ln|e^{-x^2}|$ gives $-2x$, not $e^{-x^2}$."
+        "rationale": "Not quite: Because $\\ln(e^{-x^2})=-x^2$, this candidate differentiates to $-2x$ and loses the exponential factor."
       }
     ],
     "answer": "C",

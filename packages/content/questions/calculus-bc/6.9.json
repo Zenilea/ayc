@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$15/2$",
-        "rationale": "Not quite: Using $u^3/2$ instead of $u^4/4$ as the antiderivative gives $(16-1)/2=15/2$."
+        "rationale": "Not quite: With $u=x^2+1$, the integral becomes $\\int_1^2u^3du$; using $u^3/2$ as a primitive misses a factor of 2 and yields $15/2$."
       },
       {
         "key": "C",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-6.9-q03",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "For $\\int \\frac{x}{x^{2}+4}\\,dx$, a useful substitution is",
+    "stem": "For $\\int \\frac{x}{x^2+4}\\,dx$, which substitution makes the differential proportional to the numerator?",
     "options": [
       {
         "key": "A",
         "text": "$u=x^{2}+4$",
-        "rationale": "Correct: $u=x$ does not simplify $x^{2}+4$ or match the numerator to the derivative of the denominator."
+        "rationale": "Correct: Choosing $u=x^2+4$ gives $du=2x\\,dx$, so the numerator is proportional to the differential."
       },
       {
         "key": "B",
@@ -104,12 +104,12 @@
       {
         "key": "A",
         "text": "$(5\\sqrt{5}+1)/3$",
-        "rationale": "Not quite: The lower endpoint contributes $-1/3$, so the numerator contains $-1$ rather than $+1$."
+        "rationale": "Not quite: At the lower transformed bound $u=1$, the primitive contributes $-1/3$; changing that subtraction to addition produces this numerator."
       },
       {
         "key": "B",
         "text": "$4\\sqrt{5}/3$",
-        "rationale": "Not quite: Using $\\sqrt5$ instead of $1$ for the lower transformed endpoint produces $(5\\sqrt5-\\sqrt5)/3=4\\sqrt5/3$."
+        "rationale": "Not quite: The transformed lower limit is $u=1$, not $u=\\sqrt5$; substituting it into $u^{3/2}/3$ yields the stated value only if the lower endpoint is wrongly replaced."
       },
       {
         "key": "C",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$\\sin(3x)+C$",
-        "rationale": "Not quite: Differentiating $\\sin(3x)$ gives $3\\cos(3x)$, three times the integrand."
+        "rationale": "Not quite: The chain rule contributes a factor 3: $d(\\sin 3x)/dx=3\\cos 3x$, so this primitive is three times too large."
       },
       {
         "key": "B",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$-(1/3)\\sin(3x)+C$",
-        "rationale": "Not quite: Its derivative is $-\\cos(3x)$, with the wrong sign."
+        "rationale": "Not quite: The chain-rule factor is $1/3$, but the negative sign is incorrect because the derivative of cosine is already negative."
       },
       {
         "key": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.9-q06",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "For $\\int_{1}^{2}\\frac{2x}{x^{2}+1}\\,dx$, after $u=x^{2}+1$ the bounds become",
+    "stem": "For $\\int_1^2 \\frac{2x}{x^2+1}\\,dx$, the substitution is $u=x^2+1$. What are the new lower and upper bounds?",
     "options": [
       {
         "key": "A",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$(x^{3}+1)^{5}/15+C$",
-        "rationale": "Correct: $u=x^{3}+1$ gives $du=3x^{2}\\,dx$, so the integral is $(1/3)u^{5}/5$."
+        "rationale": "Correct: Set $u=x^3+1$, so $du=3x^2dx$ and the integral becomes $\\frac{1}{3}\\int u^4\\,du=(x^3+1)^5/15+C$."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: Integrating $u$ gives $u^2/2$; omitting the divisor $2$ doubles this contribution."
+        "rationale": "Not quite: After $u=\\sin x$, the bounds are 0 and 1; the primitive $u^2/2$ evaluates to $1/2$, not 1."
       },
       {
         "key": "B",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$1/4$",
-        "rationale": "Not quite: Using $u^2/4$ instead of $u^2/2$ as the antiderivative gives $1/4$ at the upper bound."
+        "rationale": "Not quite: The substitution leaves $\\int_0^1u\\,du$, whose primitive is $u^2/2$; dividing by 4 instead gives 1/4."
       }
     ],
     "answer": "B",
