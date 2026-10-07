@@ -35,7 +35,7 @@
     "id": "calculus-bc-5.1-q02",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "Can the Mean Value Theorem be applied to $f(x)=|x|$ on [-1,1]?",
+    "stem": "Can the Mean Value Theorem be applied to $f(x)=|x|$ on $[-1,1]$?",
     "options": [
       {
         "key": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The sensor rate is $3$ throughout the interval.",
-        "rationale": "Not quite: The hypotheses guarantee a matching rate at some interior input, not a constant rate throughout the interval."
+        "text": "The rate is $3$ at each input in $(2,7)$.",
+        "rationale": "Not quite: The theorem guarantees one interior input with the average rate, not a constant rate throughout the interval."
       },
       {
         "key": "B",
-        "text": "At least one $c$ in $(2,7)$ has $f'(c)=3$.",
-        "rationale": "Correct: The average rate is $(25-10)/(7-2)=3$, so the Mean Value Theorem gives an interior input with that derivative."
+        "text": "The rate is $3$ at some input in $(2,7)$.",
+        "rationale": "Correct: The average rate is $(25-10)/(7-2)=3$, so the Mean Value Theorem guarantees such an interior input."
       },
       {
         "key": "C",
-        "text": "At least one $c$ in $[2,7]$ has $f'(c)=3$.",
-        "rationale": "Not quite: The Mean Value Theorem point is strictly inside the interval, so neither endpoint is included."
+        "text": "The rate stays at $3$ throughout $(2,7)$.",
+        "rationale": "Not quite: The theorem guarantees existence of an input with that rate, not that it holds across the interval."
       },
       {
         "key": "D",
-        "text": "The sensor reading changes by $3$ from $t=2$ to $t=7$.",
-        "rationale": "Not quite: The net change is $25-10=15$; 3 is the average rate per unit time, not the total change."
+        "text": "The reading changes by $3$ from $t=2$ to $t=7$.",
+        "rationale": "Not quite: The net change is $25-10=15$; $3$ is the average rate per time unit."
       }
     ],
     "answer": "B",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-5.1-q07",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A sensor reading $f(t)$ is continuous from $t=0$ to $t=4$ and differentiable between them. The reading is the same at both times. What does Rolle’s Theorem guarantee?",
+    "stem": "A sensor response is modeled by $f(t)=t^{3}-6t^{2}+8t$ on $[0,4]$. Since $f(0)=f(4)$, Rolle’s Theorem guarantees an interior time when $f\\prime(t)=0$. What is the first such time, to the nearest thousandth of a second?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative is zero at a local maximum inside the interval.",
-        "rationale": "Not quite: Rolle’s Theorem guarantees a zero derivative somewhere inside; it does not identify that point as a local maximum."
+        "text": "$0.000$ s",
+        "rationale": "Not quite: This is the left endpoint, while Rolle’s Theorem gives an interior time."
       },
       {
         "key": "B",
-        "text": "The sensor has the same reading throughout the interval.",
-        "rationale": "Not quite: Equal endpoint readings do not imply equal readings at every intermediate time."
+        "text": "$0.845$ s",
+        "rationale": "Correct: $f\\prime(t)=3t^{2}-12t+8=0$ has roots $2\\pm2\\sqrt{3}/3$; the first is about $0.845$ s."
       },
       {
         "key": "C",
-        "text": "The derivative is zero at an endpoint of the interval.",
-        "rationale": "Not quite: The conclusion gives an interior point, not an endpoint derivative."
+        "text": "$2.000$ s",
+        "rationale": "Not quite: The midpoint is not stationary; $f\\prime(2)=12-24+8=-4$."
       },
       {
         "key": "D",
-        "text": "The derivative is zero at some interior time.",
-        "rationale": "Correct: Equal endpoint readings make the secant slope zero, so Rolle’s Theorem gives an interior point where the derivative is zero."
+        "text": "$3.155$ s",
+        "rationale": "Not quite: This is the later root $2+2\\sqrt{3}/3$, not the first interior time."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,40 +259,46 @@
     "id": "calculus-bc-5.1-q09",
     "topicId": "5.1",
     "kind": "frq",
-    "stem": "A sensor response is modeled by $f(x)=x^2-2x$ for inputs from $0$ to $4$. (a) Verify that the Mean Value Theorem applies. (b) Find the average rate of change over this interval. (c) Find all inputs $c$ in $(0,4)$ where the instantaneous rate equals that average rate, and show the equation used.",
+    "stem": "A sensor response is modeled by $f(x)=x^{2}-2x$ for $0\\le x\\le4$. (a) Verify that the Mean Value Theorem applies. (b) Find the average rate of change on this interval. (c) Find all inputs $c$ in $(0,4)$ where the instantaneous rate equals that average rate, and show the equation used.",
     "rubric": [
       {
         "part": "a",
         "points": 1,
         "criterion": "States that the polynomial is continuous on $[0,4]$ and differentiable on $(0,4)$.",
-        "acceptableNotes": [
-          "A polynomial has both properties on this interval."
-        ],
-        "unacceptableNotes": [
-          "The theorem applies because the endpoint readings match."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "The function is a polynomial, so it has the continuity and differentiability needed on these intervals."
+          ],
+          "unacceptable": [
+            "The theorem applies because the two endpoint readings are equal."
+          ]
+        }
       },
       {
         "part": "b",
         "points": 1,
         "criterion": "Computes the average rate as $((8)-(0))/(4-0)=2$.",
-        "acceptableNotes": [
-          "The endpoint outputs are $f(4)=8$ and $f(0)=0$, so the average rate is $8/4=2$."
-        ],
-        "unacceptableNotes": [
-          "The average rate is the endpoint difference $8-0=8$."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "Since $f(4)=8$ and $f(0)=0$, the secant slope is $(8-0)/4=2$."
+          ],
+          "unacceptable": [
+            "The average rate is just the output difference $8-0=8$."
+          ]
+        }
       },
       {
         "part": "c",
         "points": 1,
         "criterion": "Solves $f'(c)=2c-2=2$ and gives $c=2$.",
-        "acceptableNotes": [
-          "Setting $2c-2=2$ gives $2c=4$, so $c=2$."
-        ],
-        "unacceptableNotes": [
-          "Setting $2c-2=0$ gives the stationary input $c=1$."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "Equating the derivative to 2 gives $2c-2=2$, so the interior input is $c=2$."
+          ],
+          "unacceptable": [
+            "Setting $2c-2=0$ finds a stationary point at $c=1$ instead of matching the average rate."
+          ]
+        }
       }
     ],
     "difficulty": 2,

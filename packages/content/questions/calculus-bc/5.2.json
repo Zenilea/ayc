@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$f\\prime$ changes $-\\to+$ at $c$ (local minimum).",
-        "rationale": "Not quite: The position rises on both sides of $c$, so the derivative does not change from negative to positive."
+        "text": "The graph has a local minimum at $c$ and rises afterward.",
+        "rationale": "Not quite: A local minimum would require the function to decrease before $c$; its values rise on both sides."
       },
       {
         "key": "B",
-        "text": "The curve flattens at $c$ while continuing upward.",
-        "rationale": "Correct: A stationary point can occur as the curve continues upward, with neither a local maximum nor a local minimum."
+        "text": "The graph has a horizontal tangent at $c$ but keeps increasing through it.",
+        "rationale": "Correct: The zero derivative gives a horizontal tangent, while the stated rise on both sides rules out a local extremum."
       },
       {
         "key": "C",
-        "text": "$f\\prime$ changes $+\\to-$ at $c$ (local maximum).",
-        "rationale": "Not quite: The position rises just after $c$, so it does not change from increasing to decreasing."
+        "text": "The graph has a local maximum at $c$ and falls afterward.",
+        "rationale": "Not quite: A local maximum would require the function to decrease after $c$, but its values rise on both sides."
       },
       {
         "key": "D",
-        "text": "The model changes concavity at $c$ because its slope is zero.",
-        "rationale": "Not quite: A zero first derivative does not establish a concavity change; the stem gives no second-derivative information."
+        "text": "The graph changes concavity at $c$ because its slope is zero.",
+        "rationale": "Not quite: A zero first derivative and rising values do not determine concavity; no second-derivative information is given."
       }
     ],
     "answer": "B",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-5.2-q07",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A greenhouse model describes temperature over a closed time interval, but its smoothness is unknown. Which condition guarantees that both a highest and a lowest temperature are attained?",
+    "stem": "A greenhouse temperature is modeled by $T(t)=|t-2|$ on the closed interval $[0,4]$. The model has a corner at $t=2$. Which fact guarantees that it attains both an absolute highest and an absolute lowest temperature?",
     "options": [
       {
         "key": "A",
         "text": "Differentiability at interior times.",
-        "rationale": "Not quite: Differentiability inside the interval does not ensure continuity at its endpoints or attainment."
+        "rationale": "Not quite: Interior differentiability does not ensure continuity at the endpoints or attainment."
       },
       {
         "key": "B",
@@ -209,13 +209,13 @@
       },
       {
         "key": "C",
-        "text": "Continuity across the closed interval.",
-        "rationale": "Correct: The Extreme Value Theorem guarantees attained extrema when a model is continuous on a closed interval."
+        "text": "Continuity on the closed interval.",
+        "rationale": "Correct: $|t-2|$ is continuous on $[0,4]$, so the Extreme Value Theorem guarantees attained extrema."
       },
       {
         "key": "D",
         "text": "Bounded readings at interior times.",
-        "rationale": "Not quite: Bounded interior values do not ensure that endpoint extrema are attained."
+        "rationale": "Not quite: Bounded interior values alone do not establish the hypotheses for attained extrema on the full interval."
       }
     ],
     "answer": "C",
@@ -259,62 +259,72 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "Let $f(x)=x^3-3x$ on $[-2,2]$. (a) Find its critical numbers. (b) Evaluate the function at each critical number and endpoint. (c) State the absolute extrema and identify which attained interior values are local extrema.",
+    "stem": "Let $f(x)=x^{3}-3x$ on $[-2,2]$. (a) Find its critical numbers. (b) Evaluate the function at each critical number and endpoint. (c) State the absolute maximum and minimum values and where they occur.",
     "rubric": [
       {
         "part": "a",
         "points": 1,
         "criterion": "Finds the critical numbers $x=-1$ and $x=1$.",
-        "acceptableNotes": [
-          "$f'(x)=3x^2-3=0$ gives $x=\\pm1$."
-        ],
-        "unacceptableNotes": [
-          "The critical number is $x=0$ because that is where the second derivative is zero."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "Solving $f'(x)=3x^{2}-3=0$ gives the critical inputs $x=-1$ and $x=1$."
+          ],
+          "unacceptable": [
+            "The critical number is $x=0$ because that is where the second derivative is zero."
+          ]
+        }
       },
       {
         "part": "b",
         "points": 1,
         "criterion": "Evaluates $f(-1)=2$ and $f(1)=-2$.",
-        "acceptableNotes": [
-          "Substitution gives $f(-1)=2$ and $f(1)=-2$."
-        ],
-        "unacceptableNotes": [
-          "The critical values are $-1$ and $1$, the inputs themselves."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "Substituting the critical inputs gives $f(-1)=2$ and $f(1)=-2$."
+          ],
+          "unacceptable": [
+            "The critical values are $-1$ and $1$, the inputs themselves."
+          ]
+        }
       },
       {
         "part": "b",
         "points": 1,
         "criterion": "Evaluates the endpoint values $f(-2)=-2$ and $f(2)=2$.",
-        "acceptableNotes": [
-          "At the endpoints, $f(-2)=-2$ and $f(2)=2$."
-        ],
-        "unacceptableNotes": [
-          "The endpoint values are found by evaluating the derivative instead of $f$."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "At the endpoints, substitution gives $f(-2)=-2$ and $f(2)=2$."
+          ],
+          "unacceptable": [
+            "The endpoint values are found by evaluating the derivative instead of $f$."
+          ]
+        }
       },
       {
         "part": "c",
         "points": 1,
         "criterion": "Identifies the absolute minimum value $-2$ at $x=1$ and $x=-2$.",
-        "acceptableNotes": [
-          "The lowest entries in the comparison are $f(1)=f(-2)=-2$."
-        ],
-        "unacceptableNotes": [
-          "The absolute minimum is $-2$ at $x=-2$ only."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "The smallest comparison values are $f(1)=f(-2)=-2$."
+          ],
+          "unacceptable": [
+            "The absolute minimum is $-2$ at $x=-2$ only."
+          ]
+        }
       },
       {
         "part": "c",
         "points": 1,
         "criterion": "Identifies the absolute maximum value $2$ at $x=-1$ and $x=2$.",
-        "acceptableNotes": [
-          "The highest entries are $f(-1)=f(2)=2$."
-        ],
-        "unacceptableNotes": [
-          "The absolute maximum is $2$ at $x=2$ only."
-        ]
+        "scoringNotes": {
+          "acceptable": [
+            "The largest comparison values are $f(-1)=f(2)=2$."
+          ],
+          "unacceptable": [
+            "The absolute maximum is $2$ at $x=2$ only."
+          ]
+        }
       }
     ],
     "difficulty": 2,

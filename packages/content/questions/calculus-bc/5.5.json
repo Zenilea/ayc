@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The minimum is 0 at $x=0$; the maximum is 3 at $x=3$.",
-        "rationale": "Not quite: This uses $f(0)=0$ as the minimum and omits the lower vertex value $f(1)=-1$."
+        "text": "The minimum is $0$ at $x=0$; the maximum is $3$ at $x=-1$ and $x=3$.",
+        "rationale": "Not quite: $f(0)=0$, but the vertex value $f(1)=-1$ is lower."
       },
       {
         "key": "B",
-        "text": "The minimum is $-1$ at $x=1$; the maximum is 3 at $x=-1$.",
-        "rationale": "Not quite: This gets the maximum value right but omits the tied endpoint $x=3$, where $f(3)=3$ too."
+        "text": "The minimum is $-1$ at $x=1$; the maximum is $3$ at $x=-1$ and $x=1$.",
+        "rationale": "Not quite: Although $f(-1)=3$, the function value at $x=1$ is $-1$, not 3."
       },
       {
         "key": "C",
-        "text": "The minimum is $-1$ at $x=1$; the maximum is 5 at $x=3$.",
-        "rationale": "Not quite: This substitutes $-2(2)$ instead of $-2(3)$ when evaluating $f(3)$."
+        "text": "The minimum is $-1$ at $x=1$; the maximum is $5$ at $x=-1$ and $x=3$.",
+        "rationale": "Not quite: Substitution gives $f(-1)=f(3)=3$, not 5."
       },
       {
         "key": "D",
-        "text": "The minimum is $-1$ at $x=1$; the maximum is 3 at $x=-1$ and $x=3$.",
-        "rationale": "Correct: $f(1)=-1$ and the endpoint values $f(-1)=f(3)=3$."
+        "text": "The minimum is $-1$ at $x=1$; the maximum is $3$ at $x=-1$ and $x=3$.",
+        "rationale": "Correct: $f(1)=-1$, while the endpoint values are $f(-1)=f(3)=3$. "
       }
     ],
     "answer": "D",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The function reaches its lowest interval value at the interior input $x=3$.",
-        "rationale": "Correct: The local minimum is below both endpoint values, so it is the absolute minimum on this interval."
+        "text": "The function reaches its absolute minimum at $x=3$.",
+        "rationale": "Correct: The local minimum at 3 is below both endpoint values, and no other interior critical number can be an absolute minimum."
       },
       {
         "key": "B",
-        "text": "The function could reach a lower value at another interior input.",
-        "rationale": "Not quite: There is no other interior critical number, and the function is differentiable elsewhere."
+        "text": "The function reaches its absolute maximum at $x=3$.",
+        "rationale": "Not quite: The stem identifies a local minimum at 3 and gives endpoint values above $f(3)$. "
       },
       {
         "key": "C",
-        "text": "A closed interval assigns its lowest value to one of its endpoints.",
-        "rationale": "Not quite: Both endpoint values exceed the stated value at the interior local minimum."
+        "text": "The function reaches its absolute minimum at an endpoint.",
+        "rationale": "Not quite: Both endpoint values are greater than the value at the interior minimum $x=3$. "
       },
       {
         "key": "D",
-        "text": "The function’s endpoint values need to match for the interior low to be absolute.",
-        "rationale": "Not quite: The endpoint values can differ; each is already stated to be higher than $f(3)$."
+        "text": "The information does not determine whether the local minimum is absolute.",
+        "rationale": "Not quite: On the closed interval, an absolute minimum must occur at an endpoint or critical number; the only critical number and both endpoint comparisons are given."
       }
     ],
     "answer": "A",
@@ -231,26 +231,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$-2,-1,0,1$",
-        "rationale": "Not quite: This omits the right endpoint 2, which must be checked for an absolute-extrema comparison."
+        "text": "$-2,-1,0,1,2$",
+        "rationale": "Correct: $f'(x)=x(x-1)(x+1)$ vanishes at $-1$, 0, and 1; include both endpoints $-2$ and 2."
       },
       {
         "key": "B",
-        "text": "$-2,-1,0,2$",
-        "rationale": "Not quite: This omits the critical input 1, where the derivative also vanishes."
+        "text": "$-2,0,1,2,4$",
+        "rationale": "Not quite: The derivative roots are $-1$, 0, and 1; 4 is not in the interval and $-1$ was omitted."
       },
       {
         "key": "C",
-        "text": "$-2,0,1,2$",
-        "rationale": "Not quite: This omits the critical input $-1$, where the derivative vanishes."
+        "text": "$-3,-1,0,1,2$",
+        "rationale": "Not quite: The critical inputs are correct, but $-3$ is not an endpoint of the stated interval; the endpoint is $-2$."
       },
       {
         "key": "D",
-        "text": "$-2,-1,0,1,2$",
-        "rationale": "Correct: Solve $x^3-x=x(x-1)(x+1)=0$ and include both closed-interval endpoints."
+        "text": "$-2,-1,0,2,3$",
+        "rationale": "Not quite: The critical input 1 is omitted and 3 is not an endpoint; the interval ends at 2."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -266,10 +266,10 @@
         "criterion": "Finds interior critical numbers $x=0$ and $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Factoring $f'=3x(x-2)$ gives the interior inputs 0 and 2."
+            "Factoring $f'=3x(x-2)$ and solving gives 0 and 2."
           ],
           "unacceptable": [
-            "The derivative factors as $3x(x+2)$."
+            "The derivative factors as $3x(x+2)$, giving a negative critical input."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "Evaluates $f(0)=1$ and $f(2)=-3$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $f(0)=1$ and $f(2)=-3$."
+            "Substitution into $x^{3}-3x^{2}+1$ gives 1 at zero and $8-12+1=-3$ at 2."
           ],
           "unacceptable": [
             "The inputs 0 and 2 are reported as their function values."
@@ -290,10 +290,10 @@
         "criterion": "Evaluates the endpoint values $f(-1)=-3$ and $f(3)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "At the endpoints, the outputs are $-3$ and 1."
+            "The endpoint substitutions give $-1-3+1=-3$ and $27-27+1=1$."
           ],
           "unacceptable": [
-            "The constant term is omitted when evaluating at 3, giving zero."
+            "Dropping the negative sign on $(-1)^{3}$ gives an endpoint value of $-1$."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "Reports the absolute minimum value $-3$ at $x=-1$ and $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The two tied lowest outputs are $f(-1)=f(2)=-3$."
+            "The lowest entries in the comparison are $f(-1)=f(2)=-3$."
           ],
           "unacceptable": [
-            "Only the interior input 2 is reported, omitting the equal endpoint value."
+            "The minimum is reported at $x=2$ while the tied value at $x=-1$ is omitted."
           ]
         }
       },
@@ -314,10 +314,10 @@
         "criterion": "Reports the absolute maximum value 1 at $x=0$ and $x=3$.",
         "scoringNotes": {
           "acceptable": [
-            "The largest outputs are $f(0)=f(3)=1$."
+            "The largest entries are $f(0)=f(3)=1$."
           ],
           "unacceptable": [
-            "The value at 3 is evaluated as zero after dropping the constant term."
+            "The value at 3 is reported as zero after dropping the constant term."
           ]
         }
       }

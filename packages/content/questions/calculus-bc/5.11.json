@@ -3,30 +3,30 @@
     "id": "calculus-bc-5.11-q01",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A manager compares three plans: 30 units cost $42, 40 units cost $35, and 50 units cost $39. Which plan has the lowest listed cost?",
+    "stem": "A workshop models its cost, in dollars, by $C(x)=x^{2}-80x+2000$ for production levels $0\\le x\\le60$. Which production level gives the minimum cost?",
     "options": [
       {
         "key": "A",
-        "text": "Choose 35 units; the associated cost is $40.",
-        "rationale": "Not quite: This reverses input and output: the table gives a cost of $35 at 40 units."
+        "text": "$x=80$ units",
+        "rationale": "Not quite: Solving $2x-80=0$ as $x-80=0$ drops the factor 2 from the derivative."
       },
       {
         "key": "B",
-        "text": "Choose 40 units; this plan has the greatest listed cost.",
-        "rationale": "Not quite: The 40-unit plan costs $35, which is less than the other two listed costs."
+        "text": "$x=40$ units",
+        "rationale": "Correct: $C'(x)=2x-80=0$ gives $x=40$, and $C''(x)=2>0$ confirms a minimum within the domain."
       },
       {
         "key": "C",
-        "text": "Choose 40 units; this plan costs $35.",
-        "rationale": "Correct: Comparing $42$, $35$, and $39$ shows the lowest listed cost is $35 at 40 units."
+        "text": "$x=60$ units",
+        "rationale": "Not quite: This checks a domain endpoint, but $C(40)=400$ is less than $C(60)=800$."
       },
       {
         "key": "D",
-        "text": "Choose 35 dollars; this is a production level.",
-        "rationale": "Not quite: This treats a cost amount as an input quantity; production levels are measured in units."
+        "text": "$x=0$ units",
+        "rationale": "Not quite: This checks the other endpoint, where $C(0)=2000$, greater than $C(40)=400$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Its distance just before and after 3 seconds is greater than the distance at 3.",
-        "rationale": "Correct: The values on either side are greater than the value at 3; a decrease followed by an increase establishes a local minimum."
+        "text": "Its distance is greater just before and just after 3 seconds than it is at 3.",
+        "rationale": "Correct: Nearby distances exceed the value at 3, so the distance has a local minimum there."
       },
       {
         "key": "B",
-        "text": "Its distance at 3 seconds is positive, which determines the local comparison.",
-        "rationale": "Not quite: A positive distance gives its sign, not whether it is smaller than nearby distances."
+        "text": "Its distance decreases before 3 and continues decreasing after 3.",
+        "rationale": "Not quite: Continued decrease after 3 would make a nearby later distance smaller than the value at 3."
       },
       {
         "key": "C",
-        "text": "Its derivative is zero at 3 seconds, which alone determines a minimum.",
-        "rationale": "Not quite: A stationary point may be a maximum or neither, so the sign change still matters."
+        "text": "Its derivative is zero at 3, with no information about the signs on either side.",
+        "rationale": "Not quite: A zero derivative alone does not establish a minimum; the nearby distance comparison is needed."
       },
       {
         "key": "D",
-        "text": "The ladder foot moves fastest at 3 seconds, so its distance is smallest.",
+        "text": "The foot’s speed is greatest at 3, which makes its distance smallest there.",
         "rationale": "Not quite: The foot’s speed does not determine whether its distance from the wall is minimized."
       }
     ],
@@ -67,30 +67,30 @@
     "id": "calculus-bc-5.11-q03",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A profit table lists $P(100)=820$, $P(120)=940$, and $P(140)=900$ dollars. What does the table show about production at 120 units?",
+    "stem": "A company models profit, in dollars, by $P(x)=-2x^{2}+120x+100$ for production levels $0\\le x\\le80$. At what production level is profit greatest?",
     "options": [
       {
         "key": "A",
-        "text": "At 940 units, the listed profit reaches $120, its greatest amount.",
-        "rationale": "Not quite: This reverses input and output: the table gives $940 at 120 units."
+        "text": "$x=30$ units",
+        "rationale": "Correct: $P'(x)=-4x+120=0$ gives $x=30$, and $P''(x)=-4<0$ confirms a maximum."
       },
       {
         "key": "B",
-        "text": "After 120 units, the listed profit continues increasing to its highest value.",
-        "rationale": "Not quite: The listed amount falls from $940 at 120 units to $900 at 140 units."
+        "text": "$x=60$ units",
+        "rationale": "Not quite: This solves $-2x+120=0$, omitting the power-rule factor of $2$ when differentiating $-2x^{2}$."
       },
       {
         "key": "C",
-        "text": "At 120 units, the company earns $120 for each unit it produces.",
-        "rationale": "Not quite: The entry $P(120)=940$ is total profit, not a per-unit rate."
+        "text": "$x=80$ units",
+        "rationale": "Not quite: This is an endpoint, but $P(80)=-3100$ is less than $P(30)=1900$."
       },
       {
         "key": "D",
-        "text": "At 120 units, the listed profit exceeds the amounts at 100 and 140 units.",
-        "rationale": "Correct: $940 is greater than the listed profits $820 and $900."
+        "text": "$x=0$ units",
+        "rationale": "Not quite: The endpoint profit is $P(0)=100$, which is less than $P(30)=1900$."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-5.11-q04",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A material-cost model has an unconstrained minimum at $x=5$, while feasible designs require $x\\ge8$. Which approach finds a minimum over the feasible designs?",
+    "stem": "A material-cost model has an unconstrained minimum at $x=5$, while feasible designs require $8\\le x\\le20$. Which approach finds a minimum over the feasible designs?",
     "options": [
       {
         "key": "A",
         "text": "Use $x=5$ because the unconstrained model has its minimum there.",
-        "rationale": "Not quite: A design below 8 violates the stated feasibility condition."
+        "rationale": "Not quite: A design at 5 violates the feasible condition $8\\le x\\le20$."
       },
       {
         "key": "B",
-        "text": "Use $x=8$ alone because it is the first feasible design.",
-        "rationale": "Not quite: An endpoint is a candidate, but cost may continue decreasing at feasible inputs greater than 8."
+        "text": "Use $x=8$ because it is the first feasible design.",
+        "rationale": "Not quite: The boundary is a candidate, but feasible critical points must also be compared."
       },
       {
         "key": "C",
-        "text": "Restrict the domain to $x\\ge8$ and compare its boundary and feasible critical points.",
-        "rationale": "Correct: The constrained minimum must be found among candidates in the feasible domain."
+        "text": "Compare the cost at both feasible boundaries and any critical points in $[8,20]$.",
+        "rationale": "Correct: A continuous cost on a closed feasible interval attains its minimum at a boundary or an interior critical point."
       },
       {
         "key": "D",
-        "text": "Conclude that no feasible minimum exists because $x=5$ is inadmissible.",
-        "rationale": "Not quite: An inadmissible unconstrained minimizer does not prevent optimization over the feasible set."
+        "text": "Conclude that no feasible minimum exists because $x=5$ is outside the interval.",
+        "rationale": "Not quite: Excluding the unconstrained minimizer does not prevent a minimum on the closed feasible interval."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-5.11-q05",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A cost function on $[10,50]$ is $C(x)=(x-30)^2+4$. At which input does the model attain its absolute minimum?",
+    "stem": "A cost function on $[10,50]$ is $C(x)=x^{2}-30x+500$. At which input does the model attain its absolute minimum?",
     "options": [
       {
         "key": "A",
-        "text": "$x=30$, where $C(30)=4$.",
-        "rationale": "Correct: $C'(x)=2(x-30)$ changes from negative to positive at 30, and the squared term is minimized there."
+        "text": "$x=15$, where $C(15)=275$.",
+        "rationale": "Correct: $C'(x)=2x-30=0$ gives $x=15$, and the upward-opening quadratic has its minimum there."
       },
       {
         "key": "B",
-        "text": "$x=10$, where $C(10)=404$.",
-        "rationale": "Not quite: This is an endpoint value; $C(30)=4$ is smaller."
+        "text": "$x=30$, where $C(30)=500$.",
+        "rationale": "Not quite: Omitting the factor 2 when differentiating $x^{2}$ gives the mistaken critical input 30."
       },
       {
         "key": "C",
-        "text": "$x=50$, where $C(50)=404$.",
-        "rationale": "Not quite: This is the other endpoint value, also greater than $C(30)=4$."
+        "text": "$x=10$, where $C(10)=300$.",
+        "rationale": "Not quite: This is an endpoint value, and $C(15)=275$ is lower."
       },
       {
         "key": "D",
-        "text": "$x=0$, where the derivative is zero.",
-        "rationale": "Not quite: The input 0 is outside the stated domain $[10,50]$."
+        "text": "$x=50$, where $C(50)=1500$.",
+        "rationale": "Not quite: This endpoint has cost $1500$, greater than the interior value $275$."
       }
     ],
     "answer": "A",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Square garden, 12 m per side; area 144 m$^2$.",
-        "rationale": "Correct: Equal sides maximize area for a fixed perimeter, and $12\\cdot12=144$."
+        "text": "A square garden with 12 m sides and area 144 m$^{2}$.",
+        "rationale": "Correct: The fixed perimeter gives side length $48/4=12$ m, and the area is $12\\cdot12=144$ m$^{2}$. "
       },
       {
         "key": "B",
-        "text": "Square garden, 24 m per side; area 576 m$^2$.",
-        "rationale": "Not quite: Those dimensions require 96 m of fencing, not the available 48 m."
+        "text": "A square garden with 24 m sides and area 576 m$^{2}$.",
+        "rationale": "Not quite: Those dimensions require 96 m of fencing, twice the available perimeter."
       },
       {
         "key": "C",
-        "text": "Rectangle with 16 m and 8 m sides; area 128 m$^2$.",
-        "rationale": "Not quite: This perimeter-compatible rectangle has area $16\\cdot8=128$ m$^2$."
+        "text": "A rectangle with 16 m and 8 m sides and area 128 m$^{2}$.",
+        "rationale": "Not quite: It uses the 48 m perimeter, but its area is below the 144 m$^{2}$ area of the 12 m square."
       },
       {
         "key": "D",
-        "text": "Rectangle with 20 m and 4 m sides; area 80 m$^2$.",
-        "rationale": "Not quite: This perimeter-compatible rectangle has area $20\\cdot4=80$ m$^2$."
+        "text": "A rectangle with 20 m and 4 m sides and area 80 m$^{2}$.",
+        "rationale": "Not quite: It also uses 48 m of fencing, but $20\\cdot4=80$ m$^{2}$, less than the square’s area."
       }
     ],
     "answer": "A",
@@ -200,17 +200,17 @@
       {
         "key": "A",
         "text": "Distance has a local minimum at $t=2$.",
-        "rationale": "Not quite: A minimum needs negative-to-positive change."
+        "rationale": "Not quite: A minimum requires the derivative to change from negative to positive; it is negative on both sides."
       },
       {
         "key": "B",
         "text": "Distance has a local maximum at $t=2$.",
-        "rationale": "Not quite: A maximum needs positive-to-negative change."
+        "rationale": "Not quite: A maximum requires the derivative to change from positive to negative."
       },
       {
         "key": "C",
-        "text": "The input $t=2$ is not a critical point.",
-        "rationale": "Not quite: $D'(2)=0$ makes it a critical point."
+        "text": "An inflection point is guaranteed at $t=2$ because $D'(2)=0$.",
+        "rationale": "Not quite: A zero first derivative does not give second-derivative or concavity information."
       },
       {
         "key": "D",
@@ -317,14 +317,14 @@
     "id": "calculus-bc-5.11-q10",
     "topicId": "5.11",
     "kind": "frq",
-    "stem": "A farmer wants to enclose a rectangle with 100 m of fencing and maximize area. (a) Define variables and write an area function. (b) Find both dimensions that maximize area. (c) Justify globally on the feasible domain and state what the maximum area means.",
+    "stem": "A farmer wants to enclose a rectangle with 100 m of fencing and maximize area. (a) Define variables and write an area function. (b) Find both dimensions that maximize area. (c) Justify globally on the feasible domain and state the maximum area in context.",
     "rubric": [
       {
         "points": 1,
         "criterion": "Uses $2x+2y=100$ and writes $A(x)=x(50-x)$ for $0\\le x\\le50$.",
         "scoringNotes": {
           "acceptable": [
-            "With perimeter 100, $x+y=50$ and $A(x)=x(50-x)$ for $0\\le x\\le50$."
+            "With perimeter 100, the side relation is $x+y=50$, so $A(x)=x(50-x)$ on the feasible interval."
           ],
           "unacceptable": [
             "Using $x+y=100$ doubles the available perimeter in the reduced relation."
@@ -336,7 +336,7 @@
         "criterion": "(b) Finds the maximizing width $x=25$ m.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $A'(x)=50-2x=0$ gives 25 m."
+            "Solving $A'(x)=50-2x=0$ gives a width of 25 m."
           ],
           "unacceptable": [
             "The vertex is placed at 50 m, which leaves the other side length zero."
@@ -351,7 +351,7 @@
             "Since $x+y=50$, a 25 m side leaves 25 m for the other side."
           ],
           "unacceptable": [
-            "A 30 m side leaves 20 m for the other side, so the dimensions are unequal."
+            "A 30 m side gives a 20 m side and area 600 m$^{2}$, which is incorrectly taken as larger than 625 m$^{2}$."
           ]
         }
       },
@@ -360,7 +360,7 @@
         "criterion": "(c) Justifies the global maximum using the downward-opening area function on the feasible interval.",
         "scoringNotes": {
           "acceptable": [
-            "The quadratic opens downward, so its interior vertex is the greatest feasible area."
+            "The quadratic opens downward, so its interior vertex is the greatest area among feasible designs."
           ],
           "unacceptable": [
             "An upward-opening area function has its largest value at the vertex."
@@ -369,13 +369,13 @@
       },
       {
         "points": 1,
-        "criterion": "States that the maximum area is $625$ m$^2$.",
+        "criterion": "(c) States that the 25 m by 25 m design encloses a maximum area of $625$ m$^{2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Multiplying the two 25 m sides gives $625$ square meters."
+            "The square design encloses $25\\cdot25=625$ square meters, the largest area available with this fencing."
           ],
           "unacceptable": [
-            "Adding the two side lengths gives 50 m, which is not an area."
+            "Adding the two side lengths gives 50 m, which is treated as the area."
           ]
         }
       }

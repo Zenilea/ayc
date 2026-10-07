@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The inflection points occur at $x=0$.",
-        "rationale": "Not quite: The derivative $f'=4x(x^2-2)$ vanishes at 0, but $f''(0)=-8$ and concavity does not change there."
+        "text": "The inflection point is at $x=0$.",
+        "rationale": "Not quite: $f''(0)=-8$ and remains negative near zero, so concavity does not change there."
       },
       {
         "key": "B",
-        "text": "The inflection points occur at $x=-2$ and $x=2$.",
-        "rationale": "Not quite: These are not solutions of $12x^2-8=0$; solving it gives $x=\\pm\\sqrt{2/3}$."
+        "text": "The inflection points are at $x=-2/3$ and $x=2/3$.",
+        "rationale": "Not quite: Solving $12x^{2}-8=0$ gives $x^{2}=2/3$, so the roots are $\\pm\\sqrt{2/3}$, not $\\pm2/3$."
       },
       {
         "key": "C",
-        "text": "The inflection points occur at $x=-\\sqrt{2/3}$ and $x=\\sqrt{2/3}$.",
-        "rationale": "Correct: $f''=12x^2-8$ changes sign at both solutions of $12x^2-8=0$."
+        "text": "The inflection points are at $x=-\\sqrt{2/3}$ and $x=\\sqrt{2/3}$.",
+        "rationale": "Correct: $f''=12x^{2}-8$ changes sign at both solutions of $12x^{2}-8=0$. "
       },
       {
         "key": "D",
-        "text": "The inflection points occur at $x=-\\sqrt2$ and $x=\\sqrt2$.",
-        "rationale": "Not quite: These inputs solve $f'=0$, not $f''=0$; the second derivative changes sign at $\\pm\\sqrt{2/3}$."
+        "text": "The inflection points are at $x=-\\sqrt2$ and $x=\\sqrt2$.",
+        "rationale": "Not quite: These inputs solve $f'=0$, not $f''=0$; concavity changes at $\\pm\\sqrt{2/3}$. "
       }
     ],
     "answer": "C",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The height graph is concave up because the height is increasing.",
-        "rationale": "Not quite: A positive first derivative would mean increasing height, but concavity depends on whether the rate increases or decreases."
+        "text": "The height graph is concave up because its rate is decreasing.",
+        "rationale": "Not quite: A decreasing first derivative means the second derivative is negative, so the graph is concave down."
       },
       {
         "key": "B",
-        "text": "Its curvature is downward throughout the interval.",
-        "rationale": "Correct: A decreasing first derivative means the graph bends downward across the interval."
+        "text": "The height graph is concave down because its rate is decreasing.",
+        "rationale": "Correct: A decreasing rate $h'(t)$ means $h''(t)<0$, so height is concave down."
       },
       {
         "key": "C",
-        "text": "The height graph changes concavity when its rate decreases.",
-        "rationale": "Not quite: A decreasing rate gives concave down on the interval; an inflection point requires a change in concavity."
+        "text": "The height graph has an inflection point because its rate is decreasing.",
+        "rationale": "Not quite: A decreasing rate gives concave down on the interval; an inflection requires a change in concavity."
       },
       {
         "key": "D",
-        "text": "The height graph is linear because its rate decreases.",
-        "rationale": "Not quite: A linear graph has constant rate, whereas the given rate is changing."
+        "text": "The height graph is linear because its rate is decreasing.",
+        "rationale": "Not quite: A linear graph has constant rate, while the stated rate decreases."
       }
     ],
     "answer": "B",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The tangent slope gets larger as positive inputs increase.",
-        "rationale": "Not quite: For $\\ln x$, the tangent slope is $1/x$, which decreases on positive inputs."
+        "text": "The graph is concave up because its tangent slope gets larger as $x$ increases.",
+        "rationale": "Not quite: For $\\ln x$, the tangent slope $1/x$ gets smaller on positive inputs, so concavity is down."
       },
       {
         "key": "B",
-        "text": "The tangent slope gets smaller as positive inputs increase.",
+        "text": "The graph is concave down because its tangent slope gets smaller as $x$ increases.",
         "rationale": "Correct: The derivative $1/x$ decreases throughout the positive domain, so the graph is concave down."
       },
       {
         "key": "C",
-        "text": "The tangent slope is greatest at input $x=1$.",
-        "rationale": "Not quite: The slope $1/x$ continues to grow as positive inputs approach zero."
+        "text": "The graph is concave down and its tangent slope is greatest at $x=1$.",
+        "rationale": "Not quite: Although the graph is concave down, $1/x$ grows without bound as positive inputs approach zero, so its slope is not greatest at 1."
       },
       {
         "key": "D",
-        "text": "The tangent slope changes from rising to falling at $x=1$.",
-        "rationale": "Not quite: The slope decreases on both sides of 1; its trend does not reverse there."
+        "text": "The graph is concave up for $x>1$ because its tangent slope is positive.",
+        "rationale": "Not quite: A positive first derivative means the function increases; concavity depends on the derivative’s change, and $1/x$ is decreasing."
       }
     ],
     "answer": "B",
@@ -333,13 +333,13 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds acceleration $s''(t)=12t^2-48t=12t(t-4)$.",
+        "criterion": "Finds acceleration $s''(t)=12t^{2}-48t=12t(t-4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating position twice gives $12t^2-48t$."
+            "Differentiating $s(t)$ once gives $4t^{3}-24t^{2}$; differentiating again gives $12t^{2}-48t$."
           ],
           "unacceptable": [
-            "Differentiating position twice gives $12t^2-24t$."
+            "Differentiating position twice gives $12t^{2}-24t$."
           ]
         }
       },
@@ -348,7 +348,7 @@
         "criterion": "States the position graph is concave down for $0<t<4$.",
         "scoringNotes": {
           "acceptable": [
-            "On this interval, $t>0$ and $t-4<0$, so acceleration is negative."
+            "Here $t$ is positive while $t-4$ is negative, so $s''=12t(t-4)<0$."
           ],
           "unacceptable": [
             "For $0<t<4$, both factors in $12t(t-4)$ are positive."
@@ -360,7 +360,7 @@
         "criterion": "States the position graph is concave up for $t>4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $t>4$, both factors in $12t(t-4)$ are positive."
+            "After four, both factors in $12t(t-4)$ are positive, so the position graph bends upward."
           ],
           "unacceptable": [
             "Acceleration stays negative after four because position is negative."
@@ -372,7 +372,7 @@
         "criterion": "Identifies $t=4$ as the inflection time because acceleration changes sign there.",
         "scoringNotes": {
           "acceptable": [
-            "Acceleration changes from negative before four to positive after four."
+            "The sign of $s''$ switches from negative before four to positive after four."
           ],
           "unacceptable": [
             "Acceleration is zero at four, so the particle reverses direction."
@@ -381,13 +381,13 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that the position graph changes from bending down to bending up at $t=4$.",
+        "criterion": "Explains that the position graph changes from concave down to concave up at $t=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The position curve changes its bending direction from down to up at four seconds."
+            "Before four the position slope is decreasing, and after four it is increasing."
           ],
           "unacceptable": [
-            "The position changes direction at four seconds because its acceleration is zero."
+            "At $t=4$ the particle stops because its acceleration is zero."
           ]
         }
       }

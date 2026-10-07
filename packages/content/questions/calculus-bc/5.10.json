@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$P(x)=2x+200/x$",
-        "rationale": "Correct: The perimeter is $2(x+100/x)=2x+200/x$."
+        "rationale": "Correct: The perimeter is twice the sum of the sides, $2(x+100/x)=2x+200/x$."
       },
       {
         "key": "B",
         "text": "$P(x)=x+100/x$",
-        "rationale": "Not quite: This adds the two side lengths once, so it gives the sum of adjacent sides rather than the full perimeter."
+        "rationale": "Not quite: This adds adjacent side lengths once, giving half the perimeter."
       },
       {
         "key": "C",
         "text": "$P(x)=2x+100/x$",
-        "rationale": "Not quite: This counts the side of length $x$ twice but counts the other side only once."
+        "rationale": "Not quite: This counts the side of length $x$ twice but the side $100/x$ once."
       },
       {
         "key": "D",
-        "text": "$P(x)=100x+2/x$",
-        "rationale": "Not quite: This multiplies the side lengths by $x$ instead of adding them; perimeter is $2x+2(100/x)=2x+200/x$."
+        "text": "$P(x)=2x+200x$",
+        "rationale": "Not quite: This treats the area relation $xy=100$ as $y=100x$ instead of solving $y=100/x$."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "(a) Uses $2x+y=40$ and writes $A(x)=x(40-2x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The side parallel to the wall gets $40-2x$ meters, so $A=x(40-2x)$ with $0<x<20$."
+            "The two short sides use $2x$ meters, leaving $y=40-2x$ for the third side, so $A=x(40-2x)$."
           ],
           "unacceptable": [
-            "Using one short side in the constraint gives $A=x(40-x)$."
+            "Differentiating the remaining-side expression alone gives $A'=-2$ and omits the product with $x$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Differentiates to obtain $A'=40-4x$.",
         "scoringNotes": {
           "acceptable": [
-            "$A'=40-4x=0$ gives width 10 and remaining side $40-20=20$ m."
+            "Expanding $A=40x-2x^{2}$ and differentiating gives $A'=40-4x$."
           ],
           "unacceptable": [
-            "Differentiating only the remaining-side expression gives $A'=-2$."
+            "Differentiating $-2x^{2}$ as $-2x$ omits the power-rule factor of 2."
           ]
         }
       },
@@ -290,19 +290,19 @@
         "criterion": "(b) Solves $A'=0$ to get $x=10$ m and the remaining side $y=20$ m.",
         "scoringNotes": {
           "acceptable": [
-            "The critical width is 10 m, leaving 20 m along the wall."
+            "Setting $40-4x=0$ gives $x=10$, and then $y=40-2(10)=20$ m."
           ],
           "unacceptable": [
-            "Solving $40-4x=0$ as $x=40$ confuses the slope coefficient with the width."
+            "Solving $40-4x=0$ as $x=40$ skips dividing by the coefficient 4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Justifies the maximum using the downward-opening area function and gives $A(10)=200$ m$^2$.",
+        "criterion": "Justifies the maximum using the downward-opening area function and gives $A(10)=200$ m$^{2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The quadratic opens downward, and $10(20)=200$ square meters."
+            "The area quadratic opens downward, and the dimensions $10$ m by $20$ m enclose $200$ m$^{2}$."
           ],
           "unacceptable": [
             "A rectangle with sides 10 m and 20 m has area 30 square meters."
@@ -321,13 +321,13 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $V(x)=x(16-2x)^2$ with domain $0<x<8$.",
+        "criterion": "(a) Writes $V(x)=x(16-2x)^{2}$ with domain $0<x<8$.",
         "scoringNotes": {
           "acceptable": [
-            "The box dimensions are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^2$ and $0<x<8$."
+            "The box dimensions are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^{2}$ and $0<x<8$."
           ],
           "unacceptable": [
-            "Using a cut size of $x$ on each side gives $V=x(16-x)^2$."
+            "Using a cut size of $x$ on each side gives $V=x(16-x)^{2}$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Expanding or using the product rule gives $V'=(16-2x)(16-6x)$."
           ],
           "unacceptable": [
-            "Differentiating $x(16-2x)^2$ gives $V'=(16-2x)(16-4x)$ because the derivative of $x$ is taken as 2."
+            "Differentiating the first factor as constant gives $V'=-4x(16-2x)$ and omits a product-rule term."
           ]
         }
       },
@@ -357,13 +357,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Gives the maximum volume $V(8/3)=8192/27$ cm$^3$ (about 303.41 cm$^3$).",
+        "criterion": "(b) Justifies the maximum by showing $V'$ changes from positive to negative at $x=8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=8/3$, the volume is $(8/3)(32/3)^2=8192/27\\approx303.407$ cm$^3$."
+            "Volume increases before $8/3$ and decreases afterward within the physical domain, so this critical value gives the maximum."
           ],
           "unacceptable": [
-            "Omitting one factor of $16-2x$ gives $(8/3)(32/3)=256/9$ cm$^3$."
+            "A positive derivative after $8/3$ means volume continues increasing to the boundary."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Gives the maximum volume $V(8/3)=8192/27$ cm$^{3}$ (about 303.41 cm$^{3}$).",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=8/3$, $V=(8/3)(32/3)^{2}=8192/27\\approx303.407$ cm$^{3}$."
+          ],
+          "unacceptable": [
+            "Omitting one factor of $16-2x$ gives $(8/3)(32/3)=256/9$ cm$^{3}$."
           ]
         }
       }
@@ -382,10 +394,10 @@
         "criterion": "(a) Finds the first direction change at $t\\approx0.449$ s.",
         "scoringNotes": {
           "acceptable": [
-            "The first zero of the velocity in the interval is about 0.449 seconds."
+            "The first zero of $\\sin(t^{2})-0.2$ in $[0,2]$ is $t\\approx0.449$ s."
           ],
           "unacceptable": [
-            "The velocity is set to zero by solving $\\sin(t)-0.2=0$, dropping the square on time."
+            "Solving $\\sin(t)-0.2=0$ drops the square on time."
           ]
         }
       },
@@ -394,22 +406,22 @@
         "criterion": "(a) Finds the second direction change at $t\\approx1.715$ s.",
         "scoringNotes": {
           "acceptable": [
-            "The later zero of $\\sin(t^2)-0.2$ is about 1.715 seconds."
+            "The later solution of $\\sin(t^{2})=0.2$ in the interval is about 1.715 s."
           ],
           "unacceptable": [
-            "There is no second reversal because the sine function has only one positive zero."
+            "Solving $\\sin(t^{2})=0$ gives $t=\\sqrt{\\pi}\\approx1.772$ s, omitting the offset 0.2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses the signed integral $\\int_0^2v(t)\\,dt$ for displacement.",
+        "criterion": "(b) Uses the signed integral $\\int_{0}^{2}v(t)\\,dt$ for displacement.",
         "scoringNotes": {
           "acceptable": [
-            "The signed integral over the full interval gives net displacement about 0.405 m."
+            "Evaluating $\\int_{0}^{2}(\\sin(t^{2})-0.2)\\,dt$ gives a net displacement near 0.405 m."
           ],
           "unacceptable": [
-            "The absolute integral gives displacement of about 0.807 m."
+            "Integrating $|v(t)|$ over the interval gives distance, not signed displacement."
           ]
         }
       },
@@ -418,10 +430,10 @@
         "criterion": "(b) Reports displacement about $0.405$ m.",
         "scoringNotes": {
           "acceptable": [
-            "The integral over the interval adds the net position changes, including the negative part."
+            "The signed changes across all three motion intervals sum to about $0.405$ m."
           ],
           "unacceptable": [
-            "A single signed integral gives the total path length as 0.405 m."
+            "A single signed integral is reported as the total path length, about 0.405 m."
           ]
         }
       },
@@ -430,10 +442,10 @@
         "criterion": "(c) Splits the total-distance calculation at both direction changes.",
         "scoringNotes": {
           "acceptable": [
-            "The two turns split the trip into three pieces whose traveled lengths add to 0.807 m."
+            "The velocity zeros divide the trip into three pieces; adding their absolute position changes gives distance."
           ],
           "unacceptable": [
-            "The total distance is 0.405 m because that is the cart’s net position change."
+            "Using one net change across the full interval misses the travel after each reversal."
           ]
         }
       },
@@ -442,10 +454,10 @@
         "criterion": "(c) Reports total distance about $0.807$ m.",
         "scoringNotes": {
           "acceptable": [
-            "Adding the three traveled lengths gives about 0.807 meters."
+            "Adding the absolute changes on the three pieces gives about $0.807$ m."
           ],
           "unacceptable": [
-            "The cart travels 0.405 meters in total because that is its net change."
+            "The total distance is reported as $0.405$ m, the signed net change."
           ]
         }
       },
@@ -454,31 +466,31 @@
         "criterion": "(d) Distinguishes signed displacement from total path length.",
         "scoringNotes": {
           "acceptable": [
-            "The cart ends about 0.405 m from its start, although it travels about 0.807 m along the track."
+            "The cart ends about 0.405 m from its start but travels about 0.807 m along the track."
           ],
           "unacceptable": [
-            "Displacement counts every traveled meter, but distance keeps the direction signs."
+            "Displacement counts every traveled meter, while distance keeps direction signs."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that the reversals make the total distance exceed the displacement magnitude.",
+        "criterion": "(d) Explains that reversals make total distance exceed the displacement magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "The backward segment subtracts from net displacement but adds its length to distance."
+            "The backward segment subtracts from net displacement but adds its length to the trip distance."
           ],
           "unacceptable": [
-            "The cart reverses, so its signed displacement is larger than its path length."
+            "Because the cart reverses, its displacement is larger than its total path length."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives meters as the units for displacement and distance.",
+        "criterion": "(d) Gives meters as units for displacement and distance.",
         "scoringNotes": {
           "acceptable": [
-            "Both the net position change and the path length are measured in meters."
+            "Both net position change and path length are measured in meters."
           ],
           "unacceptable": [
             "The distance unit is meters per second."

@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The sign chart gives $(0,2)$ and $(2,\\infty)$ as increasing intervals.",
-        "rationale": "Not quite: $f\\prime=3x(x-2)$ is negative on $(0,2)$, so the model decreases there."
+        "text": "The position increases on $(0,2)$ and $(2,\\infty)$.",
+        "rationale": "Not quite: On $(0,2)$, $x>0$ and $x-2<0$, so the derivative is negative."
       },
       {
         "key": "B",
-        "text": "The sign chart gives $(-\\infty,0)$ and $(2,\\infty)$ as increasing intervals.",
-        "rationale": "Correct: $3x(x-2)$ is positive when both factors have the same sign, for $x<0$ or $x>2$."
+        "text": "The position increases on $(-\\infty,0)$ and $(2,\\infty)$.",
+        "rationale": "Correct: $3x(x-2)>0$ when both factors have the same sign, for $x<0$ or $x>2$. "
       },
       {
         "key": "C",
-        "text": "The derivative test gives $(-\\infty,0)$ and $(0,2)$ as intervals of increase.",
-        "rationale": "Not quite: The derivative is negative on $(0,2)$, so that interval is not increasing."
+        "text": "The position increases on $(-\\infty,0)$ and $(0,2)$.",
+        "rationale": "Not quite: The factor signs make $f'<0$ on $(0,2)$, so position decreases there."
       },
       {
         "key": "D",
-        "text": "The increasing intervals are $(-\\infty,0)$ and $(0,\\infty)$ if the break at 2 is ignored.",
-        "rationale": "Not quite: The derivative also changes sign at 2, so $(0,2)$ is not increasing."
+        "text": "The position increases on $(-\\infty,2)$.",
+        "rationale": "Not quite: The derivative is negative between 0 and 2, so that interval cannot be included."
       }
     ],
     "answer": "B",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The altitude is rising to a local high at $t=1$, then it falls.",
-        "rationale": "Correct: Positive velocity before 1 means rising altitude, and negative velocity after 1 means falling altitude."
+        "text": "The altitude increases before $t=1$ and decreases after $t=1$.",
+        "rationale": "Correct: $h'>0$ before 1 means altitude increases, and $h'<0$ after 1 means it decreases."
       },
       {
         "key": "B",
-        "text": "The altitude is falling to a local low at $t=1$, then it rises.",
-        "rationale": "Not quite: This reverses both velocity signs: the altitude rises before 1 and falls after it."
+        "text": "The altitude decreases before $t=1$ and increases after $t=1$.",
+        "rationale": "Not quite: This reverses both signs of $h'$ given in the stem."
       },
       {
         "key": "C",
-        "text": "A positive altitude means the drone continues gaining height after $t=1$.",
-        "rationale": "Not quite: The negative velocity on $(1,4)$ means the altitude falls after time 1."
+        "text": "The altitude increases on both intervals.",
+        "rationale": "Not quite: The positive derivative applies before 1; after 1 the negative derivative means altitude decreases."
       },
       {
         "key": "D",
-        "text": "A negative rate means the drone was already losing height before $t=1$.",
-        "rationale": "Not quite: The positive velocity on $(-2,1)$ means the altitude rises before time 1."
+        "text": "The altitude decreases on both intervals.",
+        "rationale": "Not quite: Before 1 the derivative is positive, so the altitude is increasing there."
       }
     ],
     "answer": "A",
@@ -263,13 +263,25 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds zeros $t=-2$ and $t=1$ and identifies velocity signs $+,-,+$ from left to right.",
+        "criterion": "(a) Finds the zeros $t=-2$ and $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Testing one time in each region gives positive, negative, then positive velocity."
+            "Setting each velocity factor equal to zero gives the rest times $-2$ and 1."
           ],
           "unacceptable": [
-            "Treating both factors as negative between the roots makes their product appear positive."
+            "Solving only $t+2=0$ misses the second root at $t=1$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Identifies velocity signs $+,-,+$ from left to right across the intervals.",
+        "scoringNotes": {
+          "acceptable": [
+            "Testing $t=-2.5$, 0, and 2 gives positive, negative, and positive velocity."
+          ],
+          "unacceptable": [
+            "The velocity is positive between the roots because the two factors have opposite signs."
           ]
         }
       },
@@ -278,7 +290,7 @@
         "criterion": "(b) States the particle moves forward on $(-3,-2)$ and $(1,3)$ and backward on $(-2,1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The velocity is positive on $(-3,-2)$ and $(1,3)$, and negative on $(-2,1)$."
+            "Positive velocity gives forward motion on the outer intervals; negative velocity gives backward motion between the roots."
           ],
           "unacceptable": [
             "The negative velocity on $(-2,1)$ means the particle moves forward there."
@@ -290,10 +302,10 @@
         "criterion": "(c) States the particle reverses direction at both $t=-2$ and $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The signs switch at both roots, so motion changes direction at each stop."
+            "Velocity switches sign at each zero, so the direction changes at both stops."
           ],
           "unacceptable": [
-            "The particle pauses at $t=-2$ and resumes moving forward without a reversal."
+            "The particle pauses at $t=-2$ and resumes in the same direction."
           ]
         }
       }
@@ -309,37 +321,49 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds critical numbers $x=−1$, 0, and 2.",
+        "criterion": "(a) Finds critical numbers $x=-1$, 0, and 2.",
         "scoringNotes": {
           "acceptable": [
-            "The factors vanish at $x=-1$, 0, and 2, giving the critical set."
+            "Setting each factor in $f'(x)=x(x-2)^{2}(x+1)$ equal to zero gives $-1$, 0, and 2."
           ],
           "unacceptable": [
-            "The critical inputs are -1 and 0."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Correctly notes f' is positive on (−∞,−1), negative on (−1,0), and positive on (0,2) and (2,∞), with no sign change at 2.",
-        "scoringNotes": {
-          "acceptable": [
-            "The squared factor stays nonnegative and does not flip sign across 2; the product signs are $+,-,+,+$."
-          ],
-          "unacceptable": [
-            "The derivative changes sign at 2."
+            "Because the factor is squared, $x=2$ is not a critical number."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States f increases on (−∞,−1) and (0,∞), and decreases on (−1,0).",
+        "criterion": "(b) States $f'>0$ on $(-\\infty,-1)$ and $f'<0$ on $(-1,0)$.",
         "scoringNotes": {
           "acceptable": [
-            "The curve rises on $(-\\infty,-1)$ and $(0,\\infty)$ and falls only between $-1$ and 0."
+            "Testing the two intervals gives positive velocity before $-1$ and negative velocity between $-1$ and 0."
           ],
           "unacceptable": [
-            "The function changes direction at 2."
+            "The derivative is positive between $-1$ and 0 because the factor $x$ is negative."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) States $f'>0$ on $(0,2)$ and $(2,\\infty)$, with no sign change at 2.",
+        "scoringNotes": {
+          "acceptable": [
+            "The squared factor stays nonnegative, so the derivative is positive on both sides of 2 and does not switch sign there."
+          ],
+          "unacceptable": [
+            "The squared factor changes sign at 2, so $f'$ switches from positive to negative there."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States $f$ increases on $(-\\infty,-1)$ and $(0,\\infty)$, and decreases on $(-1,0)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "A positive derivative gives increase on the two positive-sign intervals; the function decreases only from $-1$ to 0."
+          ],
+          "unacceptable": [
+            "Since $f'(2)=0$, the function must switch from increasing to decreasing at 2."
           ]
         }
       }
@@ -351,27 +375,27 @@
     "id": "calculus-bc-5.3-q11",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "Which input in the stated interval makes the response function’s instantaneous rate equal to $0.25$, to the nearest thousandth?",
+    "stem": "For the sensor model, at what input is the instantaneous rate $0.25$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$0.414$",
-        "rationale": "Not quite: This value comes from omitting the product-rule term $-e^{-x}\\sin(2x)$ when differentiating the response."
+        "text": "$0.275$",
+        "rationale": "Not quite: Omitting the chain factor 2 when differentiating $\\sin(2x)$ gives $e^{-x}(\\cos(2x)-\\sin(2x))=0.25$, whose solution is about $0.275$."
       },
       {
         "key": "B",
         "text": "$0.464$",
-        "rationale": "Correct: $f'(x)=e^{-x}(2\\cos(2x)-\\sin(2x))$; solving $f'(x)=0.25$ gives $x\\approx0.464$."
+        "rationale": "Correct: $f\\prime(x)=e^{-x}(2\\cos(2x)-\\sin(2x))$; solving $f\\prime(x)=0.25$ on $[0,0.5]$ gives $x\\approx0.464$."
       },
       {
         "key": "C",
-        "text": "$0.484$",
-        "rationale": "Not quite: This is a later input than the solution; substituting it into the differentiated model gives a rate below 0.25."
+        "text": "$0.498$",
+        "rationale": "Not quite: Dropping the factor $e^{-x}$ and solving $2\\cos(2x)-\\sin(2x)=0.25$ gives $x\\approx0.498$."
       },
       {
         "key": "D",
-        "text": "$0.364$",
-        "rationale": "Not quite: This is an earlier input than the solution; substituting it into the differentiated model gives a rate above 0.25."
+        "text": "$0.331$",
+        "rationale": "Not quite: Using $-2e^{-x}$ instead of $-e^{-x}$ for the derivative of the exponential gives the mistaken equation $e^{-x}(2\\cos(2x)-2\\sin(2x))=0.25$, whose solution is about $0.331$."
       }
     ],
     "answer": "B",
