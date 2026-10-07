@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.7-q02",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=\\theta$, find $dr/d\\theta$ at $\\theta=3$. Angles are measured in radians; use x=r cos(theta) and y=r sin(theta).",
+    "stem": "For $r=\\theta$, what is the $dr/d\\theta$ at $\\theta=3$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-9.7-q03",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=2\\theta$, find $dr/d\\theta$. Angles are measured in radians; use x=r cos(theta) and y=r sin(theta).",
+    "stem": "For $r=2\\theta$, what is the $dr/d\\theta$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.7-q04",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=2$ at $\\theta=\\pi/4$, find $dy/d\\theta$. Angles are measured in radians; use x=r cos(theta) and y=r sin(theta).",
+    "stem": "For $r=2$ at $\\theta=\\pi/4$, what is the $dy/d\\theta$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.7-q05",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=1+\\cos\\theta$, find $dr/d\\theta$ at $\\theta=\\pi/2$.",
+    "stem": "For $r=1+\\cos\\theta$, what is the $dr/d\\theta$ at $\\theta=\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.7-q06",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=2\\sin\\theta$, compute $dx/d\\theta$ at $\\theta=\\pi/2$.",
+    "stem": "For $r=2\\sin\\theta$, what is the $dx/d\\theta$ at $\\theta=\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-9.7-q07",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For $r=1+\\theta$ at $\\theta=0$, find $dy/dx$. Angles are measured in radians; use x=r cos(theta) and y=r sin(theta).",
+    "stem": "For $r=1+\\theta$ at $\\theta=0$, what is the $dy/dx$?",
     "options": [
       {
         "key": "A",
@@ -281,7 +281,7 @@
             "Substitution gives $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$."
           ],
           "unacceptable": [
-            "$y=2\\sin^3\\theta$."
+            "The calculation gives $y=2\\sin^3\\theta$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "With $x=(1+\\cos\\theta)\\cos\\theta$, differentiating both factors gives $dx/d\\theta=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta$."
           ],
           "unacceptable": [
-            "$dx/d\\theta=-\\sin\\theta\\cos\\theta$."
+            "The calculation gives $dx/d\\theta=-\\sin\\theta\\cos\\theta$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "For $y=(1+\\cos\\theta)\\sin\\theta$, the derivative is $-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$."
           ],
           "unacceptable": [
-            "$dy/d\\theta=-(1+\\cos\\theta)\\sin\\theta$."
+            "The calculation gives $dy/d\\theta=-(1+\\cos\\theta)\\sin\\theta$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "At zero the x rate is 0 and the y rate is 2."
           ],
           "unacceptable": [
-            "$\\theta=1$."
+            "The tangent slope is $\\theta=1$."
           ]
         }
       },
@@ -397,7 +397,7 @@
             "$v(1)=(2,0)$ and $a(1)=(2,-2)$; their dot product is 4, so speed is increasing."
           ],
           "unacceptable": [
-            "$v(1)\\cdot a(1)=0$."
+            "The speed is $v(1)\\cdot a(1)=0$."
           ]
         }
       },
@@ -409,19 +409,43 @@
             "At one second speed is 2 m/s; over the interval speed is $\\sqrt{4t^2+(2-2t)^2}$."
           ],
           "unacceptable": [
-            "$D=\\int_0^2|2t|dt$."
+            "The speed is $D=\\int_0^2|2t|dt$."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Shows the components $2t$ and $2-2t$ cannot vanish simultaneously, so the point never stops.",
+        "points": 1,
+        "criterion": "(d) Determines that the horizontal velocity component is zero only at $t=0$.",
         "scoringNotes": {
           "acceptable": [
-            "The two velocity components cannot both vanish: when $2-2t=0$ at t=1, $2t=2$."
+            "The horizontal component $2t$ vanishes only at $t=0$."
           ],
           "unacceptable": [
-            "The point stops at $t=1$."
+            "The horizontal velocity is zero at $t=1$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Determines that the vertical velocity component is zero only at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The vertical component $2-2t$ vanishes only at $t=1$."
+          ],
+          "unacceptable": [
+            "The vertical velocity is zero at $t=0$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes that the two components never vanish simultaneously.",
+        "scoringNotes": {
+          "acceptable": [
+            "The zeros occur at different times, so the velocity vector is never zero."
+          ],
+          "unacceptable": [
+            "Both components vanish at $t=1$, so the point stops there."
           ]
         }
       }
@@ -434,7 +458,7 @@
     "id": "calculus-bc-9.7-q13",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "At $\\theta=0.8$, estimate the slope $dy/dx$ of the polar curve to the nearest thousandth.",
+    "stem": "At $\\theta=0.8$, what is the slope $dy/dx$ of the polar curve, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
@@ -467,7 +491,7 @@
     "id": "calculus-bc-9.7-q14",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "Find the tangent slope $dy/dx$ at $\\theta=0.7$, rounded to the nearest thousandth.",
+    "stem": "What is the tangent slope $dy/dx$ at $\\theta=0.7$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
