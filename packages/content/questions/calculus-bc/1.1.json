@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "11",
-        "rationale": "Not quite: The endpoint values differ by 11, but that change occurs across two input units, so the average rate is 11/2, not 11."
+        "rationale": "Not quite: $11=f'(4)$, the instantaneous rate at the right endpoint; the average rate uses the endpoint change $28-18=10$ over one input unit."
       },
       {
         "key": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.1-q02",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2+1x$, what is $\\lim_{h\\to0}[f(4+h)-f(4)]/h$?",
+    "stem": "The position of a particle is $s(t)=t^2+t$ meters. Which value does the difference quotient $[s(4+h)-s(4)]/h$ approach as $h$ approaches $0$?",
     "options": [
       {
         "key": "A",
         "text": "10",
-        "rationale": "Not quite: 10 retains a nonzero h contribution after h approaches 0."
+        "rationale": "This is the quotient after incorrectly retaining the $h$ term as an extra constant: $9+h$ is not the value approached when $h$ tends to zero."
       },
       {
         "key": "B",
         "text": "8",
-        "rationale": "Not quite: 8 omits the linear term contribution 1."
+        "rationale": "This omits the derivative contribution from the linear term $t$, leaving only $2(4)=8$."
       },
       {
         "key": "C",
         "text": "9",
-        "rationale": "Correct: Expanding the numerator leaves $2(4)+1+h$ after division; as $h$ approaches zero, this quotient approaches 9."
+        "rationale": "Expanding gives $[9h+h^2]/h=9+h$ for $h\\ne0$, which approaches $9$ meters per second."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: Zero is not the limit; the simplified quotient approaches the finite slope shown."
+        "rationale": "A zero rate would require the difference quotient to approach zero; here simplifying gives $9+h$, which approaches $9$."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.1-q03",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "Which expression defines the instantaneous rate of change of $f$ at $x=5$?",
+    "stem": "A sensor records a position of $12.1$ meters at $t=4.9$ seconds and $13.9$ meters at $t=5.1$ seconds. What symmetric secant estimate does the data give for the particle’s velocity at $t=5$ seconds?",
     "options": [
       {
         "key": "A",
-        "text": "$f(5)$",
-        "rationale": "Not quite: A function value is a height, not an instantaneous rate."
+        "text": "$0.9$ meters per second",
+        "rationale": "This divides the $1.8$-meter change by $2$ seconds, using the endpoint times rather than the $0.2$-second interval."
       },
       {
         "key": "B",
-        "text": "$[f(5+1)-f(5)]$",
-        "rationale": "Not quite: Using only the secant from $x=5$ to $x=6$ gives an average change across one unit; it does not take the input-width limit that defines $f'(5)$."
+        "text": "$1.8$ meters per second",
+        "rationale": "This uses the position change as the rate and omits division by the $0.2$-second interval."
       },
       {
         "key": "C",
-        "text": "$\\lim_{x\\to5}f(x)$",
-        "rationale": "Not quite: This limit gives the nearby function value, not its slope."
+        "text": "$7.2$ meters per second",
+        "rationale": "This divides the change by $0.25$ seconds, confusing the squared time offset with the interval width."
       },
       {
         "key": "D",
-        "text": "$\\lim_{h\\to0}[f(5+h)-f(5)]/h$",
-        "rationale": "Correct: The derivative is the limit of the difference quotient as the input increment approaches zero."
+        "text": "$9$ meters per second",
+        "rationale": "The symmetric secant slope is $(13.9-12.1)/(5.1-4.9)=1.8/0.2=9$ meters per second."
       }
     ],
     "answer": "D",
@@ -99,17 +99,17 @@
     "id": "calculus-bc-1.1-q04",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "At $x=1$, what slope does the graph of $y=x^2+x$ have?",
+    "stem": "What is the instantaneous rate of change of $y=x^2+x$ at $x=1$?",
     "options": [
       {
         "key": "A",
         "text": "4",
-        "rationale": "Not quite: 4 keeps the increment term after taking its limit."
+        "rationale": "This keeps the $h$ term in the difference quotient $3+h$ instead of letting it approach zero."
       },
       {
         "key": "B",
         "text": "2",
-        "rationale": "Not quite: 2 omits the derivative contribution of 1x."
+        "rationale": "This differentiates $x^2$ at $x=1$ but leaves out the derivative of the added $x$ term."
       },
       {
         "key": "C",
@@ -172,8 +172,8 @@
       },
       {
         "key": "B",
-        "text": "h",
-        "rationale": "Not quite: Leaving $h$ as an answer stops before taking its limit."
+        "text": "$-2$",
+        "rationale": "This treats the derivative of $u^2$ at $u=2$ as $2$ rather than $4$, then adds the slope $-4$ from the linear term."
       },
       {
         "key": "C",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-1.1-q07",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "The charge in a capacitor is $Q(t)=2t^2+5t$ coulombs. On $[3,3+h]$, which expression is the average current before the interval shrinks?",
+    "stem": "A capacitor’s charge is $Q(t)=2t^2+5t$ coulombs. What is its average current on the interval $[3,3+h]$ before $h$ approaches zero?",
     "options": [
       {
         "key": "A",
-        "text": "17",
-        "rationale": "Not quite: 17 is the eventual instantaneous current; it drops the nonzero interval contribution too early."
+        "text": "$17$",
+        "rationale": "This gives the limiting instantaneous current at $t=3$ and omits the remaining $2h$ term in the secant quotient."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$6+2h$",
-        "rationale": "Not quite: The derivative needs the $5t$ contribution and the power-rule factor from $2t^2$."
+        "rationale": "This results from differentiating $2t^2$ as $2t$ instead of $4t$, then evaluating at $t=3$ and retaining the $2h$ change: $6+5+2h$."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.1-q08",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A tank volume follows $V(t)=12+6t-t^2$. A student sets the interval width to zero directly in $[V(2+h)-V(2)]/h$. What finite rate is obtained by simplifying first and then shrinking the interval?",
+    "stem": "A tank’s volume is $V(t)=12+6t-t^2$ liters. What is the limiting average rate of change on $[2,2+h]$ as $h$ approaches zero?",
     "options": [
       {
         "key": "A",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: 4 uses $2t$ without the negative sign on $-t^2$."
+        "text": "10",
+        "rationale": "This comes from treating $-t^2$ as $+t^2$: the resulting slope at $t=2$ is $6+2(2)=10$."
       },
       {
         "key": "D",
@@ -289,13 +289,13 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "As $h$ shrinks, $2-h$ tends to $2$ m/s; the quotient is simplified for $h\\ne0$ before taking that limit."
+            "For nonzero $h$, $2-h$ approaches $2$ as $h$ approaches zero, so the instantaneous velocity is $2$ m/s."
           ],
           "unacceptable": [
-            "At $h=0$, the instantaneous velocity is undefined."
+            "Substituting $h=0$ into the unsimplified quotient gives $0/0$, so the velocity does not exist."
           ]
         },
-        "criterion": "Takes the quotient limit to obtain the instantaneous velocity $2$ m/s and explains that the interval width approaches zero rather than equals zero."
+        "criterion": "Simplifies to $2-h$ for $h\\ne0$ and takes its limit to obtain the instantaneous velocity $2$ m/s."
       }
     ],
     "difficulty": 2,
@@ -335,13 +335,13 @@
         "points": 1,
         "scoringNotes": {
           "acceptable": [
-            "For nonzero $h$, $(20h+3h^2)/h=20+3h$, which approaches $20$ cells/hour."
+            "The quotient becomes $20+3h$, so the instantaneous rate is $20$ cells/hour; the interval average, $21.5$ cells/hour, is greater."
           ],
           "unacceptable": [
-            "The instantaneous rate is $21.5$ cells/hour."
+            "The instantaneous rate must equal the average rate because both rates come from the same culture."
           ]
         },
-        "criterion": "Simplifies to $20+3h$ for $h\\ne0$ and obtains instantaneous rate $20$ cells per hour."
+        "criterion": "Finds the instantaneous rate $20$ cells per hour and compares it with the average rate, noting that $21.5$ is greater than $20$."
       },
       {
         "points": 1,

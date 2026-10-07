@@ -3,30 +3,30 @@
     "id": "calculus-bc-1.7-q01",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "Which method is most direct for evaluating $\\lim_{x\\to3}(x^2+2x+1)$?",
+    "stem": "A model for distance is $d(t)=t^2+2t+1$ meters. What distance does the model approach as $t$ approaches 3 seconds?",
     "options": [
       {
         "key": "A",
-        "text": "Factor then cancel",
-        "rationale": "Not quite: There is no indeterminate quotient to factor."
+        "text": "$0$ meters",
+        "rationale": "This gives the change from the limit input, not the distance; substituting gives $3^2+2(3)+1=16$."
       },
       {
         "key": "B",
-        "text": "Rationalize",
-        "rationale": "Not quite: There is no radical expression to rationalize."
+        "text": "$15$ meters",
+        "rationale": "This omits the constant 1 after evaluating the other terms: $3^2+2(3)=15$ meters."
       },
       {
         "key": "C",
-        "text": "Squeeze theorem",
-        "rationale": "Not quite: No bounding functions are needed because substitution works."
+        "text": "$16$ meters",
+        "rationale": "Substitution into the continuous polynomial gives $d(3)=3^2+2(3)+1=16$ meters."
       },
       {
         "key": "D",
-        "text": "Direct substitution",
-        "rationale": "Correct: The polynomial is continuous, so direct substitution gives its limit."
+        "text": "The limit does not exist.",
+        "rationale": "Polynomials are continuous, so the model approaches its value at 3."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.7-q02",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "For $\\lim_{x\\to2}(x^2-4)/(x-2)$, which method resolves the indeterminate form?",
+    "stem": "What is the limit of $\\frac{x^2-4}{x-2}$ as $x$ approaches 2?",
     "options": [
       {
         "key": "A",
-        "text": "Factor and cancel",
-        "rationale": "Correct: Factoring $x^2-4=(x-2)(x+2)$ cancels the shared factor, leaving $x+2$ and limit 4."
+        "text": "$4$",
+        "rationale": "For $x\\ne2$, canceling $x-2$ leaves $x+2$, which approaches 4."
       },
       {
         "key": "B",
-        "text": "Direct substitution",
-        "rationale": "Not quite: Substitution gives $0/0$, so it is not sufficient."
+        "text": "$0$",
+        "rationale": "Direct substitution gives $0/0$, which is indeterminate rather than a zero limit."
       },
       {
         "key": "C",
-        "text": "Quotient law",
-        "rationale": "Not quite: The denominator limit is zero, so the quotient law cannot be applied directly."
+        "text": "$2$",
+        "rationale": "This reports the approach input rather than the value of the simplified expression $x+2$."
       },
       {
         "key": "D",
-        "text": "Table of values",
-        "rationale": "Not quite: A single nearby table value is only an estimate."
+        "text": "The limit does not exist.",
+        "rationale": "After cancellation the nearby values follow $x+2$, which approaches a finite value."
       }
     ],
     "answer": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.7-q03",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "To evaluate $\\lim_{x\\to0}(\\sqrt{9+x}-3)/x$, which method is most useful?",
+    "stem": "What value does $\\frac{\\sqrt{9+x}-3}{x}$ approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "Substitute $x=0$",
-        "rationale": "Not quite: Substitution produces indeterminate $0/0$."
+        "text": "$0$",
+        "rationale": "Substitution produces $0/0$, which does not make the limit zero."
       },
       {
         "key": "B",
-        "text": "Multiply by the conjugate",
-        "rationale": "Correct: Rationalizing the numerator removes the $0/0$ form and leaves a direct limit."
+        "text": "$\\frac16$",
+        "rationale": "Multiplying by the conjugate gives $1/(\\sqrt{9+x}+3)$, which approaches $1/6$."
       },
       {
         "key": "C",
-        "text": "Use a graph alone",
-        "rationale": "Not quite: A graph can estimate but not simplify this exact expression."
+        "text": "$3$",
+        "rationale": "This uses the radical value at the target but omits the conjugate denominator."
       },
       {
         "key": "D",
-        "text": "Apply the sum law",
-        "rationale": "Not quite: The expression is a quotient with a radical, so a sum law does not resolve it."
+        "text": "$\\frac13$",
+        "rationale": "This omits the second 3 in the conjugate sum $3+3$."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.7-q04",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "If a difficult function is trapped between two functions that both approach 4, which method determines its limit?",
+    "stem": "A signal $s(x)$ stays between two measured envelopes, $4-x^2$ and $4+x^2$, near $x=0$. What value does $s(x)$ approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "Direct substitution",
-        "rationale": "Not quite: No formula for the trapped function is given to substitute into."
+        "text": "$0$",
+        "rationale": "The envelopes approach 4, not 0; the signal remains between them."
       },
       {
         "key": "B",
-        "text": "Squeeze theorem",
-        "rationale": "Correct: The squeeze theorem transfers the common limit $4$ to the function between them."
+        "text": "$4$",
+        "rationale": "Both envelopes approach 4, so the squeeze theorem gives the same limit for the signal between them."
       },
       {
         "key": "C",
-        "text": "Factor the numerator",
-        "rationale": "Not quite: No factorable expression is supplied."
+        "text": "$x^2$",
+        "rationale": "This is the size of the envelope deviation, not the value around which the envelopes are centered."
       },
       {
         "key": "D",
-        "text": "Compare one-sided limits",
-        "rationale": "Not quite: One-sided comparison alone does not use the matching bounds."
+        "text": "The limit does not exist.",
+        "rationale": "The matching envelope limits force the signal to approach 4."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.7-q05",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A student must evaluate $\\lim_{x\\to-2}(x^2+3x+5)$. Which proposed method and result fit this expression?",
+    "stem": "A cost index is modeled by $C(x)=x^2+3x+5$. What value does the index approach as $x$ approaches $-2$?",
     "options": [
       {
         "key": "A",
-        "text": "Factoring gives the proposed limit $-2$.",
-        "rationale": "Not quite: Dropping the constant 5 gives $(-2)^2+3(-2)=-2$; it is not the stated polynomial."
+        "text": "$-2$",
+        "rationale": "This is the input value, not the output; substitution gives $4-6+5=3$."
       },
       {
         "key": "B",
-        "text": "Rationalizing gives the proposed limit $4$.",
-        "rationale": "Not quite: There is no radical to rationalize; 4 keeps only $(-2)^2$ and drops the other terms."
+        "text": "$4$",
+        "rationale": "It drops the linear and constant contributions, leaving only $(-2)^2=4$."
       },
       {
         "key": "C",
-        "text": "The squeeze theorem gives the proposed limit $5$.",
-        "rationale": "Not quite: No bounds are given; 5 retains just the constant term."
+        "text": "$5$",
+        "rationale": "It omits both terms containing $x$ and reports the standalone constant 5."
       },
       {
         "key": "D",
-        "text": "Direct substitution gives the proposed limit $3$.",
-        "rationale": "Correct: A polynomial is continuous at -2, and $(-2)^2+3(-2)+5=4-6+5=3$."
+        "text": "$3$",
+        "rationale": "The polynomial is continuous, and $C(-2)=(-2)^2+3(-2)+5=3$."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-1.7-q06",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "For $\\lim_{z\\to1}(z^2-1)/(z-1)$, which procedure correctly resolves the initial $0/0$ form?",
+    "stem": "What value does $\\frac{z^2-1}{z-1}$ approach as $z$ approaches 1?",
     "options": [
       {
         "key": "A",
-        "text": "Direct substitution: $0$",
-        "rationale": "Not quite: Direct substitution produces $0/0$, not a limit of zero."
+        "text": "$0$",
+        "rationale": "Direct substitution into the original quotient gives $0/0$, not a zero limit."
       },
       {
         "key": "B",
-        "text": "Rationalization: $1$",
-        "rationale": "Not quite: No radical is present; 1 is the input value, not the output limit."
+        "text": "$1$",
+        "rationale": "This reports the input value rather than the limit of the quotient."
       },
       {
         "key": "C",
-        "text": "Factor and cancel: $2$",
-        "rationale": "Correct: $z^2-1=(z-1)(z+1)$, so factor and cancel for $z\\ne1$ to get $z+1\\to2$."
+        "text": "$2$",
+        "rationale": "Factoring $z^2-1=(z-1)(z+1)$ and canceling gives $z+1$, which approaches 2."
       },
       {
         "key": "D",
-        "text": "Table estimate: $-2$",
-        "rationale": "Not quite: Numerical sampling cannot justify -2; it also loses the positive sign of $z+1$."
+        "text": "$-2$",
+        "rationale": "This changes the sign of the remaining factor $z+1$."
       }
     ],
     "answer": "C",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-1.7-q07",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A bounded signal has $-x^2\\le u(x)\\le x^2$ near $x=0$, while its exact formula is unavailable. Which method and value are justified?",
+    "stem": "A signal $u(x)$ satisfies $-x^2\\le u(x)\\le x^2$ near 0. What value must the signal approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
         "text": "Direct substitution gives the proposed value $1$.",
-        "rationale": "Not quite: The signal value at zero is not supplied; 1 has no basis."
+        "rationale": "The signal value at 0 is not supplied, but the two bounds both approach 0."
       },
       {
         "key": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "The squeeze theorem gives the limit $0$.",
-        "rationale": "Correct: Both bounds tend to $0$ as $x\\to0$, so the trapped signal has limit $0$."
+        "rationale": "The lower and upper bounds each approach 0, so the squeeze theorem forces $u(x)$ to approach 0."
       },
       {
         "key": "D",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.7-q08",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A graph of $v$ has a left branch approaching $(5,2)$ and a right branch approaching $(5,7)$. Which report correctly states the one-sided limits and whether a two-sided limit exists?",
+    "stem": "A graph of $v$ approaches height 2 from the left of $x=5$ and height 7 from the right. What do the one-sided limits imply about the two-sided limit?",
     "options": [
       {
         "key": "A",
-        "text": "The left limit is 2 and the right limit is 7, so the two-sided limit does not exist.",
-        "rationale": "Correct: The left branch approaches 2 while the right branch approaches 7; unequal one-sided limits rule out a two-sided limit."
+        "text": "It does not exist because the one-sided limits are different.",
+        "rationale": "The left branch approaches 2 and the right approaches 7, so the two-sided limit cannot be one shared value."
       },
       {
         "key": "B",
-        "text": "Both one-sided limits are 2, so the two-sided limit is 2.",
-        "rationale": "Not quite: This copies the left branch height to the right, whose graph approaches 7."
+        "text": "It is 2 because the left branch determines the limit.",
+        "rationale": "The right branch also matters for the two-sided limit and approaches 7."
       },
       {
         "key": "C",
-        "text": "Both one-sided limits are 7, so the two-sided limit is 7.",
-        "rationale": "Not quite: This copies the right branch height to the left, whose graph approaches 2."
+        "text": "It is 7 because the right branch determines the limit.",
+        "rationale": "The left branch also matters for the two-sided limit and approaches 2."
       },
       {
         "key": "D",
-        "text": "The left limit is 2 and the right limit is 7, so the two-sided limit is 4.5.",
-        "rationale": "Not quite: Averaging the branch heights does not make them approach a shared value."
+        "text": "It is 4.5 because that is the average branch height.",
+        "rationale": "Averaging the branch heights does not change what either branch approaches."
       }
     ],
     "answer": "A",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.7-q09",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "Choose and use appropriate methods for these limits. (a) Evaluate $\\lim_{x\\to2}(x^{2}+1)$. (b) Evaluate $\\lim_{x\\to3}(x^{2}-9)/(x-3)$. (c) Explain the method used in each.",
+    "stem": "A model has a polynomial output $P(x)=x^2+1$ and a rational output $R(x)=(x^2-9)/(x-3)$. (a) Find $\\lim_{x\\to2}P(x)$. (b) Find $\\lim_{x\\to3}R(x)$. (c) Explain why the two expressions require different steps.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses direct substitution and obtains 5.",
+        "criterion": "Uses continuity of the polynomial to obtain 5.",
         "scoringNotes": {
           "acceptable": [
-            "The polynomial is continuous, so direct substitution gives $2^2+1=5$."
+            "The polynomial is continuous at 2, so its output approaches $2^2+1=5$."
           ],
           "unacceptable": [
-            "Direct substitution gives $2^2=4$, the value of the expression at the nearby input."
+            "The output is $2^2=4$ because the constant is ignored."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Factors and cancels to obtain 6.",
+        "criterion": "Factors and cancels the rational expression to obtain 6.",
         "scoringNotes": {
           "acceptable": [
-            "For the second quotient, $(x^2-9)/(x-3)=(x-3)(x+3)/(x-3)$; the remaining factor tends to 6."
+            "Since $x^2-9=(x-3)(x+3)$, the nearby quotient is $x+3$, which approaches 6."
           ],
           "unacceptable": [
-            "The quotient reduces to $x-3$, with limit 0."
+            "Substitution gives $0/0$, so the limit equals zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains substitution is suitable for a continuous polynomial and factoring resolves 0/0.",
+        "criterion": "Explains that direct substitution works for the polynomial, while factoring is needed to resolve the rational expression\u2019s $0/0$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution works in the first polynomial; the second becomes $0/0$, so factoring first exposes a simpler expression with limit 6."
+            "The first expression has a defined polynomial value at 2; the second becomes $0/0$ until its common factor is canceled."
           ],
           "unacceptable": [
-            "Direct substitution works in both limits."
+            "Both expressions can be evaluated by substituting directly."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-1.7-q10",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "For r(x) trapped by $-x^{2}$ $\\le$ r(x) $\\le$ $x^{2}$ near 0, (a) find the limits of the bounds. (b) Choose a method and determine lim r(x). (c) Explain why direct substitution into r is unavailable.",
+    "stem": "For $x\\ne0$, an unknown signal satisfies $-x^2\\le r(x)\\le x^2$. (a) Find the limits of the two bounding expressions as $x$ approaches 0. (b) Determine the limit of $r(x)$. (c) Explain how the bounds determine that limit without a formula for $r$.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "Both bounding functions approach 0: $-x^2\\to0$ and $x^2\\to0$."
           ],
           "unacceptable": [
-            "At the limiting input, the lower bound approaches $-1$ because $-x^2\\too-1$."
+            "At zero the lower bound is $-1$ and the upper bound is $1$."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Because the unknown output lies between two quantities tending to 0, the squeeze theorem gives limit 0."
           ],
           "unacceptable": [
-            "The limit of $r(x)$ does not exist."
+            "The signal is not forced to have a limit because its formula is missing."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(c) Notes no explicit formula for r is supplied, but the bounds suffice.",
         "scoringNotes": {
           "acceptable": [
-            "No formula for $r$ is needed once every output is confined between $-x^2$ and $x^2$, both shrinking to 0."
+            "Every nearby signal value lies between quantities shrinking to zero, so the squeeze theorem determines its limit."
           ],
           "unacceptable": [
-            "The inequalities do not determine a limit."
+            "The bounds only give a range and cannot determine the limit."
           ]
         }
       }
@@ -351,7 +351,7 @@
     "id": "calculus-bc-1.7-q11",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "Let $G(x)=\\ln(1+x^2)+e^{-x}\\sin(2x)$, what is $\\lim_{x\\to1.1}\\frac{G(x)-G(1.1)}{x-1.1}$ to the nearest thousandth?",
+    "stem": "For $G(x)=\\ln(1+x^2)+e^{-x}\\sin(2x)$, what is $\\lim_{x\\to1.1}[G(x)-G(1.1)]/(x-1.1)$ to the nearest thousandth?",
     "options": [
       {
         "key": "A",
@@ -360,8 +360,8 @@
       },
       {
         "key": "B",
-        "text": "-0.208",
-        "rationale": "Not quite: Replacing $2x/(1+x^2)$ with $x/(1+x^2)$ drops the inner derivative factor and gives about $-0.208$ at $x=1.1$."
+        "text": "-0.163",
+        "rationale": "Replacing $2x/(1+x^2)$ by $x/(1+x^2)$ drops the inner factor 2 in the logarithm derivative; that gives about $-0.163$ at $x=1.1$."
       },
       {
         "key": "C",

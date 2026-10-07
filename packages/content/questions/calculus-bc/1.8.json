@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "5",
-        "rationale": "Not quite: This adds the prelimit error $1$ after it has shrunk to zero."
+        "rationale": "This uses the maximum error bound of 1 at points one unit from 1; as $t$ approaches 1 that bound shrinks to zero, leaving the center value 4."
       },
       {
         "key": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-1.8-q03",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "If $-|x-5|\\le r(x)\\le|x-5|$, what is $\\lim_{x\\to5}r(x)$?",
+    "stem": "A signal $r(x)$ remains between $-|x-5|$ and $|x-5|$ near input 5. Which value do its outputs approach at that input?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-1.8-q04",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "A function obeys $7-|x+2|^3\\le H(x)\\le7+|x+2|^3$ around $x=-2$, what is its limit there?",
+    "stem": "A function obeys $7-|x+2|^3\\le H(x)\\le7+|x+2|^3$ for inputs near $-2$. What value does $H(x)$ approach as $x$ approaches $-2$?",
     "options": [
       {
         "key": "A",
@@ -136,12 +136,12 @@
       {
         "key": "A",
         "text": "1",
-        "rationale": "Not quite: Bounding $\\sin x$ by 1 discards the factor $x^2$, which forces the product toward zero near the origin."
+        "rationale": "This drops the factor $x^2$ and treats the sine factor as though it were the whole expression; the sine stays bounded while $x^2$ tends to zero."
       },
       {
         "key": "B",
         "text": "-1",
-        "rationale": "Not quite: Replacing $\\sin x$ by its lower bound -1 still leaves the multiplier $x^2$; the product approaches zero rather than -1."
+        "rationale": "This uses the sine lower bound $-1$ but ignores that it is multiplied by $x^2$, which tends to zero."
       },
       {
         "key": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-1.8-q07",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "If $x\\ne0$ and $|w(x)+3|\\le4|x|$, what is $\\lim_{x\\to0}w(x)$?",
+    "stem": "A response $w(x)$ stays within $4|x|$ units of $-3$ near $x=0$. What limiting output is forced by this information?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-1.8-q08",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "For $x$ close to $2$, $9-(x-2)^2\\le S(x)\\le9+2|x-2|$, what is the trapped limit?",
+    "stem": "For $x$ close to 2, $9-(x-2)^2\\le S(x)\\le9+2|x-2|$. Which number is the common limiting value of the bounds?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "As t approaches 5, the squared distance from 5 vanishes, leaving the lower expression at 6."
           ],
           "unacceptable": [
-            "The lower expression is said to approach negative six."
+            "The lower expression approaches $6-3(0)^2=3$ after subtracting the coefficient 3."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "Computes the upper bound limit $6+|0|=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The upper expression approaches $6+|0|=6$."
+            "As $t$ approaches 5, $|t-5|$ approaches zero, so the upper expression approaches 6."
           ],
           "unacceptable": [
-            "The upper bound at the target is $6+|0|=7$."
+            "A student substitutes the target input 5 inside the absolute value and gets upper limit 11."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Since $F(t)$ stays between bounds with common limit 6, its limiting value is also 6."
           ],
           "unacceptable": [
-            "The trapped function is expected to approach zero."
+            "The signal itself is assumed to approach zero because the error terms vanish."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-1.8-q10",
     "topicId": "1.8",
     "kind": "frq",
-    "stem": "For x not equal to 0, $-|x|^2\\le r(x)\\le |x|^2$. (a) Find the limits of both bounds as x approaches 0. (b) Apply a theorem to determine the limit of r. (c) Explain why no formula for r is needed.",
+    "stem": "For $x\\ne0$, an unknown signal $r$ satisfies $-|x|^2\\le r(x)\\le|x|^2$. (a) Find the limits of both bounds as $x$ approaches 0. (b) Determine the limit of $r$. (c) Explain why the bounds determine the limit without a formula for $r$.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "The lower and upper expressions are $-|x|^2=-x^2$ and $|x|^2=x^2$, each tending to 0."
           ],
           "unacceptable": [
-            "At $x=0$, the bounds are $-|0|^2=-1$ and $|0|^2=1$."
+            "The lower bound approaches $-1$ because the negative sign makes the square equal $-1$."
           ]
         }
       },
@@ -324,10 +324,10 @@
         "criterion": "(b) Applies squeeze theorem and concludes limit 0.",
         "scoringNotes": {
           "acceptable": [
-            "The squeeze theorem pins the unknown output to a limit of 0 between the two bounds."
+            "Both bounds close in on 0, so the squeeze theorem gives a limit of 0 for $r$."
           ],
           "unacceptable": [
-            "The squeeze theorem gives $\\lim_{x\\too0}r(x)=1$."
+            "The squeeze theorem gives a limit of 1 for the unknown signal."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "For any input near zero, $r(x)$ is trapped between two expressions whose magnitudes vanish; that is enough without a formula."
           ],
           "unacceptable": [
-            "The limit cannot be determined without a formula."
+            "Without a formula, there is no information about values between the bounds."
           ]
         }
       }
@@ -351,7 +351,7 @@
     "id": "calculus-bc-1.8-q11",
     "topicId": "1.8",
     "kind": "mcq",
-    "stem": "A sensor response is $R(x)=\\frac{\\sqrt{x+2}}{\\cos(x^2)+0.3\\sin x-0.55}$ for $0<x<2$, what is its first positive discontinuity?",
+    "stem": "A sensor response is $R(x)=\\frac{\\sqrt{x+2}}{\\cos(x^2)+0.3\\sin x-0.55}$ for $0<x<2$. At what positive input does the denominator first equal zero?",
     "options": [
       {
         "key": "A",

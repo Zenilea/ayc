@@ -3,7 +3,7 @@
     "id": "calculus-bc-1.13-q01",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $F(x)=(x^2-4)/(x-2)$ when x is not 2, what value of F(2) makes F continuous?",
+    "stem": "For $x\\ne2$, a graph is modeled by $F(x)=\\frac{x^2-4}{x-2}$ and has a hole at $x=2$. What value assigned to $F(2)$ would make the graph continuous?",
     "options": [
       {
         "key": "A",
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "DNE",
+        "text": "$\\text{DNE}$",
         "rationale": "Not quite: The finite limit exists, so the hole can be removed."
       }
     ],
@@ -35,12 +35,12 @@
     "id": "calculus-bc-1.13-q02",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "Let $g(x)=((x-2)(4))/ (x-2)$ for x not 2. What should g(2) be for continuity?",
+    "stem": "For $x\\ne2$, a model is $g(x)=\\frac{x^2-4}{x-2}$. What value assigned to $g(2)$ would make the model continuous?",
     "options": [
       {
         "key": "A",
         "text": "$2$",
-        "rationale": "Not quite: Cancellation leaves the constant 4, so assigning 2 misses the nearby output."
+        "rationale": "Canceling gives $x+2$, whose limit is 4; assigning 2 would not match that nearby output."
       },
       {
         "key": "B",
@@ -50,11 +50,11 @@
       {
         "key": "C",
         "text": "$4$",
-        "rationale": "Correct: For $x\\ne2$, $g(x)=4$, so the limit and required value are $4$."
+        "rationale": "For nearby inputs, cancellation gives $x+2$, which approaches 4; assign that limiting value at 2."
       },
       {
         "key": "D",
-        "text": "DNE",
+        "text": "$\\text{DNE}$",
         "rationale": "Not quite: The limit exists, so a matching value removes the discontinuity."
       }
     ],
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.13-q03",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For the piecewise function $p(x)=x+1$ when $x<2$, $p(2)=k$, and $p(x)=2x-1$ when $x>2$, can $k$ make $p$ continuous at $x=2$?",
+    "stem": "A piecewise model uses $p(x)=x+1$ for $x<2$, $p(2)=k$, and $p(x)=2x-1$ for $x>2$. What value of $k$, if any, makes the model continuous at 2?",
     "options": [
       {
         "key": "A",
-        "text": "$3$",
-        "rationale": "Correct: Both one-sided limits equal $3$; choosing $p(2)=k=3$ makes $p$ continuous."
+        "text": "$k=3$ makes the model continuous.",
+        "rationale": "The left and right rules both approach 3, so assigning $p(2)=3$ makes the limit match the function value."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: This value does not match the common one-sided limit."
+        "text": "$k=4$ makes the model continuous.",
+        "rationale": "The two branch limits are 3, so a value of 4 would not match their common limit."
       },
       {
         "key": "C",
-        "text": "no value",
-        "rationale": "Not quite: Since both one-sided limits agree, a matching value exists."
+        "text": "No value of $k$ makes the model continuous.",
+        "rationale": "The left and right limits agree at 3, so a matching point value can make the model continuous."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Not quite: Either branch approaches 3 at the join, so the assigned point value must be 3."
+        "text": "$k=2$ makes the model continuous.",
+        "rationale": "At the join both branches approach 3, so assigning the input value 2 would not match the limit."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.13-q04",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "A function has a finite limit $7$ at $x=2$, but its assigned value is $f(2)=-2$. What change makes it continuous there?",
+    "stem": "A model has nearby outputs approaching 7 as $x$ approaches 2, but the assigned output is $f(2)=-2$. Which adjustment makes the model continuous at 2?",
     "options": [
       {
         "key": "A",
-        "text": "Set $f(2)=-2$ to keep the assigned value unchanged.",
-        "rationale": "Not quite: Keeping the mismatched value leaves the discontinuity."
+        "text": "Keep the assigned output at $-2$.",
+        "rationale": "The assigned value remains different from the nearby outputs approaching 7."
       },
       {
         "key": "B",
-        "text": "Change nearby outputs so their limit becomes $-2$.",
-        "rationale": "Not quite: Nearby values already determine limit $7$; the point value should match it."
+        "text": "Change the nearby rule so its outputs approach $-2$.",
+        "rationale": "This changes the established nearby trend rather than matching the given limit."
       },
       {
         "key": "C",
-        "text": "Leave the function unchanged because no point redefinition can work.",
-        "rationale": "Not quite: A finite limit exists, so redefining the point value works."
+        "text": "Leave the model unchanged because the point cannot be adjusted.",
+        "rationale": "A finite limit exists, so assigning that value at the point removes the discontinuity."
       },
       {
         "key": "D",
-        "text": "Set $f(2)=7$ so the point value matches the existing limit.",
-        "rationale": "Correct: A removable discontinuity is fixed by defining the point value to equal the existing limit $7$."
+        "text": "Set the assigned output at 2 to 7.",
+        "rationale": "The nearby outputs approach 7, so this assignment makes the limit and function value agree."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.13-q06",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "Let $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$, what is the value that joins the pieces continuously?",
+    "stem": "A piecewise model uses $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$. What value of $k$ makes the model continuous at 2?",
     "options": [
       {
         "key": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, can any value of $k$ make $p$ continuous at $x=3$?",
+    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, which conclusion about continuity at $x=3$ is correct?",
     "options": [
       {
         "key": "A",
-        "text": "Yes. Setting $k=8$ makes the left-hand limit match the value at 3.",
-        "rationale": "Not quite: This matches the left branch, but the right branch approaches 9, so the two-sided limit still fails."
+        "text": "Continuity is possible with $k=8$, which matches the left-hand limit.",
+        "rationale": "The right-hand limit is 9, so the two-sided limit does not exist even when $k=8$."
       },
       {
         "key": "B",
-        "text": "Yes. Setting $k=9$ makes the right-hand limit match the value at 3.",
-        "rationale": "Not quite: This matches the right branch, but the left branch approaches 8, so the two-sided limit still fails."
+        "text": "Continuity is possible with $k=9$, which matches the right-hand limit.",
+        "rationale": "The left-hand limit is 8, so the sides do not share a limit when $k=9$."
       },
       {
         "key": "C",
-        "text": "Yes. Any value of $k$ works because only the assigned point value controls continuity.",
-        "rationale": "Not quite: Continuity also requires the two one-sided limits to agree with each other."
+        "text": "Continuity is possible for any $k$, since the assigned value determines the limit.",
+        "rationale": "The one-sided limits must first agree, and here they are 8 and 9."
       },
       {
         "key": "D",
-        "text": "No. The two one-sided limits are unequal, regardless of the value of $k$.",
-        "rationale": "Correct: The left branch approaches $3^2-1=8$, while the right approaches $2(3)+3=9$; changing $p(3)$ cannot make those limits equal."
+        "text": "Continuity is impossible because the one-sided limits are 8 and 9.",
+        "rationale": "The branch limits differ, so no assigned point value can make a two-sided limit exist."
       }
     ],
     "answer": "D",
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States h(3) exists, the limit exists, and both equal 6.",
+        "criterion": "States that $h(3)=6$ and the limit is 6, so the function value, limit, and input all satisfy the continuity test.",
         "scoringNotes": {
           "acceptable": [
             "At 3, the assigned value is 6, the nearby rule has limit 6, and both are defined, so continuity holds."
           ],
           "unacceptable": [
-            "$h(3)=5$ while the limit is 6."
+            "The assigned value is 6 but the nearby limit is 5, so the function is discontinuous."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-1.13-q10",
     "topicId": "1.13",
     "kind": "frq",
-    "stem": "A piecewise function has left limit $5$ and right limit $5$ at $x=2$, and $f(2)=k$. (a) Does the two-sided limit exist? (b) Find $k$ for continuity. (c) Explain why other $k$ values fail.",
+    "stem": "A piecewise model has outputs approaching 5 from each side of $x=2$, and the model assigns $f(2)=k$. (a) Determine whether a common limit exists and state it. (b) Choose $k$ so the model is continuous. (c) Explain why a different choice fails.",
     "rubric": [
       {
         "points": 1,
@@ -327,7 +327,7 @@
             "To match the common nearby height, choose $k=5$."
           ],
           "unacceptable": [
-            "The equation $k+3=5$ gives $k=2$ after omitting the other side of the jump condition."
+            "Choose $k=4$, one unit below the nearby output."
           ]
         }
       },

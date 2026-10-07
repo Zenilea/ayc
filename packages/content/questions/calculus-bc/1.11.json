@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "As $x$ nears 2, $f(x)$ tends to 5; the assigned value 9 makes $f$ discontinuous.",
-        "rationale": "Correct: The polynomial approaches $2^2+1=5$ while $f(2)=9$; because these differ, continuity fails."
+        "text": "The limit is 5, the assigned value is 9, and the function is discontinuous.",
+        "rationale": "The polynomial values near 2 approach $2^2+1=5$, which differs from the assigned value 9."
       },
       {
         "key": "B",
-        "text": "The branch values approach 9 and the assigned value is 9, so $f$ is continuous.",
-        "rationale": "Not quite: This replaces the nearby polynomial limit with the isolated assigned value."
+        "text": "The limit is 9, the assigned value is 9, and the function is continuous.",
+        "rationale": "This uses the assigned point value as the nearby polynomial limit."
       },
       {
         "key": "C",
-        "text": "The branch values approach 5 and the assigned value is 5, so $f$ is continuous.",
-        "rationale": "Not quite: This incorrectly assigns the limiting value to $f(2)$."
+        "text": "The limit is 5, the assigned value is 5, and the function is continuous.",
+        "rationale": "The rule explicitly assigns $f(2)=9$, not 5."
       },
       {
         "key": "D",
-        "text": "The nearby polynomial approaches 4 while $f(2)=9$, so $f$ is discontinuous.",
-        "rationale": "Not quite: This drops the $+1$ when evaluating the nearby polynomial."
+        "text": "The limit is 4, the assigned value is 9, and the function is discontinuous.",
+        "rationale": "This omits the constant 1 when evaluating the nearby polynomial."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.11-q02",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A graph of $g$ has two branches approaching an open point at $(3,-1)$ and no filled point anywhere with input $3$. Which continuity condition fails at $3$?",
+    "stem": "A graph of $g$ has branches approaching an open point at $(3,-1)$, but no function value is assigned at input 3. Which continuity condition fails?",
     "options": [
       {
         "key": "A",
-        "text": "$g(3)$ is undefined; limit -1",
-        "rationale": "Correct: Both branches approach $-1$, so the limit exists, but there is no defined $g(3)$ to equal it."
+        "text": "The function value $g(3)$ is missing, although the limit is $-1$.",
+        "rationale": "The branches share limit $-1$, but the open point means no value is assigned at 3."
       },
       {
         "key": "B",
-        "text": "$g(3)=-1$; limit -1",
-        "rationale": "Not quite: This treats an open point as a defined function value."
+        "text": "The function value is $g(3)=-1$, matching the limit.",
+        "rationale": "An open point does not assign the value $-1$ to the function."
       },
       {
         "key": "C",
-        "text": "$g(3)=3$; limit -1",
-        "rationale": "Not quite: This confuses the input coordinate with a function value."
+        "text": "The function value is $g(3)=3$, while the limit is $-1$.",
+        "rationale": "The graph does not show a filled point at height 3."
       },
       {
         "key": "D",
-        "text": "$g(3)$ is undefined; limit 0",
-        "rationale": "Not quite: The branch height is $-1$, not zero."
+        "text": "The function value is missing, and the limit is 0.",
+        "rationale": "The graph’s branches approach height $-1$, not zero."
       }
     ],
     "answer": "A",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At the join, the left-hand sensor reading approaches 8, while the right-hand branch and the assigned reading are 9.",
-        "rationale": "Not quite: Evaluating the left branch at 4 requires carrying its constant $+1$."
+        "text": "Left limit 9; right limit 9; value $S(4)=9$.",
+        "rationale": "The left expression gives $2(4)+1=9$, while the right expression and assigned value give $4+5=9$."
       },
       {
         "key": "B",
-        "text": "The sensor reaches 9 from below the join and from above it, with $S(4)=9$.",
-        "rationale": "Correct: At $t=4$, the left expression tends to $2(4)+1=9$, while the right expression and $S(4)$ equal $4+5=9$."
+        "text": "Left limit 8; right limit 9; value $S(4)=9$.",
+        "rationale": "This omits the $+1$ in the left rule when evaluating at 4."
       },
       {
         "key": "C",
-        "text": "The left branch approaches 9, but the right branch approaches 5; the assigned reading is 9.",
-        "rationale": "Not quite: The calculation omits $t$ from the right branch."
+        "text": "Left limit 9; right limit 5; value $S(4)=9$.",
+        "rationale": "This omits the input 4 in the right rule $t+5$."
       },
       {
         "key": "D",
-        "text": "Both branches approach 9, although the stated sensor reading at 4 is 4.",
-        "rationale": "Not quite: This mistakes the input coordinate for the function value."
+        "text": "Left limit 9; right limit 9; value $S(4)=4$.",
+        "rationale": "The value at 4 uses the rule $t+5$, giving 9 rather than the input coordinate 4."
       }
     ],
     "answer": "B",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "No, the point value is undefined.",
-        "rationale": "Not quite: The piecewise definition assigns $f(2)=3$, so the point value is defined."
+        "text": "No; the left limit is 2, not the assigned value 3.",
+        "rationale": "The left branch $x+1$ approaches 3, not 2."
       },
       {
         "key": "B",
-        "text": "Yes.",
-        "rationale": "Correct: Both side limits and the defined value equal $3$, so the definition is satisfied."
+        "text": "Yes; both side limits and the assigned value are 3.",
+        "rationale": "The left branch approaches 3, the right branch equals 3, and $f(2)=3$."
       },
       {
         "key": "C",
-        "text": "No, the one-sided limits differ.",
-        "rationale": "Not quite: The left limit is $3$, matching the right-hand value."
+        "text": "No; the left and right limits are different.",
+        "rationale": "The left limit is $2+1=3$, matching the right branch value."
       },
       {
         "key": "D",
-        "text": "No; continuity requires $f(c)$ to equal the limit.",
-        "rationale": "Not quite: Continuity requires equality with the limit, which here is $3$, not necessarily $0$."
+        "text": "No; the assigned value is 0, not the common limit 3.",
+        "rationale": "The piecewise definition assigns $f(2)=3$, not 0."
       }
     ],
     "answer": "B",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The left rule approaches 5; the right rule also approaches 5 and assigns that value at the join.",
-        "rationale": "Not quite: This applies the right rule to inputs below 1."
+        "text": "Left limit 5; right limit 5; value $h(1)=5$.",
+        "rationale": "The left rule gives $3(1)-2=1$, not 5."
       },
       {
         "key": "B",
-        "text": "For the two branches, the one-sided limits are both 1, and the rule assigns $h(1)=1$.",
-        "rationale": "Not quite: This applies the left rule at and above 1."
+        "text": "Left limit 1; right limit 1; value $h(1)=1$.",
+        "rationale": "At and above 1 the definition uses $x+4$, giving 5."
       },
       {
         "key": "C",
-        "text": "Inputs below 1 give a limiting output of 1; inputs at or above 1 give 5, including $h(1)$.",
-        "rationale": "Correct: The left branch approaches 1, but the branch used at and to the right of 1 approaches 5."
+        "text": "Left limit 1; right limit 5; value $h(1)=5$.",
+        "rationale": "Below 1 the first rule approaches 1; at and above 1 the second rule gives 5."
       },
       {
         "key": "D",
-        "text": "At the join, the left branch approaches 1 and the right branch 5, while the assigned value is 1.",
-        "rationale": "Not quite: At the join, the definition uses the right branch, so its assigned value is 5."
+        "text": "Left limit 1; right limit 5; value $h(1)=1$.",
+        "rationale": "At 1 the definition uses the branch $x+4$, so the assigned value is 5."
       }
     ],
     "answer": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "The input is 3, the limit is 6, and the assigned output differs from the limit.",
-        "rationale": "Not quite: 3 is the approach input, not the assigned value 6."
+        "rationale": "This correctly reports the input 3, the limit 6, and that the assigned output is different, but the stem gives $R(3)=6$, so the assigned output is not different."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.11-q07",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A function $T$ has $T(-2)=4$, with its graph approaching 4 from the left and -4 from the right. What does the continuity test at $x=-2$ show?",
+    "stem": "A function $T$ has $T(-2)=4$. For inputs below $-2$, its outputs approach 4; for inputs above $-2$, they approach $-4$. What does the test at $-2$ show?",
     "options": [
       {
         "key": "A",
-        "text": "The assigned value and left-hand height are 4, and both sides approach 4.",
-        "rationale": "Not quite: This ignores the right branch approaching $-4$."
+        "text": "Both one-sided limits and the assigned value are 4, so continuity holds.",
+        "rationale": "The right-hand branch approaches $-4$, so the limits are not both 4."
       },
       {
         "key": "B",
-        "text": "The assigned value is -4, and the branch heights approach -4 from both sides.",
-        "rationale": "Not quite: The assigned value is 4, while the right-hand branch approaches -4; using the right branch for both quantities changes the stated data."
+        "text": "Both one-sided limits and the assigned value are $-4$, so continuity holds.",
+        "rationale": "The assigned value is 4 and the left branch approaches 4."
       },
       {
         "key": "C",
-        "text": "Averaging the left height 4 and right height -4 gives limit 0, unlike the assigned value.",
-        "rationale": "Not quite: Averaging heights from two different branch trends does not describe either branch."
+        "text": "The one-sided limits average to 0, which differs from the assigned value 4.",
+        "rationale": "Averaging two different one-sided limits does not define the two-sided limit."
       },
       {
         "key": "D",
-        "text": "The point is assigned 4, while the two branches approach 4 and -4; continuity fails.",
-        "rationale": "Correct: The left side tends to 4 and the right side to -4, even though the assigned point is 4."
+        "text": "It fails because the two sides have different finite limits.",
+        "rationale": "One side approaches 4 and the other approaches $-4$, so there is no single nearby value to match the assigned output."
       }
     ],
     "answer": "D",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-1.11-q09",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "Let $g(x)=(x^2-4)/(x-2)$ for $x\\ne2$, and $g(2)=4$. (a) State the value $g(2)$. (b) Find $\\lim_{x\\to2}g(x)$. (c) Apply the continuity definition to decide whether $g$ is continuous at 2.",
+    "stem": "A model is defined by $g(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$, with $g(2)=4$. (a) Explain how the assigned value is obtained. (b) Find the limit by simplifying the nearby rule. (c) Use the limit and assigned value to decide whether $g$ is continuous.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States $g(2)=4$ exists.",
+        "criterion": "Identifies that the separate definition assigns $g(2)=4$, even though the quotient rule is undefined at 2.",
         "scoringNotes": {
           "acceptable": [
-            "The definition assigns $g(2)=4$, so the function value exists."
+            "The model separately assigns the output 4 at input 2; the quotient is used for other inputs."
           ],
           "unacceptable": [
             "$g(2)$ is undefined because the formula gives $0/0$."
@@ -281,7 +281,7 @@
             "Away from 2, cancellation turns the rule into $x+2$, which approaches 4."
           ],
           "unacceptable": [
-            "The limit is 0."
+            "The quotient’s numerator is zero at 2, so its nearby limit is 0."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "The limit is 4 and matches the existing value $g(2)=4$, so the three continuity conditions hold."
           ],
           "unacceptable": [
-            "The function is continuous because its limit is 4 and its assigned value is 2."
+            "The limit is 4 but the function value is 2, so continuity fails."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-1.11-q10",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "A function has $f(3)=1$ and one-sided limits $1$ from the left and $5$ from the right. (a) Does the two-sided limit exist? (b) Which continuity condition fails? (c) Conclude whether $f$ is continuous.",
+    "stem": "A sensor has $f(3)=1$, while its readings approach 1 from inputs below 3 and 5 from inputs above 3. (a) Decide whether one two-sided limit exists and justify your decision. (b) Identify the continuity condition this violates. (c) Decide whether the sensor is continuous at 3 and explain why the assigned value cannot repair the issue.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "One side tends to 1 and the other to 5; no shared value is approached."
           ],
           "unacceptable": [
-            "The branches approach different heights, 1 and 5."
+            "The two-sided limit is 1 because the assigned value agrees with the left-hand reading."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "The one-sided limits disagree, so the required common limit is missing."
           ],
           "unacceptable": [
-            "The one-sided limits both equal 1."
+            "The function-value condition fails because $f(3)$ is not defined."
           ]
         }
       },

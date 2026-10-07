@@ -35,7 +35,7 @@
     "id": "calculus-bc-1.10-q02",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A function approaches 2 from the left and 5 from the right at $x=1$. Which type of discontinuity occurs at that input?",
+    "stem": "A graph of $T$ approaches height 2 from the left of $x=1$ and height 5 from the right. What type of discontinuity does the graph have at 1?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "The function is continuous at 1.",
-        "rationale": "Not quite: Unequal side limits prevent continuity."
+        "rationale": "Since the two sides approach 2 and 5, the function cannot have a common two-sided limit at 1."
       }
     ],
     "answer": "B",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-1.10-q03",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "For $f(x)=1/(x-1)^2$, which type of discontinuity occurs at $x=1$?",
+    "stem": "A device response is modeled by $F(x)=\\frac{1}{(x-1)^2}$ for $x\\ne1$. As the input nears 1 from either side, which type of discontinuity occurs?",
     "options": [
       {
         "key": "A",
         "text": "The discontinuity is infinite.",
-        "rationale": "Correct: The function grows without bound near $x=c$, giving an infinite discontinuity."
+        "rationale": "The squared denominator approaches zero through positive values, so the response grows without bound on both sides."
       },
       {
         "key": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.10-q04",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A function has a common finite limit 7 as x approaches 1, but f(1) is undefined. What type of discontinuity occurs?",
+    "stem": "A sensor reading is undefined at $x=1$, but the recorded readings on both sides approach 7. Which change would make the function continuous at 1?",
     "options": [
       {
         "key": "A",
-        "text": "Removable",
-        "rationale": "Correct: The finite common limit can be assigned as the missing function value to remove the hole."
+        "text": "Define the reading at 1 to be 7.",
+        "rationale": "The common nearby limit is 7, so assigning that value fills the hole."
       },
       {
         "key": "B",
-        "text": "Jump",
-        "rationale": "Not quite: Equal one-sided limits rule out a jump."
+        "text": "Define the reading at 1 to be 0.",
+        "rationale": "This assigns a value that does not match the nearby readings approaching 7."
       },
       {
         "key": "C",
-        "text": "Infinite",
-        "rationale": "Not quite: A finite limit is not an infinite discontinuity."
+        "text": "Leave the reading undefined because both sides agree.",
+        "rationale": "A function must have a value at 1 to be continuous there."
       },
       {
         "key": "D",
-        "text": "Continuous",
-        "rationale": "Not quite: The function is undefined at c, so it is discontinuous."
+        "text": "Assign different values from the left and right.",
+        "rationale": "A function has one value at the input, and it must match the common limit."
       }
     ],
     "answer": "A",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "There is a jump; the left limit is -4 and the right limit is 7.",
-        "rationale": "Not quite: At x=-2 the assigned height is 7, while the nearby curve approaches -4 from both sides; the discontinuity is removable."
+        "rationale": "This mistakes the assigned height 7 for the left-hand limit; cancellation gives $x-2$, which approaches $-4$ from both sides, so the limits are equal."
       },
       {
         "key": "B",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "There is a removable discontinuity with common limit 3.",
-        "rationale": "Not quite: The right branch tends to 6, so no common finite limit exists."
+        "text": "A removable discontinuity occurs; the common limit is 3.",
+        "rationale": "The right branch approaches 6, so the two sides do not share the value 3."
       },
       {
         "key": "B",
-        "text": "The function is continuous because both branches approach 6.",
-        "rationale": "Not quite: This substitutes the right branch into the left side."
+        "text": "The function is continuous; both branches approach 6.",
+        "rationale": "The left branch approaches $1+2=3$, not 6."
       },
       {
         "key": "C",
-        "text": "There is an infinite discontinuity with a vertical asymptote at 1.",
-        "rationale": "Not quite: Both branch limits are finite, 3 and 6."
+        "text": "An infinite discontinuity occurs; the outputs are unbounded.",
+        "rationale": "Both branches approach finite values, 3 and 6."
       },
       {
         "key": "D",
-        "text": "There is a jump; the left limit is 3 and the right limit is 6.",
-        "rationale": "Correct: At $x=1$, the left branch tends to $1+2=3$ and the right branch to $2(1)+4=6$, so there is a jump."
+        "text": "A jump discontinuity occurs; the limits are 3 and 6.",
+        "rationale": "The left branch tends to 3 and the right branch to 6, so the finite one-sided limits differ."
       }
     ],
     "answer": "D",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-1.10-q07",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "At $x=4$, the function $h(x)=5/(x-4)^2$ is defined on either side of $4$. Which description classifies its behavior at $x=4$?",
+    "stem": "A response is modeled by $h(x)=\\frac{5}{(x-4)^2}$ for $x\\ne4$. What happens to the response as $x$ approaches 4?",
     "options": [
       {
         "key": "A",
         "text": "The discontinuity is removable, with a finite limit of 5.",
-        "rationale": "Not quite: The numerator stays 5 while $(x-4)^2$ approaches zero, so the function has no finite limiting value."
+        "rationale": "The numerator stays at 5 while the positive denominator shrinks toward zero, so the response is unbounded rather than approaching 5."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "The function is continuous at $x=4$ with value 0.",
-        "rationale": "Not quite: The function is undefined at 4, and its values are unbounded near that input."
+        "rationale": "The model is undefined at 4 and its nearby outputs grow without bound, so it cannot be continuous there."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.10-q08",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A graph of $k$ has open endpoints $(0,-2)$ on its left branch and $(0,4)$ on its right branch; a filled point lies at $(0,4)$. What happens at $x=0$?",
+    "stem": "A graph of $k$ has an open point at $(0,-2)$ on the branch for inputs below 0, and a filled point at $(0,4)$ on the branch for inputs above 0. Which classification fits the behavior at 0?",
     "options": [
       {
         "key": "A",
-        "text": "The discontinuity is removable because both branches approach 4.",
-        "rationale": "Not quite: The left branch approaches $-2$, so a common limit of $4$ does not exist."
+        "text": "A removable hole occurs because both sides approach 4.",
+        "rationale": "The branch for inputs below 0 approaches $-2$, so the two side values do not agree at 4."
       },
       {
         "key": "B",
-        "text": "The discontinuity is a jump because the left and right limits differ.",
-        "rationale": "Correct: The branch limits are $-2$ and $4$, unequal even though the right branch contains the filled value."
+        "text": "A jump occurs because the two finite side values differ.",
+        "rationale": "The below-zero branch approaches $-2$ while the above-zero branch approaches 4."
       },
       {
         "key": "C",
-        "text": "The function is continuous at 0 because its assigned value is 4.",
-        "rationale": "Not quite: The function value agrees only with the right-hand approach."
+        "text": "The function is continuous because the assigned value is 4.",
+        "rationale": "The filled point matches only the branch above 0; the other branch approaches $-2$."
       },
       {
         "key": "D",
-        "text": "The discontinuity is infinite because the function grows without bound near 0.",
-        "rationale": "Not quite: Both one-sided limits are finite."
+        "text": "An infinite break occurs because outputs grow without bound.",
+        "rationale": "Both side values are finite, so the graph does not grow without bound."
       }
     ],
     "answer": "B",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-1.10-q09",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "At $x=1$, a function has left limit $4$, right limit $4$, and $f(1)=9$. (a) Classify the discontinuity. (b) State the limit. (c) Give the value that would remove the discontinuity.",
+    "stem": "At $x=1$, a graph has both branches approaching 4, while a filled point is at $(1,9)$. (a) Classify the discontinuity and explain the role of the branches. (b) State the limit and explain how the graph supports it. (c) State what value assigned at 1 would make the function continuous and why.",
     "rubric": [
       {
         "points": 1,
@@ -280,7 +280,7 @@
             "The shared one-sided height gives limiting value 4."
           ],
           "unacceptable": [
-            "The predicted limiting height at 1 is 9."
+            "The limit is 9 because the filled point is higher than the branches."
           ]
         },
         "criterion": "(b) Gives limit 4."
@@ -292,7 +292,7 @@
             "Replacing the point's output with 4 makes it agree with the common nearby value."
           ],
           "unacceptable": [
-            "The discontinuity remains because the assigned value $f(1)=9$ is unchanged."
+            "Assigning 9 again fills the hole because it is already the function value."
           ]
         },
         "criterion": "(c) Redefines $f(1)=4$."
@@ -314,7 +314,7 @@
             "From below, the outputs settle at 3; from above, they settle at 8."
           ],
           "unacceptable": [
-            "The side limits are reversed: 4 from below and 1 from above."
+            "The left and right limits are both 3 because only the smaller value is used."
           ]
         },
         "criterion": "(a) Gives the left limit 3 and right limit 8."
@@ -326,7 +326,7 @@
             "The distinct one-sided values form a jump: the graph switches from height 3 to height 8."
           ],
           "unacceptable": [
-            "The discontinuity is removable."
+            "It is removable because a point value can be chosen between 3 and 8."
           ]
         },
         "criterion": "(b) Classifies it as a jump."

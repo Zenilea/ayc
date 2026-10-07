@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.12-q01",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "On what interval is the polynomial $p(x)=x^3-2x$ continuous?",
+    "stem": "A polynomial model $p(x)=x^3-2x$ is used for inputs from $-4$ to $4$. At which inputs is the model continuous?",
     "options": [
       {
         "key": "A",
-        "text": "all real numbers",
-        "rationale": "Correct: Polynomials are continuous for every real input."
+        "text": "At every real input.",
+        "rationale": "Polynomials have no denominator or radical restrictions, so this model is continuous for every real input."
       },
       {
         "key": "B",
-        "text": "$x>0$",
-        "rationale": "Not quite: No restriction on x is needed for a polynomial."
+        "text": "Only when $x>0$.",
+        "rationale": "Negative inputs do not create a restriction for a polynomial."
       },
       {
         "key": "C",
-        "text": "x not equal to $0$",
-        "rationale": "Not quite: A polynomial has no denominator that excludes $x=0$."
+        "text": "At every real input except $x=0$.",
+        "rationale": "Zero is allowed in a polynomial; there is no denominator that excludes it."
       },
       {
         "key": "D",
-        "text": "[$0$,infinity)",
-        "rationale": "Not quite: Polynomials also remain continuous for negative x."
+        "text": "Only when $x\\ge0$.",
+        "rationale": "The formula remains defined and continuous for negative inputs as well."
       }
     ],
     "answer": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-1.12-q05",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "On which interval is $H(x)=\\sqrt{\\ln(x-1)}$?",
+    "stem": "For which real inputs is $H(x)=\\sqrt{\\ln(x-1)}$ defined and continuous?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.12-q06",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "What is the continuity domain of $P(x)=1/\\sqrt{9-x^2}$?",
+    "stem": "For which real inputs is $P(x)=1/\\sqrt{9-x^2}$ defined and continuous?",
     "options": [
       {
         "key": "A",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$(-\\infty,3)$",
-        "rationale": "Not quite: This misses the lower boundary at -3."
+        "rationale": "This includes inputs less than $-3$, where $9-x^2$ is negative and the square root is not real."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.12-q08",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "Which real intervals of continuity for $J(x)=\\tan(x)$ within $[-\\pi,\\pi]$?",
+    "stem": "On which intervals is $J(x)=\\tan x$ continuous within $[-\\pi,\\pi]$?",
     "options": [
       {
         "key": "A",
         "text": "$[-\\pi,\\pi]$",
-        "rationale": "Not quite: This includes the two denominator zeros at $\\pm\\pi/2$."
+        "rationale": "This includes $x=-\\pi/2$ and $x=\\pi/2$, where cosine is zero."
       },
       {
         "key": "B",
         "text": "$(-\\pi,0)\\cup(0,\\pi)$",
-        "rationale": "Not quite: This excludes zero but retains the tangent poles."
+        "rationale": "This excludes 0, where tangent is defined, and still includes the poles at $\\pm\\pi/2$."
       },
       {
         "key": "C",
         "text": "$[-\\pi/2,\\pi/2]$",
-        "rationale": "Not quite: This includes both tangent poles and drops valid outer subintervals."
+        "rationale": "This includes the endpoints $\\pm\\pi/2$, where tangent is undefined, and omits valid outer intervals."
       },
       {
         "key": "D",
         "text": "$[-\\pi,-\\pi/2)\\cup(-\\pi/2,\\pi/2)\\cup(\\pi/2,\\pi]$",
-        "rationale": "Correct: Tangent equals $\\sin x/\\cos x$ and is undefined where $\\cos x=0$, at $\\pm\\pi/2$ in this range."
+        "rationale": "Tangent is continuous throughout this interval except at the two inputs where $\\cos x=0$."
       }
     ],
     "answer": "D",
@@ -269,7 +269,7 @@
             "The denominator vanishes at 2, so the original quotient has no value there."
           ],
           "unacceptable": [
-            "The excluded input is $x=0$."
+            "The denominator is treated as zero at $x=0$, so that input is excluded."
           ]
         }
       },
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States F is continuous on (-infinity,2) and (2,infinity).",
+        "criterion": "States that $F$ is continuous on $(-\\infty,2)$ and $(2,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "The reduced polynomial is continuous on each side of the missing input, giving $(-\\infty,2)$ and $(2,\\infty)$."
+            "After cancellation, the line $y=x+2$ has a missing point at $(2,4)$; the input 2 separates its graph into two pieces."
           ],
           "unacceptable": [
-            "$F$ is continuous on $(-\\infty,2]$."
+            "The canceled formula gives a value at 2, so that input remains in the original domain."
           ]
         }
       }
@@ -305,11 +305,11 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "Determine the real domain and continuity interval(s) of $G(x)=\\sqrt{5-x}$. (a) Find the domain inequality. (b) Give the domain. (c) State where G is continuous.",
+    "stem": "A height model is $G(x)=\\sqrt{5-x}$. (a) Explain the restriction needed for real outputs. (b) State the real domain. (c) Explain where the model is continuous, including its endpoint.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Requires 5-x to be nonnegative.",
+        "criterion": "Explains that the radicand must be nonnegative, so $5-x\\ge0$.",
         "scoringNotes": {
           "acceptable": [
             "For a real square root, $5-x\\ge0$, hence $x\\le5$."
@@ -321,7 +321,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives x less than or equal to 5.",
+        "criterion": "Gives the domain $(-\\infty,5]$.",
         "scoringNotes": {
           "acceptable": [
             "The allowable inputs are $(-\\infty,5]$."
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States continuity on (-infinity,5], including the endpoint.",
+        "criterion": "States that $G$ is continuous on $(-\\infty,5]$, including the endpoint.",
         "scoringNotes": {
           "acceptable": [
-            "The square-root function is continuous for every allowed input, including the endpoint 5 where $G(5)=0$."
+            "The radicand is positive for inputs below 5 and equals zero at 5, where the graph has its included endpoint."
           ],
           "unacceptable": [
-            "$G$ is continuous on $(-\\infty,5)$."
+            "At $x=5$, the square root has no real output because the radicand is zero."
           ]
         }
       }

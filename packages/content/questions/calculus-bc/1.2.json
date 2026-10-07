@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.2-q01",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "What does $\\lim_{x\\to4}f(x)=6$ tell us about the values of $f(x)$ near 4?",
+    "stem": "A sensor reports outputs $5.9,5.99,6.01,$ and $6.1$ at inputs $3.9,3.99,4.01,$ and $4.1$, respectively, while its recorded output at $x=4$ is $2$. Which statement best describes the readings near $x=4$?",
     "options": [
       {
         "key": "A",
-        "text": "The limit statement requires $f(4)=6$.",
-        "rationale": "Not quite: The function value at 4 need not equal its limit."
+        "text": "The nearby outputs approach $2$, so the limit is $2$.",
+        "rationale": "This mistakes the recorded output at $x=4$ for the values approached at nearby inputs."
       },
       {
         "key": "B",
-        "text": "The function is 6 near $x=4$.",
-        "rationale": "Not quite: A limit does not require f to be constant near c."
+        "text": "The nearby outputs stay equal to $6$, so the function is constant.",
+        "rationale": "The readings are close to $6$ near 4, but they are not all equal to 6."
       },
       {
         "key": "C",
-        "text": "The input $x$ approaches the output limit $L$.",
-        "rationale": "Not quite: The input approaches c; it is the output that approaches L."
+        "text": "The inputs approach $6$ as the outputs approach $4$.",
+        "rationale": "This reverses the input and output roles; the listed inputs approach 4 and the outputs approach 6."
       },
       {
         "key": "D",
-        "text": "As $x$ approaches 4, $f(x)$ approaches 6; this does not specify $f(4)$.",
-        "rationale": "Correct: Limit notation describes the approached output, without requiring a value at the input."
+        "text": "The nearby outputs approach $6$, regardless of the recorded value at $x=4$.",
+        "rationale": "The readings on both sides get close to $6$; the separately recorded value at the input 4 does not change that nearby behavior."
       }
     ],
     "answer": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.2-q02",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "The left limit of a function at 4 is 6, and its right limit at 4 is 7. What is the two-sided limit?",
+    "stem": "A graph of $g$ near $x=4$ has one branch approaching 6 and another approaching 7. What does this show about the nearby output behavior?",
     "options": [
       {
         "key": "A",
-        "text": "$6$",
-        "rationale": "Not quite: A left-side approach does not tell us whether the values from the right approach the same height."
+        "text": "The branches settle at a common finite output of 6.",
+        "rationale": "The second branch approaches 7 rather than 6, so the outputs do not share a common limit."
       },
       {
         "key": "B",
-        "text": "$7$",
-        "rationale": "Not quite: The right branch cannot determine whether the left branch approaches that height too."
+        "text": "The branches settle at a common finite output of 7.",
+        "rationale": "The first branch approaches 6 rather than 7, so the outputs do not share a common limit."
       },
       {
         "key": "C",
-        "text": "Infinity",
-        "rationale": "Not quite: Both one-sided limits are finite."
+        "text": "The outputs grow without bound on both sides.",
+        "rationale": "Both branches approach finite heights, not unbounded values."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Correct: Since the two branch heights are unequal, no single value captures the behavior from both sides."
+        "text": "The branches approach different finite outputs, so no common limit exists.",
+        "rationale": "The two branch heights are 6 and 7, so a single two-sided limit cannot describe both."
       }
     ],
     "answer": "D",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$16$",
-        "rationale": "Not quite: Direct substitution into $0/0$ is inconclusive; cancellation gives the limit."
+        "rationale": "Substituting $x=4$ into the uncanceled expression gives $0/0$; evaluating the simplified expression at 4 gives $8$, not 16."
       },
       {
         "key": "B",
@@ -86,7 +86,7 @@
       },
       {
         "key": "D",
-        "text": "DNE",
+        "text": "$\\text{DNE}$",
         "rationale": "Not quite: The nearby simplified values approach a finite number."
       }
     ],
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.2-q04",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "Which notation means x approaches 4 from the right and f(x) approaches 6?",
+    "stem": "A sensor’s readings approach $6$ as times just greater than $4$ approach $4$. Which notation represents this right-hand limit?",
     "options": [
       {
         "key": "A",
         "text": "$\\lim_{x\\to4^-}f(x)=6$",
-        "rationale": "Not quite: The negative superscript specifies approach from the left."
+        "rationale": "The minus superscript represents readings at times just less than 4."
       },
       {
         "key": "B",
         "text": "$\\lim_{x\\to4^+}f(x)=6$",
-        "rationale": "Correct: The positive superscript specifies approach from the right."
+        "rationale": "The plus superscript selects times greater than 4, whose readings approach 6."
       },
       {
         "key": "C",
         "text": "$f(4)=6$",
-        "rationale": "Not quite: A function value is not a one-sided limit."
+        "rationale": "This gives the sensor reading at exactly 4, which is not specified by the nearby readings."
       },
       {
         "key": "D",
         "text": "$\\lim_{f(x)\\to6}x=4$",
-        "rationale": "Not quite: This reverses input and output roles."
+        "rationale": "This reverses the input and output roles, approaching input 6 rather than input 4."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.2-q05",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A probe is defined for times on either side of $t=6$. Readings approach $18$ from earlier times and $23$ from later times; the display at exactly $6$ reads $40$. Which symbolic statement captures the approach from earlier times?",
+    "stem": "A probe reading $P(t)$ is recorded on both sides of $t=6$. The readings approach $18$ from earlier times and $23$ from later times, while the display at exactly $6$ reads $40$. Which statement describes the left-hand limit?",
     "options": [
       {
         "key": "A",
         "text": "$\\lim_{t\\to6^-}P(t)=18$",
-        "rationale": "Correct: Earlier times have $t<6$, so $t\\to6^-$; the reported nearby readings approach $18$, regardless of $P(6)=40$."
+        "rationale": "Earlier times have $t<6$, so the left-hand readings approaching 6 tend to 18; the display at exactly 6 is separate."
       },
       {
         "key": "B",
         "text": "$\\lim_{t\\to6^+}P(t)=18$",
-        "rationale": "Not quite: The superscript plus selects later times, whose readings approach $23$."
+        "rationale": "The plus superscript selects later times, whose readings approach 23."
       },
       {
         "key": "C",
         "text": "$\\lim_{t\\to6^-}P(t)=40$",
-        "rationale": "Not quite: $40$ is the display at the target time, not the left-hand approach."
+        "rationale": "The value 40 is displayed at exactly $t=6$, not approached from earlier times."
       },
       {
         "key": "D",
         "text": "$\\lim_{t\\to6}P(t)=18$",
-        "rationale": "Not quite: The left readings approach 18 and the right readings approach 23, so the two-sided limit does not equal 18."
+        "rationale": "The two-sided limit cannot be 18 because the later readings approach 23."
       }
     ],
     "answer": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.2-q06",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph has an open circle at $(3,-2)$ and branches from both sides tending toward it, while a solid dot sits at $(3,5)$. Which limit equation describes the branches?",
+    "stem": "A graph of $g$ has an open circle at $(3,-2)$, with both branches tending toward that point, and a solid point at $(3,5)$. What is $\\lim_{x\\to3}g(x)$?",
     "options": [
       {
         "key": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.2-q08",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A numerical trace near input $-2$ gives outputs near $7$ from both sides; the trace omits the input itself. Which notation records the two-sided behavior without assigning a value at the missing input?",
+    "stem": "A numerical trace for $F$ gives outputs near $7$ for inputs just below and just above $-2$, but does not record $F(-2)$. Which statement represents the limit supported by the trace?",
     "options": [
       {
         "key": "A",
         "text": "$\\lim_{z\\to-2}F(z)=7$",
-        "rationale": "Correct: Approach from both sides to output $7$ is written $\\lim_{z\\to-2}F(z)=7$; no value of $F(-2)$ is needed."
+        "rationale": "The outputs from both sides approach 7 as the input approaches $-2$; this makes no claim about $F(-2)$."
       },
       {
         "key": "B",
         "text": "$F(-2)=7$",
-        "rationale": "Not quite: This assigns a function value that the missing data do not supply."
+        "rationale": "The trace omits the input itself, so it does not give the function value there."
       },
       {
         "key": "C",
         "text": "$\\lim_{z\\to7}F(z)=-2$",
-        "rationale": "Not quite: This interchanges input -2 and output 7."
+        "rationale": "This switches the input and output values from the trace."
       },
       {
         "key": "D",
         "text": "$\\lim_{z\\to-2^-}F(z)=-7$",
-        "rationale": "Not quite: The left-hand output approaches positive 7, not negative 7."
+        "rationale": "The trace reports outputs near positive 7 from the left, not negative 7."
       }
     ],
     "answer": "A",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.2-q09",
     "topicId": "1.2",
     "kind": "frq",
-    "stem": "A function has left and right limits $4$ as $x$ approaches $2$, while $f(2)=9$. (a) State the two-sided limit. (b) Write limit notation. (c) Is $f$ continuous at $2$?",
+    "stem": "A graph has a left and right branch that both approach height $4$ as $x$ approaches $2$, while a separate solid point gives $f(2)=9$. (a) Use the graph to decide whether the two-sided limit exists and state it. (b) Explain why the solid point does not change that limit. (c) Decide whether $f$ is continuous at $2$ and justify your answer.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States limit 4 because the one-sided limits agree.",
+        "criterion": "States that the two-sided limit exists and equals 4 because both branches approach 4.",
         "scoringNotes": {
           "acceptable": [
-            "Both neighboring branches head to height $4$, so the two-sided limiting value is $4$ even though the plotted value is $9$."
+            "Both sides of the curve head toward height 4, so the two-sided limit exists and is 4."
           ],
           "unacceptable": [
-            "The isolated point value is used as the nearby output."
+            "The limit is 9 because the solid point is at height 9."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $\\lim_{x\\to2}f(x)=4$.",
+        "criterion": "Explains that the function value at $x=2$ does not determine the nearby branch behavior.",
         "scoringNotes": {
           "acceptable": [
-            "The notation is $\\lim_{x\\to2}f(x)=4$."
+            "Changing only the filled point would leave the two nearby branches approaching 4."
           ],
           "unacceptable": [
-            "A limit of 9 is entered for the input 2."
+            "The solid point forces both branches to approach 9."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Says not continuous because $f(2)=9$ differs from $4$.",
+        "criterion": "Concludes that $f$ is not continuous at 2 because $f(2)=9$ differs from the limit 4.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=2$ the function is not continuous: the nearby value is $4$, while the assigned output is $9$."
+            "At 2 the assigned output is 9, not the limiting value 4, so the function is not continuous there."
           ],
           "unacceptable": [
-            "$f$ is continuous at 2."
+            "The function is continuous because the branches approach a common height."
           ]
         }
       }
@@ -306,7 +306,7 @@
     "id": "calculus-bc-1.2-q10",
     "topicId": "1.2",
     "kind": "frq",
-    "stem": "A table gives $f(1.9)=2.9$, $f(1.99)=2.99$, $f(2.01)=3.01$, and $f(2.1)=3.1$. (a) Estimate the limit at $2$. (b) Explain the evidence from both sides. (c) State one limitation of a finite table.",
+    "stem": "A table gives $f(1.9)=2.9$, $f(1.99)=2.99$, $f(2.01)=3.01$, and $f(2.1)=3.1$. (a) Estimate $\\lim_{x\\to2}f(x)$. (b) Explain what the entries on each side suggest. (c) State why these entries alone cannot prove the limit.",
     "rubric": [
       {
         "points": 1,
@@ -325,7 +325,7 @@
         "criterion": "(b) Notes values from below and above approach 3.",
         "scoringNotes": {
           "acceptable": [
-            "From the left, $2.9,2.99$ move toward $3$; from the right, $3.01$ is just above $3$ and $3.1$ is farther away."
+            "The outputs below 2 move from 2.9 to 2.99 toward 3, and those above 2 start at 3.01 before moving farther away to 3.1; both sides support 3."
           ],
           "unacceptable": [
             "The right-hand outputs approach 3.1."
@@ -384,12 +384,12 @@
     "id": "calculus-bc-1.2-q12",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "The continuous function $f(x)=\\ln(1+x^2)+0.55\\sin(2x)-1.05$ is negative at 0 and positive at 2. What is its first zero in $[0,2]$, estimated with a graphing calculator?",
+    "stem": "For $f(x)=\\ln(1+x^2)+0.55\\sin(2x)-1.05$, a graphing calculator shows a sign change on $[0,2]$. What is the zero of $f$ in this interval, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "0.806",
-        "rationale": "Correct: The first zero of the stated function is $x\\approx0.806$."
+        "rationale": "A calculator zero search on the interval gives $f(0.806)\\approx0$, so the zero is approximately $0.806$."
       },
       {
         "key": "B",
