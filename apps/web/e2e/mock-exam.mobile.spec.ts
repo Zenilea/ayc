@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { gotoReady, saveAfter } from './helpers';
 
 test.use({
@@ -285,31 +285,38 @@ test.describe('mobile table stimulus containment', () => {
       name: /^Question \d+,/,
     });
     const questionCount = await questionButtons.count();
-    const firstQuestionLabel = await questionButtons
-      .first()
-      .getAttribute('aria-label');
-    if (!firstQuestionLabel)
-      throw new Error('Question navigation button needs a label.');
-    await questionList
-      .getByRole('button', { name: firstQuestionLabel, exact: true })
-      .click();
+    let overflowingWrapper: Locator | undefined;
 
-    for (
-      let index = 1;
-      index < questionCount && (await wrapper.count()) === 0;
-      index++
-    ) {
-      await questionListButton.click();
-      const button = questionButtons.nth(index);
-      const label = await button.getAttribute('aria-label');
-      if (!label) throw new Error('Question navigation button needs a label.');
-      await questionList
-        .getByRole('button', { name: label, exact: true })
-        .click();
+    for (let index = 0; index < questionCount; index++) {
       stimulus = exam.getByRole('region', { name: 'Question stimulus' });
       wrapper = stimulus.getByRole('region', { name: 'Scrollable table' });
+      if (
+        (await wrapper.count()) > 0 &&
+        (await wrapper.evaluate(
+          (element) => element.scrollWidth > element.clientWidth,
+        ))
+      ) {
+        overflowingWrapper = wrapper;
+        break;
+      }
+
+      if (index < questionCount - 1) {
+        await questionListButton.click();
+        const button = questionButtons.nth(index + 1);
+        const label = await button.getAttribute('aria-label');
+        if (!label)
+          throw new Error('Question navigation button needs a label.');
+        await questionList
+          .getByRole('button', { name: label, exact: true })
+          .click();
+      }
     }
 
+    if (!overflowingWrapper)
+      throw new Error(
+        'Biology Unit 1 has no stimulus table wider than its scroll wrapper.',
+      );
+    wrapper = overflowingWrapper;
     await expect(wrapper).toBeVisible();
     await expect(wrapper.getByRole('table')).toBeVisible();
     await expect
