@@ -65,7 +65,9 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   mathLostBackslash: {
     minimumLetterRunLength: 2,
   },
-  mathDelimiters: { currencyAmountPattern: /^\s*\d/u },
+  mathDelimiters: {
+    currencyAmountPattern: /^\s*\d+(?:,\d{3})*(?:\.\d{1,2})?(?=\s|[.,!?;:]|$)/u,
+  },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
   duplicateRationaleInItem: {},

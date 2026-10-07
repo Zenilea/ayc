@@ -1,17 +1,21 @@
+import { splitMathSegments } from './math-segments';
+
 /** Return math and control-character problems found in a content string. */
 export function findMathProblems(
   text: string,
   options: { allowLineFeeds?: boolean } = {},
 ): string[] {
   const problems: string[] = [];
-  for (const match of text.matchAll(/\$([^$]*)\$/g)) {
-    const segment = match[0];
-    const math = match[1] ?? '';
+  for (const segment of splitMathSegments(text).segments) {
+    if (segment.kind !== 'math') continue;
+    const math = segment.text;
+    const delimiters = segment.delimiter;
+    const source = `${delimiters}${math}${delimiters}`;
     if (/\\\\[a-zA-Z]/.test(math)) {
-      problems.push(`over-escaped command in ${segment}`);
+      problems.push(`over-escaped command in ${source}`);
     }
     if (/[′″]/.test(math)) {
-      problems.push(`Unicode prime in ${segment}`);
+      problems.push(`Unicode prime in ${source}`);
     }
   }
   for (const match of text.matchAll(/\p{Cc}/gu)) {

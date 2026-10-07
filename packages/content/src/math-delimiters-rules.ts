@@ -1,14 +1,11 @@
-import {
-  CONTENT_QUALITY_THRESHOLDS,
-  type ContentQualityFinding,
-} from './content-quality-config';
+import type { ContentQualityFinding } from './content-quality-config';
 import {
   contentStringValues,
   type ContentStringSources,
 } from './content-string-values';
+import { splitMathSegments } from './math-segments';
 import type { Question, Stimulus } from './schema';
 
-const mathSegmentPattern = /\$[^$\n]+\$/gu;
 const texCommandPattern = /\\[A-Za-z]{2,}/u;
 const literalEscapePattern = /\\[nt]/u;
 
@@ -18,43 +15,16 @@ type DelimiterProblem = {
   hasOutsideMathEscape: boolean;
 };
 
-function outsideMathText(value: string): {
-  text: string;
-  unmatchedDollars: number[];
-} {
-  const outside = value.split('');
-  const pairedDollarIndexes = new Set<number>();
-  for (const match of value.matchAll(mathSegmentPattern)) {
-    const start = match.index ?? 0;
-    for (let index = start; index < start + match[0].length; index++) {
-      pairedDollarIndexes.add(index);
-      outside[index] = ' ';
-    }
-  }
-  const unmatchedDollars: number[] = [];
-  for (let index = 0; index < value.length; index++) {
-    if (value[index] === '$' && !pairedDollarIndexes.has(index)) {
-      unmatchedDollars.push(index);
-    }
-  }
-  return { text: outside.join(''), unmatchedDollars };
-}
-
-function isCurrencyDollar(value: string, index: number): boolean {
-  return CONTENT_QUALITY_THRESHOLDS.mathDelimiters.currencyAmountPattern.test(
-    value.slice(index + 1),
-  );
-}
-
 function findDelimiterProblems(value: string): DelimiterProblem {
-  const outside = outsideMathText(value);
-  const unbalancedDollars = outside.unmatchedDollars.filter(
-    (index) => !isCurrencyDollar(value, index),
-  ).length;
+  const parsed = splitMathSegments(value);
+  const text = parsed.segments
+    .filter((segment) => segment.kind === 'text')
+    .map((segment) => segment.text)
+    .join(' ');
   return {
-    unbalancedDollars,
-    hasOutsideMathCommand: texCommandPattern.test(outside.text),
-    hasOutsideMathEscape: literalEscapePattern.test(outside.text),
+    unbalancedDollars: parsed.unmatchedDelimiters.length,
+    hasOutsideMathCommand: texCommandPattern.test(text),
+    hasOutsideMathEscape: literalEscapePattern.test(text),
   };
 }
 
