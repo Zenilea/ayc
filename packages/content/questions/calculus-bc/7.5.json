@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "1.0",
+        "text": "$1.00$",
         "rationale": "Not quite: This reports the starting value $y_0=1$ without adding the Euler increment $0.2(1)=0.2$."
       },
       {
         "key": "B",
-        "text": "1.28",
-        "rationale": "Not quite: Evaluating the slope at the new point $(0.2,1.2)$ gives 1.4; that is not the slope used in the forward Euler step from $(0,1)$."
+        "text": "$1.28$",
+        "rationale": "Not quite: Using the slope at the endpoint $(0.2,1.2)$, which is 1.4, for the first step gives $1+0.2(1.4)=1.28$; forward Euler uses the slope at $(0,1)$."
       },
       {
         "key": "C",
-        "text": "1.2",
-        "rationale": "Correct: Slope is 1, so y1=1+0.2(1)=1.2."
+        "text": "$1.20$",
+        "rationale": "Correct: At $(0,1)$ the slope is $0+1=1$, so the first Euler estimate is $1+0.2(1)=1.20$."
       },
       {
         "key": "D",
-        "text": "0.2",
+        "text": "$0.20$",
         "rationale": "Not quite: This reports only the Euler increment $0.2(1)=0.2$ and omits the starting value 1."
       }
     ],
