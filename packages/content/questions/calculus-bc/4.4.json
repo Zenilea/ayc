@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "$20\\pi$ m$^2$/min",
-        "rationale": "Not quite: This multiplies the current radius rate by $2\\pi$ twice instead of using it once."
+        "text": "$8\\pi$ m$^2$/min",
+        "rationale": "Not quite: Doubling the stated radius rate gives $2\\pi(5)(0.8)=8\\pi$ instead of using 0.4 once."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-4.4-q03",
     "topicId": "4.4",
     "kind": "mcq",
-    "stem": "A circular track has radius increasing at $0.4$ m/s. What is the rate of change of its circumference?",
+    "stem": "A circular track has radius 5 m, increasing at $0.4$ m/s. Which value is the rate of change of its circumference?",
     "options": [
       {
         "key": "A",
         "text": "$0.8\\pi$ m/s",
-        "rationale": "Correct: $dC/dt=2\\pi(dr/dt)=2\\pi(0.4)=0.8\\pi$ m/s."
+        "rationale": "Correct: From $C=2\\pi r$, $dC/dt=2\\pi(0.4)=0.8\\pi$ m/s."
       },
       {
         "key": "B",
         "text": "$0.4\\pi$ m/s",
-        "rationale": "Not quite: This omits the factor 2 in $C=2\\pi r$."
+        "rationale": "Not quite: This uses $\\pi dr/dt$ and omits the factor 2 in circumference."
       },
       {
         "key": "C",
-        "text": "$2\\pi r$ m/s",
-        "rationale": "Not quite: This is the circumference expression; multiplying by $dr/dt$ gives its time rate."
+        "text": "$0.8$ m/s",
+        "rationale": "Not quite: This drops $\\pi$ when differentiating $C=2\\pi r$."
       },
       {
         "key": "D",
-        "text": "$0$ m/s",
-        "rationale": "Not quite: A growing radius makes circumference increase at a positive rate."
+        "text": "$10\\pi$ m/s",
+        "rationale": "Not quite: $2\\pi(5)=10\\pi$ is the circumference value, not its rate."
       }
     ],
     "answer": "A",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$0.8\\pi$ m$^3$/min",
-        "rationale": "Not quite: This uses $4\\pi r(dr/dt)$ and loses one factor of the radius."
+        "rationale": "Not quite: Using $4\\pi r'$ and omitting one factor of $r$ gives $4\\pi(0.2)=0.8\\pi$."
       }
     ],
     "answer": "B",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-4.4-q05",
     "topicId": "4.4",
     "kind": "mcq",
-    "stem": "A rectangle has length $l=4$ m and width $w=3$ m. At an instant, $dl/dt=2$ m/s and $dw/dt=-0.5$ m/s. What is its area rate?",
+    "stem": "A rectangle has length $l=4$ m and width $w=3$ m. At an instant, $dl/dt=2$ m/s and $dw/dt=-0.5$ m/s. What instantaneous rate of change does the product rule give for its area?",
     "options": [
       {
         "key": "A",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$7$ m$^2$/s",
-        "rationale": "Not quite: This adds the side lengths and rates without forming the two product-rule contributions."
+        "rationale": "Not quite: Adding the side lengths gives $4+3=7$, not an area rate."
       },
       {
         "key": "D",
         "text": "$6$ m$^2$/s",
-        "rationale": "Not quite: This keeps only the length-change term $w(dl/dt)=3(2)$ and omits the shrinking width term."
+        "rationale": "Not quite: Using just the length contribution $w(dl/dt)=6$ leaves out the width contribution."
       }
     ],
     "answer": "A",
@@ -204,8 +204,8 @@
       },
       {
         "key": "B",
-        "text": "$2\\pi/5$ m$^3$/min",
-        "rationale": "Not quite: This multiplies the two dimension rates instead of adding their product-rule contributions."
+        "text": "$(4\\pi/15)$ m$^3$/min",
+        "rationale": "Not quite: Keeping only the height-change contribution gives $\\frac{\\pi}{3}(2)^2(0.2)=4\\pi/15$ and omits the radius change."
       },
       {
         "key": "C",
@@ -241,13 +241,13 @@
       },
       {
         "key": "C",
-        "text": "$-3$ units/s",
-        "rationale": "Not quite: This reverses the sign of the contribution from $y$ decreasing."
+        "text": "15 units/s",
+        "rationale": "Not quite: Treating the falling $y$ as if it were increasing adds both contributions, $9+6=15$."
       },
       {
         "key": "D",
         "text": "$-6$ units/s",
-        "rationale": "Not quite: This keeps only the $2xy(dy/dt)$ contribution and omits the $y^2(dx/dt)$ term."
+        "rationale": "Not quite: Taking the $y$-change term alone gives $2xy(dy/dt)=12(-0.5)=-6$ and leaves out the $x$-change term."
       }
     ],
     "answer": "A",
@@ -281,7 +281,7 @@
             "At the instant, $2\\pi(5)(0.4)=4\\pi$ cm²/s."
           ],
           "unacceptable": [
-            "At the stated instant, $dA/dt=2\\pi$ cm$^2$/s."
+            "Using the circumference formula gives $10\\pi$ as the area rate."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "A positive rate of $4\\pi$ cm$^2$/s means the circular target’s area is growing at that instant."
           ],
           "unacceptable": [
-            "The area is shrinking at $4\\pi$ cm$^2$/s because the radius rate is positive."
+            "The area is shrinking at the same instant that its radius grows."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-4.4-q10",
     "topicId": "4.4",
     "kind": "frq",
-    "stem": "A rectangle’s length and width depend on time and satisfy $A=lw$. At an instant, $l=8$ cm, $w=3$ cm, $dl/dt=0.5$ cm/min, and $dw/dt=-0.2$ cm/min. (a) Differentiate the area equation. (b) Find $dA/dt$. (c) Interpret the sign.",
+    "stem": "A rectangle's dimensions change over time and satisfy $A=lw$. At one instant, $l=8$ cm, $w=3$ cm, $dl/dt=0.5$ cm/min, and $dw/dt=-0.4$ cm/min. (a) Find an expression for the area rate. (b) Evaluate the rate. (c) State whether area is increasing or decreasing.",
     "rubric": [
       {
         "points": 1,
@@ -315,28 +315,28 @@
             "Differentiating $A=lw$ gives $A'=l'w+lw'$; both changing dimensions contribute."
           ],
           "unacceptable": [
-            "Multiplying $dl/dt$ and $dw/dt$ gives an area rate of $-0.1$ cm$^2$/min."
+            "Multiplying the two side rates gives $(-0.4)(0.5)=-0.2$ cm$^2$/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Calculates $dA/dt=8(-0.2)+3(0.5)=-0.1$ cm$^2$/min.",
+        "criterion": "(b) Calculates $dA/dt=8(-0.4)+3(0.5)=-1.7$ cm$^2$/min.",
         "scoringNotes": {
           "acceptable": [
-            "The two contributions are $8(-0.2)=-1.6$ and $3(0.5)=1.5$, for a net rate of $-0.1$ cm²/min."
+            "The contributions $-3.2$ and $1.5$ sum to an area rate of $-1.7$ cm$^2$/min."
           ],
           "unacceptable": [
-            "The area rate is $dA/dt=3.1$ cm$^2$/min."
+            "Changing the width contribution's sign gives $3.2+1.5=4.7$ cm$^2$/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Interprets the negative result as area decreasing at 0.1 cm$^2$/min.",
+        "criterion": "(c) Interprets the negative result as area decreasing at 1.7 cm²/min.",
         "scoringNotes": {
           "acceptable": [
-            "The negative sign means area is shrinking at one tenth of a square centimeter per minute."
+            "Because $dA/dt=-1.7<0$, the rectangle's area is decreasing."
           ],
           "unacceptable": [
             "The area is increasing at 0.1 cm$^2$/min."

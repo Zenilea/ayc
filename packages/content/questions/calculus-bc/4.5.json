@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$12\\pi$ cm$^2$/s",
-        "rationale": "Correct: $A'=\\pi r^2$ gives $dA/dt=2\\pi r(dr/dt)=2\\pi(3)(2)=12\\pi$ cm$^2$/s."
+        "rationale": "Correct: Since $A=\\pi r^2$, the chain rule gives $dA/dt=2\\pi(3)(2)=12\\pi$ cm$^2$/s."
       },
       {
         "key": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-      "text": "The volume changes at $4\\pi$ cm$^3$/min.",
-        "rationale": "Not quite: This computes $dV/dh=\\pi h^2/4=4\\pi$ at $h=4$ but omits the multiplier $dh/dt=3$."
+        "text": "Its rate equals $4\\pi\\,\\mathrm{m^3/min}$.",
+        "rationale": "Not quite: This evaluates $dV/dh$ but leaves out the factor $dh/dt=3$."
       },
       {
         "key": "B",
-      "text": "The volume changes at $48\\pi$ cm$^3$/min.",
-        "rationale": "Not quite: $48\\pi$ results from an extra factor of 4; the derivative coefficient is $\\pi h^{2}/4.$"
+        "text": "Its rate equals $48\\pi\\,\\mathrm{m^3/min}$.",
+        "rationale": "Not quite: This multiplies the correct derivative by 4 instead of applying the chain rule once."
       },
       {
         "key": "C",
-      "text": "The volume changes at $16\\pi$ cm$^3$/min.",
-        "rationale": "Not quite: This omits the denominator 4 in $dV/dh=\\pi h^2/4$, giving $16\\pi$ at $h=4$."
+        "text": "Its rate equals $16\\pi\\,\\mathrm{m^3/min}$.",
+        "rationale": "Not quite: This omits the denominator 4 in $dV/dh=\\pi h^2/4$ at $h=4$."
       },
       {
         "key": "D",
-      "text": "The volume changes at $12\\pi$ cm$^3$/min.",
-        "rationale": "Correct: $V=\\pi h^{3}/12,$ so $dV/dt=(\\pi h^{2}/4)(3)=12\\pi$ $cm^{3}/min$ at $h=4$."
+        "text": "Its rate equals $12\\pi\\,\\mathrm{m^3/min}$.",
+        "rationale": "Correct: $V=\\pi h^3/12$, so $dV/dt=(\\pi h^2/4)(3)=12\\pi$ m$^3$/min at $h=4$."
       }
     ],
     "answer": "D",
@@ -305,53 +305,53 @@
     "id": "calculus-bc-4.5-q10",
     "topicId": "4.5",
     "kind": "frq",
-    "stem": "Water fills an inverted cone whose height is 12 cm and top radius is 4 cm. At the instant $h=6$ cm, water depth increases at 1.5 cm/min. (a) Relate r and h, (b) find the volume rate, and (c) give units.",
+    "stem": "Water fills an inverted cone 12 cm high with top radius 4 cm. At an instant when $h=6$ cm, water depth increases at 1.5 cm/min. (a) Write the volume in terms of $h$. (b) Find the volume rate at this instant. (c) State its units.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses similar triangles to find $r=h/3$.",
+        "criterion": "(a) Uses similar triangles to obtain $r=h/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The cone's radius-to-height ratio is $4/12=1/3$, hence $r=h/3$."
+            "The side ratio $4/12$ reduces to $1/3$, so radius scales as $h/3$."
           ],
           "unacceptable": [
-            "The similar-triangle ratio is reversed, giving $r=3h$."
+            "The ratio $12/4$ gives $r=h/3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Differentiates and evaluates to find $dV/dt=6\\pi$ cm$^3$/min when $h=6$.",
+        "criterion": "(a) Substitutes $r=h/3$ into the cone volume relation to obtain $V=\\pi h^3/27$.",
         "scoringNotes": {
           "acceptable": [
-            "From $V=\\pi h^3/27$, $dV/dt=(\\pi h^2/9)(1.5)=6\\pi$ cm$^3$/min at $h=6$."
+            "Replacing $r$ in $V=\\pi r^2h/3$ gives $V=\\pi h^3/27$."
           ],
           "unacceptable": [
-          "With $dh/dt=1$ cm/min at $h=6$, the chain rule gives $dV/dt=4\\pi$ cm$^3$/min."
+            "Using $r=h/3$ gives $V=\\pi h^2/9$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Substitutes $r=h/3$ into the volume relation to get $V=\\pi h^3/27$.",
+        "criterion": "(b) Differentiates and evaluates to obtain $dV/dt=6\\pi$ cm$^3$/min at $h=6$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution of $r=h/3$ into $V=\\frac13\\pi r^2h$ gives $V=\\pi h^3/27$."
+            "At six centimeters, $(\\pi h^2/9)(1.5)=6\\pi$ cubic centimeters per minute."
           ],
           "unacceptable": [
-          "A ratio of 3 would model the radius as three times the cone's actual radius at each depth."
+            "Using a depth rate of 1 cm/min gives $4\\pi$ cm$^3$/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States volume rate units are cubic centimeters per minute.",
+        "criterion": "(c) Gives cubic centimeters per minute as the volume-rate unit.",
         "scoringNotes": {
           "acceptable": [
-            "The volume rate compares cubic centimeters with minutes, so its unit is cm³/min."
+            "The volume rate combines cubic centimeters with minutes."
           ],
           "unacceptable": [
-            "The rate unit is cm$^2$/min."
+            "The volume rate is measured in square centimeters per minute."
           ]
         }
       }
@@ -370,10 +370,10 @@
         "criterion": "(a) Substitutes $t=1$ into the radius model to obtain $1+0.2e^{-1}$.",
         "scoringNotes": {
           "acceptable": [
-            "At one minute the model gives $r(1)=1+0.2e^{-1}$."
+            "Since $e^{-1}\\approx0.3679$, substitution gives $r(1)\\approx1.0736$ m."
           ],
           "unacceptable": [
-          "Using a positive exponent gives $r(1)=1+0.2e$ m."
+            "Using a positive exponent gives $r(1)=1+0.2e$ m."
           ]
         }
       },
@@ -382,10 +382,10 @@
         "criterion": "(a) Rounds $r(1)$ to 1.074 m.",
         "scoringNotes": {
           "acceptable": [
-            "Rounding $1+0.2/e$ to three decimal places gives 1.074 m."
+            "Rounding $1.0736$ to three decimal places gives $1.074$ m."
           ],
           "unacceptable": [
-          "A student reporting $1.736$ m has doubled the coefficient."
+            "Using $e^1$ gives $1+0.2e\\approx1.544$ m."
           ]
         }
       },
@@ -394,10 +394,10 @@
         "criterion": "(b) Differentiates volume to obtain $dV/dt=4\\pi r^2(dr/dt)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $V=\\frac43\\pi r^3$ in time gives $V'=4\\pi r^2r'$."
+            "Differentiating the cubic gives $V'=4\\pi r^2r'$."
           ],
           "unacceptable": [
-          "Differentiating the volume formula gives $3r^2$ but omits the radius rate factor."
+            "Differentiating the volume formula gives $3r^2$ but omits the radius rate factor."
           ]
         }
       },
@@ -406,7 +406,7 @@
         "criterion": "(b) Solves for $dr/dt=(dV/dt)/(4\\pi r^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing the rate equation by $4\\pi r^2$ isolates $dr/dt$."
+            "Rearranging $V'=4\\pi r^2r'$ isolates $r'=V'/(4\\pi r^2)$."
           ],
           "unacceptable": [
             "The radius rate is $(dV/dt)(4\\pi r^2)$."
@@ -418,10 +418,10 @@
         "criterion": "(c) Finds $dr/dt\\approx-0.147$ m/min at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The numerical derivative of the radius at one minute is about $-0.147$ m/min."
+            "The centered numerical estimate at one minute is about $-0.147$ m/min."
           ],
           "unacceptable": [
-          "Omitting the chain-rule factor gives the radius rate $-0.074$ m/min."
+            "Omitting the chain-rule factor gives the radius rate $-0.074$ m/min."
           ]
         }
       },
@@ -430,10 +430,10 @@
         "criterion": "(c) Finds $dV/dt\\approx-2.131$ m$^3$/min at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $4\\pi(1.074)^2(-0.147)$ gives a volume rate near $-2.131$ m$^3$/min."
+            "Using $r\\approx1.074$ m and $r'\\approx-0.147$ m/min gives $V'\\approx-2.131$ m$^3$/min."
           ],
           "unacceptable": [
-          "A positive volume rate of $2.131$ m$^3$/min would indicate expansion."
+            "A positive volume rate of $2.131$ m$^3$/min would indicate expansion."
           ]
         }
       },
@@ -442,10 +442,10 @@
         "criterion": "(d) Identifies the radius as decreasing, so the balloon is contracting.",
         "scoringNotes": {
           "acceptable": [
-            "Because $dr/dt$ is negative, the balloon radius is shrinking."
+            "The negative radius rate means the balloon is getting smaller at one minute."
           ],
           "unacceptable": [
-          "A negative radius rate means the balloon is expanding at that time."
+            "A negative radius rate means the balloon is expanding at that time."
           ]
         }
       },
@@ -454,10 +454,10 @@
         "criterion": "(d) Identifies the volume as decreasing.",
         "scoringNotes": {
           "acceptable": [
-            "The volume rate is negative, so enclosed volume is falling."
+            "The enclosed cubic-meter value is falling because its rate is negative."
           ],
           "unacceptable": [
-          "The volume increases even though its rate $dV/dt$ is negative."
+            "The volume increases even though its rate $dV/dt$ is negative."
           ]
         }
       },
@@ -466,10 +466,10 @@
         "criterion": "(d) Gives rate units of m/min for radius and m$^3$/min for volume.",
         "scoringNotes": {
           "acceptable": [
-            "Radius changes in m/min and volume changes in m$^3$/min."
+            "Radius rate uses m/min; volume rate uses m$^3$/min."
           ],
           "unacceptable": [
-          "Both radius and volume rates are measured in meters per minute."
+            "Both radius and volume rates are measured in meters per minute."
           ]
         }
       }
@@ -482,7 +482,7 @@
     "id": "calculus-bc-4.5-q12",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "Using the noisy radius measurements in the stimulus, what is the volume rate of the balloon at $t=0.8$ minute, to the nearest thousandth of a cubic meter per minute?",
+    "stem": "A weather balloon's measured radius is listed in the stimulus. What is its volume rate at $t=0.8$ minute, to the nearest thousandth of a cubic meter per minute?",
     "options": [
       {
         "key": "A",
@@ -508,33 +508,33 @@
     "answer": "C",
     "difficulty": 2,
     "source": "generated",
-    "calculator": "none",
+    "calculator": "required",
     "stimulusId": "calculus-bc-s23"
   },
   {
     "id": "calculus-bc-4.5-q13",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "The stimulus gives the bubble radius and volume model over $0\\le t\\le2$ minutes. At what time does the bubble volume decrease most rapidly?",
+    "stem": "For the soap-bubble radius model in the stimulus, at what time on $[0,2]$ minutes does volume decrease most rapidly?",
     "options": [
       {
         "key": "A",
-        "text": "0.322 min",
+        "text": "$0.322$ min",
         "rationale": "Not quite: Minimizing $r'(t)$ alone ignores the changing $4\\pi r(t)^2$ factor in the volume rate."
       },
       {
         "key": "B",
-        "text": "2.000 min",
+        "text": "$2.000$ min",
         "rationale": "Not quite: This selects the right endpoint without comparing the interior minimum of $V'$."
       },
       {
         "key": "C",
-        "text": "0.260 min",
+        "text": "$0.260$ min",
         "rationale": "Correct: Minimizing $V'(t)=4\\pi r(t)^2r'(t)$ on the interval gives $t\\approx0.260$ minute."
       },
       {
         "key": "D",
-        "text": "0.000 min",
+        "text": "$0.000$ min",
         "rationale": "Not quite: This selects the left endpoint without comparing the interior minimum of $V'$."
       }
     ],
@@ -553,22 +553,22 @@
       {
         "key": "A",
         "text": "$2.477\\,\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: Reversing the sign of $r\\prime$ reverses the volume rate to $2.477$."
+        "rationale": "Not quite: Reversing the sign of $r'$ reverses the volume rate to $2.477$."
       },
       {
         "key": "B",
         "text": "$-1.720\\,\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: Using $4\\pi r r\\prime$ instead of $4\\pi r^2r\\prime$ gives $-1.720$."
+        "rationale": "Not quite: Using $4\\pi r r'$ instead of $4\\pi r^2r'$ gives $-1.720$."
       },
       {
         "key": "C",
         "text": "$-2.477\\,\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Correct: Applying $V\\prime=4\\pi r^2r\\prime$ to the balloon model gives $V\\prime(0.8)=-2.477$."
+        "rationale": "Correct: Applying $V'=4\\pi r^2r'$ to the balloon model gives $V'(0.8)=-2.477$."
       },
       {
         "key": "D",
         "text": "$-1.195\\,\\mathrm{m}^3/\\mathrm{min}$",
-        "rationale": "Not quite: Omitting the $r^2$ factor and using $4\\pi r\\prime$ gives $-1.195$."
+        "rationale": "Not quite: Omitting the $r^2$ factor and using $4\\pi r'$ gives $-1.195$."
       }
     ],
     "answer": "C",
@@ -584,23 +584,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$4\\pi r(t)r'(t)$",
-        "rationale": "Not quite: Differentiating $\\frac43\\pi r^3$ leaves a factor of $r^2$, not just $r$."
+        "text": "$4\\pi(1.2+0.15e^{-t}\\cos(2t))(0.15e^{-t}[-\\cos(2t)-2\\sin(2t)])$",
+        "rationale": "Not quite: Differentiating the cubic leaves the square of the radius, not one radius factor."
       },
       {
         "key": "B",
-        "text": "$4\\pi r(t)^3r'(t)$",
-        "rationale": "Not quite: The chain rule reduces the power of $r$ from three to two."
+        "text": "$4\\pi(1.2+0.15e^{-t}\\cos(2t))^3(0.15e^{-t}[-\\cos(2t)-2\\sin(2t)])$",
+        "rationale": "Not quite: The chain and power rules reduce the radius exponent from three to two."
       },
       {
         "key": "C",
-        "text": "$4\\pi r(t)^2(0.15e^{-t}[-\\cos(2t)-2\\sin(2t)])$",
-        "rationale": "Correct: The chain rule gives $V'=4\\pi r^2r'$, and differentiating the radius gives the displayed factor."
+        "text": "$4\\pi(1.2+0.15e^{-t}\\cos(2t))^2(0.15e^{-t}[-\\cos(2t)-2\\sin(2t)])$",
+        "rationale": "Correct: The volume derivative is $4\\pi r^2r'$, and the bracket is the derivative of the stated radius model."
       },
       {
         "key": "D",
-        "text": "$4\\pi r(t)^2(0.15e^{-t}[-\\cos(2t)+2\\sin(2t)])$",
-        "rationale": "Not quite: Differentiating $\\cos(2t)$ contributes $-2\\sin(2t)$, so the sign inside the brackets must be negative."
+        "text": "$4\\pi(1.2+0.15e^{-t}\\cos(2t))^2(0.15e^{-t}[-\\cos(2t)+2\\sin(2t)])$",
+        "rationale": "Not quite: Differentiating $\\cos(2t)$ contributes $-2\\sin(2t)$, so this sign is reversed."
       }
     ],
     "answer": "C",

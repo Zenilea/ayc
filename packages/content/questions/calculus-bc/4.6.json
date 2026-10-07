@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The graph lies below the tangent near the point.",
-        "rationale": "Not quite: A concave-up graph bends above its tangent line near the point of tangency."
+        "text": "The graph has a local minimum at the tangent point.",
+        "rationale": "Not quite: A concave-up curve can pass through a point without having a local minimum there."
       },
       {
         "key": "B",
-        "text": "The graph lies above the tangent near the point.",
-        "rationale": "Correct: Positive concavity places the graph above its tangent line in a sufficiently small neighborhood."
+        "text": "The graph lies above the tangent line near the point.",
+        "rationale": "Correct: A concave-up curve locally lies above its tangent."
       },
       {
         "key": "C",
-        "text": "The graph switches from below to above at the point.",
-        "rationale": "Not quite: Switching sides indicates an inflection, while the graph here is concave up nearby."
+        "text": "The curve has a local minimum at the point of tangency.",
+        "rationale": "Not quite: A local minimum requires a horizontal tangent, which the stem does not give."
       },
       {
         "key": "D",
-        "text": "The graph position relative to the tangent cannot be determined from concavity.",
-        "rationale": "Not quite: Local concavity determines which side of the tangent the graph lies on."
+        "text": "The tangent line has the same slope as the graph beyond the contact point.",
+        "rationale": "Not quite: Tangency matches slopes at the contact point; concavity describes how the graph bends nearby."
       }
     ],
     "answer": "B",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$0.02$",
-        "rationale": "Correct: L(1.02)=ln(1)+1·0.02=0.02."
+        "rationale": "Correct: $L(x)=\\ln(1)+1(x-1)$, so $L(1.02)=0+1(0.02)=0.02$."
       },
       {
         "key": "B",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$12$",
-        "rationale": "Not quite: The tangent estimate changes by $f\\prime(5)(4.8-5)=(-3)(-0.2)=0.6$, so the value rises above 12."
+        "rationale": "Not quite: The tangent estimate changes by $f'(5)(4.8-5)=(-3)(-0.2)=0.6$, so the value rises above 12."
       },
       {
         "key": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.6-q07",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For a calibration curve $g(x)=\\ln x$, how does its tangent line at $x=1$ compare with the graph for nearby inputs greater than 1?",
+    "stem": "A calibration model is $g(x)=\\ln x$. What does its curvature imply about the linear estimate at $x=1.02$?",
     "options": [
       {
         "key": "A",
-        "text": "The tangent line lies above the graph.",
-        "rationale": "Correct: Since $g''(x)=-1/x^2<0$, the graph is concave down and lies below its tangent nearby."
+        "text": "The logarithm remains under its straight-line approximation near $x=1$.",
+        "rationale": "Correct: Concavity down puts the tangent estimate above the logarithm to the right of 1."
       },
       {
         "key": "B",
-        "text": "The tangent line lies below the graph.",
-        "rationale": "Not quite: A line below the graph is the local comparison for a concave-up function."
+        "text": "The logarithm becomes concave up just to the right of $x=1$.",
+        "rationale": "Not quite: $g''(x)=-1/x^2$ remains negative near 1."
       },
       {
         "key": "C",
-        "text": "The tangent line equals the graph at every nearby input.",
-        "rationale": "Not quite: The tangent matches value and slope at 1, but the logarithm is curved nearby."
+        "text": "The logarithm shares the approximation’s slope at inputs above 1.",
+        "rationale": "Not quite: The tangent matches slope at 1, not at nearby inputs."
       },
       {
         "key": "D",
-        "text": "The tangent comparison depends on whether $g(1)$ is positive.",
-        "rationale": "Not quite: Concavity, determined by the second derivative, sets the local comparison."
+        "text": "The logarithm’s height determines whether its estimate is above.",
+        "rationale": "Not quite: The curvature, rather than the function value, sets the local comparison."
       }
     ],
     "answer": "A",

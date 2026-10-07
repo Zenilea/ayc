@@ -39,17 +39,17 @@
     "options": [
       {
         "key": "A",
-      "text": "$6$ $\\mathrm{m/s^2}$",
+        "text": "$6$ $\\mathrm{m/s^2}$",
         "rationale": "Correct: Velocity is $3t^2-6t$ and acceleration is $6t-6$, which equals 6 at 2."
       },
       {
         "key": "B",
-      "text": "$0$ $\\mathrm{m/s^2}$",
-        "rationale": "Not quite: The two derivatives give $a(t)=6t-6$, so substituting $t=2$ gives 6, not 0."
+        "text": "$0$ $\\mathrm{m/s^2}$",
+        "rationale": "Not quite: The velocity at 2 is $v(2)=3(2)^2-6(2)=0$; this reports velocity instead of acceleration."
       },
       {
         "key": "C",
-      "text": "$12$ $\\mathrm{m/s^2}$",
+        "text": "$12$ $\\mathrm{m/s^2}$",
         "rationale": "Not quite: Differentiating the velocity's linear term removes its $-6$ contribution to acceleration."
       },
       {
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$2$ m/s",
-      "rationale": "Not quite: This is the magnitude of the acceleration $v'(t)=-2$ m/s$^2$, not the particle’s speed at $t=4$."
+        "rationale": "Not quite: This is the magnitude of the acceleration $v'(t)=-2$ m/s$^2$, not the particle’s speed at $t=4$."
       }
     ],
     "answer": "C",
@@ -103,17 +103,17 @@
     "options": [
       {
         "key": "A",
-      "text": "$12$ $\\mathrm{m/s^2}$",
+        "text": "$12$ $\\mathrm{m/s^2}$",
         "rationale": "Correct: Differentiate twice: $v=6t^2-1$, $a=12t$, so $a(1)=12$."
       },
       {
         "key": "B",
         "text": "$1$ m",
-        "rationale": "Not quite: Position substitution gives $s(1)=1$ m; differentiating twice gives acceleration $s\\prime\\prime(1)=12$ m/s$^2$."
+        "rationale": "Not quite: Substitution into position gives $s(1)=1$ meter, while differentiating twice gives $s''(1)=12$ m/s$^2$."
       },
       {
         "key": "C",
-      "text": "$6$ $\\mathrm{m/s^2}$",
+        "text": "$6$ $\\mathrm{m/s^2}$",
         "rationale": "Not quite: Treating the derivative of $6t^2$ as $6t$ instead of $12t$ gives 6 at $t=1$."
       },
       {
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$t=6$ s",
-        "rationale": "Not quite: Rest occurs when velocity $s\\prime(t)=2t-6$ is zero, which gives $t=3$; 6 is the coefficient, not the time."
+        "rationale": "Not quite: The velocity is $s'(t)=2t-6$; setting it to zero gives $t=3$, not the coefficient 6."
       },
       {
         "key": "B",
@@ -167,22 +167,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The velocity is negative for $0\\le t<1$ or $t>3$.",
+        "text": "$(-\\infty,1)\\cup(3,\\infty)$",
         "rationale": "Not quite: The factored velocity is positive outside its roots and negative between them."
       },
       {
         "key": "B",
-        "text": "The velocity is negative for $1<t<3$.",
+        "text": "$(1,3)$",
         "rationale": "Correct: Since $v(t)=3(t-1)(t-3)$, its factors have opposite signs between 1 and 3."
       },
       {
         "key": "C",
-        "text": "The velocity is negative for $t>3$.",
+        "text": "$(3,\\infty)$",
         "rationale": "Not quite: Both factors are positive after 3, so velocity is positive there."
       },
       {
         "key": "D",
-        "text": "The velocity is negative for $0<t<1$.",
+        "text": "$(0,1)$",
         "rationale": "Not quite: Both factors are negative before 1, so velocity is positive there."
       }
     ],
@@ -195,30 +195,30 @@
     "id": "calculus-bc-4.2-q07",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A particle's position is $s(t)=4t-t^2$ for $t\\ge0$. What is the maximal interval on which it moves in the positive direction?",
+    "stem": "A particle's position is $s(t)=4t-t^2$ for $t\\ge0$. Over positive times $t>0$, which is the maximal interval on which the particle moves in the positive direction?",
     "options": [
       {
         "key": "A",
-        "text": "The particle moves positively for $0\\le t\\le2$.",
-        "rationale": "Not quite: At $t=2$, velocity is zero, so the interval must exclude that endpoint."
+        "text": "The particle moves in the positive direction for $0\\le t\\le2$.",
+        "rationale": "Not quite: Velocity is zero at 2, so the right endpoint is excluded."
       },
       {
         "key": "B",
-        "text": "The particle moves positively for $0<t<2$.",
-        "rationale": "Not quite: The derivative $4-2t$ is also positive at the included initial time $t=0$."
+        "text": "The particle moves in the positive direction for $0<t<2$.",
+        "rationale": "Correct: $v(t)=4-2t$ is positive for positive times below 2."
       },
       {
         "key": "C",
-        "text": "The particle moves positively for $t>2$.",
-        "rationale": "Not quite: For $t>2$, the velocity $4-2t$ is negative."
+        "text": "The particle moves in the positive direction for $t>2$.",
+        "rationale": "Not quite: For times above 2, $4-2t$ is negative."
       },
       {
         "key": "D",
-        "text": "The particle moves positively for $0\\le t<2$.",
-        "rationale": "Correct: On this interval, $v(t)=4-2t>0$, and the given domain is nonnegative time."
+        "text": "The particle moves in the positive direction for $0\\le t<2$.",
+        "rationale": "Not quite: The stated interval of positive times excludes $t=0$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Velocity and speed are both $-3$ m/s.",
-        "rationale": "Not quite: Speed is an absolute value and cannot be negative."
+        "text": "At $t=1$, velocity is $-3$ m/s and speed is $-3$ m/s.",
+        "rationale": "Not quite: This keeps the sign of velocity when reporting speed."
       },
       {
         "key": "B",
-        "text": "Velocity is $-3$ m/s and speed is 3 m/s.",
-        "rationale": "Correct: Substitution gives signed velocity $1-4=-3$; speed is $|-3|=3$."
+        "text": "At $t=1$, velocity is $-3$ m/s and speed is $3$ m/s.",
+        "rationale": "Correct: $v(1)=1-4=-3$ m/s; speed is $|v(1)|=3$ m/s."
       },
       {
         "key": "C",
-        "text": "Velocity is 3 m/s and speed is 3 m/s.",
-        "rationale": "Not quite: The signed velocity at 1 is -3, not +3."
+        "text": "At $t=1$, velocity is $3$ m/s and speed is $3$ m/s.",
+        "rationale": "Not quite: This reports the magnitude as the signed velocity."
       },
       {
         "key": "D",
-        "text": "Velocity is $1$ m/s and speed is $1$ m/s.",
-        "rationale": "Not quite: This omits the $-4$ term when evaluating $t^2-4$ at 1."
+        "text": "At $t=1$, velocity is $1$ m/s and speed is $1$ m/s.",
+        "rationale": "Not quite: This substitutes 1 for $t$ but omits the $-4$ term."
       }
     ],
     "answer": "B",
@@ -269,7 +269,7 @@
             "Differentiating position gives velocity $3t^2-12t+9$ m/s, then acceleration $6t-12$ m/s²."
           ],
           "unacceptable": [
-            "Differentiating velocity gives $a(t)=6t-6$ after halving the coefficient of the $-12t$ term."
+            "An incorrect derivative of the linear term leaves acceleration at $6t-6$."
           ]
         }
       },
@@ -315,7 +315,7 @@
             "Position differentiates to $v=3t^2-6t-9$; differentiating once more gives $a=6t-6$."
           ],
           "unacceptable": [
-            "The acceleration is $6t-6$ after halving the coefficient of the $-12t$ term."
+            "Halving the coefficient of $-12t$ gives the mistaken acceleration $6t-6$."
           ]
         }
       },
@@ -394,17 +394,17 @@
       {
         "key": "B",
         "text": "1.040",
-        "rationale": "Not quite: This solves $s\\prime\\prime(t)=0$, locating zero acceleration rather than zero velocity."
+        "rationale": "Not quite: This solves $s''(t)=0$, locating zero acceleration rather than zero velocity."
       },
       {
         "key": "C",
         "text": "0.520",
-        "rationale": "Correct: Solving $s\\prime(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
+        "rationale": "Correct: Solving $s'(t)=0$ for the first positive root gives $t\\approx0.520$ seconds."
       },
       {
         "key": "D",
         "text": "1.948",
-        "rationale": "Not quite: At $t=1.948$, the model has passed the first zero of $s\\prime(t)$ near $0.520$; this is a later stop."
+        "rationale": "Not quite: At $t=1.948$, the model has passed the first zero of $s'(t)$ near $0.520$; this is a later stop."
       }
     ],
     "answer": "C",

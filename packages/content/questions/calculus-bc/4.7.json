@@ -3,27 +3,27 @@
     "id": "calculus-bc-4.7-q01",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "Which number is the limit of $\\frac{e^x-1}{x}$ as $x$ approaches 0?",
+    "stem": "A sensor's normalized response near its reference input is modeled by $S(x)=(e^x-1)/x$ for $x\\ne0$. What value does the model approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-      "text": "The limit is $1$.",
-        "rationale": "Correct: Applying L’Hospital gives lim $e^{x}=1$ as x→0."
+        "text": "$1$",
+        "rationale": "Correct: The quotient is indeterminate, and L’Hospital gives $e^0=1$."
       },
       {
         "key": "B",
-      "text": "The limit is $0$.",
-        "rationale": "Not quite: The 0/0 form is indeterminate, but the quotient’s limit is 1, not 0."
+        "text": "$0$",
+        "rationale": "Not quite: Treating the numerator's limit as the quotient limit ignores the simultaneous denominator limit."
       },
       {
         "key": "C",
-        "text": "The limit is undefined.",
-        "rationale": "Not quite: The quotient is undefined at the input 0, but its limit exists and equals 1."
+        "text": "$e$",
+        "rationale": "Not quite: Substituting $x=1$ into $e^x$ uses the wrong reference input."
       },
       {
         "key": "D",
-        "text": "The limit is $e$.",
-        "rationale": "Not quite: This evaluates $e^x$ at $x=1$; the limit requires $x$ to approach 0."
+        "text": "$\\mathrm{DNE}$",
+        "rationale": "Not quite: The derivative quotient approaches the finite value $e^0=1$."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-4.7-q02",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "For $\\frac{3x^2+1}{x^2-4}$, what horizontal value does the ratio approach as $x$ grows without bound?",
+    "stem": "For the rational response $F(x)=(3x^2+1)/(x^2-4)$, what horizontal value does $F(x)$ approach as $x$ increases without bound?",
     "options": [
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Correct: The form is infinity/infinity; differentiating numerator and denominator gives $6x/(2x)$, with limit 3."
+        "rationale": "Correct: L’Hospital gives $6x/(2x)=3$ for large positive $x$."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: The highest-degree terms have ratio 3, not 0."
+        "rationale": "Not quite: The numerator and denominator have the same degree, so the ratio of leading coefficients is not zero."
       },
       {
         "key": "C",
-      "text": "The limit is $+\\infty$.",
-        "rationale": "Not quite: Numerator and denominator grow at the same quadratic rate, so the ratio approaches 3."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: Equal degrees give a finite ratio of leading coefficients rather than unbounded growth."
       },
       {
         "key": "D",
         "text": "$6$",
-        "rationale": "Not quite: The derivative ratio is $6x/(2x)=3$, not 6."
+        "rationale": "Not quite: This uses the derivative's numerator coefficient 6 but omits the denominator derivative coefficient 2."
       }
     ],
     "answer": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-4.7-q03",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "For $\\lim_{x\\to0}\\frac{x+1}{x+2}$, is L’Hospital’s Rule available before simplifying?",
+    "stem": "A student considers $\\lim_{x\\to0}(x+1)/(x+2)$. Which observation shows why L’Hospital’s Rule is unnecessary for this limit?",
     "options": [
       {
         "key": "A",
-        "text": "Yes, because the expression is written as a quotient.",
-        "rationale": "Not quite: A quotient alone is not enough; the original limit must have an indeterminate form."
+        "text": "The numerator and denominator are both polynomials.",
+        "rationale": "Not quite: Being a quotient of polynomials does not by itself show that the limit is determinate."
       },
       {
         "key": "B",
-        "text": "Yes, because differentiating numerator and denominator is allowed for every limit.",
-        "rationale": "Not quite: The rule requires a 0/0 or infinity/infinity form before it is applied."
+        "text": "Substitution gives the finite quotient $1/2$.",
+        "rationale": "Correct: The denominator approaches 2, so direct substitution gives the determinate limit $1/2$."
       },
       {
         "key": "C",
-        "text": "No, because direct substitution gives 1/2, a determinate value.",
-        "rationale": "Correct: The numerator and denominator approach 1 and 2, so the original form is determinate."
+        "text": "The denominator approaches 0 while the numerator approaches 1.",
+        "rationale": "Not quite: At $x=0$, the denominator approaches 2, not 0, so this is not an indeterminate form."
       },
       {
         "key": "D",
-        "text": "No, because the denominator derivative is zero at the limit input.",
-        "rationale": "Not quite: The derivative of $x+2$ is 1; the issue is that the original form is not indeterminate."
+        "text": "The numerator and denominator both grow without bound.",
+        "rationale": "Not quite: As $x$ approaches 0, the two expressions approach 1 and 2 rather than growing without bound."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-4.7-q04",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "A sensor ratio is $\\sin(4x)/x$ near its reference input 0. What value does the ratio approach there?",
+    "stem": "A sensor's response ratio near reference input 0 is $\\sin(4x)/x$. What value does this ratio approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-      "text": "The limit is $1$.",
-        "rationale": "Not quite: The chain rule gives derivative $4\\cos(4x)$ for the numerator."
+        "text": "$1$",
+        "rationale": "Not quite: Applying $\\sin u/u\\to1$ without keeping the factor 4 in $u=4x$ loses the inner rate."
       },
       {
         "key": "B",
-      "text": "The limit is $0$.",
-        "rationale": "Not quite: The quotient approaches the derivative value 4, not the numerator’s limit."
+        "text": "$0$",
+        "rationale": "Not quite: The quotient has form $0/0$; its limiting value is not the numerator's limit alone."
       },
       {
         "key": "C",
-      "text": "The limit is $+\\infty$.",
-        "rationale": "Not quite: After differentiation the ratio tends to the finite value 4."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: L’Hospital gives the finite expression $4\\cos(4x)$ near zero."
       },
       {
         "key": "D",
         "text": "$4$",
-        "rationale": "Correct: The quotient is 0/0; L’Hospital gives $4\\cos(4x)$, whose limit is 4."
+        "rationale": "Correct: L’Hospital gives $4\\cos(4x)$, which approaches 4."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-4.7-q05",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "As $x$ increases without bound, what number does $x/e^x$ approach?",
+    "stem": "A growth ratio is modeled by $G(x)=x/e^x$ for positive $x$. What value does $G(x)$ approach as $x$ increases without bound?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is $1$.",
-        "rationale": "Not quite: After differentiation the quotient is $1/e^{x},$ whose limit is 0, not 1."
+        "text": "$1$",
+        "rationale": "Not quite: Applying L’Hospital yields $1/e^x$, which approaches 0 rather than 1."
       },
       {
         "key": "B",
-        "text": "The limit is $0$.",
-        "rationale": "Correct: L’Hospital gives $1/e^{x},$ which tends to 0 as $x→\\infty.$"
+        "text": "$0$",
+        "rationale": "Correct: The derivative ratio is $1/e^x$, and this tends to zero."
       },
       {
         "key": "C",
-        "text": "The limit is $+\\infty$.",
+        "text": "$+\\infty$",
         "rationale": "Not quite: The exponential denominator grows faster than the linear numerator."
       },
       {
         "key": "D",
-        "text": "The limit is 1 because numerator and denominator both grow.",
-        "rationale": "Not quite: Although both grow, the exponential denominator grows faster than the linear numerator."
+        "text": "$e$",
+        "rationale": "Not quite: This substitutes the base of the exponential as a limit value instead of comparing growth rates."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-4.7-q06",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "After two applications of L’Hospital’s Rule to $\\frac{1-\\cos x}{x^2}$ as $x\\to0$, which value is obtained for the limit?",
+    "stem": "A sensor's normalized loss near a reference angle is modeled by $L(x)=(1-\\cos x)/x^2$. What value does $L(x)$ approach as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: The second derivative ratio gives $1/2$, with a factor 2 in the denominator."
+        "rationale": "Not quite: The second derivative quotient has denominator 2, so dropping it gives 1 instead of $1/2$."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: The first derivative ratio remains 0/0 and needs another application."
+        "rationale": "Not quite: After the first derivative step the quotient is still indeterminate; substituting there does not evaluate the limit."
       },
       {
         "key": "C",
-        "text": "DNE",
-        "rationale": "Not quite: An indeterminate form is a reason to investigate, not evidence that no limit exists."
+        "text": "$1/4$",
+        "rationale": "Not quite: Differentiating $x^2$ twice gives 2, not 4, in the final denominator."
       },
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Correct: Applying L’Hospital once gives $\\sin x/(2x)$, still 0/0; again gives $\\cos x/2$, so the limit is one-half."
+        "rationale": "Correct: Two L’Hospital steps give $\\cos x/2$, whose limit is $1/2$."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.7-q07",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "For $x\\ne0$, the quotient $x^2/x$ simplifies to $x$. What limit follows as $x$ approaches 0?",
+    "stem": "A model uses $F(x)=x^2/x$ for nonzero $x$ near 0. What limit does $F(x)$ have as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is 1 because differentiation gives $2x/1$.",
-        "rationale": "Not quite: The derivative ratio $2x$ approaches 0, not 1."
+        "text": "$1$",
+        "rationale": "Not quite: Canceling as if the numerator and denominator each had one factor of $x$ would give 1."
       },
       {
         "key": "B",
-        "text": "The limit does not exist because the original quotient is 0/0.",
-        "rationale": "Not quite: For every nonzero input near 0, the quotient equals $x$, which has a limit."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: Treating a denominator near zero as sufficient for unbounded growth overlooks that the numerator also vanishes."
       },
       {
         "key": "C",
-        "text": "The limit is 0 because the simplified quotient approaches 0.",
-        "rationale": "Correct: The expression equals $x$ for all nonzero $x$, so its limit is 0."
+        "text": "$0$",
+        "rationale": "Correct: For every nonzero input near zero, $x^2/x=x$, whose limit is zero."
       },
       {
         "key": "D",
-        "text": "The limit is infinite because the denominator approaches 0.",
-        "rationale": "Not quite: The numerator also approaches 0, and canceling the common factor leaves $x$."
+        "text": "$\\mathrm{DNE}$",
+        "rationale": "Not quite: Although $F(0)$ is undefined, the simplified expression approaches zero from both sides."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-4.7-q08",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "Which limit does $\\ln x/x$ approach as $x$ grows without bound?",
+    "stem": "A growth model uses the ratio $H(x)=\\ln x/x$ for positive $x$. What finite value, if any, does $H(x)$ approach as $x$ increases without bound?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is $1$.",
-        "rationale": "Not quite: The derivative ratio is $1/x$, which tends to 0."
+        "text": "$1$",
+        "rationale": "Not quite: The derivative quotient is $1/x$, which tends to zero."
       },
       {
         "key": "B",
-        "text": "The limit is $0$.",
-        "rationale": "Correct: Both numerator and denominator grow without bound, so L'Hospital's rule gives $(1/x)/1=1/x$, which tends to $0$."
+        "text": "$0$",
+        "rationale": "Correct: L’Hospital gives $(1/x)/1=1/x$, which approaches zero."
       },
       {
         "key": "C",
-        "text": "The limit is $+\\infty$.",
-        "rationale": "Not quite: Logarithm grows more slowly than x, as the derivative ratio confirms."
+        "text": "$+\\infty$",
+        "rationale": "Not quite: The logarithm grows more slowly than $x$, as the derivative quotient shows."
       },
       {
         "key": "D",
-        "text": "The rule applies because both parts grow without bound.",
-        "rationale": "Not quite: The form allows L’Hospital’s Rule, whose derivative ratio is $1/x$ and tends to 0."
+        "text": "$\\mathrm{DNE}$",
+        "rationale": "Not quite: The derivative quotient has a finite limit of zero."
       }
     ],
     "answer": "B",
@@ -305,11 +305,11 @@
     "id": "calculus-bc-4.7-q10",
     "topicId": "4.7",
     "kind": "frq",
-    "stem": "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, (a) verify the initial form is indeterminate, (b) show the three successive derivative quotients from L’Hospital’s Rule, and (c) evaluate the limit.",
+    "stem": "A sensor's normalized cubic correction near reference input 0 is $E(x)=(\\sin x-x)/x^3$. (a) Verify the initial form. (b) Show the three successive derivative quotients from L’Hospital’s Rule. (c) Find the limiting correction and explain what its sign indicates.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States that numerator and denominator both approach zero, giving $0/0$.",
+        "criterion": "(a) States that numerator and denominator both approach zero, giving the indeterminate form $0/0$.",
         "scoringNotes": {
           "acceptable": [
             "Both $\\sin x-x$ and $x^3$ approach zero, so the starting quotient has form $0/0$."
@@ -333,7 +333,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Second derivative quotient is $-\\sin x/(6x)$.",
+        "criterion": "(b) Gives the second derivative quotient $-\\sin x/(6x)$.",
         "scoringNotes": {
           "acceptable": [
             "Differentiating that quotient’s numerator and denominator gives $-\\sin x/(6x)$."
@@ -345,10 +345,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Third derivative quotient is $-\\cos x/6$.",
+        "criterion": "(b) Gives the third derivative quotient $-\\cos x/6$.",
         "scoringNotes": {
           "acceptable": [
-          "The third derivative quotient, after three differentiations, equals $-\\cos x/6$."
+            "The third derivative quotient, after three differentiations, equals $-\\cos x/6$."
           ],
           "unacceptable": [
             "Changing the sign while differentiating $-\\sin x$ gives $\\cos x/6$."
@@ -360,10 +360,22 @@
         "criterion": "(c) Evaluates the limit as $-1/6$.",
         "scoringNotes": {
           "acceptable": [
-          "Substituting zero into the third quotient gives $-\\cos 0/6=-1/6$."
+            "Substituting zero into the third quotient gives $-\\cos 0/6=-1/6$."
           ],
           "unacceptable": [
             "The final value is $1/6$ after changing the sign of the third derivative."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Interprets the negative limit as a negative normalized correction near the reference input.",
+        "scoringNotes": {
+          "acceptable": [
+            "The normalized cubic residual approaches a value below zero near the reference angle."
+          ],
+          "unacceptable": [
+            "The correction approaches a positive value near the reference input."
           ]
         }
       }
