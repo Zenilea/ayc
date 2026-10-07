@@ -99,27 +99,27 @@
     "id": "biology-6.6-q02",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "The table shows that a chromatin-remodeling compound increases enhancer accessibility near a regulated gene. Researchers want to test whether the compound also increases how strongly the gene is expressed. Treated cultures reach a higher cell density than vehicle cultures. Which additional result would best support that claim?",
+    "stem": "The table shows that a chromatin-remodeling compound increases enhancer accessibility while transcription-factor abundance stays constant. Which follow-up measurement should be made?",
     "options": [
       {
         "key": "A",
-        "text": "The regulated gene's mRNA per cell is higher in treated cultures than in vehicle cultures.",
-        "rationale": "Correct: A per-cell increase in transcript, compared with a vehicle control, directly indicates higher expression of the gene."
+        "text": "Quantify transcripts from the target gene per cell.",
+        "rationale": "Correct: Normalizing transcript abundance to cell number measures expression per cell and distinguishes it from a larger culture population."
       },
       {
         "key": "B",
-        "text": "Treated cultures contain more of the regulated gene's mRNA overall than vehicle cultures do.",
-        "rationale": "Not quite: A larger total can come from more cells making the same amount each, so it does not show greater expression per cell."
+        "text": "Quantify the total transcripts from the target gene in each culture.",
+        "rationale": "Not quite: Total transcript can rise because a culture contains more cells, even if each cell expresses the gene at the same level."
       },
       {
         "key": "C",
-        "text": "Enhancer accessibility is higher at 1.0 µM of the compound than at 0.5 µM of the compound.",
-        "rationale": "Not quite: A further increase in accessibility is still a measure of chromatin state, and an open region can be present without the gene producing more RNA."
+        "text": "Measure enhancer accessibility at a second compound concentration.",
+        "rationale": "Not quite: This measures chromatin accessibility again, not whether the target gene produces more transcript."
       },
       {
         "key": "D",
-        "text": "Transcription-factor abundance is higher in treated cultures than in vehicle cultures.",
-        "rationale": "Not quite: More factor protein does not show that the gene is transcribed more, because the factor may not bind or may be inactive."
+        "text": "Measure transcription-factor occupancy at the enhancer.",
+        "rationale": "Not quite: Enhancer occupancy indicates binding, but it does not directly establish how much transcript the gene produces."
       }
     ],
     "answer": "A",
@@ -193,27 +193,27 @@
     "id": "biology-6.6-q07",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A promoter variant lowers gene X transcript levels in pancreatic cells but has little effect in liver cells, where gene X is also expressed. Both tissues come from one individual who carries the variant. Which explanation best accounts for the tissue difference?",
+    "stem": "A promoter variant lowers gene X transcript levels in pancreatic cells but has little effect in liver cells. In liver cells, activator L binds an enhancer adjacent to gene X. What is the most likely result if researchers block activator L?",
     "options": [
       {
         "key": "A",
-        "text": "The variant changes the amino-acid sequence of the protein made in pancreatic cells but not in liver cells.",
-        "rationale": "Not quite: A promoter is not translated, so a promoter variant does not change the amino-acid sequence; it changes how much transcript is made."
+        "text": "Gene X transcription rises in liver cells because blocking L frees RNA polymerase to bind the enhancer.",
+        "rationale": "Not quite: An activator promotes transcription; blocking its enhancer binding removes positive input rather than freeing polymerase."
       },
       {
         "key": "B",
-        "text": "Liver cells make extra copies of gene X, which makes up for the weakened promoter.",
-        "rationale": "Not quite: Cells of one individual share the same gene copy number, so tissue differences in the effect of a variant come from regulation, not from extra copies of the gene."
+        "text": "Gene X transcription rises in pancreatic cells because the promoter variant can no longer bind activator L.",
+        "rationale": "Not quite: The stem places activator L at a liver enhancer, and blocking it would not reverse the promoter variant in pancreatic cells."
       },
       {
         "key": "C",
-        "text": "Pancreatic cells translate gene X mRNA less efficiently, which lowers the amount of transcript.",
-        "rationale": "Not quite: Translation efficiency changes how much protein is made from each transcript, not how much transcript is present."
+        "text": "Gene X transcription stays unchanged in liver cells because enhancer binding does not affect transcription.",
+        "rationale": "Not quite: Enhancer-bound activators increase transcription by recruiting or stabilizing transcription machinery."
       },
       {
         "key": "D",
-        "text": "Liver cells contain a regulator that sustains gene X transcription despite a weakened promoter.",
-        "rationale": "Correct: Tissue-specific regulators can compensate for a weaker promoter in one cell type, so the same variant has different effects."
+        "text": "Gene X transcription falls in liver cells as the compensating enhancer input is removed.",
+        "rationale": "Correct: Blocking liver activator L removes a positive regulatory input that helps sustain transcription despite the promoter variant."
       }
     ],
     "answer": "D",
@@ -353,13 +353,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Evaluates the proposal as not supported by the data, because mRNA depends on receptor signaling (it returns to about baseline, 24, when the receptor is blocked), which indicates regulation of transcription rather than evidence of a changed sequence.",
+        "criterion": "(d) Concludes that the mRNA measurements do not determine whether the DNA sequence changed, because they measure transcript abundance rather than sequence.",
         "scoringNotes": {
           "acceptable": [
-            "The data do not show a sequence change. When the antibody blocked the receptor, mRNA fell to about 24, so the increase depends on receptor signaling, as in regulated transcription."
+            "The data show that the mRNA increase depends on receptor activity, but mRNA abundance does not reveal whether gene Y’s DNA sequence changed; sequencing would be needed to test that proposal."
           ],
           "unacceptable": [
-            "The proposal is supported, because mRNA rose from 20 to 150 only when M was present."
+            "The antibody result proves the DNA sequence stayed unchanged because transcription regulation and sequence change cannot occur in the same response."
           ]
         }
       }
@@ -499,7 +499,7 @@
     "id": "biology-6.6-q15",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "Researchers study a gene in cells from two patients and from a reference individual. In patient 1, a coding-strand DNA triplet changes from GAA to GAG, so the mRNA codon changes from GAA to GAG. In patient 2, the triplet changes from GAA to GTA, so the mRNA codon changes from GAA to GUA. A codon table lists GAA and GAG as glutamate (Glu, a charged amino acid) and GUA as valine (Val, a nonpolar amino acid). Compared with reference cells, patient 1 cells make the same amount of mRNA but 60% as much protein, and patient 2 cells make normal amounts of mRNA and protein but the protein has 20% of the reference activity per molecule. (a) Predict the effect of the GAA to GAG change on the encoded amino-acid sequence, and justify your prediction. (b) Explain how the GAA to GUA change could produce the lower activity in patient 2. (c) Explain how the GAA to GAG change could lower the amount of protein made in patient 1 without changing the amino-acid sequence. (d) Justify why an unchanged amino-acid sequence does not ensure an unchanged cell phenotype.",
+    "stem": "Researchers study a gene in cells from two patients and from a reference individual. In patient 1, a coding-strand DNA triplet changes from GAA to GAG, so the mRNA codon changes from GAA to GAG. In patient 2, the triplet changes from GAA to GTA, so the mRNA codon changes from GAA to GUA. Compared with reference cells, patient 1 cells make the same amount of mRNA but less protein, and patient 2 cells make normal amounts of mRNA and protein but have lower activity per protein molecule. (a) Use the genetic code to predict whether GAA-to-GAG changes the amino acid, and justify your prediction. (b) Explain how the GAA to GUA change could produce the lower activity in patient 2. (c) Suggest a mechanism by which a synonymous codon change could alter protein abundance without changing the amino-acid sequence. (d) Justify why an unchanged amino-acid sequence does not ensure an unchanged cell phenotype.",
     "frqType": "conceptual-analysis",
     "rubric": [
       {
@@ -543,7 +543,7 @@
         "criterion": "(d) Justifies that the amount of protein can alter cell function even when the amino-acid sequence is unchanged.",
         "scoringNotes": {
           "acceptable": [
-            "Patient 1 makes only 60% as much protein, so if it is an enzyme the reaction rate can fall even though its sequence is the same."
+            "Patient 1 makes less protein despite an unchanged amino-acid sequence, so protein abundance can change cell activity even when the sequence is unchanged."
           ],
           "unacceptable": [
             "The phenotype is identical because the protein sequence is identical."
