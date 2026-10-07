@@ -89,8 +89,7 @@ export function AppShell({
               Review
             </Link>
             <Link className={navLinkClassName} href="/me">
-              <span className="sm:hidden">Me</span>
-              <span className="hidden sm:inline">My learning</span>
+              My learning
             </Link>
             <Link className={navLinkClassName} href="/plan">
               Plan

@@ -24,18 +24,36 @@ export function devMockFirstQuestionId(
     : undefined;
 }
 
-export function putMockQuestionFirst<T extends { id: string }>(
-  questions: T[],
-  requestedId: string | undefined,
-  pool: T[],
-): T[] {
+export function putMockQuestionFirst<
+  T extends { id: string; stimulusId?: string },
+>(questions: T[], requestedId: string | undefined, pool: T[]): T[] {
   if (!requestedId) return questions;
   const requested = pool.find((question) => question.id === requestedId);
   if (!requested || questions.length === 0) return questions;
-  return [
+
+  const reordered = [
     requested,
     ...questions.filter((question) => question.id !== requestedId),
-  ].slice(0, questions.length);
+  ];
+  const groups = new Map<string, T[]>();
+  for (const question of reordered) {
+    const key = question.stimulusId
+      ? `stimulus:${question.stimulusId}`
+      : `question:${question.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+
+  const grouped = [...groups.values()];
+  const firstGroup = grouped[0];
+  if (!firstGroup || firstGroup.length > questions.length) return questions;
+
+  const selected = [...firstGroup];
+  for (const group of grouped.slice(1)) {
+    if (selected.length + group.length <= questions.length)
+      selected.push(...group);
+  }
+
+  return selected.length === questions.length ? selected : questions;
 }
 
 export async function loadMockBank(courseSlug: string) {

@@ -69,17 +69,17 @@ export const FrqTypeNames: Record<FrqType, string> = {
     'Interpret and evaluate experimental results with graphing',
   'scientific-investigation': 'Scientific investigation',
   'conceptual-analysis': 'Conceptual analysis',
-  'analyze-model': 'Analyze a model or visual representation',
-  'analyze-data': 'Analyze data',
+  'analyze-model': 'Analysis of a model or visual representation',
+  'analyze-data': 'Data analysis',
   'mathematical-routines': 'Mathematical routines',
   'translation-between-representations': 'Translation between representations',
   'experimental-design-analysis': 'Experimental design and analysis',
   'qualitative-quantitative-translation':
     'Qualitative/quantitative translation',
-  'calculator-active': 'Calculator active',
-  'no-calculator': 'No calculator',
-  'article-analysis': 'Article analysis',
-  'evidence-based': 'Evidence based',
+  'calculator-active': 'Part A, graphing calculator required',
+  'no-calculator': 'Part B, no calculator',
+  'article-analysis': 'Article Analysis Question',
+  'evidence-based': 'Evidence-Based Question',
 };
 
 const FrqSlotSchema = z.object({

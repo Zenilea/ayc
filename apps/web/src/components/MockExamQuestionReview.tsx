@@ -2,6 +2,41 @@ import type { Question, Stimulus } from '@ayc/content';
 import { mockExamOptions } from '@/lib/mock-exam';
 import { QuestionStem, QuestionStimulus } from './PracticeItemShared';
 
+function ReviewStimulus({
+  stimulusId,
+  stimuli,
+  firstQuestionIndex,
+  currentIndex,
+}: {
+  stimulusId: string;
+  stimuli: Stimulus[];
+  firstQuestionIndex: number;
+  currentIndex: number;
+}) {
+  const stimulus = stimuli.find((item) => item.id === stimulusId);
+  if (!stimulus) return null;
+
+  if (firstQuestionIndex === currentIndex) {
+    return (
+      <div id={`stimulus-${stimulusId}`}>
+        <QuestionStimulus stimulus={stimulus} />
+      </div>
+    );
+  }
+
+  return (
+    <details className="mb-4 text-sm">
+      <summary className="cursor-pointer font-semibold">
+        This question shares a stimulus with Question {firstQuestionIndex + 1}.{' '}
+        Show it again
+      </summary>
+      <a className="mt-2 inline-block" href={`#stimulus-${stimulusId}`}>
+        Go to the stimulus
+      </a>
+    </details>
+  );
+}
+
 export function MockExamQuestionReview({
   questionIds,
   examId,
@@ -58,30 +93,16 @@ export function MockExamQuestionReview({
                     ? 'Incorrect'
                     : 'Unanswered'}
               </p>
-              {question.stimulusId &&
-              firstQuestionByStimulus.get(question.stimulusId) === index ? (
-                <QuestionStimulus
-                  stimulus={stimuli.find(
-                    (item) => item.id === question.stimulusId,
-                  )}
+              {question.stimulusId && (
+                <ReviewStimulus
+                  stimulusId={question.stimulusId}
+                  stimuli={stimuli}
+                  firstQuestionIndex={
+                    firstQuestionByStimulus.get(question.stimulusId) ?? index
+                  }
+                  currentIndex={index}
                 />
-              ) : question.stimulusId ? (
-                <details className="mb-4 text-sm">
-                  <summary className="cursor-pointer font-semibold">
-                    This question shares a stimulus with Question{' '}
-                    {(firstQuestionByStimulus.get(question.stimulusId) ?? 0) +
-                      1}
-                    . Show it again
-                  </summary>
-                  <div className="mt-3">
-                    <QuestionStimulus
-                      stimulus={stimuli.find(
-                        (item) => item.id === question.stimulusId,
-                      )}
-                    />
-                  </div>
-                </details>
-              ) : null}
+              )}
               <div className="font-semibold">
                 <QuestionStem stem={question.stem} />
               </div>

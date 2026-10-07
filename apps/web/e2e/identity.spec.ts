@@ -95,6 +95,11 @@ test.describe('as the owner', () => {
     await expect(
       page.getByRole('heading', { name: 'My learning' }),
     ).toBeVisible();
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'My learning', exact: true }),
+    ).toBeVisible();
     await expect(page.getByText('Nothing started yet')).toHaveCount(0);
     await expect(page.getByText('topics started').locator('..')).toContainText(
       '1',

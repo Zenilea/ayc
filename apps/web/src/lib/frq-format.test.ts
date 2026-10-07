@@ -29,6 +29,31 @@ describe('frqDisplayLabel', () => {
       );
     }
   });
+
+  it('uses the College Board names and calculator details for 2027 formats', () => {
+    expect(frqDisplayLabel('calculator-active', 9)).toBe(
+      'Exam FRQ: Part A, graphing calculator required, 9 points',
+    );
+    expect(frqDisplayLabel('no-calculator', 9)).toBe(
+      'Exam FRQ: Part B, no calculator, 9 points',
+    );
+    expect(frqDisplayLabel('article-analysis', 7)).toBe(
+      'Exam FRQ: Article Analysis Question, 7 points',
+    );
+    expect(frqDisplayLabel('evidence-based', 7)).toBe(
+      'Exam FRQ: Evidence-Based Question, 7 points',
+    );
+    expect(FrqTypeNames['analyze-model']).toBe(
+      'Analysis of a model or visual representation',
+    );
+    expect(FrqTypeNames['analyze-data']).toBe('Data analysis');
+    expect(FrqTypeNames['experimental-design-analysis']).toBe(
+      'Experimental design and analysis',
+    );
+    expect(FrqTypeNames['qualitative-quantitative-translation']).toBe(
+      'Qualitative/quantitative translation',
+    );
+  });
 });
 
 describe('legacy mock FRQ grades', () => {

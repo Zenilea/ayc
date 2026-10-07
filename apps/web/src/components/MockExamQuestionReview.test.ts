@@ -25,14 +25,20 @@ describe('MockExamQuestionReview', () => {
       id: 'biology-1.1-q02',
       stem: 'Which comparison is supported?',
     };
+    const third: Question = {
+      ...first,
+      id: 'biology-1.1-q03',
+      stem: 'Which pattern is supported?',
+    };
     const markup = renderToStaticMarkup(
       createElement(MockExamQuestionReview, {
-        questionIds: [first.id, second.id],
+        questionIds: [first.id, second.id, third.id],
         examId: 'exam',
         answers: {},
         byId: new Map([
           [first.id, first],
           [second.id, second],
+          [third.id, third],
         ]),
         stimuli: [
           {
@@ -45,11 +51,14 @@ describe('MockExamQuestionReview', () => {
       }),
     );
 
-    expect(markup).toContain('Question stimulus');
-    expect(markup).toContain(
-      'This question shares a stimulus with Question 1. Show it again',
-    );
-    expect(markup).toContain('Fictional study written for practice.');
+    expect(
+      markup.match(/Fictional study written for practice\./g),
+    ).toHaveLength(1);
+    expect(markup.match(/Trial results/g)).toHaveLength(1);
+    expect(
+      markup.match(/This question shares a stimulus with Question 1\./g),
+    ).toHaveLength(2);
+    expect(markup).toContain('Show it again');
     expect(markup).toContain('<details');
   });
 });

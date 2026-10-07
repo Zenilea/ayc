@@ -411,6 +411,57 @@ describe('mock exam allocation and scoring', () => {
       ),
     ).toBeUndefined();
   });
+  it('keeps a requested question with its stimulus partner and preserves count', () => {
+    const linked = {
+      ...question('linked-first', '1.1'),
+      stimulusId: 'biology-s01',
+    };
+    const partner = {
+      ...question('linked-partner', '1.1'),
+      stimulusId: 'biology-s01',
+    };
+    const single = question('single', '1.2');
+    const requested = {
+      ...question('requested', '1.1'),
+      stimulusId: 'biology-s01',
+    };
+    const selected = putMockQuestionFirst(
+      [linked, partner, single],
+      requested.id,
+      [linked, partner, requested, single],
+    );
+
+    expect(selected).toHaveLength(3);
+    expect(selected.map((item) => item.id)).toEqual([
+      'requested',
+      'linked-first',
+      'linked-partner',
+    ]);
+  });
+  it('does not truncate a stimulus partner at the end of the selected set', () => {
+    const partnerOne = {
+      ...question('partner-one', '1.1'),
+      stimulusId: 'biology-s02',
+    };
+    const single = question('single-before-partner', '1.2');
+    const partnerTwo = {
+      ...question('partner-two', '1.1'),
+      stimulusId: 'biology-s02',
+    };
+    const requested = question('requested-discrete', '1.3');
+    const selected = putMockQuestionFirst(
+      [partnerOne, single, partnerTwo],
+      requested.id,
+      [requested, partnerOne, single, partnerTwo],
+    );
+
+    expect(selected).toHaveLength(3);
+    expect(selected.map((item) => item.id)).toEqual([
+      requested.id,
+      partnerOne.id,
+      partnerTwo.id,
+    ]);
+  });
   it('caps unit test dev counts at the available question count', () => {
     expect(
       devMockCount(
