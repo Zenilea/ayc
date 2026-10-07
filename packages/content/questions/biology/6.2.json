@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "A vehicle-only group controls for starting cell density.",
-        "rationale": "Not quite: A vehicle-only group can control solvent exposure, but it cannot correct unequal cell counts at the start."
+        "text": "A solvent control receives the handling used for inhibitor cultures.",
+        "rationale": "Not quite: The solvent control balances solvent exposure and handling, not starting cell density."
       },
       {
         "key": "B",
-        "text": "A vehicle-only group controls for growth-medium differences.",
-        "rationale": "Not quite: A vehicle condition controls the solvent and handling used for the inhibitor groups, not every medium difference."
+        "text": "A solvent control isolates differences in growth-medium composition.",
+        "rationale": "Not quite: It balances solvent exposure, while the growth medium is held constant."
       },
       {
         "key": "C",
-        "text": "A vehicle-only group controls for helicase abundance.",
-        "rationale": "Not quite: The vehicle condition does not measure helicase abundance."
+        "text": "A solvent control measures helicase concentration in the cells.",
+        "rationale": "Not quite: A vehicle condition does not measure helicase abundance."
       },
       {
         "key": "D",
-        "text": "A vehicle-only group controls for solvent exposure and handling.",
-        "rationale": "Correct: The vehicle group receives the solvent and handling used for the inhibitor groups without the active compound."
+        "text": "A solvent control receives the vehicle without the active inhibitor.",
+        "rationale": "Correct: This condition controls for solvent and handling while omitting the active compound."
       }
     ],
     "answer": "D",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Every culture’s value lies within 0.18 units of the mean.",
-        "rationale": "Not quite: Standard error does not give the range of individual culture values."
+        "text": "Most cultures fall within 0.18 units of the mean.",
+        "rationale": "Not quite: Standard error describes precision of the estimated mean, not the spread of individual culture values."
       },
       {
         "key": "B",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "The inhibitor reduces DNA synthesis by exactly 0.18 units in each culture.",
-        "rationale": "Not quite: The SE describes uncertainty in the estimated group mean, not an identical effect in each culture."
+        "text": "The inhibitor lowers each culture's synthesis by 0.18 units.",
+        "rationale": "Not quite: SE describes uncertainty in the estimated group mean, not an identical treatment effect in every culture."
       },
       {
         "key": "D",
         "text": "A statistically significant difference from the vehicle group.",
-        "rationale": "Not quite: An SE alone does not establish statistical significance relative to another group."
+        "rationale": "Not quite: The SE does not compare the treatment mean with the vehicle mean, so it provides no test of their difference."
       }
     ],
     "answer": "B",
@@ -145,16 +145,16 @@
       },
       {
         "key": "C",
-        "text": "The lagging strand is made of RNA rather than DNA.",
-        "rationale": "Not quite: RNA primers start each fragment, but DNA polymerase extends them with DNA."
+        "text": "The antiparallel template orientation requires short 5′-to-3′ fragments.",
+        "rationale": "Correct: Because polymerase synthesizes only 5′ to 3′, the lagging template is copied in short segments away from fork progression."
       },
       {
         "key": "D",
-        "text": "The antiparallel template orientation requires short 5′-to-3′ fragments.",
-        "rationale": "Correct: Because polymerase synthesizes only 5′ to 3′, the lagging template is copied in short segments away from fork progression."
+        "text": "The lagging strand is made of RNA rather than DNA.",
+        "rationale": "Not quite: RNA primers start each fragment, but DNA polymerase extends them with DNA."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated"
   },
@@ -359,31 +359,31 @@
     "id": "biology-6.2-q11",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "In a follow-up assay, five cultures per condition produce mean transcript abundances of 40.5 with lactose and no glucose and 1.1 with no lactose and glucose. About how many times greater is the first mean?",
+    "stem": "The table reports relative transcript abundance of 41 with lactose and no glucose, and 1 with no lactose and glucose. About how many times greater is the first mean?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
         "text": "About 12 times the baseline.",
-        "rationale": "Not quite: 11.8 is the mean for a different condition, not the first mean in this comparison."
+        "rationale": "Not quite: 12 is the mean for lactose with glucose, not the first condition in this comparison."
       },
       {
         "key": "B",
-        "text": "About 37 times the baseline.",
-        "rationale": "Correct: 40.5 ÷ 1.1 ≈ 36.8, so the first mean is about 37 times the second."
+        "text": "About 42 times the baseline.",
+        "rationale": "Not quite: 41 + 1 = 42 is the sum, not the ratio."
       },
       {
         "key": "C",
         "text": "About 40 times the baseline.",
-        "rationale": "Not quite: 40.5 is the numerator; the ratio also divides by 1.1."
+        "rationale": "Not quite: 41 − 1 = 40 is a difference, not the ratio."
       },
       {
         "key": "D",
-        "text": "About 42 times the baseline.",
-        "rationale": "Not quite: 40.5 + 1.1 = 41.6 is the sum, not the ratio."
+        "text": "About 41 times the baseline.",
+        "rationale": "Correct: 41 ÷ 1 = 41."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated"
   },
@@ -391,7 +391,7 @@
     "id": "biology-6.2-q12",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "The mean transcript abundance rises from 1.1 to 11.8 when lactose is added while glucose remains present. Which mechanism best explains the change?",
+    "stem": "With glucose present, the table reports transcript abundance of 1 without lactose and 12 with lactose. Which mechanism best explains the increase?",
     "stimulusId": "biology-s07",
     "options": [
       {
@@ -443,8 +443,8 @@
       },
       {
         "key": "D",
-        "text": "The bacteria cannot transcribe genes when glucose is absent.",
-        "rationale": "Not quite: The highest transcript abundance occurs in the no-glucose, lactose-present condition."
+        "text": "Bacteria stop transcribing genes when glucose is absent.",
+        "rationale": "Not quite: The greatest transcript abundance occurs when glucose is absent and lactose is present."
       }
     ],
     "answer": "C",
@@ -465,21 +465,21 @@
       },
       {
         "key": "B",
-        "text": "Lactose absent and glucose present.",
-        "rationale": "Correct: The no-lactose, glucose-present condition has low transcript abundance and lacks the inducer, providing an uninduced baseline."
-      },
-      {
-        "key": "C",
         "text": "Lactose present and glucose present.",
         "rationale": "Not quite: This treatment includes the inducer and has elevated abundance over baseline."
       },
       {
+        "key": "C",
+        "text": "Pooling the four treatments provides an uninduced baseline.",
+        "rationale": "Not quite: Pooling removes the comparison with the condition lacking lactose."
+      },
+      {
         "key": "D",
-        "text": "Combine all four treatments into one sample.",
-        "rationale": "Not quite: Pooling treatments prevents comparison with an uninduced baseline."
+        "text": "Lactose absent and glucose present.",
+        "rationale": "Correct: The no-lactose, glucose-present condition has low transcript abundance and lacks the inducer, providing an uninduced baseline."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated"
   },
