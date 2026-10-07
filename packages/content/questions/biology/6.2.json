@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Differences in starting cell density across cultures.",
+        "text": "A vehicle-only group controls for starting cell density.",
         "rationale": "Not quite: A vehicle-only group can control solvent exposure, but it cannot correct unequal cell counts at the start."
       },
       {
         "key": "B",
-        "text": "Variation in the growth medium between treatment groups.",
+        "text": "A vehicle-only group controls for growth-medium differences.",
         "rationale": "Not quite: A vehicle condition controls the solvent and handling used for the inhibitor groups, not every medium difference."
       },
       {
         "key": "C",
-        "text": "Variation in helicase abundance among cultures.",
+        "text": "A vehicle-only group controls for helicase abundance.",
         "rationale": "Not quite: The vehicle condition does not measure helicase abundance."
       },
       {
         "key": "D",
-        "text": "Control cultures reveal solvent effects.",
-        "rationale": "Correct: Vehicle-treated bacteria undergo the same solvent exposure and handling without the active compound."
+        "text": "A vehicle-only group controls for solvent exposure and handling.",
+        "rationale": "Correct: The vehicle group receives the solvent and handling used for the inhibitor groups without the active compound."
       }
     ],
     "answer": "D",
@@ -99,27 +99,27 @@
     "id": "biology-6.2-q04",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "At 1.0 µM inhibitor, the mean is 2.2 ± 0.4 relative units, where ±0.4 is the SE. What does the SE describe?",
+    "stem": "At 1.0 µM inhibitor, the table reports a mean of 2.2 ± 0.18 relative units. What does the SE of 0.18 describe?",
     "options": [
       {
         "key": "A",
-        "text": "Every culture’s value lies within 0.4 units of 2.2.",
-        "rationale": "Not quite: SE is not the range of individual culture values."
+        "text": "Every culture’s value lies within 0.18 units of the mean.",
+        "rationale": "Not quite: Standard error does not give the range of individual culture values."
       },
       {
         "key": "B",
-        "text": "Uncertainty in the estimated mean.",
-        "rationale": "Correct: The standard error summarizes precision of the mean estimate; it does not give the observed minimum and maximum."
+        "text": "The precision of the estimated mean across replicate cultures.",
+        "rationale": "Correct: SE summarizes how precisely the sample mean estimates the group mean; it is not the range of observations."
       },
       {
         "key": "C",
-        "text": "The inhibitor reduces new DNA by exactly 0.4 units in each culture.",
-        "rationale": "Not quite: The SE describes uncertainty in the group mean, not an individual treatment effect."
+        "text": "The inhibitor reduces DNA synthesis by exactly 0.18 units in each culture.",
+        "rationale": "Not quite: The SE describes uncertainty in the estimated group mean, not an identical effect in each culture."
       },
       {
         "key": "D",
-        "text": "The difference from the vehicle group is statistically significant.",
-        "rationale": "Not quite: An SE value alone is not a statistical test of the difference from vehicle."
+        "text": "A statistically significant difference from the vehicle group.",
+        "rationale": "Not quite: An SE alone does not establish statistical significance relative to another group."
       }
     ],
     "answer": "B",
@@ -131,12 +131,12 @@
     "id": "biology-6.2-q05",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Why is one new strand synthesized discontinuously at a replication fork?",
+    "stem": "At a replication fork, a newly made strand grows away from the fork in short pieces. Which property of DNA polymerase explains this pattern?",
     "options": [
       {
         "key": "A",
-        "text": "DNA polymerase copies the lagging template in the 3′-to-5′ direction.",
-        "rationale": "Not quite: DNA polymerase synthesizes DNA 5′ to 3′ on both new strands."
+        "text": "DNA polymerase synthesizes the lagging strand in the 3′-to-5′ direction.",
+        "rationale": "Not quite: DNA polymerase synthesizes all new DNA 5′ to 3′; the antiparallel template forces the lagging strand into short pieces."
       },
       {
         "key": "B",
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "text": "Its template orientation requires short 5′-to-3′ DNA fragments.",
-        "rationale": "Correct: Antiparallel templates and 5′-to-3′ synthesis require discontinuous Okazaki fragments."
+        "text": "The antiparallel template orientation requires short 5′-to-3′ fragments.",
+        "rationale": "Correct: Because polymerase synthesizes only 5′ to 3′, the lagging template is copied in short segments away from fork progression."
       }
     ],
     "answer": "D",
@@ -162,7 +162,7 @@
     "id": "biology-6.2-q06",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Which enzyme seals breaks between adjacent Okazaki fragments?",
+    "stem": "After DNA polymerase fills the gaps between short DNA segments on a newly replicated strand, a nick remains in the sugar-phosphate backbone. Which enzyme seals the nick?",
     "options": [
       {
         "key": "A",
@@ -172,7 +172,7 @@
       {
         "key": "B",
         "text": "DNA ligase.",
-        "rationale": "Correct: Ligase joins sugar-phosphate backbones between fragments."
+        "rationale": "Correct: DNA ligase seals nicks between adjacent DNA fragments by joining their sugar-phosphate backbones."
       },
       {
         "key": "C",
@@ -202,8 +202,8 @@
       },
       {
         "key": "B",
-        "text": "Ribosomal RNA.",
-        "rationale": "Not quite: Ribosomal RNA is part of ribosomes and is not a replication enzyme."
+        "text": "DNA polymerase.",
+        "rationale": "Not quite: DNA polymerase adds nucleotides to new strands; topoisomerase relieves torsional strain ahead of the fork."
       },
       {
         "key": "C",
@@ -224,16 +224,16 @@
     "id": "biology-6.2-q08",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "A mutation disables primase in a cell. Which replication event is most directly impaired?",
+    "stem": "A replication assay shows that new DNA fragments do not begin after a primase inhibitor is added. Which process is most directly disrupted?",
     "options": [
       {
         "key": "A",
-        "text": "Priming both DNA templates.",
-        "rationale": "Correct: Without primers, DNA polymerase lacks free 3′ ends to begin synthesis."
+        "text": "Formation of short primers that provide starting 3′ ends.",
+        "rationale": "Correct: Primase makes primers with free 3′ ends that DNA polymerase can extend."
       },
       {
         "key": "B",
-        "text": "Separation of parental DNA strands.",
+        "text": "Separation of the parental DNA strands.",
         "rationale": "Not quite: Helicase performs strand separation."
       },
       {
@@ -243,7 +243,7 @@
       },
       {
         "key": "D",
-        "text": "Relief of DNA twisting strain.",
+        "text": "Relief of DNA twisting strain ahead of the fork.",
         "rationale": "Not quite: Topoisomerase relieves twisting strain."
       }
     ],
@@ -255,14 +255,14 @@
     "id": "biology-6.2-q09",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "A replication fork moves through a eukaryotic chromosome, and DNA polymerase extends new strands from existing primers. One strand is synthesized continuously while the other is synthesized in short segments. (a) In which direction does DNA polymerase synthesize a new strand? (b) Explain why the lagging strand is made in fragments. (c) Which enzyme joins the fragments into a continuous strand?",
+    "stem": "At a replication fork, one daughter strand grows continuously toward the fork, while a second strand appears as short DNA pieces that are later joined. (a) Explain the direction in which polymerase extends each new DNA strand. (b) Explain why the second strand forms as separate short pieces. (c) Predict what would happen to the short pieces if ligase were inhibited.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) States DNA synthesis proceeds 5′ to 3′.",
         "scoringNotes": {
           "acceptable": [
-            "DNA polymerase adds each nucleotide to the growing strand’s $3\\prime$ end, so synthesis proceeds $5\\prime$ to $3\\prime$."
+            "DNA polymerase adds each nucleotide to the growing strand’s 3′ end, so synthesis proceeds 5′ to 3′."
           ],
           "unacceptable": [
             "DNA polymerase extends the new strand from its 5′ end, so synthesis proceeds 3′ to 5′."
@@ -271,25 +271,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Explains that antiparallel template orientation requires the lagging strand to be synthesized discontinuously in short fragments away from fork progression; these fragments are called Okazaki fragments.",
+        "criterion": "(b) Explains that antiparallel template orientation and 5′-to-3′ synthesis require short segments on the strand made away from fork movement.",
         "scoringNotes": {
           "acceptable": [
             "Because the two templates point opposite ways, the strand aimed away from fork movement is copied in short Okazaki pieces."
           ],
           "unacceptable": [
-            "The leading strand is built away from the replication fork in short RNA fragments."
+            "The lagging strand is built continuously toward fork movement."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Names DNA ligase as the enzyme that seals the fragments.",
+        "criterion": "(c) Predicts that adjacent short DNA pieces would remain unsealed and the strand would not become continuous.",
         "scoringNotes": {
           "acceptable": [
-            "DNA ligase seals the short DNA fragments into a continuous strand."
+            "The short pieces would remain separated by nicks because ligase could not seal the backbone."
           ],
           "unacceptable": [
-            "DNA ligase places the first RNA nucleotide so polymerase can begin copying."
+            "Ligase inhibition prevents helicase from unwinding parental DNA."
           ]
         }
       }
@@ -301,7 +301,7 @@
     "id": "biology-6.2-q10",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "A researcher separately inhibits helicase, primase, and topoisomerase in cells undergoing DNA replication. The replication fork must unwind DNA, start synthesis, and relieve twisting strain. (a) Describe the normal role of helicase at the fork. (b) Predict one direct effect of inhibiting primase. (c) Explain what happens to DNA ahead of the fork when topoisomerase is inhibited. (d) Explain how that torsional strain affects fork progression.",
+    "stem": "Researchers inhibit one replication enzyme at a time and measure fork movement. Fork movement slows when helicase or topoisomerase is inhibited, while primase inhibition reduces new strand starts. (a) Explain why helicase inhibition can slow the fork. (b) Predict what happens to DNA synthesis when primase is inhibited. (c) Explain why topoisomerase inhibition slows replication. (d) Relate the change ahead of the fork to its movement.",
     "rubric": [
       {
         "points": 1,
@@ -335,7 +335,7 @@
             "Without topoisomerase, twisting strain builds ahead of the fork and can slow or stall replication."
           ],
           "unacceptable": [
-            "Topoisomerase lays down the RNA primers that DNA polymerase extends."
+            "Topoisomerase creates RNA primers at the start of each new fragment."
           ]
         }
       },
@@ -359,31 +359,31 @@
     "id": "biology-6.2-q11",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "How many times the no-lactose, glucose-present level was the transcript abundance with lactose and no glucose?",
+    "stem": "Using the replicate means in the table, about how many times greater is transcript abundance with lactose and no glucose than with no lactose and glucose present?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
-        "text": "12 times",
-        "rationale": "Not quite: 12 is the measured abundance with both lactose and glucose present, not the comparison requested."
+        "text": "About 12 times the baseline.",
+        "rationale": "Not quite: 11.8 is the mean with lactose and glucose, not the condition asked about."
       },
       {
         "key": "B",
-        "text": "40 times",
-        "rationale": "Not quite: Subtracting the baseline value of 1 from 41 yields a difference of 40, not the requested ratio."
+        "text": "About 37 times the baseline.",
+        "rationale": "Correct: The ratio is 40.5 ÷ 1.1, or about 36.8, which rounds to 37 times."
       },
       {
         "key": "C",
-        "text": "42 times",
-        "rationale": "Not quite: Adding 41 and the baseline 1 does not calculate how many times as high the abundance is."
+        "text": "About 40 times the baseline.",
+        "rationale": "Not quite: 40.5 is the numerator; dividing by the 1.1 baseline gives about 37."
       },
       {
         "key": "D",
-        "text": "41 times",
-        "rationale": "Correct: The abundance is 41 with lactose and no glucose, compared with 1 in the no-lactose, glucose-present condition."
+        "text": "About 42 times the baseline.",
+        "rationale": "Not quite: Adding 1.1 to 40.5 gives 41.6, but the question asks for a ratio."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -391,28 +391,28 @@
     "id": "biology-6.2-q12",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Why does lactose increase transcript abundance when glucose is present?",
+    "stem": "The mean transcript abundance rises from 1.1 to 11.8 when lactose is added while glucose remains present. Which mechanism best explains the change?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
-        "text": "Lactose reduces repressor binding to the operator",
-        "rationale": "Correct: Inducer binding to the repressor permits transcription even when glucose is present."
+        "text": "Lactose binds the repressor and reduces its occupancy of the operator.",
+        "rationale": "Correct: Lactose acts as an inducer by binding the repressor, allowing more transcription."
       },
       {
         "key": "B",
-        "text": "Lactose binds RNA polymerase and replaces the promoter",
-        "rationale": "Not quite: The data do not indicate that lactose replaces the promoter or binds RNA polymerase."
+        "text": "Lactose binds RNA polymerase and replaces the promoter.",
+        "rationale": "Not quite: RNA polymerase binds the promoter; lactose does not replace the DNA promoter."
       },
       {
         "key": "C",
-        "text": "Glucose activates the repressor",
-        "rationale": "Not quite: The comparison is consistent with lactose relieving repressor inhibition, not glucose activating it."
+        "text": "Glucose activates the repressor and removes lactose from the medium.",
+        "rationale": "Not quite: The comparison holds glucose present in both conditions, while adding lactose increases transcript abundance."
       },
       {
         "key": "D",
-        "text": "Lactose changes the operon DNA sequence",
-        "rationale": "Not quite: The experiment varies lactose availability and does not report a DNA sequence change."
+        "text": "Lactose permanently changes the operon DNA sequence.",
+        "rationale": "Not quite: The experiment changes lactose availability and reports no permanent DNA sequence change."
       }
     ],
     "answer": "A",
@@ -423,28 +423,28 @@
     "id": "biology-6.2-q13",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "What best explains the higher abundance with lactose and no glucose than with lactose and glucose?",
+    "stem": "Transcript abundance is higher with lactose and no glucose than with lactose and glucose. Which regulatory effect of glucose best explains this result?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
-        "text": "Glucose is required to bind the repressor.",
-        "rationale": "Not quite: The data show lower rather than higher transcript abundance when glucose is present."
+        "text": "Glucose is required for repressor binding to the operator.",
+        "rationale": "Not quite: If glucose were required for repressor binding, the no-glucose condition would not show the highest transcript abundance."
       },
       {
         "key": "B",
-        "text": "Lactose is consumed only in the absence of glucose.",
-        "rationale": "Not quite: The table measures transcript abundance, not lactose consumption."
+        "text": "Glucose prevents lactose from being consumed by the cells.",
+        "rationale": "Not quite: The table measures transcript abundance and does not test lactose consumption."
       },
       {
         "key": "C",
-        "text": "Glucose reduces CAP-mediated activation.",
-        "rationale": "Correct: Low glucose permits stronger positive regulation, increasing transcription when lactose is present."
+        "text": "Glucose reduces positive regulation by CAP at the promoter.",
+        "rationale": "Correct: When glucose is present, lower cAMP reduces CAP-mediated activation, lowering transcription despite lactose."
       },
       {
         "key": "D",
-        "text": "The bacteria cannot transcribe genes without glucose.",
-        "rationale": "Not quite: Transcript abundance is greatest in the no-glucose/lactose condition."
+        "text": "The bacteria cannot transcribe genes when glucose is absent.",
+        "rationale": "Not quite: The highest transcript abundance occurs in the no-glucose, lactose-present condition."
       }
     ],
     "answer": "C",
@@ -455,28 +455,28 @@
     "id": "biology-6.2-q14",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Which treatment serves as a useful negative control for lactose induction?",
+    "stem": "Researchers want a baseline for operon transcript abundance when the inducer is absent. Which table condition provides the best negative control for lactose induction?",
     "stimulusId": "biology-s07",
     "options": [
       {
         "key": "A",
-        "text": "Lactose present and glucose absent",
+        "text": "Lactose present and glucose absent.",
         "rationale": "Not quite: This is the strongest induction treatment rather than a negative control."
       },
       {
         "key": "B",
-        "text": "Lactose absent and glucose present",
-        "rationale": "Correct: Without lactose, the repressor remains active and transcript abundance is low."
+        "text": "Lactose absent and glucose present.",
+        "rationale": "Correct: The no-lactose, glucose-present condition has low transcript abundance and lacks the inducer, providing an uninduced baseline."
       },
       {
         "key": "C",
-        "text": "Lactose present and glucose present",
+        "text": "Lactose present and glucose present.",
         "rationale": "Not quite: This treatment includes the inducer and has elevated abundance over baseline."
       },
       {
         "key": "D",
-        "text": "All four conditions pooled together",
-        "rationale": "Not quite: Pooling conditions prevents comparison with an uninduced baseline."
+        "text": "Combine all four treatments into one sample.",
+        "rationale": "Not quite: Pooling treatments prevents comparison with an uninduced baseline."
       }
     ],
     "answer": "B",
@@ -487,18 +487,18 @@
     "id": "biology-6.2-q15",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "A bacterial lactose-metabolism operon is regulated by a repressor and by cAMP-bound CAP. A researcher grows matched cultures in a 2 × 2 design with lactose present or absent and glucose present or absent. The researcher measures operon transcript abundance after the cultures reach the same growth phase. (a) From the 2 × 2 culture design, name the two manipulated factors and the transcript measurement used as the outcome. (b) Predict the transcript abundance in lactose-present, glucose-absent medium relative to the other three conditions. (c) Explain the prediction using both repressor and CAP regulation. (d) Identify one condition that should be held constant across cultures.",
+    "stem": "A researcher grows bacterial cultures in media that vary in lactose and glucose, then measures operon transcript abundance. Which condition is expected to give the greatest abundance? (a) Identify the two factors varied in the experiment. (b) Predict the highest-expression condition. (c) Explain separately how lactose and glucose affect regulation of the operon. (d) Name one condition that should be held constant.",
     "frqType": "scientific-investigation",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies lactose presence and glucose presence as independent variables and transcript abundance as the dependent variable.",
+        "criterion": "(a) Identifies lactose and glucose availability as the two manipulated factors.",
         "scoringNotes": {
           "acceptable": [
-            "The two medium factors are lactose and glucose; mRNA level is the measured response."
+            "The researcher changes whether lactose and glucose are present."
           ],
           "unacceptable": [
-            "Transcript abundance is manipulated while lactose is measured as the outcome."
+            "The researcher varies transcript abundance and measures lactose concentration."
           ]
         }
       },
@@ -516,13 +516,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that lactose inactivates the repressor while low glucose permits cAMP-CAP activation.",
+        "criterion": "(c) Explains that lactose reduces repressor binding and low glucose allows cAMP-CAP activation.",
         "scoringNotes": {
           "acceptable": [
-            "Allolactose releases the repressor, and cAMP-bound CAP can help recruit RNA polymerase."
+            "Lactose inactivates the repressor, while low glucose allows CAP activation through cAMP."
           ],
           "unacceptable": [
-            "Lactose activates the repressor, while glucose absence prevents CAP binding."
+            "Lactose activates the repressor, and low glucose blocks CAP from binding."
           ]
         }
       },
