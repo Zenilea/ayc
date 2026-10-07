@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The values of 0.41 and 0.43 show that the population left equilibrium after generation 0.",
+        "text": "The values of 0.41 and 0.43 exceed sampling error, so the population left equilibrium after generation 0.",
         "rationale": "Not quite: Changes of 0.01 and 0.02 are within sampling error and do not show a departure."
       },
       {
         "key": "B",
-        "text": "The drop to 0.36 shows that selection against heterozygotes began in generation 3.",
+        "text": "The drop to 0.36 exceeds sampling error, so selection against heterozygotes began by generation 3.",
         "rationale": "Not quite: A drop beyond sampling error shows that an assumption failed, but selection, migration and nonrandom mating can all lower heterozygote frequency; the table does not identify which."
       },
       {
         "key": "C",
-        "text": "The drop to 0.36 exceeds sampling error, so at least one model assumption was violated by generation 3.",
+        "text": "The drop to 0.36 exceeds sampling error, so a Hardy-Weinberg assumption failed by generation 3.",
         "rationale": "Correct: A change of 0.07 is far larger than 0.02, so the heterozygote frequency changed because allele frequencies or mating patterns changed."
       },
       {
         "key": "D",
-        "text": "The drop to 0.36 is within sampling error, so the population stayed at equilibrium.",
+        "text": "The drop to 0.36 is within sampling error, so the population stayed at equilibrium through generation 3.",
         "rationale": "Not quite: A change of 0.07 is more than three times the sampling error of 0.02."
       }
     ],
@@ -99,12 +99,12 @@
     "id": "biology-7.5-q04",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "The data for each generation in the table include the number of individuals of each type. Which analysis would best test whether the generation 3 data fit Hardy-Weinberg expectations?",
+    "stem": "Which analysis would best test whether the generation 3 data fit Hardy-Weinberg expectations?",
     "options": [
       {
         "key": "A",
-        "text": "Estimate $p$ and $q$ from the genotype counts, then compare observed genotype frequencies with $p^2$, $2pq$ and $q^2$.",
-        "rationale": "Correct: The model predicts genotype frequencies from allele frequencies, so the test needs the allele frequencies calculated from the counts and a comparison of observed with expected genotypes."
+        "text": "Estimate $p$ and $q$ from the sample, then compare observed genotype frequencies with $p^2$, $2pq$ and $q^2$.",
+        "rationale": "Correct: The model predicts genotype frequencies from allele frequencies, so the test needs the allele frequencies calculated from the sample and a comparison of observed with expected genotype frequencies."
       },
       {
         "key": "B",
@@ -131,27 +131,27 @@
     "id": "biology-7.5-q05",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "A population of 500 fish meets the Hardy-Weinberg assumptions. A recessive allele that causes a skeletal disorder has a frequency of $q=0.40$. How many fish are expected to show the disorder?",
+    "stem": "A population of 500 fish meets the Hardy-Weinberg assumptions. A recessive allele causes a skeletal disorder, and 45 fish show the disorder. How many fish in the population are expected to be heterozygous carriers?",
     "options": [
       {
         "key": "A",
-        "text": "80, because the affected fraction is $q^2=0.16$",
-        "rationale": "Correct: Affected fish are homozygous recessive, so the fraction is $q^2=0.16$ and $0.16\\times500=80$."
+        "text": "210 fish are expected to be heterozygous carriers.",
+        "rationale": "Correct: $q^2=45/500=0.09$, so $q=0.30$ and $p=0.70$; carriers have frequency $2pq=0.42$, and $0.42\\times500=210$."
       },
       {
         "key": "B",
-        "text": "200, because the affected fraction is $q=0.40$",
-        "rationale": "Not quite: $q$ is the allele frequency; using it as the genotype fraction gives $0.40\\times500=200$."
+        "text": "150 fish are expected to be heterozygous carriers.",
+        "rationale": "Not quite: This treats the allele frequency $q=0.30$ as the carrier fraction, which gives $0.30\\times500=150$."
       },
       {
         "key": "C",
-        "text": "240, because the affected fraction is $2pq=0.48$",
-        "rationale": "Not quite: $2pq$ is the heterozygote (carrier) frequency, which gives $0.48\\times500=240$."
+        "text": "245 fish are expected to be heterozygous carriers.",
+        "rationale": "Not quite: This uses $p^2=0.49$, the homozygous dominant frequency, which gives $0.49\\times500=245$."
       },
       {
         "key": "D",
-        "text": "180, because the affected fraction is $p^2=0.36$",
-        "rationale": "Not quite: $p^2$ is the homozygous dominant frequency, which gives $0.36\\times500=180$."
+        "text": "455 fish are expected to be heterozygous carriers.",
+        "rationale": "Not quite: This uses $1-q^2=0.91$, which counts all unaffected fish, including homozygous dominant ones, and gives $0.91\\times500=455$."
       }
     ],
     "answer": "A",
@@ -283,7 +283,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States that the observed 360 is 60 fewer than expected (a deficit of about 14%).",
+        "criterion": "(c) States that the observed 360 is 60 fewer than the 420 expected.",
         "scoringNotes": {
           "acceptable": [
             "The 360 observed is 60 below the 420 expected, so there are fewer heterozygotes than the model predicts."
@@ -313,7 +313,7 @@
     "id": "biology-7.5-q10",
     "topicId": "7.5",
     "kind": "frq",
-    "stem": "Two isolated populations of equal size are pooled into one population. At a locus, the recessive allele has a frequency of $q=0.20$ in the first population and $q=0.60$ in the second. Immediately after pooling, individuals still mate mostly within their original group, and 0.40 of the pooled individuals are heterozygous. (a) Calculate the pooled allele frequency $q$. (b) Calculate the heterozygote frequency expected if the pooled population mated randomly. (c) Explain why the observed 0.40 is lower than the expected value. (d) Identify one cause other than mating within original groups that could lower heterozygote frequency, and explain why the 0.40 value alone cannot distinguish between the causes.",
+    "stem": "Two isolated populations of equal size are pooled into one population. At a locus, the recessive allele has a frequency of $q=0.20$ in the first population and $q=0.60$ in the second. Immediately after pooling, individuals still mate only within their original group, and 0.40 of the pooled individuals are heterozygous. (a) Calculate the pooled allele frequency $q$. (b) Calculate the heterozygote frequency expected if the pooled population mated randomly. (c) Calculate the heterozygote frequency expected within each original group, and use these values to explain why the observed 0.40 is lower than the value in part (b). (d) Identify one cause other than mating within original groups that could lower heterozygote frequency, and explain why the 0.40 value alone cannot distinguish between the causes.",
     "rubric": [
       {
         "points": 1,
@@ -341,10 +341,22 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that mating within each original group produces heterozygote frequencies of 0.32 and 0.48, which average 0.40, below the 0.48 expected for random mating in the pooled population.",
+        "criterion": "(c) Calculates within-group heterozygote frequencies of $2(0.80)(0.20)=0.32$ and $2(0.40)(0.60)=0.48$.",
         "scoringNotes": {
           "acceptable": [
-            "Each group mates using its own allele frequencies, so heterozygotes are 0.32 and 0.48 in the two groups, averaging 0.40 instead of 0.48."
+            "Using each group's own $q$, the first group has $2(0.80)(0.20)=0.32$ heterozygotes and the second has $2(0.40)(0.60)=0.48$."
+          ],
+          "unacceptable": [
+            "The first group has $q^2=0.04$ heterozygotes and the second has $q^2=0.36$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that these within-group values average 0.40, which is below the 0.48 expected for random mating in the pooled population.",
+        "scoringNotes": {
+          "acceptable": [
+            "Mating within groups gives an average of $(0.32+0.48)/2=0.40$, which is lower than the 0.48 expected if all individuals mated randomly."
           ],
           "unacceptable": [
             "Pooling the groups removed heterozygotes because mixing populations lowers the number of alleles."
@@ -403,12 +415,12 @@
     "id": "biology-7.5-q12",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Predation is the main cause of mortality in a beetle population on a dark substrate, and the frequency of a dark-color allele rises across generations. Which process most directly explains the rise?",
+    "stem": "A beetle population has two heritable color alleles, and the table shows the frequency of the dark allele across generations after a dark substrate is introduced. Which process most directly explains the rise?",
     "stimulusId": "biology-s10",
     "options": [
       {
         "key": "A",
-        "text": "Predators took fewer dark beetles, so dark beetles left more offspring with the dark allele.",
+        "text": "Predators took fewer dark beetles, so dark beetles left more offspring carrying the dark allele.",
         "rationale": "Correct: Differential survival by color lets dark beetles reproduce more, so natural selection increases the dark allele in the next generation."
       },
       {
@@ -418,13 +430,13 @@
       },
       {
         "key": "C",
-        "text": "Chance survival of a few beetles each generation, rather than predation, raised the frequency.",
-        "rationale": "Not quite: Predation is the main mortality and the rise is steady and in one direction, which fits selection; drift would not consistently favor one allele."
+        "text": "Chance survival of a few beetles in each generation, unrelated to color, raised the dark allele's frequency.",
+        "rationale": "Not quite: Chance changes in allele frequency are random in direction and size, while a steady rise across three generations fits survival that depends on color; the table also shows predation as the main source of mortality."
       },
       {
         "key": "D",
-        "text": "The dark substrate raised the mutation rate to the dark allele, which increased its frequency.",
-        "rationale": "Not quite: Substrates do not direct mutation toward a favorable allele, and mutation is too slow to cause this change."
+        "text": "Exposure to the dark substrate caused new dark-allele mutations in each generation, which raised the allele's frequency.",
+        "rationale": "Not quite: Mutations arise at random and are not directed by the environment, and the mutation rate is far too low to raise a frequency from 0.30 to 0.59 in three generations."
       }
     ],
     "answer": "A",
@@ -534,7 +546,7 @@
             "There are 40 fewer heterozygotes than expected and 20 more of each homozygous genotype."
           ],
           "unacceptable": [
-            "All three genotypes are below expectation, so the sample is too small."
+            "Aa (440) is above the expected count, and AA and aa are both below their expected counts."
           ]
         }
       },
@@ -546,7 +558,7 @@
             "If fish mate with relatives, more offspring are homozygous, which raises AA and aa counts and lowers Aa."
           ],
           "unacceptable": [
-            "Fish that mate randomly produce more homozygotes than fish that mate with relatives."
+            "Nonrandom mating changes the allele frequency $q$, which is why Aa falls below 480."
           ]
         }
       }
