@@ -114,7 +114,7 @@ test('mobile header fits navigation and a usable search into two rows', async ({
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(navigation.getByRole('link', { name: 'Tutor' })).toBeVisible();
   await expect(
-    navigation.getByRole('link', { name: 'Me', exact: true }),
+    navigation.getByRole('link', { name: 'My learning', exact: true }),
   ).toBeVisible();
 });
 

@@ -165,7 +165,7 @@ test('key learning pages fit mobile and desktop viewports', async ({
       ).toBeLessThanOrEqual(width);
       if (width === 390)
         await expect(
-          page.getByRole('link', { name: 'Me', exact: true }),
+          page.getByRole('link', { name: 'My learning', exact: true }),
         ).toBeVisible();
     }
   }
