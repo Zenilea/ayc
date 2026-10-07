@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Question, Stimulus } from '../src/schema.js';
+import { contentWordTokens } from '../src/content-word-tokens.js';
+import { splitMathSegments } from '../src/math-segments.js';
 import { checkMcqReuseQuality } from '../src/mcq-reuse-rules.js';
 import { checkSlotIntentQuality } from '../src/slot-intent-rules.js';
 import { checkMcqFrameQuality } from '../src/mcq-frame-rules.js';
@@ -37,7 +39,17 @@ const rationaleFixture = JSON.parse(
     new URL('./fixtures/rationale-phrase-regressions.json', import.meta.url),
     'utf8',
   ),
-) as { biology: string[]; calculus: string[]; physics: string[] };
+) as {
+  biology: string[];
+  calculus: string[];
+  physics: string[];
+  calculusSubjectPhrases: {
+    phrase: string;
+    questionId: string;
+    rationale: string;
+    subjectWord: string;
+  }[];
+};
 
 function rationaleItems(
   texts: string[],
@@ -545,5 +557,92 @@ describe('round 9 quality rules', () => {
         (finding) => finding.rule === 'rationale-phrase-frame',
       ),
     ).toEqual([]);
+  });
+
+  it('exempts course vocabulary repeated across at least three item contexts', () => {
+    for (const fixture of rationaleFixture.calculusSubjectPhrases) {
+      const normalizedRationale = contentWordTokens(
+        splitMathSegments(fixture.rationale)
+          .segments.map((segment) =>
+            segment.kind === 'math' ? ' # ' : segment.text,
+          )
+          .join(' '),
+      ).join(' ');
+      expect(normalizedRationale).toContain(fixture.phrase);
+      const tags = [
+        'amber',
+        'birch',
+        'copper',
+        'denim',
+        'elm',
+        'frost',
+        'granite',
+      ];
+      const rationales = [
+        fixture.rationale,
+        ...tags.map((tag) => `Not quite: ${fixture.phrase} ${tag}.`),
+      ];
+      const contextQuestions = Array.from({ length: 3 }, (_, index) =>
+        mcq(
+          `course-subject-${fixture.subjectWord}-${index}`,
+          `A ${fixture.subjectWord} is relevant to this example ${index}.`,
+          [
+            'The selected response is supported.',
+            'A separate response applies.',
+          ],
+          undefined,
+          [
+            `Correct: The result is recorded for context ${index}.`,
+            `Not quite: This explanation concerns a distinct case ${index}.`,
+          ],
+        ),
+      );
+      const phraseQuestions = rationaleItems(
+        rationales,
+        `phrase-${fixture.questionId}`,
+      );
+      const twoContextFindings = checkMcqFrameQuality('calculus-bc', [
+        ...phraseQuestions,
+        ...contextQuestions.slice(0, 2),
+      ]).filter((finding) => finding.rule === 'rationale-phrase-frame');
+      expect(
+        twoContextFindings.some((finding) =>
+          finding.message.includes(`"${fixture.phrase}"`),
+        ),
+        fixture.questionId,
+      ).toBe(true);
+
+      const threeContextFindings = checkMcqFrameQuality('calculus-bc', [
+        ...phraseQuestions,
+        ...contextQuestions,
+      ]).filter((finding) => finding.rule === 'rationale-phrase-frame');
+
+      expect(threeContextFindings, fixture.questionId).toEqual([]);
+    }
+  });
+
+  it('keeps rationale frames when their content words are rare in course items', () => {
+    const cases = ['# instead of the', '# and omits the'];
+    for (const [index, phrase] of cases.entries()) {
+      const rationales = [
+        `Not quite: ${phrase} amber.`,
+        ...Array.from(
+          { length: 7 },
+          (_, tag) => `Not quite: ${phrase} case${tag}.`,
+        ),
+      ];
+      const findings = checkMcqFrameQuality(
+        'calculus-bc',
+        rationaleItems(rationales, `rare-course-word-${index}`),
+      ).filter((finding) => finding.rule === 'rationale-phrase-frame');
+
+      expect(findings).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            message: expect.stringContaining(`"${phrase}"`),
+          }),
+        ]),
+      );
+    }
   });
 });
