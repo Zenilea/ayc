@@ -61,6 +61,15 @@ describe('TutorMarkdown', () => {
     expect(html).toContain('katex');
   });
 
+  it('renders a lone currency dollar as text', () => {
+    const html = renderToStaticMarkup(
+      <TutorMarkdown text="Volunteers received $10." />,
+    );
+
+    expect(html).toContain('Volunteers received $10.');
+    expect(html).not.toContain('katex');
+  });
+
   it('keeps model HTML as text rather than parsing it into markup', () => {
     const html = renderToStaticMarkup(
       <TutorMarkdown

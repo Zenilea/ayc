@@ -12,6 +12,7 @@ import { checkMcqItemQuality } from './mcq-item-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
 import { checkStringWhitespaceQuality } from './string-whitespace-rules';
 import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
+import { checkMathDelimiterQuality } from './math-delimiters-rules';
 import { checkMathMarkup } from './math-markup-rules';
 import type { ContentStringSources } from './content-string-values';
 
@@ -394,6 +395,12 @@ export function checkContentQuality(
       input.sourceValues,
     ),
     ...checkMathLostBackslashQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathDelimiterQuality(
       course,
       input.questions,
       input.stimuli,
