@@ -268,9 +268,7 @@
           "acceptable": [
             "The two short sides use $2x$ meters, leaving $y=40-2x$ for the third side, so $A=x(40-2x)$."
           ],
-          "unacceptable": [
-            "The proposed area function is $A(x)=40-2x$."
-          ]
+          "unacceptable": ["The proposed area function is $A(x)=40-2x$."]
         }
       },
       {
@@ -292,21 +290,18 @@
           "acceptable": [
             "Setting $40-4x=0$ gives $x=10$, and then $y=40-2(10)=20$ m."
           ],
-          "unacceptable": [
-            "The proposed critical width is $x=40$ m."
-          ]
+          "unacceptable": ["The proposed critical width is $x=40$ m."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Justifies the maximum using $A'(x)=40-4x>0$ for $x<10$ and $A'(x)<0$ for $x>10$ in the feasible interval.",
+        "criterion": "(c) Justifies the maximum with a sign change of $A'$ from positive to negative at $x=10$, or with $A''(10)=-4<0$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative changes from positive to negative at $x=10$, so the area increases then decreases and has a maximum there."
+            "The derivative changes from positive to negative at $x=10$, so the area increases then decreases and has a maximum there.",
+            "Since $A''(x)=-4<0$, the graph of $A$ is concave down and the critical point $x=10$ gives the maximum."
           ],
-          "unacceptable": [
-            "The area increases on both sides of $x=10$ because the critical width makes its derivative zero."
-          ]
+          "unacceptable": ["Since $A'(10)=0$, the area is maximized at $x=10$."]
         }
       },
       {
@@ -316,9 +311,7 @@
           "acceptable": [
             "With perpendicular sides 10 m and a third side 20 m, the area is $10(20)=200$ m$^2$."
           ],
-          "unacceptable": [
-            "The area of the design is $10+20=30$ m$^2$."
-          ]
+          "unacceptable": ["The area of the design is $10+20=30$ m$^2$."]
         }
       }
     ],
@@ -399,7 +392,7 @@
     "id": "calculus-bc-5.10-q11",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "A test cart moves along a straight track with velocity $v(t)=\\sin(t^2)-0.2$ meters per second, where $t$ is in seconds and $0\\le t\\le2$. At $t=0$, its position is 0 meters. (a) Use a graph or numerical equation solve to find each time its direction changes, to three decimal places. (b) Find its displacement on $[0,2]$ to three decimal places. (c) Find its total distance on the interval to three decimal places. (d) Explain why displacement and distance differ and include units.",
+    "stem": "A test cart moves along a straight track with velocity $v(t)=\\sin(t^2)-0.2$ meters per second, where $t$ is in seconds and $0\\le t\\le2$. At $t=0$, its position is 0 meters. (a) Use a graph or numerical equation solve to find each time its direction changes, to three decimal places. (b) Find its displacement on $[0,2]$ to three decimal places. (c) Find its total distance on the interval to three decimal places. (d) Using your values from (b) and (c), explain why displacement and distance differ and include units.",
     "rubric": [
       {
         "points": 1,
@@ -408,9 +401,7 @@
           "acceptable": [
             "The first zero of $\\sin(t^{2})-0.2$ in $[0,2]$ is $t\\approx0.449$ s."
           ],
-          "unacceptable": [
-            "Solving $\\sin(t)-0.2=0$ drops the square on time."
-          ]
+          "unacceptable": ["Solving $\\sin(t)-0.2=0$ drops the square on time."]
         }
       },
       {
@@ -475,13 +466,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) States the displacement is about $0.405$ m and the total distance is about $0.807$ m.",
+        "criterion": "(d) Compares the displacement and total distance from (b) and (c), noting that the distance is larger.",
         "scoringNotes": {
           "acceptable": [
-            "The net position change is about 0.405 m and the full path length is about 0.807 m."
+            "The distance of about 0.807 m is larger than the displacement of about 0.405 m."
           ],
           "unacceptable": [
-            "The total distance is $0.405$ m."
+            "The displacement is larger than the distance because it includes the direction."
           ]
         }
       },
@@ -504,9 +495,7 @@
           "acceptable": [
             "Both net position change and path length are measured in meters."
           ],
-          "unacceptable": [
-            "The distance unit is meters per second."
-          ]
+          "unacceptable": ["The distance unit is meters per second."]
         }
       }
     ],

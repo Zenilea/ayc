@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "Stationary inflection",
-        "rationale": "Not quite: The derivative changes from negative to positive at 0, indicating a local minimum rather than a stationary inflection."
+        "rationale": "Not quite: Having $E'(0)=0$ does not make a stationary inflection; $E'$ changes sign at 0 and $E''(0)=2>0$, so the graph is concave up there."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "No local extremum",
-        "rationale": "Not quite: The derivative changes from negative to positive at 0, so the setting is a local minimum."
+        "rationale": "Not quite: The factor $x^2$ in $E$ does not change sign, but that is the function, not its derivative. $E'(x)=2x(2x^2+1)$ has the odd factor $2x$, so it does change sign at 0."
       }
     ],
     "answer": "C",
@@ -259,32 +259,28 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "A chemical sensor response is $f(x)=x^3-3x$ on $[-2,2]$. The candidate values are $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$. (a) State the absolute maximum value and all inputs where it occurs. (b) State the absolute minimum value and all inputs where it occurs. (c) Explain why these candidates suffice.",
+    "stem": "A chemical sensor response is $f(x)=x^3-3x$ on $[-2,2]$. (a) State the absolute maximum value and all inputs where it occurs. (b) State the absolute minimum value and all inputs where it occurs. (c) Explain why comparing the critical-input and endpoint values suffices.",
     "rubric": [
       {
         "part": "a",
         "points": 1,
-        "criterion": "States the absolute maximum value is $2$, attained at $x=-1$ and $x=2$.",
+        "criterion": "Finds the critical inputs $x=\\pm1$ from $f'(x)=3x^2-3=0$ and states the absolute maximum value is $2$, attained at $x=-1$ and $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The largest listed response is 2, occurring at inputs -1 and 2."
+            "Setting $f'(x)=3x^2-3=0$ gives $x=\\pm1$. Comparing $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, $f(2)=2$ shows the maximum is 2 at $x=-1$ and $x=2$."
           ],
-          "unacceptable": [
-            "The maximum is reported as 2 at $x=1$ and $x=2$."
-          ]
+          "unacceptable": ["The maximum is reported as 2 at $x=1$ and $x=2$."]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "States the absolute minimum value is $-2$, attained at $x=-2$ and $x=1$.",
+        "criterion": "States the absolute minimum value is $-2$, attained at $x=-2$ and $x=1$, from comparing the candidate values.",
         "scoringNotes": {
           "acceptable": [
-            "The smallest listed response is -2, occurring at inputs -2 and 1."
+            "Of the values $-2,2,-2,2$ at $x=-2,-1,1,2$, the smallest is $-2$, occurring at $x=-2$ and $x=1$."
           ],
-          "unacceptable": [
-            "The minimum is reported as -2 at $x=-1$ and $x=1$."
-          ]
+          "unacceptable": ["The minimum is reported as -2 at $x=-1$ and $x=1$."]
         }
       },
       {
@@ -317,9 +313,7 @@
           "acceptable": [
             "The derivative changes sign at the interior inputs 2 and 5, making them the critical locations under the given differentiability."
           ],
-          "unacceptable": [
-            "The interior critical numbers are $0,2,5,6$."
-          ]
+          "unacceptable": ["The interior critical numbers are $0,2,5,6$."]
         }
       },
       {
@@ -350,9 +344,7 @@
         "points": 1,
         "criterion": "(c) Identifies the absolute maximum value 7 at $x=5$ after comparing all listed candidates.",
         "scoringNotes": {
-          "acceptable": [
-            "The greatest candidate output is $f(5)=7$ at $x=5$."
-          ],
+          "acceptable": ["The greatest candidate output is $f(5)=7$ at $x=5$."],
           "unacceptable": [
             "Comparing only the endpoint outputs, 4 and 3, misses the larger interior value $f(5)=7$."
           ]

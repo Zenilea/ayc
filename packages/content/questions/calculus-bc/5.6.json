@@ -99,27 +99,27 @@
     "id": "calculus-bc-5.6-q04",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "For $f(x)=\\ln x$, the tangent line at $x=1$ is used to estimate $f(1.2)$. Which comparison follows from the graph’s concavity?",
+    "stem": "For $f(x)=\\ln x$, the tangent line at $x=1$ is used to estimate $\\ln(1.2)$ as $0.2$. Which comparison follows from the graph’s concavity?",
     "options": [
       {
         "key": "A",
-        "text": "The tangent estimate is below $\\ln(1.2)$.",
-        "rationale": "Not quite: The graph is concave down, so its tangent line lies above the curve near the point of tangency."
+        "text": "$\\ln(1.2)$ is about $0.2$, because the line and curve share the point and slope at $x=1$.",
+        "rationale": "Not quite: The line and the curve agree only at $x=1$; $\\ln(1.2)\\approx0.182$, so the estimate differs because of concavity."
       },
       {
         "key": "B",
-        "text": "The tangent estimate is above $\\ln(1.2)$.",
-        "rationale": "Correct: Because $f''(x)=-1/x^2<0$, the graph is concave down and lies below its tangent line."
+        "text": "$\\ln(1.2)$ is below the estimate $0.2$, because $f''(x)=-1/x^2<0$ places the curve under its tangent line.",
+        "rationale": "Correct: Because $f''(x)=-1/x^2<0$, the graph is concave down and lies below its tangent line, so $0.2>\\ln(1.2)\\approx0.182$."
       },
       {
         "key": "C",
-        "text": "The tangent estimate equals the actual reading because the tangent touches the curve at $x=1$.",
-        "rationale": "Not quite: Tangency gives equal values at $x=1$ only; concavity makes the tangent estimate exceed $\\ln(1.2)$."
+        "text": "$\\ln(1.2)$ is above the estimate $0.2$, because a negative $f''$ places the curve over its tangent line.",
+        "rationale": "Not quite: This reverses the concavity rule: a concave-down graph lies below its tangent line."
       },
       {
         "key": "D",
-        "text": "The tangent estimate is below the actual reading because the logarithm is increasing.",
-        "rationale": "Not quite: Increasing behavior describes the direction of the function, while concave-down curvature puts the curve below its tangent."
+        "text": "$\\ln(1.2)$ is above the estimate $0.2$, because $f'(x)=1/x$ decreases and the curve outpaces its tangent line.",
+        "rationale": "Not quite: A decreasing slope means the curve rises more slowly than its tangent line after $x=1$, so the estimate is too large."
       }
     ],
     "answer": "B",
@@ -268,9 +268,7 @@
           "acceptable": [
             "Two differentiations of $x^4-4x^3$ give $12x^2-24x=12x(x-2)$."
           ],
-          "unacceptable": [
-            "The second derivative is $f''(x)=12x^2-12x$."
-          ]
+          "unacceptable": ["The second derivative is $f''(x)=12x^2-12x$."]
         }
       },
       {
@@ -316,9 +314,7 @@
           "acceptable": [
             "At both 0 and 2 the sign of $f''$ changes, which confirms a change in bending."
           ],
-          "unacceptable": [
-            "A zero of $f''$ alone proves an inflection point."
-          ]
+          "unacceptable": ["A zero of $f''$ alone proves an inflection point."]
         }
       }
     ],

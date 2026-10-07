@@ -35,27 +35,27 @@
     "id": "calculus-bc-5.11-q02",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A position model gives readings 5.02 m at 2.9 s, 5.00 m at 3.0 s, and 5.01 m at 3.1 s. Which feature is suggested by these data?",
+    "stem": "A cart's position $s(t)$, in meters, is measured at three times: $s(2.9)=5.02$, $s(3.0)=5.00$, and $s(3.1)=5.01$. Which conclusion is best supported by the average velocities on the two intervals?",
     "options": [
       {
         "key": "A",
-        "text": "The plotted function has a local low around the middle time.",
-        "rationale": "Correct: The measured position falls from 5.02 to 5.00 m and then rises to 5.01 m, suggesting a local low near the middle time."
+        "text": "Position has a local minimum near $3.0$ s, because the average velocity changes from $-0.2$ m/s to $0.1$ m/s.",
+        "rationale": "Correct: The average velocities are $(5.00-5.02)/0.1=-0.2$ m/s and $(5.01-5.00)/0.1=0.1$ m/s. Velocity changes from negative to positive, so position has a local minimum."
       },
       {
         "key": "B",
-        "text": "The position has a positive instantaneous rate at 3.0 s.",
-        "rationale": "Not quite: The centered difference is $(5.01-5.02)/0.2=-0.05$ m/s, so the nearby data do not support a positive rate."
+        "text": "Position has a local maximum near $3.0$ s, because the average velocity changes from $0.2$ m/s to $-0.1$ m/s.",
+        "rationale": "Not quite: These values come from reversing the subtraction order on both intervals; the actual average velocities are $-0.2$ and $0.1$ m/s."
       },
       {
         "key": "C",
-        "text": "The rate of change reaches a local low near 3.0 s.",
-        "rationale": "Not quite: Position readings do not give neighboring rate values, which would be needed to identify a local low in the rate."
+        "text": "Position has no local extremum near $3.0$ s, because the two average velocities have different magnitudes.",
+        "rationale": "Not quite: A local extremum depends on the sign change of the velocity, not on whether the magnitudes match; here the sign changes from negative to positive."
       },
       {
         "key": "D",
-        "text": "The curve changes from concave down to concave up near 3.0 s.",
-        "rationale": "Not quite: The measurements do not establish concavity on both sides of this input."
+        "text": "Acceleration is negative near $3.0$ s, because the first average velocity of $-0.2$ m/s is negative.",
+        "rationale": "Not quite: The sign of velocity does not give the sign of acceleration; velocity rises from $-0.2$ to $0.1$ m/s, so the estimated acceleration is positive."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.11-q06",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A rectangular garden has perimeter 48 m. If one side has length $x$ meters, its area is $A(x)=x(24-x)$. Which dimensions maximize the area, and what is that area?",
+    "stem": "A rectangular garden is built against a wall, so fencing is needed on only three sides, and 48 m of fencing is available. Which dimensions (side perpendicular to the wall by side parallel to the wall) maximize the area, and what is that area?",
     "options": [
       {
         "key": "A",
-        "text": "12 m by 12 m; area $144\\,\\mathrm{m}^{2}$",
-        "rationale": "Correct: The area derivative is $A'(x)=24-2x$, so the maximum occurs at $x=12$; then $A=12(12)=144$ m$^2$."
+        "text": "12 m by 24 m; area $288\\,\\mathrm{m}^{2}$",
+        "rationale": "Correct: With perpendicular side $x$, $A(x)=x(48-2x)$ and $A'(x)=48-4x=0$ gives $x=12$. The parallel side is $48-24=24$, so $A=12(24)=288$ m$^2$."
       },
       {
         "key": "B",
-        "text": "10 m by 14 m; area $140\\,\\mathrm{m}^{2}$",
-        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(10)=10(14)=140$ m$^2$, below the maximum at the vertex $x=12$."
+        "text": "16 m by 16 m; area $256\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: This treats the three fenced sides as equal. It uses 48 m, but $A(16)=16(16)=256$ is below $A(12)=288$."
       },
       {
         "key": "C",
-        "text": "8 m by 16 m; area $128\\,\\mathrm{m}^{2}$",
-        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(8)=8(16)=128$ m$^2$, below $A(12)=144$ m$^2$."
+        "text": "6 m by 36 m; area $216\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: These dimensions use 48 m, but $A(6)=6(36)=216$ is below $A(12)=288$."
       },
       {
         "key": "D",
-        "text": "20 m by 4 m; area $80\\,\\mathrm{m}^{2}$",
-        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(20)=20(4)=80$ m$^2$, below $A(12)=144$ m$^2$."
+        "text": "24 m by 24 m; area $576\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: This uses 24 m for both sides, which needs $2(24)+24=72$ m of fencing, more than the 48 m available."
       }
     ],
     "answer": "A",
@@ -268,9 +268,7 @@
           "acceptable": [
             "Differentiating gives $P'=-4x+160$; setting it to zero yields $x=40$ units."
           ],
-          "unacceptable": [
-            "The critical production level is $x=160$."
-          ]
+          "unacceptable": ["The critical production level is $x=160$."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "The constant second derivative $P''=-4$ makes the profit curve concave down, so its interior critical point is a maximum."
           ],
-          "unacceptable": [
-            "$P''=4$, so the critical point is a minimum."
-          ]
+          "unacceptable": ["$P''=4$, so the critical point is a minimum."]
         }
       },
       {
@@ -335,9 +331,7 @@
         "points": 1,
         "criterion": "(b) Finds the maximizing width $x=25$ m.",
         "scoringNotes": {
-          "acceptable": [
-            "Solving $A'(x)=50-2x=0$ gives a width of 25 m."
-          ],
+          "acceptable": ["Solving $A'(x)=50-2x=0$ gives a width of 25 m."],
           "unacceptable": [
             "“The maximizing width is 50 m,” leaving the other side length equal to zero."
           ]
