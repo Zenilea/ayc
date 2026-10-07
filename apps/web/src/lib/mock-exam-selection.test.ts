@@ -314,4 +314,46 @@ describe('mock exam selection policy', () => {
     );
     expect(counts).toEqual(allocateUnitCounts(units, 10));
   });
+  it('uses vocabulary-recall items only when a unit has too few other items', () => {
+    const unit = [units[0]!];
+    const recall = (id: string) => ({
+      ...question(id, '1.1'),
+      stem: 'Bacteria take up an engineered plasmid from their surroundings. What is this process called?',
+    });
+    const applied = (id: string) => ({
+      ...question(id, '1.1'),
+      stem: 'What is the percent change in mean rate as pH shifts from 7 to 8?',
+    });
+    const enough = [
+      ...Array.from({ length: 4 }, (_, i) => applied(`applied-${i}`)),
+      ...Array.from({ length: 4 }, (_, i) => recall(`recall-${i}`)),
+    ];
+    for (const seed of ['a', 'b', 'c']) {
+      const ids = pickMcqPart(
+        unit,
+        enough,
+        3,
+        undefined,
+        new Set(['applied-0']),
+        seededRandom(seed),
+      ).map((item) => item.id);
+      expect(ids).toHaveLength(3);
+      expect(ids.every((id) => id.startsWith('applied-'))).toBe(true);
+    }
+    const short = [
+      ...Array.from({ length: 2 }, (_, i) => applied(`applied-${i}`)),
+      ...Array.from({ length: 4 }, (_, i) => recall(`recall-${i}`)),
+    ];
+    const ids = pickMcqPart(
+      unit,
+      short,
+      4,
+      undefined,
+      new Set(),
+      seededRandom('d'),
+    ).map((item) => item.id);
+    expect(ids).toHaveLength(4);
+    expect(ids).toEqual(expect.arrayContaining(['applied-0', 'applied-1']));
+    expect(ids.filter((id) => id.startsWith('recall-'))).toHaveLength(2);
+  });
 });

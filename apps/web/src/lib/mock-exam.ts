@@ -7,6 +7,7 @@ import {
 import type { Course } from '@ayc/content';
 import type { MockExamLength } from '@ayc/db';
 import { frqDisplayLabel } from './frq-label';
+import { isRecallStem } from './mock-exam-recall';
 import { shuffled, seededRandom } from './mock-exam-random';
 export { shuffled, seededRandom } from './mock-exam-random';
 export { fillFrqSlots } from './mock-exam-frq';
@@ -187,6 +188,26 @@ function shuffleMcqQuestionUnits(
   return shuffled([...groups.values()], random).flat();
 }
 
+/** Unseen before seen, and vocabulary-recall items only after every other item. */
+function orderDiscrete(
+  candidates: Extract<Question, { kind: 'mcq' }>[],
+  seen: Set<string>,
+  random: () => number,
+): Extract<Question, { kind: 'mcq' }>[] {
+  const applied = candidates.filter((question) => !isRecallStem(question.stem));
+  const recall = candidates.filter((question) => isRecallStem(question.stem));
+  return [applied, recall].flatMap((group) => [
+    ...shuffled(
+      group.filter((question) => !seen.has(question.id)),
+      random,
+    ),
+    ...shuffled(
+      group.filter((question) => seen.has(question.id)),
+      random,
+    ),
+  ]);
+}
+
 /** Keep shared stimulus groups intact while filling one timed MCQ part. */
 export function pickMcqPart(
   units: Unit[],
@@ -254,15 +275,7 @@ export function pickMcqPart(
         !selectedIds.has(question.id),
     );
     const remainingCount = Math.max(0, count - selected.length);
-    const unseen = shuffled(
-      candidates.filter((question) => !seen.has(question.id)),
-      random,
-    );
-    const previouslySeen = shuffled(
-      candidates.filter((question) => seen.has(question.id)),
-      random,
-    );
-    for (const question of [...unseen, ...previouslySeen].slice(
+    for (const question of orderDiscrete(candidates, seen, random).slice(
       0,
       Math.min(needed, remainingCount),
     )) {
@@ -274,16 +287,11 @@ export function pickMcqPart(
     const remaining = discrete.filter(
       (question) => !selectedIds.has(question.id),
     );
-    const unseen = shuffled(
-      remaining.filter((question) => !seen.has(question.id)),
-      random,
-    );
-    const previouslySeen = shuffled(
-      remaining.filter((question) => seen.has(question.id)),
-      random,
-    );
     selected.push(
-      ...[...unseen, ...previouslySeen].slice(0, count - selected.length),
+      ...orderDiscrete(remaining, seen, random).slice(
+        0,
+        count - selected.length,
+      ),
     );
   }
   return shuffleMcqQuestionUnits(selected, random);
