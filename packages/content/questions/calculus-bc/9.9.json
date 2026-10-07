@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.9-q05",
     "topicId": "9.9",
     "kind": "mcq",
-    "stem": "Which expression gives the area between the two polar curves on the stated interval?",
+    "stem": "For $r=2\\sin\\theta$ and $r=1$ on $\\pi/6\\le\\theta\\le5\\pi/6$, which expression gives the area between the curves?",
     "options": [
       {
         "key": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$r=1$",
-        "rationale": "Not quite: This is the inner curve because $2\\cos\\theta>1$ for $0\\le\\theta<\\pi/3$."
+        "rationale": "Not quite: The inner curve is because $2\\cos\\theta>1$ for $0\\le\\theta<\\pi/3$."
       },
       {
         "key": "B",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-9.9-q09",
     "topicId": "9.9",
     "kind": "frq",
-    "stem": "(a) Curves r=2cos(theta) and r=1 intersect in the first quadrant. Find their intersection angle. (b) Identify outer curve from theta=0 to the intersection. (c) Find area between them.",
+    "stem": "(a) The polar curves $r=2\\cos\\theta$ and $r=1$ intersect in the first quadrant. Find their intersection angle. (b) Identify the outer curve from $\\theta=0$ to the intersection. (c) Find the area between them.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "$2\\cos\\theta=1$ gives $\\cos\\theta=1/2$, hence $\\theta=\\pi/3$ in quadrant I."
           ],
           "unacceptable": [
-            "The curve $r=2\\cos\\theta$ is outside $r=1$ on this interval."
+            "The first-quadrant intersection is at $\\theta=\\pi/6$."
           ]
         }
       },
@@ -281,19 +281,19 @@
             "At zero the radii are 2 and 1; until $\\pi/3$, $2\\cos\\theta$ remains the outer radius."
           ],
           "unacceptable": [
-            "The intersection radius is found by solving $2\\cos\\theta=1$, not by dividing by 2."
+            "On $[0,\\pi/3]$, the circle $r=1$ has the larger radius because it starts at the origin."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets up half integral of 4cos²(theta)−1.",
+        "criterion": "(c) Sets up the polar area integral with integrand $\\frac12[(2\\cos\\theta)^2-1^2]$.",
         "scoringNotes": {
           "acceptable": [
-            "The washer area element is $\\frac12[4\\cos^2\\theta-1]d\\theta$."
+            "Subtracting squared radii gives $\\frac12[4\\cos^2\\theta-1]d\\theta$."
           ],
           "unacceptable": [
-            "The integral is $A=\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-2)d\\theta$."
+            "The area element is $\\frac12[4\\cos^2\\theta+1]d\\theta$, adding the inner sector."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "The area is $\\frac12\\int_0^{\\pi/3}(4\\cos^2\\theta-1)d\\theta=\\pi/6+\\sqrt3/4$."
           ],
           "unacceptable": [
-            "The area between the curves is $\\pi/6+\\sqrt3/5$."
+            "The area is $\\pi/6+\\sqrt3/3$ after evaluating the polar integral."
           ]
         }
       }

@@ -324,10 +324,10 @@
         "criterion": "(a) Integrates components to displacement $\\langle4,0\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "The velocity changes direction vertically, so the signed vertical displacement differs from the total distance traveled."
+            "Integrating $2t$ and $1-t$ from 0 to 2 gives displacement $\\langle4,0\\rangle$."
           ],
           "unacceptable": [
-            "The vertical displacement is the signed integral of the second velocity component, not the horizontal distance."
+            "The vertical displacement is 2 because the second velocity component starts at 1 and ends at -1."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Speed is $\\sqrt{(2t)^2+(1-t)^2}$, so distance is its integral from 0 to 2."
           ],
           "unacceptable": [
-            "The speed is $|v|=\\sqrt{(2t)^2+(1-t)^3}$."
+            "The speed is $2t+(1-t)$ because the component speeds add."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "Displacement is the net vector $(4,0)$; path length adds the norm of velocity at every instant."
           ],
           "unacceptable": [
-            "The signed vertical change cancels the horizontal distance."
+            "The displacement is 4 units because the vertical component contributes no distance."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Differentiating velocity gives acceleration $\\langle2,-1\\rangle$."
           ],
           "unacceptable": [
-            "The acceleration is $\\langle2,0\\rangle$."
+            "The acceleration is $\\langle2,1\\rangle$ because differentiating $1-t$ leaves 1."
           ]
         }
       }
@@ -378,50 +378,86 @@
     "stem": "A drone moves in the plane with velocity $\\mathbf v(t)=\\langle2t,3\\rangle$ meters per second for $0\\le t\\le2$, starting at $\\mathbf r(0)=\\langle1,-1\\rangle$ meters. The coordinates are measured east and north from a fixed landing pad. (a) Integrate each component to find the position vector. (b) Find its exact position at $t=2$. (c) Find its speed at $t=1$. (d) Set up the total-distance integral on $[0,2]$ and explain why displacement magnitude is not the distance.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives $\\mathbf r(t)=\\langle1+t^2,-1+3t\\rangle$.",
+        "points": 1,
+        "criterion": "(a) Gives the x-coordinate $1+t^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The velocity direction changes, so the length of the path can exceed the straight-line displacement between endpoints."
+            "Integrating $2t$ gives $t^2+C_x$, and the initial x-coordinate makes $C_x=1$."
           ],
           "unacceptable": [
-            "The path length must equal displacement even when the particle changes direction."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Evaluates $\\mathbf r(2)=\\langle5,5\\rangle$ meters.",
-        "scoringNotes": {
-          "acceptable": [
-            "At two seconds, the coordinates are $(1+4,-1+6)=(5,5)$ m."
-          ],
-          "unacceptable": [
-            "At two seconds, the drone is at $(4,5)$ m."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Computes speed $\\sqrt{(2)^2+3^2}=\\sqrt{13}$ meters per second.",
-        "scoringNotes": {
-          "acceptable": [
-            "At t=1 velocity is $(2,3)$ m/s, whose norm is $\\sqrt{13}$ m/s."
-          ],
-          "unacceptable": [
-            "At $t=1$, the speed is $2+3=5$ m/s."
+            "The x-coordinate is $2t+1$, keeping velocity as position."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Sets up the speed integral $\\int_0^2\\sqrt{4t^2+9}\\,dt$.",
+        "criterion": "(a) Gives the y-coordinate $-1+3t$.",
         "scoringNotes": {
           "acceptable": [
-            "Combining the velocity components gives the distance integral $\\int_0^2\\sqrt{4t^2+9}\\,dt$."
+            "Integrating the constant northward velocity gives $3t+C_y$ with $C_y=-1$."
           ],
           "unacceptable": [
-            "Combining the velocity components gives $\\int_0^2\\sqrt{4t^2-9}\\,dt$."
+            "The y-coordinate is $-1+3t^2/2$ because the constant velocity is integrated as a changing one."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Gives the x-coordinate 5 at $t=2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Substitution gives $1+2^2=5$ meters east."
+          ],
+          "unacceptable": [
+            "At two seconds, the x-coordinate is 4 meters."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Gives the y-coordinate 5 at $t=2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Substitution gives $-1+3(2)=5$ meters north."
+          ],
+          "unacceptable": [
+            "At two seconds, the y-coordinate is 6 meters."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds velocity $\\langle2,3\\rangle$ at $t=1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $t=1$, velocity is $\\langle2,3\\rangle$ meters per second."
+          ],
+          "unacceptable": [
+            "At $t=1$, velocity is $\\langle1,3\\rangle$ meters per second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Computes speed $\\sqrt{13}$ meters per second.",
+        "scoringNotes": {
+          "acceptable": [
+            "The speed is the vector norm $\\sqrt{2^2+3^2}=\\sqrt{13}$ m/s."
+          ],
+          "unacceptable": [
+            "The speed is $2+3=5$ m/s."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Sets up $\\int_0^2\\sqrt{4t^2+9}\\,dt$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The distance integral is $\\int_0^2\\sqrt{(2t)^2+3^2}\\,dt$."
+          ],
+          "unacceptable": [
+            "The distance integral is $\\int_0^2\\sqrt{4t^2-9}\\,dt$."
           ]
         }
       },
@@ -433,7 +469,7 @@
             "Integrating speed over time adds the lengths of the small path segments."
           ],
           "unacceptable": [
-            "Integrating velocity magnitude gives the particle’s final position."
+            "Integrating speed over time gives the final position vector."
           ]
         }
       },
@@ -442,10 +478,10 @@
         "criterion": "(d) Distinguishes total distance from displacement magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "The accumulated path length need not equal the straight-line displacement magnitude."
+            "The curved path can be longer than the straight-line displacement between its endpoints."
           ],
           "unacceptable": [
-            "The accumulated path length is always the displacement magnitude."
+            "The distance is the straight-line displacement from the start to the finish."
           ]
         }
       }

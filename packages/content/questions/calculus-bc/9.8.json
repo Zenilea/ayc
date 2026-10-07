@@ -317,7 +317,7 @@
     "id": "calculus-bc-9.8-q10",
     "topicId": "9.8",
     "kind": "frq",
-    "stem": "(a) For the cardioid $r=1+\\cos\\theta$, find the area over $0\\le\\theta\\le2\\pi$. (b) Give an interval that traces the cardioid once. (c) Explain why the polar area formula gives a nonnegative area even at angles where a polar radius is negative.",
+    "stem": "(a) For the cardioid $r=1+\\cos\\theta$, find the area over $0\\le\\theta\\le2\\pi$. (b) Give an interval that traces the cardioid once. (c) Explain why no negative-radius adjustment is needed over this interval.",
     "rubric": [
       {
         "points": 1,
@@ -351,19 +351,19 @@
             "As $\\theta$ runs from 0 to $2\\pi$, the cardioid is traced once."
           ],
           "unacceptable": [
-            "The interval $[0,\\pi]$ traces both halves of the cardioid."
+            "The interval $[0,\\pi]$ traces the entire cardioid, including its lower half."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the formula squares the radius, so a negative radius does not make the area negative.",
+        "criterion": "(c) Notes that $r=1+\\cos\\theta\\ge0$ for every angle, so the full interval has no negative radius.",
         "scoringNotes": {
           "acceptable": [
-            "The area integrand contains $r^2$, which is nonnegative even when the signed radius is negative."
+            "Since $\\cos\\theta\\ge-1$, the radius $1+\\cos\\theta$ never becomes negative."
           ],
           "unacceptable": [
-            "A negative radius makes the swept area negative."
+            "The radius becomes negative whenever $\\cos\\theta<0$."
           ]
         }
       }
