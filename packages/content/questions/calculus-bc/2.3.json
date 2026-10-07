@@ -35,31 +35,31 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab records $20$, $24$, and $26$ units at inputs 2, 3, and 4. Which statement gives the average rate of change from input 2 to input 4?",
+    "stem": "A lab records output $10$, $18$, and $24$ units at inputs 1, 2, and 4. Over which interval is the average rate of change greatest?",
     "options": [
       {
         "key": "A",
-        "text": "The rate is 3 units per input unit, because the total change of 6 is divided by the width of 2.",
-        "rationale": "Correct: The total change is $26-20=6$ over 2 input units, so the average rate is 3."
+        "text": "From 1 to 2, where the average rate is 8 units per input unit",
+        "rationale": "Correct: $(18-10)/(2-1)=8$, which exceeds $(24-18)/(4-2)=3$ and $(24-10)/(4-1)=14/3\\approx4.7$."
       },
       {
         "key": "B",
-        "text": "The rate is 6 units per input unit, because the total change of 6 measures the rate.",
-        "rationale": "Not quite: Six is the total output change; dividing by the 2-unit input change gives an average rate of 3."
+        "text": "From 2 to 4, where the average rate is 3 units per input unit",
+        "rationale": "Not quite: The value $(24-18)/2=3$ is correct, but it is less than the rate of 8 from 1 to 2."
       },
       {
         "key": "C",
-        "text": "The rate is 2 units per input unit, because the later change of 2 measures the whole interval.",
-        "rationale": "Not quite: The later change $26-24=2$ covers only inputs 3 to 4; the full interval gives $(26-20)/2=3$."
+        "text": "From 1 to 4, where the average rate is 14 units per input unit",
+        "rationale": "Not quite: The total change $24-10=14$ was not divided by the 3-unit width; the rate is $14/3\\approx4.7$."
       },
       {
         "key": "D",
-        "text": "The rate is 4 units per input unit, because the earlier change of 4 measures the whole interval.",
-        "rationale": "Not quite: The earlier change $24-20=4$ covers only inputs 2 to 3; the full interval gives $(26-20)/2=3$."
+        "text": "From 1 to 4, where the average rate is about 4.7 units per input unit",
+        "rationale": "Not quite: The value $14/3\\approx4.7$ is correct, but it is less than the rate of 8 from 1 to 2."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -163,27 +163,27 @@
     "id": "calculus-bc-2.3-q06",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. Which value is the forward-difference estimate of $g'(1)$?",
+    "stem": "A sensor's output $g$, in volts, is recorded at time $x$ seconds: $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. Using the readings at $x=0.9$ and $x=1.1$, which is the best estimate of the rate at which the output is changing at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Correct: The forward difference uses $(g(1.1)-g(1))/(1.1-1)=(4.5-4.1)/0.1=4$."
+        "text": "$3.5$ volts per second",
+        "rationale": "Correct: The symmetric difference is $(g(1.1)-g(0.9))/(1.1-0.9)=(4.5-3.8)/0.2=3.5$."
       },
       {
         "key": "B",
-        "text": "$3$",
-        "rationale": "Not quite: This uses the backward pair, $(4.1-3.8)/0.1=3$."
+        "text": "$7$ volts per second",
+        "rationale": "Not quite: This divides the change $4.5-3.8=0.7$ by 0.1 instead of by the 0.2-second width."
       },
       {
         "key": "C",
-        "text": "$3.5$",
-        "rationale": "Not quite: This uses the symmetric pair, $(4.5-3.8)/0.2=3.5$."
+        "text": "$4$ volts per second",
+        "rationale": "Not quite: This uses the readings at 1 and 1.1, giving $(4.5-4.1)/0.1=4$, which skips the reading at 0.9."
       },
       {
         "key": "D",
-        "text": "$0.4$",
-        "rationale": "Not quite: This uses the output change $4.5-4.1=0.4$ without dividing by 0.1."
+        "text": "$0.7$ volts per second",
+        "rationale": "Not quite: This is the output change $4.5-3.8=0.7$ without dividing by the 0.2-second width."
       }
     ],
     "answer": "A",
@@ -268,9 +268,7 @@
           "acceptable": [
             "The concentration rises 5 units from time 1 to time 2, so the backward rate is 5 units per time unit."
           ],
-          "unacceptable": [
-            "Computing $(3-8)/(2-1)$ gives a rate of $-5$."
-          ]
+          "unacceptable": ["Computing $(3-8)/(2-1)$ gives a rate of $-5$."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "From time 2 to time 3 the concentration rises 6 units, giving a forward rate of 6."
           ],
-          "unacceptable": [
-            "The forward rate is 14 units per time unit."
-          ]
+          "unacceptable": ["The forward rate is 14 units per time unit."]
         }
       },
       {
@@ -292,9 +288,7 @@
           "acceptable": [
             "The two secant rates are 5 before time 2 and 6 after it, so their centered estimate is 5.5 and the later secant is steeper."
           ],
-          "unacceptable": [
-            "The symmetric estimate is $(14-3)/(3-2)=11$."
-          ]
+          "unacceptable": ["The symmetric estimate is $(14-3)/(3-2)=11$."]
         }
       },
       {

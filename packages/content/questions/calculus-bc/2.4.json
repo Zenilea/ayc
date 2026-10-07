@@ -195,27 +195,27 @@
     "id": "calculus-bc-2.4-q07",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A technician models a sensor reading by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about the instantaneous rate at the corner of the graph?",
+    "stem": "A technician models a sensor reading by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about $f'(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative at 2 does not exist because the left and right slopes are $-1$ and 1.",
-        "rationale": "Correct: The left and right difference quotients are $-1$ and 1, so there is no single derivative at input 2."
+        "text": "$f'(2)$ does not exist because the left and right difference quotients approach $-1$ and 1.",
+        "rationale": "Correct: The left and right difference quotients approach $-1$ and 1, so there is no single derivative at input 2."
       },
       {
         "key": "B",
-        "text": "The derivative at 2 is 0 because the graph has a minimum there.",
-        "rationale": "Not quite: A local minimum guarantees a zero derivative only where the derivative exists; here the side slopes differ."
+        "text": "$f'(2)=0$ because the left and right difference quotients average to 0 at the minimum.",
+        "rationale": "Not quite: The derivative requires one common limit of the quotients; averaging $-1$ and 1 is not a derivative, since the side slopes differ."
       },
       {
         "key": "C",
-        "text": "The derivative at 2 is 1 because the right-hand branch has slope 1.",
-        "rationale": "Not quite: The right-side slope alone is 1, but the left-side slope is $-1$."
+        "text": "$f'(2)=1$ because the right difference quotients approach 1 and that side decides the slope.",
+        "rationale": "Not quite: The right-side quotients approach 1, but the left-side quotients approach $-1$, so neither side alone decides the derivative."
       },
       {
         "key": "D",
-        "text": "The derivative at 2 does not exist because $f$ is not continuous there.",
-        "rationale": "Not quite: $f$ is continuous at 2, since $f(2)=0$ and $|x-2|\\to0$; the derivative fails to exist because the side slopes differ."
+        "text": "$f'(2)$ does not exist because the difference quotients grow without bound near 2.",
+        "rationale": "Not quite: The quotients are $-1$ on the left and 1 on the right, so they stay bounded; the derivative fails to exist because the side limits differ."
       }
     ],
     "answer": "A",
@@ -292,9 +292,7 @@
           "acceptable": [
             "For a small positive increment $h$, the quotient is $|h|/h=1$, giving the right-hand rate."
           ],
-          "unacceptable": [
-            "For negative increments the quotient is $|h|/h=1$."
-          ]
+          "unacceptable": ["For negative increments the quotient is $|h|/h=1$."]
         }
       },
       {
@@ -304,9 +302,7 @@
           "acceptable": [
             "The side slopes are $-1$ and 1, so there is no single derivative at the corner."
           ],
-          "unacceptable": [
-            "The derivative at the corner is 0."
-          ]
+          "unacceptable": ["The derivative at the corner is 0."]
         }
       }
     ],
@@ -326,9 +322,7 @@
           "acceptable": [
             "The right rule gives $5(2)-5=5$, and the left rule approaches $2^2+1=5$."
           ],
-          "unacceptable": [
-            "The assigned output at 2 is 10."
-          ]
+          "unacceptable": ["The assigned output at 2 is 10."]
         }
       },
       {
@@ -338,9 +332,7 @@
           "acceptable": [
             "For $h<0$, simplifying the quotient gives $4+h$, which approaches 4."
           ],
-          "unacceptable": [
-            "The left-side slope is 5."
-          ]
+          "unacceptable": ["The left-side slope is 5."]
         }
       },
       {
@@ -350,9 +342,7 @@
           "acceptable": [
             "For $h>0$, the linear right rule changes by $5h$, so its quotient is 5."
           ],
-          "unacceptable": [
-            "The right-side slope is 4."
-          ]
+          "unacceptable": ["The right-side slope is 4."]
         }
       },
       {
@@ -362,9 +352,7 @@
           "acceptable": [
             "The pieces meet at 5, but their slopes 4 and 5 differ at the join."
           ],
-          "unacceptable": [
-            "The derivative at the join is 4.5."
-          ]
+          "unacceptable": ["The derivative at the join is 4.5."]
         }
       }
     ],
