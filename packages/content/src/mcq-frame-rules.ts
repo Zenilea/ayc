@@ -4,6 +4,7 @@ import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
 import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
+import { splitMathSegments } from './math-segments';
 import type { Question, Stimulus } from './schema';
 
 type RationaleDocument = { id: string; questionId: string; text: string };
@@ -38,6 +39,55 @@ const PHRASE_FUNCTION_WORDS = new Set([
   'to',
   'with',
 ]);
+
+const COURSE_SUBJECT_FUNCTION_WORDS = new Set([
+  ...PHRASE_FUNCTION_WORDS,
+  'also',
+  'am',
+  'be',
+  'been',
+  'being',
+  'can',
+  'could',
+  'did',
+  'do',
+  'does',
+  'had',
+  'has',
+  'have',
+  'here',
+  'is',
+  'it',
+  'its',
+  'may',
+  'might',
+  'more',
+  'most',
+  'must',
+  'no',
+  'other',
+  'rather',
+  'should',
+  'so',
+  'some',
+  'such',
+  'than',
+  'their',
+  'them',
+  'then',
+  'there',
+  'these',
+  'they',
+  'this',
+  'those',
+  'very',
+  'was',
+  'were',
+  'will',
+  'would',
+]);
+
+const MINIMUM_COURSE_SUBJECT_MENTIONS = 3;
 
 function rationaleDocuments(questions: Question[]): RationaleDocument[] {
   return mcqs(questions).flatMap((question) =>
@@ -329,6 +379,7 @@ function wordWindows(tokens: string[], width: number): string[] {
 function phraseMatches(
   documents: RationaleDocument[],
   subjectWords: Map<string, Set<string>>,
+  courseSubjectWordCounts: Map<string, number>,
 ): Map<string, Set<string>> {
   const matches = new Map<string, Set<string>>();
   const width = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.words;
@@ -337,7 +388,8 @@ function phraseMatches(
       wordWindows(contentWordTokens(document.text), width).filter(
         (phrase) =>
           isReusableRationaleFrame(phrase) &&
-          !namesItemSubject(phrase, document.questionId, subjectWords),
+          !namesItemSubject(phrase, document.questionId, subjectWords) &&
+          !namesCourseSubject(phrase, courseSubjectWordCounts),
       ),
     );
     for (const phrase of phrases) {
@@ -355,15 +407,38 @@ function namesItemSubject(
   questionId: string,
   subjectWords: Map<string, Set<string>>,
 ): boolean {
-  const contentWords = phrase
-    .split(' ')
-    .filter(
-      (word) => isRealContentWord(word, 2) && !PHRASE_FUNCTION_WORDS.has(word),
-    );
+  const contentWords = phraseSubjectWords(phrase);
   const itemWords = subjectWords.get(questionId);
   return (
     contentWords.length > 0 &&
     contentWords.every((word) => itemWords?.has(word) === true)
+  );
+}
+
+function phraseSubjectWords(
+  phrase: string,
+  excludedWords = PHRASE_FUNCTION_WORDS,
+): string[] {
+  return phrase
+    .split(' ')
+    .filter((word) => isRealContentWord(word, 2) && !excludedWords.has(word));
+}
+
+function namesCourseSubject(
+  phrase: string,
+  courseSubjectWordCounts: Map<string, number>,
+): boolean {
+  const contentWords = phraseSubjectWords(
+    phrase,
+    COURSE_SUBJECT_FUNCTION_WORDS,
+  );
+  return (
+    contentWords.length > 0 &&
+    contentWords.every(
+      (word) =>
+        (courseSubjectWordCounts.get(word) ?? 0) >=
+        MINIMUM_COURSE_SUBJECT_MENTIONS,
+    )
   );
 }
 
@@ -392,6 +467,7 @@ function rationalePhraseFindings(
   const rationaleMatches = phraseMatches(
     documents,
     itemSubjectWords(questions, stimuli),
+    courseSubjectWordCounts(questions, stimuli),
   );
   const minimum = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumQuestions;
   return [...rationaleMatches].flatMap(([phrase, rationaleIds]) => {
@@ -431,6 +507,38 @@ function itemSubjectWords(
       return [question.id, new Set(words)];
     }),
   );
+}
+
+function normalizeSubjectText(text: string): string {
+  return splitMathSegments(text)
+    .segments.map((segment) => (segment.kind === 'math' ? ' # ' : segment.text))
+    .join(' ');
+}
+
+function courseSubjectWordCounts(
+  questions: Question[],
+  stimuli: Stimulus[],
+): Map<string, number> {
+  const stimuliById = new Map(
+    stimuli.map((stimulus) => [stimulus.id, stimulus]),
+  );
+  const mentions = new Map<string, number>();
+  for (const question of mcqs(questions)) {
+    const stimulus = question.stimulusId
+      ? stimuliById.get(question.stimulusId)
+      : undefined;
+    const text = [question.stem, stimulus?.title, stimulus?.body]
+      .filter((part): part is string => Boolean(part))
+      .map(normalizeSubjectText)
+      .join(' ');
+    const words = new Set(
+      contentWordTokens(text).filter((word) => isRealContentWord(word, 2)),
+    );
+    for (const word of words) {
+      mentions.set(word, (mentions.get(word) ?? 0) + 1);
+    }
+  }
+  return mentions;
 }
 
 export function checkMcqFrameQuality(
