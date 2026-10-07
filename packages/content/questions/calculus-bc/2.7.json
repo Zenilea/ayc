@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.7-q01",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A rate model is $r(x)=\\sin x+e^x$. Which expression gives the instantaneous rate of change of $r$?",
+    "stem": "A sensor signal is $r(x)=\\sin x+e^x$. Which expression gives the instantaneous rate of change of the signal?",
     "options": [
       {
         "key": "A",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-2.7-q03",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "For the exponential model $E(x)=e^x$, what is its instantaneous rate of change at $x=2$?",
+    "stem": "A response model is $E(x)=e^{2x}$. What is its instantaneous rate of change at $x=1$?",
     "options": [
       {
         "key": "A",
         "text": "$2e^2$",
-        "rationale": "A factor of 2 would result from an exponent such as $2x$, but the model has exponent $x$."
+        "rationale": "Correct: The chain rule gives $E'(x)=2e^{2x}$, so at 1 the rate is $2e^2$."
       },
       {
         "key": "B",
         "text": "$e^2$",
-        "rationale": "The derivative of $e^x$ is $e^x$, so at 2 the rate is $e^2$."
+        "rationale": "Not quite: This differentiates the exponential but omits the factor 2 from the inner function $2x$."
       },
       {
         "key": "C",
-        "text": "$e$",
-        "rationale": "This evaluates the exponential at input 1 rather than at input 2."
+        "text": "$2e$",
+        "rationale": "Not quite: The input is 1, so the exponent is $2(1)=2$, not 1."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "The exponential is increasing at 2, so its rate is not zero."
+        "rationale": "Not quite: The exponential response is increasing, and the chain rule gives a positive rate at 1."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -259,7 +259,7 @@
     "id": "calculus-bc-2.7-q09",
     "topicId": "2.7",
     "kind": "frq",
-    "stem": "Let $f(x)=\\sin x+e^x-\\ln x$ for $x>0$. (a) Find $f'(x)$. (b) Find $f'(1)$. (c) Evaluate and identify $\\lim_{h\\to0}[f(1+h)-f(1)]/h$.",
+    "stem": "Let $f(x)=\\sin x+e^x-\\ln x$ for $x>0$. (a) Find $f'(x)$. (b) Evaluate $f'(1)$. (c) Interpret the sign of this derivative as the local behavior of the function at 1.",
     "rubric": [
       {
         "points": 1,
@@ -287,10 +287,10 @@
       },
       {
         "points": 1,
-        "criterion": "Identifies the quotient limit with $f'(1)$ and gives $\\cos1+e-1$.",
+        "criterion": "Explains that $f'(1)=\\cos1+e-1>0$, so $f$ is increasing locally at 1.",
         "scoringNotes": {
           "acceptable": [
-            "The difference quotient is the derivative at 1, so it approaches $\\cos1+e-1\\approx2.2586$."
+            "The positive slope means nearby outputs rise as the input increases through 1."
           ],
           "unacceptable": [
             "The difference quotient has no finite limit."
@@ -305,11 +305,11 @@
     "id": "calculus-bc-2.7-q10",
     "topicId": "2.7",
     "kind": "frq",
-    "stem": "A differentiable response model satisfies $G(2)=5$ and $G'(2)=-3$. (a) Write the difference-quotient definition of its slope at 2. (b) Evaluate that limit. (c) Could the response be increasing throughout an interval containing 2? Explain using nearby secant slopes.",
+    "stem": "A differentiable response satisfies $G(2)=5$ and $G'(2)=-3$. Could it be increasing throughout an interval containing 2? Explain using forward secant slopes for small positive $h$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $G'(2)=\\lim_{h\\to0}\\frac{G(2+h)-G(2)}{h}$.",
+        "criterion": "Writes the forward quotient $[G(2+h)-G(2)]/h$ whose limit is $G'(2)=-3$.",
         "scoringNotes": {
           "acceptable": [
             "At input 2 the derivative definition uses $[G(2+h)-G(2)]/h$ as $h$ tends to zero."
@@ -321,7 +321,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the limit as $-3$.",
+        "criterion": "States that these forward secant slopes approach $-3$.",
         "scoringNotes": {
           "acceptable": [
             "Since $G'(2)=-3$, the difference quotient tends to $-3$."

@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.4-q01",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "For the graph $y=|x-2|+1$, what is the slope behavior at its minimum?",
+    "stem": "A ramp profile is $y=|x-2|+1$. What do the left- and right-hand slopes show at its lowest point?",
     "options": [
       {
         "key": "A",
@@ -50,12 +50,12 @@
       {
         "key": "C",
         "text": "Both branch slopes are zero, so the function has derivative zero there.",
-        "rationale": "Not quite: Meeting values do not force a horizontal tangent."
+        "rationale": "Not quite: The branch slopes are 2 and 1, not zero; equal function values do not force a horizontal tangent."
       },
       {
         "key": "D",
         "text": "The left branch slope is 2 and the right branch slope is 1; no derivative exists.",
-        "rationale": "Correct: $g(1)=5$ and both pieces meet at 5; difference quotients from the left and right give slopes 2 and 1, so $g\\prime(1)$ fails."
+        "rationale": "Correct: The left branch has slope 2 and the right branch slope 1, so the one-sided derivatives differ."
       }
     ],
     "answer": "D",
@@ -81,12 +81,12 @@
       },
       {
         "key": "C",
-        "text": "The left quotient tends to 0, whereas the right quotient tends to -3; they do not agree.",
+        "text": "The left quotient tends to $0$, and the right quotient tends to $-3$; they differ.",
         "rationale": "The right rule gives $3h/h=3$ for positive $h$, not $-3$."
       },
       {
         "key": "D",
-        "text": "From the left the quotient tends to 0; from the right it tends to 3, so differentiability fails.",
+        "text": "The left quotient tends to $0$, and the right quotient tends to $3$; they differ.",
         "rationale": "Correct: $u(0)=0$; for negative increments the quotient is $h^2/h=h\\to0$, while for positive increments it is $3h/h=3$."
       }
     ],
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.4-q05",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A function agrees with $R(x)=x+2$ for $x\\ne3$, but its assigned value is $R(3)=9$. What do the one-sided limits of its derivative difference quotient at 3 show?",
+    "stem": "A rule is $R(x)=x+2$ for $x\\ne3$ and $R(3)=9$. What do the one-sided difference quotients at 3 imply about differentiability?",
     "options": [
       {
         "key": "A",
@@ -140,12 +140,12 @@
       },
       {
         "key": "B",
-        "text": "The left quotient diverges to $+\\infty$ and the right to $-\\infty$.",
+        "text": "The left quotient tends to $-\\infty$ and the right quotient tends to $+\\infty$.",
         "rationale": "Correct: $[R(3+h)-R(3)]/h=[(5+h)-9]/h=1-4/h$; left $h<0$ gives $+\\infty$, right $h>0$ gives $-\\infty$."
       },
       {
         "key": "C",
-        "text": "The left quotient diverges to $-\\infty$ and the right to $+\\infty$.",
+        "text": "The left quotient tends to $+\\infty$ and the right quotient tends to $-\\infty$.",
         "rationale": "Not quite: This reverses the sign of $-4/h$ on each side."
       },
       {
@@ -154,7 +154,7 @@
         "rationale": "Not quite: An isolated value mismatch does not create a horizontal tangent."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "The function is discontinuous at 0, so the derivative does not exist.",
-        "rationale": "The absolute-value function is continuous at 0; its derivative fails because the one-sided slopes differ."
+        "text": "The derivative at 0 does not exist because the one-sided slopes differ.",
+        "rationale": "Not quite: $|x|$ is continuous at 0, but its left slope is $-1$ and its right slope is 1."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-2.4-q09",
     "topicId": "2.4",
     "kind": "frq",
-    "stem": "Let $f(x)=|x+1|+2$ near $x=-1$. Check continuity at the point, compute the left and right difference-quotient limits, and decide whether $f\\prime(-1)$ exists.",
+    "stem": "Let $f(x)=|x+1|+2$ near $x=-1$. Check continuity at the point, compute the left and right difference-quotient limits, and decide whether $f'(-1)$ exists.",
     "rubric": [
       {
         "points": 1,
@@ -275,13 +275,13 @@
       },
       {
         "points": 1,
-        "criterion": "Forms $[f(-1+h)-f(-1)]/h=|h|/h$ for nonzero $h$.",
+        "criterion": "Finds the left difference quotient limit as $f'_-(-1)=-1$ and the right limit as $f'_+(-1)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "For a nonzero increment, $f(-1+h)=|h|+2$, so the quotient reduces to $|h|/h$."
+            "From the left the graph falls with slope $-1$; from the right it rises with slope 1."
           ],
           "unacceptable": [
-            "$[f(-1+h)-f(-1)]/h=|h|/h=1$ for every nonzero $h$."
+            "Substitution into the height formula gives 0, so both slopes are zero."
           ]
         }
       },
@@ -299,7 +299,7 @@
       },
       {
         "points": 1,
-        "criterion": "Concludes $f\\prime(-1)$ does not exist because the one-sided slopes differ.",
+        "criterion": "Concludes $f'(-1)$ does not exist because the one-sided slopes differ.",
         "scoringNotes": {
           "acceptable": [
             "The two one-sided slopes disagree, so there is no single derivative at the corner."
@@ -336,10 +336,10 @@
         "criterion": "Uses the left difference quotient to get slope $2(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "For $x<2$, the quotient from the left approaches the slope 4 at the join."
+            "The left branch has slope 4 and the right branch has slope 5, so their tangent directions do not match."
           ],
           "unacceptable": [
-            "The left slope is 5 because the right-hand formula is used on both sides."
+            "The one-sided slopes differ, so the derivative does not exist."
           ]
         }
       },
@@ -357,7 +357,7 @@
       },
       {
         "points": 1,
-        "criterion": "Concludes $g\\prime(2)$ does not exist because 4 and 5 differ, despite continuity.",
+        "criterion": "Concludes $g'(2)$ does not exist because 4 and 5 differ, despite continuity.",
         "scoringNotes": {
           "acceptable": [
             "Although both pieces meet at 5, their slopes 4 and 5 differ, so no two-sided derivative exists."

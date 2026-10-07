@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.6-q01",
     "topicId": "2.6",
     "kind": "mcq",
-    "stem": "A position model is $f(x)=4x^3-2x+9$. Which expression gives its rate of change at a general input?",
+    "stem": "A position function is $f(x)=4x^3-2x+9$. What is the instantaneous rate of position change as a function of $x$?",
     "options": [
       {
         "key": "A",
@@ -77,12 +77,12 @@
       {
         "key": "B",
         "text": "$15x^2-10x+4$",
-        "rationale": "Not quite: The derivative of $-2x^2$ is $-4x$ before multiplication by 5."
+        "rationale": "Not quite: Differentiating $-10x^2$ gives $-20x$, not $-10x$; the full derivative is $15x^2-20x+4$."
       },
       {
         "key": "C",
         "text": "$15x^2-20x+8$",
-        "rationale": "This differentiates the separate term $4x$ as $8$ by using an exponent of 2 instead of 1."
+        "rationale": "Not quite: Differentiating $-10x^2$ gives $-20x$; differentiating the separate term $4x$ gives 4, not 8."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-2.6-q05",
     "topicId": "2.6",
     "kind": "mcq",
-    "stem": "A cost model is $h(x)=3x^4-7x^2+5x$. What is its marginal rate at $x=-1$?",
+    "stem": "A signed displacement model is $h(x)=3x^4-7x^2+5x$. What is its rate of change at the input $x=-1$?",
     "options": [
       {
         "key": "A",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-2.6-q08",
     "topicId": "2.6",
     "kind": "mcq",
-    "stem": "For $u(x)=x^5-3x^3+2x$, which set lists the zeros of $u'$?",
+    "stem": "How many real inputs make the derivative $u'(x)=5x^4-9x^2+2$ equal zero?",
     "options": [
       {
         "key": "A",
-        "text": "The zeros are $0$ and $\\pm1$.",
-        "rationale": "The equation in $z=x^2$ has roots $(9\\pm\\sqrt{41})/10$, not 0 and 1."
+        "text": "There are 0 such inputs.",
+        "rationale": "Not quite: The derivative polynomial has positive roots in $x^2$, so it has real zeros."
       },
       {
         "key": "B",
-        "text": "The zeros are $\\pm\\sqrt{(9+\\sqrt{41})/10}$ and $\\pm\\sqrt{(9-\\sqrt{41})/10}$.",
-        "rationale": "Setting $z=x^2$ in $5x^4-9x^2+2=0$ gives both positive roots $(9\\pm\\sqrt{41})/10$, each yielding two real $x$ values."
+        "text": "There are 2 such inputs.",
+        "rationale": "Not quite: Each positive root in $x^2$ produces both a positive and a negative input."
       },
       {
         "key": "C",
-        "text": "The zeros are $\\pm\\sqrt{(9+\\sqrt{41})/10}$ only.",
-        "rationale": "The smaller positive root $(9-\\sqrt{41})/10$ also yields real values of $x$."
+        "text": "There are 4 such inputs.",
+        "rationale": "Correct: Solving the quadratic in $x^2$ gives two positive values, each with two square roots, for four real inputs."
       },
       {
         "key": "D",
-        "text": "The zeros are $\\pm\\sqrt{(9-\\sqrt{41})/10}$ only.",
-        "rationale": "The larger positive root $(9+\\sqrt{41})/10$ also yields real values of $x$."
+        "text": "There are 6 such inputs.",
+        "rationale": "Not quite: The quadratic in $x^2$ has only two roots, each producing two real inputs."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,7 +259,7 @@
     "id": "calculus-bc-2.6-q09",
     "topicId": "2.6",
     "kind": "frq",
-    "stem": "A cost model is $A(x)=2x^4-3x^2+5x-1$. (a) Find its marginal-cost function. (b) Evaluate the marginal cost at $x=1$. (c) Explain the effect of the fixed $-1$ term on marginal cost.",
+    "stem": "A cost model is $A(x)=2x^4-3x^2+5x-1$, where $x$ is production level. (a) Find the marginal-cost function. (b) Evaluate marginal cost at $x=1$. (c) Explain why the fixed term $-1$ changes the cost level but not marginal cost.",
     "rubric": [
       {
         "points": 1,
@@ -290,7 +290,7 @@
         "criterion": "(c) States that the constant $-1$ differentiates to 0 and contributes no derivative term.",
         "scoringNotes": {
           "acceptable": [
-            "A fixed vertical shift has zero slope, so the $-1$ changes heights but contributes nothing to $A'(x)$."
+            "The fixed charge shifts every cost by the same amount, so it does not change how cost varies with production."
           ],
           "unacceptable": [
             "The constant $-1$ contributes a derivative term of $-1$, giving $A'(x)=8x^3-6x+4$."
@@ -305,7 +305,7 @@
     "id": "calculus-bc-2.6-q10",
     "topicId": "2.6",
     "kind": "frq",
-    "stem": "A calibration model is $C(t)=\\frac34(8t^3-4t^2+12)$, with $C$ in units and $t$ in seconds. (a) Find the rate function $C'(t)$. (b) Evaluate it at one second. (c) Interpret the sign and units of the rate.",
+    "stem": "A calibration model is $C(t)=\\frac34(8t^3-4t^2+12)$ units, with time $t$ in seconds. (a) Find $C'(t)$. (b) Evaluate $C'(1)$. (c) State whether the reading rises or falls at one second. (d) Give the rate units.",
     "rubric": [
       {
         "points": 1,
@@ -333,13 +333,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Interprets 12 units per second as the instantaneous rate of change at $t=1$ second.",
+        "criterion": "States that the reading is increasing at $t=1$ because $C'(1)=12>0$.",
         "scoringNotes": {
           "acceptable": [
-            "Near $t=1$ the reading rises by about 12 units for each added second."
+            "Since 12 is positive, the model predicts the reading is rising at one second."
           ],
           "unacceptable": [
             "The reading itself is 12 units at one second, rather than changing at 12 units per second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Gives rate units of units per second.",
+        "scoringNotes": {
+          "acceptable": [
+            "A change in units divided by a change in seconds is measured in units per second."
+          ],
+          "unacceptable": [
+            "The rate is measured in seconds per unit."
           ]
         }
       }

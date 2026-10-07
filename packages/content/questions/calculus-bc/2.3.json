@@ -3,7 +3,7 @@
     "id": "calculus-bc-2.3-q01",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table gives $f(1)=4$ and $f(3)=8$. What is the symmetric secant estimate for $f'(2)$?",
+    "stem": "A table of a sensor response gives $f(1)=4$ and $f(3)=8$. What symmetric secant estimate does the table give for the instantaneous rate at $x=2$?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "3",
-        "rationale": "This adds 1 to the correct quotient without a corresponding change in either output or interval width."
+        "rationale": "Not quite: This adds 1 to the correct quotient 2 without changing either table reading or the interval width."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab records a quantity of 20 units at $x=2$ and 26 units at $x=4$. What secant slope estimates the rate of change over this interval?",
+    "stem": "A lab quantity rises from 20 units at input 2 to 26 units at input 4. What average rate does the secant line predict over this interval?",
     "options": [
       {
         "key": "A",
-        "text": "-3",
-        "rationale": "The output increases, so a negative slope reverses the measured change."
+        "text": "-$3$ units per input unit",
+        "rationale": "Not quite: The output increased, so its secant slope is positive."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "This reports the two-unit input change instead of dividing the six-unit output change by it."
+        "text": "$2$ units per input unit",
+        "rationale": "Not quite: This uses only the input change 2 and omits the output change 6."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "The secant slope is $(26-20)/(4-2)=6/2=3$ units per input unit."
+        "text": "$3$ units per input unit",
+        "rationale": "Correct: $(26-20)/(4-2)=6/2=3$ units per input unit."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "This adds 2 to the slope even though the quotient uses only the measured change and input interval."
+        "text": "$5$ units per input unit",
+        "rationale": "Not quite: This adds the output and input changes, rather than dividing them."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-2.3-q03",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A table gives $f(4)=7$ and $f(4.1)=7.6$. What is the forward secant slope from $x=4$ to $x=4.1$?",
+    "stem": "A measurement table gives $f(4)=7$ and $f(4.1)=7.6$. What forward secant slope estimates the local rate near 4?",
     "options": [
       {
         "key": "A",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "-6",
-        "rationale": "Not quite: The output increases, so the forward slope is positive."
+        "rationale": "Not quite: The output increases from 7 to 7.6 as the input increases, so the slope is positive."
       }
     ],
     "answer": "A",
@@ -99,22 +99,22 @@
     "id": "calculus-bc-2.3-q04",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A tangent line rises 3 units while moving 2 units to the right near $x=2$. What slope does this give for $f'(2)$?",
+    "stem": "Near $x=2$, a tangent model rises 3 units for each 2-unit increase in input. What derivative does this give?",
     "options": [
       {
         "key": "A",
         "text": "$\\frac{2}{3}$",
-        "rationale": "Not quite: 2/3 reverses rise and run."
+        "rationale": "Not quite: This reverses rise and run; the stated slope is $3/2$, not $2/3$."
       },
       {
         "key": "B",
-        "text": "5",
-        "rationale": "Not quite: 5 adds instead of taking their ratio."
+        "text": "$\\frac{5}{2}$",
+        "rationale": "Not quite: This adds the rise and run, then divides by the run: $(3+2)/2=5/2$."
       },
       {
         "key": "C",
         "text": "$-\\frac{3}{2}$",
-        "rationale": "Not quite: Both rise and run are positive, so the slope is positive."
+        "rationale": "Not quite: The input increases to the right and the tangent rises, so its slope is positive."
       },
       {
         "key": "D",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$-\\frac{5}{2}$",
-        "rationale": "Correct: The tangent slope is $(1-6)/(4-2)=-5/2$, which estimates $f\\prime(2)$."
+        "rationale": "Correct: The slope through $(2,6)$ and $(4,1)$ is $(1-6)/(4-2)=-5/2$, so $f'(2)=-5/2$."
       }
     ],
     "answer": "D",
@@ -281,13 +281,13 @@
             "The forward secant rises $14-8=6$ over one input unit, giving slope 6."
           ],
           "unacceptable": [
-            "The forward estimate is $7/3$."
+            "The forward estimate is 7, using the output at input 3 divided by the input change."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Averages the backward and forward slopes to get $5.5$ and identifies it as an estimate from finite secants.",
+        "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and explains it is an estimate because finite secants use distinct inputs.",
         "scoringNotes": {
           "acceptable": [
             "The centered estimate is $(5+6)/2=5.5$; finite secants on either side approximate the local rate but do not determine it exactly."
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that the centered estimate 8 lies between distinct left and right secant rates 4 and 12, so it approximates the local slope.",
+        "criterion": "Explains that different left and right secant slopes suggest the local slope may vary, while finite secants do not determine the exact derivative.",
         "scoringNotes": {
           "acceptable": [
             "The two secants have slopes 4 and 12, so the symmetric value 8 is an estimate between distinct nearby rates."
           ],
           "unacceptable": [
-            "The exact derivative is $f'(3)=10$ because the symmetric estimate is not exact."
+            "The exact derivative is 10 because the center input is 3."
           ]
         }
       }
@@ -384,7 +384,7 @@
     "id": "calculus-bc-2.3-q14",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A calibration table has nearby readings around $x=0.6$. What is the centered estimate of the local response rate?",
+    "stem": "A river-level transducer records the readings shown in its calibration table near input 0.6. What centered difference estimate gives the local response rate?",
     "options": [
       {
         "key": "A",
@@ -404,7 +404,7 @@
       {
         "key": "D",
         "text": "-0.470",
-        "rationale": "This is the backward quotient from the different pair of readings $4.300$ at 0.5 and $4.347$ at 0.4: $(4.300-4.347)/(0.5-0.4)=-0.470$."
+        "rationale": "Not quite: This uses the reading at 0.50 as if it were at 0.40; the table has no 0.40 reading."
       }
     ],
     "answer": "A",
