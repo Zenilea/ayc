@@ -80,6 +80,7 @@ const qualityRuleNames: ContentQualityRule[] = [
   'slot-intent',
   'string-whitespace',
   'math-lost-backslash',
+  'math-delimiters',
   'grab-bag-stimulus',
   'duplicate-rationale-in-item',
   'math-markup',

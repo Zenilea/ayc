@@ -65,6 +65,7 @@ export const CONTENT_QUALITY_THRESHOLDS = {
   mathLostBackslash: {
     minimumLetterRunLength: 2,
   },
+  mathDelimiters: { currencyAmountPattern: /^\s*\d/u },
   grabBagStimulus: { minimumRows: 3, minimumWordsPerDescription: 6 },
   nearDuplicateOption: { minimumJaccard: 0.6, minimumWords: 4 },
   duplicateRationaleInItem: {},
@@ -115,6 +116,7 @@ export type ContentQualityRule =
   | 'slot-intent'
   | 'string-whitespace'
   | 'math-lost-backslash'
+  | 'math-delimiters'
   | 'grab-bag-stimulus'
   | 'near-duplicate-option'
   | 'duplicate-rationale-in-item'
