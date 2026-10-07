@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -399,34 +400,29 @@ test('the course page reports real progress instead of a hardcoded zero', async 
   page,
 }) => {
   const courseUrl = '/c/psychology';
-  // Other specs share this database and answer in Psychology too, so compare the
-  // count before and after rather than assuming the course starts untouched.
+  const firstMcq = (await bank('4.1')).find((item) => item.kind === 'mcq')!;
+  const answerKey = firstMcq.answer!;
+  await page.context().setExtraHTTPHeaders({
+    'x-ayc-dev-user': `practice-progress-${randomUUID()}@e2e.test`,
+  });
   await gotoReady(page, courseUrl);
-  const before = await page
-    .getByText(/topics started|Start anywhere/)
-    .first()
-    .textContent();
+  await expect(page.getByText('Start anywhere')).toBeVisible();
 
   await openPractice(page, '4.1');
   await saveAfter(page, () =>
     page
       .locator('article')
       .first()
-      .locator('input[type="radio"][value="A"]')
+      .locator(`input[type="radio"][value="${answerKey}"]`)
       .check(),
   );
   await gotoReady(page, courseUrl);
 
-  await expect(
-    page.getByText(/[1-9][0-9]* of 35 topics started/),
-  ).toBeVisible();
-  await expect(page.getByText(/[1-9][0-9]*% mastery/)).toBeVisible();
-  expect(
-    await page
-      .getByText(/topics started|Start anywhere/)
-      .first()
-      .textContent(),
-  ).not.toBe(before);
+  await expect(page.getByText('1 of 35 topics started')).toBeVisible();
+
+  await gotoReady(page, '/c/psychology/u/4');
+  const topic = page.locator('a[href="/c/psychology/u/4/t/4.1"]');
+  await expect(topic).toContainText(/[1-9][0-9]*% mastery/);
 });
 
 test('the learning overview lists started courses and keeps the rest reachable', async ({

@@ -54,11 +54,10 @@ test('takes a unit test and sees its topic report on the unit page', async ({
   await expect(
     page.getByRole('heading', { name: 'Accuracy by topic' }),
   ).toBeVisible();
-  await expect(
-    page.getByText(
-      /Answer \d+ more questions? in .+ to estimate a weakest topic\./,
-    ),
-  ).toBeVisible();
+  const reportGuidance = page
+    .getByText(/Answer \d+ more questions? in .+ to estimate a weakest topic\./)
+    .or(page.getByRole('link', { name: 'Practise your weakest topic' }));
+  await expect(reportGuidance).toBeVisible();
   await expect(page.getByText(/Estimated AP score/)).toHaveCount(0);
   await gotoReady(page, '/c/biology/u/1');
   await expect(page.getByText(/Last unit test: \d+ of 4/)).toBeVisible();

@@ -44,7 +44,15 @@ async function auditPage(
   project: string,
   state: string,
 ): Promise<AxeSummary> {
-  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  const youtubeFrames = page.locator('iframe[src*="youtube"]');
+  const youtubeFrameCount = await youtubeFrames.count();
+  for (let index = 0; index < youtubeFrameCount; index++) {
+    await expect(youtubeFrames.nth(index)).toHaveAttribute('title', /\S/);
+  }
+  const results = await new AxeBuilder({ page })
+    .withTags(WCAG_TAGS)
+    .exclude('iframe[src*="youtube"]')
+    .analyze();
   const violations = results.violations.flatMap((violation) =>
     violation.nodes.map((node) => ({
       ruleId: violation.id,

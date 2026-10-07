@@ -21,13 +21,29 @@ function flag(body: unknown) {
   });
 }
 
-const valid = {
-  course: 'psychology',
-  topicId: '1.1',
-  questionId: 'psychology-1.1-q01',
-  answer: 'A',
-  correct: true,
-};
+const questionId = 'psychology-1.1-q01';
+
+async function mcq(questionId: string) {
+  const question = (await getQuestions('psychology', '1.1')).find(
+    (item) => item.id === questionId,
+  );
+  if (question?.kind !== 'mcq') {
+    throw new Error(`Expected ${questionId} to be an MCQ`);
+  }
+  return question;
+}
+
+async function valid(overrides: Record<string, unknown> = {}) {
+  const question = await mcq(questionId);
+  return {
+    course: 'psychology',
+    topicId: '1.1',
+    questionId,
+    answer: question.answer,
+    correct: true,
+    ...overrides,
+  };
+}
 
 function rawPost(body: string) {
   return new NextRequest('http://127.0.0.1:8790/api/attempts', {
@@ -49,7 +65,8 @@ afterEach(async () => {
 
 describe('POST /api/attempts', () => {
   it('records an answer and reports progress', async () => {
-    const response = await POST(post(valid));
+    const question = await mcq(questionId);
+    const response = await POST(post(await valid()));
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({
       ok: true,
@@ -65,53 +82,47 @@ describe('POST /api/attempts', () => {
       questionId: 'psychology-1.1-q01',
       correct: true,
     });
-    expect(stored[0]!.answer).toMatchObject({ value: 'A' });
+    expect(stored[0]!.answer).toMatchObject({ value: question.answer });
   });
 
   it('returns the reveal for a multiple-choice answer: verdict, key and rationales', async () => {
-    const question = (await getQuestions('psychology', '1.1')).find(
-      (item) => item.id === valid.questionId,
-    );
-    const expectedRationale =
-      question?.kind === 'mcq'
-        ? question.options.find((option) => option.key === 'A')?.rationale
-        : undefined;
-    expect(expectedRationale).toBeTypeOf('string');
+    const question = await mcq(questionId);
+    const key = question.answer;
+    const wrongKey = question.options.find((option) => option.key !== key)!.key;
+    const expectedRationale = question.options.find(
+      (option) => option.key === key,
+    )!.rationale;
 
-    const wrong = await (await POST(post({ ...valid, answer: 'C' }))).json();
+    const wrong = await (
+      await POST(post(await valid({ answer: wrongKey })))
+    ).json();
     expect(wrong.correct).toBe(false);
     expect(wrong.reveal).toMatchObject({
       kind: 'mcq',
       correct: false,
-      answer: 'A',
+      answer: key,
     });
-    expect(Object.keys(wrong.reveal.rationales).sort()).toEqual([
-      'A',
-      'B',
-      'C',
-      'D',
-    ]);
-    expect(wrong.reveal.rationales.A).toBe(expectedRationale);
+    expect(Object.keys(wrong.reveal.rationales).sort()).toEqual(
+      question.options.map((option) => option.key).sort(),
+    );
+    expect(wrong.reveal.rationales[key]).toBe(expectedRationale);
 
-    const right = await (
-      await POST(
-        post({ ...valid, questionId: 'psychology-1.1-q01', answer: 'A' }),
-      )
-    ).json();
+    const right = await (await POST(post(await valid({ answer: key })))).json();
     expect(right.reveal).toMatchObject({
       kind: 'mcq',
       correct: true,
-      answer: 'A',
+      answer: key,
     });
   });
 
   it('returns the rubric for a free-response answer', async () => {
     const response = await POST(
-      post({
-        ...valid,
-        questionId: 'psychology-1.1-q09',
-        answer: 'My working',
-      }),
+      post(
+        await valid({
+          questionId: 'psychology-1.1-q09',
+          answer: 'My working',
+        }),
+      ),
     );
     expect(response.status).toBe(201);
     const body = await response.json();
@@ -126,13 +137,19 @@ describe('POST /api/attempts', () => {
   });
 
   it('does not reveal anything for a rejected answer', async () => {
-    const response = await POST(post({ ...valid, answer: 'Z' }));
+    const response = await POST(post(await valid({ answer: 'Z' })));
     expect(response.status).toBe(400);
     expect(JSON.stringify(await response.json())).not.toContain('rationale');
   });
 
   it('computes MCQ correctness from the bank and ignores the client flag', async () => {
-    const response = await POST(post({ ...valid, answer: 'C', correct: true }));
+    const question = await mcq(questionId);
+    const wrongKey = question.options.find(
+      (option) => option.key !== question.answer,
+    )!.key;
+    const response = await POST(
+      post(await valid({ answer: wrongKey, correct: true })),
+    );
     expect(response.status).toBe(201);
     const [stored] = await (await getDb()).select().from(schema.attempts);
     expect(stored!.correct).toBe(false);
@@ -140,12 +157,13 @@ describe('POST /api/attempts', () => {
 
   it('keeps a free-text answer with no correctness claim', async () => {
     const response = await POST(
-      post({
-        ...valid,
-        questionId: 'psychology-1.1-q09',
-        answer: 'My working is ...',
-        correct: undefined,
-      }),
+      post(
+        await valid({
+          questionId: 'psychology-1.1-q09',
+          answer: 'My working is ...',
+          correct: undefined,
+        }),
+      ),
     );
     expect(response.status).toBe(201);
     const db = await getDb();
@@ -154,28 +172,42 @@ describe('POST /api/attempts', () => {
   });
 
   it('masters a topic only after enough correct answers', async () => {
-    for (const [questionId, answer] of [
-      ['q01', 'A'],
-      ['q02', 'D'],
-      ['q03', 'C'],
-    ] as const) {
+    const questions = await getQuestions('psychology', '1.1');
+    for (const suffix of ['q01', 'q02', 'q03']) {
+      const question = questions.find(
+        (item) => item.id === `psychology-1.1-${suffix}`,
+      );
+      if (question?.kind !== 'mcq') {
+        throw new Error(`Expected psychology-1.1-${suffix} to be an MCQ`);
+      }
       await POST(
-        post({ ...valid, questionId: `psychology-1.1-${questionId}`, answer }),
+        post(await valid({ questionId: question.id, answer: question.answer })),
       );
     }
-    const fourth = await POST(
-      post({ ...valid, questionId: 'psychology-1.1-q04', answer: 'B' }),
+    const fourthQuestion = questions.find(
+      (item) => item.id === 'psychology-1.1-q04',
     );
-    expect(await fourth.json()).toMatchObject({ status: 'mastered' });
+    if (fourthQuestion?.kind !== 'mcq') {
+      throw new Error('Expected psychology-1.1-q04 to be an MCQ');
+    }
+    const fourthResponse = await POST(
+      post(
+        await valid({
+          questionId: fourthQuestion.id,
+          answer: fourthQuestion.answer,
+        }),
+      ),
+    );
+    expect(await fourthResponse.json()).toMatchObject({ status: 'mastered' });
   });
 
   it('rejects a malformed body rather than storing it', async () => {
     for (const body of [
-      { ...valid, course: 42 },
-      { ...valid, topicId: '1' },
-      { ...valid, topicId: 'one.one' },
-      { ...valid, questionId: '' },
-      { ...valid, answer: 42 },
+      { ...(await valid()), course: 42 },
+      { ...(await valid()), topicId: '1' },
+      { ...(await valid()), topicId: 'one.one' },
+      { ...(await valid()), questionId: '' },
+      { ...(await valid()), answer: 42 },
     ]) {
       const response = await POST(post(body));
       expect(response.status, JSON.stringify(body).slice(0, 60)).toBe(400);
@@ -189,7 +221,7 @@ describe('POST /api/attempts', () => {
       rawPost('{'),
       rawPost(''),
       rawPost('null'),
-      post({ ...valid, answer: 'Z' }),
+      post(await valid({ answer: 'Z' })),
     ]) {
       expect((await POST(request)).status).toBe(400);
     }
@@ -197,13 +229,14 @@ describe('POST /api/attempts', () => {
 
   it('returns 404 for syntactically valid unknown content ids', async () => {
     expect(
-      (await POST(post({ ...valid, questionId: 'psychology-1.1-q99' }))).status,
+      (await POST(post(await valid({ questionId: 'psychology-1.1-q99' }))))
+        .status,
     ).toBe(404);
     expect(
       (
         await POST(
           post({
-            ...valid,
+            ...(await valid()),
             course: 'unknown-course',
             questionId: 'unknown-course-1.1-q01',
           }),
@@ -213,14 +246,18 @@ describe('POST /api/attempts', () => {
     expect(
       (
         await POST(
-          post({ ...valid, topicId: '9.9', questionId: 'psychology-9.9-q01' }),
+          post(
+            await valid({ topicId: '9.9', questionId: 'psychology-9.9-q01' }),
+          ),
         )
       ).status,
     ).toBe(404);
   });
 
   it('rejects an oversized answer with 413 rather than storing it', async () => {
-    const response = await POST(post({ ...valid, answer: 'x'.repeat(20_001) }));
+    const response = await POST(
+      post(await valid({ answer: 'x'.repeat(20_001) })),
+    );
     expect(response.status).toBe(413);
     const db = await getDb();
     expect(await db.select().from(schema.attempts)).toEqual([]);
@@ -229,7 +266,7 @@ describe('POST /api/attempts', () => {
   it('refuses a request from a different Tailscale identity', async () => {
     process.env.AUTH_MODE = 'tailscale';
     process.env.AYC_OWNER_EMAIL = 'owner@local';
-    const response = await POST(post(valid));
+    const response = await POST(post(await valid()));
     expect(response.status).toBe(403);
     delete process.env.AYC_OWNER_EMAIL;
   });

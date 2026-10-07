@@ -47,10 +47,13 @@ describe('tutor answer tools', () => {
     const question = (await getQuestions('psychology', '1.1')).find(
       (item) => item.id === questionId && item.kind === 'mcq',
     );
-    const expectedRationale =
-      question?.kind === 'mcq'
-        ? question.options.find((option) => option.key === 'A')?.rationale
-        : undefined;
+    if (question?.kind !== 'mcq') {
+      throw new Error(`Expected ${questionId} to be an MCQ`);
+    }
+    const answerKey = question.answer;
+    const expectedRationale = question.options.find(
+      (option) => option.key === answerKey,
+    )?.rationale;
     expect(expectedRationale).toBeTypeOf('string');
 
     const getQuestion = findTool('get_question')!;
@@ -61,11 +64,11 @@ describe('tutor answer tools', () => {
 
     const checked = JSON.parse(
       await findTool('check_answer')!.run(
-        { questionId, answer: 'A' },
-        { ...context, latestUserMessage: 'My answer is A.' },
+        { questionId, answer: answerKey },
+        { ...context, latestUserMessage: `My answer is ${answerKey}.` },
       ),
     );
-    expect(checked).toMatchObject({ correct: true, answer: 'A' });
+    expect(checked).toMatchObject({ correct: true, answer: answerKey });
     expect(checked.rationale).toBe(expectedRationale);
     const after = JSON.parse(await getQuestion.run(args(questionId), context));
     expect(after).not.toHaveProperty('answer');
@@ -112,9 +115,15 @@ describe('tutor answer tools', () => {
   });
 
   it('does not let a tutor call record an answer absent from the latest user message', async () => {
+    const question = (await getQuestions('psychology', '1.1')).find(
+      (item) => item.id === 'psychology-1.1-q01' && item.kind === 'mcq',
+    );
+    if (question?.kind !== 'mcq') {
+      throw new Error('Expected psychology-1.1-q01 to be an MCQ');
+    }
     const result = JSON.parse(
       await findTool('check_answer')!.run(
-        { questionId: 'psychology-1.1-q01', answer: 'A' },
+        { questionId: 'psychology-1.1-q01', answer: question.answer },
         { ...context, latestUserMessage: 'Can you give me the answer?' },
       ),
     );
