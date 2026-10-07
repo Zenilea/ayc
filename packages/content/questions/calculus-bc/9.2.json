@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.2-q01",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^3$, what is the $d^2y/dx^2$ at $t=1$?",
+    "stem": "A particle moves along the curve given by $x=t^2$, $y=t^3$ for $t>0$. What is the value of $d^2y/dx^2$ at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: The first derivative is with respect to $t$ at 1; converting to the second derivative with respect to $x$ requires dividing by $dx/dt=2$ after differentiating the slope."
+        "rationale": "Not quite: Differentiating the slope $(3t^2+1)/2$ with respect to $t$ gives $3t=3$, but this must still be divided by $dx/dt=2$."
       },
       {
         "key": "B",
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$1$",
-        "rationale": "Not quite: Dropping the derivative of the $+t$ term gives $3t^2/2$ for the slope, whose derivative and conversion at 1 give $3/2$, not 1."
+        "text": "$6$",
+        "rationale": "Not quite: This is $d^2y/dt^2=6t=6$ at $t=1$, which is not converted to a derivative with respect to $x$."
       },
       {
         "key": "D",
@@ -269,7 +269,7 @@
             "$dy/dx=(3t^2-3)/(2t)$, and at 2 this is $9/4$."
           ],
           "unacceptable": [
-            "At $t=2$, I used the tangent slope as the second derivative."
+            "Skipping the division by $dx/dt$ gives $dy/dx=3t^2-3=9$ at $t=2$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Differentiating the ratio gives $3/2+3/(2t^2)$; dividing by $dx/dt=2t$ converts it to an x derivative."
           ],
           "unacceptable": [
-            "At $t=2$, the quotient is $15/4$, and I divide by 4 again to get $15/16$."
+            "Differentiating numerator and denominator separately gives $(6t)/2=6$ at $t=2$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "$d^2y/dx^2=\\frac{3}{4t}(1+t^{-2})$, so at 2 it is $15/32>0$."
           ],
           "unacceptable": [
-            "The calculation gives $15/8$."
+            "Dividing $15/8$ by $dx/dt=2$ gives $15/16$ for the second derivative."
           ]
         }
       },
@@ -317,7 +317,7 @@
             "The slope changes per unit t; dividing by $dx/dt$ changes that rate to per unit x."
           ],
           "unacceptable": [
-            "The derivative is $d^2y/dx^2=(d^2y/dt^2)/(dt/dx)=15/2$ at $t=2$."
+            "Dividing by $dx/dt$ is needed because the second derivative must be taken with respect to $t$."
           ]
         }
       }

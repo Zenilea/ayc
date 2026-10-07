@@ -67,31 +67,31 @@
     "id": "calculus-bc-9.8-q03",
     "topicId": "9.8",
     "kind": "mcq",
-    "stem": "A circular sensor has constant polar radius 3 for one full revolution. What area does its boundary enclose?",
+    "stem": "A sensor boundary is the polar curve $r=3\\cos\\theta$ for $0\\le\\theta\\le\\pi$, which traces a circle once. What area does the curve enclose?",
     "options": [
       {
         "key": "A",
-        "text": "$9$",
-        "rationale": "Not quite: Omitting angular interval width gives 9."
+        "text": "$9\\pi/2$",
+        "rationale": "Not quite: Omitting the factor $\\frac12$ gives $\\int_0^\\pi9\\cos^2\\theta\\,d\\theta=9\\pi/2$."
       },
       {
         "key": "B",
-        "text": "$18\\pi$",
-        "rationale": "Not quite: The sector formula includes one-half: $\\frac12(3^2)(2\\pi)=9\\pi$; omitting it doubles the area to 18π."
+        "text": "$9\\pi/8$",
+        "rationale": "Not quite: Integrating only over $[0,\\pi/2]$ gives $\\frac12\\int_0^{\\pi/2}9\\cos^2\\theta\\,d\\theta=9\\pi/8$, half of the circle."
       },
       {
         "key": "C",
-        "text": "$9\\pi$",
-        "rationale": "Correct: One-half times 9 times 2pi is 9pi."
+        "text": "$9\\pi/4$",
+        "rationale": "Correct: $\\frac12\\int_0^\\pi9\\cos^2\\theta\\,d\\theta=\\frac92\\cdot\\frac\\pi2=9\\pi/4$."
       },
       {
         "key": "D",
-        "text": "$6\\pi$",
-        "rationale": "Not quite: Computing circumference $2\\pi r$ gives $6\\pi$, a length rather than the enclosed area."
+        "text": "$9\\pi$",
+        "rationale": "Not quite: This treats $r=3\\cos\\theta$ as a circle of radius 3, but the circle has diameter 3."
       }
     ],
     "answer": "C",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.8-q05",
     "topicId": "9.8",
     "kind": "mcq",
-    "stem": "A rotating sensor traces $r=1+\\cos\\theta$ from $\\theta=0$ to $\\theta=\\pi/2$. What area does the polar-area integral give for the swept region?",
+    "stem": "A sensor sweeps the region bounded by $r=1+\\cos\\theta$ and the rays $\\theta=0$ and $\\theta=\\pi/2$. What is the area of this region?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-9.8-q07",
     "topicId": "9.8",
     "kind": "mcq",
-    "stem": "A radar beam sweeps from $\\theta=0$ to $\\theta=\\pi/3$ at constant radius 4. What area does it cover?",
+    "stem": "A radar beam of length $r=2\\theta$ sweeps from $\\theta=0$ to $\\theta=\\pi/3$. What area does it cover?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac{8\\pi}{3}$ square units",
-        "rationale": "Correct: The sector area is $\\frac12(4)^2(\\pi/3)=8\\pi/3$ square units."
+        "text": "$\\frac{2\\pi^3}{81}$ square units",
+        "rationale": "Correct: $\\frac12\\int_0^{\\pi/3}(2\\theta)^2d\\theta=\\frac23\\left(\\frac\\pi3\\right)^3=\\frac{2\\pi^3}{81}$ square units."
       },
       {
         "key": "B",
-        "text": "$\\frac{16\\pi}{3}$ square units",
-        "rationale": "Not quite: This omits the one-half factor in the sector area."
+        "text": "$\\frac{4\\pi^3}{81}$ square units",
+        "rationale": "Not quite: Omitting the factor $\\frac12$ gives $\\int_0^{\\pi/3}4\\theta^2d\\theta=\\frac{4\\pi^3}{81}$ square units."
       },
       {
         "key": "C",
-        "text": "$\\frac{4\\pi}{3}$ square units",
-        "rationale": "Not quite: This uses radius 4 instead of its square."
+        "text": "$\\frac{2\\pi^3}{27}$ square units",
+        "rationale": "Not quite: Using the final length $r=2\\pi/3$ as a constant radius gives $\\frac12\\left(\\frac{2\\pi}{3}\\right)^2\\frac\\pi3=\\frac{2\\pi^3}{27}$ square units."
       },
       {
         "key": "D",
-        "text": "$8$ square units",
-        "rationale": "Not quite: This uses half the squared radius but omits the angular width."
+        "text": "$\\frac{\\pi^2}{18}$ square units",
+        "rationale": "Not quite: Integrating $r$ instead of $r^2$ gives $\\frac12\\int_0^{\\pi/3}2\\theta\\,d\\theta=\\frac{\\pi^2}{18}$ square units."
       }
     ],
     "answer": "A",
@@ -275,19 +275,19 @@
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates the area on [0,pi/2] as pi/2.",
+        "criterion": "(a) Evaluates the area on $[0,\\pi/2]$ as $\\pi/2$.",
         "scoringNotes": {
           "acceptable": [
             "Evaluating $2\\int_0^{\\pi/2}\\sin^2\\theta d\\theta$ gives an area of $\\pi/2$."
           ],
           "unacceptable": [
-            "Using angular width $1/2$ in the sector formula gives area $\\pi/4$."
+            "Omitting the factor one-half gives area $\\pi$ on $[0,\\pi/2]$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the area on [0,pi] as pi.",
+        "criterion": "(b) Evaluates the area on $[0,\\pi]$ as $\\pi$.",
         "scoringNotes": {
           "acceptable": [
             "The integral over $[0,\\pi]$ has two equal halves, so its area is $\\pi$."
@@ -317,26 +317,26 @@
     "id": "calculus-bc-9.8-q10",
     "topicId": "9.8",
     "kind": "frq",
-    "stem": "(a) For the cardioid $r=1+\\cos\\theta$, find the area over $0\\le\\theta\\le2\\pi$. (b) Give an interval that traces the cardioid once. (c) Explain why no negative-radius adjustment is needed over this interval.",
+    "stem": "(a) Find the area enclosed by the cardioid $r=1+\\cos\\theta$. (b) Give an interval of $\\theta$ that traces the cardioid once. (c) Explain why no negative-radius adjustment is needed over this interval.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses one-half the integral of (1+cos theta) squared.",
+        "criterion": "(a) Uses one-half the integral of $(1+\\cos\\theta)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $dA=\\frac12r^2d\\theta$, the integrand is $(1+\\cos\\theta)^2/2$."
+            "The area element is $\\frac12(1+\\cos\\theta)^2d\\theta$, integrated over one full traversal."
           ],
           "unacceptable": [
-            "The calculation gives $r=2+\\cos\\theta$."
+            "The area is $\\int_0^{2\\pi}(1+\\cos\\theta)^2d\\theta$, with no factor of one-half."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates the full area as 3pi/2.",
+        "criterion": "(a) Evaluates the full area as $3\\pi/2$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $\\frac12(1+2\\cos\\theta+\\cos^2\\theta)$ from 0 to $2\\pi$ gives $3\\pi/2$."
+            "Since $\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta=\\pi$, the area is $\\frac12(2\\pi+\\pi)=3\\pi/2$."
           ],
           "unacceptable": [
             "The full area is $\\pi$."
@@ -345,7 +345,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives a one-traversal interval such as [0,2pi].",
+        "criterion": "(b) Gives a one-traversal interval such as $[0,2\\pi]$.",
         "scoringNotes": {
           "acceptable": [
             "As $\\theta$ runs from 0 to $2\\pi$, the cardioid is traced once."
@@ -375,7 +375,7 @@
     "id": "calculus-bc-9.8-q11",
     "topicId": "9.8",
     "kind": "frq",
-    "stem": "A sprinkler follows the polar path $r=1+\\cos\\theta$ while its angle increases at 2 radians per second. Consider the motion from $\\theta=0$ to $\\theta=\\pi/3$. (a) Find the radius and $dr/d\\theta$ when $\\theta=\\pi/3$. (b) Find the instantaneous rate of change of the radius. (c) Find the exact area swept out from $\\theta=0$ to $\\theta=\\pi/3$. (d) Find the instantaneous rate at which swept area is increasing at $\\theta=\\pi/3$, and give square units per second.",
+    "stem": "A sprinkler follows the polar path $r=1+\\cos\\theta$ while its angle increases at 2 radians per second. Consider the motion from $\\theta=0$ to $\\theta=\\pi/3$. (a) Find the radius and $dr/d\\theta$ when $\\theta=\\pi/3$. (b) Find the instantaneous rate of change of the radius with respect to time at that moment. (c) Find the exact area swept out from $\\theta=0$ to $\\theta=\\pi/3$. (d) Find the instantaneous rate at which swept area is increasing at $\\theta=\\pi/3$.",
     "rubric": [
       {
         "points": 1,
@@ -415,18 +415,6 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Expands $(1+\\cos\\theta)^2$ as $1+2\\cos\\theta+\\cos^2\\theta$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Expanding the squared radius gives $1+2\\cos\\theta+\\cos^2\\theta$."
-          ],
-          "unacceptable": [
-            "The cross term is omitted, leaving $1+\\cos^2\\theta$."
-          ]
-        }
-      },
-      {
-        "points": 1,
         "criterion": "(c) Sets up $\\frac12\\int_0^{\\pi/3}(1+\\cos\\theta)^2d\\theta$.",
         "scoringNotes": {
           "acceptable": [
@@ -439,10 +427,34 @@
       },
       {
         "points": 1,
+        "criterion": "(c) Uses $\\cos^2\\theta=\\frac{1+\\cos2\\theta}{2}$ to integrate the squared term.",
+        "scoringNotes": {
+          "acceptable": [
+            "Rewriting $\\cos^2\\theta$ as $\\frac{1+\\cos2\\theta}{2}$ makes the integrand $\\frac32+2\\cos\\theta+\\frac12\\cos2\\theta$."
+          ],
+          "unacceptable": [
+            "Replacing $\\cos^2\\theta$ with $1+\\cos2\\theta$ forgets the factor one-half."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds an antiderivative $\\frac12\\left(\\frac32\\theta+2\\sin\\theta+\\frac14\\sin2\\theta\\right)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Integrating term by term gives $\\frac32\\theta+2\\sin\\theta+\\frac14\\sin2\\theta$ inside the factor $\\frac12$."
+          ],
+          "unacceptable": [
+            "Integrating $\\cos^2\\theta$ gives $\\cos^3\\theta/3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(c) Evaluates the area as $\\pi/4+9\\sqrt3/16$.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating the setup gives $\\pi/4+9\\sqrt3/16$ square units."
+            "Evaluating from 0 to $\\pi/3$ gives $\\pi/4+9\\sqrt3/16$ square units."
           ],
           "unacceptable": [
             "Leaving out the outer one-half doubles the result to $\\pi/2+9\\sqrt3/8$."
@@ -463,25 +475,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Substitutes values to obtain $dA/dt=9/4$.",
+        "criterion": "(d) Substitutes values to obtain $dA/dt=9/4$ square units per second.",
         "scoringNotes": {
           "acceptable": [
-            "With $r=3/2$ and angular speed 2, the rate is $9/4$."
+            "With $r=3/2$ and angular speed 2, the rate is $\\frac12\\left(\\frac94\\right)(2)=9/4$ square units per second."
           ],
           "unacceptable": [
-            "Using $r=3/2$ directly as the area rate gives $3/2$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(d) Gives square units per second.",
-        "scoringNotes": {
-          "acceptable": [
-            "The rate is $9/4$ square units per second."
-          ],
-          "unacceptable": [
-            "The rate is measured in cubic units per second."
+            "Using $r=3/2$ directly as the area rate gives $3/2$ square units per second."
           ]
         }
       }

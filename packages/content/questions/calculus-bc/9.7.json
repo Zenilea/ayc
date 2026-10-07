@@ -3,7 +3,7 @@
     "id": "calculus-bc-9.7-q01",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For polar curve $r=2$, what are $dx/d\\theta$ and $dy/d\\theta$ at $\\theta=0$?",
+    "stem": "For the polar curve $r=2$, which of the following is the vector $\\langle dx/d\\theta,\\ dy/d\\theta\\rangle$ at $\\theta=0$?",
     "options": [
       {
         "key": "A",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\langle -2,0\\rangle$",
-        "rationale": "Not quite: Differentiating $2\\cos\\theta$ for both coordinates gives $(-2,0)$ at zero, but $y=2\\sin\\theta$ has derivative 2 there."
+        "rationale": "Not quite: Differentiating each coordinate as if sine and cosine traded places gives $\\langle -2\\cos\\theta,-2\\sin\\theta\\rangle=\\langle -2,0\\rangle$ at zero, but $x=2\\cos\\theta$ has derivative $-2\\sin\\theta$ and $y=2\\sin\\theta$ has derivative $2\\cos\\theta$."
       }
     ],
     "answer": "C",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "$2$ units per second",
-        "rationale": "Not quite: The derivative gives a rate per radian; multiplying by $1/2$ radian per second gives 1 unit per second."
+        "rationale": "Not quite: This is $dr/d\\theta=2$ per radian; it never converts using $d\\theta/dt=1/2$ radian per second."
       },
       {
         "key": "D",
-        "text": "$\\theta$ units per second",
-        "rationale": "Not quite: The radius function is not its rate; apply the chain rule to the angular motion."
+        "text": "$1/2$ unit per second",
+        "rationale": "Not quite: This is the angular rate $d\\theta/dt$ itself, not the radial rate $dr/dt$."
       }
     ],
     "answer": "B",
@@ -99,31 +99,31 @@
     "id": "calculus-bc-9.7-q04",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For the circle $r=2$, what is the rate of change of its vertical coordinate with respect to $\\theta$ at $\\theta=\\pi/4$?",
+    "stem": "A bead moves along the circle $r=2$ with angle $\\theta=t/2$ at time $t$ seconds. What is the rate of change of the bead's vertical coordinate with respect to $t$ at $t=\\pi/2$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sqrt2/2$",
-        "rationale": "Not quite: Overlooking the coefficient 2 gives $\\sqrt2/2$."
+        "text": "$\\sqrt2$",
+        "rationale": "Not quite: This is $dy/d\\theta=2\\cos(\\pi/4)=\\sqrt2$; it never multiplies by $d\\theta/dt=1/2$."
       },
       {
         "key": "B",
-        "text": "$-\\sqrt2$",
-        "rationale": "Not quite: Using negative cosine gives $-\\sqrt2$."
+        "text": "$-\\sqrt2/2$",
+        "rationale": "Not quite: This differentiates $\\sin\\theta$ as $-\\cos\\theta$, which reverses the sign of $\\cos(\\pi/4)$."
       },
       {
         "key": "C",
-        "text": "$\\sqrt2$",
-        "rationale": "Correct: Since $y=2\\sin\\theta$, derivative $2\\cos(\\pi/4)=\\sqrt2$."
+        "text": "$\\sqrt2/2$",
+        "rationale": "Correct: With $y=2\\sin\\theta$ and $\\theta=t/2$, $dy/dt=2\\cos\\theta\\cdot(1/2)=\\cos\\theta$, which equals $\\sqrt2/2$ at $\\theta=\\pi/4$."
       },
       {
         "key": "D",
-        "text": "$1$",
-        "rationale": "Not quite: Evaluating $\\cos(\\pi/4)$ as $1/2$ instead of $\\sqrt2/2$ in $2\\cos(\\pi/4)$ gives 1."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes $t=\\pi/2$ in place of $\\theta$, giving $2\\cos(\\pi/2)(1/2)=0$ instead of using $\\theta=t/2=\\pi/4$."
       }
     ],
     "answer": "C",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,31 +131,31 @@
     "id": "calculus-bc-9.7-q05",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "A sensor arm has polar radius $r=1+\\cos\\theta$. At $\\theta=\\pi/2$, what is the rate of change of radius per radian?",
+    "stem": "A sensor arm has polar radius $r=1+\\cos\\theta$, where $\\theta=2t$ with $t$ in seconds. What is the rate of change of the radius with respect to time at $t=\\pi/4$?",
     "options": [
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Not quite: Evaluates cosine instead of its derivative."
+        "rationale": "Not quite: This evaluates $\\cos(\\pi/2)=0$ instead of differentiating $r$."
       },
       {
         "key": "B",
-        "text": "$-1$",
-        "rationale": "Correct: Derivative is $-\\sin\\theta$, equal to -1."
+        "text": "$-2$",
+        "rationale": "Correct: $dr/dt=-\\sin\\theta\\cdot d\\theta/dt=-\\sin(\\pi/2)\\cdot2=-2$."
       },
       {
         "key": "C",
-        "text": "$-1/2$",
-        "rationale": "Not quite: Substituting the incorrect value $\\sin(\\pi/2)=1/2$ into $-\\sin\\theta$ gives $-1/2$."
+        "text": "$-1$",
+        "rationale": "Not quite: This is $dr/d\\theta=-\\sin(\\pi/2)=-1$; it never multiplies by $d\\theta/dt=2$."
       },
       {
         "key": "D",
-        "text": "$1$",
-        "rationale": "Not quite: Loses the negative sign."
+        "text": "$2$",
+        "rationale": "Not quite: This differentiates $\\cos\\theta$ as $\\sin\\theta$, which loses the negative sign."
       }
     ],
     "answer": "B",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -163,31 +163,31 @@
     "id": "calculus-bc-9.7-q06",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "A particle follows the polar curve $r=2$. What is $dx/d\\theta$ at $\\theta=\\pi/2$?",
+    "stem": "A particle follows the polar curve $r=2$ with angle $\\theta=3t$, where $t$ is time in seconds. What is $dx/dt$ at $t=\\pi/6$?",
     "options": [
       {
         "key": "A",
-        "text": "$-1$",
-        "rationale": "Not quite: Differentiating $x=\\cos\\theta$ after omitting the radius 2 gives $-1$ at $\\pi/2$."
+        "text": "$-2$",
+        "rationale": "Not quite: This is $dx/d\\theta=-2\\sin(\\pi/2)=-2$; it never multiplies by $d\\theta/dt=3$."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: The $r'\\cos\\theta$ term is zero, but the product derivative also includes $-r\\sin\\theta=-2$."
+        "rationale": "Not quite: This evaluates the position $x=2\\cos(\\pi/2)=0$ instead of its rate of change."
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: This loses the negative sign in $d(2\\cos\\theta)/d\\theta=-2\\sin\\theta$."
+        "text": "$6$",
+        "rationale": "Not quite: This has the correct size but loses the negative sign from differentiating $\\cos\\theta$."
       },
       {
         "key": "D",
-        "text": "$-2$",
-        "rationale": "Correct: Since $x=r\\cos\\theta=2\\cos\\theta$, its derivative is $-2\\sin\\theta=-2$ at $\\pi/2$."
+        "text": "$-6$",
+        "rationale": "Correct: Since $x=2\\cos\\theta$ and $\\theta=3t$, $dx/dt=-2\\sin\\theta\\cdot3=-6\\sin(\\pi/2)=-6$."
       }
     ],
     "answer": "D",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Correct: At zero, $r=1$, $r'=1$, so $dy/d\\theta=1$ and $dx/d\\theta=1$."
+        "rationale": "Correct: With $x=(1+\\theta)\\cos\\theta$ and $y=(1+\\theta)\\sin\\theta$, at $\\theta=0$ we get $dx/d\\theta=r'\\cos\\theta-r\\sin\\theta=1$ and $dy/d\\theta=r'\\sin\\theta+r\\cos\\theta=1$, so $dy/dx=1$."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: Using y-coordinate as slope gives $0$."
+        "rationale": "Not quite: This uses the value $y=r\\sin\\theta=0$ at $\\theta=0$ as if it were the slope."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Not quite: Adding component rates instead of taking their quotient gives $2$."
+        "rationale": "Not quite: This adds the two rates $1+1$ instead of dividing $dy/d\\theta$ by $dx/d\\theta$."
       },
       {
         "key": "D",
-        "text": "$1/2$",
-        "rationale": "Not quite: Dividing the y-coordinate rate 1 by an incorrectly doubled x-coordinate rate 2 gives $1/2$."
+        "text": "Undefined",
+        "rationale": "Not quite: This drops the $r'\\cos\\theta$ term from $dx/d\\theta$, leaving $-r\\sin\\theta=0$ at $\\theta=0$, so the quotient appears undefined."
       }
     ],
     "answer": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Correct: Here $y=2\\cos\\theta\\sin\\theta=\\sin2\\theta$, while x is $2\\cos^2\\theta$; at $\\pi/4$, dy/dtheta=0 and dx/dtheta=-2."
+        "rationale": "Correct: With $x=2\\cos^2\\theta$ and $y=2\\cos\\theta\\sin\\theta=\\sin2\\theta$, at $\\theta=\\pi/4$ we have $dy/d\\theta=2\\cos2\\theta=0$ and $dx/d\\theta=-2\\sin2\\theta=-2$, so $dy/dx=0$."
       }
     ],
     "answer": "D",
@@ -266,10 +266,10 @@
         "criterion": "(a) Uses $x=r\\cos\\theta$ and $y=r\\sin\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "Polar coordinates convert by $x=r\\cos\\theta$, $y=r\\sin\\theta$."
+            "The point is $(r\\cos\\theta,r\\sin\\theta)$, so I multiply $r=2\\sin\\theta$ by cosine for $x$ and by sine for $y$."
           ],
           "unacceptable": [
-            "Using $x=r\\sin\\theta$ and $y=r\\cos\\theta$ swaps the sine and cosine coordinates."
+            "Since $r=2\\sin\\theta$, the coordinates are $x=2\\sin\\theta$ and $y=2\\cos\\theta$, with the roles swapped."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(a) Obtains $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$."
+            "Multiplying $r=2\\sin\\theta$ by cosine and by sine gives $x=2\\sin\\theta\\cos\\theta$ and $y=2\\sin^2\\theta$."
           ],
           "unacceptable": [
-            "The calculation gives $y=2\\sin^3\\theta$."
+            "The coordinates are $x=2\\sin\\theta\\cos\\theta$ and then $y=2\\sin\\theta$ for the height."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(b) Finds $dx/d\\theta=0$ and $dy/d\\theta=2$, so $dy/dx$ is undefined at $\\theta=\\pi/4$.",
         "scoringNotes": {
           "acceptable": [
-            "At $\\pi/4$, $dx/d\\theta=2\\cos(\\pi/2)=0$ and $dy/d\\theta=4\\sin(\\pi/4)\\cos(\\pi/4)=2$."
+            "At $\\pi/4$ the x rate is $2\\cos(\\pi/2)=0$ and the y rate is $4\\sin(\\pi/4)\\cos(\\pi/4)=2$, so $dy/dx$ is undefined."
           ],
           "unacceptable": [
-            "At $\\theta=\\pi/4$, $dx/d\\theta=2$ and $dy/d\\theta=2$, so the slope is 1."
+            "At $\\theta=\\pi/4$ both rates equal 2, so the slope is 1."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "(c) Identifies the tangent as vertical because the horizontal rate is zero and vertical rate is nonzero.",
         "scoringNotes": {
           "acceptable": [
-            "Zero horizontal rate with nonzero vertical rate makes a vertical tangent."
+            "The horizontal rate $dx/d\\theta$ is 0 while $dy/d\\theta=2$, so the tangent line is vertical."
           ],
           "unacceptable": [
-            "The tangent is horizontal at $\\theta=\\pi/4$."
+            "The tangent is horizontal because $dx/d\\theta=0$ makes the slope 0."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "With $x=(1+\\cos\\theta)\\cos\\theta$, differentiating both factors gives $dx/d\\theta=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta$."
           ],
           "unacceptable": [
-            "The derivative is $-\\sin\\theta\\cos\\theta+(1+\\cos\\theta)\\sin\\theta$ after giving the second product term the wrong sign."
+            "$dx/d\\theta=-\\sin\\theta\\cos\\theta$, since only $r=1+\\cos\\theta$ is differentiated."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "For $y=(1+\\cos\\theta)\\sin\\theta$, the derivative is $-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$."
           ],
           "unacceptable": [
-            "The derivative is $\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$ after giving the first product term the wrong sign."
+            "$dy/d\\theta=-\\sin^2\\theta$, since only $r=1+\\cos\\theta$ is differentiated."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Finds $dx/d\\theta=0$ and $dy/d\\theta=2$, so $dy/dx$ is undefined at $\\theta=0$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the x rate is 0 and the y rate is 2."
+            "At $\\theta=0$ the x rate is 0 and the y rate is 2, so $dy/dx=2/0$ is undefined."
           ],
           "unacceptable": [
-            "The tangent slope is $\\theta=1$."
+            "At $\\theta=0$, $dx/d\\theta=0$ and $dy/d\\theta=2$, so $dy/dx=2/0=0$."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Since the tangent vector has zero x component and nonzero y component, it is vertical."
           ],
           "unacceptable": [
-            "The tangent is horizontal at $\\theta=0$."
+            "The tangent is horizontal at $\\theta=0$ because $dx/d\\theta=0$ makes the slope 0."
           ]
         }
       }
@@ -384,9 +384,7 @@
           "acceptable": [
             "At one second, the recorded coordinates are both 1 meter, and the start was at the origin."
           ],
-          "unacceptable": [
-            "At $t=1$, the position is $\\langle2,0\\rangle$ m."
-          ]
+          "unacceptable": ["At $t=1$, the position is $\\langle2,0\\rangle$ m."]
         }
       },
       {
@@ -420,18 +418,14 @@
           "acceptable": [
             "Differentiating velocity gives $\\mathbf a(t)=\\langle2,-2\\rangle$."
           ],
-          "unacceptable": [
-            "The acceleration at $t=1$ is zero."
-          ]
+          "unacceptable": ["The acceleration at $t=1$ is zero."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Computes $\\mathbf v(1)\\cdot\\mathbf a(1)=4$.",
         "scoringNotes": {
-          "acceptable": [
-            "The dot product is $2(2)+0(-2)=4$."
-          ],
+          "acceptable": ["The dot product is $2(2)+0(-2)=4$."],
           "unacceptable": [
             "The dot product is zero because the second velocity component is zero."
           ]
@@ -453,12 +447,8 @@
         "points": 1,
         "criterion": "(c) Finds speed 2 m/s at $t=1$.",
         "scoringNotes": {
-          "acceptable": [
-            "The speed is $\\sqrt{2^2+0^2}=2$ m/s."
-          ],
-          "unacceptable": [
-            "The speed is $2^2=4$ m/s."
-          ]
+          "acceptable": ["The speed is $\\sqrt{2^2+0^2}=2$ m/s."],
+          "unacceptable": ["The speed is $2^2=4$ m/s."]
         }
       },
       {
@@ -480,9 +470,7 @@
           "acceptable": [
             "The horizontal rate is zero at $t=0$ and the vertical rate at $t=1$, so they do not vanish together."
           ],
-          "unacceptable": [
-            "Both velocity components vanish at $t=1$."
-          ]
+          "unacceptable": ["Both velocity components vanish at $t=1$."]
         }
       }
     ],

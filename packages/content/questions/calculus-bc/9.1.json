@@ -3,27 +3,27 @@
     "id": "calculus-bc-9.1-q01",
     "topicId": "9.1",
     "kind": "mcq",
-    "stem": "A particle follows $x=t^2$, $y=t^3$ for $t>0$. What is its second derivative $d^2y/dx^2$ at $t=1$?",
+    "stem": "A particle moves along the curve given by $x=t^2$, $y=t^3$ for $t>0$. What is the slope of the tangent line at $t=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$3/2$",
-        "rationale": "Not quite: Differentiating the slope with respect to $t$ gives $3/2$; dividing by $dx/dt=2$ is still required."
+        "text": "$6$",
+        "rationale": "Not quite: Using $dx/dt=2$ (treating $x'$ as the constant 2 instead of $2t=4$) gives $12/2=6$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: This is $dx/dt=2$ at $t=1$, not the second derivative."
+        "text": "$12$",
+        "rationale": "Not quite: This is $dy/dt=3t^2=12$ at $t=2$; the slope also requires dividing by $dx/dt=4$."
       },
       {
         "key": "C",
-        "text": "$-3/4$",
-        "rationale": "Not quite: Reversing the sign of the derivative of $3t/2$ gives $-3/4$."
+        "text": "$1/3$",
+        "rationale": "Not quite: Reversing the quotient gives $(dx/dt)/(dy/dt)=4/12=1/3$, which is $dx/dy$, not $dy/dx$."
       },
       {
         "key": "D",
-        "text": "$3/4$",
-        "rationale": "Correct: $dy/dx=3t/2$, so $d^2y/dx^2=(d/dt)(3t/2)/(2t)=3/(4t)$, which is $3/4$ at $t=1$."
+        "text": "$3$",
+        "rationale": "Correct: $dx/dt=2t=4$ and $dy/dt=3t^2=12$ at $t=2$, so $dy/dx=12/4=3$."
       }
     ],
     "answer": "D",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$3/4$",
-        "rationale": "Not quite: Differentiating $x=4t-1$ gives $dx/dt=4$, not 8; using 8 produces the shown $6/8$."
+        "rationale": "Not quite: Differentiating $2t^3$ as $3t^2$ drops the coefficient 2, so $dy/dt=3$ and $dy/dx=3/4$."
       },
       {
         "key": "B",
@@ -109,17 +109,17 @@
       {
         "key": "B",
         "text": "$1$",
-        "rationale": "Not quite: Missing the negative derivative of cosine gives $1$."
+        "rationale": "Not quite: Using $dx/dt=\\sin t$ instead of $-\\sin t$ gives $(\\sqrt2/2)/(\\sqrt2/2)=1$."
       },
       {
         "key": "C",
-        "text": "$-\\sqrt2$",
-        "rationale": "Not quite: Using only $dy/dt=\\sqrt2/2$ omits division by $dx/dt=-\\sqrt2/2$."
+        "text": "$-\\sqrt2/2$",
+        "rationale": "Not quite: This is $dx/dt=-\\sin(\\pi/4)$ alone; the slope requires dividing $dy/dt$ by it."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: Differentiating $1/(2t)$ as $+1/(2t^2)$ gives a positive intermediate derivative; the quotient-rule numerator must retain the negative sign."
+        "text": "$\\sqrt2/2$",
+        "rationale": "Not quite: This is $dy/dt=\\cos(\\pi/4)$ alone; the slope requires dividing by $dx/dt=-\\sqrt2/2$."
       }
     ],
     "answer": "A",
@@ -163,22 +163,22 @@
     "id": "calculus-bc-9.1-q06",
     "topicId": "9.1",
     "kind": "mcq",
-    "stem": "During a short test, a robot moves with horizontal rate $dx/dt=5$ meters per second and vertical rate $dy/dt=-10$ meters per second. What is the tangent slope $dy/dx$?",
+    "stem": "A robot moves along a path with $x(t)=3t^2-t$ and $y(t)=2t^2-14t$, where $t$ is in seconds. What is the slope of the path's tangent line at $t=1$?",
     "options": [
       {
         "key": "A",
         "text": "$2$",
-        "rationale": "Not quite: Dropping the negative sign gives $2$."
+        "rationale": "Not quite: Dropping the negative sign of $dy/dt=4t-14=-10$ gives $10/5=2$."
       },
       {
         "key": "B",
         "text": "$-2$",
-        "rationale": "Correct: The quotient is $-10/5=-2$."
+        "rationale": "Correct: At $t=1$, $dx/dt=6t-1=5$ and $dy/dt=4t-14=-10$, so $dy/dx=-10/5=-2$."
       },
       {
         "key": "C",
         "text": "$-1/2$",
-        "rationale": "Not quite: Reversing the ratio gives $-1/2$."
+        "rationale": "Not quite: Reversing the ratio gives $(dx/dt)/(dy/dt)=5/(-10)=-1/2$."
       },
       {
         "key": "D",
@@ -236,8 +236,8 @@
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Not quite: Subtracting the rates gives $2-1=1$, not the listed 0; the tangent slope is the quotient $2/1=2$."
+        "text": "$3$",
+        "rationale": "Not quite: Adding the rates $dx/dt=1$ and $dy/dt=2$ gives 3; the tangent slope is their quotient $2/1=2$."
       },
       {
         "key": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-9.1-q09",
     "topicId": "9.1",
     "kind": "frq",
-    "stem": "(a) For $x=t^2+1$, $y=t^3-3t$ at $t=2$, find the point and tangent slope. (b) Write the tangent line. (c) State the condition needed for the quotient formula.",
+    "stem": "(a) For $x=t^2+1$, $y=t^3-3t$ at $t=2$, find the point and the slope of the tangent line. (b) Write an equation of the tangent line. (c) Find all values of $t$ at which the curve has a vertical tangent, and justify your answer using $dx/dt$ and $dy/dt$.",
     "rubric": [
       {
         "points": 1,
@@ -281,7 +281,7 @@
             "Since $dx/dt=2t$ and $dy/dt=3t^2-3$, the slope at 2 is $9/4$."
           ],
           "unacceptable": [
-            "The tangent slope is $dy/dx=9/5$."
+            "Using $dx/dt=2$, the slope is $9/2$."
           ]
         }
       },
@@ -299,13 +299,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the condition needed to use dy/dx=(dy/dt)/(dx/dt) at t=2.",
+        "criterion": "(c) Finds $t=0$ as the only value where $dx/dt=2t=0$ while $dy/dt=-3\\ne0$, so the tangent is vertical.",
         "scoringNotes": {
           "acceptable": [
-            "Since $dx/dt=2t=4$ at $t=2$, the quotient denominator is nonzero there."
+            "$dx/dt=2t=0$ only at $t=0$, where $dy/dt=3t^2-3=-3\\ne0$, so the curve has a vertical tangent at $t=0$ only."
           ],
           "unacceptable": [
-            "At $t=2$, $dx/dt=0$, so the quotient is undefined."
+            "Setting $dy/dt=3t^2-3=0$ gives $t=\\pm1$, so the vertical tangents occur at $t=\\pm1$."
           ]
         }
       }
@@ -317,17 +317,17 @@
     "id": "calculus-bc-9.1-q10",
     "topicId": "9.1",
     "kind": "frq",
-    "stem": "(a) For $x=2\\cos t$, $y=3\\sin t$, find point and slope at $t=\\pi/3$. (b) Write a tangent line. (c) Classify it as horizontal, vertical, or neither.",
+    "stem": "A curve is given by $x=2\\cos t$, $y=3\\sin t$. (a) Find the point on the curve and the slope of the tangent line at $t=\\pi/3$. (b) Write an equation of the tangent line at that point. (c) Is the tangent line horizontal, vertical, or neither? Justify your answer.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds point $(1,3\\sqrt3/2)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=\\pi/3$, the position is $(1,3\\sqrt3/2)$."
+            "Substituting $t=\\pi/3$ gives $x=2\\cos(\\pi/3)=1$ and $y=3\\sin(\\pi/3)=3\\sqrt3/2$."
           ],
           "unacceptable": [
-            "At $t=\\pi/3$, $dy/dt=0$, so the tangent is horizontal."
+            "Swapping the functions gives $(\\sqrt3,3/2)$, which uses $x=2\\sin t$ and $y=3\\cos t$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Uses point and slope in point-slope form.",
         "scoringNotes": {
           "acceptable": [
-            "The tangent slope is $y-3\\sqrt3/2=(-\\sqrt3/2)(x-1)$."
+            "The tangent line is $y-3\\sqrt3/2=(-\\sqrt3/2)(x-1)$."
           ],
           "unacceptable": [
-            "The tangent slope is $y-3\\sqrt3/2=(-2/\\sqrt3)(x-1)$."
+            "The tangent line is $y-3\\sqrt3/2=(-2/\\sqrt3)(x-1)$, using the reciprocal of the slope."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Classifies the finite nonzero slope as neither horizontal nor vertical.",
         "scoringNotes": {
           "acceptable": [
-            "The tangent slope is finite and nonzero, so this tangent is neither horizontal nor vertical."
+            "Since $dx/dt=-\\sqrt3\\ne0$ and $dy/dt=3/2\\ne0$, the slope is finite and nonzero, so the tangent is neither horizontal nor vertical."
           ],
           "unacceptable": [
-            "A finite nonzero derivative is slanted."
+            "Because $dx/dt=-\\sqrt3$ is negative, the tangent line is vertical."
           ]
         }
       }
