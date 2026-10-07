@@ -3,27 +3,27 @@
     "id": "calculus-bc-9.7-q01",
     "topicId": "9.7",
     "kind": "mcq",
-    "stem": "For the polar curve $r=2$, which of the following is the vector $\\langle dx/d\\theta,\\ dy/d\\theta\\rangle$ at $\\theta=0$?",
+    "stem": "A point moves along the polar curve $r=1+\\cos\\theta$ as $\\theta$ increases. What is the vector $\\langle dx/d\\theta,\\ dy/d\\theta\\rangle$ at $\\theta=\\pi/2$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\langle 2,0\\rangle$",
-        "rationale": "Not quite: These are the coordinates at zero, not the two rates of change."
+        "text": "$\\langle 0,-1\\rangle$",
+        "rationale": "Not quite: Using only $dr/d\\theta$ in each component, $dx/d\\theta=-\\sin\\theta\\cos\\theta=0$ and $dy/d\\theta=-\\sin^2\\theta=-1$, leaves out the terms that come from $r$."
       },
       {
         "key": "B",
-        "text": "$\\langle 0,-2\\rangle$",
-        "rationale": "Not quite: The negative sign belongs to the x rate $-2\\sin\\theta$; at zero it is 0, while the y rate is 2."
+        "text": "$\\langle -1,0\\rangle$",
+        "rationale": "Not quite: Treating $r=1$ as constant at $\\theta=\\pi/2$ gives $-r\\sin\\theta=-1$ and $r\\cos\\theta=0$, which leaves out the terms from $dr/d\\theta$."
       },
       {
         "key": "C",
-        "text": "$\\langle 0,2\\rangle$",
-        "rationale": "Correct: With $x=2\\cos\\theta$ and $y=2\\sin\\theta$, the derivatives at zero are $dx/d\\theta=0$ and $dy/d\\theta=2$."
+        "text": "$\\langle -1,-1\\rangle$",
+        "rationale": "Correct: With $x=(1+\\cos\\theta)\\cos\\theta$ and $y=(1+\\cos\\theta)\\sin\\theta$, the product rule gives $dx/d\\theta=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta=-1$ and $dy/d\\theta=-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta=-1$ at $\\theta=\\pi/2$."
       },
       {
         "key": "D",
-        "text": "$\\langle -2,0\\rangle$",
-        "rationale": "Not quite: Writing the derivative of $2\\cos\\theta$ as $-2\\cos\\theta$ and the derivative of $2\\sin\\theta$ as $-2\\sin\\theta$ gives $\\langle -2,0\\rangle$ at zero."
+        "text": "$\\langle 0,1\\rangle$",
+        "rationale": "Not quite: These are the coordinates $(x,y)=(0,1)$ at $\\theta=\\pi/2$, not the two rates of change."
       }
     ],
     "answer": "C",
