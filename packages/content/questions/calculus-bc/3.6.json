@@ -317,7 +317,7 @@
     "id": "calculus-bc-3.6-q10",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle moves along a track with position $s(t)=t^{4}-6t^{3}+8t^{2}$ meters. (a) Find the velocity function. (b) Find the acceleration function. (c) Find the rate of change of acceleration at $t=1$ and state whether acceleration is increasing or decreasing then.",
+    "stem": "A particle moves along a track with position $s(t)=t^{4}-6t^{3}+8t^{2}$ meters. (a) Find the velocity and acceleration functions. (b) Find the acceleration at $t=1$. (c) Use the local rate of change of acceleration at $t=1$ to estimate the change in acceleration over the next $0.25$ second, and state whether acceleration is increasing or decreasing.",
     "rubric": [
       {
         "points": 1,
@@ -333,7 +333,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $a(t)=12t^{2}-36t+16$.",
+        "criterion": "(a) Finds $a(t)=12t^{2}-36t+16$.",
         "scoringNotes": {
           "acceptable": [
             "Differentiating velocity gives $a(t)=12t^{2}-36t+16$ m/s$^{2}$."
@@ -345,25 +345,37 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $a'(1)=-12$ m/s$^{3}$.",
+        "criterion": "(b) Finds $a(1)=-8$ m/s$^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $a'(t)=24t-36$, its value at one second is $24-36=-12$."
+            "Substitution gives $a(1)=12-36+16=-8$ m/s$^2$."
           ],
           "unacceptable": [
-            "At $t=1$, I used the acceleration value $a(1)=-8$ as the rate of change of acceleration."
+            "At $t=1$, I substitute into velocity and report $v(1)=-2$ m/s$^2$ as acceleration."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States that acceleration is decreasing at $t=1$.",
+        "criterion": "(c) Estimates the change as $a'(1)(0.25)=-3$ m/s$^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The negative rate means acceleration is falling at one second."
+            "Since $a'(1)=24-36=-12$ m/s$^3$, the estimated change is $(-12)(0.25)=-3$ m/s$^2$."
           ],
           "unacceptable": [
-            "At $t=1$, acceleration itself is $-12$ m/s$^2$."
+            "The estimated change is $-12$ m/s$^2$, using the rate as the change without multiplying by $0.25$ second."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States acceleration is decreasing over this short interval based on the negative estimated change.",
+        "scoringNotes": {
+          "acceptable": [
+            "The negative estimate means acceleration falls by about $3$ m/s$^2$ over the next quarter second."
+          ],
+          "unacceptable": [
+            "Because acceleration at $t=1$ is negative, it is decreasing over the interval."
           ]
         }
       }
