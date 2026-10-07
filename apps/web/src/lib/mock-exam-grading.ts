@@ -4,6 +4,7 @@ import {
   refundAiBudget,
   reserveAiBudget,
   saveFrqMockGrade,
+  mockFrqAnswerStatus,
   type MockExam,
 } from '@ayc/db';
 import { gradeFrq, type FrqGrade, type GradeFrqInput } from '@/lib/grading';
@@ -47,7 +48,7 @@ export async function gradeMockFrqs(
     const pending = exam.frqGrades[id];
     if (pending?.status !== 'pending') continue;
     const answer = exam.frqAnswers[id] ?? '';
-    if (answer.trim()) {
+    if (mockFrqAnswerStatus(answer) === 'submitted') {
       candidates.push({ id, question, pendingAt: pending.pendingAt, answer });
       continue;
     }
@@ -62,7 +63,6 @@ export async function gradeMockFrqs(
       max: question.rubric.reduce((sum, item) => sum + item.points, 0),
       summary: '',
       model: 'none',
-      answerStatus: 'unanswered',
     });
   }
   if (candidates.length === 0) return;

@@ -1,3 +1,21 @@
+import { z } from 'zod';
+
+export const AxeSummarySchema = z.object({
+  project: z.string(),
+  state: z.string(),
+  violationCount: z.number().int().nonnegative(),
+  violations: z.array(
+    z.object({
+      ruleId: z.string(),
+      impact: z.string(),
+      target: z.string(),
+      help: z.string(),
+    }),
+  ),
+});
+
+export const AxeSummaryListSchema = z.array(AxeSummarySchema);
+
 export type AxeSummary = {
   project: string;
   state: string;

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   assertUniqueFlashcardIds,
   CourseSchema,
+  FrqTypeNames,
+  FrqTypeSchema,
   QuestionSchema,
   StimulusSchema,
   TopicSchema,
@@ -54,6 +56,11 @@ const course = {
   units: [],
 };
 describe('content schemas', () => {
+  it('provides a non-empty display name for every FRQ type', () => {
+    for (const frqType of FrqTypeSchema.options)
+      expect(FrqTypeNames[frqType]).toBeTruthy();
+  });
+
   it('parses calendar day components in one shared helper', () => {
     expect(parseDay('2028-02-29')).toEqual([2028, 2, 29]);
     expect(() => parseDay('2027-02-29')).toThrow(RangeError);
@@ -250,6 +257,16 @@ describe('content schemas', () => {
       body: 'The table shows the population over time.\n\n| Year | Count |\n| --- | ---: |\n| 1 | 12 |',
     };
     expect(StimulusSchema.safeParse(stimulus).success).toBe(true);
+    expect(
+      StimulusSchema.safeParse({ ...stimulus, note: 'Practice caption.' })
+        .success,
+    ).toBe(true);
+    expect(StimulusSchema.safeParse({ ...stimulus, note: '  ' }).success).toBe(
+      false,
+    );
+    expect(StimulusSchema.safeParse({ ...stimulus, note: '' }).success).toBe(
+      false,
+    );
     expect(StimulusSchema.safeParse({ ...stimulus, id: '' }).success).toBe(
       false,
     );

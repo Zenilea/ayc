@@ -10,6 +10,7 @@ import {
   allocateUnitCounts,
   compositeApEstimate,
   devMockCount,
+  devMockFirstQuestionId,
   mockExamSpec,
   pickByUnit,
   fillFrqSlots,
@@ -19,6 +20,7 @@ import {
   unitWeights,
   safeExamPayload,
   mockExamOptions,
+  putMockQuestionFirst,
 } from './mock-exam';
 import {
   acceptsMockAnswer,
@@ -192,6 +194,13 @@ describe('mock exam allocation and scoring', () => {
     expect(selected?.map((item) => item.id)).toEqual(['article', 'evidence']);
     expect(
       fillFrqSlots([{ frqType: 'missing', points: 7 }], pool, new Set()),
+    ).toBeUndefined();
+    expect(
+      fillFrqSlots(
+        [{ frqType: 'article-analysis', points: 7 }],
+        [{ ...frq('untyped', '1.1'), rubric: [{ points: 7, criterion: 'A' }] }],
+        new Set(),
+      ),
     ).toBeUndefined();
   });
   it('uses seeded Fisher-Yates shuffling with even three-item permutations', () => {
@@ -373,7 +382,34 @@ describe('mock exam allocation and scoring', () => {
         20,
       ),
     ).toBe(20);
+    expect(
+      devMockFirstQuestionId(
+        new Request('https://ayc.test', {
+          headers: { 'x-ayc-dev-mock-first-question': 'question' },
+        }),
+        [question('question', '1.1')],
+      ),
+    ).toBeUndefined();
     vi.unstubAllEnvs();
+  });
+  it('puts a requested bank question first and ignores IDs outside the bank', () => {
+    const pool = [question('one', '1.1'), question('two', '1.2')];
+    const request = new Request('https://ayc.test', {
+      headers: { 'x-ayc-dev-mock-first-question': 'two' },
+    });
+    const firstId = devMockFirstQuestionId(request, pool);
+    expect(firstId).toBe('two');
+    expect(
+      putMockQuestionFirst(pool, firstId, pool).map((item) => item.id),
+    ).toEqual(['two', 'one']);
+    expect(
+      devMockFirstQuestionId(
+        new Request('https://ayc.test', {
+          headers: { 'x-ayc-dev-mock-first-question': 'not-in-bank' },
+        }),
+        pool,
+      ),
+    ).toBeUndefined();
   });
   it('caps unit test dev counts at the available question count', () => {
     expect(

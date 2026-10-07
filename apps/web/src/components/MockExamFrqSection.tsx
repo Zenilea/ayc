@@ -25,7 +25,7 @@ export function MockExamFrqSection({
   onConfirmSubmit,
   dialog,
 }: {
-  question: { id: string; stem: string };
+  question: { id: string; stem: string; frqLabel: string };
   partLabel: string;
   hasNextPart: boolean;
   continueLabel: string;
@@ -68,6 +68,7 @@ export function MockExamFrqSection({
           {timeWarning}
         </p>
       )}
+      <p className="mb-2 text-sm text-muted">{question.frqLabel}</p>
       <div
         role="heading"
         aria-level={2}

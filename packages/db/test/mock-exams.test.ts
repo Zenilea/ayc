@@ -4,9 +4,17 @@ import {
   advanceMockExamPart,
   ensureUser,
 } from '../src/index.js';
+import { mockFrqAnswerStatus } from '../src/mock-exams.js';
 
 afterEach(() => {
   vi.useRealTimers();
+});
+
+describe('mock FRQ answer status', () => {
+  it('derives old and current grade status from the saved answer text', () => {
+    expect(mockFrqAnswerStatus('  ')).toBe('unanswered');
+    expect(mockFrqAnswerStatus('A saved response')).toBe('submitted');
+  });
 });
 
 describe('mock exam part deadlines', () => {

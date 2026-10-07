@@ -45,7 +45,7 @@ export const ExamSchema = z.object({
   session: z.enum(['morning', 'afternoon']),
   sourceUrl: z.string().url(),
 });
-const FrqTypeSchema = z.enum([
+export const FrqTypeSchema = z.enum([
   'interpret-experimental',
   'interpret-experimental-graphing',
   'scientific-investigation',
@@ -61,6 +61,27 @@ const FrqTypeSchema = z.enum([
   'article-analysis',
   'evidence-based',
 ]);
+export type FrqType = z.infer<typeof FrqTypeSchema>;
+
+export const FrqTypeNames: Record<FrqType, string> = {
+  'interpret-experimental': 'Interpret and evaluate experimental results',
+  'interpret-experimental-graphing':
+    'Interpret and evaluate experimental results with graphing',
+  'scientific-investigation': 'Scientific investigation',
+  'conceptual-analysis': 'Conceptual analysis',
+  'analyze-model': 'Analyze a model or visual representation',
+  'analyze-data': 'Analyze data',
+  'mathematical-routines': 'Mathematical routines',
+  'translation-between-representations': 'Translation between representations',
+  'experimental-design-analysis': 'Experimental design and analysis',
+  'qualitative-quantitative-translation':
+    'Qualitative/quantitative translation',
+  'calculator-active': 'Calculator active',
+  'no-calculator': 'No calculator',
+  'article-analysis': 'Article analysis',
+  'evidence-based': 'Evidence based',
+};
+
 const FrqSlotSchema = z.object({
   frqType: FrqTypeSchema,
   points: z.number().int().positive(),
@@ -380,6 +401,7 @@ export const StimulusSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+-s\d+$/),
   title: z.string().min(1),
   body: z.string().min(1),
+  note: z.string().trim().min(1).optional(),
 });
 export type Course = z.infer<typeof CourseSchema>;
 export type Exam = z.infer<typeof ExamSchema>;

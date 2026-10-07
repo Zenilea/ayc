@@ -15,6 +15,15 @@ export function MockExamQuestionReview({
   byId: Map<string, Question>;
   stimuli: Stimulus[];
 }) {
+  const firstQuestionByStimulus = new Map<string, number>();
+  questionIds.forEach((id, index) => {
+    const question = byId.get(id);
+    if (question?.kind === 'mcq' && question.stimulusId)
+      firstQuestionByStimulus.set(
+        question.stimulusId,
+        firstQuestionByStimulus.get(question.stimulusId) ?? index,
+      );
+  });
   return (
     <section className="mt-8">
       <h2 className="mb-4 font-display text-2xl font-extrabold">
@@ -49,11 +58,30 @@ export function MockExamQuestionReview({
                     ? 'Incorrect'
                     : 'Unanswered'}
               </p>
-              <QuestionStimulus
-                stimulus={stimuli.find(
-                  (item) => item.id === question.stimulusId,
-                )}
-              />
+              {question.stimulusId &&
+              firstQuestionByStimulus.get(question.stimulusId) === index ? (
+                <QuestionStimulus
+                  stimulus={stimuli.find(
+                    (item) => item.id === question.stimulusId,
+                  )}
+                />
+              ) : question.stimulusId ? (
+                <details className="mb-4 text-sm">
+                  <summary className="cursor-pointer font-semibold">
+                    This question shares a stimulus with Question{' '}
+                    {(firstQuestionByStimulus.get(question.stimulusId) ?? 0) +
+                      1}
+                    . Show it again
+                  </summary>
+                  <div className="mt-3">
+                    <QuestionStimulus
+                      stimulus={stimuli.find(
+                        (item) => item.id === question.stimulusId,
+                      )}
+                    />
+                  </div>
+                </details>
+              ) : null}
               <div className="font-semibold">
                 <QuestionStem stem={question.stem} />
               </div>

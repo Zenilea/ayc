@@ -16,7 +16,7 @@ export function PracticeShell({
   course: string;
   unitNumber: number;
   questions: Question[];
-  stimuli: { id: string; title: string; body: string }[];
+  stimuli: { id: string; title: string; body: string; note?: string }[];
   resumed: ResumedAnswer[];
 }) {
   const usable = usableQuestions(questions, stimuli);

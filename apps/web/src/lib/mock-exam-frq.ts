@@ -12,6 +12,7 @@ export function fillFrqSlots(
   for (const slot of slots) {
     const candidates = pool.filter(
       (question) =>
+        question.frqType !== undefined &&
         question.frqType === slot.frqType &&
         question.rubric.reduce((sum, item) => sum + item.points, 0) ===
           slot.points &&

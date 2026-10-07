@@ -4,12 +4,14 @@ import { after } from 'next/server';
 import { identity, isAuthorized } from '@/lib/auth';
 import {
   devMockCount,
+  devMockFirstQuestionId,
   allocatePartQuestionCounts,
   loadMockBank,
   mockExamExpired,
   mockExamSpec,
   pickByUnit,
   pickMockExamMcqPart,
+  putMockQuestionFirst,
   fillFrqSlots,
   seededRandom,
   unseenQuestionIds,
@@ -148,7 +150,7 @@ export async function POST(request: Request) {
             : [],
         )
       : [];
-  const questions =
+  const selectedQuestions =
     spec && !selectedUnit
       ? mcqPartQuestions.flat()
       : pickByUnit(
@@ -158,6 +160,12 @@ export async function POST(request: Request) {
           seen,
           { shuffleOutput: !selectedUnit },
         );
+  const firstQuestionId = devMockFirstQuestionId(request, mcqPool);
+  const questions = putMockQuestionFirst(
+    selectedQuestions,
+    firstQuestionId,
+    mcqPool,
+  );
   if (questions.length !== count)
     return Response.json(
       { error: 'Not enough multiple-choice questions' },

@@ -11,6 +11,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { QueueControls, type QueueCard } from './QueueControls';
 import { ManualVideoForm } from './ManualVideoForm';
 import { FlagReview, type FlagRow } from './FlagReview';
+import { frqDisplayLabel } from '@/lib/frq-label';
 import { addManualVideo, decideCandidate } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -102,6 +103,16 @@ export default async function CuratePage({
                   key: option.key,
                   text: option.text,
                 }))
+              : null,
+          frqLabel:
+            question?.kind === 'frq'
+              ? frqDisplayLabel(
+                  question.frqType,
+                  question.rubric.reduce(
+                    (sum, criterion) => sum + criterion.points,
+                    0,
+                  ),
+                )
               : null,
         };
       }),
