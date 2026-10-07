@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$\\langle5,6\\rangle$",
-        "rationale": "Not quite: Adding 1 to both coordinates of the displacement $\\langle4,6\\rangle$ gives $\\langle5,7\\rangle$; the initial y-coordinate is $-1$, so the final y-coordinate is 5."
+        "rationale": "Not quite: Adding the horizontal initial coordinate gives 5, but using $+1$ instead of the initial y-coordinate $-1$ gives vertical coordinate 7, not the listed 6."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\langle3,5\\rangle$",
-        "rationale": "Not quite: Subtracting the initial x-coordinate instead of adding it gives the wrong first coordinate; the initial y-coordinate must also be added to the y displacement."
+        "rationale": "Not quite: Subtracting the initial x-coordinate from the horizontal displacement gives 3; the vertical coordinate 5 is already correct."
       }
     ],
     "answer": "C",
@@ -44,8 +44,8 @@
       },
       {
         "key": "B",
-        "text": "$\\langle12,11/2\\rangle$",
-        "rationale": "Not quite: Subtracting the vertical displacement gives $2-9/2=-5/2$, not $11/2$."
+        "text": "$\\langle12,-5/2\\rangle$",
+        "rationale": "Not quite: Subtracting the vertical displacement gives $2-9/2=-5/2$."
       },
       {
         "key": "C",
@@ -140,18 +140,18 @@
       },
       {
         "key": "B",
-        "text": "$\\langle14,16\\rangle$",
-        "rationale": "Not quite: Treating the terminal rates as constant gives horizontal displacement $12(2)=24$ and vertical displacement $8(2)=16$, so the resulting position is $\\langle26,16\\rangle$."
+        "text": "$\\langle26,16\\rangle$",
+        "rationale": "Not quite: Holding terminal rates 12 and 8 constant for two time units gives displacements 24 and 16, then adding the initial position gives $\\langle26,16\\rangle$."
       },
       {
         "key": "C",
-        "text": "$\\langle6,8\\rangle$",
-        "rationale": "Not quite: Replacing $3t^2$ by $3t$ gives horizontal change $\\int_0^2 3t\\,dt=6$; the correct change is $8$, then initial $x=2$ gives position $10$."
+        "text": "$\\langle8,8\\rangle$",
+        "rationale": "Not quite: These are the two displacement components, but the initial position $\\langle2,0\\rangle$ must also be added."
       },
       {
         "key": "D",
-        "text": "$\\langle8,8\\rangle$",
-        "rationale": "Not quite: Gives displacement but not position."
+        "text": "$\\langle10,16\\rangle$",
+        "rationale": "Not quite: Integrating the horizontal rate gives final x-coordinate 10, but holding terminal vertical rate 8 constant gives an incorrect vertical displacement 16."
       }
     ],
     "answer": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.5-q06",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "For constant rate vector $\\mathbf r'(t)=\\langle-2,5\\rangle$ and $\\mathbf r(1)=\\langle4,0\\rangle$, what is the position vector at $t=3$?",
+    "stem": "A particle starts at $\\mathbf r(1)=\\langle4,0\\rangle$ and moves with constant velocity $\\langle-2,5\\rangle$. What is its position at $t=3$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$\\langle\\pi^2/4,0\\rangle$",
-        "rationale": "Not quite: Using zero for the sine endpoint gives $\\langle\\pi^2/4,0\\rangle$."
+        "rationale": "Not quite: Using $\\cos(\\pi/2)=0$ for the vertical displacement gives 0; the integral of $\\cos t$ is $\\sin t$, which equals 1 at the endpoint."
       },
       {
         "key": "C",
@@ -466,7 +466,7 @@
         "criterion": "(d) Explains the path length exceeds the straight endpoint separation.",
         "scoringNotes": {
           "acceptable": [
-            "A curved path is longer than the straight segment joining the same endpoints."
+            "The endpoint chord is about 0.877 m, shorter than the 0.932 m path followed by the particle."
           ],
           "unacceptable": [
             "The path length equals the straight-line endpoint separation."
@@ -481,7 +481,7 @@
             "The displacement magnitude is about 0.877 m, less than the 0.932 m path length."
           ],
           "unacceptable": [
-            "The displacement magnitude is 0.932 m."
+            "Adding the displacement components gives $0.747+0.460=1.207$ m, which I call its magnitude."
           ]
         }
       }

@@ -3,30 +3,30 @@
     "id": "calculus-bc-9.3-q01",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A robot moves along a straight path with coordinates $x=3t$, $y=4t$ for $0\\le t\\le2$. What distance does it travel?",
+    "stem": "A cart follows the curved track $x=t$, $y=t^2$ for $0\\le t\\le1$. What path length does it travel, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$14$",
-        "rationale": "Not quite: Adding the coordinate speeds gives $ (3+4)(2)=14 $; distance uses speed $\\sqrt{3^2+4^2}=5$, so the length is 10."
+        "text": "$1.479$ units",
+        "rationale": "Correct: Integrating speed gives $\\int_0^1\\sqrt{1+4t^2}dt\\approx1.479$."
       },
       {
         "key": "B",
-        "text": "$7$",
-        "rationale": "Not quite: Adding coordinate speeds gives 7, but omitting the two-unit time interval leaves 7 instead of the distance 10."
+        "text": "$2.236$ units",
+        "rationale": "Not quite: This uses endpoint speed $\\sqrt5$ over the full interval as if it were constant."
       },
       {
         "key": "C",
-        "text": "$10$",
-        "rationale": "Correct: Speed is 5, integrated over two parameter units."
+        "text": "$1.414$ units",
+        "rationale": "Not quite: This is the straight-line chord between $(0,0)$ and $(1,1)$, shorter than the curved path."
       },
       {
         "key": "D",
-        "text": "$5$",
-        "rationale": "Not quite: Omitting interval length gives $5$."
+        "text": "$1.000$ unit",
+        "rationale": "Not quite: This counts only the horizontal displacement and omits vertical motion."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The particle travels $3$ units.",
+        "text": "The cart travels $3$ units.",
         "rationale": "Not quite: The value $y(3)-y(0)$ is the vertical displacement $y(3)-y(0)$; the horizontal displacement is 6."
       },
       {
         "key": "B",
-        "text": "The particle travels $3\\sqrt5$ units.",
+        "text": "The cart travels $3\\sqrt5$ units.",
         "rationale": "Correct: Constant speed $\\sqrt5$ over a length-3 parameter interval."
       },
       {
         "key": "C",
-        "text": "The particle travels $\\sqrt5$ units.",
+        "text": "The cart travels $\\sqrt5$ units.",
         "rationale": "Not quite: Omitting interval factor gives $\\sqrt5$."
       },
       {
         "key": "D",
-        "text": "The particle travels $9$ units.",
+        "text": "The cart travels $9$ units.",
         "rationale": "Not quite: Adding component displacements gives $9$."
       }
     ],
@@ -67,30 +67,30 @@
     "id": "calculus-bc-9.3-q03",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A cart’s position along a rail is $x=t^2$ for $0\\le t\\le2$. What path length does it accumulate over this interval?",
+    "stem": "A sensor traces $x=2t$, $y=t^2$ for $0\\le t\\le1$. What path length does it record, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\sqrt2$",
-        "rationale": "Not quite: The endpoint speed is 4; using it throughout would give $4(2)=8$, while integrating speed $2t$ gives 4."
+        "text": "$2.296$",
+        "rationale": "Correct: $L=\\int_0^1\\sqrt{4+4t^2}dt=\\sqrt2+\\operatorname{asinh}(1)\\approx2.296$."
       },
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: Using half the displacement gives $2$."
+        "rationale": "Not quite: This is the horizontal displacement and ignores vertical change along the path."
       },
       {
         "key": "C",
-        "text": "$4\\sqrt2$",
-        "rationale": "Not quite: Includes a nonexistent y rate."
+        "text": "$2.828$",
+        "rationale": "Not quite: This treats endpoint speed $2\\sqrt2$ as constant for the whole interval."
       },
       {
         "key": "D",
-        "text": "$4$",
-        "rationale": "Correct: Integrate speed $2t$ from 0 to 2."
+        "text": "$1.414$",
+        "rationale": "Not quite: This is the endpoint chord length $\\sqrt{2^2+1^2}$ only if coordinate changes were 1 and 1; they are 2 and 1."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,30 +99,30 @@
     "id": "calculus-bc-9.3-q04",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A particle traces the quarter-circle $x=\\cos t$, $y=\\sin t$ as $t$ runs from 0 to $\\pi/2$. What is the length of the arc it traces?",
+    "stem": "A test particle follows $x=t^2$, $y=t^3$ from $t=0$ to $t=1$. What path length does it travel, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: Returns speed without integrating."
+        "text": "$1.440$",
+        "rationale": "Correct: $L=\\int_0^1\\sqrt{4t^2+9t^4}dt=(13\\sqrt{13}-8)/27\\approx1.440$."
       },
       {
         "key": "B",
-        "text": "$\\pi$",
-        "rationale": "Not quite: Doubling a quarter-circle interval gives $\\pi$."
+        "text": "$1.414$",
+        "rationale": "Not quite: This is the endpoint chord length $\\sqrt2$, shorter than the curved path."
       },
       {
         "key": "C",
-        "text": "$\\pi/2$",
-        "rationale": "Correct: Speed is 1, so length equals the parameter interval."
+        "text": "$3.606$",
+        "rationale": "Not quite: Holding the endpoint speed $\\sqrt{13}\\approx3.606$ constant over one time unit overestimates the path length."
       },
       {
         "key": "D",
-        "text": "$\\sqrt2$",
-        "rationale": "Not quite: Using endpoint chord length gives $\\sqrt2$."
+        "text": "$2.000$",
+        "rationale": "Not quite: Adding the coordinate changes $1+1$ gives 2, not Euclidean path length."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -163,27 +163,27 @@
     "id": "calculus-bc-9.3-q06",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A survey robot moves along a straight path with position $x=5t$, $y=12t$ for $0\\le t\\le1$ second. What path length does it travel?",
+    "stem": "Which integral is required to determine the robot's total path length for $x=3t$, $y=4t^2$, $0\\le t\\le1$?",
     "options": [
       {
         "key": "A",
-        "text": "The robot travels $13$ meters.",
-        "rationale": "Correct: Its constant speed is $\\sqrt{5^2+12^2}=13$ meters per second, so one second gives 13 meters."
+        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
+        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$."
       },
       {
         "key": "B",
-        "text": "The robot travels $5$ meters.",
-        "rationale": "Not quite: This uses only the horizontal displacement and omits the vertical component."
+        "text": "$\\int_0^1 7t\\,dt$",
+        "rationale": "Not quite: Adding coordinate speeds $3+8t$ is not the magnitude of the velocity vector."
       },
       {
         "key": "C",
-        "text": "The robot travels $17$ meters.",
-        "rationale": "Not quite: Adding component speeds gives $5+12=17$ rather than their magnitude."
+        "text": "$\\int_0^1\\sqrt{9+16t^2}\\,dt$",
+        "rationale": "Not quite: This uses $4t$ instead of the derivative $8t$ for the second coordinate."
       },
       {
         "key": "D",
-        "text": "The robot travels $12$ meters.",
-        "rationale": "Not quite: This uses only the vertical displacement and omits the horizontal component."
+        "text": "$\\int_0^1\\sqrt{3+8t}\\,dt$",
+        "rationale": "Not quite: This adds the velocity components inside the radical instead of summing their squares."
       }
     ],
     "answer": "A",
@@ -278,7 +278,7 @@
         "criterion": "(a) Sets up $L=\\int_0^2\\sqrt{4t^2+4}\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "Arc length is $\\int_0^2\\sqrt{(2t)^2+2^2}\\,dt$."
+            "At each time, speed is $\\sqrt{(2t)^2+2^2}=2\\sqrt{t^2+1}$."
           ],
           "unacceptable": [
             "Arc length is $\\int_0^2(4t^2+4)\\,dt$."
@@ -351,7 +351,7 @@
             "The endpoints are $(3,0)$ and $(-3,0)$, so displacement magnitude is 6."
           ],
           "unacceptable": [
-            "At $t=\\pi$, the endpoint is $(-3,1)$."
+            "The route ends at $(3,0)$ because the final parameter is $3\\pi$."
           ]
         }
       },

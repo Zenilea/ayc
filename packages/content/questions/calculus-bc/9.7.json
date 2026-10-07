@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$(2,0)$",
+        "text": "$\\langle 2,0\\rangle$",
         "rationale": "Not quite: These are the coordinates at zero, not the two rates of change."
       },
       {
         "key": "B",
-        "text": "$(0,-2)$",
+        "text": "$\\langle 0,-2\\rangle$",
         "rationale": "Not quite: The negative sign belongs to the x rate $-2\\sin\\theta$; at zero it is 0, while the y rate is 2."
       },
       {
         "key": "C",
-        "text": "$(0,2)$",
+        "text": "$\\langle 0,2\\rangle$",
         "rationale": "Correct: With $x=2\\cos\\theta$ and $y=2\\sin\\theta$, the derivatives at zero are $dx/d\\theta=0$ and $dy/d\\theta=2$."
       },
       {
         "key": "D",
-        "text": "$(-2,0)$",
-        "rationale": "Not quite: This differentiates cosine with the wrong sign and omits the y rate."
+        "text": "$\\langle -2,0\\rangle$",
+        "rationale": "Not quite: Differentiating $2\\cos\\theta$ for both coordinates gives $(-2,0)$ at zero, but $y=2\\sin\\theta$ has derivative 2 there."
       }
     ],
     "answer": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$1$",
-        "rationale": "Not quite: The x-coordinate rate at $\\pi/4$ is $-\\sqrt2$, not 1; the requested y-coordinate rate is $\\sqrt2$."
+        "rationale": "Not quite: Evaluating $\\cos(\\pi/4)$ as $1/2$ instead of $\\sqrt2/2$ in $2\\cos(\\pi/4)$ gives 1."
       }
     ],
     "answer": "C",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$-1/2$",
-        "rationale": "Not quite: Using $\\sin(\\pi/2)=1/2$ gives $dr/d\\theta=-1/2$."
+        "rationale": "Not quite: Substituting the incorrect value $\\sin(\\pi/2)=1/2$ into $-\\sin\\theta$ gives $-1/2$."
       },
       {
         "key": "D",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: At zero, $r=1$ and $r\\prime=1$, so both coordinate rates are 1 and their quotient is 1, not 1/2."
+        "rationale": "Not quite: Dividing the y-coordinate rate 1 by an incorrectly doubled x-coordinate rate 2 gives $1/2$."
       }
     ],
     "answer": "A",
@@ -236,8 +236,8 @@
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: Using radius as tangent slope gives $2$."
+        "text": "$\\sqrt2$",
+        "rationale": "Not quite: Using the polar radius $r=\\sqrt2$ itself as the tangent slope gives $\\sqrt2$ instead of the coordinate-rate quotient 0."
       },
       {
         "key": "C",
@@ -269,7 +269,7 @@
             "Polar coordinates convert by $x=r\\cos\\theta$, $y=r\\sin\\theta$."
           ],
           "unacceptable": [
-            "The horizontal coordinate is $r\\cos\\theta$, not $-r\\cos\\theta$; the sign comes from differentiating cosine."
+            "Using $x=r\\sin\\theta$ and $y=r\\cos\\theta$ swaps the sine and cosine coordinates."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "With $x=(1+\\cos\\theta)\\cos\\theta$, differentiating both factors gives $dx/d\\theta=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta$."
           ],
           "unacceptable": [
-            "The slope is undefined because $dx/d\\theta=0$ while $dy/d\\theta=2$."
+            "The derivative is $-\\sin\\theta\\cos\\theta+(1+\\cos\\theta)\\sin\\theta$ after giving the second product term the wrong sign."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "For $y=(1+\\cos\\theta)\\sin\\theta$, the derivative is $-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$."
           ],
           "unacceptable": [
-            "The curve has a vertical tangent here, so its slope is not the angle value."
+            "The derivative is $\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta$ after giving the first product term the wrong sign."
           ]
         }
       },
