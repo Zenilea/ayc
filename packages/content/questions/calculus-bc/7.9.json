@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.9-q04",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A logistic population follows $dP/dt=kP(1-P/K)$ with $k>0$, and currently $P=120$ while $K=500$. Which statement describes its direction of change?",
+    "stem": "A logistic population follows $\\frac{dP}{dt}=kP(1-P/K)$ with $k>0$, and currently $P=120$ while $K=500$. Which statement describes both the population’s direction of change and the trend in its growth rate?",
     "options": [
       {
         "key": "A",
-        "text": "The population decreases because the capacity factor is negative below $K$.",
-        "rationale": "Not quite: At $P=120$, $1-P/K=1-120/500=0.76>0$, so the capacity factor is positive."
+        "text": "The population decreases while its growth rate rises because $P$ is below $K/2$.",
+        "rationale": "Not quite: Since $P=120>0$ and $1-P/K=0.76>0$, the population is increasing, not decreasing."
       },
       {
         "key": "B",
-        "text": "The population increases because both factors in the rate are positive.",
-        "rationale": "Correct: $P=120>0$ and $1-120/500=0.76>0$, so $dP/dt=k(120)(0.76)>0$."
+        "text": "The population increases while its growth rate rises because $P$ is below $K/2$.",
+        "rationale": "Correct: The rate is positive because $P=120$ and $1-120/500=0.76$ are positive; the logistic growth rate rises for $P<K/2=250$."
       },
       {
         "key": "C",
-        "text": "The population is stationary because the growth rate is greatest at $P=K/2$.",
-        "rationale": "Not quite: $K/2=250$ is where growth is greatest, not where it is zero; at 120 the rate is positive."
+        "text": "The population increases while its growth rate falls because $P$ is below $K/2$.",
+        "rationale": "Not quite: The population is increasing, but the logistic growth rate rises up to $P=K/2=250$, so it is rising at $P=120$."
       },
       {
         "key": "D",
-        "text": "The population decreases because its growth rate falls as it approaches capacity.",
-        "rationale": "Not quite: The rate can rise more slowly and still remain positive; here $k(120)(0.76)>0$, so the population increases."
+        "text": "The population increases at its greatest rate because $P=120$ is the midpoint $K/2$.",
+        "rationale": "Not quite: The greatest growth occurs at $K/2=250$, not at $P=120$, although the population is increasing."
       }
     ],
     "answer": "B",
@@ -269,7 +269,7 @@
             "The rate is zero when $P=0$, with no fish, and when $1-P/1200=0$, which is a full habitat of 1200 fish."
           ],
           "unacceptable": [
-            "Setting $dP/dt=0$ gives only $P=0$, because the factor $1-P/1200$ cannot vanish."
+            "Rearranging $1-P/1200=0$ gives $P=-1200$ after moving 1 across without changing its sign."
           ]
         }
       },
