@@ -305,7 +305,7 @@
     "id": "calculus-bc-4.2-q10",
     "topicId": "4.2",
     "kind": "frq",
-    "stem": "A cart moves along a line with position $x(t)=t^3-3t^2-9t$ meters. (a) Find $v(t)$ and $a(t)$. (b) Evaluate velocity and speed at $t=1$. (c) State whether the cart is moving in the positive or negative direction then.",
+    "stem": "A cart moves along a line with position $x(t)=t^3-3t^2-9t$ meters. (a) Find $v(t)$ and $a(t)$. (b) Find the cart’s velocity and speed at $t=1$. (c) Use the local linear model at $t=1$ to estimate its position at $t=1.1$ seconds.",
     "rubric": [
       {
         "points": 1,
@@ -333,13 +333,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States the cart moves in the negative direction because its velocity is negative.",
+        "criterion": "(c) Uses $x(1)=-11$ m and $v(1)=-12$ m/s in the linear estimate.",
         "scoringNotes": {
           "acceptable": [
-            "A negative velocity means the cart is moving toward the negative direction on the line."
+            "The model gives $x(1)=-11$ m and $v(1)=-12$ m/s, the tangent slope for the local estimate."
           ],
           "unacceptable": [
-            "The cart is moving in the positive direction because its position is negative at one second."
+            "The cart is estimated at $-11$ m because the acceleration at $t=1$ is zero."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates $x(1.1)\\approx-12.2$ m.",
+        "scoringNotes": {
+          "acceptable": [
+            "Using the linear estimate $x(1.1)\\approx x(1)+v(1)(0.1)=-11-1.2=-12.2$ m."
+          ],
+          "unacceptable": [
+            "The estimated position is $-11.2$ m, adding the velocity value without scaling it by the time change."
           ]
         }
       }
@@ -384,7 +396,7 @@
     "id": "calculus-bc-4.2-q13",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A cart’s position is modeled by $s(t)=0.7e^{-t}\\sin(2.2t)$. At what time after $t=0$ does the cart first come to rest, to the nearest thousandth of a second?",
+    "stem": "For the position function $s(t)=2+0.7e^{-t}\\sin(2.2t)$, what is the first positive time at which the cart velocity is zero, to the nearest thousandth of a second?",
     "options": [
       {
         "key": "A",
