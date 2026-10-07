@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$x=15$, where $C(15)=275$.",
+        "text": "$x=15$",
         "rationale": "Correct: $C'(x)=2x-30=0$ gives $x=15$, and the upward-opening quadratic has its minimum there."
       },
       {
         "key": "B",
-        "text": "$x=30$, where $C(30)=500$.",
-        "rationale": "Not quite: Solving $C'(x)=2x-30=0$ gives the minimum at $x=15$; treating the derivative of $x^2$ as $x$ gives 30."
+        "text": "$x=30$",
+        "rationale": "Not quite: Dropping the factor 2 when differentiating $x^2$ gives $x-30=0$, or $x=30$; the correct derivative is $2x-30$."
       },
       {
         "key": "C",
-        "text": "$x=10$, where $C(10)=300$.",
-        "rationale": "Not quite: This is an endpoint value, and $C(15)=275$ is lower."
+        "text": "$x=10$",
+        "rationale": "Not quite: The calculation is an endpoint value, and $C(15)=275$ is lower."
       },
       {
         "key": "D",
-        "text": "$x=50$, where $C(50)=1500$.",
-        "rationale": "Not quite: This endpoint has cost $1500$, greater than the interior value $275$."
+        "text": "$x=50$",
+        "rationale": "Not quite: The calculation endpoint has cost $1500$, greater than the interior value $275$."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-5.11-q08",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A 24-inch by 16-inch sheet is cut at its corners and folded into an open-top box. Its volume is $V(x)=x(24-2x)(16-2x)$. Which critical input gives a feasible box with positive volume?",
+    "stem": "A $24$-inch by $16$-inch sheet is cut at its corners and folded into an open-top box with volume $V(x)=x(24-2x)(16-2x)$. Which candidate input gives the greatest volume for a feasible box?",
     "options": [
       {
         "key": "A",
-        "text": "$x=(20-4\\sqrt7)/3$ inches, because this critical value is in $0<x<8$.",
-        "rationale": "Correct: The smaller root of $V'(x)=0$ is about 3.14 inches, and both remaining side lengths are positive."
+        "text": "$x=(20-4\\sqrt7)/3$ inches",
+        "rationale": "Correct: Solving $V'(x)=0$ gives candidates $(20±4\\sqrt7)/3$; only the smaller value, about 3.14 inches, lies in the feasible interval $0<x<8$ and gives the maximum."
       },
       {
         "key": "B",
         "text": "$x=(20+4\\sqrt7)/3$ inches, the other root of $V'(x)=0$.",
-        "rationale": "Not quite: This root is about 10.19 inches, so both remaining sheet dimensions would not stay positive."
+        "rationale": "Not quite: The calculation critical input is about 10.19 inches, so $16-2x<0$ and the folded box is not feasible."
       },
       {
         "key": "C",
-        "text": "$x=8$ inches, an endpoint where one base dimension is zero.",
-        "rationale": "Not quite: A zero base dimension makes the box volume zero."
+        "text": "$x=8$ inches",
+        "rationale": "Not quite: The calculation boundary input makes $16-2x=0$, so the box has zero volume."
       },
       {
         "key": "D",
         "text": "$x=4$ inches, using a 24-inch square for both base dimensions.",
-        "rationale": "Not quite: This uses $x(24-2x)^2$ by treating the 24-by-16 sheet as square; the given box has unequal base dimensions."
+        "rationale": "Not quite: The calculation input comes from incorrectly treating the 24-by-16 sheet as a 24-by-24 square; the given dimensions produce a larger volume at the smaller critical input."
       }
     ],
     "answer": "A",
