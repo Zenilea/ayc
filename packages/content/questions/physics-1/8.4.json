@@ -34,27 +34,27 @@
     "id": "physics-1-8.4-q02",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Water flows steadily through a horizontal pipe whose cross-sectional area decreases from $4.0\\times10^{-3}$ to $2.0\\times10^{-3}\\,\\text{m}^2$. If the wide-section speed is $1.5\\,\\text{m/s}$, what speed does continuity predict in the narrow section?",
+    "stem": "Water flows steadily at $1.5\\,\\text{m/s}$ through the wide section, of cross-sectional area $4.0\\times10^{-3}\\,\\text{m}^2$, of a horizontal pipe that narrows to $2.0\\times10^{-3}\\,\\text{m}^2$. What volume of water passes through the narrow section in $4.0$ s?",
     "options": [
       {
         "key": "A",
-        "text": "$3.0\\,\\text{m/s}$",
-        "rationale": "Correct: Continuity gives $A_1v_1=A_2v_2$, so $v_2=(4.0/2.0)(1.5)=3.0$ m/s."
+        "text": "$2.4\\times10^{-2}\\,\\text{m}^3$",
+        "rationale": "Correct: Continuity gives a volume flow rate $Q=A_1v_1=(4.0\\times10^{-3})(1.5)=6.0\\times10^{-3}$ m³/s everywhere in the pipe, so in $4.0$ s the volume is $2.4\\times10^{-2}$ m³."
       },
       {
         "key": "B",
-        "text": "$0.75\\,\\text{m/s}$",
-        "rationale": "Not quite: This uses $v_2=(A_2/A_1)v_1=(2.0/4.0)(1.5)=0.75$ m/s, inverting the area ratio."
+        "text": "$6.0\\times10^{-3}\\,\\text{m}^3$",
+        "rationale": "Not quite: This is the volume flow rate in m³/s, $6.0\\times10^{-3}$, without multiplying by the $4.0$ s."
       },
       {
         "key": "C",
-        "text": "$1.5\\,\\text{m/s}$",
-        "rationale": "Not quite: Incompressibility conserves the volume flow rate, not the speed, so the speed increases in the smaller area."
+        "text": "$1.2\\times10^{-2}\\,\\text{m}^3$",
+        "rationale": "Not quite: This uses the narrow area with the wide-section speed, $(2.0\\times10^{-3})(1.5)(4.0)=1.2\\times10^{-2}$ m³, but the narrow-section speed is $3.0$ m/s, not $1.5$ m/s."
       },
       {
         "key": "D",
-        "text": "$6.0\\,\\text{m/s}$",
-        "rationale": "Not quite: This multiplies $1.5$ m/s by the area value $4.0$ instead of by the area ratio $4.0/2.0=2.0$."
+        "text": "$4.8\\times10^{-2}\\,\\text{m}^3$",
+        "rationale": "Not quite: This uses the wide area with the narrow-section speed, $(4.0\\times10^{-3})(3.0)(4.0)=4.8\\times10^{-2}$ m³, pairing mismatched area and speed."
       }
     ],
     "answer": "A",
@@ -96,27 +96,27 @@
     "id": "physics-1-8.4-q04",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "A flow sensor measures $Q=6.0\\times10^{-3}\\,\\text{m}^3/\\text{s}$ in a pipe section with area $2.0\\times10^{-3}\\,\\text{m}^2$. The pipe then widens to an area of $6.0\\times10^{-3}\\,\\text{m}^2$. What speed does continuity predict in the wider section?",
+    "stem": "A flow sensor measures $Q=6.0\\times10^{-3}\\,\\text{m}^3/\\text{s}$ in a pipe section of area $2.0\\times10^{-3}\\,\\text{m}^2$. The pipe widens to an area of $6.0\\times10^{-3}\\,\\text{m}^2$ and then splits into three identical pipes, each of area $1.0\\times10^{-3}\\,\\text{m}^2$, that share the flow equally. What speed does continuity predict in one of the three pipes?",
     "options": [
       {
         "key": "A",
-        "text": "$3.0\\,\\text{m/s}$",
-        "rationale": "Not quite: This is the speed in the narrow section, $Q/A=3.0$ m/s; the speed changes when the area changes."
+        "text": "$6.0\\,\\text{m/s}$",
+        "rationale": "Not quite: This sends the whole flow through one pipe, $(6.0\\times10^{-3})/(1.0\\times10^{-3})=6.0$ m/s, instead of one third of it."
       },
       {
         "key": "B",
-        "text": "$9.0\\,\\text{m/s}$",
-        "rationale": "Not quite: This multiplies the $3.0$ m/s by the area ratio $6.0/2.0=3.0$, so the speed increases when the pipe widens."
+        "text": "$1.0\\,\\text{m/s}$",
+        "rationale": "Not quite: This is the speed in the wider section, $Q/A=1.0$ m/s; the speed changes again in the smaller pipes."
       },
       {
         "key": "C",
-        "text": "$1.0\\,\\text{m/s}$",
-        "rationale": "Correct: $v=Q/A=(6.0\\times10^{-3})/(6.0\\times10^{-3})=1.0$ m/s in the wider section."
+        "text": "$2.0\\,\\text{m/s}$",
+        "rationale": "Correct: Each pipe carries $Q/3=2.0\\times10^{-3}$ m³/s, so $v=(2.0\\times10^{-3})/(1.0\\times10^{-3})=2.0$ m/s."
       },
       {
         "key": "D",
-        "text": "$0.33\\,\\text{m/s}$",
-        "rationale": "Not quite: This divides the $3.0$ m/s by the area ratio $3.0$ twice, $3.0/9.0=0.33$, instead of once."
+        "text": "$0.67\\,\\text{m/s}$",
+        "rationale": "Not quite: This divides by three twice, $(2.0\\,\\text{m/s})/3\\approx0.67$ m/s, after already using one third of the flow in each pipe."
       }
     ],
     "answer": "C",
@@ -342,7 +342,9 @@
           "acceptable": [
             "Area times outlet speed gives the volume passing each second."
           ],
-          "unacceptable": ["Dividing area by speed gives the volume flow rate."]
+          "unacceptable": [
+            "Dividing area by speed gives the volume flow rate."
+          ]
         }
       },
       {
@@ -486,7 +488,9 @@
           "acceptable": [
             "Flow rate measures how much volume passes each second."
           ],
-          "unacceptable": ["Flow rate is mass divided by pipe area."]
+          "unacceptable": [
+            "Flow rate is mass divided by pipe area."
+          ]
         }
       },
       {
@@ -496,7 +500,9 @@
           "acceptable": [
             "A section carries its area times the fluid speed each second."
           ],
-          "unacceptable": ["The flow rate is area divided by speed."]
+          "unacceptable": [
+            "The flow rate is area divided by speed."
+          ]
         }
       },
       {
@@ -506,7 +512,9 @@
           "acceptable": [
             "Substitution uses 0.030 square meters and 2.0 meters per second."
           ],
-          "unacceptable": ["The area is treated as 0.30 square meters."]
+          "unacceptable": [
+            "The area is treated as 0.30 square meters."
+          ]
         }
       },
       {
@@ -525,7 +533,9 @@
         "points": 1,
         "criterion": "(b) Applies steady incompressible continuity, $A_1v_1=A_2v_2$.",
         "scoringNotes": {
-          "acceptable": ["The same volume flow rate passes each pipe section."],
+          "acceptable": [
+            "The same volume flow rate passes each pipe section."
+          ],
           "unacceptable": [
             "The speed stays equal in both sections despite different areas."
           ]
@@ -550,7 +560,9 @@
           "acceptable": [
             "Using 0.060 divided by 0.010 gives 6.0 meters per second."
           ],
-          "unacceptable": ["The speed is left at 2.0 meters per second."]
+          "unacceptable": [
+            "The speed is left at 2.0 meters per second."
+          ]
         }
       },
       {
