@@ -7,18 +7,18 @@
     "options": [
       {
         "key": "A",
+        "text": "It is at maximum positive displacement and momentarily at rest.",
+        "rationale": "Correct: $\\cos(0)=1$, so $x=A$, a turning point where the speed is zero."
+      },
+      {
+        "key": "B",
         "text": "It is at equilibrium and moving at maximum speed.",
         "rationale": "Not quite: That would describe $x=A\\sin(2\\pi f t)$."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "It is at maximum negative displacement.",
         "rationale": "Not quite: $x=-A$ would require $\\cos=-1$."
-      },
-      {
-        "key": "C",
-        "text": "It is at maximum positive displacement and momentarily at rest.",
-        "rationale": "Correct: $\\cos(0)=1$, so $x=A$, a turning point where the speed is zero."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: $x=A/2$ would require $\\cos=0.5$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated"
   },
@@ -136,13 +136,13 @@
       },
       {
         "key": "B",
-        "text": "$4.0\\,\\text{m/s}^2$",
-        "rationale": "Correct: At $x=A$, $a_{max}=kA/m=(50)(0.040)/0.50=4.0\\,\\text{m/s}^2$."
+        "text": "$0.40\\,\\text{m/s}^2$",
+        "rationale": "Not quite: This is the maximum speed, $v_{max}=A\\sqrt{k/m}=(0.040)(10)=0.40\\,\\text{m/s}$, reported as an acceleration."
       },
       {
         "key": "C",
-        "text": "$0.40\\,\\text{m/s}^2$",
-        "rationale": "Not quite: This is the maximum speed, $v_{max}=A\\sqrt{k/m}=(0.040)(10)=0.40\\,\\text{m/s}$, reported as an acceleration."
+        "text": "$4.0\\,\\text{m/s}^2$",
+        "rationale": "Correct: At $x=A$, $a_{max}=kA/m=(50)(0.040)/0.50=4.0\\,\\text{m/s}^2$."
       },
       {
         "key": "D",
@@ -150,7 +150,7 @@
         "rationale": "Not quite: The acceleration is zero at equilibrium, but its maximum occurs at the turning points."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated"
   },
@@ -198,21 +198,21 @@
       },
       {
         "key": "B",
-        "text": "1.0 m/s",
-        "rationale": "Correct: $v_{max}=A\\omega=(0.050)(20)=1.0$ m/s."
-      },
-      {
-        "key": "C",
         "text": "20 m/s",
         "rationale": "Not quite: 20 is the angular frequency; multiply by the amplitude to get speed."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "0.0025 m/s",
         "rationale": "Not quite: This is $A/\\omega$; the speed is $A\\omega$."
+      },
+      {
+        "key": "D",
+        "text": "1.0 m/s",
+        "rationale": "Correct: $v_{max}=A\\omega=(0.050)(20)=1.0$ m/s."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated"
   },
@@ -440,22 +440,30 @@
           "acceptable": [
             "The square root of 8.0 divided by 0.50 is 4.0 per second."
           ],
-          "unacceptable": ["The square root of 0.50 divided by 8.0 is used."]
+          "unacceptable": [
+            "The square root of 0.50 divided by 8.0 is used."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Calculates $v_{max}=0.40\\,\\text{m/s}$ at $A=0.10\\,\\text{m}$.",
         "scoringNotes": {
-          "acceptable": ["At 0.10 m amplitude the maximum speed is 0.40 m/s."],
-          "unacceptable": ["Multiplying by stiffness gives 0.80 m/s at 0.10 m."]
+          "acceptable": [
+            "At 0.10 m amplitude the maximum speed is 0.40 m/s."
+          ],
+          "unacceptable": [
+            "Multiplying by stiffness gives 0.80 m/s at 0.10 m."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Calculates $v_{max}=0.80\\,\\text{m/s}$ at $A=0.20\\,\\text{m}$.",
         "scoringNotes": {
-          "acceptable": ["At 0.20 m amplitude the maximum speed is 0.80 m/s."],
+          "acceptable": [
+            "At 0.20 m amplitude the maximum speed is 0.80 m/s."
+          ],
           "unacceptable": [
             "The speed remains 0.40 m/s after the amplitude doubles."
           ]

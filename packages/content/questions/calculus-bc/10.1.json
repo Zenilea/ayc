@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The total approaches 3 units.",
-        "rationale": "Not quite: This counts the initial amount but omits the positive cycle additions."
+        "text": "The total approaches 4 units.",
+        "rationale": "Correct: Since $1/[n(n+1)]=1/n-1/(n+1)$, the additions telescope to 1 unit; with the initial 3, the limit is 4."
       },
       {
         "key": "B",
-        "text": "The total approaches 4 units.",
-        "rationale": "Correct: Since $1/[n(n+1)]=1/n-1/(n+1)$, the additions telescope to 1 unit; with the initial 3, the limit is 4."
+        "text": "The total approaches 3 units.",
+        "rationale": "Not quite: This counts the initial amount but omits the positive cycle additions."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: The additions telescope to a finite total because the remaining tail after cycle $N$ is $1/(N+1)$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -76,21 +76,21 @@
       },
       {
         "key": "B",
+        "text": "The total approaches 5 units.",
+        "rationale": "Correct: The additions sum to $3\\sum(1/n-1/(n+1))=3$ units; adding the initial 2 gives 5."
+      },
+      {
+        "key": "C",
         "text": "The total approaches 2 units.",
         "rationale": "Not quite: This keeps the initial balance but omits the accumulated additions."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "The total approaches 3 units.",
         "rationale": "Not quite: The numerator 3 scales a telescoping sum of 1, so the additions total 3 units before adding the starting 2."
-      },
-      {
-        "key": "D",
-        "text": "The total approaches 5 units.",
-        "rationale": "Correct: The additions sum to $3\\sum(1/n-1/(n+1))=3$ units; adding the initial 2 gives 5."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"

@@ -131,13 +131,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The model predicts $3.0$ N, and the $3.4$ N reading is within the stated uncertainty.",
-        "rationale": "Not quite: The difference is $0.4$ N, twice the stated $0.2$ N uncertainty."
+        "text": "The model predicts $3.0$ N, and the $3.4$ N reading is outside the stated uncertainty.",
+        "rationale": "Correct: The block weighs $6.0$ N and buoyancy is $1000(10)(3.0\\times10^{-4})=3.0$ N, so predicted tension is $6.0-3.0=3.0$ N; the reading differs by $0.4$ N, more than $0.2$ N."
       },
       {
         "key": "B",
-        "text": "The model predicts $3.0$ N, and the $3.4$ N reading is outside the stated uncertainty.",
-        "rationale": "Correct: The block weighs $6.0$ N and buoyancy is $1000(10)(3.0\\times10^{-4})=3.0$ N, so predicted tension is $6.0-3.0=3.0$ N; the reading differs by $0.4$ N, more than $0.2$ N."
+        "text": "The model predicts $3.0$ N, and the $3.4$ N reading is within the stated uncertainty.",
+        "rationale": "Not quite: The difference is $0.4$ N, twice the stated $0.2$ N uncertainty."
       },
       {
         "key": "C",
@@ -150,7 +150,7 @@
         "rationale": "Not quite: $6.0+3.0=9.0$ N adds the buoyant force to the weight, but buoyancy reduces the tension."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s26"
@@ -227,26 +227,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$-1.0\\times10^4\\,\\text{N/m}^3$",
-        "rationale": "Correct: The endpoints give $(2.1-5.9)/(4.0\\times10^{-4})=-9.5\\times10^3\\,\\text{N/m}^3$, close to the model slope $-1.0\\times10^4\\,\\text{N/m}^3$; recheck the $3.4\\,\\text{N}$ reading."
-      },
-      {
-        "key": "B",
         "text": "$+1.0\\times10^4\\,\\text{N/m}^3$",
         "rationale": "Not quite: The sign is reversed: tension decreases as submerged volume increases."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$-950\\,\\text{N/m}^3$",
         "rationale": "Not quite: Dividing the measured endpoint change $-3.8\\,\\text{N}$ by an interval mistakenly written as $4.0\\times10^{-3}\\,\\text{m}^3$ gives $-950\\,\\text{N/m}^3$, a tenfold error."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$-5.3\\times10^3\\,\\text{N/m}^3$",
         "rationale": "Not quite: Using only the final $2.1\\,\\text{N}$ tension as the change gives $-2.1/(4.0\\times10^{-4})=-5.25\\times10^3\\,\\text{N/m}^3$, omitting the initial reading."
+      },
+      {
+        "key": "D",
+        "text": "$-1.0\\times10^4\\,\\text{N/m}^3$",
+        "rationale": "Correct: The endpoints give $(2.1-5.9)/(4.0\\times10^{-4})=-9.5\\times10^3\\,\\text{N/m}^3$, close to the model slope $-1.0\\times10^4\\,\\text{N/m}^3$; recheck the $3.4\\,\\text{N}$ reading."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s26"
@@ -452,13 +452,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$7.9\\,\\text{N}$ upward",
-        "rationale": "Correct: Block C displaces $0.79\\times10^{-3}\\,\\text{m}^3$, so $F_B=(1000)(10)(0.79\\times10^{-3})=7.9\\,\\text{N}$."
+        "text": "$6.6\\,\\text{N}$ upward",
+        "rationale": "Not quite: $6.6\\,\\text{N}$ uses block B’s measured submerged fraction of $0.66$ for block C."
       },
       {
         "key": "B",
-        "text": "$6.6\\,\\text{N}$ upward",
-        "rationale": "Not quite: $6.6\\,\\text{N}$ uses block B’s measured submerged fraction of $0.66$ for block C."
+        "text": "$7.9\\,\\text{N}$ upward",
+        "rationale": "Correct: Block C displaces $0.79\\times10^{-3}\\,\\text{m}^3$, so $F_B=(1000)(10)(0.79\\times10^{-3})=7.9\\,\\text{N}$."
       },
       {
         "key": "C",
@@ -471,7 +471,7 @@
         "rationale": "Not quite: This uses the fraction above the water, $1-0.79=0.21$: $(1000)(10)(0.21\\times10^{-3})=2.1$ N; buoyancy depends on the submerged volume."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -588,7 +588,9 @@
           "acceptable": [
             "Keep the object fully under the surface and off the beaker walls in every trial, so the displaced volume is the same."
           ],
-          "unacceptable": ["Use the same mass of liquid in every beaker."]
+          "unacceptable": [
+            "Use the same mass of liquid in every beaker."
+          ]
         }
       },
       {

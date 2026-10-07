@@ -74,21 +74,21 @@
       },
       {
         "key": "B",
-        "text": "Both spheres accelerate equally because gravity and inertia scale together with mass.",
-        "rationale": "Correct: For each sphere, $a=F_g/m=mg/m=g$, so their accelerations are equal despite different force magnitudes."
-      },
-      {
-        "key": "C",
         "text": "The 1.0 kg sphere accelerates more because its gravitational force is smaller.",
         "rationale": "Not quite: Its smaller inertia is accompanied by a proportionally smaller gravitational force, leaving the same acceleration."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "Both spheres accelerate equally because they experience the same gravitational force.",
         "rationale": "Not quite: The forces differ by a factor of five; equal acceleration follows because each object’s inertia differs by the same factor."
+      },
+      {
+        "key": "D",
+        "text": "Both spheres accelerate equally because gravity and inertia scale together with mass.",
+        "rationale": "Correct: For each sphere, $a=F_g/m=mg/m=g$, so their accelerations are equal despite different force magnitudes."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated"
   },
@@ -229,13 +229,13 @@
       },
       {
         "key": "B",
-        "text": "2.0 m",
-        "rationale": "Correct: Setting $GM/x^2 = G(4M)/(6-x)^2$ gives $6 - x = 2x$, so $x = 2.0$ m."
+        "text": "1.2 m",
+        "rationale": "Not quite: That expression substitutes the mass ratio directly as a distance ratio: $x/(6-x)=1/4$ gives $x=1.2$ m, but inverse-square forces require a square root of the mass ratio."
       },
       {
         "key": "C",
-        "text": "1.2 m",
-        "rationale": "Not quite: That expression substitutes the mass ratio directly as a distance ratio: $x/(6-x)=1/4$ gives $x=1.2$ m, but inverse-square forces require a square root of the mass ratio."
+        "text": "2.0 m",
+        "rationale": "Correct: Setting $GM/x^2 = G(4M)/(6-x)^2$ gives $6 - x = 2x$, so $x = 2.0$ m."
       },
       {
         "key": "D",
@@ -243,7 +243,7 @@
         "rationale": "Not quite: This swaps which mass is paired with each distance and reports the resulting location from the wrong reference mass."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated"
   },
@@ -260,7 +260,9 @@
           "acceptable": [
             "Eight times the mass raises the field, while twice the radius contributes a factor of one fourth."
           ],
-          "unacceptable": ["Only the planet’s mass changes the surface field."]
+          "unacceptable": [
+            "Only the planet’s mass changes the surface field."
+          ]
         }
       },
       {
@@ -315,7 +317,9 @@
         "points": 1,
         "criterion": "(c) Finds the astronaut’s weight as $1400\\,\\text{N}$.",
         "scoringNotes": {
-          "acceptable": ["The astronaut’s weight there is $70(20)=1400$ N."],
+          "acceptable": [
+            "The astronaut’s weight there is $70(20)=1400$ N."
+          ],
           "unacceptable": [
             "The astronaut’s weight is 70 N because mass and weight are the same."
           ]

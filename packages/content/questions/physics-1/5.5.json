@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "It is still $5.0\\,\\text{rad/s}$ clockwise.",
-        "rationale": "Correct: The torques sum to zero, so angular acceleration is zero and angular velocity stays at its initial value."
+        "text": "It is $0\\,\\text{rad/s}$ after slowing to rest.",
+        "rationale": "Not quite: Zero net torque does not remove angular velocity; it keeps the wheel moving at its initial rate."
       },
       {
         "key": "B",
-        "text": "It is $0\\,\\text{rad/s}$ after slowing to rest.",
-        "rationale": "Not quite: Zero net torque does not remove angular velocity; it keeps the wheel moving at its initial rate."
+        "text": "It is still $5.0\\,\\text{rad/s}$ clockwise.",
+        "rationale": "Correct: The torques sum to zero, so angular acceleration is zero and angular velocity stays at its initial value."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Adding the torque magnitudes ignores their opposite directions; the signed net torque is zero."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated"
   },
@@ -69,13 +69,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The net torque is zero because the motor balances the brake torque.",
-        "rationale": "Correct: Equal and opposite torques give zero net torque and keep angular speed steady."
+        "text": "The net torque is clockwise because the motor drives the wheel.",
+        "rationale": "Not quite: The brake exerts an equal counterclockwise torque in this scenario."
       },
       {
         "key": "B",
-        "text": "The net torque is clockwise because the motor drives the wheel.",
-        "rationale": "Not quite: The brake exerts an equal counterclockwise torque in this scenario."
+        "text": "The net torque is zero because the motor balances the brake torque.",
+        "rationale": "Correct: Equal and opposite torques give zero net torque and keep angular speed steady."
       },
       {
         "key": "C",
@@ -88,7 +88,7 @@
         "rationale": "Not quite: Inertia relates net torque to angular acceleration, which is zero at steady speed."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated"
   },
@@ -100,26 +100,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$16\\,\\text{N/m}$",
-        "rationale": "Correct: The endpoint slope is $(6.6-1.8)/(0.40-0.10)=16\\,\\text{N/m}$."
-      },
-      {
-        "key": "B",
         "text": "$12\\,\\text{N/m}$",
         "rationale": "Not quite: Dividing the $4.8\\,\\text{N}$ force change by the final $0.40\\,\\text{m}$ arm gives $12\\,\\text{N/m}$, rather than using the $0.30\\,\\text{m}$ arm change."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$0.0625\\,\\text{m/N}$",
         "rationale": "Not quite: This is the inverse endpoint ratio, $0.30/4.8=0.0625\\,\\text{m/N}$, not force change per distance change."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$28\\,\\text{N/m}$",
         "rationale": "Not quite: Adding the endpoint forces before dividing by the arm change gives $(6.6+1.8)/0.30=28\\,\\text{N/m}$; the slope uses their difference."
+      },
+      {
+        "key": "D",
+        "text": "$16\\,\\text{N/m}$",
+        "rationale": "Correct: The endpoint slope is $(6.6-1.8)/(0.40-0.10)=16\\,\\text{N/m}$."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s23"
@@ -261,7 +261,9 @@
         "points": 1,
         "criterion": "(a) $\\tau=(300)(1.2)=360$ N·m.",
         "scoringNotes": {
-          "acceptable": ["The child exerts a 360 N·m torque about the pivot."],
+          "acceptable": [
+            "The child exerts a 360 N·m torque about the pivot."
+          ],
           "unacceptable": [
             "The child’s weight is 30 N because the mass is 30 kg."
           ]
@@ -274,7 +276,9 @@
           "acceptable": [
             "Balance requires the right-side torque to equal 360 N·m."
           ],
-          "unacceptable": ["The right-side child sits 9.0 m from the pivot."]
+          "unacceptable": [
+            "The right-side child sits 9.0 m from the pivot."
+          ]
         }
       },
       {
@@ -284,7 +288,9 @@
           "acceptable": [
             "The needed distance is 0.90 m from dividing torque by weight."
           ],
-          "unacceptable": ["A 40 kg child sits 9.0 m from the pivot."]
+          "unacceptable": [
+            "A 40 kg child sits 9.0 m from the pivot."
+          ]
         }
       },
       {
@@ -294,7 +300,9 @@
           "acceptable": [
             "The plank’s weight acts at the center pivot and has no lever arm."
           ],
-          "unacceptable": ["The beam produces a 300 N·m clockwise torque."]
+          "unacceptable": [
+            "The beam produces a 300 N·m clockwise torque."
+          ]
         }
       }
     ],
@@ -314,7 +322,9 @@
           "acceptable": [
             "The diagram shows a horizontal beam attached to the wall at the hinge."
           ],
-          "unacceptable": ["The hinge is drawn at the beam’s far end."]
+          "unacceptable": [
+            "The hinge is drawn at the beam’s far end."
+          ]
         }
       },
       {
@@ -324,7 +334,9 @@
           "acceptable": [
             "The block’s weight arrow points downward 2.0 m from the hinge."
           ],
-          "unacceptable": ["The block weight is drawn upward at the hinge."]
+          "unacceptable": [
+            "The block weight is drawn upward at the hinge."
+          ]
         }
       },
       {
@@ -334,15 +346,21 @@
           "acceptable": [
             "The uniform beam’s weight acts down at 1.5 m from the hinge."
           ],
-          "unacceptable": ["The beam weight acts at the 3.0 m end."]
+          "unacceptable": [
+            "The beam weight acts at the 3.0 m end."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(a) Shows rope tension upward at the 3.0 m end.",
         "scoringNotes": {
-          "acceptable": ["The rope force points upward at the beam’s far end."],
-          "unacceptable": ["The rope force points down at 3.0 m."]
+          "acceptable": [
+            "The rope force points upward at the beam’s far end."
+          ],
+          "unacceptable": [
+            "The rope force points down at 3.0 m."
+          ]
         }
       },
       {
@@ -352,7 +370,9 @@
           "acceptable": [
             "Horizontal and vertical hinge forces are drawn at the wall."
           ],
-          "unacceptable": ["The hinge force is drawn at the far end."]
+          "unacceptable": [
+            "The hinge force is drawn at the far end."
+          ]
         }
       },
       {
@@ -371,8 +391,12 @@
         "points": 1,
         "criterion": "(b) Includes the rope torque with its 3.0 m lever arm.",
         "scoringNotes": {
-          "acceptable": ["The rope contributes $3.0T$ counterclockwise."],
-          "unacceptable": ["The rope contributes $1.5T$."]
+          "acceptable": [
+            "The rope contributes $3.0T$ counterclockwise."
+          ],
+          "unacceptable": [
+            "The rope contributes $1.5T$."
+          ]
         }
       },
       {
@@ -382,23 +406,33 @@
           "acceptable": [
             "The weights contribute $(60)(2.0)$ and $(40)(1.5)$ clockwise."
           ],
-          "unacceptable": ["Only the 60 N block torque is included."]
+          "unacceptable": [
+            "Only the 60 N block torque is included."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Solves for rope tension as 60 N.",
         "scoringNotes": {
-          "acceptable": ["Setting $3T-120-60=0$ gives $T=60$ N."],
-          "unacceptable": ["The 40 N beam weight is used as the rope tension."]
+          "acceptable": [
+            "Setting $3T-120-60=0$ gives $T=60$ N."
+          ],
+          "unacceptable": [
+            "The 40 N beam weight is used as the rope tension."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Writes vertical force balance.",
         "scoringNotes": {
-          "acceptable": ["The vertical forces satisfy $H_y+T-60-40=0$."],
-          "unacceptable": ["The vertical balance omits rope tension."]
+          "acceptable": [
+            "The vertical forces satisfy $H_y+T-60-40=0$."
+          ],
+          "unacceptable": [
+            "The vertical balance omits rope tension."
+          ]
         }
       },
       {

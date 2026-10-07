@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The formula shows that the assigned output agrees with the nearby limit.",
-        "rationale": "Correct: The polynomial is continuous and $p(0)=0$; its nearby values approach 0, consistent with the noisy readings."
-      },
-      {
-        "key": "B",
         "text": "The sign change means that the formula has a break at the origin.",
         "rationale": "Not quite: A continuous polynomial can change sign as it passes through zero; here the formula has no break at the origin."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Opposite signs show that the two-sided limit fails to exist.",
         "rationale": "Not quite: The readings on both sides are close to 0, so opposite signs do not imply different one-sided limits."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The noisy readings support continuity even without the formula.",
         "rationale": "Not quite: Noisy measurements can support an estimate, but continuity follows here from the polynomial formula."
+      },
+      {
+        "key": "D",
+        "text": "The formula shows that the assigned output agrees with the nearby limit.",
+        "rationale": "Correct: The polynomial is continuous and $p(0)=0$; its nearby values approach 0, consistent with the noisy readings."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,18 +39,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$(-\\infty,7/2]$",
-        "rationale": "Correct: The radicand condition $7-2x\\ge0$ gives $x\\le7/2$; square root is continuous on that domain."
-      },
-      {
-        "key": "B",
         "text": "$[7/2,\\infty)$",
         "rationale": "Not quite: The radicand condition $7-2x\\ge0$ gives $x\\le7/2$, so continuity holds on $(-\\infty,7/2]$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$(-\\infty,7/2)$",
         "rationale": "Not quite: This incorrectly excludes the valid zero-radicand endpoint."
+      },
+      {
+        "key": "C",
+        "text": "$(-\\infty,7/2]$",
+        "rationale": "Correct: The radicand condition $7-2x\\ge0$ gives $x\\le7/2$; square root is continuous on that domain."
       },
       {
         "key": "D",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The inequality for the radicand must retain its coefficient 2; removing that coefficient changes the allowed interval."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "text": "$(2,\\infty)$",
-        "rationale": "Not quite: This excludes $x=2$ even though $\\sqrt{\\ln1}=0$ is defined."
+        "text": "$[2,\\infty)$",
+        "rationale": "Correct: The outer square root requires $\\ln(x-1)\\ge0$, so $x-1\\ge1$ and $x\\ge2$; both functions are continuous there."
       },
       {
         "key": "C",
-        "text": "$[2,\\infty)$",
-        "rationale": "Correct: The outer square root requires $\\ln(x-1)\\ge0$, so $x-1\\ge1$ and $x\\ge2$; both functions are continuous there."
+        "text": "$(2,\\infty)$",
+        "rationale": "Not quite: This excludes $x=2$ even though $\\sqrt{\\ln1}=0$ is defined."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: At 1 the log argument is zero and the logarithm is undefined."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -172,13 +172,13 @@
       },
       {
         "key": "B",
-        "text": "$(-3,3)$",
-        "rationale": "Correct: The square root is in the denominator, so $9-x^2>0$; this gives $-3<x<3$."
+        "text": "$(-\\infty,-3)\\cup(3,\\infty)$",
+        "rationale": "Not quite: This interval makes $9-x^2<0$, but the denominator requires a real, nonzero square root, so $9-x^2$ must be positive."
       },
       {
         "key": "C",
-        "text": "$(-\\infty,-3)\\cup(3,\\infty)$",
-        "rationale": "Not quite: This interval makes $9-x^2<0$, but the denominator requires a real, nonzero square root, so $9-x^2$ must be positive."
+        "text": "$(-3,3)$",
+        "rationale": "Correct: The square root is in the denominator, so $9-x^2>0$; this gives $-3<x<3$."
       },
       {
         "key": "D",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: This includes inputs less than $-3$, where $9-x^2$ is negative and the square root is not real."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

@@ -12,13 +12,13 @@
       },
       {
         "key": "B",
-        "text": "The graph predicts $-4.0$ N because its slope is $-20$ N/m at $x=+0.20$ m.",
-        "rationale": "Correct: The slope is $(-2.0-2.0)/(0.10-(-0.10))=-20$ N/m, so $F=(-20)(0.20)=-4.0$ N."
+        "text": "The graph predicts $-2.0$ N because the measured force stays the same at larger displacement.",
+        "rationale": "Not quite: This keeps the magnitude at its value for $0.10$ m instead of using the straight-line relationship."
       },
       {
         "key": "C",
-        "text": "The graph predicts $-2.0$ N because the measured force stays the same at larger displacement.",
-        "rationale": "Not quite: This keeps the magnitude at its value for $0.10$ m instead of using the straight-line relationship."
+        "text": "The graph predicts $-4.0$ N because its slope is $-20$ N/m at $x=+0.20$ m.",
+        "rationale": "Correct: The slope is $(-2.0-2.0)/(0.10-(-0.10))=-20$ N/m, so $F=(-20)(0.20)=-4.0$ N."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: This preserves the smaller-displacement magnitude and also assigns the wrong sign at positive $x$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated"
   },
@@ -131,13 +131,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The measured periods match the predicted values to within about $0.02\\,\\text{s}$ across the masses tested.",
-        "rationale": "Correct: The model gives 0.40, 0.49, 0.56, 0.63, 0.69, and 0.80 s for the six masses, each within about 0.013 s of the measured period."
+        "text": "The measured period doubles when the mass doubles, so the period is proportional to the mass.",
+        "rationale": "Not quite: Doubling the mass from 0.20 kg to 0.40 kg raises the period only from 0.41 s to 0.57 s, a factor of about 1.4."
       },
       {
         "key": "B",
-        "text": "The measured period doubles when the mass doubles, so the period is proportional to the mass.",
-        "rationale": "Not quite: Doubling the mass from 0.20 kg to 0.40 kg raises the period only from 0.41 s to 0.57 s, a factor of about 1.4."
+        "text": "The measured periods match the predicted values to within about $0.02\\,\\text{s}$ across the masses tested.",
+        "rationale": "Correct: The model gives 0.40, 0.49, 0.56, 0.63, 0.69, and 0.80 s for the six masses, each within about 0.013 s of the measured period."
       },
       {
         "key": "C",
@@ -150,7 +150,7 @@
         "rationale": "Not quite: The measured and predicted values differ by at most about 0.013 s, with some measured values below the prediction."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s25"
@@ -200,21 +200,21 @@
       },
       {
         "key": "B",
-        "text": "The timing error affects the total time a single time, so dividing by ten reduces its effect on each period.",
-        "rationale": "Correct: The start and stop uncertainty affects the total time once, so dividing the total by ten divides that uncertainty by ten as well."
-      },
-      {
-        "key": "C",
         "text": "Small oscillations over ten cycles make the period independent of the mass, so the comparison across masses stays valid.",
         "rationale": "Not quite: The period of a spring-mass system depends on the mass, as in $T=2\\pi\\sqrt{m/k}$, and timing more cycles does not change that."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "Each of the ten oscillations is timed separately, so the random timing errors cancel in the total time.",
         "rationale": "Not quite: Only one start and one stop are timed for the whole set, so the total contains a single timing uncertainty rather than ten errors that cancel."
+      },
+      {
+        "key": "D",
+        "text": "The timing error affects the total time a single time, so dividing by ten reduces its effect on each period.",
+        "rationale": "Correct: The start and stop uncertainty affects the total time once, so dividing the total by ten divides that uncertainty by ten as well."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s25"
@@ -227,13 +227,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Period squared against attached mass",
-        "rationale": "Correct: The model gives $T^2=(4\\pi^2/k)m$, linear in mass."
+        "text": "Period against attached mass",
+        "rationale": "Not quite: This retains the square-root curve."
       },
       {
         "key": "B",
-        "text": "Period against attached mass",
-        "rationale": "Not quite: This retains the square-root curve."
+        "text": "Period squared against attached mass",
+        "rationale": "Correct: The model gives $T^2=(4\\pi^2/k)m$, linear in mass."
       },
       {
         "key": "C",
@@ -246,7 +246,7 @@
         "rationale": "Not quite: This transformation does not remove the square-root relation."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s25"
@@ -331,7 +331,9 @@
         "points": 1,
         "criterion": "(a) Identifies displacement $x$ as the independent variable.",
         "scoringNotes": {
-          "acceptable": ["The marks represent the chosen displacement values."],
+          "acceptable": [
+            "The marks represent the chosen displacement values."
+          ],
           "unacceptable": [
             "Force is chosen first and displacement is recorded as the response."
           ]
@@ -356,7 +358,9 @@
           "acceptable": [
             "The marks span both sides of the equilibrium location."
           ],
-          "unacceptable": ["Every displacement is measured from one endpoint."]
+          "unacceptable": [
+            "Every displacement is measured from one endpoint."
+          ]
         }
       },
       {
@@ -390,7 +394,9 @@
           "acceptable": [
             "Displacement is horizontal and signed force is vertical."
           ],
-          "unacceptable": ["Time is plotted horizontally and force vertically."]
+          "unacceptable": [
+            "Time is plotted horizontally and force vertically."
+          ]
         }
       },
       {
@@ -436,13 +442,13 @@
       },
       {
         "key": "B",
-        "text": "40 N/m",
-        "rationale": "Correct: The force magnitude divided by displacement magnitude is 40 N/m."
+        "text": "-40 N/m",
+        "rationale": "Not quite: The negative sign indicates restoring direction; spring constant is positive."
       },
       {
         "key": "C",
-        "text": "-40 N/m",
-        "rationale": "Not quite: The negative sign indicates restoring direction; spring constant is positive."
+        "text": "40 N/m",
+        "rationale": "Correct: The force magnitude divided by displacement magnitude is 40 N/m."
       },
       {
         "key": "D",
@@ -450,7 +456,7 @@
         "rationale": "Not quite: Pairing the $4.1\\,\\text{N}$ reading at $0.10\\,\\text{m}$ with $0.050\\,\\text{m}$ from a different row gives $82\\,\\text{N/m}$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated"
   },
@@ -495,18 +501,18 @@
     "options": [
       {
         "key": "A",
+        "text": "The force is proportional to displacement and points toward equilibrium.",
+        "rationale": "Correct: Ratios $F/x$ are near $-40\\,\\text{N/m}$, and force has the opposite sign from displacement."
+      },
+      {
+        "key": "B",
         "text": "The force magnitude stays fixed because the spring constant is constant.",
         "rationale": "Not quite: The constant ratio $|F/x|$ is the spring constant; the force magnitude still grows with displacement magnitude in the table."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "The force points away from equilibrium.",
         "rationale": "Not quite: The force sign is opposite the displacement sign."
-      },
-      {
-        "key": "C",
-        "text": "The force is proportional to displacement and points toward equilibrium.",
-        "rationale": "Correct: Ratios $F/x$ are near $-40\\,\\text{N/m}$, and force has the opposite sign from displacement."
       },
       {
         "key": "D",
@@ -514,7 +520,7 @@
         "rationale": "Not quite: The measurements vary with displacement and give no velocity data."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated"
   }

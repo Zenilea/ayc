@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$500e^{0.2t}$",
-        "rationale": "Correct: Solving dP/dt=0.2P gives $P=P(0)e^{0.2t}=500e^{0.2t}.$"
+        "text": "$500+0.2t$",
+        "rationale": "Not quite: 500+0.2t models linear growth, but the rate here is proportional to P."
       },
       {
         "key": "B",
-        "text": "$500+0.2t$",
-        "rationale": "Not quite: 500+0.2t models linear growth, but the rate here is proportional to P."
+        "text": "$500e^{0.2t}$",
+        "rationale": "Correct: Solving dP/dt=0.2P gives $P=P(0)e^{0.2t}=500e^{0.2t}.$"
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: The positive constant 0.2 describes growth, so the exponent is $+0.2t$, not $-0.2t$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -108,13 +108,13 @@
       },
       {
         "key": "B",
-        "text": "$-\\ln(2)/2$",
-        "rationale": "Correct: Since $25/100=e^{4k}=1/4,$ k=ln(1/4)/4=-ln(2)/2."
+        "text": "$-\\ln(4)/2$",
+        "rationale": "Not quite: This divides $\\ln(1/4)$ by 2 instead of by the elapsed time 4."
       },
       {
         "key": "C",
-        "text": "$-\\ln(4)/2$",
-        "rationale": "Not quite: This divides $\\ln(1/4)$ by 2 instead of by the elapsed time 4."
+        "text": "$-\\ln(2)/2$",
+        "rationale": "Correct: Since $25/100=e^{4k}=1/4,$ k=ln(1/4)/4=-ln(2)/2."
       },
       {
         "key": "D",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: Dividing the total 75% decrease by four hours gives a linear average change of $-0.75/4=-3/16$ per hour, but proportional decay requires a logarithmic rate."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,18 +135,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$168$ units per time",
-        "rationale": "Correct: The solution is $Q=7e^{3t}$, so $Q(\\ln 2)=7e^{3\\ln 2}=7(8)=56$ and $dQ/dt=3(56)=168$ units per time."
-      },
-      {
-        "key": "B",
         "text": "$56$ units per time",
         "rationale": "Not quite: $56$ is the amount $Q(\\ln 2)$, not the rate; the rate is $3Q=3(56)=168$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$21$ units per time",
         "rationale": "Not quite: $3(7)=21$ is the rate at $t=0$; at $t=\\ln 2$ the culture has grown to $56$, so the rate is $3(56)=168$."
+      },
+      {
+        "key": "C",
+        "text": "$168$ units per time",
+        "rationale": "Correct: The solution is $Q=7e^{3t}$, so $Q(\\ln 2)=7e^{3\\ln 2}=7(8)=56$ and $dQ/dt=3(56)=168$ units per time."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Using $Q=7e^{t}$ and omitting the $3$ in the exponent gives $Q(\\ln 2)=14$ and rate $3(14)=42$; the exponent is $3t$, so $Q=56$."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,13 +231,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$-0.3v_0e^{-0.3t}$",
-        "rationale": "Correct: Differentiate velocity; the chain factor is -0.3."
+        "text": "$0.3v_0e^{-0.3t}$",
+        "rationale": "Not quite: The derivative of the decaying velocity has the negative chain factor $-0.3$, not $+0.3$."
       },
       {
         "key": "B",
-        "text": "$0.3v_0e^{-0.3t}$",
-        "rationale": "Not quite: The derivative of the decaying velocity has the negative chain factor $-0.3$, not $+0.3$."
+        "text": "$-0.3v_0e^{-0.3t}$",
+        "rationale": "Correct: Differentiate velocity; the chain factor is -0.3."
       },
       {
         "key": "C",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: Differentiation contributes the constant factor $-0.3$ but no extra $t$; acceleration is $-0.3v_0e^{-0.3t}$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

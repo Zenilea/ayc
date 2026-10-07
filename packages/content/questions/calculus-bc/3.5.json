@@ -39,18 +39,18 @@
     "options": [
       {
         "key": "A",
+        "text": "$-2\\pi$",
+        "rationale": "Correct: $r'=2x\\cos x-x^2\\sin x$, so at $\\pi$ the sine term is 0 and $2\\pi\\cos\\pi=-2\\pi$."
+      },
+      {
+        "key": "B",
         "text": "$2\\pi$",
         "rationale": "Not quite: Using $\\cos\\pi=1$ instead of $-1$ changes the sign of the nonzero product-rule term."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$-\\pi^2$",
         "rationale": "Not quite: This reports the function value $r(\\pi)=\\pi^2\\cos\\pi=-\\pi^2$ instead of its derivative."
-      },
-      {
-        "key": "C",
-        "text": "$-2\\pi$",
-        "rationale": "Correct: $r'=2x\\cos x-x^2\\sin x$, so at $\\pi$ the sine term is 0 and $2\\pi\\cos\\pi=-2\\pi$."
       },
       {
         "key": "D",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: Treating the product as if both factors had zero derivative at $\\pi$ would omit the nonzero derivative of $x^{2}$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -400,13 +400,13 @@
     "options": [
       {
         "key": "A",
-        "text": "1.700",
-        "rationale": "Not quite: The centered change is $43.86-44.20=-0.34$ over $0.2$, so the estimated rate is negative."
+        "text": "-1.700",
+        "rationale": "Correct: The centered quotient is (43.86-44.20)/0.2, or -1.700 watts per input unit."
       },
       {
         "key": "B",
-        "text": "-1.700",
-        "rationale": "Correct: The centered quotient is (43.86-44.20)/0.2, or -1.700 watts per input unit."
+        "text": "1.700",
+        "rationale": "Not quite: The centered change is $43.86-44.20=-0.34$ over $0.2$, so the estimated rate is negative."
       },
       {
         "key": "C",
@@ -419,7 +419,7 @@
         "rationale": "Not quite: The backward difference is $(44.00-44.20)/0.1=-2.000$; it uses only the left neighboring interval rather than a centered estimate."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none",
@@ -438,13 +438,13 @@
       },
       {
         "key": "B",
-        "text": "-0.953",
-        "rationale": "Correct: $P'(x)=2e^{-x}(3\\cos(3x)-\\sin(3x))$, so $P'(0.5)=2e^{-0.5}(3\\cos1.5-\\sin1.5)\\approx-0.953$."
+        "text": "0.257",
+        "rationale": "Not quite: Omitting the derivative of the exponential factor gives $0.257$."
       },
       {
         "key": "C",
-        "text": "0.257",
-        "rationale": "Not quite: Omitting the derivative of the exponential factor gives $0.257$."
+        "text": "-0.953",
+        "rationale": "Correct: $P'(x)=2e^{-x}(3\\cos(3x)-\\sin(3x))$, so $P'(0.5)=2e^{-0.5}(3\\cos1.5-\\sin1.5)\\approx-0.953$."
       },
       {
         "key": "D",
@@ -452,7 +452,7 @@
         "rationale": "Not quite: Omitting the inner factor $3$ from differentiating $\\sin(3x)$ gives $-1.124$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required"

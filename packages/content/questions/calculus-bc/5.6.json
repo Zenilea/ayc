@@ -7,18 +7,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The graph is concave up on $(0,\\infty)$.",
-        "rationale": "Correct: $f''(x)=6x$ is positive for positive inputs."
-      },
-      {
-        "key": "B",
         "text": "The graph is concave up on $(-\\infty,0)$.",
         "rationale": "Not quite: For negative inputs $6x<0$, so the graph is concave down there."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The graph is concave up on $(-\\infty,\\infty)$.",
         "rationale": "Not quite: The second derivative is negative for $x<0$ and positive for $x>0$."
+      },
+      {
+        "key": "C",
+        "text": "The graph is concave up on $(0,\\infty)$.",
+        "rationale": "Correct: $f''(x)=6x$ is positive for positive inputs."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Concavity is determined by $f''(x)=6x$, so the graph is concave up for $x>0$; $x=\\pm1$ are zeros of $f'$, not $f''$."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -49,16 +49,16 @@
       },
       {
         "key": "C",
-        "text": "The inflection points are at $x=-\\sqrt{2/3}$ and $x=\\sqrt{2/3}$.",
-        "rationale": "Correct: $f''=12x^{2}-8$ changes sign at both solutions of $12x^{2}-8=0$."
+        "text": "The inflection points are at $x=-\\sqrt2$ and $x=\\sqrt2$.",
+        "rationale": "Not quite: These inputs solve $f'=0$, not $f''=0$; concavity changes at $\\pm\\sqrt{2/3}$."
       },
       {
         "key": "D",
-        "text": "The inflection points are at $x=-\\sqrt2$ and $x=\\sqrt2$.",
-        "rationale": "Not quite: These inputs solve $f'=0$, not $f''=0$; concavity changes at $\\pm\\sqrt{2/3}$."
+        "text": "The inflection points are at $x=-\\sqrt{2/3}$ and $x=\\sqrt{2/3}$.",
+        "rationale": "Correct: $f''=12x^{2}-8$ changes sign at both solutions of $12x^{2}-8=0$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -76,21 +76,21 @@
       },
       {
         "key": "B",
-        "text": "The height graph is concave down because the height rate decreases.",
-        "rationale": "Correct: The derivative of height is $12-3t$, so $h''(t)=-3<0$."
-      },
-      {
-        "key": "C",
         "text": "The height graph has a horizontal tangent because the vehicle accelerates.",
         "rationale": "Not quite: The velocity $12-3t$ is positive throughout $(0,2)$, so there is no horizontal tangent on the interval."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The height graph changes concavity as the vehicle moves.",
         "rationale": "Not quite: The second derivative is negative throughout the interval, so it does not change sign."
+      },
+      {
+        "key": "D",
+        "text": "The height graph is concave down because the height rate decreases.",
+        "rationale": "Correct: The derivative of height is $12-3t$, so $h''(t)=-3<0$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\ln(1.2)$ is about $0.2$, because the line and curve share the point and slope at $x=1$.",
-        "rationale": "Not quite: The line and the curve agree only at $x=1$; $\\ln(1.2)\\approx0.182$, so the estimate differs because of concavity."
+        "text": "$\\ln(1.2)$ is below the estimate $0.2$, because $f''(x)=-1/x^2<0$ places the curve under its tangent line.",
+        "rationale": "Correct: Because $f''(x)=-1/x^2<0$, the graph is concave down and lies below its tangent line, so $0.2>\\ln(1.2)\\approx0.182$."
       },
       {
         "key": "B",
-        "text": "$\\ln(1.2)$ is below the estimate $0.2$, because $f''(x)=-1/x^2<0$ places the curve under its tangent line.",
-        "rationale": "Correct: Because $f''(x)=-1/x^2<0$, the graph is concave down and lies below its tangent line, so $0.2>\\ln(1.2)\\approx0.182$."
+        "text": "$\\ln(1.2)$ is about $0.2$, because the line and curve share the point and slope at $x=1$.",
+        "rationale": "Not quite: The line and the curve agree only at $x=1$; $\\ln(1.2)\\approx0.182$, so the estimate differs because of concavity."
       },
       {
         "key": "C",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: A decreasing slope means the curve rises more slowly than its tangent line after $x=1$, so the estimate is too large."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,18 +231,18 @@
     "options": [
       {
         "key": "A",
+        "text": "$(2,\\infty)$",
+        "rationale": "Correct: $f''=6x-12$ is positive for $x>2$."
+      },
+      {
+        "key": "B",
         "text": "$(-\\infty,2)$",
         "rationale": "Not quite: $f''$ is negative for $x<2$."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$(-\\infty,\\infty)$",
         "rationale": "Not quite: Concavity changes where $f''=0$ at $x=2$."
-      },
-      {
-        "key": "C",
-        "text": "$(2,\\infty)$",
-        "rationale": "Correct: $f''=6x-12$ is positive for $x>2$."
       },
       {
         "key": "D",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: On this interval $6x-12$ remains negative."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

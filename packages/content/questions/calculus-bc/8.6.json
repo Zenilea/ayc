@@ -76,21 +76,21 @@
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Correct: The distance is $\\int_0^{2\\pi}|\\sin t|\\,dt=2\\int_0^{\\pi}\\sin t\\,dt=2(2)=4$."
-      },
-      {
-        "key": "C",
         "text": "$2$",
         "rationale": "Not quite: This counts only the interval $[0,\\pi]$ where $v$ is positive and omits the return trip."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$8$",
         "rationale": "Not quite: Doubling the correct total $4$ counts both lobes twice."
+      },
+      {
+        "key": "D",
+        "text": "$4$",
+        "rationale": "Correct: The distance is $\\int_0^{2\\pi}|\\sin t|\\,dt=2\\int_0^{\\pi}\\sin t\\,dt=2(2)=4$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -113,16 +113,16 @@
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Correct: The outer lobes each have area 1 and the middle lobe has area 2, so the total area is 4."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This is the interval length; integrating $|\\cos x|$ gives area 4."
       },
       {
         "key": "D",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: This is the interval length; integrating $|\\cos x|$ gives area 4."
+        "text": "$4$",
+        "rationale": "Correct: The outer lobes each have area 1 and the middle lobe has area 2, so the total area is 4."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,18 +135,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Correct: Solving $x^2-1=0$ gives intersections at $-1$ and 1; only 1 is an interior split point."
-      },
-      {
-        "key": "B",
         "text": "$0$",
         "rationale": "Not quite: At zero the parabola is below the axis, and the curves do not intersect there."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$1/2$",
         "rationale": "Not quite: Choosing the interval midpoint as the crossing gives $x=1/2$, but solving $x^2-1=0$ gives the interior intersection 1."
+      },
+      {
+        "key": "C",
+        "text": "$1$",
+        "rationale": "Correct: Solving $x^2-1=0$ gives intersections at $-1$ and 1; only 1 is an interior split point."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: The curves meet at the left endpoint, but the order does not change inside the interval until $x=1$."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,13 +199,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Use $\\int_{-1}^1(x^3-x)\\,dx=0$ as the total area.",
-        "rationale": "Not quite: The signed integrals cancel, although each lobe has positive area."
+        "text": "Double $\\int_0^1(x-x^3)\\,dx$ to obtain $1/2$.",
+        "rationale": "Correct: The two lobes have equal area, and the right-hand gap is $x-x^3$."
       },
       {
         "key": "B",
-        "text": "Double $\\int_0^1(x-x^3)\\,dx$ to obtain $1/2$.",
-        "rationale": "Correct: The two lobes have equal area, and the right-hand gap is $x-x^3$."
+        "text": "Use $\\int_{-1}^1(x^3-x)\\,dx=0$ as the total area.",
+        "rationale": "Not quite: The signed integrals cancel, although each lobe has positive area."
       },
       {
         "key": "C",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: This is only one lobe; odd symmetry gives an equal lobe on $[-1,0]$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

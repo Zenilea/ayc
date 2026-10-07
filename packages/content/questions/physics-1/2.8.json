@@ -12,13 +12,13 @@
       },
       {
         "key": "B",
-        "text": "$10\\,\\text{N}$",
-        "rationale": "Not quite: This keeps the force unchanged even though the extension is larger."
+        "text": "$16\\,\\text{N}$",
+        "rationale": "Correct: For a linear spring $F\\propto x$, so $F=10(0.080/0.050)=16$ N."
       },
       {
         "key": "C",
-        "text": "$16\\,\\text{N}$",
-        "rationale": "Correct: For a linear spring $F\\propto x$, so $F=10(0.080/0.050)=16$ N."
+        "text": "$10\\,\\text{N}$",
+        "rationale": "Not quite: This keeps the force unchanged even though the extension is larger."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Adding the extra extension in centimeters (3.0 cm) as extra newtons gives $10+3.0=13$ N instead of scaling the force by the extension ratio."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated"
   },
@@ -38,13 +38,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$+20\\,\\text{m/s}^2$",
-        "rationale": "Not quite: This gives the rightward displacement a positive restoring acceleration; the spring force points back toward equilibrium."
+        "text": "$-20\\,\\text{m/s}^2$",
+        "rationale": "Correct: The spring force is $F=-kx=-(40)(0.15)=-6.0$ N, so $a=F/m=-6.0/0.30=-20$ m/s²."
       },
       {
         "key": "B",
-        "text": "$-20\\,\\text{m/s}^2$",
-        "rationale": "Correct: The spring force is $F=-kx=-(40)(0.15)=-6.0$ N, so $a=F/m=-6.0/0.30=-20$ m/s²."
+        "text": "$+20\\,\\text{m/s}^2$",
+        "rationale": "Not quite: This gives the rightward displacement a positive restoring acceleration; the spring force points back toward equilibrium."
       },
       {
         "key": "C",
@@ -57,7 +57,7 @@
         "rationale": "Not quite: $-6.0$ is the spring force in newtons; dividing by the cart’s 0.30 kg mass gives the acceleration."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated"
   },
@@ -69,26 +69,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.60\\,\\text{kg}$",
-        "rationale": "Correct: The force is proportional to extension, so $F=3(2.0)=6.0$ N. At rest this equals the weight, so $m=6.0/10=0.60$ kg."
-      },
-      {
-        "key": "B",
         "text": "$6.0\\,\\text{kg}$",
         "rationale": "Not quite: This uses the $6.0$ N spring force as a mass without dividing by $g$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$0.20\\,\\text{kg}$",
         "rationale": "Not quite: This uses the $2.0$ N calibration reading, $2.0/10=0.20$ kg, ignoring that the extension is three times larger."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$1.8\\,\\text{kg}$",
         "rationale": "Not quite: This treats force as proportional to $x^2$, $2.0\\times3^2=18$ N, giving $18/10=1.8$ kg; the force is linear in extension."
+      },
+      {
+        "key": "D",
+        "text": "$0.60\\,\\text{kg}$",
+        "rationale": "Correct: The force is proportional to extension, so $F=3(2.0)=6.0$ N. At rest this equals the weight, so $m=6.0/10=0.60$ kg."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated"
   },
@@ -441,8 +441,12 @@
         "points": 1,
         "criterion": "(b) Calculates $k=50$ N/m from the measurement.",
         "scoringNotes": {
-          "acceptable": ["The measurement gives $k=6.0/0.12=50$ N/m."],
-          "unacceptable": ["The spring constant is $0.12/6.0=0.020$ N/m."]
+          "acceptable": [
+            "The measurement gives $k=6.0/0.12=50$ N/m."
+          ],
+          "unacceptable": [
+            "The spring constant is $0.12/6.0=0.020$ N/m."
+          ]
         }
       },
       {
@@ -473,8 +477,12 @@
         "points": 1,
         "criterion": "(d) States that the graph slope is $-50$ N/m.",
         "scoringNotes": {
-          "acceptable": ["The measured slope is negative 50 N/m."],
-          "unacceptable": ["The slope is positive 50 N/m."]
+          "acceptable": [
+            "The measured slope is negative 50 N/m."
+          ],
+          "unacceptable": [
+            "The slope is positive 50 N/m."
+          ]
         }
       },
       {

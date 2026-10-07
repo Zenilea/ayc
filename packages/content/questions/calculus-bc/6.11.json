@@ -12,13 +12,13 @@
       },
       {
         "key": "B",
-        "text": "$e^{2x}(x/2-1/4)+C$",
-        "rationale": "Correct: With $u=x$, $dv=e^{2x}dx$, integration by parts gives $xe^{2x}/2- e^{2x}/4$."
+        "text": "$xe^{2x}/2+C$",
+        "rationale": "Not quite: The product rule gives $d(xe^{2x}/2)/dx=e^{2x}(x+1/2)$; the extra half-exponential term means this is not a primitive."
       },
       {
         "key": "C",
-        "text": "$xe^{2x}/2+C$",
-        "rationale": "Not quite: The product rule gives $d(xe^{2x}/2)/dx=e^{2x}(x+1/2)$; the extra half-exponential term means this is not a primitive."
+        "text": "$e^{2x}(x/2-1/4)+C$",
+        "rationale": "Correct: With $u=x$, $dv=e^{2x}dx$, integration by parts gives $xe^{2x}/2- e^{2x}/4$."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Applying the product rule to $e^{2x}(x-1/2)$ yields $2xe^{2x}$, so its derivative is twice the requested integrand."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -44,13 +44,13 @@
       },
       {
         "key": "B",
-        "text": "$\\sin(1)$",
-        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin1$ and drops the remaining integral $-\\int_0^1\\sin x\\,dx$."
+        "text": "$\\sin(1)+\\cos(1)-1$",
+        "rationale": "Correct: Parts with $u=x$, $dv=\\cos xdx$ gives $[x\\sin x+\\cos x]_0^1=\\sin1+\\cos1-1$."
       },
       {
         "key": "C",
-        "text": "$\\sin(1)+\\cos(1)-1$",
-        "rationale": "Correct: Parts with $u=x$, $dv=\\cos xdx$ gives $[x\\sin x+\\cos x]_0^1=\\sin1+\\cos1-1$."
+        "text": "$\\sin(1)$",
+        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin1$ and drops the remaining integral $-\\int_0^1\\sin x\\,dx$."
       },
       {
         "key": "D",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: Evaluating $x\\sin x+\\cos x$ only at the upper limit gives $\\sin1+\\cos1$; subtracting its value $1$ at $x=0$ gives $\\sin1+\\cos1-1$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -135,18 +135,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$e^x(x^2-2x+2)+C$",
-        "rationale": "Correct: Two integrations by parts produce $e^xx^2-2e^xx+2e^x$."
-      },
-      {
-        "key": "B",
         "text": "$e^x(x^2+2x+2)+C$",
         "rationale": "Not quite: Applying the product rule gives $e^x(x^2+4x+4)$ for this candidate, with terms that are absent from the integrand."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$e^x(x^2-2)+C$",
         "rationale": "Not quite: The product rule yields $e^x(x^2+2x-2)$, so the derivative contains both an extra linear term and a nonzero constant term."
+      },
+      {
+        "key": "C",
+        "text": "$e^x(x^2-2x+2)+C$",
+        "rationale": "Correct: Two integrations by parts produce $e^xx^2-2e^xx+2e^x$."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: The product rule gives $d(x^2e^x)/dx=e^x(x^2+2x)$. The extra $2xe^x$ term does not appear in the integrand."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -241,16 +241,16 @@
       },
       {
         "key": "C",
-        "text": "$\\ln2-\\frac14$",
-        "rationale": "Not quite: This adds the residual integral, $\\frac12\\ln2+\\frac12\\left(\\ln2-\\frac12\\right)=\\ln2-\\frac14$, instead of subtracting half of it."
+        "text": "$\\frac14$",
+        "rationale": "Correct: Parts gives $\\frac12\\ln2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx=\\frac12\\ln2-\\frac12\\left(\\ln2-\\frac12\\right)=\\frac14$."
       },
       {
         "key": "D",
-        "text": "$\\frac14$",
-        "rationale": "Correct: Parts gives $\\frac12\\ln2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx=\\frac12\\ln2-\\frac12\\left(\\ln2-\\frac12\\right)=\\frac14$."
+        "text": "$\\ln2-\\frac14$",
+        "rationale": "Not quite: This adds the residual integral, $\\frac12\\ln2+\\frac12\\left(\\ln2-\\frac12\\right)=\\ln2-\\frac14$, instead of subtracting half of it."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

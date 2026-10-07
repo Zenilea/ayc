@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The 1 mM mean is 3.1 nmol lower, and the mean ± SD ranges do not overlap.",
-        "rationale": "Correct: The means are 12.1 and 9.0 nmol, and the ranges 11.5-12.7 and 8.5-9.5 nmol do not overlap, which fits a real decrease but does not by itself establish significance."
-      },
-      {
-        "key": "B",
         "text": "The 1 mM mean is 3.1 nmol lower, and the mean ± SD ranges overlap.",
         "rationale": "Not quite: The mean difference is correct, but the ranges 11.5-12.7 and 8.5-9.5 nmol do not overlap; the SDs of 0.6 and 0.5 nmol are small compared with the 3.1 nmol difference."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The 1 mM mean is 3.1 nmol lower, but the SDs of 0.6 and 0.5 nmol are too large to compare the groups.",
         "rationale": "Not quite: SDs of 0.5-0.6 nmol are small relative to a 3.1 nmol difference, so the groups can be compared."
+      },
+      {
+        "key": "C",
+        "text": "The 1 mM mean is 3.1 nmol lower, and the mean ± SD ranges do not overlap.",
+        "rationale": "Correct: The means are 12.1 and 9.0 nmol, and the ranges 11.5-12.7 and 8.5-9.5 nmol do not overlap, which fits a real decrease but does not by itself establish significance."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: Non-overlapping mean ± SD ranges are a visual guide; significance requires a statistical test."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "biology-s26"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "ATP builds up in the matrix and slows the citric acid cycle by feedback.",
-        "rationale": "Not quite: Without electron transfer to oxygen, the proton gradient falls and ATP synthesis slows, so ATP does not accumulate; the limit comes from the NAD⁺ shortage."
+        "text": "NADH accumulates in the matrix because electron transport no longer regenerates NAD⁺.",
+        "rationale": "Correct: Blocking electron transfer to oxygen stops NADH oxidation, so NAD⁺ is not regenerated and NAD⁺-dependent pyruvate oxidation slows."
       },
       {
         "key": "B",
-        "text": "NADH accumulates in the matrix because electron transport no longer regenerates NAD⁺.",
-        "rationale": "Correct: Blocking electron transfer to oxygen stops NADH oxidation, so NAD⁺ is not regenerated and NAD⁺-dependent pyruvate oxidation slows."
+        "text": "ATP builds up in the matrix and slows the citric acid cycle by feedback.",
+        "rationale": "Not quite: Without electron transfer to oxygen, the proton gradient falls and ATP synthesis slows, so ATP does not accumulate; the limit comes from the NAD⁺ shortage."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: The electron-transport chain, not ATP synthase, pumps protons; with electron flow blocked the gradient shrinks."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated"
   },
@@ -233,13 +233,13 @@
       },
       {
         "key": "B",
-        "text": "Electron transport slows, reducing proton pumping across the inner membrane.",
-        "rationale": "Correct: Blocking electron transfer to oxygen slows the chain, reducing energy available for proton pumping."
+        "text": "Electron transport accelerates, increasing oxidation of NADH.",
+        "rationale": "Not quite: Blocking the terminal transfer step causes upstream carriers to remain reduced and slows electron flow."
       },
       {
         "key": "C",
-        "text": "Electron transport accelerates, increasing oxidation of NADH.",
-        "rationale": "Not quite: Blocking the terminal transfer step causes upstream carriers to remain reduced and slows electron flow."
+        "text": "Electron transport slows, reducing proton pumping across the inner membrane.",
+        "rationale": "Correct: Blocking electron transfer to oxygen slows the chain, reducing energy available for proton pumping."
       },
       {
         "key": "D",
@@ -247,7 +247,7 @@
         "rationale": "Not quite: Fermentation regenerates NAD⁺ without oxygen and does not use the mitochondrial electron-transport chain."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated"
   },
@@ -334,7 +334,9 @@
           "acceptable": [
             "Oxygen accepts electrons at the end of the respiratory chain, allowing electron transport to continue."
           ],
-          "unacceptable": ["Oxygen donates electrons directly to glycolysis."]
+          "unacceptable": [
+            "Oxygen donates electrons directly to glycolysis."
+          ]
         }
       },
       {
@@ -438,13 +440,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Succinyl-CoA synthetase generates ATP by substrate-level phosphorylation.",
-        "rationale": "Correct: This citric-acid-cycle step transfers phosphate to ADP directly and does not require oxygen-dependent electron transport."
+        "text": "Pyruvate dehydrogenase releases CO₂ and produces NADH as acetyl-CoA forms.",
+        "rationale": "Not quite: This reaction produces acetyl-CoA and NADH but does not transfer phosphate directly to ADP."
       },
       {
         "key": "B",
-        "text": "Pyruvate dehydrogenase releases CO₂ and produces NADH as acetyl-CoA forms.",
-        "rationale": "Not quite: This reaction produces acetyl-CoA and NADH but does not transfer phosphate directly to ADP."
+        "text": "Succinyl-CoA synthetase generates ATP by substrate-level phosphorylation.",
+        "rationale": "Correct: This citric-acid-cycle step transfers phosphate to ADP directly and does not require oxygen-dependent electron transport."
       },
       {
         "key": "C",
@@ -457,7 +459,7 @@
         "rationale": "Not quite: Citrate synthase joins acetyl-CoA and oxaloacetate; it does not phosphorylate ADP."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -671,8 +673,12 @@
         "points": 1,
         "criterion": "(c) Calculates an increase of 3.2 µmol CO₂/h from 2 to 4 mg/L.",
         "scoringNotes": {
-          "acceptable": ["The increase is 8.2 − 5.0 = 3.2 µmol/h."],
-          "unacceptable": ["The increase is 8.2 − 5.0 = 3.2 µmol per minute."]
+          "acceptable": [
+            "The increase is 8.2 − 5.0 = 3.2 µmol/h."
+          ],
+          "unacceptable": [
+            "The increase is 8.2 − 5.0 = 3.2 µmol per minute."
+          ]
         }
       },
       {

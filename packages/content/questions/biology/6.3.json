@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Raise activator to 20 nM and see whether RNA exceeds the 10 nM cultures.",
-        "rationale": "Not quite: Adding more activator tests whether activator is limiting, not whether polymerase supply is."
+        "text": "Supply extra RNA polymerase to cells at 10 nM activator and measure RNA against unmodified cells.",
+        "rationale": "Correct: If polymerase supply limits transcription, increasing it at saturating activator should raise RNA output."
       },
       {
         "key": "B",
-        "text": "Supply extra RNA polymerase to cells at 10 nM activator and measure RNA against unmodified cells.",
-        "rationale": "Correct: If polymerase supply limits transcription, increasing it at saturating activator should raise RNA output."
+        "text": "Raise activator to 20 nM and see whether RNA exceeds the 10 nM cultures.",
+        "rationale": "Not quite: Adding more activator tests whether activator is limiting, not whether polymerase supply is."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Half-life tests RNA stability, which does not identify what limits the rate of RNA synthesis."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "biology-s35"
@@ -108,13 +108,13 @@
       },
       {
         "key": "B",
-        "text": "Mutate the start codon of the coding sequence and measure the amount of protein made by the altered gene.",
-        "rationale": "Not quite: A start-codon change tests translation of the protein, not the role of an upstream regulatory region."
+        "text": "Delete the candidate region and measure RNA output relative to the unaltered promoter with activator A present.",
+        "rationale": "Correct: The comparison isolates the candidate region while keeping the activator and a matched control."
       },
       {
         "key": "C",
-        "text": "Delete the candidate region and measure RNA output relative to the unaltered promoter with activator A present.",
-        "rationale": "Correct: The comparison isolates the candidate region while keeping the activator and a matched control."
+        "text": "Mutate the start codon of the coding sequence and measure the amount of protein made by the altered gene.",
+        "rationale": "Not quite: A start-codon change tests translation of the protein, not the role of an upstream regulatory region."
       },
       {
         "key": "D",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: A different promoter differs in many ways besides the candidate region, so the comparison lacks a matched control."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "stimulusId": "biology-s35"
@@ -140,21 +140,21 @@
       },
       {
         "key": "B",
-        "text": "Fewer poly-A-binding proteins attach to the shortened tail, leaving the 3′ end more exposed to nucleases.",
-        "rationale": "Correct: Poly-A-binding proteins help protect transcripts, so a shortened tail reduces protection from degradation."
-      },
-      {
-        "key": "C",
         "text": "Shortened tails cause the transcripts to be spliced again, removing exons needed for stability.",
         "rationale": "Not quite: Splicing is completed before mature mRNA reaches the cytoplasm, and tail length does not trigger new splicing."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "Shortened tails increase ribosome loading, so the transcripts are used up during translation.",
         "rationale": "Not quite: Translation does not consume mRNA; each transcript is translated repeatedly until it is degraded."
+      },
+      {
+        "key": "D",
+        "text": "Fewer poly-A-binding proteins attach to the shortened tail, leaving the 3′ end more exposed to nucleases.",
+        "rationale": "Correct: Poly-A-binding proteins help protect transcripts, so a shortened tail reduces protection from degradation."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated"
   },
@@ -197,13 +197,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The tail directs the mRNA to be degraded unless the binding protein removes it.",
-        "rationale": "Not quite: The poly-A tail normally stabilizes mRNA; the binding protein supports that role rather than removing a degradation signal."
+        "text": "Proteins bound to the tail shield the 3′ end of the mRNA from nucleases.",
+        "rationale": "Correct: Poly-A-binding proteins protect mRNA and support its stability, so losing them shortens half-life even with a normal tail."
       },
       {
         "key": "B",
-        "text": "Proteins bound to the tail shield the 3′ end of the mRNA from nucleases.",
-        "rationale": "Correct: Poly-A-binding proteins protect mRNA and support its stability, so losing them shortens half-life even with a normal tail."
+        "text": "The tail directs the mRNA to be degraded unless the binding protein removes it.",
+        "rationale": "Not quite: The poly-A tail normally stabilizes mRNA; the binding protein supports that role rather than removing a degradation signal."
       },
       {
         "key": "C",
@@ -216,7 +216,7 @@
         "rationale": "Not quite: If length alone protected the mRNA, normal-length tails would give normal half-lives, which the data do not show."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated"
   },

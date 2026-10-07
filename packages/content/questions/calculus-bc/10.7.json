@@ -17,16 +17,16 @@
       },
       {
         "key": "C",
-        "text": "The series diverges, because the partial sums switch between increasing and decreasing as terms are added.",
-        "rationale": "Not quite: Partial sums that switch direction can still approach a limit, and these do."
+        "text": "The series converges conditionally, because the terms alternate and decrease to zero while the magnitudes diverge.",
+        "rationale": "Correct: The alternating-series test gives convergence, while limit comparison with $\\sum1/n$ shows the magnitudes diverge, so the convergence is conditional."
       },
       {
         "key": "D",
-        "text": "The series converges conditionally, because the terms alternate and decrease to zero while the magnitudes diverge.",
-        "rationale": "Correct: The alternating-series test gives convergence, while limit comparison with $\\sum1/n$ shows the magnitudes diverge, so the convergence is conditional."
+        "text": "The series diverges, because the partial sums switch between increasing and decreasing as terms are added.",
+        "rationale": "Not quite: Partial sums that switch direction can still approach a limit, and these do."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,18 +39,18 @@
     "options": [
       {
         "key": "A",
+        "text": "The series diverges, because its terms do not approach 0 as $n$ increases.",
+        "rationale": "Correct: Since $n/(n+1)\\to1$, the terms do not approach zero and the series diverges."
+      },
+      {
+        "key": "B",
         "text": "The series converges, because consecutive terms have opposite signs and nearly cancel in pairs.",
         "rationale": "Not quite: Nearly cancelling neighbors only shows the pair sums shrink; each term still has magnitude near 1, so the partial sums keep alternating about 1 apart, and a series whose terms do not approach 0 diverges."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "The series converges absolutely, because each term has magnitude less than 1.",
         "rationale": "Not quite: Magnitudes below 1 do not make the absolute series finite; here the magnitudes approach 1."
-      },
-      {
-        "key": "C",
-        "text": "The series diverges, because its terms do not approach 0 as $n$ increases.",
-        "rationale": "Correct: Since $n/(n+1)\\to1$, the terms do not approach zero and the series diverges."
       },
       {
         "key": "D",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The alternating-series test requires magnitudes that decrease to 0, while $n/(n+1)$ increases toward 1."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "The series converges conditionally, because $\\sum1/(n+2)$ diverges.",
-        "rationale": "Correct: The alternating-series test gives convergence, and the shifted harmonic series of magnitudes diverges, so convergence is conditional."
+        "text": "The series diverges, because the absolute series $\\sum1/(n+2)$ diverges.",
+        "rationale": "Not quite: Divergence of the absolute series does not make an alternating series diverge; the alternating-series test still applies."
       },
       {
         "key": "C",
-        "text": "The series diverges, because the absolute series $\\sum1/(n+2)$ diverges.",
-        "rationale": "Not quite: Divergence of the absolute series does not make an alternating series diverge; the alternating-series test still applies."
+        "text": "The series converges conditionally, because $\\sum1/(n+2)$ diverges.",
+        "rationale": "Correct: The alternating-series test gives convergence, and the shifted harmonic series of magnitudes diverges, so convergence is conditional."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: The alternating-series test requires the magnitudes, not the signed terms, to decrease to zero, and $1/(n+2)$ does."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,21 +140,21 @@
       },
       {
         "key": "B",
-        "text": "Divergence by the nth-term test",
-        "rationale": "Correct: The magnitudes approach $1/2$, so the terms fail the required zero limit."
-      },
-      {
-        "key": "C",
         "text": "Conditional convergence",
         "rationale": "Not quite: Conditional convergence still requires terms to approach zero; these do not."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "Absolute convergence",
         "rationale": "Not quite: The absolute terms approach $1/2$, so they do not form a convergent series."
+      },
+      {
+        "key": "D",
+        "text": "Divergence by the nth-term test",
+        "rationale": "Correct: The magnitudes approach $1/2$, so the terms fail the required zero limit."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Conditional convergence",
-        "rationale": "Correct: The magnitudes decrease eventually to zero, while their absolute sum behaves like the harmonic series."
+        "text": "Divergence by absolute comparison",
+        "rationale": "Not quite: Absolute divergence does not prevent the signed series from converging conditionally."
       },
       {
         "key": "B",
-        "text": "Divergence by absolute comparison",
-        "rationale": "Not quite: Absolute divergence does not prevent the signed series from converging conditionally."
+        "text": "Conditional convergence",
+        "rationale": "Correct: The magnitudes decrease eventually to zero, while their absolute sum behaves like the harmonic series."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: The signed terms approach zero, so the nth-term test does not prove divergence."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

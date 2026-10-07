@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The model reaches $0^\\circ$C at some time between 8 a.m. and 10 a.m.",
-        "rationale": "Correct: Continuity and endpoint values on opposite sides of 0 imply, by the Intermediate Value Theorem, that the model takes the value 0 at some intermediate time."
+        "text": "The model reaches $0^\\circ$C at some time between 8 a.m. and 9 a.m.",
+        "rationale": "Not quite: The theorem guarantees a zero somewhere in the full interval, but the zero could occur between 9 a.m. and 10 a.m. instead."
       },
       {
         "key": "B",
-        "text": "The model reaches $0^\\circ$C at some time between 8 a.m. and 9 a.m.",
-        "rationale": "Not quite: The theorem guarantees a zero somewhere in the full interval, but the zero could occur between 9 a.m. and 10 a.m. instead."
+        "text": "The model reaches $0^\\circ$C at some time between 8 a.m. and 10 a.m.",
+        "rationale": "Correct: Continuity and endpoint values on opposite sides of 0 imply, by the Intermediate Value Theorem, that the model takes the value 0 at some intermediate time."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: The endpoint change does not determine the direction of change at the intermediate times; the model could rise, fall, and rise again."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The IVT does not apply on $[0,3]$, so a zero of $f$ is not guaranteed.",
-        "rationale": "Correct: A jump means $f$ is not continuous on $[0,3]$, so the Intermediate Value Theorem does not apply and the given facts do not settle whether a zero occurs."
-      },
-      {
-        "key": "B",
         "text": "The IVT applies because the endpoint values have opposite signs, so a zero of $f$ is guaranteed.",
         "rationale": "Not quite: Opposite endpoint signs imply a zero only when $f$ is continuous across the full interval, and the jump breaks continuity."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The IVT applies at the jump, so $f$ has the value 0 at the input where it jumps.",
         "rationale": "Not quite: A jump can go from a negative value to a positive value without ever assigning the value 0 at the jump."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The IVT applies on one continuous piece, so a zero of $f$ is guaranteed on that piece.",
         "rationale": "Not quite: Each continuous piece can stay on one side of 0 while the jump skips from negative to positive."
+      },
+      {
+        "key": "D",
+        "text": "The IVT does not apply on $[0,3]$, so a zero of $f$ is not guaranteed.",
+        "rationale": "Correct: A jump means $f$ is not continuous on $[0,3]$, so the Intermediate Value Theorem does not apply and the given facts do not settle whether a zero occurs."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -71,13 +71,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The value 4 occurs at least once.",
-        "rationale": "Correct: Since 4 lies between endpoint outputs 2 and 8, continuity guarantees an input with output 4."
+        "text": "The value 4 occurs at an input where the function has a local extremum.",
+        "rationale": "Not quite: The IVT guarantees that 4 is attained, but it says nothing about a local maximum or minimum there."
       },
       {
         "key": "B",
-        "text": "The value 4 occurs at an input where the function has a local extremum.",
-        "rationale": "Not quite: The IVT guarantees that 4 is attained, but it says nothing about a local maximum or minimum there."
+        "text": "The value 4 occurs at least once.",
+        "rationale": "Correct: Since 4 lies between endpoint outputs 2 and 8, continuity guarantees an input with output 4."
       },
       {
         "key": "C",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: Ten lies above both endpoint outputs, so the IVT does not guarantee it."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Correct: Since $-2<1<5$, the intermediate value theorem guarantees an input strictly between 1 and 4 with output 1."
+        "text": "$-3$",
+        "rationale": "Not quite: The target $-3$ lies below both endpoint outputs $-2$ and 5, so it is not guaranteed by the theorem."
       },
       {
         "key": "B",
-        "text": "$-3$",
-        "rationale": "Not quite: The target $-3$ lies below both endpoint outputs $-2$ and 5, so it is not guaranteed by the theorem."
+        "text": "$1$",
+        "rationale": "Correct: Since $-2<1<5$, the intermediate value theorem guarantees an input strictly between 1 and 4 with output 1."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: The target 7 lies above both endpoint outputs, so the theorem does not guarantee that it is attained."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -172,13 +172,13 @@
       },
       {
         "key": "B",
-        "text": "$[2,3]$",
-        "rationale": "Not quite: At 2 and 3 the values are 7 and 27, both positive."
+        "text": "$[1,2]$",
+        "rationale": "Correct: $p(1)=1+1-3=-1$ and $p(2)=8+2-3=7$; opposite signs and continuity guarantee a zero in $(1,2)$."
       },
       {
         "key": "C",
-        "text": "$[1,2]$",
-        "rationale": "Correct: $p(1)=1+1-3=-1$ and $p(2)=8+2-3=7$; opposite signs and continuity guarantee a zero in $(1,2)$."
+        "text": "$[2,3]$",
+        "rationale": "Not quite: At 2 and 3 the values are 7 and 27, both positive."
       },
       {
         "key": "D",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: Both endpoint values there are positive, not bracketing zero."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -236,21 +236,21 @@
       },
       {
         "key": "B",
-        "text": "$q(x)=-1$",
-        "rationale": "Correct: The target -1 lies strictly between $-6$ and $4$; continuity gives an interior solution by IVT."
-      },
-      {
-        "key": "C",
         "text": "$q(x)=-7$",
         "rationale": "Not quite: -7 lies below both endpoint values."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$q(x)=6$",
         "rationale": "Not quite: 6 lies still farther outside the endpoint range."
+      },
+      {
+        "key": "D",
+        "text": "$q(x)=-1$",
+        "rationale": "Correct: The target -1 lies strictly between $-6$ and $4$; continuity gives an interior solution by IVT."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -280,7 +280,9 @@
           "acceptable": [
             "The continuous residual must equal zero at some time between the two measurements."
           ],
-          "unacceptable": ["The zero occurs at time 3."]
+          "unacceptable": [
+            "The zero occurs at time 3."
+          ]
         }
       },
       {
@@ -290,7 +292,9 @@
           "acceptable": [
             "The test may cross zero more than once; the theorem ensures existence but does not count the crossings."
           ],
-          "unacceptable": ["There is one zero in the test interval."]
+          "unacceptable": [
+            "There is one zero in the test interval."
+          ]
         }
       }
     ],
@@ -334,7 +338,9 @@
           "acceptable": [
             "The theorem only says it hits 5 at least once; the model could cross 5 several times, so it cannot tell me how many."
           ],
-          "unacceptable": ["There is one time with temperature 5."]
+          "unacceptable": [
+            "There is one time with temperature 5."
+          ]
         }
       }
     ],

@@ -103,26 +103,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Minimum at $-2$, maximum at 4",
-        "rationale": "Correct: The derivative signs change negative-to-positive at $-2$ and positive-to-negative at 4."
-      },
-      {
-        "key": "B",
         "text": "Maximum at $-2$, maximum at 4",
         "rationale": "Not quite: Before $-2$ the derivative is negative and after it positive, so the point is a minimum."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Minimum at $-2$, minimum at 4",
         "rationale": "Not quite: At 4 the derivative changes positive-to-negative, which gives a maximum."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "Maximum at $-2$, minimum at 4",
         "rationale": "Not quite: This reverses both turning classifications from the given derivative signs."
+      },
+      {
+        "key": "D",
+        "text": "Minimum at $-2$, maximum at 4",
+        "rationale": "Correct: The derivative signs change negative-to-positive at $-2$ and positive-to-negative at 4."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,13 +231,13 @@
     "options": [
       {
         "key": "A",
-        "text": "No local extremum",
-        "rationale": "Correct: $(x-4)^2$ does not change sign, so $f'$ stays positive through 4."
+        "text": "Local maximum",
+        "rationale": "Not quite: A maximum requires the derivative to become negative after 4."
       },
       {
         "key": "B",
-        "text": "Local maximum",
-        "rationale": "Not quite: A maximum requires the derivative to become negative after 4."
+        "text": "No local extremum",
+        "rationale": "Correct: $(x-4)^2$ does not change sign, so $f'$ stays positive through 4."
       },
       {
         "key": "C",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: A zero derivative does not imply a direction reversal."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -289,7 +289,9 @@
         "points": 1,
         "criterion": "Classifies $x=-2$ as a local maximum.",
         "scoringNotes": {
-          "acceptable": ["The curve rises before $-2$ and falls after it."],
+          "acceptable": [
+            "The curve rises before $-2$ and falls after it."
+          ],
           "unacceptable": [
             "The change from positive to negative at $-2$ gives a local minimum."
           ]
@@ -299,7 +301,9 @@
         "points": 1,
         "criterion": "Classifies $x=4$ as a local minimum.",
         "scoringNotes": {
-          "acceptable": ["The curve falls before 4 and rises after it."],
+          "acceptable": [
+            "The curve falls before 4 and rises after it."
+          ],
           "unacceptable": [
             "The change from negative to positive at 4 gives a local maximum."
           ]

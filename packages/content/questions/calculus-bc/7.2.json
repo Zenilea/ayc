@@ -39,13 +39,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$y=xe^{x}$",
-        "rationale": "Correct: The product rule gives $y'=e^x+xe^x$, and $y+e^x=xe^x+e^x$, so the sides match for every real $x$."
+        "text": "$y=e^{2x}$",
+        "rationale": "Not quite: At $x=0$, both expressions equal 2, but at $x=1$ they are $2e^2$ and $e^2+e$, which differ by $e^2-e>0$. The equation must hold for every real $x$."
       },
       {
         "key": "B",
-        "text": "$y=e^{2x}$",
-        "rationale": "Not quite: At $x=0$, both expressions equal 2, but at $x=1$ they are $2e^2$ and $e^2+e$, which differ by $e^2-e>0$. The equation must hold for every real $x$."
+        "text": "$y=xe^{x}$",
+        "rationale": "Correct: The product rule gives $y'=e^x+xe^x$, and $y+e^x=xe^x+e^x$, so the sides match for every real $x$."
       },
       {
         "key": "C",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The product rule gives $y'=2xe^x+x^2e^x$ but $y+e^x=x^2e^x+e^x$; they agree only where $2x=1$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -113,16 +113,16 @@
       },
       {
         "key": "C",
-        "text": "$s'(t)=\\sin(t^2)+2t^2\\cos(t^2)$",
-        "rationale": "Correct: The product rule gives $1\\cdot\\sin(t^2)+t\\cdot2t\\cos(t^2)$."
+        "text": "$s'(t)=2t^2\\cos(t^2)$",
+        "rationale": "Not quite: This differentiates the sine factor but omits the product-rule term from differentiating the leading $t$."
       },
       {
         "key": "D",
-        "text": "$s'(t)=2t^2\\cos(t^2)$",
-        "rationale": "Not quite: This differentiates the sine factor but omits the product-rule term from differentiating the leading $t$."
+        "text": "$s'(t)=\\sin(t^2)+2t^2\\cos(t^2)$",
+        "rationale": "Correct: The product rule gives $1\\cdot\\sin(t^2)+t\\cdot2t\\cos(t^2)$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$y=x^{2}$",
-        "rationale": "Not quite: Here $y'=2x$ but $3y/x=3x$; the exponent was not matched to 3."
+        "text": "$y=x^{3}$",
+        "rationale": "Correct: Here $y'=3x^2$ and $3y/x=3x^2$ for $x>0$."
       },
       {
         "key": "B",
-        "text": "$y=x^{3}$",
-        "rationale": "Correct: Here $y'=3x^2$ and $3y/x=3x^2$ for $x>0$."
+        "text": "$y=x^{2}$",
+        "rationale": "Not quite: Here $y'=2x$ but $3y/x=3x$; the exponent was not matched to 3."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: Here $y'=3$ but $3y/x=9$; the coefficient was matched instead of the exponent."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

@@ -44,21 +44,21 @@
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Correct: $\\lim_{a\\to0^+}2(1-\\sqrt a)=2$."
-      },
-      {
-        "key": "C",
         "text": "$1$",
         "rationale": "Not quite: The antiderivative is $2\\sqrt{x}$, so $\\int_0^1x^{-1/2}\\,dx=[2\\sqrt{x}]_0^1=2$; using $\\sqrt{x}$ gives 1."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$1/2$",
         "rationale": "Not quite: This takes the exponent $1/2$ as the value instead of evaluating the antiderivative $2\\sqrt{x}$ at the endpoints."
+      },
+      {
+        "key": "D",
+        "text": "$2$",
+        "rationale": "Correct: $\\lim_{a\\to0^+}2(1-\\sqrt a)=2$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -71,13 +71,13 @@
     "options": [
       {
         "key": "A",
-        "text": "It increases indefinitely, because $\\int_1^b1/x\\,dx=\\ln b$.",
-        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which grows indefinitely."
+        "text": "It approaches a finite value, because the rate $1/x$ approaches zero.",
+        "rationale": "Not quite: A rate approaching zero does not ensure finite accumulated exposure; here $\\ln b$ is unbounded."
       },
       {
         "key": "B",
-        "text": "It approaches a finite value, because the rate $1/x$ approaches zero.",
-        "rationale": "Not quite: A rate approaching zero does not ensure finite accumulated exposure; here $\\ln b$ is unbounded."
+        "text": "It increases indefinitely, because $\\int_1^b1/x\\,dx=\\ln b$.",
+        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which grows indefinitely."
       },
       {
         "key": "C",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: A bound on the rate does not bound the total; $\\ln b$ exceeds $1$ once $b>e$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -199,13 +199,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$k>1/2$",
-        "rationale": "Not quite: This only makes the exponent $1-2k$ negative; convergence needs $2k-1>1$, and at $k=1$ the integrand is $1/x$, which diverges."
+        "text": "$k>1$",
+        "rationale": "Correct: The integrand is $x^{-(2k-1)}$, which converges exactly when $2k-1>1$, so $k>1$."
       },
       {
         "key": "B",
-        "text": "$k>1$",
-        "rationale": "Correct: The integrand is $x^{-(2k-1)}$, which converges exactly when $2k-1>1$, so $k>1$."
+        "text": "$k>1/2$",
+        "rationale": "Not quite: This only makes the exponent $1-2k$ negative; convergence needs $2k-1>1$, and at $k=1$ the integrand is $1/x$, which diverges."
       },
       {
         "key": "C",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: At $k=1$ the integrand is $1/x$, and $\\int_1^b1/x\\,dx=\\ln b$ is unbounded."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

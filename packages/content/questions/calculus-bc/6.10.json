@@ -49,16 +49,16 @@
       },
       {
         "key": "C",
-        "text": "$x^2-x+7\\ln|x+2|+C$",
-        "rationale": "Correct: Division gives $2x-1+7/(x+2)$; integrate to $x^2-x+7\\ln|x+2|$."
+        "text": "$2x^2+3x+5\\ln|x+2|+C$",
+        "rationale": "Not quite: Differentiating this gives $4x+3+5/(x+2)$, not the given quotient."
       },
       {
         "key": "D",
-        "text": "$2x^2+3x+5\\ln|x+2|+C$",
-        "rationale": "Not quite: Differentiating this gives $4x+3+5/(x+2)$, not the given quotient."
+        "text": "$x^2-x+7\\ln|x+2|+C$",
+        "rationale": "Correct: Division gives $2x-1+7/(x+2)$; integrate to $x^2-x+7\\ln|x+2|$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$3x^2/2-x+8/(x+1)+C$",
-        "rationale": "Not quite: Polynomial division leaves $8/(x+1)$ after the quotient $3x-1$; that remainder integrates to $8\\ln|x+1|$, not $8/(x+1)$."
+        "text": "$3x^2/2-x+8\\ln|x+1|+C$",
+        "rationale": "Correct: Division gives $3x-1+8/(x+1)$, whose integral is $3x^2/2-x+8\\ln|x+1|$."
       },
       {
         "key": "B",
-        "text": "$3x^2/2-x+8\\ln|x+1|+C$",
-        "rationale": "Correct: Division gives $3x-1+8/(x+1)$, whose integral is $3x^2/2-x+8\\ln|x+1|$."
+        "text": "$3x^2/2-x+8/(x+1)+C$",
+        "rationale": "Not quite: Polynomial division leaves $8/(x+1)$ after the quotient $3x-1$; that remainder integrates to $8\\ln|x+1|$, not $8/(x+1)$."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: Multiplying the numerator by $\\ln|x+1|$ introduces a product-rule logarithm term absent from the integrand."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
+        "text": "$\\frac12\\arctan\\left(\\frac{x+1}{2}\\right)+C$",
+        "rationale": "Correct: Differentiation gives $\\frac12\\cdot\\frac{1/2}{1+((x+1)/2)^2}=1/((x+1)^2+4)$."
+      },
+      {
+        "key": "B",
         "text": "$\\frac12\\arctan(x+1)+C$",
         "rationale": "Not quite: Differentiating gives $1/[2(1+(x+1)^2)]$; this uses scale 1 inside the arctangent rather than scale 2."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$\\ln((x+1)^2+4)+C$",
         "rationale": "Not quite: The logarithm derivative has numerator $2(x+1)$, so it is not $1/((x+1)^2+4)$."
-      },
-      {
-        "key": "C",
-        "text": "$\\frac12\\arctan\\left(\\frac{x+1}{2}\\right)+C$",
-        "rationale": "Correct: Differentiation gives $\\frac12\\cdot\\frac{1/2}{1+((x+1)/2)^2}=1/((x+1)^2+4)$."
       },
       {
         "key": "D",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: Differentiating the proposed expression around center $-1$ produces $4/((x+1)^2+4)$; the integrand's numerator is 1."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -314,7 +314,9 @@
           "acceptable": [
             "The middle coefficient 8 splits as $4+4$, producing $(x+4)^2+4$."
           ],
-          "unacceptable": ["The denominator is $(x+4)^2+20$."]
+          "unacceptable": [
+            "The denominator is $(x+4)^2+20$."
+          ]
         }
       },
       {
@@ -336,7 +338,9 @@
           "acceptable": [
             "The square term is nonnegative and the added 4 is positive, so every real input is allowed."
           ],
-          "unacceptable": ["The integrand is undefined at $x=-4$."]
+          "unacceptable": [
+            "The integrand is undefined at $x=-4$."
+          ]
         }
       }
     ],

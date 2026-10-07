@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\ln|x|+\\ln|x+1|+C$",
-        "rationale": "Correct: The coefficients satisfy $A+B=2$, $A=1$, hence $A=B=1$."
-      },
-      {
-        "key": "B",
         "text": "$2\\ln|x|+\\ln|x+1|+C$",
         "rationale": "Not quite: Coefficients 2 and 1 produce numerator $2(x+1)+x=3x+2$, not $2x+1$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$\\ln|x|+2\\ln|x+1|+C$",
         "rationale": "Not quite: Coefficients 1 and 2 combine to numerator $(x+1)+2x=3x+1$, not $2x+1$."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$\\ln|x(x+1)|/2+C$",
         "rationale": "Not quite: Giving each factor coefficient $1/2$ combines to numerator $x+1/2$ over $x(x+1)$, not $2x+1$."
+      },
+      {
+        "key": "D",
+        "text": "$\\ln|x|+\\ln|x+1|+C$",
+        "rationale": "Correct: The coefficients satisfy $A+B=2$, $A=1$, hence $A=B=1$."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "$(1/4)\\ln|x/(x+4)|+C$",
-        "rationale": "Correct: The decomposition is $1/(4x)-1/(4(x+4))$."
+        "text": "$\\ln|x/(x+4)|+C$",
+        "rationale": "Not quite: Coefficients 1 and $-1$ combine to $4/[x(x+4)]$, four times the integrand."
       },
       {
         "key": "C",
-        "text": "$\\ln|x/(x+4)|+C$",
-        "rationale": "Not quite: Coefficients 1 and $-1$ combine to $4/[x(x+4)]$, four times the integrand."
+        "text": "$(1/4)\\ln|x/(x+4)|+C$",
+        "rationale": "Correct: The decomposition is $1/(4x)-1/(4(x+4))$."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: Coefficients $1/2$ and $-1/2$ give $2/[x(x+4)]$, twice the integrand."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "text": "$\\frac53\\ln|x+2|-\\frac23\\ln|x+5|+C$",
-        "rationale": "Correct: Decomposition gives $5/[3(x+2)]-2/[3(x+5)]$, whose antiderivative is the stated expression."
+        "text": "$\\ln|x+2|+\\ln|x+5|+C$",
+        "rationale": "Not quite: Unit coefficients combine to numerator $(x+5)+(x+2)=2x+7$, not $x+7$."
       },
       {
         "key": "C",
-        "text": "$\\ln|x+2|+\\ln|x+5|+C$",
-        "rationale": "Not quite: Unit coefficients combine to numerator $(x+5)+(x+2)=2x+7$, not $x+7$."
+        "text": "$\\frac53\\ln|x+2|-\\frac23\\ln|x+5|+C$",
+        "rationale": "Correct: Decomposition gives $5/[3(x+2)]-2/[3(x+5)]$, whose antiderivative is the stated expression."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Making the second coefficient positive gives numerator $5/3(x+5)+2/3(x+2)=(7x+29)/3$, not $x+7$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -177,16 +177,16 @@
       },
       {
         "key": "C",
-        "text": "$(1/2)\\ln|x|-(7/2)\\ln|x+2|+C$",
-        "rationale": "Not quite: The coefficients $1/2$ and $-7/2$ give numerator $(1/2)(x+2)-(7/2)x=-3x+1$, not $4x+1$."
+        "text": "$(1/2)\\ln|x|+(7/2)\\ln|x+2|+C$",
+        "rationale": "Correct: $A+B=4$ and $2A=1$, so $A=1/2$, $B=7/2$."
       },
       {
         "key": "D",
-        "text": "$(1/2)\\ln|x|+(7/2)\\ln|x+2|+C$",
-        "rationale": "Correct: $A+B=4$ and $2A=1$, so $A=1/2$, $B=7/2$."
+        "text": "$(1/2)\\ln|x|-(7/2)\\ln|x+2|+C$",
+        "rationale": "Not quite: The coefficients $1/2$ and $-7/2$ give numerator $(1/2)(x+2)-(7/2)x=-3x+1$, not $4x+1$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$(1/3)\\ln|(x-2)/(x+1)|+C$",
-        "rationale": "Correct: The decomposition is $1/[3(x-2)]-1/[3(x+1)]$."
-      },
-      {
-        "key": "B",
         "text": "$(1/3)\\ln|(x-2)(x+1)|+C$",
         "rationale": "Not quite: Two positive coefficients $1/3$ combine to $(2x-1)/3$ over the denominator, not numerator 1."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$\\ln|(x-2)/(x+1)|+C$",
         "rationale": "Not quite: Coefficients 1 and $-1$ leave numerator 3 over $(x-2)(x+1)$, three times the integrand."
+      },
+      {
+        "key": "C",
+        "text": "$(1/3)\\ln|(x-2)/(x+1)|+C$",
+        "rationale": "Correct: The decomposition is $1/[3(x-2)]-1/[3(x+1)]$."
       },
       {
         "key": "D",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: Equal coefficients $1/2$ and $-1/2$ produce numerator $3/2$, not 1."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -241,16 +241,16 @@
       },
       {
         "key": "C",
-        "text": "$-(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
-        "rationale": "Correct: The coefficients are $A=-1/3$ and $B=16/3$ because $A+B=5$ and $4A+B=4$."
+        "text": "$(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
+        "rationale": "Not quite: Positive $1/3$ and $16/3$ combine to numerator $((x+4)+16(x+1))/3=(17x+20)/3$, not $5x+4$."
       },
       {
         "key": "D",
-        "text": "$(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
-        "rationale": "Not quite: Positive $1/3$ and $16/3$ combine to numerator $((x+4)+16(x+1))/3=(17x+20)/3$, not $5x+4$."
+        "text": "$-(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
+        "rationale": "Correct: The coefficients are $A=-1/3$ and $B=16/3$ because $A+B=5$ and $4A+B=4$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -314,7 +314,9 @@
           "acceptable": [
             "Combining $A/x+B/(x+2)$ over a common denominator gives $A=4$ and $B=-3$."
           ],
-          "unacceptable": ["The decomposition is $G(x)=4/x+3/(x+2)$."]
+          "unacceptable": [
+            "The decomposition is $G(x)=4/x+3/(x+2)$."
+          ]
         }
       },
       {
@@ -324,7 +326,9 @@
           "acceptable": [
             "$\\ln\\left|x^4/(x+2)^3\\right|+C$ has derivative $4/x-3/(x+2)$."
           ],
-          "unacceptable": ["An antiderivative is $\\ln|x^4(x+2)^3|+C$."]
+          "unacceptable": [
+            "An antiderivative is $\\ln|x^4(x+2)^3|+C$."
+          ]
         }
       },
       {

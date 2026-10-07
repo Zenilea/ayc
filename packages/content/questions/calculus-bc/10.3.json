@@ -135,26 +135,26 @@
     "options": [
       {
         "key": "A",
+        "text": "The test is inconclusive, because $a_n\\to0$.",
+        "rationale": "Correct: Since $a_n=1/\\sqrt n\\to0$, the nth-term test cannot decide convergence or divergence."
+      },
+      {
+        "key": "B",
         "text": "The test shows convergence, because $a_n\\to0$.",
         "rationale": "Not quite: A term limit of zero is necessary for convergence but does not guarantee a finite sum."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "The test shows divergence, because the terms shrink slowly.",
         "rationale": "Not quite: The test looks only at $\\lim a_n$, not at how fast the terms shrink; with $\\lim a_n=0$ it gives no verdict."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "The test shows convergence, because the terms are positive and decreasing.",
         "rationale": "Not quite: Positive decreasing terms are not what the nth-term test checks, and the test cannot prove convergence."
-      },
-      {
-        "key": "D",
-        "text": "The test is inconclusive, because $a_n\\to0$.",
-        "rationale": "Correct: Since $a_n=1/\\sqrt n\\to0$, the nth-term test cannot decide convergence or divergence."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -209,16 +209,16 @@
       },
       {
         "key": "C",
-        "text": "The zero-limit test is inconclusive.",
-        "rationale": "Correct: Since the individual contributions approach zero, this test gives no final convergence decision."
+        "text": "The total is $1/5$, its first contribution.",
+        "rationale": "Not quite: Treating the first contribution as the total ignores all later contributions."
       },
       {
         "key": "D",
-        "text": "The total is $1/5$, its first contribution.",
-        "rationale": "Not quite: Treating the first contribution as the total ignores all later contributions."
+        "text": "The zero-limit test is inconclusive.",
+        "rationale": "Correct: Since the individual contributions approach zero, this test gives no final convergence decision."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -292,7 +292,9 @@
           "acceptable": [
             "A zero term limit is necessary but not sufficient; for example, harmonic terms approach zero while their series diverges."
           ],
-          "unacceptable": ["A zero term limit proves the series converges."]
+          "unacceptable": [
+            "A zero term limit proves the series converges."
+          ]
         }
       }
     ],
@@ -309,8 +311,12 @@
         "points": 1,
         "criterion": "(a) Computes term limit zero.",
         "scoringNotes": {
-          "acceptable": ["The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."],
-          "unacceptable": ["The terms approach 1."]
+          "acceptable": [
+            "The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."
+          ],
+          "unacceptable": [
+            "The terms approach 1."
+          ]
         }
       },
       {
@@ -320,7 +326,9 @@
           "acceptable": [
             "A zero term limit only leaves the nth-term test inconclusive."
           ],
-          "unacceptable": ["Zero terms force the sum to converge."]
+          "unacceptable": [
+            "Zero terms force the sum to converge."
+          ]
         }
       },
       {
@@ -342,7 +350,9 @@
           "acceptable": [
             "The lower harmonic bound diverges, so the given positive series diverges."
           ],
-          "unacceptable": ["The larger series converges."]
+          "unacceptable": [
+            "The larger series converges."
+          ]
         }
       }
     ],

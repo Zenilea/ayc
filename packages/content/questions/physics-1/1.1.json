@@ -105,21 +105,21 @@
       },
       {
         "key": "B",
+        "text": "A 2.0 cm arrow pointing west.",
+        "rationale": "Correct: The scale is $4.0/20=0.20$ cm/N. The net force is $30-20=10$ N west, so the arrow is $10(0.20)=2.0$ cm long, pointing west."
+      },
+      {
+        "key": "C",
         "text": "A 2.0 cm arrow pointing east.",
         "rationale": "Not quite: The magnitude is right, $(30-20)(0.20)=2.0$ cm, but the larger force points west, so the net force does too."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "A 6.0 cm arrow pointing west.",
         "rationale": "Not quite: This draws only the $30$ N force, $30(0.20)=6.0$ cm, and ignores the opposing $20$ N force."
-      },
-      {
-        "key": "D",
-        "text": "A 2.0 cm arrow pointing west.",
-        "rationale": "Correct: The scale is $4.0/20=0.20$ cm/N. The net force is $30-20=10$ N west, so the arrow is $10(0.20)=2.0$ cm long, pointing west."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -256,8 +256,12 @@
       {
         "points": 1,
         "scoringNotes": {
-          "acceptable": ["The robot travels 170 m along the track in all."],
-          "unacceptable": ["Adding the signed legs gives a 10 m path."]
+          "acceptable": [
+            "The robot travels 170 m along the track in all."
+          ],
+          "unacceptable": [
+            "Adding the signed legs gives a 10 m path."
+          ]
         },
         "criterion": "(a) States that the total distance is $60+90+20=170\\,\\text{m}$."
       },
@@ -267,15 +271,21 @@
           "acceptable": [
             "The westward leg is longer, so the signed result is 10 m west."
           ],
-          "unacceptable": ["The robot ends 10 m east of its start."]
+          "unacceptable": [
+            "The robot ends 10 m east of its start."
+          ]
         },
         "criterion": "(b) Calculates that the signed displacement is $+60-90+20=-10\\,\\text{m}$."
       },
       {
         "points": 1,
         "scoringNotes": {
-          "acceptable": ["Its final position is 10 m west of where it began."],
-          "unacceptable": ["Its final position is 10 m east of where it began."]
+          "acceptable": [
+            "Its final position is 10 m west of where it began."
+          ],
+          "unacceptable": [
+            "Its final position is 10 m east of where it began."
+          ]
         },
         "criterion": "(b) Interprets a displacement of $-10\\,\\text{m}$ as ending 10 m west of the starting point."
       },
@@ -305,8 +315,12 @@
         "points": 1,
         "criterion": "(a) Calculates B’s velocity relative to A as $v_{B/A}=v_B-v_A=-5.0-3.0=-8.0\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": ["B relative to A is $-5.0-(+3.0)=-8.0$ m/s."],
-          "unacceptable": ["Adding the velocities gives $-5.0+3.0=-2.0$ m/s."]
+          "acceptable": [
+            "B relative to A is $-5.0-(+3.0)=-8.0$ m/s."
+          ],
+          "unacceptable": [
+            "Adding the velocities gives $-5.0+3.0=-2.0$ m/s."
+          ]
         }
       },
       {
@@ -340,7 +354,9 @@
           "acceptable": [
             "The change is final minus initial: $-8.0-(-5.0)=-3.0$ m/s."
           ],
-          "unacceptable": ["Initial minus final gives $\\Delta v=+3.0$ m/s."]
+          "unacceptable": [
+            "Initial minus final gives $\\Delta v=+3.0$ m/s."
+          ]
         }
       },
       {
@@ -350,7 +366,9 @@
           "acceptable": [
             "Both $v$ and $\\Delta v$ point left, so B speeds up from $5.0$ to $8.0$ m/s."
           ],
-          "unacceptable": ["$\\Delta v$ is negative, so B is slowing down."]
+          "unacceptable": [
+            "$\\Delta v$ is negative, so B is slowing down."
+          ]
         }
       }
     ],
@@ -365,18 +383,18 @@
     "options": [
       {
         "key": "A",
-        "text": "Repeat the same run and average independent readings at each time.",
-        "rationale": "Correct: Averaging repeated readings at matching times reduces random scatter while preserving a trend that may curve."
-      },
-      {
-        "key": "B",
         "text": "Calibrate the sensor before each run and use the calibration to correct a fixed offset.",
         "rationale": "Not quite: Calibration can address a systematic offset, but repeated calibration does not average random variation."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Take one reading near the start and one near the end and fit a line through them.",
         "rationale": "Not quite: Endpoint-only sampling discards information about curvature and retains the random error in both readings."
+      },
+      {
+        "key": "C",
+        "text": "Repeat the same run and average independent readings at each time.",
+        "rationale": "Correct: Averaging repeated readings at matching times reduces random scatter while preserving a trend that may curve."
       },
       {
         "key": "D",
@@ -384,7 +402,7 @@
         "rationale": "Not quite: Changing origins introduces a run-dependent shift, so the coordinate readings cannot be averaged directly."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s15"
@@ -402,13 +420,13 @@
       },
       {
         "key": "B",
-        "text": "$3.01\\,\\text{m/s}$",
-        "rationale": "Not quite: This divides by 1.0 s rather than the elapsed 5.0 s."
+        "text": "$0.60\\,\\text{m/s}$",
+        "rationale": "Correct: The average velocity is $\\Delta x/\\Delta t=3.01/5.0=0.602$, or $0.60$ m/s."
       },
       {
         "key": "C",
-        "text": "$0.60\\,\\text{m/s}$",
-        "rationale": "Correct: The average velocity is $\\Delta x/\\Delta t=3.01/5.0=0.602$, or $0.60$ m/s."
+        "text": "$3.01\\,\\text{m/s}$",
+        "rationale": "Not quite: This divides by 1.0 s rather than the elapsed 5.0 s."
       },
       {
         "key": "D",
@@ -416,7 +434,7 @@
         "rationale": "Not quite: This halves 5.0 s to 2.5 s and calculates $3.01/2.5=1.20$ m/s."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s15"
@@ -461,26 +479,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.60\\,\\text{m/s}$",
-        "rationale": "Correct: Subtracting the same $0.10$ m offset from both endpoints leaves the $3.01$ m displacement unchanged, so $v_{avg}=3.01/5.0\\approx0.60$ m/s."
-      },
-      {
-        "key": "B",
         "text": "$0.58\\,\\text{m/s}$",
         "rationale": "Not quite: Subtracting the offset from the final reading only gives $(3.01-0.10)/5.0\\approx0.58$ m/s; the initial reading has the same offset, so the difference is unchanged."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$0.62\\,\\text{m/s}$",
         "rationale": "Not quite: Adding the offset to the final reading only gives $(3.01+0.10)/5.0\\approx0.62$ m/s; the correction applies equally to both readings and cancels in the difference."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$0.56\\,\\text{m/s}$",
         "rationale": "Not quite: Subtracting the offset from the displacement once for each endpoint gives $(3.01-0.20)/5.0\\approx0.56$ m/s; the offset cancels in a difference and is not removed twice."
+      },
+      {
+        "key": "D",
+        "text": "$0.60\\,\\text{m/s}$",
+        "rationale": "Correct: Subtracting the same $0.10$ m offset from both endpoints leaves the $3.01$ m displacement unchanged, so $v_{avg}=3.01/5.0\\approx0.60$ m/s."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s15"

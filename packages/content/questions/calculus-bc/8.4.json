@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$8/3$",
-        "rationale": "Not quite: The area under the line is 6 and the area under $x^2$ is $8/3$; subtracting gives $10/3$, so 8/3 leaves out the line."
+        "text": "$10/3$",
+        "rationale": "Correct: On [0,2], the line is above the parabola; $\\int_0^2(x+2-x^2)dx=10/3$."
       },
       {
         "key": "B",
-        "text": "$10/3$",
-        "rationale": "Correct: On [0,2], the line is above the parabola; $\\int_0^2(x+2-x^2)dx=10/3$."
+        "text": "$8/3$",
+        "rationale": "Not quite: The area under the line is 6 and the area under $x^2$ is $8/3$; subtracting gives $10/3$, so 8/3 leaves out the line."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: The interval width is 2; the area is the integral of the changing gap $x+2-x^2$, which is $10/3$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
+        "text": "$32/3$",
+        "rationale": "Correct: $\\int_{-2}^2(4-x^2)dx=16-16/3=32/3$."
+      },
+      {
+        "key": "B",
         "text": "$16$",
         "rationale": "Not quite: A rectangle of height 4 over width 4 has area 16, but the curved lower boundary removes area."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$8/3$",
         "rationale": "Not quite: Dividing the correct area $32/3$ by width 4 gives average gap $8/3$; the question asks for the total area."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "$16/3$",
         "rationale": "Not quite: The integral $16/3$ covers only [0,2]; symmetry doubles that half-region to $32/3$."
-      },
-      {
-        "key": "D",
-        "text": "$32/3$",
-        "rationale": "Correct: $\\int_{-2}^2(4-x^2)dx=16-16/3=32/3$."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
+        "text": "$3/2$",
+        "rationale": "Correct: The curves differ by $x+1$, and $\\int_0^1(x+1)dx=3/2$."
+      },
+      {
+        "key": "B",
         "text": "$1/2$",
         "rationale": "Not quite: $1/2$ is the area under the lower line $y=x$ alone; the full gap is $x+1$, whose integral is $3/2$."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$1$",
         "rationale": "Not quite: Integrating only the constant gap 1 gives area 1; the additional triangular gap from $y=2x+1$ over $y=x$ contributes $1/2$."
-      },
-      {
-        "key": "C",
-        "text": "$3/2$",
-        "rationale": "Correct: The curves differ by $x+1$, and $\\int_0^1(x+1)dx=3/2$."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: The endpoint gap is 2 at $x=1$; integrating the gap from 0 to 1 gives area $3/2$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_0^3(3x-x^2)\\,dx$",
-        "rationale": "Correct: On this interval $3x$ is above $x^2$, so the vertical gap is $3x-x^2$."
+        "text": "$\\int_0^3(x^2-3x)\\,dx$",
+        "rationale": "Not quite: This order makes the integrand negative throughout the interior, reversing upper and lower curves."
       },
       {
         "key": "B",
-        "text": "$\\int_0^3(x^2-3x)\\,dx$",
-        "rationale": "Not quite: This order makes the integrand negative throughout the interior, reversing upper and lower curves."
+        "text": "$\\int_0^3(3x-x^2)\\,dx$",
+        "rationale": "Correct: On this interval $3x$ is above $x^2$, so the vertical gap is $3x-x^2$."
       },
       {
         "key": "C",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: Factoring $x$ from $3x-x^2=x(3-x)$ and then dropping that factor gives the displayed integrand $3-x$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,18 +135,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$2$",
-        "rationale": "Correct: $\\int_0^2(2-x)\\,dx=[2x-x^2/2]_0^2=2$ square units."
-      },
-      {
-        "key": "B",
         "text": "$4$",
         "rationale": "Not quite: The rectangle area is $2\\cdot2=4$ and does not subtract the area under $y=x$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$3/2$",
         "rationale": "Not quite: Integrating $2-x$ only on $[0,1]$ gives $[2x-x^2/2]_0^1=3/2$, which covers half of the interval $[0,2]$."
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "rationale": "Correct: $\\int_0^2(2-x)\\,dx=[2x-x^2/2]_0^2=2$ square units."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Adding the areas under $y=2$ and $y=x$ gives $4+2=6$ instead of taking their difference."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -517,16 +517,16 @@
       },
       {
         "key": "C",
-        "text": "0.794",
-        "rationale": "Not quite: Replacing $\\arctan x$ by $x-x^3/3$ gives $x^2=3(1-0.79)=0.63$, so $x\\approx0.794$; that two-term approximation is poor near $x=1$."
+        "text": "0.984",
+        "rationale": "Correct: The positive nonzero solution of $\\arctan x=0.79x$ is approximately 0.984."
       },
       {
         "key": "D",
-        "text": "0.984",
-        "rationale": "Correct: The positive nonzero solution of $\\arctan x=0.79x$ is approximately 0.984."
+        "text": "0.794",
+        "rationale": "Not quite: Replacing $\\arctan x$ by $x-x^3/3$ gives $x^2=3(1-0.79)=0.63$, so $x\\approx0.794$; that two-term approximation is poor near $x=1$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",
@@ -550,16 +550,16 @@
       },
       {
         "key": "C",
-        "text": "0.428 square meters",
-        "rationale": "Correct: Integrating $u(x)-v(x)$ from 0 to the positive crossing gives about 0.428 m²."
+        "text": "0.273 square meters",
+        "rationale": "Not quite: A single endpoint trapezoid estimates the region at 0.273 m²; it misses the curved profile between sampled endpoints."
       },
       {
         "key": "D",
-        "text": "0.273 square meters",
-        "rationale": "Not quite: A single endpoint trapezoid estimates the region at 0.273 m²; it misses the curved profile between sampled endpoints."
+        "text": "0.428 square meters",
+        "rationale": "Correct: Integrating $u(x)-v(x)$ from 0 to the positive crossing gives about 0.428 m²."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",

@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_0^4\\sqrt{1+x}\\,dx$",
-        "rationale": "Correct: The width is $\\frac4n$ and the sample points are $x_i=\\frac{4i}{n}$, so the sums represent $\\int_0^4\\sqrt{1+x}\\,dx$."
-      },
-      {
-        "key": "B",
         "text": "$\\int_0^1\\sqrt{1+4x}\\,dx$",
         "rationale": "Not quite: This rescales the sample points to $[0,1]$ but drops the factor of 4 from the width, so it is one fourth of the limit."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$\\int_0^4\\sqrt{1+4x}\\,dx$",
         "rationale": "Not quite: This treats $\\frac{4i}{n}$ as the variable $4x$ while keeping the interval $[0,4]$."
+      },
+      {
+        "key": "C",
+        "text": "$\\int_0^4\\sqrt{1+x}\\,dx$",
+        "rationale": "Correct: The width is $\\frac4n$ and the sample points are $x_i=\\frac{4i}{n}$, so the sums represent $\\int_0^4\\sqrt{1+x}\\,dx$."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: This counts the width $\\frac4n$ a second time as a constant factor in the integrand."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{i=0}^{3}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
-        "rationale": "Not quite: This samples at left endpoints $0,\\frac12,1,\\frac32$ instead of right endpoints."
+        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Correct: The width is $\\frac24=\\frac12$ and the right endpoints are $x_i=\\frac i2$ for $i=1,\\dots,4$."
       },
       {
         "key": "B",
-        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
-        "rationale": "Correct: The width is $\\frac24=\\frac12$ and the right endpoints are $x_i=\\frac i2$ for $i=1,\\dots,4$."
+        "text": "$\\sum_{i=0}^{3}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Not quite: This samples at left endpoints $0,\\frac12,1,\\frac32$ instead of right endpoints."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: This samples at $x=i$, which ignores the spacing of $\\frac12$ and reaches $x=4$, beyond the interval."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -204,21 +204,21 @@
       },
       {
         "key": "B",
-        "text": "$-12$",
-        "rationale": "Correct: $\\int_3^0(2x+1)\\,dx=-\\int_0^3(2x+1)\\,dx=-12$."
-      },
-      {
-        "key": "C",
         "text": "$-6$",
         "rationale": "Not quite: This negates only the $2x$ term, $-9+3=-6$, but reversing bounds negates the whole integral."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$6$",
         "rationale": "Not quite: This negates only the constant term, $9-3=6$, but reversing bounds negates the whole integral."
+      },
+      {
+        "key": "D",
+        "text": "$-12$",
+        "rationale": "Correct: $\\int_3^0(2x+1)\\,dx=-\\int_0^3(2x+1)\\,dx=-12$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

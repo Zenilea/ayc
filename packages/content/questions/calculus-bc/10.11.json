@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
+        "text": "$1.2200$",
+        "rationale": "Correct: $P_2(x)=1+2x+2x^2$, and at $x=0.1$ this is $1+0.2+0.02=1.22$."
+      },
+      {
+        "key": "B",
         "text": "$1.2400$",
         "rationale": "Not quite: Using $(2x)^2=4x^2$ without dividing by $2!$ gives $1+0.2+4(0.01)=1.24$."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$1.1200$",
         "rationale": "Not quite: Omitting the factor 2 from the linear term gives $1+0.1+0.02=1.12$."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "$1.2213$",
         "rationale": "Not quite: Adding the cubic term $(0.2)^3/6\\approx0.0013$ to $1.22$ gives $1.2213$, but the requested polynomial stops at degree 2."
-      },
-      {
-        "key": "D",
-        "text": "$1.2200$",
-        "rationale": "Correct: $P_2(x)=1+2x+2x^2$, and at $x=0.1$ this is $1+0.2+0.02=1.22$."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,13 +39,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The model predicts a value of $0.2013$.",
-        "rationale": "Not quite: The cubic term has a negative sign in the sine expansion, so adding it gives an overestimate of 0.2013."
+        "text": "The model predicts a value of $0.1987$.",
+        "rationale": "Correct: $0.2-(0.2)^3/6=0.198666\\ldots\\approx0.1987$."
       },
       {
         "key": "B",
-        "text": "The model predicts a value of $0.1987$.",
-        "rationale": "Correct: $0.2-(0.2)^3/6=0.198666\\ldots\\approx0.1987$."
+        "text": "The model predicts a value of $0.2013$.",
+        "rationale": "Not quite: The cubic term has a negative sign in the sine expansion, so adding it gives an overestimate of 0.2013."
       },
       {
         "key": "C",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The cubic term is $(0.2)^3/3!=0.001333\\ldots$, giving $0.1987$; dividing by 3 instead produces $0.1973$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.8$.",
-        "rationale": "Not quite: This subtracts $x$ rather than $x^2/2$."
+        "text": "$0.98$.",
+        "rationale": "Correct: For cosine, $P_2=1-x^2/2$; at $0.2$, this is $1-0.04/2=0.98$."
       },
       {
         "key": "B",
-        "text": "$0.98$.",
-        "rationale": "Correct: For cosine, $P_2=1-x^2/2$; at $0.2$, this is $1-0.04/2=0.98$."
+        "text": "$0.8$.",
+        "rationale": "Not quite: This subtracts $x$ rather than $x^2/2$."
       },
       {
         "key": "C",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: This uses $1-x^2$ and omits division by $2!$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$e+e(1.04-1)$",
-        "rationale": "Correct: At $x=1$, both $f(1)$ and $f'(1)$ equal $e$, so the tangent estimate is $e+e(1.04-1)$."
+        "text": "$1+e(1.04-1)$",
+        "rationale": "Not quite: This uses 1 for $f(1)$, though the slope $f'(1)=e$ is correct."
       },
       {
         "key": "B",
-        "text": "$1+e(1.04-1)$",
-        "rationale": "Not quite: This uses 1 for $f(1)$, though the slope $f'(1)=e$ is correct."
+        "text": "$e+e(1.04-1)$",
+        "rationale": "Correct: At $x=1$, both $f(1)$ and $f'(1)$ equal $e$, so the tangent estimate is $e+e(1.04-1)$."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Squaring the increment gives a quadratic correction; the tangent-line estimate uses the first power."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

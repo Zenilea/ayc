@@ -71,13 +71,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The outputs grow positively without bound from both sides of 1.",
-        "rationale": "Correct: The squared denominator is positive and approaches zero, so the quotient grows without bound on either side."
+        "text": "The outputs approach a finite height of 1 from both sides of 1.",
+        "rationale": "Not quite: The denominator approaches zero, so the quotient does not stay near the numerator value 1."
       },
       {
         "key": "B",
-        "text": "The outputs approach a finite height of 1 from both sides of 1.",
-        "rationale": "Not quite: The denominator approaches zero, so the quotient does not stay near the numerator value 1."
+        "text": "The outputs grow positively without bound from both sides of 1.",
+        "rationale": "Correct: The squared denominator is positive and approaches zero, so the quotient grows without bound on either side."
       },
       {
         "key": "C",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: A fixed numerator divided by a positive denominator shrinking to zero grows in magnitude."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,26 +103,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$7.01$",
-        "rationale": "Correct: The closest readings are 6.98 and 7.04, whose midpoint is $(6.98+7.04)/2=7.01$, supporting an output near 7.01."
-      },
-      {
-        "key": "B",
         "text": "$6.98$",
         "rationale": "Not quite: This uses only the nearest reading from below and ignores the reading from above."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$7.04$",
         "rationale": "Not quite: This uses only the nearest reading from above and ignores the reading from below."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$6.89$",
         "rationale": "Not quite: This averages the two readings from below, $(6.8+6.98)/2=6.89$, ignoring the readings from above."
+      },
+      {
+        "key": "D",
+        "text": "$7.01$",
+        "rationale": "Correct: The closest readings are 6.98 and 7.04, whose midpoint is $(6.98+7.04)/2=7.01$, supporting an output near 7.01."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,13 +199,13 @@
     "options": [
       {
         "key": "A",
-        "text": "It falls without bound on the left and rises without bound on the right.",
-        "rationale": "Correct: The denominator is a small negative number on the left and a small positive number on the right."
+        "text": "It rises without bound on the left and falls without bound on the right.",
+        "rationale": "Not quite: On the left, the denominator is negative, so the quotient is large negative."
       },
       {
         "key": "B",
-        "text": "It rises without bound on the left and falls without bound on the right.",
-        "rationale": "Not quite: On the left, the denominator is negative, so the quotient is large negative."
+        "text": "It falls without bound on the left and rises without bound on the right.",
+        "rationale": "Correct: The denominator is a small negative number on the left and a small positive number on the right."
       },
       {
         "key": "C",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: The denominator approaches zero, so the quotient is unbounded rather than near 5."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -384,21 +384,21 @@
       },
       {
         "key": "B",
+        "text": "1.017",
+        "rationale": "Correct: A calculator maximum search locates the maximum at $t\\approx1.017$."
+      },
+      {
+        "key": "C",
         "text": "1.107",
         "rationale": "Not quite: Omitting the derivative contribution from $e^{-0.2t}$ gives a stationary input of $1.107$."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "3.000",
         "rationale": "Not quite: Checking only the right endpoint gives $t=3.000$, not the interior maximum."
-      },
-      {
-        "key": "D",
-        "text": "1.017",
-        "rationale": "Correct: A calculator maximum search locates the maximum at $t\\approx1.017$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required"

@@ -7,18 +7,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$26\\pi/3$",
-        "rationale": "Correct: Use $V=\\pi\\int_0^2(x+1)^2dx=26\\pi/3$."
-      },
-      {
-        "key": "B",
         "text": "$14\\pi/3$",
         "rationale": "Not quite: Expanding $(x+1)^2$ as $x^2+1$ drops the $2x$ term; then $\\pi\\int_0^2(x^2+1)dx=14\\pi/3$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$4\\pi$",
         "rationale": "Not quite: Integrating the radius instead of disk area gives $\\pi\\int_0^2(x+1)dx=4\\pi$."
+      },
+      {
+        "key": "C",
+        "text": "$26\\pi/3$",
+        "rationale": "Correct: Use $V=\\pi\\int_0^2(x+1)^2dx=26\\pi/3$."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: Using the endpoint radius for every slice ignores that the radius changes with $x$ across the solid."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\pi$",
-        "rationale": "Not quite: Using $V=\\pi\\int_0^1 2x\\,dx$ without squaring the radius gives $\\pi$."
+        "text": "$4\\pi/3$",
+        "rationale": "Correct: Evaluating $\\pi(4x^3/3)$ at x=1 and x=0 gives $4\\pi/3$."
       },
       {
         "key": "B",
-        "text": "$4\\pi/3$",
-        "rationale": "Correct: Evaluating $\\pi(4x^3/3)$ at x=1 and x=0 gives $4\\pi/3$."
+        "text": "$\\pi$",
+        "rationale": "Not quite: Using $V=\\pi\\int_0^1 2x\\,dx$ without squaring the radius gives $\\pi$."
       },
       {
         "key": "C",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: The radius reaches $2$ at one end only; assigning that largest radius to every slice overestimates the volume."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$9\\pi$",
-        "rationale": "Correct: Evaluate $\\pi\\int_0^3(3-x)^2dx=9\\pi$."
+        "text": "$27\\pi$",
+        "rationale": "Not quite: This treats the initial radius 3 as constant."
       },
       {
         "key": "B",
-        "text": "$27\\pi$",
-        "rationale": "Not quite: This treats the initial radius 3 as constant."
+        "text": "$9\\pi$",
+        "rationale": "Correct: Evaluate $\\pi\\int_0^3(3-x)^2dx=9\\pi$."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Integrating radius rather than radius squared gives $\\pi\\int_0^3(3-x)\\,dx=9\\pi/2$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

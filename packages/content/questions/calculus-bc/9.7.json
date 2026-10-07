@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The radial velocity is $2.4$ units per second.",
-        "rationale": "Correct: $dr/dt=(2\\theta)(d\\theta/dt)=6(0.4)=2.4$ units per second."
-      },
-      {
-        "key": "B",
         "text": "The radial velocity is $0.4$ units per second.",
         "rationale": "Not quite: This reports only the angular rate and omits the derivative of $r=\\theta^2$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The radial velocity is $6$ units per second.",
         "rationale": "Not quite: This is $dr/d\\theta$ at 3; multiplying by the angular rate converts to units per second."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The radial velocity is $18$ units per second.",
         "rationale": "Not quite: This multiplies $dr/d\\theta=6$ by angle 3 instead of by angular rate 0.4."
+      },
+      {
+        "key": "D",
+        "text": "The radial velocity is $2.4$ units per second.",
+        "rationale": "Correct: $dr/dt=(2\\theta)(d\\theta/dt)=6(0.4)=2.4$ units per second."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "text": "$-2$",
-        "rationale": "Correct: $dr/dt=-\\sin\\theta\\cdot d\\theta/dt=-\\sin(\\pi/2)\\cdot2=-2$."
+        "text": "$-1$",
+        "rationale": "Not quite: This is $dr/d\\theta=-\\sin(\\pi/2)=-1$; it never multiplies by $d\\theta/dt=2$."
       },
       {
         "key": "C",
-        "text": "$-1$",
-        "rationale": "Not quite: This is $dr/d\\theta=-\\sin(\\pi/2)=-1$; it never multiplies by $d\\theta/dt=2$."
+        "text": "$-2$",
+        "rationale": "Correct: $dr/dt=-\\sin\\theta\\cdot d\\theta/dt=-\\sin(\\pi/2)\\cdot2=-2$."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: This differentiates $\\cos\\theta$ as $\\sin\\theta$, which loses the negative sign."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -177,16 +177,16 @@
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: This has the correct size but loses the negative sign from differentiating $\\cos\\theta$."
+        "text": "$-6$",
+        "rationale": "Correct: Since $x=2\\cos\\theta$ and $\\theta=3t$, $dx/dt=-2\\sin\\theta\\cdot3=-6\\sin(\\pi/2)=-6$."
       },
       {
         "key": "D",
-        "text": "$-6$",
-        "rationale": "Correct: Since $x=2\\cos\\theta$ and $\\theta=3t$, $dx/dt=-2\\sin\\theta\\cdot3=-6\\sin(\\pi/2)=-6$."
+        "text": "$6$",
+        "rationale": "Not quite: This has the correct size but loses the negative sign from differentiating $\\cos\\theta$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Correct: With $x=(1+\\theta)\\cos\\theta$ and $y=(1+\\theta)\\sin\\theta$, at $\\theta=0$ we get $dx/d\\theta=r'\\cos\\theta-r\\sin\\theta=1$ and $dy/d\\theta=r'\\sin\\theta+r\\cos\\theta=1$, so $dy/dx=1$."
-      },
-      {
-        "key": "B",
         "text": "$0$",
         "rationale": "Not quite: This uses the value $y=r\\sin\\theta=0$ at $\\theta=0$ as if it were the slope."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$2$",
         "rationale": "Not quite: This adds the two rates $1+1$ instead of dividing $dy/d\\theta$ by $dx/d\\theta$."
+      },
+      {
+        "key": "C",
+        "text": "$1$",
+        "rationale": "Correct: With $x=(1+\\theta)\\cos\\theta$ and $y=(1+\\theta)\\sin\\theta$, at $\\theta=0$ we get $dx/d\\theta=r'\\cos\\theta-r\\sin\\theta=1$ and $dy/d\\theta=r'\\sin\\theta+r\\cos\\theta=1$, so $dy/dx=1$."
       },
       {
         "key": "D",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: This drops the $r'\\cos\\theta$ term from $dx/d\\theta$, leaving $-r\\sin\\theta=0$ at $\\theta=0$, so the quotient appears undefined."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -498,13 +498,13 @@
     "options": [
       {
         "key": "A",
-        "text": "-0.483",
-        "rationale": "Correct: Substituting the stimulus values $r$, $r'$, and $\\theta=0.8$ into $\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}$ gives approximately $-0.483$."
+        "text": "0.483",
+        "rationale": "Not quite: Reversing the polar slope sign gives $0.483$."
       },
       {
         "key": "B",
-        "text": "0.483",
-        "rationale": "Not quite: Reversing the polar slope sign gives $0.483$."
+        "text": "-0.483",
+        "rationale": "Correct: Substituting the stimulus values $r$, $r'$, and $\\theta=0.8$ into $\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}$ gives approximately $-0.483$."
       },
       {
         "key": "C",
@@ -517,7 +517,7 @@
         "rationale": "Not quite: Omitting $r'\\cos\\theta$ from the denominator gives $-0.639$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",
@@ -536,21 +536,21 @@
       },
       {
         "key": "B",
-        "text": "-1.568",
-        "rationale": "Correct: Substituting the stimulus values $r$, $r'$, and $\\theta=0.7$ into $\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}$ gives approximately $-1.568$."
-      },
-      {
-        "key": "C",
         "text": "-1.410",
         "rationale": "Not quite: Omitting $r'\\sin\\theta$ from the numerator gives $-1.410$."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "-1.320",
         "rationale": "Not quite: Omitting $r'\\cos\\theta$ from the denominator gives $-1.320$."
+      },
+      {
+        "key": "D",
+        "text": "-1.568",
+        "rationale": "Correct: Substituting the stimulus values $r$, $r'$, and $\\theta=0.7$ into $\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}$ gives approximately $-1.568$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",

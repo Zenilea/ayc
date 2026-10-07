@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The sensor output is discontinuous at $t=3$.",
-        "rationale": "Correct: The nearby limit is 3, which differs from the assigned value $F(3)=8$, so continuity fails."
-      },
-      {
-        "key": "B",
         "text": "The sensor output is continuous because nearby values approach 3.",
         "rationale": "Not quite: Continuity also requires the assigned value at the target to equal the nearby limit; here 8 differs from 3."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The limit does not exist because $F(3)$ differs from nearby outputs.",
         "rationale": "Not quite: The two-sided limit exists and equals 3 even though the assigned value is 8."
+      },
+      {
+        "key": "C",
+        "text": "The sensor output is discontinuous at $t=3$.",
+        "rationale": "Correct: The nearby limit is 3, which differs from the assigned value $F(3)=8$, so continuity fails."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: Differentiability would imply continuity, which fails because the assigned value and limit differ."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -209,16 +209,16 @@
       },
       {
         "key": "C",
-        "text": "Outputs from both sides approach 10.",
-        "rationale": "Correct: For $x\\ne5$, factoring and canceling gives $G(x)=x+5$, which approaches 10 from either side."
+        "text": "Outputs from both sides approach 9.",
+        "rationale": "Not quite: This evaluates $x+5$ at the sample input 4 rather than following inputs toward 5."
       },
       {
         "key": "D",
-        "text": "Outputs from both sides approach 9.",
-        "rationale": "Not quite: This evaluates $x+5$ at the sample input 4 rather than following inputs toward 5."
+        "text": "Outputs from both sides approach 10.",
+        "rationale": "Correct: For $x\\ne5$, factoring and canceling gives $G(x)=x+5$, which approaches 10 from either side."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -355,18 +355,18 @@
     "options": [
       {
         "key": "A",
+        "text": "2.915",
+        "rationale": "Correct: The first solution of $C(t)=26$ is $t\\approx2.915$."
+      },
+      {
+        "key": "B",
         "text": "5.011",
         "rationale": "Not quite: Omitting the sinusoidal variation gives a threshold time of $5.011$."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "5.153",
         "rationale": "Not quite: Reversing the sinusoidal term gives a first threshold time of $5.153$."
-      },
-      {
-        "key": "C",
-        "text": "2.915",
-        "rationale": "Correct: The first solution of $C(t)=26$ is $t\\approx2.915$."
       },
       {
         "key": "D",
@@ -374,7 +374,7 @@
         "rationale": "Not quite: At about $t=1.957$, the model reaches 25; the requested threshold is 26."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required"

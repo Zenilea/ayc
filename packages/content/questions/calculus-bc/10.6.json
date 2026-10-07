@@ -49,16 +49,16 @@
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n^2)\\to3$; diverges",
-        "rationale": "Not quite: A positive finite comparison limit transfers the comparison series behavior, and $\\sum 1/n^2$ converges."
+        "text": "$a_n/(1/n^2)\\to3$; converges",
+        "rationale": "Correct: The term ratio to $1/n^2$ is $n^2(3n+1)/(n^3+2)\\to3$, a positive finite limit; $\\sum1/n^2$ converges."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/n^2)\\to3$; converges",
-        "rationale": "Correct: The term ratio to $1/n^2$ is $n^2(3n+1)/(n^3+2)\\to3$, a positive finite limit; $\\sum1/n^2$ converges."
+        "text": "$a_n/(1/n^2)\\to3$; diverges",
+        "rationale": "Not quite: A positive finite comparison limit transfers the comparison series behavior, and $\\sum 1/n^2$ converges."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n)\\to1$; diverges",
-        "rationale": "Correct: The ratio $[n/(n^2+7)]/(1/n)=n^2/(n^2+7)\\to1$; the harmonic series diverges."
-      },
-      {
-        "key": "B",
         "text": "$a_n/(1/n^2)\\to\\infty$; converges",
         "rationale": "Not quite: Its terms are asymptotic to $1/n$, not $1/n^2$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$a_n/(1/n)\\to1$; converges",
         "rationale": "Not quite: This limit matches the harmonic series, which diverges; the stated convergence conclusion reverses that result."
+      },
+      {
+        "key": "C",
+        "text": "$a_n/(1/n)\\to1$; diverges",
+        "rationale": "Correct: The ratio $[n/(n^2+7)]/(1/n)=n^2/(n^2+7)\\to1$; the harmonic series diverges."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: That larger divergent comparison is not the useful direct-comparison direction; limit comparison with $1/n$ is decisive."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n)\\to0$; diverges",
-        "rationale": "Not quite: The leading powers give terms comparable to $2/n^2$, not $1/n$."
+        "text": "$a_n/(1/n^2)\\to2$; converges",
+        "rationale": "Correct: The ratio to $1/n^2$ is $n^2(2n^2+1)/(n^4+3)\\to2$, so both series share convergence behavior."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n^2)\\to2$; converges",
-        "rationale": "Correct: The ratio to $1/n^2$ is $n^2(2n^2+1)/(n^4+3)\\to2$, so both series share convergence behavior."
+        "text": "$a_n/(1/n)\\to0$; diverges",
+        "rationale": "Not quite: The leading powers give terms comparable to $2/n^2$, not $1/n$."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: A zero limit against the divergent harmonic series is inconclusive; the useful comparison is with $1/n^2$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,18 +231,18 @@
     "options": [
       {
         "key": "A",
-        "text": "Because $n^2+n\\ge n^2$, the series is bounded above by a convergent p-series.",
-        "rationale": "Correct: $0<1/(n^2+n)\\le1/n^2$, and $\\sum1/n^2$ converges."
-      },
-      {
-        "key": "B",
         "text": "Limit comparison with $1/n$ gives ratio zero, which proves divergence.",
         "rationale": "Not quite: A ratio limit of zero in limit comparison with a divergent series is inconclusive, not a divergence proof."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Being smaller than the harmonic terms proves the sum converges.",
         "rationale": "Not quite: A smaller positive series than a divergent one may converge or diverge; this comparison does not settle it."
+      },
+      {
+        "key": "C",
+        "text": "Because $n^2+n\\ge n^2$, the series is bounded above by a convergent p-series.",
+        "rationale": "Correct: $0<1/(n^2+n)\\le1/n^2$, and $\\sum1/n^2$ converges."
       },
       {
         "key": "D",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: The nth-term test can show divergence but never convergence; a zero limit is only necessary."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

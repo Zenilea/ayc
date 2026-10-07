@@ -7,18 +7,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The limit is 5, the assigned value is 9, and the function is discontinuous.",
-        "rationale": "Correct: Nearby polynomial outputs approach $2^2+1=5$, while the assigned output is 9."
-      },
-      {
-        "key": "B",
         "text": "The limit is 9, the assigned value is 9, and the function is continuous.",
         "rationale": "Not quite: Nearby inputs follow $x^2+1$, whose limit at 2 is 5; the assigned point value is separate."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The limit is 5, the assigned value is 9, and the function is continuous.",
         "rationale": "Not quite: The nearby limit and assigned value differ, so the function is not continuous at 2."
+      },
+      {
+        "key": "C",
+        "text": "The limit is 5, the assigned value is 9, and the function is discontinuous.",
+        "rationale": "Correct: Nearby polynomial outputs approach $2^2+1=5$, while the assigned output is 9."
       },
       {
         "key": "D",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: This omits the constant 1 when evaluating the nearby polynomial at 2."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,13 +39,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$6$",
-        "rationale": "Correct: For nearby inputs, canceling $x-3$ leaves $x+3$, whose limit at 3 is 6."
+        "text": "$3$",
+        "rationale": "Not quite: This copies the input 3 instead of evaluating the reduced expression $x+3$ at the target."
       },
       {
         "key": "B",
-        "text": "$3$",
-        "rationale": "Not quite: This copies the input 3 instead of evaluating the reduced expression $x+3$ at the target."
+        "text": "$6$",
+        "rationale": "Correct: For nearby inputs, canceling $x-3$ leaves $x+3$, whose limit at 3 is 6."
       },
       {
         "key": "C",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The original numerator is 0 at 3, but the quotient for nearby inputs approaches 6 after cancellation."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -167,18 +167,18 @@
     "options": [
       {
         "key": "A",
+        "text": "$R$ is discontinuous at 3 because the one-sided limits are 6 and 7, which differ.",
+        "rationale": "Correct: The left-hand limit is $\\lim_{x\\to3^-}(x+3)=6$ and the right-hand limit is $2(3)+1=7$; they differ, so the two-sided limit does not exist."
+      },
+      {
+        "key": "B",
         "text": "$R$ is continuous at 3 because $R(3)=6$ equals the left-hand limit.",
         "rationale": "Not quite: Continuity needs both one-sided limits to equal $R(3)$; the right-hand limit is $2(3)+1=7$, not 6."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$R$ is discontinuous at 3 because the denominator is zero there, so no left-hand limit exists.",
         "rationale": "Not quite: For $x<3$, cancellation gives $x+3$, so the left-hand limit is 6; the zero denominator does not remove it."
-      },
-      {
-        "key": "C",
-        "text": "$R$ is discontinuous at 3 because the one-sided limits are 6 and 7, which differ.",
-        "rationale": "Correct: The left-hand limit is $\\lim_{x\\to3^-}(x+3)=6$ and the right-hand limit is $2(3)+1=7$; they differ, so the two-sided limit does not exist."
       },
       {
         "key": "D",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: The right-hand limit is $2(3)+1=7$; this slip uses $2(3)=6$ and drops the $+1$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -204,21 +204,21 @@
       },
       {
         "key": "B",
-        "text": "The discontinuity is a jump because the two finite one-sided limits differ.",
-        "rationale": "Correct: The finite side limits are 4 and $-4$, so they differ and create a jump discontinuity."
-      },
-      {
-        "key": "C",
         "text": "The function is continuous because its assigned value matches the limit from the left.",
         "rationale": "Not quite: Continuity requires agreement with the two-sided limit, and the right-hand limit $-4$ differs from both $T(-2)$ and the left-hand limit."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The discontinuity is infinite because the one-sided limits have opposite signs.",
         "rationale": "Not quite: Opposite signs do not make the limits infinite; both side limits are finite."
+      },
+      {
+        "key": "D",
+        "text": "The discontinuity is a jump because the two finite one-sided limits differ.",
+        "rationale": "Correct: The finite side limits are 4 and $-4$, so they differ and create a jump discontinuity."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -236,21 +236,21 @@
       },
       {
         "key": "B",
+        "text": "The quotient approaches 1, but the function is assigned $W(0)=2$.",
+        "rationale": "Correct: The standard trigonometric limit gives $\\sin x/x\\to1$; the assigned value is $2$, so equality fails."
+      },
+      {
+        "key": "C",
         "text": "The quotient approaches 0, unlike the assigned value $W(0)=2$.",
         "rationale": "Not quite: The numerator and denominator both vanish, but their quotient tends to $1$."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "Both the quotient limit and defined value are 1, so continuity holds.",
         "rationale": "Not quite: This silently redefines the assigned value from $2$ to $1$."
-      },
-      {
-        "key": "D",
-        "text": "The quotient approaches 1, but the function is assigned $W(0)=2$.",
-        "rationale": "Correct: The standard trigonometric limit gives $\\sin x/x\\to1$; the assigned value is $2$, so equality fails."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

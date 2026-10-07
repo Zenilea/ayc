@@ -69,18 +69,18 @@
     "options": [
       {
         "key": "A",
-        "text": "North, toward the center of the track.",
-        "rationale": "Correct: The velocity points east but changes toward the track’s center, so centripetal acceleration points north."
-      },
-      {
-        "key": "B",
         "text": "East, along the car’s velocity.",
         "rationale": "Not quite: An eastward acceleration would increase speed; the stated speed is constant and the direction is changing."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "South, away from the center of the track.",
         "rationale": "Not quite: The acceleration needed to change direction points inward, toward the center, rather than outward."
+      },
+      {
+        "key": "C",
+        "text": "North, toward the center of the track.",
+        "rationale": "Correct: The velocity points east but changes toward the track’s center, so centripetal acceleration points north."
       },
       {
         "key": "D",
@@ -88,7 +88,7 @@
         "rationale": "Not quite: Even at constant speed, the eastward velocity changes direction as the car follows the curve."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated"
   },
@@ -110,16 +110,16 @@
       },
       {
         "key": "C",
-        "text": "225 N",
-        "rationale": "Not quite: This is $v^2$ alone, leaving out the mass and the radius."
+        "text": "5000 N",
+        "rationale": "Correct: $a_c = v^2/r = 225/45 = 5.0$ m/s$^2$ and $F = ma_c = 5000$ N toward the center."
       },
       {
         "key": "D",
-        "text": "5000 N",
-        "rationale": "Correct: $a_c = v^2/r = 225/45 = 5.0$ m/s$^2$ and $F = ma_c = 5000$ N toward the center."
+        "text": "225 N",
+        "rationale": "Not quite: This is $v^2$ alone, leaving out the mass and the radius."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated"
   },
@@ -173,16 +173,16 @@
       },
       {
         "key": "C",
-        "text": "$36.2\\,\\text{m/s}^2$",
-        "rationale": "Correct: The radial acceleration is $v^2/r=(6.0)^2/1.0=36\\,\\text{m/s}^2$. Thus $a=\\sqrt{36^2+4.0^2}=36.2\\,\\text{m/s}^2$ to the nearest tenth."
+        "text": "$36.0\\,\\text{m/s}^2$",
+        "rationale": "Not quite: Using only the radial acceleration $v^2/r=36\\,\\text{m/s}^2$ omits the perpendicular tangential component."
       },
       {
         "key": "D",
-        "text": "$36.0\\,\\text{m/s}^2$",
-        "rationale": "Not quite: Using only the radial acceleration $v^2/r=36\\,\\text{m/s}^2$ omits the perpendicular tangential component."
+        "text": "$36.2\\,\\text{m/s}^2$",
+        "rationale": "Correct: The radial acceleration is $v^2/r=(6.0)^2/1.0=36\\,\\text{m/s}^2$. Thus $a=\\sqrt{36^2+4.0^2}=36.2\\,\\text{m/s}^2$ to the nearest tenth."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "physics-1-s18"
@@ -205,16 +205,16 @@
       },
       {
         "key": "C",
-        "text": "$16T$",
-        "rationale": "Not quite: This would follow if $T \\propto r^2$."
+        "text": "$8T$",
+        "rationale": "Correct: Since $T=2\\pi r/v$, the new period is $2\\pi(4r)/(v/2)=8T$."
       },
       {
         "key": "D",
-        "text": "$8T$",
-        "rationale": "Correct: Since $T=2\\pi r/v$, the new period is $2\\pi(4r)/(v/2)=8T$."
+        "text": "$16T$",
+        "rationale": "Not quite: This would follow if $T \\propto r^2$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "physics-1-s18"
@@ -264,7 +264,9 @@
           "acceptable": [
             "For a small arc, $a_c=v^2/r$ follows from the changing direction of the velocity."
           ],
-          "unacceptable": ["The centripetal acceleration is $a_c=vr$."]
+          "unacceptable": [
+            "The centripetal acceleration is $a_c=vr$."
+          ]
         }
       },
       {
@@ -286,14 +288,18 @@
           "acceptable": [
             "One revolution covers $2\\pi r$ at speed $v$, so $T=2\\pi r/v$."
           ],
-          "unacceptable": ["The period is $v/(2\\pi r)$."]
+          "unacceptable": [
+            "The period is $v/(2\\pi r)$."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Calculates centripetal acceleration as $25\\,\\text{m/s}^2$.",
         "scoringNotes": {
-          "acceptable": ["The values give $a_c=5.0^2/1.0=25$ m/s²."],
+          "acceptable": [
+            "The values give $a_c=5.0^2/1.0=25$ m/s²."
+          ],
           "unacceptable": [
             "The acceleration is 5.0 m/s² from using speed as acceleration."
           ]
@@ -303,7 +309,9 @@
         "points": 1,
         "criterion": "(b) Calculates string tension as 10 N.",
         "scoringNotes": {
-          "acceptable": ["The required inward force is $(0.40)(25)=10$ N."],
+          "acceptable": [
+            "The required inward force is $(0.40)(25)=10$ N."
+          ],
           "unacceptable": [
             "The required force is 25 N because I omit the mass."
           ]
@@ -313,7 +321,9 @@
         "points": 1,
         "criterion": "(b) Calculates period as approximately 1.26 s.",
         "scoringNotes": {
-          "acceptable": ["One lap takes $2\\pi(1.0)/5.0=1.26$ s."],
+          "acceptable": [
+            "One lap takes $2\\pi(1.0)/5.0=1.26$ s."
+          ],
           "unacceptable": [
             "The period is $1.0/5.0=0.20$ s because I omit the circumference factor."
           ]
@@ -323,7 +333,9 @@
         "points": 1,
         "criterion": "(c) States that doubling radius at fixed speed halves centripetal acceleration.",
         "scoringNotes": {
-          "acceptable": ["With twice the radius, $v^2/r$ is half as large."],
+          "acceptable": [
+            "With twice the radius, $v^2/r$ is half as large."
+          ],
           "unacceptable": [
             "Doubling the radius doubles the inward acceleration."
           ]
@@ -336,7 +348,9 @@
           "acceptable": [
             "The circumference doubles while speed stays fixed, so the period doubles."
           ],
-          "unacceptable": ["The period is cut in half when the radius doubles."]
+          "unacceptable": [
+            "The period is cut in half when the radius doubles."
+          ]
         }
       },
       {
@@ -394,7 +408,9 @@
           "acceptable": [
             "Substitution of $v=2\\pi r/T$ and cancellation of $m$ gives $T^2=4\\pi^2r^3/(GM)$."
           ],
-          "unacceptable": ["Squaring the circumference factor gives $8\\pi^2$."]
+          "unacceptable": [
+            "Squaring the circumference factor gives $8\\pi^2$."
+          ]
         }
       },
       {
@@ -404,7 +420,9 @@
           "acceptable": [
             "Kepler scaling gives $T_B=1.0(4)^{3/2}=8.0\\,\\text{yr}$."
           ],
-          "unacceptable": ["Orbit B’s period is four years."]
+          "unacceptable": [
+            "Orbit B’s period is four years."
+          ]
         }
       },
       {
@@ -414,7 +432,9 @@
           "acceptable": [
             "The orbiting mass cancels from the force equation, so it does not set the period for these orbits."
           ],
-          "unacceptable": ["The orbiting body’s mass sets the period."]
+          "unacceptable": [
+            "The orbiting body’s mass sets the period."
+          ]
         }
       },
       {
@@ -424,7 +444,9 @@
           "acceptable": [
             "Since $v=2\\pi r/T$, the speed ratio is $v_B/v_A=4/8=0.50$."
           ],
-          "unacceptable": ["Orbit B is twice as fast as orbit A."]
+          "unacceptable": [
+            "Orbit B is twice as fast as orbit A."
+          ]
         }
       }
     ],

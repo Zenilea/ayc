@@ -44,21 +44,21 @@
       },
       {
         "key": "B",
-        "text": "The partial sums grow without bound even though the terms approach zero.",
-        "rationale": "Correct: The harmonic series diverges, although its terms $1/n$ approach zero and its partial sums grow only logarithmically."
-      },
-      {
-        "key": "C",
         "text": "The series diverges because its terms fail to approach zero.",
         "rationale": "Not quite: The terms $1/n$ do approach zero; divergence comes from the sum, not from the term limit."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The partial sums approach a finite limit because $p=1$ lies on the convergence boundary.",
         "rationale": "Not quite: The boundary case $p=1$ is included with the divergent exponents; the convergent range is $p>1$."
+      },
+      {
+        "key": "D",
+        "text": "The partial sums grow without bound even though the terms approach zero.",
+        "rationale": "Correct: The harmonic series diverges, although its terms $1/n$ approach zero and its partial sums grow only logarithmically."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -231,13 +231,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Plan A's total cost grows without bound, and Plan B's total cost approaches a finite value.",
-        "rationale": "Correct: Plan A is a p-series with $p=0.9\\le1$, so it diverges; Plan B has $p=1.1>1$, so it converges."
+        "text": "Both total costs approach finite values, because the yearly cost shrinks toward zero.",
+        "rationale": "Not quite: Yearly costs approaching zero is necessary but not sufficient; Plan A has $p=0.9\\le1$ and diverges."
       },
       {
         "key": "B",
-        "text": "Both total costs approach finite values, because the yearly cost shrinks toward zero.",
-        "rationale": "Not quite: Yearly costs approaching zero is necessary but not sufficient; Plan A has $p=0.9\\le1$ and diverges."
+        "text": "Plan A's total cost grows without bound, and Plan B's total cost approaches a finite value.",
+        "rationale": "Correct: Plan A is a p-series with $p=0.9\\le1$, so it diverges; Plan B has $p=1.1>1$, so it converges."
       },
       {
         "key": "C",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: This reverses the threshold; the smaller exponent gives the larger terms and divergence, so Plan A diverges and Plan B converges."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

@@ -108,13 +108,13 @@
       },
       {
         "key": "B",
-        "text": "The left and right quotient limits equal zero.",
-        "rationale": "Not quite: The quotient magnitude is $|h|^{-1/3}$, which grows rather than shrinks."
+        "text": "For $h<0$ the quotient tends to $-\\infty$, while for $h>0$ it tends to $+\\infty$.",
+        "rationale": "Correct: The quotient is $|h|^{2/3}/h$; it equals $-|h|^{-1/3}$ on the left and $h^{-1/3}$ on the right."
       },
       {
         "key": "C",
-        "text": "For $h<0$ the quotient tends to $-\\infty$, while for $h>0$ it tends to $+\\infty$.",
-        "rationale": "Correct: The quotient is $|h|^{2/3}/h$; it equals $-|h|^{-1/3}$ on the left and $h^{-1/3}$ on the right."
+        "text": "The left and right quotient limits equal zero.",
+        "rationale": "Not quite: The quotient magnitude is $|h|^{-1/3}$, which grows rather than shrinks."
       },
       {
         "key": "D",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: These are slopes of $|x|$, not of the cusp power $|x|^{2/3}$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -145,16 +145,16 @@
       },
       {
         "key": "C",
-        "text": "The left quotient tends to $-1$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
-        "rationale": "Correct: For negative $h$, the quotient tends to $-1$; for positive $h$, it tends to 1, so no two-sided derivative exists."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $-1$, so $f'(0)=-1$.",
+        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\to0$, so the right quotient tends to 1."
       },
       {
         "key": "D",
-        "text": "The left quotient tends to $-1$ and the right quotient tends to $-1$, so $f'(0)=-1$.",
-        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\to0$, so the right quotient tends to 1."
+        "text": "The left quotient tends to $-1$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
+        "rationale": "Correct: For negative $h$, the quotient tends to $-1$; for positive $h$, it tends to 1, so no two-sided derivative exists."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The piecewise slopes approach 2 from the left and 4 from the right, so no derivative exists.",
-        "rationale": "Not quite: The left-hand rule is $x^2+2x$, whose derivative at 1 is $2+2=4$, not 2."
+        "text": "Both pieces have slope 4 at 1, hence the derivative is 4.",
+        "rationale": "Correct: $F(1)=3$ and both expressions approach 3; left quotient from $x^2+2x$ tends to $2(1)+2=4$, and right quotient from $4x-1$ equals 4."
       },
       {
         "key": "B",
-        "text": "Both pieces have slope 4 at 1, hence the derivative is 4.",
-        "rationale": "Correct: $F(1)=3$ and both expressions approach 3; left quotient from $x^2+2x$ tends to $2(1)+2=4$, and right quotient from $4x-1$ equals 4."
+        "text": "The piecewise slopes approach 2 from the left and 4 from the right, so no derivative exists.",
+        "rationale": "Not quite: The left-hand rule is $x^2+2x$, whose derivative at 1 is $2+2=4$, not 2."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: $F(1)=3$ is the point’s height; the tangent slope comes from differentiating the branch and equals 4."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -292,7 +292,9 @@
           "acceptable": [
             "For a small positive increment $h$, the quotient is $|h|/h=1$, giving the right-hand rate."
           ],
-          "unacceptable": ["For negative increments the quotient is $|h|/h=1$."]
+          "unacceptable": [
+            "For negative increments the quotient is $|h|/h=1$."
+          ]
         }
       },
       {
@@ -302,7 +304,9 @@
           "acceptable": [
             "The side slopes are $-1$ and 1, so there is no single derivative at the corner."
           ],
-          "unacceptable": ["The derivative at the corner is 0."]
+          "unacceptable": [
+            "The derivative at the corner is 0."
+          ]
         }
       }
     ],
@@ -322,7 +326,9 @@
           "acceptable": [
             "The right rule gives $5(2)-5=5$, and the left rule approaches $2^2+1=5$."
           ],
-          "unacceptable": ["The assigned output at 2 is 10."]
+          "unacceptable": [
+            "The assigned output at 2 is 10."
+          ]
         }
       },
       {
@@ -332,7 +338,9 @@
           "acceptable": [
             "For $h<0$, simplifying the quotient gives $4+h$, which approaches 4."
           ],
-          "unacceptable": ["The left-side slope is 5."]
+          "unacceptable": [
+            "The left-side slope is 5."
+          ]
         }
       },
       {
@@ -342,7 +350,9 @@
           "acceptable": [
             "For $h>0$, the linear right rule changes by $5h$, so its quotient is 5."
           ],
-          "unacceptable": ["The right-side slope is 4."]
+          "unacceptable": [
+            "The right-side slope is 4."
+          ]
         }
       },
       {
@@ -352,7 +362,9 @@
           "acceptable": [
             "The pieces meet at 5, but their slopes 4 and 5 differ at the join."
           ],
-          "unacceptable": ["The derivative at the join is 4.5."]
+          "unacceptable": [
+            "The derivative at the join is 4.5."
+          ]
         }
       }
     ],

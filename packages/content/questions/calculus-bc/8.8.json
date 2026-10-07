@@ -44,13 +44,13 @@
       },
       {
         "key": "B",
-        "text": "$\\pi/2$",
-        "rationale": "Not quite: This treats the final semicircle area as constant for every slice, ignoring that the diameter $2x$ changes with $x$."
+        "text": "$\\pi/6$",
+        "rationale": "Correct: The radius is $x$, so integrate $\\pi x^2/2$ to obtain $\\pi/6$."
       },
       {
         "key": "C",
-        "text": "$\\pi/6$",
-        "rationale": "Correct: The radius is $x$, so integrate $\\pi x^2/2$ to obtain $\\pi/6$."
+        "text": "$\\pi/2$",
+        "rationale": "Not quite: This treats the final semicircle area as constant for every slice, ignoring that the diameter $2x$ changes with $x$."
       },
       {
         "key": "D",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: This uses full-circle area and doubles the cross sections."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$7\\pi/24$",
-        "rationale": "Correct: The radius is $(x+1)/2$, so integrate $\\pi(x+1)^2/8$ to get $7\\pi/24$."
+        "text": "$\\pi/8$",
+        "rationale": "Not quite: The initial diameter 1 gives radius $1/2$ and a single semicircle area $\\pi/8$."
       },
       {
         "key": "B",
-        "text": "$\\pi/8$",
-        "rationale": "Not quite: The initial diameter 1 gives radius $1/2$ and a single semicircle area $\\pi/8$."
+        "text": "$7\\pi/24$",
+        "rationale": "Correct: The radius is $(x+1)/2$, so integrate $\\pi(x+1)^2/8$ to get $7\\pi/24$."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: Treating the diameter as radius multiplies every semicircle area by 4, giving $4(7\\pi/24)=7\\pi/6$."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -204,21 +204,21 @@
       },
       {
         "key": "B",
+        "text": "$8/3$ cubic units",
+        "rationale": "Correct: With hypotenuse $2x$, the isosceles right triangle has area $(2x)^2/4=x^2$, and $\\int_0^2x^2dx=8/3$."
+      },
+      {
+        "key": "C",
         "text": "$2$ cubic units",
         "rationale": "Not quite: This accumulates a linear length instead of the changing triangular areas."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "$32/3$ cubic units",
         "rationale": "Not quite: Using square area $h^2=(2x)^2$ instead of triangle area $h^2/4$ gives $\\int_0^2 4x^2dx=32/3$."
-      },
-      {
-        "key": "D",
-        "text": "$8/3$ cubic units",
-        "rationale": "Correct: With hypotenuse $2x$, the isosceles right triangle has area $(2x)^2/4=x^2$, and $\\int_0^2x^2dx=8/3$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

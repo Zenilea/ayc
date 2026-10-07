@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$f'(x)=6x-2$",
-        "rationale": "Correct: Expansion gives $f(x+h)-f(x)=6xh+3h^2-2h$; divide by $h$ and let $h\\to0$ to get $6x-2$."
+        "text": "$f'(x)=3x-2$",
+        "rationale": "Not quite: This drops the factor 2 from differentiating $3x^2$."
       },
       {
         "key": "B",
-        "text": "$f'(x)=3x-2$",
-        "rationale": "Not quite: This drops the factor 2 from differentiating $3x^2$."
+        "text": "$f'(x)=6x-2$",
+        "rationale": "Correct: Expansion gives $f(x+h)-f(x)=6xh+3h^2-2h$; divide by $h$ and let $h\\to0$ to get $6x-2$."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: This loses the minus sign on the linear term."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -39,26 +39,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$16$",
-        "rationale": "Correct: Expanding the first-principles quotient at $x=2$ gives $16+6h+h^2$, whose limit is 16."
-      },
-      {
-        "key": "B",
         "text": "$12$",
         "rationale": "Not quite: This computes $3(2)^2=12$ from the cubic part and leaves the linear part’s rate uncounted."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$20$",
         "rationale": "Not quite: This adds the cubic rate 12 to the linear function value $4(2)=8$, using a value instead of its rate 4."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$28$",
         "rationale": "Not quite: This adds the curve value 16 to the cubic rate contribution 12 instead of finding the total instantaneous rate."
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "rationale": "Correct: Expanding the first-principles quotient at $x=2$ gives $16+6h+h^2$, whose limit is 16."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -199,13 +199,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$t=1$ second",
-        "rationale": "Not quite: Differentiating $-t^2$ as $-4t$ doubles its coefficient; the correct rate is $4-2t$."
+        "text": "$t=2$ seconds",
+        "rationale": "Correct: The rate $p'(t)=4-2t$ is zero at $t=2$ seconds."
       },
       {
         "key": "B",
-        "text": "$t=2$ seconds",
-        "rationale": "Correct: The rate $p'(t)=4-2t$ is zero at $t=2$ seconds."
+        "text": "$t=1$ second",
+        "rationale": "Not quite: Differentiating $-t^2$ as $-4t$ doubles its coefficient; the correct rate is $4-2t$."
       },
       {
         "key": "C",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: $p'(0)=4$, while the rate vanishes at $t=2$; the object is at rest at $t=2$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

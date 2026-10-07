@@ -71,26 +71,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$dy/dx=-\\frac{2x+y}{x+2y}$",
-        "rationale": "Correct: Differentiating gives $2x+y+xy'+2y y'=0$, which solves to this quotient."
-      },
-      {
-        "key": "B",
         "text": "$dy/dx=\\frac{2x+y}{x+2y}$",
         "rationale": "Not quite: This moves $2x+y$ to the other side without changing its sign."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$dy/dx=-\\frac{2x+y}{x+y}$",
         "rationale": "Not quite: This comes from differentiating $y^{2}$ as $yy'$ and omitting its factor of 2."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$dy/dx=-\\frac{2x+2y}{x+2y}$",
         "rationale": "Not quite: This comes from differentiating the product $xy$ as $2y+xy'$, counting its $y$ term twice."
+      },
+      {
+        "key": "D",
+        "text": "$dy/dx=-\\frac{2x+y}{x+2y}$",
+        "rationale": "Correct: Differentiating gives $2x+y+xy'+2y y'=0$, which solves to this quotient."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -113,16 +113,16 @@
       },
       {
         "key": "C",
-        "text": "$-1/4$",
-        "rationale": "Correct: $3x^{2}+3y^{2}y'=0$ gives $y'=-x^{2}/y^{2}=-1/4.$"
+        "text": "$-1/2$",
+        "rationale": "Not quite: This treats $y^2=4$ as 2 when evaluating $-x^2/y^2$ at $(1,2)$; the denominator is 4."
       },
       {
         "key": "D",
-        "text": "$-1/2$",
-        "rationale": "Not quite: This treats $y^2=4$ as 2 when evaluating $-x^2/y^2$ at $(1,2)$; the denominator is 4."
+        "text": "$-1/4$",
+        "rationale": "Correct: $3x^{2}+3y^{2}y'=0$ gives $y'=-x^{2}/y^{2}=-1/4.$"
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The tangent is vertical at $(4,0)$ and $(-4,0)$.",
-        "rationale": "Correct: Implicit differentiation gives $y'=-x/y$, which is undefined at these points on the circle."
+        "text": "The tangent is vertical at $(0,4)$ and $(0,-4)$.",
+        "rationale": "Not quite: At these points $y'=-x/y=0$, so the tangent is horizontal."
       },
       {
         "key": "B",
-        "text": "The tangent is vertical at $(0,4)$ and $(0,-4)$.",
-        "rationale": "Not quite: At these points $y'=-x/y=0$, so the tangent is horizontal."
+        "text": "The tangent is vertical at $(4,0)$ and $(-4,0)$.",
+        "rationale": "Correct: Implicit differentiation gives $y'=-x/y$, which is undefined at these points on the circle."
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Substituting these coordinates into $y^2=16-x^2$ gives points on the circle, but the slope $-x/y$ is finite."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -177,16 +177,16 @@
       },
       {
         "key": "C",
-        "text": "$-(2x+y)/x$",
-        "rationale": "Correct: $2x+y+xy'=0$ gives $y'=-(2x+y)/x$."
+        "text": "$(2x+y)/x$",
+        "rationale": "Not quite: This changes the sign incorrectly when moving $2x+y$ to the other side."
       },
       {
         "key": "D",
-        "text": "$(2x+y)/x$",
-        "rationale": "Not quite: This changes the sign incorrectly when moving $2x+y$ to the other side."
+        "text": "$-(2x+y)/x$",
+        "rationale": "Correct: $2x+y+xy'=0$ gives $y'=-(2x+y)/x$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

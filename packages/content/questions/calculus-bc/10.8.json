@@ -71,26 +71,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Since $a_{n+1}/a_n\\to1/4<1$, the series converges.",
-        "rationale": "Correct: $a_{n+1}/a_n=((n+1)/n)^2\\cdot\\frac14\\to\\frac14<1$."
-      },
-      {
-        "key": "B",
         "text": "The quotient $a_{n+1}/a_n$ tends to $4$, so the series diverges.",
         "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n$, with limit $1/4$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Because $(n+1)^2/n^2\\to1$, the ratio test is inconclusive.",
         "rationale": "Not quite: This drops the factor $1/4$ from $4^n$; the limit is $1\\cdot\\frac14$."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The ratio tends to $1/16$, which is below 1, so the series converges.",
         "rationale": "Not quite: This squares the factor $1/4$; only $(n+1)^2/n^2$ is squared, and it tends to 1, so the limit is $1/4$."
+      },
+      {
+        "key": "D",
+        "text": "Since $a_{n+1}/a_n\\to1/4<1$, the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=((n+1)/n)^2\\cdot\\frac14\\to\\frac14<1$."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,21 +140,21 @@
       },
       {
         "key": "B",
-        "text": "Because $a_{n+1}/a_n=1/(n+1)\\to0<1$, the series converges.",
-        "rationale": "Correct: $a_{n+1}/a_n=1/(n+1)\\to0<1$."
-      },
-      {
-        "key": "C",
         "text": "Factorials grow alike, so the ratio tends to $1$ and the test fails.",
         "rationale": "Not quite: The quotient simplifies to $1/(n+1)$, whose limit is 0."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The ratio tends to $0$, so the test fails because the terms approach $0$.",
         "rationale": "Not quite: This confuses the ratio test with the nth-term test; a ratio limit below 1 is decisive."
+      },
+      {
+        "key": "D",
+        "text": "Because $a_{n+1}/a_n=1/(n+1)\\to0<1$, the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=1/(n+1)\\to0<1$."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -172,13 +172,13 @@
       },
       {
         "key": "B",
-        "text": "The quotient tends to 1, leaving the ratio test unresolved.",
-        "rationale": "Not quite: The quotient is $(n+1)^2/7$, which grows without bound."
+        "text": "The quotient eventually exceeds 1, so terms do not approach zero.",
+        "rationale": "Correct: The ratio eventually exceeds 1, so terms fail to approach zero and the series diverges."
       },
       {
         "key": "C",
-        "text": "The quotient eventually exceeds 1, so terms do not approach zero.",
-        "rationale": "Correct: The ratio eventually exceeds 1, so terms fail to approach zero and the series diverges."
+        "text": "The quotient tends to 1, leaving the ratio test unresolved.",
+        "rationale": "Not quite: The quotient is $(n+1)^2/7$, which grows without bound."
       },
       {
         "key": "D",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: A ratio eventually greater than 1 indicates divergence."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
-        "text": "The ratio limit is $2/5<1$, so the series converges.",
-        "rationale": "Correct: $a_{n+1}/a_n=\\frac{(2n+2)(2n+1)}{10(n+1)^2}\\to\\frac{4}{10}=\\frac25<1$."
-      },
-      {
-        "key": "B",
         "text": "The ratio limit is $5/2>1$, so the series diverges.",
         "rationale": "Not quite: This inverts the quotient, using $a_n/a_{n+1}$; the ratio test uses $a_{n+1}/a_n\\to2/5$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "The ratio limit is $4>1$, so the series diverges.",
         "rationale": "Not quite: Dropping the factor $10^n$ leaves a limit of 4, but the $10^n$ in the denominator divides the ratio by 10, giving $4/10$."
+      },
+      {
+        "key": "C",
+        "text": "The ratio limit is $2/5<1$, so the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=\\frac{(2n+2)(2n+1)}{10(n+1)^2}\\to\\frac{4}{10}=\\frac25<1$."
       },
       {
         "key": "D",
@@ -218,7 +218,7 @@
         "rationale": "Not quite: The factor $10^n$ contributes only $1/10$; the factorial part contributes a limiting ratio of 4, so the full limit is $4/10$."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

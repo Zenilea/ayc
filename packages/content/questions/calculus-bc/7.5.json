@@ -379,18 +379,18 @@
     "options": [
       {
         "key": "A",
-        "text": "Yes; $y(0.8)\\approx1.628$, above 1.6.",
-        "rationale": "Correct: Repeated left-endpoint updates $y_{n+1}=y_n+0.1(t_n^2+0.5y_n)$ from $y_0=1$ give $y_8\\approx1.628$, which exceeds 1.6."
-      },
-      {
-        "key": "B",
         "text": "No; $y(0.8)\\approx1.581$, below 1.6.",
         "rationale": "Not quite: Four updates of width 0.2 use a different partition and give about 1.581; eight updates of width 0.1 give 1.628."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "Yes; $y(0.8)\\approx1.699$, above 1.6.",
         "rationale": "Not quite: Using the right-endpoint time $t_{n+1}$ in $t^2$ but keeping the previous $y$-value gives about 1.699; forward Euler evaluates the full slope at each left endpoint."
+      },
+      {
+        "key": "C",
+        "text": "Yes; $y(0.8)\\approx1.628$, above 1.6.",
+        "rationale": "Correct: Repeated left-endpoint updates $y_{n+1}=y_n+0.1(t_n^2+0.5y_n)$ from $y_0=1$ give $y_8\\approx1.628$, which exceeds 1.6."
       },
       {
         "key": "D",
@@ -398,7 +398,7 @@
         "rationale": "Not quite: This accumulates only the $t^2$ part of the slope and drops $0.5y$, giving about 1.140."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",
@@ -417,13 +417,13 @@
       },
       {
         "key": "B",
-        "text": "Yes; $y(1.2)\\approx1.977$, above 1.9.",
-        "rationale": "Correct: The eight updates $y_{n+1}=y_n+0.15(\\sin(t_n)+0.2y_n^2)$ using the rounded table values give $y_8\\approx1.977427$, or 1.977, above the threshold."
+        "text": "No; $y(1.2)\\approx1.567$, below 1.9.",
+        "rationale": "Not quite: Omitting the $0.2y_n^2$ term and summing only the rounded forcing values gives $1+0.15\\sum_{n=0}^{7}\\sin(t_n)=1.566520$, or 1.567."
       },
       {
         "key": "C",
-        "text": "No; $y(1.2)\\approx1.567$, below 1.9.",
-        "rationale": "Not quite: Omitting the $0.2y_n^2$ term and summing only the rounded forcing values gives $1+0.15\\sum_{n=0}^{7}\\sin(t_n)=1.566520$, or 1.567."
+        "text": "Yes; $y(1.2)\\approx1.977$, above 1.9.",
+        "rationale": "Correct: The eight updates $y_{n+1}=y_n+0.15(\\sin(t_n)+0.2y_n^2)$ using the rounded table values give $y_8\\approx1.977427$, or 1.977, above the threshold."
       },
       {
         "key": "D",
@@ -431,7 +431,7 @@
         "rationale": "Not quite: Seven updates with the rounded table values give $y(1.05)\\approx1.754924$, or 1.755; the eighth update is needed to estimate $y(1.2)$."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required",

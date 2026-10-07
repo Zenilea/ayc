@@ -7,13 +7,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The integral diverges, so the series diverges.",
-        "rationale": "Not quite: The integral of $x^{-2}$ from 1 to infinity is finite."
+        "text": "The integral converges, so the series converges.",
+        "rationale": "Correct: The function is positive, continuous, and decreasing, and $\\int_1^\\infty x^{-2}dx=1$ is finite."
       },
       {
         "key": "B",
-        "text": "The integral converges, so the series converges.",
-        "rationale": "Correct: The function is positive, continuous, and decreasing, and $\\int_1^\\infty x^{-2}dx=1$ is finite."
+        "text": "The integral diverges, so the series diverges.",
+        "rationale": "Not quite: The integral of $x^{-2}$ from 1 to infinity is finite."
       },
       {
         "key": "C",
@@ -26,7 +26,7 @@
         "rationale": "Not quite: The integral test gives convergence, but the integral value is not the series sum."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -49,16 +49,16 @@
       },
       {
         "key": "C",
-        "text": "Divergence, since $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)$ is unbounded as $b$ grows.",
-        "rationale": "Correct: With $u=\\ln x$, $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)\\to\\infty$, and $f(x)=1/(x\\ln x)$ is positive, continuous and decreasing for $x\\ge2$, so the series diverges."
+        "text": "No conclusion, since $\\ln(\\ln b)$ increases much more slowly than $\\ln b$.",
+        "rationale": "Not quite: The test is conclusive for a positive, continuous, decreasing $f$; $\\ln(\\ln b)\\to\\infty$ however slowly, so the series diverges."
       },
       {
         "key": "D",
-        "text": "No conclusion, since $\\ln(\\ln b)$ increases much more slowly than $\\ln b$.",
-        "rationale": "Not quite: The test is conclusive for a positive, continuous, decreasing $f$; $\\ln(\\ln b)\\to\\infty$ however slowly, so the series diverges."
+        "text": "Divergence, since $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)$ is unbounded as $b$ grows.",
+        "rationale": "Correct: With $u=\\ln x$, $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)\\to\\infty$, and $f(x)=1/(x\\ln x)$ is positive, continuous and decreasing for $x\\ge2$, so the series diverges."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -71,13 +71,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The reasoning is valid, and the sum of the series equals the value 1 of the integral.",
-        "rationale": "Not quite: The integral test gives only convergence or divergence, not the sum; it also cannot be applied directly to alternating terms."
+        "text": "The reasoning is not valid, because the integral test requires positive terms and these terms alternate in sign.",
+        "rationale": "Correct: The integral test requires positive, decreasing terms, and $(-1)^n/n^2$ changes sign."
       },
       {
         "key": "B",
-        "text": "The reasoning is not valid, because the integral test requires positive terms and these terms alternate in sign.",
-        "rationale": "Correct: The integral test requires positive, decreasing terms, and $(-1)^n/n^2$ changes sign."
+        "text": "The reasoning is valid, and the sum of the series equals the value 1 of the integral.",
+        "rationale": "Not quite: The integral test gives only convergence or divergence, not the sum; it also cannot be applied directly to alternating terms."
       },
       {
         "key": "C",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: The test cannot be applied to the signed terms; applied to $1/n^2$ it would show absolute convergence, not conditional convergence."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -199,26 +199,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{(x+1)^2}=1/5$",
-        "rationale": "Correct: For a positive decreasing function, the tail beginning at $n=5$ is bounded above by the integral beginning at $x=4$."
-      },
-      {
-        "key": "B",
         "text": "$R_4\\le\\int_5^{\\infty}\\frac{dx}{(x+1)^2}=1/6$",
         "rationale": "Not quite: Starting the integral at 5 omits the rectangle for $n=5$, so it is not an upper bound for the stated tail."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{x+1}=\\infty$",
         "rationale": "Not quite: The comparison must use the same squared denominator as the series terms."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$R_4=1/5$",
         "rationale": "Not quite: The integral provides an upper bound for the tail, not its exact sum."
+      },
+      {
+        "key": "D",
+        "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{(x+1)^2}=1/5$",
+        "rationale": "Correct: For a positive decreasing function, the tail beginning at $n=5$ is bounded above by the integral beginning at $x=4$."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

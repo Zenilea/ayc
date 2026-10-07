@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
+        "text": "$y=3e^{x^{2}}$",
+        "rationale": "Correct: Integrating 2x gives $x^{2}$ in the exponent; the initial value fixes the multiplier at 3."
+      },
+      {
+        "key": "B",
         "text": "$y=3e^{2x}$",
         "rationale": "Not quite: $3e^{2x}$ differentiates to $6e^{2x}$ while $2xy=6xe^{2x}$; these rates differ except at selected x-values."
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "$y=x^{2}+3$",
         "rationale": "Not quite: For $y=x^2+3$, the derivative is $2x$ but $2xy=2x(x^2+3)$, so the added initial value does not satisfy the model."
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "$y=3e^{x^{2}/2}$",
         "rationale": "Not quite: The candidate changes at rate $3xe^{x^2/2}$, while the right side $2xy$ is $6xe^{x^2/2}$."
-      },
-      {
-        "key": "D",
-        "text": "$y=3e^{x^{2}}$",
-        "rationale": "Correct: Integrating 2x gives $x^{2}$ in the exponent; the initial value fixes the multiplier at 3."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -145,16 +145,16 @@
       },
       {
         "key": "C",
-        "text": "$2\\sqrt{3}$",
-        "rationale": "Correct: Separating gives $y\\,dy=x\\,dx$, so $y^{2}=x^{2}+C$. Then $y(1)=2$ gives $4=1+C$, so $C=3$ and $y(3)=\\sqrt{12}=2\\sqrt{3}$."
+        "text": "$2\\sqrt{2}$",
+        "rationale": "Not quite: Finding the constant as $1-2=-1$ (the $x$-value minus the $y$-value instead of $y^2-x^2=3$) gives $y^2=9-1=8$ and $2\\sqrt2$."
       },
       {
         "key": "D",
-        "text": "$2\\sqrt{2}$",
-        "rationale": "Not quite: Finding the constant as $1-2=-1$ (the $x$-value minus the $y$-value instead of $y^2-x^2=3$) gives $y^2=9-1=8$ and $2\\sqrt2$."
+        "text": "$2\\sqrt{3}$",
+        "rationale": "Correct: Separating gives $y\\,dy=x\\,dx$, so $y^{2}=x^{2}+C$. Then $y(1)=2$ gives $4=1+C$, so $C=3$ and $y(3)=\\sqrt{12}=2\\sqrt{3}$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -172,13 +172,13 @@
       },
       {
         "key": "B",
-        "text": "$y=\\tan(3x)$",
-        "rationale": "Correct: Separation gives arctan(y)=3x."
+        "text": "$y=3\\tan(x)$",
+        "rationale": "Not quite: The coefficient belongs inside the tangent argument, so $3\\tan x$ differentiates to $3\\sec^2x$, not $3(1+y^2)$."
       },
       {
         "key": "C",
-        "text": "$y=3\\tan(x)$",
-        "rationale": "Not quite: The coefficient belongs inside the tangent argument, so $3\\tan x$ differentiates to $3\\sec^2x$, not $3(1+y^2)$."
+        "text": "$y=\\tan(3x)$",
+        "rationale": "Correct: Separation gives arctan(y)=3x."
       },
       {
         "key": "D",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: Solving $\\arctan y=3x$ requires applying tangent to both sides, yielding $y=\\tan(3x)$; applying arctangent again does not undo the left side."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

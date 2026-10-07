@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$1.479$ units",
-        "rationale": "Correct: Integrating speed gives $\\int_0^1\\sqrt{1+4t^2}dt\\approx1.479$."
-      },
-      {
-        "key": "B",
         "text": "$2.236$ units",
         "rationale": "Not quite: This uses endpoint speed $\\sqrt5$ over the full interval as if it were constant."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$1.414$ units",
         "rationale": "Not quite: The endpoints $(0,0)$ and $(1,1)$ are $\\sqrt2$ apart, but that is the chord; the curved path length is about 1.479."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "$1.000$ unit",
         "rationale": "Not quite: This counts only the horizontal displacement and omits vertical motion."
+      },
+      {
+        "key": "D",
+        "text": "$1.479$ units",
+        "rationale": "Correct: Integrating speed gives $\\int_0^1\\sqrt{1+4t^2}dt\\approx1.479$."
       }
     ],
-    "answer": "A",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -135,18 +135,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_0^1\\sqrt{1+4t^2}\\,dt$",
-        "rationale": "Correct: The coordinate rates are $dx/dt=1$ and $dy/dt=2t$, so the speed is $\\sqrt{1+4t^2}$."
-      },
-      {
-        "key": "B",
         "text": "$\\int_0^1\\sqrt{1+2t}\\,dt$",
         "rationale": "Not quite: This squares the rate $2t$ incorrectly as $2t$ rather than $(2t)^2$."
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "$\\int_0^1\\sqrt{1+t^4}\\,dt$",
         "rationale": "Not quite: This squares the coordinate $y=t^2$ instead of using its rate $dy/dt=2t$."
+      },
+      {
+        "key": "C",
+        "text": "$\\int_0^1\\sqrt{1+4t^2}\\,dt$",
+        "rationale": "Correct: The coordinate rates are $dx/dt=1$ and $dy/dt=2t$, so the speed is $\\sqrt{1+4t^2}$."
       },
       {
         "key": "D",
@@ -154,7 +154,7 @@
         "rationale": "Not quite: Adding the component rates gives $1+2t$; path length integrates their Euclidean magnitude."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
-        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$."
+        "text": "$\\int_0^1(3+8t)\\,dt$",
+        "rationale": "Not quite: Adding coordinate speeds $3+8t$ is not the magnitude of the velocity vector."
       },
       {
         "key": "B",
-        "text": "$\\int_0^1(3+8t)\\,dt$",
-        "rationale": "Not quite: Adding coordinate speeds $3+8t$ is not the magnitude of the velocity vector."
+        "text": "$\\int_0^1\\sqrt{9+64t^2}\\,dt$",
+        "rationale": "Correct: The velocity is $\\langle3,8t\\rangle$, so speed is $\\sqrt{9+64t^2}$."
       },
       {
         "key": "C",
@@ -186,7 +186,7 @@
         "rationale": "Not quite: This adds the velocity components inside the radical instead of summing their squares."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"

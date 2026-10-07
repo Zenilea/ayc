@@ -17,16 +17,16 @@
       },
       {
         "key": "C",
-        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
-        "rationale": "Correct: Differentiate the geometric series: $1/(1-x)^2=\\sum_{n=1}^\\infty n x^{n-1}$; reindex to coefficient $n+1$."
+        "text": "$\\sum_{n=0}^\\infty(-1)^n(n+1)x^n$.",
+        "rationale": "Not quite: Alternating signs correspond to differentiating $1/(1+x)$ instead."
       },
       {
         "key": "D",
-        "text": "$\\sum_{n=0}^\\infty(-1)^n(n+1)x^n$.",
-        "rationale": "Not quite: Alternating signs correspond to differentiating $1/(1+x)$ instead."
+        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
+        "rationale": "Correct: Differentiate the geometric series: $1/(1-x)^2=\\sum_{n=1}^\\infty n x^{n-1}$; reindex to coefficient $n+1$."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -103,13 +103,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+2}/(2n+2)!$.",
-        "rationale": "Not quite: This integrates or raises powers instead of differentiating."
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$.",
+        "rationale": "Correct: Differentiation multiplies by $2n+1$ and lowers the exponent; $(2n+1)/(2n+1)! =1/(2n)!$."
       },
       {
         "key": "B",
-        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$.",
-        "rationale": "Correct: Differentiation multiplies by $2n+1$ and lowers the exponent; $(2n+1)/(2n+1)! =1/(2n)!$."
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+2}/(2n+2)!$.",
+        "rationale": "Not quite: This integrates or raises powers instead of differentiating."
       },
       {
         "key": "C",
@@ -122,7 +122,7 @@
         "rationale": "Not quite: Differentiation preserves the signs; it does not introduce an extra negative factor."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -145,16 +145,16 @@
       },
       {
         "key": "C",
-        "text": "$-\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
-        "rationale": "Not quite: The integral from 0 to $x$ is $-\\ln(1-x)$ with positive power-series coefficients."
+        "text": "$\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
+        "rationale": "Correct: Integrating $t^n$ gives $x^{n+1}/(n+1)$, and $\\int_0^x(1-t)^{-1}dt=-\\ln(1-x)$."
       },
       {
         "key": "D",
-        "text": "$\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
-        "rationale": "Correct: Integrating $t^n$ gives $x^{n+1}/(n+1)$, and $\\int_0^x(1-t)^{-1}dt=-\\ln(1-x)$."
+        "text": "$-\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
+        "rationale": "Not quite: The integral from 0 to $x$ is $-\\ln(1-x)$ with positive power-series coefficients."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -289,8 +289,12 @@
         "points": 1,
         "criterion": "(b) Integrates to $\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
         "scoringNotes": {
-          "acceptable": ["Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."],
-          "unacceptable": ["Integrating $x^n$ gives $x^n/n$."]
+          "acceptable": [
+            "Integrating $x^n$ from zero gives $x^{n+1}/(n+1)$."
+          ],
+          "unacceptable": [
+            "Integrating $x^n$ gives $x^n/n$."
+          ]
         }
       },
       {
@@ -300,7 +304,9 @@
           "acceptable": [
             "Differentiating $x+x^2/2+x^3/3+\\cdots$ gives $1+x+x^2+\\cdots=1/(1-x)$."
           ],
-          "unacceptable": ["Differentiating $-\\ln(1-x)$ gives $-1/(1-x)$."]
+          "unacceptable": [
+            "Differentiating $-\\ln(1-x)$ gives $-1/(1-x)$."
+          ]
         }
       }
     ],
@@ -320,14 +326,18 @@
           "acceptable": [
             "Put $u=-x^2$ in $1+u+u^2+\\cdots$ to get $1-x^2+x^4-\\cdots$."
           ],
-          "unacceptable": ["$u=x^2$ makes all terms positive."]
+          "unacceptable": [
+            "$u=x^2$ makes all terms positive."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Integrates term by term to get $\\sum(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
-          "acceptable": ["Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."],
+          "acceptable": [
+            "Integrating termwise gives $x-x^3/3+x^5/5-\\cdots$."
+          ],
           "unacceptable": [
             "Integration gives $x^{2n+1}/(2n+1)$ with every term positive."
           ]
@@ -352,7 +362,9 @@
           "acceptable": [
             "The interval includes both endpoints because the alternating odd-reciprocal series converges at each."
           ],
-          "unacceptable": ["Only the open interval $(-1,1)$ converges."]
+          "unacceptable": [
+            "Only the open interval $(-1,1)$ converges."
+          ]
         }
       }
     ],
@@ -372,7 +384,9 @@
           "acceptable": [
             "Replacing $u$ with $-x^2$ gives $1/(1+x^2)=1-x^2+x^4-x^6+\\cdots$."
           ],
-          "unacceptable": ["Using $u=x^2$ gives all positive powers."]
+          "unacceptable": [
+            "Using $u=x^2$ gives all positive powers."
+          ]
         }
       },
       {
@@ -442,7 +456,9 @@
           "acceptable": [
             "The $x^7$ term is the fourth term, so the next term is $x^9/9$, which has size $(1/2)^9/9$ at $x=1/2$."
           ],
-          "unacceptable": ["The next term after $x^7$ is the $x^8$ term."]
+          "unacceptable": [
+            "The next term after $x^7$ is the $x^8$ term."
+          ]
         }
       },
       {
@@ -452,7 +468,9 @@
           "acceptable": [
             "The terms alternate and their magnitudes decrease to 0, so the error is at most the size of the first omitted term."
           ],
-          "unacceptable": ["The error equals the first omitted term exactly."]
+          "unacceptable": [
+            "The error equals the first omitted term exactly."
+          ]
         }
       },
       {

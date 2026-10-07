@@ -43,13 +43,13 @@
       },
       {
         "key": "B",
-        "text": "The collision is perfectly inelastic because kinetic energy decreases and the carts share one velocity.",
-        "rationale": "Correct: Initial KE is $\\frac12(2.0)(4.0)^2+\\frac12(1.0)(2.0)^2=18$ J and final KE is $\\frac12(3.0)(2.0)^2=6.0$ J; with one shared final velocity the collision is perfectly inelastic."
+        "text": "The collision is inelastic but not perfectly inelastic because kinetic energy is lost while the carts keep moving.",
+        "rationale": "Not quite: Perfectly inelastic does not require the carts to stop; it requires a shared final velocity, which these carts have."
       },
       {
         "key": "C",
-        "text": "The collision is inelastic but not perfectly inelastic because kinetic energy is lost while the carts keep moving.",
-        "rationale": "Not quite: Perfectly inelastic does not require the carts to stop; it requires a shared final velocity, which these carts have."
+        "text": "The collision is perfectly inelastic because kinetic energy decreases and the carts share one velocity.",
+        "rationale": "Correct: Initial KE is $\\frac12(2.0)(4.0)^2+\\frac12(1.0)(2.0)^2=18$ J and final KE is $\\frac12(3.0)(2.0)^2=6.0$ J; with one shared final velocity the collision is perfectly inelastic."
       },
       {
         "key": "D",
@@ -57,7 +57,7 @@
         "rationale": "Not quite: Continuing to move does not show kinetic energy is conserved; the total decreases from 18 J to 6.0 J."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated"
   },
@@ -131,13 +131,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The collision is elastic because the carts separate after impact.",
-        "rationale": "Not quite: Separation alone does not determine whether kinetic energy is conserved."
+        "text": "The collision is inelastic because total kinetic energy decreases.",
+        "rationale": "Correct: The measured speeds give less final kinetic energy than initial kinetic energy."
       },
       {
         "key": "B",
-        "text": "The collision is inelastic because total kinetic energy decreases.",
-        "rationale": "Correct: The measured speeds give less final kinetic energy than initial kinetic energy."
+        "text": "The collision is elastic because the carts separate after impact.",
+        "rationale": "Not quite: Separation alone does not determine whether kinetic energy is conserved."
       },
       {
         "key": "C",
@@ -150,7 +150,7 @@
         "rationale": "Not quite: Momentum conservation does not imply an elastic collision; the initial kinetic energy is 8 J and the final is 5 J."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated"
   },
@@ -172,16 +172,16 @@
       },
       {
         "key": "C",
-        "text": "Both move at 5 m/s.",
-        "rationale": "Not quite: This would double the momentum and energy."
+        "text": "The first cart stops and the second moves at 5 m/s.",
+        "rationale": "Correct: This conserves both momentum (5 kg·m/s) and kinetic energy (12.5 J)."
       },
       {
         "key": "D",
-        "text": "The first cart stops and the second moves at 5 m/s.",
-        "rationale": "Correct: This conserves both momentum (5 kg·m/s) and kinetic energy (12.5 J)."
+        "text": "Both move at 5 m/s.",
+        "rationale": "Not quite: This would double the momentum and energy."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated"
   },
@@ -193,13 +193,13 @@
     "options": [
       {
         "key": "A",
-        "text": "36%",
-        "rationale": "Correct: Energy is proportional to height, so it keeps $0.64/1.0=64\\%$ and loses 36%."
+        "text": "64%",
+        "rationale": "Not quite: The 64% ratio is the energy retained at rebound height, so the lost fraction is 36%."
       },
       {
         "key": "B",
-        "text": "64%",
-        "rationale": "Not quite: The 64% ratio is the energy retained at rebound height, so the lost fraction is 36%."
+        "text": "36%",
+        "rationale": "Correct: Energy is proportional to height, so it keeps $0.64/1.0=64\\%$ and loses 36%."
       },
       {
         "key": "C",
@@ -212,7 +212,7 @@
         "rationale": "Not quite: The ball does not return to its original height, so energy was lost."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated"
   },
@@ -234,16 +234,16 @@
       },
       {
         "key": "C",
-        "text": "The energy converted is $894\\,\\text{J}$.",
-        "rationale": "Correct: $p=6$ kg·m/s so $v=6/3=2$ m/s; $K_i=900$ J, $K_f=\\tfrac12(3)(2)^2=6$ J, loss $=894$ J."
+        "text": "The energy converted is $450\\,\\text{J}$.",
+        "rationale": "Not quite: Perfectly inelastic collisions do not lose exactly half the energy."
       },
       {
         "key": "D",
-        "text": "The energy converted is $450\\,\\text{J}$.",
-        "rationale": "Not quite: Perfectly inelastic collisions do not lose exactly half the energy."
+        "text": "The energy converted is $894\\,\\text{J}$.",
+        "rationale": "Correct: $p=6$ kg·m/s so $v=6/3=2$ m/s; $K_i=900$ J, $K_f=\\tfrac12(3)(2)^2=6$ J, loss $=894$ J."
       }
     ],
-    "answer": "C",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated"
   },
@@ -339,8 +339,12 @@
         "points": 1,
         "criterion": "(b) Substitutes the signed cart momenta to find initial total momentum of $+8\\,\\text{kg}\\cdot\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": ["The signed total is $(3)(4)+(1)(-4)=+8$ kg·m/s."],
-          "unacceptable": ["Adding the momentum magnitudes gives +16 kg·m/s."]
+          "acceptable": [
+            "The signed total is $(3)(4)+(1)(-4)=+8$ kg·m/s."
+          ],
+          "unacceptable": [
+            "Adding the momentum magnitudes gives +16 kg·m/s."
+          ]
         }
       },
       {
@@ -359,7 +363,9 @@
         "points": 1,
         "criterion": "(b) Uses momentum conservation to find shared velocity $+2.0\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": ["The final velocity is $8/4=+2.0$ m/s."],
+          "acceptable": [
+            "The final velocity is $8/4=+2.0$ m/s."
+          ],
           "unacceptable": [
             "The carts move at -2.0 m/s because the direction of cart B sets the final direction."
           ]
@@ -435,7 +441,9 @@
           "acceptable": [
             "Soft and stiff bumpers can produce different contact times."
           ],
-          "unacceptable": ["The cart mass is changed to vary collision time."]
+          "unacceptable": [
+            "The cart mass is changed to vary collision time."
+          ]
         }
       },
       {
@@ -445,7 +453,9 @@
           "acceptable": [
             "A force sensor records the force-time trace for each impact."
           ],
-          "unacceptable": ["Only the cart position is recorded during impact."]
+          "unacceptable": [
+            "Only the cart position is recorded during impact."
+          ]
         }
       },
       {
@@ -464,8 +474,12 @@
         "points": 1,
         "criterion": "(c) Keeps cart mass fixed.",
         "scoringNotes": {
-          "acceptable": ["The same cart is used for every bumper trial."],
-          "unacceptable": ["A different mass is used with each bumper."]
+          "acceptable": [
+            "The same cart is used for every bumper trial."
+          ],
+          "unacceptable": [
+            "A different mass is used with each bumper."
+          ]
         }
       },
       {
@@ -511,7 +525,9 @@
           "acceptable": [
             "The slope represents impulse, consistent with a nearly fixed momentum change."
           ],
-          "unacceptable": ["The slope represents the cart’s mass."]
+          "unacceptable": [
+            "The slope represents the cart’s mass."
+          ]
         }
       },
       {

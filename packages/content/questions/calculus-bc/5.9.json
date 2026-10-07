@@ -39,13 +39,13 @@
     "options": [
       {
         "key": "A",
-        "text": "A local minimum occurs at an input inside $(2,5)$.",
-        "rationale": "Not quite: The derivative is negative throughout $(2,5)$, so the response has no interior minimum there."
+        "text": "The response falls while its slope becomes more negative.",
+        "rationale": "Correct: For $x>2$, $f'(x)=-3(x-2)^2<0$ and $f''(x)=-6(x-2)<0$."
       },
       {
         "key": "B",
-        "text": "The response falls while its slope becomes more negative.",
-        "rationale": "Correct: For $x>2$, $f'(x)=-3(x-2)^2<0$ and $f''(x)=-6(x-2)<0$."
+        "text": "A local minimum occurs at an input inside $(2,5)$.",
+        "rationale": "Not quite: The derivative is negative throughout $(2,5)$, so the response has no interior minimum there."
       },
       {
         "key": "C",
@@ -58,7 +58,7 @@
         "rationale": "Not quite: The model decreases immediately to the right of 2, so this endpoint is not a local minimum."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -140,21 +140,21 @@
       },
       {
         "key": "B",
-        "text": "The response rises through a point of inflection.",
-        "rationale": "Correct: $f'(x)=3(x-2)^2$ stays nonnegative and $f''(x)=6(x-2)$ changes sign at 2."
-      },
-      {
-        "key": "C",
         "text": "The response falls through a point of inflection.",
         "rationale": "Not quite: The concavity changes at 2, but the first derivative is nonnegative on both sides."
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "The response rises through a local minimum.",
         "rationale": "Not quite: A local minimum requires the derivative to change from negative to positive, which does not occur here."
+      },
+      {
+        "key": "D",
+        "text": "The response rises through a point of inflection.",
+        "rationale": "Correct: $f'(x)=3(x-2)^2$ stays nonnegative and $f''(x)=6(x-2)$ changes sign at 2."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -231,13 +231,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The output falls, and its decline becomes less steep.",
-        "rationale": "Correct: Negative slopes mean the response falls; increasing slopes make that decline less steep."
+        "text": "The output rises, and its increase becomes steeper.",
+        "rationale": "Not quite: The slopes remain negative, so the response does not rise."
       },
       {
         "key": "B",
-        "text": "The output rises, and its increase becomes steeper.",
-        "rationale": "Not quite: The slopes remain negative, so the response does not rise."
+        "text": "The output falls, and its decline becomes less steep.",
+        "rationale": "Correct: Negative slopes mean the response falls; increasing slopes make that decline less steep."
       },
       {
         "key": "C",
@@ -250,7 +250,7 @@
         "rationale": "Not quite: Negative slopes mean the response falls over the interval."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -462,13 +462,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.530$; concave up",
-        "rationale": "Not quite: The evaluated second derivative is negative, so a positive curvature claim has the wrong direction."
+        "text": "$-0.530$; concave down",
+        "rationale": "Correct: Let $h=\\sin(x^{2})$, so $h'=2x\\cos(x^{2})$ and $h''=2\\cos(x^{2})-4x^{2}\\sin(x^{2})$. Then $f''=0.4e^{-x}(h''-2h'+h)$; at 1 the bracket is about $-3.6050$, giving $f''(1)\\approx-0.5305$, or $-0.530$ to three decimals."
       },
       {
         "key": "B",
-        "text": "$-0.530$; concave down",
-        "rationale": "Correct: Let $h=\\sin(x^{2})$, so $h'=2x\\cos(x^{2})$ and $h''=2\\cos(x^{2})-4x^{2}\\sin(x^{2})$. Then $f''=0.4e^{-x}(h''-2h'+h)$; at 1 the bracket is about $-3.6050$, giving $f''(1)\\approx-0.5305$, or $-0.530$ to three decimals."
+        "text": "$0.530$; concave up",
+        "rationale": "Not quite: The evaluated second derivative is negative, so a positive curvature claim has the wrong direction."
       },
       {
         "key": "C",
@@ -481,7 +481,7 @@
         "rationale": "Not quite: Omitting the $+h$ term leaves $0.4e^{-1}(h''-2h')\\approx-0.654$, which produces this distractor."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "required"
