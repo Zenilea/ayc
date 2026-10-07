@@ -3,7 +3,7 @@
     "id": "calculus-bc-3.6-q01",
     "topicId": "3.6",
     "kind": "mcq",
-    "stem": "A model has position-like output $f(x)=x^4$. What is its second rate of change at $x=2$?",
+    "stem": "A particle moves along a track with position $s(t)=t^4$ meters. What is its acceleration at $t=2$ seconds?",
     "options": [
       {
         "key": "A",
@@ -104,12 +104,12 @@
       {
         "key": "A",
         "text": "$6$",
-        "rationale": "Not quite: This keeps only the $6x$ term of the second derivative."
+        "rationale": "Not quite: Reporting the $6x$ term alone gives 6 at input 1 and leaves out the constant contribution $-4$."
       },
       {
         "key": "B",
         "text": "$-4$",
-        "rationale": "Not quite: This keeps only the constant term $-4$ in $p''(x)=6x-4$ and drops the $6x$ term; at 1 the full value is 2."
+        "rationale": "Not quite: Dropping the $6x$ term from $p''(x)=6x-4$ leaves $-4$ at input 1."
       },
       {
         "key": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-3.6-q06",
     "topicId": "3.6",
     "kind": "mcq",
-    "stem": "A cosine signal $g(x)=\\cos x$ is differentiated successively. What expression gives its third derivative?",
+    "stem": "For the rotating signal $g(x)=x\\cos x$, what value results for the third derivative at $x=\\pi/2$?",
     "options": [
       {
         "key": "A",
-        "text": "$-\\cos x$",
-        "rationale": "Not quite: Negative cosine is the second derivative of cosine; the third derivative is positive sine."
+        "text": "$-\\pi/2$",
+        "rationale": "Not quite: Reversing the sign of the $x\\sin x$ term in $g'''(x)=-3\\cos x+x\\sin x$ gives $-\\pi/2$."
       },
       {
         "key": "B",
-        "text": "$-\\sin x$",
-        "rationale": "Not quite: Negative sine is the first derivative of cosine; differentiating twice more gives positive sine."
+        "text": "$-3$",
+        "rationale": "Not quite: Dropping the $x\\sin x$ term and using $\\cos(\\pi/2)=1$ gives $-3$."
       },
       {
         "key": "C",
-        "text": "$\\sin x$",
-        "rationale": "Correct: The derivatives are $-\\sin x$, $-\\cos x$, then $\\sin x$."
+        "text": "$\\pi/2$",
+        "rationale": "Correct: Repeated product-rule differentiation gives $g'''(x)=-3\\cos x+x\\sin x$, so the value is $\\pi/2$."
       },
       {
         "key": "D",
-        "text": "$\\cos x$",
-        "rationale": "Not quite: Cosine recurs after four derivatives, not three."
+        "text": "$-3+\\pi/2$",
+        "rationale": "Not quite: Treating $\\cos(\\pi/2)$ as 1 while keeping the second term gives $-3+\\pi/2$."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-3.6-q09",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle's position is modeled by $s(t)=t^5-2t^3+4t$ meters. (a) Find its velocity at $t=1$. (b) Find its acceleration at $t=1$. (c) Find the rate of change of acceleration at $t=1$.",
+    "stem": "A particle moves along a track with position $s(t)=t^5-2t^3+4t+5$ meters. (a) Find its velocity at $t=1$. (b) Find its acceleration at $t=1$. (c) Use the rate of change of acceleration at $t=1$ to state whether acceleration is rising or falling then.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "$s'(t)=5t^4-6t^2+4$, so $s'(1)=5-6+4=3$ m/s."
           ],
           "unacceptable": [
-            "Using position $s(1)=3$ meters as velocity confuses position with its derivative."
+            "Using the position $s(1)=8$ meters as the velocity confuses position with rate."
           ]
         }
       },
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds the rate of change of acceleration $s'''(1)=48$ m/s$^3$.",
+        "criterion": "(c) Finds $s'''(1)=48$ m/s$^3$ and states that acceleration is increasing at that instant.",
         "scoringNotes": {
           "acceptable": [
-            "The next derivative is $s'''(t)=60t^2-12$, which is 48 at $t=1$."
+            "Since $s'''(1)=48>0$, the acceleration is increasing at one second."
           ],
           "unacceptable": [
-            "Differentiating only the $-12t$ term gives $-12$ at $t=1$."
+            "A negative rate of change means the acceleration is increasing."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-3.6-q10",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle has position $s(t)=t^4-6t^3+8t^2$, in meters. (a) Find velocity. (b) Find acceleration. (c) Find the rate of change of acceleration at $t=1$.",
+    "stem": "A particle moves along a track with position $s(t)=t^4-6t^3+8t^2$ meters. (a) Find the velocity function. (b) Find the acceleration function. (c) Find the rate of change of acceleration at $t=1$ and interpret its sign.",
     "rubric": [
       {
         "points": 1,
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $a'(1)=-12$ m/s$^3$.",
+        "criterion": "(c) Finds $a'(1)=-12$ m/s$^3$ and states that acceleration is decreasing at that instant.",
         "scoringNotes": {
           "acceptable": [
-            "Since $a'(t)=24t-36$, the rate at 1 is $24-36=-12$ m/s$^3$."
+            "Since $a'(1)=-12<0$, acceleration is decreasing at one second."
           ],
           "unacceptable": [
-            "Using the positive coefficient 16 from $a(t)$ gives 16 m/s$^3$ at $t=1$."
+            "A positive rate of change means the acceleration is decreasing."
           ]
         }
       }

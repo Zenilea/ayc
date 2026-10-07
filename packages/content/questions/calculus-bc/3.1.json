@@ -50,12 +50,12 @@
       {
         "key": "C",
         "text": "$5$",
-        "rationale": "Not quite: This keeps the chain-rule factor 5 but omits that $\\cos(\\pi/2)=0$."
+        "rationale": "Not quite: This uses $\\sin(\\pi/2)=1$ in place of $\\cos(\\pi/2)$ and keeps the chain factor 5, producing 5."
       },
       {
         "key": "D",
         "text": "$1$",
-        "rationale": "Not quite: This treats $\\cos(\\pi/2)$ as 1 rather than 0."
+        "rationale": "Not quite: This reports the signal value $s(\\pi/10)=1$ as its rate of change."
       }
     ],
     "answer": "A",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$\\frac2{\\sqrt{2x+7}}$",
-        "rationale": "Not quite: The outer power contributes a factor of one-half, canceling the inner 2."
+        "rationale": "Not quite: Dropping the outer factor $1/2$ while keeping the inner factor 2 gives $2/\\sqrt{2x+7}$."
       },
       {
         "key": "C",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$\\frac13$",
-        "rationale": "Not quite: The reasoning uses $1/(4x-1)$ but omits the inner derivative 4."
+        "rationale": "Not quite: Using an inner rate of 1 gives $1/(4(1)-1)=1/3$."
       },
       {
         "key": "B",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$\\frac45$",
-        "rationale": "Not quite: Substituting 1 into the logarithm argument gives 3, not 5."
+        "rationale": "Not quite: Evaluating $4x-1$ as $4(1)+1=5$ gives $4/5$."
       }
     ],
     "answer": "B",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$135$",
-        "rationale": "Not quite: Replacing $(x^3+2)^4$ by $(x^3+2)^3$ gives $5(3^3)(3)=405$; the value 135 also omits the inner factor 3."
+        "rationale": "Not quite: Lowering the outer exponent by two and omitting the inner derivative gives $5(3)^3=135$."
       },
       {
         "key": "C",
@@ -327,7 +327,19 @@
             "At 2 hours the rate is $2/3$ concentration units per hour."
           ],
           "unacceptable": [
-            "At 2 hours I get 2 concentration units per hour by using $2+t^2=4$ as the denominator."
+            "At two hours I divided $4$ by the constant term $2$ and got $2$ concentration units per hour."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Gives concentration units per hour.",
+        "scoringNotes": {
+          "acceptable": [
+            "The rate is measured in concentration units per hour."
+          ],
+          "unacceptable": [
+            "The reported unit is hours per concentration unit."
           ]
         }
       },

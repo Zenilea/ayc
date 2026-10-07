@@ -3,27 +3,27 @@
     "id": "calculus-bc-3.4-q01",
     "topicId": "3.4",
     "kind": "mcq",
-    "stem": "A ramp's angle $\\theta$ is related to horizontal position $x$ by $\\sin(\\theta)=x$, where $-1<x<1$. What is the rate $d\\theta/dx$ at a position $x$?",
+    "stem": "A ramp angle $\\theta$ satisfies $\\sin(\\theta)=x$. During an adjustment, $x$ increases at 0.4 units per second when $x=0.6$. What is $d\\theta/dt$ at that instant?",
     "options": [
       {
         "key": "A",
-        "text": "$-1/\\sqrt{1-x^2}$",
-        "rationale": "Not quite: Arcsine has a positive derivative on its interior domain."
+        "text": "$-0.5$ radians per second",
+        "rationale": "Not quite: This gives the right magnitude but reverses the positive direction of change in $x$."
       },
       {
         "key": "B",
-        "text": "$1/(1+x^2)$",
-        "rationale": "Not quite: $1/(1+x^2)$ differentiates $\\arctan x$; the derivative of $\\arcsin x$ instead has denominator $\\sqrt{1-x^2}$."
+        "text": "$0.4$ radians per second",
+        "rationale": "Not quite: This uses $dx/dt$ directly and omits the inverse sine rate factor $1/\\sqrt{1-x^2}=1/0.8$."
       },
       {
         "key": "C",
-        "text": "$1/\\sqrt{1-x^2}$",
-        "rationale": "Correct: For $-1<x<1$, $\\frac{d}{dx}\\arcsin x=1/\\sqrt{1-x^2}$."
+        "text": "$0.5$ radians per second",
+        "rationale": "Correct: Since $d\\theta/dx=1/\\sqrt{1-x^2}=1/0.8$, the chain rule gives $d\\theta/dt=(1/0.8)(0.4)=0.5$."
       },
       {
         "key": "D",
-        "text": "$1/(1+x^2)$",
-        "rationale": "Not quite: This is the derivative of $\\arctan x$; differentiating $\\sin(\\theta)=x$ on the principal range gives the positive arcsine rate."
+        "text": "$0.32$ radians per second",
+        "rationale": "Not quite: Multiplying by $\\sqrt{1-x^2}=0.8$ gives $(0.8)(0.4)=0.32$ instead of dividing."
       }
     ],
     "answer": "C",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$2/\\sqrt3$",
-        "rationale": "Not quite: This divides by $\\sqrt3/2$ but omits the numerator's chain factor 2, giving $1/(\\sqrt3/2)=2/\\sqrt3$."
+        "rationale": "Not quite: At $x=1/4$, the reciprocal square root is $2/\\sqrt3$; multiplying by $d(2x)/dx=2$ is still required."
       },
       {
         "key": "B",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$4/3$",
-        "rationale": "Not quite: Replacing $\\sqrt{3/4}$ by $3/4$ gives $2/(3/4)=8/3$, not $4/3$."
+        "rationale": "Not quite: Approximating $\\sqrt3$ by 3 in the denominator gives $4/3$."
       },
       {
         "key": "D",
@@ -281,7 +281,7 @@
             "At zero, the two derivative contributions are 2 and 1, totaling 3."
           ],
           "unacceptable": [
-            "Using an inner rate of 1 gives derivative contributions $1/2$ and 1 at zero, totaling $3/2$."
+            "Treating the derivative of $2x$ as 1 gives $1+1=2$ at zero."
           ]
         }
       },

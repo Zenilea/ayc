@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The derivative is The derivative is $24$..",
-        "rationale": "Correct: $f'(x)=3(x^2+1)^2(2x)$, so $f'(1)=3(4)(2)=24$."
+        "text": "The derivative value for the composite function at input one is $24$.",
+        "rationale": "Correct: The chain and power rules give $3(x^2+1)^2(2x)$, which is 24 at 1."
       },
       {
         "key": "B",
-        "text": "The derivative is The derivative is $12$..",
-        "rationale": "Not quite: This uses the outer derivative $3(x^2+1)^2$ but omits the inner factor $2x$, giving 12 at 1."
+        "text": "The derivative value for the composite function at input one is $12$.",
+        "rationale": "Not quite: Differentiating the outer power but omitting the inner factor $2x$ gives $3(4)=12$ at 1."
       },
       {
         "key": "C",
-        "text": "The derivative is The derivative is $6$..",
-        "rationale": "Not quite: This lowers the outer exponent but omits the factor $2x$ and evaluates $(x^2+1)^2$ as 2 rather than 4."
+        "text": "The derivative value for the composite function at input one is $8$.",
+        "rationale": "Not quite: This evaluates $f(1)=(1^2+1)^3=8$ instead of differentiating."
       },
       {
         "key": "D",
-        "text": "The derivative is The derivative is $16$..",
-        "rationale": "Not quite: This evaluates $(x^2+1)^3$ at 1 instead of differentiating it."
+        "text": "The derivative value for the composite function at input one is $48$.",
+        "rationale": "Not quite: Using $4x$ instead of $2x$ for the derivative of $x^2+1$ doubles the result to 48."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-3.5-q02",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "A rotating wheel's position is modeled by $r(x)=x^2\\cos x$. What is $r'(\\pi)$?",
+    "stem": "For the wheel model $r(x)=x^2\\cos x$, which value does the product rule give for $r'(\\pi)$?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$-\\pi^2$",
-        "rationale": "Not quite: This keeps only the derivative of cosine times $x^2$ and omits the derivative of the $x^2$ factor."
+        "rationale": "Not quite: This reports the function value $r(\\pi)=\\pi^2\\cos\\pi=-\\pi^2$ instead of its derivative."
       },
       {
         "key": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-3.5-q03",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "A sensor response is $y=\\ln(1+x^2)$. What is $y'(1)$?",
+    "stem": "A sensor response follows $y=\\ln(1+x^2)$. At input 1, what value does its derivative take?",
     "options": [
       {
         "key": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The derivative is The derivative is $-13/9$..",
-        "rationale": "Correct: The quotient rule gives $[3x^2(x^2-4)-2x(x^3+1)]/(x^2-4)^2$, which is $(-9-4)/9=-13/9$ at 1."
+        "text": "The derivative value for this quotient at input one is $-13/9$.",
+        "rationale": "Correct: The quotient rule gives $[3(1)^2(-3)-2(1)(2)]/(-3)^2=-13/9$."
       },
       {
         "key": "B",
-        "text": "The derivative is The derivative is $-5/9$..",
-        "rationale": "Not quite: Adding instead of subtracting the quotient-rule terms gives $(-9+4)/9=-5/9$ at 1."
+        "text": "The derivative value for this quotient at input one is $-5/9$.",
+        "rationale": "Not quite: Adding the quotient-rule terms gives $(-9+4)/9=-5/9$."
       },
       {
         "key": "C",
-        "text": "The derivative is The derivative is $13/9$..",
-        "rationale": "Not quite: This reverses the quotient-rule subtraction order, changing the sign of the numerator."
+        "text": "The derivative value for this quotient at input one is $13/9$.",
+        "rationale": "Not quite: Reversing the quotient-rule subtraction changes $-13/9$ to $13/9$."
       },
       {
         "key": "D",
-        "text": "The derivative is The derivative is $-1/3$..",
-        "rationale": "Not quite: This divides the numerator derivative 3 by the denominator value -3 and ignores the derivative of the denominator."
+        "text": "The derivative value for this quotient at input one is $-1$.",
+        "rationale": "Not quite: Using only numerator derivative over denominator value gives $3/(-3)=-1$ and omits the denominator derivative."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-3.5-q08",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "A response model is $G(x)=(\\ln x)^2$ for $x>0$. What is $G'(e)$?",
+    "stem": "A response model is $G(x)=(\\ln x)^2$ for $x>0$. What rate of change does the model have at input $e$?",
     "options": [
       {
         "key": "A",
@@ -237,7 +237,7 @@
       {
         "key": "B",
         "text": "$2$",
-        "rationale": "Not quite: This uses the outer power derivative but treats the inner logarithm as having rate 1 at $e$."
+        "rationale": "Not quite: The square's derivative supplies a factor 2, which is missing from this value."
       },
       {
         "key": "C",
@@ -315,7 +315,7 @@
             "Differentiating the first factor gives $2x$ times the unchanged logarithm, or $2x\\ln(3x+1)$."
           ],
           "unacceptable": [
-            "Using the derivative of the logarithm in the first product term gives an incorrect contribution."
+            "The logarithm rate is $1/(3x+1)$ with the inner rate left out."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "At zero, the first term has factor $2x=0$ and the second has factor $x^2=0$, so the total is 0."
           ],
           "unacceptable": [
-            "Using the logarithm's value as a derivative contribution gives $y'(0)=1$."
+            "Dropping the $x^2$ factor in the logarithm product term gives me $y'(0)=3$."
           ]
         }
       },
@@ -378,7 +378,7 @@
       {
         "key": "C",
         "text": "$-0.500$",
-        "rationale": "Not quite: Dividing the centered output change $-0.3$ by the sum of the two 0.1 input steps, 0.6, gives $-0.500$."
+        "rationale": "Not quite: Dividing the centered output change by the input value 0.6 instead of the interval width 0.2 gives $-0.3/0.6=-0.500$."
       },
       {
         "key": "D",

@@ -3,27 +3,27 @@
     "id": "calculus-bc-3.3-q01",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "A differentiable one-to-one function satisfies $f(4)=7$ and $f'(4)=3$. What is the slope of its inverse at input 7?",
+    "stem": "A calibration maps input setting $x$ to output $f(x)$, with $f(4)=7$ and $f'(4)=3$. Near output 7, the output rises by 0.3 units. About how much does the input setting change?",
     "options": [
       {
         "key": "A",
-        "text": "$3$",
-        "rationale": "Not quite: The inverse derivative is the reciprocal of $f'(4)$."
+        "text": "The calibration input rises about $0.9$ units.",
+        "rationale": "Not quite: Multiplying by the forward slope gives $3(0.3)=0.9$ instead of using the inverse slope."
       },
       {
         "key": "B",
-        "text": "$1/3$",
-        "rationale": "Correct: Since $f(4)=7$, the inverse derivative at 7 is $1/f'(4)=1/3.$"
+        "text": "The calibration input rises about $0.1$ units.",
+        "rationale": "Correct: The inverse slope is $1/3$, so a $0.3$ output increase corresponds to an input change of $(1/3)(0.3)=0.1$."
       },
       {
         "key": "C",
-        "text": "$-1/3$",
-        "rationale": "Not quite: A positive derivative remains positive when taking its reciprocal."
+        "text": "The calibration input falls about $0.1$ units.",
+        "rationale": "Not quite: The change has the same sign as the positive output change because the forward slope is positive."
       },
       {
         "key": "D",
-        "text": "$1/7$",
-        "rationale": "Not quite: 1/7 uses the output value; the reciprocal must use $f'(4)=3.$"
+        "text": "The calibration input rises about $0.3$ units.",
+        "rationale": "Not quite: This copies the output change without scaling by the inverse slope $1/3$."
       }
     ],
     "answer": "B",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: The derivative at the corresponding original input 1 is $f'(1)=4$, so its reciprocal is $1/4$, not $1/2$."
+        "rationale": "Not quite: Dropping the coefficient 3 when differentiating $x^3$ gives $f'(1)=1+1=2$ and reciprocal slope $1/2$."
       },
       {
         "key": "D",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "text": "The formula gives an inverse slope of one because $f(a)=b$.",
-        "rationale": "Not quite: The function value locates the inverse input, but the slope depends on $f'(a)$."
+        "text": "The inverse slope is finite because the function value is $b$.",
+        "rationale": "Not quite: The value $f(a)=b$ identifies the paired input and output; it does not make the zero denominator finite."
       },
       {
         "key": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-3.3-q07",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "A one-to-one model satisfies $f(0)=4$ and $f'(0)=2$. What is the inverse model's slope at output 4?",
+    "stem": "A sensor calibration has $f(0)=4$ and $f'(0)=2$. Near output 4, the output rises by 0.8 units. About how much does the input setting change?",
     "options": [
       {
         "key": "A",
-        "text": "$2$",
-        "rationale": "Not quite: This repeats the original slope 2; the inverse slope is its reciprocal, $1/2$."
+        "text": "An input change near $1.6$ units is predicted.",
+        "rationale": "Not quite: Multiplying by the forward slope gives $2(0.8)=1.6$ rather than using its reciprocal."
       },
       {
         "key": "B",
-        "text": "$1/4$",
-        "rationale": "Not quite: The reciprocal is taken of $f'(0)=2$, not the input 4."
+        "text": "An input change near $0.2$ units is predicted.",
+        "rationale": "Not quite: Dividing by the output value 4 gives $0.8/4=0.2$; the inverse slope uses $f'(0)=2$."
       },
       {
         "key": "C",
-        "text": "$1/2$",
-        "rationale": "Correct: Because $g(4)=0$, the inverse derivative is $1/f'(0)=1/2$."
+        "text": "An input change near $0.4$ units is predicted.",
+        "rationale": "Correct: The inverse slope is $1/2$, so the approximate input change is $(1/2)(0.8)=0.4$."
       },
       {
         "key": "D",
-        "text": "$-1/2$",
-        "rationale": "Not quite: The positive slope of $f$ gives a positive inverse slope."
+        "text": "An input change near $-0.4$ units is predicted.",
+        "rationale": "Not quite: The positive forward slope gives a positive inverse slope, so this change has the wrong sign."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-3.3-q08",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "A one-to-one calibration curve is inverted to estimate input from output near $x=a$. Which condition lets the inverse have a finite derivative at output $f(a)$?",
+    "stem": "For the inverse derivative formula $(f^{-1})'(f(a))=1/f'(a)$, what is the weakest condition on $f'(a)$ that guarantees a finite value?",
     "options": [
       {
         "key": "A",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "The derivative of the calibration curve at $a$ is positive.",
-        "rationale": "Not quite: A negative nonzero derivative also gives a finite inverse derivative; the sign need not be positive."
+        "text": "The derivative is zero at the relevant input.",
+        "rationale": "Not quite: A zero denominator makes the inverse derivative formula undefined."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-3.3-q09",
     "topicId": "3.3",
     "kind": "frq",
-    "stem": "A differentiable one-to-one function $f$ models output from an input setting. It satisfies $f(2)=5$ and $f'(2)=-4$. Let $g=f^{-1}$. (a) Find the setting corresponding to output 5. (b) Find the local change in setting per unit change in output at 5. (c) Explain what the sign of this rate says about nearby outputs.",
+    "stem": "A calibration function maps an input setting to a measured output and has $f(2)=5$ and $f'(2)=-4$. Let $g=f^{-1}$. (a) Which setting corresponds to output 5? (b) Near output 5, estimate the input change for an output increase of 0.2 units. (c) What does the sign of this rate imply about nearby outputs?",
     "rubric": [
       {
         "points": 1,
@@ -269,19 +269,19 @@
             "Since $f(2)=5$, the inverse sends 5 back to 2: $g(5)=2$."
           ],
           "unacceptable": [
-            "The inverse keeps input 5 paired with output 5."
+            "The paired input and output have the same value, so $g(5)=5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies the inverse derivative formula to obtain $g'(5)=1/f'(2)=-1/4$.",
+        "criterion": "(b) Uses $g'(5)=1/f'(2)=-1/4$ to estimate the input change as $-0.05$ for an output increase of 0.2.",
         "scoringNotes": {
           "acceptable": [
-            "The inverse slope is reciprocal to $f'(2)$, so $g'(5)=1/(-4)=-1/4$."
+            "The local change is $(-1/4)(0.2)=-0.05$ input units."
           ],
           "unacceptable": [
-            "The inverse slope is reported as $-4$ because it matches the forward slope."
+            "Multiplication by the forward rate gives an input change of $-0.8$."
           ]
         }
       },
@@ -309,31 +309,55 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $g(3)=1$ and $g(9)=4$.",
+        "criterion": "(a) Finds $g(3)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Because $f(1)=3$ and $f(4)=9$, reversing each pair gives $g(3)=1$ and $g(9)=4$."
+            "Reversing $f(1)=3$ gives $g(3)=1$."
           ],
           "unacceptable": [
-            "Keeping the original pairs unchanged gives $g(3)=3$ and $g(9)=9$."
+            "Copying the output 3 as input gives $g'(3)=3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $g'(3)=1/2$ and $g'(9)=1/6$.",
+        "criterion": "(a) Finds $g(9)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "At output 3, the reciprocal of slope 2 is $1/2$; at output 9, the reciprocal of 6 is $1/6$."
+            "Reversing $f(4)=9$ gives $g(9)=4$."
           ],
           "unacceptable": [
-            "The inverse slopes are 2 and 6."
+            "Copying the output 9 as input gives $g'(9)=9$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Compares the inverse slopes correctly, noting the slope at 9 is smaller because it is the reciprocal of the larger original slope.",
+        "criterion": "(b) Finds $g'(3)=1/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reciprocal of the forward slope 2 is $g'(3)=1/2$."
+          ],
+          "unacceptable": [
+            "Copying the forward slope gives $g'(3)=2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Finds $g'(9)=1/6$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The reciprocal of the forward slope 6 is $g'(9)=1/6$."
+          ],
+          "unacceptable": [
+            "Copying the forward slope gives $g'(9)=6$"
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Compares the two inverse slopes and states that the slope at output 9 is smaller because its forward slope is larger.",
         "scoringNotes": {
           "acceptable": [
             "The inverse slope at 9 is $1/6$ and at 3 is $1/2$, so the slope at 9 is smaller."
