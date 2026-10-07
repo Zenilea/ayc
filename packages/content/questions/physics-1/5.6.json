@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It is zero.",
-        "rationale": "Correct: $\\sum\\tau=I\\alpha$, so $\\alpha=0$ when $\\sum\\tau=0$."
+        "text": "$0\\,\\text{rad/s}^2$",
+        "rationale": "Correct: From $\\sum\\tau=I\\alpha$, zero net torque gives zero angular acceleration."
       },
       {
         "key": "B",
-        "text": "It is constant but nonzero.",
-        "rationale": "Not quite: Zero torque gives zero angular acceleration."
+        "text": "$40\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: This treats angular speed as angular acceleration, although they have different units."
       },
       {
         "key": "C",
-        "text": "It is $40\\,\\text{rad/s}^2$ because angular speed is 40 rad/s.",
-        "rationale": "Not quite: They have different units and meanings."
+        "text": "$80\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: Dividing the 40 rad/s speed by the 0.50 s interval invents an interval not given in the steady rotation."
       },
       {
         "key": "D",
-        "text": "It is nonzero because the wheel is rotating.",
-        "rationale": "Not quite: For a nonzero rotational inertia, zero net torque gives zero angular acceleration by $\\tau_{net}=I\\alpha$."
+        "text": "$-40\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: Rotation alone does not imply angular acceleration; the stated net torque is zero."
       }
     ],
     "answer": "A",
@@ -285,7 +285,7 @@
             "From rest, the wheel reaches 30 rad/s after three seconds."
           ],
           "unacceptable": [
-            "The wheel reaches only 3.0 rad/s after three seconds."
+            "The result is $3.0/30=0.10$ rad/s after interchanging angular acceleration and final speed."
           ]
         }
       },
@@ -355,7 +355,7 @@
             "The block accelerates downward, so its weight exceeds tension."
           ],
           "unacceptable": [
-            "Tension exceeds weight while the block accelerates downward."
+            "The block accelerates downward because tension is greater than its weight."
           ]
         }
       }
