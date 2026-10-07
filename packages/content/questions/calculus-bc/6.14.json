@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.14-q06",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "A system accumulates change at rate $f(t)=e^{-2t}$ for $t\\ge0$. What is its total accumulated change over $[0,\\infty)$?",
+    "stem": "A drip line adds fluid to a container at rate $r(t)=e^{-2t}$ liters per minute for $t\\ge0$. The container holds 0.6 liter and catches all the fluid. Which conclusion follows from the total amount delivered?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: This uses $-e^{-2t}$ as the antiderivative and omits the factor $1/2$."
+        "text": "It delivers $1$ liter, so the container overflows.",
+        "rationale": "Not quite: Using $-e^{-2t}$ as an antiderivative omits the factor $1/2$, giving a total of 1 liter."
       },
       {
         "key": "B",
-        "text": "$\\frac12$",
-        "rationale": "Correct: $\\lim_{b\\to\\infty}\\int_0^b e^{-2t}\\,dt=\\lim_{b\\to\\infty}\\frac12(1-e^{-2b})=\\frac12$."
+        "text": "It delivers $\\frac12$ liter, so the container does not overflow.",
+        "rationale": "Correct: $\\lim_{b\\to\\infty}\\int_0^b e^{-2t}\\,dt=\\lim_{b\\to\\infty}\\frac12(1-e^{-2b})=\\frac12$ liter, which is less than 0.6 liter."
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: Multiplying by the inner coefficient instead of dividing gives 2."
+        "text": "It delivers $2$ liters, so the container overflows.",
+        "rationale": "Not quite: Multiplying by the inner coefficient instead of dividing gives 2 liters; the antiderivative is $-\\frac12e^{-2t}$."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: This substitutes the integrand limit $e^{-2t}\\to0$ for the accumulated integral; the integral approaches $1/2$."
+        "text": "It delivers $0$ liters, so the container does not overflow.",
+        "rationale": "Not quite: The rate approaches 0, but its accumulated amount approaches $1/2$ liter."
       }
     ],
     "answer": "B",
@@ -305,53 +305,41 @@
     "id": "calculus-bc-6.14-q10",
     "topicId": "6.14",
     "kind": "frq",
-    "stem": "A machine’s power output is modeled by $p(x)=x\\ln x$ kilowatts for $1\\le x\\le e$, with $x$ measured in hours. How much energy does it deliver over this interval? Give an exact value and show your work.",
+    "stem": "A machine’s power output is modeled by $p(x)=x\\ln x$ kilowatts for $1\\le x\\le e$, where $x$ is time in hours. Its energy target is 2 kilowatt-hours. What exact energy does it deliver, and does it exceed the target? Show your work.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Finds an antiderivative $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$.",
+        "criterion": "Uses integration by parts to find an antiderivative $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$.",
         "scoringNotes": {
           "acceptable": [
-            "Using parts with $u=\\ln x$ and $dv=x\\,dx$ gives $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
+            "With $u=\\ln x$ and $dv=x\\,dx$, integration by parts gives $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
           ],
           "unacceptable": [
-            "The antiderivative is $\\frac{x^2}{2}\\ln x-\\frac{x^2}{2}$, leaving out the factor $1/2$ in the remaining integral."
+            "Using $\\int x\\ln x\\,dx=x\\cdot x^2/2$ treats $\\ln x$ as a constant rather than applying integration by parts."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Evaluates the antiderivative at $x=e$ as $e^2/4$.",
+        "criterion": "Finds the exact energy as $(e^2+1)/4$ kilowatt-hours.",
         "scoringNotes": {
           "acceptable": [
-            "At the upper endpoint, $F(e)=e^2/2-e^2/4=e^2/4$."
+            "The endpoint difference is $F(e)-F(1)=e^2/4-(-1/4)=(e^2+1)/4$ kilowatt-hours."
           ],
           "unacceptable": [
-            "At $x=e$, I get $F(e)=e^2/2+e^2/4=3e^2/4$."
+            "Subtracting in the opposite order gives $F(1)-F(e)=-(e^2+1)/4$ kilowatt-hours."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Evaluates the antiderivative at $x=1$ as $-1/4$.",
+        "criterion": "Concludes that the machine exceeds its target of 2 kilowatt-hours.",
         "scoringNotes": {
           "acceptable": [
-            "At the lower endpoint, $F(1)=0-1/4=-1/4$ because $\\ln1=0$."
+            "Since $e^2>7$, $(e^2+1)/4>8/4=2$, so the machine exceeds its target."
           ],
           "unacceptable": [
-            "At $x=1$, I use $\\ln1=1$, so $F(1)=1/4$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "Finds the delivered energy as $(e^2+1)/4$ kilowatt-hours.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoint difference is $F(e)-F(1)=e^2/4-(-1/4)=(e^2+1)/4$ kWh."
-          ],
-          "unacceptable": [
-            "Subtracting in the opposite order gives $F(1)-F(e)=-(e^2+1)/4$ kWh."
+            "Because $e<3$, the energy is less than $(9+1)/4=2.5$ kilowatt-hours, so it does not reach the 2-kilowatt-hour target."
           ]
         }
       }
