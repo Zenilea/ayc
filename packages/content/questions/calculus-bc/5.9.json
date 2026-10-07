@@ -35,27 +35,27 @@
     "id": "calculus-bc-5.9-q02",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "A sensor output rises as its input increases from 2 to 5, while its slope gets smaller over that range. Which description fits the response?",
+    "stem": "A sensor response is $f(x)=-(x-2)^3+10$ for $2<x<5$. Which description gives the response’s local behavior throughout this interval?",
     "options": [
       {
         "key": "A",
-        "text": "The response decreases while its slope becomes more negative.",
-        "rationale": "Not quite: The positive first derivative means the response is increasing."
+        "text": "A local minimum occurs at an input inside $(2,5)$.",
+        "rationale": "Not quite: The derivative is negative throughout $(2,5)$, so the response has no interior minimum there."
       },
       {
         "key": "B",
-        "text": "The response increases while its slope gets smaller.",
-        "rationale": "Correct: A positive first derivative gives increasing response, and negative second derivative means its slope decreases."
+        "text": "The response falls while its slope becomes more negative.",
+        "rationale": "Correct: For $x>2$, $f'(x)=-3(x-2)^2<0$ and $f''(x)=-6(x-2)<0$."
       },
       {
         "key": "C",
-        "text": "The response increases while its slope gets larger.",
-        "rationale": "Not quite: Negative second derivative means the slope is getting smaller."
+        "text": "The response is concave up as it decreases on $(2,5)$.",
+        "rationale": "Not quite: Its second derivative is negative throughout the interval, so the curve is concave down."
       },
       {
         "key": "D",
-        "text": "The response has a local maximum somewhere in $(2,5)$.",
-        "rationale": "Not quite: The positive first derivative throughout the interval means the response keeps increasing."
+        "text": "A local minimum occurs at the left endpoint $x=2$.",
+        "rationale": "Not quite: The model decreases immediately to the right of 2, so this endpoint is not a local minimum."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-5.9-q04",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "A function decreases as its input approaches $x=-1$ from the left and increases to the right, while its second derivative is positive on both sides. Which local behavior is consistent with these observations?",
+    "stem": "A calibration model is $f(x)=(x+1)^3$. What local behavior occurs at $x=-1$?",
     "options": [
       {
         "key": "A",
-        "text": "Minimum; concave up",
-        "rationale": "Correct: Decreasing then increasing gives a minimum; positive second derivative gives concavity up."
+        "text": "Stationary inflection",
+        "rationale": "Correct: Here $f'(x)=3(x+1)^2$ stays nonnegative and $f''(x)=6(x+1)$ changes sign, so the graph passes through a stationary inflection."
       },
       {
         "key": "B",
-        "text": "Maximum; concave down",
-        "rationale": "Not quite: A maximum requires increasing then decreasing, opposite the stated behavior."
+        "text": "Local maximum",
+        "rationale": "Not quite: The derivative does not change from positive to negative at -1."
       },
       {
         "key": "C",
-        "text": "Minimum; concave down",
-        "rationale": "Not quite: The decrease-to-increase pattern gives a minimum, but positive second derivative means concavity up."
+        "text": "Local minimum",
+        "rationale": "Not quite: The function passes through the input while increasing rather than turning upward from decreasing."
       },
       {
         "key": "D",
-        "text": "No extremum; concavity changes",
-        "rationale": "Not quite: The function has a minimum and positive second derivative on both sides."
+        "text": "No inflection point",
+        "rationale": "Not quite: The second derivative changes sign from negative to positive at -1."
       }
     ],
     "answer": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-5.9-q05",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "A smooth response keeps increasing through $x=2$, where its graph changes from upward to downward curvature. Which local behavior occurs there?",
+    "stem": "A smooth response is modeled by $f(x)=x^3-6x^2+12x$. Which local behavior occurs at $x=2$?",
     "options": [
       {
         "key": "A",
         "text": "The response reaches a local maximum.",
-        "rationale": "Not quite: The response continues increasing, so it does not turn downward at 2."
+        "rationale": "Not quite: $f'(x)=3(x-2)^2$ is nonnegative on both sides, so the response does not turn downward."
       },
       {
         "key": "B",
         "text": "The response rises through a point of inflection.",
-        "rationale": "Correct: The increasing response continues through a change from concave up to concave down."
+        "rationale": "Correct: $f'(x)=3(x-2)^2$ stays nonnegative and $f''(x)=6(x-2)$ changes sign at 2."
       },
       {
         "key": "C",
         "text": "The response falls through a point of inflection.",
-        "rationale": "Not quite: The change in concavity is right, but the response is stated to keep increasing."
+        "rationale": "Not quite: The concavity changes at 2, but the first derivative is nonnegative on both sides."
       },
       {
         "key": "D",
-        "text": "The response rises as its graph changes from downward to upward curvature.",
-        "rationale": "Not quite: The response rises, but the concavity changes from upward to downward."
+        "text": "The response rises through a local minimum.",
+        "rationale": "Not quite: A local minimum requires the derivative to change from negative to positive, which does not occur here."
       }
     ],
     "answer": "B",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-5.9-q09",
     "topicId": "5.9",
     "kind": "frq",
-    "stem": "A function $f$ is twice differentiable. Its derivative is negative on $(-3,1)$ and positive on $(1,6)$; its second derivative is positive on $(-3,7/2)$ and negative on $(7/2,6)$. (a) Where does $f$ increase or decrease? (b) Where is $f$ concave up or down? (c) What local extremum and inflection point follow?",
+    "stem": "For a response model, $f'(x)=(x-1)(6-x)$ and $f''(x)=7-2x$ on $[-3,6]$. (a) Find where the response increases or decreases. (b) Find where it is concave up or down. (c) Identify the local extremum and inflection input.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) States $f$ decreases on $(-3,1)$ and increases on $(1,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "The negative derivative before 1 means $f$ falls there, while the positive derivative after 1 means it rises."
+            "On the first interval the derivative is below zero, and on the second it is above zero, so the response falls then rises."
           ],
           "unacceptable": [
             "The response rises on $(-3,1)$ and falls on $(1,6)$."
@@ -278,7 +278,7 @@
         "criterion": "(b) States $f$ is concave up on $(-3,7/2)$ and concave down on $(7/2,6)$.",
         "scoringNotes": {
           "acceptable": [
-            "The curve bends upward where $f''>0$ and downward where $f''<0$."
+            "Since $f''(x)=7-2x$, the graph bends upward before $7/2$ and downward after it."
           ],
           "unacceptable": [
             "The graph is concave down before $7/2$ and concave up afterward."
@@ -317,7 +317,7 @@
     "id": "calculus-bc-5.9-q10",
     "topicId": "5.9",
     "kind": "frq",
-    "stem": "A calibration model has rate $f\\prime(x)=(x+1)(x-2)$ and curvature $f\\prime\\prime(x)=2x-1$. (a) Find the critical inputs and state where the response rises or falls. (b) State the intervals of concavity. (c) Identify the local extrema and the inflection input.",
+    "stem": "A calibration model has rate $f'(x)=(x+1)(x-2)$ and curvature $f''(x)=2x-1$. (a) Find the critical inputs and state where the response rises or falls. (b) State the intervals of concavity. (c) Identify the local extrema and the inflection input.",
     "rubric": [
       {
         "part": "a",
@@ -354,7 +354,7 @@
             "The second derivative $2x-1$ is negative below one-half and positive above it."
           ],
           "unacceptable": [
-            "The graph is concave up to the right of $x=1/2$ and down to its left."
+            "Positive first derivative means the curve is concave up on both sides of one-half."
           ]
         }
       },
@@ -392,7 +392,7 @@
     "id": "calculus-bc-5.9-q12",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "The crop-sensor stimulus gives two measured responses at each input. What centered estimate, to four decimal places, do the measurements give for $f''(1.0)$?",
+    "stem": "The crop-sensor stimulus gives two measurements at each of inputs 0.9, 1.0, and 1.1. Using $h=0.1$, what centered second-difference estimate, to four decimal places, approximates $f''(1.0)$?",
     "options": [
       {
         "key": "A",
@@ -425,7 +425,7 @@
     "id": "calculus-bc-5.9-q13",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "The reaction-profile stimulus gives replicate concentrations at five inputs. What centered estimate, to three decimal places, approximates $f''(0.9)$?",
+    "stem": "The reaction-profile stimulus gives replicate concentrations at inputs 0.8, 0.9, and 1.0. Using $h=0.1$, what centered second-difference estimate, to three decimal places, approximates $f''(0.9)$?",
     "options": [
       {
         "key": "A",
@@ -478,7 +478,7 @@
       {
         "key": "D",
         "text": "$-0.654$; concave down",
-        "rationale": "Not quite: Omitting the $+h$ term leaves $0.4e^{-1}(h\\prime\\prime-2h\\prime)\\approx-0.654$, which produces this distractor."
+        "rationale": "Not quite: Omitting the $+h$ term leaves $0.4e^{-1}(h''-2h')\\approx-0.654$, which produces this distractor."
       }
     ],
     "answer": "B",
@@ -490,7 +490,7 @@
     "id": "calculus-bc-5.9-q15",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "A sensor calibration offset is modeled by $g(x)=2.5+0.3e^{-x}(x-0.9)^2$. What is the sign and approximate value of $g\\prime\\prime(1.0)$?",
+    "stem": "A sensor calibration offset is modeled by $g(x)=2.5+0.3e^{-x}(x-0.9)^2$. What is the sign and approximate value of $g''(1.0)$?",
     "options": [
       {
         "key": "A",
@@ -500,17 +500,17 @@
       {
         "key": "B",
         "text": "$0.178$; curvature is positive",
-        "rationale": "Correct: For $h=(x-0.9)^2$, $g\\prime\\prime=0.3e^{-x}(h\\prime\\prime-2h\\prime+h)$; at 1 the bracket is $2-0.4+0.01=1.61$, so $0.3e^{-1}(1.61)\\approx0.178$."
+        "rationale": "Correct: For $h=(x-0.9)^2$, $g''=0.3e^{-x}(h''-2h'+h)$; at 1 the bracket is $2-0.4+0.01=1.61$, so $0.3e^{-1}(1.61)\\approx0.178$."
       },
       {
         "key": "C",
         "text": "$0.222$; curvature is positive",
-        "rationale": "Not quite: Omitting the $-2h\\prime$ term leaves $0.3e^{-1}(2+0.01)\\approx0.222$."
+        "rationale": "Not quite: Omitting the $-2h'$ term leaves $0.3e^{-1}(2+0.01)\\approx0.222$."
       },
       {
         "key": "D",
         "text": "$0.266$; curvature is positive",
-        "rationale": "Not quite: Using a positive sign for $2h\\prime$ gives $0.3e^{-1}(2+0.4+0.01)\\approx0.266$."
+        "rationale": "Not quite: Using a positive sign for $2h'$ gives $0.3e^{-1}(2+0.4+0.01)\\approx0.266$."
       }
     ],
     "answer": "B",

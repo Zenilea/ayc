@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.2-q06",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A position curve has $f'(c)=0$, but its values rise on both sides of $c$. What local behavior is consistent with those data?",
+    "stem": "A position curve is modeled by $f(x)=x^4$ near $x=0$. Which local classification follows at this stationary input?",
     "options": [
       {
         "key": "A",
-        "text": "It turns upward at a local minimum.",
-        "rationale": "Not quite: The derivative is nonnegative on both sides, so the curve does not turn upward from decreasing."
+        "text": "Local maximum",
+        "rationale": "Not quite: The values near zero are positive, so the point is not a nearby high."
       },
       {
         "key": "B",
-        "text": "It turns downward at a local maximum.",
-        "rationale": "Not quite: The derivative does not change from positive to negative."
+        "text": "Stationary inflection",
+        "rationale": "Not quite: The second derivative $12x^2$ does not change sign around zero."
       },
       {
         "key": "C",
-        "text": "It keeps rising through a horizontal tangent.",
-        "rationale": "Correct: The derivative is zero at $c$ and positive on both sides, so the curve keeps rising."
+        "text": "Local minimum",
+        "rationale": "Correct: Since $f(x)=x^4\\ge0=f(0)$ nearby, the curve has a local minimum at zero."
       },
       {
         "key": "D",
-        "text": "It changes concavity at a stationary point.",
-        "rationale": "Not quite: A zero first derivative does not establish a change in concavity."
+        "text": "No local extremum",
+        "rationale": "Not quite: The nearby values are greater than the value at zero."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.2-q07",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "The greenhouse model is $T(t)=|t-2|$ on $[0,4]$, with a corner at $t=2$. Which property allows the Extreme Value Theorem to apply over the model’s domain?",
+    "stem": "For $T(t)=|t-2|$ on $[0,4]$, the graph has a corner at $t=2$. Which conclusion follows from the Extreme Value Theorem?",
     "options": [
       {
         "key": "A",
-        "text": "Differentiability at the interior point",
-        "rationale": "Not quite: The model has a corner at 2 and is not differentiable there; this theorem does not require differentiability."
+        "text": "The model is differentiable throughout the interval.",
+        "rationale": "Not quite: The corner at 2 means differentiability fails there, though the theorem does not require it."
       },
       {
         "key": "B",
-        "text": "Equality of endpoint values",
-        "rationale": "Not quite: Equal endpoint values are not the hypothesis that ensures attained extrema."
+        "text": "The endpoint values are the greatest and least values.",
+        "rationale": "Not quite: Both endpoints give 2, while the interior value at 2 is 0."
       },
       {
         "key": "C",
-        "text": "Continuity over a compact domain",
-        "rationale": "Correct: The model is continuous on the closed interval $[0,4]$, so its extrema are attained."
+        "text": "The model attains a greatest and a least value on $[0,4]$.",
+        "rationale": "Correct: The model is continuous on the closed interval $[0,4]$, so both extrema are attained."
       },
       {
         "key": "D",
-        "text": "Bounded readings on an open domain",
-        "rationale": "Not quite: Boundedness on an open domain alone does not ensure that a maximum or minimum is attained."
+        "text": "The model’s greatest value occurs at an interior input.",
+        "rationale": "Not quite: The theorem guarantees attainment, and this model’s greatest value occurs at the endpoints."
       }
     ],
     "answer": "C",
@@ -267,62 +267,49 @@
         "criterion": "Finds the critical numbers $x=-1$ and $x=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $f'(x)=3x^{2}-3=0$ gives the critical inputs $x=-1$ and $x=1$."
+            "Solving $f'(x)=3x^2-3=0$ gives $x=-1$ and $x=1$."
           ],
           "unacceptable": [
-            "The second derivative is zero at $x=0$, so I list 0 as the critical number."
+            "The critical input is $x=0$, from solving $f''(x)=0$."
           ]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "(b) Evaluates $f(-1)=2$, $f(1)=-2$, $f(-2)=-2$, and $f(2)=2$.",
+        "criterion": "Evaluates $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(2)=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The candidate responses are 2, -2, -2, and 2 at inputs -1, 1, -2, and 2."
+            "The values are $f(-1)=2$, $f(1)=-2$, $f(-2)=-2$, and $f(2)=2$."
           ],
           "unacceptable": [
-            "Substituting the candidate inputs into $f\\prime$ gives values that are reported as the sensor responses."
-          ]
-        }
-      },
-      {
-        "part": "b",
-        "points": 1,
-        "criterion": "Evaluates the endpoint values $f(-2)=-2$ and $f(2)=2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "At the endpoints, substitution gives $f(-2)=-2$ and $f(2)=2$."
-          ],
-          "unacceptable": [
-            "Among the critical inputs, the response 2 at $x=-1$ is reported as the smaller value."
+            "The response values are the derivative values at the four candidates."
           ]
         }
       },
       {
         "part": "c",
         "points": 1,
-        "criterion": "Identifies the absolute minimum value $-2$ at $x=1$ and $x=-2$.",
+        "criterion": "Identifies the absolute maximum value $2$ at $x=-1$ and $x=2$, and the absolute minimum value $-2$ at $x=-2$ and $x=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The smallest comparison values are $f(1)=f(-2)=-2$."
+            "The largest candidate value 2 occurs at -1 and 2; the smallest, -2, occurs at -2 and 1."
           ],
           "unacceptable": [
-            "The endpoint response $-2$ at $x=-2$ is reported as the largest value."
+            "The absolute minimum is reported only at $x=1$."
           ]
         }
       },
       {
         "part": "c",
         "points": 1,
-        "criterion": "(c) Explains that continuity on the closed interval makes endpoints and interior critical inputs sufficient candidates for absolute extrema.",
+        "criterion": "Explains that continuity on the closed interval makes the endpoints and interior critical numbers sufficient candidates for absolute extrema.",
         "scoringNotes": {
           "acceptable": [
-            "The Extreme Value Theorem and critical-number test make the endpoints and interior critical inputs the full candidate set."
+            "The Extreme Value Theorem gives attained extrema, and any interior extremum must be critical, so these candidates suffice."
           ],
           "unacceptable": [
-            "Endpoints alone are checked because an interior critical input cannot give an absolute extremum."
+            "Only the interior critical inputs need checking because an endpoint cannot be an absolute extremum."
           ]
         }
       }
