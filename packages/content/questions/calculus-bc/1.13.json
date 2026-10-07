@@ -163,7 +163,7 @@
     "id": "calculus-bc-1.13-q06",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "Let $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$. Find the value that joins the pieces continuously.",
+    "stem": "Let $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$, what is the value that joins the pieces continuously?",
     "options": [
       {
         "key": "A",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.13-q08",
     "topicId": "1.13",
     "kind": "mcq",
-    "stem": "For $x<3$, $p(x)=x^2-1$; at $x=3$ set $p(3)=k$; for $x>3$, $p(x)=2x+2$. Choose $k$ for continuity.",
+    "stem": "For $p(x)=x^2-1$ when $x<3$, $p(3)=k$, and $p(x)=2x+3$ when $x>3$, can any value of $k$ make $p$ continuous at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "6",
-        "rationale": "Not quite: This drops the +2 in the right expression."
+        "text": "Yes. Setting $k=8$ makes the left-hand limit match the value at 3.",
+        "rationale": "Not quite: This matches the left branch, but the right branch approaches 9, so the two-sided limit still fails."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "Correct: The left expression tends to $3^2-1=8$ and the right to $2(3)+2=8$; set the middle value to $8$."
+        "text": "Yes. Setting $k=9$ makes the right-hand limit match the value at 3.",
+        "rationale": "Not quite: This matches the right branch, but the left branch approaches 8, so the two-sided limit still fails."
       },
       {
         "key": "C",
-        "text": "9",
-        "rationale": "Not quite: Dropping the $-1$ from $x^2-1$ at $x=3$ changes the branch value from 8 to 9."
+        "text": "Yes. Any value of $k$ works because only the assigned point value controls continuity.",
+        "rationale": "Not quite: Continuity also requires the two one-sided limits to agree with each other."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: This takes the join input as the function value."
+        "text": "No. The two one-sided limits are unequal, regardless of the value of $k$.",
+        "rationale": "Correct: The left branch approaches $3^2-1=8$, while the right approaches $2(3)+3=9$; changing $p(3)$ cannot make those limits equal."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -281,7 +281,7 @@
             "The hole is filled by assigning $h(3)=c=6$."
           ],
           "unacceptable": [
-            "$c=3$."
+            "The boundary condition gives $c=3$ when the endpoint height is substituted for the slope."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "To match the common nearby height, choose $k=5$."
           ],
           "unacceptable": [
-            "$k=2$."
+            "The equation $k+3=5$ gives $k=2$ after omitting the other side of the jump condition."
           ]
         }
       },
