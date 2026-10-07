@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At minute 4, tank volume equals 12 liters.",
-        "rationale": "Not quite: This gives a possible function value, not a rate."
+        "text": "At minute 4, the tank volume is 12 liters.",
+        "rationale": "Not quite: This treats $V\\prime(4)$ as the volume value $V(4)$. "
       },
       {
         "key": "B",
-        "text": "Over four minutes, tank volume gains 12 liters total.",
-        "rationale": "Not quite: This describes an interval change, not a per-minute rate."
+        "text": "From minute 0 to minute 4, the tank gains 12 liters.",
+        "rationale": "Not quite: This interprets a rate at one instant as the total change over four minutes."
       },
       {
         "key": "C",
-        "text": "At minute 4, tank volume rises at 12 liters per minute.",
-        "rationale": "Correct: The derivative describes the volume rate at that time."
+        "text": "At minute 4, the tank volume rises at 12 liters per minute.",
+        "rationale": "Correct: $V\\prime(4)=12$ liters per minute is the instantaneous volume rate at that time."
       },
       {
         "key": "D",
-        "text": "After four minutes, tank volume will reach 12 liters.",
-        "rationale": "Not quite: The rate does not give a later volume value."
+        "text": "At minute 4, the tank volume falls at 12 liters per minute.",
+        "rationale": "Not quite: This reverses the positive sign of the measured rate."
       }
     ],
     "answer": "C",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Mass is $-2$ grams.",
-        "rationale": "Not quite: This mistakes a rate for the mass value."
+        "text": "At $t=3$, the mass is $2$ g.",
+        "rationale": "Not quite: This treats the magnitude of $m'(3)$ as the mass value $m(3)$."
       },
       {
         "key": "B",
-        "text": "Mass fell by 2 grams.",
-        "rationale": "Not quite: This treats the instantaneous rate as a total change."
+        "text": "At $t=3$, the mass increases at $2$ g/min.",
+        "rationale": "Not quite: This reverses the sign; a negative derivative means the mass is decreasing."
       },
       {
         "key": "C",
-        "text": "Mass equals 2 grams.",
-        "rationale": "Not quite: This gives a value of the mass, not its rate."
+        "text": "At $t=3$, the mass decreases by $2$ g.",
+        "rationale": "Not quite: This treats an instantaneous rate as a total change over an interval."
       },
       {
         "key": "D",
-        "text": "Mass falls $2$ g/min.",
-        "rationale": "Correct: The negative rate means the mass is decreasing."
+        "text": "At $t=3$, the mass decreases at $2$ g/min.",
+        "rationale": "Correct: $m'(3)=-2$ g/min means the mass is decreasing at 2 grams per minute at that instant."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-4.1-q05",
     "topicId": "4.1",
     "kind": "mcq",
-    "stem": "A greenhouse logger records temperature $C(t)$ in degrees Celsius, with $t$ measured in hours. Which units describe the temperature rate $C'(5)$?",
+    "stem": "A greenhouse logger models temperature by $C(t)=18+0.6t^{2}$ degrees Celsius, where $t$ is hours after recording begins. What is the temperature rate at $t=5$, including units?",
     "options": [
       {
         "key": "A",
-        "text": "$\\mathrm{hour/^{\\circ}C}$",
-        "rationale": "Not quite: This reverses the output and input units."
+        "text": "$6$ h/°C",
+        "rationale": "Not quite: This reverses temperature and time; differentiating gives temperature units per hour."
       },
       {
         "key": "B",
-        "text": "$\\mathrm{^{\\circ}C/hour}$",
-        "rationale": "Correct: The rate divides degrees Celsius by hours."
+        "text": "$6$ °C/h",
+        "rationale": "Correct: $C'(t)=1.2t$, so $C'(5)=6$ degrees Celsius per hour."
       },
       {
         "key": "C",
-        "text": "$\\mathrm{^{\\circ}C}$",
-        "rationale": "Not quite: This is the temperature unit, without division by time."
+        "text": "$33$ °C",
+        "rationale": "Not quite: This evaluates $C(5)=18+0.6(25)=33$, so a temperature value is being confused with a rate."
       },
       {
         "key": "D",
-        "text": "$\\mathrm{^{\\circ}C/(5\\,hours)}$",
-        "rationale": "Not quite: The derivative unit does not change with the evaluation time."
+        "text": "$0.6$ °C/h",
+        "rationale": "Not quite: This uses the quadratic coefficient as the rate and does not differentiate the model."
       }
     ],
     "answer": "B",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At minute 10 the concentration is 0.4 mg/L.",
-        "rationale": "Not quite: This mistakes the rate for the concentration value."
+        "text": "The concentration is $0.4$ mg/L at minute 10.",
+        "rationale": "Not quite: This reports a concentration value, while $S'(10)$ is a rate."
       },
       {
         "key": "B",
-        "text": "Concentration rose by 0.4 mg/L over ten minutes.",
-        "rationale": "Not quite: The derivative is an instantaneous rate at minute 10, not an interval change."
+        "text": "The concentration increases by $0.4$ mg/L from minute 0 to minute 10.",
+        "rationale": "Not quite: The derivative is an instantaneous rate at minute 10, not the net change over the first ten minutes."
       },
       {
         "key": "C",
-        "text": "At minute 10, concentration is rising at 0.4 mg/L per minute.",
-        "rationale": "Correct: The positive derivative represents an instantaneous increase in the stated concentration units."
+        "text": "At minute 10, the concentration rises at $0.4$ (mg/L)/min.",
+        "rationale": "Correct: The positive derivative gives an instantaneous increase of $0.4$ concentration units per minute."
       },
       {
         "key": "D",
-        "text": "At minute 10, concentration is falling at 0.4 mg/L per minute.",
-        "rationale": "Not quite: The positive sign indicates increase."
+        "text": "At minute 10, the concentration falls at $0.4$ (mg/L)/min.",
+        "rationale": "Not quite: A positive derivative indicates that concentration is rising, not falling."
       }
     ],
     "answer": "C",
@@ -293,7 +293,7 @@
             "With concave-down temperature, the tangent estimate stays above the actual curve to the right of hour 6."
           ],
           "unacceptable": [
-            "The temperature change is $3.6$ °C."
+            "The estimate is below the actual change because a concave-down curve lies below its tangent."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Near 1200 subscribers, one additional user adds about $4.50$ to revenue at the margin."
           ],
           "unacceptable": [
-            "At 1200 users, the total revenue is $R(1200)=4.50$ million dollars."
+            "At 1200 users, the derivative gives the total revenue as $4.50$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Because the revenue curve bends downward, the tangent estimate lies above the curve for these larger inputs."
           ],
           "unacceptable": [
-            "The tangent estimate is an underestimate."
+            "The actual increase exceeds the tangent estimate because the curve bends downward."
           ]
         }
       }

@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$36\\pi$ m$^3$/min",
-        "rationale": "Not quite: This computes $4\\pi r^2=36\\pi$ but omits the radius rate."
+        "text": "$36\\pi$ m$^{3}$/min",
+        "rationale": "Not quite: This computes $4\\pi r^{2}=36\\pi$ but omits the radius rate."
       },
       {
         "key": "B",
-        "text": "$7.2\\pi$ m$^3$/min",
-        "rationale": "Correct: $dV/dt=4\\pi r^2(dr/dt)=4\\pi(3)^2(0.2)=7.2\\pi$ m$^3$/min."
+        "text": "$7.2\\pi$ m$^{3}$/min",
+        "rationale": "Correct: $dV/dt=4\\pi r^{2}(dr/dt)=4\\pi(3)^{2}(0.2)=7.2\\pi$ m$^{3}$/min."
       },
       {
         "key": "C",
-        "text": "$3.6\\pi$ m$^3$/min",
+        "text": "$3.6\\pi$ m$^{3}$/min",
         "rationale": "Not quite: This uses half the stated radius rate, $0.1$ m/min."
       },
       {
         "key": "D",
-        "text": "$0.8\\pi$ m$^3$/min",
-        "rationale": "Not quite: Using $4\\pi r'$ and omitting one factor of $r$ gives $4\\pi(0.2)=0.8\\pi$."
+        "text": "$0.8\\pi$ m$^{3}$/min",
+        "rationale": "Not quite: Using $4\\pi r'$ omits both radius factors in $4\\pi r^{2}r'$, leaving $4\\pi(0.2)=0.8\\pi$."
       }
     ],
     "answer": "B",
@@ -199,22 +199,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$34\\pi/15$ m$^3$/min",
-        "rationale": "Correct: $dV/dt=\\frac{\\pi}{3}(2rh(dr/dt)+r^2(dh/dt))=\\frac{\\pi}{3}(6+0.8)=34\\pi/15$ m$^3$/min."
+        "text": "$34\\pi/15$ m$^{3}$/min",
+        "rationale": "Correct: $dV/dt=\\frac{\\pi}{3}(2rh(dr/dt)+r^{2}(dh/dt))=\\frac{\\pi}{3}(6+0.8)=34\\pi/15$ m$^{3}$/min."
       },
       {
         "key": "B",
-        "text": "$(4\\pi/15)$ m$^3$/min",
-        "rationale": "Not quite: Keeping only the height-change contribution gives $\\frac{\\pi}{3}(2)^2(0.2)=4\\pi/15$ and omits the radius change."
+        "text": "$4\\pi/15$ m$^{3}$/min",
+        "rationale": "Not quite: Keeping only the height-change contribution gives $\\frac{\\pi}{3}(2)^{2}(0.2)=4\\pi/15$ and omits the radius change."
       },
       {
         "key": "C",
-        "text": "$2\\pi$ m$^3$/min",
-        "rationale": "Not quite: This omits the height-change term $r^2(dh/dt)$ and uses only the radius contribution."
+        "text": "$2\\pi$ m$^{3}$/min",
+        "rationale": "Not quite: This omits the height-change term $r^{2}(dh/dt)$ and uses only the radius contribution."
       },
       {
         "key": "D",
-        "text": "$68\\pi/15$ m$^3$/min",
+        "text": "$68\\pi/15$ m$^{3}$/min",
         "rationale": "Not quite: This doubles the entire rate after the factor $1/3$ has already been applied."
       }
     ],
@@ -232,16 +232,16 @@
       {
         "key": "A",
         "text": "$3$ units/s",
-        "rationale": "Correct: $dQ/dt=y^2(dx/dt)+2xy(dy/dt)=9(1)+12(-0.5)=3$ units/s."
+        "rationale": "Correct: $dQ/dt=y^{2}(dx/dt)+2xy(dy/dt)=9(1)+12(-0.5)=3$ units/s."
       },
       {
         "key": "B",
         "text": "$18$ units/s",
-        "rationale": "Not quite: This uses $Q=xy^2=18$ as its rate rather than differentiating the model."
+        "rationale": "Not quite: This uses $Q=xy^{2}=18$ as its rate rather than differentiating the model."
       },
       {
         "key": "C",
-        "text": "15 units/s",
+        "text": "$15$ units/s",
         "rationale": "Not quite: Treating the falling $y$ as if it were increasing adds both contributions, $9+6=15$."
       },
       {
@@ -266,19 +266,19 @@
         "criterion": "(a) Differentiates to $dA/dt=2\\pi r\\,dr/dt$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating area with changing radius gives $dA/dt=2\\pi r\\,dr/dt$."
+            "Applying the chain rule to $A=\\pi r^{2}$ gives $dA/dt=2\\pi r(dr/dt)$."
           ],
           "unacceptable": [
-            "Differentiating area gives $dA/dt=2\\pi r$ cm$^2$/s."
+            "Differentiating area gives $dA/dt=2\\pi r$ cm$^{2}$/s, without the radius rate."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Calculates $dA/dt=2\\pi(5)(0.4)=4\\pi$ cm$^2$/s.",
+        "criterion": "(b) Calculates $dA/dt=2\\pi(5)(0.4)=4\\pi$ cm$^{2}$/s.",
         "scoringNotes": {
           "acceptable": [
-            "At the instant, $2\\pi(5)(0.4)=4\\pi$ cm²/s."
+            "Substitution gives $2\\pi(5)(0.4)=4\\pi$ cm$^{2}$/s."
           ],
           "unacceptable": [
             "Using the circumference formula gives $10\\pi$ as the area rate."
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Interprets the positive value as the target area increasing at $4\\pi$ cm$^2$/s.",
+        "criterion": "(c) Interprets the positive value as the target area increasing at $4\\pi$ cm$^{2}$/s.",
         "scoringNotes": {
           "acceptable": [
-            "A positive rate of $4\\pi$ cm$^2$/s means the circular target’s area is growing at that instant."
+            "Since the boundary is expanding, the disk gains area at $4\\pi$ square centimeters each second."
           ],
           "unacceptable": [
-            "The area is shrinking at the same instant that its radius grows."
+            "The area grows at the same numerical rate as the radius, so its rate is $0.4$ cm$^{2}$/s."
           ]
         }
       }

@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: Applying L’Hospital yields $1/e^x$, which approaches 0 rather than 1."
+        "rationale": "Not quite: L’Hospital gives $1/e^{x}$; substituting $x=0$ into that quotient limit instead of taking $x$ to infinity gives 1."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Correct: The derivative ratio is $1/e^x$, and this tends to zero."
+        "rationale": "Correct: Applying L’Hospital gives $G(x)/1=1/e^{x}$, which tends to 0 as $x$ increases without bound."
       },
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Not quite: The exponential denominator grows faster than the linear numerator."
+        "rationale": "Not quite: This assumes the numerator’s linear growth controls the quotient while ignoring that the exponential denominator grows faster."
       },
       {
         "key": "D",
         "text": "$e$",
-        "rationale": "Not quite: This substitutes the base of the exponential as a limit value instead of comparing growth rates."
+        "rationale": "Not quite: The base $e$ is part of the denominator; it is not a limiting value of $x/e^{x}$. "
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.7-q07",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "A model uses $F(x)=x^2/x$ for nonzero $x$ near 0. What limit does $F(x)$ have as $x$ approaches 0?",
+    "stem": "What is $\\lim_{x\\to0}\\frac{e^{3x}-1}{2x}$?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: Canceling as if the numerator and denominator each had one factor of $x$ would give 1."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes the limiting input into the numerator but does not account for the ratio of the derivatives."
       },
       {
         "key": "B",
-        "text": "$+\\infty$",
-        "rationale": "Not quite: Treating a denominator near zero as sufficient for unbounded growth overlooks that the numerator also vanishes."
+        "text": "$1/2$",
+        "rationale": "Not quite: This differentiates $e^{3x}$ as $e^{3x}$, omitting the chain-rule factor 3."
       },
       {
         "key": "C",
-        "text": "$0$",
-        "rationale": "Correct: For every nonzero input near zero, $x^2/x=x$, whose limit is zero."
+        "text": "$3/2$",
+        "rationale": "Correct: L’Hospital gives $\\lim_{x\\to0}3e^{3x}/2=3/2$."
       },
       {
         "key": "D",
-        "text": "$\\mathrm{DNE}$",
-        "rationale": "Not quite: Although $F(0)$ is undefined, the simplified expression approaches zero from both sides."
+        "text": "$3$",
+        "rationale": "Not quite: Differentiating the denominator $2x$ as 1 instead of 2 doubles the quotient to 3."
       }
     ],
     "answer": "C",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: The derivative quotient is $1/x$, which tends to zero."
+        "rationale": "Not quite: This substitutes $x=1$ into the derivative quotient $1/x$ instead of taking its limit as $x$ increases without bound."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Correct: L’Hospital gives $(1/x)/1=1/x$, which approaches zero."
+        "rationale": "Correct: L’Hospital gives $(1/x)/1=1/x$, whose limit at infinity is 0."
       },
       {
         "key": "C",
         "text": "$+\\infty$",
-        "rationale": "Not quite: The logarithm grows more slowly than $x$, as the derivative quotient shows."
+        "rationale": "Not quite: This follows the unbounded numerator while ignoring the denominator’s faster linear growth."
       },
       {
         "key": "D",
         "text": "$\\mathrm{DNE}$",
-        "rationale": "Not quite: The derivative quotient has a finite limit of zero."
+        "rationale": "Not quite: Stopping at the indeterminate form $\\infty/\\infty$ and calling it undefined misses that L’Hospital’s Rule applies."
       }
     ],
     "answer": "B",
@@ -305,26 +305,15 @@
     "id": "calculus-bc-4.7-q10",
     "topicId": "4.7",
     "kind": "frq",
-    "stem": "A sensor's normalized cubic correction near reference input 0 is $E(x)=(\\sin x-x)/x^3$. (a) Verify the initial form. (b) Show the three successive derivative quotients from L’Hospital’s Rule. (c) Find the limiting correction and explain what its sign indicates.",
+    "stem": "A sensor’s normalized cubic correction near reference input 0 is $E(x)=(\\sin x-x)/x^{3}$. (a) Apply L’Hospital’s Rule three times, showing each successive derivative quotient. (b) Find the limiting correction and explain what its sign indicates.",
     "rubric": [
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(a) States that numerator and denominator both approach zero, giving the indeterminate form $0/0$.",
+        "criterion": "Gives the first derivative quotient $(\\cos x-1)/(3x^{2})$.",
         "scoringNotes": {
           "acceptable": [
-            "Both $\\sin x-x$ and $x^3$ approach zero, so the starting quotient has form $0/0$."
-          ],
-          "unacceptable": [
-            "Since both parts approach zero, the limit itself is zero."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) First derivative quotient is $(\\cos x-1)/(3x^2)$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Differentiating numerator and denominator once gives $(\\cos x-1)/(3x^2)$."
+            "Differentiating numerator and denominator once gives $(\\cos x-1)/(3x^{2})$."
           ],
           "unacceptable": [
             "The first derivative quotient is $(\\cos x-1)/(3x)$."
@@ -332,11 +321,12 @@
         }
       },
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(b) Gives the second derivative quotient $-\\sin x/(6x)$.",
+        "criterion": "Gives the second derivative quotient $-\\sin x/(6x)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating that quotient’s numerator and denominator gives $-\\sin x/(6x)$."
+            "Differentiating the new numerator and denominator gives $-\\sin x/(6x)$."
           ],
           "unacceptable": [
             "The second quotient is $-\\sin x/(3x)$."
@@ -344,11 +334,12 @@
         }
       },
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(b) Gives the third derivative quotient $-\\cos x/6$.",
+        "criterion": "Gives the third derivative quotient $-\\cos x/6$.",
         "scoringNotes": {
           "acceptable": [
-            "The third derivative quotient, after three differentiations, equals $-\\cos x/6$."
+            "A third application gives $-\\cos x/6$."
           ],
           "unacceptable": [
             "Changing the sign while differentiating $-\\sin x$ gives $\\cos x/6$."
@@ -356,11 +347,12 @@
         }
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(c) Evaluates the limit as $-1/6$.",
+        "criterion": "Evaluates the limit as $-1/6$.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting zero into the third quotient gives $-\\cos 0/6=-1/6$."
+            "At zero, the last quotient is $-\\cos(0)/6=-1/6$."
           ],
           "unacceptable": [
             "The final value is $1/6$ after changing the sign of the third derivative."
@@ -368,11 +360,12 @@
         }
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(c) Interprets the negative limit as a negative normalized correction near the reference input.",
+        "criterion": "Interprets the negative limit as a negative normalized correction near the reference input.",
         "scoringNotes": {
           "acceptable": [
-            "The normalized cubic residual approaches a value below zero near the reference angle."
+            "For small positive $x$, the residual $\\sin x-x$ is approximately $-x^{3}/6$, so the sine response lies slightly below its linear reference."
           ],
           "unacceptable": [
             "The correction approaches a positive value near the reference input."
