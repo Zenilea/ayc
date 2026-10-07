@@ -227,12 +227,12 @@
     "id": "calculus-bc-8.11-q08",
     "topicId": "8.11",
     "kind": "mcq",
-    "stem": "A region between $y=1$ and $y=3$ on $0\\le x\\le2$ is revolved about the $x$-axis. Which expression gives its volume?",
+    "stem": "A region between $y=1$ and $y=3$ on $0\\le x\\le2$ is revolved about the $x$-axis. What volume do the washers produce?",
     "options": [
       {
         "key": "A",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This is the inner cylinder volume $\\pi(1)^2(2)$, not the washer volume."
+        "text": "$2\\pi$",
+        "rationale": "Not quite: This is the inner cylinder volume $\\pi(1)^2(2)$; the washer removes that volume from the outer cylinder."
       },
       {
         "key": "B",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: This subtracts radii before squaring, producing $\\pi(3-1)^2$ per unit across length 2."
+        "text": "$8\\pi$",
+        "rationale": "Not quite: Treating the radial gap 2 as a disk radius gives $\\pi(2)^2$ across length 2, or $8\\pi$."
       },
       {
         "key": "D",
@@ -263,43 +263,55 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses outer radius 2x and inner radius x.",
+        "criterion": "(a) Uses outer radius $2x$ and inner radius $x$.",
         "scoringNotes": {
           "acceptable": [
             "At each x, the washer extends from radius $x$ to radius $2x$."
           ],
           "unacceptable": [
-            "The radii are $x$ and $3x$."
+            "The inner and outer radii are $x$ and $3x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates the washer volume as 8pi.",
+        "criterion": "(a) Evaluates the washer volume as $8\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $\\pi[(2x)^2-x^2]$ from 0 to 2 gives $8\\pi$."
+            "The washer integral is $\\pi\\int_0^2(4x^2-x^2)\\,dx=8\\pi$."
           ],
           "unacceptable": [
-            "Using the outer radius alone gives $9\\pi$."
+            "The washer volume is $32\\pi/3$, from rotating full disks without removing the center."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds outer-disk volume 32pi/3 and excess 8pi/3.",
+        "criterion": "(b) Finds the volume from full outer disks as $32\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The full disks give $32\\pi/3$; subtracting $8\\pi$ leaves excess $8\\pi/3$."
+            "Using radius $2x$ gives $\\pi\\int_0^2 4x^2\\,dx=32\\pi/3$."
           ],
           "unacceptable": [
-            "The excess is $32\\pi/3$ because that is the full-disk volume."
+            "The full-disk volume is the washer result, $8\\pi$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies y=x as bounding the central hole.",
+        "criterion": "(b) Finds the excess full-disk volume as $8\\pi/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Subtracting $8\\pi$ from $32\\pi/3$ leaves $8\\pi/3$."
+          ],
+          "unacceptable": [
+            "The extra volume is $32\\pi/3$, the entire full-disk solid."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies $y=x$ as the boundary of the central hole.",
         "scoringNotes": {
           "acceptable": [
             "The inner curve rotates around the axis and leaves the empty core of each washer."
@@ -375,12 +387,12 @@
     "id": "calculus-bc-8.11-q11",
     "topicId": "8.11",
     "kind": "mcq",
-    "stem": "A rectangular region with the dimensions shown in the accompanying stimulus is rotated about the $x$-axis. What volume do the washers enclose?",
+    "stem": "What is the volume of the resulting solid?",
     "options": [
       {
         "key": "A",
         "text": "$4\\pi$",
-        "rationale": "Not quite: This treats the inner radius as the only radius and does not subtract it from the outer disk."
+        "rationale": "Not quite: Using only the outer cylinder gives $\\pi(2)^2(1)=4\\pi$ and leaves out the inner hole."
       },
       {
         "key": "B",
@@ -395,7 +407,7 @@
       {
         "key": "D",
         "text": "$5\\pi$",
-        "rationale": "Not quite: This uses the area of one washer cross section as the total volume without accounting for the interval width."
+        "rationale": "Not quite: Adding the inner disk to the outer disk gives $\\pi(2^2+1^2)=5\\pi$ instead of subtracting it."
       }
     ],
     "answer": "C",

@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$13/3$",
-        "rationale": "Not quite: This evaluates the polynomial integral but omits the semicircle area factor $\\pi/2$."
+        "rationale": "Not quite: The polynomial integral is $26/3$; including the semicircle factor $1/2$ but dropping $\\pi$ gives $13/3$."
       },
       {
         "key": "D",
-        "text": "$13\\pi/6$",
-        "rationale": "Not quite: This includes the factor $\\pi$ for a full circle; each cross section is a semicircle."
+        "text": "$26\\pi/3$",
+        "rationale": "Not quite: Replacing each semicircle by a full circle doubles the correct volume from $13\\pi/3$ to $26\\pi/3$."
       }
     ],
     "answer": "A",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$18$",
-        "rationale": "Not quite: This is the endpoint cross-sectional area at $x=2$ multiplied by the interval length; the area varies with $x$."
+        "rationale": "Not quite: Multiplying the endpoint cross-sectional area at $x=2$ multiplied by the interval length; the area varies with $x$."
       },
       {
         "key": "B",
@@ -375,26 +375,26 @@
     "id": "calculus-bc-8.7-q11",
     "topicId": "8.7",
     "kind": "frq",
-    "stem": "A solid has a base bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. (a) Give the side length at position $x$. (b) Give the cross-sectional area. (c) Set up and evaluate the exact volume. (d) State the units when lengths are measured in centimeters.",
+    "stem": "A solid has a base bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. (a) Give the square side length and explain how it follows from the base. (b) Give the cross-sectional area and its units. (c) Set up the volume integral, evaluate it, and report the exact volume. (d) State the volume units and explain how the cross-sectional units produce them when integrated.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives side length $2-x$.",
+        "criterion": "(a) Gives the side length $2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "The vertical distance from 0 to $2-x$ is $2-x$ cm."
+            "The vertical segment runs from 0 to $2-x$, so its length is $2-x$."
           ],
           "unacceptable": [
-            "The side length is the horizontal coordinate $x$."
+            "The side length is the horizontal coordinate x."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Identifies that this distance is the square side.",
+        "criterion": "(a) Explains that the vertical base segment is the side of each square cross section.",
         "scoringNotes": {
           "acceptable": [
-            "The square side follows the vertical segment in the base, so $s(x)=2-x$."
+            "The cross section is perpendicular to the x-axis, so its square side matches the vertical base segment."
           ],
           "unacceptable": [
             "The square side is twice the vertical segment."
@@ -403,10 +403,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives $A(x)=(2-x)^2$.",
+        "criterion": "(b) Gives cross-sectional area $A(x)=(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the side gives $A(x)=(2-x)^2$ square centimeters."
+            "Squaring the side gives $A(x)=(2-x)^2$."
           ],
           "unacceptable": [
             "The area is $2(2-x)$."
@@ -415,22 +415,22 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses square units for cross-sectional area.",
+        "criterion": "(b) Gives area units of square centimeters.",
         "scoringNotes": {
           "acceptable": [
-            "Since the side is in centimeters, the area is in square centimeters."
+            "A side measured in centimeters gives an area measured in square centimeters."
           ],
           "unacceptable": [
-            "The area is measured in cubic centimeters."
+            "The cross-sectional area is measured in cubic centimeters."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets up $\\int_0^2(2-x)^2dx$.",
+        "criterion": "(c) Sets up $\\int_0^2(2-x)^2\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume setup is $\\int_0^2(2-x)^2\\,dx$."
+            "The volume integral is $\\int_0^2(2-x)^2\\,dx$."
           ],
           "unacceptable": [
             "The setup integrates $2-x$ rather than its square."
@@ -439,49 +439,49 @@
       },
       {
         "points": 1,
+        "criterion": "(c) Uses an antiderivative equivalent to $-(2-x)^3/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "An antiderivative is $-(2-x)^3/3$."
+          ],
+          "unacceptable": [
+            "An antiderivative is $-(2-x)^2/2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(c) Evaluates the volume as $8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The integral evaluates to $8/3$ cubic centimeters."
+            "Evaluating at the bounds gives $8/3$ cubic centimeters."
           ],
           "unacceptable": [
-            "The integral evaluates to $4/3$."
+            "Evaluating at the bounds gives $4/3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that volume is measured in cubic centimeters.",
+        "criterion": "(d) States volume units of cubic centimeters.",
         "scoringNotes": {
           "acceptable": [
-            "The solid’s volume is measured in cubic centimeters."
+            "The volume is measured in cubic centimeters."
           ],
           "unacceptable": [
-            "The volume is in square centimeters."
+            "The volume is measured in square centimeters."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives the volume units as $\\mathrm{cm}^3$.",
+        "criterion": "(d) Connects area units times length units to cubic centimeters.",
         "scoringNotes": {
           "acceptable": [
-            "The computed volume is $8/3\\,\\mathrm{cm}^3$."
+            "The integrand is in square centimeters and dx is in centimeters, producing cubic centimeters."
           ],
           "unacceptable": [
-            "The computed volume is $8/3\\,\\mathrm{cm}^2$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(d) Connects cubic units to area accumulated over length.",
-        "scoringNotes": {
-          "acceptable": [
-            "Cross-sectional area in $\\mathrm{cm}^2$ is integrated over centimeters, producing $\\mathrm{cm}^3$."
-          ],
-          "unacceptable": [
-            "Integrating area over length still gives square centimeters."
+            "Integrating cross-sectional area over x leaves the result in square centimeters."
           ]
         }
       }
@@ -527,26 +527,26 @@
     "id": "calculus-bc-8.7-q13",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Using the triangular cross sections described in the stimulus, what volume does the roof have?",
+    "stem": "Using the square cross sections described in the stimulus, what volume does the roof have?",
     "options": [
       {
         "key": "A",
-        "text": "$28/15$ m$^3$",
+        "text": "$28/15\\,\\mathrm{m}^3$",
         "rationale": "Correct: Integrating $(1+x^2)^2$ from zero to one gives $28/15$ cubic meters."
       },
       {
         "key": "B",
-        "text": "6/5 m$^3$",
+        "text": "$6/5\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Dropping the mixed term $2x^2$ leaves $\\int_0^1(1+x^4)\\,dx=6/5$."
       },
       {
         "key": "C",
-        "text": "5/3 m$^3$",
+        "text": "$5/3\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Dropping the $x^4$ term leaves $\\int_0^1(1+2x^2)\\,dx=5/3$."
       },
       {
         "key": "D",
-        "text": "4/3 m$^3$",
+        "text": "$4/3\\,\\mathrm{m}^3$",
         "rationale": "Not quite: Integrating the width expression $1+x^2$ instead of its square gives $4/3$."
       }
     ],

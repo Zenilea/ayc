@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$27/2$",
-        "rationale": "Not quite: This integrates the square of the width but omits the factor $1/2$ for a triangle."
+        "rationale": "Not quite: This uses the initial triangular area $9/2$ as a constant across length 3, giving $27/2$ instead of integrating changing slices."
       },
       {
         "key": "C",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-8.8-q05",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "A solid extends from $x=0$ to $x=5$ and has equilateral-triangle cross sections of side length 2 perpendicular to the $x$-axis. What is its volume?",
+    "stem": "A solid extends from $x=0$ to $x=5$. Perpendicular cross sections are equilateral triangles with side length $2-x/5$. What is the volume?",
     "options": [
       {
         "key": "A",
-        "text": "$5\\sqrt3/2$ cubic units",
-        "rationale": "Not quite: This uses half the correct equilateral area $\\sqrt3$ per slice."
+        "text": "$35\\sqrt3/12$ cubic units",
+        "rationale": "Correct: $V=\\frac{\\sqrt3}{4}\\int_0^5(2-x/5)^2dx=35\\sqrt3/12$."
       },
       {
         "key": "B",
-        "text": "$20$ cubic units",
-        "rationale": "Not quite: This treats each cross section as a square of area $2^2=4$."
+        "text": "$35\\sqrt3/6$ cubic units",
+        "rationale": "Not quite: This doubles the equilateral area factor from $\\sqrt3/4$ to $\\sqrt3/2$."
       },
       {
         "key": "C",
-        "text": "$10$ cubic units",
-        "rationale": "Not quite: This uses height equal to side in the triangle formula $bh/2$ instead of the equilateral area."
+        "text": "$35/3$ cubic units",
+        "rationale": "Not quite: This integrates the squared side lengths but omits the equilateral-area factor $\\sqrt3/4$."
       },
       {
         "key": "D",
         "text": "$5\\sqrt3$ cubic units",
-        "rationale": "Correct: Each equilateral slice has area $\\sqrt3$, constant over length 5, so the volume is $5\\sqrt3$."
+        "rationale": "Not quite: This treats the side length as the initial constant 2 throughout the length 5, giving $5\\sqrt3$, rather than integrating the shrinking slices."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.8-q07",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "Right-triangle cross sections perpendicular to the $x$-axis have area one-fourth the square of their leg length. The leg length is $2x$ for $0\\le x\\le2$. What volume do the slices enclose?",
+    "stem": "Cross sections perpendicular to the $x$-axis are isosceles right triangles with hypotenuse $2x$ for $0\\le x\\le2$. What is the volume?",
     "options": [
       {
         "key": "A",
         "text": "$4/3$ cubic units",
-        "rationale": "Not quite: This halves the stated area formula again, using $(2x)^2/8$."
+        "rationale": "Not quite: This halves the correct isosceles-triangle area $x^2$ a second time."
       },
       {
         "key": "B",
         "text": "$2$ cubic units",
-        "rationale": "Not quite: This integrates a linear length rather than the given quadratic cross-sectional area."
+        "rationale": "Not quite: This accumulates a linear length instead of the changing triangular areas."
       },
       {
         "key": "C",
         "text": "$16/3$ cubic units",
-        "rationale": "Not quite: The formula $d^2/2$ applies to a square with diagonal $d$, not to the right-triangle area formula stated here."
+        "rationale": "Not quite: This uses the square area $h^2$ rather than the isosceles right triangle area $h^2/4$ when $h$ is the hypotenuse."
       },
       {
         "key": "D",
         "text": "$8/3$ cubic units",
-        "rationale": "Correct: The slice area is $(2x)^2/4=x^2$, and $\\int_0^2x^2dx=8/3$."
+        "rationale": "Correct: With hypotenuse $2x$, the isosceles right triangle has area $(2x)^2/4=x^2$, and $\\int_0^2x^2dx=8/3$."
       }
     ],
     "answer": "D",
@@ -360,7 +360,7 @@
         "criterion": "(c) Explains the second volume is twice the first because the area coefficient doubles.",
         "scoringNotes": {
           "acceptable": [
-            "The area coefficient doubles from $1/4$ to $1/2$, so the second volume is twice the first."
+            "Using a leg instead of the hypotenuse doubles each slice area from $x^2/4$ to $x^2/2$, so the volume doubles."
           ],
           "unacceptable": [
             "The second volume is $3/2$ times the first."
@@ -445,7 +445,7 @@
             "Since $4.116>3.142$, the curved solid encloses more volume."
           ],
           "unacceptable": [
-            "The difference $4.116-\\pi$ is negative."
+            "The curved profile stays below height 1, so its volume is smaller than the rectangular solid."
           ]
         }
       }

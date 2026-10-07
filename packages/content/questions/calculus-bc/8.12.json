@@ -71,8 +71,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This uses outer radius 4 across the interval and ignores the inner radius."
+        "text": "$16\\pi$",
+        "rationale": "Not quite: Using only the outer radius gives the full cylinder $\\pi(4)^2(1)=16\\pi$ and does not remove the inner cylinder."
       },
       {
         "key": "B",
@@ -173,12 +173,12 @@
       {
         "key": "B",
         "text": "$6\\pi$",
-        "rationale": "Not quite: This uses the radial gap squared, $\\pi(5-3)^2$, over length 3."
+        "rationale": "Not quite: Treating the annular gap as a rectangle gives $\\pi(R-r)(3)=\\pi(2)(3)=6\\pi$; washer area requires $R^2-r^2$."
       },
       {
         "key": "C",
         "text": "$16\\pi$",
-        "rationale": "Not quite: This is the area of one washer cross section; it must be accumulated across 3 units."
+        "rationale": "Not quite: The area of one washer cross section is; it must be accumulated across 3 units."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$12\\pi$",
-        "rationale": "Not quite: This is the inner cylinder volume, using radius 2 across length 2."
+        "rationale": "Not quite: $12\\pi$ is the area of one washer, $\\pi(4^2-2^2)$; multiplying by length 2 gives the volume."
       },
       {
         "key": "B",
@@ -327,7 +327,7 @@
             "The rectangle edges are 4 and 2 units from $y=5$."
           ],
           "unacceptable": [
-            "The axis is $y=6$."
+            "The radii are 5 and 3 because the axis height itself gives each radius."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The washer area is $\\pi(4^2-2^2)$; multiplying by length 2 gives $24\\pi$."
           ],
           "unacceptable": [
-            "Using the outer disk alone gives $36\\pi$."
+            "Using only the outer disk gives $\\pi(4)^2(2)=32\\pi$."
           ]
         }
       },

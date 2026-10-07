@@ -281,7 +281,7 @@
             "Integrating $\\pi[(x+3)^2-4]$ from 0 to 2 gives $74\\pi/3$."
           ],
           "unacceptable": [
-            "Using disks with radius $x+3$ gives $\\pi\\int_0^2(x+3)^2dx=38\\pi/3$."
+            "Using disks with radius $x+3$ gives $\\pi\\int_0^2(x+3)^2\\,dx=98\\pi/3$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "About $y=0$, the radius is $x+1$, so $\\pi\\int_0^2(x+1)^2dx=26\\pi/3$."
           ],
           "unacceptable": [
-            "Keeping a central hole after moving the axis to $y=0$ subtracts a radius that is no longer inside the region."
+            "The rotation about $y=0$ still has an inner radius of 2."
           ]
         }
       },
@@ -420,12 +420,12 @@
     "id": "calculus-bc-8.10-q12",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "Using the shell method for the diffuser described in the stimulus, what is the solid’s volume?",
+    "stem": "The region under $y=2-x$ on $0\\le x\\le1$ is revolved about the $y$-axis. What volume is produced by the shell method?",
     "options": [
       {
         "key": "A",
         "text": "$2\\pi$",
-        "rationale": "Not quite: This uses the outer radius 1 for the full shell height and does not account for the changing radius."
+        "rationale": "Not quite: Keeping shell height 2 throughout gives $2\\pi\\int_0^1 2x\\,dx=2\\pi$; the height actually decreases as $2-x$."
       },
       {
         "key": "B",
@@ -434,13 +434,13 @@
       },
       {
         "key": "C",
-        "text": "$2\\pi/3$",
-        "rationale": "Not quite: This uses $2\\pi\\int_0^1x(1-x)\\,dx$, subtracting the wrong radius from the shell height."
+        "text": "$\\pi/3$",
+        "rationale": "Not quite: Using height $1-x$ instead gives $2\\pi\\int_0^1x(1-x)\\,dx=\\pi/3$; the region height is $2-x$."
       },
       {
         "key": "D",
         "text": "$3\\pi$",
-        "rationale": "Not quite: This treats the outer radius as 2 throughout the interval instead of using the shell radius $x$."
+        "rationale": "Not quite: Replacing the shell radius $x$ by 2 gives $2\\pi\\int_0^1 2(2-x)\\,dx=6\\pi$, not the volume for shells at radius $x$."
       }
     ],
     "answer": "B",
