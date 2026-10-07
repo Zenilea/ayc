@@ -81,4 +81,25 @@ describe('rationale arithmetic checks', () => {
     expect(result.equalitiesChecked).toBe(2);
     expect(result.findings).toHaveLength(0);
   });
+
+  it('uses half a unit in the final displayed place for rounding tolerance', () => {
+    const checkRoundedResult = (displayed: string) => {
+      const arithmetic = question(fixtures.real);
+      arithmetic.options[0]!.text = displayed;
+      arithmetic.options[0]!.rationale = 'Correct: $0.63^8=0.0248156$.';
+      return checkArithmeticRationales('calculus-bc', [arithmetic]);
+    };
+
+    for (const displayed of ['0.0248', '0.02482']) {
+      const result = checkRoundedResult(displayed);
+      expect(result.equalitiesChecked).toBe(1);
+      expect(result.findings).toEqual([]);
+    }
+
+    const tooPrecise = checkRoundedResult('0.024815');
+    expect(tooPrecise.equalitiesChecked).toBe(1);
+    expect(tooPrecise.findings).toEqual([
+      expect.objectContaining({ rule: 'rationale-arithmetic' }),
+    ]);
+  });
 });

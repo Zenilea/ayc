@@ -3,31 +3,38 @@ import { mcqs } from './mcq-shared';
 import { splitMathSegments } from './math-segments';
 import type { Question } from './schema';
 
-function proseOptionTexts(
-  question: Extract<Question, { kind: 'mcq' }>,
-): string[] {
-  return question.options
-    .map((option) =>
-      splitMathSegments(option.text)
-        .segments.filter((segment) => segment.kind === 'text')
-        .map((segment) => segment.text)
-        .join(' ')
-        .trim(),
-    )
-    .filter(Boolean);
-}
-
 function isTelegraphicQuestion(stem: string): boolean {
   const prose = splitMathSegments(stem)
     .segments.map((segment) =>
       segment.kind === 'math' ? ' MATH ' : segment.text,
     )
     .join(' ');
-  const finalQuestion = prose.match(/([^.!?]*\?)\s*$/u)?.[1]?.trim();
+  const finalQuestion = closingQuestion(prose);
   if (!finalQuestion) return false;
   const words =
     finalQuestion.replace(/[?"')\]]+$/u, '').match(/[\p{L}\p{N}]+/gu) ?? [];
   return words.length <= 4;
+}
+
+function closingQuestion(prose: string): string | undefined {
+  const questionEnd = prose.lastIndexOf('?');
+  if (questionEnd < 0 || prose.slice(questionEnd + 1).trim()) return undefined;
+
+  let start = 0;
+  for (let index = 0; index < questionEnd; index++) {
+    const punctuation = prose[index];
+    if (!'.!?'.includes(punctuation ?? '')) continue;
+    if (!/\s/u.test(prose[index + 1] ?? '')) continue;
+    if (
+      punctuation === '.' &&
+      /\d/u.test(prose[index - 1] ?? '') &&
+      /\d/u.test(prose[index + 1] ?? '')
+    ) {
+      continue;
+    }
+    start = index + 1;
+  }
+  return prose.slice(start, questionEnd + 1).trim();
 }
 
 function isIncompleteSentence(stem: string): boolean {
@@ -60,7 +67,7 @@ function optionFinding(
   course: string,
   question: Extract<Question, { kind: 'mcq' }>,
 ): ContentQualityFinding | undefined {
-  const options = proseOptionTexts(question);
+  const options = question.options.map((option) => option.text.trimStart());
   if (options.length < 2) return undefined;
   const lowercase = options.every((option) =>
     /^\p{Ll}/u.test(option.trimStart()),

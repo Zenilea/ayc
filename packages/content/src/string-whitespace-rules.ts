@@ -1,9 +1,10 @@
 import type { ContentQualityFinding } from './content-quality-config';
-import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import {
   contentStringValues,
   type ContentStringSources,
 } from './content-string-values';
+import { probableLostMathCommand } from './math-control-escapes';
+import { splitMathSegments } from './math-segments';
 import type { Question, Stimulus } from './schema';
 
 function findingForString(
@@ -14,17 +15,16 @@ function findingForString(
   value: string,
 ): ContentQualityFinding | undefined {
   const hasEdgeWhitespace = value !== value.trim();
-  const controls = [...new Set(value)].filter((character) =>
-    CONTENT_QUALITY_THRESHOLDS.stringWhitespace.forbiddenControlCharacters.includes(
-      character,
-    ),
-  );
+  const probableCommands = commandsAtControlCharacters(value);
+  const controls = [...new Set(value)].filter(isForbiddenControl);
   if (!hasEdgeWhitespace && controls.length === 0) return undefined;
 
   const reasons = [
     hasEdgeWhitespace ? 'leading or trailing whitespace' : undefined,
     controls.length > 0
-      ? `forbidden controls ${controls.map((character) => JSON.stringify(character)).join(', ')}`
+      ? `forbidden controls ${controls
+          .map((character) => controlDescription(character, probableCommands))
+          .join(', ')}`
       : undefined,
   ].filter((reason) => reason !== undefined);
   return {
@@ -37,7 +37,40 @@ function findingForString(
   };
 }
 
-/** Require trimmed strings and reject tab, form-feed, and backspace characters. */
+function commandsAtControlCharacters(value: string): Map<string, Set<string>> {
+  const commands = new Map<string, Set<string>>();
+  for (const segment of splitMathSegments(value).segments) {
+    if (segment.kind !== 'math') continue;
+    for (let index = 0; index < segment.text.length; index++) {
+      const character = segment.text[index];
+      if (!character || !isForbiddenControl(character)) continue;
+      const command = probableLostMathCommand(segment.text, index);
+      if (!command) continue;
+      const matches = commands.get(character) ?? new Set<string>();
+      matches.add(command);
+      commands.set(character, matches);
+    }
+  }
+  return commands;
+}
+
+function controlDescription(
+  character: string,
+  probableCommands: Map<string, Set<string>>,
+): string {
+  const commands = [...(probableCommands.get(character) ?? [])];
+  const context = commands.length
+    ? `, possibly lost \\${commands.join(' or \\')}`
+    : '';
+  return `${JSON.stringify(character)}${context}`;
+}
+
+function isForbiddenControl(character: string): boolean {
+  const code = character.charCodeAt(0);
+  return code <= 0x1f && code !== 0x0a;
+}
+
+/** Require trimmed strings and reject control characters other than line breaks. */
 export function checkStringWhitespaceQuality(
   course: string,
   questions: Question[],
