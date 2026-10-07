@@ -46,12 +46,14 @@ describe('mock exam FRQ grading', () => {
     ).toMatchObject({
       status: 'graded',
       total: 0,
-      answerStatus: 'unanswered',
       summary: '',
       criteria: expect.arrayContaining([
         expect.objectContaining({ feedback: '' }),
       ]),
     });
+    expect(
+      (await mockExamById(user.id, exam.id))?.frqGrades[question!.id],
+    ).not.toHaveProperty('answerStatus');
   });
 
   it('stores a failed grade and retries it successfully', async () => {

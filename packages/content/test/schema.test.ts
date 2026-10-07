@@ -250,6 +250,16 @@ describe('content schemas', () => {
       body: 'The table shows the population over time.\n\n| Year | Count |\n| --- | ---: |\n| 1 | 12 |',
     };
     expect(StimulusSchema.safeParse(stimulus).success).toBe(true);
+    expect(
+      StimulusSchema.safeParse({ ...stimulus, note: 'Practice caption.' })
+        .success,
+    ).toBe(true);
+    expect(StimulusSchema.safeParse({ ...stimulus, note: '  ' }).success).toBe(
+      false,
+    );
+    expect(StimulusSchema.safeParse({ ...stimulus, note: '' }).success).toBe(
+      false,
+    );
     expect(StimulusSchema.safeParse({ ...stimulus, id: '' }).success).toBe(
       false,
     );

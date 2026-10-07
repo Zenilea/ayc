@@ -16,6 +16,7 @@ import {
 import { FlagForm } from './FlagForm';
 import { frqGradeResponseSchema } from '@/lib/api-schemas';
 import { formatCriterionResult, formatPointScore } from '@/lib/frq-format';
+import { frqDisplayLabel } from '@/lib/frq-label';
 import type {
   FrqGradeDisplay,
   FrqResumedAnswer,
@@ -121,7 +122,9 @@ export function FrqItem({
         <span className="text-xs font-bold text-muted">
           {difficultyLabel(question.difficulty)}
         </span>
-        <span className="text-xs text-muted">Free response</span>
+        <span className="text-xs text-muted">
+          {frqDisplayLabel(question.frqType, question.points)}
+        </span>
         <FlagForm
           course={question.course}
           topicId={question.topicId}
@@ -198,10 +201,7 @@ export function FrqItem({
             </>
           )}
           {grade ? (
-            <section
-              className="mt-6 border-t border-line pt-4"
-              aria-labelledby={`${question.id}-ai-grade`}
-            >
+            <section aria-labelledby={`${question.id}-ai-grade`}>
               <h3
                 id={`${question.id}-ai-grade`}
                 className="font-display text-lg font-extrabold"

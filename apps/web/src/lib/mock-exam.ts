@@ -21,7 +21,9 @@ export {
 } from './mock-exam-scoring';
 export {
   devMockCount,
+  devMockFirstQuestionId,
   loadMockBank,
+  putMockQuestionFirst,
   unseenQuestionIds,
 } from './mock-exam-bank';
 
@@ -332,8 +334,10 @@ export function safeExamPayload(
   questionIds: string[],
   examId: string,
   byId: Map<string, Question>,
-  stimuli: { id: string; title: string; body: string }[] = [],
-): (McqPracticeQuestion & { stimulus?: { title: string; body: string } })[] {
+  stimuli: { id: string; title: string; body: string; note?: string }[] = [],
+): (McqPracticeQuestion & {
+  stimulus?: { title: string; body: string; note?: string };
+})[] {
   const questions = questionIds.flatMap((id) => {
     const question = byId.get(id);
     return question ? [question] : [];
@@ -350,7 +354,11 @@ export function safeExamPayload(
         ? {
             ...question,
             options,
-            stimulus: { title: stimulus.title, body: stimulus.body },
+            stimulus: {
+              title: stimulus.title,
+              body: stimulus.body,
+              ...(stimulus.note ? { note: stimulus.note } : {}),
+            },
           }
         : { ...question, options };
     });
@@ -368,6 +376,8 @@ export function safeFrqPayload(
             id: question.id,
             stem: question.stem,
             difficulty: question.difficulty,
+            ...(question.frqType ? { frqType: question.frqType } : {}),
+            points: question.rubric.reduce((sum, item) => sum + item.points, 0),
           },
         ]
       : [];

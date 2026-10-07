@@ -15,6 +15,7 @@ export type FlagRow = {
   kind: string | null;
   keyed: string | null;
   options: Array<{ key: string; text: string }> | null;
+  frqLabel: string | null;
 };
 
 /**
@@ -63,7 +64,11 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-muted">
                     {flag.course} · {flag.topicId}
-                    {flag.kind ? ` · ${flag.kind}` : ''}
+                    {flag.frqLabel
+                      ? ` · ${flag.frqLabel}`
+                      : flag.kind
+                        ? ` · ${flag.kind}`
+                        : ''}
                   </p>
                   <p className="mt-1 leading-6">{flag.reason}</p>
                 </div>
@@ -116,11 +121,6 @@ export function FlagReview({ flags }: { flags: FlagRow[] }) {
                             </li>
                           ))}
                         </ul>
-                      )}
-                      {!flag.options && (
-                        <p className="mt-2 text-sm text-muted">
-                          Free response. The rubric is in the bank file.
-                        </p>
                       )}
                     </div>
                   )}

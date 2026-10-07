@@ -1,6 +1,10 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { aggregateAxeSummaries, type AxeSummary } from './src/lib/axe-summary';
+import {
+  aggregateAxeSummaries,
+  AxeSummaryListSchema,
+  type AxeSummary,
+} from './src/lib/axe-summary';
 
 export default async function globalTeardown() {
   const resultsDirectory = path.join(process.cwd(), 'test-results');
@@ -12,10 +16,10 @@ export default async function globalTeardown() {
     const projectDirectory = path.join(summariesDirectory, project);
     for (const filename of await readJsonFiles(projectDirectory)) {
       const source = path.join(projectDirectory, filename);
-      const summaries: unknown = JSON.parse(await readFile(source, 'utf8'));
-      if (!Array.isArray(summaries))
-        throw new Error(`Expected an array in ${source}.`);
-      groups.push(summaries as AxeSummary[]);
+      const summaries = AxeSummaryListSchema.parse(
+        JSON.parse(await readFile(source, 'utf8')),
+      );
+      groups.push(summaries);
     }
   }
 

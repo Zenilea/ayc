@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { renderFrqStem } from '@/components/PracticeItemShared';
+import { frqDisplayLabel } from '@/lib/frq-label';
 import type { RefObject } from 'react';
 
 export function MockExamFrqSection({
@@ -25,7 +26,7 @@ export function MockExamFrqSection({
   onConfirmSubmit,
   dialog,
 }: {
-  question: { id: string; stem: string };
+  question: { id: string; stem: string; frqType?: string; points: number };
   partLabel: string;
   hasNextPart: boolean;
   continueLabel: string;
@@ -68,6 +69,9 @@ export function MockExamFrqSection({
           {timeWarning}
         </p>
       )}
+      <p className="mb-2 text-sm text-muted">
+        {frqDisplayLabel(question.frqType, question.points)}
+      </p>
       <div
         role="heading"
         aria-level={2}

@@ -20,7 +20,7 @@ export type McqPracticeQuestion = Omit<
  */
 export function usableQuestions(
   questions: Question[],
-  stimuli: { id: string; title: string; body: string }[] = [],
+  stimuli: { id: string; title: string; body: string; note?: string }[] = [],
 ): PracticeQuestion[] {
   return questions.flatMap((question): PracticeQuestion[] => {
     const stimulus = stimuli.find((item) => item.id === question.stimulusId);
@@ -39,7 +39,14 @@ export function usableQuestions(
         },
       ];
     }
-    return [{ ...base, kind: 'frq' }];
+    return [
+      {
+        ...base,
+        kind: 'frq',
+        ...(question.frqType ? { frqType: question.frqType } : {}),
+        points: question.rubric.reduce((sum, item) => sum + item.points, 0),
+      },
+    ];
   });
 }
 

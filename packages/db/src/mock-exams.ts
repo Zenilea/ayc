@@ -8,6 +8,12 @@ export type MockExamWithPlan = Omit<
   'examPlan'
 > & { examPlan: NonNullable<import('./schema.js').MockExam['examPlan']> };
 
+export function mockFrqAnswerStatus(
+  answer: string,
+): 'submitted' | 'unanswered' {
+  return answer.trim() ? 'submitted' : 'unanswered';
+}
+
 /** Convert pre-0015 rows into the section plan they already represented. */
 export function parseMockExamPlan(
   exam: import('./schema.js').MockExam,

@@ -4,6 +4,36 @@ import {
   formatCriterionResult,
   formatPointScore,
 } from './frq-format';
+import { frqDisplayLabel } from './frq-label';
+import { mockFrqAnswerStatus } from '@ayc/db';
+
+describe('frqDisplayLabel', () => {
+  it('names typed exam formats and labels untyped practice by points', () => {
+    expect(frqDisplayLabel('mathematical-routines', 10)).toBe(
+      'Exam FRQ: Mathematical routines, 10 points',
+    );
+    expect(frqDisplayLabel(undefined, 5)).toBe(
+      'Short-answer practice, 5 points',
+    );
+    expect(frqDisplayLabel(undefined, 1)).toBe(
+      'Short-answer practice, 1 point',
+    );
+  });
+});
+
+describe('legacy mock FRQ grades', () => {
+  it('uses the saved answer when an older grade has no answer status field', () => {
+    const oldGrade = { status: 'graded', total: 0, max: 4 };
+    expect(oldGrade).not.toHaveProperty('answerStatus');
+    expect(
+      criterionFeedbackForAnswer(
+        mockFrqAnswerStatus(''),
+        'A generated feedback field should stay hidden.',
+      ),
+    ).toBeNull();
+    expect(mockFrqAnswerStatus('A saved response')).toBe('submitted');
+  });
+});
 
 describe('formatCriterionResult', () => {
   it.each([

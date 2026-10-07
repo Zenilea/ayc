@@ -380,6 +380,7 @@ export const StimulusSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+-s\d+$/),
   title: z.string().min(1),
   body: z.string().min(1),
+  note: z.string().trim().min(1).optional(),
 });
 export type Course = z.infer<typeof CourseSchema>;
 export type Exam = z.infer<typeof ExamSchema>;

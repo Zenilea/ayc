@@ -76,7 +76,8 @@ export async function cardQuestion(card: {
   topicId: string;
   questionId: string;
 }): Promise<
-  (Question & { stimulus?: { title: string; body: string } }) | null
+  | (Question & { stimulus?: { title: string; body: string; note?: string } })
+  | null
 > {
   const questions = await getQuestions(card.course, card.topicId);
   const question = questions.find((item) => item.id === card.questionId);
@@ -85,6 +86,13 @@ export async function cardQuestion(card: {
     (item) => item.id === question.stimulusId,
   );
   return stimulus
-    ? { ...question, stimulus: { title: stimulus.title, body: stimulus.body } }
+    ? {
+        ...question,
+        stimulus: {
+          title: stimulus.title,
+          body: stimulus.body,
+          ...(stimulus.note ? { note: stimulus.note } : {}),
+        },
+      }
     : question;
 }

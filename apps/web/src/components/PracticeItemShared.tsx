@@ -166,7 +166,7 @@ function mathRanges(stem: string): Array<[number, number]> {
 export function QuestionStimulus({
   stimulus,
 }: {
-  stimulus?: { title: string; body: string };
+  stimulus?: { title: string; body: string; note?: string };
 }) {
   if (!stimulus) return null;
   return (
@@ -176,6 +176,9 @@ export function QuestionStimulus({
     >
       <h3 className="mb-2 font-semibold">{stimulus.title}</h3>
       <TutorMarkdown text={stimulus.body} />
+      {stimulus.note && (
+        <p className="mt-2 text-xs leading-5 text-muted">{stimulus.note}</p>
+      )}
     </section>
   );
 }
