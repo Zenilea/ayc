@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because the improper integral is unbounded.",
-        "rationale": "Not quite: The integral of $x^{-2}$ from 1 to infinity equals 1, so it is finite."
+        "text": "The integral diverges, so the series diverges.",
+        "rationale": "Not quite: The integral of $x^{-2}$ from 1 to infinity is finite."
       },
       {
         "key": "B",
-        "text": "The series converges because $x^{-2}$ is positive, decreasing, and has a finite improper integral.",
-        "rationale": "Correct: The integrand meets the integral-test conditions, and its improper integral converges."
+        "text": "The integral converges, so the series converges.",
+        "rationale": "Correct: The function is positive, continuous, and decreasing, and $\\int_1^\\infty x^{-2}dx=1$ is finite."
       },
       {
         "key": "C",
-        "text": "The test is inconclusive because $x^{-2}$ is not decreasing.",
-        "rationale": "Not quite: For $x\\ge1$, $x^{-2}$ is positive and decreasing."
+        "text": "The integral test is inconclusive because the integral is improper.",
+        "rationale": "Not quite: The integral test is designed to use an improper integral."
       },
       {
         "key": "D",
-        "text": "The integral test applies, and the series has sum 1.",
-        "rationale": "Not quite: The integral equals 1, but the integral test does not identify the series sum."
+        "text": "The integral equals 1, so the series sum is 1.",
+        "rationale": "Not quite: The integral test gives convergence, but the integral value is not the series sum."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.4-q02",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For sum 1/n from n=1 to infinity, what does the integral test show?",
+    "stem": "What does the integral test conclude about $\\sum_{n=1}^\\infty 1/n$?",
     "options": [
       {
         "key": "A",
-        "text": "Inconclusive",
-        "rationale": "Not quite: Conditions hold and integral decides."
+        "text": "The integral test cannot decide this series’ convergence.",
+        "rationale": "Not quite: The associated function $1/x$ is positive, continuous, and decreasing, so the test applies."
       },
       {
         "key": "B",
-        "text": "Infinite sum",
-        "rationale": "Not quite: Divergence is not a finite sum."
+        "text": "The harmonic series converges to a finite sum.",
+        "rationale": "Not quite: Its related integral $\\int_1^\\infty1/x\\,dx$ diverges."
       },
       {
         "key": "C",
-        "text": "Diverges",
-        "rationale": "Correct: Associated integral of 1/x diverges."
+        "text": "The harmonic series diverges by the integral test.",
+        "rationale": "Correct: The integral $\\int_1^\\infty1/x\\,dx$ diverges, so the series diverges."
       },
       {
         "key": "D",
-        "text": "Converges",
-        "rationale": "Not quite: Logarithmic integral is unbounded."
+        "text": "The harmonic series converges because its terms approach zero.",
+        "rationale": "Not quite: A zero term limit is necessary but not sufficient for convergence."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.4-q03",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Can integral test apply directly to sum $(-1)^n/n^{2}$ using $f(x)=1/x^{2}?$?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^n/n^2$, can the integral test be applied directly to the series using $f(x)=1/x^2$?",
     "options": [
       {
         "key": "A",
-        "text": "No; $1/x^2$ is increasing.",
-        "rationale": "Not quite: It decreases for positive x."
+        "text": "Yes; taking absolute values preserves the same signed series.",
+        "rationale": "Not quite: Taking absolute values changes the terms; the original series alternates and is not positive."
       },
       {
         "key": "B",
-        "text": "No; the alternating terms are not positive.",
-        "rationale": "Correct: The integral test matches a positive function to positive terms; $(-1)^n/n^2$ changes sign."
+        "text": "No; the alternating terms are not all positive.",
+        "rationale": "Correct: The integral test requires positive terms, but $(-1)^n/n^2$ changes sign."
       },
       {
         "key": "C",
-        "text": "Yes, and the series diverges.",
-        "rationale": "Not quite: The positive integral converges."
+        "text": "Yes; the integral test shows that the series diverges.",
+        "rationale": "Not quite: The integral of $1/x^2$ converges, and the test does not apply directly to the alternating sequence."
       },
       {
         "key": "D",
-        "text": "Yes, and the series converges.",
-        "rationale": "Not quite: This does not establish the signed series result directly."
+        "text": "Yes; the integral test shows that the series converges.",
+        "rationale": "Not quite: The positive comparison integral converges, but the integral test requires positive terms in the series."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.4-q06",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Which combination of properties is sufficient to apply the integral test to $\\sum f(n)$?",
+    "stem": "A researcher wants to use the integral test for accumulated samples $\\sum_{n=1}^\\infty f(n)$. Which set of conditions on $f$ is sufficient for the test?",
     "options": [
       {
         "key": "A",
-        "text": "The function is positive and continuous, but it need not decrease.",
+        "text": "$f$ is positive and continuous, with no monotonicity condition.",
         "rationale": "Not quite: Without eventual decrease, the integral test hypotheses are incomplete."
       },
       {
         "key": "B",
-        "text": "The function is continuous and eventually decreasing, but it may be negative.",
-        "rationale": "Not quite: The terms must be positive; continuity and decrease do not replace that condition."
+        "text": "$f$ is continuous and eventually decreasing, but may take negative values.",
+        "rationale": "Not quite: The sampled terms must be positive; continuity and decrease do not replace positivity."
       },
       {
         "key": "C",
-        "text": "The function is positive and eventually decreasing, but it need not be continuous.",
-        "rationale": "Not quite: The function must also be continuous on the interval used for the integral test."
+        "text": "$f$ is positive and eventually decreasing, but may be discontinuous.",
+        "rationale": "Not quite: Continuity is also required on the interval where the improper integral is evaluated."
       },
       {
         "key": "D",
-        "text": "The function is positive, continuous, and decreasing for all sufficiently large x.",
-        "rationale": "Correct: Positivity, continuity, and eventual decrease let the improper integral test the positive series."
+        "text": "$f$ is positive, continuous, and decreasing for all sufficiently large $x$.",
+        "rationale": "Correct: These conditions allow the improper integral to test convergence of the positive sampled series."
       }
     ],
     "answer": "D",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$1-1/\\sqrt{b}$",
-        "rationale": "Not quite: This omits the factor 2 in an antiderivative of $x^{-1/2}$."
+        "rationale": "Not quite: Omitting the factor 2 in the antiderivative would give $\\sqrt b-1$, not $1-1/\\sqrt b$."
       }
     ],
     "answer": "C",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-10.4-q09",
     "topicId": "10.4",
     "kind": "frq",
-    "stem": "(a) Use integral test to decide sum $1/n^{2}.$ (b) Evaluate associated improper integral. (c) Explain why its value is not the series sum.",
+    "stem": "A cumulative model has increments $1/n^2$ after step $n$, for $n\\ge1$. (a) Use the integral test to decide whether the total increment is finite. (b) Evaluate the corresponding improper integral. (c) Explain why that integral value need not equal the series sum.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies f(x)=x^−2 as positive, continuous, and decreasing.",
+        "criterion": "(a) Identifies $f(x)=x^{-2}$ as positive, continuous, and decreasing for $x\\ge1$.",
         "scoringNotes": {
           "acceptable": [
-            "$x^{-2}$ stays positive, continuous, and decreasing for $x\\ge1$."
+            "For every $x\\ge1$, $x^{-2}>0$ and its derivative $-2x^{-3}$ is negative."
           ],
           "unacceptable": [
-            "$x^{-2}$ increases for $x\\ge1$."
+            "The function $x^{-2}$ increases for $x\\ge1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Concludes the series converges.",
+        "criterion": "(a) Concludes the series converges by the integral test.",
         "scoringNotes": {
           "acceptable": [
-            "The finite improper integral establishes convergence of $\\sum1/n^2$."
+            "The improper integral is finite, so the sum of the positive increments converges."
           ],
           "unacceptable": [
-            "The series has unbounded partial sums."
+            "A finite integral means the series has unbounded partial sums."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes integral from 1 to infinity as 1.",
+        "criterion": "(b) Evaluates $\\int_1^\\infty x^{-2}dx=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The integral is $\\int_1^b x^{-2}dx=1-1/b\\to1$."
+            "An antiderivative is $-1/x$, which gives limit 1."
           ],
           "unacceptable": [
-            "Using $-1/x$ as the antiderivative gives 2 at the infinite endpoint."
+            "Evaluating the upper endpoint as a finite 1 gives 0."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains the test compares convergence and does not equate values.",
+        "criterion": "(c) Distinguishes the integral’s value from the series sum.",
         "scoringNotes": {
           "acceptable": [
-            "The integral test transfers convergence behavior; it does not assert equal sums."
+            "The integral test compares convergence behavior; it does not set the integral equal to the discrete total."
           ],
           "unacceptable": [
-            "The improper integral and the series have equal totals."
+            "The integral and series must have identical totals."
           ]
         }
       }
@@ -317,17 +317,17 @@
     "id": "calculus-bc-10.4-q10",
     "topicId": "10.4",
     "kind": "frq",
-    "stem": "(a) Apply integral test to sum 1/(n ln n) starting at n=2. (b) Evaluate improper integral behavior. (c) State conclusion and conditions.",
+    "stem": "For $\\sum_{n=2}^{\\infty}\\frac{1}{n\\ln n}$, (a) identify the related function and check the integral-test conditions. (b) Evaluate the improper integral’s behavior. (c) State what this implies for the series.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Identifies positive continuous decreasing f(x)=1/(x ln x) for x>1.",
         "scoringNotes": {
           "acceptable": [
-            "$1/(x\\ln x)>0$ for $x>1$, and its denominator increases there."
+            "For $x>1$, the denominator is positive and increasing, so the reciprocal function decreases continuously."
           ],
           "unacceptable": [
-            "The integrand is negative on the stated interval."
+            "On the stated range the reciprocal function is negative."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(b) Uses antiderivative ln(ln x) and shows divergence.",
         "scoringNotes": {
           "acceptable": [
-            "$\\int_2^b dx/(x\\ln x)=\\ln(\\ln b)-\\ln(\\ln2)\\to\\infty$."
+            "Evaluating the antiderivative gives $\\ln(\\ln b)-\\ln(\\ln2)$, which grows without bound as $b$ increases."
           ],
           "unacceptable": [
             "The improper integral converges to 0."
@@ -352,18 +352,6 @@
           ],
           "unacceptable": [
             "A positive integrand means its infinite integral converges."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Connects conclusion to matching convergence behavior.",
-        "scoringNotes": {
-          "acceptable": [
-            "The test pairs convergence or divergence, without equating numerical values."
-          ],
-          "unacceptable": [
-            "The series sum equals the improper integral."
           ]
         }
       }

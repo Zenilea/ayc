@@ -7,12 +7,12 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum x^n/(n+1)$.",
+        "text": "$\\sum_{n=0}^\\infty x^n/(n+1)$.",
         "rationale": "Not quite: That series comes from integrating the geometric series, not differentiating."
       },
       {
         "key": "B",
-        "text": "$\\sum n x^n$.",
+        "text": "$\\sum_{n=0}^\\infty n x^n$.",
         "rationale": "Not quite: Reindexing the derivative shifts coefficient $n$ to $n+1$ at power $x^n$."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^n(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n(n+1)x^n$.",
         "rationale": "Not quite: Alternating signs correspond to differentiating $1/(1+x)$ instead."
       }
     ],
@@ -103,7 +103,7 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^{2n+2}/(2n+2)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+2}/(2n+2)!$.",
         "rationale": "Not quite: This integrates or raises powers instead of differentiating."
       },
       {
@@ -113,12 +113,12 @@
       },
       {
         "key": "C",
-        "text": "$\\sum(-1)^n x^{2n}/(2n+1)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n+1)!$.",
         "rationale": "Not quite: Differentiating the power also multiplies the coefficient by $2n+1$."
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^{n+1}x^{2n}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^{n+1}x^{2n}/(2n)!$.",
         "rationale": "Not quite: Differentiation preserves the signs; it does not introduce an extra negative factor."
       }
     ],
@@ -135,17 +135,17 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
         "rationale": "Not quite: That follows from differentiation, not integration."
       },
       {
         "key": "B",
-        "text": "$\\sum x^n$.",
+        "text": "$\\sum_{n=0}^\\infty x^n$.",
         "rationale": "Not quite: This leaves the geometric series unchanged rather than integrating."
       },
       {
         "key": "C",
-        "text": "$-\\sum x^{n+1}/(n+1)$.",
+        "text": "$-\\sum_{n=0}^\\infty x^{n+1}/(n+1)$.",
         "rationale": "Not quite: The integral from 0 to $x$ is $-\\ln(1-x)$ with positive power-series coefficients."
       },
       {
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.15-q06",
     "topicId": "10.15",
     "kind": "mcq",
-    "stem": "Replace $x$ by $x^2$ in $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}x^n/n$. What series represents $\\ln(1+x^2)$?",
+    "stem": "The expansion of $\\ln(1+u)$ converges when $|u|<1$. After setting $u=x^2$, for which real inputs does the resulting series converge?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{n=1}^\\infty(-1)^{n+1}x^{2n}/n$",
-        "rationale": "Correct: Substitution changes each power to $(x^2)^n=x^{2n}$ and leaves the coefficient and sign pattern intact."
+        "text": "$|x|<1$",
+        "rationale": "Correct: The condition $|x^2|<1$ is equivalent to $|x|<1$."
       },
       {
         "key": "B",
-        "text": "$\\sum_{n=1}^\\infty(-1)^{n+1}x^n/n$",
-        "rationale": "Not quite: Keeping powers $x^n$ leaves the series for $\\ln(1+x)$, not the $x^{2n}$ series for $\\ln(1+x^2)$."
+        "text": "$|x|<2$",
+        "rationale": "Not quite: Substituting $u=x^2$ gives $|x^2|<1$, not $|x|<2$."
       },
       {
         "key": "C",
-        "text": "$\\sum_{n=1}^\\infty x^{2n}/(2n)$",
-        "rationale": "Not quite: The denominator remains $n$; substitution does not change it to $2n$."
+        "text": "$x>0$",
+        "rationale": "Not quite: The convergence condition depends on the magnitude of $x$, and negative inputs with $|x|<1$ also work."
       },
       {
         "key": "D",
-        "text": "$\\sum_{n=1}^\\infty(-1)^n x^{2n}/n$",
-        "rationale": "Not quite: The original sign $(-1)^{n+1}$ is preserved."
+        "text": "All real $x$",
+        "rationale": "Not quite: The geometric-power expansion does not converge when $|x^2|\\ge1$."
       }
     ],
     "answer": "A",
@@ -199,18 +199,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^n/(n+1)$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^n/(n+1)$.",
         "rationale": "Not quite: This is associated with integration and also does not match the squared denominator."
       },
       {
         "key": "B",
-        "text": "$\\sum(n+1)x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(n+1)x^n$.",
         "rationale": "Not quite: This drops the alternating factor from the original geometric series."
       },
       {
         "key": "C",
-        "text": "$\\sum(-1)^{n+1}(n+1)x^n$.",
-        "rationale": "Not quite: The negative from solving for $1/(1+x)^2$ cancels the derivative sign shift; the coefficients start positive."
+        "text": "$\\sum_{n=0}^\\infty(-1)^{n+1}(n+1)x^n$.",
+        "rationale": "Not quite: Differentiating the series for $1/(1+x)$ gives $-1/(1+x)^2$; solving for $1/(1+x)^2$ requires multiplying the differentiated series by $-1$."
       },
       {
         "key": "D",
@@ -231,12 +231,12 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum(-1)^n x^{2n+1}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+1}/(2n)!$.",
         "rationale": "Not quite: This multiplies by $x$ but fails to substitute $x^2$ into cosine."
       },
       {
         "key": "B",
-        "text": "$\\sum(-1)^n x^{4n}/(2n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{4n}/(2n)!$.",
         "rationale": "Not quite: Omitting the outside $x$ leaves $\\cos(x^2)=\\sum(-1)^n x^{4n}/(2n)!$."
       },
       {
@@ -246,7 +246,7 @@
       },
       {
         "key": "D",
-        "text": "$\\sum(-1)^n x^{4n+1}/(4n)!$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{4n+1}/(4n)!$.",
         "rationale": "Not quite: The factorial denominator stays $(2n)!$ under substitution; only the power changes."
       }
     ],
@@ -302,7 +302,7 @@
         "criterion": "(c) Verifies that the derivative of the represented function is $1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "For $F(x)=-\\ln(1-x)$, $F\\prime(x)=1/(1-x)$, matching the integrand."
+            "For $F(x)=-\\ln(1-x)$, $F'(x)=1/(1-x)$, matching the integrand."
           ],
           "unacceptable": [
             "The derivative of $F(x)=-\\ln(1-x)$ is $-1/(1-x)$."
@@ -345,25 +345,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies the function as $\\arctan x$.",
+        "criterion": "(c) Shows that both endpoint series converge by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "The antiderivative is zero at zero and its derivative is $1/(1+x^2)$, so it is $\\arctan x$."
+            "At $x=1$ the terms are alternating odd reciprocals; at $x=-1$ their signs reverse, so both converge."
           ],
           "unacceptable": [
-            "The function with derivative $1/(1+x^2)$ is $\\ln(1+x^2)$."
+            "At $x=1$, the terms form the positive harmonic series."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Checks the endpoints $x=-1$ and $x=1$ and reports the interval $[-1,1]$.",
+        "criterion": "(c) Reports the full interval $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "At either endpoint the resulting terms alternate like $1/(2n+1)$, so both converge."
+            "Since both endpoints converge, the interval is $[-1,1]$."
           ],
           "unacceptable": [
-            "At $x=1$ the terms make the divergent harmonic series."
+            "Only the open interval $(-1,1)$ converges."
           ]
         }
       }
@@ -394,10 +394,10 @@
         "criterion": "(b) Gives $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
-            "The terms through degree seven are $x-x^3/3+x^5/5-x^7/7$."
+            "The first four nonzero terms alternate, with magnitudes decreasing at $x=1/2$."
           ],
           "unacceptable": [
-            "The cubic coefficient in $\\ln(1-x)$ is positive."
+            "At $x=1/2$, each later term is larger than the preceding term."
           ]
         }
       },
@@ -442,10 +442,10 @@
         "criterion": "(d) Gives the error bound $1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "The four-term approximation has error at most $1/4608$."
+            "The next omitted term has magnitude $(1/2)^9/9=1/4608$."
           ],
           "unacceptable": [
-            "The corrected approximation is $x-x^3/3+x^5/5-x^7/7+1/4608$ at $x=1/2$."
+            "The next term is obtained by using exponent 8 and denominator 8."
           ]
         }
       }

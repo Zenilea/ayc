@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.1-q01",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=4-1/n.$ If it converges, what is its sum?",
+    "stem": "An account has balance $s_n=4-1/n$ after its $n$th adjustment. What balance does it approach as more adjustments are made?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.1-q02",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=(-1)^n.$ Does it converge?",
+    "stem": "A sequence of partial sums is $s_n=(-1)^n$. Do the partial sums approach a limit as n increases?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.1-q03",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are s_n=2+3/n. What is the sum if it converges?",
+    "stem": "A running total is recorded as $s_n=2+3/n$ after $n$ readings. What value does the total approach as more readings are added?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.1-q04",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "For $a_n=1/2^n$ with n starting at 1, what is the sum of the infinite series?",
+    "stem": "A process contributes $a_n=2^{-n}$ units in its $n$th cycle, starting at $n=1$. The first $N$ cycles contribute $S_N=1-2^{-N}$. What total contribution do the cycles approach?",
     "options": [
       {
         "key": "A",
-        "text": "2",
-        "rationale": "Not quite: Starts the series at n=0 instead."
+        "text": "$2$ units",
+        "rationale": "Not quite: Starting at $n=0$ would add an extra unit; the stated process begins at $n=1$."
       },
       {
         "key": "B",
-        "text": "1/2",
-        "rationale": "Not quite: Reporting first term only gives 1/2."
+        "text": "$1/2$ unit",
+        "rationale": "Not quite: This is only the first cycle contribution, not the limit of all partial sums."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Correct: The geometric partial sums approach 1."
+        "text": "$1$ unit",
+        "rationale": "Correct: Since $2^{-N}\\to0$, the partial sums $1-2^{-N}$ approach 1 unit."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: Assuming every infinite sum of positive terms diverges gives Diverges."
+        "text": "The total is unbounded.",
+        "rationale": "Not quite: The increments are geometric and the given partial sums approach 1."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.1-q05",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "For a_n=1/[n(n+1)], n starts at 1. What limit do partial sums approach?",
+    "stem": "For $a_n=\\frac{1}{n(n+1)}$ with $n$ starting at 1, what value do the partial sums approach?",
     "options": [
       {
         "key": "A",
-        "text": "1/2",
-        "rationale": "Not quite: Reporting first partial sum gives 1/2."
+        "text": "$\\frac12$",
+        "rationale": "Not quite: This is the first partial sum $a_1$, not the limit of all partial sums."
       },
       {
         "key": "B",
-        "text": "Diverges",
-        "rationale": "Not quite: Missing the telescoping cancellation gives the answer Diverges."
+        "text": "The partial sums are unbounded.",
+        "rationale": "Not quite: Writing $a_n=1/n-1/(n+1)$ shows cancellation leaves a bounded sequence."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: Using term limit rather than sum gives 0."
+        "text": "$0$",
+        "rationale": "Not quite: The terms tend to zero, but the sum of the terms has a different limit."
       },
       {
         "key": "D",
-        "text": "1",
-        "rationale": "Correct: Terms telescope to $s_N=1-1/(N+1),$ tending to 1."
+        "text": "$1$",
+        "rationale": "Correct: The telescoping sum is $S_N=1-1/(N+1)$, which approaches 1."
       }
     ],
     "answer": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.1-q06",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A series has partial sums $s_n=5-2^{-n}$. What is the sum of the series?",
+    "stem": "A settling sensor reports cumulative readings $s_n=5-2^{-n}$ after cycle $n$. What value does the reading approach as more cycles pass?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The correction $2^{-n}$ vanishes, so the partial sums approach 5 rather than 0."
+        "text": "$0$",
+        "rationale": "Not quite: The correction $2^{-n}$ shrinks, but the constant part of each cumulative reading remains 5."
       },
       {
         "key": "B",
         "text": "$9/2$",
-        "rationale": "Not quite: The first partial sum is $s_1=5-2^{-1}=9/2$, not the limiting sum 5."
+        "rationale": "Not quite: This is the reading after the first cycle, $s_1=5-1/2$, rather than the long-run limit."
       },
       {
         "key": "C",
-        "text": "Diverges",
-        "rationale": "Not quite: Treating changing partial sums as proof of divergence gives Diverges."
+        "text": "The reading has no limit.",
+        "rationale": "Not quite: The correction decreases to zero, so the readings approach a finite value."
       },
       {
         "key": "D",
-        "text": "5",
-        "rationale": "Correct: The decaying correction tends to zero."
+        "text": "$5$",
+        "rationale": "Correct: Since $2^{-n}\\to0$, the cumulative reading approaches 5."
       }
     ],
     "answer": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.1-q07",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "Partial sums are $s_n=3+(-1)^n/n.$ What is the series sum?",
+    "stem": "For $s_n=3+(-1)^n/n$, what value do the partial sums approach as $n$ increases?",
     "options": [
       {
         "key": "A",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series sums to 0.",
-        "rationale": "Not quite: The partial sums approach 1, so their limit is not 0."
+        "text": "The partial sums approach $0$.",
+        "rationale": "Not quite: $n/(n+1)=1-1/(n+1)$ approaches 1, not 0."
       },
       {
         "key": "B",
-        "text": "The partial sums alternate between values.",
-        "rationale": "Not quite: $n/(n+1)$ increases toward 1 without oscillating."
+        "text": "The partial sums oscillate without a limit.",
+        "rationale": "Not quite: Each term $n/(n+1)$ is larger than the previous one and approaches 1."
       },
       {
         "key": "C",
-        "text": "The series has sum 1.",
-        "rationale": "Correct: The partial sums $s_n=n/(n+1)$ approach 1."
+        "text": "The partial sums approach $1$.",
+        "rationale": "Correct: Rewriting $s_n=1-1/(n+1)$ shows the limit is 1."
       },
       {
         "key": "D",
-        "text": "The series diverges because each partial sum is less than 1.",
-        "rationale": "Not quite: Partial sums may all stay below their limit; here they approach 1."
+        "text": "The partial sums grow without bound.",
+        "rationale": "Not quite: They increase but remain below 1 and approach that finite limit."
       }
     ],
     "answer": "C",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-10.1-q09",
     "topicId": "10.1",
     "kind": "frq",
-    "stem": "(a) A series has partial sums $s_n=6-2/(n+1).$ Decide convergence and find its sum. (b) Find s_1 and s_2. (c) Explain why these finite values need not equal the sum.",
+    "stem": "A running total after cycle $n$ is modeled by $s_n=6-2/(n+1)$. (a) Determine whether the total approaches a finite value, and give that value. (b) Find the readings after cycles 1 and 2. (c) Explain why neither early reading must equal the long-run total.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Takes the limit of the partial-sum formula.",
         "scoringNotes": {
           "acceptable": [
-            "$s_n=6-2/(n+1)\\to6$, so the series has sum 6."
+            "As $n$ increases, $2/(n+1)$ tends to zero, so the readings approach 6."
           ],
           "unacceptable": [
-            "$s_n\\to4$ after dropping the vanishing fraction."
+            "$2/(n+1)$ tends to 2, so the long-run reading is 4."
           ]
         }
       },
@@ -317,7 +317,7 @@
     "id": "calculus-bc-10.1-q10",
     "topicId": "10.1",
     "kind": "frq",
-    "stem": "(a) Let a_n=1/[n(n+1)] for $n\\ge1.$ Find s_N. (b) Decide convergence and sum. (c) State what partial sums approach. The index n ranges over positive integers in the displayed sequence.",
+    "stem": "For $a_n=\\frac{1}{n(n+1)}$ with $n\\ge1$, (a) find the partial sum $s_{N}$. (b) Determine whether the series converges and give its sum. (c) For $N=4$, how far is $s_{4}$ below the limiting sum?",
     "rubric": [
       {
         "points": 1,
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(a) Derives s_N=1−1/(N+1).",
+        "criterion": "(a) Derives $s_{N}=1-1/(N+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The partial fractions telescope, so $s_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)$."
+            "The partial fractions telescope, leaving $s_{N}=1-1/(N+1)$."
           ],
           "unacceptable": [
-            "The series converges to $s_N=1-1/(N+2)$."
+            "$s_N=1-1/(N+2)$ after the final uncanceled term."
           ]
         }
       },
@@ -357,13 +357,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States the partial sums approach 1.",
+        "criterion": "(c) Finds the gap between the sum and $s_{4}$ as $1/5$.",
         "scoringNotes": {
           "acceptable": [
-            "As $N$ grows, the uncanceled remainder $1/(N+1)$ shrinks to zero."
+            "Since $s_{4}=4/5$ and the sum is 1, the gap is $1/5$."
           ],
           "unacceptable": [
-            "The partial sums approach $1/2$."
+            "$s_4=5/6$, so the gap is $1/6$."
           ]
         }
       }

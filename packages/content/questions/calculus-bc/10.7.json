@@ -17,13 +17,13 @@
       },
       {
         "key": "C",
-        "text": "The alternating signs guarantee convergence.",
-        "rationale": "Not quite: Alternation alone is insufficient; decreasing magnitudes tending to zero are required."
+        "text": "The signed series diverges because its absolute-value series diverges.",
+        "rationale": "Not quite: Divergence of the absolute-value series does not rule out conditional convergence."
       },
       {
         "key": "D",
-        "text": "Yes; the magnitudes decrease to 0.",
-        "rationale": "Correct: Here $b_n=1/n$ decreases and $b_n\\to0$, so the alternating series test applies."
+        "text": "The alternating-series test shows convergence.",
+        "rationale": "Correct: The magnitudes $1/n$ decrease to zero, so the alternating-series test applies."
       }
     ],
     "answer": "D",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$|a_n|\\downarrow0$; converges",
-        "rationale": "Not quite: The magnitudes do not tend to zero, violating a necessary condition."
+        "text": "The magnitudes decrease to zero, so the alternating series converges.",
+        "rationale": "Not quite: The magnitudes $n/(n+1)$ increase toward 1 rather than tending to zero."
       },
       {
         "key": "B",
-        "text": "$|a_n|/(1/n^2)\\to\\infty$; absolutely converges",
-        "rationale": "Not quite: The magnitudes approach 1, so they cannot be bounded by a vanishing p-series tail."
+        "text": "The series converges absolutely by comparison with $1/n^2$.",
+        "rationale": "Not quite: The term magnitudes approach 1, so they cannot be bounded by the vanishing terms $1/n^2$."
       },
       {
         "key": "C",
-        "text": "$|a_n|\\to1$; diverges",
-        "rationale": "Correct: The magnitude $n/(n+1)\\to1$, so the nth-term test proves divergence."
+        "text": "The term magnitudes approach 1, so the series diverges.",
+        "rationale": "Correct: Since $n/(n+1)\\to1$, the terms do not approach zero and the nth-term test proves divergence."
       },
       {
         "key": "D",
-        "text": "$|a_n|\\to1$; converges",
-        "rationale": "Not quite: A nonzero magnitude limit rules out convergence of the original terms, regardless of alternating signs."
+        "text": "The series converges because its signs alternate.",
+        "rationale": "Not quite: Alternating signs do not ensure convergence when the term magnitudes fail to approach zero."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.7-q03",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "A series has terms $a_n=(-1)^{n-1}/(n+2)$. Which fact is sufficient for the alternating series test?",
+    "stem": "For $a_n=(-1)^{n-1}/(n+2)$, which condition lets the alternating-series test establish convergence?",
     "options": [
       {
         "key": "A",
@@ -76,8 +76,8 @@
       },
       {
         "key": "B",
-        "text": "The terms alternate, so the test applies without another condition.",
-        "rationale": "Not quite: Alternation alone is not sufficient; decreasing magnitudes tending to zero are needed."
+        "text": "The terms alternate and their magnitudes decrease to zero.",
+        "rationale": "Not quite: Alternation alone is not enough; the magnitudes must also decrease to zero."
       },
       {
         "key": "C",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "The magnitudes approach 2.",
-        "rationale": "Not quite: In fact $1/(n+2)\\to0$; confusing the denominator limit with the term limit is the error."
+        "text": "The magnitudes approach zero but increase before doing so.",
+        "rationale": "Not quite: The magnitudes $1/(n+2)$ decrease at every step."
       }
     ],
     "answer": "C",
@@ -108,7 +108,7 @@
       },
       {
         "key": "B",
-        "text": "It converges by the alternating series test.",
+        "text": "The alternating-series test guarantees convergence of the signed series.",
         "rationale": "Correct: The magnitudes $1/\\sqrt n$ decrease to zero."
       },
       {
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "The test fails because $1/\\sqrt n$ is not decreasing.",
-        "rationale": "Not quite: It is decreasing for positive integers $n$."
+        "text": "The absolute-value series converges because $1/\\sqrt n$ decreases.",
+        "rationale": "Not quite: Decreasing terms are not enough for absolute convergence; the p-series with $p=1/2$ diverges."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.7-q05",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "What does the nth-term test show for $\\sum_{n=1}^\\infty (-1)^n(n+1)/(2n+1)$?",
+    "stem": "A signed adjustment is modeled by $a_n=(-1)^n(n+1)/(2n+1)$ at step $n$. What does the long-run term behavior show about the sum?",
     "options": [
       {
         "key": "A",
-        "text": "The series converges because the signs alternate.",
-        "rationale": "Not quite: The alternating-series test also requires term magnitudes to approach zero; these magnitudes tend to 1/2."
+        "text": "The series converges because its signs alternate.",
+        "rationale": "Not quite: Alternation does not ensure convergence when magnitudes do not approach zero."
       },
       {
         "key": "B",
-        "text": "The series diverges by the nth-term test.",
-        "rationale": "Correct: The term magnitude tends to $1/2$, not 0, so the series diverges."
+        "text": "The series diverges because its terms do not approach zero.",
+        "rationale": "Correct: The magnitudes approach $1/2$, so the terms fail the necessary zero-limit condition."
       },
       {
         "key": "C",
-        "text": "The series converges conditionally by the alternating series test.",
-        "rationale": "Not quite: The required zero limit of the magnitudes fails."
+        "text": "The series converges conditionally because magnitudes decrease.",
+        "rationale": "Not quite: The magnitudes approach $1/2$ rather than zero, so alternating-series convergence does not apply."
       },
       {
         "key": "D",
-        "text": "The series converges absolutely by comparison with $1/n$.",
-        "rationale": "Not quite: Its magnitudes approach $1/2$, so they are not comparable to a vanishing harmonic term."
+        "text": "The series converges absolutely because magnitudes are bounded.",
+        "rationale": "Not quite: Bounded terms need not have a finite sum; here the terms do not tend to zero."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.7-q06",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "Let $a_n=(-1)^{n-1}(n+1)/(n^2+4)$. Which justification correctly handles $\\sum a_n$?",
+    "stem": "Let $b_n=\\frac{n+1}{n^2+4}$ and $a_n=(-1)^{n-1}b_n$. Which statement correctly classifies $\\sum a_n$?",
     "options": [
       {
         "key": "A",
-        "text": "$b_n\\downarrow0$; converges",
-        "rationale": "Correct: The magnitudes behave like $1/n$, tend to 0, and are decreasing for all sufficiently large $n$; finitely many initial terms do not affect convergence."
+        "text": "The series converges by the alternating-series test; $b_n$ decreases eventually to 0.",
+        "rationale": "Correct: $b_n$ is asymptotic to $1/n$, tends to 0, and decreases for all sufficiently large $n$."
       },
       {
         "key": "B",
-        "text": "$\\sum |a_n|$ diverges; $\\sum a_n$ diverges",
-        "rationale": "Not quite: The absolute series behaves like the harmonic series, but the alternating original series converges conditionally."
+        "text": "The series diverges because its absolute-value series diverges.",
+        "rationale": "Not quite: The absolute series behaves like the harmonic series, but the alternating series can still converge conditionally."
       },
       {
         "key": "C",
-        "text": "$b_n\\to1$; diverges",
-        "rationale": "Not quite: $(n+1)/(n^2+4)$ tends to 0; the alternating series test applies after checking eventual decrease."
+        "text": "The series diverges because $b_n$ approaches 1.",
+        "rationale": "Not quite: $b_n=(n+1)/(n^2+4)$ approaches 0, not 1."
       },
       {
         "key": "D",
-        "text": "$a_n\\to1$; diverges",
-        "rationale": "Not quite: The signed terms tend to 0, as their magnitudes are asymptotic to $1/n$."
+        "text": "The series diverges because the signed terms approach 1.",
+        "rationale": "Not quite: The signed terms have magnitude asymptotic to $1/n$ and approach 0."
       }
     ],
     "answer": "A",
@@ -199,26 +199,26 @@
     "options": [
       {
         "key": "A",
-        "text": "They fail because the terms do not alternate.",
-        "rationale": "Not quite: The factor $(-1)^{n-1}$ alternates signs."
+        "text": "The terms alternate in sign, and their magnitudes decrease to zero.",
+        "rationale": "Not quite: Both conditions hold for the stated series."
       },
       {
         "key": "B",
-        "text": "They fail because the magnitudes tend to 3.",
-        "rationale": "Not quite: The reciprocal magnitudes tend to 0; 3 is the denominator coefficient."
+        "text": "The magnitudes approach zero, but they do not decrease.",
+        "rationale": "Not quite: The magnitudes $1/(3n+1)$ decrease as $n$ increases."
       },
       {
         "key": "C",
-        "text": "The alternating-series conditions follow from the signs.",
-        "rationale": "Not quite: The conclusion is right, but this reason omits the necessary magnitude conditions."
+        "text": "The alternating-series test applies because the magnitudes decrease to zero.",
+        "rationale": "Correct: The signs alternate, and $1/(3n+1)$ decreases to zero."
       },
       {
         "key": "D",
-        "text": "They hold: the magnitudes decrease to 0.",
-        "rationale": "Correct: The denominator grows, so $1/(3n+1)$ decreases and tends to 0."
+        "text": "They hold, so the series converges absolutely.",
+        "rationale": "Not quite: The conditions imply convergence, but not absolute convergence; the absolute values compare to the harmonic series."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges by the alternating series test because its magnitudes decrease to 0.",
-        "rationale": "Correct: The magnitude $n/(n^2+1)$ tends to 0 and decreases for $n\\ge1$ (its continuous derivative is negative for $n>1$)."
+        "text": "It converges conditionally by the alternating-series test.",
+        "rationale": "Correct: The magnitudes $n/(n^2+1)$ decrease to zero, while their absolute-value series behaves like the harmonic series."
       },
       {
         "key": "B",
-        "text": "It diverges because the terms are positive.",
-        "rationale": "Not quite: The terms alternate, so they are not all positive."
+        "text": "It diverges because its absolute-value series diverges.",
+        "rationale": "Not quite: Divergence of the absolute-value series does not rule out conditional convergence."
       },
       {
         "key": "C",
-        "text": "It converges absolutely since the alternating series test applies.",
-        "rationale": "Not quite: The test proves ordinary convergence only; absolute convergence is a separate question."
+        "text": "It converges absolutely because its terms alternate.",
+        "rationale": "Not quite: Alternation can give conditional convergence, but the absolute-value series must also converge for absolute convergence."
       },
       {
         "key": "D",
-        "text": "It diverges because $n/(n^2+1)\\to1$.",
-        "rationale": "Not quite: The quotient is asymptotic to $1/n$, so it tends to 0."
+        "text": "It diverges because its terms do not approach zero.",
+        "rationale": "Not quite: The term magnitude $n/(n^2+1)$ approaches zero."
       }
     ],
     "answer": "A",
@@ -317,53 +317,53 @@
     "id": "calculus-bc-10.7-q10",
     "topicId": "10.7",
     "kind": "frq",
-    "stem": "For $T=\\sum_{n=1}^\\infty (-1)^n n/(n+1)$, (a) find the limit of the term magnitudes. (b) Decide whether the alternating series test can establish convergence. (c) Classify the series with a necessary-term argument.",
+    "stem": "A detector alternates its signed correction by $a_n=(-1)^n n/(n+1)$ on step $n$. (a) Find the magnitude of the $n$th correction. (b) Can the alternating-series test establish convergence? Explain. (c) Decide whether the total correction converges using the term-limit test.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies magnitude $b_n=n/(n+1)$.",
+        "criterion": "(a) Gives magnitude $n/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Removing the sign gives $|(-1)^nn/(n+1)|=n/(n+1)$."
+            "Taking absolute value removes $(-1)^n$, leaving $n/(n+1)$."
           ],
           "unacceptable": [
-            "$b_n=(-1)^n/(n+1)$ is the term magnitude."
+            "The magnitude retains the alternating sign."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Computes $\\lim b_n=1$.",
+        "criterion": "(a) Finds its limit is 1.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing numerator and denominator by $n$ gives $n/(n+1)=1/(1+1/n)\\to1$."
+            "Dividing top and bottom by $n$ gives limit 1."
           ],
           "unacceptable": [
-            "The limit is 0 because the numerator and denominator differ by 1."
+            "The limit is zero because the difference of numerator and denominator is 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Explains the alternating series test requires magnitudes tending to zero and so does not apply.",
+        "criterion": "(b) Explains the alternating-series test requires magnitudes tending to zero and cannot establish convergence here.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating test requires magnitudes tending to zero; here they tend to 1."
+            "The correction magnitudes approach 1, not zero, so the alternating-series test conditions fail."
           ],
           "unacceptable": [
-            "Alternation alone guarantees convergence, even without a zero limit."
+            "Alternating signs alone ensure convergence."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the term magnitudes approach $1$, so the terms fail the necessary condition of tending to zero, and therefore the series diverges.",
+        "criterion": "(c) Concludes divergence because the terms fail to approach zero.",
         "scoringNotes": {
           "acceptable": [
-            "The terms do not approach zero, so the necessary-term test proves divergence."
+            "The signed terms have magnitude approaching 1, so they do not tend to zero and the series diverges."
           ],
           "unacceptable": [
-            "Alternating signs cancel, so the series converges despite terms of magnitude near 1."
+            "Positive and negative terms cancel exactly."
           ]
         }
       }

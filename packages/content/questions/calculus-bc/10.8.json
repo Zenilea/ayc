@@ -3,30 +3,30 @@
     "id": "calculus-bc-10.8-q01",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does $\\sum_{n=1}^\\infty 3^n/n!$ have a finite sum?",
+    "stem": "The ratio test for a series gives $L=3$. What does the test conclude?",
     "options": [
       {
         "key": "A",
-        "text": "$L=3$; diverges",
-        "rationale": "Not quite: This drops the factor $1/(n+1)$ from $a_{n+1}/a_n=3/(n+1)$."
+        "text": "The ratio test proves convergence.",
+        "rationale": "Not quite: A limiting ratio greater than 1 implies divergence."
       },
       {
         "key": "B",
-        "text": "$a_n/a_{n+1}\\to\\infty$; diverges",
-        "rationale": "Not quite: $a_n/a_{n+1}\\to\\infty$ means the terms shrink; equivalently, the ratio used by the test tends to 0."
+        "text": "The ratio test proves divergence.",
+        "rationale": "Correct: Since $L=3>1$, the ratio test proves that the series diverges."
       },
       {
         "key": "C",
-        "text": "$L=1/3$; converges",
-        "rationale": "Not quite: Reversing the exponential factor alone gives $1/3$, but the correct quotient also includes $1/(n+1)$."
+        "text": "The ratio test is inconclusive.",
+        "rationale": "Not quite: The inconclusive case occurs when $L=1$, not when $L=3$."
       },
       {
         "key": "D",
-        "text": "$L=0$; converges",
-        "rationale": "Correct: $|a_{n+1}/a_n|=3/(n+1)\\to0<1$."
+        "text": "The terms must be positive for convergence.",
+        "rationale": "Not quite: The ratio test conclusion follows from the limit, not positivity alone."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,26 +35,26 @@
     "id": "calculus-bc-10.8-q02",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty n!/5^n$, do the terms eventually decrease enough for the series to converge?",
+    "stem": "For $\\sum_{n=1}^\\infty n!/5^n$, what does the ratio test show about convergence?",
     "options": [
       {
         "key": "A",
-        "text": "$L=0$; converges",
+        "text": "The ratio-test limit is $L=0$, so the series converges.",
         "rationale": "Not quite: Reversing $a_{n+1}/a_n=(n+1)/5$ gives $5/(n+1)\\to0$, but the ratio test uses the forward quotient."
       },
       {
         "key": "B",
-        "text": "$L=\\infty$; diverges",
+        "text": "The ratio-test limit is $L=\\infty$, so the series diverges.",
         "rationale": "Correct: The ratio is $(n+1)/5\\to\\infty>1$, so terms eventually grow and the series diverges."
       },
       {
         "key": "C",
-        "text": "$L=1/5$; converges",
+        "text": "The ratio-test limit is $L=1/5$, so the series converges.",
         "rationale": "Not quite: The factor $(n+1)$ from the factorial quotient cannot be dropped, so the forward ratio grows without bound."
       },
       {
         "key": "D",
-        "text": "$L=1$; inconclusive",
+        "text": "The ratio-test limit is $L=1$, so the series inconclusive.",
         "rationale": "Not quite: Dropping the growing factor $n+1$ would produce a finite value, but the actual ratio $(n+1)/5$ tends to infinity."
       }
     ],
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.8-q03",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does the positive-term series $\\sum_{n=1}^\\infty n^2/4^n$ converge?",
+    "stem": "For the positive-term series $\\sum_{n=1}^\\infty n^2/4^n$, what conclusion follows from the ratio test?",
     "options": [
       {
         "key": "A",
-        "text": "$L=1/4$; converges",
+        "text": "The ratio-test limit is $L=1/4$, so the series converges.",
         "rationale": "Correct: The ratio is $((n+1)/n)^2/4\\to1/4<1$."
       },
       {
         "key": "B",
-        "text": "$L=4$; diverges",
+        "text": "The ratio-test limit is $L=4$, so the series diverges.",
         "rationale": "Not quite: The ratio test uses $a_{n+1}/a_n$; taking its reciprocal reverses the ratio and changes the test limit."
       },
       {
         "key": "C",
-        "text": "$L=1/4$; diverges",
+        "text": "The ratio-test limit is $L=1/4$, so the series diverges.",
         "rationale": "Not quite: A ratio limit below 1 proves convergence; here $((n+1)/n)^2/4\\to1/4$."
       },
       {
         "key": "D",
-        "text": "$a_n>1/n^2$; diverges",
-        "rationale": "Not quite: The exponential denominator makes $n^2/4^n$ eventually smaller than $1/n^2$."
+        "text": "The series diverges because its terms exceed $1/n^2$.",
+        "rationale": "Not quite: Being larger than a convergent comparison series does not prove divergence."
       }
     ],
     "answer": "A",
@@ -103,17 +103,17 @@
     "options": [
       {
         "key": "A",
-        "text": "$L=1/2$; converges",
+        "text": "The ratio-test limit is $L=1/2$, so the series converges.",
         "rationale": "Not quite: That is the reciprocal ratio, not $|a_{n+1}/a_n|$."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n^2)\\to\\infty$; diverges",
-        "rationale": "Not quite: The ratio to $1/n^2$ is $2^n$, which grows without bound; that comparison does not by itself prove divergence."
+        "text": "The terms dominate $1/n^2$, so the series diverges.",
+        "rationale": "Not quite: A lower bound by a convergent p-series does not prove divergence."
       },
       {
         "key": "C",
-        "text": "$L=2$; diverges",
+        "text": "The ratio-test limit is $L=2$, so the series diverges.",
         "rationale": "Correct: The ratio is $2(n/(n+1))^2\\to2>1$."
       },
       {
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/a_{n+1}\\to\\infty$; diverges",
+        "text": "The successive-term ratio $a_n/a_{n+1}\\to\\infty$, so the series diverges.",
         "rationale": "Not quite: $a_n/a_{n+1}=n+1\\to\\infty$ means the forward ratio tends to 0."
       },
       {
         "key": "B",
-        "text": "$L=0$; converges",
+        "text": "The ratio-test limit is $L=0$, so the series converges.",
         "rationale": "Correct: The ratio is $1/(n+1)\\to0<1$."
       },
       {
         "key": "C",
-        "text": "$a_n<0$; converges",
-        "rationale": "Not quite: Every term $1/n!$ is positive; the ratio $1/(n+1)$ proves convergence."
+        "text": "The terms are negative, so the series converges.",
+        "rationale": "Not quite: The terms $1/n!$ are positive."
       },
       {
         "key": "D",
-        "text": "$L=0$; diverges",
+        "text": "The ratio-test limit is $L=0$, so the series diverges.",
         "rationale": "Not quite: Only limit 1 is inconclusive; limit 0 implies convergence."
       }
     ],
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$L=1/7$; converges",
+        "text": "The ratio-test limit is $L=1/7$, so the series converges.",
         "rationale": "Not quite: This omits the factor $(n+1)^2$ contributed by $((n+1)!)^2/(n!)^2$."
       },
       {
         "key": "B",
-        "text": "$L=1$; inconclusive",
+        "text": "The ratio-test limit is $L=1$, so the series inconclusive.",
         "rationale": "Not quite: The exact ratio is $(n+1)^2/7$, which grows without bound."
       },
       {
         "key": "C",
-        "text": "$L=\\infty$; diverges",
+        "text": "The ratio-test limit is $L=\\infty$, so the series diverges.",
         "rationale": "Correct: The ratio is $(n+1)^2/7$, which tends to infinity and is eventually greater than 1."
       },
       {
         "key": "D",
-        "text": "$n!$ is small; converges",
-        "rationale": "Not quite: Factorials in the numerator grow rapidly; the ratio confirms divergence."
+        "text": "The ratio-test limit is finite, so the series converges.",
+        "rationale": "Not quite: The ratio $(n+1)^2/7$ grows without bound, so the ratio test proves divergence."
       }
     ],
     "answer": "C",
@@ -199,22 +199,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$L=2/5$; converges",
+        "text": "The ratio-test limit is $L=2/5$, so the series converges.",
         "rationale": "Correct: With $a_n=(2n)!/((n!)^2 10^n)$, $a_{n+1}/a_n=((2n+2)(2n+1))/((n+1)^2 10)\\to4/10<1$."
       },
       {
         "key": "B",
-        "text": "$L=5/2$; diverges",
+        "text": "The ratio-test limit is $L=5/2$, so the series diverges.",
         "rationale": "Not quite: This inverts the ratio; the denominator contributes the factor 10."
       },
       {
         "key": "C",
-        "text": "$L=4$; diverges",
+        "text": "The ratio-test limit is $L=4$, so the series diverges.",
         "rationale": "Not quite: This omits the denominator factor 10; the central-binomial quotient tends to 4 before division by 10."
       },
       {
         "key": "D",
-        "text": "$L=1/10$; converges",
+        "text": "The ratio-test limit is $L=1/10$, so the series converges.",
         "rationale": "Not quite: This omits the central-binomial quotient, whose limit is 4; the full ratio is $4/10=2/5$, not $1/10$."
       }
     ],
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.8-q08",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does $\\sum_{n=1}^\\infty (n+1)/3^n$ have a finite sum?",
+    "stem": "For a different series, the ratio test gives $L=1/3$. What does this result show about convergence?",
     "options": [
       {
         "key": "A",
-        "text": "$L=3$; diverges",
-        "rationale": "Not quite: The needed limit is the next term divided by the current term; this choice inverts that ratio."
+        "text": "The ratio test proves divergence.",
+        "rationale": "Not quite: This reverses the conclusion for a limit below 1."
       },
       {
         "key": "B",
-        "text": "$L=1$; inconclusive",
-        "rationale": "Not quite: Omitting the factor $1/3$ from $3^n$ leaves $(n+2)/(n+1)\\to1$, but the actual ratio tends to $1/3$."
+        "text": "The ratio test is inconclusive.",
+        "rationale": "Not quite: The ratio test is inconclusive when its limit is 1."
       },
       {
         "key": "C",
-        "text": "$L=1/3$; diverges",
-        "rationale": "Not quite: A ratio limit of $1/3$ is below 1, so the ratio test proves convergence."
+        "text": "The ratio test proves divergence.",
+        "rationale": "Not quite: A limit of 1/3 is below 1, which proves convergence."
       },
       {
         "key": "D",
-        "text": "$L=1/3$; converges",
-        "rationale": "Correct: The ratio is $((n+2)/(n+1))/3\\to1/3<1$."
+        "text": "The ratio test proves convergence.",
+        "rationale": "Correct: Since $L=1/3<1$, the ratio test establishes convergence."
       }
     ],
     "answer": "D",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-10.8-q09",
     "topicId": "10.8",
     "kind": "frq",
-    "stem": "Consider $\\sum_{n=1}^\\infty 4^n/(n!)$. (a) Write the ratio $|a_{n+1}/a_n|$. (b) Evaluate its limit. (c) Use the ratio test to classify the series.",
+    "stem": "A model’s $n$th contribution is $4^n/n!$. Does the sum of all contributions remain finite? Use the ratio test to justify your conclusion.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Forms $|a_{n+1}/a_n|=4/(n+1)$.",
+        "criterion": "Forms $|a_{n+1}/a_n|=4/(n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation gives $a_{n+1}/a_n=4^{n+1}/(n+1)!\\cdot n!/4^n=4/(n+1)$."
+            "The factorial ratio cancels to $4/(n+1)$."
           ],
           "unacceptable": [
-            "The calculation gives $a_{n+1}/a_n=4/(n+2)$."
+            "The ratio is $4/(n+2)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds the ratio limit is 0.",
+        "criterion": "Finds the ratio limit is 0.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio calculation is $4/(n+1)\\to0$."
+            "As $n$ grows, $4/(n+1)$ approaches zero."
           ],
           "unacceptable": [
-            "The ratio calculation is $a_{n+1}/a_n\\to4$."
+            "The ratio approaches 4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Compares the limit with 1 using the ratio-test criterion.",
+        "criterion": "Applies the ratio-test condition $0<1$ to establish convergence.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio limit 0 is less than 1, the convergence case."
+            "A ratio limit below 1 is the convergence case."
           ],
           "unacceptable": [
-            "The ratio limit is below 1, so the divergence case applies."
+            "A ratio limit below 1 is the divergence case."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes convergence.",
+        "criterion": "Concludes the total contribution is finite.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio test gives convergence."
+            "The series converges, so the accumulated contribution is finite."
           ],
           "unacceptable": [
-            "The terms grow without bound, so the ratio test says convergence."
+            "The terms grow without bound even though their ratio tends to zero."
           ]
         }
       }

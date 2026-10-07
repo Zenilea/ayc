@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.12-q02",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $f(x)=\\cos x$, its degree-1 Taylor polynomial is centered at $a=0$. Given $|f^{(2)}(t)|\\le1$, what bound holds at $x=0.3$?",
+    "stem": "A cosine response is approximated near $x=0$ by its degree-1 Taylor polynomial. On $[0,0.3]$, $|f^{(2)}(t)|\\le1$. Does the Lagrange bound guarantee an error no larger than $(0.3)^2/2$ at $x=0.3$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.12-q04",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For the degree-2 Maclaurin polynomial of $\\sin x$, what error bound follows from $|f^{(3)}(t)|\\le1$ at $x=0.4$?",
+    "stem": "A sensor response is modeled by $f(x)=\\sin x$ near 0 using its degree-2 Maclaurin polynomial. If $|f^{(3)}(t)|\\le1$ on $[0,0.4]$, which expression bounds the error at $x=0.4$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.12-q06",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A degree-3 Taylor polynomial approximates $\\ln x$ about $a=1$. At $x=1.05$, what error bound follows from $|f^{(4)}(t)|\\le6$ on $[1,1.05]$?",
+    "stem": "A degree-3 model for $\\ln x$ is centered at $x=1$. If $|f^{(4)}(t)|\\le6$ on $[1,1.05]$, which expression bounds the model error at $x=1.05$?",
     "options": [
       {
         "key": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.12-q08",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A degree-2 Taylor approximation to $e^x$ is centered at 0 and evaluated at $x=-0.2$. On $[-0.2,0]$, the third derivative has maximum magnitude 1. Which Lagrange expression bounds the absolute error at this input?",
+    "stem": "A degree-2 model for $e^x$ is centered at 0. On $[-0.2,0]$, the third derivative has maximum magnitude 1. Which Lagrange expression gives a valid error bound at $x=-0.2$?",
     "options": [
       {
         "key": "A",
-        "text": "$|R_2(-0.2)|\\le(0.2)^3/3!$.",
-        "rationale": "Correct: With $M=1$ and distance $|x-a|=0.2$, Lagrange gives $M(0.2)^3/3!$."
+        "text": "$|R_2(-0.2)|\\le(0.2)^3/3!$",
+        "rationale": "Correct: With maximum third derivative magnitude 1 and distance 0.2, the bound is $(0.2)^3/3!$."
       },
       {
         "key": "B",
-        "text": "$|R_2|\\le(0.2)^2/2$.",
-        "rationale": "Not quite: The error after degree 2 is third order."
+        "text": "$|R_2(-0.2)|\\le(0.2)^2/2$",
+        "rationale": "Not quite: A degree-2 polynomial has a third-order remainder, so the distance power and factorial use 3."
       },
       {
         "key": "C",
-        "text": "$|R_2|\\le e^{-0.2}(0.2)^3/3!$.",
-        "rationale": "Not quite: This uses a derivative value below the interval maximum; $e^x$ reaches 1 at the center, so $e^{-0.2}$ is not a valid bound for $|f^{(3)}|$."
+        "text": "$|R_2(-0.2)|\\le e^{-0.2}(0.2)^3/3!$",
+        "rationale": "Not quite: $e^{-0.2}$ is the derivative value at one endpoint; the maximum on the interval is 1."
       },
       {
         "key": "D",
-        "text": "$|R_2|\\le(0.2)^3$.",
-        "rationale": "Not quite: The expression without $3!$ is $(0.2)^3=0.008$."
+        "text": "$|R_2(-0.2)|\\le(0.2)^3$",
+        "rationale": "Not quite: This omits the factorial divisor $3!$ from the third-order remainder."
       }
     ],
     "answer": "A",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-10.12-q09",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "For $f(x)=e^x$, use the degree-2 Maclaurin polynomial to approximate $f(0.1)$. (a) State a bound $M$ for the third derivative on $[0,0.1]$. (b) Write the Lagrange error bound. (c) Give the resulting numerical expression for the maximum error.",
+    "stem": "A computer model uses the degree-2 Maclaurin polynomial for $e^x$ to approximate $e^{0.1}$. (a) Write the polynomial. (b) Give a bound for the magnitude of the third derivative on $[0,0.1]$. (c) Apply the Lagrange remainder formula. (d) Substitute the derivative bound to give a numerical error bound.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies the degree-2 polynomial as $1+x+x^2/2$.",
+        "criterion": "(a) Writes $P_2(x)=1+x+x^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "The exponential approximation through degree two is $1+x+x^2/2$."
+            "The terms through degree 2 are $1+x+x^2/2$."
           ],
           "unacceptable": [
-            "The polynomial is $P_2(x)=1+x^2/2$."
+            "The quadratic term is omitted, giving $1+x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Uses $M=e^{0.1}$ as a bound for $|f^{(3)}|$ on the interval.",
+        "criterion": "(b) Gives $M=e^{0.1}$ as a bound for $|f^{(3)}|$.",
         "scoringNotes": {
           "acceptable": [
-            "$f^{(3)}=e^x$; on $[0,.1]$ its maximum is $e^{.1}$."
+            "Since $f^{(3)}(x)=e^x$ and $x\\le0.1$, its magnitude is at most $e^{0.1}$."
           ],
           "unacceptable": [
-            "The third derivative is 1, as for a cubic polynomial."
+            "The third derivative is constant and equal to 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies $|R_2(0.1)|\\le M(0.1)^3/3!$.",
+        "criterion": "(c) Uses $|R_2(0.1)|\\le M(0.1)^3/3!$.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation gives $|R_2(.1)|\\le M(.1)^3/3!$."
+            "The next Taylor remainder has order 3, giving $M(0.1)^3/3!$."
           ],
           "unacceptable": [
-            "The calculation gives $.005$."
+            "The remainder uses the second power of 0.1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Substitutes to give $e^{0.1}(0.1)^3/6$ as the bound.",
+        "criterion": "(d) Gives $e^{0.1}(0.1)^3/6$ as the numerical expression.",
         "scoringNotes": {
           "acceptable": [
-            "The error bound is $e^{.1}(.001)/6\\approx.000184$."
+            "Substituting $M=e^{0.1}$ gives about $0.000184$."
           ],
           "unacceptable": [
-            "The numerical error bound is $.000142$."
+            "Using $M=1$ gives approximately $0.000142$."
           ]
         }
       }
@@ -317,29 +317,29 @@
     "id": "calculus-bc-10.12-q10",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "Approximate $\\cos(0.3)$ with its degree-3 Maclaurin polynomial. (a) Write the polynomial. (b) Use $|f^{(4)}(x)|\\le1$ to obtain a Lagrange error bound. (c) Explain why a fourth derivative enters for a cubic polynomial.",
+    "stem": "A control system approximates its cosine response near zero with a cubic Taylor model. (a) Give the degree-3 Maclaurin polynomial for $f(x)=\\cos x$. (b) If $|f^{(4)}(x)|\\le1$ on $[0,0.3]$, give a Lagrange error bound at $x=0.3$. (c) Explain why the fourth derivative determines the remainder.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Writes $P_3(x)=1-x^2/2$ for cosine.",
+        "criterion": "(a) Gives $P_3(x)=1-x^2/2$.",
         "scoringNotes": {
           "acceptable": [
-            "Cosine has no odd powers, so its cubic Maclaurin polynomial is $1-x^2/2$."
+            "The odd-degree sine terms are absent, leaving $1-x^2/2$ through degree 3."
           ],
           "unacceptable": [
-            "For cosine, the submitted cubic was $1-x-x^2/2$."
+            "The cubic model includes a linear term $-x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $M=1$ on the interval from 0 to 0.3.",
+        "criterion": "(b) Uses the supplied maximum derivative magnitude $M=1$.",
         "scoringNotes": {
           "acceptable": [
-            "$|\\cos x|\\le1$ throughout $[0,.3]$, so $M=1$."
+            "The stated fourth-derivative bound supplies $M=1$."
           ],
           "unacceptable": [
-            "The calculation gives $M=1/2$."
+            "The maximum derivative magnitude is 1/2."
           ]
         }
       },
@@ -348,22 +348,22 @@
         "criterion": "(b) Gives $|R_3(0.3)|\\le(0.3)^4/4!$.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation gives $(0.3)^4/4!=0.0003375$."
+            "The remainder bound is $(0.3)^4/4!=0.0003375$."
           ],
           "unacceptable": [
-            "The calculation gives $(0.3)^4/5!=0.0000675$."
+            "The denominator is $5!$ for a cubic approximation."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the remainder after degree 3 uses derivative order 4.",
+        "criterion": "(c) Explains that a degree-3 Taylor polynomial has a remainder involving the next, fourth derivative.",
         "scoringNotes": {
           "acceptable": [
-            "Taylor remainder after degree 3 uses the next derivative, order 4."
+            "After degree 3, the first omitted Taylor contribution is controlled by a fourth derivative."
           ],
           "unacceptable": [
-            "The error bound is $R_3(0.3)=f^{(3)}(\\xi)(0.3)^3/3!$."
+            "A cubic approximation uses the third derivative in the remainder."
           ]
         }
       }
@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "The input, function values, and absolute error are dimensionless. A model uses the degree-4 Maclaurin polynomial $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ to approximate $e^x$ for $x\\ge0$. (a) Use a graphing calculator to find, to three decimal places, the largest $x$ in $[0,2]$ for which $e^x-P_4(x)=0.005$. (b) State the interval on which the approximation error is less than $0.005$. (c) Report the error at $x=1$ to three decimal places. (d) Use the Lagrange remainder theorem to decide whether the degree-4 polynomial guarantees error below $0.005$ at $x=0.7$.",
+    "stem": "(a) Find the largest $x$ in the stimulus interval for which the approximation error is below $0.010$. (b) Estimate the error. (c) Use a Taylor remainder bound to decide whether the approximation is guaranteed to meet the tolerance.",
     "rubric": [
       {
         "points": 2,
@@ -458,7 +458,7 @@
     "id": "calculus-bc-10.12-q13",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For what positive input does the cubic approximation first miss the sine value by the stated tolerance?",
+    "stem": "The stimulus gives a cubic Maclaurin approximation to $\\sin x$ and a tolerance of 0.003. At what positive input does the absolute approximation error first reach that tolerance?",
     "options": [
       {
         "key": "A",
@@ -491,7 +491,7 @@
     "id": "calculus-bc-10.12-q14",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "At which positive angle does the stated polynomial first differ from the cosine model by the given amount?",
+    "stem": "The stimulus gives a polynomial approximation to $\\cos x$ and an error tolerance of 0.004. At what positive angle does the absolute error first reach the tolerance?",
     "options": [
       {
         "key": "A",
@@ -524,7 +524,7 @@
     "id": "calculus-bc-10.12-q15",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A graphing calculator is used to locate the first positive input where the polynomial error reaches a specified size. What input does the calculator give?",
+    "stem": "A calculator compares the exponential function with the polynomial model given in the stimulus. At what positive input does their absolute difference first reach 0.005?",
     "options": [
       {
         "key": "A",
@@ -623,27 +623,27 @@
     "id": "calculus-bc-10.12-q18",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "What Lagrange upper bound for the absolute error follows at the stated input?",
+    "stem": "For the degree-4 Taylor polynomial of $f(x)=\\cos x$ centered at $a=0$, estimate the error at $x=1.15$ using the maximum value of $|f^{(5)}|$ on $[0,1.15]$. Which bound results to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "$0.017$",
-        "rationale": "Not quite: This substitutes $M=1$ for the maximum fifth derivative magnitude, $\\sin(1.15)$."
+        "rationale": "Not quite: This uses the coarser bound $M=1$; using the maximum $|\\sin x|=\\sin(1.15)$ specified by the interval gives about $0.015$."
       },
       {
         "key": "B",
         "text": "$0.015$",
-        "rationale": "Correct: Since $|f^{(5)}(x)|=|\\sin x|\\le\\sin(1.15)$ on the interval, the bound is $\\sin(1.15)\\frac{1.15^5}{5!}=0.015299$, or $0.015$."
+        "rationale": "Correct: On the interval, the maximum fifth-derivative magnitude is $\\sin(1.15)$. Thus $|R_4(1.15)|\\le\\sin(1.15)(1.15)^5/5!\\approx0.0153$, which rounds to $0.015$."
       },
       {
         "key": "C",
         "text": "$0.076$",
-        "rationale": "Not quite: This divides by $4!$ instead of $5!$ for the degree-4 remainder."
+        "rationale": "Not quite: Dividing by $4!$ instead of $5!$ makes this bound five times too large."
       },
       {
         "key": "D",
         "text": "$0.013$",
-        "rationale": "Not quite: The remainder order is five, so its distance factor is $|x-a|^5$; a fourth power paired with $5!$ is inconsistent."
+        "rationale": "Not quite: Using distance power $4$ instead of the degree-4 remainder power $5$ gives a bound that is too small."
       }
     ],
     "answer": "B",
@@ -689,7 +689,7 @@
     "id": "calculus-bc-10.12-q20",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $f(x)=\\arctan x$, the Maclaurin polynomial $P_2(x)=x$ is evaluated at $x=0.55$. If $|f^{(3)}(t)|\\le2$ on $[0,0.55]$, the requested tolerance is 0.060. Does the Lagrange bound certify an absolute error below that tolerance?",
+    "stem": "The degree-2 Maclaurin polynomial $P_2(x)=x$ approximates $f(x)=\\arctan x$ at $x=0.55$. If $|f^{(3)}(t)|\\le2$ on $[0,0.55]$, does the Lagrange bound certify error below 0.060?",
     "options": [
       {
         "key": "A",

@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.5-q01",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For the positive-term series $\\sum_{n=1}^\\infty 1/n^{3/2}$, is the sum finite?",
+    "stem": "A model accumulates positive yearly costs given by $1/n^{3/2}$. Does the total cost remain finite?",
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because the p-series is harmonic.",
-        "rationale": "Not quite: This confuses all p-series with the harmonic case $p=1$."
+        "text": "The series diverges because its exponent is below 1.",
+        "rationale": "Not quite: The exponent is $3/2$, which is greater than 1."
       },
       {
         "key": "B",
-        "text": "The series diverges because its terms are positive.",
-        "rationale": "Not quite: Positive terms do not force divergence; the p-series test applies."
+        "text": "The series diverges because each term is positive.",
+        "rationale": "Not quite: Positive terms may form a convergent series."
       },
       {
         "key": "C",
         "text": "The series converges, but not absolutely.",
-        "rationale": "Not quite: Conditional convergence concerns signs; this positive p-series converges absolutely."
+        "rationale": "Not quite: A positive-term series that converges is absolutely convergent."
       },
       {
         "key": "D",
-        "text": "The series converges.",
-        "rationale": "Correct: This is a p-series with $p=3/2>1$, so it converges."
+        "text": "The series converges absolutely because $p=3/2>1$.",
+        "rationale": "Correct: The p-series test gives convergence when $p>1$."
       }
     ],
     "answer": "D",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "The total alternates around a limit.",
-        "rationale": "Not quite: All terms are positive, so there is no alternating cancellation."
+        "text": "The partial sums grow slowly but without a finite limit.",
+        "rationale": "Not quite: The partial sums increase without bound; the fact that the increments shrink does not make their total finite."
       }
     ],
     "answer": "B",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.5-q03",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For which values of $p$ does the p-series $\\sum_{n=1}^{\\infty}1/n^p$ converge?",
+    "stem": "A cost model charges $1/n^p$ units in year $n$. For which values of $p$ does the total cost over all years converge?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.5-q04",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "Which antiderivative evaluates $\\int_2^b\\frac{dx}{x\\ln x}$ for $b>2$?",
+    "stem": "Which expression gives the value of $\\int_2^b1/(x(\\ln x)^2)\\,dx$ for $b>2$?",
     "options": [
       {
         "key": "A",
@@ -167,26 +167,26 @@
     "options": [
       {
         "key": "A",
-        "text": "They remain bounded because the terms approach zero.",
-        "rationale": "Not quite: A zero term limit is necessary for convergence but does not bound these partial sums."
+        "text": "The partial sums are unbounded because $p=2/3<1$.",
+        "rationale": "Correct: A p-series diverges when $p\\le1$, so its partial sums are unbounded."
       },
       {
         "key": "B",
-        "text": "They remain bounded because the exponent is positive.",
-        "rationale": "Not quite: Positive exponents below 1 still produce divergent p-series."
+        "text": "The partial sums are bounded because the terms approach zero.",
+        "rationale": "Not quite: A zero term limit does not guarantee a finite sum; here $p=2/3$ is below the convergence threshold."
       },
       {
         "key": "C",
-        "text": "They grow without bound because $p=2/3\\le1$.",
-        "rationale": "Correct: The p-series test gives divergence when $p\\le1$, so its partial sums are unbounded."
+        "text": "The series converges because the exponent $2/3$ is positive.",
+        "rationale": "Not quite: A positive exponent alone does not ensure convergence; p-series converge only when $p>1$."
       },
       {
         "key": "D",
-        "text": "The test cannot decide because p-series exponents must be integers.",
-        "rationale": "Not quite: The p-series test applies to every real exponent, including $2/3$."
+        "text": "The test is inapplicable because $p$ is fractional.",
+        "rationale": "Not quite: The p-series test applies to real exponents; it classifies this series as divergent."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.5-q08",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "For a p-series with exponent $p=0.9$, which convergence conclusion is correct?",
+    "stem": "An operating cost is modeled by $1/n^{0.9}$ each year. What does the p-series test say about the total cost?",
     "options": [
       {
         "key": "A",
-        "text": "$p=0.9\\le1$; diverges",
-        "rationale": "Correct: Since $0.9\\le1$, $\\sum 1/n^{0.9}$ diverges."
+        "text": "The series diverges because $p=0.9\\le1$.",
+        "rationale": "Correct: A p-series diverges when its exponent is at most 1."
       },
       {
         "key": "B",
-        "text": "$p=0.9>0$; converges",
-        "rationale": "Not quite: Positivity of $p$ is insufficient; convergence requires $p>1$."
+        "text": "The series converges because $p=0.9>0$.",
+        "rationale": "Not quite: The convergence threshold is 1, not 0."
       },
       {
         "key": "C",
-        "text": "$a_n\\downarrow0$; converges",
-        "rationale": "Not quite: The terms are positive, and decreasing to zero alone does not ensure convergence."
+        "text": "The series converges because the terms decrease to zero.",
+        "rationale": "Not quite: Decreasing terms approaching zero do not by themselves ensure convergence."
       },
       {
         "key": "D",
-        "text": "$a_n\\not\\to0$; diverges",
-        "rationale": "Not quite: The terms decrease to zero; the divergence is due to the p-series threshold."
+        "text": "The test is inconclusive because $p$ is not an integer.",
+        "rationale": "Not quite: The p-series test applies to noninteger exponents as well."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "Let $a_n=1/n^p$ for positive integers $n$, where $p>0$. (a) Does the series converge or diverge when $p=1$? (b) Does it converge or diverge when $p=5/4$? (c) For which values of $p$ does the series converge, and how do the two cases in parts (a) and (b) fit that threshold?",
+    "stem": "A simulation accumulates contributions proportional to $1/n^p$ at step $n$. (a) Determine whether the total is finite when $p=1$. (b) Determine whether it is finite when $p=5/4$. (c) State the threshold in $p$ and relate the two cases to it.",
     "rubric": [
       {
         "points": 1,
@@ -324,10 +324,10 @@
         "criterion": "(a) Correctly classifies $A$ as divergent by the p-series threshold.",
         "scoringNotes": {
           "acceptable": [
-            "$2/3<1$, hence $A$ diverges by the p-series test."
+            "The exponent $2/3$ is below 1, so the accumulated total $A$ is unbounded."
           ],
           "unacceptable": [
-            "$A$ has a finite total."
+            "Because the increments tend to zero, $A$ must have a finite total."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(a) Correctly classifies $B$ as convergent by the p-series threshold.",
         "scoringNotes": {
           "acceptable": [
-            "$2>1$, so $B$ converges."
+            "Since the exponent 2 exceeds 1, $B$ has a finite sum."
           ],
           "unacceptable": [
-            "The series $B$ diverges."
+            "The $p=2$ terms are larger than $1/n$, so the series diverges."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Explains that a zero term limit is necessary but not sufficient for series convergence.",
         "scoringNotes": {
           "acceptable": [
-            "$a_n\\to0$ is necessary, but the harmonic example shows it is not sufficient."
+            "A term limit of zero is necessary, but it does not distinguish these two totals."
           ],
           "unacceptable": [
-            "A zero term limit guarantees convergence of the infinite sum."
+            "Every sequence of increments tending to zero has a finite sum."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Classifies $p=1$ as divergent and identifies it as the boundary case.",
         "scoringNotes": {
           "acceptable": [
-            "The $p=1$ case is harmonic and diverges at the boundary."
+            "At the boundary exponent 1, the harmonic total diverges."
           ],
           "unacceptable": [
-            "$p=1$ lies on the convergent side of the threshold."
+            "The boundary exponent 1 belongs to the convergent range."
           ]
         }
       }

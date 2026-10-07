@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.6-q01",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "A positive series has terms $1/(n^2+4)$ for $n=1,2,\\ldots$. Does the infinite total converge?",
+    "stem": "A positive series models repeated costs with terms $1/(n^2+4)$. Does the total cost converge?",
     "options": [
       {
         "key": "A",
@@ -12,8 +12,8 @@
       },
       {
         "key": "B",
-        "text": "Diverges because its terms are positive.",
-        "rationale": "Not quite: Positivity does not imply divergence."
+        "text": "The series converges because its terms are positive and decrease to zero.",
+        "rationale": "Not quite: Those properties alone do not imply convergence; compare with the convergent p-series $1/n^2$."
       },
       {
         "key": "C",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "The comparison is inconclusive because the denominator contains a constant.",
-        "rationale": "Not quite: The bound $n^2+4\\ge n^2$ is valid and sufficient."
+        "text": "The comparison with $1/n^2$ is inconclusive because of the added 4.",
+        "rationale": "Not quite: Since $1/(n^2+4)\\le1/n^2$, the convergent p-series comparison proves convergence."
       }
     ],
     "answer": "C",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "The series diverges because its terms are positive.",
-        "rationale": "Not quite: Positive terms may sum to a finite value; positivity alone does not imply divergence."
+        "text": "The series diverges because its terms do not approach zero.",
+        "rationale": "Not quite: The terms approach zero, and comparison with a multiple of $1/n^2$ proves convergence."
       },
       {
         "key": "D",
-        "text": "The test is inconclusive because the terms are not geometric.",
-        "rationale": "Not quite: The comparison test applies even when a series is not geometric."
+        "text": "The series converges because comparison with $1/n^2$ applies.",
+        "rationale": "Not quite: The series is not geometric, but direct comparison still establishes convergence."
       }
     ],
     "answer": "B",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-10.6-q07",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty (-1)^{n-1}/n$, what behavior does the sequence of partial sums have?",
+    "stem": "What happens to the partial sums of the alternating harmonic series $\\sum_{n=1}^\\infty (-1)^{n-1}/n$?",
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n^2)\\to\\infty$; converges",
-        "rationale": "Not quite: The ratio grows like $4n$, so this is not an upper bound by a convergent $1/n^2$ series."
+        "text": "They approach $0$.",
+        "rationale": "Not quite: The terms approach zero, but the partial sums approach the series sum rather than the term limit."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n)\\to4$; converges",
-        "rationale": "Not quite: A finite positive comparison limit transfers the harmonic series behavior, which is divergence."
+        "text": "They approach $\\ln 2$.",
+        "rationale": "Correct: The alternating series test gives convergence, and the alternating harmonic series sums to $\\ln 2$."
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n)\\to4$; diverges",
-        "rationale": "Correct: The ratio $a_n/(1/n)=n(4n+3)/(n^2+9n)\\to4$; the harmonic comparison diverges."
+        "text": "They do not approach a limit because the absolute-value series diverges.",
+        "rationale": "Not quite: Failure of absolute convergence does not rule out conditional convergence; the alternating terms decrease to zero."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/n^3)\\to\\infty$; converges",
-        "rationale": "Not quite: The ratio grows like $4n^2$; an infinite comparison limit with a convergent series does not establish convergence."
+        "text": "They do not approach a limit because the terms fail to approach zero.",
+        "rationale": "Not quite: The terms $(-1)^{n-1}/n$ do approach zero, and their alternating partial sums converge."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,12 +227,12 @@
     "id": "calculus-bc-10.6-q08",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/(n^2+n)$, Does the sum converge?",
+    "stem": "For $\\sum_{n=1}^\\infty1/(n^2+n)$, what does comparison with a p-series show?",
     "options": [
       {
         "key": "A",
         "text": "The series converges because $0<1/(n^2+n)\\le1/n^2$.",
-        "rationale": "Correct: Comparison with the convergent p-series proves convergence."
+        "rationale": "Correct: Since $n^2+n\\ge n^2$, $1/(n^2+n)\\le1/n^2$; the comparison p-series converges."
       },
       {
         "key": "B",
@@ -241,13 +241,13 @@
       },
       {
         "key": "C",
-        "text": "The series diverges because $\\sum1/n^2$ converges.",
-        "rationale": "Not quite: A positive series bounded above by a convergent series also converges."
+        "text": "The series diverges because its terms exceed $1/n^2$.",
+        "rationale": "Not quite: A lower bound by a convergent p-series does not imply divergence."
       },
       {
         "key": "D",
-        "text": "The comparison test cannot apply to this denominator.",
-        "rationale": "Not quite: The inequality $1/(n^2+n)\\le1/n^2$ supplies a direct comparison."
+        "text": "The denominator prevents comparison with a p-series.",
+        "rationale": "Not quite: For $n\\ge1$, the denominator is at least $n^2$, giving a direct comparison with $1/n^2$."
       }
     ],
     "answer": "A",
@@ -290,10 +290,10 @@
         "criterion": "(c) Uses the finite positive limit to transfer convergence from $\\sum1/n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio limit is positive and finite; since $\\sum1/n^2$ converges, so does this series."
+            "The term ratio approaches 3, strictly between zero and infinity, so limit comparison with $1/n^2$ gives convergence."
           ],
           "unacceptable": [
-            "A finite positive ratio transfers divergence even when the comparison converges."
+            "A positive finite ratio can transfer divergence even though the comparison series converges."
           ]
         }
       },
@@ -302,10 +302,10 @@
         "criterion": "(c) States that the original series converges.",
         "scoringNotes": {
           "acceptable": [
-            "It follows that the original sum is finite."
+            "The direct comparison proves the original positive sum is finite."
           ],
           "unacceptable": [
-            "Positive terms guarantee that the series diverges."
+            "Positive terms alone imply the series diverges."
           ]
         }
       }
@@ -324,7 +324,7 @@
         "criterion": "(a) Establishes $0<1/(n^2+4n)\\le1/n^2$ for positive integers.",
         "scoringNotes": {
           "acceptable": [
-            "$n^2+4n\\ge n^2$ gives $0<1/(n^2+4n)\\le1/n^2$."
+            "Because $n^2+4n$ is at least $n^2$, each positive term is at most $1/n^2$."
           ],
           "unacceptable": [
             "The calculation gives $1/(n^2+4n)\\ge1/n^2$."
@@ -336,10 +336,10 @@
         "criterion": "(b) Uses $p=2>1$ to establish convergence of the comparison series.",
         "scoringNotes": {
           "acceptable": [
-            "The comparison terms are $1/n^2$, a p-series with exponent 2."
+            "The comparison series is $1/n^2$, and its exponent $p=2$ is greater than 1."
           ],
           "unacceptable": [
-            "The comparison series diverges because its p-exponent is 2."
+            "An exponent above 1 makes a p-series divergent."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(c) Applies the direct comparison theorem in the upper-bound direction.",
         "scoringNotes": {
           "acceptable": [
-            "The target sits below a convergent positive series, the direction needed for convergence."
+            "Each target term is below a convergent positive comparison term, which proves convergence."
           ],
           "unacceptable": [
-            "Because the target terms exceed $1/n^2$, direct comparison proves the target series diverges."
+            "The target is larger than the comparison term, so it diverges by direct comparison."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Concludes the given positive series converges.",
         "scoringNotes": {
           "acceptable": [
-            "By direct comparison, the total error remains finite."
+            "The target series is bounded by a convergent p-series, so the accumulated error is finite."
           ],
           "unacceptable": [
-            "The total error diverges."
+            "A positive error at every step means the total cannot be finite."
           ]
         }
       }

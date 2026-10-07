@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Radius 2; interval $[-1,3]$.",
-        "rationale": "Not quite: At either endpoint the term magnitudes equal $n$, which prevents the terms from tending to zero."
+        "text": "Radius $R=2$; interval $[-1,3]$",
+        "rationale": "Not quite: This includes the endpoints without checking the endpoint series."
       },
       {
         "key": "B",
-        "text": "Radius 1/2; interval $(1/2,3/2)$.",
-        "rationale": "Not quite: This reciprocates the scale $2^n$ in the denominator."
+        "text": "Radius $R=1/2$; interval $(1/2,3/2)$",
+        "rationale": "Not quite: This uses the coefficient scale as the radius instead of taking its reciprocal."
       },
       {
         "key": "C",
-        "text": "Radius $R=2$; interval $(-1,3)$.",
-        "rationale": "Correct: The ratio limit is $|x-1|/2$, giving radius 2; at either endpoint the term magnitude is $n$, so divergence follows."
+        "text": "Radius $R=2$; interval $(-1,3)$",
+        "rationale": "Correct: The ratio test gives radius 2, and both endpoint series diverge."
       },
       {
         "key": "D",
-        "text": "Radius 2; interval $[-1,3)$.",
-        "rationale": "Not quite: The left endpoint also diverges because term magnitudes equal $n$."
+        "text": "Radius $R=2$; interval $[-1,3)$",
+        "rationale": "Not quite: The left endpoint produces terms that do not approach zero, so it is excluded."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-10.13-q05",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "What is the radius and endpoint behavior of $\\sum_{n=1}^\\infty (x+2)^n/n$?",
+    "stem": "For $\\sum_{n=1}^\\infty (x+2)^n/n$, which interval contains all real inputs for which the series converges?",
     "options": [
       {
         "key": "A",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "Radius 2; interval $[-4,0)$.",
-        "rationale": "Not quite: The coefficient $1/n$ does not change the radius from the factor $(x+2)^n$."
+        "rationale": "Not quite: This treats the center $-2$ as the radius; the factor $1/n$ has nth root tending to 1, so the radius is 1."
       }
     ],
     "answer": "A",
@@ -177,8 +177,8 @@
       },
       {
         "key": "C",
-        "text": "$[3,5]$ because both endpoint terms tend to zero.",
-        "rationale": "Not quite: At $x=5$ the harmonic series diverges even though its terms tend to zero."
+        "text": "$(3,5]$",
+        "rationale": "Not quite: At the right endpoint the series is harmonic and diverges, so 5 is excluded."
       },
       {
         "key": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.13-q07",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "Term-by-term integration of $\\sum_{n=1}^\\infty x^n/n$ produces a series with what radius of convergence?",
+    "stem": "After term-by-term integration of a power series with radius 1, what is the radius of convergence of the resulting series?",
     "options": [
       {
         "key": "A",
-        "text": "Radius 0.",
-        "rationale": "Not quite: Integration does not collapse the radius to zero."
+        "text": "Radius $1/2$",
+        "rationale": "Not quite: This halves the radius as if integration doubled the power of each term."
       },
       {
         "key": "B",
-        "text": "Radius 2.",
-        "rationale": "Not quite: Termwise integration preserves radius; no factor changes the exponential scale."
+        "text": "Radius $2$",
+        "rationale": "Not quite: This doubles the radius even though the coefficient factor $1/(n+1)$ does not change the exponential rate."
       },
       {
         "key": "C",
-        "text": "Infinite radius.",
-        "rationale": "Not quite: The integrated coefficients still have radius 1."
+        "text": "Infinite radius",
+        "rationale": "Not quite: Dividing coefficients by $n+1$ does not remove the original finite radius."
       },
       {
         "key": "D",
-        "text": "Radius 1.",
-        "rationale": "Correct: Termwise integration preserves the original radius of convergence, which is 1 for this series."
+        "text": "Radius $1$",
+        "rationale": "Correct: The added factor $1/(n+1)$ has nth root tending to 1, so term-by-term integration preserves radius 1."
       }
     ],
     "answer": "D",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-10.13-q09",
     "topicId": "10.13",
     "kind": "frq",
-    "stem": "Analyze $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$. (a) Find its radius of convergence. (b) Test the left endpoint. (c) Test the right endpoint and report the full interval.",
+    "stem": "Consider the power series $\\sum_{n=1}^\\infty (x-2)^n/(n5^n)$. (a) Find its radius of convergence. (b) Test the left endpoint. (c) Test the right endpoint and report the full interval.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Uses the ratio test to obtain $|x-2|<5$ and radius 5.",
         "scoringNotes": {
           "acceptable": [
-            "The radius of convergence is $|a_{n+1}/a_n|=|x-2|n/[5(n+1)]\\to|x-2|/5$, hence $R=5$."
+            "The ratio of successive term magnitudes tends to $|x-2|/5$, so the radius is 5."
           ],
           "unacceptable": [
-            "The center-to-endpoint distance is 2, so $R=2$."
+            "The center is 2, so the radius is 2."
           ]
         }
       },
@@ -324,19 +324,7 @@
         "criterion": "(a) Finds radius 1 centered at $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio test gives $|x+1|<1$: center $-1$, radius 1."
-          ],
-          "unacceptable": [
-            "The calculation gives $R=0$."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) At $x=0$, identifies the convergent p-series $\\sum1/n^2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "At $x=0$ the terms are $1/n^2$, a convergent p-series."
+            "At $x=0$, the terms are $1/n^2$, which have a finite sum."
           ],
           "unacceptable": [
             "At $x=0$, the terms are $1/n$."
@@ -345,13 +333,25 @@
       },
       {
         "points": 1,
+        "criterion": "(b) At $x=0$, identifies the convergent p-series $\\sum1/n^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "At $x=-2$, the terms are $(-1)^n/n^2$, whose absolute values sum."
+          ],
+          "unacceptable": [
+            "At $x=-2$, alternation alone proves absolute convergence."
+          ]
+        }
+      },
+      {
+        "points": 1,
         "criterion": "(b) At $x=-2$, identifies an alternating series with summable absolute values (or the same $p=2$ series).",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-2$, $(x+1)^n=(-1)^n$, and $\\sum1/n^2$ converges absolutely."
+            "Both endpoint series converge, so the interval includes both ends: $[-2,0]$."
           ],
           "unacceptable": [
-            "Alternation alone proves absolute convergence at $x=-2$."
+            "Only the open interval converges because endpoints never belong to a power-series interval."
           ]
         }
       },
@@ -375,77 +375,77 @@
     "id": "calculus-bc-10.13-q12",
     "topicId": "10.13",
     "kind": "frq",
-    "stem": "A power series is used to calibrate a sensor for input values near its reference setting $x=1$. The model is $\\sum_{n=1}^{\\infty}(x-1)^n/(n3^n)$. Only real input values are considered. (a) Use the ratio test to find its radius of convergence. (b) Test convergence at each endpoint, naming the resulting series. (c) State the interval of convergence. (d) Identify which endpoint, if either, is included and justify the distinction.",
+    "stem": "A sensor model uses the power series $\\sum_{n=1}^{\\infty}(x-1)^n/(n3^n)$ for real inputs near $x=1$. (a) Use the ratio test to find its radius. (b) Test convergence at $x=-2$. (c) Test convergence at $x=4$ and state the interval. (d) Explain how the two endpoint tests determine the interval.",
     "rubric": [
       {
         "points": 2,
         "criterion": "(a) Applies the ratio test to obtain radius $R=3$.",
         "scoringNotes": {
           "acceptable": [
-            "$|a_{n+1}/a_n|\\to|x-1|/3$, so the boundary distance is 3."
+            "The successive-term ratio tends to $|x-1|/3$, so the radius is 3."
           ],
           "unacceptable": [
-            "The radius of convergence is $R=1$."
+            "The distance from center to the left endpoint is 1, so the radius is 1."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(b) At $x=-2$ gets the alternating harmonic series; at $x=4$ gets the divergent harmonic series.",
+        "criterion": "(b) Identifies the series at $x=-2$ as alternating harmonic and concludes convergence.",
         "scoringNotes": {
           "acceptable": [
-            "At $-2$, terms are $(-1)^n/n$; at 4 they are $1/n$."
+            "At $x=-2$, the terms are $(-1)^n/n$, which converge by the alternating-series test."
           ],
           "unacceptable": [
-            "Both endpoints yield positive harmonic terms."
+            "At $x=-2$, all terms are positive $1/n$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) States the interval $[-2,4)$.",
+        "criterion": "(c) Identifies the series at $x=4$ as harmonic and concludes divergence.",
         "scoringNotes": {
           "acceptable": [
-            "The left alternating harmonic endpoint stays in, while the right endpoint diverges: $[-2,4)$."
+            "At $x=4$, the terms are $1/n$, so partial sums are unbounded."
           ],
           "unacceptable": [
-            "Inputs in $(-2,4]$ give convergence."
+            "At $x=4$, alternating signs make the harmonic series converge."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Includes $x=-2$ in the interval of convergence.",
+        "criterion": "(c) Reports interval $[-2,4)$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-2$, the endpoint series alternates and converges."
+            "Only the left endpoint is included, giving $[-2,4)$."
           ],
           "unacceptable": [
-            "At $x=-2$, the endpoint series is harmonic and diverges."
+            "The interval is $(-2,4]$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Excludes $x=4$ from the interval of convergence.",
+        "criterion": "(d) Connects the left endpoint inclusion to alternating convergence.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=4$, the terms form the divergent harmonic series."
+            "The alternating harmonic behavior keeps $x=-2$ in the interval."
           ],
           "unacceptable": [
-            "At $x=4$, the endpoint series alternates and converges."
+            "The left endpoint gives a positive harmonic series."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses the distinct endpoint tests to justify the inclusion decision.",
+        "criterion": "(d) Connects the right endpoint exclusion to harmonic divergence.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating-series test admits the left endpoint, while harmonic divergence rejects the right."
+            "At $x=4$ the terms are positive harmonic, so that endpoint is excluded."
           ],
           "unacceptable": [
-            "Both endpoints use the same alternating-series test, so both belong."
+            "The right endpoint alternates and converges."
           ]
         }
       }
