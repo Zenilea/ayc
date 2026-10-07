@@ -44,12 +44,12 @@
       {
         "key": "B",
         "text": "$40\\,\\text{N}$ toward equilibrium",
-        "rationale": "Not quite: The maximum spring force occurs at maximum displacement, not at the equilibrium crossing."
+        "rationale": "Not quite: This treats the $0.40\\,\\text{m/s}$ speed as a displacement of $0.40\\,\\text{m}$, so $kx=(100)(0.40)=40$ N; at equilibrium $x=0$ and the spring force is zero."
       },
       {
         "key": "C",
         "text": "$40\\,\\text{N}$ away from equilibrium",
-        "rationale": "Not quite: The restoring force points toward equilibrium and is zero there."
+        "rationale": "Not quite: This also substitutes the $0.40\\,\\text{m/s}$ speed for a displacement in $kx$, and the restoring force would point toward equilibrium anyway; at $x=0$ the force is zero."
       },
       {
         "key": "D",
@@ -127,27 +127,27 @@
     "id": "physics-1-7.1-q05",
     "topicId": "7.1",
     "kind": "mcq",
-    "stem": "Which result from the measurements is most consistent with the spring-period model?",
+    "stem": "Students compare their measured periods with the values predicted by $T=2\\pi\\sqrt{m/k}$ for the $50\\,\\text{N/m}$ spring. Which conclusion is best supported by the table?",
     "options": [
       {
         "key": "A",
-        "text": "The measured trend follows $T\\propto\\sqrt{m}$, as the model predicts.",
-        "rationale": "Correct: The measured period grows sublinearly with mass, consistent with $T=2\\pi\\sqrt{m/k}$."
+        "text": "The measured periods match the predicted values to within about $0.02\\,\\text{s}$ across the masses tested.",
+        "rationale": "Correct: The model gives 0.40, 0.49, 0.56, 0.63, 0.69, and 0.80 s for the six masses, each within about 0.013 s of the measured period."
       },
       {
         "key": "B",
-        "text": "The measured period falls as the attached mass grows.",
-        "rationale": "Not quite: The table shows periods increasing, not decreasing, over its mass range."
+        "text": "The measured period doubles when the mass doubles, so the period is proportional to the mass.",
+        "rationale": "Not quite: Doubling the mass from 0.20 kg to 0.40 kg raises the period only from 0.41 s to 0.57 s, a factor of about 1.4."
       },
       {
         "key": "C",
-        "text": "The measured period is directly proportional to attached mass.",
-        "rationale": "Not quite: The model has $T\\propto\\sqrt m$, so direct proportionality to $m$ is too strong."
+        "text": "The measured period increases by the same amount for each added $0.10\\,\\text{kg}$, so the period is linear in mass.",
+        "rationale": "Not quite: The increases are 0.07, 0.09, 0.05, 0.08 s and then 0.09 s per 0.20 kg, which shrink as mass grows; the period depends on $\\sqrt m$."
       },
       {
         "key": "D",
-        "text": "The measured period is independent of spring stiffness.",
-        "rationale": "Not quite: The model contains $k$ in the denominator; changing stiffness changes period."
+        "text": "The measured periods are about $0.05\\,\\text{s}$ longer than predicted because the spring itself has mass.",
+        "rationale": "Not quite: The measured and predicted values differ by at most about 0.013 s, with some measured values below the prediction."
       }
     ],
     "answer": "A",
@@ -159,27 +159,27 @@
     "id": "physics-1-7.1-q06",
     "topicId": "7.1",
     "kind": "mcq",
-    "stem": "For an ideal spring oscillator, the measured period is $0.57$ s with a $0.40$ kg mass. What period does the model predict when the attached mass is $0.80$ kg?",
+    "stem": "For an ideal spring oscillator, the measured period is $0.57$ s with a $0.40$ kg mass. What period does the model predict when the attached mass is $1.0$ kg?",
     "options": [
       {
         "key": "A",
-        "text": "The period is $0.40$ s, matching the mass value.",
-        "rationale": "Not quite: The numerical mass is not the period; the model uses a square-root mass ratio."
+        "text": "$0.57\\,\\text{s}$",
+        "rationale": "Not quite: The period stays $0.57$ s only if the mass had no effect, but the period depends on mass as well as stiffness."
       },
       {
         "key": "B",
-        "text": "The period stays $0.57$ s because the spring stiffness is unchanged.",
-        "rationale": "Not quite: Period depends on mass as well as stiffness."
+        "text": "$1.4\\,\\text{s}$",
+        "rationale": "Not quite: Multiplying $0.57$ s by the mass ratio $2.5$ treats the period as proportional to mass; it is proportional to $\\sqrt m$."
       },
       {
         "key": "C",
-        "text": "The period is $0.81$ s from multiplying $0.57$ s by $\\sqrt{2}$.",
-        "rationale": "Correct: $T_2=0.57\\sqrt{0.80/0.40}=0.81$ s."
+        "text": "$0.90\\,\\text{s}$",
+        "rationale": "Correct: $T_2=0.57\\sqrt{1.0/0.40}=0.57\\sqrt{2.5}\\approx0.90$ s."
       },
       {
         "key": "D",
-        "text": "The period is $1.14$ s from doubling the original period.",
-        "rationale": "Not quite: Doubling mass multiplies period by $\\sqrt2$, not by 2."
+        "text": "$0.36\\,\\text{s}$",
+        "rationale": "Not quite: Dividing $0.57$ s by $\\sqrt{2.5}$ inverts the ratio; a larger mass gives a longer period, not a shorter one."
       }
     ],
     "answer": "C",
@@ -195,18 +195,18 @@
     "options": [
       {
         "key": "A",
-        "text": "Measure one cycle for each mass and use the balance to improve timing precision.",
-        "rationale": "Not quite: A balance refines mass, not the uncertainty in a one-cycle time measurement."
+        "text": "Time one cycle at each mass with a larger amplitude to make the timing easier.",
+        "rationale": "Not quite: A larger amplitude does not reduce the uncertainty of a single-cycle time, and it departs from the small-oscillation model."
       },
       {
         "key": "B",
-        "text": "Time several cycles at each mass and divide by the number of cycles.",
-        "rationale": "Correct: Averaging over many cycles reduces the effect of timing uncertainty on each period estimate."
+        "text": "Time several cycles at each mass and divide the total time by the number of cycles.",
+        "rationale": "Correct: Dividing the total time of many cycles by the number of cycles reduces the effect of timing uncertainty on each period."
       },
       {
         "key": "C",
-        "text": "Time one cycle and report its reciprocal as the period.",
-        "rationale": "Not quite: The reciprocal is frequency, and a single-cycle measurement retains timing uncertainty."
+        "text": "Time several cycles at each mass and report the total time as the period.",
+        "rationale": "Not quite: The total time is the time of several cycles; the period is the total divided by the number of cycles."
       },
       {
         "key": "D",
@@ -331,9 +331,7 @@
         "points": 1,
         "criterion": "(a) Identifies displacement $x$ as the independent variable.",
         "scoringNotes": {
-          "acceptable": [
-            "The marks represent the chosen displacement values."
-          ],
+          "acceptable": ["The marks represent the chosen displacement values."],
           "unacceptable": [
             "Force is chosen first and displacement is recorded as the response."
           ]
@@ -358,9 +356,7 @@
           "acceptable": [
             "The marks span both sides of the equilibrium location."
           ],
-          "unacceptable": [
-            "Every displacement is measured from one endpoint."
-          ]
+          "unacceptable": ["Every displacement is measured from one endpoint."]
         }
       },
       {
@@ -394,9 +390,7 @@
           "acceptable": [
             "Displacement is horizontal and signed force is vertical."
           ],
-          "unacceptable": [
-            "Time is plotted horizontally and force vertically."
-          ]
+          "unacceptable": ["Time is plotted horizontally and force vertically."]
         }
       },
       {

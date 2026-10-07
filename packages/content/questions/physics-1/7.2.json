@@ -3,27 +3,27 @@
     "id": "physics-1-7.2-q01",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A motion sensor records four complete oscillations during a $1.0$ s interval. What is the period of the oscillator?",
+    "stem": "A motion sensor records the position of an oscillating cart. Successive position maxima occur at $t=0.10\\,\\text{s}$, $0.35\\,\\text{s}$, $0.60\\,\\text{s}$, and $0.85\\,\\text{s}$. What is the frequency of the oscillation?",
     "options": [
       {
         "key": "A",
-        "text": "The period is 4.0 s.",
-        "rationale": "Not quite: This reports the cycles-per-second rate as a time."
+        "text": "$0.25\\,\\text{Hz}$",
+        "rationale": "Not quite: This reports the $0.25\\,\\text{s}$ period as a frequency."
       },
       {
         "key": "B",
-        "text": "The period is 16 s.",
-        "rationale": "Not quite: This squares the frequency instead of taking its reciprocal."
+        "text": "$4.7\\,\\text{Hz}$",
+        "rationale": "Not quite: This divides the 4 maxima by the 0.85 s elapsed time, counting maxima instead of the 3 cycles between them."
       },
       {
         "key": "C",
-        "text": "The period is 0.25 s.",
-        "rationale": "Correct: $T=1/f=1/(4.0\\,\\text{Hz})=0.25\\,\\text{s}$."
+        "text": "$4.0\\,\\text{Hz}$",
+        "rationale": "Correct: Consecutive maxima are one period apart, $T=0.25\\,\\text{s}$, so $f=1/T=4.0\\,\\text{Hz}$."
       },
       {
         "key": "D",
-        "text": "The period is $0.50$ s, half the measured interval per cycle.",
-        "rationale": "Not quite: Dividing the cycle time by two does not represent one full cycle; $T=1.0/4.0=0.25$ s."
+        "text": "$1.2\\,\\text{Hz}$",
+        "rationale": "Not quite: This takes the 0.85 s from the first to the last maximum as one period, $1/0.85\\approx1.2\\,\\text{Hz}$."
       }
     ],
     "answer": "C",
@@ -65,27 +65,27 @@
     "id": "physics-1-7.2-q03",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Two ideal spring oscillators have the same mass and spring constant. One is released from twice the amplitude of the other. How do their periods compare?",
+    "stem": "Two simple pendulums have the same length and swing at the same location. One is released from a small angle of $4^\\circ$ and the other from a small angle of $8^\\circ$. How do their periods compare?",
     "options": [
       {
         "key": "A",
-        "text": "The larger-amplitude oscillator has a longer period because it travels farther.",
-        "rationale": "Not quite: The greater distance is accompanied by greater speed, so the ideal period is unchanged."
+        "text": "The $8^\\circ$ swing has a shorter period because the restoring force is greater at the larger angle.",
+        "rationale": "Not quite: The greater force acts over a longer arc, so the period is unchanged for small angles."
       },
       {
         "key": "B",
-        "text": "The smaller-amplitude oscillator has a shorter period because its path is shorter.",
-        "rationale": "Not quite: Its maximum speed is also smaller; the model period depends on mass and stiffness."
+        "text": "The $8^\\circ$ swing has a longer period because the bob travels farther each cycle.",
+        "rationale": "Not quite: The greater distance is matched by a greater speed, so the period does not change for small angles."
       },
       {
         "key": "C",
-        "text": "The larger-amplitude oscillator has four times the period because its energy is four times greater.",
-        "rationale": "Not quite: Energy depends on amplitude squared, but ideal period does not depend on amplitude."
+        "text": "The $8^\\circ$ swing has twice the period because its arc is twice as long at the same speed.",
+        "rationale": "Not quite: The speed also increases with the release angle, so the time for a cycle does not double."
       },
       {
         "key": "D",
-        "text": "The period stays unchanged, since the cycle time is set by mass and stiffness.",
-        "rationale": "Correct: The period depends on mass and stiffness, so changing release amplitude leaves it unchanged."
+        "text": "The two swings take equal time per cycle because the cycle time depends on $L$ and $g$ but not on the amplitude.",
+        "rationale": "Correct: For small angles $T=2\\pi\\sqrt{L/g}$, which does not depend on the release angle."
       }
     ],
     "answer": "D",
@@ -224,22 +224,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The period stays the same because the pendulum length is unchanged.",
-        "rationale": "Not quite: The period also depends on gravitational acceleration, which changes on the new planet."
+        "text": "The period stays the same because the length is unchanged.",
+        "rationale": "Not quite: The period also depends on the gravitational acceleration, which changes on the new planet."
       },
       {
         "key": "B",
-        "text": "The period is halved because the gravitational acceleration is weaker.",
-        "rationale": "Not quite: Weaker gravity makes the pendulum swing more slowly, increasing its period."
+        "text": "The period is halved, because $T=2\\pi\\sqrt{Lg}$ and $g$ is reduced to one-fourth.",
+        "rationale": "Not quite: The period is proportional to $1/\\sqrt{g}$, not $\\sqrt{g}$, so weaker gravity lengthens the period rather than halving it."
       },
       {
         "key": "C",
-        "text": "The period doubles because reducing $g$ by four makes $1/\\sqrt{g}$ twice as large.",
+        "text": "The period doubles, because $T=2\\pi\\sqrt{L/g}$ and $g$ is reduced to one-fourth.",
         "rationale": "Correct: From $T=2\\pi\\sqrt{L/g}$, replacing $g$ by $g/4$ multiplies the period by $\\sqrt4=2$."
       },
       {
         "key": "D",
-        "text": "The period quadruples because it is inversely proportional to gravitational acceleration.",
+        "text": "The period quadruples, because $T=2\\pi L/g$ and $g$ is reduced to one-fourth.",
         "rationale": "Not quite: The period varies with $1/\\sqrt{g}$, not $1/g$, so a fourfold decrease in $g$ doubles the period."
       }
     ],
@@ -257,21 +257,15 @@
         "points": 1,
         "criterion": "(a) Applies Newton’s second law $ma=F$.",
         "scoringNotes": {
-          "acceptable": [
-            "Newton’s second law gives $ma=F$ for the block."
-          ],
-          "unacceptable": [
-            "The force is set equal to the block’s velocity."
-          ]
+          "acceptable": ["Newton’s second law gives $ma=F$ for the block."],
+          "unacceptable": ["The force is set equal to the block’s velocity."]
         }
       },
       {
         "points": 1,
         "criterion": "(a) Substitutes Hooke’s law $F=-kx$.",
         "scoringNotes": {
-          "acceptable": [
-            "The spring force is $-kx$ relative to equilibrium."
-          ],
+          "acceptable": ["The spring force is $-kx$ relative to equilibrium."],
           "unacceptable": [
             "The spring force is $+kx$ for either displacement direction."
           ]
@@ -281,9 +275,7 @@
         "points": 1,
         "criterion": "(a) Obtains $a=-(k/m)x$.",
         "scoringNotes": {
-          "acceptable": [
-            "Combining the two equations gives $a=-(k/m)x$."
-          ],
+          "acceptable": ["Combining the two equations gives $a=-(k/m)x$."],
           "unacceptable": [
             "The acceleration is $-(m/k)x$ after reversing the ratio."
           ]
@@ -320,9 +312,7 @@
           "acceptable": [
             "Using $T=2\\pi/\\omega$ gives the mass-over-stiffness form."
           ],
-          "unacceptable": [
-            "The period is $2\\pi\\sqrt{k/m}$."
-          ]
+          "unacceptable": ["The period is $2\\pi\\sqrt{k/m}$."]
         }
       },
       {
@@ -341,9 +331,7 @@
         "points": 1,
         "criterion": "(b) Calculates $T\\approx0.314\\,\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The calculated period is about 0.314 seconds."
-          ],
+          "acceptable": ["The calculated period is about 0.314 seconds."],
           "unacceptable": [
             "The reversed ratio gives a period of about 126 seconds."
           ]

@@ -131,23 +131,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$2.0\\ \\text{m/s}^2$",
-        "rationale": "Not quite: This is $kA$ with no division by the mass, taken as 2.0 N, mislabeled as acceleration."
+        "text": "$2.0\\,\\text{m/s}^2$",
+        "rationale": "Not quite: This is $kA=(50)(0.040)=2.0$ N with no division by the mass, labeled as an acceleration."
       },
       {
         "key": "B",
-        "text": "$4.0\\ \\text{m/s}^2$",
-        "rationale": "Correct: At $x=A$, $a_{max}=kA/m=(50)(0.040)/0.50=4.0\\ \\text{m/s}^2$."
+        "text": "$4.0\\,\\text{m/s}^2$",
+        "rationale": "Correct: At $x=A$, $a_{max}=kA/m=(50)(0.040)/0.50=4.0\\,\\text{m/s}^2$."
       },
       {
         "key": "C",
-        "text": "$0.10\\,\\text{m/s}^2$",
-        "rationale": "Not quite: Using $x=0.001$ m in $a=kx/m$ gives $(50)(0.001)/0.50=0.10$ m/s², but maximum acceleration uses the full 0.040 m amplitude."
+        "text": "$0.40\\,\\text{m/s}^2$",
+        "rationale": "Not quite: This is the maximum speed, $v_{max}=A\\sqrt{k/m}=(0.040)(10)=0.40\\,\\text{m/s}$, reported as an acceleration."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: Acceleration is zero at equilibrium, but the maximum is at the turning points."
+        "text": "$0\\,\\text{m/s}^2$",
+        "rationale": "Not quite: The acceleration is zero at equilibrium, but its maximum occurs at the turning points."
       }
     ],
     "answer": "B",
@@ -309,53 +309,65 @@
     "id": "physics-1-7.3-q10",
     "topicId": "7.3",
     "kind": "frq",
-    "stem": "A block oscillates on an ideal spring. The table shows measurements from one trial; the position sensor uncertainty is $\\pm0.003\\,\\text{m}$ and time uncertainty is $\\pm0.01\\,\\text{s}$. Assume the motion is simple harmonic. (a) Estimate the amplitude, period, and frequency. (b) Identify the measured times when the block is momentarily at rest. (c) Estimate the velocity, including direction, at $t=0.24\\,\\text{s}$ and the acceleration at that time.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.00 | 0.079 |\n| 0.24 | 0.004 |\n| 0.51 | -0.077 |\n| 0.76 | -0.002 |\n| 1.02 | 0.081 |",
+    "stem": "A block oscillates on an ideal spring. The table shows measurements from one trial; the position sensor uncertainty is $\\pm0.003\\,\\text{m}$ and time uncertainty is $\\pm0.01\\,\\text{s}$. Assume the motion is simple harmonic. (a) Estimate the amplitude, period, and frequency. (b) Identify the measured times when the block is momentarily at rest. (c) Estimate the velocity, including direction, and the acceleration of the block at $t=0.40\\,\\text{s}$.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.00 | 0.079 |\n| 0.15 | 0.048 |\n| 0.40 | -0.063 |\n| 0.51 | -0.078 |\n| 0.85 | 0.042 |\n| 1.02 | 0.081 |",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Estimates the amplitude from the largest displacement as about $0.080\\,\\text{m}$.",
         "scoringNotes": {
           "acceptable": [
-            "The peaks are about 0.08 m from equilibrium."
+            "The block reaches about 0.08 m on either side of equilibrium."
           ],
           "unacceptable": [
-            "For example, I use the peak-to-peak span, about 0.16 m, as the amplitude."
+            "The amplitude is the peak-to-peak span, about 0.16 m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Estimates the period as about 1.0 s and frequency as about 1.0 Hz.",
+        "criterion": "(a) Estimates the period as about 1.0 s and the frequency as about 1.0 Hz.",
         "scoringNotes": {
           "acceptable": [
-            "The positive peaks occur near 0.00 and 1.02 s, so the period is about 1.0 s and frequency about 1.0 Hz."
+            "The positive maxima are at 0.00 s and 1.02 s, so the period is about 1.0 s and the frequency about 1.0 Hz."
           ],
           "unacceptable": [
-            "For example, I use the 0.51 s between opposite peaks as a full period."
+            "The 0.51 s between opposite extremes is a full period."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies the turning points near $t=0$, 0.50 s, and 1.0 s as instants of zero velocity.",
+        "criterion": "(b) Identifies the turning points near $t=0$, 0.51 s, and 1.02 s as instants of zero velocity.",
         "scoringNotes": {
           "acceptable": [
-            "At the positive and negative extremes, the block pauses before reversing."
+            "At 0.00 s, 0.51 s, and 1.02 s the block is at its largest $|x|$, so it pauses before reversing."
           ],
           "unacceptable": [
-            "The block stops at the center crossing, where it moves fastest."
+            "The block is momentarily at rest when it crosses $x=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Estimates velocity near $t=0.24$ s as about $-0.50\\,\\text{m/s}$ and acceleration as near zero.",
+        "criterion": "(c) Estimates the velocity at $t=0.40$ s as about $-0.30\\,\\text{m/s}$ (negative direction).",
         "scoringNotes": {
           "acceptable": [
-            "Near 0.24 s it moves toward negative x near 0.5 m/s, and acceleration is close to zero."
+            "With $\\omega=2\\pi/T\\approx6.2\\,\\text{rad/s}$, $|v|=\\omega\\sqrt{A^2-x^2}=6.2\\sqrt{0.080^2-0.063^2}\\approx0.30$ m/s, toward negative $x$ because $x$ is decreasing."
           ],
           "unacceptable": [
-            "Near the center it moves toward positive x and has its largest acceleration."
+            "The speed is $\\omega A=0.50$ m/s, the maximum speed, directed toward positive $x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates the acceleration at $t=0.40$ s as about $+2.4\\,\\text{m/s}^2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$a=-\\omega^2x=-(6.2)^2(-0.063)$, about $+2.4\\,\\text{m/s}^2$ toward equilibrium."
+          ],
+          "unacceptable": [
+            "The acceleration is zero because the block is moving quickly at that time."
           ]
         }
       }
@@ -428,30 +440,22 @@
           "acceptable": [
             "The square root of 8.0 divided by 0.50 is 4.0 per second."
           ],
-          "unacceptable": [
-            "The square root of 0.50 divided by 8.0 is used."
-          ]
+          "unacceptable": ["The square root of 0.50 divided by 8.0 is used."]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Calculates $v_{max}=0.40\\,\\text{m/s}$ at $A=0.10\\,\\text{m}$.",
         "scoringNotes": {
-          "acceptable": [
-            "At 0.10 m amplitude the maximum speed is 0.40 m/s."
-          ],
-          "unacceptable": [
-            "Multiplying by stiffness gives 0.80 m/s at 0.10 m."
-          ]
+          "acceptable": ["At 0.10 m amplitude the maximum speed is 0.40 m/s."],
+          "unacceptable": ["Multiplying by stiffness gives 0.80 m/s at 0.10 m."]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Calculates $v_{max}=0.80\\,\\text{m/s}$ at $A=0.20\\,\\text{m}$.",
         "scoringNotes": {
-          "acceptable": [
-            "At 0.20 m amplitude the maximum speed is 0.80 m/s."
-          ],
+          "acceptable": ["At 0.20 m amplitude the maximum speed is 0.80 m/s."],
           "unacceptable": [
             "The speed remains 0.40 m/s after the amplitude doubles."
           ]
