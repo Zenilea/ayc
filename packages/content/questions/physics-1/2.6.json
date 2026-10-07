@@ -34,17 +34,17 @@
     "id": "physics-1-2.6-q02",
     "topicId": "2.6",
     "kind": "mcq",
-    "stem": "Near Earth’s surface, what is the weight of a 5.0 kg object if $g=10\\ \\text{N/kg}$?",
+    "stem": "A technician compares the gravitational force on a 5.0 kg equipment case with its mass in a lab where the gravitational field is $10\\,\\text{N/kg}$. What force should the technician record as the case’s weight?",
     "options": [
       {
         "key": "A",
         "text": "0.50 N",
-        "rationale": "Not quite: This divides the mass by g."
+        "rationale": "Dividing 5.0 kg by 10 N/kg reverses the weight relation and does not give newtons."
       },
       {
         "key": "B",
         "text": "5.0 N",
-        "rationale": "Not quite: A 5.0 kg mass is not a force; its weight is $mg=(5.0)(10)=50$ N."
+        "rationale": "This repeats the mass value as a force instead of multiplying by the local field strength."
       },
       {
         "key": "C",
@@ -54,7 +54,7 @@
       {
         "key": "D",
         "text": "15 N",
-        "rationale": "Not quite: Weight is mass times g, not mass plus g."
+        "rationale": "Adding 5.0 and 10 does not use the product of mass and gravitational field needed for weight."
       }
     ],
     "answer": "C",
@@ -69,23 +69,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The 5.0 kg sphere accelerates more because its weight is greater.",
-        "rationale": "Not quite: Although the 5.0 kg sphere has greater weight, it also has proportionally greater inertia, leaving its acceleration unchanged."
+        "text": "The 5.0 kg sphere accelerates five times as much because its gravitational force is five times larger.",
+        "rationale": "The larger gravitational force acts on five times the inertial mass, so the acceleration is not five times larger."
       },
       {
         "key": "B",
-        "text": "Both spheres accelerate at the same rate because gravitational force and inertia increase in proportion to mass.",
-        "rationale": "Correct: Each sphere’s gravitational force is $mg$ and its inertial mass is $m$, leaving the same $g$ for both accelerations."
+        "text": "Both spheres accelerate equally because gravity and inertia scale together with mass.",
+        "rationale": "For each sphere, $a=F_g/m=mg/m=g$, so their accelerations are equal despite different force magnitudes."
       },
       {
         "key": "C",
-        "text": "The 1.0 kg sphere accelerates more because it has less inertia.",
-        "rationale": "Not quite: The lighter sphere has less inertia, but it also experiences proportionally less gravitational force; the ratio $F_g/m$ is unchanged."
+        "text": "The 1.0 kg sphere accelerates more because its gravitational force is smaller.",
+        "rationale": "Its smaller inertia is accompanied by a proportionally smaller gravitational force, leaving the same acceleration."
       },
       {
         "key": "D",
-        "text": "Both spheres experience the same gravitational force, so they accelerate equally.",
-        "rationale": "Not quite: The gravitational forces differ by a factor of five. Equal acceleration follows from the matching change in inertia, not from equal forces."
+        "text": "Both spheres accelerate equally because they experience the same gravitational force.",
+        "rationale": "The forces differ by a factor of five; equal acceleration follows because each object’s inertia differs by the same factor."
       }
     ],
     "answer": "B",
@@ -101,7 +101,7 @@
       {
         "key": "A",
         "text": "20 N/kg",
-        "rationale": "Not quite: This accounts for the mass but not for the radius."
+        "rationale": "Using the radius ratio only once gives a field factor $4/2=2$, or 20 N/kg; the radius enters squared."
       },
       {
         "key": "B",
@@ -177,8 +177,8 @@
       },
       {
         "key": "D",
-        "text": "The scale reads 0 N, and gravity pulls downward with 1200 N.",
-        "rationale": "Not quite: The 600 N gravitational force is already the net force in free fall; doubling it counts the same gravitational pull twice."
+        "text": "The scale reads 0 N, and gravity pulls downward with 60 N.",
+        "rationale": "This treats the 60 kg mass as a 60 N weight; gravity is $mg=600$ N downward even during free fall."
       }
     ],
     "answer": "C",
@@ -193,23 +193,23 @@
     "options": [
       {
         "key": "A",
-        "text": "25 N",
-        "rationale": "Not quite: Gravity depends on the square of the distance, not the first power."
+        "text": "25.0 N",
+        "rationale": "Using an inverse first-power relation gives $50/2=25$ N, rather than the inverse-square dependence."
       },
       {
         "key": "B",
-        "text": "100 N",
-        "rationale": "Not quite: Gravity weakens with distance."
+        "text": "50.0 N",
+        "rationale": "This keeps the surface weight unchanged instead of updating the distance from the planet’s center."
       },
       {
         "key": "C",
         "text": "6.3 N",
-        "rationale": "Not quite: This uses a factor of $1/8$, as if the force fell off as $1/r^3$."
+        "rationale": "This uses an inverse-cube relation, giving $50/2^3approx6.3$ N instead of inverse square."
       },
       {
         "key": "D",
         "text": "12.5 N",
-        "rationale": "Correct: The distance from the center doubles, so the force becomes $50/2^2 = 12.5$ N."
+        "rationale": "At height $R$, the distance from the center is $2R$, so inverse square gives $50/(2^2)=12.5$ N."
       }
     ],
     "answer": "D",
@@ -225,7 +225,7 @@
       {
         "key": "A",
         "text": "3.0 m",
-        "rationale": "Not quite: The midpoint is closer in strength to the larger mass's pull."
+        "rationale": "At the midpoint, each object is equally distant, but $4M$ pulls four times as strongly, so the net force points toward $4M$."
       },
       {
         "key": "B",
@@ -240,7 +240,7 @@
       {
         "key": "D",
         "text": "4.0 m",
-        "rationale": "Not quite: A point closer to the smaller mass cannot be 4.0 m from that mass; the force balance locates it between them."
+        "rationale": "This swaps which mass is paired with each distance and reports the resulting location from the wrong reference mass."
       }
     ],
     "answer": "B",
@@ -254,63 +254,112 @@
     "stem": "A planet has eight times Earth's mass and twice Earth's radius. A student argues that its surface gravitational field must be eight times larger because gravity depends on mass. Earth has $g_E=10\\,\\text{N/kg}$. (a) In a brief argument, evaluate the claim and link the effects of changing mass and radius to the proportionality in $g=GM/R^2$. (b) Use $g=GM/R^2$ to derive the ratio $g_P/g_E$. (c) Calculate the field and the weight of a $70\\,\\text{kg}$ astronaut there. (d) Explain how the result distinguishes mass from weight.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Predicts that the larger radius offsets some of the increased mass, so the field is less than eight times Earth’s.",
+        "points": 1,
+        "criterion": "(a) States that increasing planet mass raises surface field while increasing radius lowers it through the inverse-square factor.",
         "scoringNotes": {
           "acceptable": [
-            "The planet is more massive but also has a larger surface radius, which weakens the field compared with a mass-only comparison."
+            "Eight times the mass raises the field, while twice the radius contributes a factor of one fourth."
           ],
           "unacceptable": [
-            "Doubling the radius makes the surface field eight times stronger."
+            "Only the planet’s mass changes the surface field."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Derives $g_P/g_E=(M_P/M_E)(R_E/R_P)^2$.",
+        "points": 1,
+        "criterion": "(a) Concludes that the claim of an eightfold field increase is incorrect.",
         "scoringNotes": {
           "acceptable": [
-            "Taking the ratio of $GM/R^2$ cancels $G$ and leaves the mass ratio times the inverse square of the radius ratio."
+            "The radius reduces the mass-only factor, so the field is not eight times Earth’s."
           ],
           "unacceptable": [
-            "The ratio is $(M_P/M_E)(R_P/R_E)^2$."
+            "The field is eight times larger because the radius doubles."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Finds $g_P=20\\,\\text{N/kg}$ and astronaut weight $1400\\,\\text{N}$.",
+        "points": 1,
+        "criterion": "(b) Derives $g_P/g_E=(M_P/M_E)(R_E/R_P)^2$ with $G$ canceled.",
         "scoringNotes": {
           "acceptable": [
-            "The ratio is $8/2^2=2$, so the astronaut weight is $70(20)=1400$ N."
+            "Dividing the two $GM/R^2$ expressions cancels $G$ and leaves the mass ratio times the inverse-square radius ratio."
           ],
           "unacceptable": [
-            "Using the mass ratio alone gives $80\\,\\text{N/kg}$ and a $5600\\,\\text{N}$ astronaut weight."
+            "The ratio multiplies by $(R_P/R_E)^2$ instead of its reciprocal."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Explains that mass remains $70\\,\\text{kg}$ while weight changes with local gravitational field.",
+        "points": 1,
+        "criterion": "(b) Substitutes the stated ratios to obtain $g_P/g_E=8/2^2=2$.",
         "scoringNotes": {
           "acceptable": [
-            "The astronaut’s mass remains 70 kg, while the gravitational force doubles because the field doubles."
+            "I substitute 8 for the mass ratio and 2 for the radius ratio, giving a ratio of 2."
           ],
           "unacceptable": [
-            "The astronaut’s mass doubles on the planet when the weight doubles."
+            "Using only the mass ratio gives a ratio of 8."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds the planet’s gravitational field as $20\\,\\text{N/kg}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Twice Earth’s 10 N/kg field is 20 N/kg on the planet."
+          ],
+          "unacceptable": [
+            "The field is 80 N/kg from multiplying Earth’s field by eight."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds the astronaut’s weight as $1400\\,\\text{N}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The astronaut’s weight there is $70(20)=1400$ N."
+          ],
+          "unacceptable": [
+            "The astronaut’s weight is 70 N because mass and weight are the same."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the astronaut’s mass remains $70\\,\\text{kg}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The astronaut still has 70 kg of mass on the other planet."
+          ],
+          "unacceptable": [
+            "The astronaut’s mass doubles when the field doubles."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that weight changes with the local gravitational field.",
+        "scoringNotes": {
+          "acceptable": [
+            "Weight is gravitational force, so the stronger field makes it twice as large."
+          ],
+          "unacceptable": [
+            "Weight stays the same because the astronaut’s mass stays the same."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "qualitative-quantitative-translation"
+    "frqType": "qualitative-quantitative-translation",
+    "points": 8
   },
   {
     "id": "physics-1-2.6-q10",
     "topicId": "2.6",
     "kind": "frq",
-    "stem": "A 70 kg person stands on a bathroom scale in an elevator. Use $g=10\\ \\text{m/s}^2$. (a) Determine the scale reading when the elevator accelerates downward at $3.0\\ \\text{m/s}^2$. (b) Determine the scale reading when the elevator accelerates upward at $3.0\\ \\text{m/s}^2$. (c) Determine the scale reading in free fall. Explain, using the concept of apparent weight, how it can be that the scale reading differs from the gravitational force on the person.",
+    "stem": "A 70 kg person stands on a bathroom scale in an elevator. Use $g=10\\ \\text{m/s}^2$. (a) Use Newton’s second law to determine the scale reading when the elevator accelerates downward at $3.0\\ \\text{m/s}^2$. (b) Use Newton’s second law to determine the scale reading when the elevator accelerates upward at $3.0\\ \\text{m/s}^2$. (c) Determine the scale reading in free fall. Explain, using the concept of apparent weight, how it can be that the scale reading differs from the gravitational force on the person.",
     "rubric": [
       {
         "points": 1,
@@ -356,7 +405,7 @@
             "The scale reads the normal contact force, which is apparent weight."
           ],
           "unacceptable": [
-            "The scale displays $700\\,\\text{N}$ at every instant."
+            "The scale reads 700 N in free fall because the person’s weight remains 700 N."
           ]
         }
       },
