@@ -60,9 +60,6 @@ export const CONTENT_QUALITY_THRESHOLDS = {
     maximumStimulusSets: 4,
     minimumFrameSimilarity: 0.55,
   },
-  stringWhitespace: {
-    forbiddenControlCharacters: '\t\f\b',
-  },
   mathLostBackslash: {
     minimumLetterRunLength: 2,
   },
