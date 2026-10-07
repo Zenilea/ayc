@@ -250,10 +250,11 @@ export function checkArithmeticRationales(
       const resultText = last?.expression;
       const resultValue = last?.value;
       if (
+        resultText !== undefined &&
         resultValue !== undefined &&
         Math.abs(resultValue - numericOption.value) >
           Math.max(
-            roundingTolerance(resultText!),
+            roundingTolerance(resultText),
             roundingTolerance(numericOption.raw),
           )
       ) {
