@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "The predicted friction force is $30\\,\\text{N}$.",
-        "rationale": "Not quite: This assumes kinetic friction stays fixed when the normal force doubles."
+        "rationale": "Not quite: Keeping kinetic friction at $30$ N assumes it does not depend on the normal force, but $f_k=\\mu_kN$ doubles when $N$ doubles."
       },
       {
         "key": "B",
@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "The predicted friction force is $100\\,\\text{N}$.",
-        "rationale": "Not quite: This uses the 100 N increase in normal force as the friction force."
+        "rationale": "Not quite: Taking the $100$ N increase in normal force as the friction force confuses a change in $N$ with $f_k$."
       },
       {
         "key": "D",
         "text": "The predicted friction force is $90\\,\\text{N}$.",
-        "rationale": "Not quite: This adds the original 30 N reading to the new 60 N prediction."
+        "rationale": "Not quite: Adding the original $30$ N reading to the new $60$ N prediction counts the first measurement twice."
       }
     ],
     "answer": "B",
@@ -34,27 +34,27 @@
     "id": "physics-1-2.7-q02",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A student slides the same wooden block across the same table, first on its wide face and then on its narrow face. Which result should the student expect for kinetic friction?",
+    "stem": "A $2.0\\,\\text{kg}$ wooden block is pulled at constant speed across a level table, first on its wide face and then on its narrow face. A sensor reads a kinetic friction force of $6.0\\,\\text{N}$ on the wide face. Which prediction is best for the narrow face?",
     "options": [
       {
         "key": "A",
-        "text": "The friction force is unchanged because the normal force and surface materials stay the same.",
-        "rationale": "Correct: The model $f_k=\\mu_kN$ depends on the surface pair and the normal force, not on the apparent contact area."
+        "text": "The sensor reads $6.0\\,\\text{N}$, because $\\mu_k$ and the normal force are the same on both faces.",
+        "rationale": "Correct: $f_k=\\mu_kN$ with $N=mg$ and the same surface pair on both faces, so $f_k$ stays $6.0$ N and contact area does not enter."
       },
       {
         "key": "B",
-        "text": "The friction force increases because the narrow face raises the pressure and the contact resistance.",
-        "rationale": "Not quite: Pressure is not the controlling variable in this kinetic-friction model; $N$ and $\\mu_k$ are unchanged."
+        "text": "The sensor reads more than $6.0\\,\\text{N}$, because the same weight is pressed onto a smaller area.",
+        "rationale": "Not quite: Higher pressure on the narrow face does not raise $f_k$, because $N=mg$ and $\\mu_k$ are unchanged; the model has no pressure term."
       },
       {
         "key": "C",
-        "text": "The friction force decreases because the narrow face has less apparent area touching the table.",
-        "rationale": "Not quite: The model does not scale friction with apparent contact area."
+        "text": "The sensor reads less than $6.0\\,\\text{N}$, because less of the block touches the table.",
+        "rationale": "Not quite: Treating friction as proportional to apparent contact area adds a factor the model does not have; the smaller patch does not lower $f_k=\\mu_kN$."
       },
       {
         "key": "D",
-        "text": "The friction force changes because the block’s weight is spread over a different area, which changes the normal force.",
-        "rationale": "Not quite: The normal force on a block at rest on a level table equals its weight, regardless of the contact area."
+        "text": "The sensor reads a different value, because the normal force changes when the block rests on the narrow face.",
+        "rationale": "Not quite: On a level table $N=mg\\approx20$ N whichever face is down, so the normal force does not change with orientation."
       }
     ],
     "answer": "A",
@@ -164,12 +164,12 @@
       {
         "key": "A",
         "text": "$2.0\\,\\text{m/s}^2$ east",
-        "rationale": "Not quite: This is the acceleration $(120-80)/20=2.0$ m/s² while the push was still applied; the push has been removed."
+        "rationale": "Not quite: Using $(120-80)/20=2.0$ m/s² gives the acceleration while the push was still applied, and the push has been removed."
       },
       {
         "key": "B",
         "text": "$0.40\\,\\text{m/s}^2$ west",
-        "rationale": "Not quite: This is $\\mu_k=0.40$ used as an acceleration; friction is $\\mu_kmg$, and dividing by the mass gives $\\mu_kg$."
+        "rationale": "Not quite: Using $\\mu_k=0.40$ as the acceleration skips the step where friction $\\mu_kmg$ is divided by the mass, which gives $\\mu_kg$."
       },
       {
         "key": "C",
@@ -359,7 +359,9 @@
           "acceptable": [
             "Downhill gravity is 30 N and friction is 20 N, leaving $10\\,\\text{N}$ downhill."
           ],
-          "unacceptable": ["The net force is $30-32=-2$ N down the incline."]
+          "unacceptable": [
+            "The net force is $30-32=-2$ N down the incline."
+          ]
         }
       },
       {
@@ -369,7 +371,9 @@
           "acceptable": [
             "Thus $a=10/5.0=2.0\\,\\text{m/s}^2$ down the incline."
           ],
-          "unacceptable": ["Dividing the remaining 10 N by 50 kg gives 0.20."]
+          "unacceptable": [
+            "Dividing the remaining 10 N by 50 kg gives 0.20."
+          ]
         }
       },
       {
@@ -489,7 +493,9 @@
           "acceptable": [
             "The slope estimates $\\mu_k$ for this pair of surfaces."
           ],
-          "unacceptable": ["The slope gives the block’s mass in kilograms."]
+          "unacceptable": [
+            "The slope gives the block’s mass in kilograms."
+          ]
         }
       },
       {
@@ -569,15 +575,21 @@
           "acceptable": [
             "For rubber on tile, $2.00/4=0.50$ and $4.08/8=0.51$."
           ],
-          "unacceptable": ["For rubber on tile, the ratios are 2.0 and 4.1."]
+          "unacceptable": [
+            "For rubber on tile, the ratios are 2.0 and 4.1."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Calculates wood-tile ratios near 0.30 and 0.31.",
         "scoringNotes": {
-          "acceptable": ["For wood on tile, $1.20/4=0.30$ and $2.44/8=0.305$."],
-          "unacceptable": ["For wood on tile, the ratios are 3.3 and 3.3."]
+          "acceptable": [
+            "For wood on tile, $1.20/4=0.30$ and $2.44/8=0.305$."
+          ],
+          "unacceptable": [
+            "For wood on tile, the ratios are 3.3 and 3.3."
+          ]
         }
       },
       {
@@ -599,7 +611,9 @@
           "acceptable": [
             "The slope of each line is the corresponding $\\mu_k$."
           ],
-          "unacceptable": ["The intercept of each line gives the block’s mass."]
+          "unacceptable": [
+            "The intercept of each line gives the block’s mass."
+          ]
         }
       },
       {
