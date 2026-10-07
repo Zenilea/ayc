@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "The second car moves $25\\,\\text{m}$ and the first car moves $12.5\\,\\text{m}$ because the first car averages half of its speed gain.",
-        "rationale": "Not quite: The average speed of 5.0 m/s is already half of the final 10 m/s; halving again gives 2.5 m/s and $(2.5)(5.0)=12.5$ m, which undercounts the first car's displacement."
+        "text": "The second car moves $25\\,\\text{m}$ and the first car moves $12.5\\,\\text{m}$ because the first car's average speed is half the second car's speed.",
+        "rationale": "Not quite: The first car's average speed is $\\frac12(0+10)=5.0$ m/s, equal to the second car's speed, not half of it; using $2.5$ m/s gives $(2.5)(5.0)=12.5$ m, which undercounts the first car's displacement."
       }
     ],
     "answer": "C",
@@ -65,27 +65,27 @@
     "id": "physics-1-1.3-q03",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A sensor package is released from rest from a hovering drone and falls freely. Ignore air resistance and use $g=9.8\\,\\text{m/s}^2$. Which pair gives the package's speed and distance fallen after $3.0\\,\\text{s}$?",
+    "stem": "A sensor package is released from rest from a hovering drone. A second package is released from rest from the same drone $1.0\\,\\text{s}$ later. Ignore air resistance and use $g=9.8\\,\\text{m/s}^2$. How far apart are the two packages $3.0\\,\\text{s}$ after the first release?",
     "options": [
       {
         "key": "A",
-        "text": "$29\\,\\text{m/s}$ and $88\\,\\text{m}$",
-        "rationale": "Not quite: The speed $v=gt=29.4$ m/s is right, but $y=gt^2=88$ m omits the factor of $\\frac12$ in $y=\\frac12gt^2$."
+        "text": "The packages are $29\\,\\text{m}$ apart.",
+        "rationale": "Not quite: This multiplies the first package's speed at $3.0$ s, $29.4$ m/s, by the $1.0$ s delay, as if the first package fell at constant speed."
       },
       {
         "key": "B",
-        "text": "$15\\,\\text{m/s}$ and $44\\,\\text{m}$",
-        "rationale": "Not quite: This reports the average speed $\\frac12(29.4)=14.7$ m/s as the speed at 3.0 s; the speed at that instant is $gt$."
+        "text": "The packages are $44\\,\\text{m}$ apart.",
+        "rationale": "Not quite: This is the first package's fall distance, $\\frac12(9.8)(3.0)^2=44.1$ m, and ignores that the second package has also fallen."
       },
       {
         "key": "C",
-        "text": "$29\\,\\text{m/s}$ and $44\\,\\text{m}$",
-        "rationale": "Correct: Starting from rest, $v=gt=(9.8)(3.0)=29.4$ m/s and $y=\\frac12gt^2=\\frac12(9.8)(3.0)^2=44.1$ m."
+        "text": "The packages are $25\\,\\text{m}$ apart.",
+        "rationale": "Correct: The first package has fallen $\\frac12(9.8)(3.0)^2=44.1$ m and the second, falling for $2.0$ s, has fallen $\\frac12(9.8)(2.0)^2=19.6$ m, so they are $24.5$ m apart."
       },
       {
         "key": "D",
-        "text": "$88\\,\\text{m/s}$ and $44\\,\\text{m}$",
-        "rationale": "Not quite: This squares the time in the velocity equation, $v=gt^2=(9.8)(9.0)=88$ m/s, instead of $v=gt$."
+        "text": "The packages are $4.9\\,\\text{m}$ apart.",
+        "rationale": "Not quite: This uses $\\frac12g(\\Delta t)^2=\\frac12(9.8)(1.0)^2$ for the $1.0$ s delay, but the gap depends on both fall times, not just the delay."
       }
     ],
     "answer": "C",
@@ -101,7 +101,7 @@
       {
         "key": "A",
         "text": "The cyclist covers 72 m.",
-        "rationale": "Not quite: This treats the whole 9.0 s as if the speed were always 8.0 m/s."
+        "rationale": "Not quite: Using $8.0$ m/s for all $9.0$ s gives $72$ m and ignores the first $4.0$ s of speeding up."
       },
       {
         "key": "B",
@@ -179,7 +179,7 @@
       {
         "key": "D",
         "text": "The velocity is $-6.0\\,\\text{m/s}$, so the cart moves opposite its initial direction.",
-        "rationale": "Not quite: The $-6.0$ m/s change occurs over 3.0 s; extending the line one more second gives $-2.0$ m/s."
+        "rationale": "Not quite: This reports the $6.0$ m/s change over the first $3.0$ s as the velocity at $4.0$ s; the line has continued only $1.0$ s past zero, giving $-2.0$ m/s."
       }
     ],
     "answer": "C",
@@ -422,8 +422,8 @@
       },
       {
         "key": "C",
-        "text": "$10.3\\,\\text{m/s}^2$",
-        "rationale": "Not quite: That calculation treats the last one-second position change, $23.9-13.6=10.3$ m, as acceleration."
+        "text": "$12\\,\\text{m/s}^2$",
+        "rationale": "Not quite: Computing $2x/t$ for the last point, $2(23.9)/4.0\\approx12$, leaves the time unsquared in $x=\\frac12at^2$."
       },
       {
         "key": "D",
@@ -460,7 +460,7 @@
       {
         "key": "D",
         "text": "13.6 m/s",
-        "rationale": "Not quite: This treats the final position reading, 13.6 m, as a velocity without dividing a displacement by elapsed time."
+        "rationale": "Not quite: Reading the final position, $13.6$ m, as a velocity skips dividing a displacement by the elapsed time."
       }
     ],
     "answer": "C",

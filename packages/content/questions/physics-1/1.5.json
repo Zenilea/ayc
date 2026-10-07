@@ -69,22 +69,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Its velocity is $12\\,\\text{m/s}$ horizontal, and its acceleration is $10\\,\\text{m/s}^2$ downward.",
+        "text": "Its velocity is $12\\,\\text{m/s}$ horizontal, and its acceleration is $10\\,\\text{m/s}^2$ down.",
         "rationale": "Correct: The vertical velocity is zero at the peak, the horizontal velocity stays $12\\,\\text{m/s}$, and gravity still gives $10\\,\\text{m/s}^2$ downward."
       },
       {
         "key": "B",
-        "text": "Its velocity is zero because it stops rising, and its acceleration is zero at that instant.",
+        "text": "Its velocity is zero at that instant, and its acceleration is also zero at that instant.",
         "rationale": "Not quite: Only the vertical component is zero at the peak; the horizontal component remains, and gravity still accelerates the projectile."
       },
       {
         "key": "C",
-        "text": "Its velocity is $12\\,\\text{m/s}$ horizontal, and its acceleration is zero because it stops rising.",
+        "text": "Its velocity is $12\\,\\text{m/s}$ horizontal, and its acceleration is zero at that instant.",
         "rationale": "Not quite: The horizontal velocity is right, but zero vertical velocity at one instant does not remove the downward gravitational acceleration."
       },
       {
         "key": "D",
-        "text": "Its velocity is zero because it stops rising, and its acceleration is $10\\,\\text{m/s}^2$ downward.",
+        "text": "Its velocity is zero at that instant, and its acceleration is $10\\,\\text{m/s}^2$ down.",
         "rationale": "Not quite: The vertical component is zero, but the horizontal component of $12\\,\\text{m/s}$ remains, so the velocity is not zero."
       }
     ],
@@ -285,7 +285,9 @@
         "points": 1,
         "criterion": "(b) Calculates ball A’s range as $(15)(4.0)=60$ m.",
         "scoringNotes": {
-          "acceptable": ["At 15 m/s horizontally for 4.0 s, A travels 60 m."],
+          "acceptable": [
+            "At 15 m/s horizontally for 4.0 s, A travels 60 m."
+          ],
           "unacceptable": [
             "For example, I use the 20 m/s vertical component to get a 80 m range."
           ]
@@ -426,28 +428,28 @@
     "id": "physics-1-1.5-q12",
     "topicId": "1.5",
     "kind": "mcq",
-    "stem": "A ball leaves a 1.25 m high table at $4.0\\,\\text{m/s}$ horizontally. In one trial a motion sensor measures a fall time of $0.52\\,\\text{s}$. Which calculation best predicts the ball's horizontal landing distance in this trial, and why?",
+    "stem": "A ball leaves a $1.25$ m high table at $4.0\\,\\text{m/s}$ horizontally. Use $g=10\\,\\text{m/s}^2$ and neglect air resistance. Which calculation best predicts the ball's horizontal landing distance, and why?",
     "stimulusId": "physics-1-s02",
     "options": [
       {
         "key": "A",
-        "text": "The range is $2.1\\,\\text{m}$ because $x=(4.0)(0.52)$ uses the measured fall time.",
-        "rationale": "Correct: Horizontal speed stays 4.0 m/s, so $x=v_xt=(4.0)(0.52)=2.08$ m, or 2.1 m."
+        "text": "$2.0\\,\\text{m}$, because the fall time is $\\sqrt{2h/g}=0.50$ s and $x=v_xt$.",
+        "rationale": "Correct: The vertical fall from rest gives $t=\\sqrt{2(1.25)/10}=0.50$ s, and the constant $4.0$ m/s horizontal speed gives $x=(4.0)(0.50)=2.0$ m."
       },
       {
         "key": "B",
-        "text": "The range is $5.0\\,\\text{m}$ because $x=(4.0)(1.25)$ uses the table height as the fall time.",
-        "rationale": "Not quite: The 1.25 m height is a distance, not a time; the fall time is the measured 0.52 s."
+        "text": "$1.4\\,\\text{m}$, because the fall time is $\\sqrt{h/g}=0.35$ s and $x=v_xt$.",
+        "rationale": "Not quite: Dropping the factor of 2 in $h=\\frac12gt^2$ gives $t=\\sqrt{1.25/10}=0.35$ s and $x=(4.0)(0.35)\\approx1.4$ m, an underestimate of the fall time."
       },
       {
         "key": "C",
-        "text": "The range is $7.7\\,\\text{m}$ because $x=(4.0)/(0.52)$ divides the speed by the fall time.",
-        "rationale": "Not quite: Distance is speed multiplied by time, not divided by it; dividing gives a quantity with units of $\\text{m/s}^2$."
+        "text": "$1.0\\,\\text{m}$, because the fall time is $2h/g=0.25$ s and $x=v_xt$.",
+        "rationale": "Not quite: $2h/g=0.25$ is $t^2$ in $\\text{s}^2$, not $t$; taking it as the time gives $(4.0)(0.25)=1.0$ m, but the fall time is $\\sqrt{0.25}=0.50$ s."
       },
       {
         "key": "D",
-        "text": "The range is $0.54\\,\\text{m}$ because $x=\\frac12(4.0)(0.52)^2$ treats the horizontal motion as accelerated.",
-        "rationale": "Not quite: Horizontal velocity is constant, so $x=v_xt$; the $\\frac12at^2$ form applies to vertical motion, not to the constant 4.0 m/s."
+        "text": "$3.3\\,\\text{m}$, because $x=v_xt+\\frac12gt^2$ with $t=0.50$ s.",
+        "rationale": "Not quite: Adding $\\frac12gt^2=1.25$ m to $2.0$ m applies gravity's acceleration horizontally, but the horizontal acceleration is zero, so $x=v_xt$."
       }
     ],
     "answer": "A",
@@ -524,7 +526,9 @@
         "points": 1,
         "criterion": "(b) Derives $t=\\sqrt{2h/g}$ from the vertical motion.",
         "scoringNotes": {
-          "acceptable": ["From $h=gt^2/2$, the fall time is $\\sqrt{2h/g}$."],
+          "acceptable": [
+            "From $h=gt^2/2$, the fall time is $\\sqrt{2h/g}$."
+          ],
           "unacceptable": [
             "The fall time is $2h/g$ without taking a square root."
           ]
@@ -537,14 +541,18 @@
           "acceptable": [
             "Multiplying horizontal speed by fall time gives $R=v_x\\sqrt{2h/g}$."
           ],
-          "unacceptable": ["The horizontal range is $v_xh/g$."]
+          "unacceptable": [
+            "The horizontal range is $v_xh/g$."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Finds the fall time as 0.50 s.",
         "scoringNotes": {
-          "acceptable": ["The fall time is $\\sqrt{2(1.25)/10}=0.50$ s."],
+          "acceptable": [
+            "The fall time is $\\sqrt{2(1.25)/10}=0.50$ s."
+          ],
           "unacceptable": [
             "The ball takes 1.25 s to fall because the platform is 1.25 m high."
           ]
@@ -557,7 +565,9 @@
           "acceptable": [
             "At 4.0 m/s, the ball travels $4.0(0.50)=2.0$ m horizontally."
           ],
-          "unacceptable": ["At 4.0 m/s, the range is 5.0 m."]
+          "unacceptable": [
+            "At 4.0 m/s, the range is 5.0 m."
+          ]
         }
       },
       {
@@ -567,7 +577,9 @@
           "acceptable": [
             "At 8.0 m/s, the ball travels $8.0(0.50)=4.0$ m horizontally."
           ],
-          "unacceptable": ["At 8.0 m/s, the range is 2.0 m."]
+          "unacceptable": [
+            "At 8.0 m/s, the range is 2.0 m."
+          ]
         }
       },
       {
@@ -647,23 +659,33 @@
           "acceptable": [
             "Both trials take $\\sqrt{2(1.25)/10}=0.50$ s to fall."
           ],
-          "unacceptable": ["The 8.0 m/s launch takes twice as long to fall."]
+          "unacceptable": [
+            "The 8.0 m/s launch takes twice as long to fall."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Finds a 2.0 m range for the 4.0 m/s launch.",
         "scoringNotes": {
-          "acceptable": ["For the slower launch, $R=(4.0)(0.50)=2.0$ m."],
-          "unacceptable": ["The 4.0 m/s launch travels 4.0 m horizontally."]
+          "acceptable": [
+            "For the slower launch, $R=(4.0)(0.50)=2.0$ m."
+          ],
+          "unacceptable": [
+            "The 4.0 m/s launch travels 4.0 m horizontally."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Finds a 4.0 m range for the 8.0 m/s launch.",
         "scoringNotes": {
-          "acceptable": ["For the faster launch, $R=(8.0)(0.50)=4.0$ m."],
-          "unacceptable": ["The 8.0 m/s launch travels 2.0 m horizontally."]
+          "acceptable": [
+            "For the faster launch, $R=(8.0)(0.50)=4.0$ m."
+          ],
+          "unacceptable": [
+            "The 8.0 m/s launch travels 2.0 m horizontally."
+          ]
         }
       },
       {
