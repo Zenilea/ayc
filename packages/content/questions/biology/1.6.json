@@ -108,8 +108,8 @@
       },
       {
         "key": "B",
-        "text": "A scatterplot of mean RNA made against template amount, with a best-fit line but no error bars.",
-        "rationale": "Not quite: The trend is shown, but without error bars the graph does not display the uncertainty in each mean."
+        "text": "A scatterplot of mean RNA made against template amount, with a line joining the means and the number of replicates labeled at each amount.",
+        "rationale": "Not quite: Reporting that five replicates were run does not display how much the replicate means vary; the graph needs error bars such as standard error."
       },
       {
         "key": "C",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "A scatterplot of median RNA made against template amount, with interquartile-range bars at each amount.",
-        "rationale": "Not quite: The data provided are means with standard errors; medians and quartiles cannot be computed from them and describe a different statistic."
+        "text": "A scatterplot of template amount against mean RNA made, with the mean RNA made on the x-axis and standard-error bars at each amount.",
+        "rationale": "Not quite: The manipulated variable, template amount, belongs on the x-axis and the response, mean RNA made, on the y-axis; this graph reverses them."
       }
     ],
     "answer": "A",
@@ -224,27 +224,27 @@
     "id": "biology-1.6-q08",
     "topicId": "1.6",
     "kind": "mcq",
-    "stem": "Two mRNAs differ at one codon, 5′-GGC-3′ or 5′-GGU-3′, and each is translated in a cell-free assay. Which prediction about the resulting polypeptides is best supported by the genetic code?",
+    "stem": "An mRNA codon 5′-GGC-3′ is changed by a single-base substitution in separate mRNA copies, and each copy is translated in a cell-free assay. A partial genetic code lists GGC and GGU as glycine, GAC as aspartate, GCC as alanine, and CGC as arginine. Which prediction about the resulting polypeptides is best supported by the genetic code?",
     "options": [
       {
         "key": "A",
-        "text": "The GGU polypeptide has the same sequence as the GGC polypeptide, because both codons specify the same amino acid.",
+        "text": "The GGU copy yields the same polypeptide as the GGC copy, because both codons specify glycine.",
         "rationale": "Correct: GGC and GGU both encode glycine, so the third-position change is synonymous and the polypeptide is unchanged."
       },
       {
         "key": "B",
-        "text": "The GGU polypeptide ends early at that position, because the changed base creates a stop codon.",
-        "rationale": "Not quite: GGU is not a stop codon; stop codons are UAA, UAG and UGA."
+        "text": "The GAC copy yields the same polypeptide as the GGC copy, because a single-base change is too small to alter an amino acid.",
+        "rationale": "Not quite: Many single-base substitutions change the amino acid; GAC specifies aspartate, not glycine, so the polypeptide differs at that position."
       },
       {
         "key": "C",
-        "text": "The GGU polypeptide has a different amino acid at that position, because the changed base alters the codon's meaning.",
-        "rationale": "Not quite: A different amino acid would result only if the new codon encoded one; GGU encodes glycine, like GGC."
+        "text": "The GCC copy yields a polypeptide that is altered after that position, because the changed base shifts the reading frame.",
+        "rationale": "Not quite: A substitution neither adds nor removes bases, so the reading frame is unchanged; GCC specifies alanine, so only that one amino acid differs."
       },
       {
         "key": "D",
-        "text": "The GGU polypeptide has an altered sequence after that position, because the changed base shifts the reading frame.",
-        "rationale": "Not quite: A substitution replaces one base without adding or removing any, so the reading frame is unchanged; frame shifts come from insertions or deletions."
+        "text": "The CGC copy yields a polypeptide that ends at that position, because the changed base creates a stop codon.",
+        "rationale": "Not quite: CGC specifies arginine, so the chain continues; stop codons are UAA, UAG and UGA."
       }
     ],
     "answer": "A",
