@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.10-q01",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Evaluate $\\int (x^2+1)/(x+1)\\,dx$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "Which function has derivative $\\frac{x^2+1}{x+1}$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.10-q02",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Find $\\int (2x^2+3x+5)/(x+2)\\,dx$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "Which expression has derivative $\\frac{2x^2+3x+5}{x+2}$?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$x^2+x+7\\ln|x+2|+C$",
-        "rationale": "Not quite: The quotient has a negative constant term, which changes the sign of the logarithmic contribution."
+        "rationale": "Not quite: Division gives quotient $2x-1$, so the linear term integrates to $-x$; this option uses $+x$."
       },
       {
         "key": "C",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$2x^2+3x+5\\ln|x+2|+C$",
-        "rationale": "Not quite: Treating the numerator as a log coefficient creates an extra product-rule term $(4x+3)\\ln|x+2|$ when differentiated."
+        "rationale": "Not quite: Differentiating this gives $4x+3+5/(x+2)$, not the given quotient."
       }
     ],
     "answer": "C",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-6.10-q03",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "For $\\int 1/(x^2+6x+13)\\,dx$, what is an antiderivative? The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "For real $x$, what is an indefinite integral of $\\frac{1}{x^2+6x+13}$?",
     "options": [
       {
         "key": "A",
         "text": "$\\frac12\\arctan(x+3)+C$",
-        "rationale": "Not quite: Complete the square first: $x^2+6x+13=(x+3)^2+4$. The proposed coefficient leaves denominator $1+(x+3)^2$ without the required factor adjustment."
+        "rationale": "Not quite: Using $\\frac12\\arctan(x+3)$ without scaling the input gives derivative $\\frac{1}{2(1+(x+3)^2)}$, which does not equal the integrand."
       },
       {
         "key": "B",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.10-q04",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Evaluate $\\int dx/(x^2-4x+8)$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "Which function differentiates to $\\frac{1}{x^2-4x+8}$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.10-q05",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Evaluate $\\int (x^2+4)/(x-1)\\,dx$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "What function has derivative $\\frac{x^2+4}{x-1}$?",
     "options": [
       {
         "key": "A",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$x^2/2-x+5\\ln|x-1|+C$",
-        "rationale": "Not quite: The quotient’s constant remainder has the opposite sign from the one used here."
+        "rationale": "Not quite: Division gives $x+1+5/(x-1)$, whose linear term integrates to $+x$; this option uses $-x$ even though its logarithmic coefficient is correct."
       },
       {
         "key": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.10-q06",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Find $\\int (3x^2+2x+7)/(x+1)\\,dx$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "An antiderivative $F$ satisfies $F'(x)=\\frac{3x^2+2x+7}{x+1}$. Which expression could represent $F(x)$?",
     "options": [
       {
         "key": "A",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$3x^2/2+x+8\\ln|x+1|+C$",
-        "rationale": "Not quite: The quotient remainder has the opposite sign, so its logarithmic term must also change sign."
+        "rationale": "Not quite: Division gives quotient $3x-1$, so its integral contains $-x$; this option uses $+x$ while the logarithmic term is correct."
       },
       {
         "key": "D",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-6.10-q07",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Evaluate $\\int dx/(x^2+2x+5)$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "Which function is an antiderivative of $1/((x+1)^2+4)$?",
     "options": [
       {
         "key": "A",
         "text": "$\\frac12\\arctan(x+1)+C$",
-        "rationale": "Not quite: $\\frac12\\arctan(x+1)$ differentiates to $1/[2(1+(x+1)^2)]$, missing the denominator scale 4."
+        "rationale": "Not quite: Differentiating gives $1/[2(1+(x+1)^2)]$; this uses scale 1 inside the arctangent rather than scale 2."
       },
       {
         "key": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$\\frac12\\arctan\\left(\\frac{x+1}{2}\\right)+C$",
-        "rationale": "Correct: Complete the square to $(x+1)^2+4$; scaling gives the factor $1/2$."
+        "rationale": "Correct: Differentiation gives $\\frac12\\cdot\\frac{1/2}{1+((x+1)/2)^2}=1/((x+1)^2+4)$."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.10-q08",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Find $\\int (x^2+9)/(x+2)\\,dx$. The variable is real and stays in one interval where the integrand is defined.",
+    "stem": "An antiderivative $F$ satisfies $F'(x)=\\frac{x^2+9}{x+2}$. Which expression could represent $F(x)$?",
     "options": [
       {
         "key": "A",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$x^2/2-2x+9\\ln|x+2|+C$",
-        "rationale": "Not quite: This option has an arithmetic error in the quotient remainder."
+        "rationale": "Not quite: Division gives remainder 13 because $x^2+9=(x+2)(x-2)+13$; coefficient 9 does not reproduce the numerator."
       },
       {
         "key": "C",
         "text": "$x^2/2+2x+13\\ln|x+2|+C$",
-        "rationale": "Not quite: The quotient remainder is negative, so the logarithmic term must carry that negative coefficient."
+        "rationale": "Not quite: The quotient is $x-2$, so its integral contains $-2x$; this option uses $+2x$."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "(a) Rewrites $R(x)$ as $x+1+4/(x+1)$ using polynomial division.",
         "scoringNotes": {
           "acceptable": [
-            "Division gives $R(x)=x+1+4/(x+1)$; multiplying through by $x+1$ recovers $x^2+2x+5$."
+            "Dividing $x^2+2x+5$ by $x+1$ gives quotient $x+1$ and remainder $4$, so $R(x)=x+1+4/(x+1)$."
           ],
           "unacceptable": [
-            "$R(x)=x+1+4/(x+2)$."
+            "$R(x)=x+1+5/(x+1)$, using the constant term of the numerator as the remainder."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Integrates both terms to obtain $x^2/2+x+4\\ln|x+1|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the two terms gives $x^2/2+x+4\\ln|x+1|+C$."
+            "Integrating $x+1+4/(x+1)$ term by term gives $x^2/2+x+4\\ln|x+1|+C$."
           ],
           "unacceptable": [
-            "$x^2/2+x+4\\ln|x+2|+C$ is an antiderivative."
+            "$x^2/2+x+\\ln|x+1|+C$, dropping the 4 from the logarithm term."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Differentiates the antiderivative and recovers $(x^2+2x+5)/(x+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $x^2/2+x+4\\ln|x+1|$ returns $x+1+4/(x+1)$, the divided form of $R$."
+            "The derivative is $x+1+4/(x+1)=\\frac{(x+1)^2+4}{x+1}=\\frac{x^2+2x+5}{x+1}$, which is $R(x)$."
           ],
           "unacceptable": [
-            "$\\frac{d}{dx}(x^2/2+x+4\\ln|x+2|)=x+1+4/(x+2)$."
+            "Differentiates to get $x+1+4/(x+1)$ and stops, without showing that this equals $(x^2+2x+5)/(x+1)$."
           ]
         }
       }
@@ -312,11 +312,9 @@
         "criterion": "(a) Rewrites the denominator as $(x+4)^2+4$.",
         "scoringNotes": {
           "acceptable": [
-            "Completing the square gives $(x+4)^2+4$ for the denominator."
+            "The middle coefficient 8 splits as $4+4$, producing $(x+4)^2+4$."
           ],
-          "unacceptable": [
-            "The denominator is $(x+4)^2+20$."
-          ]
+          "unacceptable": ["The denominator is $(x+4)^2+20$."]
         }
       },
       {
@@ -327,7 +325,7 @@
             "Since $x^2+8x+20=(x+4)^2+4$, integration gives $\\frac12\\arctan((x+4)/2)+C$."
           ],
           "unacceptable": [
-            "$\\frac{d}{dx}\\arctan((x+4)/2)=2/((x+4)^2+4)$."
+            "Using $\\arctan(x+4)$ omits the factor 2 in the translated denominator and changes the derivative."
           ]
         }
       },
@@ -338,9 +336,7 @@
           "acceptable": [
             "The square term is nonnegative and the added 4 is positive, so every real input is allowed."
           ],
-          "unacceptable": [
-            "The integrand is undefined at $x=-4$."
-          ]
+          "unacceptable": ["The integrand is undefined at $x=-4$."]
         }
       }
     ],

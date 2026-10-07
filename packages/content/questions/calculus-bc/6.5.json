@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.5-q01",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "G(x)=$\\int_{0}^{x}f(t)dt$ and f(x)>0 on (1,4). What does this imply about G?",
+    "stem": "A water-level change is modeled by $G(x)=\\int_{0}^{x}f(t)\\,dt$, where $f$ is the rate of change. If measurements show $f(x)>0$ throughout $(1,4)$, what happens to the water level on that interval?",
     "options": [
       {
         "key": "A",
-        "text": "G decreases",
-        "rationale": "Not quite: Positive derivative means G increases."
+        "text": "The water level decreases on $(1,4)$.",
+        "rationale": "Not quite: A positive rate means the accumulated level is increasing, not decreasing."
       },
       {
         "key": "B",
-        "text": "G is concave up",
-        "rationale": "Not quite: The sign of f gives $G';$ concavity depends on $f'.$"
+        "text": "The water level is concave up on $(1,4)$.",
+        "rationale": "Not quite: The sign of the rate determines whether the level rises or falls; concavity depends on how the rate changes."
       },
       {
         "key": "C",
-        "text": "G increases on (1,4)",
-        "rationale": "Correct: FTC gives $G'=f>0$ there."
+        "text": "The water level increases on $(1,4)$.",
+        "rationale": "Correct: Since $G'(x)=f(x)>0$ throughout the interval, the water level increases there."
       },
       {
         "key": "D",
-        "text": "G is constant",
-        "rationale": "Not quite: A positive derivative rules out constancy."
+        "text": "The water level stays constant on $(1,4)$.",
+        "rationale": "Not quite: A constant level would have rate zero, while the measured rate is positive."
       }
     ],
     "answer": "C",
@@ -35,31 +35,31 @@
     "id": "calculus-bc-6.5-q02",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If f crosses from positive to negative at c, then G(x)=$\\int_{a}^{x}f(t)dt$ has what behavior at c?",
+    "stem": "A water level $G$ has instantaneous rate $G'(t)=f(t)=(t-1)(t-3)^2(t-5)$ for all $t$. At which value or values of $t$ does $G$ have a local maximum?",
     "options": [
       {
         "key": "A",
-        "text": "G has a local minimum at c.",
-        "rationale": "Not quite: Negative-to-positive derivative change would be needed."
+        "text": "$t=5$",
+        "rationale": "Not quite: At $t=5$, $f$ changes from negative to positive, so $G$ has a local minimum there."
       },
       {
         "key": "B",
-        "text": "G has a local maximum at c.",
-        "rationale": "Correct: $G'=f$ changes from positive to negative."
+        "text": "$t=1$",
+        "rationale": "Correct: $f$ changes from positive to negative at $t=1$, so $G$ increases and then decreases."
       },
       {
         "key": "C",
-        "text": "G has a point of inflection at c.",
-        "rationale": "Not quite: $G'$ sign change implies an extremum, not necessarily concavity change."
+        "text": "$t=3$",
+        "rationale": "Not quite: $f(3)=0$, but $f$ is negative on both sides of $t=3$ because of the squared factor, so $G$ has no extremum there."
       },
       {
         "key": "D",
-        "text": "G is constant on both sides of c.",
-        "rationale": "Not quite: The derivative is nonzero on either side."
+        "text": "$t=1$ and $t=5$",
+        "rationale": "Not quite: Only one of the two sign changes of $f$ is positive to negative; the other is negative to positive."
       }
     ],
     "answer": "B",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -67,12 +67,12 @@
     "id": "calculus-bc-6.5-q03",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If $f(t)\\ge0$ on [a,b], how does G(x)=$\\int_{a}^{x} f(t)dt$ behave?",
+    "stem": "A cumulative total is $G(x)=\\int_a^x f(t)\\,dt$. If the measured rate satisfies $f(t)\\ge0$ throughout $[a,b]$, how does the total change as x increases?",
     "options": [
       {
         "key": "A",
         "text": "The function is nonincreasing.",
-        "rationale": "Not quite: That would require $f\\le0.$"
+        "rationale": "Not quite: A nonincreasing total would require a nonpositive rate throughout the interval."
       },
       {
         "key": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.5-q04",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If f is increasing, what can be said about G(x)=$\\int_{a}^{x}f(t)dt$?",
+    "stem": "A running total satisfies $G(x)=\\int_a^x f(t)\\,dt$. If the measured rate $f$ is increasing, what follows about the concavity of $G$?",
     "options": [
       {
         "key": "A",
-        "text": "G is concave up",
-        "rationale": "Correct: $G'=f$ and increasing f means $G'$ increases."
+        "text": "The slopes of $G$ increase, so $G$ is concave up.",
+        "rationale": "Correct: $G'=f$, so an increasing rate means $G'$ is increasing and $G''>0$."
       },
       {
         "key": "B",
-        "text": "G is concave down",
-        "rationale": "Not quite: That would follow if f were decreasing."
+        "text": "The slopes of $G$ decrease, so $G$ is concave down.",
+        "rationale": "Not quite: The rate $f=G'$ is increasing, so the slopes of $G$ increase rather than decrease."
       },
       {
         "key": "C",
-        "text": "G is decreasing",
-        "rationale": "Not quite: The sign of f, not its increase, controls whether G decreases."
+        "text": "$G$ is increasing, because $f$ is increasing.",
+        "rationale": "Not quite: Whether $G$ increases depends on the sign of $f$, which the stem does not give; $f$ could be negative."
       },
       {
         "key": "D",
-        "text": "G has a local maximum",
-        "rationale": "Not quite: Increasing f alone does not force f to cross zero."
+        "text": "$G$ has a local minimum, because $f$ is increasing.",
+        "rationale": "Not quite: A local minimum of $G$ needs $f$ to change from negative to positive, which an increasing $f$ alone does not provide."
       }
     ],
     "answer": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At x=2",
+        "text": "At $x=2$",
         "rationale": "Correct: $G'=f$ is negative then positive, giving a minimum at the sign change."
       },
       {
         "key": "B",
-        "text": "At x=0",
+        "text": "At $x=0$",
         "rationale": "Not quite: G decreases from 0 until 2, so G(2)<G(0)."
       },
       {
         "key": "C",
-        "text": "At x=5",
+        "text": "At $x=5$",
         "rationale": "Not quite: G increases after 2, so its minimum occurred at 2."
       },
       {
         "key": "D",
-        "text": "Everywhere",
-        "rationale": "Not quite: The derivative has strict signs on either side of 2."
+        "text": "At $x=1$",
+        "rationale": "Not quite: The derivative remains negative at $x=1$ and changes from negative to positive only at $x=2$."
       }
     ],
     "answer": "A",
@@ -163,31 +163,31 @@
     "id": "calculus-bc-6.5-q06",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If $G'(x)=f(x),$ and the graph of f has a local maximum at x=3, what does that alone imply about G?",
+    "stem": "A continuous rate function $f$ is increasing on $(1,3)$ and decreasing on $(3,5)$, and $G(x)=\\int_0^xf(t)\\,dt$. Which statement about $G$ at $x=3$ must be true?",
     "options": [
       {
         "key": "A",
-        "text": "G has a local maximum at x=3.",
-        "rationale": "Not quite: An extremum of G requires f to change sign, which is not implied."
+        "text": "$G$ has a local maximum at $x=3$.",
+        "rationale": "Not quite: An extremum of $G$ needs $f$ to change sign at 3, and the stem gives no information about the sign of $f$."
       },
       {
         "key": "B",
-        "text": "$G'$ has a local maximum at x=3.",
-        "rationale": "Correct: Since $G'=f,$ the local maximum of f is a local maximum of $G'.$"
+        "text": "$G$ has a point of inflection at $x=3$.",
+        "rationale": "Correct: $G'=f$ is increasing before 3 and decreasing after, so $G$ is concave up and then concave down."
       },
       {
         "key": "C",
         "text": "$G'(3)=0$.",
-        "rationale": "Not quite: A local maximum of f need not have value zero."
+        "rationale": "Not quite: A local maximum of $f$ does not make $f(3)=G'(3)$ equal to zero; $f$ can be positive there."
       },
       {
         "key": "D",
-        "text": "G is concave down on both sides of x=3.",
-        "rationale": "Not quite: A local maximum of f gives the height of G' at x=3; it does not establish that f is decreasing on both sides, which G would need for concave-down behavior there."
+        "text": "$G$ is concave down on both sides of $x=3$.",
+        "rationale": "Not quite: $f=G'$ is increasing on $(1,3)$, so $G$ is concave up there."
       }
     ],
     "answer": "B",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -195,26 +195,26 @@
     "id": "calculus-bc-6.5-q07",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If f is negative and decreasing on an interval, $G'=f$ gives what about G?",
+    "stem": "A cumulative cost $G$ has derivative $G'=f$, where the rate $f$ is negative and decreasing over an interval. Which description fits $G$ on that interval?",
     "options": [
       {
         "key": "A",
-        "text": "G decreases and is concave up",
+        "text": "$G$ decreases and is concave up.",
         "rationale": "Not quite: A decreasing f makes $G'$ decrease, so G is concave down."
       },
       {
         "key": "B",
-        "text": "G increases and is concave down",
+        "text": "$G$ increases and is concave down.",
         "rationale": "Not quite: Negative f means G decreases."
       },
       {
         "key": "C",
-        "text": "G is constant",
-        "rationale": "Not quite: A strictly negative derivative is not zero."
+        "text": "$G$ has a local minimum.",
+        "rationale": "Not quite: A local minimum would require $G'$ to switch from negative to positive; here it remains negative and decreases."
       },
       {
         "key": "D",
-        "text": "G decreases and is concave down",
+        "text": "$G$ decreases and is concave down.",
         "rationale": "Correct: Negative f makes G decrease; decreasing f makes $G'$ decrease and G concave down."
       }
     ],
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.5-q08",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "For G(x)=$\\int_{1}^{x}f(t)dt$, if f(c)=0 and changes from negative to positive, what is G(c)?",
+    "stem": "The volume $V(t)$ of water in a tank, in liters, satisfies $V'(t)=f(t)$, where $f$ is continuous, $f(4)=0$, $f$ is negative just before $t=4$, and $f$ is positive just after $t=4$. Which of the following is best supported about $V$ near $t=4$?",
     "options": [
       {
         "key": "A",
-        "text": "The value is 0.",
-        "rationale": "Not quite: f(c)=0 gives $G'(c)=0,$ not necessarily G(c)=0."
+        "text": "Near $t=4$, $V$ has a local maximum because its rate changes from negative to positive.",
+        "rationale": "Not quite: The first-derivative sign test gives a minimum for a negative-to-positive change; reversing that rule gives a maximum."
       },
       {
         "key": "B",
-        "text": "The value is $f(c)$.",
-        "rationale": "Not quite: The accumulation is an integral, not the integrand value."
+        "text": "Near $t=4$, $V$ has no extremum because its rate is zero at a single input.",
+        "rationale": "Not quite: This treats an isolated zero as insufficient and overlooks that $V'$ changes sign across $t=4$."
       },
       {
         "key": "C",
-        "text": "$G(c)$ cannot be determined from $f(c)$ alone.",
-        "rationale": "Correct: G(c) depends on the accumulated values from 1 to c, not only on the endpoint integrand."
+        "text": "Near $t=4$, $V$ has a local minimum because its rate changes from negative to positive.",
+        "rationale": "Correct: Since $V'=f$ is negative before 4 and positive after 4, $V$ decreases and then increases."
       },
       {
         "key": "D",
-        "text": "The value is a local maximum.",
-        "rationale": "Not quite: The derivative sign change indicates a local minimum, and not its numeric value."
+        "text": "Near $t=4$, $V$ has an inflection because its rate changes from negative to positive.",
+        "rationale": "Not quite: A sign change in $V'$ identifies an extremum; an inflection requires concavity to change."
       }
     ],
     "answer": "C",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.5-q09",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "Let G(x)=$\\int_{0}^{x} f(t)dt$. The graph information says f<0 on (0,2), f>0 on (2,5), f is decreasing on (0,1), and increasing on (1,5). (a) Describe G monotonicity. (b) Describe G concavity. (c) Identify extrema/inflection features.",
+    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$. A graph shows $f<0$ on $(0,2)$, $f>0$ on $(2,5)$, $f$ decreases on $(0,1)$, and $f$ increases on $(1,5)$. (a) State where $G$ increases and decreases. (b) State where $G$ is concave up and concave down. (c) Identify the local extremum and inflection point of $G$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) States G decreases on (0,2) and increases on (2,5).",
         "scoringNotes": {
           "acceptable": [
-            "$G\\prime=f$ is negative through $x=2$ and positive afterward, so $G$ falls then rises."
+            "$G'=f$ is negative through $x=2$ and positive afterward, so $G$ falls then rises."
           ],
           "unacceptable": [
             "$G$ continues decreasing on $(2,5)$."
@@ -278,7 +278,7 @@
         "criterion": "(b) Uses G′′=f′ to state G is concave down on (0,1) and up on (1,5).",
         "scoringNotes": {
           "acceptable": [
-            "Since $G\\prime\\prime=f\\prime$, the falling part of $f$ makes $G$ concave down on $(0,1)$; its rising part makes $G$ concave up on $(1,5)$."
+            "Since $G''=f'$, the falling part of $f$ makes $G$ concave down on $(0,1)$; its rising part makes $G$ concave up on $(1,5)$."
           ],
           "unacceptable": [
             "$G$ is concave up on $(0,1)$."
@@ -286,14 +286,26 @@
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Identifies a local minimum at x=2 and an inflection at x=1 if continuity applies; no extremum at 1 follows.",
+        "points": 1,
+        "criterion": "(c) Identifies a local minimum at $x=2$ from the sign change in $G'=f$.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=2$, $G\\prime$ changes from negative to positive, giving a local minimum; at $x=1$, $G\\prime\\prime$ changes sign, giving an inflection."
+            "The rate $G'=f$ changes from negative to positive at $x=2$, so $G$ has a local minimum there."
           ],
           "unacceptable": [
-            "$G$ has a local extremum at $x=1$."
+            "The change in sign of $f'$ at $x=1$ makes $G$ have a local minimum at 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Identifies an inflection point at $x=1$ because $G''=f'$ changes sign there.",
+        "scoringNotes": {
+          "acceptable": [
+            "The graph of $f$ switches from decreasing to increasing at 1, so $G''=f'$ changes sign and $G$ has an inflection point at 1."
+          ],
+          "unacceptable": [
+            "Since $f(1)$ is a local minimum, $G$ also has a local minimum at 1."
           ]
         }
       }
@@ -305,14 +317,14 @@
     "id": "calculus-bc-6.5-q10",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "Let $f(x)=(x-1)(x-4)$ for 0<x<5, and let G(x)=$\\int_{0}^{x} f(t)dt$. (a) Locate the local extrema of G. (b) Identify the intervals where G is concave up or down. (c) Find the inflection point of G.",
+    "stem": "Let $f(x)=(x-1)(x-4)$ for $0<x<5$, and let $G(x)=\\int_0^x f(t)\\,dt$. (a) Find the $x$-values of the local extrema of $G$. (b) State the intervals where $G$ is concave up and concave down. (c) Find the coordinates of the inflection point of $G$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Since f>0 on (0,1), f<0 on (1,4), and f>0 on (4,5), G has a local maximum at x=1 and a local minimum at x=4.",
         "scoringNotes": {
           "acceptable": [
-            "$G\\prime=(x-1)(x-4)$ changes from positive to negative at 1 and from negative to positive at 4; these are a local max and min."
+            "$G'=(x-1)(x-4)$ changes from positive to negative at 1 and from negative to positive at 4; these are a local max and min."
           ],
           "unacceptable": [
             "$G$ has a local minimum at $x=1$."
@@ -324,7 +336,7 @@
         "criterion": "(b) Since G′′=f′=2x−5, G is concave down on (0,5/2) and concave up on (5/2,5).",
         "scoringNotes": {
           "acceptable": [
-            "The second derivative $G\\prime\\prime=2x-5$ is negative before $5/2$ and positive after it."
+            "The second derivative $G''=2x-5$ is negative before $5/2$ and positive after it."
           ],
           "unacceptable": [
             "The concavity changes at $x=5$."
@@ -333,13 +345,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies x=5/2 as an inflection point, where G′′ changes from negative to positive.",
+        "criterion": "(c) Identifies the inflection point coordinates $(5/2,-5/12)$, including $G(5/2)=-5/12$, where $G''$ changes sign.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=5/2$, $G\\prime\\prime$ switches from negative to positive, so $G$ has an inflection point there."
+            "At $x=5/2$, $G''$ changes from negative to positive, and $G(5/2)=-5/12$, so the inflection point is $(5/2,-5/12)$."
           ],
           "unacceptable": [
-            "$G\\prime$ changes sign at $x=5/2$, so that is an inflection point."
+            "$G'$ changes sign at $x=5/2$, so that is an inflection point."
           ]
         }
       }
@@ -390,14 +402,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) States the probe ends moving left because $v(t)<0$ after its only zero.",
+        "points": 1,
+        "criterion": "(d) Evaluates the final velocity as $v(2)=e^{-4}-0.2<0$.",
         "scoringNotes": {
           "acceptable": [
-            "Because $e^{-4}-0.2<0$, the probe has negative velocity and moves left at $t=2$."
+            "The final velocity is $v(2)=e^{-4}-0.2<0$."
           ],
           "unacceptable": [
-            "The probe ends with positive velocity."
+            "At $t=2$, the velocity is positive."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the probe as moving left at $t=2$ because its velocity is negative.",
+        "scoringNotes": {
+          "acceptable": [
+            "A negative velocity at the final time means the probe is moving left."
+          ],
+          "unacceptable": [
+            "The probe moves right at the final time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Connects the negative velocity at $t=2$ to the interval after the velocity zero.",
+        "scoringNotes": {
+          "acceptable": [
+            "The probe moves left after its velocity changes sign and is still moving left at $t=2$."
+          ],
+          "unacceptable": [
+            "The probe is moving left only before its velocity changes sign."
           ]
         }
       }

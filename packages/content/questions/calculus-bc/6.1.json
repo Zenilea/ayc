@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.1-q01",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A rate $r(t)$ is measured in liters per hour, with time $t$ in hours. It is positive and has integral from $t=0$ to $t=4$ equal to 18 liters. If $V$ is accumulated volume, what is the change $V(4)-V(0)$?",
+    "stem": "A tank receives solution at a rate that rises linearly from 2 to 7 liters per hour during the first 4 hours. What is the volume change over this interval?",
     "options": [
       {
         "key": "A",
-        "text": "18 liters per hour",
-        "rationale": "Not quite: Integrating a rate over time gives liters, not liters per hour."
+        "text": "The volume increases by $4.5$ liters.",
+        "rationale": "Not quite: This is the average of the endpoint rates, $\\frac{2+7}{2}=4.5$, without multiplying by the 4 hours."
       },
       {
         "key": "B",
-        "text": "4 liters",
-        "rationale": "Not quite: Four hours is the width of the interval, while the stated integral gives the volume change over that interval."
+        "text": "The volume increases by $8$ liters.",
+        "rationale": "Not quite: This multiplies the starting rate $2$ by $4$ hours and ignores that the rate rises."
       },
       {
         "key": "C",
-        "text": "$-18$ liters",
-        "rationale": "Not quite: The rate is positive, so the signed accumulated change is positive."
+        "text": "The volume increases by $28$ liters.",
+        "rationale": "Not quite: This multiplies the final rate $7$ by $4$ hours, treating the rate as constant at its largest value."
       },
       {
         "key": "D",
-        "text": "18 liters",
-        "rationale": "Correct: Accumulated change is the signed integral of the rate, so the volume rises by 18 liters."
+        "text": "The volume increases by $18$ liters.",
+        "rationale": "Correct: The area under the rate graph is a trapezoid, $\\frac{2+7}{2}(4)=18$ liters."
       }
     ],
     "answer": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.1-q02",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A velocity graph is above the time axis for $0\\le t\\le3$ and encloses area 12. What is the displacement from 0 to 3?",
+    "stem": "A particle moves along a line with velocity that increases linearly from 0 to 8 meters per second during the first 3 seconds. What is its displacement over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "The displacement is $-12$ units.",
-        "rationale": "Not quite: Area above the axis contributes positively to displacement, so it cannot be $-12$ units."
+        "text": "The displacement is $4$ meters.",
+        "rationale": "Not quite: This is the average velocity, $\\frac{0+8}{2}=4$ meters per second, reported without multiplying by 3 seconds."
       },
       {
         "key": "B",
-        "text": "The displacement is $12$ units.",
-        "rationale": "Correct: The positive signed area under velocity equals displacement, which is $12$ units."
+        "text": "The displacement is $12$ meters.",
+        "rationale": "Correct: The velocity graph bounds a triangle with area $\\frac12(3)(8)=12$ meters."
       },
       {
         "key": "C",
-        "text": "The displacement is $12$ units per time.",
-        "rationale": "Not quite: Integrating velocity over time yields position units, not units per time."
+        "text": "The displacement is $\\frac{8}{3}$ meters.",
+        "rationale": "Not quite: This is the slope of the velocity graph, the acceleration, not the area under it."
       },
       {
         "key": "D",
-        "text": "The displacement is $36$ units.",
-        "rationale": "Not quite: This treats the peak velocity $12$ as constant for all $3$ seconds instead of using the graph area."
+        "text": "The displacement is $24$ meters.",
+        "rationale": "Not quite: This uses a rectangle with height 8 over all 3 seconds and ignores that the velocity rises from 0."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.1-q03",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A rate is $-4$ gallons per minute for 5 minutes. What is the accumulated change in volume?",
+    "stem": "A reservoir has a net outflow rate that increases linearly from 2 to 6 gallons per minute over 5 minutes. What is the change in the reservoir volume?",
     "options": [
       {
         "key": "A",
         "text": "$-20$ gallons",
-        "rationale": "Correct: Change equals rate times time: $(-4)(5)=-20$ gallons."
+        "rationale": "Correct: The signed rate is negative, and the trapezoid gives $-\\frac{2+6}{2}(5)=-20$ gallons."
       },
       {
         "key": "B",
         "text": "20 gallons",
-        "rationale": "Not quite: This ignores the negative rate and reverses the direction of change."
+        "rationale": "Not quite: This uses the magnitude of the outflow and loses the negative sign of the volume change."
       },
       {
         "key": "C",
-        "text": "$-4$ gallons",
-        "rationale": "Not quite: The value $-4$ gallons per minute is a rate; multiplying it by 5 minutes gives the accumulated change in gallons."
+        "text": "$-8$ gallons",
+        "rationale": "Not quite: This adds the endpoint rates but omits accumulation across the 5-minute interval."
       },
       {
         "key": "D",
         "text": "$-20$ gallons per minute",
-        "rationale": "Not quite: Multiplying rate by time removes the per-minute unit."
+        "rationale": "Not quite: Integrating a rate over 5 minutes gives gallons, not gallons per minute."
       }
     ],
     "answer": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.1-q05",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A flow rate is represented by a triangle above the time axis with base 6 min and height 5 L/min. How much fluid flows in?",
+    "stem": "How much volume enters a channel if its inflow rate rises linearly from 0 to 5 L/min over 6 minutes?",
     "options": [
       {
         "key": "A",
-        "text": "30 L",
-        "rationale": "Not quite: This uses a rectangle $base\\times height$ instead of the triangular area."
+        "text": "The channel receives $30$ L.",
+        "rationale": "Not quite: This uses a rectangle with height 5 over all 6 minutes and ignores that the rate starts at 0."
       },
       {
         "key": "B",
-        "text": "15 L",
-        "rationale": "Correct: The signed area is (1/2)(6)(5)=15 L."
+        "text": "The channel receives $15$ L.",
+        "rationale": "Correct: The area under the inflow graph is a triangle, $\\frac12(6)(5)=15$ liters."
       },
       {
         "key": "C",
-        "text": "15 L/min",
-        "rationale": "Not quite: The area multiplies minutes by liters per minute, giving liters."
+        "text": "The channel receives $2.5$ L.",
+        "rationale": "Not quite: This is the average inflow rate, $\\frac{0+5}{2}=2.5$, without multiplying by the 6 minutes."
       },
       {
         "key": "D",
-        "text": "$-15$ L",
-        "rationale": "Not quite: The triangular graph lies above the axis, so its contribution is positive."
+        "text": "The channel receives $\\frac{5}{6}$ L.",
+        "rationale": "Not quite: This is the slope of the rate graph, $\\frac{5-0}{6}$, which is not the accumulated volume."
       }
     ],
     "answer": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.1-q06",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A particle moves with velocity -2 m/s for 7 seconds. What is its displacement over that interval?",
+    "stem": "A particle moves at -2 m/s for 7 seconds and then at 1 m/s for 3 seconds. What is its net displacement over the full 10 seconds?",
     "options": [
       {
         "key": "A",
-        "text": "It travels 14 m in the negative direction as a displacement of +14 m",
-        "rationale": "Not quite: A negative direction gives negative displacement."
+        "text": "Its net displacement is $-17$ m.",
+        "rationale": "Not quite: This treats the later $+3$ m as another $-3$ m, giving $-14-3=-17$ m, instead of adding signed changes."
       },
       {
         "key": "B",
-        "text": "Its displacement is $-2$ m",
-        "rationale": "Not quite: This reports velocity rather than change in position."
+        "text": "Its net displacement is $-14$ m.",
+        "rationale": "Not quite: This uses $(-2)(7)=-14$ m for the first phase and omits the later $+3$ m."
       },
       {
         "key": "C",
-        "text": "Its displacement is $-14$ m",
-        "rationale": "Correct: The signed integral is $(-2)(7)=-14$ m."
+        "text": "Its net displacement is $-11$ m.",
+        "rationale": "Correct: The signed changes are $(-2)(7)=-14$ m and $(1)(3)=3$ m, so the net displacement is $-14+3=-11$ m."
       },
       {
         "key": "D",
-        "text": "Its displacement is $-14$ m/s",
-        "rationale": "Not quite: Integrating velocity over seconds yields meters."
+        "text": "Its net displacement is $17$ m.",
+        "rationale": "Not quite: Adding the magnitudes, $14+3=17$ m, gives total distance traveled, not displacement."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.1-q07",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A rate graph has area 8 above the axis and area 3 below the axis. What is the net accumulated change?",
+    "stem": "A storage bin holds 10 units at $t=0$. The net rate of change of the amount in the bin, in units per hour, is $3$ on $[0,2]$, $-2$ on $(2,5]$, and $1$ on $(5,6]$. How many units are in the bin at $t=6$?",
     "options": [
       {
         "key": "A",
-        "text": "11 units",
-        "rationale": "Not quite: Adding the magnitudes gives total variation, not net change."
+        "text": "$9$ units",
+        "rationale": "Not quite: This subtracts the net change, $10-1=9$, instead of adding it to the starting amount."
       },
       {
         "key": "B",
-        "text": "$-5$ units",
-        "rationale": "Not quite: The positive area exceeds the negative area by 5."
+        "text": "$17$ units",
+        "rationale": "Not quite: This adds the gains $6+1=7$ to the initial 10 and leaves out the 6 units lost on $(2,5]$."
       },
       {
         "key": "C",
-        "text": "8 units",
-        "rationale": "Not quite: The signed area below the axis reduces the integral, so adding both geometric areas overstates the net change."
+        "text": "$23$ units",
+        "rationale": "Not quite: This adds the magnitudes $6+6+1=13$ to 10, treating the negative rate as a gain."
       },
       {
         "key": "D",
-        "text": "5 units",
-        "rationale": "Correct: Signed area is $8-3=5.$"
+        "text": "$11$ units",
+        "rationale": "Correct: The net change is $3(2)+(-2)(3)+1(1)=6-6+1=1$, so storage is $10+1=11$ units."
       }
     ],
     "answer": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.1-q08",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A population rate is measured in people per year. What are the units of its definite integral over years?",
+    "stem": "A conservation project records a population growth rate in people per year. If the rate is integrated over a 3-year interval, in what units is the resulting population change expressed?",
     "options": [
       {
         "key": "A",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "Years per person",
-        "rationale": "Not quite: The integral multiplies rather than reverses the rate and time units."
+        "text": "People-years",
+        "rationale": "Not quite: Multiplying people per year by years cancels the year units, rather than multiplying both time units together."
       },
       {
         "key": "D",
@@ -305,41 +305,41 @@
     "id": "calculus-bc-6.1-q10",
     "topicId": "6.1",
     "kind": "frq",
-    "stem": "Water enters and leaves a tank at rate r(t), in L/min. The rate graph consists of a triangle above the axis on [0,4] with height 3, then a rectangle below the axis on [4,7] with value $-2.$ (a) Find net volume change. (b) Find total amount transferred (in plus out). (c) If initial volume is 20 L, find final volume.",
+    "stem": "Water enters and leaves a tank at rate r(t), in L/min. The rate graph is a triangle above the axis on [0,4] with height 3, followed by a rectangle below the axis on [4,7] with value $-1.$ (a) Find the net volume change. (b) Find the total amount transferred (in plus out). (c) If the initial volume is 20 L, find the final volume.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Calculates signed change (1/2)(4)(3)+(3)(−2)=6−6=0 L.",
+        "criterion": "(a) Calculates signed change (1/2)(4)(3)+(3)(−1)=6−3=3 L.",
         "scoringNotes": {
           "acceptable": [
-            "The triangle contributes $\\frac12(4)(3)=6$ L and the later rectangle contributes $3(-2)=-6$ L, so net change is 0 L."
+            "The triangle above the axis gives $\\frac12(4)(3)=6$ L in, and the rectangle below the axis takes out $3(1)=3$ L, so the tank gains 3 L overall."
           ],
           "unacceptable": [
-            "$6+6=12$ L is the net volume change."
+            "The rectangle is added as well, so the net change is $6+3=9$ L."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Adds magnitudes 6+6=12 L transferred.",
+        "criterion": "(b) Adds magnitudes 6+3=9 L transferred.",
         "scoringNotes": {
           "acceptable": [
-            "The entering and leaving amounts are 6 L each, so $6+6=12$ L passes through the tank."
+            "Water enters for 4 minutes and leaves for 3 minutes. Together 6 L in and 3 L out means 9 L moved."
           ],
           "unacceptable": [
-            "$6-6=0$ L is the total amount transferred."
+            "Subtracting gives $6-3=3$ L moved in total."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Adds net change to initial amount and gives 20 L.",
+        "criterion": "(c) Adds net change to initial amount and gives 23 L.",
         "scoringNotes": {
           "acceptable": [
-            "With no net change, the final amount is $20+0=20$ L."
+            "The tank starts at 20 L and gains 3 L net, so it ends with 23 L."
           ],
           "unacceptable": [
-            "$20+12=32$ L is the final volume."
+            "The final volume is $20-3=17$ L."
           ]
         }
       }
@@ -351,7 +351,7 @@
     "id": "calculus-bc-6.1-q12",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Use the flow readings below to estimate the cistern volume at $t=1.2$ minutes. Round to the nearest thousandth of a liter.",
+    "stem": "Using the trapezoidal rule on the listed flow readings, what is the estimated cistern volume at t=1.2 minutes?",
     "options": [
       {
         "key": "A",
@@ -384,7 +384,7 @@
     "id": "calculus-bc-6.1-q13",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the number of visitors inside the festival gate at the final listed time. Report the count in thousands of visitors.",
+    "stem": "Using the trapezoidal rule on the listed arrival and departure rates, what is the estimated number of visitors inside the festival gate at the final listed time?",
     "options": [
       {
         "key": "A",
@@ -417,7 +417,7 @@
     "id": "calculus-bc-6.1-q14",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Use the battery readings to estimate its net energy change over the test, in kilowatt-hours.",
+    "stem": "Using the trapezoidal rule on the battery readings, what is the estimated net energy change over the test?",
     "options": [
       {
         "key": "A",
@@ -450,7 +450,7 @@
     "id": "calculus-bc-6.1-q15",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the total mass of salt delivered into the brine vessel during the observation window. Ignore salt leaving the vessel.",
+    "stem": "Using the trapezoidal rule on the entering-rate readings, what is the estimated mass of salt delivered into the brine vessel during the observation window?",
     "options": [
       {
         "key": "A",
@@ -483,7 +483,7 @@
     "id": "calculus-bc-6.1-q16",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the wetland pool’s average net volume-change rate over the full storm interval.",
+    "stem": "Using the trapezoidal rule on the listed inflow and drainage readings, what is the wetland pool’s average net volume-change rate over the storm interval?",
     "options": [
       {
         "key": "A",
@@ -516,12 +516,12 @@
     "id": "calculus-bc-6.1-q17",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the net number of patrons added to the library service queue during the recorded interval. Report the count in thousands of patrons.",
+    "stem": "Using the trapezoidal rule on the listed arrival and service rates, what is the estimated net number of patrons added to the library service queue during the recorded interval?",
     "options": [
       {
         "key": "A",
         "text": "36.026 thousand patrons",
-        "rationale": "Not quite: Adding the $32.0$ thousand patrons already waiting to the net addition gives the ending queue, not the new arrivals."
+        "rationale": "Not quite: This adds the 32.0 thousand patrons already waiting to the net gain, giving the ending queue rather than the number added."
       },
       {
         "key": "B",
@@ -549,27 +549,27 @@
     "id": "calculus-bc-6.1-q18",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "At the final observation time, estimate the hatchery population’s instantaneous rate of change. Report the rate in thousands of fish per day.",
+    "stem": "A hatchery begins a 1.8-day transfer period with 36.0 thousand fish. The table gives the addition and removal rates at 0.45-day intervals, in thousands of fish per day. Using the trapezoidal rule, what is the estimated population after 1.8 days?",
     "options": [
       {
         "key": "A",
-        "text": "10.152 thousand fish per day",
-        "rationale": "Not quite: The ending addition rate leaves out the $8$ thousand fish per day removed from the pond."
+        "text": "$40.951$ thousand fish",
+        "rationale": "Not quite: This adds the right-endpoint sum, $0.45(2.937+2.866+3.047+2.152)=4.951$, to the initial 36.0 instead of using the trapezoidal sum."
       },
       {
         "key": "B",
-        "text": "8 thousand fish per day",
-        "rationale": "Not quite: The removal rate alone omits the 10.152 thousand fish per day being added."
+        "text": "$41.155$ thousand fish",
+        "rationale": "Not quite: This adds the left-endpoint sum, $0.45(2.606+2.937+2.866+3.047)=5.155$, to the initial 36.0 instead of using the trapezoidal sum."
       },
       {
         "key": "C",
-        "text": "2.807 thousand fish per day",
-        "rationale": "Not quite: Dividing the 5.053 thousand fish net gain by 1.8 days gives the interval average, not the final rate."
+        "text": "$38.807$ thousand fish",
+        "rationale": "Not quite: This adds the average net rate, $5.053/1.8\\approx2.807$, to 36.0 instead of adding the net change."
       },
       {
         "key": "D",
-        "text": "2.152 thousand fish per day",
-        "rationale": "Correct: At 1.8 days, additions are 10.152 and removals are 8, so the instantaneous net rate is 2.152 thousand fish per day."
+        "text": "$41.053$ thousand fish",
+        "rationale": "Correct: The net rates are $2.606, 2.937, 2.866, 3.047, 2.152$, so the net change is $\\frac{0.45}{2}[2.606+2(2.937+2.866+3.047)+2.152]=5.053$ and the population is $36.0+5.053=41.053$."
       }
     ],
     "answer": "D",
@@ -582,7 +582,7 @@
     "id": "calculus-bc-6.1-q19",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate how many vehicles remain in the parking structure at the final recorded time. Report the count in thousands of vehicles.",
+    "stem": "Using the trapezoidal rule on the listed entry and exit rates, what is the estimated number of vehicles in the parking structure at the final recorded time?",
     "options": [
       {
         "key": "A",
@@ -615,7 +615,7 @@
     "id": "calculus-bc-6.1-q20",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the total amount of heat that escaped from the thermal chamber during monitoring.",
+    "stem": "Using the trapezoidal rule on the listed entering-heat and escaping-heat rates, how much heat escaped from the thermal chamber during monitoring?",
     "options": [
       {
         "key": "A",
@@ -648,7 +648,7 @@
     "id": "calculus-bc-6.1-q21",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "Estimate the average rate at which solution was supplied to the clinic reservoir.",
+    "stem": "Using the trapezoidal rule on the supply readings, what was the average rate at which solution was supplied to the clinic reservoir?",
     "options": [
       {
         "key": "A",

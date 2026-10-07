@@ -3,12 +3,12 @@
     "id": "calculus-bc-6.8-q01",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int(3x^{2}-4)dx$.",
+    "stem": "A model requires an antiderivative of $3x^2-4$ on the real line. Which function is one valid choice?",
     "options": [
       {
         "key": "A",
         "text": "$x^{3}-4x+C$",
-        "rationale": "Correct: Reverse the power rule and include the arbitrary constant."
+        "rationale": "Correct: Differentiating $x^3-4x+C$ gives $3x^2-4$ for any constant C."
       },
       {
         "key": "B",
@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "$x^{3}-4x$",
-        "rationale": "Not quite: An indefinite integral must include +C for the family of antiderivatives."
+        "text": "$x^3-4+C$",
+        "rationale": "Not quite: Differentiating $x^3-4+C$ gives $3x^2$, so it omits the derivative $-4$ contributed by the term $-4x$."
       },
       {
         "key": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.8-q02",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int \\cos x dx$.",
+    "stem": "A particle moves along a line with velocity $v(t)=2\\cos t+3t^2$, and its position at $t=0$ is $5$. Which expression gives its position $s(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "$-\\sin x+C$",
-        "rationale": "Not quite: The minus sign is essential: the slope of $-\\sin x$ is $-\\cos x$, so it cannot produce a positive cosine integrand."
+        "text": "$-2\\sin t+t^3+5$",
+        "rationale": "Not quite: The antiderivative of $\\cos t$ is $\\sin t$; the negative sign belongs to the derivative of cosine, not the antiderivative."
       },
       {
         "key": "B",
-        "text": "$-\\cos x+C$",
-        "rationale": "Not quite: The slope of $-\\cos x$ is $\\sin x$, so this candidate recovers sine rather than the cosine integrand."
+        "text": "$2\\sin t+t^3$",
+        "rationale": "Not quite: This has $s(0)=0$ because the initial position of 5 was never added."
       },
       {
         "key": "C",
-        "text": "$\\sin x+C$",
-        "rationale": "Correct: Since $\\frac{d}{dx}(\\sin x)=\\cos x$, this is an antiderivative."
+        "text": "$2\\sin t+t^3+5$",
+        "rationale": "Correct: Antidifferentiating gives $2\\sin t+t^3+C$, and $s(0)=C=5$."
       },
       {
         "key": "D",
-        "text": "$\\cos x+C$",
-        "rationale": "Not quite: Cosine differentiates to $-\\sin x$, so cosine itself cannot be its own primitive."
+        "text": "$2\\sin t+6t+5$",
+        "rationale": "Not quite: This differentiates $3t^2$ to $6t$ instead of antidifferentiating it to $t^3$."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.8-q03",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int1/x dx$ for x>0.",
+    "stem": "For positive x, the marginal cost of producing x items is $1/x$. Which function could represent the cost, up to an additive constant?",
     "options": [
       {
         "key": "A",
@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "ln x+C",
+        "text": "$\\ln x+C$",
         "rationale": "Correct: On x>0, $\\ln x$ changes at rate $1/x$, exactly the displayed integrand."
       },
       {
         "key": "C",
         "text": "$1/x^{2}+C$",
-        "rationale": "Not quite: Differentiating this does not return 1/x."
+        "rationale": "Not quite: Differentiating $1/x^2$ gives $-2/x^3$, not the marginal cost $1/x$."
       },
       {
         "key": "D",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.8-q04",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int e^{x} dx$.",
+    "stem": "A tank receives fluid at rate $R(t)=3e^t-2$ liters per minute for $0\\le t\\le1$. What is the total amount of fluid added during this interval, in liters?",
     "options": [
       {
         "key": "A",
-        "text": "$xe^{x}+C$",
-        "rationale": "Not quite: Differentiating introduces an extra $e^{x}$ term."
+        "text": "$3e-2$",
+        "rationale": "Not quite: This is the antiderivative evaluated only at the upper bound, $F(1)=3e-2$; the value $F(0)=3$ is not subtracted."
       },
       {
         "key": "B",
-        "text": "$e^{x}+1$",
-        "rationale": "Not quite: An indefinite integral needs a constant of integration."
+        "text": "$3e-3$",
+        "rationale": "Not quite: This accumulates only $3e^t$, giving $3(e-1)$, and omits the $-2$ term."
       },
       {
         "key": "C",
-        "text": "ln x+C",
-        "rationale": "Not quite: For positive x, $\\ln x$ changes at rate $1/x$."
+        "text": "$3e-1$",
+        "rationale": "Not quite: This adds $+2$ for the constant term instead of subtracting it, $3(e-1)+2$."
       },
       {
         "key": "D",
-        "text": "$e^{x}+C$",
-        "rationale": "Correct: The exponential is its own derivative."
+        "text": "$3e-5$",
+        "rationale": "Correct: An antiderivative is $3e^t-2t$, so the amount added is $(3e-2)-3=3e-5$ liters."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.8-q05",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int ((2x+1)^5\\cdot 2)\\,dx$.",
+    "stem": "Which expression differentiates to $2(2x+1)^5$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.8-q06",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int x^{-2} dx$.",
+    "stem": "A model’s rate is $x^{-2}$ for $x\\ne0$. Which function is an antiderivative on either interval of its domain?",
     "options": [
       {
         "key": "A",
@@ -177,7 +177,7 @@
       },
       {
         "key": "C",
-        "text": "ln|x|+C",
+        "text": "$\\ln|x|+C$",
         "rationale": "Not quite: The logarithm rule applies to $x^{-1},$ not $x^{-2}.$"
       },
       {
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.8-q07",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Which function is an antiderivative of $4\\sin x$?",
+    "stem": "A sensor records a rate $4\\sin x$. Which function is an antiderivative of this rate?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$4\\sin x$",
-        "rationale": "Not quite: $4\\sin x$ differentiates to $4\\cos x$; that differentiates the integrand instead of finding its antiderivative."
+        "rationale": "Not quite: Differentiating $4\\sin x$ gives $4\\cos x$, so it does not reproduce the measured sine rate."
       },
       {
         "key": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.8-q08",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Is there an elementary-function antiderivative for $\\int e^{-x^2}\\,dx$?",
+    "stem": "A lab models an accumulated signal using $\\int_0^1 e^{-x^2}\\,dx$. Which of the following correctly identifies an antiderivative of $e^{-x^2}$ and justifies it?",
     "options": [
       {
         "key": "A",
-        "text": "Yes, $e^{-x^2}+C$",
-        "rationale": "Not quite: Differentiating this candidate introduces the factor $-2x$, producing $-2xe^{-x^2}$ rather than $e^{-x^2}$."
+        "text": "$e^{-x^2}+C$, because the exponential function is its own antiderivative",
+        "rationale": "Not quite: Differentiating $e^{-x^2}$ gives $-2xe^{-x^2}$, not $e^{-x^2}$; the inner function changes the derivative."
       },
       {
         "key": "B",
-        "text": "Yes, $-\\frac12e^{-x^2}+C$",
-        "rationale": "Not quite: Differentiation still introduces a factor of $x$."
+        "text": "$-\\frac12e^{-x^2}+C$, because dividing by the exponent's derivative $-2x$ undoes the chain rule",
+        "rationale": "Not quite: The chain-rule factor $-2x$ is not a constant, so dividing by it is not valid; the derivative of this expression still contains the factor $x$."
       },
       {
         "key": "C",
-        "text": "No elementary antiderivative exists",
-        "rationale": "Correct: This integrand has no elementary antiderivative; its integral is represented with a special function."
+        "text": "$\\int_0^x e^{-t^2}\\,dt+C$, because no elementary function has derivative $e^{-x^2}$",
+        "rationale": "Correct: The antiderivative cannot be written with elementary functions, so it is expressed as an accumulation function (related to the error function)."
       },
       {
         "key": "D",
-        "text": "Yes, $\\ln|e^{-x^2}|+C$",
-        "rationale": "Not quite: Because $\\ln(e^{-x^2})=-x^2$, this candidate differentiates to $-2x$ and loses the exponential factor."
+        "text": "$\\ln|e^{-x^2}|+C$, because the logarithm undoes the exponential function",
+        "rationale": "Not quite: $\\ln|e^{-x^2}|=-x^2$, whose derivative is $-2x$, not $e^{-x^2}$."
       }
     ],
     "answer": "C",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-6.8-q09",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "Find the general antiderivative of $f(x)=6x^{5}-4x^{3}+2/x$ for x>0. (a) Integrate polynomial terms. (b) Integrate reciprocal term. (c) Verify by differentiation.",
+    "stem": "A reservoir has depth $F(x)$ meters, with $F(1)=4$. Its depth changes at rate $F'(x)=6x^5-4x^3+\\frac2x$ meters per day for $x>0$. (a) Find the net depth change from day 1 to day $e$. (b) Find the depth at day $e$. (c) Is the depth increasing throughout this interval? Support your conclusion using the rate.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds x⁶−x⁴ for the polynomial terms.",
+        "criterion": "(a) Finds the net depth change as $e^6-e^4+2$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "$F(x)=x^6-x^4+C$ is the polynomial antiderivative."
+            "An antiderivative is $x^6-x^4+2\\ln x$, so its change from 1 to $e$ is $e^6-e^4+2$."
           ],
           "unacceptable": [
-            "$6x^6-4x^4$ is an antiderivative of $6x^5-4x^3$."
+            "The net change is $e^6-e^4+2-4$ meters because I subtract the starting depth from the accumulated change."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Adds 2ln x for the reciprocal term and includes +C.",
+        "criterion": "(b) Finds $F(e)=e^6-e^4+6$ meters.",
         "scoringNotes": {
           "acceptable": [
-            "Including the reciprocal term gives $F(x)=x^6-x^4+2\\ln x+C$ for $x>0$."
+            "Starting from 4 meters, add the change $e^6-e^4+2$ to get $F(e)=e^6-e^4+6$."
           ],
           "unacceptable": [
-            "$3\\ln x$ is the antiderivative of $2/x$."
+            "Subtracting the accumulated change from the initial depth gives $2-e^6+e^4$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Differentiates the result to recover 6x⁵−4x³+2/x.",
+        "points": 1,
+        "criterion": "(c) Concludes that the depth increases throughout $[1,e]$ because $F'(x)>0$ there.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac{d}{dx}(x^6-x^4+2\\ln x)=6x^5-4x^3+2/x$."
+            "For $x\\ge1$, $6x^5>4x^3$ and $2/x>0$, so the rate stays positive and the depth rises."
           ],
           "unacceptable": [
-            "$F\\prime=6x^5-4x^3+2/x^2$."
+            "The depth decreases because the term $-4x^3$ is negative throughout the interval."
           ]
         }
       }
@@ -305,41 +305,53 @@
     "id": "calculus-bc-6.8-q10",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "Find an antiderivative F of f(x)=3cos $x+2e^{x}-x^{-2}$ on $x\\ne0.$ The constant may differ on $(-\\infty,0)$ and $(0,\\infty).$ (a) Integrate each term. (b) Include the constant. (c) Verify by differentiation.",
+    "stem": "For $x\\ne0$, a function has derivative $f(x)=3\\cos x+2e^x-x^{-2}$. (a) Find an antiderivative on each interval of the domain. (b) Explain how the constants of integration may vary. (c) Verify by differentiation.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives F(x)=3sin x+2eˣ+x⁻¹+C.",
+        "points": 1,
+        "criterion": "(a) Finds antiderivatives $3\\sin x$ and $2e^x$ for the terms $3\\cos x$ and $2e^x$.",
         "scoringNotes": {
           "acceptable": [
-            "One antiderivative on either component is $3\\sin x+2e^x+x^{-1}+C$."
+            "The antiderivative of $3\\cos x$ is $3\\sin x$, and $2e^x$ is its own antiderivative."
           ],
           "unacceptable": [
-            "$3\\sin x+2e^x-x^{-1}+C$ is an antiderivative."
+            "The antiderivative of $3\\cos x$ is $-3\\sin x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Recognizes that the arbitrary constant may be chosen independently on (−∞,0) and (0,∞).",
+        "criterion": "(a) Finds that $-x^{-2}$ has antiderivative $x^{-1}$, giving $F(x)=3\\sin x+2e^x+x^{-1}+C$ on each interval.",
         "scoringNotes": {
           "acceptable": [
-            "The constants can be $C_-$ for negative inputs and $C_+$ for positive inputs."
+            "Since $\\frac{d}{dx}x^{-1}=-x^{-2}$, the antiderivative is $F(x)=3\\sin x+2e^x+x^{-1}+C$."
           ],
           "unacceptable": [
-            "A single constant must be used on the entire domain."
+            "Integrating $-x^{-2}$ gives $-x^{-1}$, so $F(x)=3\\sin x+2e^x-x^{-1}+C$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Differentiates to recover 3cos x+2eˣ−x⁻².",
+        "criterion": "(b) States that the constants may be chosen independently on $(-\\infty,0)$ and $(0,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiation returns $3\\cos x+2e^x-x^{-2}$."
+            "The negative and positive half-lines are disconnected, so a different constant can be used on each."
           ],
           "unacceptable": [
-            "$\\frac{d}{dx}x^{-1}=-x^{-1}$."
+            "One constant $C$ applies on both intervals, so $F$ is determined up to a single constant."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Differentiates to recover $3\\cos x+2e^x-x^{-2}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Differentiating each term of $F$ gives back $3\\cos x$, $2e^x$, and $-x^{-2}$."
+          ],
+          "unacceptable": [
+            "Differentiating $x^{-1}$ gives $-x^{-1}$."
           ]
         }
       }
@@ -351,53 +363,113 @@
     "id": "calculus-bc-6.8-q12",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 | 5 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 | 3 |\n\nA tank sensor confirms the amount is 75 liters at $t=4$. (a) Compute the net rate at each listed time. (b) Use the trapezoidal rule to estimate the change over four minutes. (c) Estimate the final amount and the average net rate. (d) If the amount is continuous, explain why it reaches 70 liters.",
+    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 |\n\nAssume the rates vary linearly between listed times. (a) Find the net rate at each listed time. (b) Find the exact volume change over three minutes. (c) Find the final volume and average net rate. (d) Explain why the tank reaches 70 liters during this interval. (e) Explain why the tank reaches 70 liters at only one time in this interval.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Lists net rates $4,4,5,3,2$ liters per minute.",
+        "points": 1,
+        "criterion": "(a) Finds net rates $I-O$ of 4, 4, 5, 3 L/min at $t=0,1,2,3$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=0,1,2,3,4$, the inflow minus outflow values are $4,4,5,3,2$ L/min."
+            "The net rates $I(t)-O(t)$ are 4, 4, 5 and 3 L/min."
           ],
           "unacceptable": [
-            "The net rate at $t=0$ is $5+1=6$ L/min."
+            "Adds the rates instead, getting 6, 8, 9, 9 L/min."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Applies the trapezoidal rule to get estimated change $15$ liters.",
+        "points": 1,
+        "criterion": "(b) Sets up trapezoids on each minute using the linear net rate, such as $\\frac{4+5}{2}(1)=4.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The interval trapezoids contribute $4$, $4.5$, $4$, and $2.5$ L; together they estimate 15 L."
+            "Each minute is a trapezoid with the average of its two net rates, giving 4, 4.5, 4."
           ],
           "unacceptable": [
-            "The estimated change from left rectangles is 16 L."
+            "Uses only the left net rates, $4+4+5$."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Gives final amount 75 liters and average net rate $15/4=3.75$ liters per minute.",
+        "points": 1,
+        "criterion": "(b) Finds the exact volume change as 12.5 L.",
         "scoringNotes": {
           "acceptable": [
-            "The trapezoidal change is 15 L, so its four-minute average is 3.75 L/min; the sensor reading at t=4 is 75 L."
+            "The three trapezoid areas sum to $4+4.5+4=12.5$ L."
           ],
           "unacceptable": [
-            "Dividing the measured 75-L final amount by four minutes gives 18.75 L/min."
+            "Adding only the left rates gives an increase of 13 L."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Uses continuity and endpoint amounts 60 and 75 liters to apply the IVT at 70 liters.",
+        "points": 1,
+        "criterion": "(c) Finds the final volume $60+12.5=72.5$ L.",
         "scoringNotes": {
           "acceptable": [
-            "Because the continuous amount starts at 60 L and ends at 75 L, it takes the value 70 L in between."
+            "The tank starts with 60 L and gains 12.5 L, so it ends with 72.5 L."
           ],
           "unacceptable": [
-            "The amount never equals 70 L between its starting and ending times."
+            "The final volume is 12.5 L, since the net change is the amount in the tank."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds average net rate $12.5/3=25/6$ L/min.",
+        "scoringNotes": {
+          "acceptable": [
+            "The exact 12.5-L increase over three minutes gives an average of $25/6$ L/min."
+          ],
+          "unacceptable": [
+            "Dividing by the four listed time values gives 3.125 L/min."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the volume is continuous and its endpoint values 60 L and 72.5 L straddle 70 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "Linear rates give a continuous volume from 60 L to 72.5 L, with 70 L between those amounts."
+          ],
+          "unacceptable": [
+            "The tank ends at 72.5 L, which is above 70 L, so it must reach 70 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the Intermediate Value Theorem to conclude the tank reaches 70 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "Continuity and the endpoint values guarantee an intermediate time with 70 L."
+          ],
+          "unacceptable": [
+            "The average net rate is positive, so the volume must pass through 70 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(e) Shows the net rate is positive throughout, since it varies linearly between listed values that are all at least 3 L/min.",
+        "scoringNotes": {
+          "acceptable": [
+            "The net rate is linear between 4, 4, 5 and 3, so it never drops below 3 L/min and stays positive."
+          ],
+          "unacceptable": [
+            "The net rate is positive at the listed times, so it is positive at every time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(e) Concludes the volume is strictly increasing, so it equals 70 L at exactly one time.",
+        "scoringNotes": {
+          "acceptable": [
+            "A positive rate means the volume only increases, so it passes 70 L once."
+          ],
+          "unacceptable": [
+            "The volume crosses 70 L once because it ends above 70 L."
           ]
         }
       }

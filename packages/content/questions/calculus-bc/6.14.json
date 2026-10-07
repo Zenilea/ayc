@@ -3,30 +3,30 @@
     "id": "calculus-bc-6.14-q01",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Which technique is most direct for $\\int 2x\\cos(x^2)dx$?",
+    "stem": "Which approach evaluates $\\int 2x\\cos(x^2)\\,dx$ most directly?",
     "options": [
       {
         "key": "A",
-        "text": "Integration by parts with $u=2x$",
-        "rationale": "Not quite: The factor $2x$ matches $du$ for $u=x^2$, so integration by parts adds an unnecessary step."
+        "text": "Let $u=x^2$, so $du=2x\\,dx$ and the integral becomes $\\int\\cos u\\,du$.",
+        "rationale": "Correct: With $du=2x\\,dx$ the integral becomes $\\int\\cos u\\,du=\\sin u+C=\\sin(x^2)+C$."
       },
       {
         "key": "B",
-        "text": "Substitution with $u=x^2$",
-        "rationale": "Correct: Since $du=2x dx$, the integral becomes $\\int\\cos udu=\\sin(x^2)+C$."
+        "text": "Let $u=\\cos(x^2)$, so $du=2x\\,dx$ and the integral becomes $\\int u\\,du$.",
+        "rationale": "Not quite: $du=-2x\\sin(x^2)\\,dx$, not $2x\\,dx$, so this substitution does not match the integrand."
       },
       {
         "key": "C",
-        "text": "Partial fractions",
-        "rationale": "Not quite: Partial fractions apply to rational functions, while this integrand contains a trigonometric factor."
+        "text": "Use integration by parts with $u=2x$ and $dv=\\cos(x^2)\\,dx$.",
+        "rationale": "Not quite: $\\cos(x^2)$ has no elementary antiderivative, so $v$ cannot be found and this does not reduce the integral."
       },
       {
         "key": "D",
-        "text": "Polynomial long division",
-        "rationale": "Not quite: Polynomial division needs a polynomial quotient, but the cosine factor is not part of a rational function."
+        "text": "Let $u=x^2$, so the integral becomes $\\int 2x\\cos u\\,du$.",
+        "rationale": "Not quite: Replacing only $x^2$ leaves the factor $2x$ in the integral; it must be absorbed into $du=2x\\,dx$."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,30 +35,30 @@
     "id": "calculus-bc-6.14-q02",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "For $\\int x e^x dx$, which setup immediately reduces the polynomial degree?",
+    "stem": "Which value equals $\\int_0^1xe^x\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "Substitute $u=x^2$",
-        "rationale": "Not quite: With $u=x^2$, the remaining $e^x$ is not expressed in terms of $u$; parts directly lowers the polynomial degree."
+        "text": "$1$",
+        "rationale": "Correct: With $u=x$ and $dv=e^x\\,dx$, $\\int_0^1xe^x\\,dx=[(x-1)e^x]_0^1=0-(-1)=1$."
       },
       {
         "key": "B",
-        "text": "Complete the square",
-        "rationale": "Not quite: Completing a square does not simplify the product $xe^x$; integration by parts lowers the power of $x$."
+        "text": "$e-1$",
+        "rationale": "Not quite: $e-1$ is only $\\int_0^1e^x\\,dx$, the residual integral, without the boundary term $[xe^x]_0^1=e$."
       },
       {
         "key": "C",
-        "text": "Use partial fractions",
-        "rationale": "Not quite: Partial fractions require a rational function, but $e^x$ is not rational."
+        "text": "$e$",
+        "rationale": "Not quite: $e$ is only the boundary term $[xe^x]_0^1$, omitting the subtraction of $\\int_0^1e^x\\,dx=e-1$."
       },
       {
         "key": "D",
-        "text": "Integration by parts",
-        "rationale": "Correct: Parts gives $xe^x-\\int e^xdx=e^x(x-1)+C$."
+        "text": "$2e-1$",
+        "rationale": "Not quite: This adds the residual integral, $e+(e-1)=2e-1$, instead of subtracting it."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.14-q03",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Choose an efficient first step for $\\int (x^2+1)/(x-1)dx$.",
+    "stem": "Which first step is most efficient for evaluating $\\int\\frac{x^2+1}{x-1}\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "Perform polynomial long division",
-        "rationale": "Correct: The numerator degree exceeds the denominator degree; division rewrites it as a polynomial plus a simple fraction."
+        "text": "Divide $x^2+1$ by $x-1$ before integrating.",
+        "rationale": "Correct: Polynomial division rewrites the integrand as $x+1+2/(x-1)$, which is straightforward to integrate."
       },
       {
         "key": "B",
-        "text": "Use partial fractions before division",
-        "rationale": "Not quite: The numerator degree is larger, so divide first; partial fractions apply after the quotient is proper."
+        "text": "Apply partial fractions directly to the original quotient.",
+        "rationale": "Not quite: The numerator degree exceeds the denominator degree, so the quotient must first be divided into a polynomial and a proper fraction."
       },
       {
         "key": "C",
-        "text": "Use integration by parts",
-        "rationale": "Not quite: Integration by parts keeps the rational quotient intact, while division simplifies it immediately."
+        "text": "Use integration by parts with the numerator as one factor.",
+        "rationale": "Not quite: Integration by parts leaves the rational quotient in place; polynomial division separates its terms directly."
       },
       {
         "key": "D",
-        "text": "Set $u=x^2+1$",
-        "rationale": "Not quite: The differential $du=2x\\,dx$ does not match the numerator, so this substitution leaves the denominator unsimplified."
+        "text": "Substitute $u=x^2+1$ and integrate in $u$.",
+        "rationale": "Not quite: The derivative $du=2x\\,dx$ does not match the numerator or denominator, so this substitution does not simplify the integrand."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.14-q04",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "What method directly evaluates $\\int dx/(x^2+4)$?",
+    "stem": "Which function has derivative $1/(x^2+4)$?",
     "options": [
       {
         "key": "A",
-        "text": "Integration by parts",
-        "rationale": "Not quite: Integration by parts does not simplify this reciprocal quadratic; its denominator matches the arctangent form."
+        "text": "$\\arctan(x/2)+C$",
+        "rationale": "Not quite: Differentiating this gives $2/(x^2+4)$, twice the integrand."
       },
       {
         "key": "B",
-        "text": "Linear partial fractions over real linear factors",
-        "rationale": "Not quite: The denominator $x^2+4$ has no real linear factors, so linear partial fractions do not apply."
+        "text": "$\\ln|x^2+4|+C$",
+        "rationale": "Not quite: Differentiating the logarithm gives $2x/(x^2+4)$, which has an extra factor of x."
       },
       {
         "key": "C",
-        "text": "Complete the square and use an arctangent form",
-        "rationale": "Correct: The denominator is already a square plus a positive constant, matching the arctangent antiderivative."
+        "text": "$\\frac12\\arctan(x/2)+C$",
+        "rationale": "Correct: The derivative is $\\frac12\\cdot\\frac{1/2}{1+(x/2)^2}=1/(x^2+4)$."
       },
       {
         "key": "D",
-        "text": "Substitution $u=x^2$",
-        "rationale": "Not quite: The differential $du=2x\\,dx$ introduces a factor of $x$ that is absent from the integrand."
+        "text": "$\\arctan(x^2)+C$",
+        "rationale": "Not quite: The chain rule introduces a factor of $2x$, and this derivative does not simplify to $1/(x^2+4)$."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.14-q05",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Choose a suitable method for $\\int (3x+2)/((x+1)(x+4))dx$.",
+    "stem": "Which method is appropriate for evaluating $\\int\\frac{3x+2}{(x+1)(x+4)}\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.14-q06",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "For $\\int_1^\\infty 1/x^2 dx$, what must be done before assigning a value?",
+    "stem": "A drip line adds fluid to a container at rate $r(t)=e^{-2t}$ liters per minute for $t\\ge0$. The container holds 0.6 liter and catches all the fluid. Which conclusion follows from the total amount delivered?",
     "options": [
       {
         "key": "A",
-        "text": "Substitute infinity directly into an antiderivative",
-        "rationale": "Not quite: Infinity is not a real endpoint for direct substitution; define the integral by a limit."
+        "text": "It delivers $1$ liter, so the container overflows.",
+        "rationale": "Not quite: Using $-e^{-2t}$ as an antiderivative omits the factor $1/2$, giving a total of 1 liter."
       },
       {
         "key": "B",
-        "text": "Express it as a limit with an upper endpoint tending to infinity",
-        "rationale": "Correct: Improper integrals with infinite bounds are defined by a limit, here $\\lim_{b\\to\\infty}\\int_1^b x^{-2}dx=1$."
+        "text": "It delivers $\\frac12$ liter, so the container does not overflow.",
+        "rationale": "Correct: $\\lim_{b\\to\\infty}\\int_0^b e^{-2t}\\,dt=\\lim_{b\\to\\infty}\\frac12(1-e^{-2b})=\\frac12$ liter, which is less than 0.6 liter."
       },
       {
         "key": "C",
-        "text": "Apply integration by parts",
-        "rationale": "Not quite: Integration by parts does not handle the infinite bound; the integral must be defined by a limit."
+        "text": "It delivers $2$ liters, so the container overflows.",
+        "rationale": "Not quite: Multiplying by the inner coefficient instead of dividing gives 2 liters; the antiderivative is $-\\frac12e^{-2t}$."
       },
       {
         "key": "D",
-        "text": "Treat it as a finite interval from 1 to 0",
-        "rationale": "Not quite: Setting the upper endpoint to 0 lands on the singularity of $x^{-2}$; it is not a finite replacement for infinity."
+        "text": "It delivers $0$ liters, so the container does not overflow.",
+        "rationale": "Not quite: The rate approaches 0, but its accumulated amount approaches $1/2$ liter."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.14-q07",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Which method fits $\\int x\\ln x dx$ most naturally?",
+    "stem": "For $\\int x\\ln x\\,dx$, which integration-by-parts assignment reduces the remaining integral to a power-rule calculation?",
     "options": [
       {
         "key": "A",
-        "text": "Substitution $u=\\ln x$ alone",
-        "rationale": "Not quite: With $u=\\ln x$, substitution leaves an unmatched $x$ factor; parts uses the derivative $1/x$."
+        "text": "Set $u=x$ and $dv=\\ln x\\,dx$.",
+        "rationale": "Not quite: Integrating the logarithm for $v$ complicates the remaining product rather than reducing its degree."
       },
       {
         "key": "B",
-        "text": "Partial fractions",
-        "rationale": "Not quite: Partial fractions apply to rational functions, not an integrand containing $\\ln x$."
+        "text": "Set $u=x\\ln x$ and $dv=dx$.",
+        "rationale": "Not quite: This leaves an integral containing $x\\ln x$ again and does not reduce the logarithm."
       },
       {
         "key": "C",
-        "text": "Integration by parts",
-        "rationale": "Correct: Taking $u=\\ln x$ and $dv=x dx$ leaves the elementary integral $\\int x/2 dx$."
+        "text": "Set $u=\\ln x$ and $dv=x\\,dx$.",
+        "rationale": "Correct: Then $du=dx/x$, $v=x^2/2$, and the remaining integral simplifies to $\\frac12\\int x\\,dx$."
       },
       {
         "key": "D",
-        "text": "Complete the square",
-        "rationale": "Not quite: Completing the square applies to a quadratic denominator, but this integrand contains a logarithm."
+        "text": "Set $u=x^2$ and $dv=\\ln x\\,dx$.",
+        "rationale": "Not quite: Integrating $\\ln x$ while choosing $x^2$ as $u$ introduces a higher power of $x$."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.14-q08",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "A proper rational function has denominator $(x-2)(x+3)$ and a constant numerator. Which integration method uses these distinct linear factors directly?",
+    "stem": "For $\\int\\frac{1}{(x-1)(x+2)}\\,dx$, which decomposition gives the correct partial fractions?",
     "options": [
       {
         "key": "A",
-        "text": "Decompose into linear partial fractions",
-        "rationale": "Correct: The denominator has distinct linear factors and the rational function is already proper."
+        "text": "$\\frac{1}{3(x-1)}-\\frac{1}{3(x+2)}$",
+        "rationale": "Correct: The coefficients satisfy $A+B=0$ and $2A-B=1$, giving $A=1/3$ and $B=-1/3$."
       },
       {
         "key": "B",
-        "text": "Long divide the numerator by the denominator",
-        "rationale": "Not quite: The numerator degree is lower than the denominator degree, so long division has no polynomial term to extract."
+        "text": "$\\frac{1}{3(x-1)}+\\frac{1}{3(x+2)}$",
+        "rationale": "Not quite: Over a common denominator these terms give $\\frac{(x+2)+(x-1)}{3(x-1)(x+2)}=\\frac{2x+1}{3(x-1)(x+2)}$, not numerator 1."
       },
       {
         "key": "C",
-        "text": "Complete the square",
-        "rationale": "Not quite: The denominator factors into real linear factors, so there is no irreducible quadratic to complete."
+        "text": "$\\frac{1}{x-1}-\\frac{1}{x+2}$",
+        "rationale": "Not quite: These coefficients produce numerator 3, so the result is three times the integrand."
       },
       {
         "key": "D",
-        "text": "Integration by parts",
-        "rationale": "Not quite: The factored denominator points to partial fractions; integration by parts would complicate this rational form."
+        "text": "$\\frac{1}{x-1}+\\frac{1}{x+2}$",
+        "rationale": "Not quite: This gives numerator $2x+1$, not the constant numerator 1."
       }
     ],
     "answer": "A",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-6.14-q09",
     "topicId": "6.14",
     "kind": "frq",
-    "stem": "A student must evaluate $\\int (x^2+3x+1)/(x+1)dx$. (a) Name an efficient first technique and explain why it fits, (b) carry out the evaluation, and (c) differentiate to verify.",
+    "stem": "A student must evaluate $\\int (x^2+3x+1)/(x+1)dx$. (a) State an efficient first technique and explain why it applies. (b) Use that technique to evaluate the integral. (c) Differentiate the result to verify it.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Selects polynomial long division because the numerator degree is at least the denominator degree.",
         "scoringNotes": {
           "acceptable": [
-            "The numerator and denominator have equal degree, so division gives $x+2-1/(x+1)$."
+            "The numerator has degree 2 and the denominator degree 1, so I divide first to get a polynomial plus a proper fraction."
           ],
           "unacceptable": [
-            "Partial fractions are applied before division."
+            "Use partial fractions, because the denominator is a linear factor."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Integrates $x+2-1/(x+1)$ to obtain $x^2/2+2x-\\ln|x+1|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "An antiderivative of $x+2-1/(x+1)$ is $x^2/2+2x-\\ln|x+1|+C$."
+            "Integrating the three terms yields $x^2/2+2x-\\ln|x+1|+C$."
           ],
           "unacceptable": [
-            "$x^2/2+2x+\\ln|x+1|+C$ is an antiderivative."
+            "$x^2/2+2x+\\ln|x+1|+C$, integrating the remainder term with a positive sign."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Differentiating the result gives $x+2-1/(x+1)=(x^2+3x+1)/(x+1)$."
           ],
           "unacceptable": [
-            "$x+2+1/(x+1)$ is the derivative."
+            "Differentiating $x^2/2+2x$ alone gives $x+2$ and leaves out the rational term."
           ]
         }
       }
@@ -305,41 +305,41 @@
     "id": "calculus-bc-6.14-q10",
     "topicId": "6.14",
     "kind": "frq",
-    "stem": "For $L=\\int x^2\\ln x dx$ on $x>0$, (a) select a method and assignments, (b) evaluate L, and (c) differentiate the result to verify.",
+    "stem": "A machine’s power output is modeled by $p(x)=x\\ln x$ kilowatts for $1\\le x\\le e$, where $x$ is time in hours. Its energy target is 2 kilowatt-hours. What exact energy does it deliver, and does it exceed the target? Show your work.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Selects integration by parts with $u=\\ln x$ and $dv=x^2\\,dx$.",
+        "criterion": "Uses integration by parts to find an antiderivative $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$.",
         "scoringNotes": {
           "acceptable": [
-            "Choosing $u=\\ln x$ and $dv=x^2dx$ gives $du=dx/x$ and $v=x^3/3$."
+            "Let $u=\\ln x$ and $dv=x\\,dx$, so $du=dx/x$ and $v=x^2/2$. Then $\\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\int\\frac{x}{2}\\,dx=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
           ],
           "unacceptable": [
-            "For $dv=x^2dx$, take $v=x^2/2$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Evaluates $L$ as $(x^3/3)\\ln x-x^3/9+C$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Parts leaves $(x^3/3)\\ln x-\\int x^2/3\\,dx=(x^3/3)\\ln x-x^3/9+C$."
-          ],
-          "unacceptable": [
-            "The antiderivative is $(x^3/3)\\ln x-x^3/3+C$."
+            "Multiplying the separate antiderivatives gives $\\int x\\ln x\\,dx=(x^2/2)(x\\ln x-x)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Differentiates the expression and cancels the logarithmic terms to recover $x^2\\ln x$.",
+        "criterion": "Finds the exact energy as $(e^2+1)/4$ kilowatt-hours.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $x^2\\ln x+x^2/3-x^2/3=x^2\\ln x$."
+            "The endpoint difference is $F(e)-F(1)=e^2/4-(-1/4)=(e^2+1)/4$ kilowatt-hours."
           ],
           "unacceptable": [
-            "Differentiation leaves an extra $x^2/3$ term."
+            "Subtracting in the opposite order gives $F(1)-F(e)=-(e^2+1)/4$ kilowatt-hours."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes that the delivered energy exceeds 2 kilowatt-hours and supports the conclusion with a comparison.",
+        "scoringNotes": {
+          "acceptable": [
+            "The exact energy is $(e^2+1)/4\\approx2.097$ kilowatt-hours, which is greater than the 2-kilowatt-hour target."
+          ],
+          "unacceptable": [
+            "Using $F(e)-F(1)=e^2/4-1/4=(e^2-1)/4\\approx1.597$ kilowatt-hours puts the energy below the target."
           ]
         }
       }

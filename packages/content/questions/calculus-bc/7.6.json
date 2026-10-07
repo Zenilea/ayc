@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.6-q01",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=xy, assuming y is nonzero. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y'=xy$?",
     "options": [
       {
         "key": "A",
@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$\\ln|y|=x+C$",
-        "rationale": "Not quite: The separated right side integrates to $x^2/2$, not $x$, so this exponent misses half the quadratic term."
+        "rationale": "Not quite: Separating gives $dy/y=x\\,dx$, whose right side integrates to $x^2/2$; this option drops the square entirely."
       },
       {
         "key": "D",
@@ -35,26 +35,26 @@
     "id": "calculus-bc-7.6-q02",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "What general solution follows from y'=3y? Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y'=3y$?",
     "options": [
       {
         "key": "A",
         "text": "$y=3e^x+C$",
-        "rationale": "Not quite: This gives $y\\prime=3e^x$ while $3y=9e^x+3C$, so $y=3e^x+C$ does not satisfy the equation."
+        "rationale": "Not quite: This gives $y'=3e^x$ while $3y=9e^x+3C$, so $y=3e^x+C$ does not satisfy the equation."
       },
       {
         "key": "B",
-        "text": "$y=Ce^(x/3)$",
+        "text": "$y=Ce^{x/3}$",
         "rationale": "Not quite: $Ce^{x/3}$ has derivative $y/3$, matching rate constant $1/3$ rather than 3."
       },
       {
         "key": "C",
-        "text": "y=3x+C",
+        "text": "$y=3x+C$",
         "rationale": "Not quite: A linear antiderivative $3x+C$ has constant derivative 3, not rate $3y$."
       },
       {
         "key": "D",
-        "text": "$y=Ce^(3x)$",
+        "text": "$y=Ce^{3x}$",
         "rationale": "Correct: Integrate dy/y=3dx to obtain ln|y|=3x+C."
       }
     ],
@@ -67,17 +67,17 @@
     "id": "calculus-bc-7.6-q03",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=x/y for nonzero y. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which of the following relations gives the general solution of the differential equation $y'=x/y$?",
     "options": [
       {
         "key": "A",
         "text": "$y=x^{2}/2+C$",
-        "rationale": "Not quite: Integrating $x\\,dx$ but not $y\\,dy$ leads to $y=x^2/2+C$, which does not satisfy $yy\\prime=x$."
+        "rationale": "Not quite: Integrating $x\\,dx$ but not $y\\,dy$ leads to $y=x^2/2+C$, which does not satisfy $yy'=x$."
       },
       {
         "key": "B",
         "text": "$y^{2}=2x+C$",
-        "rationale": "Not quite: The equation gives $yy\\prime=x$, so integration yields $y^2/2=x^2/2+C$, not $y^2=2x+C$."
+        "rationale": "Not quite: This treats the right side as $x$ after multiplying by $y$ but fails to integrate it; $\\int x\\,dx=x^2/2$."
       },
       {
         "key": "C",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "y=x+C",
-        "rationale": "Not quite: For $y=x+C$, $y\\prime=1$ while the right side is $x/y$, which varies with $x$."
+        "text": "$y=x+C$",
+        "rationale": "Not quite: Differentiating $y=x+C$ gives $y'=1$, while $x/y$ varies with x and y."
       }
     ],
     "answer": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.6-q04",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "For $y'=e^x/y,$ give an implicit general solution. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which implicit relation is the general solution of $y'=e^x/y$?",
     "options": [
       {
         "key": "A",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$y^{2}=e^x+C$",
-        "rationale": "Not quite: Differentiating $y^2=e^x+C$ gives $yy\\prime=e^x/2$, half the required product $e^x$."
+        "rationale": "Not quite: Differentiating $y^2=e^x+C$ gives $yy'=e^x/2$, half the required product $e^x$."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\ln|y|=e^x+C$",
-        "rationale": "Not quite: The proposed logarithmic relation implies $y\\prime/y=e^x$, hence $y\\prime=ye^x$; the equation instead requires $e^x/y$."
+        "rationale": "Not quite: The proposed logarithmic relation implies $y'/y=e^x$, hence $y'=ye^x$; the equation instead requires $e^x/y$."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.6-q05",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve $y'=2xy^{2}$ for nonzero y. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "What is the general solution of $y'=2xy^2$?",
     "options": [
       {
         "key": "A",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$-1/y=x^2+C$",
-        "rationale": "Correct: Separate $y^-2dy=2x$ dx; its integral is $-1/y=x^{2}+C.$"
+        "rationale": "Correct: Separating gives $y^{-2}dy=2x\\,dx$, whose integrals are $-1/y=x^2+C$."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$y=2x^2+C$",
-        "rationale": "Not quite: The equation separates to $-1/y=x^2+C$, so a quadratic expression for $y$ does not satisfy it."
+        "rationale": "Not quite: A quadratic expression for y has a derivative linear in x, while the right side depends on $y^2$."
       }
     ],
     "answer": "B",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.6-q06",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which is the general solution of $y\\prime=y\\sin x$? Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which equation gives the general solution of $y'=y\\sin x$?",
     "options": [
       {
         "key": "A",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-7.6-q07",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve y'=1/(xy) where xy is nonzero. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which implicit relation describes the general solutions of $y'=1/(xy)$?",
     "options": [
       {
         "key": "A",
         "text": "$y^2/2=x+C$",
-        "rationale": "Not quite: Differentiating $y^2/2=x+C$ gives $yy\\prime=1$, while the differential equation requires $yy\\prime=1/x$."
+        "rationale": "Not quite: Differentiating $y^2/2=x+C$ gives $yy'=1$, while the differential equation requires $yy'=1/x$."
       },
       {
         "key": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.6-q08",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Solve $y'=2x(1+y^{2})$ implicitly. Consider solutions on intervals where both sides of the equation are defined.",
+    "stem": "Which implicit relation describes the general solutions of $y'=2x(1+y^2)$?",
     "options": [
       {
         "key": "A",
@@ -242,12 +242,12 @@
       {
         "key": "C",
         "text": "$\\arctan(y)=2x+C$",
-        "rationale": "Not quite: Differentiating the proposed relation gives $y\\prime=2(1+y^2)$; the original equation has an additional factor x."
+        "rationale": "Not quite: Differentiating the proposed relation gives $y'=2(1+y^2)$; the original equation has an additional factor x."
       },
       {
         "key": "D",
         "text": "$y^2=x^2+C$",
-        "rationale": "Not quite: The separated left side integrates to $\\arctan y$, not $y^2/2$; the nonlinear factor changes the solution form."
+        "rationale": "Not quite: Differentiating $y^2=x^2+C$ gives $y'=x/y$, not the stated nonlinear rate."
       }
     ],
     "answer": "A",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-7.6-q09",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "For y'=xy, y is nonzero. (a) Separate variables, (b) derive an implicit general solution, (c) state why division by y requires care.",
+    "stem": "A solution of $y'=xy$ has $y(0)=2$. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Explain whether dividing by $y$ could omit a solution.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Separates variables as $dy/y=x\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Dividing the equation by nonzero $y$ gives $dy/y=x\\,dx$."
+            "Dividing by y gives $dy/y=x\\,dx$, provided $y$ is nonzero."
           ],
           "unacceptable": [
-            "The rate is $x$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Integrates to obtain $\\ln|y|=x^2/2+C$, equivalently $y=Ce^{x^2/2}$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Integration yields $\\ln|y|=x^2/2+C$, or $y=Ce^{x^2/2}$."
-          ],
-          "unacceptable": [
-            "The exponent is $x^2/3$."
+            "Multiplying by $y$ gives $y\\,dy=x\\,dx$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that division by $y$ excludes $y=0$, which also solves the original equation.",
+        "criterion": "(a) Integrates both sides to obtain $\\ln|y|=x^2/2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "The division step omits $y=0$, which also solves the original equation."
+            "Integrating both sides gives $\\ln|y|=\\frac{x^2}{2}+C$ for the general solution."
           ],
           "unacceptable": [
-            "Dividing through by $y$ omits no solutions."
+            "Integrating $x\\,dx$ gives $x^2$, so $\\ln|y|=x^2+C$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Uses $y(0)=2$ to obtain $y=2e^{x^2/2}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $e^0=1$, $y(0)=Ce^0=C=2$, so $y=2e^{x^2/2}$."
+          ],
+          "unacceptable": [
+            "Using $y(0)=2$ gives $y=e^{x^2/2}+2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that division by $y$ excludes $y=0$, which also solves the original equation but cannot satisfy $y(0)=2$, so no solution is lost here.",
+        "scoringNotes": {
+          "acceptable": [
+            "Dividing by $y$ assumes $y\\ne0$ and $y=0$ does solve $y'=xy$, but it fails $y(0)=2$, so the particular solution is still $y=2e^{x^2/2}$."
+          ],
+          "unacceptable": [
+            "Dividing by $y$ never loses a solution, because $y=0$ does not satisfy $y'=xy$."
           ]
         }
       }
@@ -305,7 +317,7 @@
     "id": "calculus-bc-7.6-q10",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "Solve y'=x/y with y(0)=2. (a) Separate and integrate, (b) apply the initial condition, (c) select the branch through the initial point.",
+    "stem": "A solution of $y'=x/y$ passes through $(0,2)$. (a) Separate variables and integrate. (b) Apply the initial condition. (c) State the explicit solution through $(0,2)$.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +327,7 @@
             "Multiplying by $y$ gives $y\\,dy=x\\,dx$, hence $y^2/2=x^2/2+C$."
           ],
           "unacceptable": [
-            "$y^2/2=x^2/3+C$."
+            "Separating gives $y\\,dy=x\\,dx$, which integrates to $y=x+C$."
           ]
         }
       },
@@ -327,19 +339,19 @@
             "Using $y(0)=2$ gives $C=2$ in the half-square equation, or $y^2=x^2+4$."
           ],
           "unacceptable": [
-            "$y^2=x^2+5$."
+            "Substituting $(0,2)$ into $y^2/2=x^2/2+C$ gives $C=2$, so $y^2=x^2+2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Uses the initial condition to choose the solution that is positive at x=0.",
+        "criterion": "(c) Selects the positive branch $y=\\sqrt{x^2+4}$.",
         "scoringNotes": {
           "acceptable": [
-            "The branch with positive y takes the value 2 when x=0."
+            "Because $y(0)=2$ is positive, the solution is $y=\\sqrt{x^2+4}$."
           ],
           "unacceptable": [
-            "$y=-\\sqrt{x^2+4}$."
+            "The explicit solution is $y=\\pm\\sqrt{x^2+4}$."
           ]
         }
       }
@@ -351,14 +363,14 @@
     "id": "calculus-bc-7.6-q11",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "A culture grows according to $P\\prime=2tP$, where $P$ is measured in thousands of cells and time $t$ is in hours. At $t=0$, a count gives $P=3$ thousand. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Find when the culture reaches 6 thousand cells. (d) Verify the solution by substitution and state why the population stays positive for all $t$.",
+    "stem": "A culture grows according to $P'=2tP$, where $P$ is measured in thousands of cells and time $t$ is in hours. At $t=0$, a count gives $P=3$ thousand. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Find when the culture reaches 6 thousand cells. (d) Verify the solution by substitution and state why the population stays positive for all $t$.",
     "rubric": [
       {
         "points": 2,
         "criterion": "(a) Separates as $dP/P=2t\\,dt$ and integrates to $\\ln|P|=t^2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Separating $P\\prime/P=2t$ and integrating gives $\\ln|P|=t^2+C$."
+            "Separating $P'/P=2t$ and integrating gives $\\ln|P|=t^2+C$."
           ],
           "unacceptable": [
             "The integral of $2t$ is $2t^2+C$."
@@ -373,7 +385,7 @@
             "The initial count fixes the multiplier at 3, giving $P(t)=3e^{t^2}$."
           ],
           "unacceptable": [
-            "$P(t)=3+t^2$."
+            "The population is $P(t)=3+t^2$."
           ]
         }
       },
@@ -390,14 +402,26 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Verifies $P\\prime=6te^{t^2}=2tP$ and notes the exponential and 3 are positive.",
+        "points": 2,
+        "criterion": "(d) Differentiates $P(t)=3e^{t^2}$ to obtain $P'(t)=6te^{t^2}$ and verifies $P'=2tP$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $6te^{t^2}=2tP$, and the formula stays positive for all real $t$."
+            "Differentiating the model $P(t)=3e^{t^2}$ gives $P'(t)=6te^{t^2}$."
           ],
           "unacceptable": [
-            "The derivative $P\\prime$ is positive for all real $t$."
+            "Differentiating the proposed population function gives $P'(t)=3te^{t^2}$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that $P(t)$ remains positive because both 3 and $e^{t^2}$ are positive.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both the multiplier 3 and exponential factor are positive for every real $t$."
+          ],
+          "unacceptable": [
+            "A polynomial such as $3+t^2$ does not keep the positive initial population growing proportionally at rate $2t$."
           ]
         }
       }

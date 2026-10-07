@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.3-q01",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "Which integral is lim $\\sum_{i=1}^{n}(2+3i/n)^{3}(3/n)?$",
+    "stem": "Which definite integral is represented by $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}(2+3i/n)^3(3/n)$?",
     "options": [
       {
         "key": "A",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-6.3-q02",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "For the integral $\\int_0^4 f(x)\\,dx$, the interval is divided into n equal subintervals. What is the width of each subinterval?",
+    "stem": "A sensor records a rate $r(t)$, in units per minute, on $[0,4]$. A right Riemann sum with $n=8$ equal subintervals is used to approximate the total accumulation. Which of the following expressions is that sum?",
     "options": [
       {
         "key": "A",
-        "text": "$n/4$",
-        "rationale": "Not quite: This reverses length divided by number of intervals."
+        "text": "$\\frac12\\sum_{i=1}^{8}r\\left(\\frac{i}{2}\\right)$",
+        "rationale": "Correct: The width is $\\frac48=\\frac12$ and the right endpoints are $t_i=\\frac{i}{2}$ for $i=1,\\dots,8$."
       },
       {
         "key": "B",
-        "text": "$4n$",
-        "rationale": "Not quite: Subinterval width shrinks as n increases."
+        "text": "$\\frac12\\sum_{i=0}^{7}r\\left(\\frac{i}{2}\\right)$",
+        "rationale": "Not quite: Starting at $i=0$ samples the left endpoints $0,\\frac12,\\dots,\\frac72$."
       },
       {
         "key": "C",
-        "text": "$4/n$",
-        "rationale": "Correct: The total interval length 4 is divided into n pieces."
+        "text": "$\\frac12\\sum_{i=1}^{8}r(i)$",
+        "rationale": "Not quite: The sample points are $i$ rather than $\\frac{i}{2}$, so they run past $t=4$."
       },
       {
         "key": "D",
-        "text": "$1/n$",
-        "rationale": "Not quite: This would apply to a unit-length interval."
+        "text": "$\\frac12\\sum_{i=1}^{8}r\\left(\\frac{i}{2}-\\frac14\\right)$",
+        "rationale": "Not quite: Subtracting $\\frac14$ moves each sample to the midpoint of its panel."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,31 +67,31 @@
     "id": "calculus-bc-6.3-q03",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "As the largest width in a partition approaches zero, what quantity does the Riemann sum $\\sum_i f(x_i^*)\\,\\Delta x_i$ approach?",
+    "stem": "Which of the following is equal to $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sqrt{1+\\frac{4i}{n}}\\cdot\\frac4n$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\int_a^b f(x)\\,dx$",
-        "rationale": "Correct: This limit defines the definite integral as accumulated signed area."
+        "text": "$\\int_0^4\\sqrt{1+x}\\,dx$",
+        "rationale": "Correct: The width is $\\frac4n$ and the sample points are $x_i=\\frac{4i}{n}$, so the sums represent $\\int_0^4\\sqrt{1+x}\\,dx$."
       },
       {
         "key": "B",
-        "text": "the average value of $f$",
-        "rationale": "Not quite: An average requires dividing the integral by $b-a$."
+        "text": "$\\int_0^1\\sqrt{1+4x}\\,dx$",
+        "rationale": "Not quite: This rescales the sample points to $[0,1]$ but drops the factor of 4 from the width, so it is one fourth of the limit."
       },
       {
         "key": "C",
-        "text": "$f(b)-f(a)$",
-        "rationale": "Not quite: Endpoint difference is not generally accumulated area."
+        "text": "$\\int_0^4\\sqrt{1+4x}\\,dx$",
+        "rationale": "Not quite: This treats $\\frac{4i}{n}$ as the variable $4x$ while keeping the interval $[0,4]$."
       },
       {
         "key": "D",
-        "text": "$f'(x)$",
-        "rationale": "Not quite: Riemann sums accumulate area rather than instantaneous rate."
+        "text": "$\\int_0^4 4\\sqrt{1+x}\\,dx$",
+        "rationale": "Not quite: This counts the width $\\frac4n$ a second time as a constant factor in the integrand."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,59 +131,27 @@
     "id": "calculus-bc-6.3-q05",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "Which sum represents $1^{2}+2^{2}+⋯+n^{2}?$",
+    "stem": "Which of the following is the right-endpoint Riemann sum for $f(x)=x^2$ on $[0,2]$ using 4 equal subintervals?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{i=0}^{n}i$",
-        "rationale": "Not quite: $\\sum_{i=0}^{n}i$ sums integers, includes zero, and does not square the terms."
+        "text": "$\\sum_{i=0}^{3}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Not quite: This samples at left endpoints $0,\\frac12,1,\\frac32$ instead of right endpoints."
       },
       {
         "key": "B",
-        "text": "$\\sum_{i=1}^{n}2i$",
-        "rationale": "Not quite: That sums even numbers rather than squares."
+        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Correct: The width is $\\frac24=\\frac12$ and the right endpoints are $x_i=\\frac i2$ for $i=1,\\dots,4$."
       },
       {
         "key": "C",
-        "text": "$\\sum_{i=1}^{n}i$",
-        "rationale": "Not quite: That sums integers without squaring."
+        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac14$",
+        "rationale": "Not quite: This uses $\\frac1n=\\frac14$ for the width instead of $\\frac{2-0}{4}=\\frac12$."
       },
       {
         "key": "D",
-        "text": "$\\sum_{i=1}^{n}i^{2}$",
-        "rationale": "Correct: The sum of the squares is $\\sum_{i=1}^{n}i^{2}.$"
-      }
-    ],
-    "answer": "D",
-    "difficulty": 2,
-    "source": "generated",
-    "calculator": "none"
-  },
-  {
-    "id": "calculus-bc-6.3-q06",
-    "topicId": "6.3",
-    "kind": "mcq",
-    "stem": "For right endpoints $x_i=-1+3i/n$ on $[-1,2]$, what is the width $\\Delta x$ of each subinterval?",
-    "options": [
-      {
-        "key": "A",
-        "text": "2/n",
-        "rationale": "Not quite: This does not subtract the lower endpoint."
-      },
-      {
-        "key": "B",
-        "text": "3/n",
-        "rationale": "Correct: The interval spans from -1 to 2, a total width of 3; dividing that span into n equal pieces gives 3/n."
-      },
-      {
-        "key": "C",
-        "text": "$-3/n$",
-        "rationale": "Not quite: The partition moves right, so widths are positive."
-      },
-      {
-        "key": "D",
-        "text": "3n",
-        "rationale": "Not quite: Widths decrease as n grows."
+        "text": "$\\sum_{i=1}^{4}i^2\\cdot\\frac12$",
+        "rationale": "Not quite: This samples at $x=i$, which ignores the spacing of $\\frac12$ and reaches $x=4$, beyond the interval."
       }
     ],
     "answer": "B",
@@ -192,33 +160,65 @@
     "calculator": "none"
   },
   {
-    "id": "calculus-bc-6.3-q07",
+    "id": "calculus-bc-6.3-q06",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "How are $\\int_{3}^{0}f(x)dx$ and $\\int_{0}^{3}f(x)dx$ related?",
+    "stem": "A right Riemann sum for a function $f$ on $[-1,2]$ uses $n$ equal subintervals. The sample point of the 3rd subinterval is $x_3=\\frac12$. How many subintervals does the sum use?",
     "options": [
       {
         "key": "A",
-        "text": "They are equal",
-        "rationale": "Not quite: Reversing bounds changes orientation."
+        "text": "There are $6$ subintervals.",
+        "rationale": "Correct: The width is $\\frac3n$, so $x_3=-1+\\frac9n=\\frac12$, which gives $\\frac9n=\\frac32$ and $n=6$."
       },
       {
         "key": "B",
-        "text": "Their product is $-1$",
-        "rationale": "Not quite: The relation is a negative, not reciprocal."
+        "text": "There are $4$ subintervals.",
+        "rationale": "Not quite: This uses the left endpoint $-1+\\frac{6}{n}=\\frac12$ of the 3rd subinterval instead of the right endpoint."
       },
       {
         "key": "C",
-        "text": "The reversed integral is zero",
-        "rationale": "Not quite: It is zero only if the forward integral is zero."
+        "text": "There are $12$ subintervals.",
+        "rationale": "Not quite: This leaves out the starting point $-1$ and uses the left endpoint, $\\frac6n=\\frac12$."
       },
       {
         "key": "D",
-        "text": "$\\int_3^0 f(x)\\,dx=-\\int_0^3 f(x)\\,dx$",
-        "rationale": "Correct: Reversing limits reverses the sign, so $\\int_3^0 f(x)\\,dx=-\\int_0^3 f(x)\\,dx$."
+        "text": "There are $18$ subintervals.",
+        "rationale": "Not quite: This leaves out the starting point $-1$ and solves $\\frac9n=\\frac12$."
       }
     ],
-    "answer": "D",
+    "answer": "A",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "none"
+  },
+  {
+    "id": "calculus-bc-6.3-q07",
+    "topicId": "6.3",
+    "kind": "mcq",
+    "stem": "A sensor has rate $f(x)=2x+1$ on $[0,3]$. The signed accumulation in the forward direction is 12. What is the accumulation if the same interval is traversed from $x=3$ back to $x=0$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$12$",
+        "rationale": "Not quite: This keeps the forward value even though reversing the bounds reverses orientation."
+      },
+      {
+        "key": "B",
+        "text": "$-12$",
+        "rationale": "Correct: $\\int_3^0(2x+1)\\,dx=-\\int_0^3(2x+1)\\,dx=-12$."
+      },
+      {
+        "key": "C",
+        "text": "$-6$",
+        "rationale": "Not quite: This negates only the $2x$ term, $-9+3=-6$, but reversing bounds negates the whole integral."
+      },
+      {
+        "key": "D",
+        "text": "$6$",
+        "rationale": "Not quite: This negates only the constant term, $9-3=6$, but reversing bounds negates the whole integral."
+      }
+    ],
+    "answer": "B",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,26 +259,26 @@
     "id": "calculus-bc-6.3-q09",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "Translate lim $\\sum[1+2i/n]^{2}(2/n)$ as $n→\\infty$ to an integral and evaluate. (a) Identify interval and width. (b) Write the integral. (c) Evaluate.",
+    "stem": "Translate $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}(1+2i/n)^2(2/n)$ into a definite integral and evaluate it. (a) State the interval and subinterval width represented by the sum. (b) Write the corresponding integral. (c) Evaluate the integral.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies [1,3], right endpoint 1+2i/n, width 2/n.",
+        "criterion": "(a) Identifies the width $2/n$ and the sample points $x_i=1+2i/n$, so the sum covers the interval $[1,3]$.",
         "scoringNotes": {
           "acceptable": [
-            "The partition runs from $x_0=1$ to $x_n=3$, with width $2/n$ on each of its $n$ pieces."
+            "The samples $1+2i/n$ start just past 1 and reach 3 when $i=n$, so the interval is $[1,3]$ with width $2/n$."
           ],
           "unacceptable": [
-            "The partition is $[0,2]$ with width $2/n$."
+            "The width is $1/n$ and the interval is $[1,2]$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes ∫₁³x²dx.",
+        "criterion": "(b) Writes an equivalent integral, such as $\\int_1^3x^2\\,dx$ or $\\int_0^2(1+x)^2\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $x_i=1+2i/n$ as the sample point, the limiting area is under $y=x^2$ from 1 to 3."
+            "With $x_i=1+2i/n$ the limit is $\\int_1^3x^2\\,dx$; shifting by $u=x-1$ gives the equivalent $\\int_0^2(1+u)^2\\,du$."
           ],
           "unacceptable": [
             "The limiting sum is $\\int_0^2x^2\\,dx=8/3$."
@@ -290,10 +290,10 @@
         "criterion": "(c) Evaluates [x³/3]₁³=26/3.",
         "scoringNotes": {
           "acceptable": [
-            "Subtracting the endpoint values gives $[x^3/3]_1^3=9-1/3=26/3$."
+            "The antiderivative is $x^3/3$, and $\\frac{27}{3}-\\frac13=\\frac{26}{3}$."
           ],
           "unacceptable": [
-            "The definite integral evaluates to 9."
+            "Evaluating only at the upper limit gives $\\frac{27}{3}=9$."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.3-q10",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "For right sums of $f(x)=x^{2}$ on [0,2], (a) write nth sum, (b) express limit as integral, (c) evaluate.",
+    "stem": "A sensor records $f(x)=x^2$ from $x=0$ to $x=2$. Right-endpoint rectangles with n equal subintervals estimate the accumulated quantity. (a) Write the nth right sum. (b) Express its limit as a definite integral. (c) Evaluate the integral.",
     "rubric": [
       {
         "points": 1,
@@ -324,7 +324,7 @@
         "criterion": "(b) Identifies ∫₀²x²dx.",
         "scoringNotes": {
           "acceptable": [
-            "As the partition is refined, its right-endpoint rectangles cover the area under $y=x^2$ from 0 to 2."
+            "As the right-endpoint rectangles are refined, they approach the area under $y=x^2$ on $[0,2]$, namely $\\int_0^2x^2\\,dx$."
           ],
           "unacceptable": [
             "The limiting area is under $y=x^2$ from 1 to 2."

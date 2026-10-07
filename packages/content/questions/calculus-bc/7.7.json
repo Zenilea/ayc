@@ -3,11 +3,11 @@
     "id": "calculus-bc-7.7-q01",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Solve y'=2xy with y(0)=3. Use the solution interval containing the given initial x-value.",
+    "stem": "What solution of $y'=2xy$ satisfies $y(0)=3$?",
     "options": [
       {
         "key": "A",
-        "text": "$y=3e^(2x)$",
+        "text": "$y=3e^{2x}$",
         "rationale": "Not quite: $3e^{2x}$ differentiates to $6e^{2x}$ while $2xy=6xe^{2x}$; these rates differ except at selected x-values."
       },
       {
@@ -17,12 +17,12 @@
       },
       {
         "key": "C",
-        "text": "$y=3e^(x^{2}/2)$",
+        "text": "$y=3e^{x^{2}/2}$",
         "rationale": "Not quite: The candidate changes at rate $3xe^{x^2/2}$, while the right side $2xy$ is $6xe^{x^2/2}$."
       },
       {
         "key": "D",
-        "text": "$y=3e^(x^{2})$",
+        "text": "$y=3e^{x^{2}}$",
         "rationale": "Correct: Integrating 2x gives $x^{2}$ in the exponent; the initial value fixes the multiplier at 3."
       }
     ],
@@ -35,21 +35,21 @@
     "id": "calculus-bc-7.7-q02",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Solve y'=y/x with y(2)=6 for x>0. Use the solution interval containing the given initial x-value.",
+    "stem": "What solution of $y'=y/x$ satisfies $y(2)=6$ for $x>0$?",
     "options": [
       {
         "key": "A",
-        "text": "y=3x",
+        "text": "$y=3x$",
         "rationale": "Correct: Separation gives y=Cx; y(2)=6 implies C=3."
       },
       {
         "key": "B",
-        "text": "y=6x",
+        "text": "$y=6x$",
         "rationale": "Not quite: At x=2 the proposed function has value 12, which does not match the specified value 6."
       },
       {
         "key": "C",
-        "text": "y=3/x",
+        "text": "$y=3/x$",
         "rationale": "Not quite: $3/x$ has derivative $-3/x^2$, which is not $y/x$."
       },
       {
@@ -67,27 +67,27 @@
     "id": "calculus-bc-7.7-q03",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "If y'=4y and y(0)=2, find y(1). Use the solution interval containing the given initial x-value.",
+    "stem": "A cell culture has growth rate $y'=4y$ and starts with 2 thousand cells. Which function models its size after $x$ hours?",
     "options": [
       {
         "key": "A",
-        "text": "8",
-        "rationale": "Not quite: Multiplying 4 by the initial value gives 8, but solving $y\\prime=4y$ yields $y(1)=2e^4$."
+        "text": "$y=2+4x$",
+        "rationale": "Not quite: This adds a constant amount each hour, while the rate is proportional to the current population."
       },
       {
         "key": "B",
-        "text": "$2e^4$",
-        "rationale": "Correct: The solution is $2e^(4x),$ so $y(1)=2e^4.$"
+        "text": "$y=2e^{4x}$",
+        "rationale": "Correct: Separation gives $dy/y=4dx$, so $y=Ce^{4x}$; the initial value sets $C=2$."
       },
       {
         "key": "C",
-        "text": "2e",
-        "rationale": "Not quite: The exponent must be $4x$; using $x$ gives $2e$ at 1 instead of $2e^4$."
+        "text": "$y=2e^x$",
+        "rationale": "Not quite: This model has relative growth rate 1 rather than 4."
       },
       {
         "key": "D",
-        "text": "$e^8$",
-        "rationale": "Not quite: The initial multiplier 2 belongs outside the exponential, giving $2e^4$, not $e^8$."
+        "text": "$y=4e^{2x}$",
+        "rationale": "Not quite: This uses the growth constant as the initial multiplier and halves the exponent rate; the initial value should set the multiplier to 2."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.7-q04",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Solve $y'=y^{2},$ y(0)=1 on its interval containing zero. Use the solution interval containing the given initial x-value.",
+    "stem": "Which function is the solution to $y'=y^2$ with $y(0)=1$ on the maximal interval containing 0?",
     "options": [
       {
         "key": "A",
-        "text": "y=1/(1+x)",
-        "rationale": "Not quite: Solving the equation for $y$ requires the same sign as the right-hand side."
+        "text": "$y=1/(1+x)$ on $(-1,\\infty)$",
+        "rationale": "Not quite: This function has derivative $-1/(1+x)^2$, the negative of $y^2$."
       },
       {
         "key": "B",
-        "text": "$y=e^x$",
-        "rationale": "Not quite: $e^x$ solves $y\\prime=y$, but here the rate is $y^2$ and the solution through 1 is $1/(1-x)$."
+        "text": "$y=e^x$ on $(-\\infty,\\infty)$",
+        "rationale": "Not quite: Its derivative is $e^x$, not its square $e^{2x}$."
       },
       {
         "key": "C",
-        "text": "y=1/(1-x)",
-        "rationale": "Correct: Integration gives -1/y=x+C; the initial value yields y=1/(1-x)."
+        "text": "$y=1/(1-x)$ on $(-\\infty,1)$",
+        "rationale": "Correct: Separating gives $-1/y=x+C$; $y(0)=1$ gives $y=1/(1-x)$, which is defined on the maximal interval $(-\\infty,1)$ containing 0."
       },
       {
         "key": "D",
-        "text": "y=1-x",
-        "rationale": "Not quite: $y=1-x$ has derivative $-1$, not $y^2=(1-x)^2$."
+        "text": "$y=1-x$ on $(-\\infty,\\infty)$",
+        "rationale": "Not quite: This function has derivative $-1$, not $y^2=(1-x)^2$."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-7.7-q05",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "For y'=x/y and y(1)=2, find y(3) on the positive branch. Use the solution interval containing the given initial x-value.",
+    "stem": "If $y'=x/y$ and $y(1)=2$, what is $y(3)$ on the positive solution branch?",
     "options": [
       {
         "key": "A",
-        "text": "sqrt(6)",
-        "rationale": "Not quite: The condition at 1 gives $y^2=x^2+3$, so at 3 the value is $\\sqrt{12}=2\\sqrt3$, not $\\sqrt6$."
+        "text": "$\\sqrt{6}$",
+        "rationale": "Not quite: Solving $4=1+C$ requires $C=3$; subtracting in the reverse order gives $C=-3$ and then $y(3)=\\sqrt6$."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: Linear scaling from $y(1)=2$ would give 6 at x=3; the squared relation gives $2\\sqrt3$."
+        "text": "$4$",
+        "rationale": "Not quite: Integrating to $y=x+C$ (dropping the squares) gives $C=1$ and $y(3)=4$; the separated equation $y\\,dy=x\\,dx$ gives $y^2=x^2+C$ and $y(3)=2\\sqrt3$."
       },
       {
         "key": "C",
-        "text": "2sqrt(3)",
-        "rationale": "Correct: Integration gives $y^{2}=x^{2}+C;$ C=3, hence y(3)=sqrt(12)=2sqrt(3)."
+        "text": "$2\\sqrt{3}$",
+        "rationale": "Correct: Separating gives $y\\,dy=x\\,dx$, so $y^{2}=x^{2}+C$. Then $y(1)=2$ gives $4=1+C$, so $C=3$ and $y(3)=\\sqrt{12}=2\\sqrt{3}$."
       },
       {
         "key": "D",
-        "text": "2sqrt(2)",
-        "rationale": "Not quite: Using the incorrect constant $-1$ gives $y^2=8$ and $2\\sqrt2$; the initial point requires constant 3."
+        "text": "$2\\sqrt{2}$",
+        "rationale": "Not quite: Finding the constant as $1-2=-1$ (the $x$-value minus the $y$-value instead of $y^2-x^2=3$) gives $y^2=9-1=8$ and $2\\sqrt2$."
       }
     ],
     "answer": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.7-q06",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Solve $y\\prime=3(1+y^2)$ with $y(0)=0$. Which solution satisfies the initial condition on the interval containing 0?",
+    "stem": "Which function solves $y'=3(1+y^2)$ with $y(0)=0$ on the interval containing 0?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.7-q07",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "For y'=y(1-y), y(0)=1/2, find y'(0). Use the solution interval containing the given initial x-value.",
+    "stem": "A population fraction satisfies $y'=y(1-y)$ and starts at $y(0)=0.5$. A student uses Euler's method with step size $0.25$ for two steps. What estimate does the method give for $y(0.5)$?",
     "options": [
       {
         "key": "A",
-        "text": "1/4",
-        "rationale": "Correct: Substitution gives (1/2)(1-1/2)=1/4."
+        "text": "$0.624$",
+        "rationale": "Correct: The first step gives $y_1=0.5+0.25(0.25)=0.5625$. The next slope is $0.5625(1-0.5625)=0.24609375$, so $y_2=0.5625+0.25(0.24609375)\\approx0.624$."
       },
       {
         "key": "B",
-        "text": "1/2",
-        "rationale": "Not quite: Using $y$ alone gives $1/2$; the equation also includes $1-y=1/2$, so $y'=1/4$."
+        "text": "$0.563$",
+        "rationale": "Not quite: Stopping after the first step gives $y_1=0.5+0.25(0.25)=0.5625\\approx0.563$; two steps are required to reach $x=0.5$."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: At $y=1/2$, the right side is $(1/2)(1-1/2)=1/4$, so the initial slope is positive, not zero."
+        "text": "$0.746$",
+        "rationale": "Not quite: Adding the second slope $0.24609375$ to the initial value $0.5$ without multiplying by the step size gives about $0.746$."
       },
       {
         "key": "D",
-        "text": "-1/4",
-        "rationale": "Not quite: The two positive factors give $(1/2)(1/2)=+1/4$, not $-1/4$."
+        "text": "$0.703$",
+        "rationale": "Not quite: Dropping the factor $1-y$ from the second slope uses $0.5625$ instead of $0.5625(1-0.5625)$, giving $0.5625+0.25(0.5625)=0.703125$."
       }
     ],
     "answer": "A",
@@ -227,26 +227,26 @@
     "id": "calculus-bc-7.7-q08",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "For y'=2y/x, y(1)=5 and x>0, find y(2). Use the solution interval containing the given initial x-value.",
+    "stem": "If $y'=2y/x$, $y(1)=5$, and $x>0$, what is $y(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "10",
-        "rationale": "Not quite: Linear scaling gives $5(2)=10$, but $y\\prime=2y/x$ yields $y=5x^2$ and $y(2)=20$."
+        "text": "$10$",
+        "rationale": "Not quite: Linear scaling gives $5(2)=10$, but $y'=2y/x$ yields $y=5x^2$ and $y(2)=20$."
       },
       {
         "key": "B",
-        "text": "5sqrt(2)",
-        "rationale": "Not quite: Square-root scaling gives $5\\sqrt2$; integrating $y\\prime/y=2/x$ instead yields quadratic scaling and 20."
+        "text": "$5\\sqrt{2}$",
+        "rationale": "Not quite: Square-root scaling gives $5\\sqrt2$; integrating $y'/y=2/x$ instead yields quadratic scaling and 20."
       },
       {
         "key": "C",
-        "text": "25",
+        "text": "$25$",
         "rationale": "Not quite: Squaring the initial value gives 25, but the solution scales by $x^2$, so $y(2)=5(2^2)=20$."
       },
       {
         "key": "D",
-        "text": "20",
+        "text": "$20$",
         "rationale": "Correct: Separation gives $y=Cx^{2};$ C=5, so y(2)=20."
       }
     ],
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.7-q09",
     "topicId": "7.7",
     "kind": "frq",
-    "stem": "Solve y'=2xy with y(0)=1. (a) Separate and integrate, (b) use the initial value, (c) state the solution and its real domain.",
+    "stem": "A model satisfies $y'=2xy$ and $y(1)=2$. (a) Separate and integrate. (b) Use the initial value to find the particular solution. (c) Find $y(0)$ and explain why the solution is positive for every real $x$.",
     "rubric": [
       {
         "points": 1,
@@ -269,31 +269,43 @@
             "Separation gives $dy/y=2x\\,dx$, which integrates to $\\ln|y|=x^2+C$."
           ],
           "unacceptable": [
-            "The antiderivative of $2x$ is $2x^2$."
+            "Integrating $2x\\,dx$ gives $2x^2$, so $\\ln|y|=2x^2+C$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies $y(0)=1$ to set the multiplicative constant to $1$.",
+        "criterion": "(b) Applies $y(1)=2$ to obtain $y=2e^{x^2-1}$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the exponential factor is 1, so the multiplier is also 1."
+            "Writing $y=Ae^{x^2}$, the condition $Ae=2$ gives $A=2/e$, so $y=2e^{x^2-1}$."
           ],
           "unacceptable": [
-            "The multiplier is 2."
+            "Since $y(1)=2$, the multiplier is 2 and $y=2e^{x^2}$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $y=e^{x^2}$, which is defined for every real $x$.",
+        "criterion": "(c) Finds $y(0)=2/e\\approx0.74$.",
         "scoringNotes": {
           "acceptable": [
-            "The solution $e^{x^2}$ exists for every real input."
+            "Evaluating the solution at $x=0$ gives $y(0)=2e^{-1}=2/e\\approx0.74$."
           ],
           "unacceptable": [
-            "The solution exists only for $x>0$."
+            "At $x=0$ the exponential is 1, so $y(0)=2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that $y>0$ for all real $x$ because the multiplier is positive and an exponential is never zero or negative.",
+        "scoringNotes": {
+          "acceptable": [
+            "An exponential is always positive and the multiplier $2/e$ is positive, so $y>0$ for every real $x$."
+          ],
+          "unacceptable": [
+            "The solution is positive only for $x>1$, since the initial value is given at $x=1$."
           ]
         }
       }
@@ -305,17 +317,17 @@
     "id": "calculus-bc-7.7-q10",
     "topicId": "7.7",
     "kind": "frq",
-    "stem": "A curve satisfies $y'=y^{2}$ and passes through (0,1). (a) Separate and integrate, (b) apply the initial value, (c) state the maximal interval containing zero where the solution is finite.",
+    "stem": "A curve satisfies $y'=y^2$ and passes through $(0,1)$. (a) Separate and integrate. (b) Apply the initial value. (c) State the maximal interval containing zero on which the solution remains finite.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Separates and integrates to obtain $-1/y=x+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Separating and integrating gives $-1/y=x+C$."
+            "Dividing by $y^2$ gives $y^{-2}\\,dy=dx$, and integrating gives $-1/y=x+C$."
           ],
           "unacceptable": [
-            "$\\int y^{-2}dy=1/y$."
+            "Integrating $y^{-2}\\,dy$ gives $\\ln|y|$, so $\\ln|y|=x+C$."
           ]
         }
       },
@@ -324,10 +336,10 @@
         "criterion": "(b) Applies the initial value to obtain $y=1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The initial point fixes $C=-1$, giving $y=1/(1-x)$."
+            "Substituting $x=0,y=1$ into $-1/y=x+C$ gives $C=-1$."
           ],
           "unacceptable": [
-            "$y=1/(2-x)$."
+            "Substituting $(0,1)$ into $-1/y=x+C$ gives $C=1$, so $y=-1/(x+1)$."
           ]
         }
       },
@@ -339,7 +351,7 @@
             "The denominator reaches zero at 1, so the interval through zero ends there."
           ],
           "unacceptable": [
-            "The solution remains finite through $x=1$."
+            "The solution $y=1/(1-x)$ is defined for every real $x$."
           ]
         }
       }

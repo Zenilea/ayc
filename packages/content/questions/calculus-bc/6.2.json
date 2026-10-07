@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.2-q01",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For $f(x)=x^{2}$ on [0,2], what is the left sum with two equal intervals?",
+    "stem": "A device records a signal $f(x)=x^2$ from $x=0$ to $x=2$. Using left-endpoint rectangles on two equal subintervals, what is the estimated accumulated signal?",
     "options": [
       {
         "key": "A",
-        "text": "5",
-        "rationale": "Not quite: Evaluating the right endpoints $x=1$ and $x=2$ gives a right-endpoint sum, whereas this item asks for the other estimate."
+        "text": "$5$",
+        "rationale": "Not quite: This is the right-endpoint sum, $f(1)+f(2)=1+4=5$, not the requested left-endpoint sum."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: Holding the final height $f(2)=4$ over both width-1 rectangles gives 4, instead of using left-endpoint heights 0 and 1."
+        "text": "$\\frac52$",
+        "rationale": "Not quite: This is the midpoint sum, $f(0.5)+f(1.5)=0.25+2.25=2.5$, not the left-endpoint sum."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Correct: With $\\Delta x=1,$ the left sum is f(0)+f(1)=0+1=1."
+        "text": "$1$",
+        "rationale": "Correct: With $\\Delta x=1$, the left sum is $f(0)(1)+f(1)(1)=0+1=1$."
       },
       {
         "key": "D",
-        "text": "8/3",
-        "rationale": "Not quite: Exact integration gives the limiting area; it is not the requested finite two-rectangle estimate."
+        "text": "$\\frac83$",
+        "rationale": "Not quite: This is the exact value of $\\int_0^2x^2\\,dx$, not the two-rectangle estimate."
       }
     ],
     "answer": "C",
@@ -35,26 +35,26 @@
     "id": "calculus-bc-6.2-q02",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For f(x)=x on [0,4], what is the midpoint sum with two equal intervals?",
+    "stem": "A sensor records a linearly increasing rate $f(x)=x$ over four seconds. Using midpoint rectangles on two equal time intervals, what is the estimated accumulation?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Not quite: This adds the midpoint heights alone; each rectangle is 2 units wide, so the area estimate is 8."
+        "text": "$4$",
+        "rationale": "Not quite: This adds midpoint heights 1 and 3 but omits the width 2 of each rectangle."
       },
       {
         "key": "B",
-        "text": "6",
+        "text": "$6$",
         "rationale": "Not quite: Adding right-endpoint heights gives $f(2)+f(4)=2+4=6$; those heights do not use the requested midpoint sample points."
       },
       {
         "key": "C",
-        "text": "8",
+        "text": "$8$",
         "rationale": "Correct: $\\Delta x=2$ and midpoints 1,3 give 2(1+3)=8."
       },
       {
         "key": "D",
-        "text": "12",
+        "text": "$12$",
         "rationale": "Not quite: Right-endpoint rectangles use heights 2 and 4 with width 2, giving $2(2+4)=12$, rather than the midpoint rectangles."
       }
     ],
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.2-q03",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For an increasing function, which relation holds between left sum and integral?",
+    "stem": "A cooling system removes heat at a rate that is continuous and strictly increasing over the time interval. For the same partition into equal subintervals, which statement about the estimates of the total heat removed is true?",
     "options": [
       {
         "key": "A",
-        "text": "The left sum is at least the integral.",
-        "rationale": "Not quite: Increasing curves lie above their left-endpoint rectangles."
+        "text": "Using more subintervals increases the right sum.",
+        "rationale": "Not quite: The right sum overestimates, so refining the partition lowers it toward the total heat removed."
       },
       {
         "key": "B",
-        "text": "The right sum is at most the integral.",
-        "rationale": "Not quite: Right samples are the largest values on each interval."
+        "text": "Each right-endpoint rectangle is shorter than its left-endpoint partner.",
+        "rationale": "Not quite: Each right rectangle is taller than its left counterpart because the rate is increasing, so the right sum is larger."
       },
       {
         "key": "C",
-        "text": "The midpoint sum equals the integral.",
-        "rationale": "Not quite: Monotonicity does not make midpoint rectangles exact."
+        "text": "The midpoint sum is equal to the total heat removed.",
+        "rationale": "Not quite: A midpoint sum is exact for a linear rate but not for every increasing rate, so monotonicity does not make it exact."
       },
       {
         "key": "D",
-        "text": "The left sum is at most the integral.",
-        "rationale": "Correct: On each interval the function is at least its left-endpoint value."
+        "text": "The left sum is less than the total heat removed.",
+        "rationale": "Correct: Each left endpoint is the smallest value on its panel, so the left sum underestimates."
       }
     ],
     "answer": "D",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.2-q04",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Trapezoidal estimate for $\\int_{0}^{2} x^{2} dx$ using one interval?",
+    "stem": "What is the trapezoidal estimate for $\\int_{0}^{2}x^2\\,dx$ using the single subinterval $[0,2]$?",
     "options": [
       {
         "key": "A",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "2",
-        "rationale": "Not quite: This reports the interval width 2 without multiplying it by the average endpoint height $(0+4)/2=2$."
+        "rationale": "Not quite: The average endpoint height is $(0+4)/2=2$; multiplying by the interval width 2 gives 4, not 2."
       },
       {
         "key": "C",
@@ -118,7 +118,7 @@
       },
       {
         "key": "D",
-        "text": "8/3",
+        "text": "$8/3$",
         "rationale": "Not quite: That is the exact integral rather than the trapezoidal estimate."
       }
     ],
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.2-q05",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For a concave-up function, what bias does the trapezoidal rule generally have?",
+    "stem": "A position function is concave up on an interval, and a student uses one trapezoid between its endpoint values to estimate the integral of the function. Which statement describes the estimate?",
     "options": [
       {
         "key": "A",
-        "text": "The rule overestimates the integral.",
-        "rationale": "Correct: Chords lie above a concave-up graph."
+        "text": "The trapezoid has more area than the region under the graph, because the graph sags below the chord.",
+        "rationale": "Correct: A concave-up graph lies below the chord joining its endpoints, so the trapezoid has extra area."
       },
       {
         "key": "B",
-        "text": "The rule underestimates the integral.",
-        "rationale": "Not quite: That is typical for concave-down graphs."
+        "text": "The trapezoid has less area than the region under the graph, because the graph bulges above the chord.",
+        "rationale": "Not quite: This describes a concave-down graph; a concave-up graph lies below its chords."
       },
       {
         "key": "C",
-        "text": "The rule gives the exact integral.",
-        "rationale": "Not quite: Curvature means the chords generally do not trace the graph."
+        "text": "The trapezoid has the same area as the region under the graph, because both endpoint values are used.",
+        "rationale": "Not quite: Using both endpoints gives exactness only when the graph is a line; curvature between the endpoints produces error."
       },
       {
         "key": "D",
-        "text": "The rule has no predictable bias.",
-        "rationale": "Not quite: Concavity determines whether secant chords are above or below."
+        "text": "The trapezoid has less area than the region under the graph, because the position function is increasing.",
+        "rationale": "Not quite: Concavity, not whether the function increases, determines the sign of the error, and the stem does not say the function increases."
       }
     ],
     "answer": "A",
@@ -163,26 +163,26 @@
     "id": "calculus-bc-6.2-q06",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For f(x)=1/x on [1,3], partition 1,2,3, what is the right sum?",
+    "stem": "For $f(x)=1/x$ on $[1,3]$, a researcher uses the partition $1,2,3$ to estimate an accumulated quantity with right-endpoint rectangles. What is the right sum?",
     "options": [
       {
         "key": "A",
-        "text": "3/2",
+        "text": "$3/2$",
         "rationale": "Not quite: The left endpoints $x=1,2$ give $f(1)+f(2)=3/2$, whereas the right-endpoint sum uses $x=2,3$."
       },
       {
         "key": "B",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Not quite: Using $f(2)=1/2$ as the height over the entire width 2 gives $2(1/2)=1$, rather than the two right rectangles."
       },
       {
         "key": "C",
-        "text": "2/3",
+        "text": "$2/3$",
         "rationale": "Not quite: Doubling only the final height gives $2f(3)=2/3$; the right sum also includes the rectangle of height $f(2)=1/2$."
       },
       {
         "key": "D",
-        "text": "5/6",
+        "text": "$5/6$",
         "rationale": "Correct: Widths 1 give f(2)+f(3)=1/2+1/3=5/6."
       }
     ],
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.2-q07",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "Widths are 1,2,1 and sampled heights 3,4,2; find the Riemann sum.",
+    "stem": "What is the Riemann sum for subinterval widths 1, 2, and 1 with sampled heights 3, 4, and 2, respectively?",
     "options": [
       {
         "key": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.2-q08",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "For an increasing function, compare left and right sums on the same partition.",
+    "stem": "The rate at which water enters a tank is continuous and strictly increasing on $[0,6]$. A student forms the left sum $L$ and the right sum $R$ with three equal subintervals, and $A$ is the exact amount of water that enters. Which of the following is true about the order of $L$, $A$, and $R$?",
     "options": [
       {
         "key": "A",
-        "text": "The left sum is greater than the right sum.",
-        "rationale": "Not quite: Increasing values make the right samples no smaller."
+        "text": "$R<A<L$",
+        "rationale": "Not quite: This swaps the sums; on each panel an increasing rate makes the left rectangle shorter than the curve, so $L$ is the underestimate."
       },
       {
         "key": "B",
-        "text": "The left sum is at most the right sum.",
-        "rationale": "Correct: Right endpoint heights are at least the matching left endpoint heights."
+        "text": "$L<A<R$",
+        "rationale": "Correct: Each left rectangle lies below the increasing rate and each right rectangle lies above it, so $L<A<R$."
       },
       {
         "key": "C",
-        "text": "The left and right sums are equal.",
-        "rationale": "Not quite: They are equal only in special cases such as constant functions."
+        "text": "$A<L<R$",
+        "rationale": "Not quite: This treats both sums as overestimates; the left rectangles lie below an increasing rate, so $L<A$."
       },
       {
         "key": "D",
-        "text": "The order depends on the subinterval widths.",
-        "rationale": "Not quite: Monotonicity sets the order for any common partition."
+        "text": "$L<R<A$",
+        "rationale": "Not quite: This treats both sums as underestimates; the right rectangles lie above an increasing rate, so $R>A$."
       }
     ],
     "answer": "B",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-6.2-q09",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "Let $f(x)=x^{2}$ on [0,3] with three equal intervals. (a) Compute left sum. (b) Compute right sum. (c) State each estimate direction.",
+    "stem": "A flow sensor measures a rate that is approximately $x^2$ on $[0,3]$. Its readings at $x=0,1,2,3$ are $0.2,0.9,4.3,8.7$, reflecting small measurement errors. (a) Find the left sum. (b) Find the right sum. (c) Explain why one estimate is low and the other is high.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses Δx=1 and left values 0,1,4 to get L₃=5.",
+        "criterion": "(a) Uses width 1 and measured left heights 0.2, 0.9, and 4.3 to get $L_3=5.4$.",
         "scoringNotes": {
           "acceptable": [
-            "The left-endpoint sample has heights 0, 1, and 4; with width 1, the rectangle areas total 5."
+            "The three left readings total $0.2+0.9+4.3=5.4$; each has width 1."
           ],
           "unacceptable": [
-            "Including x=3 produces a left sum of 14."
+            "Including the final reading gives a left sum of 14.1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses right values 1,4,9 to get R₃=14.",
+        "criterion": "(b) Uses measured right heights 0.9, 4.3, and 8.7 to get $R_3=13.9$.",
         "scoringNotes": {
           "acceptable": [
-            "Right-endpoint heights 1, 4, and 9 give three unit-width rectangles with combined area 14."
+            "The right readings total $0.9+4.3+8.7=13.9$ with width 1."
           ],
           "unacceptable": [
-            "Adding only the last two heights gives a right sum of 13."
+            "Using only readings at $x=0,1,2$ gives a right sum of 5.4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies L₃ as low and R₃ as high because x² is increasing on [0,3].",
+        "criterion": "(c) Explains that the underlying function increases, so left rectangles underestimate and right rectangles overestimate the integral; the noisy readings are sampled values.",
         "scoringNotes": {
           "acceptable": [
-            "For the increasing curve $y=x^2$, $L_3$ is less than the area from 0 to 3, and $R_3$ is greater."
+            "The underlying rate increases across the interval, so left samples tend to sit below each panel and right samples above it."
           ],
           "unacceptable": [
-            "The left estimate is an overestimate for the increasing function $x^2$."
+            "The right sum must be lower because the final reading has a small measurement error."
           ]
         }
       }
@@ -305,14 +305,14 @@
     "id": "calculus-bc-6.2-q10",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "At x=0,1,3,5, sampled f values are 2,4,3,7. (a) Compute trapezoidal estimate. (b) Compute left sum. (c) Compare them.",
+    "stem": "A pump flow rate is sampled at times $0,1,3,5$, with readings $2,4,3,7$ L/min. (a) Find the trapezoidal estimate of total flow. (b) Find the left sum. (c) Explain why the trapezoidal estimate differs from the left sum by the amount it does for these readings.",
     "rubric": [
       {
         "points": 2,
         "criterion": "(a) Computes T=1(2+4)/2+2(4+3)/2+2(3+7)/2=20.",
         "scoringNotes": {
           "acceptable": [
-            "$T=(2+4)(1)/2+(4+3)(2)/2+(3+7)(2)/2=20$."
+            "The trapezoidal estimate is $T=(2+4)(1)/2+(4+3)(2)/2+(3+7)(2)/2=20$."
           ],
           "unacceptable": [
             "$2(1)+4(2)+3(2)=16$ is the trapezoidal estimate."
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States the trapezoidal estimate exceeds the left sum by 4 for these data.",
+        "criterion": "(c) Explains that on each interval the trapezoid-minus-left contribution is half the interval width times the change in endpoint rates, totaling 4 L.",
         "scoringNotes": {
           "acceptable": [
-            "The trapezoidal estimate exceeds the left sum by $20-16=4$ units."
+            "The trapezoid adds half of each panel width times its endpoint rate change; the three contributions are $1,-1,4$, totaling 4 L."
           ],
           "unacceptable": [
-            "The left sum exceeds the trapezoidal estimate because the left rectangles are always larger than trapezoids."
+            "The trapezoidal estimate is 4 L larger because trapezoids use average endpoint heights."
           ]
         }
       }

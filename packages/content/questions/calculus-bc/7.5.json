@@ -3,7 +3,7 @@
     "id": "calculus-bc-7.5-q01",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Euler step for y'=x+y starts at (0,1) with h=0.2. What is the next y estimate?",
+    "stem": "An engineer estimates a changing temperature with Euler’s method for $y'=x+y$, starting at $(0,1)$ with step size 0.2. What is the estimate at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -12,8 +12,8 @@
       },
       {
         "key": "B",
-        "text": "1.4",
-        "rationale": "Not quite: At the initial point $(0,1)$, the slope is 1. Euler therefore gives $1+0.2(1)=1.2$; the choice 1.4 uses a later x value."
+        "text": "1.28",
+        "rationale": "Not quite: Evaluating the slope at the new point $(0.2,1.2)$ gives 1.4; that is not the slope used in the forward Euler step from $(0,1)$."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "0.2",
-        "rationale": "Not quite: The increment is $0.2(1)=0.2$; adding it to the starting value gives $y_1=1.2$."
+        "rationale": "Not quite: This reports only the Euler increment $0.2(1)=0.2$ and omits the starting value 1."
       }
     ],
     "answer": "C",
@@ -35,12 +35,12 @@
     "id": "calculus-bc-7.5-q02",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "From (1,2), take one Euler step h=0.5 for y'=y-x. Estimate y at 1.5.",
+    "stem": "A numerical model starts at $(1,2)$ and follows $y'=y-x$. What does one forward Euler step of size 0.5 estimate for $y(1.5)$?",
     "options": [
       {
         "key": "A",
         "text": "1.5",
-        "rationale": "Not quite: The slope is $2-1=1$, so one step gives $2+0.5(1)=2.5$, not 1.5."
+        "rationale": "Not quite: Subtracting the step increment from the starting value gives $2-0.5(1)=1.5$; the slope is positive, so the increment is added."
       },
       {
         "key": "B",
@@ -67,26 +67,26 @@
     "id": "calculus-bc-7.5-q03",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For y'=2x, start y(0)=3 and use two steps h=1. Estimate y(2).",
+    "stem": "A trajectory starts at $y(0)=3$ and follows $y'=2x$. What value do two forward Euler steps of width 1 give for $y(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "5",
+        "text": "$5$",
         "rationale": "Correct: Slopes at x=0 and 1 are 0 and 2, giving 3 then 5."
       },
       {
         "key": "B",
-        "text": "7",
-        "rationale": "Not quite: Reusing the second slope 2 gives $3+2+2=7$."
+        "text": "$7$",
+        "rationale": "Not quite: Using the slope 2 at $x=1$ for both steps gives $3+1(2)+1(2)=7$; the first step must use the slope 0 at $x=0$, so the estimate is 5."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: Averaging slopes 0 and 2 gives 1 per step, so one update gives $3+1=4$."
+        "text": "$9$",
+        "rationale": "Not quite: Evaluating each slope at the right endpoint of its step uses 2 and 4, so the estimate is $3+1(2)+1(4)=9$; forward Euler uses the left endpoints $x=0$ and $x=1$, giving 5."
       },
       {
         "key": "D",
-        "text": "3",
+        "text": "$3$",
         "rationale": "Not quite: The initial slope is 0 and the next slope at $x=1$ is 2, so reusing 0 leaves the estimate at 3 instead of 5."
       }
     ],
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.5-q04",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For $y\\prime=y$ with $y(0)=1$, Euler's method uses step size 0.1. What value does the two-step approximation give at $x=0.2$?",
+    "stem": "For $y'=y$ with $y(0)=1$, Euler's method uses step size 0.1. What value does the two-step approximation give at $x=0.2$?",
     "options": [
       {
         "key": "A",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "1.22",
-        "rationale": "Not quite: The second update starts at y=1.1; its slope is 1.1, so a step of 0.1 adds 0.11 and gives 1.21."
+        "rationale": "Not quite: Using a second-step slope of 1.2 gives $1.1+0.1(1.2)=1.22$, but the updated value at $x=0.1$ is 1.1, so the slope there is 1.1."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.5-q05",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For y'=x-y, start (0,2) and take h=0.25. Estimate y(0.25). Use the stated initial point, step size, and requested x-value.",
+    "stem": "A solution estimate begins at $(0,2)$ for $y'=x-y$. What does one forward Euler step of width 0.25 give for the next y-value?",
     "options": [
       {
         "key": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "1.75",
-        "rationale": "Not quite: At $(0,2)$ the slope $x-y$ is -2, which gives $2+0.25(-2)=1.5$; this choice substitutes the wrong x-coordinate."
+        "rationale": "Not quite: The correct initial slope is -2, so an update of 0.25 changes 2 by -0.5; this option uses a slope of -1."
       },
       {
         "key": "D",
@@ -163,26 +163,26 @@
     "id": "calculus-bc-7.5-q06",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For y'=y+1, y(0)=0, use h=0.5 for two steps. Estimate y(1). Use the stated initial point, step size, and requested x-value.",
+    "stem": "A numerical solution starts at $y(0)=0$ and follows $y'=y+1$. What does Euler’s method with step size $1/2$ estimate after two updates?",
     "options": [
       {
         "key": "A",
-        "text": "1.0",
+        "text": "$1.0$",
         "rationale": "Not quite: Reusing the first slope 1 yields $0.5+0.5=1.0$; the second slope is 1.5."
       },
       {
         "key": "B",
-        "text": "2.0",
+        "text": "$2.0$",
         "rationale": "Not quite: Adding the second slope without the 0.5 width gives $0.5+1.5=2.0$."
       },
       {
         "key": "C",
-        "text": "0.75",
+        "text": "$0.75$",
         "rationale": "Not quite: The second increment alone is $0.5(1.5)=0.75$; the first update already added 0.5."
       },
       {
         "key": "D",
-        "text": "1.25",
+        "text": "$1.25$",
         "rationale": "Correct: Updates: 0.5 then 0.5+0.5(1.5)=1.25."
       }
     ],
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.5-q07",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For $y'=x^2+y,$ take one step h=0.2 from (1,1). What is the new y estimate?",
+    "stem": "A numerical solution starts at $(1,1)$ and follows $y'=x^2+y$. What y-value does one forward Euler step of width 0.2 estimate?",
     "options": [
       {
         "key": "A",
@@ -227,26 +227,26 @@
     "id": "calculus-bc-7.5-q08",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "For y'=1-x, y(0)=2, take two Euler steps h=0.5. Estimate y(1).",
+    "stem": "For the initial-value problem $y'=1-x$, $y(0)=2$, what does Euler’s method with step size $1/2$ estimate after two updates?",
     "options": [
       {
         "key": "A",
-        "text": "2.5",
+        "text": "$2.5$",
         "rationale": "Not quite: This is the value after the first step $2+0.5(1)=2.5$; a second update is needed to reach $x=1$."
       },
       {
         "key": "B",
-        "text": "2.25",
-        "rationale": "Not quite: One quarter-width update gives $2+0.25(1)=2.25$, rather than two half-width steps."
+        "text": "$2.25$",
+        "rationale": "Not quite: This applies one step of width 0.25, but the requested method uses two steps of width 0.5."
       },
       {
         "key": "C",
-        "text": "2.75",
+        "text": "$2.75$",
         "rationale": "Correct: First update gives 2.5; next slope 0.5 adds 0.25, yielding 2.75."
       },
       {
         "key": "D",
-        "text": "2.0",
+        "text": "$2.0$",
         "rationale": "Not quite: Skipping both increments leaves the initial value 2; the two updates produce 2.75."
       }
     ],
@@ -259,41 +259,53 @@
     "id": "calculus-bc-7.5-q09",
     "topicId": "7.5",
     "kind": "frq",
-    "stem": "Use Euler method for y'=x+y from (0,1) with h=0.2. (a) Show two updates, (b) give y(0.4), (c) compare second and first slopes.",
+    "stem": "An engineer uses Euler’s method on $y'=x+y$ from $(0,1)$ with step size 0.2 to estimate $y(0.4)$. (a) Show both Euler updates, from $x=0$ to $x=0.2$ and from $x=0.2$ to $x=0.4$. (b) Show that the solution curve is concave up for $0\\le x\\le0.4$. (c) Does the estimate of $y(0.4)$ overestimate or underestimate the true value? Justify your answer.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Finds successive slopes $1$ and $1.4$ and Euler values $1.2$ and $1.48$.",
+        "points": 1,
+        "criterion": "(a) Uses the slope $1$ at $(0,1)$ to obtain $y(0.2)\\approx1.2$.",
         "scoringNotes": {
           "acceptable": [
-            "From $(0,1)$ the slope 1 advances $y$ to 1.2; at $(0.2,1.2)$ the slope is 1.4 and the next value is 1.48."
+            "At $(0,1)$ the slope is $0+1=1$, so $y(0.2)\\approx1+0.2(1)=1.2$."
           ],
           "unacceptable": [
-            "$1.2+1.4=2.6$ is the result after two updates."
+            "The slope at $x=0$ is $0.2+1=1.2$, so $y(0.2)\\approx1+0.2(1.2)=1.24$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Reports $y(0.4)\\approx1.48$.",
+        "criterion": "(a) Uses the slope $1.4$ at $(0.2,1.2)$ to obtain $y(0.4)\\approx1.48$.",
         "scoringNotes": {
           "acceptable": [
-            "The second update ends at $y(0.4)=1.48$."
+            "At $(0.2,1.2)$ the slope is $1.4$, so $y(0.4)\\approx1.2+0.2(1.4)=1.48$."
           ],
           "unacceptable": [
-            "The estimate at $0.4$ is 2.48."
+            "The slope at $(0.2,1.2)$ is $1.2$, so $y(0.4)\\approx1.2+0.2(1.2)=1.44$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States that the second slope exceeds the first by $0.4$.",
+        "criterion": "(b) Differentiates to get $y''=1+y'=1+x+y$ and observes that it is positive for $x\\ge0$, $y>0$.",
         "scoringNotes": {
           "acceptable": [
-            "The slope increases from 1 to 1.4, a change of 0.4."
+            "Differentiating $y'=x+y$ gives $y''=1+y'=1+x+y$, which is positive because $x\\ge0$ and $y\\ge1$ along the solution."
           ],
           "unacceptable": [
-            "The slope increases by 1.4."
+            "Since $y'=x+y$ is positive, the graph is concave up."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Concludes that $1.48$ is an underestimate because tangent segments lie below a concave-up curve.",
+        "scoringNotes": {
+          "acceptable": [
+            "The curve is concave up, so each tangent line lies below it and the Euler value $1.48$ is less than the true $y(0.4)$."
+          ],
+          "unacceptable": [
+            "Euler overestimates because the slope keeps growing, so the last slope used is larger than the earlier ones."
           ]
         }
       }
@@ -305,41 +317,53 @@
     "id": "calculus-bc-7.5-q10",
     "topicId": "7.5",
     "kind": "frq",
-    "stem": "For $y'=y-x^2,$ approximate y(1) from y(0)=1 using three steps of width 1/3. (a) Show the recurrence values, (b) report estimate, (c) explain why it is approximate.",
+    "stem": "A numerical model follows $y'=y-x^2$ and starts at $y(0)=1$. Use forward Euler with step size $1/2$ to estimate $y(1)$. (a) State the recurrence. (b) Find the estimate after the first step. (c) Find the estimate after the second step. (d) Explain why the estimate need not equal the exact value.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Applies $y_{n+1}=y_n+\\frac13(y_n-x_n^2)$ at $x=0,1/3,2/3$.",
+        "points": 1,
+        "criterion": "(a) States $y_{n+1}=y_n+\\frac12(y_n-x_n^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "At each $x_n=0,1/3,2/3$, the update is $y_{n+1}=y_n+(y_n-x_n^2)/3$."
+            "Each Euler update adds half the current slope: $y_{n+1}=y_n+\\frac12(y_n-x_n^2)$."
           ],
           "unacceptable": [
-            "On the last update I use $x=1$."
+            "The recurrence is $y_{n+1}=y_n+(y_n-x_n^2)$, adding the full slope."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Obtains successive values $4/3$, $47/27$, and $176/81\\approx2.173$.",
+        "criterion": "(b) Finds $y_1=1.5$.",
         "scoringNotes": {
           "acceptable": [
-            "The values after the three updates are $4/3$, $47/27$, and $176/81\\approx2.173$."
+            "At $(0,1)$ the slope is 1, so $y_1=1+\\frac12(1)=1.5$."
           ],
           "unacceptable": [
-            "$y_3=74/27$."
+            "At $(0,1)$ I use slope $0-1=-1$, giving $y_1=0.5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that finite tangent-line steps introduce discretization error.",
+        "criterion": "(c) Finds $y_2=2.125$.",
         "scoringNotes": {
           "acceptable": [
-            "Each straight Euler segment follows a tangent for a finite interval, so it need not lie on the exact curved solution."
+            "At $(0.5,1.5)$ the slope is $1.5-0.25=1.25$, so $y_2=1.5+\\frac12(1.25)=2.125$."
           ],
           "unacceptable": [
-            "The Euler polygon is the exact solution at every point between grid values."
+            "At $(0.5,1.5)$ I use slope $1.5-0.5=1$, so $y_2=2.0$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that finite steps use a tangent slope over an interval, so the estimate may differ from the exact solution.",
+        "scoringNotes": {
+          "acceptable": [
+            "Each straight Euler segment holds its starting slope fixed, while the true slope changes along the curve."
+          ],
+          "unacceptable": [
+            "The Euler estimate matches the exact solution because each step uses the slope at the left endpoint."
           ]
         }
       }
@@ -351,27 +375,27 @@
     "id": "calculus-bc-7.5-q12",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Using the initial-value problem defined above, estimate $y(0.8)$ with eight forward Euler steps of width $0.1$. Round to the nearest thousandth.",
+    "stem": "A sensor’s calibration offset $y(t)$ follows $y'=t^2+0.5y$ with $y(0)=1$. The service limit is 1.6 units. Using eight forward Euler steps of width 0.1 to estimate $y(0.8)$, does the offset exceed the limit, and what value is predicted?",
     "options": [
       {
         "key": "A",
-        "text": "1.628",
-        "rationale": "Correct: Applying eight forward Euler updates from the given initial value gives 1.628."
+        "text": "Yes; $y(0.8)\\approx1.628$, above 1.6.",
+        "rationale": "Correct: Repeated left-endpoint updates $y_{n+1}=y_n+0.1(t_n^2+0.5y_n)$ from $y_0=1$ give $y_8\\approx1.628$, which exceeds 1.6."
       },
       {
         "key": "B",
-        "text": "1.581",
-        "rationale": "Not quite: Four updates of width 0.2 use a different partition; eight updates of width 0.1 give 1.628."
+        "text": "No; $y(0.8)\\approx1.581$, below 1.6.",
+        "rationale": "Not quite: Four updates of width 0.2 use a different partition and give about 1.581; eight updates of width 0.1 give 1.628."
       },
       {
         "key": "C",
-        "text": "1.699",
-        "rationale": "Not quite: Using each step’s right-endpoint slope evaluates the derivative after the step, while the stated Euler method uses the left endpoint."
+        "text": "Yes; $y(0.8)\\approx1.699$, above 1.6.",
+        "rationale": "Not quite: Using the right-endpoint time $t_{n+1}$ in $t^2$ but keeping the previous $y$-value gives about 1.699; forward Euler evaluates the full slope at each left endpoint."
       },
       {
         "key": "D",
-        "text": "1.140",
-        "rationale": "Not quite: This accumulates only the explicit t-squared part of the slope."
+        "text": "No; $y(0.8)\\approx1.140$, below 1.6.",
+        "rationale": "Not quite: This accumulates only the $t^2$ part of the slope and drops $0.5y$, giving about 1.140."
       }
     ],
     "answer": "A",
@@ -384,27 +408,27 @@
     "id": "calculus-bc-7.5-q13",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "Apply eight forward Euler updates to the differential equation above, starting from its stated initial value. Give the estimate at $t=1.2$ to the nearest thousandth.",
+    "stem": "A normalized sensor response follows $\\frac{dy}{dt}=\\sin t+0.2y^2$ with $y(0)=1$. The stimulus lists the left-endpoint forcing values for eight forward Euler steps of width 0.15. An alert activates above 1.9 units. Which option correctly reports the estimated response at $t=1.2$ and whether it activates the alert?",
     "options": [
       {
         "key": "A",
-        "text": "2.178",
-        "rationale": "Not quite: This evaluates the slope at each step's right endpoint."
+        "text": "Yes; $y(1.2)\\approx2.178$, above 1.9.",
+        "rationale": "Not quite: Using $\\sin(t_{n+1})$ while keeping the previous $y_n$ gives about 2.177786, or 2.178; forward Euler uses $\\sin(t_n)$ at the left endpoint."
       },
       {
         "key": "B",
-        "text": "1.977",
-        "rationale": "Correct: Eight forward Euler updates using the left endpoint slope give 1.977."
+        "text": "Yes; $y(1.2)\\approx1.977$, above 1.9.",
+        "rationale": "Correct: The eight updates $y_{n+1}=y_n+0.15(\\sin(t_n)+0.2y_n^2)$ using the table values give $y_8\\approx1.977456$, or 1.977, above the threshold."
       },
       {
         "key": "C",
-        "text": "1.567",
-        "rationale": "Not quite: The update must include the term involving the current solution value; removing it changes the slope at each step."
+        "text": "No; $y(1.2)\\approx1.567$, below 1.9.",
+        "rationale": "Not quite: Omitting the $0.2y_n^2$ term and summing only the tabulated forcing contributions gives $1+0.15\\sum_{n=0}^{7}\\sin(t_n)\\approx1.566543$, or 1.567."
       },
       {
         "key": "D",
-        "text": "1.564",
-        "rationale": "Not quite: This stops after six updates and does not reach the requested input."
+        "text": "No; $y(1.2)\\approx1.755$, below 1.9.",
+        "rationale": "Not quite: Seven updates give $y(1.05)\\approx1.754948$, or 1.755; the eighth update is needed to estimate $y(1.2)$."
       }
     ],
     "answer": "B",

@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.6-q01",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{2}f=3$ and $\\int_{2}^{5}f=-1,$ find $\\int_{0}^{5}f.$",
+    "stem": "Given $\\int_0^2 f(x)\\,dx=3$ and $\\int_2^5 f(x)\\,dx=-1$, what is $\\int_0^5 f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$-4$",
-        "rationale": "Not quite: The positive contribution 3 must be included."
+        "rationale": "Not quite: Subtracting the first contribution from the second gives $-1-3=-4$, but adjacent signed integrals are added in order: $3+(-1)=2$."
       },
       {
         "key": "D",
@@ -35,30 +35,30 @@
     "id": "calculus-bc-6.6-q02",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{1}^{4}f(x)dx$=7, what is $\\int_{4}^{1}f(x)dx$?",
+    "stem": "A sensor records rate $r(t)=2t$ units per minute for $1\\le t\\le4$. Which of the following is the value of $\\int_4^1 r(t)\\,dt$?",
     "options": [
       {
         "key": "A",
-        "text": "7",
-        "rationale": "Not quite: Reversing integration bounds negates the result."
+        "text": "$15$",
+        "rationale": "Not quite: This is the forward integral $[t^2]_1^4=15$; reversing the bounds changes its sign."
       },
       {
         "key": "B",
-        "text": "1/7",
-        "rationale": "Not quite: Integral reversal does not take a reciprocal."
+        "text": "$-15$",
+        "rationale": "Correct: $\\int_4^1 2t\\,dt=[t^2]_4^1=1-16=-15$."
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: The interval has nonzero length and its forward integral is 7."
+        "text": "$-3$",
+        "rationale": "Not quite: This subtracts the endpoint values $1-4$ and never antidifferentiates $2t$."
       },
       {
         "key": "D",
-        "text": "$-7$",
-        "rationale": "Correct: Reversing the limits changes the sign."
+        "text": "$-6$",
+        "rationale": "Not quite: This evaluates the rate itself at the bounds, $2(1)-2(4)=-6$, instead of the antiderivative $t^2$."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.6-q03",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{3}f=5,$ evaluate $\\int_{0}^{3}[2f(x)-1]dx$.",
+    "stem": "Given $\\int_0^3 f(x)\\,dx=5$, what is $\\int_0^3[2f(x)-1]\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -99,12 +99,12 @@
     "id": "calculus-bc-6.6-q04",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A semicircle of radius 2 lies above the x-axis on $[-2,2].$ What is its integral?",
+    "stem": "A rate graph is the upper semicircle of radius 2 on $[-2,2]$. What net change does this rate produce?",
     "options": [
       {
         "key": "A",
         "text": "$4\\pi$",
-        "rationale": "Not quite: That is the area of the full circle."
+        "rationale": "Not quite: That is the area of the full circle, $\\pi(2^2)$."
       },
       {
         "key": "B",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\pi$",
-        "rationale": "Not quite: This uses radius 1 rather than 2."
+        "rationale": "Not quite: This uses $\\frac12\\pi r=\\pi$ for $r=2$ instead of the semicircle area $\\frac12\\pi r^2=2\\pi$."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.6-q05",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If f has a jump discontinuity at one point but is otherwise bounded and piecewise continuous, can its definite integral exist?",
+    "stem": "A rate function $r$ is bounded on $[0,6]$ and has a single jump discontinuity at $t=3$. Which of the following is true about $\\int_0^6 r(t)\\,dt$?",
     "options": [
       {
         "key": "A",
-        "text": "No; different one-sided limits make the function unbounded.",
-        "rationale": "Not quite: A jump can be bounded, and bounded piecewise-continuous functions are integrable."
+        "text": "The integral does not exist, because integrability on $[0,6]$ requires $r$ to be continuous there.",
+        "rationale": "Not quite: Continuity is sufficient for integrability but not required; bounded functions with finitely many jumps are integrable."
       },
       {
         "key": "B",
-        "text": "No; the function must be continuous at every point.",
-        "rationale": "Not quite: Continuity everywhere is sufficient, but a bounded piecewise-continuous function may have jumps and remain integrable."
+        "text": "The integral exists if $r(3)$ is defined, but not if $r(3)$ is left undefined at the jump.",
+        "rationale": "Not quite: The value at a single point does not change the integral, so integrability does not depend on whether $r(3)$ is defined."
       },
       {
         "key": "C",
-        "text": "No; the function must be differentiable at the jump.",
-        "rationale": "Not quite: Differentiability at the discontinuity is not required for the definite integral to exist."
+        "text": "The integral does not exist, because a function with a jump discontinuity has no antiderivative on $[0,6]$.",
+        "rationale": "Not quite: The function may have no antiderivative, but the definite integral is defined through Riemann sums and still exists."
       },
       {
         "key": "D",
-        "text": "Yes, the bounded piecewise-continuous function is integrable.",
-        "rationale": "Correct: A finite number of jump discontinuities does not prevent Riemann integrability."
+        "text": "The integral exists, because Riemann sums still converge when the function breaks at one point.",
+        "rationale": "Correct: A bounded function with finitely many discontinuities is Riemann integrable, so the jump does not prevent the signed area from being defined."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.6-q06",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{2}f=4,$ find $\\int_{0}^{2}3f.$",
+    "stem": "A concentration rate is three times a measured function whose signed accumulation is 4 units over a fixed interval. What is the accumulation of the scaled rate over that interval?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.6-q07",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If f(x)=2 on [0,5], what is $\\int_{0}^{5}f(x)dx$?",
+    "stem": "A bin holds 20 units at $t=0$ and fills at rate $r(t)=t+1$ units per minute for $0\\le t\\le5$. What is the total amount in the bin at $t=5$, in units?",
     "options": [
       {
         "key": "A",
-        "text": "10",
-        "rationale": "Correct: The integral is rectangle area 2·5=10."
+        "text": "$75/2$",
+        "rationale": "Correct: The bin gains $\\int_0^5(t+1)\\,dt=[t^2/2+t]_0^5=35/2$ units, so it holds $20+35/2=75/2$ units."
       },
       {
         "key": "B",
-        "text": "7",
-        "rationale": "Not quite: 7 adds the height and width; the integral is height times interval length."
+        "text": "$35/2$",
+        "rationale": "Not quite: This is the amount added, $\\int_0^5(t+1)\\,dt$; the 20 units already in the bin are not included."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Not quite: A function value is an instantaneous rate; accumulating it over an interval of length $5$ requires integration."
+        "text": "$50$",
+        "rationale": "Not quite: This adds the initial 20 to the final rate times the width, $6\\cdot5=30$, treating the rate as constant at its final value."
       },
       {
         "key": "D",
-        "text": "$-10$",
-        "rationale": "Not quite: A positive constant above the axis has positive integral."
+        "text": "$25$",
+        "rationale": "Not quite: This adds the initial 20 to the accumulation of only the constant term, $\\int_0^5 1\\,dt=5$, and omits the $t$ term."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.6-q08",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, evaluate $\\int_c^a f(x)\\,dx$.",
+    "stem": "Given $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, which value equals $\\int_c^a f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$-8$",
-        "rationale": "Not quite: The combined forward integral is $4$, so its reversal is $-4$."
+        "rationale": "Not quite: The forward accumulation is $6+(-2)=4$; reversing its limits gives $-4$, not $-(6+2)=-8$."
       }
     ],
     "answer": "A",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-6.6-q09",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "Given $\\int_{0}^{2}f=3,$ $\\int_{2}^{5}f=-1,$ (a) find $\\int_{0}^{5}f,$ (b) find $\\int_{5}^{0}f,$ and (c) evaluate $\\int_{0}^{5}(2f(x)+1)dx$.",
+    "stem": "The volume of a tank changes by $3$ L from minute 0 to 2 and by $-1$ L from minute 2 to 5, and the tank holds 12 L at minute 0. Let $f(t)$ be the rate of change of the volume in liters per minute. (a) Find the volume at minute 5 and justify combining the two intervals. (b) A student evaluates $\\int_5^0 f(t)\\,dt$ and concludes that the tank lost volume between minute 0 and minute 5. Is the conclusion correct? Justify. (c) A second tank has rate $2f(t)+1$ over the same 5 minutes. Find its net change over $[0,5]$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Adds adjacent intervals to get ∫₀⁵f=2.",
+        "criterion": "(a) Uses additivity to find the net change $3+(-1)=2$ L and the volume $12+2=14$ L.",
         "scoringNotes": {
           "acceptable": [
-            "The pieces contribute $+3$ and $-1$, so their combined signed value is 2."
+            "The two intervals meet at minute 2 without overlap, so the net change is $3+(-1)=2$ L and the volume is 14 L."
           ],
           "unacceptable": [
-            "$4$ is the signed integral from 0 to 5."
+            "Adding the magnitudes, $3+1=4$ L, gives a volume of 16 L."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Reverses bounds to obtain ∫₅⁰f=−2.",
+        "criterion": "(b) Explains that $\\int_5^0 f(t)\\,dt=-2$ comes from reversed bounds, so the conclusion is incorrect because the tank gained 2 L.",
         "scoringNotes": {
           "acceptable": [
-            "Changing the endpoints negates the combined value, giving $-2$ over the reversed interval."
+            "Reversing the bounds flips the sign, so $\\int_5^0 f(t)\\,dt=-2$; the tank actually gained 2 L from minute 0 to 5."
           ],
           "unacceptable": [
-            "The reversed accumulated value is 2."
+            "The integral is negative, so the tank lost 2 L."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Uses linearity: 2·2+1·5=9.",
+        "points": 1,
+        "criterion": "(c) Uses linearity to find $\\int_0^5 2f(t)\\,dt=2(2)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "$2\\int_0^5 f(x)\\,dx+\\int_0^5 1\\,dx=2(2)+5=9$."
+            "The constant 2 comes out of the integral, so $\\int_0^5 2f(t)\\,dt=2\\cdot2=4$."
           ],
           "unacceptable": [
-            "$2(2)+2=6$ for the combined integral."
+            "Multiplying the rate by 2 doubles the interval, so the integral is $2\\cdot5=10$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates $\\int_0^5 1\\,dt=5$ and adds to obtain $4+5=9$ L.",
+        "scoringNotes": {
+          "acceptable": [
+            "The constant 1 integrates to the interval length 5, so the net change is $4+5=9$ L."
+          ],
+          "unacceptable": [
+            "The constant term adds 1, giving $4+1=5$ L."
           ]
         }
       }
@@ -351,7 +363,7 @@
     "id": "calculus-bc-6.6-q12",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "A reservoir contains 40 liters at time 0. Water enters at $R(t)=5+\\sin(t^2)$ liters per minute and leaves at $L(t)=4+0.4t$ liters per minute for $0\\le t\\le2$. Let $A(t)$ be the amount of water. (a) Write $A(t)$ as an accumulation integral. (b) Use a numerical integral to find $A(2)$ to three decimal places. (c) Use a numerical equation solve to find when $A$ is greatest on $[0,2]$, to three decimal places. (d) Report that maximum amount to three decimal places and justify the location using $A\\prime=R-L$.",
+    "stem": "A reservoir contains 40 liters at time 0. Water enters at $R(t)=5+\\sin(t^2)$ liters per minute and leaves at $L(t)=4+0.4t$ liters per minute for $0\\le t\\le2$. Let $A(t)$ be the amount of water. (a) Write $A(t)$ as an accumulation integral. (b) Use a numerical integral to find $A(2)$ to three decimal places. (c) Use a numerical equation solve to find when $A$ is greatest on $[0,2]$, to three decimal places. (d) Report that maximum amount to three decimal places and justify the location using $A'=R-L$.",
     "rubric": [
       {
         "points": 2,
@@ -382,7 +394,7 @@
         "criterion": "(c) Solves $1+\\sin(t^2)-0.4t=0$ and reports $t\\approx1.846$ minutes.",
         "scoringNotes": {
           "acceptable": [
-            "$A\\prime(t)=1+\\sin(t^2)-0.4t$ vanishes at $t\\approx1.846$ min."
+            "$A'(t)=1+\\sin(t^2)-0.4t$ vanishes at $t\\approx1.846$ min."
           ],
           "unacceptable": [
             "The maximizing time is $t=1.000$ min."
@@ -390,14 +402,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Finds $A(1.846)\\approx42.050$ liters and justifies a maximum by the positive-to-negative net-rate change.",
+        "points": 1,
+        "criterion": "(d) Reports the maximum amount as approximately 42.050 liters at $t\\approx1.846$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t\\approx1.846$ min the amount is $42.050$ L, where the net rate changes from positive to negative."
+            "The amount at $t\\approx1.846$ min is about 42.050 L."
           ],
           "unacceptable": [
-            "$40+0.5=40.5$ L."
+            "The maximum amount is about 40.5 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Shows that $A'=R-L$ changes from positive to negative near $t=1.846$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The net rate $R-L$ is positive before about 1.846 min and negative afterward."
+          ],
+          "unacceptable": [
+            "The net rate stays positive throughout the interval."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses the positive-to-negative derivative change to justify a local maximum there.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $A'$ changes from positive to negative, $A$ has a maximum near that time."
+          ],
+          "unacceptable": [
+            "A negative-to-positive change in $A'$ shows a maximum there."
           ]
         }
       }

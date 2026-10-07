@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.11-q01",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Evaluate $\\int x e^{2x}\\,dx$. Give the exact value on the displayed interval or domain.",
+    "stem": "What is an antiderivative of $xe^{2x}$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.11-q02",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Compute $\\int_0^1 x\\cos x\\,dx$. Give the exact value over the stated bounds.",
+    "stem": "A student applies integration by parts with $u=x$ to $\\int_0^1x\\cos x\\,dx$. What is the exact result?",
     "options": [
       {
         "key": "A",
@@ -44,18 +44,18 @@
       },
       {
         "key": "B",
-        "text": "cos(1)",
-        "rationale": "Not quite: Integration by parts also requires integrating the remaining integral after evaluating the boundary product."
+        "text": "$\\sin(1)$",
+        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin1$ and drops the remaining integral $-\\int_0^1\\sin x\\,dx$."
       },
       {
         "key": "C",
-        "text": "sin(1)+cos(1)-1",
+        "text": "$\\sin(1)+\\cos(1)-1$",
         "rationale": "Correct: Parts with $u=x$, $dv=\\cos xdx$ gives $[x\\sin x+\\cos x]_0^1=\\sin1+\\cos1-1$."
       },
       {
         "key": "D",
-        "text": "sin(1)+cos(1)",
-        "rationale": "Not quite: Keeping only the upper-bound value gives $\\sin1+\\cos1$; subtracting the lower value 1 makes the integral $\\sin1+\\cos1-1$."
+        "text": "$\\sin(1)+\\cos(1)$",
+        "rationale": "Not quite: Evaluating $x\\sin x+\\cos x$ only at the upper limit gives $\\sin1+\\cos1$; subtracting its value $1$ at $x=0$ gives $\\sin1+\\cos1-1$."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.11-q03",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Find $\\int x\\ln x\\,dx$ for $x>0$. Give the exact value on the displayed interval or domain.",
+    "stem": "On $x>0$, which function has derivative $x\\ln x$?",
     "options": [
       {
         "key": "A",
@@ -99,16 +99,16 @@
     "id": "calculus-bc-6.11-q04",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_0^{\\pi/2} x\\sin x\\,dx$. Give the exact value over the stated bounds.",
+    "stem": "What is the value of $\\int_0^{\\pi/2}x\\sin x\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "-1",
+        "text": "$-1$",
         "rationale": "Not quite: Reversing the sign on the residual integral gives $[-x\\cos x-\\sin x]_0^{\\pi/2}=-1$."
       },
       {
         "key": "B",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: Evaluating only $-x\\cos x$ at the bounds gives 0 and drops the $\\sin x$ term."
       },
       {
@@ -118,7 +118,7 @@
       },
       {
         "key": "D",
-        "text": "1",
+        "text": "$1$",
         "rationale": "Correct: Parts give $[-x\\cos x+\\sin x]_0^{\\pi/2}=1$."
       }
     ],
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.11-q05",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Find $\\int x^2 e^x\\,dx$. Give the exact value on the displayed interval or domain.",
+    "stem": "Which function is an antiderivative of $x^2e^x$?",
     "options": [
       {
         "key": "A",
@@ -163,26 +163,26 @@
     "id": "calculus-bc-6.11-q06",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Compute $\\int_0^1 t e^{-t}\\,dt$. Give the exact value over the stated bounds.",
+    "stem": "Integration by parts with $u=t$ is applied to $\\int_0^1te^{-t}\\,dt$. What is the exact result?",
     "options": [
       {
         "key": "A",
-        "text": "1/e",
+        "text": "$1/e$",
         "rationale": "Not quite: Keeping only the upper product $te^{-t}$ at 1 yields $1/e$ and omits the remaining integral and lower endpoint."
       },
       {
         "key": "B",
-        "text": "1-1/e",
+        "text": "$1-1/e$",
         "rationale": "Not quite: The residual integral alone is $\\int_0^1e^{-t}dt=1-1/e$; the parts boundary term is still needed."
       },
       {
         "key": "C",
-        "text": "1-2/e",
+        "text": "$1-2/e$",
         "rationale": "Correct: Parts yield $[-(t+1)e^{-t}]_0^1=1-2/e$."
       },
       {
         "key": "D",
-        "text": "2/e",
+        "text": "$2/e$",
         "rationale": "Not quite: The upper boundary magnitude $(1+1)e^{-1}=2/e$ is only one endpoint of $[-(t+1)e^{-t}]_0^1$."
       }
     ],
@@ -195,12 +195,12 @@
     "id": "calculus-bc-6.11-q07",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Find $\\int e^x\\cos x\\,dx$. Give the exact value on the displayed interval or domain.",
+    "stem": "A function $F$ satisfies $F'(x)=e^x\\cos x$. Which formula could represent $F$?",
     "options": [
       {
         "key": "A",
         "text": "$e^x(\\sin x-\\cos x)/2+C$",
-        "rationale": "Not quite: This option uses the wrong sign  on the cosine term."
+        "rationale": "Not quite: Differentiating $e^x(\\sin x-\\cos x)/2$ gives $e^x\\sin x$, so this antiderivative produces the sine integrand rather than $e^x\\cos x$."
       },
       {
         "key": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.11-q08",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_0^1 x\\ln(1+x)\\,dx$. Give the exact value over the stated bounds.",
+    "stem": "Using integration by parts with $u=\\ln(1+x)$ and $dv=x\\,dx$, what is the value of $\\int_0^1x\\ln(1+x)\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "1/2",
-        "rationale": "Not quite: Replacing $\\ln2$ by 1 in the upper boundary product gives $1/2$ and drops the residual integral."
+        "text": "$\\frac12\\ln2$",
+        "rationale": "Not quite: Keeping only the boundary term $\\frac12\\ln2$ omits the remaining integral from integration by parts."
       },
       {
         "key": "B",
-        "text": "ln 2-1/2",
-        "rationale": "Not quite: $\\ln2-1/2$ is the residual integral $\\int_0^1x^2/(1+x)\\,dx$; parts also includes a boundary term and a factor $-1/2$."
+        "text": "$\\ln2-\\frac12$",
+        "rationale": "Not quite: $\\ln2-\\frac12$ is the residual integral $\\int_0^1\\frac{x^2}{1+x}\\,dx$; parts also requires the boundary term $\\frac12\\ln2$ and the factor $-\\frac12$ on that integral."
       },
       {
         "key": "C",
-        "text": "$\\frac12\\ln2$",
-        "rationale": "Not quite: This is only the boundary product at x=1; evaluating the remaining integral gives a total of 1/4."
+        "text": "$\\ln2-\\frac14$",
+        "rationale": "Not quite: This adds the residual integral, $\\frac12\\ln2+\\frac12\\left(\\ln2-\\frac12\\right)=\\ln2-\\frac14$, instead of subtracting half of it."
       },
       {
         "key": "D",
-        "text": "1/4",
-        "rationale": "Correct: Parts with $u=\\ln(1+x)$ and $dv=x dx$, then simplify the boundary and residual terms to $1/4$."
+        "text": "$\\frac14$",
+        "rationale": "Correct: Parts gives $\\frac12\\ln2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx=\\frac12\\ln2-\\frac12\\left(\\ln2-\\frac12\\right)=\\frac14$."
       }
     ],
     "answer": "D",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-6.11-q09",
     "topicId": "6.11",
     "kind": "frq",
-    "stem": "A sensor model leads to $J=\\int_0^2 t e^t dt$. (a) Choose parts assignments, (b) evaluate J exactly, and (c) use the result to compare J with $e^2$.",
+    "stem": "For $J=\\int_0^2te^t\\,dt$, (a) choose $u$ and $dv$ for integration by parts, (b) evaluate $J$, and (c) use the integrand to explain why $J>2$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Selects $u=t$ and $dv=e^t\\,dt$ (or an equivalent valid assignment).",
+        "criterion": "(a) Chooses $u=t$ and $dv=e^t\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "Choose $u=t$ and $dv=e^t\\,dt$; then $du=dt$ and $v=e^t$."
+            "This choice makes $du=dt$ and $v=e^t$, leaving a simpler integral."
           ],
           "unacceptable": [
-            "Choose $u=e^t$ and $dv=t\\,dt$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Evaluates $J=[(t-1)e^t]_0^2=e^2+1$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The endpoint expression is $[(t-1)e^t]_0^2=e^2+1$."
-          ],
-          "unacceptable": [
-            "$J=e^2-1$."
+            "Takes $u=e^t$ and $dv=t\\,dt$, so $v=t^2/2$ and the new integral contains $t^2e^t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes $J>e^2$ because the exact value is $e^2+1$.",
+        "criterion": "(b) Writes $J=[te^t]_0^2-\\int_0^2e^t\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "$J-e^2=1$, so the integral is larger by 1."
+            "Parts gives $J=2e^2-\\int_0^2e^t\\,dt$, with the boundary term evaluated at 2 and 0."
           ],
           "unacceptable": [
-            "The computed $J$ falls below $e^2$."
+            "$J=[te^t]_0^2=2e^2$, dropping the remaining integral."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Evaluates $J=[(t-1)e^t]_0^2=e^2+1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Subtracting the antiderivative values gives $2e^2-(e^2-1)=e^2+1$ for the integral."
+          ],
+          "unacceptable": [
+            "$J=e^2-1$, from $2e^2-e^2-1$ with a sign error at $t=0$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that $te^t>t$ for $t>0$, so $J>\\int_0^2t\\,dt=2$, consistent with $J=e^2+1\\approx8.39$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $e^t>1$ for $t>0$, $te^t>t$, and the integral of $t$ over $[0,2]$ is 2, so $J$ must exceed 2."
+          ],
+          "unacceptable": [
+            "$J=e^2+1$ is positive, so the answer is reasonable."
           ]
         }
       }
@@ -305,7 +317,7 @@
     "id": "calculus-bc-6.11-q10",
     "topicId": "6.11",
     "kind": "frq",
-    "stem": "Let $K=\\int_0^{\\pi} x\\cos x dx$. (a) Set up an integration-by-parts evaluation, (b) find K, and (c) explain the sign using the integral or computed result.",
+    "stem": "Let $K=\\int_0^{\\pi}x\\cos x\\,dx$. (a) Set up an integration-by-parts evaluation. (b) Find $K$. (c) Explain why the net value is negative by relating the positive and negative contributions over the interval.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +327,7 @@
             "Taking $u=x$ and $dv=\\cos x\\,dx$ gives $v=\\sin x$ and $K=[x\\sin x]_0^\\pi-\\int_0^\\pi\\sin x\\,dx$."
           ],
           "unacceptable": [
-            "For $dv=\\cos x\\,dx$, an antiderivative is $v=-\\sin x$."
+            "Takes $u=\\cos x$ and $dv=x\\,dx$, so $v=x^2/2$ and the new integral is harder."
           ]
         }
       },
@@ -327,19 +339,19 @@
             "The endpoint calculation is $[x\\sin x+\\cos x]_0^\\pi=-1-1=-2$."
           ],
           "unacceptable": [
-            "$K=-1$."
+            "The definite integral has value $K=-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the signed contributions produce a negative net integral, consistent with $K=-2$.",
+        "criterion": "(c) Explains that the negative cosine contribution occurs at larger x-values and outweighs the positive contribution, consistent with $K=-2$.",
         "scoringNotes": {
           "acceptable": [
-            "The signed area sums to $-2$, so the net integral is negative."
+            "Cosine is positive only on the first part of the interval, where x is small; its negative values are multiplied by larger x, so the negative contribution is greater in magnitude."
           ],
           "unacceptable": [
-            "The definite integral is positive."
+            "The integral is negative because $\\cos x$ is negative on the whole interval from 0 to $\\pi$."
           ]
         }
       }

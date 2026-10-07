@@ -3,26 +3,26 @@
     "id": "calculus-bc-6.13-q01",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Determine $\\int_{1}^{\\infty}\\frac{1}{x^{p}}\\,dx$ when $p=2$. Use the real-valued integrand over the full interval in the integral.",
+    "stem": "Does $\\int_1^\\infty\\frac{1}{x^2}\\,dx$ converge, and what value does it approach?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges because the interval is infinite",
+        "text": "The integral diverges because the interval is infinite.",
         "rationale": "Not quite: Applying the p-test to $p=2$ gives a finite value of 1; an infinite interval by itself does not force divergence."
       },
       {
         "key": "B",
-        "text": "Converges to $2$",
+        "text": "The integral converges to 2.",
         "rationale": "Not quite: This substitutes $p$ for the integral value."
       },
       {
         "key": "C",
-        "text": "Converges to $1$",
+        "text": "The integral converges to 1.",
         "rationale": "Correct: $\\lim_{b\\to\\infty}[-1/x]_1^b=1$."
       },
       {
         "key": "D",
-        "text": "Converges to $1/2$",
+        "text": "The integral converges to 1/2.",
         "rationale": "Not quite: This uses $1/p$ instead of $1/(p-1)$."
       }
     ],
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.13-q02",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_{0}^{1}x^{-1/2}\\,dx$ as an improper integral. Use the real-valued integrand over the full interval in the integral.",
+    "stem": "What is the value of the improper integral $\\int_0^1 x^{-1/2}\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: This overlooks the antiderivative coefficient $2$."
+        "rationale": "Not quite: This takes the exponent $1/2$ as the value instead of evaluating the antiderivative $2\\sqrt{x}$ at the endpoints."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.13-q03",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Does $\\int_1^\\infty \\frac{1}{x}\\,dx$ converge, and what feature of its truncated integral determines the result?",
+    "stem": "A model accumulates exposure at positive rate $1/x$ from time 1 onward. Which statement describes total exposure as the monitoring period $b$ becomes arbitrarily long?",
     "options": [
       {
         "key": "A",
-        "text": "No; it diverges logarithmically",
-        "rationale": "Correct: The truncated integral is $\\ln b$ and grows without bound."
+        "text": "It increases indefinitely, because $\\int_1^b1/x\\,dx=\\ln b$.",
+        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which grows indefinitely."
       },
       {
         "key": "B",
-        "text": "Yes, to $1$",
-        "rationale": "Not quite: The value 1 belongs to the p-test formula at $p=2$; with $p=1$, the antiderivative is $\\ln x$ and grows without bound."
+        "text": "It approaches a finite value, because the rate $1/x$ approaches zero.",
+        "rationale": "Not quite: A rate approaching zero does not ensure finite accumulated exposure; here $\\ln b$ is unbounded."
       },
       {
         "key": "C",
-        "text": "Yes, to $0$",
-        "rationale": "Not quite: Although $1/x$ tends to 0, its antiderivative $\\ln x$ grows without bound."
+        "text": "It approaches $1$, because $\\int_1^b x^{-2}\\,dx$ approaches $1$ and $1/x$ decays in a similar way.",
+        "rationale": "Not quite: This applies the $p$-test result for $x^{-2}$ to $1/x$; with $p=1$ the accumulated exposure $\\ln b$ is unbounded."
       },
       {
         "key": "D",
-        "text": "No; it diverges because its integrand is negative",
-        "rationale": "Not quite: The integrand is positive on $[1,\\infty)$, so a negative-area sign cannot support divergence."
+        "text": "It stays below $1$, because the rate is at most $1$ when $x\\ge1$.",
+        "rationale": "Not quite: A bound on the rate does not bound the total; $\\ln b$ exceeds $1$ once $b>e$."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.13-q04",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_{0}^{2}\\frac{1}{\\sqrt{2-x}}\\,dx$. Use the real-valued integrand over the full interval in the integral.",
+    "stem": "What is the value of $\\int_0^2\\frac{1}{\\sqrt{2-x}}\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -113,8 +113,8 @@
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Not quite: Squaring the correct value $2\\sqrt{2}$ gives 8; the integral is not the square of its value."
+        "text": "$2$",
+        "rationale": "Not quite: Evaluating $-2\\sqrt{2-x}$ at the endpoints gives $0-(-2\\sqrt2)=2\\sqrt2$; dropping the square-root factor at the lower endpoint gives 2."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.13-q05",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Determine whether $\\int_{1}^{\\infty}\\frac{1}{x^{3/2}}\\,dx$ converges, and find its value.",
+    "stem": "Does $\\int_1^\\infty\\frac{1}{x^{3/2}}\\,dx$ converge, and what is its value?",
     "options": [
       {
         "key": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.13-q06",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_{-1}^{0}\\frac{1}{x^{2}}\\,dx$ as an improper integral. Use the real-valued integrand over the full interval in the integral.",
+    "stem": "A sensor's sensitivity at position $x$ in $[-1,0)$ is $1/x^2$. What happens to $\\int_{-1}^{a}\\frac{1}{x^2}\\,dx$ as $a\\to0^-$?",
     "options": [
       {
         "key": "A",
-        "text": "Converges to $1$",
-        "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but the antiderivative grows without bound as $x\\to0^-$."
+        "text": "It converges to $1$, the value of $-1/x$ at $x=-1$.",
+        "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but $-1/a$ grows without bound as $a\\to0^-$."
       },
       {
         "key": "B",
-        "text": "Diverges to $-\\infty$",
-        "rationale": "Not quite: The integrand $1/x^2$ stays positive, so the divergent accumulation is toward $+\\infty$, not $-\\infty$."
+        "text": "It converges to a finite value, because the exponent $2$ is greater than $1$.",
+        "rationale": "Not quite: The $p>1$ test applies to $\\int_1^\\infty x^{-p}\\,dx$; here the singularity is at $0$, and the integral diverges."
       },
       {
         "key": "C",
-        "text": "Diverges to $+\\infty$",
-        "rationale": "Correct: $\\lim_{a\\to0^-}[-1/x]_{-1}^a=+\\infty$."
+        "text": "It diverges to $+\\infty$, because $-1/a\\to+\\infty$ as $a\\to0^-$.",
+        "rationale": "Correct: $\\lim_{a\\to0^-}[-1/x]_{-1}^a=\\lim_{a\\to0^-}(-1/a-1)=+\\infty$."
       },
       {
         "key": "D",
-        "text": "Converges to $0$",
-        "rationale": "Not quite: The integrand has no finite limit at 0; the area near the singular endpoint does not shrink to zero."
+        "text": "It converges to $-1$, because $-1/x$ evaluates to $0$ near $x=0$ and to $1$ at $x=-1$.",
+        "rationale": "Not quite: $-1/a$ grows without bound as $a\\to0^-$ rather than approaching $0$, and a positive integrand cannot give a negative value."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.13-q07",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "For which $p$ does $\\int_{1}^{\\infty}x^{-p}\\,dx$ converge? Use the real-valued integrand over the full interval in the integral.",
+    "stem": "For which values of $k$ does $\\int_1^\\infty x^{1-2k}\\,dx$ converge?",
     "options": [
       {
         "key": "A",
-        "text": "$p\\geq0$",
-        "rationale": "Not quite: This uses nonnegative $p$ as the criterion."
+        "text": "$k>1/2$",
+        "rationale": "Not quite: This only makes the exponent $1-2k$ negative; convergence needs $2k-1>1$, and at $k=1$ the integrand is $1/x$, which diverges."
       },
       {
         "key": "B",
-        "text": "$p>1$",
-        "rationale": "Correct: The limit is finite exactly when $b^{1-p}\\to0$, which requires $p>1$."
+        "text": "$k>1$",
+        "rationale": "Correct: The integrand is $x^{-(2k-1)}$, which converges exactly when $2k-1>1$, so $k>1$."
       },
       {
         "key": "C",
-        "text": "$p<1$",
-        "rationale": "Not quite: The p-test condition is $p>1$; reversing it selects divergent powers."
+        "text": "$k>2$",
+        "rationale": "Not quite: This solves $k-1>1$, forgetting the factor of 2 in $2k-1>1$."
       },
       {
         "key": "D",
-        "text": "$p\\neq1$",
-        "rationale": "Not quite: This excludes only the logarithmic boundary case $p=1$."
+        "text": "$k\\ge1$",
+        "rationale": "Not quite: At $k=1$ the integrand is $1/x$, and $\\int_1^b1/x\\,dx=\\ln b$ is unbounded."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.13-q08",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Evaluate $\\int_{0}^{1}\\frac{1}{\\sqrt{x}}\\,dx$. Use the real-valued integrand over the full interval in the integral.",
+    "stem": "What is the value of the improper integral $\\int_0^4\\frac{1}{\\sqrt{x}}\\,dx$?",
     "options": [
       {
         "key": "A",
         "text": "Diverges",
-        "rationale": "Not quite: The singularity has exponent $1/2<1$, and $2\\sqrt{x}$ gives a finite value of 2."
+        "rationale": "Not quite: The singularity at 0 is integrable; the antiderivative $2\\sqrt{x}$ has finite endpoint difference."
       },
       {
         "key": "B",
-        "text": "$1$",
-        "rationale": "Not quite: This evaluates the limit as $1$."
+        "text": "$2$",
+        "rationale": "Not quite: This is the value of the same integral over $[0,1]$; extending the upper endpoint to 4 doubles the antiderivative value."
       },
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: Integrating $x^{-1/2}$ multiplies $x^{1/2}$ by 2, so the value is 2 rather than $1/2$."
+        "rationale": "Not quite: The exponent rule gives antiderivative $2\\sqrt{x}$; $1/2$ is the resulting exponent, while the coefficient is 2."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Correct: $\\lim_{a\\to0^{+}}\\int_{a}^{1}x^{-1/2}\\,dx=\\lim_{a\\to0^{+}}2(1-\\sqrt{a})=2$."
+        "text": "$4$",
+        "rationale": "Correct: $\\lim_{a\\to0^+}\\int_a^4x^{-1/2}dx=2\\sqrt4-2\\sqrt a=4$."
       }
     ],
     "answer": "D",
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.13-q10",
     "topicId": "6.13",
     "kind": "frq",
-    "stem": "Consider $\\int_{0}^{4}\\frac{1}{\\sqrt{4-x}}\\,dx$. (a) Identify the improper endpoint and write a limiting integral. (b) Evaluate or classify it. (c) Explain why the singularity alone does not settle convergence.",
+    "stem": "Consider $\\int_{0}^{4}\\frac{1}{\\sqrt{4-x}}\\,dx$. (a) State the improper endpoint and express the integral as a limit. (b) Evaluate the limit or classify the integral as divergent. (c) Explain why an unbounded integrand alone does not determine convergence.",
     "rubric": [
       {
         "points": 1,

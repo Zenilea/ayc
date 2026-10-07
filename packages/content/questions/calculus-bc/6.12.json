@@ -3,30 +3,30 @@
     "id": "calculus-bc-6.12-q01",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Evaluate $\\int dx/((x+1)(x+3))$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "Which expression differentiates to $\\frac{2x+1}{x^2+x}$?",
     "options": [
       {
         "key": "A",
-        "text": "ln|(x+1)(x+3)|+C",
-        "rationale": "Not quite: The logarithm of a product differentiates to $1/(x+1)+1/(x+3)$, yielding numerator $2x+4$ rather than 1."
+        "text": "$\\ln|x^2+x|+C$",
+        "rationale": "Correct: The chain rule gives $d(\\ln|x^2+x|)/dx=(2x+1)/(x^2+x)$."
       },
       {
         "key": "B",
-        "text": "(1/2)ln|x+1|+ln|x+3|+C",
-        "rationale": "Not quite: The proposed coefficients give numerator $\\frac12(x+3)+(x+1)=\\frac32x+\\frac52$, rather than 1."
+        "text": "$\\frac12\\ln|x^2+x|+C$",
+        "rationale": "Not quite: The factor $\\frac12$ makes the derivative $\\frac{2x+1}{2(x^2+x)}$, half of the given expression."
       },
       {
         "key": "C",
-        "text": "ln|(x+1)/(x+3)|+C",
-        "rationale": "Not quite: The unscaled log quotient differentiates to $1/(x+1)-1/(x+3)=2/((x+1)(x+3))$, twice the integrand."
+        "text": "$\\ln|x|-\\ln|x+1|+C$",
+        "rationale": "Not quite: This differentiates to $\\frac1x-\\frac1{x+1}=\\frac1{x^2+x}$; subtracting the logarithms drops the numerator $2x+1$."
       },
       {
         "key": "D",
-        "text": "(1/2)ln|(x+1)/(x+3)|+C",
-        "rationale": "Correct: Decompose as $\\frac12/(x+1)-\\frac12/(x+3)$ and integrate."
+        "text": "$\\ln|2x+1|+C$",
+        "rationale": "Not quite: This differentiates to $\\frac{2}{2x+1}$, treating the numerator as the inside function and ignoring the denominator."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,26 +35,26 @@
     "id": "calculus-bc-6.12-q02",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Find $\\int (2x+1)/(x(x+1))\\,dx$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "Which expression has derivative $\\frac{2x+1}{x(x+1)}$?",
     "options": [
       {
         "key": "A",
-        "text": "ln|x|+ln|x+1|+C",
+        "text": "$\\ln|x|+\\ln|x+1|+C$",
         "rationale": "Correct: The coefficients satisfy $A+B=2$, $A=1$, hence $A=B=1$."
       },
       {
         "key": "B",
-        "text": "2ln|x|+ln|x+1|+C",
+        "text": "$2\\ln|x|+\\ln|x+1|+C$",
         "rationale": "Not quite: Coefficients 2 and 1 produce numerator $2(x+1)+x=3x+2$, not $2x+1$."
       },
       {
         "key": "C",
-        "text": "ln|x|+2ln|x+1|+C",
+        "text": "$\\ln|x|+2\\ln|x+1|+C$",
         "rationale": "Not quite: Coefficients 1 and 2 combine to numerator $(x+1)+2x=3x+1$, not $2x+1$."
       },
       {
         "key": "D",
-        "text": "ln|x(x+1)|/2+C",
+        "text": "$\\ln|x(x+1)|/2+C$",
         "rationale": "Not quite: Giving each factor coefficient $1/2$ combines to numerator $x+1/2$ over $x(x+1)$, not $2x+1$."
       }
     ],
@@ -67,26 +67,26 @@
     "id": "calculus-bc-6.12-q03",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Evaluate $\\int dx/(x(x+4))$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "Which formula differentiates to $1/[x(x+4)]$?",
     "options": [
       {
         "key": "A",
-        "text": "ln|x(x+4)|/4+C",
-        "rationale": "Not quite: A log product differentiates to $(2x+4)/(x(x+4))$, while the integrand numerator is 1."
+        "text": "$\\ln|x(x+4)|/4+C$",
+        "rationale": "Not quite: Differentiating $\\frac14\\ln|x(x+4)|$ gives $\\frac14(1/x+1/(x+4))=\\frac{x+2}{2x(x+4)}$, not $1/[x(x+4)]$."
       },
       {
         "key": "B",
-        "text": "(1/4)ln|x/(x+4)|+C",
+        "text": "$(1/4)\\ln|x/(x+4)|+C$",
         "rationale": "Correct: The decomposition is $1/(4x)-1/(4(x+4))$."
       },
       {
         "key": "C",
-        "text": "ln|x/(x+4)|+C",
+        "text": "$\\ln|x/(x+4)|+C$",
         "rationale": "Not quite: Coefficients 1 and $-1$ combine to $4/[x(x+4)]$, four times the integrand."
       },
       {
         "key": "D",
-        "text": "(1/2)ln|x/(x+4)|+C",
+        "text": "$(1/2)\\ln|x/(x+4)|+C$",
         "rationale": "Not quite: Coefficients $1/2$ and $-1/2$ give $2/[x(x+4)]$, twice the integrand."
       }
     ],
@@ -99,26 +99,26 @@
     "id": "calculus-bc-6.12-q04",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Find $\\int (3x+5)/((x+1)(x+2))\\,dx$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "A rate is $R(x)=\\frac{3x+5}{(x+1)(x+2)}$. Which function is an antiderivative of this rate?",
     "options": [
       {
         "key": "A",
-        "text": "ln|x+1|+2ln|x+2|+C",
+        "text": "$\\ln|x+1|+2\\ln|x+2|+C$",
         "rationale": "Not quite: Swapping 2 and 1 gives numerator $(x+2)+2(x+1)=3x+4$, not $3x+5$."
       },
       {
         "key": "B",
-        "text": "3ln|(x+1)(x+2)|+C",
+        "text": "$3\\ln|(x+1)(x+2)|+C$",
         "rationale": "Not quite: Using 3 on both factors produces numerator $3[(x+2)+(x+1)]=6x+9$, not $3x+5$."
       },
       {
         "key": "C",
-        "text": "2ln|x+1|+ln|x+2|+C",
+        "text": "$2\\ln|x+1|+\\ln|x+2|+C$",
         "rationale": "Correct: Solving $A+B=3$, $2A+B=5$ gives $A=2$, $B=1$."
       },
       {
         "key": "D",
-        "text": "2ln|x+1|-ln|x+2|+C",
+        "text": "$2\\ln|x+1|-\\ln|x+2|+C$",
         "rationale": "Not quite: Coefficients 2 and $-1$ combine to numerator $2(x+2)-(x+1)=x+3$, not $3x+5$."
       }
     ],
@@ -131,26 +131,26 @@
     "id": "calculus-bc-6.12-q05",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Evaluate $\\int (x+7)/((x+2)(x+5))\\,dx$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "What is an antiderivative of $(x+7)/((x+2)(x+5))$?",
     "options": [
       {
         "key": "A",
-        "text": "(2/3)ln|x+2|+(5/3)ln|x+5|+C",
-        "rationale": "Not quite: Reversing $5/3$ and $-2/3$ gives numerator $2/3(x+5)+5/3(x+2)=(7x+20)/3$, not $x+7$."
+        "text": "$-\\frac23\\ln|x+2|+\\frac53\\ln|x+5|+C$",
+        "rationale": "Not quite: Differentiating gives $-2/[3(x+2)]+5/[3(x+5)]=x/((x+2)(x+5))$, whose numerator is $x$, not $x+7$."
       },
       {
         "key": "B",
-        "text": "(5/3)ln|x+2|-(2/3)ln|x+5|+C",
-        "rationale": "Correct: Cover-up gives $A=5/3$ and $B=-2/3$ in $A/(x+2)+B/(x+5)$."
+        "text": "$\\frac53\\ln|x+2|-\\frac23\\ln|x+5|+C$",
+        "rationale": "Correct: Decomposition gives $5/[3(x+2)]-2/[3(x+5)]$, whose antiderivative is the stated expression."
       },
       {
         "key": "C",
-        "text": "ln|x+2|+ln|x+5|+C",
+        "text": "$\\ln|x+2|+\\ln|x+5|+C$",
         "rationale": "Not quite: Unit coefficients combine to numerator $(x+5)+(x+2)=2x+7$, not $x+7$."
       },
       {
         "key": "D",
-        "text": "(5/3)ln|x+2|+(2/3)ln|x+5|+C",
+        "text": "$\\frac53\\ln|x+2|+\\frac23\\ln|x+5|+C$",
         "rationale": "Not quite: Making the second coefficient positive gives numerator $5/3(x+5)+2/3(x+2)=(7x+29)/3$, not $x+7$."
       }
     ],
@@ -163,26 +163,26 @@
     "id": "calculus-bc-6.12-q06",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Find $\\int (4x+1)/(x(x+2))\\,dx$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "For $\\int \\frac{4x+1}{x(x+2)}\\,dx$, what does the partial-fraction method produce as an antiderivative?",
     "options": [
       {
         "key": "A",
-        "text": "(7/2)ln|x|+(1/2)ln|x+2|+C",
+        "text": "$(7/2)\\ln|x|+(1/2)\\ln|x+2|+C$",
         "rationale": "Not quite: The proposed coefficients produce numerator $\\frac72(x+2)+\\frac12x=4x+7$; matching the partial-fraction identity requires constant term 1."
       },
       {
         "key": "B",
-        "text": "4ln|x(x+2)|+C",
+        "text": "$4\\ln|x(x+2)|+C$",
         "rationale": "Not quite: Putting coefficient 4 on each reciprocal gives numerator $4(x+2)+4x=8x+8$, not the required $4x+1$."
       },
       {
         "key": "C",
-        "text": "(1/2)ln|x|-(7/2)ln|x+2|+C",
-        "rationale": "Not quite: The pair $1/2,-7/2$ combines to numerator $x/2-(7/2)(x+2)=-3x+1$, not $4x+1$."
+        "text": "$(1/2)\\ln|x|-(7/2)\\ln|x+2|+C$",
+        "rationale": "Not quite: The coefficients $1/2$ and $-7/2$ give numerator $(1/2)(x+2)-(7/2)x=-3x+1$, not $4x+1$."
       },
       {
         "key": "D",
-        "text": "(1/2)ln|x|+(7/2)ln|x+2|+C",
+        "text": "$(1/2)\\ln|x|+(7/2)\\ln|x+2|+C$",
         "rationale": "Correct: $A+B=4$ and $2A=1$, so $A=1/2$, $B=7/2$."
       }
     ],
@@ -195,26 +195,26 @@
     "id": "calculus-bc-6.12-q07",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Evaluate $\\int dx/((x-2)(x+1))$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "For the integrand $\\frac{1}{(x-2)(x+1)}$, which expression represents an antiderivative?",
     "options": [
       {
         "key": "A",
-        "text": "(1/3)ln|(x-2)/(x+1)|+C",
+        "text": "$(1/3)\\ln|(x-2)/(x+1)|+C$",
         "rationale": "Correct: The decomposition is $1/[3(x-2)]-1/[3(x+1)]$."
       },
       {
         "key": "B",
-        "text": "(1/3)ln|(x-2)(x+1)|+C",
+        "text": "$(1/3)\\ln|(x-2)(x+1)|+C$",
         "rationale": "Not quite: Two positive coefficients $1/3$ combine to $(2x-1)/3$ over the denominator, not numerator 1."
       },
       {
         "key": "C",
-        "text": "ln|(x-2)/(x+1)|+C",
+        "text": "$\\ln|(x-2)/(x+1)|+C$",
         "rationale": "Not quite: Coefficients 1 and $-1$ leave numerator 3 over $(x-2)(x+1)$, three times the integrand."
       },
       {
         "key": "D",
-        "text": "(1/2)ln|(x-2)/(x+1)|+C",
+        "text": "$(1/2)\\ln|(x-2)/(x+1)|+C$",
         "rationale": "Not quite: Equal coefficients $1/2$ and $-1/2$ produce numerator $3/2$, not 1."
       }
     ],
@@ -227,26 +227,26 @@
     "id": "calculus-bc-6.12-q08",
     "topicId": "6.12",
     "kind": "mcq",
-    "stem": "Find $\\int (5x+4)/((x+1)(x+4))\\,dx$. Take x in one connected interval that excludes every denominator zero.",
+    "stem": "Which formula gives an antiderivative for $\\frac{5x+4}{(x+1)(x+4)}$?",
     "options": [
       {
         "key": "A",
-        "text": "(16/3)ln|x+1|-(1/3)ln|x+4|+C",
+        "text": "$(16/3)\\ln|x+1|-(1/3)\\ln|x+4|+C$",
         "rationale": "Not quite: Swapping the coefficients gives numerator $16/3(x+4)-1/3(x+1)=5x+21$, not $5x+4$."
       },
       {
         "key": "B",
-        "text": "5ln|(x+1)(x+4)|+C",
+        "text": "$5\\ln|(x+1)(x+4)|+C$",
         "rationale": "Not quite: Putting 5 over each factor combines to numerator $5[(x+4)+(x+1)]=10x+25$, not $5x+4$."
       },
       {
         "key": "C",
-        "text": "-(1/3)ln|x+1|+(16/3)ln|x+4|+C",
+        "text": "$-(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
         "rationale": "Correct: The coefficients are $A=-1/3$ and $B=16/3$ because $A+B=5$ and $4A+B=4$."
       },
       {
         "key": "D",
-        "text": "(1/3)ln|x+1|+(16/3)ln|x+4|+C",
+        "text": "$(1/3)\\ln|x+1|+(16/3)\\ln|x+4|+C$",
         "rationale": "Not quite: Positive $1/3$ and $16/3$ combine to numerator $((x+4)+16(x+1))/3=(17x+20)/3$, not $5x+4$."
       }
     ],
@@ -259,17 +259,17 @@
     "id": "calculus-bc-6.12-q09",
     "topicId": "6.12",
     "kind": "frq",
-    "stem": "A rational integrand is $F(x)=(2x+5)/((x+1)(x+3))$, with domain excluding its poles. (a) Find its linear partial-fraction decomposition, (b) integrate F, and (c) state the domain restrictions.",
+    "stem": "A rational function is $F(x)=\\frac{2x+5}{(x+1)(x+3)}$. (a) Find its partial-fraction decomposition. (b) Find an antiderivative on each interval in its domain. (c) State the excluded input values.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Finds $A=3/2$ and $B=1/2$ in $A/(x+1)+B/(x+3)$.",
         "scoringNotes": {
           "acceptable": [
-            "Matching the $x$ and constant terms gives $A=3/2$ and $B=1/2$ in the two fractions."
+            "Matching $A(x+3)+B(x+1)=2x+5$ at $x=-1$ and $x=-3$ gives $A=3/2$ and $B=1/2$."
           ],
           "unacceptable": [
-            "$A=1/2,\\ B=3/2$."
+            "$A=2$ and $B=5$, reading the numerator coefficients as the constants."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Integrates the two terms to obtain $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the first fraction contributes $(3/2)\\ln|x+1|$; the second contributes $(1/2)\\ln|x+3|$."
+            "Integrating $\\frac{3}{2(x+1)}$ and $\\frac{1}{2(x+3)}$ gives $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$."
           ],
           "unacceptable": [
-            "$(3/2)\\ln|x+1|+(3/2)\\ln|x+3|+C$."
+            "An antiderivative is $(3/2)\\ln|x+1|+(3/2)\\ln|x+3|+C$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Excludes $x=-1$ and $x=-3$ from the domain.",
         "scoringNotes": {
           "acceptable": [
-            "The denominator is zero at $-1$ and $-3$, so those two inputs are excluded."
+            "The denominator vanishes when $x=-1$ or $x=-3$, so those inputs are excluded."
           ],
           "unacceptable": [
-            "$x\\ne-1,-2$."
+            "Excludes $x=1$ and $x=3$, the values that make $x-1$ and $x-3$ zero."
           ]
         }
       }
@@ -314,9 +314,7 @@
           "acceptable": [
             "Combining $A/x+B/(x+2)$ over a common denominator gives $A=4$ and $B=-3$."
           ],
-          "unacceptable": [
-            "$G(x)=4/x+3/(x+2)$."
-          ]
+          "unacceptable": ["The decomposition is $G(x)=4/x+3/(x+2)$."]
         }
       },
       {
@@ -326,9 +324,7 @@
           "acceptable": [
             "$\\ln\\left|x^4/(x+2)^3\\right|+C$ has derivative $4/x-3/(x+2)$."
           ],
-          "unacceptable": [
-            "$\\ln|x^4(x+2)^3|+C$."
-          ]
+          "unacceptable": ["An antiderivative is $\\ln|x^4(x+2)^3|+C$."]
         }
       },
       {
@@ -336,10 +332,10 @@
         "criterion": "(c) Differentiates the result to recover $4/x-3/(x+2)$, which combines to $(x+8)/(x(x+2))$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiation returns $4/x-3/(x+2)=(x+8)/(x(x+2))$."
+            "Differentiating the antiderivative gives $4/x-3/(x+2)=(x+8)/(x(x+2))$."
           ],
           "unacceptable": [
-            "$4/x+3/(x+2)=(7x+8)/(x(x+2))$."
+            "Combining the fractions gives $4/x+3/(x+2)=(7x+8)/(x(x+2))$."
           ]
         }
       }
