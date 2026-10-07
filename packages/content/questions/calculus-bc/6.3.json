@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_{1}^{n}x dx$",
-        "rationale": "Not quite: Every sample i/n lies between 0 and 1."
+        "text": "$\\int_1^n x\\,dx$",
+        "rationale": "Not quite: This reads the upper index $n$ as the interval endpoint and the sample $i/n$ as if the interval began at 1."
       },
       {
         "key": "B",
-        "text": "$\\int_{0}^{1}x dx$",
-        "rationale": "Correct: The points i/n are right endpoints and the width is 1/n."
+        "text": "$\\int_0^1 x\\,dx$",
+        "rationale": "Correct: The samples $i/n$ are right endpoints on $[0,1]$, and each rectangle has width $1/n$."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{n}x dx$",
-        "rationale": "Not quite: The partition width shows total length 1."
+        "text": "$\\int_0^n x\\,dx$",
+        "rationale": "Not quite: This treats the number of subdivisions $n$ as the interval length, even though $n$ widths of $1/n$ total 1."
       },
       {
         "key": "D",
-        "text": "$\\int_{0}^{1}1 dx$",
-        "rationale": "Not quite: The sampled height i/n represents x, not a constant 1."
+        "text": "$\\int_0^1 1\\,dx$",
+        "rationale": "Not quite: This treats each sample height $i/n$ as the constant 1 rather than the right-endpoint value of $x$."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.3-q08",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "For a partition of $[a,b]$ into n equal subintervals, let $i$ label subintervals from 1 through n. Which expression gives the right endpoint $x_i$ of subinterval i?",
+    "stem": "A lab divides the interval $[2,8]$ into 6 equal subintervals and labels them from $i=1$ to $i=6$. Which value is the right endpoint $x_4$ of the fourth subinterval?",
     "options": [
       {
         "key": "A",
-        "text": "$a+(i-1)(b-a)/n$",
-        "rationale": "Not quite: The left edge of subinterval $i$ is one width short of its right edge."
+        "text": "$5$",
+        "rationale": "Not quite: This is the left endpoint of the fourth subinterval, $2+3(1)$, one width before its right endpoint."
       },
       {
         "key": "B",
-        "text": "$b+i(b-a)/n$",
-        "rationale": "Not quite: This starts at b and goes beyond the interval."
+        "text": "$8$",
+        "rationale": "Not quite: This is the final endpoint, corresponding to subinterval $i=6$, not $i=4$."
       },
       {
         "key": "C",
-        "text": "$a+i(b-a)/n$",
-        "rationale": "Correct: Start at a and advance i widths of $(b-a)/n.$"
+        "text": "$6$",
+        "rationale": "Correct: Each width is $(8-2)/6=1$, so the fourth right endpoint is $2+4(1)=6$."
       },
       {
         "key": "D",
-        "text": "$i(b-a)$",
-        "rationale": "Not quite: This omits both the start a and division by n."
+        "text": "$4$",
+        "rationale": "Not quite: This multiplies the index by the width but omits the interval’s starting value 2."
       }
     ],
     "answer": "C",
