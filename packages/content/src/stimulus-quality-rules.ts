@@ -1,13 +1,10 @@
+import { mcqs } from './mcq-shared';
 import type { Question, Stimulus } from './schema';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { ContentQualityFinding } from './content-quality-config';
 import { checkLinkedStemQuality } from './linked-stem-quality-rules';
 import { checkHeaderPasteQuality } from './header-paste-rules';
 import { checkStimulusTableCoherence } from './stimulus-table-coherence-rules';
-
-function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
-  return questions.filter((question) => question.kind === 'mcq');
-}
 
 function normalizeText(text: string): string {
   return text

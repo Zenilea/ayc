@@ -1,3 +1,4 @@
+import { mcqs, type Mcq } from './mcq-shared';
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import { contentWordTokens } from './content-word-tokens';
@@ -5,7 +6,6 @@ import { isRealContentWord } from './content-real-words';
 import { frameSkeletons, skeletonKey } from './frame-skeleton';
 import type { Question } from './schema';
 
-type Mcq = Extract<Question, { kind: 'mcq' }>;
 type RationaleDocument = { id: string; questionId: string; text: string };
 
 const MATH_OPTION_TOKENS = new Set([
@@ -21,12 +21,6 @@ const MATH_OPTION_TOKENS = new Set([
   'sqrt',
   'tan',
 ]);
-
-function mcqs(questions: Question[]): Mcq[] {
-  return questions.filter(
-    (question): question is Mcq => question.kind === 'mcq',
-  );
-}
 
 function rationaleDocuments(questions: Question[]): RationaleDocument[] {
   return mcqs(questions).flatMap((question) =>
@@ -322,11 +316,8 @@ function phraseMatches(
   const width = CONTENT_QUALITY_THRESHOLDS.rationalePhrase.words;
   for (const document of documents) {
     const phrases = new Set(
-      wordWindows(contentWordTokens(document.text), width).filter(
-        (phrase) =>
-          phrase.split(' ').filter((token) => isRealContentWord(token, 2))
-            .length >=
-          CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumRealWords,
+      wordWindows(contentWordTokens(document.text), width).filter((phrase) =>
+        isReusableRationaleFrame(phrase),
       ),
     );
     for (const phrase of phrases) {
@@ -339,11 +330,34 @@ function phraseMatches(
   return matches;
 }
 
+function isReusableRationaleFrame(phrase: string): boolean {
+  const tokens = phrase.split(' ');
+  const domainPairs = [
+    ['rate', 'change'],
+    ['chain', 'rule'],
+    ['net', 'force'],
+  ];
+  if (domainPairs.some((pair) => pair.every((token) => tokens.includes(token))))
+    return false;
+  return (
+    tokens.filter((token) => isRealContentWord(token, 2)).length >=
+    CONTENT_QUALITY_THRESHOLDS.rationalePhrase.minimumRealWords
+  );
+}
+
 function rationalePhraseFindings(
   course: string,
   questions: Question[],
 ): ContentQualityFinding[] {
-  const documents = rationaleDocuments(questions);
+  const documents = mcqs(questions).flatMap((question) =>
+    question.options
+      .filter((option) => option.key !== question.answer)
+      .map((option, index) => ({
+        id: `${question.id}:d${index}`,
+        questionId: question.id,
+        text: option.rationale.replace(/^(?:correct|not quite):\s*/iu, ''),
+      })),
+  );
   const rationaleMatches = phraseMatches(documents);
   const stemDocuments = mcqs(questions).map((question) => ({
     id: question.id,
@@ -366,7 +380,7 @@ function rationalePhraseFindings(
             course,
             questionId: ids[0],
             questionIds: ids,
-            message: `five-word rationale phrase appears in ${ids.length} MCQs: "${phrase}"`,
+            message: `four-word distractor rationale phrase appears in ${ids.length} MCQs: "${phrase}"`,
           },
         ]
       : [];

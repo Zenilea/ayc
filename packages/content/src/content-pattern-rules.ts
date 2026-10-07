@@ -1,3 +1,4 @@
+import { mcqs } from './mcq-shared';
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
 import type { Question, Stimulus } from './schema';
@@ -11,10 +12,6 @@ function normalizeText(text: string): string {
     .replace(/(?<=\p{L})-(?=\p{L})|(?<=#)-(?=\p{L})/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-function mcqs(questions: Question[]): Extract<Question, { kind: 'mcq' }>[] {
-  return questions.filter((question) => question.kind === 'mcq');
 }
 
 function repeatedRationaleFindings(
