@@ -131,27 +131,27 @@
     "id": "calculus-bc-3.3-q05",
     "topicId": "3.3",
     "kind": "mcq",
-    "stem": "A calibration maps setting $a=2$ to reading $b=5$, and its inverse $g$ maps readings back to settings. If $f\\prime(2)=4$, what is the inverse slope at reading 5?",
+    "stem": "A calibration function $f$ maps setting 2 to reading 5 and has derivative $f'(2)=4$. Its inverse $g$ maps readings back to settings. What is $g'(5)$?",
     "options": [
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Not quite: This copies the forward slope instead of taking its reciprocal."
+        "rationale": "Not quite: This copies the forward rate instead of taking its reciprocal."
       },
       {
         "key": "B",
-        "text": "$1/5$",
-        "rationale": "Not quite: The formula uses the forward derivative, not the reading value."
+        "text": "$1/2$",
+        "rationale": "Not quite: This takes the reciprocal of the input setting rather than the forward slope."
       },
       {
         "key": "C",
         "text": "$1/4$",
-        "rationale": "Correct: The inverse derivative is $g\\prime(5)=1/f\\prime(2)=1/4$."
+        "rationale": "Correct: The inverse derivative is $g'(5)=1/f'(2)=1/4$."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The positive output does not make the inverse slope zero; the forward slope is nonzero."
+        "text": "$-1/4$",
+        "rationale": "Not quite: The reciprocal magnitude is right, but the sign is changed even though the forward slope is positive."
       }
     ],
     "answer": "C",
@@ -305,7 +305,7 @@
     "id": "calculus-bc-3.3-q10",
     "topicId": "3.3",
     "kind": "frq",
-    "stem": "A calibration function maps a device setting $x$ to a sensor reading $f(x)$. It has $f(1)=3$, $f\\prime(1)=2$, $f(4)=9$, and $f\\prime(4)=6$. For the inverse calibration $g=f^{-1}$, (a) identify the settings that produce readings 3 and 9, (b) find the local setting changes estimated for a reading increase of 0.2 at each reading, and (c) compare the inverse slopes at readings 3 and 9.",
+    "stem": "A calibration function maps a device setting $x$ to a sensor reading $f(x)$. It has $f(1)=3$, $f'(1)=2$, $f(4)=9$, and $f'(4)=6$. For the inverse calibration $g=f^{-1}$, (a) identify the settings that produce readings 3 and 9, (b) find the local setting changes estimated for a reading increase of 0.2 at each reading, and (c) compare the inverse slopes at readings 3 and 9.",
     "rubric": [
       {
         "points": 1,
@@ -327,31 +327,31 @@
             "Reversing $f(4)=9$ gives $g(9)=4$."
           ],
           "unacceptable": [
-            "“For a reading change of 0.2, the setting changes by $2(0.2)=0.4$.”"
+            "The setting change is $2(0.2)=0.4$ units."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $g\\prime(3)=1/2$ to estimate a setting increase of 0.1 unit for a 0.2-unit reading increase.",
+        "criterion": "(b) Uses $g'(3)=1/2$ to estimate a setting increase of 0.1 unit for a 0.2-unit reading increase.",
         "scoringNotes": {
           "acceptable": [
             "At reading 3, the inverse slope is $1/2$, so a 0.2-unit increase gives an estimated setting change of $(1/2)(0.2)=0.1$."
           ],
           "unacceptable": [
-            "“The inverse slope at reading 3 is 2, copied from the forward slope.”"
+            "The inverse slope at reading 3 is 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $g\\prime(9)=1/6$ to estimate a setting increase of $1/30$ unit for a 0.2-unit reading increase.",
+        "criterion": "(b) Uses $g'(9)=1/6$ to estimate a setting increase of $1/30$ unit for a 0.2-unit reading increase.",
         "scoringNotes": {
           "acceptable": [
             "At reading 9, the inverse slope is $1/6$, so the estimated setting change is $(1/6)(0.2)=1/30$."
           ],
           "unacceptable": [
-            "“The inverse slope at reading 9 is 6, copied from the forward slope.”"
+            "The inverse slope at reading 9 is 6."
           ]
         }
       },
