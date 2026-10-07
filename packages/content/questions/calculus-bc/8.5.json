@@ -309,7 +309,7 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for solving $4-y^2=y+2$ to find $y=-2$ and $y=1$.",
+        "criterion": "(a) Solves $4-y^2=y+2$ to find $y=-2$ and $y=1$.",
         "scoringNotes": {
           "acceptable": [
             "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
@@ -321,11 +321,9 @@
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for identifying $4-y^2$ as the right boundary on $[-2,1]$.",
+        "criterion": "(b) Identifies $4-y^2$ as the right boundary on $[-2,1]$.",
         "scoringNotes": {
-          "acceptable": [
-            "At $y=0$, $4-y^2=4$ is to the right of $y+2=2$."
-          ],
+          "acceptable": ["At $y=0$, $4-y^2=4$ is to the right of $y+2=2$."],
           "unacceptable": [
             "The line $x=y+2$ is the right boundary because the parabola opens to the left."
           ]
@@ -333,14 +331,36 @@
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for integrating the horizontal width to find area $9/2$.",
+        "criterion": "(c) Sets up the area integral $\\int_{-2}^{1}[(4-y^2)-(y+2)]\\,dy=\\int_{-2}^{1}(2-y-y^2)\\,dy$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating width $(4-y^2)-(y+2)$ from -2 to 1 gives $9/2$ square units."
+            "The width is right minus left, so the area is $\\int_{-2}^{1}(2-y-y^2)\\,dy$."
           ],
           "unacceptable": [
-            "Integrating $(y+2)-(4-y^2)$ from $-2$ to $1$ gives an area of $-9/2$ square units."
+            "The area is $\\int_{-2}^{1}[(y+2)-(4-y^2)]\\,dy$, with the curves in the wrong order."
           ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds the antiderivative $2y-y^2/2-y^3/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "An antiderivative of $2-y-y^2$ is $2y-\\frac{y^2}{2}-\\frac{y^3}{3}$."
+          ],
+          "unacceptable": [
+            "An antiderivative is $2y-y^2-y^3$, forgetting to divide by the new exponents."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the antiderivative from $-2$ to $1$ to get area $9/2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The value at 1 is $7/6$ and at $-2$ is $-10/3$, so the area is $7/6+10/3=9/2$."
+          ],
+          "unacceptable": ["Evaluating only at $y=1$ gives an area of $7/6$."]
         }
       }
     ],
