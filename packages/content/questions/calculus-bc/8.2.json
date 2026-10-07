@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "23/3 meters",
-        "rationale": "Correct: Splitting at $v=0$ when $t=2$ gives distance $16/3+7/3=23/3$ m."
+        "text": "$23/3$ meters",
+        "rationale": "Correct: Splitting at $t=2$ gives path lengths $16/3+7/3=23/3$ meters."
       },
       {
         "key": "B",
-        "text": "-3 meters",
-        "rationale": "Not quite: The signed integral is -3 m; total distance reverses the negative segment and is $23/3$ m."
+        "text": "$-3$ meters",
+        "rationale": "Not quite: This is signed displacement; total distance changes the sign of the negative segment."
       },
       {
         "key": "C",
         "text": "$3$ meters",
-        "rationale": "Not quite: The magnitude of the net displacement is, $|-3|=3$; total distance also includes both path segments and is $23/3$."
+        "rationale": "Not quite: Net displacement has magnitude $|-3|=3$ meters; total distance includes both path segments."
       },
       {
         "key": "D",
-        "text": "16/3 meters",
-        "rationale": "Not quite: $16/3$ m is the path length on [0,2] only; the motion on [2,3] adds $7/3$ m."
+        "text": "$16/3$ meters",
+        "rationale": "Not quite: This is path length on $[0,2]$ only; motion on $[2,3]$ adds $7/3$ meters."
       }
     ],
     "answer": "A",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "13",
-        "rationale": "Correct: $v(2)=1+\\int_0^2 6t\\,dt=1+12=13$."
+        "text": "$13$ meters per second",
+        "rationale": "Correct: $v(2)=1+\\int_0^2 6t\\,dt=13$ meters per second."
       },
       {
         "key": "B",
-        "text": "12",
-        "rationale": "Not quite: $\\int_0^2 6t\\,dt=12$ is the velocity change; including the initial velocity 1 gives 13."
+        "text": "$12$ meters per second",
+        "rationale": "Not quite: This is the velocity change; adding the initial 1 gives 13 meters per second."
       },
       {
         "key": "C",
-        "text": "7",
-        "rationale": "Not quite: Using the acceleration at $t=1$ for one second gives $1+6(1)=7$; acceleration varies, so its integral over [0,2] is 12 and $v(2)=13$."
+        "text": "$7$ meters per second",
+        "rationale": "Not quite: Holding $a(1)=6$ for two seconds is not the integral of the changing acceleration."
       },
       {
         "key": "D",
-        "text": "$25$",
-        "rationale": "Not quite: Omitting the factor $1/2$ in the antiderivative gives $1+6(2)^2=25$."
+        "text": "$25$ meters per second",
+        "rationale": "Not quite: Omitting the antiderivative factor $1/2$ gives $1+6(2)^2=25$."
       }
     ],
     "answer": "A",
@@ -296,6 +296,18 @@
             "A positive final position means all motion was in the positive direction."
           ]
         }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Computes total distance by splitting at $t=2$ and integrating speed on each interval.",
+        "scoringNotes": {
+          "acceptable": [
+            "Total distance is $\\int_0^2|t^2-2t|dt+\\int_2^3|t^2-2t|dt=8/3$ m."
+          ],
+          "unacceptable": [
+            "Using the signed integral gives displacement 0 m, not total distance."
+          ]
+        }
       }
     ],
     "difficulty": 2,
@@ -315,7 +327,7 @@
             "Integrating $a(t)=2t$ and applying $v(0)=-1$ gives $v(t)=t^2-1$."
           ],
           "unacceptable": [
-            "The expression $2t^2$ differentiates to $4t$, twice the stated acceleration."
+            "Integrating $2t$ gives $t^2+C$; using the initial velocity as the integration constant would not match $v(0)=-1$."
           ]
         }
       },
@@ -327,7 +339,7 @@
             "Integrating velocity gives $s(t)=t^3/3-t+C$; $s(0)=3$ sets $C=3$."
           ],
           "unacceptable": [
-            "Using $s(0)=4$ m gives the wrong integration constant."
+            "Using $C=0$ gives $s(0)=0$, not the stated initial position of 3 m."
           ]
         }
       },
@@ -389,7 +401,7 @@
       {
         "key": "A",
         "text": "$0.323$ m",
-        "rationale": "Not quite: The signed trapezoidal displacement is; total distance adds the magnitudes on each side of the direction change."
+        "rationale": "Not quite: The signed trapezoids sum to $-0.14+0.045+0.20+0.2175=0.3225$ m, which rounds to $0.323$ m; this is displacement, not distance."
       },
       {
         "key": "B",

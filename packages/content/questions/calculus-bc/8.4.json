@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "$5/3$",
-        "rationale": "Not quite: This subtracts the initial gap from the final gap as though their difference were the total area."
+        "text": "$7/3$",
+        "rationale": "Not quite: Evaluating the $x^2/2$ contribution at 2 as 1 instead of 2 gives $1+4-8/3=7/3$."
       },
       {
         "key": "D",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\int_0^3(3-x)\\,dx$",
-        "rationale": "Not quite: This uses $3-x$ instead of the actual vertical gap $3x-x^2$, omitting the factor $x$ from the line and curve."
+        "rationale": "Not quite: Factoring $x$ from $3x-x^2=x(3-x)$ and then dropping that factor gives the displayed integrand $3-x$."
       }
     ],
     "answer": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Not quite: This uses only half of the correct triangular area, as if the interval width were 1."
+        "rationale": "Not quite: Integrating $2-x$ only on $[0,1]$ gives $3/2$, not the area on $[0,2]$."
       },
       {
         "key": "D",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "2",
+        "text": "$2$",
         "rationale": "Not quite: Using the maximum gap of 1 across the full width 2 gives rectangle area 2, but the actual gap varies with x."
       },
       {
         "key": "B",
-        "text": "2/3",
+        "text": "$2/3$",
         "rationale": "Correct: The area is $\\int_{-1}^{1}(1-x^2)dx=4/3$; dividing by interval length 2 gives average gap $2/3$."
       },
       {
         "key": "C",
-        "text": "4/3",
-        "rationale": "Not quite: The total area is, not the average vertical distance over an interval of length 2."
+        "text": "$4/3$",
+        "rationale": "Not quite: $4/3$ is the total area; dividing by interval length 2 gives average vertical distance $2/3$."
       },
       {
         "key": "D",
         "text": "$1$",
-        "rationale": "Not quite: The gap at an interior input is, not the average gap over the whole interval."
+        "rationale": "Not quite: Using the maximum gap 1 as the average gap gives 1 instead of averaging $1-x^2$ over the interval."
       }
     ],
     "answer": "B",
@@ -327,7 +327,7 @@
             "The arch height above ground is $4-x^2$, so integrate it from -2 to 2."
           ],
           "unacceptable": [
-            "The height is $4-x$ because the square is outside the exponent."
+            "Integrating only from -1 to 1 uses the central half of the arch and misses both end regions."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The antiderivative is $4x-x^3/3$; evaluating it from -2 to 2 gives $32/3$."
           ],
           "unacceptable": [
-            "A student uses $[4x-x^3/3]_{-1}^{1}$ and obtains $22/3$."
+            "Evaluating only from -2 to 0 gives the left-half area $16/3$."
           ]
         }
       }
@@ -474,8 +474,8 @@
     "options": [
       {
         "key": "A",
-        "text": "1.579",
-        "rationale": "Not quite: Using slope 0.60 instead of the stated 0.675 gives a nonzero crossing near 1.579."
+        "text": "0",
+        "rationale": "Not quite: This is the trivial intersection at the origin, not the requested positive nonzero crossing."
       },
       {
         "key": "B",
@@ -489,8 +489,8 @@
       },
       {
         "key": "D",
-        "text": "1.242",
-        "rationale": "Not quite: Substituting a different response coefficient changes the equation and produces this crossing instead."
+        "text": "1.104",
+        "rationale": "Not quite: One Newton step starting at $x=1$ gives about 1.104; an additional iteration is needed for the root."
       }
     ],
     "answer": "C",
@@ -507,8 +507,8 @@
     "options": [
       {
         "key": "A",
-        "text": "1.355",
-        "rationale": "Not quite: Replacing the stated slope threshold 0.79 by 0.69 gives this later crossing."
+        "text": "0",
+        "rationale": "Not quite: This is the intersection at the origin, not the requested positive nonzero crossing."
       },
       {
         "key": "B",
@@ -517,8 +517,8 @@
       },
       {
         "key": "C",
-        "text": "0.638",
-        "rationale": "Not quite: With slope 0.89 the crossing is about 0.638; the stimulus gives slope 0.79."
+        "text": "1.011",
+        "rationale": "Not quite: Solving $\\arctan x=0.79$ drops the factor $x$ on the right; it gives $x=\\tan(0.79)\\approx1.011$."
       },
       {
         "key": "D",

@@ -104,12 +104,12 @@
       {
         "key": "A",
         "text": "$-1$",
-        "rationale": "Not quite: The response at the left endpoint is; it does not average the full interval."
+        "rationale": "Not quite: $f(-1)=-1$ is only the left-endpoint response, not an average over the interval."
       },
       {
         "key": "B",
         "text": "$4$",
-        "rationale": "Not quite: The interval length is and also the signed integral, but the average divides the integral by 4."
+        "rationale": "Not quite: The interval length and integral are both 4, and their quotient gives average 1."
       },
       {
         "key": "C",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$16/3$",
-        "rationale": "Not quite: Integrating both halves gives $32/3$; dividing by the full width 4 then gives $8/3$, not $16/3$."
+        "rationale": "Not quite: Dividing the integral $32/3$ by 2 instead of the full width 4 gives $16/3$."
       },
       {
         "key": "D",
@@ -178,12 +178,12 @@
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Not quite: The slope is of the rate function, not its average value."
+        "rationale": "Not quite: The slope is 2, while the average is the integral 9 divided by the interval length 3."
       },
       {
         "key": "D",
         "text": "$9$",
-        "rationale": "Not quite: The total integral is; the mean divides that accumulation by 3."
+        "rationale": "Not quite: The integral 9 is the accumulated rate; dividing by 3 gives average rate 3."
       }
     ],
     "answer": "B",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.1-q09",
     "topicId": "8.1",
     "kind": "frq",
-    "stem": "A pump flow rate is $q(t)=t^2+2$ liters per minute on $0\\le t\\le3$. (a) Explain how the average flow follows from total volume. (b) Find the average flow. (c) Verify that this rate maintained for 3 minutes delivers the same volume as the variable flow.",
+    "stem": "A pump flow rate is $q(t)=t^2+2$ liters per minute on $0\\le t\\le3$. (a) Find its average flow. (b) Find its total delivered volume. (c) Compare this volume with that delivered by a second pump running at 5 liters per minute for the same time.",
     "rubric": [
       {
         "points": 1,
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Verifies that 5 liters per minute for 3 minutes delivers the same 15-liter total.",
+        "criterion": "(c) Finds the second pump volume as 15 liters and concludes the volumes are equal.",
         "scoringNotes": {
           "acceptable": [
-            "The constant-flow amount is $5\\cdot3=15$ liters, matching the integral of the varying rate."
+            "At 5 L/min for 3 minutes, the second pump delivers 15 L, matching the variable pump."
           ],
           "unacceptable": [
-            "Using the final rate $11$ liters per minute gives $33$ liters over three minutes."
+            "The second pump delivers 5 liters because 5 is its flow rate."
           ]
         }
       }

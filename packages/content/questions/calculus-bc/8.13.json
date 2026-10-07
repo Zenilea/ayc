@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$6$",
-        "rationale": "Not quite: The vertical change is; the horizontal change of 2 also contributes to the slanted length."
+        "rationale": "Not quite: The vertical change is $y(2)-y(0)=6$; the horizontal change of 2 also contributes to arc length."
       },
       {
         "key": "D",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "$4$",
-        "rationale": "Not quite: The value $y(3)-y(0)$ is the vertical displacement; the slanted length also includes the horizontal displacement."
+        "text": "4",
+        "rationale": "Not quite: The vertical displacement is 4, but the horizontal displacement is 1, so the slanted path is longer."
       }
     ],
     "answer": "C",
@@ -71,8 +71,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_0^1\\sqrt{1+x^4}\\,dx$",
-        "rationale": "Not quite: Squaring $y=x^2/2$ gives $x^4/4$; arc length instead uses the square of $y'=x$."
+        "text": "$\\int_0^1\\sqrt{1+x^4/4}\\,dx$",
+        "rationale": "Not quite: Using the function value $y=x^2/2$ in place of slope gives $\\sqrt{1+y^2}=\\sqrt{1+x^4/4}$."
       },
       {
         "key": "B",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$\\int_0^1\\sqrt{1+x^2}\\,dx$",
-        "rationale": "Correct: Since $y\\prime=x$, the arc-length element is $\\sqrt{1+(y\\prime)^2}=\\sqrt{1+x^2}$."
+        "rationale": "Correct: Since $y'=x$, the arc-length element is $\\sqrt{1+(y')^2}=\\sqrt{1+x^2}$."
       }
     ],
     "answer": "D",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The particle travels 10 units.",
+        "text": "The particle travels $10$ units.",
         "rationale": "Correct: The constant speed is $\\sqrt{3^2+4^2}=5$, and over two time units the distance is 10."
       },
       {
         "key": "B",
-        "text": "The particle travels 14 units.",
+        "text": "The particle travels $14$ units.",
         "rationale": "Not quite: Adding component speeds gives $(3+4)(2)=14$; path length uses the speed magnitude."
       },
       {
         "key": "C",
-        "text": "The particle travels 7 units.",
-        "rationale": "Not quite: Adding the component speeds gives 7 per time unit, but this is not the velocity magnitude."
+        "text": "The particle travels $7$ units.",
+        "rationale": "Not quite: The sum of component speeds is 7, but the velocity magnitude is 5 per time unit."
       },
       {
         "key": "D",
-        "text": "The particle travels 5 units.",
-        "rationale": "Not quite: The value is the speed; multiplying by the two-unit interval gives distance 10."
+        "text": "The particle travels $5$ units.",
+        "rationale": "Not quite: This is the speed; multiplying by the two-unit time interval gives distance 10."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-8.13-q06",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "A horizontal cable spans from $x=1$ to $x=5$ and has derivative $dy/dx=0$ throughout. What is its arc length?",
+    "stem": "A taut cable rises at a constant rate $dy/dx=3/4$ over a horizontal span from $x=1$ to $x=5$. What is the cable length?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Correct: A horizontal segment has no vertical change, so its length is the horizontal span $5-1=4$."
+        "text": "$5$",
+        "rationale": "Correct: $L=\\int_1^5\\sqrt{1+(3/4)^2}\\,dx=(5/4)(4)=5$."
       },
       {
         "key": "B",
-        "text": "$\\sqrt5$",
-        "rationale": "Not quite: The slope is zero, so the length element is 1; multiplying by the full horizontal span 4 gives 4."
+        "text": "$4$",
+        "rationale": "Not quite: This uses the horizontal span alone and omits the cable rise."
       },
       {
         "key": "C",
-        "text": "$0$",
-        "rationale": "Not quite: Zero derivative means the graph is horizontal, not that its horizontal length is zero."
+        "text": "$3$",
+        "rationale": "Not quite: The vertical rise is $(3/4)(4)=3$, but the cable length includes horizontal and vertical change."
       },
       {
         "key": "D",
-        "text": "$5$",
-        "rationale": "Not quite: The coordinate value at the right endpoint is 5, but the horizontal distance from 1 to 5 is 4."
+        "text": "$7$",
+        "rationale": "Not quite: Adding horizontal and vertical changes gives the Manhattan distance $4+3=7$, not the straight cable length."
       }
     ],
     "answer": "A",
@@ -266,7 +266,7 @@
         "criterion": "(a) Uses $y'(x)=x$ and sets up $\\int_0^2\\sqrt{1+x^2}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Because $y'(x)=x$, the length setup is $\\int_0^2\\sqrt{1+x^2}\\,dx$."
+            "For $y=x^2/2$, $y'=x$, so $ds=\\sqrt{1+x^2}\\,dx$ from 0 to 2."
           ],
           "unacceptable": [
             "The length integral is $\\int_0^2(1+x^2)\\,dx$ for this curve."
@@ -314,7 +314,7 @@
         "criterion": "(c) Distinguishes integration over x for graph length from integration over time for motion.",
         "scoringNotes": {
           "acceptable": [
-            "Graph length accumulates arc elements along x, while particle distance integrates speed over time t."
+            "Graph length accumulates arc elements along x, while particle distance accumulates speed over time."
           ],
           "unacceptable": [
             "Particle speed is integrated with respect to x."
@@ -329,14 +329,14 @@
     "id": "calculus-bc-8.13-q10",
     "topicId": "8.13",
     "kind": "frq",
-    "stem": "A technician compares the arc length of the profile $y=x^{3/2}$ on $[0,4]$ with the distance traveled by a particle whose coordinates are $x=t$, $y=t^2$ on $[0,1]$. (a) Set up the graph arc-length integral. (b) Set up the particle-distance integral. (c) Explain why each speed integrand is continuous on its interval.",
+    "stem": "A profile follows $y=x^{3/2}$ for $0\\le x\\le4$, while a particle follows $x=t$, $y=t^2$ for $0\\le t\\le1$. (a) Set up the profile arc-length integral. (b) Set up the particle-distance integral. (c) Explain why each speed integrand is continuous on its interval.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Computes $y'=(3/2)\\sqrt{x}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $x^{3/2}$ gives a slope of $3\\sqrt{x}/2$ on the cable interval."
+            "Differentiating gives slope $3\\sqrt{x}/2$ on the profile interval $[0,4]$."
           ],
           "unacceptable": [
             "The slope is $3\\sqrt{x}/2$, so its square is $9x/2$."

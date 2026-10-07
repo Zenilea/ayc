@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.9-q03",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "A cylindrical tank is formed by revolving the rectangular cross section $0\\le x\\le3$, $0\\le y\\le2$ about the $x$-axis. What volume does the tank hold?",
+    "stem": "A solid is formed by rotating the region under $y=x$ for $0\\le x\\le3$ about the $x$-axis. What volume results?",
     "options": [
       {
         "key": "A",
@@ -177,8 +177,8 @@
       },
       {
         "key": "C",
-        "text": "$16\\pi^2/3$",
-        "rationale": "Not quite: This includes an extra factor of $\\pi$ after the disk-area integral already contributes $\\pi$."
+        "text": "$8\\pi^2/3$",
+        "rationale": "Not quite: An extra factor of $\\pi$ after the disk integral gives $\\pi(8\\pi/3)=8\\pi^2/3$."
       },
       {
         "key": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-8.9-q07",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "A cylindrical sleeve is made by revolving $0\\le x\\le2$, $0\\le y\\le1$ about the $y$-axis. What volume do horizontal disks give?",
+    "stem": "Rotate the rectangle $0\\le x\\le1$, $0\\le y\\le2$ about the $x$-axis. How many cubic units does the solid contain?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-8.9-q08",
     "topicId": "8.9",
     "kind": "mcq",
-    "stem": "How much volume results from revolving the region under $y=x^2$ from $x=0$ to $x=1$ about the $x$-axis?",
+    "stem": "The region under $y=x^2$ for $0\\le x\\le1$ is rotated about the $x$-axis. What is the volume?",
     "options": [
       {
         "key": "A",
@@ -278,10 +278,10 @@
         "criterion": "(a) Evaluates $\\pi\\int_0^2(x+2)^2dx=\\frac{56\\pi}{3}$.",
         "scoringNotes": {
           "acceptable": [
-            "The radial square integrates to $56/3$, giving a volume of $56\\pi/3$ cubic units."
+            "The outer-minus-inner disk integrals give $56\\pi/3$ and $6\\pi$ for the two solids."
           ],
           "unacceptable": [
-            "Using the starting radius 2 for the full length gives $8\\pi$ cubic units."
+            "Using only the inner radius makes the outer solid volume too small."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "For the second curve, squaring radius $\\sqrt{x+2}$ gives $r^2=x+2$."
           ],
           "unacceptable": [
-            "The integral is $r^2=x+3$."
+            "Reversing the subtraction order reports a negative volume difference."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "With radius $\\sqrt{2-x}$, the slice area is $\\pi(2-x)$, whose integral is $2\\pi$."
           ],
           "unacceptable": [
-            "Using $2-x$ as the squared radius gives $\\pi\\int_0^2(2-x)dx=2\\pi$, rather than the squared expression."
+            "Squaring the modified radius again gives $\\pi\\int_0^2(2-x)^2dx=8\\pi/3$."
           ]
         }
       },

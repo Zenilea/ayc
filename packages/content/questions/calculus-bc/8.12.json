@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$16\\pi/3$",
-        "rationale": "Not quite: This applies a conical factor even though each cross section is a washer."
+        "rationale": "Not quite: Applying the cone formula to the outer radius alone gives $\\frac13\\pi(4^2)(1)=16\\pi/3$; each slice here is a washer."
       },
       {
         "key": "D",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "$3\\pi/2$",
-        "rationale": "Not quite: Squaring the radial difference would give $\\pi\\int_0^1(2-x)^2dx=7\\pi/3$, not $3\\pi/2$."
+        "text": "$7\\pi/3$",
+        "rationale": "Not quite: Treating the radial gap $2-x$ as a disk radius gives $\\pi\\int_0^1(2-x)^2dx=7\\pi/3$."
       }
     ],
     "answer": "B",
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This integrates the radial gap $2-x$ rather than subtracting squared radii."
+        "text": "$8\\pi/3$",
+        "rationale": "Not quite: Treating the radial gap $2-x$ as a disk radius gives $\\pi\\int_0^2(2-x)^2dx=8\\pi/3$."
       },
       {
         "key": "C",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$16\\pi$",
-        "rationale": "Not quite: The area of one washer cross section is; it must be accumulated across 3 units."
+        "rationale": "Not quite: One washer has area $16\\pi$; multiplying that cross-sectional area by the tank length 3 gives the volume $48\\pi$."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-8.12-q08",
     "topicId": "8.12",
     "kind": "mcq",
-    "stem": "The region between $y=2$ and $y=4$ on $0\\le x\\le2$ is rotated about $y=6$. What volume do the washers enclose?",
+    "stem": "What volume is enclosed when the region between $y=2$ and $y=4$ on $0\\le x\\le2$ is rotated about $y=6$?",
     "options": [
       {
         "key": "A",
@@ -278,10 +278,10 @@
         "criterion": "(a) Evaluates the volume as 28pi/3.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $9-(3-x)^2$ gives $8x-3x^2+x^3/3$; at 2 this is $28/3$."
+            "An antiderivative is $3x^2-x^3/3$; at 2 it gives $12-8/3=28/3$, so the volume is $28\\pi/3$."
           ],
           "unacceptable": [
-            "Dividing by 4 gives $7\\pi/3$."
+            "Dividing the washer integral by 4 gives $7\\pi/3$."
           ]
         }
       },
