@@ -305,38 +305,38 @@
     "id": "calculus-bc-7.4-q10",
     "topicId": "7.4",
     "kind": "frq",
-    "stem": "A model’s state follows the autonomous differential equation $y'=y^2-1$. (a) Find both equilibrium levels. (b) Classify each equilibrium as stable or unstable by using the direction of nearby solutions on either side.",
+    "stem": "A model state follows the autonomous differential equation $\\frac{dy}{dt}=y^2-1$. (a) Find the negative equilibrium. (b) Find the positive equilibrium. (c) Classify $y=-1$ as stable or unstable using the signs of the rates at one state on each side. (d) Classify $y=1$ as stable or unstable using the signs of the rates at one state on each side.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds the equilibrium $y=-1$.",
+        "criterion": "(a) Finds the negative equilibrium $y=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $y^2-1=0$ gives the root $y=-1$."
+            "Factoring $y^2-1=(y-1)(y+1)$ and setting $y+1=0$ gives $y=-1$."
           ],
           "unacceptable": [
-            "Factoring gives $y=1$ as the equilibrium and leaves out the negative root."
+            "Taking only the positive square root of $y^2=1$ gives $y=1$, so I report no negative equilibrium."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Identifies the positive equilibrium as $y=1$.",
+        "criterion": "(b) Finds the positive equilibrium $y=1$.",
         "scoringNotes": {
           "acceptable": [
-            "From $(y-1)(y+1)=0$, the positive root is $y=1$."
+            "Factoring $y^2-1=(y-1)(y+1)$ and setting $y-1=0$ gives $y=1$."
           ],
           "unacceptable": [
-            "The roots are $y=1$ and $y=-1$, so I label $y=-1$ as the positive equilibrium."
+            "For $y^2-1=0$, I calculate the discriminant as $0^2-4(1)(-1)=-4$ and find no real equilibria."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Classifies $y=-1$ as stable, with nearby rates pointing toward it.",
+        "criterion": "(c) Classifies $y=-1$ as stable, with rates pointing toward it on both sides.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=-1.1$, $dy/dt=0.21>0$; at $y=-0.9$, $dy/dt=-0.19<0$, so both directions point toward $-1$."
+            "At $y=-1.1$, the rate is $0.21>0$; at $y=-0.9$, it is $-0.19<0$, so both directions point toward $-1$."
           ],
           "unacceptable": [
             "At $y=-1.1$ the rate is negative and at $y=-0.9$ it is positive, so nearby states move away."
@@ -345,10 +345,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Classifies $y=1$ as unstable, with nearby rates pointing away from it.",
+        "criterion": "(d) Classifies $y=1$ as unstable, with rates pointing away from it on either side.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=0.9$, $dy/dt=-0.19<0$; at $y=1.1$, $dy/dt=0.21>0$, so nearby states move away from 1."
+            "At $y=0.9$, the rate is $-0.19<0$; at $y=1.1$, it is $0.21>0$, so both directions point away from 1."
           ],
           "unacceptable": [
             "At $y=1$, the rate is 0, so the equilibrium is stable because its value does not change."

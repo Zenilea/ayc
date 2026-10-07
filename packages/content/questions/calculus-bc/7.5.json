@@ -408,27 +408,27 @@
     "id": "calculus-bc-7.5-q13",
     "topicId": "7.5",
     "kind": "mcq",
-    "stem": "An oscillating system has modeled state $y(t)$ satisfying $y'=\\sin t+0.2y^2$ and $y(0)=1$. A warning threshold is 1.9 units. Using eight forward Euler steps of width 0.15 to estimate $y(1.2)$, does the state exceed the threshold, and what value is predicted?",
+    "stem": "A normalized sensor response follows $\\frac{dy}{dt}=\\sin t+0.2y^2$ with $y(0)=1$. An alert is triggered above 1.9 units. Using eight forward Euler steps of width 0.15 to estimate $y(1.2)$ and the left-endpoint forcing values in the stimulus, does the estimate exceed the alert threshold, and what value is predicted?",
     "options": [
       {
         "key": "A",
         "text": "Yes; $y(1.2)\\approx2.178$, above 1.9.",
-        "rationale": "Not quite: This evaluates $\\sin t$ at the right endpoint while retaining the old $y$-value, giving about 2.178; forward Euler evaluates both components at the left endpoint."
+        "rationale": "Not quite: Using $\\sin(t_{n+1})$ while keeping the previous $y_n$ gives about 2.177786, or 2.178; forward Euler uses $\\sin(t_n)$ at the left endpoint."
       },
       {
         "key": "B",
         "text": "Yes; $y(1.2)\\approx1.977$, above 1.9.",
-        "rationale": "Correct: Applying $y_{n+1}=y_n+0.15(\\sin t_n+0.2y_n^2)$ for eight steps from $y_0=1$ gives approximately 1.977, which exceeds 1.9."
+        "rationale": "Correct: The eight updates $y_{n+1}=y_n+0.15(\\sin(t_n)+0.2y_n^2)$ using the table values give $y_8\\approx1.977456$, or 1.977, above the threshold."
       },
       {
         "key": "C",
         "text": "No; $y(1.2)\\approx1.567$, below 1.9.",
-        "rationale": "Not quite: Dropping the $0.2y^2$ term and accumulating only $\\sin t$ gives about 1.567; the update must include the term involving the current solution value."
+        "rationale": "Not quite: Omitting the $0.2y_n^2$ term and summing only the tabulated forcing contributions gives $1+0.15\\sum_{n=0}^{7}\\sin(t_n)\\approx1.566543$, or 1.567."
       },
       {
         "key": "D",
         "text": "No; $y(1.2)\\approx1.755$, below 1.9.",
-        "rationale": "Not quite: Stopping after seven updates gives $y(1.05)\\approx1.754948$, which rounds to 1.755 and does not reach $t=1.2$."
+        "rationale": "Not quite: Seven updates give $y(1.05)\\approx1.754948$, or 1.755; the eighth update is needed to estimate $y(1.2)$."
       }
     ],
     "answer": "B",
