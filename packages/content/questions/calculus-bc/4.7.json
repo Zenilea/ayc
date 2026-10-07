@@ -3,27 +3,27 @@
     "id": "calculus-bc-4.7-q01",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to0}\\frac{e^x-1}{x}$?",
+    "stem": "Which number is the limit of $\\frac{e^x-1}{x}$ as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
+      "text": "The limit is $1$.",
         "rationale": "Correct: Applying L’Hospital gives lim $e^{x}=1$ as x→0."
       },
       {
         "key": "B",
-        "text": "$0$",
+      "text": "The limit is $0$.",
         "rationale": "Not quite: The 0/0 form is indeterminate, but the quotient’s limit is 1, not 0."
       },
       {
         "key": "C",
-        "text": "Undefined",
-        "rationale": "Not quite: The 0/0 form is indeterminate and permits L’Hospital’s Rule."
+        "text": "The limit is undefined.",
+        "rationale": "Not quite: The quotient is undefined at the input 0, but its limit exists and equals 1."
       },
       {
         "key": "D",
-        "text": "$e$",
-        "rationale": "Not quite: After differentiating, evaluate $e^x$ at $x=0$, giving 1."
+        "text": "The limit is $e$.",
+        "rationale": "Not quite: This evaluates $e^x$ at $x=1$; the limit requires $x$ to approach 0."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-4.7-q02",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-4}$?",
+    "stem": "For $\\frac{3x^2+1}{x^2-4}$, what horizontal value does the ratio approach as $x$ grows without bound?",
     "options": [
       {
         "key": "A",
@@ -49,7 +49,7 @@
       },
       {
         "key": "C",
-        "text": "Infinity",
+      "text": "The limit is $+\\infty$.",
         "rationale": "Not quite: Numerator and denominator grow at the same quadratic rate, so the ratio approaches 3."
       },
       {
@@ -67,27 +67,27 @@
     "id": "calculus-bc-4.7-q03",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "Can L’Hospital’s Rule be applied directly to $\\lim_{x\\to0}\\frac{x+1}{x+2}$?",
+    "stem": "For $\\lim_{x\\to0}\\frac{x+1}{x+2}$, is L’Hospital’s Rule available before simplifying?",
     "options": [
       {
         "key": "A",
-        "text": "Yes; differentiate to get 1.",
-        "rationale": "Not quite: The original limit is not 0/0 or infinity/infinity, so the rule is not applicable."
+        "text": "Yes, because the expression is written as a quotient.",
+        "rationale": "Not quite: A quotient alone is not enough; the original limit must have an indeterminate form."
       },
       {
         "key": "B",
-        "text": "Yes; it equals 0.",
-        "rationale": "Not quite: Direct substitution gives $1/2$, and L’Hospital cannot replace this value."
+        "text": "Yes, because differentiating numerator and denominator is allowed for every limit.",
+        "rationale": "Not quite: The rule requires a 0/0 or infinity/infinity form before it is applied."
       },
       {
         "key": "C",
-        "text": "No, because the quotient tends to $1/2$, not an indeterminate form.",
-        "rationale": "Correct: The direct substitution yields a finite determinate value, so L’Hospital’s hypotheses do not apply."
+        "text": "No, because direct substitution gives 1/2, a determinate value.",
+        "rationale": "Correct: The numerator and denominator approach 1 and 2, so the original form is determinate."
       },
       {
         "key": "D",
-        "text": "No, because the denominator derivative is zero.",
-        "rationale": "Not quite: The key issue is the nonindeterminate original form; the denominator derivative is not the reason."
+        "text": "No, because the denominator derivative is zero at the limit input.",
+        "rationale": "Not quite: The derivative of $x+2$ is 1; the issue is that the original form is not indeterminate."
       }
     ],
     "answer": "C",
@@ -99,21 +99,21 @@
     "id": "calculus-bc-4.7-q04",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to0}\\frac{\\sin(4x)}{x}$?",
+    "stem": "A sensor ratio is $\\sin(4x)/x$ near its reference input 0. What value does the ratio approach there?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
+      "text": "The limit is $1$.",
         "rationale": "Not quite: The chain rule gives derivative $4\\cos(4x)$ for the numerator."
       },
       {
         "key": "B",
-        "text": "$0$",
+      "text": "The limit is $0$.",
         "rationale": "Not quite: The quotient approaches the derivative value 4, not the numerator’s limit."
       },
       {
         "key": "C",
-        "text": "Infinity",
+      "text": "The limit is $+\\infty$.",
         "rationale": "Not quite: After differentiation the ratio tends to the finite value 4."
       },
       {
@@ -131,27 +131,27 @@
     "id": "calculus-bc-4.7-q05",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to\\infty}\\frac{x}{e^x}$?",
+    "stem": "As $x$ increases without bound, what number does $x/e^x$ approach?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
+        "text": "The limit is $1$.",
         "rationale": "Not quite: After differentiation the quotient is $1/e^{x},$ whose limit is 0, not 1."
       },
       {
         "key": "B",
-        "text": "$0$",
+        "text": "The limit is $0$.",
         "rationale": "Correct: L’Hospital gives $1/e^{x},$ which tends to 0 as $x→\\infty.$"
       },
       {
         "key": "C",
-        "text": "Infinity",
+        "text": "The limit is $+\\infty$.",
         "rationale": "Not quite: The exponential denominator grows faster than the linear numerator."
       },
       {
         "key": "D",
-        "text": "Not applicable",
-        "rationale": "Not quite: The expression is a quotient with infinity/infinity form, so the rule applies."
+        "text": "The limit is 1 because numerator and denominator both grow.",
+        "rationale": "Not quite: Although both grow, the exponential denominator grows faster than the linear numerator."
       }
     ],
     "answer": "B",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-4.7-q06",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}$?",
+    "stem": "After two applications of L’Hospital’s Rule to $\\frac{1-\\cos x}{x^2}$ as $x\\to0$, which value is obtained for the limit?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.7-q07",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "For $\\lim_{x\\to0}\\frac{x^2}{x}$, what is the limit and what does direct simplification show?",
+    "stem": "For $x\\ne0$, the quotient $x^2/x$ simplifies to $x$. What limit follows as $x$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "1; L’Hospital gives $2x/1$.",
-        "rationale": "Not quite: L’Hospital’s derivative ratio tends to zero, not 1."
+        "text": "The limit is 1 because differentiation gives $2x/1$.",
+        "rationale": "Not quite: The derivative ratio $2x$ approaches 0, not 1."
       },
       {
         "key": "B",
-        "text": "The limit is undefined because substitution gives 0/0.",
-        "rationale": "Not quite: The quotient simplifies to x for every nonzero x near zero."
+        "text": "The limit does not exist because the original quotient is 0/0.",
+        "rationale": "Not quite: For every nonzero input near 0, the quotient equals $x$, which has a limit."
       },
       {
         "key": "C",
-        "text": "$0$; for $x\\ne0$ the quotient equals x.",
-        "rationale": "Correct: Canceling x for nonzero x leaves a function whose limit at zero is zero."
+        "text": "The limit is 0 because the simplified quotient approaches 0.",
+        "rationale": "Correct: The expression equals $x$ for all nonzero $x$, so its limit is 0."
       },
       {
         "key": "D",
-        "text": "Infinity; the denominator approaches zero.",
-        "rationale": "Not quite: The numerator also approaches zero and the simplified quotient approaches zero."
+        "text": "The limit is infinite because the denominator approaches 0.",
+        "rationale": "Not quite: The numerator also approaches 0, and canceling the common factor leaves $x$."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-4.7-q08",
     "topicId": "4.7",
     "kind": "mcq",
-    "stem": "What is the value of $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}$?",
+    "stem": "Which limit does $\\ln x/x$ approach as $x$ grows without bound?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
+        "text": "The limit is $1$.",
         "rationale": "Not quite: The derivative ratio is $1/x$, which tends to 0."
       },
       {
         "key": "B",
-        "text": "$0$",
+        "text": "The limit is $0$.",
         "rationale": "Correct: Both numerator and denominator grow without bound, so L'Hospital's rule gives $(1/x)/1=1/x$, which tends to $0$."
       },
       {
         "key": "C",
-        "text": "Infinity",
+        "text": "The limit is $+\\infty$.",
         "rationale": "Not quite: Logarithm grows more slowly than x, as the derivative ratio confirms."
       },
       {
         "key": "D",
-        "text": "Invalid for this form",
-        "rationale": "Not quite: For sufficiently large x, both numerator and denominator tend to positive infinity."
+        "text": "The rule applies because both parts grow without bound.",
+        "rationale": "Not quite: The form allows L’Hospital’s Rule, whose derivative ratio is $1/x$ and tends to 0."
       }
     ],
     "answer": "B",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-4.7-q09",
     "topicId": "4.7",
     "kind": "frq",
-    "stem": "Evaluate $\\lim_{x\\to0}\\frac{e^{2x}-1-2x}{x^2}$. (a) Identify the initial form. (b) Apply L’Hospital as needed. (c) State the limit.",
+    "stem": "A sensor’s exponential response is compared with its linear change near zero. The normalized residual is $E(x)/x^2$, where $E(x)=e^{2x}-1-2x$. (a) Explain why direct substitution does not determine the limit. (b) Use L’Hospital’s Rule as needed to evaluate the limit. (c) Interpret the limiting value as the leading coefficient of the residual relative to $x^2$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies the initial form as 0/0.",
+        "criterion": "(a) Notes that numerator and denominator approach zero, giving an indeterminate $0/0$ form.",
         "scoringNotes": {
           "acceptable": [
-            "The numerator and denominator both tend to zero, giving the initial indeterminate form $0/0$."
+            "Both the exponential residual and $x^2$ approach zero, so direct substitution gives $0/0$."
           ],
           "unacceptable": [
-            "The quotient limit is 0."
+            "Both parts approach zero, so the quotient limit must be zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) After one application obtains $(2e^{2x}-2)/(2x)$, still 0/0, and applies the rule again to get $4e^{2x}/2$.",
+        "criterion": "(b) Applies L’Hospital’s Rule twice to obtain $4e^{2x}/2$.",
         "scoringNotes": {
           "acceptable": [
-            "One application gives $(2e^{2x}-2)/(2x)$, still $0/0$; differentiating again leaves $4e^{2x}/2$."
+            "The first derivative ratio is $(2e^{2x}-2)/(2x)$, still $0/0$; a second application gives $4e^{2x}/2$."
           ],
           "unacceptable": [
-            "After two applications, the quotient is $4e^{2x}/x$."
+            "After one application, I evaluate the remaining $0/0$ as zero."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the limit as 2.",
+        "criterion": "(c) Gives the limit 2 and interprets the residual as approximately $2x^2$ for small $x$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the final expression is $4/2=2$."
+            "The ratio approaches $4/2=2$, so the leading residual near zero is about $2x^2$."
           ],
           "unacceptable": [
-            "At zero, $4e^{2(0)}/2=4$, so the limit is 4."
+            "The final expression is $4e^{0}/2=4$ after dropping the denominator factor 2."
           ]
         }
       }
@@ -305,29 +305,53 @@
     "id": "calculus-bc-4.7-q10",
     "topicId": "4.7",
     "kind": "frq",
-    "stem": "Consider $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$. (a) Verify the initial form is indeterminate. (b) Apply L’Hospital repeatedly until the limit is determined. (c) Give the result.",
+    "stem": "For $L=\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$, (a) verify the initial form is indeterminate, (b) show the three successive derivative quotients from L’Hospital’s Rule, and (c) evaluate the limit.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States numerator and denominator both approach 0, giving 0/0.",
+        "criterion": "(a) States that numerator and denominator both approach zero, giving $0/0$.",
         "scoringNotes": {
           "acceptable": [
-            "Both $\\sin x-x$ and $x^3$ tend to zero, so the starting quotient is $0/0$."
+            "Both $\\sin x-x$ and $x^3$ approach zero, so the starting quotient has form $0/0$."
           ],
           "unacceptable": [
-            "The form is $1/0$."
+            "Since both parts approach zero, the limit itself is zero."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Applies the rule three times correctly, reaching $-\\cos x/6$.",
+        "points": 1,
+        "criterion": "(b) First derivative quotient is $(\\cos x-1)/(3x^2)$.",
         "scoringNotes": {
           "acceptable": [
-            "Successive derivatives reduce the quotient to $-\\cos x/6$ after three applications."
+            "Differentiating numerator and denominator once gives $(\\cos x-1)/(3x^2)$."
           ],
           "unacceptable": [
-            "After one differentiation the limit is determined."
+            "The first derivative quotient is $(\\cos x-1)/(3x)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Second derivative quotient is $-\\sin x/(6x)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Differentiating that quotient’s numerator and denominator gives $-\\sin x/(6x)$."
+          ],
+          "unacceptable": [
+            "The second quotient is $-\\sin x/(3x)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Third derivative quotient is $-\\cos x/6$.",
+        "scoringNotes": {
+          "acceptable": [
+          "The third derivative quotient, after three differentiations, equals $-\\cos x/6$."
+          ],
+          "unacceptable": [
+            "Changing the sign while differentiating $-\\sin x$ gives $\\cos x/6$."
           ]
         }
       },
@@ -336,10 +360,10 @@
         "criterion": "(c) Evaluates the limit as $-1/6$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero, repeated differentiation gives $-\\cos0/6=-1/6$."
+          "Substituting zero into the third quotient gives $-\\cos 0/6=-1/6$."
           ],
           "unacceptable": [
-            "The limit is $1/6$."
+            "The final value is $1/6$ after changing the sign of the third derivative."
           ]
         }
       }
