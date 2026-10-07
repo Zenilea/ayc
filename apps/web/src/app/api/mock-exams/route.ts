@@ -25,6 +25,28 @@ import {
   mockExamStartResponseSchema,
 } from '@/lib/api-schemas';
 
+const OPEN_EXAM_INDEX = 'mock_exams_one_open_per_scope';
+
+function isUniqueConstraintViolation(error: unknown, constraint: string) {
+  const seen = new Set<object>();
+  let current = error;
+  while (current && typeof current === 'object' && !seen.has(current)) {
+    seen.add(current);
+    const databaseError = current as {
+      code?: unknown;
+      constraint?: unknown;
+      cause?: unknown;
+    };
+    if (
+      databaseError.code === '23505' &&
+      databaseError.constraint === constraint
+    )
+      return true;
+    current = databaseError.cause;
+  }
+  return false;
+}
+
 export async function POST(request: Request) {
   if (!isAuthorized(request))
     return Response.json({ error: 'Forbidden' }, { status: 403 });
@@ -179,18 +201,36 @@ export async function POST(request: Request) {
       ]
     : undefined;
   const minutes = spec?.sectionI[0]?.minutes ?? null;
-  const exam = await createMockExam({
-    userId: user.id,
-    course,
-    kind,
-    unit: selectedUnit?.number ?? null,
-    length: kind === 'mock' ? length : 'full',
-    questionIds: questions.map((q) => q.id),
-    minutes,
-    frqMinutes: spec?.sectionII[0]?.minutes ?? null,
-    frqQuestionIds: frqs.map((question) => question.id),
-    examPlan,
-  });
+  let exam: Awaited<ReturnType<typeof createMockExam>>;
+  try {
+    exam = await createMockExam({
+      userId: user.id,
+      course,
+      kind,
+      unit: selectedUnit?.number ?? null,
+      length: kind === 'mock' ? length : 'full',
+      questionIds: questions.map((q) => q.id),
+      minutes,
+      frqMinutes: spec?.sectionII[0]?.minutes ?? null,
+      frqQuestionIds: frqs.map((question) => question.id),
+      examPlan,
+    });
+  } catch (error) {
+    if (!isUniqueConstraintViolation(error, OPEN_EXAM_INDEX)) throw error;
+    const concurrentlyCreated = await activeMockExam(
+      user.id,
+      course,
+      db,
+      scope,
+    );
+    if (!concurrentlyCreated) throw error;
+    return Response.json(
+      mockExamStartResponseSchema.parse({
+        id: concurrentlyCreated.id,
+        resumed: true,
+      }),
+    );
+  }
   return Response.json(
     mockExamStartResponseSchema.parse({ id: exam.id, resumed: false }),
     { status: 201 },

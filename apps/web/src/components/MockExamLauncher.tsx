@@ -3,10 +3,8 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useHydrated } from '@/lib/use-hydrated';
-import {
-  apiErrorResponseSchema,
-  mockExamStartResponseSchema,
-} from '@/lib/api-schemas';
+import { mockExamStartResponseSchema } from '@/lib/api-schemas';
+import { mockExamLaunchError } from '@/lib/mock-exam-launch';
 
 export function PracticeTestLauncher({
   course,
@@ -25,25 +23,28 @@ export function PracticeTestLauncher({
   const hydrated = useHydrated();
   const start = async () => {
     setError('');
-    const response = await fetch('/api/mock-exams', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        course,
-        kind,
-        ...(unit === undefined ? {} : { unit }),
-      }),
-    });
-    if (!response.ok) {
-      const data = apiErrorResponseSchema.safeParse(await response.json());
-      return setError(
-        data.success ? data.data.error : 'Could not start this test.',
-      );
+    try {
+      const response = await fetch('/api/mock-exams', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          course,
+          kind,
+          ...(unit === undefined ? {} : { unit }),
+        }),
+      });
+      if (!response.ok) {
+        return setError(
+          await mockExamLaunchError(response, 'Could not start this test.'),
+        );
+      }
+      mockExamStartResponseSchema.parse(await response.json());
+      if (kind === 'unit')
+        window.location.href = `/c/${course}/mock-exam?kind=unit&unit=${unit}`;
+      else window.location.href = `/c/${course}/mock-exam?kind=challenge`;
+    } catch {
+      setError('Could not start this test.');
     }
-    mockExamStartResponseSchema.parse(await response.json());
-    if (kind === 'unit')
-      window.location.href = `/c/${course}/mock-exam?kind=unit&unit=${unit}`;
-    else window.location.href = `/c/${course}/mock-exam?kind=challenge`;
   };
   return (
     <div data-exam-launcher-hydrated={hydrated ? 'true' : 'false'}>
@@ -80,19 +81,22 @@ export function MockExamLauncher({
   const hydrated = useHydrated();
   const start = async (length: 'full' | 'half') => {
     setError('');
-    const response = await fetch('/api/mock-exams', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ course, length }),
-    });
-    if (!response.ok) {
-      const data = apiErrorResponseSchema.safeParse(await response.json());
-      return setError(
-        data.success ? data.data.error : 'Could not start this exam.',
-      );
+    try {
+      const response = await fetch('/api/mock-exams', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ course, length }),
+      });
+      if (!response.ok) {
+        return setError(
+          await mockExamLaunchError(response, 'Could not start this exam.'),
+        );
+      }
+      mockExamStartResponseSchema.parse(await response.json());
+      window.location.reload();
+    } catch {
+      setError('Could not start this exam.');
     }
-    mockExamStartResponseSchema.parse(await response.json());
-    window.location.reload();
   };
   return (
     <section

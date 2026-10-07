@@ -178,6 +178,36 @@ describe('mock exam routes', () => {
     ).toBe(1);
   });
 
+  it('resumes the winning exam when two starts race on the same scope', async () => {
+    const user = email();
+    const startRequest = () =>
+      request(
+        '/api/mock-exams',
+        user,
+        { course: 'biology', length: 'half' },
+        true,
+      );
+    const responses = await Promise.all([
+      startRoute(startRequest()),
+      startRoute(startRequest()),
+    ]);
+    const outcomes = await Promise.all(
+      responses.map(async (response) => ({
+        status: response.status,
+        payload: mockExamStartResponseSchema.parse(await response.json()),
+      })),
+    );
+
+    expect(outcomes.map((outcome) => outcome.status).sort()).toEqual([
+      200, 201,
+    ]);
+    expect(new Set(outcomes.map((outcome) => outcome.payload.id)).size).toBe(1);
+    expect(outcomes.map((outcome) => outcome.payload.resumed).sort()).toEqual([
+      false,
+      true,
+    ]);
+  });
+
   it('ignores an out-of-order stale answer save for the same question', async () => {
     const user = email();
     const { data } = await started(user);
