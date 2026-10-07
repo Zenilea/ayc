@@ -3,7 +3,7 @@
     "id": "calculus-bc-8.3-q01",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Let $A(x)=\\int_0^x(3t^2-2t)\\,dt$. What value does $A$ have at $x=2$?",
+    "stem": "A cumulative signed amount is modeled by $A(x)=\\int_0^x(3t^2-2t)dt$. What net amount has accumulated by $x=2$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-8.3-q04",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "For $F(x)=\\int_1^x\\sin(t)\\,dt$, what is $F\\prime(\\pi)$?",
+    "stem": "For $F(x)=\\int_1^x\\sin t\\,dt$, what is $F'(\\pi)$?",
     "options": [
       {
         "key": "A",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "-1",
-        "rationale": "Not quite: $-1$ is not $\\sin(\\pi)$; the accumulation function has derivative equal to the integrand, whose value is 0 at $\\pi$."
+        "rationale": "Not quite: The integrand at the endpoint is $\\sin\\pi=0$, not $-1$."
       },
       {
         "key": "C",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "4 liters",
-        "rationale": "Not quite: Using a one-minute duration for the second interval gives $4(3)-2(1)=10$ liters, not 4."
+        "rationale": "Not quite: This counts only the two-minute draining interval at 2 liters per minute, giving a 4-liter change."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "6",
-        "rationale": "Not quite: At $t=3$, the constant term contributes 1, so $H'(3)=2(3)+1=7$, not 6."
+        "rationale": "Not quite: Dropping the constant 1 from $H'(t)=2t+1$ gives 6 at $t=3$."
       },
       {
         "key": "B",
@@ -293,7 +293,7 @@
             "A net gain of 56 L means the pond level rises over the interval."
           ],
           "unacceptable": [
-            "A positive net gain means the pond loses water by 56 liters."
+            "Because net gain is positive, the pond level must fall overall."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "Solving $6-2t=0$ gives $t=3$ hours."
           ],
           "unacceptable": [
-            "The rate changes sign at 4 hours."
+            "The rate changes sign at 3 hours, so concentration is lowest then."
           ]
         }
       },
@@ -403,13 +403,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the definite integral numerically.",
+        "criterion": "(c) Numerically evaluates $\\int_0^1e^{-2x^2}dx\\approx0.598$.",
         "scoringNotes": {
           "acceptable": [
-            "A numerical integration of the stated function gives a value near 0.235."
+            "Numerical evaluation of the integral without the factor $\\pi/8$ gives about 0.598."
           ],
           "unacceptable": [
-            "The endpoint slice at x=1 is used as a constant area across the whole base."
+            "The endpoint value $e^{-2}$ is used as the constant integrand over the whole interval."
           ]
         }
       },

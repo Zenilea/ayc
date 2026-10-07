@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$3\\pi/2$",
-        "rationale": "Not quite: Subtracting radii before integrating gives $\\pi\\int_0^1(2-x)dx=3\\pi/2$."
+        "rationale": "Not quite: Squaring the radial difference would give $\\pi\\int_0^1(2-x)^2dx=7\\pi/3$, not $3\\pi/2$."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-8.12-q05",
     "topicId": "8.12",
     "kind": "mcq",
-    "stem": "A solid has washer cross sections with constant outer radius 5 and inner radius 3 across an interval of length 2. What total volume do the washers enclose?",
+    "stem": "A hollow tank extends from $x=0$ to $x=2$. Its circular washers have outer radius $5-x$ and inner radius 3. What is the tank volume?",
     "options": [
       {
         "key": "A",
-        "text": "$32\\pi$",
-        "rationale": "Correct: Area is $\\pi(25-9)=16\\pi,$ times length 2."
+        "text": "$44\\pi/3$",
+        "rationale": "Correct: $\\pi\\int_0^2((5-x)^2-9)dx=\\pi(32-20+8/3)=44\\pi/3$."
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: Subtracting radii before squaring gives a one-slice area $\\pi(5-3)^2=4\\pi$; extending over length 2 would produce $8\\pi$."
+        "text": "$8\\pi$",
+        "rationale": "Not quite: This integrates the radial gap $2-x$ rather than subtracting squared radii."
       },
       {
         "key": "C",
         "text": "$16\\pi$",
-        "rationale": "Not quite: $16\\pi$ is the washer cross-sectional area; multiplying by interval length 2 gives volume $32\\pi$."
+        "rationale": "Not quite: This uses only the initial washer area $16\\pi$ over length 1 and misses the changing radius."
       },
       {
         "key": "D",
         "text": "$50\\pi$",
-        "rationale": "Not quite: Outer disks alone give $\\pi(5^2)(2)=50\\pi$; the radius-3 inner disks must be removed."
+        "rationale": "Not quite: This uses the initial outer disk area across length 2 and omits the inner hole."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "The distances from $y=3$ to the boundaries are 3 and $3-x$."
           ],
           "unacceptable": [
-            "The radii are measured from $y=4$."
+            "Measuring from $y=4$ places the axis one unit too high and shifts both radii."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(a) Evaluates the volume as 28pi/3.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $\\pi[9-(3-x)^2]$ from 0 to 2 gives $28\\pi/3$."
+            "Integrating $9-(3-x)^2$ gives $8x-3x^2+x^3/3$; at 2 this is $28/3$."
           ],
           "unacceptable": [
             "Dividing by 4 gives $7\\pi/3$."
@@ -293,7 +293,7 @@
             "The disk radius is x, so $\\pi\\int_0^2x^2dx=8\\pi/3$."
           ],
           "unacceptable": [
-            "The disk volume is $2\\pi/3$."
+            "Using the endpoint radius 2 across the full length gives $V=8\\pi$."
           ]
         }
       },
@@ -302,7 +302,7 @@
         "criterion": "(c) Explains that the axis is outside the region, leaving a central hole.",
         "scoringNotes": {
           "acceptable": [
-            "Because $y=3$ lies above the region, rotation does not fill the space next to the axis."
+            "The rotation axis $y=3$ is outside the region, so the middle around that axis stays empty."
           ],
           "unacceptable": [
             "The washers reach the axis because $y=3$ lies above the region."

@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$\\int_0^1\\sqrt{1+x^4}\\,dx$",
-        "rationale": "Not quite: This squares $y=x^2/2$ rather than its derivative $y\\prime=x$, so it places the wrong power inside the radical."
+        "rationale": "Not quite: Squaring $y=x^2/2$ gives $x^4/4$; arc length instead uses the square of $y'=x$."
       },
       {
         "key": "B",
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\int_{0}^{4}(1+9x/4)dx$",
+        "text": "$\\int_0^4(1+9x/4)\\,dx$",
         "rationale": "Not quite: Removing the square root makes the proposed integral $\\int_0^4(1+9x/4)\\,dx$, which evaluates to 22; arc length needs the square-root integrand."
       },
       {
         "key": "B",
-        "text": "$\\int_{0}^{4}\\sqrt{1+x^{3}}dx$",
+        "text": "$\\int_0^4\\sqrt{1+x^3}\\,dx$",
         "rationale": "Not quite: Squares the original function."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{4}\\sqrt{1+9x/4} dx$",
+        "text": "$\\int_0^4\\sqrt{1+9x/4}\\,dx$",
         "rationale": "Correct: Derivative is $3\\sqrt{x}/2,$ whose square is 9x/4."
       },
       {
         "key": "D",
-        "text": "$\\int_{0}^{4}\\sqrt{1+3\\sqrt{x}/2}dx$",
+        "text": "$\\int_0^4\\sqrt{1+3\\sqrt{x}/2}\\,dx$",
         "rationale": "Not quite: Does not square the derivative."
       }
     ],
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$\\sqrt5$",
-        "rationale": "Not quite: This combines the unit horizontal distance with zero slope rather than using the full span."
+        "rationale": "Not quite: The slope is zero, so the length element is 1; multiplying by the full horizontal span 4 gives 4."
       },
       {
         "key": "C",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$5$",
-        "rationale": "Not quite: This reports the right endpoint rather than the distance between endpoints."
+        "rationale": "Not quite: The coordinate value at the right endpoint is 5, but the horizontal distance from 1 to 5 is 4."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.13-q08",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "A particle follows $x=t^2$, $y=t^2$ for $0\\le t\\le1$. How many units of path length accumulate during this motion?",
+    "stem": "A particle moves along $x=t^2$, $y=t^2$ for $0\\le t\\le1$. What is the total path length?",
     "options": [
       {
         "key": "A",
-        "text": "The particle travels $2\\sqrt2$ units.",
-        "rationale": "Not quite: The terminal speed $2\\sqrt2$ held for one time unit gives $2\\sqrt2$; actual speed increases from 0 to that value, and its integral is $\\sqrt2$."
+        "text": "$2\\sqrt2$",
+        "rationale": "Not quite: The endpoint speed $2\\sqrt2$ is not constant; integrating speed gives $\\int_0^1 2\\sqrt2t\\,dt=\\sqrt2$."
       },
       {
         "key": "B",
-        "text": "The particle travels $\\sqrt2$ units.",
-        "rationale": "Correct: Speed is $2\\sqrt2$ t; its integral from 0 to 1 equals $\\sqrt2.$"
+        "text": "$\\sqrt2$",
+        "rationale": "Correct: Speed is $2\\sqrt2t$, so its integral on $[0,1]$ is $\\sqrt2$."
       },
       {
         "key": "C",
-        "text": "The particle travels 1 unit.",
-        "rationale": "Not quite: The x-coordinate changes by 1; the y-coordinate also changes by 1, so path length is $\\sqrt2$."
+        "text": "$1$",
+        "rationale": "Not quite: This counts only the horizontal displacement and omits equal vertical motion."
       },
       {
         "key": "D",
-        "text": "The particle travels 2 units.",
-        "rationale": "Not quite: Adding coordinate changes gives $1+1=2$; path length uses the speed magnitude and is $\\sqrt2$."
+        "text": "$2$",
+        "rationale": "Not quite: Adding coordinate changes gives Manhattan distance, not Euclidean path length."
       }
     ],
     "answer": "B",
@@ -329,7 +329,7 @@
     "id": "calculus-bc-8.13-q10",
     "topicId": "8.13",
     "kind": "frq",
-    "stem": "A technician needs the cable length for a profile $y=x^{3/2}$ on $0\\le x\\le4$ and the path length of a particle with $x=t$, $y=t^2$ on $0\\le t\\le1$. (a) Set up the graph arc-length integral. (b) Set up the particle-distance integral. (c) State what regularity of the two coordinate functions supports these formulas.",
+    "stem": "A technician compares the arc length of the profile $y=x^{3/2}$ on $[0,4]$ with the distance traveled by a particle whose coordinates are $x=t$, $y=t^2$ on $[0,1]$. (a) Set up the graph arc-length integral. (b) Set up the particle-distance integral. (c) Explain why each speed integrand is continuous on its interval.",
     "rubric": [
       {
         "points": 1,
@@ -369,13 +369,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States that the derivatives needed in the arc-length formulas are continuous on their intervals.",
+        "criterion": "(c) Verifies the graph slope and particle coordinate rates are continuous on the stated intervals, so their speed functions are continuous.",
         "scoringNotes": {
           "acceptable": [
-            "Both coordinate derivatives are continuous on the closed intervals, so the speed integrands are defined throughout."
+            "The graph slope $3\\sqrt{x}/2$ is continuous on $[0,4]$, and the particle rates $1$ and $2t$ are continuous on $[0,1]$."
           ],
           "unacceptable": [
-            "The graph derivative fails at the endpoint, so the length cannot be computed."
+            "The graph derivative is undefined at the endpoint, so the length cannot be computed."
           ]
         }
       }

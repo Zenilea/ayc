@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$\\pi/2$",
-        "rationale": "Not quite: Halves the correct washer integral."
+        "rationale": "Not quite: Using half the correct integral yields $\\pi/2$; a washer area is outer disk area minus inner disk area, with no extra one-half factor."
       },
       {
         "key": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-8.11-q03",
     "topicId": "8.11",
     "kind": "mcq",
-    "stem": "A solid has circular washer cross sections with outer radius 3 and inner radius 1, constant across an interval of length 2. What is the solid volume?",
+    "stem": "A tapered sleeve is modeled by washers perpendicular to the $x$-axis for $0\\le x\\le2$, with outer radius $3+x$ and inner radius 1. What is its volume?",
     "options": [
       {
         "key": "A",
-        "text": "$16\\pi$",
-        "rationale": "Correct: Each slice has area $\\pi(3^2-1^2)=8\\pi$; multiplying by length 2 gives $16\\pi$."
+        "text": "$92\\pi/3$",
+        "rationale": "Correct: $V=\\pi\\int_0^2((3+x)^2-1)dx=\\pi(92/3)=92\\pi/3$."
       },
       {
         "key": "B",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This is one washer cross-sectional area, without multiplying by the interval length."
+        "text": "$16\\pi$",
+        "rationale": "Not quite: This integrates only the initial washer area $8\\pi$ across length 2, ignoring the growing outer radius."
       },
       {
         "key": "C",
-        "text": "$18\\pi$",
-        "rationale": "Not quite: This uses the outer disk area $9\\pi$ over length 2 and does not subtract the inner hole."
+        "text": "$50\\pi$",
+        "rationale": "Not quite: This treats the outer radius as the constant 5 over length 2 and omits the inner cylinder."
       },
       {
         "key": "D",
         "text": "$4\\pi$",
-        "rationale": "Not quite: This subtracts the radii before squaring, using $\\pi(3-1)^2$ instead of $\\pi(3^2-1^2)$ over length 2."
+        "rationale": "Not quite: This subtracts radii before squaring and uses a constant radial gap."
       }
     ],
     "answer": "A",
@@ -363,7 +363,7 @@
             "With radius 3 across length 4, $V=4\\pi(3^2)=36\\pi$."
           ],
           "unacceptable": [
-            "Subtracting the inner cylinder leaves $32\\pi$ again."
+            "Keeping the same outer radius 3 gives $9\\pi$ per unit length, or $36\\pi$ over length 4."
           ]
         }
       },
@@ -375,7 +375,7 @@
             "The missing cylinder has radius 1 and length 4, so its volume is $4\\pi$."
           ],
           "unacceptable": [
-            "The difference is $5\\pi$ because the outer radius is 5."
+            "The missing center is the unit-radius cylinder, whose volume over length 4 is $4\\pi$."
           ]
         }
       }
