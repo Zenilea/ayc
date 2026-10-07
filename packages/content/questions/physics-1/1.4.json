@@ -39,7 +39,7 @@
       {
         "key": "A",
         "text": "22 m/s west",
-        "rationale": "Not quite: Since the train moves east at 20 m/s, adding the passenger’s 2.0 m/s backward walk still gives eastward motion."
+        "rationale": "Not quite: Adding the passenger’s backward velocity gives $20+(-2.0)=18$ m/s east; $22$ m/s west would require reversing the train’s direction and adding the magnitudes."
       },
       {
         "key": "B",
@@ -84,8 +84,8 @@
       },
       {
         "key": "D",
-        "text": "The passenger measures the pole as moving at 5 m/s west.",
-        "rationale": "Not quite: This incorrectly assigns half the relative speed to the pole, even though its velocity in the passenger’s frame is set by the full train speed."
+        "text": "The passenger measures the pole as moving at $20\\,\\text{m/s}$ west.",
+        "rationale": "Not quite: The pole’s relative velocity is the negative of the train’s $10$ m/s ground velocity, not twice as large."
       }
     ],
     "answer": "C",
@@ -309,7 +309,7 @@
     "id": "physics-1-1.4-q10",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction and identify the measured quantities. (b) Describe a procedure with repeated trials and one controlled variable. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.67 |\n| 1.50 | 0.91 |\n\n(d) Explain what the slope means physically and give one limitation of the data.",
+    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction relating position to time squared and identify the measured quantities. (b) Describe a procedure with repeated trials, keeping the track tilt fixed. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope. (d) Explain what the slope means physically, use it to estimate acceleration, and give one limitation of the data.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.67 |\n| 1.50 | 0.91 |",
     "rubric": [
       {
         "points": 1,
@@ -328,10 +328,10 @@
         "criterion": "(a) Identifies elapsed time as the independent variable and position as the measured quantity.",
         "scoringNotes": {
           "acceptable": [
-            "The measured position and time pairs are collected throughout each run."
+            "For example, I set the elapsed times and record the cart’s position at each one."
           ],
           "unacceptable": [
-            "Changing the release point between trials shifts every position reading."
+            "For example, I move the position sensor between trials so it stays near the cart."
           ]
         }
       },
@@ -364,10 +364,10 @@
         "criterion": "(b) Repeats trials while keeping the track tilt fixed.",
         "scoringNotes": {
           "acceptable": [
-            "Repeated trials keep the track tilt unchanged."
+            "For example, I leave the ramp’s incline setting untouched during every repeat."
           ],
           "unacceptable": [
-            "Changing the track tilt changes the acceleration between trials."
+            "For example, I raise the track between trials to make the cart speed up more."
           ]
         }
       },
@@ -415,7 +415,7 @@
             "The sensor’s position resolution can shift the measured points."
           ],
           "unacceptable": [
-            "The readings have no measurement uncertainty."
+            "For example, I treat every displayed sensor digit as exact, even if the cart wobbles."
           ]
         }
       },
