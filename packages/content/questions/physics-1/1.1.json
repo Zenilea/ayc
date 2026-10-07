@@ -225,7 +225,7 @@
       {
         "key": "A",
         "text": "$42\\,\\text{N}$",
-        "rationale": "Not quite: This adds the net force to the rightward cable force instead of subtracting it."
+        "rationale": "Not quite: Adding the net force to the rightward cable force, $30+12=42$ N, gives a leftward force larger than the rightward one, which would accelerate the cart left."
       },
       {
         "key": "B",
@@ -256,12 +256,8 @@
       {
         "points": 1,
         "scoringNotes": {
-          "acceptable": [
-            "The robot travels 170 m along the track in all."
-          ],
-          "unacceptable": [
-            "Adding the signed legs gives a 10 m path."
-          ]
+          "acceptable": ["The robot travels 170 m along the track in all."],
+          "unacceptable": ["Adding the signed legs gives a 10 m path."]
         },
         "criterion": "(a) States that the total distance is $60+90+20=170\\,\\text{m}$."
       },
@@ -271,21 +267,15 @@
           "acceptable": [
             "The westward leg is longer, so the signed result is 10 m west."
           ],
-          "unacceptable": [
-            "The robot ends 10 m east of its start."
-          ]
+          "unacceptable": ["The robot ends 10 m east of its start."]
         },
         "criterion": "(b) Calculates that the signed displacement is $+60-90+20=-10\\,\\text{m}$."
       },
       {
         "points": 1,
         "scoringNotes": {
-          "acceptable": [
-            "Its final position is 10 m west of where it began."
-          ],
-          "unacceptable": [
-            "Its final position is 10 m east of where it began."
-          ]
+          "acceptable": ["Its final position is 10 m west of where it began."],
+          "unacceptable": ["Its final position is 10 m east of where it began."]
         },
         "criterion": "(b) Interprets a displacement of $-10\\,\\text{m}$ as ending 10 m west of the starting point."
       },
@@ -315,12 +305,8 @@
         "points": 1,
         "criterion": "(a) Calculates B’s velocity relative to A as $v_{B/A}=v_B-v_A=-5.0-3.0=-8.0\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "B relative to A is $-5.0-(+3.0)=-8.0$ m/s."
-          ],
-          "unacceptable": [
-            "Adding the velocities gives $-5.0+3.0=-2.0$ m/s."
-          ]
+          "acceptable": ["B relative to A is $-5.0-(+3.0)=-8.0$ m/s."],
+          "unacceptable": ["Adding the velocities gives $-5.0+3.0=-2.0$ m/s."]
         }
       },
       {
@@ -354,9 +340,7 @@
           "acceptable": [
             "The change is final minus initial: $-8.0-(-5.0)=-3.0$ m/s."
           ],
-          "unacceptable": [
-            "Initial minus final gives $\\Delta v=+3.0$ m/s."
-          ]
+          "unacceptable": ["Initial minus final gives $\\Delta v=+3.0$ m/s."]
         }
       },
       {
@@ -366,9 +350,7 @@
           "acceptable": [
             "Both $v$ and $\\Delta v$ point left, so B speeds up from $5.0$ to $8.0$ m/s."
           ],
-          "unacceptable": [
-            "$\\Delta v$ is negative, so B is slowing down."
-          ]
+          "unacceptable": ["$\\Delta v$ is negative, so B is slowing down."]
         }
       }
     ],
@@ -447,13 +429,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$2.40\\,\\text{m}$",
-        "rationale": "Not quite: The $2.39$ m sensor reading at $t=4.0$ s is the wrong time; predicting for $t=4.5$ s needs the average velocity times $4.5$ s."
+        "text": "$2.39\\,\\text{m}$",
+        "rationale": "Not quite: Reporting the $2.39$ m reading at $t=4.0$ s uses the wrong time; predicting for $t=4.5$ s needs the average velocity times $4.5$ s."
       },
       {
         "key": "B",
         "text": "$3.01\\,\\text{m}$",
-        "rationale": "Not quite: The $3.01$ m sensor reading belongs to $t=5.0$ s, not the predicted position at $t=4.5$ s."
+        "rationale": "Not quite: Reporting the $3.01$ m reading, which belongs to $t=5.0$ s, does not give the predicted position at $t=4.5$ s."
       },
       {
         "key": "C",
@@ -475,27 +457,27 @@
     "id": "physics-1-1.1-q14",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A position sensor reports every position 0.10 m too high. Before correction, the cart is recorded at 0.10 m at t=0 s and 3.11 m at t=5.0 s. What average velocity do the corrected readings give?",
+    "stem": "Later, the group finds that the sensor reads every position $0.10\\,\\text{m}$ too high, so each value in the table is $0.10\\,\\text{m}$ above the true position. What is the cart's average velocity over the full $5.0$ s after the readings are corrected?",
     "options": [
       {
         "key": "A",
         "text": "$0.60\\,\\text{m/s}$",
-        "rationale": "Correct: Subtracting the same 0.10 m offset from both endpoints leaves their 3.01 m difference unchanged; $3.01/5.0=0.602$ m/s."
+        "rationale": "Correct: Subtracting the same $0.10$ m offset from both endpoints leaves the $3.01$ m displacement unchanged, so $v_{avg}=3.01/5.0\\approx0.60$ m/s."
       },
       {
         "key": "B",
-        "text": "$0.62\\,\\text{m/s}$",
-        "rationale": "Not quite: This subtracts the offset from the initial reading but leaves it in the final reading, changing the difference by 0.10 m."
+        "text": "$0.58\\,\\text{m/s}$",
+        "rationale": "Not quite: Subtracting the offset from the final reading only gives $(3.01-0.10)/5.0\\approx0.58$ m/s; the initial reading has the same offset, so the difference is unchanged."
       },
       {
         "key": "C",
-        "text": "$0.02\\,\\text{m/s}$",
-        "rationale": "Not quite: This uses only the 0.10 m correction over 5.0 s and omits the cart’s measured displacement."
+        "text": "$0.62\\,\\text{m/s}$",
+        "rationale": "Not quite: Adding the offset to the final reading only gives $(3.01+0.10)/5.0\\approx0.62$ m/s; the correction applies equally to both readings and cancels in the difference."
       },
       {
         "key": "D",
-        "text": "$3.01\\,\\text{m/s}$",
-        "rationale": "Not quite: Dividing the displacement by $1.0$ s rather than the $5.0$ s elapsed time gives $3.01$ m/s."
+        "text": "$0.56\\,\\text{m/s}$",
+        "rationale": "Not quite: Subtracting the offset from the displacement once for each endpoint gives $(3.01-0.20)/5.0\\approx0.56$ m/s; the offset cancels in a difference and is not removed twice."
       }
     ],
     "answer": "A",
