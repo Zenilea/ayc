@@ -34,27 +34,27 @@
     "id": "physics-1-5.6-q02",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A pulley with rotational inertia $0.50\\,\\text{kg}\\cdot\\text{m}^2$ experiences a net torque of $2.0\\,\\text{N}\\cdot\\text{m}$ for 3.0 s from rest. What angular acceleration does it have?",
+    "stem": "A pulley with rotational inertia $0.50\\,\\text{kg}\\cdot\\text{m}^2$ starts from rest and experiences a constant net torque of $2.0\\,\\text{N}\\cdot\\text{m}$ for $3.0\\,\\text{s}$. What is its angular velocity at the end of the $3.0\\,\\text{s}$?",
     "options": [
       {
         "key": "A",
-        "text": "$4.0\\,\\text{rad/s}^2$",
-        "rationale": "Correct: $\\alpha=\\tau/I=2.0/0.50=4.0$ rad/s²."
+        "text": "$12\\,\\text{rad/s}$",
+        "rationale": "Correct: $\\alpha=\\tau/I=2.0/0.50=4.0$ $\\text{rad/s}^2$, so $\\omega=\\alpha t=(4.0)(3.0)=12$ rad/s."
       },
       {
         "key": "B",
-        "text": "$1.5\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: This multiplies torque by time rather than dividing by rotational inertia."
+        "text": "$1.5\\,\\text{rad/s}$",
+        "rationale": "Not quite: This multiplies the rotational inertia by the time, $(0.50)(3.0)=1.5$, instead of dividing the torque by the inertia."
       },
       {
         "key": "C",
-        "text": "$6.0\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: This multiplies torque by the time interval and treats angular impulse as acceleration."
+        "text": "$6.0\\,\\text{rad/s}$",
+        "rationale": "Not quite: This multiplies torque by time, $(2.0)(3.0)=6.0$, which leaves out the division by rotational inertia."
       },
       {
         "key": "D",
-        "text": "$0.25\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: This divides inertia by torque rather than using $\\tau=I\\alpha$."
+        "text": "$4.0\\,\\text{rad/s}$",
+        "rationale": "Not quite: This is the angular acceleration $\\tau/I$ in $\\text{rad/s}^2$; it must be multiplied by the 3.0 s to get angular velocity."
       }
     ],
     "answer": "A",
@@ -251,29 +251,25 @@
     "id": "physics-1-5.6-q09",
     "topicId": "5.6",
     "kind": "frq",
-    "stem": "A wheel of rotational inertia 0.80 $\\text{kg}\\cdot\\text{m}^2$ is at rest on a frictionless axle. A string wrapped around its rim (radius 0.50 m) is pulled with a constant tangential force of 16 N for 3.0 s. (a) Calculate the torque on the wheel. (b) Calculate the angular acceleration. (c) Calculate the angular velocity after 3.0 s. (d) Predict how the angular acceleration changes if the tangential force is doubled and explain using rotational dynamics.",
+    "stem": "In a lab, a student spins up a wheel of rotational inertia 0.80 $\\text{kg}\\cdot\\text{m}^2$ that is at rest on a frictionless axle. A string wrapped around its rim (radius 0.50 m) is pulled with a constant tangential force of 16 N for 3.0 s. (a) Calculate the torque on the wheel. (b) Calculate the angular acceleration. (c) Calculate the angular velocity after 3.0 s. (d) Predict how the angular acceleration and the angular velocity after 3.0 s change if the tangential force is doubled, and explain using rotational dynamics.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Calculates $\\tau=rF=(0.50)(16)=8.0$ N·m.",
         "scoringNotes": {
           "acceptable": [
-            "With the 0.50 m radius and tangent pull, $\\tau=0.50(16)=8.0$ N·m."
+            "With the 0.50 m radius and the tangent pull, $\\tau=0.50(16)=8.0$ N·m."
           ],
-          "unacceptable": [
-            "For example, I use the 1.0 m diameter and get 16 N·m."
-          ]
+          "unacceptable": ["The torque is $F/r=16/0.50=32$ N·m."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Uses $\\alpha=\\tau/I=8.0/0.80=10$ rad/s².",
         "scoringNotes": {
-          "acceptable": [
-            "The angular acceleration is $8.0/0.80=10$ rad/s²."
-          ],
+          "acceptable": ["The angular acceleration is $8.0/0.80=10$ rad/s²."],
           "unacceptable": [
-            "For example, I multiply 8.0 N·m by 0.80 kg·m²."
+            "Multiplying the torque by the inertia gives $(8.0)(0.80)=6.4$ rad/s²."
           ]
         }
       },
@@ -281,23 +277,33 @@
         "points": 1,
         "criterion": "(c) From rest, calculates $\\omega=\\alpha t=(10)(3.0)=30$ rad/s.",
         "scoringNotes": {
-          "acceptable": [
-            "Starting from rest, $\\omega=(10)(3.0)=30$ rad/s."
-          ],
+          "acceptable": ["Starting from rest, $\\omega=(10)(3.0)=30$ rad/s."],
           "unacceptable": [
-            "For example, I divide 3.0 s by 30 rad/s and get 0.10 rad/s."
+            "Dividing $\\alpha$ by the time gives $10/3.0=3.3$ rad/s."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Predicts doubled angular acceleration because net torque doubles while rotational inertia stays fixed.",
+        "criterion": "(d) Predicts that the angular acceleration doubles to 20 rad/s² because the net torque doubles while the rotational inertia stays fixed.",
         "scoringNotes": {
           "acceptable": [
-            "Twice the force gives 16 N·m and $\\alpha=16/0.80=20$ rad/s²."
+            "Twice the force gives 16 N·m, and $\\alpha=16/0.80=20$ rad/s²."
           ],
           "unacceptable": [
             "Doubling the force halves the angular acceleration to 5 rad/s²."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Predicts that the angular velocity after 3.0 s doubles to 60 rad/s because $\\omega=\\alpha t$ with the same time.",
+        "scoringNotes": {
+          "acceptable": [
+            "With $\\alpha=20$ rad/s² for 3.0 s, $\\omega=60$ rad/s, twice the original 30 rad/s."
+          ],
+          "unacceptable": [
+            "The angular velocity stays at 30 rad/s because the time is still 3.0 s."
           ]
         }
       }
@@ -315,9 +321,7 @@
         "points": 1,
         "criterion": "(a) Writes block equation $mg-T=ma$.",
         "scoringNotes": {
-          "acceptable": [
-            "Taking downward positive gives $mg-T=ma$."
-          ],
+          "acceptable": ["Taking downward positive gives $mg-T=ma$."],
           "unacceptable": [
             "For example, I write $T-mg=ma$ while taking down as positive."
           ]
@@ -327,12 +331,8 @@
         "points": 1,
         "criterion": "(a) Writes pulley equation $TR=I\\alpha$.",
         "scoringNotes": {
-          "acceptable": [
-            "String torque is $TR$, so $TR=I\\alpha$."
-          ],
-          "unacceptable": [
-            "For example, I set torque equal to $I/\\alpha$."
-          ]
+          "acceptable": ["String torque is $TR$, so $TR=I\\alpha$."],
+          "unacceptable": ["For example, I set torque equal to $I/\\alpha$."]
         }
       },
       {
@@ -342,30 +342,22 @@
           "acceptable": [
             "The rim tangential acceleration gives $a=\\alpha R$."
           ],
-          "unacceptable": [
-            "The response is: I use $a=\\alpha/R$."
-          ]
+          "unacceptable": ["The response is: I use $a=\\alpha/R$."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Uses $T=(I/R^2)a=4a$.",
         "scoringNotes": {
-          "acceptable": [
-            "Since $I/R^2=0.040/0.010=4.0$, tension is $T=4a$."
-          ],
-          "unacceptable": [
-            "For example, I use $I/R=0.40$ as the coefficient."
-          ]
+          "acceptable": ["Since $I/R^2=0.040/0.010=4.0$, tension is $T=4a$."],
+          "unacceptable": ["For example, I use $I/R=0.40$ as the coefficient."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Solves for downward acceleration $a=2.0$ m/s².",
         "scoringNotes": {
-          "acceptable": [
-            "$10=(1+4)a$, so $a=2.0$ m/s² downward."
-          ],
+          "acceptable": ["$10=(1+4)a$, so $a=2.0$ m/s² downward."],
           "unacceptable": [
             "For example, I subtract the pulley term and get 10 m/s²."
           ]
@@ -375,21 +367,15 @@
         "points": 1,
         "criterion": "(c) Calculates tension as 8.0 N.",
         "scoringNotes": {
-          "acceptable": [
-            "The response is: $T=1.0(10-2.0)=8.0$ N."
-          ],
-          "unacceptable": [
-            "Tension is 10 N while the block accelerates."
-          ]
+          "acceptable": ["The response is: $T=1.0(10-2.0)=8.0$ N."],
+          "unacceptable": ["Tension is 10 N while the block accelerates."]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Calculates angular acceleration as 20 rad/s².",
         "scoringNotes": {
-          "acceptable": [
-            "The response is: $\\alpha=a/R=2.0/0.10=20$ rad/s²."
-          ],
+          "acceptable": ["The response is: $\\alpha=a/R=2.0/0.10=20$ rad/s²."],
           "unacceptable": [
             "For example, I multiply by radius and get 0.20 rad/s²."
           ]
