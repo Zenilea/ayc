@@ -424,8 +424,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: Holding the wall height at $h=2$ for every shell makes the trapezoidal estimate of $2\\pi x(2)$ equal to $2\\pi$, overestimating the volume where the measured heights fall below 2."
+        "text": "$\\frac{751\\pi}{500}$",
+        "rationale": "Not quite: Averaging the five measured heights to $1.502$ and using that height for every shell gives $2\\pi\\times1.502\\times0.5=1.502\\pi$, above the estimate because the radius weighting in the true integral gives the tall shells near the axis the least influence."
       },
       {
         "key": "B",
@@ -434,13 +434,13 @@
       },
       {
         "key": "C",
-        "text": "$\\pi/3$",
-        "rationale": "Not quite: Using $1-x$ as the shell height gives $2\\pi\\int_0^1x(1-x)\\,dx=\\pi/3$, below the measured wall heights."
+        "text": "$\\frac{423\\pi}{400}$",
+        "rationale": "Not quite: A left-endpoint sum on $xh(x)$ drops the last subinterval, giving $2\\pi\\times0.52875=1.0575\\pi$, below the estimate because $xh(x)$ keeps rising toward $x=1$."
       },
       {
         "key": "D",
-        "text": "$3\\pi$",
-        "rationale": "Not quite: Omitting shell radius $x$ gives $2\\pi\\int_0^1(2-x)\\,dx=3\\pi$, which accumulates height without weighting distance from the axis."
+        "text": "$\\frac{1199\\pi}{400}$",
+        "rationale": "Not quite: Leaving out the shell radius $x$ turns the sum into $2\\pi$ times the trapezoid estimate of $h(x)$, $2\\pi\\times1.49875=2.9975\\pi$, which adds height without weighting distance from the axis."
       }
     ],
     "answer": "B",
