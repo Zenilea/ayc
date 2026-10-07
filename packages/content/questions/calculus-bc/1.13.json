@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$0$",
-        "rationale": "Not quite: The zero numerator at the excluded input is part of an indeterminate form; cancellation gives nearby outputs tending to 5."
+        "rationale": "Not quite: This evaluates the numerator at the excluded input, $3^2-3-6=0$, and reports it; but $0/0$ is indeterminate, and cancelling gives nearby outputs tending to 5."
       },
       {
         "key": "D",
@@ -231,13 +231,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Setting $k=9$ makes $p$ continuous at 3 because the left rule contains $x^2$, which equals 9 at $x=3$.",
-        "rationale": "Not quite: The left rule is $x^2-1$, so its limit is $9-1=8$, not 9; $k=9$ leaves a jump."
+        "text": "No value of $k$ makes $p$ continuous at 3, because the rules on the two sides of 3 are different formulas.",
+        "rationale": "Not quite: Continuity depends on the one-sided limits, not on the formulas matching; both limits are 8, so $k=8$ works."
       },
       {
         "key": "B",
-        "text": "Setting $k=6$ makes $p$ continuous at 3 because the right rule contains $2x$, which equals 6 at $x=3$.",
-        "rationale": "Not quite: The right rule is $2x+2$, so its limit is $6+2=8$, not 6; $k=6$ leaves a jump."
+        "text": "Setting $k=7.5$ makes $p$ continuous at 3 because the value should be the average of the two rules' terms $3^2=9$ and $2(3)=6$.",
+        "rationale": "Not quite: This averages 9 and 6, which drops the constants; the actual one-sided limits are 8 and 8, so $k$ must be 8."
       },
       {
         "key": "C",
