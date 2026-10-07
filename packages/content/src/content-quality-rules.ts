@@ -382,7 +382,7 @@ export function checkContentQuality(
     ...checkScoringNoteTemplateQuality(course, input.questions, input.stimuli),
     ...checkCriterionFrameQuality(course, input.questions),
     ...checkMcqStimulusTemplateQuality(course, input.questions, input.stimuli),
-    ...checkMcqFrameQuality(course, input.questions),
+    ...checkMcqFrameQuality(course, input.questions, input.stimuli),
     ...checkMcqReuseQuality(course, input.questions),
     ...checkMcqItemQuality(course, input.questions),
     ...checkMcqFormQuality(course, input.questions),

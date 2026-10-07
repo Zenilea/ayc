@@ -3,14 +3,16 @@ import { mcqs } from './mcq-shared';
 import { splitMathSegments } from './math-segments';
 import type { Question } from './schema';
 
+const MATH_MARKER = '\uE000';
+
 function isTelegraphicQuestion(stem: string): boolean {
   const prose = splitMathSegments(stem)
     .segments.map((segment) =>
-      segment.kind === 'math' ? ' MATH ' : segment.text,
+      segment.kind === 'math' ? ` ${MATH_MARKER} ` : segment.text,
     )
     .join(' ');
   const finalQuestion = closingQuestion(prose);
-  if (!finalQuestion) return false;
+  if (!finalQuestion || finalQuestion.includes(MATH_MARKER)) return false;
   const words =
     finalQuestion.replace(/[?"')\]]+$/u, '').match(/[\p{L}\p{N}]+/gu) ?? [];
   return words.length <= 4;

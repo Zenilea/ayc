@@ -1,6 +1,5 @@
 import type { ContentQualityFinding } from './content-quality-config';
 import { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
-import { checkMcqFrameQuality } from './mcq-frame-rules';
 import { contentWordTokens } from './linked-stem-quality-rules';
 import type { Question, Stimulus } from './schema';
 
@@ -208,7 +207,6 @@ export function checkMcqStimulusTemplateQuality(
   stimuli: Stimulus[],
 ): ContentQualityFinding[] {
   return [
-    ...checkMcqFrameQuality(course, questions),
     ...stimulusFrameFindings(course, stimuli),
     ...acronymFindings(course, questions, stimuli),
   ];

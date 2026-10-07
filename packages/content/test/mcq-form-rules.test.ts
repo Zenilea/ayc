@@ -20,6 +20,7 @@ const fixtures = JSON.parse(
   existing: { biology: RegressionFixture; calculus: RegressionFixture };
   negativeCases: { id: string; stem: string; options: string[] }[];
   telegraphicDecimal: { id: string; stem: string; options: string[] };
+  mathNamedStems: { id: string; stem: string; options: string[] }[];
 };
 
 function question(fixture: RegressionFixture, fixed = false): Question {
@@ -91,6 +92,18 @@ describe('MCQ form quality', () => {
         questionId: fixtures.telegraphicDecimal.id,
       }),
     ]);
+  });
+
+  it('accepts complete calculus questions that name their object with math', () => {
+    for (const fixture of fixtures.mathNamedStems) {
+      const findings = checkMcqFormQuality('calculus-bc', [
+        fixtureQuestion(fixture),
+      ]);
+      expect(
+        findings.filter((finding) => finding.rule === 'mcq-stem-form'),
+        fixture.id,
+      ).toEqual([]);
+    }
   });
 });
 
