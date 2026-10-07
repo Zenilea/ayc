@@ -7,7 +7,10 @@ function textOf(node: unknown): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join(' ');
   if (!isValidElement(node)) return '';
-  return textOf((node as ReactElement<{ children?: unknown }>).props.children);
+  const { title, children } = (
+    node as ReactElement<{ title?: unknown; children?: unknown }>
+  ).props;
+  return textOf([title, children]);
 }
 
 describe('recovery pages', () => {

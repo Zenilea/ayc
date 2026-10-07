@@ -10,7 +10,7 @@ export default defineConfig({
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
   test: {
-    include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
+    include: ['test/**/*.test.ts', 'src/**/*.test.ts', 'src/**/*.test.tsx'],
     globalSetup: ['../../packages/db/test/web-vitest-setup.ts'],
     setupFiles: ['./test/use-db-template.ts'],
     // Route tests exercise the database, which must never be the real one.
