@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The curve bends down because its negative slope means negative concavity.",
+        "text": "The solution falls and is concave down because its negative slope $y'=-1$ means negative concavity.",
         "rationale": "Not quite: A negative first derivative describes downward motion, not concavity; along the solution, $y''=1-y'=2>0$."
       },
       {
         "key": "B",
-        "text": "The curve rises because reversing $x-y$ gives slope 1.",
-        "rationale": "Not quite: The equation gives $x-y=2-3=-1$, so the curve is decreasing at the point."
+        "text": "The solution rises with zero concavity because reversing the coordinates gives $y'=3-2=1$ and $y''=0$.",
+        "rationale": "Not quite: The equation gives $y'=x-y=2-3=-1$, not $3-2=1$; then $y''=1-y'=2$."
       },
       {
         "key": "C",
-        "text": "The curve falls and bends upward because $y'=-1$ and $y''=2$.",
-        "rationale": "Correct: The slope is $2-3=-1$, and differentiating along the solution gives $y''=1-y'=2>0$."
+        "text": "The solution falls and is concave up because $y'=-1$ and $y''=1-(-1)=2$.",
+        "rationale": "Correct: At $(2,3)$, $y'=2-3=-1$ and differentiating along the solution gives $y''=1-y'=2>0$."
       },
       {
         "key": "D",
-        "text": "The solution bends down because differentiating as $y'-1$ gives $-2$.",
-        "rationale": "Not quite: Differentiating $y'=x-y$ gives $y''=1-y'$, not $y'-1$; at the point, $y''=2$."
+        "text": "The solution falls and is concave down because substituting $y=3$ into $y''=1-y$ gives $-2$.",
+        "rationale": "Not quite: Differentiating $y'=x-y$ gives $y''=1-y'$, so substitute the slope $y'=-1$, not the state $y=3$."
       }
     ],
     "answer": "C",
@@ -321,13 +321,13 @@
       },
       {
         "points": 1,
-        "criterion": "(a) Finds the equilibrium $y=1$.",
+        "criterion": "(a) Identifies the positive equilibrium as $y=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The other root of $(y-1)(y+1)=0$ is $y=1$."
+            "From $(y-1)(y+1)=0$, the positive root is $y=1$."
           ],
           "unacceptable": [
-            "From the factor $y-1=0$, moving 1 across gives $y=-1$."
+            "The roots are $y=1$ and $y=-1$, so I label $y=-1$ as the positive equilibrium."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(b) Classifies $y=-1$ as stable, with nearby rates pointing toward it.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=-1.1$, $y'=0.21>0$; at $y=-0.9$, $y'=-0.19<0$, so both directions point toward $-1$."
+            "At $y=-1.1$, $dy/dt=0.21>0$; at $y=-0.9$, $dy/dt=-0.19<0$, so both directions point toward $-1$."
           ],
           "unacceptable": [
             "At $y=-1.1$ the rate is negative and at $y=-0.9$ it is positive, so nearby states move away."
@@ -348,10 +348,10 @@
         "criterion": "(b) Classifies $y=1$ as unstable, with nearby rates pointing away from it.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=0.9$, $y'=-0.19<0$; at $y=1.1$, $y'=0.21>0$, so nearby states move away from 1."
+            "At $y=0.9$, $dy/dt=-0.19<0$; at $y=1.1$, $dy/dt=0.21>0$, so nearby states move away from 1."
           ],
           "unacceptable": [
-            "The rates on both sides point toward $y=1$, making that equilibrium stable."
+            "At $y=1$, the rate is 0, so the equilibrium is stable because its value does not change."
           ]
         }
       }
