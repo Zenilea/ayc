@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "The graph is concave up on $(-\\infty,-1)\\cup(1,\\infty)$.",
-        "rationale": "Not quite: This uses the zeros $x=\\pm1$ of $f'$ instead of the zero $x=0$ of $f''$."
+        "rationale": "Not quite: Concavity is determined by $f''(x)=6x$, so the graph is concave up for $x>0$; $x=\\pm1$ are zeros of $f'$, not $f''$."
       }
     ],
     "answer": "A",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$\\ln(1.2)$ is above the estimate $0.2$, because a negative $f''$ places the curve over its tangent line.",
-        "rationale": "Not quite: This reverses the concavity rule: a concave-down graph lies below its tangent line."
+        "rationale": "Not quite: $f''(x)=-1/x^2<0$ makes $f$ concave down, so near $x=1.2$ its graph lies below the tangent estimate $0.2$."
       },
       {
         "key": "D",
@@ -268,7 +268,9 @@
           "acceptable": [
             "Two differentiations of $x^4-4x^3$ give $12x^2-24x=12x(x-2)$."
           ],
-          "unacceptable": ["The second derivative is $f''(x)=12x^2-12x$."]
+          "unacceptable": [
+            "The second derivative is $f''(x)=12x^2-12x$."
+          ]
         }
       },
       {
@@ -314,7 +316,9 @@
           "acceptable": [
             "At both 0 and 2 the sign of $f''$ changes, which confirms a change in bending."
           ],
-          "unacceptable": ["A zero of $f''$ alone proves an inflection point."]
+          "unacceptable": [
+            "A zero of $f''$ alone proves an inflection point."
+          ]
         }
       }
     ],

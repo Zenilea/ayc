@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\pi$ square units",
-        "rationale": "Not quite: This uses only the outer radius squared and fails to subtract the inner region."
+        "rationale": "Not quite: The annular sector area is $\\frac12(2^2-1^2)(\\pi/2)=3\\pi/4$; $\\pi$ counts the outer sector without subtracting the inner one."
       }
     ],
     "answer": "B",
@@ -335,7 +335,9 @@
         "points": 1,
         "criterion": "(a) Finds the second intersection angle $5\\pi/6$.",
         "scoringNotes": {
-          "acceptable": ["The second solution in $[0,\\pi]$ is $5\\pi/6$."],
+          "acceptable": [
+            "The second solution in $[0,\\pi]$ is $5\\pi/6$."
+          ],
           "unacceptable": [
             "A student adds $\\pi$ to the first angle and reports $7\\pi/6$ for the second crossing."
           ]
@@ -348,14 +350,18 @@
           "acceptable": [
             "Between crossings, $2\\sin\\theta\\ge1$, so the sine curve is outer."
           ],
-          "unacceptable": ["The circle is outer throughout the interval."]
+          "unacceptable": [
+            "The circle is outer throughout the interval."
+          ]
         }
       },
       {
         "points": 1,
         "criterion": "(c) Uses one half the difference of squared radii in the area integrand.",
         "scoringNotes": {
-          "acceptable": ["The integrand is $\\frac12[(2\\sin\\theta)^2-1]$."],
+          "acceptable": [
+            "The integrand is $\\frac12[(2\\sin\\theta)^2-1]$."
+          ],
           "unacceptable": [
             "Using $2\\sin\\theta-1$ as the integrand omits squaring both radii."
           ]
@@ -365,8 +371,12 @@
         "points": 1,
         "criterion": "(c) Uses bounds $\\pi/6$ and $5\\pi/6$.",
         "scoringNotes": {
-          "acceptable": ["The area is integrated from $\\pi/6$ to $5\\pi/6$."],
-          "unacceptable": ["The bounds are 0 and $\\pi$."]
+          "acceptable": [
+            "The area is integrated from $\\pi/6$ to $5\\pi/6$."
+          ],
+          "unacceptable": [
+            "The bounds are 0 and $\\pi$."
+          ]
         }
       },
       {
