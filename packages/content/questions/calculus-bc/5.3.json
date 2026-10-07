@@ -67,7 +67,7 @@
     "id": "calculus-bc-5.3-q03",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "A drone’s altitude is $h(t)=t^3-6t^2+9t+4$ meters for $0<t<3$. At what time does the drone change from rising to falling?",
+    "stem": "A drone’s altitude is $h(t)=t^3-6t^2+9t+4$ meters for $0\\le t\\le4$. At what time does the drone change from rising to falling?",
     "options": [
       {
         "key": "A",
@@ -77,12 +77,12 @@
       {
         "key": "B",
         "text": "$t=3$",
-        "rationale": "Not quite: The derivative changes from negative to positive at 3, so that endpoint is a change from falling to rising."
+        "rationale": "Not quite: At $t=3$, the derivative changes from negative to positive, so the drone changes from falling to rising rather than rising to falling."
       },
       {
         "key": "C",
         "text": "$t=0$",
-        "rationale": "Not quite: At 0 the derivative is positive just to its right, and 0 is an endpoint rather than a direction change."
+        "rationale": "Not quite: At $t=0$, the derivative is positive to the right; it does not change from rising to falling there."
       },
       {
         "key": "D",
@@ -317,53 +317,57 @@
     "id": "calculus-bc-5.3-q10",
     "topicId": "5.3",
     "kind": "frq",
-    "stem": "A production response has rate $f'(x)=x(x-2)^2(x+1)$. (a) Find the input levels where production rate is zero. (b) Determine the rate’s sign on each interval they define. (c) State where output rises or falls and explain why its behavior does not change at one zero-rate input.",
+    "stem": "A production response has rate $f'(x)=x(x-2)^2(x+1)$. (a) Find the inputs where the rate is zero. (b) State where output increases and decreases. (c) Explain why the stationary input $x=2$ does not change the direction of the output.",
     "rubric": [
       {
+        "part": "a",
         "points": 1,
-        "criterion": "(a) Finds critical numbers $x=-1$, 0, and 2.",
+        "criterion": "Finds the zeros $x=-1$, 0, and 2 of $f'(x)$.",
         "scoringNotes": {
           "acceptable": [
-            "Setting each factor in $f'(x)=x(x-2)^{2}(x+1)$ equal to zero gives $-1$, 0, and 2."
+            "Setting each factor of $f'(x)=x(x-2)^2(x+1)$ equal to zero gives -1, 0, and 2."
           ],
           "unacceptable": [
-            "The squared factor at 2 is omitted from the list of inputs where the rate is zero."
+            "The zero at $x=2$ is omitted because the factor is squared."
           ]
         }
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(b) States $f'>0$ on $(-\\infty,-1)$ and $f'<0$ on $(-1,0)$.",
+        "criterion": "States output increases on $(-\\infty,-1)$ and $(0,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "Testing the intervals shows the production rate is positive before -1 and negative between -1 and 0."
+            "The derivative is positive on those two intervals, so the response increases there."
           ],
           "unacceptable": [
-            "Between -1 and 0, the negative factor $x$ is used to conclude the full product is negative."
+            "The output is said to decrease on both intervals where the derivative is positive."
           ]
         }
       },
       {
+        "part": "b",
         "points": 1,
-        "criterion": "(b) States $f'>0$ on $(0,2)$ and $(2,\\infty)$, with no sign change at 2.",
+        "criterion": "States output decreases on $(-1,0)$.",
         "scoringNotes": {
           "acceptable": [
-            "The squared factor stays nonnegative, so the derivative is positive on both sides of 2 and does not switch sign there."
+            "The derivative is negative between -1 and 0, so output decreases there."
           ],
           "unacceptable": [
-            "The squared factor is treated as changing sign at 2, so the rate is said to switch there."
+            "The response increases on $(-1,0)$ because the derivative is negative."
           ]
         }
       },
       {
+        "part": "c",
         "points": 1,
-        "criterion": "(c) States the rising and falling intervals and explains that $(x-2)^2$ touches zero without changing sign.",
+        "criterion": "Explains that $(x-2)^2$ is positive on both sides of 2, so the derivative has no sign change there.",
         "scoringNotes": {
           "acceptable": [
-            "Output rises where its rate is positive and falls where it is negative; the squared factor leaves the sign unchanged at 2."
+            "The squared factor remains positive on either side of 2, leaving the derivative positive on both sides and the direction unchanged."
           ],
           "unacceptable": [
-            "The output is said to start falling after 2 only because its rate equals zero at that input."
+            "The rate changes sign at 2 because the squared factor has a zero there."
           ]
         }
       }

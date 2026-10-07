@@ -35,22 +35,22 @@
     "id": "calculus-bc-5.11-q02",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A position model gives readings 5.01 m at 2.9 s, 5.00 m at 3.0 s, and 5.02 m at 3.1 s. What feature is suggested by these data?",
+    "stem": "A position model gives readings 5.02 m at 2.9 s, 5.00 m at 3.0 s, and 5.01 m at 3.1 s. Which feature is suggested by these data?",
     "options": [
       {
         "key": "A",
         "text": "The plotted function has a local low around the middle time.",
-        "rationale": "Correct: The measured values fall from 5.01 to 5.00 m and then rise to 5.02 m."
+        "rationale": "Correct: The measured position falls from 5.02 to 5.00 m and then rises to 5.01 m, suggesting a local low near the middle time."
       },
       {
         "key": "B",
-        "text": "The distance has a positive instantaneous rate at 3.0 s.",
-        "rationale": "Not quite: The rise from 3.0 to 3.1 s is an average change and does not establish the instantaneous rate at 3.0."
+        "text": "The position has a positive instantaneous rate at 3.0 s.",
+        "rationale": "Not quite: The centered difference is $(5.01-5.02)/0.2=-0.05$ m/s, so the nearby data do not support a positive rate."
       },
       {
         "key": "C",
         "text": "The rate of change reaches a local low near 3.0 s.",
-        "rationale": "Not quite: The three measurements describe distance values, not the neighboring values of the rate."
+        "rationale": "Not quite: Position readings do not give neighboring rate values, which would be needed to identify a local low in the rate."
       },
       {
         "key": "D",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-5.11-q06",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A rectangular garden uses 48 m of fencing for its perimeter. What dimensions maximize its area, and what is that area?",
+    "stem": "A rectangular garden has perimeter 48 m. If one side has length $x$ meters, its area is $A(x)=x(24-x)$. Which dimensions maximize the area, and what is that area?",
     "options": [
       {
         "key": "A",
-        "text": "12 m by 12 m; area 144 m²",
-        "rationale": "Correct: The fixed perimeter gives side length $48/4=12$ m, and the area is $12\\cdot12=144$ m$^{2}$."
+        "text": "12 m by 12 m; area $144\\,\\mathrm{m}^{2}$",
+        "rationale": "Correct: The area derivative is $A'(x)=24-2x$, so the maximum occurs at $x=12$; then $A=12(12)=144$ m$^2$."
       },
       {
         "key": "B",
-        "text": "10 m by 14 m; area 140 m²",
-        "rationale": "Not quite: The dimensions use the full perimeter, but their area is $10(14)=140$ m$^2$, less than the square’s $144$ m$^2$."
+        "text": "10 m by 14 m; area $140\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(10)=10(14)=140$ m$^2$, below the maximum at the vertex $x=12$."
       },
       {
         "key": "C",
-        "text": "8 m by 16 m; area 128 m²",
-        "rationale": "Not quite: It uses the 48 m perimeter, but its area is below the 144 m$^{2}$ area of the 12 m square."
+        "text": "8 m by 16 m; area $128\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(8)=8(16)=128$ m$^2$, below $A(12)=144$ m$^2$."
       },
       {
         "key": "D",
-        "text": "20 m by 4 m; area 80 m²",
-        "rationale": "Not quite: It also uses 48 m of fencing, but $20\\cdot4=80$ m$^{2}$, less than the square’s area."
+        "text": "20 m by 4 m; area $80\\,\\mathrm{m}^{2}$",
+        "rationale": "Not quite: These dimensions satisfy the perimeter, but $A(20)=20(4)=80$ m$^2$, below $A(12)=144$ m$^2$."
       }
     ],
     "answer": "A",

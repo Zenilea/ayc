@@ -354,7 +354,7 @@
             "The second derivative $2x-1$ is negative below one-half and positive above it."
           ],
           "unacceptable": [
-            "Positive first derivative means the curve is concave up on both sides of one-half."
+            "The response is concave up for $x<1/2$ because the rate is negative there."
           ]
         }
       },
@@ -364,10 +364,10 @@
         "criterion": "Identifies a local maximum at $x=-1$ and a local minimum at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At minus one the graph turns downward, while at two it turns upward."
+            "The rate changes from positive to negative at -1, giving a local maximum; it changes from negative to positive at 2, giving a local minimum."
           ],
           "unacceptable": [
-            "The response turns from rising to falling at $-1$, giving a local minimum."
+            "The rate changes from positive to negative at -1, and the response is labeled a local minimum there."
           ]
         }
       },
@@ -392,27 +392,27 @@
     "id": "calculus-bc-5.9-q12",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "The crop-sensor stimulus gives two measurements at each of inputs 0.9, 1.0, and 1.1. Using $h=0.1$, what centered second-difference estimate, to four decimal places, approximates $f''(1.0)$?",
+    "stem": "The crop-sensor stimulus gives replicate readings at inputs 0.9, 1.0, and 1.1. Use the replicate means to estimate the average rate on each adjacent interval. Which conclusion about the sensor response near input 1.0 is supported?",
     "options": [
       {
         "key": "A",
-        "text": "$2.1500$",
-        "rationale": "Not quite: This reverses the negative sign in the centered second difference."
+        "text": "The response bends upward; its secant slopes are $-0.130$ before 1.0 and $0.085$ after 1.0.",
+        "rationale": "Not quite: The subtraction order is reversed in both intervals; the actual slopes are 0.130 and -0.085, which are decreasing."
       },
       {
         "key": "B",
-        "text": "$-1.0750$",
-        "rationale": "Not quite: Dividing the second difference by $2h^{2}$ instead of $h^{2}$ halves the estimate."
+        "text": "The response bends upward; the mean changes are $0.013$ and $-0.0085$.",
+        "rationale": "Not quite: These are the changes in the measured means before dividing by the input width; the adjacent rates are 0.130 and -0.085, which decrease."
       },
       {
         "key": "C",
-        "text": "$-0.0215$",
-        "rationale": "Not quite: This is the numerator of the centered difference before division by $h^{2}=0.01$."
+        "text": "The response is concave up; the adjacent rates are $0.130$ and $-0.085$.",
+        "rationale": "Not quite: These rates are computed correctly, but because the right rate is smaller, the response is concave down, not up."
       },
       {
         "key": "D",
-        "text": "$-2.1500$",
-        "rationale": "Correct: The replicate means are $5.987$ at 0.9, $6.000$ at 1.0, and $5.9915$ at 1.1; $(5.987-2(6.000)+5.9915)/(0.1)^2=-2.1500$ NRU per input squared."
+        "text": "The response is concave down; the adjacent rates are $0.130$ and $-0.085$.",
+        "rationale": "Correct: The means are 5.987, 6.000, and 5.9915; the adjacent rates are $(6.000-5.987)/0.1=0.130$ and $(5.9915-6.000)/0.1=-0.085$. The slope decreases, supporting concave down."
       }
     ],
     "answer": "D",
@@ -425,27 +425,27 @@
     "id": "calculus-bc-5.9-q13",
     "topicId": "5.9",
     "kind": "mcq",
-    "stem": "The reaction-profile stimulus gives replicate concentrations at inputs 0.8, 0.9, and 1.0. Using $h=0.1$, what centered second-difference estimate, to three decimal places, approximates $f''(0.9)$?",
+    "stem": "The reaction-profile stimulus gives replicate concentrations at inputs 0.8, 0.9, and 1.0. Use the replicate means to estimate the average rate on each adjacent interval. Which conclusion about the concentration near input 0.9 is supported?",
     "options": [
       {
         "key": "A",
-        "text": "$2.500$",
-        "rationale": "Not quite: This reports the center concentration, not the second-derivative estimate."
+        "text": "On a concentration-versus-input graph, the curve bends upward as adjacent slopes change from $-0.130$ to $0.110$.",
+        "rationale": "Not quite: Reversing subtraction on both intervals changes the signs; the correctly ordered slopes are 0.130 and -0.110."
       },
       {
         "key": "B",
-        "text": "$-4.800$",
-        "rationale": "Not quite: Dividing the centered numerator $-0.024$ by $h^2/2=0.005$ doubles its magnitude, giving $-4.800$."
+        "text": "The concentration curve bends upward as its mean changes are $0.013$ and $-0.011$.",
+        "rationale": "Not quite: These are changes in the measured means before dividing by the input width; the adjacent slopes are 0.130 and -0.110, which decrease."
       },
       {
         "key": "C",
-        "text": "$-0.024$",
-        "rationale": "Not quite: This is the centered numerator before division by $h^2=0.01$."
+        "text": "On a concentration-versus-input graph, the curve bends upward as adjacent slopes change from $0.130$ to $-0.110$.",
+        "rationale": "Not quite: The slopes are calculated correctly, but their decrease indicates downward rather than upward concavity."
       },
       {
         "key": "D",
-        "text": "$-2.400$",
-        "rationale": "Correct: The means are 2.487 at 0.8, 2.500 at 0.9, and 2.489 at 1.0, so $(2.487-2(2.500)+2.489)/(0.1)^2=-2.400$ mmol/L per input squared."
+        "text": "On a concentration-versus-input graph, the curve bends downward as adjacent slopes change from $0.130$ to $-0.110$.",
+        "rationale": "Correct: The means 2.487, 2.500, and 2.489 give adjacent slopes 0.130 and -0.110 concentration units per input unit. The decreasing slope supports downward concavity."
       }
     ],
     "answer": "D",
