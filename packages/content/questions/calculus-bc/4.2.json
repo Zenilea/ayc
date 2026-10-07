@@ -367,22 +367,22 @@
     "options": [
       {
         "key": "A",
-        "text": "0.980",
-        "rationale": "Not quite: This reverses the position subtraction and reports motion in the wrong direction."
+        "text": "$0.980$ m/s",
+        "rationale": "Not quite: The later position minus the earlier position is negative, so swapping them gives the wrong velocity sign."
       },
       {
         "key": "B",
-        "text": "-0.780",
+        "text": "$-0.780$ m/s",
         "rationale": "Not quite: The forward difference is $(4.961-5.000)/0.05=-0.780$ m/s, using only the interval to the right of 0.9."
       },
       {
         "key": "C",
-        "text": "-0.980",
+        "text": "$-0.980$ m/s",
         "rationale": "Correct: The centered quotient (4.961-5.059)/0.1 gives -0.980 meters per second."
       },
       {
         "key": "D",
-        "text": "-1.180",
+        "text": "$-1.180$ m/s",
         "rationale": "Not quite: The backward difference is $(5.000-5.059)/0.05=-1.180$ m/s, using only the interval to the left of 0.9."
       }
     ],
@@ -433,22 +433,22 @@
     "options": [
       {
         "key": "A",
-        "text": "1.234 meters",
-        "rationale": "Not quite: This integrates speed $|v(t)|$ to find total distance, giving $1.234$ meters."
+        "text": "$1.234$ meters",
+        "rationale": "Not quite: The calculation integrates speed $|v(t)|$ to find total distance, giving $1.234$ meters."
       },
       {
         "key": "B",
-        "text": "0.458 meters",
+        "text": "$0.458$ meters",
         "rationale": "Not quite: Integrating only $\\sin(t^2)$ gives this positive value; the constant velocity $-0.3$ contributes an additional $-0.72$ m over 2.4 seconds."
       },
       {
         "key": "C",
-        "text": "-0.262 meters",
+        "text": "$-0.262$ meters",
         "rationale": "Correct: Numerical integration of $v(t)=\\sin(t^2)-0.3$ on $[0,2.4]$ gives $-0.262$ meters."
       },
       {
         "key": "D",
-        "text": "-0.126 meters",
+        "text": "$-0.126$ meters",
         "rationale": "Not quite: Integrating through t=3 uses the full stimulus interval; ending at the requested t=2.4 gives net displacement -0.262 m."
       }
     ],
@@ -494,26 +494,26 @@
     "id": "calculus-bc-4.2-q16",
     "topicId": "4.2",
     "kind": "mcq",
-    "stem": "A drone altitude is $h(t)=12+0.4e^{-t}\\sin(2t)$ meters. What is its estimated vertical velocity at $t=1.1$?",
+    "stem": "A drone altitude is modeled by $h(t)=12+0.4e^{-t}\\sin(2t)$ meters. What is its instantaneous vertical velocity at $t=1.1$ seconds?",
     "options": [
       {
         "key": "A",
-        "text": "-0.157",
-        "rationale": "Not quite: This drops the product-rule contribution from differentiating $e^{-t}$; the remaining term $0.8e^{-t}\\cos(2t)$ is about $-0.157$."
+        "text": "$-0.157$ m/s",
+        "rationale": "Not quite: The calculation drops the product-rule contribution from differentiating $e^{-t}$; the remaining term $0.8e^{-t}\\cos(2t)$ is about $-0.157$."
       },
       {
         "key": "B",
-        "text": "0.264",
+        "text": "$0.264$ m/s",
         "rationale": "Not quite: Negating the drone altitude slope at $t=1.1$ gives $0.264$."
       },
       {
         "key": "C",
-        "text": "-0.186",
+        "text": "$-0.186$ m/s",
         "rationale": "Not quite: Omitting the inner factor $2$ from differentiating $\\sin(2t)$ gives $-0.186$."
       },
       {
         "key": "D",
-        "text": "-0.264",
+        "text": "$-0.264$ m/s",
         "rationale": "Correct: $h'(t)=0.4e^{-t}(2\\cos(2t)-\\sin(2t))$, so at $1.1$ the velocity is about $-0.264$ m/s."
       }
     ],

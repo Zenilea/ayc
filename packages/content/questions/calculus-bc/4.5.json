@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$4\\pi$ cm$^3$/s",
-        "rationale": "Not quite: This loses a factor of 2 when evaluating $r^2=4$ and multiplying by 0.5."
+        "rationale": "Not quite: The calculation uses $r$ rather than $r^2$ in $4\\pi r^2(dr/dt)$, giving $4\\pi(2)(0.5)=4\\pi$."
       },
       {
         "key": "C",
@@ -199,22 +199,22 @@
     "options": [
       {
         "key": "A",
-        "text": "An instantaneous rate of $4\\pi$ cm$^3$/min.",
+        "text": "$4\\pi$ cm$^3$/min",
         "rationale": "Not quite: $dV/dh=\\pi h^{2}/4=4\\pi$ at $h=4$; this omits the factor $dh/dt=3$."
       },
       {
         "key": "B",
-        "text": "An instantaneous rate of $48\\pi$ cm$^3$/min.",
+        "text": "$48\\pi$ cm$^3$/min",
         "rationale": "Not quite: Using $r=h$ instead of $r=h/2$ gives $V=\\pi h^{3}/3$ and rate $\\pi h^{2}(3)=48\\pi$ at $h=4$."
       },
       {
         "key": "C",
-        "text": "An instantaneous rate of $16\\pi$ cm$^3$/min.",
-        "rationale": "Not quite: At $h=4$, $dV/dh=\\pi h^2/4=4\\pi$; multiplying by $dh/dt=3$ gives $dV/dt=12\\pi$ cm$^3$/min."
+        "text": "$24\\pi$ cm$^3$/min",
+        "rationale": "Not quite: The calculation doubles the given rate $dh/dt=3$ to 6 cm/min, so the resulting rate is twice the correct $12\\pi$."
       },
       {
         "key": "D",
-        "text": "An instantaneous rate of $12\\pi$ cm$^3$/min.",
+        "text": "$12\\pi$ cm$^3$/min",
         "rationale": "Correct: $V=\\pi h^{3}/12$, so $dV/dt=(\\pi h^{2}/4)(3)=12\\pi$ cm$^{3}$/min at $h=4$."
       }
     ],
@@ -524,18 +524,18 @@
       },
       {
         "key": "B",
-        "text": "$2.000$ min",
-        "rationale": "Not quite: This selects the right endpoint without comparing the interior minimum of $V'$."
+        "text": "$1.908$ min",
+        "rationale": "Not quite: The other stationary input for $V'$ is near 1.908, where the volume rate has a local maximum rather than its minimum."
       },
       {
         "key": "C",
         "text": "$0.260$ min",
-        "rationale": "Correct: Minimizing $V'(t)=4\\pi r(t)^2r'(t)$ on the interval gives $t\\approx0.260$ minute."
+        "rationale": "Correct: A calculator minimizes $V'(t)=4\\pi[r(t)]^2r'(t)$ on $[0,2]$; the minimum occurs at about $t=0.260$ min, where $V'\\approx-4.575$ m$^3$/min."
       },
       {
         "key": "D",
         "text": "$0.000$ min",
-        "rationale": "Not quite: This selects the left endpoint without comparing the interior minimum of $V'$."
+        "rationale": "Not quite: The calculation selects the left endpoint without comparing the interior minimum of $V'$."
       }
     ],
     "answer": "C",

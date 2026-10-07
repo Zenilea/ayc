@@ -45,17 +45,17 @@
       {
         "key": "B",
         "text": "$5$ thousand bacteria",
-        "rationale": "Not quite: This reports the hourly rate as the change over 0.4 hour."
+        "rationale": "Not quite: The calculation reports the hourly rate as the change over 0.4 hour."
       },
       {
         "key": "C",
         "text": "$12.5$ thousand bacteria",
-        "rationale": "Not quite: This divides the rate by 0.4 instead of multiplying by the time change."
+        "rationale": "Not quite: The calculation divides the rate by 0.4 instead of multiplying by the time change."
       },
       {
         "key": "D",
         "text": "$2$ bacteria per hour",
-        "rationale": "Not quite: This omits the model’s scale of thousands of bacteria."
+        "rationale": "Not quite: The calculation multiplies the numerical rate by the time interval to get 2 but keeps the rate units, instead of converting thousand people per hour into a population change measured in thousand people."
       }
     ],
     "answer": "A",
@@ -259,29 +259,41 @@
     "id": "calculus-bc-4.3-q09",
     "topicId": "4.3",
     "kind": "frq",
-    "stem": "A city models the number of residents served by a program as $N(t)$ thousand people, where t is measured in years. Given $N'(5)=2.4$, (a) interpret this derivative with units, and (b) estimate the increase over the next 0.5 year if the rate stays near this value.",
+    "stem": "A city program serves $18$ thousand residents at year 5, and its model gives $N'(5)=2.4$ thousand residents per year. A planner uses a local linear estimate for the next year. (a) Explain what the derivative says about the program at year 5. (b) Estimate the number of residents served at year 5.5 and state how the estimate could inform the planner’s staffing decision.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) States the number served is increasing at 2.4 thousand people per year at year 5.",
+        "criterion": "Interprets $N'(5)=2.4$ as the served population increasing by about 2.4 thousand residents per year at year 5.",
         "scoringNotes": {
           "acceptable": [
-            "At year 5, the served population is growing by about 2.4 thousand people each year."
+            "At year 5 the program is adding residents at about 2.4 thousand per year."
           ],
           "unacceptable": [
-            "At year 5, the model gives a total served population of 2.4 thousand people."
+            "The program serves 2.4 thousand residents total at year 5."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Estimates an increase of $2.4(0.5)=1.2$ thousand people.",
+        "criterion": "Estimates $N(5.5)$ as $18+2.4(0.5)=19.2$ thousand residents.",
         "scoringNotes": {
           "acceptable": [
-            "Over half a year, the linear estimate is $2.4(0.5)=1.2$ thousand people."
+            "Half a year adds about $2.4(0.5)=1.2$ thousand, so the estimate is 19.2 thousand."
           ],
           "unacceptable": [
-            "The population gains 2.4 thousand people in each half-year."
+            "The estimate is $18+2.4=20.4$ thousand after half a year."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Connects the estimate to staffing by stating that capacity for about 19.2 thousand residents should be planned near year 5.5.",
+        "scoringNotes": {
+          "acceptable": [
+            "A staffing plan for about 19,200 residents at year 5.5 follows from the estimate."
+          ],
+          "unacceptable": [
+            "The derivative is 2.4, so no staffing change is needed."
           ]
         }
       }
