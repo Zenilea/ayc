@@ -65,27 +65,27 @@
     "id": "physics-1-5.6-q03",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "The same net torque is applied to two wheels, one with a large rotational inertia and one with a small rotational inertia. Which has the greater angular acceleration?",
+    "stem": "Two flywheels have rotational inertias of $2.0\\,\\text{kg}\\cdot\\text{m}^2$ and $0.50\\,\\text{kg}\\cdot\\text{m}^2$. A motor applies the same net torque of $3.0\\,\\text{N}\\cdot\\text{m}$ to each. Which flywheel has the greater angular acceleration?",
     "options": [
       {
         "key": "A",
-        "text": "The wheel with the larger rotational inertia.",
-        "rationale": "Not quite: Larger $I$ resists changes in rotation more."
+        "text": "The flywheel with $2.0\\,\\text{kg}\\cdot\\text{m}^2$ inertia.",
+        "rationale": "Not quite: At equal torque, the larger inertia produces smaller angular acceleration, $3.0/2.0=1.5\\,\\text{rad/s}^2$."
       },
       {
         "key": "B",
-        "text": "The wheel with the smaller rotational inertia.",
-        "rationale": "Correct: From angular acceleration = torque divided by rotational inertia, the wheel with smaller inertia has greater angular acceleration under the same torque."
+        "text": "The flywheel with $0.50\\,\\text{kg}\\cdot\\text{m}^2$ inertia.",
+        "rationale": "Correct: The smaller inertia gives $\\alpha=3.0/0.50=6.0\\,\\text{rad/s}^2$, greater than for the other flywheel."
       },
       {
         "key": "C",
-        "text": "Both have the same acceleration because they experience the same torque.",
-        "rationale": "Not quite: Equal torque gives greater angular acceleration to the wheel with smaller rotational inertia."
+        "text": "Both flywheels have the same angular acceleration.",
+        "rationale": "Not quite: Equal torque does not give equal acceleration when the inertias differ."
       },
       {
         "key": "D",
-        "text": "Both have the same angular acceleration.",
-        "rationale": "Not quite: The larger-inertia wheel accelerates less, since angular acceleration is inversely proportional to rotational inertia."
+        "text": "Neither flywheel has angular acceleration.",
+        "rationale": "Not quite: A nonzero net torque produces angular acceleration for either flywheel."
       }
     ],
     "answer": "B",
@@ -225,12 +225,12 @@
       {
         "key": "A",
         "text": "0.25 s",
-        "rationale": "Not quite: Dividing the deceleration by the starting angular speed gives inverse seconds squared, not the stopping time."
+        "rationale": "Not quite: Computing  $\\alpha/\\omega_0=10/40=0.25\\,\\text{s}^{-1}$, an inverse-time rate, rather than the stopping time $\\omega_0/\\alpha$."
       },
       {
         "key": "B",
         "text": "8.0 s",
-        "rationale": "Not quite: This would result from a friction torque of 2.5 N·m, not 5.0 N·m."
+        "rationale": "Not quite: A mistaken calculation result from a friction torque of 2.5 N·m, not 5.0 N·m."
       },
       {
         "key": "C",
@@ -428,28 +428,28 @@
     "id": "physics-1-5.6-q11",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A rotary platform has measured net torque $3.0\\,\\text{N}\\cdot\\text{m}$ and rotational inertia $1.5\\,\\text{kg}\\cdot\\text{m}^2$. What angular acceleration follows from these measurements?",
+    "stem": "A rotary platform initially has net torque $3.0\\,\\text{N}\\cdot\\text{m}$ and rotational inertia $1.5\\,\\text{kg}\\cdot\\text{m}^2$. During a second trial, the motor doubles its torque while added masses double the platform’s rotational inertia. What is its angular acceleration in the second trial?",
     "stimulusId": "physics-1-s07",
     "options": [
       {
         "key": "A",
         "text": "0.50 rad/s$^2$",
-        "rationale": "Not quite: This reverses the ratio, using $I/\\tau=1.5/3.0=0.50$ rather than $\\tau/I$."
+        "rationale": "Not quite: Reversing  the ratio, using $I/\\tau=1.5/3.0=0.50$ rather than $\\tau/I$."
       },
       {
         "key": "B",
-        "text": "2.0 rad/s$^2$",
-        "rationale": "Correct: The net torque divided by rotational inertia is 2.0 rad/s$^2$."
+        "text": "$2.0\\,\\text{rad/s}^2$",
+        "rationale": "Correct: Doubling both quantities leaves their ratio unchanged: $\\alpha=(6.0)/(3.0)=2.0\\,\\text{rad/s}^2$."
       },
       {
         "key": "C",
         "text": "4.5 rad/s$^2$",
-        "rationale": "Not quite: This multiplies torque by inertia."
+        "rationale": "Not quite: Multiplying the original torque and inertia, $(3.0)(1.5)=4.5$, uses the wrong operation and the first trial’s values; angular acceleration is the second-trial torque divided by its inertia."
       },
       {
         "key": "D",
-        "text": "6.0 rad/s$^2$",
-        "rationale": "Not quite: This doubles the torque value but does not divide by the rotational inertia."
+        "text": "$4.0\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: Doubling torque while leaving the original $1.5\\,\\text{kg}\\cdot\\text{m}^2$ inertia fixed would give $6.0/1.5=4.0\\,\\text{rad/s}^2$."
       }
     ],
     "answer": "B",
@@ -460,7 +460,7 @@
     "id": "physics-1-5.6-q12",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A platform starts from rest with constant angular acceleration $2.0\\,\\text{rad/s}^2$. What angular speed does it reach after 3.0 s?",
+    "stem": "A motor starts a platform from rest and maintains angular acceleration $2.0\\,\\text{rad/s}^2$ for $3.0\\,\\text{s}$. What angular speed does the platform reach?",
     "stimulusId": "physics-1-s07",
     "options": [
       {
@@ -470,8 +470,8 @@
       },
       {
         "key": "B",
-        "text": "4.5 rad/s",
-        "rationale": "Not quite: This uses 2.25 s instead of the stated 3.0 s."
+        "text": "$3.0\\,\\text{rad/s}$",
+        "rationale": "Not quite: The expression the average angular speed during the interval, halfway between 0 and the final speed, rather than the final speed."
       },
       {
         "key": "C",
@@ -480,8 +480,8 @@
       },
       {
         "key": "D",
-        "text": "9.0 rad/s",
-        "rationale": "Not quite: This multiplies torque by time and ignores rotational inertia."
+        "text": "$9.0\\,\\text{rad/s}$",
+        "rationale": "Not quite: The $9.0$ value is the angular displacement from $\\frac12\\alpha t^2$, not the final angular speed."
       }
     ],
     "answer": "A",
@@ -492,28 +492,28 @@
     "id": "physics-1-5.6-q13",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "The stimulus indicates constant angular acceleration. What angular displacement accumulates from the start through the first three seconds?",
+    "stem": "A motor applies the constant torque measured in the platform trial while a sensor records angular speed from rest. How much angular displacement does the platform accumulate during the first $3.0$ s?",
     "stimulusId": "physics-1-s07",
     "options": [
       {
         "key": "A",
-        "text": "3.0 rad",
-        "rationale": "Not quite: This divides the final angular speed by two instead of using the full triangular area under the angular-speed graph."
+        "text": "The platform rotates through $3.0\\,\\text{rad}$.",
+        "rationale": "Not quite: Using $\\theta=\\frac12\\alpha t$ omits one factor of time; angular displacement from rest depends on $t^2$."
       },
       {
         "key": "B",
-        "text": "6.0 rad",
-        "rationale": "Not quite: This finds the final angular speed $\\alpha t=6.0\\,\\text{rad/s}$ and reports it as angular displacement."
+        "text": "The platform rotates through $6.0\\,\\text{rad}$.",
+        "rationale": "Not quite: $6.0\\,\\text{rad/s}$ is the final angular speed, not the angular displacement."
       },
       {
         "key": "C",
-        "text": "9.0 rad",
-        "rationale": "Correct: The angular-speed graph is a triangle, so $\\theta=\\frac12(3.0)(6.0)=9.0\\,\\text{rad}$."
+        "text": "The platform rotates through $9.0\\,\\text{rad}$.",
+        "rationale": "Correct: Starting from rest, $\\theta=\\frac12\\alpha t^2=\\frac12(2.0)(3.0)^2=9.0\\,\\text{rad}$."
       },
       {
         "key": "D",
-        "text": "18 rad",
-        "rationale": "Not quite: This treats angular speed as constant at its final value."
+        "text": "The platform rotates through $18\\,\\text{rad}$.",
+        "rationale": "Not quite: Multiplying the final angular speed $6.0\\,\\text{rad/s}$ by the full $3.0$ s assumes that speed was constant from the start."
       }
     ],
     "answer": "C",
