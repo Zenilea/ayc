@@ -39,13 +39,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The left and right slopes are both 2, so the derivative at 1 is 2.",
-        "rationale": "Not quite: The left branch has slope 2, but the right branch has slope 1."
+        "text": "The one-sided slopes are 2 and 1, so $g$ is differentiable at 1 because $g$ is continuous there.",
+        "rationale": "Not quite: $g$ is continuous at 1 since both branches equal 5, but continuity does not make the unequal slopes 2 and 1 agree."
       },
       {
         "key": "B",
-        "text": "The left and right slopes are both 1, so the derivative at 1 is 1.",
-        "rationale": "Not quite: The right branch has slope 1, but the left branch has slope 2."
+        "text": "The one-sided slopes are 3 and 4, so the derivative at 1 does not exist.",
+        "rationale": "Not quite: The constants 3 and 4 are not slopes; the left branch has slope 2 and the right branch has slope 1."
       },
       {
         "key": "C",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "The left quotient tends to $0$ and the right quotient tends to $1$, so $f'(0)$ does not exist.",
-        "rationale": "Not quite: For $h<0$, $|h|/h=-1$ and $h^2/h\\too0$, so the left quotient tends to $-1$, not 0."
+        "rationale": "Not quite: For $h<0$, $|h|/h=-1$ and $h^2/h\\to0$, so the left quotient tends to $-1$, not 0."
       },
       {
         "key": "B",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "The left quotient tends to $-1$ and the right quotient tends to $-1$, so $f'(0)=-1$.",
-        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\too0$, so the right quotient tends to 1."
+        "rationale": "Not quite: For $h>0$, $|h|/h=1$ and $h^2/h\\to0$, so the right quotient tends to 1."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-2.4-q07",
     "topicId": "2.4",
     "kind": "mcq",
-    "stem": "A technician models a sensor cusp by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about the instantaneous rate at the cusp?",
+    "stem": "A technician models a sensor reading by $f(x)=|x-2|$ near input 2. What do the one-sided difference quotients imply about the instantaneous rate at the corner of the graph?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative at 2 does not exist because the left and right slopes differ.",
+        "text": "The derivative at 2 does not exist because the left and right slopes are $-1$ and 1.",
         "rationale": "Correct: The left and right difference quotients are $-1$ and 1, so there is no single derivative at input 2."
       },
       {
         "key": "B",
-        "text": "The derivative exists and equals 0 because the graph has a minimum.",
-        "rationale": "Not quite: A local minimum does not ensure differentiability; the side slopes here differ."
+        "text": "The derivative at 2 is 0 because the graph has a minimum there.",
+        "rationale": "Not quite: A local minimum guarantees a zero derivative only where the derivative exists; here the side slopes differ."
       },
       {
         "key": "C",
-        "text": "The derivative exists and equals 1 because the right-hand branch has slope 1.",
+        "text": "The derivative at 2 is 1 because the right-hand branch has slope 1.",
         "rationale": "Not quite: The right-side slope alone is 1, but the left-side slope is $-1$."
       },
       {
         "key": "D",
-        "text": "The derivative exists and equals $-1$ because the left-hand branch has slope $-1$.",
-        "rationale": "Not quite: The left-side slope alone is $-1$, but the right-side slope is 1."
+        "text": "The derivative at 2 does not exist because $f$ is not continuous there.",
+        "rationale": "Not quite: $f$ is continuous at 2, since $f(2)=0$ and $|x-2|\\to0$; the derivative fails to exist because the side slopes differ."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "At the join, $|{-1}+1|+2=2$, and nearby values approach 2 as well."
           ],
           "unacceptable": [
-            "The nearby function values approach 2, so the corner itself has derivative 0."
+            "Substituting gives $f(-1)=|{-1}+1|=0$ and nearby values approach 0, so $f$ is continuous with value 0."
           ]
         }
       },

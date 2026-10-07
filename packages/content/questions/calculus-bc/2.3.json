@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab records $20$, $24$, and $26$ units at inputs 2, 3, and 4. What is the average rate over inputs 2 to 4, and how do the two unit-interval changes produce it?",
+    "stem": "A lab records $20$, $24$, and $26$ units at inputs 2, 3, and 4. Which statement gives the average rate of change from input 2 to input 4?",
     "options": [
       {
         "key": "A",
-        "text": "The interval changes are 4 and 2, giving an overall rate of 3 units per input unit.",
-        "rationale": "Correct: The total change is $26-20=6$ over 2 input units, so the overall rate is 3; the equal-width interval rates 4 and 2 average to 3."
+        "text": "The rate is 3 units per input unit, because the total change of 6 is divided by the width of 2.",
+        "rationale": "Correct: The total change is $26-20=6$ over 2 input units, so the average rate is 3."
       },
       {
         "key": "B",
-        "text": "The interval changes are 4 and 2, giving an overall rate of 6 units per input unit.",
-        "rationale": "Not quite: Six is the total output change, but dividing by the 2-unit input change gives an average rate of 3."
+        "text": "The rate is 6 units per input unit, because the total change of 6 measures the rate.",
+        "rationale": "Not quite: Six is the total output change; dividing by the 2-unit input change gives an average rate of 3."
       },
       {
         "key": "C",
-        "text": "The interval changes are 3 and 3, giving an overall rate of 3 units per input unit.",
-        "rationale": "Not quite: The recorded changes are $24-20=4$ and $26-24=2$, not 3 and 3."
+        "text": "The rate is 2 units per input unit, because the later change of 2 measures the whole interval.",
+        "rationale": "Not quite: The later change $26-24=2$ covers only inputs 3 to 4; the full interval gives $(26-20)/2=3$."
       },
       {
         "key": "D",
-        "text": "The interval changes are 4 and 2, giving an overall rate of 2 units per input unit.",
-        "rationale": "Not quite: This reports only the later one-unit rate; over the full two-unit interval the average is $(26-20)/2=3$."
+        "text": "The rate is 4 units per input unit, because the earlier change of 4 measures the whole interval.",
+        "rationale": "Not quite: The earlier change $24-20=4$ covers only inputs 2 to 3; the full interval gives $(26-20)/2=3$."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-2.3-q06",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. What forward-difference estimate does it give for $g'(1)$?",
+    "stem": "At input $x=1$, a data table lists $g(0.9)=3.8$, $g(1)=4.1$, and $g(1.1)=4.5$. Which value is the forward-difference estimate of $g'(1)$?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: Forward difference uses $(g(1.1)-g(1))/(1.1-1)=(4.5-4.1)/0.1=4$."
+        "text": "$4$",
+        "rationale": "Correct: The forward difference uses $(g(1.1)-g(1))/(1.1-1)=(4.5-4.1)/0.1=4$."
       },
       {
         "key": "B",
-        "text": "3",
-        "rationale": "Not quite: 3 uses the backward pair $(4.1-3.8)/0.1$."
+        "text": "$3$",
+        "rationale": "Not quite: This uses the backward pair, $(4.1-3.8)/0.1=3$."
       },
       {
         "key": "C",
-        "text": "$7/2$",
-        "rationale": "Not quite: 7/2 uses the symmetric pair $(4.5-3.8)/0.2$."
+        "text": "$3.5$",
+        "rationale": "Not quite: This uses the symmetric pair, $(4.5-3.8)/0.2=3.5$."
       },
       {
         "key": "D",
-        "text": "$2/5$",
-        "rationale": "Not quite: 2/5 uses the output change 0.4 without dividing by 0.1."
+        "text": "$0.4$",
+        "rationale": "Not quite: This uses the output change $4.5-4.1=0.4$ without dividing by 0.1."
       }
     ],
     "answer": "A",
@@ -293,7 +293,7 @@
             "The two secant rates are 5 before time 2 and 6 after it, so their centered estimate is 5.5 and the later secant is steeper."
           ],
           "unacceptable": [
-            "Averaging the three concentration readings gives $25/3$, which is the rate at time 2."
+            "The symmetric estimate is $(14-3)/(3-2)=11$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "The symmetric slope uses data at times 1 and 3, so it averages behavior across an interval instead of measuring the change at exactly time 2."
           ],
           "unacceptable": [
-            "The central estimate is 5.5 because the two side rates are 5 and 6."
+            "The symmetric estimate equals the instantaneous rate at $t=2$ because it uses points on both sides of 2."
           ]
         }
       }
