@@ -370,7 +370,7 @@
         "criterion": "(a) Substitutes $u=-x^2$ to obtain $1-x^2+x^4-\\cdots$.",
         "scoringNotes": {
           "acceptable": [
-            "Replacing $u$ with $-x^2$ gives alternating even powers."
+            "Replacing $u$ with $-x^2$ gives $1/(1+x^2)=1-x^2+x^4-x^6+\\cdots$."
           ],
           "unacceptable": ["Using $u=x^2$ gives all positive powers."]
         }
@@ -380,9 +380,11 @@
         "criterion": "(a) Integrates term by term to obtain $\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating each even power gives $x-x^3/3+x^5/5-\\cdots$."
+            "Integrating $1-x^2+x^4-\\cdots$ from 0 to $x$ gives $x-x^3/3+x^5/5-\\cdots$, so the general term is $(-1)^nx^{2n+1}/(2n+1)$."
           ],
-          "unacceptable": ["The integrated terms retain even powers of $x$."]
+          "unacceptable": [
+            "Integrating each term gives $x-x^2/2+x^3/3-\\cdots$, so the powers are not odd."
+          ]
         }
       },
       {
@@ -390,9 +392,11 @@
         "criterion": "(a) Gives the first four nonzero terms $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
-            "The terms through degree 7 are $x$, $-x^3/3$, $x^5/5$, and $-x^7/7$."
+            "The first four nonzero terms are $x-\\dfrac{x^3}{3}+\\dfrac{x^5}{5}-\\dfrac{x^7}{7}$."
           ],
-          "unacceptable": ["The third term is $x^5/3$."]
+          "unacceptable": [
+            "$\\arctan x\\approx x-x^3+x^5-x^7$, leaving out the denominators."
+          ]
         }
       },
       {
@@ -400,9 +404,11 @@
         "criterion": "(b) Shows convergence at $x=1$ by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "At 1 the terms alternate as odd reciprocals with magnitudes decreasing to zero."
+            "At $x=1$ the series is $1-1/3+1/5-\\cdots$; the terms $1/(2n+1)$ decrease to 0, so it converges by the alternating series test."
           ],
-          "unacceptable": ["At 1 the positive harmonic series diverges."]
+          "unacceptable": [
+            "At $x=1$ the terms are $1/(2n+1)$, which behave like the harmonic series, so the series diverges."
+          ]
         }
       },
       {
@@ -410,9 +416,11 @@
         "criterion": "(b) Shows convergence at $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At $-1$ the signs reverse, giving another convergent alternating odd-reciprocal series."
+            "At $x=-1$ every term changes sign, giving $-1+1/3-1/5+\\cdots$, the negative of the $x=1$ series, so it also converges."
           ],
-          "unacceptable": ["At $-1$ all terms are positive."]
+          "unacceptable": [
+            "At $x=-1$ the odd powers are negative, so this is a negative harmonic-type series and it diverges."
+          ]
         }
       },
       {
@@ -420,10 +428,10 @@
         "criterion": "(b) Reports the interval of convergence $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "Both endpoints converge, so the interval is $[-1,1]$."
+            "Both endpoints converge and the radius is 1, so the interval is $[-1,1]$."
           ],
           "unacceptable": [
-            "The interval is $(-1,1)$ because endpoints are never tested."
+            "The radius is 1, so the interval is $(-1,1)$ without checking the endpoints."
           ]
         }
       },
@@ -432,9 +440,9 @@
         "criterion": "(c) Identifies the first omitted term as the degree-9 term and writes its magnitude at $x=1/2$ as $(1/2)^9/9$.",
         "scoringNotes": {
           "acceptable": [
-            "After the $x^7$ term, the next magnitude is $(1/2)^9/9$."
+            "The $x^7$ term is the fourth term, so the next term is $x^9/9$, which has size $(1/2)^9/9$ at $x=1/2$."
           ],
-          "unacceptable": ["The next power is $x^8$."]
+          "unacceptable": ["The next term after $x^7$ is the $x^8$ term."]
         }
       },
       {
@@ -442,7 +450,7 @@
         "criterion": "(c) Uses the alternating-series estimate to bound the error by the first omitted magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "The terms alternate and decrease to zero, so the error is at most the first omitted magnitude."
+            "The terms alternate and their magnitudes decrease to 0, so the error is at most the size of the first omitted term."
           ],
           "unacceptable": ["The error equals the first omitted term exactly."]
         }
@@ -452,9 +460,11 @@
         "criterion": "(c) Simplifies the bound to $1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $2^9=512$, the bound is $(1/2)^9/9=1/(512\\cdot9)=1/4608$."
+            "$2^9=512$ and $512\\cdot9=4608$, so the bound is $1/4608$."
           ],
-          "unacceptable": ["$(1/2)^9=1/512$, forgetting to divide by 9."]
+          "unacceptable": [
+            "$(1/2)^9=1/512$, so the bound is $1/512$ without dividing by 9."
+          ]
         }
       }
     ],

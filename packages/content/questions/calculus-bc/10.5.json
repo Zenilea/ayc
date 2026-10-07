@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The total diverges because the p-series test requires $p<1$.",
-        "rationale": "Not quite: This reverses the p-series test; exponents above 1 give convergence, not divergence."
+        "text": "The total diverges, because the partial sums increase from one year to the next.",
+        "rationale": "Not quite: Increasing partial sums do not force divergence; an increasing sequence that is bounded above converges, and here $p=3/2>1$."
       },
       {
         "key": "B",
-        "text": "The total is finite because the terms $1/n^{3/2}$ approach zero.",
-        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; $1/n$ has terms approaching zero and still diverges."
+        "text": "The total is finite, because the yearly costs decrease from one year to the next.",
+        "rationale": "Not quite: Decreasing yearly costs are not enough; the costs $1/n$ also decrease and their total diverges."
       },
       {
         "key": "C",
-        "text": "The total is undetermined because the nth-term test is inconclusive.",
-        "rationale": "Not quite: The nth-term test is inconclusive here, but the p-series test decides convergence."
+        "text": "The total diverges, because the yearly costs are positive and add without a final term.",
+        "rationale": "Not quite: Adding infinitely many positive costs can still give a finite total, as it does when $p>1$."
       },
       {
         "key": "D",
-        "text": "The total is finite because the exponent $3/2$ exceeds 1.",
+        "text": "The total is finite, because $3/2>1$ makes this a convergent p-series.",
         "rationale": "Correct: This positive p-series has $p=3/2>1$, so the accumulated cost is finite."
       }
     ],
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The partial sums are unbounded, because each one is at least the corresponding harmonic partial sum.",
+        "text": "The partial sums are unbounded, because each one is at least the corresponding partial sum of the harmonic series.",
         "rationale": "Correct: Each partial sum is at least the corresponding partial sum of the divergent harmonic series, so the partial sums are unbounded (consistent with $p=2/3\\le1$)."
       },
       {
         "key": "B",
-        "text": "The partial sums are bounded, because each term is smaller than the corresponding term of $\\sum1/n^{1/2}$.",
-        "rationale": "Not quite: Being smaller than the terms of a divergent series gives no upper bound, so this comparison cannot show that the partial sums are bounded."
+        "text": "The partial sums are bounded, because each one is at most the corresponding partial sum of the harmonic series.",
+        "rationale": "Not quite: Reversing the inequality is the slip; $1/n^{2/3}\\ge1/n$ makes these partial sums larger than the harmonic ones, and the harmonic partial sums are not bounded either."
       },
       {
         "key": "C",
-        "text": "The partial sums are bounded, because the exponent $2/3$ is positive and the terms shrink.",
-        "rationale": "Not quite: A positive exponent alone does not ensure convergence; a p-series converges only when $p>1$."
+        "text": "The comparison is inconclusive, because the harmonic series sits at the boundary between convergent and divergent p-series.",
+        "rationale": "Not quite: The inequality $1/n^{2/3}\\ge1/n$ runs in the useful direction, since a series that is at least a divergent series must diverge, so the comparison is conclusive."
       },
       {
         "key": "D",
-        "text": "The partial sums are bounded, because the terms $1/n^{2/3}$ approach zero as $n$ grows.",
-        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient for convergence; here $p=2/3<1$."
+        "text": "The partial sums are bounded, because the terms of the harmonic series approach zero as $n$ grows.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient for convergence; the harmonic series has terms approaching zero and still diverges."
       }
     ],
     "answer": "A",
@@ -299,13 +299,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Writes C's terms as $3\\cdot(1/n^{3/2})$ with $p=3/2>1$, concludes the drift is finite, and gives the threshold $p>1$.",
+        "criterion": "(c) Writes C's terms as $3\\cdot(1/n^{3/2})$ with $p=3/2>1$ and concludes the lifetime drift is finite.",
         "scoringNotes": {
           "acceptable": [
-            "The constant factor 3 does not change convergence and $p=3/2>1$, so C is finite; drift is finite exactly when $p>1$."
+            "The terms are $3\\cdot(1/n^{3/2})$; the factor 3 does not change convergence and $p=3/2>1$, so C's drift is finite."
           ],
           "unacceptable": [
             "The factor 3 makes C's terms larger than $1/n$, so its drift is unbounded."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States that a drift of $1/n^p$ mm per cycle is finite exactly when $p>1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Any exponent above 1 gives a finite total, and $p\\le1$ gives an unbounded total."
+          ],
+          "unacceptable": [
+            "Any exponent above 0 gives a finite total because the terms shrink."
           ]
         }
       }

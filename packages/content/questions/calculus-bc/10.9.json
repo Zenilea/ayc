@@ -263,13 +263,25 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Verifies the magnitudes $1/n^{3/4}$ decrease to zero and applies the alternating series test.",
+        "criterion": "(a) Shows the magnitudes $1/n^{3/4}$ are decreasing.",
         "scoringNotes": {
           "acceptable": [
-            "The denominators $n^{3/4}$ increase, so the magnitudes $1/n^{3/4}$ decrease, and they approach 0 as $n$ grows, so the alternating series test shows convergence."
+            "As $n$ grows, $n^{3/4}$ gets larger, so $1/n^{3/4}$ gets smaller at each step."
           ],
           "unacceptable": [
-            "Because the exponent is below 1, the magnitudes increase with n."
+            "The terms alternate in sign, so the magnitudes are decreasing."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Shows the magnitudes approach 0 and concludes the signed series converges by the alternating series test.",
+        "scoringNotes": {
+          "acceptable": [
+            "$1/n^{3/4}\\to0$, and the magnitudes decrease while the signs alternate, so the series converges by the alternating series test."
+          ],
+          "unacceptable": [
+            "The terms approach 0, so the series converges by the nth-term test."
           ]
         }
       },
@@ -289,9 +301,7 @@
         "points": 1,
         "criterion": "(b) Concludes that the absolute-value series diverges.",
         "scoringNotes": {
-          "acceptable": [
-            "Since $3/4<1$, the positive p-series diverges."
-          ],
+          "acceptable": ["Since $3/4<1$, the positive p-series diverges."],
           "unacceptable": [
             "The absolute-value p-series converges because its terms tend to zero."
           ]
@@ -362,9 +372,7 @@
           "acceptable": [
             "The alternating series converges, but not absolutely, so it is conditional."
           ],
-          "unacceptable": [
-            "The series $U$ converges absolutely."
-          ]
+          "unacceptable": ["The series $U$ converges absolutely."]
         }
       }
     ],

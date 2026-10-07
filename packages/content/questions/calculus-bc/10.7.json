@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The term test proves divergence because the terms approach a nonzero value.",
-        "rationale": "Not quite: The terms approach zero, so the nth-term test does not prove divergence."
+        "text": "The series converges absolutely, because its terms decrease in magnitude to zero.",
+        "rationale": "Not quite: Decreasing magnitudes give ordinary convergence by the alternating-series test, but the series of magnitudes $1/n$ is the harmonic series, which diverges."
       },
       {
         "key": "B",
-        "text": "Taking absolute values gives the harmonic series, so the signed series diverges.",
-        "rationale": "Not quite: Divergence of the absolute-value series still allows conditional convergence."
+        "text": "The series diverges, because the series of magnitudes $1/n$ diverges.",
+        "rationale": "Not quite: Divergence of the magnitudes does not make the signed series diverge; the alternating signs allow conditional convergence."
       },
       {
         "key": "C",
-        "text": "Alternating signs make the sum absolutely convergent.",
-        "rationale": "Not quite: Alternation can prove ordinary convergence, not absolute convergence."
+        "text": "The series diverges, because the partial sums switch between increasing and decreasing.",
+        "rationale": "Not quite: Partial sums that switch direction can still approach a limit, and these do."
       },
       {
         "key": "D",
-        "text": "The alternating terms shrink to zero, so the sum converges conditionally.",
-        "rationale": "Correct: The alternating-series test gives convergence, while the harmonic absolute series diverges."
+        "text": "The series converges, but the series of magnitudes diverges.",
+        "rationale": "Correct: The alternating-series test gives convergence, while the harmonic series of magnitudes diverges, so the convergence is conditional."
       }
     ],
     "answer": "D",
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges by alternation even though its term limit is nonzero.",
-        "rationale": "Not quite: A nonzero term limit means the series diverges, regardless of alternating signs."
+        "text": "The series converges, because consecutive terms have opposite signs and nearly cancel in pairs.",
+        "rationale": "Not quite: Cancelling pairs leave a difference near 1 in magnitude each time, and a series whose terms do not approach 0 diverges."
       },
       {
         "key": "B",
-        "text": "The series converges absolutely because each term magnitude is below 1.",
-        "rationale": "Not quite: Terms below 1 do not guarantee a finite absolute sum; here magnitudes approach 1."
+        "text": "The series converges absolutely, because each term has magnitude less than 1.",
+        "rationale": "Not quite: Magnitudes below 1 do not make the absolute series finite; here the magnitudes approach 1."
       },
       {
         "key": "C",
-        "text": "The series diverges because its term magnitudes approach 1.",
+        "text": "The series diverges, because its terms do not approach 0 as $n$ increases.",
         "rationale": "Correct: Since $n/(n+1)\\to1$, the terms do not approach zero and the series diverges."
       },
       {
         "key": "D",
-        "text": "The series converges by the alternating-series test as magnitudes increase toward 1.",
-        "rationale": "Not quite: The alternating-series test requires decreasing magnitudes, while $n/(n+1)$ increases."
+        "text": "The series converges conditionally, because the signs alternate while the magnitudes grow toward 1.",
+        "rationale": "Not quite: The alternating-series test requires magnitudes that decrease to 0, while $n/(n+1)$ increases toward 1."
       }
     ],
     "answer": "C",
