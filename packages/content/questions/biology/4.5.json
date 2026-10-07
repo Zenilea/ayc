@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Have the scorer count only cells that look typical.",
+        "text": "Have the scorer exclude cells that look atypical.",
         "rationale": "Not quite: Excluding unusual cells based on appearance can introduce selection bias."
       },
       {
         "key": "B",
-        "text": "Use a different metaphase definition for each treatment.",
-        "rationale": "Not quite: Different criteria make counts across treatments incomparable."
+        "text": "Code each slide so the scorer does not know its treatment.",
+        "rationale": "Correct: Blinding limits the chance that expectations about a dose affect classification."
       },
       {
         "key": "C",
         "text": "Tell the scorer which dose is expected to increase metaphase cells.",
-        "rationale": "Correct: Knowing the expected effect can bias classification of borderline cells."
+        "rationale": "Not quite: Knowing the expected effect can bias classification of borderline cells."
       },
       {
         "key": "D",
-        "text": "Code each slide so the scorer does not know its treatment.",
-        "rationale": "Not quite: Blinding limits the chance that expectations about a dose affect classification."
+        "text": "Use a different metaphase definition for each treatment.",
+        "rationale": "Not quite: Different criteria make counts across treatments incomparable."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "stimulusId": "biology-s29"
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Measure the color of the medium at the end of treatment.",
-        "rationale": "Not quite: Medium color does not identify whether cells progressed into anaphase."
+        "text": "Count cells arrested in prophase at the end of treatment.",
+        "rationale": "Not quite: Prophase counts do not show whether cells passed metaphase after treatment."
       },
       {
         "key": "B",
-        "text": "Track the fraction of cells entering anaphase at several times after treatment.",
-        "rationale": "Not quite: Time-resolved anaphase counts can show whether treated cells take longer to pass metaphase."
+        "text": "Count each treated cell once before the drug is added.",
+        "rationale": "Not quite: A pretreatment count cannot show progression after treatment."
       },
       {
         "key": "C",
-        "text": "Count each treated cell once before nocodazole is added.",
-        "rationale": "Not quite: A pretreatment count cannot show progression after the treatment."
+        "text": "Compare a different cell type after the same dose.",
+        "rationale": "Not quite: A different cell type adds a biological difference and does not track progression in the treated cells."
       },
       {
         "key": "D",
-        "text": "Compare a different cell type after the same nocodazole dose.",
-        "rationale": "Correct: A different cell type adds a biological difference and does not track progression in the treated cultures."
+        "text": "Record anaphase entry at several times after treatment.",
+        "rationale": "Correct: Time-resolved anaphase counts show whether cells take longer to pass metaphase."
       }
     ],
     "answer": "D",
@@ -72,17 +72,17 @@
       {
         "key": "A",
         "text": "Disrupted spindle microtubules delay chromosome separation and metaphase exit.",
-        "rationale": "Not quite: Spindle disruption can activate a checkpoint and delay progression into anaphase."
+        "rationale": "Correct: Nocodazole disrupts microtubules, which can activate a checkpoint and delay entry into anaphase."
       },
       {
         "key": "B",
         "text": "More stable spindle attachment accelerates chromosome separation.",
-        "rationale": "Correct: Accelerated separation would increase, not reduce, entry into anaphase."
+        "rationale": "Not quite: Accelerated separation would increase, not reduce, entry into anaphase."
       },
       {
         "key": "C",
-        "text": "Shorter prophase causes more cells to enter metaphase but does not affect exit.",
-        "rationale": "Not quite: The reduced anaphase entry suggests an exit delay, not simply increased entry into metaphase."
+        "text": "Shorter prophase increases metaphase entry but leaves exit unchanged.",
+        "rationale": "Not quite: Fewer cells entering anaphase points to delayed exit, not simply increased entry into metaphase."
       },
       {
         "key": "D",
@@ -90,7 +90,7 @@
         "rationale": "Not quite: The observed decrease in anaphase entry is inconsistent with accelerated chromosome movement."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "biology-s29"
@@ -99,30 +99,30 @@
     "id": "biology-4.5-q02",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "A researcher wants one statistic that describes the full spread of metaphase counts among four cultures treated with 0.5 µM nocodazole. Which value is the range?",
+    "stem": "A lab compares variation in metaphase-cell counts across four cultures after one dose. The counts are 69, 75, 78, and 87 cells. Which range would the researcher report to describe the full spread among the cultures?",
     "options": [
       {
         "key": "A",
-        "text": "The counts span 8 cells, equal to the approximate standard deviation.",
-        "rationale": "Not quite: The range uses the minimum and maximum values, not the standard deviation."
+        "text": "18 cells, calculated from the largest and smallest culture counts.",
+        "rationale": "Correct: The range is 87 − 69 = 18 cells, using the maximum and minimum observed counts."
       },
       {
         "key": "B",
-        "text": "The cultures differ by 44 cells, the rise in means across doses.",
-        "rationale": "Not quite: That comparison is between dose-group means, not the range among these four cultures."
+        "text": "8 cells, representing the approximate standard deviation.",
+        "rationale": "Not quite: Standard deviation describes spread around the mean, while the range is the maximum minus minimum."
       },
       {
         "key": "C",
-        "text": "The mean of 78 cells is the range because it summarizes all four cultures.",
-        "rationale": "Not quite: The mean summarizes the center of the counts, not the difference between the maximum and minimum."
+        "text": "78 cells, representing the mean count across cultures.",
+        "rationale": "Not quite: The mean describes the center of the counts rather than their full spread."
       },
       {
         "key": "D",
-        "text": "The counts span 18 cells, from 69 to 87.",
-        "rationale": "Correct: The range is the maximum count minus the minimum count: 87 − 69 = 18 cells."
+        "text": "44 cells, representing the difference between dose-group means.",
+        "rationale": "Not quite: The question asks about the four cultures at one dose, not a comparison between treatment means."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "stimulusId": "biology-s29"
@@ -136,25 +136,25 @@
       {
         "key": "A",
         "text": "Cytokinesis, when the cytoplasm divides.",
-        "rationale": "Not quite: Cytokinesis separates the cytoplasm and does not replicate the DNA."
+        "rationale": "Not quite: Cytokinesis separates the cytoplasm and does not replicate DNA."
       },
       {
         "key": "B",
         "text": "S phase, when each chromosome is replicated.",
-        "rationale": "Not quite: DNA synthesis occurs during S phase; replication doubles DNA content while chromosome number remains the same."
+        "rationale": "Correct: DNA synthesis occurs in S phase; DNA content doubles while chromosome number remains unchanged."
       },
       {
         "key": "C",
-        "text": "G1 phase, before replication begins.",
-        "rationale": "Not quite: DNA content has not yet doubled in G1."
+        "text": "Metaphase, when duplicated chromosomes align.",
+        "rationale": "Not quite: Metaphase follows DNA replication and involves chromosome alignment."
       },
       {
         "key": "D",
-        "text": "Metaphase, when duplicated chromosomes align.",
-        "rationale": "Correct: Chromosome alignment occurs after DNA replication."
+        "text": "G1 phase, before replication begins.",
+        "rationale": "Not quite: DNA content has not yet doubled in G1."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated"
   },
@@ -166,26 +166,26 @@
     "options": [
       {
         "key": "A",
-        "text": "Cytokinesis, which normally separates the cytoplasm after nuclear division.",
-        "rationale": "Not quite: The two nuclei formed, but failure of the contractile ring prevented cytoplasmic division."
+        "text": "Cytokinesis, which separates the cytoplasm after nuclear division.",
+        "rationale": "Correct: Two nuclei formed, but failure of the contractile ring prevented cytoplasmic division."
       },
       {
         "key": "B",
-        "text": "DNA replication, which normally produces sister chromatids.",
-        "rationale": "Correct: The two complete nuclei show that replication and chromosome separation occurred."
+        "text": "DNA replication, which produces sister chromatids.",
+        "rationale": "Not quite: The two complete nuclei show that replication and chromosome separation occurred."
       },
       {
         "key": "C",
-        "text": "Metaphase, which normally aligns chromosomes at the equator.",
+        "text": "Metaphase, which aligns chromosomes at the cell equator.",
         "rationale": "Not quite: Nuclear division was completed; the evidence points to failed cytoplasmic separation."
       },
       {
         "key": "D",
-        "text": "Chromosome condensation, which normally begins mitosis.",
+        "text": "Chromosome condensation, which begins mitosis.",
         "rationale": "Not quite: The cell formed two nuclei, so condensation is not the process identified by the observation."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated"
   },
@@ -229,25 +229,25 @@
       {
         "key": "A",
         "text": "The cell removes half its DNA before mitosis begins.",
-        "rationale": "Not quite: Mitosis maintains the chromosome number in daughter cells."
+        "rationale": "Not quite: Mitosis maintains chromosome number in daughter cells."
       },
       {
         "key": "B",
-        "text": "DNA is copied before mitosis, and mitosis distributes one copy to each daughter.",
-        "rationale": "Not quite: DNA replication precedes mitosis, which separates chromosome copies between daughter cells."
+        "text": "Cytokinesis creates new alleles as it divides the cell.",
+        "rationale": "Not quite: Cytokinesis partitions cytoplasm and does not generate new alleles."
       },
       {
         "key": "C",
-        "text": "Homologous chromosomes pair and exchange segments during mitosis.",
-        "rationale": "Not quite: Homolog pairing and crossing over occur in meiosis, not ordinary mitosis."
+        "text": "DNA is copied before mitosis, and mitosis distributes one copy to each daughter.",
+        "rationale": "Correct: DNA replication precedes mitosis, which separates chromosome copies between daughter cells."
       },
       {
         "key": "D",
-        "text": "Cytokinesis creates new alleles as it divides the cell.",
-        "rationale": "Correct: Cytokinesis partitions cytoplasm and does not generate new alleles."
+        "text": "Homologous chromosomes pair and exchange segments during mitosis.",
+        "rationale": "Not quite: Homolog pairing and crossing over occur in meiosis, not ordinary mitosis."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated"
   },
