@@ -163,7 +163,7 @@
       {
         "key": "A",
         "text": "The highest mean indicates a modest reproductive advantage for that form in this sample.",
-        "rationale": "Not quite: The 0.2-offspring difference is small relative to sampling error (SE ≈ 1.9/√200 = 0.13), so the sample does not establish an advantage."
+        "rationale": "Not quite: The 0.2-offspring difference is small relative to the standard error of the difference, about √(1.9²/200 + 1.9²/200) = 0.19 offspring."
       },
       {
         "key": "B",
@@ -172,13 +172,13 @@
       },
       {
         "key": "C",
-        "text": "The results do not clearly favor one form because the means are close relative to within-group variation.",
-        "rationale": "Correct: Mean differences are at most 0.2 offspring, about 1.5 standard errors, so this sample does not clearly distinguish fitness among forms."
+        "text": "The means are close relative to variation, so this sample does not clearly favor one form.",
+        "rationale": "Correct: The largest mean difference is 0.2 offspring; the standard error of the difference is about 0.19, making the difference about 1.05 standard errors and insufficient to clearly distinguish fitness among forms."
       },
       {
         "key": "D",
-        "text": "The middle form has the greatest fitness because its mean lies between the other two means.",
-        "rationale": "Not quite: Being intermediate in the ordering of means does not show stabilizing selection; its mean is not the highest and the differences are small."
+        "text": "The form with the middle mean is favored because intermediate values indicate stabilizing selection.",
+        "rationale": "Not quite: A middle-ranked mean alone does not show stabilizing selection; that pattern requires evidence that intermediate trait values have higher fitness than both extremes."
       }
     ],
     "answer": "C",
@@ -309,11 +309,11 @@
     "id": "biology-7.1-q10",
     "topicId": "7.1",
     "kind": "frq",
-    "stem": "A plant population varies in flowering time. In a common garden, offspring of early-flowering parents flower earlier on average than offspring of late-flowering parents. During an early drought in the field, 40 early-flowering plants averaged 18 seeds (SD 4) and 40 late-flowering plants averaged 7 seeds (SD 3). In the following season, 35% of early-flowering seeds and 70% of late-flowering seeds germinate. (a) Explain why the common-garden result is needed for selection to change flowering time across generations. (b) Calculate the number of seeds produced by each group and predict which variant contributes more seeds. (c) Use the germination data to compare the number of seedlings produced by the two groups and explain what this means for their contribution to the next generation. (d) Explain why drought does not direct plants to produce a specific mutation.",
+    "stem": "A plant population varies in flowering time. In a common garden, offspring of early-flowering parents flower earlier on average than offspring of late-flowering parents. During an early drought in the field, 40 early-flowering plants averaged 18 seeds (SD 4) and 40 late-flowering plants averaged 7 seeds (SD 3). In the following season, 35% of early-flowering seeds and 70% of late-flowering seeds germinate. (a) Explain why the common-garden result is needed for selection to change flowering time across generations. (b) Calculate the number of seeds produced by each group. (c) Calculate the number of seedlings from each group after germination.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Explains that selection changes a trait across generations only when offspring inherit the parental differences, as the common-garden result shows.",
+        "criterion": "(a) Explains that selection can change a trait across generations when offspring inherit parental differences, as the common-garden result indicates.",
         "scoringNotes": {
           "acceptable": [
             "Offspring flower like their parents even in the same garden, so the difference is inherited and selection can change the population."
@@ -325,37 +325,49 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Calculates 720 early-flowering seeds and 280 late-flowering seeds and predicts greater seed contribution by early-flowering plants.",
+        "criterion": "(b) Calculates 720 seeds for the early-flowering group (40 × 18).",
         "scoringNotes": {
           "acceptable": [
-            "The early group produces 40 × 18 = 720 seeds and the late group 40 × 7 = 280, so early-flowering plants contribute more seeds."
+            "The early-flowering group produces 40 × 18 = 720 seeds."
           ],
           "unacceptable": [
-            "Late-flowering plants produce more seeds because their mean is 7 rather than 18."
+            "The early group makes 40 + 18 = 58 seeds."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Calculates about 252 early and 196 late seedlings after germination and explains that early variants still contribute more recruits despite their lower germination rate.",
+        "criterion": "(b) Calculates 280 seeds for the late-flowering group (40 × 7).",
         "scoringNotes": {
           "acceptable": [
-            "About 720 × 0.35 = 252 early seeds and 280 × 0.70 = 196 late seeds germinate, so early plants still contribute more seedlings to the next generation."
+            "The late-flowering group produces 40 × 7 = 280 seeds."
           ],
           "unacceptable": [
-            "Late flowering contributes more seedlings because its germination percentage is higher, regardless of the number of seeds produced."
+            "The late group makes 40 + 7 = 47 seeds."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States conditions select among variants rather than direct a needed mutation.",
+        "criterion": "(c) Calculates about 252 early-flowering seedlings (720 × 0.35).",
         "scoringNotes": {
           "acceptable": [
-            "Drought changes which existing flowering-time variants reproduce more; it does not cause plants to generate a needed allele."
+            "About 720 × 0.35 = 252 early-flowering seedlings germinate."
           ],
           "unacceptable": [
-            "Drought makes plants mutate toward early flowering because early flowering helps them survive it."
+            "The early group produces 468 seedlings because 65% of its seeds germinate."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates about 196 late-flowering seedlings (280 × 0.70).",
+        "scoringNotes": {
+          "acceptable": [
+            "About 280 × 0.70 = 196 late-flowering seedlings germinate."
+          ],
+          "unacceptable": [
+            "The late group produces 84 seedlings because 30% of its seeds germinate."
           ]
         }
       }
