@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The rate rises from 5 to 10 nM, so the subunit still limits the rate.",
-        "rationale": "Not quite: The means differ by only 0.2 µmol/min, which is similar in size to the SE values, so a rise is not clearly shown."
+        "text": "The 10 nM rate is clearly higher than the 5 nM rate, because its mean value is larger.",
+        "rationale": "Not quite: The means differ by only 0.2 µmol/min, which is similar in size to the SE values, so a higher rate is not clearly shown."
       },
       {
         "key": "B",
-        "text": "The 0.2 µmol/min difference is about the same size as the SE values, so the data do not clearly show a change in rate.",
+        "text": "The 10 nM rate is not clearly different, because the 0.2 µmol/min gap is similar to the SE values.",
         "rationale": "Correct: 3.9 − 3.7 = 0.2 µmol/min, while the SE values are 0.13 and 0.18 µmol/min, so the uncertainty is comparable to the difference."
       },
       {
         "key": "C",
-        "text": "The rate at 10 nM is measured more reliably, because its larger SE shows the data are more precise.",
+        "text": "The 10 nM mean is more precise, because its SE is larger than the SE at 5 nM.",
         "rationale": "Not quite: A larger SE (0.18 versus 0.13 µmol/min) means the mean is estimated less precisely."
       },
       {
         "key": "D",
-        "text": "The rate is proportional to subunit concentration, because the means rise as the subunit increases from 0 to 10 nM.",
+        "text": "The rate is proportional to subunit concentration, because the means rise from 0 to 10 nM.",
         "rationale": "Not quite: The rate rises by about 3.6 µmol/min from 0 to 5 nM but by only 0.2 µmol/min from 5 to 10 nM, so it is not proportional."
       }
     ],
@@ -39,8 +39,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Raise the four subunits together while the tested subunit stays at 10 nM, then measure the rate.",
-        "rationale": "Not quite: Changing every subunit together cannot show which one limits assembly."
+        "text": "Raise the tested subunit to 20 nM while the other subunits stay constant, then measure the rate.",
+        "rationale": "Not quite: The rate is already similar at 5 and 10 nM, so raising the tested subunit again repeats the same test and does not examine another subunit."
       },
       {
         "key": "B",
@@ -162,12 +162,12 @@
     "id": "biology-1.7-q06",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A researcher treats a single-chain protein with a solvent. Afterward, the repeating local coils and sheets in the protein backbone are lost, but the amino-acid sequence and a disulfide bond between two cysteine side chains remain. Which level of protein structure was most directly disrupted?",
+    "stem": "A researcher treats a single-chain protein with a reagent that breaks hydrogen bonds between backbone C=O and N-H groups. Mass spectrometry shows the amino-acid sequence is unchanged, a circular dichroism scan shows less signal from repeating coils and sheets, and a disulfide bond between two cysteine side chains remains. Which level of protein structure was most directly disrupted?",
     "options": [
       {
         "key": "A",
         "text": "Secondary structure",
-        "rationale": "Correct: Coils and sheets are local backbone patterns held by hydrogen bonds, which is secondary structure."
+        "rationale": "Correct: Repeating coils and sheets are local backbone patterns held by hydrogen bonds, which is secondary structure."
       },
       {
         "key": "B",
@@ -193,12 +193,12 @@
     "id": "biology-1.7-q07",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "An enzyme's substrate carries a positive charge. An enzyme variant replaces one negatively charged amino acid in the substrate-binding site with an uncharged amino acid. The polypeptide length and substrate concentration are unchanged. Which effect on the enzyme is most likely?",
+    "stem": "An enzyme's substrate carries a positive charge. A variant of the enzyme replaces one negatively charged amino acid in the substrate-binding site with an uncharged amino acid. Which effect on the enzyme is most likely?",
     "options": [
       {
         "key": "A",
-        "text": "The variant binds the substrate more tightly, because losing the negative charge removes repulsion in the active site.",
-        "rationale": "Not quite: The negative side chain attracted the positively charged substrate, so removing it removes an attraction rather than a repulsion."
+        "text": "The variant binds the substrate more tightly, because the uncharged residue forms stronger hydrogen bonds with the substrate.",
+        "rationale": "Not quite: An uncharged residue gives up the ionic attraction to the positive substrate, which is stronger than the hydrogen bonding it can add."
       },
       {
         "key": "B",
@@ -207,8 +207,8 @@
       },
       {
         "key": "C",
-        "text": "The variant binds the substrate the same as before, because the polypeptide length is unchanged.",
-        "rationale": "Not quite: One substituted amino acid can change active-site interactions even when the chain length stays the same."
+        "text": "The variant binds the substrate about the same as before, because binding depends on the shape of the site and not on charge.",
+        "rationale": "Not quite: Charged side chains in a binding site contribute ionic attractions, so removing one changes binding even if the shape is similar."
       },
       {
         "key": "D",
@@ -255,17 +255,17 @@
     "id": "biology-1.7-q09",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "A protein is made of two associated polypeptide subunits. A mutation replaces one charged residue in the first subunit with a nonpolar residue; the residue lies at the surface where the two subunits contact each other. (a) Predict whether the mutation changes the length of the first subunit and justify the prediction using primary structure. (b) Predict one way the replacement could affect tertiary folding. (c) Predict how the replacement could affect the association of the two subunits and name the level of structure involved.",
+    "stem": "A protein is made of two associated polypeptide subunits. A mutation replaces one charged residue in the first subunit with a nonpolar residue; the residue lies at the surface where the two subunits contact each other. (a) A student claims the first subunit becomes shorter. Evaluate the claim using primary structure. (b) Predict one way the replacement could affect tertiary folding of the first subunit. (c) Predict how the replacement could affect the stability of the two-subunit complex and justify the prediction using the interactions at the contact surface.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Predicts that the length stays the same because one amino acid replaces another, changing the sequence at that position.",
+        "criterion": "(a) Evaluates the claim as incorrect: one amino acid replaces another, so the length is unchanged and only the sequence at that position differs.",
         "scoringNotes": {
           "acceptable": [
-            "The length is unchanged because one amino acid is swapped for another, so only the sequence at that position differs."
+            "The claim is wrong because one amino acid is swapped for another, so the chain length stays the same."
           ],
           "unacceptable": [
-            "The polypeptide becomes one amino acid shorter because the charged residue is removed."
+            "The first subunit gets shorter because nonpolar residues take up less space in the chain."
           ]
         }
       },
@@ -277,19 +277,19 @@
             "Replacing a charged side chain with a nonpolar one can change interactions with water and neighboring residues, altering the fold."
           ],
           "unacceptable": [
-            "The fold changes because the polypeptide becomes longer."
+            "The fold is unaffected because the residue is on the surface, and only interior residues affect folding."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Predicts that the changed side-chain interactions can weaken or alter subunit association, identifying quaternary structure.",
+        "criterion": "(c) Predicts that the complex is less stable, justified by loss of the charge-based interactions at the contact surface between subunits.",
         "scoringNotes": {
           "acceptable": [
-            "Losing the charge at the contact surface could weaken the interaction between the two folded subunits, which is a change in quaternary structure."
+            "The charged residue likely attracted a partner group on the second subunit, so replacing it with a nonpolar one weakens the interaction and the complex."
           ],
           "unacceptable": [
-            "The change at the contact surface alters the primary structure of the second subunit."
+            "The association is unchanged because the mutated residue is in the first subunit and not in the second."
           ]
         }
       }
@@ -379,27 +379,27 @@
     "id": "biology-1.7-q12",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A student measures the initial rate of an enzyme-catalyzed reaction in three buffers, with temperature and substrate concentration held constant. Which conclusion is best supported by the trial data in the table?",
+    "stem": "A student measures the initial rate of an enzyme-catalyzed reaction in three buffers, with temperature and substrate concentration held constant. Which conclusion about the enzyme is best supported by the trial data in the table?",
     "stimulusId": "biology-s01",
     "options": [
       {
         "key": "A",
-        "text": "The enzyme's rate increases as pH increases from 6 through 8.",
+        "text": "Activity increases with each pH unit, and the pH 8 trials show the highest rates.",
         "rationale": "Not quite: The mean rate rises from 4.1 to 9.8 µmol/min between pH 6 and 7 but falls to 5.0 µmol/min at pH 8."
       },
       {
         "key": "B",
-        "text": "The enzyme is most active at pH 7 among the pH values tested.",
-        "rationale": "Correct: The pH 7 mean (9.8 µmol/min) exceeds the means at pH 6 and pH 8, and no pH 7 trial overlaps the other two conditions."
+        "text": "Activity is highest at pH 7, and the pH 7 trials exceed the trials at pH 6 and pH 8.",
+        "rationale": "Correct: The pH 7 trials (9.1-10.2 µmol/min) all exceed the highest trial at the other pH values (5.3 µmol/min)."
       },
       {
         "key": "C",
-        "text": "The enzyme is less active at pH 8 than at pH 6, because higher pH denatures it more.",
-        "rationale": "Not quite: The pH 8 mean (5.0 µmol/min) is higher than the pH 6 mean (4.1 µmol/min)."
+        "text": "Activity is lower at pH 8 than at pH 6, and the pH 6 trials exceed the pH 8 trials.",
+        "rationale": "Not quite: The pH 8 mean (5.0 µmol/min) is higher than the pH 6 mean (4.1 µmol/min), and the trial ranges 4.6-5.3 and 3.8-4.3 show pH 8 above pH 6."
       },
       {
         "key": "D",
-        "text": "The enzyme is equally active at pH 6 and pH 8, because both rates are far below the pH 7 rate.",
+        "text": "Activity at pH 6 is indistinguishable from activity at pH 8, and their trial values overlap.",
         "rationale": "Not quite: The pH 6 trials (3.8-4.3) and pH 8 trials (4.6-5.3) do not overlap, so the activities differ."
       }
     ],
@@ -486,7 +486,7 @@
             "Warming can increase productive collisions at first, but high heat can disrupt the active site and reduce activity."
           ],
           "unacceptable": [
-            "The 25°C rate is higher because that tube received more enzyme."
+            "Higher temperature speeds up the reaction, so the 50°C tubes make the most product."
           ]
         }
       },
@@ -582,7 +582,7 @@
             "High heat can disrupt interactions that maintain the active site and reduce catalysis."
           ],
           "unacceptable": [
-            "High heat creates additional enzyme molecules and raises the rate."
+            "At 60°C the enzyme works faster because heat gives the substrate more energy."
           ]
         }
       }
@@ -629,7 +629,7 @@
             "Tubes with 0.3 M salt should make less product per minute than the tubes with no added salt."
           ],
           "unacceptable": [
-            "The high-salt treatment raises the rate because it heats the reaction."
+            "The rate will be higher at 0.3 M because the added salt gives the substrate more energy."
           ]
         }
       },
@@ -641,7 +641,7 @@
             "Salt can affect charged side-chain interactions, changing the active site and reducing catalysis."
           ],
           "unacceptable": [
-            "Salt immediately changes the gene sequence that encodes the enzyme."
+            "Salt does not change the protein because ions are too small to interact with an enzyme."
           ]
         }
       }
