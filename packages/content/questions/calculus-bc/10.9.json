@@ -167,13 +167,13 @@
     "options": [
       {
         "key": "A",
-        "text": "The series converges conditionally, because the signs alternate and the terms decrease to zero.",
+        "text": "The series converges conditionally, because the signs alternate and the absolute terms $n/3^n$ decrease to 0.",
         "rationale": "Not quite: The ratio test shows the absolute-value series converges, so the convergence is absolute rather than conditional."
       },
       {
         "key": "B",
-        "text": "The series diverges, because the factor $n$ in the numerator makes the terms grow.",
-        "rationale": "Not quite: The exponential $3^n$ grows faster than $n$, so $n/3^n$ tends to zero."
+        "text": "The series diverges, because the ratio of consecutive absolute terms approaches 3, which is greater than 1.",
+        "rationale": "Not quite: This inverts the ratio; $b_{n+1}/b_n=(n+1)/(3n)\\to1/3$, not 3."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "The ratio test is inconclusive, because the absolute terms contain both a power of $n$ and an exponential.",
-        "rationale": "Not quite: The ratio simplifies to $(n+1)/(3n)$, whose limit $1/3$ is less than 1, so the test is decisive."
+        "text": "The ratio test is inconclusive, because the ratio of consecutive absolute terms approaches 1.",
+        "rationale": "Not quite: The ratio $(n+1)/(3n)$ has limit $1/3$, not 1, since the factor $3^n$ contributes $1/3$; the test is decisive."
       }
     ],
     "answer": "C",
@@ -266,7 +266,7 @@
         "criterion": "(a) Verifies the magnitudes $1/n^{3/4}$ decrease to zero and applies the alternating series test.",
         "scoringNotes": {
           "acceptable": [
-            "For n at least 1, the next magnitude is smaller, and these magnitudes tend to zero."
+            "The denominators $n^{3/4}$ increase, so the magnitudes $1/n^{3/4}$ decrease, and they approach 0 as $n$ grows, so the alternating series test shows convergence."
           ],
           "unacceptable": [
             "Because the exponent is below 1, the magnitudes increase with n."
@@ -281,7 +281,7 @@
             "The absolute terms form a p-series with $p=3/4<1$, so it diverges."
           ],
           "unacceptable": [
-            "The p-series converges because $3/4$ is close to 1."
+            "Writing the terms as $n^{-3/4}$, the absolute-value series is a p-series with $p=-3/4$."
           ]
         }
       },
@@ -289,7 +289,9 @@
         "points": 1,
         "criterion": "(b) Concludes that the absolute-value series diverges.",
         "scoringNotes": {
-          "acceptable": ["Since $3/4<1$, the positive p-series diverges."],
+          "acceptable": [
+            "Since $3/4<1$, the positive p-series diverges."
+          ],
           "unacceptable": [
             "The absolute-value p-series converges because its terms tend to zero."
           ]
@@ -360,7 +362,9 @@
           "acceptable": [
             "The alternating series converges, but not absolutely, so it is conditional."
           ],
-          "unacceptable": ["The series $U$ converges absolutely."]
+          "unacceptable": [
+            "The series $U$ converges absolutely."
+          ]
         }
       }
     ],

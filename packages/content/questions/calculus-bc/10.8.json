@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.8-q07",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does the infinite series $\\sum_{n=1}^\\infty (2n)!/((n!)^2 10^n)$ converge?",
+    "stem": "Which of the following is correct about the infinite series $\\sum_{n=1}^\\infty \\frac{(2n)!}{(n!)^2\\,10^n}$?",
     "options": [
       {
         "key": "A",
         "text": "The ratio limit is $2/5<1$, so the series converges.",
-        "rationale": "Correct: $a_{n+1}/a_n=((2n+2)(2n+1))/(10(n+1)^2)\\to2/5<1$."
+        "rationale": "Correct: $a_{n+1}/a_n=\\frac{(2n+2)(2n+1)}{10(n+1)^2}\\to\\frac{4}{10}=\\frac25<1$."
       },
       {
         "key": "B",
-        "text": "The reversed quotient tends to $5/2$, so the series diverges.",
-        "rationale": "Not quite: The forward quotient limit is $2/5$."
+        "text": "The ratio limit is $5/2>1$, so the series diverges.",
+        "rationale": "Not quite: This inverts the quotient, using $a_n/a_{n+1}$; the ratio test uses $a_{n+1}/a_n\\to2/5$."
       },
       {
         "key": "C",
-        "text": "Omitting $10^{-n}$ gives ratio limit 4 and predicts divergence.",
-        "rationale": "Not quite: The binomial factor tends to 4, but the $10^n$ in the denominator divides the ratio by 10, so the base does not cancel."
+        "text": "The ratio limit is $4>1$, so the series diverges.",
+        "rationale": "Not quite: Dropping the factor $10^n$ leaves a limit of 4, but the $10^n$ in the denominator divides the ratio by 10, giving $4/10$."
       },
       {
         "key": "D",
-        "text": "The denominator factor gives ratio limit $1/10$, so the series converges.",
-        "rationale": "Not quite: The numerator contributes a limiting ratio of 4, so the full limit is $4/10$."
+        "text": "The ratio limit is $1/10<1$, so the series converges.",
+        "rationale": "Not quite: The factor $10^n$ contributes only $1/10$; the factorial part contributes a limiting ratio of 4, so the full limit is $4/10$."
       }
     ],
     "answer": "A",

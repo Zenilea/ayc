@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.13-q07",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "A power series for a velocity function has coefficients $c_n=1/n$ for $n\\ge1$. Its term-by-term antiderivative gives position, with coefficient $c_n/(n+1)$ on $x^{n+1}$. Which of the following gives $\\limsup|c_n/(n+1)|^{1/n}$ and the resulting radius of convergence of the position series?",
+    "stem": "A power series for a velocity function has coefficients $c_n=1/n$ for $n\\ge1$. Its term-by-term antiderivative gives a position series with terms $\\frac{c_n}{n+1}x^{n+1}$. What is the radius of convergence $R$ of the position series, and why?",
     "options": [
       {
         "key": "A",
-        "text": "The limit is $1/2$, so $R=2$.",
-        "rationale": "Not quite: Dividing by $n+1$ does not halve the nth root; $(n+1)^{1/n}\\to1$, so the limit stays 1."
+        "text": "$R=\\infty$, because dividing by $n+1$ makes the coefficients tend to 0.",
+        "rationale": "Not quite: Coefficients that tend to 0 do not give $R=\\infty$; the ratio of consecutive terms still approaches $|x|$."
       },
       {
         "key": "B",
-        "text": "The limit is $2$, so $R=1/2$.",
-        "rationale": "Not quite: Integration divides by $n+1$ rather than multiplying, and the nth root of $n+1$ tends to 1, not 2."
+        "text": "$R=1/2$, because integrating the velocity series halves its radius of convergence.",
+        "rationale": "Not quite: Term-by-term integration does not change the radius of convergence; the ratio test gives $R=1$."
       },
       {
         "key": "C",
-        "text": "The limit is $0$, so $R=\\infty$.",
-        "rationale": "Not quite: The coefficient roots still approach 1 because $(1/n)^{1/n}\\to1$ and $(n+1)^{-1/n}\\to1$."
+        "text": "$R=0$, because the exponent $n+1$ is larger than the exponent $n$ in the velocity series.",
+        "rationale": "Not quite: Shifting the exponent by one does not shrink the interval; the ratio test gives $R=1$."
       },
       {
         "key": "D",
-        "text": "The limit is $1$, so $R=1$.",
-        "rationale": "Correct: $(1/[n(n+1)])^{1/n}\\to1$, so the integrated series has radius 1."
+        "text": "$R=1$, because the ratio of consecutive terms has absolute value approaching $|x|$.",
+        "rationale": "Correct: The ratio of consecutive terms is $\\frac{n}{n+2}|x|\\to|x|$, so the series converges for $|x|<1$ and $R=1$."
       }
     ],
     "answer": "D",

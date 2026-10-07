@@ -363,7 +363,7 @@
     "id": "calculus-bc-10.15-q11",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^{\\infty}u^n$ is valid for $|u|<1$. (a) Use it to obtain a series for $1/(1+x^2)$, then integrate term by term from 0 to $x$ to get a series for $\\arctan x$ and write its first four nonzero terms. (b) Test both endpoints and give the interval of convergence. (c) Use the alternating-series estimate to bound the error after four terms at $x=1/2$, and give the bound as a decimal rounded to three significant figures.",
+    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^{\\infty}u^n$ is valid for $|u|<1$. (a) Use it to obtain a series for $1/(1+x^2)$, then integrate term by term from 0 to $x$ to get a series for $\\arctan x$ and write its first four nonzero terms. (b) Test both endpoints and give the interval of convergence. (c) Use the alternating-series estimate to bound the error after four terms at $x=1/2$, and write the bound as a single fraction.",
     "rubric": [
       {
         "points": 1,
@@ -429,7 +429,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the first omitted term magnitude $(1/2)^9/9=1/4608$.",
+        "criterion": "(c) Identifies the first omitted term as the degree-9 term and writes its magnitude at $x=1/2$ as $(1/2)^9/9$.",
         "scoringNotes": {
           "acceptable": [
             "After the $x^7$ term, the next magnitude is $(1/2)^9/9$."
@@ -439,24 +439,22 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Uses the alternating-series estimate to bound error by $1/4608$.",
+        "criterion": "(c) Uses the alternating-series estimate to bound the error by the first omitted magnitude.",
         "scoringNotes": {
           "acceptable": [
-            "The error is at most the first omitted magnitude $1/4608$."
+            "The terms alternate and decrease to zero, so the error is at most the first omitted magnitude."
           ],
           "unacceptable": ["The error equals the first omitted term exactly."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States the numerical bound as approximately $0.000217$.",
+        "criterion": "(c) Simplifies the bound to $1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "The first omitted magnitude $1/4608$ rounds to $0.000217$."
+            "Since $2^9=512$, the bound is $(1/2)^9/9=1/(512\\cdot9)=1/4608$."
           ],
-          "unacceptable": [
-            "$(1/2)^9=1/512\\approx0.00195$, forgetting to divide by 9."
-          ]
+          "unacceptable": ["$(1/2)^9=1/512$, forgetting to divide by 9."]
         }
       }
     ],

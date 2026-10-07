@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.4-q02",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty 1/n$, a student finds $\\int_1^b (1/x)\\,dx=\\ln b$ and notes that $1/n\\to0$. Which conclusion does the integral test support?",
+    "stem": "Which of the following is a correct conclusion about $\\sum_{n=2}^\\infty\\frac{1}{n\\ln n}$ using the integral test?",
     "options": [
       {
         "key": "A",
-        "text": "The series converges because the terms approach 0 as $n$ increases.",
-        "rationale": "Not quite: A zero term limit is necessary but does not establish convergence; the integral test gives the verdict here."
+        "text": "Convergence, since each term is less than the matching harmonic term $1/n$.",
+        "rationale": "Not quite: Being smaller than a divergent series proves nothing about convergence; the integral test decides this series."
       },
       {
         "key": "B",
-        "text": "The series converges because $\\ln b$ grows more slowly than $b$.",
-        "rationale": "Not quite: Slow growth is not boundedness; $\\ln b\\to\\infty$, so the partial sums are unbounded."
+        "text": "Convergence, since $\\int_2^b\\frac{dx}{x\\ln x}=\\frac{1}{\\ln 2}-\\frac{1}{\\ln b}$ has a finite limit.",
+        "rationale": "Not quite: That antiderivative belongs to $1/(x(\\ln x)^2)$; here $u=\\ln x$ gives $\\ln|u|$, which is unbounded."
       },
       {
         "key": "C",
-        "text": "The series diverges because $\\ln b\\to\\infty$ as $b\\to\\infty$.",
-        "rationale": "Correct: $\\int_1^\\infty 1/x\\,dx$ diverges, so by the integral test the harmonic series diverges."
+        "text": "Divergence, since $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)$ is unbounded as $b$ grows.",
+        "rationale": "Correct: With $u=\\ln x$, $\\int_2^b\\frac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln 2)\\to\\infty$, and $f(x)=1/(x\\ln x)$ is positive, continuous and decreasing for $x\\ge2$, so the series diverges."
       },
       {
         "key": "D",
-        "text": "The test is inconclusive because the terms approach 0 while the integral grows.",
-        "rationale": "Not quite: The integral test is conclusive for a positive, continuous, decreasing $f$; the divergent integral forces divergence."
+        "text": "No conclusion, since $\\ln(\\ln b)$ increases much more slowly than $\\ln b$.",
+        "rationale": "Not quite: The test is conclusive for a positive, continuous, decreasing $f$; $\\ln(\\ln b)\\to\\infty$ however slowly, so the series diverges."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.4-q03",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Which statement correctly describes applying the integral test directly to $\\sum_{n=1}^\\infty(-1)^n/n^2$?",
+    "stem": "A student concludes that $\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2}$ converges by noting that $\\int_1^\\infty\\frac{dx}{x^2}=1$ and applying the integral test directly. Which statement about this reasoning is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The test applies directly because the improper integral of $1/x^2$ converges, so the signed series converges.",
-        "rationale": "Not quite: The integral test applies only to positive-term series; the convergent integral of $1/x^2$ concerns the absolute values, not the signed terms."
+        "text": "The reasoning is valid, and the sum of the series equals the value 1 of the integral.",
+        "rationale": "Not quite: The integral test gives only convergence or divergence, not the sum; it also cannot be applied directly to alternating terms."
       },
       {
         "key": "B",
-        "text": "The test does not apply directly because the terms change sign instead of staying positive.",
-        "rationale": "Correct: The integral test requires a positive-term series, and $(-1)^n/n^2$ changes sign."
+        "text": "The reasoning is not valid, because the integral test requires positive terms and these terms alternate in sign.",
+        "rationale": "Correct: The integral test requires positive, decreasing terms, and $(-1)^n/n^2$ changes sign."
       },
       {
         "key": "C",
-        "text": "The test does not apply directly because the terms fail to approach 0, so the series diverges.",
-        "rationale": "Not quite: The terms $(-1)^n/n^2$ do approach 0; the test fails to apply because of the sign changes, and inapplicability does not imply divergence."
+        "text": "The reasoning is not valid, because the terms of the series do not approach 0 as $n$ increases.",
+        "rationale": "Not quite: The terms $(-1)^n/n^2$ do approach 0; the test fails to apply because of the sign changes."
       },
       {
         "key": "D",
-        "text": "The test applies directly because the magnitudes of the terms decrease to 0.",
-        "rationale": "Not quite: Decreasing positive magnitudes support the alternating-series test; the signed terms still fail the positivity condition."
+        "text": "The reasoning is valid, because the integral converges, so the series converges conditionally.",
+        "rationale": "Not quite: The test cannot be applied to the signed terms; applied to $1/n^2$ it would show absolute convergence, not conditional convergence."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.4-q08",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "To test whether $\\int_1^\\infty x^{-1/2}\\,dx$ converges, a student first evaluates the integral on $[1,b]$. Which expression equals $\\int_1^b x^{-1/2}\\,dx$ for $b\\ge1$?",
+    "stem": "In applying the integral test to $\\sum_{n=1}^\\infty\\frac{1}{\\sqrt{3n+1}}$, a student evaluates $\\int_1^b\\frac{dx}{\\sqrt{3x+1}}$ for $b\\ge1$. What is the value of this integral?",
     "options": [
       {
         "key": "A",
-        "text": "$b-1$",
-        "rationale": "Not quite: This integrates $1$ rather than $x^{-1/2}$. The antiderivative must contain $2\\sqrt{x}$."
+        "text": "$2\\sqrt{3b+1}-4$",
+        "rationale": "Not quite: Leaving out the chain-rule factor $1/3$ gives the antiderivative $2\\sqrt{3x+1}$, but its derivative is $3/\\sqrt{3x+1}$, not $1/\\sqrt{3x+1}$."
       },
       {
         "key": "B",
-        "text": "$2-2\\sqrt{b}$",
-        "rationale": "Not quite: This reverses the endpoint subtraction; evaluating at $b$ then subtracting the value at 1 gives $2\\sqrt{b}-2$."
+        "text": "$\\frac13\\left(\\sqrt{3b+1}-2\\right)$",
+        "rationale": "Not quite: This drops the coefficient 2 from the power rule, using $\\frac13\\sqrt{3x+1}$ as the antiderivative."
       },
       {
         "key": "C",
-        "text": "$2\\sqrt{b}-2$",
-        "rationale": "Correct: An antiderivative is $2\\sqrt{x}$, so the endpoint difference is $2\\sqrt{b}-2$."
+        "text": "$\\frac23\\left(\\sqrt{3b+1}-2\\right)$",
+        "rationale": "Correct: An antiderivative is $\\frac23\\sqrt{3x+1}$, so the value is $\\frac23(\\sqrt{3b+1}-\\sqrt4)=\\frac23(\\sqrt{3b+1}-2)$."
       },
       {
         "key": "D",
-        "text": "$\\sqrt{b}-1$",
-        "rationale": "Not quite: Omitting the coefficient 2 in the antiderivative $2\\sqrt{x}$ gives $\\sqrt b-1$."
+        "text": "$\\frac23\\left(\\sqrt{3b+1}-1\\right)$",
+        "rationale": "Not quite: This subtracts the value of $\\sqrt u$ at $u=1$, but the lower limit $x=1$ gives $u=3(1)+1=4$, so the subtracted value is $\\sqrt4=2$."
       }
     ],
     "answer": "C",

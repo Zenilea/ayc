@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.105$.",
-        "rationale": "Not quite: Adding the quadratic term instead of subtracting it gives $0.1+0.005=0.105$."
+        "text": "$0.1050$",
+        "rationale": "Not quite: Adding the quadratic term instead of subtracting it gives $0.1+0.005=0.1050$."
       },
       {
         "key": "B",
-        "text": "$0.05$.",
-        "rationale": "Not quite: Using half the displacement $h/2=0.05$ as the estimate omits the full linear term $h=0.1$."
+        "text": "$0.1000$",
+        "rationale": "Not quite: Stopping at the linear term gives $P_1=h=0.1000$ and omits the quadratic term $-h^2/2$ required for degree 2."
       },
       {
         "key": "C",
-        "text": "$0.095$.",
-        "rationale": "Correct: With $h=0.1$, $P_2=h-h^2/2=0.1-0.005=0.095$."
+        "text": "$0.0950$",
+        "rationale": "Correct: With $h=0.1$, $P_2=h-h^2/2=0.1-0.005=0.0950$."
       },
       {
         "key": "D",
-        "text": "$0.0995$.",
-        "rationale": "Not quite: Subtracting $h^3/2=0.0005$ instead of $h^2/2=0.005$ gives $0.1-0.0005=0.0995$."
+        "text": "$0.0953$",
+        "rationale": "Not quite: Including the degree-3 term $h^3/3\\approx0.0003$ gives $0.0953$, which is the degree-3 polynomial rather than the degree-2 one."
       }
     ],
     "answer": "C",
@@ -268,9 +268,7 @@
           "acceptable": [
             "$f(1)=0$ and $f'(1)=1$, so these set the constant and linear terms."
           ],
-          "unacceptable": [
-            "The constant term is $f(1)=1$."
-          ]
+          "unacceptable": ["The constant term is $f(1)=1$."]
         }
       },
       {
@@ -335,12 +333,8 @@
         "points": 1,
         "criterion": "(b) Evaluates $1+0.04/2-(0.04)^2/8$ for the estimate.",
         "scoringNotes": {
-          "acceptable": [
-            "The calculation gives $1+.02-.0002=1.0198$."
-          ],
-          "unacceptable": [
-            "The calculation gives $1+.02+.0002=1.0202$."
-          ]
+          "acceptable": ["The calculation gives $1+.02-.0002=1.0198$."],
+          "unacceptable": ["The calculation gives $1+.02+.0002=1.0202$."]
         }
       },
       {
@@ -369,12 +363,8 @@
         "points": 1,
         "criterion": "(a) Gives the constant and linear Taylor terms $0+(x-1)$.",
         "scoringNotes": {
-          "acceptable": [
-            "At the center, $\\ln1=0$ and the slope is 1."
-          ],
-          "unacceptable": [
-            "The constant term is 1 because the center is 1."
-          ]
+          "acceptable": ["At the center, $\\ln1=0$ and the slope is 1."],
+          "unacceptable": ["The constant term is 1 because the center is 1."]
         }
       },
       {
@@ -405,9 +395,7 @@
         "points": 1,
         "criterion": "(b) Substitutes $h=1/5$ in the polynomial.",
         "scoringNotes": {
-          "acceptable": [
-            "At 1.2 the displacement from 1 is $h=0.2=1/5$."
-          ],
+          "acceptable": ["At 1.2 the displacement from 1 is $h=0.2=1/5$."],
           "unacceptable": [
             "The displacement is $1.2$ because the center is ignored."
           ]
@@ -441,12 +429,8 @@
         "points": 1,
         "criterion": "(c) Evaluates the omitted term at 1.2 as $-1/2500$.",
         "scoringNotes": {
-          "acceptable": [
-            "Using $h=1/5$, the next term is $-h^4/4=-1/2500$."
-          ],
-          "unacceptable": [
-            "At $h=1/5$, division by 5 gives $-1/3125$."
-          ]
+          "acceptable": ["Using $h=1/5$, the next term is $-h^4/4=-1/2500$."],
+          "unacceptable": ["At $h=1/5$, division by 5 gives $-1/3125$."]
         }
       },
       {

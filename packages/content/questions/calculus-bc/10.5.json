@@ -163,26 +163,26 @@
     "id": "calculus-bc-10.5-q06",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "What does the p-series test conclude about the partial sums of $\\sum_{n=1}^{\\infty}1/n^{2/3}$?",
+    "stem": "A student notes that $1/n^{2/3}\\ge1/n$ for every $n\\ge1$ and compares $\\sum_{n=1}^{\\infty}1/n^{2/3}$ with the harmonic series. Which conclusion about the partial sums of $\\sum_{n=1}^{\\infty}1/n^{2/3}$ follows?",
     "options": [
       {
         "key": "A",
-        "text": "The partial sums are unbounded because $p=2/3<1$.",
-        "rationale": "Correct: A p-series diverges when $p\\le1$, so its partial sums are unbounded."
+        "text": "The partial sums are unbounded, because each one is at least the corresponding harmonic partial sum.",
+        "rationale": "Correct: Each partial sum is at least the corresponding partial sum of the divergent harmonic series, so the partial sums are unbounded (consistent with $p=2/3\\le1$)."
       },
       {
         "key": "B",
-        "text": "The partial sums are bounded because each term is at most $1/n^{1/2}$.",
-        "rationale": "Not quite: Being smaller than a divergent p-series does not establish bounded partial sums."
+        "text": "The partial sums are bounded, because each term is smaller than the corresponding term of $\\sum1/n^{1/2}$.",
+        "rationale": "Not quite: Being smaller than the terms of a divergent series gives no upper bound, so this comparison cannot show that the partial sums are bounded."
       },
       {
         "key": "C",
-        "text": "The partial sums are bounded because the exponent $2/3$ is positive.",
-        "rationale": "Not quite: A positive exponent alone does not ensure convergence; p-series converge only when $p>1$."
+        "text": "The partial sums are bounded, because the exponent $2/3$ is positive and the terms shrink.",
+        "rationale": "Not quite: A positive exponent alone does not ensure convergence; a p-series converges only when $p>1$."
       },
       {
         "key": "D",
-        "text": "The partial sums are bounded because the terms approach zero.",
+        "text": "The partial sums are bounded, because the terms $1/n^{2/3}$ approach zero as $n$ grows.",
         "rationale": "Not quite: Terms approaching zero is necessary but not sufficient for convergence; here $p=2/3<1$."
       }
     ],
@@ -227,27 +227,27 @@
     "id": "calculus-bc-10.5-q08",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "An operating cost is modeled by $1/n^{0.9}$ each year. What does the p-series test say about the total cost?",
+    "stem": "Plan A has an operating cost of $1/n^{0.9}$ in year $n$, and Plan B has an operating cost of $1/n^{1.1}$ in year $n$. Which statement about the total cost over all years is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because $p=0.9\\le1$.",
-        "rationale": "Correct: A p-series diverges when its exponent is at most 1."
+        "text": "Plan A's total cost grows without bound, and Plan B's total cost approaches a finite value.",
+        "rationale": "Correct: Plan A is a p-series with $p=0.9\\le1$, so it diverges; Plan B has $p=1.1>1$, so it converges."
       },
       {
         "key": "B",
-        "text": "The series converges because $p=0.9>0$.",
-        "rationale": "Not quite: The convergence threshold is 1, not 0."
+        "text": "Both total costs approach finite values, because the yearly cost shrinks toward zero.",
+        "rationale": "Not quite: Yearly costs approaching zero is necessary but not sufficient; Plan A has $p=0.9\\le1$ and diverges."
       },
       {
         "key": "C",
-        "text": "The series converges because the terms decrease to zero.",
-        "rationale": "Not quite: Decreasing terms approaching zero do not by themselves ensure convergence."
+        "text": "Both total costs grow without bound, because the exponents are close to the harmonic value of 1.",
+        "rationale": "Not quite: Closeness to 1 does not matter; the exponent $p=1.1>1$ puts Plan B in the convergent range."
       },
       {
         "key": "D",
-        "text": "The series converges because successive-term ratios approach 1.",
-        "rationale": "Not quite: A ratio limit of 1 makes the ratio test inconclusive, and the p-series test with $p=0.9<1$ gives divergence."
+        "text": "Plan A's total cost approaches a finite value, and Plan B's total cost grows without bound.",
+        "rationale": "Not quite: This reverses the threshold; the smaller exponent gives the larger terms and divergence, so Plan A diverges and Plan B converges."
       }
     ],
     "answer": "A",
@@ -259,53 +259,53 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $1/n^{3/2}$ mm for C. (a) Classify the lifetime drift for A and justify your answer with the p-series test. (b) Classify it for B and compare it with A. (c) Classify it for C and state the exponent threshold for finite lifetime drift.",
+    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $3/n^{3/2}$ mm for C in cycle $n$. (a) Does the lifetime drift of A stay finite? Justify your answer with the p-series test. (b) For $n>1$ each cycle of B adds less drift than the same cycle of A. Does B's lifetime drift stay finite? Explain how this fits with your answer to (a). (c) Is the lifetime drift of C finite? State all exponents $p$ for which a drift of $1/n^p$ mm per cycle has finite lifetime drift.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Classifies actuator A as having unbounded total drift because its p-exponent is below 1.",
+        "criterion": "(a) Concludes A's lifetime drift is unbounded because $p=1/2\\le1$, even though each cycle's drift approaches zero.",
         "scoringNotes": {
           "acceptable": [
-            "For A, $p=1/2\\le1$, so the positive drift accumulates without bound."
+            "Since $p=1/2\\le1$, the p-series diverges, so the drift grows without bound even though each cycle adds less and less."
           ],
           "unacceptable": [
-            "A has finite total drift because each cycle adds less than one millimeter."
+            "Each cycle adds less than 1 mm, so the total drift of A stays finite."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Classifies actuator B as having unbounded harmonic total drift.",
+        "criterion": "(b) Classifies B as the harmonic series ($p=1$), which diverges.",
         "scoringNotes": {
           "acceptable": [
-            "B is the harmonic case; its partial sums keep growing, though each new correction shrinks."
+            "B has $p=1$, so it is the harmonic series and its lifetime drift is unbounded."
           ],
           "unacceptable": [
-            "B has finite total drift because $p=1$ is in the convergent range."
+            "B has finite lifetime drift because its terms $1/n$ are smaller than A's terms."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Compares B with A: both diverge, with B's exponent $p=1$ at the boundary and A's exponent below it.",
+        "criterion": "(b) Explains that smaller terms do not make B convergent: both diverge, and B's partial sums only grow more slowly.",
         "scoringNotes": {
           "acceptable": [
-            "B sits at the boundary $p=1$, while A has a smaller exponent and also diverges."
+            "Having smaller terms than a divergent series does not force convergence, so B still diverges, only more slowly than A."
           ],
           "unacceptable": [
-            "B grows faster than A because its exponent $p=1$ is larger."
+            "B diverges faster than A because its exponent $p=1$ is larger."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Classifies actuator C as having finite total drift and states the threshold $p>1$.",
+        "criterion": "(c) Writes C's terms as $3\\cdot(1/n^{3/2})$ with $p=3/2>1$, concludes the drift is finite, and gives the threshold $p>1$.",
         "scoringNotes": {
           "acceptable": [
-            "For C, $p=3/2>1$, so the lifetime drift is finite; this is the p-series convergence range."
+            "The constant factor 3 does not change convergence and $p=3/2>1$, so C is finite; drift is finite exactly when $p>1$."
           ],
           "unacceptable": [
-            "C has unbounded drift because its terms stay near $1/n$."
+            "The factor 3 makes C's terms larger than $1/n$, so its drift is unbounded."
           ]
         }
       }
