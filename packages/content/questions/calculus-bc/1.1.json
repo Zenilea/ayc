@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.1-q01",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "For $f(x)=x^2+3x$, what is the average rate of change on $[3,4]$?",
+    "stem": "A technician models a test chamber's output by $f(x)=x^3+3x$. As the setting changes from 3 to 4 units, what is the average rate of change in output per unit?",
     "options": [
       {
         "key": "A",
-        "text": "9",
-        "rationale": "Not quite: 9 is the instantaneous slope at the left endpoint and omits the one-unit interval contribution."
+        "text": "$36$ output units per setting unit",
+        "rationale": "Not quite: This subtracts $f(3)=36$ from $f(4)=76$ but divides by 40 instead of the one-unit input change."
       },
       {
         "key": "B",
-        "text": "10",
-        "rationale": "Correct: The quotient is $[f(4)-f(3)]/1=2(3)+3+1=10$."
+        "text": "$40$ output units per setting unit",
+        "rationale": "Correct: $[f(4)-f(3)]/(4-3)=[76-36]/1=40$."
       },
       {
         "key": "C",
-        "text": "11",
-        "rationale": "Not quite: $11=f'(4)$, the instantaneous rate at the right endpoint; the average rate uses the endpoint change $28-18=10$ over one input unit."
+        "text": "$51$ output units per setting unit",
+        "rationale": "Not quite: This adds the endpoint outputs, $36+15$, instead of taking their difference."
       },
       {
         "key": "D",
-        "text": "6",
-        "rationale": "Not quite: 6 omits the linear term contribution 3."
+        "text": "$76$ output units per setting unit",
+        "rationale": "Not quite: This uses $f(4)=4^3+3(4)=76$ as the rate without comparing it with the output at 3."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.1-q02",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "The position of a particle is $s(t)=t^2+t$ meters. Which value does the difference quotient $[s(4+h)-s(4)]/h$ approach as $h$ approaches $0$?",
+    "stem": "A flow sensor reports $q(t)=t^2+5t$ liters after $t$ seconds. Near $t=2$, what instantaneous rate does the model predict?",
     "options": [
       {
         "key": "A",
-        "text": "10",
-        "rationale": "This is the quotient after incorrectly retaining the $h$ term as an extra constant: $9+h$ is not the value approached when $h$ tends to zero."
+        "text": "The rate is $10$ liters per second",
+        "rationale": "Not quite: Substituting $t=2$ into $q(t)$ gives 14 liters, not a rate; 10 also omits the change in the linear term from the derivative."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "This omits the derivative contribution from the linear term $t$, leaving only $2(4)=8$."
+        "text": "The rate is $8$ liters per second",
+        "rationale": "Not quite: This uses only $2t$ and omits the derivative of $5t$."
       },
       {
         "key": "C",
-        "text": "9",
-        "rationale": "Expanding gives $[9h+h^2]/h=9+h$ for $h\\ne0$, which approaches $9$ meters per second."
+        "text": "The rate is $9$ liters per second",
+        "rationale": "Correct: $q'(t)=2t+5$, so $q'(2)=4+5=9$ liters per second."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "A zero rate would require the difference quotient to approach zero; here simplifying gives $9+h$, which approaches $9$."
+        "text": "The rate is $0$ liters per second",
+        "rationale": "Not quite: The model is increasing at 2; its derivative is not zero."
       }
     ],
     "answer": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.1-q03",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A sensor records a position of $12.1$ meters at $t=4.9$ seconds and $13.9$ meters at $t=5.1$ seconds. What symmetric secant estimate does the data give for the particle’s velocity at $t=5$ seconds?",
+    "stem": "A position sensor records a particle at 12.1 meters when $t=5.1$ seconds and at 10.3 meters when $t=4.9$ seconds. Which estimate is the average velocity over this interval?",
     "options": [
       {
         "key": "A",
         "text": "$0.9$ meters per second",
-        "rationale": "This divides the $1.8$-meter change by $2$ seconds, using the endpoint times rather than the $0.2$-second interval."
+        "rationale": "Not quite: $0.9$ is half the position change, but the elapsed time is 0.2 second."
       },
       {
         "key": "B",
         "text": "$1.8$ meters per second",
-        "rationale": "This uses the position change as the rate and omits division by the $0.2$-second interval."
+        "rationale": "Not quite: This uses the position change $12.1-10.3=1.8$ without dividing by 0.2 second."
       },
       {
         "key": "C",
         "text": "$7.2$ meters per second",
-        "rationale": "This divides the change by $0.25$ seconds, confusing the squared time offset with the interval width."
+        "rationale": "Not quite: Dividing 1.8 by $0.25$ incorrectly squares the half-width 0.5; the elapsed time is 0.2."
       },
       {
         "key": "D",
         "text": "$9$ meters per second",
-        "rationale": "The symmetric secant slope is $(13.9-12.1)/(5.1-4.9)=1.8/0.2=9$ meters per second."
+        "rationale": "Correct: $(12.1-10.3)/(5.1-4.9)=1.8/0.2=9$ meters per second."
       }
     ],
     "answer": "D",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.1-q04",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "What is the instantaneous rate of change of $y=x^2+x$ at $x=1$?",
+    "stem": "A particle's position is $s(t)=t^3-3t^2+2t$ meters, where $t$ is in seconds. What is its instantaneous velocity at $t=2$ seconds?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "This keeps the $h$ term in the difference quotient $3+h$ instead of letting it approach zero."
+        "text": "$14$ meters per second",
+        "rationale": "Not quite: This differentiates the cubic and linear terms but omits the derivative of $-3t^2$, giving $3(2)^2+2=14$."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "This differentiates $x^2$ at $x=1$ but leaves out the derivative of the added $x$ term."
+        "text": "$-12$ meters per second",
+        "rationale": "Not quite: This differentiates $-3t^2$ as $-6t^2$ rather than $-6t$, then omits the other terms."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Not quite: 1 differentiates only the linear term and omits $x^2$."
+        "text": "$0$ meters per second",
+        "rationale": "Not quite: Substitution into the position gives $s(2)=0$ meters, which is position rather than velocity."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Correct: The difference quotient simplifies to $2(1)+1+h$; its limit is 3."
+        "text": "$2$ meters per second",
+        "rationale": "Correct: $s'(t)=3t^2-6t+2$, so $s'(2)=12-12+2=2$ meters per second."
       }
     ],
     "answer": "D",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-1.1-q06",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "For $p(u)=u^2-4u+7$, the interval from $u=2$ to $u=2+h$ shrinks toward zero width. What value do its secant slopes approach?",
+    "stem": "A sensor's output follows $f(x)=x^2-4x$. A technician estimates its rate over intervals ending at $x=2$ and starting closer and closer to 2. What value do the secant slopes approach?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Correct: $[p(2+h)-p(2)]/h=[(3+h^2)-3]/h=h$, which approaches $0$."
+        "text": "$-4$",
+        "rationale": "Not quite: This is the derivative contribution $2x$ at 2 without the $-4$ term."
       },
       {
         "key": "B",
         "text": "$-2$",
-        "rationale": "This treats the derivative of $u^2$ at $u=2$ as $2$ rather than $4$, then adds the slope $-4$ from the linear term."
+        "rationale": "Not quite: This omits the $-4$ contribution when differentiating $-4x$."
       },
       {
         "key": "C",
-        "text": "-4",
-        "rationale": "Not quite: $-4$ keeps only the linear coefficient and ignores the $u^2$ contribution."
+        "text": "$0$",
+        "rationale": "Correct: The difference quotient approaches $2(2)-4=0$."
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: $3=p(2)$ is the height rather than a secant slope."
+        "text": "$4$",
+        "rationale": "Not quite: This reports the function value $f(2)=-4$, not its rate of change."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,30 +195,30 @@
     "id": "calculus-bc-1.1-q07",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A capacitor’s charge is $Q(t)=2t^2+5t$ coulombs. What is its average current on the interval $[3,3+h]$ before $h$ approaches zero?",
+    "stem": "A device draws current according to $I(t)=t^2+6t$ amperes. What average current change per second occurs from $t=3$ to $t=3+h$, for $h>0$?",
     "options": [
       {
         "key": "A",
-        "text": "$17$",
-        "rationale": "This gives the limiting instantaneous current at $t=3$ and omits the remaining $2h$ term in the secant quotient."
+        "text": "$12+h$ amperes per second",
+        "rationale": "Correct: $[I(3+h)-I(3)]/h=12+h$ amperes per second."
       },
       {
         "key": "B",
-        "text": "$17h+2h^2$",
-        "rationale": "Not quite: Expansion of $Q(3+h)-Q(3)$ leaves $17h+2h^2$ as the charge change; the average current also divides by the elapsed time $h$."
+        "text": "$6$ amperes per second",
+        "rationale": "Not quite: This uses only the linear coefficient 6 rather than the average change over the interval."
       },
       {
         "key": "C",
-        "text": "$17+2h$",
-        "rationale": "Correct: $Q(3+h)-Q(3)=17h+2h^2$; divide by $h$ to obtain $17+2h$."
+        "text": "$12$ amperes per second",
+        "rationale": "Not quite: This gives the limiting instantaneous rate at 3 but omits the $h$ contribution to the average rate."
       },
       {
         "key": "D",
-        "text": "$6+2h$",
-        "rationale": "This results from differentiating $2t^2$ as $2t$ instead of $4t$, then evaluating at $t=3$ and retaining the $2h$ change: $6+5+2h$."
+        "text": "$12+2h$ amperes per second",
+        "rationale": "Not quite: This comes from expanding $(3+h)^2$ with an incorrect $2h^2$ term; the correct expansion contributes $h^2$, giving $12+h$."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.1-q08",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A tank’s volume is $V(t)=12+6t-t^2$ liters. What is the limiting average rate of change on $[2,2+h]$ as $h$ approaches zero?",
+    "stem": "A tank contains $V(t)=t^2+8t$ liters after $t$ hours. What rate does the model approach over the interval from hour 2 to hour $2+h$ as $h$ approaches 0?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: 0 comes from treating the zero-width change in volume as the rate."
+        "text": "$12$ liters per hour",
+        "rationale": "Correct: $V'(t)=2t+8$, so the rate at hour 2 is $4+8=12$ liters per hour."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Correct: $V(2+h)-V(2)=2h-h^2$, so the quotient is $2-h$ and its limit is $2$."
+        "text": "$0$ liters per hour",
+        "rationale": "Not quite: The volume is increasing at hour 2, so the rate is not zero."
       },
       {
         "key": "C",
-        "text": "10",
-        "rationale": "This comes from treating $-t^2$ as $+t^2$: the resulting slope at $t=2$ is $6+2(2)=10$."
+        "text": "$20$ liters per hour",
+        "rationale": "Not quite: This is the volume $V(2)=2^2+8(2)=20$ liters, not a rate."
       },
       {
         "key": "D",
-        "text": "20",
-        "rationale": "Not quite: 20 is $V(2)=12+6(2)-2^2$, a tank volume rather than its rate of change."
+        "text": "$24$ liters per hour",
+        "rationale": "Not quite: This doubles the instantaneous rate $V'(2)=12$ without a corresponding interval change."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,43 +259,43 @@
     "id": "calculus-bc-1.1-q09",
     "topicId": "1.1",
     "kind": "frq",
-    "stem": "A sled moves along a track with position $s(t)=4t-t^2$ meters. Find its average velocity on $[1,2]$, form the secant quotient on $[1,1+h]$, and find the velocity as $h$ tends to zero.",
+    "stem": "A sled moves along a straight track with position $s(t)=4t-t^2$ meters, where $t$ is in seconds. (a) Find its average velocity from 1 to 2 seconds. (b) Write and simplify the average-velocity quotient from 1 to $1+h$. (c) Use its limit to predict the sled's instantaneous velocity at 1 second, including units.",
     "rubric": [
       {
         "points": 1,
+        "criterion": "Computes the average velocity on $[1,2]$ as $(s(2)-s(1))/(2-1)=1$ meter per second.",
         "scoringNotes": {
           "acceptable": [
-            "$s(2)-s(1)=4-3=1$ m over $2-1=1$ s, so the secant rate is $1$ m/s."
+            "The sled moves from 3 meters to 4 meters in one second, giving an average velocity of 1 meter per second."
           ],
           "unacceptable": [
-            "The sled’s velocity at $t=2$ is $s(2)=4$ m/s."
+            "The average velocity is 4 meters per second because the final position is 4 meters."
           ]
-        },
-        "criterion": "Computes $s(1)=3$, $s(2)=4$, and the average velocity $(4-3)/(2-1)=1$ m/s."
+        }
       },
       {
         "points": 1,
+        "criterion": "Forms $[s(1+h)-s(1)]/h$ and simplifies it to $2-h$ for $h\\ne0$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $s(1+h)=3+2h-h^2$; subtracting $3$ and dividing by $h$ leaves $2-h$."
+            "Substitution gives $s(1+h)=3+2h-h^2$, so the change from $s(1)=3$ is $2h-h^2$ before division by $h$."
           ],
           "unacceptable": [
-            "$s(1+h)=4+4h-h^2$, so the quotient is $4-h$."
+            "Using $s(1+h)=4+4h-h^2$ gives $4-h$, because the expansion starts from the wrong position."
           ]
-        },
-        "criterion": "Expands $s(1+h)-s(1)=2h-h^2$ and divides by $h$ to get $2-h$ for nonzero $h$."
+        }
       },
       {
         "points": 1,
+        "criterion": "Finds limiting velocity $2$ m/s and explains it is the sled's local rate of position change at 1 second.",
         "scoringNotes": {
           "acceptable": [
-            "For nonzero $h$, $2-h$ approaches $2$ as $h$ approaches zero, so the instantaneous velocity is $2$ m/s."
+            "The sled's position is increasing at about 2 meters each second near $t=1$."
           ],
           "unacceptable": [
-            "Substituting $h=0$ into the unsimplified quotient gives $0/0$, so the velocity does not exist."
+            "The instantaneous velocity is 3 meters per second because $s(1)=3$ meters."
           ]
-        },
-        "criterion": "Simplifies to $2-h$ for $h\\ne0$ and takes its limit to obtain the instantaneous velocity $2$ m/s."
+        }
       }
     ],
     "difficulty": 2,

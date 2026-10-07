@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "The limit is 3, and $f(2)=6$.",
-        "rationale": "The nearby branches approach 3, while the filled point assigns the separate value 6."
+        "rationale": "Correct: The branches approach height 3, while the filled point separately assigns $f(2)=6$."
       },
       {
         "key": "B",
         "text": "The limit is 6, and $f(2)=3$.",
-        "rationale": "This switches the nearby limit and the filled-point value."
+        "rationale": "Not quite: This swaps the nearby branch height and the value marked by the filled point."
       },
       {
         "key": "C",
         "text": "The limit is 3, and $f(2)=3$.",
-        "rationale": "This copies the branch limit into the filled point, contrary to the graph."
+        "rationale": "Not quite: Both branches approach the same finite height, so a two-sided limit exists."
       },
       {
         "key": "D",
         "text": "The limit does not exist, and $f(2)=6$.",
-        "rationale": "The branches approach the same height 3, so the two-sided limit exists."
+        "rationale": "Not quite: This gives the filled-point value but misses the common branch height approached nearby."
       }
     ],
     "answer": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "The two-sided limit does not exist.",
-        "rationale": "Correct: Unequal one-sided trends in the table mean there is no common two-sided limit."
+        "rationale": "Correct: The table approaches 3 from the left and 4 from the right, so no single value describes both trends."
       },
       {
         "key": "C",
@@ -67,30 +67,30 @@
     "id": "calculus-bc-1.9-q03",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "A sensor display reports $g(x)$ values approaching $3$ as inputs approach $2$. Which statement translates the display trend into limit notation?",
+    "stem": "A sensor table shows outputs near 3 as inputs approach 2, while its display assigns $g(2)=8$. Which notation records the nearby two-sided trend?",
     "options": [
       {
         "key": "A",
-        "text": "The display at input 2 equals 3.",
-        "rationale": "Nearby values approaching 3 do not establish the value displayed at exactly 2."
+        "text": "$g(2)=3$",
+        "rationale": "Not quite: This states a function value, but the table and display give nearby behavior and $g(2)=8$."
       },
       {
         "key": "B",
-        "text": "As input approaches 3, the display approaches 2.",
-        "rationale": "This reverses the input and output values reported by the display."
+        "text": "$\\lim_{x\\to2}g(x)=3$",
+        "rationale": "Correct: Outputs on both sides of 2 approach 3, so this notation records the two-sided limit independently of the display at 2."
       },
       {
         "key": "C",
-        "text": "As input approaches 2, the display approaches 3.",
-        "rationale": "The recorded trend is represented by $\\lim_{x\\to2}g(x)=3$."
+        "text": "$\\lim_{x\\to3}g(x)=2$",
+        "rationale": "Not quite: This reverses the input and output values shown by the table."
       },
       {
         "key": "D",
-        "text": "The display remains equal to 3 for every input near 2.",
-        "rationale": "A limit describes values getting close to 3, not a requirement that they equal 3 throughout a neighborhood."
+        "text": "$g(x)=3$",
+        "rationale": "Not quite: This claims the output is exactly 3 for all inputs, rather than describing its limit."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.9-q04",
     "topicId": "1.9",
     "kind": "mcq",
-    "stem": "Near input 2, an algebraic simplification gives $g(x)=x+2$. Which value do nearby outputs tend toward?",
+    "stem": "For $x\\ne2$, a model is $h(x)=\\frac{x^3-8}{x-2}$. What value does the model approach as $x$ approaches 2?",
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Substituting the approaching input into the simplified output gives $2+2=4$."
+        "text": "$12$",
+        "rationale": "Correct: Factoring the difference of cubes leaves $x^2+2x+4$, which approaches $4+4+4=12$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "This reports the approaching input, not the output of $x+2$ near 2."
+        "text": "$4$",
+        "rationale": "Not quite: This keeps only the $x^2$ term in the canceled expression and omits $2x+4$."
       },
       {
         "key": "C",
-        "text": "$3$",
-        "rationale": "The simplified expression approaches $2+2=4$, not 3."
+        "text": "$8$",
+        "rationale": "Not quite: This uses the input 2 as an output term, omitting the factorization $x^3-8=(x-2)(x^2+2x+4)$."
       },
       {
         "key": "D",
-        "text": "DNE",
-        "rationale": "Not quite: The nearby expression has a common finite limit."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: Although the original quotient is undefined at 2, it simplifies for nearby inputs to a polynomial with a finite limit."
       }
     ],
     "answer": "A",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "Outputs from both sides approach 0.",
-        "rationale": "Not quite: This substitutes into the uncancelled numerator."
+        "rationale": "Not quite: Substitution into the uncanceled numerator gives 0, but the quotient has a removable factor."
       },
       {
         "key": "B",
         "text": "Outputs from both sides approach 5.",
-        "rationale": "Not quite: This drops the constant $5$ after cancellation."
+        "rationale": "Not quite: Canceling leaves $x+5$, so dropping the constant 5 gives the wrong nearby output."
       },
       {
         "key": "C",
         "text": "Outputs from both sides approach 10.",
-        "rationale": "Correct: Factoring gives $G(x)=x+5$ for $x\\ne5$; values on either side of $5$ therefore trend to $10$."
+        "rationale": "Correct: For $x\\ne5$, factoring and canceling gives $G(x)=x+5$, which approaches 10 from either side."
       },
       {
         "key": "D",
         "text": "Outputs from both sides approach 9.",
-        "rationale": "This uses the output at input 4, since $4+5=9$, rather than following the table inputs toward 5."
+        "rationale": "Not quite: This evaluates $x+5$ at the sample input 4 rather than following inputs toward 5."
       }
     ],
     "answer": "C",
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "The two-sided limit is 1, midway between the trends.",
-        "rationale": "Averaging the separate trends does not make the outputs approach one shared value."
+        "rationale": "Not quite: The midpoint of $-1$ and 3 is not approached by either side of the table."
       },
       {
         "key": "B",
         "text": "The one-sided trends are reversed: 3 on the left and -1 on the right.",
-        "rationale": "The table places outputs near -1 below 2 and near 3 above 2, not the reverse."
+        "rationale": "Not quite: The table places $-1$ on the left and 3 on the right, so these trends are not reversed."
       },
       {
         "key": "C",
         "text": "The two-sided limit is 3, based on the right-side trend.",
-        "rationale": "The left-side outputs also matter and remain near -1."
+        "rationale": "Not quite: The left-side outputs also matter and approach $-1$, not 3."
       },
       {
         "key": "D",
         "text": "The two-sided limit does not exist because the side trends differ.",
-        "rationale": "The table supports unequal one-sided limits, so there is no common two-sided limit."
+        "rationale": "Correct: The left-side trend approaches $-1$ while the right-side trend approaches 3, so there is no common two-sided limit."
       }
     ],
     "answer": "D",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-1.9-q09",
     "topicId": "1.9",
     "kind": "frq",
-    "stem": "A table near $x=2$ lists $f(1.9)=2.8$, $f(1.99)=2.97$, $f(2.01)=3.04$, and $f(2.1)=3.2$. A graph shows both branches leveling near the same height. (a) Estimate the limit from the table and graph. (b) Write the estimate in limit notation. (c) Explain how each representation supports your estimate.",
+    "stem": "A sensor table near $x=2$ lists $f(1.9)=2.82$, $f(1.99)=2.96$, $f(2.01)=3.06$, and $f(2.1)=3.17$. A graph also shows branches approaching a common height. (a) Estimate the left-hand limit. (b) Estimate the right-hand limit using the closest reading and graph. (c) Write the resulting two-sided limit in notation and explain why the two sides agree.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Estimates 3.",
+        "criterion": "Estimates the left-hand limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The closest outputs, 2.97 and 3.04, lie near 3, and the graph also levels near 3."
+            "The outputs 2.81 and 2.96 from inputs below 2 move toward 3."
           ],
           "unacceptable": [
-            "The input coordinate is copied as the output value."
+            "The left-hand limit is the input value 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $\\lim_{x\\to2}f(x)=3$.",
+        "criterion": "Estimates the right-hand limit as 3 using $f(2.01)=3.06$ and the graph.",
         "scoringNotes": {
           "acceptable": [
-            "The estimated common height is 3, so I write $\\lim_{x\\to2}f(x)=3$."
+            "On the right, the values 3.05 and 3.18 indicate outputs near 3 as inputs approach 2."
           ],
           "unacceptable": [
-            "The written limit gives output 2 as x approaches 2."
+            "The right-hand limit is 8 because the display at input 2 reads 8."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that the graph shows both sides leveling near 3 and the table values on both sides getting close to 3.",
+        "criterion": "Writes $\\lim_{x\\to2}f(x)=3$ because both one-sided limits agree.",
         "scoringNotes": {
           "acceptable": [
-            "The two branches level near 3, while table outputs below and above 2 are also close to 3."
+            "Both sides approach height 3, so the two-sided limit is 3."
           ],
           "unacceptable": [
-            "The graph and table prove the function equals 3 at every input."
+            "The notation is $\\lim_{x\\to3}f(x)=2$, with input and output reversed."
           ]
         }
       }

@@ -35,30 +35,30 @@
     "id": "calculus-bc-1.10-q02",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A graph of $T$ approaches height 2 from the left of $x=1$ and height 5 from the right. What type of discontinuity does the graph have at 1?",
+    "stem": "A sensor table gives outputs $2.1$ and $2.02$ at times $0.9$ and $0.99$, then $4.97$ and $4.9$ at times $1.01$ and $1.1$. What conclusion is supported about the two-sided limit at time 1?",
     "options": [
       {
         "key": "A",
-        "text": "The discontinuity is removable.",
-        "rationale": "Not quite: A removable discontinuity requires equal one-sided limits."
+        "text": "The limit is 2 because readings from earlier times determine the trend.",
+        "rationale": "Not quite: Readings after time 1 also matter, and those approach 5 rather than 2."
       },
       {
         "key": "B",
-        "text": "The discontinuity is a jump.",
-        "rationale": "Correct: The one-sided limits are finite but unequal, which is a jump discontinuity."
+        "text": "The limit is 3.5 because it averages the two side trends.",
+        "rationale": "Not quite: The mean of the side trends is not approached from either side."
       },
       {
         "key": "C",
-        "text": "The discontinuity is infinite.",
-        "rationale": "Not quite: The limits are finite, not unbounded."
+        "text": "The limit does not exist because the two side trends differ.",
+        "rationale": "Correct: The earlier readings approach 2 and the later readings approach 5, so there is no common two-sided limit."
       },
       {
         "key": "D",
-        "text": "The function is continuous at 1.",
-        "rationale": "Since the two sides approach 2 and 5, the function cannot have a common two-sided limit at 1."
+        "text": "The limit does not exist because a reading at time 1 is not listed.",
+        "rationale": "Not quite: A function can have a limit even when its value at the target is missing; here the side trends differ."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -67,27 +67,27 @@
     "id": "calculus-bc-1.10-q03",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A device response is modeled by $F(x)=\\frac{1}{(x-1)^2}$ for $x\\ne1$. As the input nears 1 from either side, which type of discontinuity occurs?",
+    "stem": "A device response is modeled by $F(x)=\\frac{1}{(x-1)^2}$ for $x\\ne1$. Which behavior do its outputs show as inputs approach 1?",
     "options": [
       {
         "key": "A",
-        "text": "The discontinuity is infinite.",
-        "rationale": "The squared denominator approaches zero through positive values, so the response grows without bound on both sides."
+        "text": "The outputs grow positively without bound from both sides of 1.",
+        "rationale": "Correct: The squared denominator is positive and approaches zero, so the quotient grows without bound on either side."
       },
       {
         "key": "B",
-        "text": "The discontinuity is removable.",
-        "rationale": "Not quite: There is no finite common limit to fill in."
+        "text": "The outputs approach a finite height of 1 from both sides of 1.",
+        "rationale": "Not quite: The denominator approaches zero, so the quotient does not stay near the numerator value 1."
       },
       {
         "key": "C",
-        "text": "The discontinuity is a jump.",
-        "rationale": "Not quite: Both sides have unbounded positive behavior, not distinct finite limits."
+        "text": "The outputs fall without bound on the left and rise on the right.",
+        "rationale": "Not quite: Squaring $x-1$ keeps the denominator positive on the left as well as on the right."
       },
       {
         "key": "D",
-        "text": "The function is continuous at 1.",
-        "rationale": "Not quite: Unbounded behavior is not continuous."
+        "text": "The outputs approach zero because the denominator approaches zero.",
+        "rationale": "Not quite: A fixed numerator divided by a positive denominator shrinking to zero grows in magnitude."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Define the reading at 1 to be 7.",
-        "rationale": "The common nearby limit is 7, so assigning that value fills the hole."
+        "text": "Assign the sensor reading $7$ at input $1$ to match its nearby trend.",
+        "rationale": "Correct: The nearby readings approach 7, so assigning 7 at the target makes the value match the limit."
       },
       {
         "key": "B",
-        "text": "Define the reading at 1 to be 0.",
-        "rationale": "This assigns a value that does not match the nearby readings approaching 7."
+        "text": "Assign the sensor reading $0$ at input $1$ as a neutral default.",
+        "rationale": "Not quite: A default of zero differs from the nearby readings’ common limiting value 7."
       },
       {
         "key": "C",
-        "text": "Leave the reading undefined because both sides agree.",
-        "rationale": "A function must have a value at 1 to be continuous there."
+        "text": "Leave the reading undefined at input $1$ because nearby values already agree.",
+        "rationale": "Not quite: Continuity requires a function value at the target as well as a matching nearby limit."
       },
       {
         "key": "D",
-        "text": "Assign different values from the left and right.",
-        "rationale": "A function has one value at the input, and it must match the common limit."
+        "text": "Assign the input value $1$ as the reading because the sensor is undefined there.",
+        "rationale": "Not quite: Continuity requires the nearby output value 7, not the input coordinate 1."
       }
     ],
     "answer": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-1.10-q05",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "For $x\\ne-2$, $p(x)=(x^2-4)/(x+2)$, and $p(-2)=7$. Which description matches the graph at the input $-2$?",
+    "stem": "For $x\\ne-2$, a calibration rule is $p(x)=\\frac{x^2-4}{x+2}$, while the display assigns $p(-2)=7$. Which behavior occurs at $x=-2$?",
     "options": [
       {
         "key": "A",
-        "text": "There is a jump; the left limit is -4 and the right limit is 7.",
-        "rationale": "This mistakes the assigned height 7 for the left-hand limit; cancellation gives $x-2$, which approaches $-4$ from both sides, so the limits are equal."
+        "text": "A jump occurs because the assigned value 7 is the right-hand limit.",
+        "rationale": "Not quite: The right-hand limit also approaches $-4$ after cancellation; 7 is only the assigned value."
       },
       {
         "key": "B",
-        "text": "There is an infinite discontinuity with a vertical asymptote at -2.",
-        "rationale": "Not quite: Cancellation removes the factor that made the denominator zero nearby."
+        "text": "An infinite discontinuity occurs because the original denominator is zero.",
+        "rationale": "Not quite: The factor $x+2$ cancels for nearby inputs, leaving the finite expression $x-2$."
       },
       {
         "key": "C",
-        "text": "There is a removable discontinuity; the nearby limit is -4.",
-        "rationale": "Correct: For nearby inputs, cancellation gives $p(x)=x-2$; this approaches $-4$, unlike the assigned value $p(-2)=7$."
+        "text": "A removable discontinuity occurs because the limit is $-4$ but $p(-2)=7$.",
+        "rationale": "Correct: Canceling $x+2$ leaves $x-2$, whose limit is $-4$, different from the assigned value 7."
       },
       {
         "key": "D",
-        "text": "The function is continuous at -2 with value 7.",
-        "rationale": "Not quite: Continuity would require the assigned height 7 to match the nearby value -4; they do not."
+        "text": "The function is continuous because the assigned value 7 is finite.",
+        "rationale": "Not quite: Continuity requires the assigned value to equal the nearby limit, which is $-4$."
       }
     ],
     "answer": "C",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-1.10-q07",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A response is modeled by $h(x)=\\frac{5}{(x-4)^2}$ for $x\\ne4$. What happens to the response as $x$ approaches 4?",
+    "stem": "For $x\\ne4$, a response follows $h(x)=5/(x-4)$. Which one-sided behavior occurs as $x$ approaches 4?",
     "options": [
       {
         "key": "A",
-        "text": "The discontinuity is removable, with a finite limit of 5.",
-        "rationale": "The numerator stays at 5 while the positive denominator shrinks toward zero, so the response is unbounded rather than approaching 5."
+        "text": "It falls without bound on the left and rises without bound on the right.",
+        "rationale": "Correct: The denominator is a small negative number on the left and a small positive number on the right."
       },
       {
         "key": "B",
-        "text": "The discontinuity is a jump, with opposite infinite one-sided limits.",
-        "rationale": "Not quite: Squaring $x-4$ keeps the denominator positive on both sides, so the limits do not have opposite signs."
+        "text": "It rises without bound on the left and falls without bound on the right.",
+        "rationale": "Not quite: On the left, the denominator is negative, so the quotient is large negative."
       },
       {
         "key": "C",
-        "text": "The discontinuity is infinite, with a vertical asymptote at $x=4$.",
-        "rationale": "Correct: As $x$ approaches 4, the denominator is positive and tends to zero, so the function grows without bound on both sides."
+        "text": "It falls without bound on both sides of 4.",
+        "rationale": "Not quite: On the right, the denominator is positive, so the quotient is large positive."
       },
       {
         "key": "D",
-        "text": "The function is continuous at $x=4$ with value 0.",
-        "rationale": "The model is undefined at 4 and its nearby outputs grow without bound, so it cannot be continuous there."
+        "text": "It approaches a finite value on both sides of 4.",
+        "rationale": "Not quite: The denominator approaches zero, so the quotient is unbounded rather than near 5."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -227,30 +227,30 @@
     "id": "calculus-bc-1.10-q08",
     "topicId": "1.10",
     "kind": "mcq",
-    "stem": "A graph of $k$ has an open point at $(0,-2)$ on the branch for inputs below 0, and a filled point at $(0,4)$ on the branch for inputs above 0. Which classification fits the behavior at 0?",
+    "stem": "A graph of $k$ has a left branch approaching an open point at $(0,-2)$ and a right branch approaching a filled point at $(0,4)$. Which conclusion about the two-sided limit is supported?",
     "options": [
       {
         "key": "A",
-        "text": "A removable hole occurs because both sides approach 4.",
-        "rationale": "The branch for inputs below 0 approaches $-2$, so the two side values do not agree at 4."
+        "text": "The limit is $-2$ because the open point marks the nearby height.",
+        "rationale": "Not quite: The right-hand branch approaches 4, so the two sides do not share height $-2$."
       },
       {
         "key": "B",
-        "text": "A jump occurs because the two finite side values differ.",
-        "rationale": "The below-zero branch approaches $-2$ while the above-zero branch approaches 4."
+        "text": "The limit is $4$ because the filled point gives the nearby height.",
+        "rationale": "Not quite: The left-hand branch approaches $-2$, so the two sides do not share height 4."
       },
       {
         "key": "C",
-        "text": "The function is continuous because the assigned value is 4.",
-        "rationale": "The filled point matches only the branch above 0; the other branch approaches $-2$."
+        "text": "The limit is $1$ because it averages the two branch heights.",
+        "rationale": "Not quite: Averaging unequal one-sided heights does not create a common limiting value."
       },
       {
         "key": "D",
-        "text": "An infinite break occurs because outputs grow without bound.",
-        "rationale": "Both side values are finite, so the graph does not grow without bound."
+        "text": "The two-sided limit does not exist because the branch heights differ.",
+        "rationale": "Correct: The left branch approaches $-2$ and the right branch approaches 4, so there is no common limit."
       }
     ],
-    "answer": "B",
+    "answer": "D",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,43 +259,43 @@
     "id": "calculus-bc-1.10-q09",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "At $x=1$, a graph has both branches approaching 4, while a filled point is at $(1,9)$. (a) Classify the discontinuity and explain the role of the branches. (b) State the limit and explain how the graph supports it. (c) State what value assigned at 1 would make the function continuous and why.",
+    "stem": "At $x=1$, a graph has branches approaching height 4 from both sides, while a filled point marks $f(1)=9$. (a) What limit do the branches indicate? (b) What discontinuity does the graph show? (c) What value assigned at 1 would make the function continuous, and why?",
     "rubric": [
       {
         "points": 1,
+        "criterion": "Uses both approaching branches to estimate the two-sided limit as 4.",
         "scoringNotes": {
           "acceptable": [
-            "Both sides approach 4 while the assigned value is 9, leaving a removable hole at the point."
+            "The left and right branches both approach height 4, so the shared limit is 4."
           ],
           "unacceptable": [
-            "The discontinuity is a jump."
+            "The limit is 9 because the filled point is higher than the nearby branches."
           ]
-        },
-        "criterion": "(a) Classifies it as removable."
+        }
       },
       {
         "points": 1,
+        "criterion": "Explains this is a removable discontinuity because the limit exists but $f(1)=9$ differs.",
         "scoringNotes": {
           "acceptable": [
-            "The shared one-sided height gives limiting value 4."
+            "The graph has a hole at height 4 and a separate filled point at 9, so the mismatch can be fixed by changing the point value."
           ],
           "unacceptable": [
-            "The limit is 9 because the filled point is higher than the branches."
+            "The graph has a jump because the filled point is at height 9."
           ]
-        },
-        "criterion": "(b) Gives limit 4."
+        }
       },
       {
         "points": 1,
+        "criterion": "States that assigning $f(1)=4$ makes the function continuous by matching the limit.",
         "scoringNotes": {
           "acceptable": [
-            "Replacing the point's output with 4 makes it agree with the common nearby value."
+            "Changing the filled point to height 4 would line up the function value with the height approached nearby."
           ],
           "unacceptable": [
             "Assigning 9 again fills the hole because it is already the function value."
           ]
-        },
-        "criterion": "(c) Redefines $f(1)=4$."
+        }
       }
     ],
     "difficulty": 2,
@@ -305,43 +305,55 @@
     "id": "calculus-bc-1.10-q10",
     "topicId": "1.10",
     "kind": "frq",
-    "stem": "At $x=2$, a function approaches $3$ from the left and $8$ from the right. (a) State each one-sided limit. (b) Classify the discontinuity. (c) Explain why redefining $f(2)$ cannot make it continuous.",
+    "stem": "A function has outputs approaching 3 from inputs below 2 and 8 from inputs above 2. (a) State the left-hand limit. (b) State the right-hand limit. (c) Explain why no assignment to $f(2)$ can make this function continuous.",
     "rubric": [
       {
         "points": 1,
+        "criterion": "Gives the left-hand limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "From below, the outputs settle at 3; from above, they settle at 8."
+            "The readings from smaller inputs settle near 3 as they approach 2."
           ],
           "unacceptable": [
-            "The left and right limits are both 3 because only the smaller value is used."
+            "The left-hand limit is 8 because the right side has the larger height."
           ]
-        },
-        "criterion": "(a) Gives the left limit 3 and right limit 8."
+        }
       },
       {
         "points": 1,
+        "criterion": "Gives the right-hand limit as 8.",
         "scoringNotes": {
           "acceptable": [
-            "The distinct one-sided values form a jump: the graph switches from height 3 to height 8."
+            "From inputs above 2, the output trend approaches 8."
           ],
           "unacceptable": [
-            "It is removable because a point value can be chosen between 3 and 8."
+            "The right-hand limit is 3 because the smaller height controls both sides."
           ]
-        },
-        "criterion": "(b) Classifies it as a jump."
+        }
       },
       {
         "points": 1,
+        "criterion": "Explains that no value at 2 can make the function continuous because the one-sided limits disagree.",
         "scoringNotes": {
           "acceptable": [
-            "Continuity needs one common nearby value before the point's output is considered; changing $f(2)$ cannot make 3 equal 8."
+            "The two sides approach different outputs, so no assigned value at 2 can create a common limit."
           ],
           "unacceptable": [
-            "$f(2)=5.5$ makes the function continuous."
+            "The discontinuity is removable because an assigned point can be placed between the two heights."
           ]
-        },
-        "criterion": "(c) Notes unequal one-sided limits cannot be reconciled by changing only the point value."
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that changing $f(2)$ cannot make the function continuous because no single value matches both one-sided limits.",
+        "scoringNotes": {
+          "acceptable": [
+            "A choice such as $f(2)=5.5$ could not make the two approaching heights agree."
+          ],
+          "unacceptable": [
+            "Setting $f(2)=5.5$ makes the left and right limits equal."
+          ]
+        }
       }
     ],
     "difficulty": 3,

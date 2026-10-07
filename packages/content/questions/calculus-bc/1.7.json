@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.7-q01",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A model for distance is $d(t)=t^2+2t+1$ meters. What distance does the model approach as $t$ approaches 3 seconds?",
+    "stem": "For $t\\ne3$, a distance rule is $d(t)=\\frac{t^2-9}{t-3}+1$ meters. Which value does the rule approach as $t$ nears 3 seconds?",
     "options": [
       {
         "key": "A",
-        "text": "$0$ meters",
-        "rationale": "This gives the change from the limit input, not the distance; substituting gives $3^2+2(3)+1=16$."
+        "text": "$1$ meter",
+        "rationale": "Not quite: This keeps only the added 1 and omits the canceled quotient, whose limit is 6."
       },
       {
         "key": "B",
-        "text": "$15$ meters",
-        "rationale": "This omits the constant 1 after evaluating the other terms: $3^2+2(3)=15$ meters."
+        "text": "$3$ meters",
+        "rationale": "Not quite: This reports the approach time as the distance rather than simplifying the model."
       },
       {
         "key": "C",
-        "text": "$16$ meters",
-        "rationale": "Substitution into the continuous polynomial gives $d(3)=3^2+2(3)+1=16$ meters."
+        "text": "$7$ meters",
+        "rationale": "Correct: For $t\\ne3$, canceling after $t^2-9=(t-3)(t+3)$ leaves $t+3+1$, which approaches 7."
       },
       {
         "key": "D",
-        "text": "The limit does not exist.",
-        "rationale": "Polynomials are continuous, so the model approaches its value at 3."
+        "text": "$6$ meters",
+        "rationale": "Not quite: This cancels to $t+3$ but drops the additional 1 in the model."
       }
     ],
     "answer": "C",
@@ -40,22 +40,22 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "For $x\\ne2$, canceling $x-2$ leaves $x+2$, which approaches 4."
+        "rationale": "Correct: Factoring and canceling $x-2$ leaves $x+2$, which approaches 4."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Direct substitution gives $0/0$, which is indeterminate rather than a zero limit."
+        "rationale": "Not quite: Direct substitution gives $0/0$, an indeterminate form rather than a zero limit."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "This reports the approach input rather than the value of the simplified expression $x+2$."
+        "rationale": "Not quite: This reports the approach input 2 instead of evaluating the remaining expression $x+2$."
       },
       {
         "key": "D",
-        "text": "The limit does not exist.",
-        "rationale": "After cancellation the nearby values follow $x+2$, which approaches a finite value."
+        "text": "$\\text{DNE}$",
+        "rationale": "Not quite: For inputs near 2 other than 2, the quotient equals $x+2$, which approaches 4."
       }
     ],
     "answer": "A",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Substitution produces $0/0$, which does not make the limit zero."
+        "rationale": "Not quite: Substitution gives $0/0$, which does not make the limit equal to zero."
       },
       {
         "key": "B",
         "text": "$\\frac16$",
-        "rationale": "Multiplying by the conjugate gives $1/(\\sqrt{9+x}+3)$, which approaches $1/6$."
+        "rationale": "Correct: Rationalizing gives $1/(\\sqrt{9+x}+3)$, which approaches $1/6$."
       },
       {
         "key": "C",
         "text": "$3$",
-        "rationale": "This uses the radical value at the target but omits the conjugate denominator."
+        "rationale": "Not quite: This reports $\\sqrt9=3$ without accounting for the conjugate denominator."
       },
       {
         "key": "D",
         "text": "$\\frac13$",
-        "rationale": "This omits the second 3 in the conjugate sum $3+3$."
+        "rationale": "Not quite: The conjugate denominator approaches $3+3=6$, not 3."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.7-q04",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A signal $s(x)$ stays between two measured envelopes, $4-x^2$ and $4+x^2$, near $x=0$. What value does $s(x)$ approach as $x$ approaches 0?",
+    "stem": "For $x$ near 0, an unknown signal is bounded below by $4-x^2$ and above by $4+x^2$. What conclusion follows about its limit?",
     "options": [
       {
         "key": "A",
-        "text": "$0$",
-        "rationale": "The envelopes approach 4, not 0; the signal remains between them."
+        "text": "Its limit is 0 because the gap between the bounds shrinks to 0.",
+        "rationale": "Not quite: The envelopes narrow around height 4; their width is not the signal’s limiting height."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Both envelopes approach 4, so the squeeze theorem gives the same limit for the signal between them."
+        "text": "Its limit is 4 by the squeeze theorem.",
+        "rationale": "Correct: The lower and upper envelopes both approach 4, so the squeeze theorem gives the same limit for the signal."
       },
       {
         "key": "C",
-        "text": "$x^2$",
-        "rationale": "This is the size of the envelope deviation, not the value around which the envelopes are centered."
+        "text": "Its limit is 8 by adding the two bound limits.",
+        "rationale": "Not quite: The signal is trapped between the envelopes; their limits are not added together."
       },
       {
         "key": "D",
-        "text": "The limit does not exist.",
-        "rationale": "The matching envelope limits force the signal to approach 4."
+        "text": "The limit remains unknown without a formula for the signal.",
+        "rationale": "Not quite: The two bounds determine the limit even without an explicit formula for the trapped signal."
       }
     ],
     "answer": "B",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-1.7-q05",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A cost index is modeled by $C(x)=x^2+3x+5$. What value does the index approach as $x$ approaches $-2$?",
+    "stem": "For $x\\ne-2$, a cost index is $C(x)=\\frac{x^2-4}{x+2}+5$. What value does the index approach as $x$ approaches $-2$?",
     "options": [
       {
         "key": "A",
-        "text": "$-2$",
-        "rationale": "This is the input value, not the output; substitution gives $4-6+5=3$."
+        "text": "$5$",
+        "rationale": "Not quite: This treats the indeterminate quotient as zero and keeps only the added constant 5."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "It drops the linear and constant contributions, leaving only $(-2)^2=4$."
+        "text": "$-4$",
+        "rationale": "Not quite: Canceling leaves $x-2$, which approaches $-4$; this omits the added 5."
       },
       {
         "key": "C",
-        "text": "$5$",
-        "rationale": "It omits both terms containing $x$ and reports the standalone constant 5."
+        "text": "$1$",
+        "rationale": "Correct: Since $x^2-4=(x-2)(x+2)$, the expression simplifies to $x-2+5$, which approaches 1."
       },
       {
         "key": "D",
-        "text": "$3$",
-        "rationale": "The polynomial is continuous, and $C(-2)=(-2)^2+3(-2)+5=3$."
+        "text": "$-2$",
+        "rationale": "Not quite: This reports the input value as the output limit without simplifying the quotient."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -168,22 +168,22 @@
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Direct substitution into the original quotient gives $0/0$, not a zero limit."
+        "rationale": "Not quite: Direct substitution gives $0/0$, not a zero limit."
       },
       {
         "key": "B",
         "text": "$1$",
-        "rationale": "This reports the input value rather than the limit of the quotient."
+        "rationale": "Not quite: This reports the approach input 1 instead of the simplified quotient’s limit."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Factoring $z^2-1=(z-1)(z+1)$ and canceling gives $z+1$, which approaches 2."
+        "rationale": "Correct: Factoring $z^2-1=(z-1)(z+1)$ and canceling gives $z+1$, which approaches 2."
       },
       {
         "key": "D",
         "text": "$-2$",
-        "rationale": "This changes the sign of the remaining factor $z+1$."
+        "rationale": "Not quite: This reverses the sign of the remaining factor $z+1$, which approaches positive 2."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-1.7-q07",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A signal $u(x)$ satisfies $-x^2\\le u(x)\\le x^2$ near 0. What value must the signal approach as $x$ approaches 0?",
+    "stem": "Near $x=1$, a signal is bounded below by $-4-(x-1)^2$ and above by $-4+(x-1)^2$. What conclusion follows from these bounds?",
     "options": [
       {
         "key": "A",
-        "text": "Direct substitution gives the proposed value $1$.",
-        "rationale": "The signal value at 0 is not supplied, but the two bounds both approach 0."
+        "text": "From these bounds, the signal approaches $0$ because the deviations approach $0$.",
+        "rationale": "Not quite: The bounds themselves approach $-4$, not zero."
       },
       {
         "key": "B",
-        "text": "Factor cancellation gives the proposed value $2$.",
-        "rationale": "Not quite: There is no quotient or common factor to cancel."
+        "text": "From these bounds, the signal approaches $1$ because the input approaches $1$.",
+        "rationale": "Not quite: The input value is not the output; both bounding expressions approach $-4$."
       },
       {
         "key": "C",
-        "text": "The squeeze theorem gives the limit $0$.",
-        "rationale": "The lower and upper bounds each approach 0, so the squeeze theorem forces $u(x)$ to approach 0."
+        "text": "From these bounds, the signal approaches $-4$ because both bounds approach $-4$.",
+        "rationale": "Correct: Both bounds approach $-4$, so the squeeze theorem gives that limit."
       },
       {
         "key": "D",
-        "text": "Rationalization gives the proposed limit $-1$.",
-        "rationale": "Not quite: There is no radical expression to rationalize."
+        "text": "From these bounds, the signal approaches $4$ because the center height changes sign.",
+        "rationale": "Not quite: Both bounds are centered at negative 4, so no sign change makes the limit positive."
       }
     ],
     "answer": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-1.7-q08",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A graph of $v$ approaches height 2 from the left of $x=5$ and height 7 from the right. What do the one-sided limits imply about the two-sided limit?",
+    "stem": "A graph of $v$ approaches height 2 from the left of $x=5$ and height 7 from the right. What can be concluded about the graph’s behavior at $x=5$?",
     "options": [
       {
         "key": "A",
-        "text": "It does not exist because the one-sided limits are different.",
-        "rationale": "The left branch approaches 2 and the right approaches 7, so the two-sided limit cannot be one shared value."
+        "text": "The graph has no common limiting height because its branch heights differ.",
+        "rationale": "Correct: The left and right branches approach different heights, so the graph does not approach one common value."
       },
       {
         "key": "B",
-        "text": "It is 2 because the left branch determines the limit.",
-        "rationale": "The right branch also matters for the two-sided limit and approaches 7."
+        "text": "The graph approaches height 2 because the left branch sets the common trend.",
+        "rationale": "Not quite: The right branch approaches height 7, so the left-hand trend alone cannot establish a two-sided limit."
       },
       {
         "key": "C",
-        "text": "It is 7 because the right branch determines the limit.",
-        "rationale": "The left branch also matters for the two-sided limit and approaches 2."
+        "text": "The graph approaches height 7 because the right branch sets the common trend.",
+        "rationale": "Not quite: The left branch approaches height 2, so the right-hand trend alone cannot establish a two-sided limit."
       },
       {
         "key": "D",
-        "text": "It is 4.5 because that is the average branch height.",
-        "rationale": "Averaging the branch heights does not change what either branch approaches."
+        "text": "The graph approaches height 4.5 because it averages the branch heights.",
+        "rationale": "Not quite: Averaging unequal one-sided heights does not make the graph approach their mean."
       }
     ],
     "answer": "A",
@@ -287,7 +287,7 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that direct substitution works for the polynomial, while factoring is needed to resolve the rational expression\u2019s $0/0$.",
+        "criterion": "Explains that direct substitution works for the polynomial, while factoring is needed to resolve the rational expression’s $0/0$.",
         "scoringNotes": {
           "acceptable": [
             "The first expression has a defined polynomial value at 2; the second becomes $0/0$ until its common factor is canceled."
@@ -305,41 +305,29 @@
     "id": "calculus-bc-1.7-q10",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "For $x\\ne0$, an unknown signal satisfies $-x^2\\le r(x)\\le x^2$. (a) Find the limits of the two bounding expressions as $x$ approaches 0. (b) Determine the limit of $r(x)$. (c) Explain how the bounds determine that limit without a formula for $r$.",
+    "stem": "For a sensor output $r(x)$ with $-x^2\\le r(x)\\le x^2$ near zero, (a) find the limits of the two bounds; (b) use them to find the limit of $r$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives limit 0 for both bounds.",
+        "criterion": "Finds that both $-x^2$ and $x^2$ approach 0 as $x$ approaches 0.",
         "scoringNotes": {
           "acceptable": [
-            "Both bounding functions approach 0: $-x^2\\to0$ and $x^2\\to0$."
+            "As $x$ gets close to 0, the square $x^2$ gets small, so its negative and positive bounds both get close to 0."
           ],
           "unacceptable": [
-            "At zero the lower bound is $-1$ and the upper bound is $1$."
+            "The lower bound approaches -1 because its coefficient is negative."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Applies the squeeze theorem and obtains 0.",
+        "criterion": "Uses the squeeze theorem to conclude $r(x)$ approaches 0.",
         "scoringNotes": {
           "acceptable": [
-            "Because the unknown output lies between two quantities tending to 0, the squeeze theorem gives limit 0."
+            "Since the signal stays between two quantities approaching zero, its output also approaches zero."
           ],
           "unacceptable": [
-            "The signal is not forced to have a limit because its formula is missing."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Notes no explicit formula for r is supplied, but the bounds suffice.",
-        "scoringNotes": {
-          "acceptable": [
-            "Every nearby signal value lies between quantities shrinking to zero, so the squeeze theorem determines its limit."
-          ],
-          "unacceptable": [
-            "The bounds only give a range and cannot determine the limit."
+            "Without an explicit formula, the signal cannot have a limit."
           ]
         }
       }
@@ -355,23 +343,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.335",
-        "rationale": "Correct: Calculator values of the difference quotient approach $0.335$ at $x=1.1$."
+        "text": "$0.335$",
+        "rationale": "Correct: Evaluating $G'(1.1)$ gives about $0.335$ to the nearest thousandth."
       },
       {
         "key": "B",
-        "text": "-0.163",
-        "rationale": "Replacing $2x/(1+x^2)$ by $x/(1+x^2)$ drops the inner factor 2 in the logarithm derivative; that gives about $-0.163$ at $x=1.1$."
+        "text": "$-0.163$",
+        "rationale": "Not quite: Replacing $2x/(1+x^2)$ by $x/(1+x^2)$ omits the inner factor 2 and gives about $-0.163$."
       },
       {
         "key": "C",
-        "text": "0.873",
-        "rationale": "Not quite: Differentiating $e^{-x}$ as if its derivative were $+e^{-x}$ gives $0.873$."
+        "text": "$0.873$",
+        "rationale": "Not quite: Treating the derivative of $e^{-x}$ as $+e^{-x}$ instead of $-e^{-x}$ gives about $0.873$."
       },
       {
         "key": "D",
-        "text": "0.359",
-        "rationale": "Not quite: The derivative at 1 is about $0.359$, but this limit evaluates the derivative at 1.1."
+        "text": "$0.359$",
+        "rationale": "Not quite: This evaluates the derivative at $x=1$ rather than at the requested input $x=1.1$."
       }
     ],
     "answer": "A",

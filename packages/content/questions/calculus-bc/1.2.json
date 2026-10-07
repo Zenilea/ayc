@@ -3,30 +3,30 @@
     "id": "calculus-bc-1.2-q01",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A sensor reports outputs $5.9,5.99,6.01,$ and $6.1$ at inputs $3.9,3.99,4.01,$ and $4.1$, respectively, while its recorded output at $x=4$ is $2$. Which statement best describes the readings near $x=4$?",
+    "stem": "A sensor records outputs $5.88, 6.03, 5.97,$ and $6.13$ at inputs $3.9,3.99,4.01,$ and $4.1$, respectively. Its display at input 4 reads 2. Which conclusion is best supported by the nearby readings?",
     "options": [
       {
         "key": "A",
-        "text": "The nearby outputs approach $2$, so the limit is $2$.",
-        "rationale": "This mistakes the recorded output at $x=4$ for the values approached at nearby inputs."
+        "text": "The nearby readings suggest a limit of $5.9$.",
+        "rationale": "Not quite: The two readings closest to 4 are 6.03 and 5.97, which center near 6."
       },
       {
         "key": "B",
-        "text": "The nearby outputs stay equal to $6$, so the function is constant.",
-        "rationale": "The readings are close to $6$ near 4, but they are not all equal to 6."
+        "text": "The nearby readings suggest a limit of $6.0$.",
+        "rationale": "Correct: The close readings 6.03 and 5.97 lie on opposite sides of 6, supporting an estimated nearby limit of 6."
       },
       {
         "key": "C",
-        "text": "The inputs approach $6$ as the outputs approach $4$.",
-        "rationale": "This reverses the input and output roles; the listed inputs approach 4 and the outputs approach 6."
+        "text": "The nearby readings suggest a limit of $6.1$.",
+        "rationale": "Not quite: The readings closest to 4 cluster near 6, not 6.1."
       },
       {
         "key": "D",
-        "text": "The nearby outputs approach $6$, regardless of the recorded value at $x=4$.",
-        "rationale": "The readings on both sides get close to $6$; the separately recorded value at the input 4 does not change that nearby behavior."
+        "text": "The nearby readings suggest a limit of $2.0$.",
+        "rationale": "Not quite: The value displayed at exactly 4 differs from the nearby readings and does not determine their limiting trend."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.2-q02",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph of $g$ near $x=4$ has one branch approaching 6 and another approaching 7. What does this show about the nearby output behavior?",
+    "stem": "A graph of $g$ near $x=4$ has a left branch approaching height $6$ and a right branch approaching height $7$. Which conclusion about the two-sided limit is supported?",
     "options": [
       {
         "key": "A",
-        "text": "The branches settle at a common finite output of 6.",
-        "rationale": "The second branch approaches 7 rather than 6, so the outputs do not share a common limit."
+        "text": "The graph shows the branches approach a finite height, while $g(4)$ is assigned separately.",
+        "rationale": "Not quite: The left and right branches approach different heights, 6 and 7."
       },
       {
         "key": "B",
-        "text": "The branches settle at a common finite output of 7.",
-        "rationale": "The first branch approaches 6 rather than 7, so the outputs do not share a common limit."
+        "text": "The graph shows the branches approach the same finite height, so a two-sided limit exists.",
+        "rationale": "Not quite: The one-sided heights disagree, so there is no shared finite limit."
       },
       {
         "key": "C",
-        "text": "The outputs grow without bound on both sides.",
-        "rationale": "Both branches approach finite heights, not unbounded values."
+        "text": "The graph shows the branches approach no finite height, so the outputs grow without bound.",
+        "rationale": "Not quite: Both branches approach finite heights; neither grows without bound."
       },
       {
         "key": "D",
-        "text": "The branches approach different finite outputs, so no common limit exists.",
-        "rationale": "The two branch heights are 6 and 7, so a single two-sided limit cannot describe both."
+        "text": "The graph shows the branches approach distinct finite heights, so no two-sided limit exists.",
+        "rationale": "Correct: The left branch approaches 6 and the right approaches 7, so no common limit exists."
       }
     ],
     "answer": "D",
@@ -72,25 +72,25 @@
       {
         "key": "A",
         "text": "$16$",
-        "rationale": "Substituting $x=4$ into the uncanceled expression gives $0/0$; evaluating the simplified expression at 4 gives $8$, not 16."
+        "rationale": "Not quite: This substitutes 4 into the numerator before simplifying; the factor $x-4$ must be canceled first."
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Not quite: An indeterminate $0/0$ form does not imply a zero limit."
+        "text": "$8$",
+        "rationale": "Correct: For $x\\ne4$, cancellation gives $f(x)=x+4$, so the limit is 8."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Correct: Factoring and canceling gives $x+4$, which approaches $8$."
+        "text": "$0$",
+        "rationale": "Not quite: The form $0/0$ is indeterminate, not a zero limit; cancellation gives values near 8."
       },
       {
         "key": "D",
-        "text": "$\\text{DNE}$",
-        "rationale": "Not quite: The nearby simplified values approach a finite number."
+        "text": "$4$",
+        "rationale": "Not quite: This is the excluded input, not the output approached by $f(x)$."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,30 +99,30 @@
     "id": "calculus-bc-1.2-q04",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A sensor’s readings approach $6$ as times just greater than $4$ approach $4$. Which notation represents this right-hand limit?",
+    "stem": "A sensor records $H(4.1)=6.2$, $H(4.01)=6.02$, and $H(4)=9$. What do the readings suggest about the right-hand limit as $x$ approaches 4?",
     "options": [
       {
         "key": "A",
-        "text": "$\\lim_{x\\to4^-}f(x)=6$",
-        "rationale": "The minus superscript represents readings at times just less than 4."
+        "text": "The right-side readings trend toward $6$, while $H(4)=9$.",
+        "rationale": "Correct: Both sampled inputs are greater than 4 and their outputs move toward 6; the value at 4 is separately given as 9."
       },
       {
         "key": "B",
-        "text": "$\\lim_{x\\to4^+}f(x)=6$",
-        "rationale": "The plus superscript selects times greater than 4, whose readings approach 6."
+        "text": "The readings from above approach $9$ because $H(4)$ is $9$.",
+        "rationale": "Not quite: This uses the value at exactly 4 instead of the trend among inputs greater than 4."
       },
       {
         "key": "C",
-        "text": "$f(4)=6$",
-        "rationale": "This gives the sensor reading at exactly 4, which is not specified by the nearby readings."
+        "text": "The two-sided limit is $6$ because the table gives inputs near $4$.",
+        "rationale": "Not quite: The table has no inputs below 4, so it supports only the right-hand trend."
       },
       {
         "key": "D",
-        "text": "$\\lim_{f(x)\\to6}x=4$",
-        "rationale": "This reverses the input and output roles, approaching input 6 rather than input 4."
+        "text": "The readings from below approach $6$ because the samples exceed $4$.",
+        "rationale": "Not quite: Inputs greater than 4 are to the right, not the left, of the target."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$\\lim_{t\\to6^-}P(t)=18$",
-        "rationale": "Earlier times have $t<6$, so the left-hand readings approaching 6 tend to 18; the display at exactly 6 is separate."
+        "rationale": "Correct: Earlier times satisfy $t<6$, and those readings approach 18; the value displayed at exactly 6 is separate."
       },
       {
         "key": "B",
         "text": "$\\lim_{t\\to6^+}P(t)=18$",
-        "rationale": "The plus superscript selects later times, whose readings approach 23."
+        "rationale": "Not quite: The plus superscript selects later times, whose readings approach 23 rather than 18."
       },
       {
         "key": "C",
         "text": "$\\lim_{t\\to6^-}P(t)=40$",
-        "rationale": "The value 40 is displayed at exactly $t=6$, not approached from earlier times."
+        "rationale": "Not quite: The value 40 is assigned at exactly $t=6$, not approached from earlier times."
       },
       {
         "key": "D",
         "text": "$\\lim_{t\\to6}P(t)=18$",
-        "rationale": "The two-sided limit cannot be 18 because the later readings approach 23."
+        "rationale": "Not quite: The later readings approach 23, so the two-sided limit cannot equal 18."
       }
     ],
     "answer": "A",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-1.2-q06",
     "topicId": "1.2",
     "kind": "mcq",
-    "stem": "A graph of $g$ has an open circle at $(3,-2)$, with both branches tending toward that point, and a solid point at $(3,5)$. What is $\\lim_{x\\to3}g(x)$?",
+    "stem": "A graph of $g$ has an open circle at $(3,-2)$ and a solid point at $(3,5)$. The branches meet the open circle from both sides. Which ordered pair gives the approached height and the assigned output, in that order?",
     "options": [
       {
         "key": "A",
-        "text": "$\\lim_{x\\to3}g(x)=5$",
-        "rationale": "Not quite: $5$ is the isolated solid-dot value rather than the approaching height."
+        "text": "$(-2,5)$",
+        "rationale": "Correct: The branches approach height $-2$, while the filled point assigns $g(3)=5$."
       },
       {
         "key": "B",
-        "text": "$\\lim_{x\\to3^-}g(x)=5$",
-        "rationale": "Not quite: The left branch heads toward $-2$, not the solid dot."
+        "text": "$(5,-2)$",
+        "rationale": "Not quite: This reverses the approached height and the assigned output."
       },
       {
         "key": "C",
-        "text": "$\\lim_{x\\to3}g(x)=-2$",
-        "rationale": "Correct: Both graph branches tend to height $-2$ as $x$ tends to $3$; the isolated value $g(3)=5$ does not alter the limit."
+        "text": "$(3,-2)$",
+        "rationale": "Not quite: This gives the input and approached height rather than the requested height and output."
       },
       {
         "key": "D",
-        "text": "$\\lim_{x\\to5}g(x)=-2$",
-        "rationale": "Not quite: This swaps the graph coordinates and approaches an unreported input."
+        "text": "$(3,5)$",
+        "rationale": "Not quite: This gives the input and assigned output, omitting the approached height."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -232,22 +232,22 @@
       {
         "key": "A",
         "text": "$\\lim_{z\\to-2}F(z)=7$",
-        "rationale": "The outputs from both sides approach 7 as the input approaches $-2$; this makes no claim about $F(-2)$."
+        "rationale": "Correct: Inputs on both sides of $-2$ have outputs near 7, supporting this two-sided limit without assigning $F(-2)$."
       },
       {
         "key": "B",
         "text": "$F(-2)=7$",
-        "rationale": "The trace omits the input itself, so it does not give the function value there."
+        "rationale": "Not quite: The trace omits the input $-2$ itself, so it cannot establish $F(-2)=7$."
       },
       {
         "key": "C",
         "text": "$\\lim_{z\\to7}F(z)=-2$",
-        "rationale": "This switches the input and output values from the trace."
+        "rationale": "Not quite: This exchanges the approach input $-2$ and the nearby output 7."
       },
       {
         "key": "D",
         "text": "$\\lim_{z\\to-2^-}F(z)=-7$",
-        "rationale": "The trace reports outputs near positive 7 from the left, not negative 7."
+        "rationale": "Not quite: The trace gives outputs near positive 7 from the left, not negative 7."
       }
     ],
     "answer": "A",
@@ -306,41 +306,41 @@
     "id": "calculus-bc-1.2-q10",
     "topicId": "1.2",
     "kind": "frq",
-    "stem": "A table gives $f(1.9)=2.9$, $f(1.99)=2.99$, $f(2.01)=3.01$, and $f(2.1)=3.1$. (a) Estimate $\\lim_{x\\to2}f(x)$. (b) Explain what the entries on each side suggest. (c) State why these entries alone cannot prove the limit.",
+    "stem": "A measurement table lists $f(1.9)=2.86$, $f(1.99)=2.97$, $f(2.01)=3.04$, and $f(2.1)=3.15$. (a) Estimate $\\lim_{x\\to2}f(x)$. (b) Cite the nearest reading on each side that supports the estimate. (c) Explain why these four measurements do not establish the limit.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Estimates 3.",
+        "criterion": "Estimates the two-sided limit as 3.",
         "scoringNotes": {
           "acceptable": [
-            "The closest listed inputs, $1.99$ and $2.01$, have outputs $2.99$ and $3.01$; I estimate $3$."
+            "The readings nearest 2 are 2.97 and 3.04, so the estimate is about 3."
           ],
           "unacceptable": [
-            "The estimated output limit is 2."
+            "The outputs suggest a limit of 2 because the input is 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Notes values from below and above approach 3.",
+        "criterion": "Cites the reading at 1.99 and the reading at 2.01, one from each side.",
         "scoringNotes": {
           "acceptable": [
-            "The outputs below 2 move from 2.9 to 2.99 toward 3, and those above 2 start at 3.01 before moving farther away to 3.1; both sides support 3."
+            "At 1.99 the output is 2.97, and at 2.01 it is 3.04; these readings lie close to 3 on opposite sides."
           ],
           "unacceptable": [
-            "The right-hand outputs approach 3.1."
+            "The outer readings at 1.9 and 2.1 alone show that every nearby output equals 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States finite samples suggest but do not prove all nearby behavior.",
+        "criterion": "Explains that four measured inputs do not determine the behavior at all inputs arbitrarily close to 2.",
         "scoringNotes": {
           "acceptable": [
-            "These four samples support $3$ but say nothing about every unsampled input arbitrarily close to $2$."
+            "There could be unsampled inputs closer to 2 whose outputs behave differently from these four readings."
           ],
           "unacceptable": [
-            "The four table entries prove the limit."
+            "The table proves the limit because it includes values on both sides."
           ]
         }
       }
@@ -388,23 +388,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.806",
-        "rationale": "A calculator zero search on the interval gives $f(0.806)\\approx0$, so the zero is approximately $0.806$."
+        "text": "$0.806$",
+        "rationale": "Correct: A graphing calculator locates the sign change near $x=0.806$, where $f(x)$ is approximately zero."
       },
       {
         "key": "B",
-        "text": "1.475",
-        "rationale": "Not quite: Reversing the sine term gives a zero at $x\\approx1.475$."
+        "text": "$1.475$",
+        "rationale": "Not quite: This value is near a zero of the expression with the sine term’s sign reversed, not the given function."
       },
       {
         "key": "C",
-        "text": "1.363",
-        "rationale": "Not quite: Omitting the $0.55\\sin(2x)$ term gives $x\\approx1.363$."
+        "text": "$1.363$",
+        "rationale": "Not quite: This is near the solution after omitting the sine term, rather than solving the stated equation."
       },
       {
         "key": "D",
-        "text": "0.929",
-        "rationale": "Not quite: Using 0.10 as the target level instead of zero gives $x\\approx0.929$."
+        "text": "$0.929$",
+        "rationale": "Not quite: This input makes the function close to $0.1$, not to zero."
       }
     ],
     "answer": "A",

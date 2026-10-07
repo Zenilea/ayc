@@ -35,27 +35,27 @@
     "id": "calculus-bc-1.11-q02",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A graph of $g$ has branches approaching an open point at $(3,-1)$, but no function value is assigned at input 3. Which continuity condition fails?",
+    "stem": "A graph has branches approaching an open point at $(3,-1)$, with no assigned output at 3. Which continuity condition is not satisfied?",
     "options": [
       {
         "key": "A",
-        "text": "The function value $g(3)$ is missing, although the limit is $-1$.",
-        "rationale": "The branches share limit $-1$, but the open point means no value is assigned at 3."
+        "text": "A function value is assigned at the input.",
+        "rationale": "Correct: The open point leaves $g(3)$ undefined, so the function-value condition fails."
       },
       {
         "key": "B",
-        "text": "The function value is $g(3)=-1$, matching the limit.",
-        "rationale": "An open point does not assign the value $-1$ to the function."
+        "text": "The two one-sided limits agree at the input.",
+        "rationale": "Not quite: Both branches approach $-1$, so their one-sided limits agree."
       },
       {
         "key": "C",
-        "text": "The function value is $g(3)=3$, while the limit is $-1$.",
-        "rationale": "The graph does not show a filled point at height 3."
+        "text": "The function value equals the common limit.",
+        "rationale": "Not quite: The value cannot be compared with the limit because no value is assigned; the missing condition is a defined function value."
       },
       {
         "key": "D",
-        "text": "The function value is missing, and the limit is 0.",
-        "rationale": "The graph’s branches approach height $-1$, not zero."
+        "text": "The function has a two-sided limit at the input.",
+        "rationale": "Not quite: The branches approach the same finite height, so a two-sided limit exists."
       }
     ],
     "answer": "A",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "Left limit 8; right limit 9; value $S(4)=9$.",
-        "rationale": "This omits the $+1$ in the left rule when evaluating at 4."
+        "rationale": "Not quite: The left rule gives $2(4)+1=9$, not 8."
       },
       {
         "key": "C",
@@ -90,7 +90,7 @@
         "rationale": "The value at 4 uses the rule $t+5$, giving 9 rather than the input coordinate 4."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -99,27 +99,27 @@
     "id": "calculus-bc-1.11-q04",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "For $f(x)=\\begin{cases}x+1,&x<2\\\\3,&x\\ge2\\end{cases}$, is $f$ continuous at $x=2$?",
+    "stem": "A model uses $f(x)=x+1$ for $x<2$ and $f(x)=3$ for $x\\ge2$. Which statement correctly evaluates continuity at the join?",
     "options": [
       {
         "key": "A",
-        "text": "No; the left limit is 2, not the assigned value 3.",
-        "rationale": "The left branch $x+1$ approaches 3, not 2."
+        "text": "Continuity fails because the left branch approaches 2.",
+        "rationale": "Not quite: The left branch approaches $2+1=3$, not 2."
       },
       {
         "key": "B",
-        "text": "Yes; both side limits and the assigned value are 3.",
-        "rationale": "The left branch approaches 3, the right branch equals 3, and $f(2)=3$."
+        "text": "Continuity holds because both side limits and $f(2)$ equal 3.",
+        "rationale": "Correct: The left limit, right limit, and assigned value are all 3."
       },
       {
         "key": "C",
-        "text": "No; the left and right limits are different.",
-        "rationale": "The left limit is $2+1=3$, matching the right branch value."
+        "text": "Continuity fails because the two side limits differ.",
+        "rationale": "Not quite: Both branches approach 3, so the one-sided limits agree."
       },
       {
         "key": "D",
-        "text": "No; the assigned value is 0, not the common limit 3.",
-        "rationale": "The piecewise definition assigns $f(2)=3$, not 0."
+        "text": "Continuity fails because the assigned value is 0.",
+        "rationale": "Not quite: The definition assigns $f(2)=3$."
       }
     ],
     "answer": "B",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "Left limit 1; right limit 1; value $h(1)=1$.",
-        "rationale": "At and above 1 the definition uses $x+4$, giving 5."
+        "rationale": "Not quite: This uses the right-branch output for the left-hand limit; below 1 the left rule approaches 1."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "Left limit 1; right limit 5; value $h(1)=1$.",
-        "rationale": "At 1 the definition uses the branch $x+4$, so the assigned value is 5."
+        "rationale": "Not quite: The branch used at $x=1$ is $x+4$, so the assigned value is 5, not 1."
       }
     ],
     "answer": "C",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "At 3 the assigned value is 0, while cancellation gives nearby limit 6; continuity fails.",
-        "rationale": "Not quite: Zero is the uncancelled numerator at 3, not the assigned function value."
+        "text": "The assigned output is 0, while the nearby quotient approaches 6.",
+        "rationale": "Not quite: The problem states $R(3)=6$; zero is not its assigned output."
       },
       {
         "key": "B",
-        "text": "The assigned value is 6, but the quotient approaches 0 near 3, so continuity fails.",
-        "rationale": "Not quite: The original form is $0/0$; cancellation shows the limit is 6."
+        "text": "The assigned output is 6, while the nearby quotient approaches 0.",
+        "rationale": "Not quite: Cancellation gives $x+3$, which approaches 6 rather than 0."
       },
       {
         "key": "C",
-        "text": "Cancellation leaves $x+3$ near 3, so both the limit and $R(3)$ equal 6.",
-        "rationale": "Correct: For nearby $x$, cancellation yields $R(x)=x+3$, whose limit is $6$; the assigned value is also $6$."
+        "text": "The assigned output and nearby limit are both 6, so continuity holds.",
+        "rationale": "Correct: For $x\\ne3$, cancellation gives $x+3$, whose limit is 6; this matches $R(3)=6$."
       },
       {
         "key": "D",
-        "text": "The input is 3, the limit is 6, and the assigned output differs from the limit.",
-        "rationale": "This correctly reports the input 3, the limit 6, and that the assigned output is different, but the stem gives $R(3)=6$, so the assigned output is not different."
+        "text": "The assigned output is 6, while the nearby limit is different.",
+        "rationale": "Not quite: The given assigned output is 6 and the canceled expression approaches 6 as well."
       }
     ],
     "answer": "C",
@@ -195,30 +195,30 @@
     "id": "calculus-bc-1.11-q07",
     "topicId": "1.11",
     "kind": "mcq",
-    "stem": "A function $T$ has $T(-2)=4$. For inputs below $-2$, its outputs approach 4; for inputs above $-2$, they approach $-4$. What does the test at $-2$ show?",
+    "stem": "A device has output $T(-2)=4$; readings from below $-2$ approach 4, while readings from above approach $-4$. Which conclusion follows about continuity at $-2$?",
     "options": [
       {
         "key": "A",
-        "text": "Both one-sided limits and the assigned value are 4, so continuity holds.",
-        "rationale": "The right-hand branch approaches $-4$, so the limits are not both 4."
+        "text": "The model is continuous because its assigned output matches one side.",
+        "rationale": "Not quite: Continuity requires the two-sided limit; the right-hand readings approach $-4$, not 4."
       },
       {
         "key": "B",
-        "text": "Both one-sided limits and the assigned value are $-4$, so continuity holds.",
-        "rationale": "The assigned value is 4 and the left branch approaches 4."
+        "text": "The model is continuous because the two side readings have a finite average.",
+        "rationale": "Not quite: Averaging unequal side limits does not create a two-sided limit."
       },
       {
         "key": "C",
-        "text": "The one-sided limits average to 0, which differs from the assigned value 4.",
-        "rationale": "Averaging two different one-sided limits does not define the two-sided limit."
+        "text": "The model fails continuity because the one-sided limits differ.",
+        "rationale": "Correct: The one-sided limits are 4 and $-4$, so no common limit exists."
       },
       {
         "key": "D",
-        "text": "It fails because the two sides have different finite limits.",
-        "rationale": "One side approaches 4 and the other approaches $-4$, so there is no single nearby value to match the assigned output."
+        "text": "The model fails continuity because its assigned output is 0.",
+        "rationale": "Not quite: The model assigns $T(-2)=4$, not 0."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"
@@ -259,14 +259,14 @@
     "id": "calculus-bc-1.11-q09",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "A model is defined by $g(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$, with $g(2)=4$. (a) Explain how the assigned value is obtained. (b) Find the limit by simplifying the nearby rule. (c) Use the limit and assigned value to decide whether $g$ is continuous.",
+    "stem": "A technician's calibration rule is $g(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$, and the display assigns $g(2)=4$. (a) Explain how the display value is defined. (b) Find the nearby limit. (c) Determine whether the model is continuous at 2, using both values.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Identifies that the separate definition assigns $g(2)=4$, even though the quotient rule is undefined at 2.",
+        "criterion": "States that the model separately assigns $g(2)=4$, independent of the quotient formula for other inputs.",
         "scoringNotes": {
           "acceptable": [
-            "The model separately assigns the output 4 at input 2; the quotient is used for other inputs."
+            "The display rule sets the output at input 2 to 4; the quotient describes other inputs."
           ],
           "unacceptable": [
             "$g(2)$ is undefined because the formula gives $0/0$."
@@ -275,7 +275,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Factors and cancels to $x+2$, giving limit $4$.",
+        "criterion": "Factors $x^2-4$ and cancels for $x\\ne2$ to find the limit 4.",
         "scoringNotes": {
           "acceptable": [
             "Away from 2, cancellation turns the rule into $x+2$, which approaches 4."
@@ -287,13 +287,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes continuous because the existing limit equals g(2).",
+        "criterion": "Concludes that the model is continuous because the limit 4 equals the assigned value $g(2)=4$.",
         "scoringNotes": {
           "acceptable": [
             "The limit is 4 and matches the existing value $g(2)=4$, so the three continuity conditions hold."
           ],
           "unacceptable": [
-            "The limit is 4 but the function value is 2, so continuity fails."
+            "The limit is 4 but the display value is 2, so continuity fails."
           ]
         }
       }
@@ -305,11 +305,11 @@
     "id": "calculus-bc-1.11-q10",
     "topicId": "1.11",
     "kind": "frq",
-    "stem": "A sensor has $f(3)=1$, while its readings approach 1 from inputs below 3 and 5 from inputs above 3. (a) Decide whether one two-sided limit exists and justify your decision. (b) Identify the continuity condition this violates. (c) Decide whether the sensor is continuous at 3 and explain why the assigned value cannot repair the issue.",
+    "stem": "A sensor assigns $f(3)=1$, while its readings approach 1 from inputs below 3 and 5 from inputs above 3. (a) Compare the one-sided limits and state whether a two-sided limit exists. (b) Identify the continuity condition affected. (c) Decide whether the assigned value can make the sensor continuous and explain.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Says the two-sided limit does not exist.",
+        "criterion": "States that the left-hand limit is 1 and the right-hand limit is 5, so no two-sided limit exists.",
         "scoringNotes": {
           "acceptable": [
             "One side tends to 1 and the other to 5; no shared value is approached."
@@ -321,7 +321,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies the limit-existence condition as failing.",
+        "criterion": "Identifies existence of a common two-sided limit as the failed continuity condition.",
         "scoringNotes": {
           "acceptable": [
             "The one-sided limits disagree, so the required common limit is missing."
@@ -333,10 +333,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes f is not continuous at 3.",
+        "criterion": "Concludes that the sensor is not continuous because the two-sided limit does not exist, regardless of $f(3)=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Because the limit does not exist, $f$ cannot be continuous at 3 even though $f(3)=1$."
+            "The two sides approach different values, so setting the output at 3 to 1 cannot supply a common limit."
           ],
           "unacceptable": [
             "The function is continuous because $f(3)=1$."

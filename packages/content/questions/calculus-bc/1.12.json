@@ -3,27 +3,27 @@
     "id": "calculus-bc-1.12-q01",
     "topicId": "1.12",
     "kind": "mcq",
-    "stem": "A polynomial model $p(x)=x^3-2x$ is used for inputs from $-4$ to $4$. At which inputs is the model continuous?",
+    "stem": "A polynomial model $p(x)=x^3-2x$ describes a machine setting from $-4$ through 4. On which part of that stated domain is the model continuous?",
     "options": [
       {
         "key": "A",
-        "text": "At every real input.",
-        "rationale": "Polynomials have no denominator or radical restrictions, so this model is continuous for every real input."
+        "text": "The model is continuous throughout $[-4,4]$.",
+        "rationale": "Correct: A polynomial is defined and continuous at every input in the stated interval."
       },
       {
         "key": "B",
-        "text": "Only when $x>0$.",
-        "rationale": "Negative inputs do not create a restriction for a polynomial."
+        "text": "The model is continuous on $[-4,0)$ and $(0,4]$.",
+        "rationale": "Not quite: The polynomial has no denominator that excludes zero."
       },
       {
         "key": "C",
-        "text": "At every real input except $x=0$.",
-        "rationale": "Zero is allowed in a polynomial; there is no denominator that excludes it."
+        "text": "The model is continuous on the nonnegative part of the stated interval.",
+        "rationale": "Not quite: The formula is continuous for negative as well as nonnegative inputs."
       },
       {
         "key": "D",
-        "text": "Only when $x\\ge0$.",
-        "rationale": "The formula remains defined and continuous for negative inputs as well."
+        "text": "The model is continuous on the nonpositive part of the stated interval.",
+        "rationale": "Not quite: The formula is continuous for positive as well as nonpositive inputs."
       }
     ],
     "answer": "A",
@@ -231,23 +231,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$[-\\pi,\\pi]$",
-        "rationale": "This includes $x=-\\pi/2$ and $x=\\pi/2$, where cosine is zero."
+        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne0\\}$",
+        "rationale": "Not quite: This excludes 0 but still includes the tangent poles."
       },
       {
         "key": "B",
-        "text": "$(-\\pi,0)\\cup(0,\\pi)$",
-        "rationale": "This excludes 0, where tangent is defined, and still includes the poles at $\\pm\\pi/2$."
+        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi\\}$",
+        "rationale": "Not quite: Tangent is defined at both endpoints, so excluding them alone does not remove the poles."
       },
       {
         "key": "C",
-        "text": "$[-\\pi/2,\\pi/2]$",
-        "rationale": "This includes the endpoints $\\pm\\pi/2$, where tangent is undefined, and omits valid outer intervals."
+        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi/2,\\ x\\ne0\\}$",
+        "rationale": "Not quite: This excludes valid input 0 in addition to the poles."
       },
       {
         "key": "D",
-        "text": "$[-\\pi,-\\pi/2)\\cup(-\\pi/2,\\pi/2)\\cup(\\pi/2,\\pi]$",
-        "rationale": "Tangent is continuous throughout this interval except at the two inputs where $\\cos x=0$."
+        "text": "$\\{x\\in[-\\pi,\\pi]:x\\ne\\pm\\pi/2\\}$",
+        "rationale": "Correct: The only excluded inputs in the interval are the poles at $\\pm\\pi/2$."
       }
     ],
     "answer": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-1.12-q09",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "Determine the intervals of continuity for $F(x)=\\frac{x^2-4}{x-2}$. (a) Which input is excluded from the original function? (b) What expression is equivalent when $x\\ne2$? (c) On which intervals is $F$ continuous?",
+    "stem": "For $F(x)=\\frac{x^2-4}{x-2}$, (a) identify the input excluded from the original domain and explain why; (b) simplify the rule for allowed inputs; (c) state the intervals on which the original function is continuous.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "The denominator vanishes at 2, so the original quotient has no value there."
           ],
           "unacceptable": [
-            "The denominator is treated as zero at $x=0$, so that input is excluded."
+            "The denominator is zero at $x=-2$, so that input is excluded."
           ]
         }
       },
@@ -290,7 +290,7 @@
         "criterion": "States that $F$ is continuous on $(-\\infty,2)$ and $(2,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "After cancellation, the line $y=x+2$ has a missing point at $(2,4)$; the input 2 separates its graph into two pieces."
+            "The graph is the line $y=x+2$ with a hole at input 2, so the original domain splits into $(-\\infty,2)$ and $(2,\\infty)$."
           ],
           "unacceptable": [
             "The canceled formula gives a value at 2, so that input remains in the original domain."
@@ -305,11 +305,11 @@
     "id": "calculus-bc-1.12-q10",
     "topicId": "1.12",
     "kind": "frq",
-    "stem": "A height model is $G(x)=\\sqrt{5-x}$. (a) Explain the restriction needed for real outputs. (b) State the real domain. (c) Explain where the model is continuous, including its endpoint.",
+    "stem": "For a height model $G(x)=\\sqrt{5-x}$, (a) explain which inputs give real outputs; (b) state the domain; (c) describe continuity at interior inputs and at the right endpoint.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Explains that the radicand must be nonnegative, so $5-x\\ge0$.",
+        "criterion": "Uses the real-square-root condition $5-x\\ge0$ to identify allowable inputs.",
         "scoringNotes": {
           "acceptable": [
             "For a real square root, $5-x\\ge0$, hence $x\\le5$."
@@ -321,7 +321,7 @@
       },
       {
         "points": 1,
-        "criterion": "Gives the domain $(-\\infty,5]$.",
+        "criterion": "States the domain $(-\\infty,5]$.",
         "scoringNotes": {
           "acceptable": [
             "The allowable inputs are $(-\\infty,5]$."
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "States that $G$ is continuous on $(-\\infty,5]$, including the endpoint.",
+        "criterion": "States that $G$ is continuous for $x<5$ and left-continuous at the included endpoint $x=5$.",
         "scoringNotes": {
           "acceptable": [
-            "The radicand is positive for inputs below 5 and equals zero at 5, where the graph has its included endpoint."
+            "The square-root curve is continuous below 5, and as inputs approach 5 from within the domain, its output approaches $G(5)=0$."
           ],
           "unacceptable": [
-            "At $x=5$, the square root has no real output because the radicand is zero."
+            "The graph stops at 5, so it is not continuous at any input below 5."
           ]
         }
       }

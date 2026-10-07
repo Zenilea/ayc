@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: Directly substituting into the numerator alone gives zero and ignores the zero denominator."
+        "text": "$0$",
+        "rationale": "Not quite: Substitution gives a zero numerator and a zero denominator, so $0/0$ does not determine the limit."
       },
       {
         "key": "B",
-        "text": "7",
-        "rationale": "Correct: $x^2+x-12=(x+4)(x-3)$; for $x\\ne3$ the quotient is $x+4$, which approaches $7$."
+        "text": "$7$",
+        "rationale": "Correct: $x^2+x-12=(x+4)(x-3)$; after canceling for $x\\ne3$, the expression is $x+4$, which approaches 7."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Canceling the common factor leaves $x+4$; using the input value 3 alone as the output misses the added 4."
+        "text": "$3$",
+        "rationale": "Not quite: This reports the approach input 3 rather than evaluating the remaining factor $x+4$ at 3."
       },
       {
         "key": "D",
-        "text": "-1",
-        "rationale": "Not quite: $-1$ comes from using $x-4$ as the remaining factor after an incorrect factorization."
+        "text": "$-1$",
+        "rationale": "Not quite: The factorization is $(x+4)(x-3)$, whose remaining factor approaches $3+4=7$, not $-1$."
       }
     ],
     "answer": "B",
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "text": "$0$",
-        "rationale": "Direct substitution gives $0/0$, which does not determine the limit."
+        "rationale": "Not quite: Substitution produces $0/0$, an indeterminate form that needs simplification."
       },
       {
         "key": "B",
         "text": "$1$",
-        "rationale": "This takes the input value as the limit and does not simplify the quotient."
+        "rationale": "Not quite: This reports the approach input 1 rather than the value of the simplified expression."
       },
       {
         "key": "C",
         "text": "$2$",
-        "rationale": "Factoring $x^3-1=(x-1)(x^2+x+1)$ and then dropping the final constant term gives $1+1=2$."
+        "rationale": "Not quite: Canceling leaves $x^2+x+1$; omitting its final 1 gives $1+1=2$."
       },
       {
         "key": "D",
         "text": "$3$",
-        "rationale": "For $x\\ne1$, factor and cancel to get $x^2+x+1$, which approaches $1+1+1=3$."
+        "rationale": "Correct: For $x\\ne1$, canceling in $x^3-1=(x-1)(x^2+x+1)$ leaves $x^2+x+1$, which approaches 3."
       }
     ],
     "answer": "D",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: This directly uses the zero numerator at -2 and ignores the zero denominator."
+        "text": "$0$",
+        "rationale": "Not quite: This substitutes $-2$ into the uncanceled numerator and treats the resulting zero as the limit."
       },
       {
         "key": "B",
-        "text": "-1",
-        "rationale": "Factoring leaves $t+3$; substituting $t=-2$ into that factor gives $1$, not $-1$."
+        "text": "$-5$",
+        "rationale": "Not quite: This adds 3 with the wrong sign after cancellation, computing $-2-3=-5$ instead of $-2+3$."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Not quite: This evaluates the remaining factor at 0 rather than -2."
+        "text": "$3$",
+        "rationale": "Not quite: After cancellation the remaining factor is $t+3$, which approaches 1 at $t=-2$."
       },
       {
         "key": "D",
-        "text": "1",
-        "rationale": "Correct: $t^2+5t+6=(t+2)(t+3)$; cancel for $t\\ne-2$, then $t+3\\to1$."
+        "text": "$1$",
+        "rationale": "Correct: Factor numerator as $(t+2)(t+3)$, cancel for nearby inputs, then evaluate $t+3$ at $-2$ to get 1."
       }
     ],
     "answer": "D",
@@ -355,23 +355,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.838",
-        "rationale": "A calculator zero search locates the sign change at about $x=0.838$."
+        "text": "$0.838$",
+        "rationale": "Correct: A calculator zero search locates the sign change at about $x=0.838$."
       },
       {
         "key": "B",
-        "text": "0.332",
-        "rationale": "Not quite: This root solves the equation with the sine contribution subtracted, whereas the given model adds that term."
+        "text": "$0.332$",
+        "rationale": "Not quite: Reversing the sign of the sine contribution moves the zero to about $0.332$."
       },
       {
         "key": "C",
-        "text": "0.598",
-        "rationale": "Not quite: Omitting the $0.2\\sin(3x)$ term gives $x\\approx0.598$."
+        "text": "$0.598$",
+        "rationale": "Not quite: Omitting the $0.2\\sin(3x)$ term gives a zero near $x=0.598$."
       },
       {
         "key": "D",
-        "text": "0.782",
-        "rationale": "Not quite: With 0.60 subtracted, the modified model first reaches zero near $x=0.782$."
+        "text": "$0.782$",
+        "rationale": "Not quite: Replacing the subtracted constant $0.55$ by $0.60$ moves the zero to about $0.782$."
       }
     ],
     "answer": "A",
