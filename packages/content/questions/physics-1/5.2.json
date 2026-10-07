@@ -3,7 +3,7 @@
     "id": "physics-1-5.2-q01",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A point on the rim of a disk of radius 0.5 m rotates at 6 rad/s. What is the point's linear speed?",
+    "stem": "A sensor is attached to the rim of a $0.50\\,\\text{m}$ radius disk rotating at $6.0\\,\\text{rad/s}$. What tangential speed does the sensor have?",
     "options": [
       {
         "key": "A",
@@ -65,7 +65,7 @@
     "id": "physics-1-5.2-q03",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A point on a wheel of radius 2 m turns through an angle of 1.5 rad. What arc length does the point travel?",
+    "stem": "A marker on a $2.0\\,\\text{m}$ radius wheel sweeps through $1.5\\,\\text{rad}$ during a turn. What arc length does it travel?",
     "options": [
       {
         "key": "A",
@@ -96,27 +96,27 @@
     "id": "physics-1-5.2-q04",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "Point P is at a distance $r$ from the axis of a rotating rigid body and point Q is at $2r$. What is the ratio of the linear speed of Q to that of P?",
+    "stem": "Two sensors on the same rigid rotor are at radii $r$ and $2r$. If the rotor’s angular speed is steady, how do their tangential speeds compare?",
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: The angular velocities are equal, but the linear speeds are not."
+        "text": "The sensor at $2r$ moves at the same tangential speed.",
+        "rationale": "This confuses shared angular speed with shared tangential speed."
       },
       {
         "key": "B",
-        "text": "2",
-        "rationale": "Correct: $v=r\\omega$ with the same $\\omega$, so $v_Q/v_P=2r/r=2$."
+        "text": "The sensor at $2r$ moves twice as fast.",
+        "rationale": "Since $v=r\\omega$ and both sensors share $\\omega$, doubling radius doubles tangential speed."
       },
       {
         "key": "C",
-        "text": "1/2",
-        "rationale": "Not quite: The point farther from the axis moves faster."
+        "text": "The sensor at $2r$ moves half as fast.",
+        "rationale": "A farther point on the same rotor travels a longer arc in the same time."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: $v$ is proportional to $r$, not $r^2$."
+        "text": "The sensor at $2r$ moves four times as fast.",
+        "rationale": "Tangential speed is proportional to radius, not radius squared."
       }
     ],
     "answer": "B",
@@ -158,7 +158,7 @@
     "id": "physics-1-5.2-q06",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A point 0.4 m from the axis of a rotating wheel has a tangential acceleration. The wheel's angular acceleration is 5 rad/s$^2$. What is the tangential acceleration?",
+    "stem": "A point on a rotating wheel is $0.40\\,\\text{m}$ from its axis. During a spin-up, the wheel’s angular acceleration is $5.0\\,\\text{rad/s}^2$. What tangential acceleration does the point have?",
     "options": [
       {
         "key": "A",
@@ -254,57 +254,130 @@
     "stem": "A student tests whether tangential speed on a rotating platform is proportional to distance from its axis when angular speed is held steady. A motion sensor and marked platform positions are available. (a) State the prediction and variables. (b) Describe measurements that keep angular speed controlled. (c) For the data below, choose a linearized graph, estimate its slope, and identify the inconsistent measurement.\n\n| $r$ (m) | $v$ (m/s) |\n|---:|---:|\n| 0.40 | 0.61 |\n| 0.80 | 1.19 |\n| 1.20 | 1.83 |\n| 1.60 | 2.80 |\n| 2.00 | 3.01 |\n\n(d) Interpret the slope and state one source of uncertainty.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Predicts $v$ proportional to $r$ at fixed angular speed and identifies radius and tangential speed.",
+        "points": 1,
+        "criterion": "Predicts tangential speed is proportional to radius at fixed angular speed.",
         "scoringNotes": {
           "acceptable": [
-            "With rotation rate held fixed, points farther from the axis should have proportionally greater tangential speed."
+            "At fixed rotation rate, a point twice as far from the axis should have twice the tangential speed."
           ],
           "unacceptable": [
-            "The tangential speed is 1.5 m/s at every marked radius."
+            "Tangential speed stays at 1.5 m/s for every radius."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(b) Describes measuring speed at several radii while maintaining and checking a fixed rotation rate.",
+        "points": 1,
+        "criterion": "Identifies radius as the independent variable.",
         "scoringNotes": {
           "acceptable": [
-            "Mark different radii, use the sensor to measure tangential speed, and adjust the drive so the period stays the same for each position."
+            "The chosen radius is varied between measurements."
           ],
           "unacceptable": [
-            "Increase the platform rotation rate as radius increases."
+            "The angular speed is varied while radius stays fixed."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Plots $v$ against $r$, identifies 1.60 m, 2.80 m/s as high, and gives an inlier-fit slope from $1.45$ to $1.56\\,\\text{s}^{-1}$.",
+        "points": 1,
+        "criterion": "Identifies tangential speed as the dependent variable.",
         "scoringNotes": {
           "acceptable": [
-            "The four consistent radii give a least-squares slope near $1.51\\,\\text{s}^{-1}$; the 1.60 m reading sits well above that pattern."
+            "Tangential speed is measured at each selected radius."
           ],
           "unacceptable": [
-            "Plotting radius against speed yields a slope of 1.5 m/s and shows no outlier."
+            "Only the platform period is measured."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Interprets the slope as angular speed and names timing or radius-location precision as a limitation.",
+        "points": 1,
+        "criterion": "Uses the same rotating platform and sensor for each radius.",
         "scoringNotes": {
           "acceptable": [
-            "In $v=\\omega r$, the slope estimates $\\omega$; finite sensor sampling or uncertainty in locating the axis affects it."
+            "The same platform and sensor are used at all marked positions."
           ],
           "unacceptable": [
-            "The slope is the platform angular acceleration."
+            "A different platform is used at every radius."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Maintains a fixed angular speed and checks it during trials.",
+        "scoringNotes": {
+          "acceptable": [
+            "The drive is adjusted and checked so the rotation period stays fixed at each radius."
+          ],
+          "unacceptable": [
+            "The rotation rate is increased as the sensor moves outward."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Plots tangential speed against radius.",
+        "scoringNotes": {
+          "acceptable": [
+            "Put $v$ on the vertical axis and $r$ on the horizontal axis."
+          ],
+          "unacceptable": [
+            "Plot radius against elapsed time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the 1.60 m, 2.80 m/s reading as inconsistent with the trend.",
+        "scoringNotes": {
+          "acceptable": [
+            "At 1.60 m, the expected speed is near 2.4 m/s, so 2.80 m/s is high."
+          ],
+          "unacceptable": [
+            "The 2.80 m/s reading lies on the same pattern as the other points."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Estimates an inlier slope between 1.45 and 1.56 s^-1.",
+        "scoringNotes": {
+          "acceptable": [
+            "The four consistent points give a slope near 1.51 s$^{-1}$."
+          ],
+          "unacceptable": [
+            "The slope is about 2.8 s$^{-1}$ using the outlier alone."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Interprets slope as angular speed.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $v=\\omega r$, the graph slope estimates angular speed."
+          ],
+          "unacceptable": [
+            "The graph slope is the tangential acceleration."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Names a relevant measurement uncertainty.",
+        "scoringNotes": {
+          "acceptable": [
+            "Sensor timing resolution or locating the axis limits precision in the slope."
+          ],
+          "unacceptable": [
+            "The graph has no uncertainty because speed is measured directly."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "experimental-design-analysis"
+    "frqType": "experimental-design-analysis",
+    "points": 10
   },
   {
     "id": "physics-1-5.2-q10",
@@ -317,10 +390,10 @@
         "criterion": "(a) $\\omega=(2.5)(4.0)=10$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "Over the 4.0 s spin-up, $2.5\\,\\text{rad/s}$ added each second brings the rate to $10\\,\\text{rad/s}$."
+            "The wheel reaches 10 rad/s after four seconds of spin-up."
           ],
           "unacceptable": [
-            "$\\omega_f=2.5\\,\\text{rad/s}+4.0\\,\\text{s}=6.5\\,\\text{rad/s}$."
+            "The final angular speed is 6.5 rad/s after adding time and acceleration."
           ]
         }
       },
@@ -329,10 +402,10 @@
         "criterion": "(b) $v=r\\omega=4.0$ m/s.",
         "scoringNotes": {
           "acceptable": [
-            "$v_{rim}=(0.40\\,\\text{m})(10\\,\\text{rad/s})=4.0\\,\\text{m/s}$."
+            "At the rim, the four-meter-per-second speed follows from radius times angular speed."
           ],
           "unacceptable": [
-            "$v=(0.80\\,\\text{m})(10\\,\\text{rad/s})=8.0\\,\\text{m/s}$."
+            "The sensor is placed at twice the wheel radius."
           ]
         }
       },
@@ -341,10 +414,10 @@
         "criterion": "(b) $a_t=r\\alpha=1.0$ m/s².",
         "scoringNotes": {
           "acceptable": [
-            "$a_t=(0.40\\,\\text{m})(2.5\\,\\text{rad/s}^2)=1.0\\,\\text{m/s}^2=100\\,\\text{cm/s}^2$."
+            "The rim’s tangential acceleration is 1.0 m/s squared."
           ],
           "unacceptable": [
-            "$a_t=(0.40\\,\\text{m})(10\\,\\text{rad/s})=4.0\\,\\text{m/s}^2$."
+            "The tangential acceleration is 4.0 m/s squared from using angular speed."
           ]
         }
       },
@@ -353,10 +426,10 @@
         "criterion": "(c) $\\theta=\\tfrac12(2.5)(4.0)^2=20$ rad and $s=r\\theta=8.0$ m.",
         "scoringNotes": {
           "acceptable": [
-            "$\\theta=\\tfrac12(2.5)(4.0)^2=20\\,\\text{rad}$, so $s=(0.40)(20)=8.0\\,\\text{m}$."
+            "The rim point travels 8.0 m along its circular path."
           ],
           "unacceptable": [
-            "$s=(4.0\\,\\text{m/s})(4.0\\,\\text{s})=16\\,\\text{m}$."
+            "The point travels 16 m by keeping its final speed for the full interval."
           ]
         }
       },
@@ -365,10 +438,10 @@
         "criterion": "(d) Relates tangential speed to radius at a shared angular velocity.",
         "scoringNotes": {
           "acceptable": [
-            "The rim point moves faster because $v=r\\omega$ and it is farther from the axis."
+            "A point farther from the axis sweeps a longer arc in the same time."
           ],
           "unacceptable": [
-            "Every point has the same tangential speed because the rigid wheel has one angular velocity."
+            "All points have identical tangential speed because angular speed is shared."
           ]
         }
       }

@@ -3,30 +3,30 @@
     "id": "physics-1-5.1-q01",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A wheel makes 3 complete revolutions. What is its angular displacement in radians?",
+    "stem": "A bicycle wheel with a radius of $0.20\\,\\text{m}$ rolls through 3 complete revolutions without slipping. How far does a point on its rim travel along the ground?",
     "options": [
       {
         "key": "A",
-        "text": "$3\\pi$ rad",
-        "rationale": "Not quite: One revolution is $2\\pi$ rad, not $\\pi$ rad."
+        "text": "The rim point travels $0.60\\pi\\,\\text{m}$.",
+        "rationale": "The rim travels $s=r\\theta=(0.20)(6\\pi)=1.2\\pi$ m; this answer uses half the correct circumference."
       },
       {
         "key": "B",
-        "text": "$3$ rad",
-        "rationale": "Not quite: This treats a revolution as 1 rad."
+        "text": "The rim point travels $1.2\\pi\\,\\text{m}$.",
+        "rationale": "Three revolutions give $\\theta=6\\pi$ rad, so $s=(0.20)(6\\pi)=1.2\\pi$ m."
       },
       {
         "key": "C",
-        "text": "$6\\pi$ rad",
-        "rationale": "Correct: One revolution is $2\\pi$ rad, so $3\\times2\\pi=6\\pi$ rad."
+        "text": "The rim point travels $6\\pi\\,\\text{m}$.",
+        "rationale": "This uses angular displacement in radians as if it were the distance traveled."
       },
       {
         "key": "D",
-        "text": "$1080$ rad",
-        "rationale": "Not quite: This converts 3 revolutions to degrees (1080°), not to radians."
+        "text": "The rim point travels $3.6\\pi\\,\\text{m}$.",
+        "rationale": "This doubles the wheel radius before multiplying by the three-revolution angle."
       }
     ],
-    "answer": "C",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated"
   },
@@ -34,7 +34,7 @@
     "id": "physics-1-5.1-q02",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A turntable rotates at a constant angular velocity of 4 rad/s for 5 s. Through what angle does it turn?",
+    "stem": "A motor keeps a turntable rotating at $4.0\\,\\text{rad/s}$ for $5.0\\,\\text{s}$. What angular displacement does a marked point sweep during that interval?",
     "options": [
       {
         "key": "A",
@@ -44,7 +44,7 @@
       {
         "key": "B",
         "text": "100 rad",
-        "rationale": "Not quite: 100 rad squares the 5 s interval; with constant angular velocity the angle is omega times time."
+        "rationale": "Not quite: Squaring 5.0 s gives units of seconds squared, not angular displacement; multiply angular speed by time."
       },
       {
         "key": "C",
@@ -65,12 +65,12 @@
     "id": "physics-1-5.1-q03",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A wheel’s angular velocity changes from 2.0 rad/s to 10 rad/s in 4.0 s. What is its average angular acceleration?",
+    "stem": "A wheel’s angular-speed sensor reads 2.0 rad/s and then 10 rad/s 4.0 s later. What is the average angular acceleration during this interval?",
     "options": [
       {
         "key": "A",
         "text": "3.0 rad/s$^2$.",
-        "rationale": "Not quite: Averaging the endpoint angular speeds before dividing gives $12/4=3.0$, but acceleration uses their change."
+        "rationale": "Not quite: This adds the endpoint speeds and divides by 4.0 s; acceleration uses their difference."
       },
       {
         "key": "B",
@@ -96,7 +96,7 @@
     "id": "physics-1-5.1-q04",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A wheel starts from rest and has a constant angular acceleration of 2 rad/s$^2$. What is its angular velocity after 6 s?",
+    "stem": "A display on a rotating platform shows an initial angular speed of zero. The platform speeds up at a steady $2.0\\,\\text{rad/s}^2$ for 6.0 s. What angular speed does the display show then?",
     "options": [
       {
         "key": "A",
@@ -258,10 +258,10 @@
         "criterion": "(a) $\\omega=(3.0)(4.0)=12$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "From rest, $\\omega_f=0+(3.0\\,\\text{rad/s}^2)(4.0\\,\\text{s})=12\\,\\text{rad/s}$."
+            "The final angular speed is 12 rad/s after the four-second acceleration."
           ],
           "unacceptable": [
-            "$\\omega_f=(3.0)(4.0)^2=48\\,\\text{rad/s}$."
+            "The wheel’s angular speed is 48 rad/s at four seconds."
           ]
         }
       },
@@ -273,7 +273,7 @@
             "The fan's $\\omega$ rises linearly from 0 to 12 rad/s; its 4.0 s graph area is $24\\,\\text{rad}$."
           ],
           "unacceptable": [
-            "$\\theta=(12\\,\\text{rad/s})(4.0\\,\\text{s})=48\\,\\text{rad}$."
+            "The fan turns through 48 rad by treating final speed as constant."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) Uses constant angular velocity for the remaining 5.0 s: $(12)(5.0)=60$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "For 5.0 s at constant $12\\,\\text{rad/s}$, $\\Delta\\theta=(12)(5.0)=60\\,\\text{rad}$."
+            "During the constant-speed interval, the fan sweeps 60 rad."
           ],
           "unacceptable": [
-            "$\\Delta\\theta=(12)(5.0)+\\tfrac12(3.0)(5.0)^2=97.5\\,\\text{rad}$."
+            "The fan continues accelerating for five more seconds and sweeps 97.5 rad."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(c) Total is $24+60=84$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "$\\theta_{0\\text{ to }9}=\\tfrac12(3.0)(4.0)^2+(12)(5.0)=24+60=84\\,\\text{rad}$."
+            "The fan sweeps $24+60=84$ rad in the first nine seconds."
           ],
           "unacceptable": [
-            "$60\\,\\text{rad}+12\\,\\text{rad/s}=72\\,\\text{rad}$."
+            "Adding 60 rad and 12 rad/s gives an invalid mixed-unit result."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(a) $\\alpha=(0-20)/5.0=-4.0$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "$\\alpha=\\frac{0-20\\,\\text{rad/s}}{5.0\\,\\text{s}}=-4.0\\,\\text{rad/s}^2$."
+            "The angular velocity decreases by 20 rad/s in five seconds."
           ],
           "unacceptable": [
-            "$\\alpha=\\frac{20\\,\\text{rad/s}}{5.0\\,\\text{s}}=+4.0\\,\\text{rad/s}^2$."
+            "The wheel’s angular speed increases by 4.0 rad/s each second."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) $\\theta=\\tfrac12(20)(5.0)=50$ rad.",
         "scoringNotes": {
           "acceptable": [
-            "The triangular area under the slowing wheel's $\\omega$-time graph is $\\tfrac12(5.0)(20)=50\\,\\text{rad}$."
+            "The angular-velocity graph encloses a triangular area of 50 rad."
           ],
           "unacceptable": [
-            "A rectangle with height $20\\,\\text{rad/s}$ and width $5.0\\,\\text{s}$ encloses $100\\,\\text{rad}$."
+            "The wheel turns through 100 rad while slowing."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(b) Revolutions $=50/2\\pi\\approx8.0$.",
         "scoringNotes": {
           "acceptable": [
-            "$N=\\frac{50\\,\\text{rad}}{2\\pi\\,\\text{rad/rev}}=7.96\\,\\text{rev}\\approx8.0\\,\\text{rev}$."
+            "Dividing 50 radians by one revolution gives about eight revolutions."
           ],
           "unacceptable": [
-            "$N=\\frac{50\\,\\text{rad}}{\\pi\\,\\text{rad/rev}}=15.9\\,\\text{rev}$."
+            "Using pi radians for one revolution doubles the revolution count."
           ]
         }
       },
@@ -364,10 +364,10 @@
         "criterion": "(c) Straight line sloping down from 20 rad/s to 0 whose slope is $\\alpha$, with the area under it giving 50 rad.",
         "scoringNotes": {
           "acceptable": [
-            "The falling line has slope $-4.0\\,\\text{rad/s}^2$, and its sweep over 5.0 s is $50\\,\\text{rad}$."
+            "The descending straight-line graph has a triangular area of 50 rad."
           ],
           "unacceptable": [
-            "$\\theta=(20)(5.0)=100\\,\\text{rad}$ from the rectangle under the graph."
+            "The graph is a rectangle with area 100 rad."
           ]
         }
       }

@@ -3,7 +3,7 @@
     "id": "physics-1-5.4-q01",
     "topicId": "5.4",
     "kind": "mcq",
-    "stem": "A 2 kg point mass is 3 m from a rotation axis. What is its rotational inertia about that axis?",
+    "stem": "A sensor module can be treated as a point mass of 2.0 kg located 3.0 m from a rotating platform’s axis. What is its contribution to the platform’s rotational inertia?",
     "options": [
       {
         "key": "A",
@@ -48,8 +48,8 @@
       },
       {
         "key": "C",
-        "text": "It depends on how fast the object is rotating.",
-        "rationale": "Not quite: Rotational inertia depends on mass distribution and the axis, not angular speed."
+        "text": "Disk A, because mass near the axis contributes less to rotational inertia.",
+        "rationale": "Not quite: This reverses the effect; mass near the axis contributes less than mass near the rim."
       },
       {
         "key": "D",
@@ -85,7 +85,7 @@
       {
         "key": "D",
         "text": "The rotational inertia doubles because moving the axis to an end doubles each mass element’s distance.",
-        "rationale": "Not quite: Only mass on the axis has zero contribution; the rest of the stick remains some distance from it."
+        "rationale": "Not quite: The distances from the end axis are not twice the center-axis distances; inertia depends on the squared distances, giving a factor of four for a uniform stick."
       }
     ],
     "answer": "C",
@@ -116,7 +116,7 @@
       {
         "key": "D",
         "text": "16 kg·m$^2$",
-        "rationale": "Not quite: This squares the sum of $mr$ values instead of summing $mr^2$."
+        "rationale": "Not quite: This treats both masses as if they were 2 m from the axis: $(1+3)(2)^2=16$ kg·m$^2$."
       }
     ],
     "answer": "B",
@@ -127,26 +127,26 @@
     "id": "physics-1-5.4-q05",
     "topicId": "5.4",
     "kind": "mcq",
-    "stem": "A point mass is moved from 1.0 m to 2.0 m from the axis of rotation. By what factor does its rotational inertia change?",
+    "stem": "A compact sensor of mass $m$ is moved from 1.0 m to 2.0 m from a rotor axis. By what factor does its contribution to rotational inertia change?",
     "options": [
       {
         "key": "A",
-        "text": "2",
+        "text": "Its rotational inertia doubles.",
         "rationale": "Not quite: $I$ depends on $r^2$, not $r$."
       },
       {
         "key": "B",
-        "text": "4",
+        "text": "Its rotational inertia quadruples.",
         "rationale": "Correct: $I=mr^2$, so doubling $r$ multiplies $I$ by 4."
       },
       {
         "key": "C",
-        "text": "1/2",
+        "text": "Its rotational inertia is halved.",
         "rationale": "Not quite: Moving the mass farther increases $I$."
       },
       {
         "key": "D",
-        "text": "8",
+        "text": "Its rotational inertia increases eightfold.",
         "rationale": "Not quite: $I$ goes as $r^2$, not $r^3$."
       }
     ],
@@ -162,8 +162,8 @@
     "options": [
       {
         "key": "A",
-        "text": "The solid disk, because it has more mass.",
-        "rationale": "Not quite: Their masses are the same."
+        "text": "The disk has greater rotational inertia because its mass is distributed across its face.",
+        "rationale": "Not quite: The hoop places all of its equal mass at the larger radius."
       },
       {
         "key": "B",
@@ -177,8 +177,8 @@
       },
       {
         "key": "D",
-        "text": "The hoop, because all its mass is at the maximum distance from the axis.",
-        "rationale": "Correct: More mass farther from the axis means greater $I$."
+        "text": "The hoop has greater rotational inertia because its mass is farther from the axis.",
+        "rationale": "Correct: Every part of the hoop is at the full radius, while much of the disk’s mass is closer to the axis."
       }
     ],
     "answer": "D",
@@ -189,7 +189,7 @@
     "id": "physics-1-5.4-q07",
     "topicId": "5.4",
     "kind": "mcq",
-    "stem": "A 5 kg object has rotational inertia 0.40 kg·m$^2$ about an axis through its center of mass. What is its rotational inertia about a parallel axis 0.20 m from the center of mass?",
+    "stem": "A platform’s rotational inertia about its center is $0.40\\,\\text{kg}\\cdot\\text{m}^2$. A $5.0\\,\\text{kg}$ sensor is mounted $0.20\\,\\text{m}$ from the center. What is the rotational inertia about the parallel axis through the sensor?",
     "options": [
       {
         "key": "A",
@@ -258,10 +258,10 @@
         "criterion": "(a) $I=(1.0)(0.5)^2+(2.0)(1.0)^2+(3.0)(1.5)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "$I=\\sum mr^2=(1.0)(0.50)^2+(2.0)(1.0)^2+(3.0)(1.5)^2$."
+            "The three point masses contribute 0.25, 2.0, and 6.75 kg·m²."
           ],
           "unacceptable": [
-            "$I=\\sum mr=0.50+2.0+4.5=7.0\\,\\text{kg·m}$."
+            "The rotational inertia is 7.0 kg·m from adding mass times distance."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(a) $I=0.25+2.0+6.75=9.0$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "$I=0.25+2.0+6.75=9.0\\,\\text{kg·m}^2$."
+            "Adding the three squared-distance contributions gives 9.0 kg·m²."
           ],
           "unacceptable": [
-            "$I=(1)^2(0.5)^2+(2)^2(1)^2+(3)^2(1.5)^2=24.5\\,\\text{kg·m}^2$."
+            "Squaring each mass before multiplying gives 24.5 kg·m²."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(b) $I=0.25+2.0+0.75=3.0$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "$I=0.25+2.0+(3.0)(0.50)^2=3.0\\,\\text{kg·m}^2$."
+            "Moving the 3.0 kg mass to 0.50 m gives a total of 3.0 kg·m²."
           ],
           "unacceptable": [
-            "$I=0.25+2.0+(3.0)(1.5)^2=9.0\\,\\text{kg·m}^2$."
+            "Leaving the mass at 1.5 m keeps the total at 9.0 kg·m²."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(c) Explains $I$ depends on distance from the axis (squared), not just total mass.",
         "scoringNotes": {
           "acceptable": [
-            "$3.0(1.5)^2=6.75\\,\\text{kg·m}^2$, while $3.0(0.50)^2=0.75\\,\\text{kg·m}^2$."
+            "The same mass contributes less when it is closer to the axis."
           ],
           "unacceptable": [
-            "$I_{after}=I_{before}=9.0\\,\\text{kg·m}^2$."
+            "The total inertia stays fixed because total mass is unchanged."
           ]
         }
       }
@@ -309,17 +309,17 @@
     "id": "physics-1-5.4-q10",
     "topicId": "5.4",
     "kind": "frq",
-    "stem": "A uniform rod of mass 3.0 kg and length 1.2 m has rotational inertia $I_{cm}=\\tfrac{1}{12}ML^2$ about a perpendicular axis through its center. (a) Calculate $I_{cm}$. (b) Calculate the rotational inertia about a parallel axis through one end of the rod. (c) Compare the two values and explain why the axis through the center of mass gives the smaller value.",
+    "stem": "A uniform rod of mass 3.0 kg and length 1.2 m has rotational inertia $I_{cm}=\\tfrac{1}{12}ML^2$ about a perpendicular axis through its center. (a) Calculate $I_{cm}$. (b) State the parallel-axis theorem and calculate the rotational inertia about a parallel axis through one end of the rod. (c) Compare the two values and explain why the axis through the center of mass gives the smaller value.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Calculates that the rod's center-axis rotational inertia is $I_{cm}=\\tfrac{1}{12}(3.0)(1.2)^2=0.36$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "$I_{cm}=\\frac{1}{12}(3.0\\,\\text{kg})(1.2\\,\\text{m})^2=0.36\\,\\text{kg·m}^2$."
+            "For the center axis, $I_{cm}=\\frac{1}{12}(3.0)(1.2)^2=0.36$ kg·m²."
           ],
           "unacceptable": [
-            "$I_{cm}=(3.0)(1.2)^2=4.32\\,\\text{kg·m}^2$."
+            "Omitting the one-twelfth factor gives 4.32 kg·m² about the center."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(b) States that the parallel-axis theorem uses $I=I_{cm}+Md^2$ with $d=0.60$ m.",
         "scoringNotes": {
           "acceptable": [
-            "$I_{end}=I_{cm}+Md^2$, with $d=0.60\\,\\text{m}$."
+            "The parallel-axis theorem adds $Md^2$ for the shifted axis."
           ],
           "unacceptable": [
-            "$I_{end}=I_{cm}+M(1.2\\,\\text{m})^2$, so the added term is $4.32\\,\\text{kg·m}^2$."
+            "The added distance is the full 1.2 m from the center."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) Calculates that the end-axis rotational inertia is $I=0.36+(3.0)(0.60)^2=1.44$ kg·m².",
         "scoringNotes": {
           "acceptable": [
-            "$I_{end}=0.36+(3.0)(0.60)^2=1.44\\,\\text{kg·m}^2$."
+            "The end-axis value is $0.36+3.0(0.60)^2=1.44$ kg·m²."
           ],
           "unacceptable": [
-            "$I_{end}=0.36-(3.0)(0.60)^2=-0.72\\,\\text{kg·m}^2$."
+            "Subtracting the parallel-axis term gives a negative inertia of -0.72 kg·m²."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(c) Explains that the end-axis value is four times the center-axis value because the parallel-axis theorem adds the positive term $Md^2$.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac{I_{end}}{I_{cm}}=\\frac{1.44}{0.36}=4$. The end-axis inertia is four times the center-axis inertia."
+            "The center axis is closer to the rod’s mass distribution, reducing its inertia."
           ],
           "unacceptable": [
-            "The end-axis inertia is one-quarter the center-axis inertia."
+            "The end-axis inertia is one-quarter of the center-axis value."
           ]
         }
       }

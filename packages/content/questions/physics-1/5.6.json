@@ -3,7 +3,7 @@
     "id": "physics-1-5.6-q01",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A net torque of 10 N·m acts on a wheel with rotational inertia 2 kg·m$^2$. What is the angular acceleration?",
+    "stem": "A motor applies a steady $10\\,\\text{N}\\cdot\\text{m}$ torque to a flywheel with rotational inertia $2.0\\,\\text{kg}\\cdot\\text{m}^2$. What angular acceleration does the wheel have?",
     "options": [
       {
         "key": "A",
@@ -34,7 +34,7 @@
     "id": "physics-1-5.6-q02",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "The net torque on a rotating object is zero. What is true of its angular acceleration?",
+    "stem": "A flywheel rotates at a steady 40 rad/s while its net torque is zero. What is its angular acceleration?",
     "options": [
       {
         "key": "A",
@@ -48,12 +48,12 @@
       },
       {
         "key": "C",
-        "text": "It is equal to the angular velocity.",
+        "text": "It is $40\\,\\text{rad/s}^2$ because angular speed is 40 rad/s.",
         "rationale": "Not quite: They have different units and meanings."
       },
       {
         "key": "D",
-        "text": "It depends on the object’s angular velocity.",
+        "text": "It is nonzero because the wheel is rotating.",
         "rationale": "Not quite: For a nonzero rotational inertia, zero net torque gives zero angular acceleration by $\\tau_{net}=I\\alpha$."
       }
     ],
@@ -79,8 +79,8 @@
       },
       {
         "key": "C",
-        "text": "Neither, because angular velocity is constant.",
-        "rationale": "Not quite: A net torque produces angular acceleration."
+        "text": "Both have the same acceleration because they experience the same torque.",
+        "rationale": "Not quite: Equal torque gives greater angular acceleration to the wheel with smaller rotational inertia."
       },
       {
         "key": "D",
@@ -258,10 +258,10 @@
         "criterion": "(a) Calculates $\\tau=rF=(0.50)(16)=8.0$ N·m.",
         "scoringNotes": {
           "acceptable": [
-            "A tangential 16 N pull at 0.50 m gives the wheel an $8.0\\,\\text{N·m}$ moment."
+            "The tangential pull creates 8.0 N·m of torque on the wheel."
           ],
           "unacceptable": [
-            "$\\tau=(1.0\\,\\text{m})(16\\,\\text{N})=16\\,\\text{N·m}$."
+            "The torque is 16 N·m from using a 1.0 m radius."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) Uses $\\alpha=\\tau/I=8.0/0.80=10$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "$\\alpha=\\frac{8.0\\,\\text{N·m}}{0.80\\,\\text{kg·m}^2}=10\\,\\text{rad/s}^2$."
+            "Dividing 8.0 N·m by 0.80 kg·m² gives 10 rad/s²."
           ],
           "unacceptable": [
-            "$I\\tau=(0.80)(8.0)=6.4\\,\\text{kg·m}^2\\text{N·m}$."
+            "Multiplying torque and inertia gives 6.4 in mixed units."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) From rest, calculates $\\omega=\\alpha t=(10)(3.0)=30$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "$\\omega_f=0+(10\\,\\text{rad/s}^2)(3.0\\,\\text{s})=30\\,\\text{rad/s}$."
+            "From rest, the wheel reaches 30 rad/s after three seconds."
           ],
           "unacceptable": [
-            "$\\omega_f=3.0\\,\\text{rad/s}$ after 3.0 s."
+            "The wheel reaches only 3.0 rad/s after three seconds."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(d) Predicts doubled angular acceleration because net torque doubles while rotational inertia stays fixed.",
         "scoringNotes": {
           "acceptable": [
-            "The rim torque becomes 16 N m, so $\\alpha=16/0.80=20\\,\\text{rad/s}^2$."
+            "Doubling the force doubles torque and angular acceleration for fixed inertia."
           ],
           "unacceptable": [
-            "Doubling the force halves angular acceleration because the wheel resists more."
+            "A stronger pull halves acceleration because the wheel resists more."
           ]
         }
       }
@@ -309,17 +309,17 @@
     "id": "physics-1-5.6-q10",
     "topicId": "5.6",
     "kind": "frq",
-    "stem": "A 1.0 kg block hangs from a light string wrapped around a pulley of radius 0.10 m and rotational inertia 0.040 $\\text{kg}\\cdot\\text{m}^2$. The block is released from rest and the string does not slip. (a) Write the equations for the block (Newton's second law) and for the pulley (rotational form), including the relation between $a$ and $\\alpha$. (b) Calculate the acceleration of the block. (c) Calculate the string tension and the pulley's angular acceleration, and explain why the tension is less than the block's weight.",
+    "stem": "A 1.0 kg block hangs from a light string wrapped around a pulley of radius 0.10 m and rotational inertia 0.040 $\\text{kg}\\cdot\\text{m}^2$. Use $g=10\\,\\text{m/s}^2$. The block is released from rest and the string does not slip. (a) Write the equations for the block (Newton's second law) and for the pulley (rotational form), including the relation between $a$ and $\\alpha$. (b) Calculate the acceleration of the block. (c) Calculate the string tension and the pulley's angular acceleration, and explain why the tension is less than the block's weight.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Block: $mg-T=ma$; pulley: $TR=I\\alpha$ with $\\alpha=a/R$.",
         "scoringNotes": {
           "acceptable": [
-            "$a=g-\\frac{T}{m}$; $\\alpha=\\frac{TR}{I}$; no slip gives $a=\\alpha R$."
+            "The block and pulley equations include tension, weight, and rotational torque."
           ],
           "unacceptable": [
-            "$T=mg=(1)(10)=10\\,\\text{N}$."
+            "The tension equals the full block weight during acceleration."
           ]
         }
       },
@@ -328,10 +328,10 @@
         "criterion": "(b) $T=(I/R^2)a=4a$, so $10=(1+4)a$ and $a=2.0$ m/s².",
         "scoringNotes": {
           "acceptable": [
-            "$T=\\frac{I}{R^2}a=4a$; $10-4a=a$, so $a=2.0\\,\\text{m/s}^2$ downward."
+            "Solving the coupled equations gives a downward acceleration of 2.0 m/s²."
           ],
           "unacceptable": [
-            "$10=(1-4)a$, so $a=-3.33\\,\\text{m/s}^2$."
+            "The acceleration is negative from subtracting the pulley term."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(c) $T=m(g-a)=8.0$ N and $\\alpha=a/R=20$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "The block equation gives $T=8.0\\,\\text{N}$; the pulley reaches $20\\,\\text{rad/s}^2$ under the no-slip condition."
+            "The string tension is 8.0 N and pulley angular acceleration is 20 rad/s²."
           ],
           "unacceptable": [
-            "$T=10\\,\\text{N}$, $\\alpha=\\frac{(10)(0.20)}{0.08}=25\\,\\text{rad/s}^2$."
+            "Using the wrong radius gives a tension of 10 N and angular acceleration of 25 rad/s²."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(c) Explains that the block accelerates downward, so net force is downward and $T<mg$.",
         "scoringNotes": {
           "acceptable": [
-            "The hanging mass speeds up downward, so its weight exceeds the string tension."
+            "The block accelerates downward, so its weight exceeds tension."
           ],
           "unacceptable": [
-            "$T>mg$ while $a$ is downward."
+            "Tension exceeds weight while the block accelerates downward."
           ]
         }
       }
@@ -367,13 +367,13 @@
     "id": "physics-1-5.6-q11",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "Using the net torque and rotational inertia stated in the stimulus, what is the platform’s angular acceleration?",
+    "stem": "A rotary platform has measured net torque $3.0\\,\\text{N}\\cdot\\text{m}$ and rotational inertia $1.5\\,\\text{kg}\\cdot\\text{m}^2$. What angular acceleration follows from these measurements?",
     "stimulusId": "physics-1-s07",
     "options": [
       {
         "key": "A",
         "text": "0.50 rad/s$^2$",
-        "rationale": "Not quite: Use $\\alpha=\\tau/I=3.0/1.5=2.0$ rad/s$^2$."
+        "rationale": "Not quite: This reverses the ratio, using $I/\\tau=1.5/3.0=0.50$ rather than $\\tau/I$."
       },
       {
         "key": "B",
@@ -388,7 +388,7 @@
       {
         "key": "D",
         "text": "6.0 rad/s$^2$",
-        "rationale": "Not quite: This doubles the torque without dividing by inertia."
+        "rationale": "Not quite: This doubles the torque value but does not divide by the rotational inertia."
       }
     ],
     "answer": "B",
@@ -399,23 +399,23 @@
     "id": "physics-1-5.6-q12",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "According to the sensor data in the stimulus, what angular speed does the rotating object reach during the first three seconds?",
+    "stem": "A platform starts from rest with constant angular acceleration $2.0\\,\\text{rad/s}^2$. What angular speed does it reach after 3.0 s?",
     "stimulusId": "physics-1-s07",
     "options": [
       {
         "key": "A",
         "text": "6.0 rad/s",
-        "rationale": "Correct: The platform gains 6.0 rad/s in 3.0 s."
+        "rationale": "Correct: Starting from rest, $\\omega=\\alpha t=(2.0)(3.0)=6.0\\,\\text{rad/s}$."
       },
       {
         "key": "B",
         "text": "4.5 rad/s",
-        "rationale": "Not quite: This uses $\\omega=\\alpha t$ with 2.25 s instead of 3.0 s."
+        "rationale": "Not quite: This uses 2.25 s instead of the stated 3.0 s."
       },
       {
         "key": "C",
         "text": "2.0 rad/s",
-        "rationale": "Not quite: At constant angular acceleration from rest, $\\omega=\\alpha t=(2.0)(3.0)=6.0$ rad/s."
+        "rationale": "Not quite: $2.0\\,\\text{rad/s}^2$ is the angular acceleration, not the speed after 3.0 s."
       },
       {
         "key": "D",
@@ -437,17 +437,17 @@
       {
         "key": "A",
         "text": "3.0 rad",
-        "rationale": "Not quite: For constant acceleration from rest, $\\theta=\\tfrac12\\alpha t^2=9.0$ rad."
+        "rationale": "Not quite: This divides the final angular speed by two instead of using the full triangular area under the angular-speed graph."
       },
       {
         "key": "B",
         "text": "6.0 rad",
-        "rationale": "Not quite: Using $\\theta=\\alpha t^2$ without the one-half factor gives $18\\,\\text{rad}$."
+        "rationale": "Not quite: This finds the final angular speed $\\alpha t=6.0\\,\\text{rad/s}$ and reports it as angular displacement."
       },
       {
         "key": "C",
         "text": "9.0 rad",
-        "rationale": "Correct: Substitution gives $0.5(2.0)(3.0)^2=9.0$ rad."
+        "rationale": "Correct: The angular-speed graph is a triangle, so $\\theta=\\frac12(3.0)(6.0)=9.0\\,\\text{rad}$."
       },
       {
         "key": "D",
