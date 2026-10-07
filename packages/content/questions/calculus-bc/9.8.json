@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "$\\frac14$",
-        "rationale": "Not quite: For $r=\\theta$, the swept area is $\\frac12\\int_0^1\\theta^2,d\\theta=1/6$; $\\theta^2/2$ is not an antiderivative of $\\theta^2$."
+        "rationale": "Not quite: Since $\\int\\theta^2\\,d\\theta=\\theta^3/3$, the half-integral is $\\frac12[\\theta^3/3]_0^1=1/6$, not $1/4$."
       },
       {
         "key": "D",
@@ -527,7 +527,7 @@
     "id": "calculus-bc-9.8-q13",
     "topicId": "9.8",
     "kind": "mcq",
-    "stem": "Using the polar radius function in the stimulus, what area is swept from $\\theta=0$ to $\\theta=1.2$, in square meters to the nearest thousandth?",
+    "stem": "What is the swept area of this sonar sector, in square meters to the nearest thousandth, as $\\theta$ moves from 0 to 1.2 radians?",
     "options": [
       {
         "key": "A",
@@ -542,12 +542,12 @@
       {
         "key": "C",
         "text": "$2.252\\text{ m}^2$",
-        "rationale": "Not quite: This doubles the correct half-integral, counting the same angular interval twice."
+        "rationale": "Not quite: This omits the factor $1/2$ in the polar-area formula, doubling the value $1.126$ to $2.252$."
       },
       {
         "key": "D",
-        "text": "$0.526\\text{ m}^2$",
-        "rationale": "Not quite: This subtracts the area of a unit-radius boundary, which is not part of the stated region."
+        "text": "$1.251\\text{ m}^2$",
+        "rationale": "Not quite: Holding the radius at its endpoint value $r(1.2)$ over the whole angle gives the constant-radius sector estimate $\\frac12(1.2)r(1.2)^2\\approx1.251$."
       }
     ],
     "answer": "B",

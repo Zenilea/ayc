@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.5-q02",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "A particle has velocity vector $\\mathbf v(t)=\\langle4,t\\rangle$ and initial position $\\mathbf r(0)=\\langle0,2\\rangle$. What is its position at $t=3$?",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle4,t\\rangle$ and initial position $\\mathbf r(0)=\\langle0,2\\rangle$. Which position vector does the particle have after 3 seconds?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$\\langle12,9\\rangle$",
-        "rationale": "Not quite: Using velocity endpoint t=3 as a constant for y gives $\\langle12,9\\rangle$."
+        "rationale": "Not quite: Replacing the varying vertical velocity by its endpoint value and multiplying by 3 gives vertical change $3(3)=9$; omitting the initial $y=2$ then gives the listed coordinate 9."
       }
     ],
     "answer": "A",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$\\langle3,1\\rangle$",
-        "rationale": "Not quite: Integrating velocity gives displacement $\\langle3,1\\rangle$; adding initial position $\\langle-1,3\\rangle$ gives $\\mathbf r(1)=\\langle2,4\\rangle$."
+        "rationale": "Not quite: This reports only the integrated displacement $\\langle3,1\\rangle$ and omits the initial position $\\langle-1,3\\rangle$."
       },
       {
         "key": "D",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.5-q04",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "If $\\mathbf r'(t)=\\langle e^t,2\\rangle$ and $\\mathbf r(0)=\\langle0,1\\rangle$, what is the position at t=1?",
+    "stem": "If $\\mathbf r'(t)=\\langle e^t,2\\rangle$ and $\\mathbf r(0)=\\langle0,1\\rangle$, what is the position at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.5-q05",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "Velocity is $\\langle3t^2,4t\\rangle$, with $\\mathbf r(0)=\\langle2,0\\rangle$. What is the position at t=2?",
+    "stem": "A particle has velocity $\\mathbf v(t)=\\langle3t^2,4t\\rangle$ and initial position $\\mathbf r(0)=\\langle2,0\\rangle$. Which position vector corresponds to $t=2$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.5-q08",
     "topicId": "9.5",
     "kind": "mcq",
-    "stem": "For $\\mathbf v(t)=\\langle2,3t^2\\rangle$ and $\\mathbf r(0)=\\langle-1,1\\rangle$, what is the position at t=2?",
+    "stem": "For $\\mathbf v(t)=\\langle2,3t^2\\rangle$ and $\\mathbf r(0)=\\langle-1,1\\rangle$, what position vector results at $t=2$?",
     "options": [
       {
         "key": "A",
@@ -451,37 +451,37 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies total distance as path length.",
+        "criterion": "(d) Explains that total distance measures the path length, while displacement magnitude measures the straight-line separation of the endpoints.",
         "scoringNotes": {
           "acceptable": [
-            "Total distance measures the length of the path traveled."
+            "Distance follows the particle’s path, while displacement is the straight line from start to finish."
           ],
           "unacceptable": [
-            "Total distance is the particle’s displacement vector."
+            "Total distance and displacement magnitude are both measured along the same path."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Explains the path length exceeds the straight endpoint separation.",
+        "criterion": "(d) States that the path length is at least the endpoint separation.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint chord is about 0.877 m, shorter than the 0.932 m path followed by the particle."
+            "The path cannot be shorter than the direct line joining the start and end points."
           ],
           "unacceptable": [
-            "The path length equals the straight-line endpoint separation."
+            "The endpoint separation is always longer than the path."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Supports the comparison numerically, noting $0.932>\\sqrt{0.747^2+0.460^2}$.",
+        "criterion": "(d) Explains that the path is strictly longer here because the particle changes direction.",
         "scoringNotes": {
           "acceptable": [
-            "The displacement magnitude is about 0.877 m, less than the 0.932 m path length."
+            "The velocity changes direction during the interval, so the traveled curve is longer than its straight endpoint chord."
           ],
           "unacceptable": [
-            "Adding the displacement components gives $0.747+0.460=1.207$ m, which I call its magnitude."
+            "The particle travels in a straight line, so the path length is strictly greater than the chord."
           ]
         }
       }
