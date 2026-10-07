@@ -53,8 +53,8 @@ describe('TutorMarkdown', () => {
         }
       />,
     );
-    expect(html).toContain('<strong>bold</strong>');
-    expect(html).toContain('<em>clear</em>');
+    expect(html).toContain('<strong><span>bold</span></strong>');
+    expect(html).toContain('<em><span>clear</span></em>');
     expect(html).toContain('<code');
     expect(html).toContain('<ul');
     expect(html).toContain('First');
