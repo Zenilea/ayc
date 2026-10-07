@@ -267,6 +267,9 @@ test.describe('mobile table stimulus containment', () => {
   test('the table scrolls inside the question and focused options clear the controls', async ({
     page,
   }) => {
+    // The scan may navigate through every Unit 1 question to find a wide table.
+    test.setTimeout(60_000);
+
     await gotoReady(page, '/c/biology/mock-exam?kind=unit&unit=1');
     await page.getByRole('button', { name: 'Start unit test' }).click();
     await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
@@ -285,6 +288,15 @@ test.describe('mobile table stimulus containment', () => {
       name: /^Question \d+,/,
     });
     const questionCount = await questionButtons.count();
+    const firstQuestionLabel = await questionButtons
+      .first()
+      .getAttribute('aria-label');
+    if (!firstQuestionLabel)
+      throw new Error('Question navigation button needs a label.');
+    await questionList
+      .getByRole('button', { name: firstQuestionLabel, exact: true })
+      .click();
+    await expect(questionList).not.toBeVisible();
     let overflowingWrapper: Locator | undefined;
 
     for (let index = 0; index < questionCount; index++) {
@@ -309,6 +321,7 @@ test.describe('mobile table stimulus containment', () => {
         await questionList
           .getByRole('button', { name: label, exact: true })
           .click();
+        await expect(questionList).not.toBeVisible();
       }
     }
 
