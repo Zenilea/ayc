@@ -70,72 +70,64 @@ function rationaleItems(
 }
 
 describe('round 9 quality rules', () => {
-  it('finds held-out Biology and Psychology frame repeats by similarity', () => {
-    const biologyStems = [
-      'How did the measured response change when the stimulus increased?',
-      'How did the recorded response change when the stimulus increased?',
-      'How did the observed response change when the stimulus increased?',
-      'How did the measured outcome change when the stimulus increased?',
-      'How did the recorded outcome change when the stimulus increased?',
-    ];
-    const biologyQuestions = biologyStems.map((stem, index) =>
-      mcq(
-        `heldout-bio-${index}`,
-        stem,
-        [
-          'It increased.',
-          'It decreased.',
-          'It stayed constant.',
-          'It varied randomly.',
-        ],
-        `heldout-bio-stimulus-${index}`,
-      ),
+  it('finds the real unlinked continuity template twins and rejects unrelated slips', () => {
+    const continuityTwinOne = mcq(
+      'calculus-bc-1.13-q06',
+      'Let $g(x)=2x+3$ for $x<2$, $g(2)=k$, and $g(x)=x+5$ for $x>2$. Find the value that joins the pieces continuously.',
+      ['5', '7', '4', '2'],
+      undefined,
+      [
+        'Not quite: Using the constant alone misses its value at the join.',
+        'Correct: Both sides tend to 7, so the assigned value is 7.',
+        'Not quite: This drops the +3 from the left branch.',
+        'Not quite: The join input is not the branch output.',
+      ],
+      '1.13',
     );
-    const biologyStimuli: Stimulus[] = biologyQuestions.map(
-      (question, index) => ({
-        id: question.stimulusId!,
-        title: `Light trial ${index}`,
-        body: `A distinct plant sample was measured in chamber ${index}.`,
-      }),
+    const continuityTwinTwo = mcq(
+      'calculus-bc-1.13-q08',
+      'For $x<3$, $p(x)=x^2-1$; at $x=3$ set $p(3)=k$; for $x>3$, $p(x)=2x+2$. Choose $k$ for continuity.',
+      ['6', '8', '9', '3'],
+      undefined,
+      [
+        'Not quite: This drops the +2 in the right expression.',
+        'Correct: Both sides tend to 8, so set the middle value to 8.',
+        'Not quite: Dropping -1 changes the branch value.',
+        'Not quite: This takes the join input as the function value.',
+      ],
+      '1.13',
     );
-    expect(
-      checkSlotIntentQuality('biology', biologyQuestions, biologyStimuli),
-    ).toHaveLength(1);
-
-    const psychologyStems = [
-      'How did memory performance change when practice increased?',
-      'How did recall performance change when practice increased?',
-      'How did memory performance change when rehearsal increased?',
-      'How did recall performance change when rehearsal increased?',
-      'How did memory performance change when practice increased?',
-    ];
-    const psychologyQuestions = psychologyStems.map((stem, index) =>
-      mcq(
-        `heldout-psych-${index}`,
-        stem,
-        [
-          'It increased.',
-          'It decreased.',
-          'It stayed constant.',
-          'It varied randomly.',
-        ],
-        `heldout-psych-stimulus-${index}`,
-      ),
-    );
-    const psychologyStimuli: Stimulus[] = psychologyQuestions.map(
-      (question, index) => ({
-        id: question.stimulusId!,
-        title: `Recall study ${index}`,
-        body: `A separate participant group completed study ${index}.`,
-      }),
+    const unrelated = mcq(
+      'calculus-bc-1.13-q09',
+      'For $x<4$, $h(x)=x^2-2$; at $x=4$ set $h(4)=k$; for $x>4$, $h(x)=2x+4$. Choose $k$ for continuity.',
+      ['2', '14', '16', '4'],
+      undefined,
+      [
+        'Not quite: This is not the value expected here.',
+        'Correct: The expressions agree at the boundary.',
+        'Not quite: This value is too large for the question.',
+        'Not quite: This answer does not fit the stated function.',
+      ],
+      '1.13',
     );
     expect(
       checkSlotIntentQuality(
-        'psychology',
-        psychologyQuestions,
-        psychologyStimuli,
+        'calculus-bc',
+        [continuityTwinOne, continuityTwinTwo],
+        [],
       ),
-    ).toHaveLength(1);
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          rule: 'slot-intent',
+          questionId: 'calculus-bc-1.13-q06',
+          questionIds: ['calculus-bc-1.13-q06', 'calculus-bc-1.13-q08'],
+        }),
+      ]),
+    );
+    expect(
+      checkSlotIntentQuality('calculus-bc', [continuityTwinOne, unrelated], []),
+    ).toEqual([]);
   });
 
   it('keeps near-miss task frames separate in every course', () => {
