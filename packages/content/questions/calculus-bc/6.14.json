@@ -312,10 +312,10 @@
         "criterion": "Uses integration by parts to find an antiderivative $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$.",
         "scoringNotes": {
           "acceptable": [
-            "With $u=\\ln x$ and $dv=x\\,dx$, integration by parts gives $F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
+            "Let $u=\\ln x$ and $dv=x\\,dx$, so $du=dx/x$ and $v=x^2/2$. Then $\\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\int\\frac{x}{2}\\,dx=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$."
           ],
           "unacceptable": [
-            "Using $\\int x\\ln x\\,dx=x\\cdot x^2/2$ treats $\\ln x$ as a constant rather than applying integration by parts."
+            "Multiplying the separate antiderivatives gives $\\int x\\ln x\\,dx=(x^2/2)(x\\ln x-x)$."
           ]
         }
       },
