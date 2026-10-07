@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "Increasing cyclin-CDK activity so the cell enters S phase sooner.",
-        "rationale": "Not quite: Higher cyclin-CDK activity pushes the cell toward replication, so the damaged DNA would be copied."
+        "text": "Activating a G2 checkpoint so the cell pauses before mitosis.",
+        "rationale": "Not quite: A G2 checkpoint acts after replication, so the damaged DNA would already have been copied."
       },
       {
         "key": "B",
@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "Starting replication at once so the damaged regions are copied before more damage occurs.",
-        "rationale": "Not quite: Copying damaged DNA passes the mutations to daughter cells rather than preventing them."
+        "text": "Allowing replication to proceed and repairing the damaged copies in G2.",
+        "rationale": "Not quite: The damage would already be copied into both new strands; the goal is to reduce copying of damage, which requires a pause before S phase."
       },
       {
         "key": "D",
@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "They switch on target proteins at specific points so the cell can move to the next stage.",
+        "text": "They activate target proteins at particular stages, allowing the cell to progress.",
         "rationale": "Correct: Cyclin-CDK complexes change the activity of target proteins, and blocking activation slows a specific transition."
       },
       {
         "key": "B",
-        "text": "They stay at a constant level, so their timing does not change across the cell cycle.",
-        "rationale": "Not quite: Cyclin levels rise and fall, and the drug effect depends on cyclin-dependent activation at a particular transition."
+        "text": "They are active throughout the cycle, so the stage of the cycle does not affect phosphorylation of the protein.",
+        "rationale": "Not quite: Activity depends on cyclin binding, which varies across the cycle, and the drug blocks that activation at a particular transition."
       },
       {
         "key": "C",
-        "text": "They detect damaged DNA and halt the cycle without help from other regulators.",
-        "rationale": "Not quite: Damage detection is done by checkpoint sensors; the data show a kinase controlling a target protein, not damage sensing."
+        "text": "They inhibit target proteins, so the cell stops at the G1/S transition.",
+        "rationale": "Not quite: The drug reduced phosphorylation of a protein needed to pass G1/S, so the complex normally activates its target rather than inhibiting it."
       },
       {
         "key": "D",
-        "text": "They assemble the spindle that pulls chromosomes apart during mitosis.",
-        "rationale": "Not quite: The affected protein acts at the G1/S transition, long before spindle assembly in mitosis."
+        "text": "They copy the DNA directly once the cell has passed the G1/S transition.",
+        "rationale": "Not quite: Cyclin-CDK complexes regulate by phosphorylating targets; DNA polymerases, not the kinase, copy the DNA."
       }
     ],
     "answer": "A",
@@ -74,18 +74,18 @@
       },
       {
         "key": "B",
-        "text": "A mutation blocks the signal that normally keeps cyclin-CDK complexes inactive after damage is detected.",
+        "text": "A mutation prevents the checkpoint signal from keeping cyclin-CDK complexes inactive.",
         "rationale": "Correct: A mutation downstream of damage detection can leave cyclin-CDK complexes active, so the cell does not pause even though the checkpoint is activated."
       },
       {
         "key": "C",
-        "text": "The damage signal activates cyclin-CDK complexes and pushes the cell through the checkpoint.",
+        "text": "The damage signal activates cyclin-CDK complexes and moves the cell past the checkpoint.",
         "rationale": "Not quite: DNA-damage checkpoints normally inhibit cyclin-CDK complexes; they do not activate them."
       },
       {
         "key": "D",
-        "text": "Extra copies of the damaged DNA satisfy the checkpoint, so it releases the cell into mitosis.",
-        "rationale": "Not quite: The DNA-damage checkpoint responds to damage, not to the number of DNA copies, and the stem says damage persists."
+        "text": "The checkpoint holds the cell until cyclin levels fall, and then the cell divides.",
+        "rationale": "Not quite: A DNA-damage checkpoint holds the cell until the damage is resolved, not until cyclin levels fall; persistent damage with continued division points to a defect in the signal."
       }
     ],
     "answer": "B",
@@ -96,27 +96,27 @@
     "id": "biology-4.6-q04",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "A drug prevents a cyclin from binding its CDK. What is the most direct expected effect on the treated cell?",
+    "stem": "In dividing cells, the concentration of a CDK stays constant throughout the cell cycle, whereas the concentration of its cyclin rises during G2 and falls sharply at the end of mitosis. Phosphorylation of the CDK's target proteins peaks when the cyclin concentration peaks. Which statement best explains why the CDK's activity changes during the cycle?",
     "options": [
       {
         "key": "A",
-        "text": "The cell delays a transition that depends on this cyclin-CDK complex.",
-        "rationale": "Correct: Without cyclin binding, the CDK stays inactive, so the transition it regulates is delayed."
+        "text": "The CDK needs its cyclin to be active, so its activity follows the cyclin concentration.",
+        "rationale": "Correct: A constant amount of CDK is active only when cyclin is available to bind it, so phosphorylation peaks when cyclin peaks."
       },
       {
         "key": "B",
-        "text": "The CDK phosphorylates its targets at a normal rate because the kinase protein is still present.",
-        "rationale": "Not quite: A CDK needs cyclin binding to be active, so the kinase protein alone does not phosphorylate targets normally."
+        "text": "Growth in cell size alone activates the CDK, so the cyclin concentration is coincidental.",
+        "rationale": "Not quite: Phosphorylation tracks the cyclin concentration, and cyclin binding, not cell size, activates the CDK."
       },
       {
         "key": "C",
-        "text": "The cell completes the transition sooner because the CDK remains active.",
-        "rationale": "Not quite: Preventing cyclin binding reduces activation of the CDK, so the transition is not accelerated."
+        "text": "The cyclin phosphorylates the target proteins directly, so the amount of CDK does not matter.",
+        "rationale": "Not quite: Cyclins have no kinase activity of their own; the CDK phosphorylates the targets once cyclin has bound it."
       },
       {
         "key": "D",
-        "text": "The cell enters apoptosis immediately because the CDK is not activated.",
-        "rationale": "Not quite: Lost CDK activity most directly delays a transition; apoptosis would be a later and indirect response."
+        "text": "The CDK becomes active after DNA damage is detected, so its activity follows damage rather than cyclin.",
+        "rationale": "Not quite: Phosphorylation peaks with cyclin in dividing cells, and CDK activation does not depend on damage detection."
       }
     ],
     "answer": "A",
@@ -131,13 +131,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Loss of the checkpoint increases the speed of DNA repair in each descendant cell.",
-        "rationale": "Not quite: The checkpoint provides time for repair; losing it does not make repair faster."
+        "text": "Loss of the checkpoint stops cells from dividing, so damaged cells accumulate without dying.",
+        "rationale": "Not quite: Without the checkpoint, cells with damage keep dividing rather than stopping."
       },
       {
         "key": "B",
-        "text": "Loss of the checkpoint lets mutations be removed as sister chromatids separate.",
-        "rationale": "Not quite: Chromatid separation distributes DNA to daughter cells but does not remove mutations."
+        "text": "Loss of the checkpoint makes the damaging agent more mutagenic, so more damage occurs per exposure.",
+        "rationale": "Not quite: The agent causes the same damage; the checkpoint only determines whether the cell pauses before dividing."
       },
       {
         "key": "C",
@@ -146,8 +146,8 @@
       },
       {
         "key": "D",
-        "text": "Loss of the checkpoint stops DNA from being replicated before the cell divides.",
-        "rationale": "Not quite: The checkpoint delays progression; losing it does not prevent DNA replication."
+        "text": "Loss of the checkpoint lets cells replicate their DNA twice per division, so each daughter has extra chromosomes.",
+        "rationale": "Not quite: The checkpoint does not limit the number of replications per division; losing it removes the pause for repair."
       }
     ],
     "answer": "C",
@@ -234,13 +234,13 @@
       },
       {
         "key": "C",
-        "text": "A G1 checkpoint prevents the cell from committing to another round of division.",
+        "text": "A G1 checkpoint holds the cell until conditions favor another round of division.",
         "rationale": "Not quite: The cell is already past G1, so a G1 checkpoint is no longer acting."
       },
       {
         "key": "D",
-        "text": "A checkpoint after replication and before condensation holds the cell until repairs are complete.",
-        "rationale": "Correct: A checkpoint between replication and the start of division delays progression while DNA damage remains unrepaired."
+        "text": "A G2 checkpoint holds the cell until the DNA damage is repaired.",
+        "rationale": "Correct: The G2 checkpoint lies between replication and the start of mitosis, and it delays progression while DNA damage remains unrepaired."
       }
     ],
     "answer": "D",
@@ -309,7 +309,7 @@
     "id": "biology-4.6-q10",
     "topicId": "4.6",
     "kind": "frq",
-    "stem": "Researchers treat cultured cells with a drug that inhibits a cyclin-dependent kinase (CDK). After 24 hours, 48% of untreated cells and 81% of treated cells are in G1, and 33% of untreated cells and 7% of treated cells are in S phase. In a separate experiment, cells are exposed to UV light. Cells with a functional DNA-damage checkpoint stop dividing for 12 hours, and 3% of their daughter cells carry new mutations. Cells in which the checkpoint gene is deleted keep dividing, and 22% of their daughter cells carry new mutations. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) Explain how cyclin binding regulates the activity of a CDK. (c) Explain how the 12-hour pause relates to the lower percentage of mutated daughter cells in cells with a functional checkpoint. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
+    "stem": "Researchers treat cultured cells with a drug that inhibits a cyclin-dependent kinase (CDK). After 24 hours, 48% of untreated cells and 81% of treated cells are in G1, and 33% of untreated cells and 7% of treated cells are in S phase. In a separate experiment, cells are exposed to UV light. Cells with a functional DNA-damage checkpoint stop dividing for 12 hours, and 3% of their daughter cells carry new mutations. Cells in which the checkpoint gene is deleted keep dividing, and 22% of their daughter cells carry new mutations. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) A second drug prevents the cyclin from binding the same CDK. Predict how the percentage of treated cells in G1 would compare with that of untreated cells, and explain your prediction using the role of cyclin binding in CDK activity. (c) Explain how the 12-hour pause relates to the lower percentage of mutated daughter cells in cells with a functional checkpoint. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
     "rubric": [
       {
         "points": 1,
@@ -326,13 +326,14 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Explains that cyclin binding activates the CDK so it can phosphorylate target proteins that drive a cell-cycle transition.",
+        "criterion": "(b) Predicts a higher percentage of cells in G1 than in untreated cells and explains that without cyclin binding the CDK is inactive and cannot phosphorylate targets that drive the G1-to-S transition.",
         "scoringNotes": {
           "acceptable": [
-            "A CDK is inactive alone; when a cyclin binds it, the CDK becomes active and phosphorylates proteins that move the cell to the next stage."
+            "More cells would be stuck in G1 than the 48% of untreated cells, because the CDK needs its cyclin to turn on and phosphorylate the proteins that move the cell into S phase."
           ],
           "unacceptable": [
-            "The cyclin phosphorylates the cell-cycle proteins itself, and the CDK is active with or without it."
+            "The percentage in G1 would fall, because the cyclin phosphorylates the cell-cycle proteins itself and the CDK is active with or without it.",
+            "The percentage in G1 would stay the same, because the CDK is active whether or not cyclin binds."
           ]
         }
       },
