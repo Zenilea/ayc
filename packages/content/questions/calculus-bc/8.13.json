@@ -3,31 +3,31 @@
     "id": "calculus-bc-8.13-q01",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For $y=3x+1$ on $0\\le x\\le2$, what is the arc length?",
+    "stem": "A cable hangs along the curve $y=\\frac{2}{3}x^{3/2}$ for $0\\le x\\le3$, with $x$ and $y$ in meters. What is the length of the cable?",
     "options": [
       {
         "key": "A",
-        "text": "$2\\sqrt{3}$",
-        "rationale": "Not quite: This corresponds to slope magnitude $\\sqrt2$; the stated slope is 3, so the arc-length factor is $\\sqrt{1+3^2}=\\sqrt{10}$."
+        "text": "$\\frac{16}{3}$",
+        "rationale": "Not quite: This is $\\frac{2}{3}(1+3)^{3/2}$; it omits subtracting the lower-limit value $\\frac{2}{3}(1)^{3/2}$."
       },
       {
         "key": "B",
-        "text": "$2\\sqrt{10}$",
-        "rationale": "Correct: The arc-length integrand is $\\sqrt{1+3^2}=\\sqrt{10}$ across an interval of width 2, giving $2\\sqrt{10}$."
+        "text": "$\\frac{14}{3}$",
+        "rationale": "Correct: $y'=\\sqrt{x}$, so $L=\\int_0^3\\sqrt{1+x}\\,dx=\\frac{2}{3}\\left[(1+x)^{3/2}\\right]_0^3=\\frac{2}{3}(8-1)=\\frac{14}{3}$."
       },
       {
         "key": "C",
-        "text": "$6$",
-        "rationale": "Not quite: The vertical change is $y(2)-y(0)=6$; the horizontal change of 2 also contributes to arc length."
+        "text": "$7$",
+        "rationale": "Not quite: This is $(1+x)^{3/2}$ evaluated from 0 to 3; it omits the antiderivative factor $\\frac{2}{3}$."
       },
       {
         "key": "D",
-        "text": "$4\\sqrt{10}$",
-        "rationale": "Not quite: This doubles the interval width to 4; the stated interval has width 2."
+        "text": "$2\\sqrt{3}$",
+        "rationale": "Not quite: This integrates $y'=\\sqrt{x}$ alone, $\\int_0^3\\sqrt{x}\\,dx$, instead of $\\sqrt{1+(y')^2}$."
       }
     ],
     "answer": "B",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -35,31 +35,31 @@
     "id": "calculus-bc-8.13-q02",
     "topicId": "8.13",
     "kind": "mcq",
-    "stem": "For $y=4x$ on $0\\le x\\le1$, what is the arc length?",
+    "stem": "What is the length of the curve $y=\\frac{x^2}{4}-\\frac{1}{2}\\ln x$ from $x=1$ to $x=e$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sqrt{5}$",
-        "rationale": "Not quite: The length factor corresponds for slope 2; the stated slope is 4."
+        "text": "$\\frac{e^2-1}{4}$",
+        "rationale": "Not quite: This is the contribution of $x/2$ alone; it leaves out the $\\frac{1}{2x}$ term, which adds $\\frac{1}{2}$."
       },
       {
         "key": "B",
-        "text": "$17$",
-        "rationale": "Not quite: This omits the square root in the length factor $\\sqrt{1+4^2}=\\sqrt{17}$."
+        "text": "$\\frac{e^2-3}{4}$",
+        "rationale": "Not quite: This integrates $y'=\\frac{x}{2}-\\frac{1}{2x}$ itself instead of $\\sqrt{1+(y')^2}$."
       },
       {
         "key": "C",
-        "text": "$\\sqrt{17}$",
-        "rationale": "Correct: The integrand is $\\sqrt{1+(dy/dx)^2}=\\sqrt{17}$ across a unit interval."
+        "text": "$\\frac{e^2+1}{4}$",
+        "rationale": "Correct: $1+(y')^2=\\left(\\frac{x}{2}+\\frac{1}{2x}\\right)^2$, so $L=\\int_1^e\\left(\\frac{x}{2}+\\frac{1}{2x}\\right)dx=\\frac{e^2-1}{4}+\\frac{1}{2}=\\frac{e^2+1}{4}$."
       },
       {
         "key": "D",
-        "text": "4",
-        "rationale": "Not quite: The vertical displacement is 4, but the horizontal displacement is 1, so the slanted path is longer."
+        "text": "$\\frac{e^2}{2}$",
+        "rationale": "Not quite: This antidifferentiates $\\frac{x}{2}$ as $\\frac{x^2}{2}$, giving $\\frac{e^2-1}{2}+\\frac{1}{2}$."
       }
     ],
     "answer": "C",
-    "difficulty": 1,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -292,9 +292,7 @@
           "acceptable": [
             "The velocity components are 3 and 4, so the speed is 5."
           ],
-          "unacceptable": [
-            "Adding the components gives a speed of 7."
-          ]
+          "unacceptable": ["Adding the components gives a speed of 7."]
         }
       },
       {
@@ -316,9 +314,7 @@
           "acceptable": [
             "Graph length accumulates arc elements along x, while particle distance accumulates speed over time."
           ],
-          "unacceptable": [
-            "Particle speed is integrated with respect to x."
-          ]
+          "unacceptable": ["Particle speed is integrated with respect to x."]
         }
       }
     ],
@@ -339,7 +335,7 @@
             "Differentiating gives slope $3\\sqrt{x}/2$ on the profile interval $[0,4]$."
           ],
           "unacceptable": [
-            "The slope is $3\\sqrt{x}/2$, so its square is $9x/2$."
+            "The derivative is $y'=\\frac{3}{2}x^{3/2}$, since the exponent stays the same."
           ]
         }
       },
@@ -362,9 +358,7 @@
           "acceptable": [
             "The particle velocity is $(1,2t)$, whose magnitude gives the stated integral."
           ],
-          "unacceptable": [
-            "Using vertical speed alone gives a length of 1."
-          ]
+          "unacceptable": ["Using vertical speed alone gives a length of 1."]
         }
       },
       {

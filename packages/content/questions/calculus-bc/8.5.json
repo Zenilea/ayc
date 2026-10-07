@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: Treating the horizontal strip as a triangle with height 1 gives $2(1)/2=1$; the width is a trapezoid-like linear gap with average 1."
+        "rationale": "Not quite: Using the width at the midpoint $y=1$, which is 1, as the area without multiplying by the height 2 gives 1."
       }
     ],
     "answer": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.5-q07",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For the region between $x=4$ and $x=2-y^2$ on $-2\\le y\\le0$, what is the horizontal slice width at $y=-1$?",
+    "stem": "What is the area of the region between $x=4$ and $x=2-y^2$ for $-2\\le y\\le0$?",
     "options": [
       {
         "key": "A",
-        "text": "$5$",
-        "rationale": "Not quite: Adding the endpoint coordinates gives 5, but width is right endpoint minus left endpoint."
+        "text": "$6$",
+        "rationale": "Not quite: Using the width 3 at $y=-1$ for the whole height 2 gives $3(2)=6$, but the width varies with $y$."
       },
       {
         "key": "B",
-        "text": "$3$",
-        "rationale": "Correct: At $y=-1$, the endpoints are $x=1$ and $x=4$, so the width is $4-1=3$."
+        "text": "$20/3$",
+        "rationale": "Correct: The width is $4-(2-y^2)=2+y^2$, and $\\int_{-2}^0(2+y^2)dy=4+8/3=20/3$."
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Not quite: This uses only the right endpoint and omits the positive left endpoint."
+        "text": "$4/3$",
+        "rationale": "Not quite: Using width $2-y^2$ instead of $2+y^2$ gives $\\int_{-2}^0(2-y^2)dy=4/3$."
       },
       {
         "key": "D",
-        "text": "$1$",
-        "rationale": "Not quite: The left endpoint value is $x=2-(-1)^2$, not the distance between endpoints."
+        "text": "$28/3$",
+        "rationale": "Not quite: Subtracting $y^2-2$ in place of $2-y^2$ gives width $6-y^2$ and area $\\int_{-2}^0(6-y^2)dy=28/3$."
       }
     ],
     "answer": "B",
@@ -259,46 +259,46 @@
     "id": "calculus-bc-8.5-q09",
     "topicId": "8.5",
     "kind": "frq",
-    "stem": "A region is bounded by $x=5$, $x=y^2$, $y=0$, and $y=2$. (a) Which curves are the right and left boundaries? (b) What integral gives the area? (c) What is the area?",
+    "stem": "A region is bounded by $x=6-y^2$ and $x=y^2-2$. (a) Find the $y$-coordinates of the intersection points. (b) Write an integral for the area of the region. (c) Find the area.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for identifying $x=5$ as the right boundary and $x=y^2$ as the left boundary.",
+        "criterion": "(a) 1 point is earned for solving $6-y^2=y^2-2$ to find $y=-2$ and $y=2$.",
         "scoringNotes": {
           "acceptable": [
-            "For $0\\le y\\le2$, $x=5$ is right of $x=y^2$."
+            "Setting the curves equal gives $2y^2=8$, so $y=\\pm2$."
           ],
           "unacceptable": [
-            "The line $x=5$ is the left boundary because it is the smaller x-value."
+            "The curves meet where $6-y^2=0$, at $y=\\pm\\sqrt6$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for setting up $\\int_0^2(5-y^2)dy$.",
+        "criterion": "(b) 1 point is earned for setting up $\\int_{-2}^{2}\\left[(6-y^2)-(y^2-2)\\right]dy$.",
         "scoringNotes": {
           "acceptable": [
-            "At each y, subtracting the parabola from 5 gives width $5-y^2$."
+            "At $y=0$ the curve $x=6-y^2$ is on the right, so the width is $(6-y^2)-(y^2-2)=8-2y^2$."
           ],
           "unacceptable": [
-            "Using $6-y^2$ adds one unit of width that is not in the region."
+            "Using $\\int_{-2}^{2}\\left[(y^2-2)-(6-y^2)\\right]dy$ subtracts in the wrong order and gives a negative area."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for evaluating the area as $22/3$ square units.",
+        "criterion": "(c) 1 point is earned for evaluating the area as $64/3$ square units.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating the cross-sectional area integral gives $22/3$ square units."
+            "Evaluating the antiderivative $8y-2y^3/3$ between $-2$ and $2$ gives $64/3$ square units."
           ],
           "unacceptable": [
-            "Using one endpoint width for the whole height ignores how the width varies."
+            "Integrating only from 0 to 2 gives $32/3$, half of the enclosed area."
           ]
         }
       }
     ],
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated"
   },
   {
@@ -315,7 +315,7 @@
             "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
           ],
           "unacceptable": [
-            "Using the same boundary for both sides gives zero width and misses the curve-defined section."
+            "Rearranging gives $y^2+y+2=0$, so there are no intersections."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Integrating width $(4-y^2)-(y+2)$ from -2 to 1 gives $9/2$ square units."
           ],
           "unacceptable": [
-            "An area of 1 is reported after evaluating the horizontal-width integral."
+            "Subtracting in the order $(y+2)-(4-y^2)$ gives $-9/2$, which is reported as the area."
           ]
         }
       }

@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.1-q04",
     "topicId": "8.1",
     "kind": "mcq",
-    "stem": "A sensor response follows $f(x)=x$ as its input changes from $-1$ to 3. What is the average response over that range?",
+    "stem": "A sensor response is modeled by $f(x)=2xe^{x^2}$ for $0\\le x\\le2$. What is the average response over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "$-1$",
-        "rationale": "Not quite: $f(-1)=-1$ is only the left-endpoint response, not an average over the interval."
+        "text": "$e^4-1$",
+        "rationale": "Not quite: This is the integral $\\int_0^2 2xe^{x^2}dx$; the average divides it by the interval length 2."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: The interval length and integral are both 4, and their quotient gives average 1."
+        "text": "$e^4/2$",
+        "rationale": "Not quite: This drops the lower-limit value, using $e^{4}$ in place of $e^4-e^0$ before dividing by 2."
       },
       {
         "key": "C",
-        "text": "$1$",
-        "rationale": "Correct: The mean of this linear function is its value at the interval midpoint, $f(1)=1$."
+        "text": "$(e^4-1)/2$",
+        "rationale": "Correct: With $u=x^2$, $\\int_0^2 2xe^{x^2}dx=e^4-1$; dividing by the length 2 gives $(e^4-1)/2$."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The input interval is not symmetric about zero; its midpoint is 1."
+        "text": "$(e^2-1)/2$",
+        "rationale": "Not quite: This substitutes $u=x^2$ but leaves the upper limit as 2 instead of changing it to 4."
       }
     ],
     "answer": "C",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$4/3$",
-        "rationale": "Not quite: This is half the correct mean; averaging one half and dividing by the full width loses a factor of 2."
+        "rationale": "Not quite: Dividing the integral $32/3$ by 8, twice the interval length 4, gives $4/3$."
       },
       {
         "key": "B",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-8.1-q06",
     "topicId": "8.1",
     "kind": "mcq",
-    "stem": "A linear rate is modeled by $f(x)=2x$ for $0\\le x\\le3$. What is the average rate over the interval?",
+    "stem": "A rate is modeled by $f(x)=\\dfrac{6x}{x^2+1}$ for $0\\le x\\le3$. What is the average rate over the interval?",
     "options": [
       {
         "key": "A",
-        "text": "$6$",
-        "rationale": "Not quite: The final rate is $f(3)$, not the interval average."
+        "text": "$3\\ln10$",
+        "rationale": "Not quite: This is the integral $\\int_0^3 \\frac{6x}{x^2+1}dx$; the average divides it by the interval length 3."
       },
       {
         "key": "B",
-        "text": "$3$",
-        "rationale": "Correct: The integral is 9, and dividing by the interval length 3 gives average 3."
+        "text": "$\\ln10$",
+        "rationale": "Correct: With $u=x^2+1$, the integral is $3\\ln10$; dividing by the length 3 gives $\\ln10$."
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: The slope is 2, while the average is the integral 9 divided by the interval length 3."
+        "text": "$2\\ln10$",
+        "rationale": "Not quite: Omitting the factor $1/2$ from $du=2x\\,dx$ gives integral $6\\ln10$ and average $2\\ln10$."
       },
       {
         "key": "D",
-        "text": "$9$",
-        "rationale": "Not quite: The integral 9 is the accumulated rate; dividing by 3 gives average rate 3."
+        "text": "$(\\ln10)/3$",
+        "rationale": "Not quite: Dividing the integral $3\\ln10$ by 3 twice, or by 9, gives $(\\ln10)/3$."
       }
     ],
     "answer": "B",
@@ -263,10 +263,10 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Sets up average flow as total volume divided by 3 minutes.",
+        "criterion": "(a) Finds the average flow as $\\frac13\\int_0^3(t^2+2)\\,dt=5$ liters per minute.",
         "scoringNotes": {
           "acceptable": [
-            "The total volume is $\\int_0^3(t^2+2)dt$, so the mean rate is that integral divided by 3."
+            "The mean rate is $\\frac13\\left[t^3/3+2t\\right]_0^3=15/3=5$ liters per minute."
           ],
           "unacceptable": [
             "The flow is 11 liters per minute, the rate at the final time."
@@ -275,13 +275,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the average flow as 5 liters per minute.",
+        "criterion": "(b) Evaluates the total delivered volume as $\\int_0^3(t^2+2)\\,dt=15$ liters.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $[t^3/3+2t]_0^3=15$ liters, and $15/3=5$ liters per minute."
+            "The volume is $\\left[t^3/3+2t\\right]_0^3=9+6=15$ liters."
           ],
           "unacceptable": [
-            "Leaving out the constant 2 gives an average of 3 liters per minute."
+            "Leaving out the constant 2 gives a volume of 9 liters."
           ]
         }
       },

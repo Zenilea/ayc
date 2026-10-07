@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.11-q03",
     "topicId": "8.11",
     "kind": "mcq",
-    "stem": "A tapered sleeve has washer cross sections perpendicular to the $x$-axis on $0\\le x\\le2$. The outer radius is $3+x$ and the inner radius is 1. What value of $V$ results?",
+    "stem": "A tapered sleeve is formed by revolving a region about the $x$-axis. Its washer cross sections perpendicular to the $x$-axis on $0\\le x\\le2$ have outer radius $3+x$ and inner radius 1. What is the volume of the sleeve?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "At each x, the washer extends from radius $x$ to radius $2x$."
           ],
           "unacceptable": [
-            "The inner and outer radii are $x$ and $3x$."
+            "The outer radius is $2x$ and the inner radius is 0, because the region touches the axis at the origin."
           ]
         }
       },
@@ -311,13 +311,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies $y=x$ as the boundary of the central hole.",
+        "criterion": "(c) Identifies $y=x$ as generating a cone that bounds the central hole.",
         "scoringNotes": {
           "acceptable": [
-            "The inner curve rotates around the axis and leaves the empty core of each washer."
+            "Revolving $y=x$ about the $x$-axis makes a cone, and the cone-shaped space inside it is the hole in each washer."
           ],
           "unacceptable": [
-            "The inner curve fills the central axis."
+            "The inner curve generates a cylinder of radius 2 around the axis, so the hole has constant width."
           ]
         }
       }
@@ -329,53 +329,53 @@
     "id": "calculus-bc-8.11-q10",
     "topicId": "8.11",
     "kind": "frq",
-    "stem": "A rectangular region between $y=1$ and $y=3$ on $0\\le x\\le4$ is revolved about the $x$-axis. (a) What volume do the washers enclose? (b) What volume would result if the lower edge were moved to the axis? (c) What does the difference represent?",
+    "stem": "A region lies between $y=1$ and $y=1+\\sqrt{x}$ on $0\\le x\\le4$ and is revolved about the $x$-axis. (a) What volume do the washers enclose? (b) What volume would result if the lower edge were moved to the axis? (c) What does the difference represent?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses washer radii 3 and 1.",
+        "criterion": "(a) Uses washer radii $1+\\sqrt{x}$ and 1.",
         "scoringNotes": {
           "acceptable": [
-            "Each washer has outer radius 3 and inner radius 1."
+            "Each washer has outer radius $1+\\sqrt{x}$ and inner radius 1."
           ],
           "unacceptable": [
-            "The inner radius is 2."
+            "The outer radius is $\\sqrt{x}$, since the curve rises $\\sqrt{x}$ above the line."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Finds the washer volume as 32pi.",
+        "criterion": "(a) Finds the washer volume as $56\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The area is $8\\pi$ per unit, and the length is 4, giving $32\\pi$."
+            "The integral $\\pi\\int_0^4(2\\sqrt{x}+x)\\,dx$ evaluates to $56\\pi/3$."
           ],
           "unacceptable": [
-            "An area of $9\\pi$ per unit over length 4 gives $36\\pi$."
+            "The washer volume is $\\pi\\int_0^4(\\sqrt{x})^2\\,dx=8\\pi$, from squaring the difference of the radii."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds the full-disk volume as 36pi.",
+        "criterion": "(b) Finds the full-disk volume as $68\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "With radius 3 across length 4, $V=4\\pi(3^2)=36\\pi$."
+            "With radius $1+\\sqrt{x}$, the integral $\\pi\\int_0^4(1+2\\sqrt{x}+x)\\,dx$ gives $68\\pi/3$."
           ],
           "unacceptable": [
-            "Using radius 2 gives a full-disk volume of $4(2^2\\pi)=16\\pi$."
+            "Dropping the cross term, $\\pi\\int_0^4(1+x)\\,dx=12\\pi$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Connects the 4pi difference to the removed inner cylinder.",
+        "criterion": "(c) Connects the $4\\pi$ difference to the removed inner cylinder.",
         "scoringNotes": {
           "acceptable": [
-            "The missing cylinder has radius 1 and length 4, so its volume is $4\\pi$."
+            "The missing cylinder has radius 1 and length 4, so its volume is $4\\pi$, and $68\\pi/3-56\\pi/3=4\\pi$."
           ],
           "unacceptable": [
-            "The removed center has radius 2, so its cylinder volume is $16\\pi$."
+            "The removed center has radius 2 and length 4, so its cylinder volume is $16\\pi$."
           ]
         }
       }
@@ -387,7 +387,7 @@
     "id": "calculus-bc-8.11-q11",
     "topicId": "8.11",
     "kind": "mcq",
-    "stem": "What is the volume of the resulting solid?",
+    "stem": "The region described is revolved about the $x$-axis to form a liner. What is the volume of the solid generated?",
     "options": [
       {
         "key": "A",
@@ -397,7 +397,7 @@
       {
         "key": "B",
         "text": "$\\pi$",
-        "rationale": "Not quite: This is a unit disk area and does not account for the stated washer dimensions."
+        "rationale": "Not quite: This is $\\pi(1)^2(1)$, the volume generated by the inner edge $y=1$ alone, which ignores the outer radius 2."
       },
       {
         "key": "C",

@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "text": "$1$",
-        "rationale": "Not quite: Integrating $2-x$ only on $[0,1]$ gives $3/2$, not the area on $[0,2]$."
+        "text": "$3/2$",
+        "rationale": "Not quite: Integrating $2-x$ only on $[0,1]$ gives $[2x-x^2/2]_0^1=3/2$, which covers half of the interval $[0,2]$."
       },
       {
         "key": "D",
@@ -236,8 +236,8 @@
       },
       {
         "key": "B",
-        "text": "$12$ square units",
-        "rationale": "Not quite: Averaging the boundary heights as 2 and 6 gives 4, then $4\\cdot3=12$; those are not the vertical gaps between the curves."
+        "text": "$15$ square units",
+        "rationale": "Not quite: The heights of $y=2x+2$ at $x=0$ and $x=3$ are 2 and 8, so their average is 5 and $5\\cdot3=15$; that is the area under the line, not between the curves."
       },
       {
         "key": "C",
@@ -268,9 +268,7 @@
           "acceptable": [
             "For $0\\le x\\le2$, $6-x\\ge x^2$; equality holds at $x=2$."
           ],
-          "unacceptable": [
-            "At $x=1$, the line is below the parabola."
-          ]
+          "unacceptable": ["At $x=1$, the line is below the parabola."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "The calculation gives $\\int_0^2[(6-x)-x^2]dx=12-2-8/3=22/3$ m²."
           ],
-          "unacceptable": [
-            "Integrating the line alone gives 10 square meters."
-          ]
+          "unacceptable": ["Integrating the line alone gives 10 square meters."]
         }
       },
       {
@@ -305,41 +301,41 @@
     "id": "calculus-bc-8.4-q10",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "The cross section of an arch is modeled by $y=4-x^2$ above level ground, with the arch meeting the ground at its endpoints. (a) Find the endpoint coordinates. (b) Set up an integral for the cross-sectional area. (c) Find the area in square units.",
+    "stem": "A ramp cross section is the region enclosed by the parabola $y=4-x^2$ and the line $y=x+2$. (a) Find the $x$-coordinates of the two points where the curves intersect. (b) Set up an integral for the cross-sectional area. (c) Find the area in square units.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds intersections at x=-2 and x=2.",
+        "criterion": "(a) Finds the intersection $x$-values $-2$ and $1$.",
         "scoringNotes": {
           "acceptable": [
-            "The arch meets level ground where $4-x^2=0$, giving endpoints $x=-2$ and $x=2$."
+            "Setting $4-x^2=x+2$ gives $x^2+x-2=0$, so $(x+2)(x-1)=0$ and $x=-2$ or $x=1$."
           ],
           "unacceptable": [
-            "A student solves $4-x=0$ after dropping the square on $x$."
+            "A student factors $x^2+x-2$ as $(x-2)(x+1)$ and reports $x=2$ and $x=-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Sets up $\\int_{-2}^2(4-x^2)\\,dx$ using the ground as the lower curve.",
+        "criterion": "(b) Sets up $\\int_{-2}^{1}[(4-x^2)-(x+2)]\\,dx$ with the parabola as the upper curve.",
         "scoringNotes": {
           "acceptable": [
-            "The arch height above ground is $4-x^2$, so integrate it from -2 to 2."
+            "At $x=0$ the parabola is at 4 and the line is at 2, so the parabola is on top and the integrand is $(4-x^2)-(x+2)$ from $-2$ to $1$."
           ],
           "unacceptable": [
-            "Integrating only from -1 to 1 uses the central half of the arch and misses both end regions."
+            "A student integrates $(x+2)-(4-x^2)$ from $-2$ to $1$, which reverses the upper and lower curves."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the area as 32/3 square units.",
+        "criterion": "(c) Evaluates the area as $9/2$ square units.",
         "scoringNotes": {
           "acceptable": [
-            "The antiderivative is $4x-x^3/3$; evaluating it from -2 to 2 gives $32/3$."
+            "The integrand is $2-x-x^2$ with antiderivative $2x-x^2/2-x^3/3$; evaluating from $-2$ to $1$ gives $7/6+10/3=9/2$."
           ],
           "unacceptable": [
-            "Evaluating only from -2 to 0 gives the left-half area $16/3$."
+            "A student integrates only from $-2$ to $0$ and reports $10/3$."
           ]
         }
       }
@@ -351,17 +347,17 @@
     "id": "calculus-bc-8.4-q12",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "The region between the polar curves $r=2$ and $r=1+\\cos\\theta$ for $0\\le\\theta\\le\\pi/2$ is bounded by these curves and the rays at the interval endpoints. (a) Identify the outer and inner radii. (b) Set up the exact area integral. (c) Evaluate the integral. (d) Explain how the sign of the radius difference determines whether the curves switch order.",
+    "stem": "The region between the polar curves $r=2$ and $r=1+\\cos\\theta$ for $0\\le\\theta\\le\\pi/2$ is bounded by these curves and the rays at the interval endpoints. (a) Identify the outer and inner radii. (b) Set up the exact area integral. (c) Evaluate the integral. (d) Find the average value of the radial gap $2-(1+\\cos\\theta)$ on the interval.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Identifies $r=2$ as the outer radius.",
         "scoringNotes": {
           "acceptable": [
-            "On this interval, $1+\\cos\\theta\\le2$, so $r=2$ is outer."
+            "At $\\theta=0$ the radii are 2 and 2, and for larger $\\theta$ the cardioid radius $1+\\cos\\theta$ drops below 2, so $r=2$ is outer."
           ],
           "unacceptable": [
-            "At $\\theta=\\pi/2$, the cardioid radius is 2."
+            "The cardioid is outer because its radius is 2 at $\\theta=0$."
           ]
         }
       },
@@ -370,22 +366,20 @@
         "criterion": "(a) Identifies $r=1+\\cos\\theta$ as the inner radius.",
         "scoringNotes": {
           "acceptable": [
-            "The inner radius is $1+\\cos\\theta$, which ranges from 2 to 1."
+            "The inner radius is $1+\\cos\\theta$, which decreases from 2 to 1."
           ],
-          "unacceptable": [
-            "The inner radius is the constant radius 2."
-          ]
+          "unacceptable": ["The inner radius is the constant radius 2."]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses one half times outer radius squared minus inner radius squared.",
+        "criterion": "(b) Uses one half times outer radius squared minus inner radius squared as the integrand.",
         "scoringNotes": {
           "acceptable": [
             "The integrand is $\\frac12[2^2-(1+\\cos\\theta)^2]$."
           ],
           "unacceptable": [
-            "Using the radial difference $2-(1+\\cos\\theta)$ as the radius gives an incorrect area integrand."
+            "A student uses the radial difference $2-(1+\\cos\\theta)$ in place of the squared radii."
           ]
         }
       },
@@ -394,70 +388,70 @@
         "criterion": "(b) Uses the bounds $0$ and $\\pi/2$.",
         "scoringNotes": {
           "acceptable": [
-            "On this interval $2-(1+\\cos\\theta)=1-\\cos\\theta\\ge0$, so the constant-radius curve stays outside."
+            "The region lies between the rays $\\theta=0$ and $\\theta=\\pi/2$, so the integral runs from 0 to $\\pi/2$."
           ],
           "unacceptable": [
-            "The outer curve changes where the radii are equal, although $1+\\cos\\theta\\le2$ here."
+            "A student integrates from 0 to $\\pi$ because the cardioid completes half its sweep there."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Expands the squared inner radius as $1+2\\cos\\theta+\\cos^2\\theta$.",
+        "criterion": "(c) Finds the antiderivative $\\frac54\\theta-\\sin\\theta-\\frac18\\sin2\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "Expanding the inner radius square produces a cross term of $2\\cos\\theta$."
+            "The integrand simplifies to $\\frac54-\\cos\\theta-\\frac14\\cos2\\theta$, which has antiderivative $\\frac54\\theta-\\sin\\theta-\\frac18\\sin2\\theta$."
           ],
           "unacceptable": [
-            "The cross term is negative because the binomial is $1-\\cos\\theta$."
+            "A student expands $(1+\\cos\\theta)^2$ as $1+\\cos^2\\theta$ and drops the cross term."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Integrates to $5\\pi/8-1$.",
+        "criterion": "(c) Evaluates the integral as $5\\pi/8-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating the expanded integral gives the exact area $5\\pi/8-1$."
+            "At $\\pi/2$ the antiderivative is $5\\pi/8-1$ and at 0 it is 0, so the area is $5\\pi/8-1$."
           ],
           "unacceptable": [
-            "Changing the sign of the cosine term gives $5\\pi/8+1$."
+            "A student changes the sign of the cosine term and reports $5\\pi/8+1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States $2-(1+\\cos\\theta)=1-\\cos\\theta$.",
+        "criterion": "(d) Writes the average value as $\\frac{2}{\\pi}\\int_0^{\\pi/2}[2-(1+\\cos\\theta)]\\,d\\theta$.",
         "scoringNotes": {
           "acceptable": [
-            "The difference between the radii simplifies to $1-\\cos\\theta$."
+            "The average is $\\frac{1}{\\pi/2-0}$ times the integral of $1-\\cos\\theta$ over the interval."
           ],
           "unacceptable": [
-            "Using $\\cos\\theta-1$ reverses the order of the two radii."
+            "A student divides the integral by $\\pi$ when the interval length is $\\pi/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Establishes that $1-\\cos\\theta\\ge0$ on the interval.",
+        "criterion": "(d) Finds the antiderivative $\\theta-\\sin\\theta$ for the gap.",
         "scoringNotes": {
           "acceptable": [
-            "On this interval cosine is at most 1, so $1-\\cos\\theta$ is nonnegative."
+            "The gap simplifies to $1-\\cos\\theta$, whose antiderivative is $\\theta-\\sin\\theta$."
           ],
           "unacceptable": [
-            "At $\\theta=0$, cosine is zero."
+            "A student integrates $1-\\cos\\theta$ to get $\\theta+\\sin\\theta$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Concludes the radii do not switch order.",
+        "criterion": "(d) Evaluates the average as $1-2/\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "Because the difference never becomes negative, the outer and inner radii keep their order."
+            "The integral is $\\pi/2-1$, so the average is $\\frac2\\pi(\\pi/2-1)=1-2/\\pi$."
           ],
           "unacceptable": [
-            "The curves switch order where the difference is zero."
+            "A student reports the integral value $\\pi/2-1$ without dividing by the interval length."
           ]
         }
       }
@@ -470,7 +464,7 @@
     "id": "calculus-bc-8.4-q13",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "The stimulus gives two response models that intersect at $x=0$ and at one positive input. What is the positive input where they intersect?",
+    "stem": "At what positive input $x$ do the two attenuation curves $y=\\ln(1+x)$ and $y=0.675x$ intersect?",
     "options": [
       {
         "key": "A",
@@ -503,7 +497,7 @@
     "id": "calculus-bc-8.4-q14",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "The stimulus models two optical steering responses. At what positive input do their curves intersect?",
+    "stem": "For the two steering responses, what positive value of $x$ satisfies $\\arctan x=0.79x$?",
     "options": [
       {
         "key": "A",
@@ -513,12 +507,12 @@
       {
         "key": "B",
         "text": "1.009",
-        "rationale": "Not quite: Solving $\\arctan x=0.79$ drops the factor $x$ from the right side of the model equation."
+        "rationale": "Not quite: Solving $\\arctan x=0.79$ drops the factor $x$ from the right side and gives $x=\\tan(0.79)\\approx1.009$."
       },
       {
         "key": "C",
-        "text": "1.011",
-        "rationale": "Not quite: Solving $\\arctan x=0.79$ drops the factor $x$ on the right; it gives $x=\\tan(0.79)\\approx1.011$."
+        "text": "0.794",
+        "rationale": "Not quite: Replacing $\\arctan x$ by $x-x^3/3$ gives $x^2=3(1-0.79)=0.63$, so $x\\approx0.794$; that two-term approximation is poor near $x=1$."
       },
       {
         "key": "D",

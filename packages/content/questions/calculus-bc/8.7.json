@@ -195,7 +195,7 @@
     "id": "calculus-bc-8.7-q07",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Square cross sections perpendicular to the $x$-axis have side length $1+x$ on $-1\\le x\\le1$. What is the volume?",
+    "stem": "Square cross sections perpendicular to the $x$-axis have side length $1+x$ on $-1\\le x\\le1$. What is the total volume of the solid they form?",
     "options": [
       {
         "key": "A",
@@ -317,7 +317,7 @@
     "id": "calculus-bc-8.7-q10",
     "topicId": "8.7",
     "kind": "frq",
-    "stem": "(a) A base is bounded by $y=0$, $y=2-x$, and $0≤x≤2$. Perpendicular slices are rectangles with height three times their base, and the base is the vertical width of the region. Find the volume. (b) Find the volume if the height is instead twice the base. (c) Compare the two results and justify the ratio.",
+    "stem": "(a) A base is bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Perpendicular slices are rectangles with height three times their base, and the base is the vertical width of the region. Find the volume. (b) Find the volume if the height is instead twice the base. (c) Compare the two results and justify the ratio.",
     "rubric": [
       {
         "points": 1,
@@ -336,10 +336,10 @@
         "criterion": "(a) Integrates $3(2-x)^2$ on $[0,2]$ and obtains $8$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $3(2-x)^2$, so $\\int_0^2 3(2-x)^2dx=8$."
+            "The slice area is $3(2-x)^2$, so $\\int_0^2 3(2-x)^2dx=8$."
           ],
           "unacceptable": [
-            "The cross-sectional volume depends on side length squared; using the length alone misses that area factor."
+            "The slice area is $3(2-x)$, so the volume is $\\int_0^2 3(2-x)\\,dx=6$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "With height twice the base, $\\int_0^2 2(2-x)^2dx=16/3$."
           ],
           "unacceptable": [
-            "Assuming a 1:1 ratio skips comparing the two integrated cross-sectional areas."
+            "The slice area is $2(2-x)$, so the volume is $\\int_0^2 2(2-x)\\,dx=4$."
           ]
         }
       },
@@ -363,7 +363,7 @@
             "Since the slice area coefficients are 3 and 2, the volumes are in the ratio $3:2$."
           ],
           "unacceptable": [
-            "The two solid volumes have ratio $1:1$."
+            "The ratio is $9:4$ because the coefficients 3 and 2 are squared."
           ]
         }
       }
@@ -375,113 +375,113 @@
     "id": "calculus-bc-8.7-q11",
     "topicId": "8.7",
     "kind": "frq",
-    "stem": "A solid has a base bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. (a) Give the square side length and explain how it follows from the base. (b) Give the cross-sectional area and its units. (c) Set up the volume integral, evaluate it, and report the exact volume. (d) State the volume units and explain how the cross-sectional units produce them when integrated.",
+    "stem": "A solid has a base bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. (a) Give the square side length and the cross-sectional area $A(x)$. (b) Set up the volume integral, including limits, and evaluate it to find the exact volume. (c) A second solid has the same base, but its cross sections perpendicular to the $x$-axis are semicircles whose diameters lie in the base. Give the semicircle's area as a function of $x$, then set up and evaluate the volume integral. (d) Explain why the second volume is $\\pi/8$ times the first.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Gives the side length $2-x$.",
+        "criterion": "(a) Gives the side length $2-x$ as the vertical base segment at $x$.",
         "scoringNotes": {
           "acceptable": [
-            "The vertical segment runs from 0 to $2-x$, so its length is $2-x$."
+            "The vertical segment runs from 0 to $2-x$, so each square has side $2-x$."
           ],
           "unacceptable": [
-            "The side length is the horizontal coordinate x."
+            "The side length is the horizontal coordinate $x$, so each square has side $x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Explains that the vertical base segment is the side of each square cross section.",
+        "criterion": "(a) Gives cross-sectional area $A(x)=(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The cross section is perpendicular to the x-axis, so its square side matches the vertical base segment."
+            "Squaring the side $2-x$ gives the area $A(x)=(2-x)^2$."
           ],
           "unacceptable": [
-            "The square side is twice the vertical segment."
+            "The area is twice the side, so $A(x)=2(2-x)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives cross-sectional area $A(x)=(2-x)^2$.",
+        "criterion": "(b) Sets up the integrand $(2-x)^2$ with limits $0$ to $2$.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the side gives $A(x)=(2-x)^2$."
+            "The volume integral is $\\int_0^2(2-x)^2\\,dx$ with limits $0$ and $2$."
           ],
           "unacceptable": [
-            "The area is $2(2-x)$."
+            "The setup integrates the side $2-x$ rather than its square."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives area units of square units.",
+        "criterion": "(b) Evaluates the volume as $8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "A side measured in units gives an area measured in square units."
+            "An antiderivative is $-(2-x)^3/3$, and evaluating from 0 to 2 gives $8/3$."
           ],
           "unacceptable": [
-            "The cross-sectional area is measured in cubic units."
+            "Subtracting the bounds in the wrong order gives a volume of $-8/3$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Sets up $\\int_0^2(2-x)^2\\,dx$.",
+        "criterion": "(c) Gives the semicircle area $\\frac{\\pi}{2}\\left(\\frac{2-x}{2}\\right)^2=\\frac{\\pi}{8}(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume integral is $\\int_0^2(2-x)^2\\,dx$."
+            "The radius is $(2-x)/2$, so the area is $\\frac{\\pi}{8}(2-x)^2$."
           ],
           "unacceptable": [
-            "The setup integrates $2-x$ rather than its square."
+            "The area is $\\frac{\\pi}{2}(2-x)^2$ because the diameter was used as the radius."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Uses an antiderivative equivalent to $-(2-x)^3/3$.",
+        "criterion": "(c) Sets up the integral $\\int_0^2\\frac{\\pi}{8}(2-x)^2\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "An antiderivative is $-(2-x)^3/3$."
+            "The volume is $\\int_0^2\\frac{\\pi}{8}(2-x)^2\\,dx$ over the base interval."
           ],
           "unacceptable": [
-            "An antiderivative is $-(2-x)^2/2$."
+            "The setup integrates $\\frac{\\pi}{8}(2-x)$ without squaring the side."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the volume as $8/3$.",
+        "criterion": "(c) Evaluates the second volume as $\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating at the bounds gives $8/3$ cubic units."
+            "Multiplying the constant $\\pi/8$ by $8/3$ gives the volume $\\pi/3$."
           ],
           "unacceptable": [
-            "Evaluating at the bounds gives $4/3$."
+            "Reusing the square-solid result gives a second volume of $8/3$, ignoring the semicircle factor."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States volume units of cubic units.",
+        "criterion": "(d) States that the semicircle area is $\\pi/8$ times the square area at every $x$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is measured in cubic units."
+            "At each $x$, the semicircle's area is $\\frac{\\pi}{8}(2-x)^2$, which is $\\pi/8$ times the square's $(2-x)^2$."
           ],
           "unacceptable": [
-            "The volume is measured in square units."
+            "The semicircle is $\\pi/8$ times the square only at $x=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Connects area units times length units to cubic units.",
+        "criterion": "(d) Concludes that the constant area ratio makes the volume ratio $\\pi/8$ as well.",
         "scoringNotes": {
           "acceptable": [
-            "The integrand is in square units and dx is in units, producing cubic units."
+            "Since the integrands differ by the constant factor $\\pi/8$, the volumes differ by the same factor: $\\pi/3=(\\pi/8)(8/3)$."
           ],
           "unacceptable": [
-            "The volume unit is square units because the cross-sectional area is measured in square units."
+            "The volumes differ by $\\pi/2$ because a semicircle is half a circle."
           ]
         }
       }
@@ -494,7 +494,7 @@
     "id": "calculus-bc-8.7-q12",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "What volume is enclosed by the canopy’s square cross sections on $0\\le x\\le1$, where each square has side length $1+x$?",
+    "stem": "What is the volume of the canopy?",
     "options": [
       {
         "key": "A",
@@ -527,7 +527,7 @@
     "id": "calculus-bc-8.7-q13",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "A roof has cross sections perpendicular to the $x$-axis on $0\\le x\\le1$. Each square has side length $1+x^2$. What is the roof volume?",
+    "stem": "What is the total volume enclosed by the roof?",
     "options": [
       {
         "key": "A",

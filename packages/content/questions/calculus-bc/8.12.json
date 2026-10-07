@@ -67,31 +67,31 @@
     "id": "calculus-bc-8.12-q03",
     "topicId": "8.12",
     "kind": "mcq",
-    "stem": "The region between $y=1$ and $y=3$ over $0\\le x\\le1$ rotates about $y=5$. What volume do the washers produce?",
+    "stem": "The region between $y=1$ and $y=x+1$ for $0\\le x\\le2$ is rotated about the $x$-axis. What volume does the rotation generate?",
     "options": [
       {
         "key": "A",
-        "text": "$16\\pi$",
-        "rationale": "Not quite: Using only the outer radius gives the full cylinder $\\pi(4)^2(1)=16\\pi$ and does not remove the inner cylinder."
+        "text": "$26\\pi/3$",
+        "rationale": "Not quite: Using only the outer radius $x+1$ gives $\\pi\\int_0^2(x+1)^2dx=26\\pi/3$ and leaves out the hole of radius 1."
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: This uses the radius difference 2 as though it were the only radius, giving area $\\pi(2)^2$."
+        "text": "$8\\pi/3$",
+        "rationale": "Not quite: Using the radius difference $x$ as the only radius gives $\\pi\\int_0^2x^2dx=8\\pi/3$."
       },
       {
         "key": "C",
-        "text": "$16\\pi/3$",
-        "rationale": "Not quite: Applying the cone formula to the outer radius alone gives $\\frac13\\pi(4^2)(1)=16\\pi/3$; each slice here is a washer."
+        "text": "$16\\pi$",
+        "rationale": "Not quite: Using the largest outer radius 3 for the whole interval gives $\\pi(3^2-1^2)(2)=16\\pi$, which ignores that the outer radius grows from 1 to 3."
       },
       {
         "key": "D",
-        "text": "$12\\pi$",
-        "rationale": "Correct: The washer area is $\\pi(4^2-2^2)=12\\pi$ over unit length."
+        "text": "$20\\pi/3$",
+        "rationale": "Correct: $\\pi\\int_0^2((x+1)^2-1^2)dx=\\pi\\int_0^2(x^2+2x)dx=\\pi(8/3+4)=20\\pi/3$."
       }
     ],
     "answer": "D",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "text": "$16\\pi$",
-        "rationale": "Not quite: This uses only the initial washer area $16\\pi$ over length 1 and misses the changing radius."
+        "text": "$32\\pi$",
+        "rationale": "Not quite: This uses the initial washer area $\\pi(5^2-3^2)=16\\pi$ for the whole length 2 and misses the changing outer radius."
       },
       {
         "key": "D",
@@ -163,31 +163,31 @@
     "id": "calculus-bc-8.12-q06",
     "topicId": "8.12",
     "kind": "mcq",
-    "stem": "The region between $y=0$ and $y=2$ on $0\\le x\\le3$ is rotated about $y=5$. What volume is formed by the washers?",
+    "stem": "The region between $y=0$ and $y=\\sqrt{x}$ for $0\\le x\\le4$ is rotated about $y=-2$. What volume is formed by the washers?",
     "options": [
       {
         "key": "A",
-        "text": "$48\\pi$",
-        "rationale": "Correct: The radii are 5 and 3, so the cross-sectional area is $\\pi(25-9)=16\\pi$; over length 3 this gives $48\\pi$."
+        "text": "$88\\pi/3$",
+        "rationale": "Correct: The radii are $\\sqrt{x}+2$ and $2$, so $\\pi\\int_0^4((\\sqrt{x}+2)^2-4)dx=\\pi\\int_0^4(x+4\\sqrt{x})dx=\\pi(8+64/3)=88\\pi/3$."
       },
       {
         "key": "B",
-        "text": "$6\\pi$",
-        "rationale": "Not quite: Treating the annular gap as a rectangle gives $\\pi(R-r)(3)=\\pi(2)(3)=6\\pi$; washer area requires $R^2-r^2$."
+        "text": "$64\\pi/3$",
+        "rationale": "Not quite: Dropping the $x$ term when expanding $(\\sqrt{x}+2)^2-4$ leaves $\\pi\\int_0^4 4\\sqrt{x}\\,dx=64\\pi/3$."
       },
       {
         "key": "C",
-        "text": "$16\\pi$",
-        "rationale": "Not quite: One washer has area $16\\pi$; multiplying that cross-sectional area by the tank length 3 gives the volume $48\\pi$."
+        "text": "$136\\pi/3$",
+        "rationale": "Not quite: This uses only the outer radius, $\\pi\\int_0^4(\\sqrt{x}+2)^2dx=136\\pi/3$, and does not subtract the inner disk of radius 2."
       },
       {
         "key": "D",
-        "text": "$75\\pi$",
-        "rationale": "Not quite: This uses the outer disk volume and does not subtract the inner hole."
+        "text": "$8\\pi$",
+        "rationale": "Not quite: Treating the region as if it were rotated about the $x$-axis gives $\\pi\\int_0^4x\\,dx=8\\pi$ and ignores the offset axis."
       }
     ],
     "answer": "A",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.12-q08",
     "topicId": "8.12",
     "kind": "mcq",
-    "stem": "What volume is enclosed when the region between $y=2$ and $y=4$ on $0\\le x\\le2$ is rotated about $y=6$?",
+    "stem": "The region between $y=x^2$ and $y=4$ for $0\\le x\\le2$ is rotated about $y=5$. Which value gives the volume of the solid formed?",
     "options": [
       {
         "key": "A",
-        "text": "$12\\pi$",
-        "rationale": "Not quite: $12\\pi$ is the area of one washer, $\\pi(4^2-2^2)$; multiplying by length 2 gives the volume."
+        "text": "$256\\pi/15$",
+        "rationale": "Not quite: Using the gap $4-x^2$ as a single disk radius gives $\\pi\\int_0^2(4-x^2)^2dx=256\\pi/15$."
       },
       {
         "key": "B",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: This subtracts radii before squaring and uses the annular gap as a radius."
+        "text": "$446\\pi/15$",
+        "rationale": "Not quite: This uses only the outer radius, $\\pi\\int_0^2(5-x^2)^2dx=446\\pi/15$, and does not remove the inner disk of radius 1."
       },
       {
         "key": "C",
-        "text": "$24\\pi$",
-        "rationale": "Correct: The radii are 4 and 2, so area $\\pi(16-4)=12\\pi$ over length 2 gives $24\\pi$."
+        "text": "$416\\pi/15$",
+        "rationale": "Correct: The radii are $5-x^2$ and $1$, so $\\pi\\int_0^2((5-x^2)^2-1)dx=\\pi\\int_0^2(24-10x^2+x^4)dx=\\pi(48-80/3+32/5)=416\\pi/15$."
       },
       {
         "key": "D",
-        "text": "$32\\pi$",
-        "rationale": "Not quite: This uses the outer cylinder volume $\\pi(4)^2(2)$ without subtracting the inner cylinder."
+        "text": "$208\\pi/5$",
+        "rationale": "Not quite: Expanding $(5-x^2)^2$ as $25-x^4$ drops the cross term, so $\\pi\\int_0^2(24-x^4)dx=208\\pi/5$."
       }
     ],
     "answer": "C",
@@ -269,25 +269,25 @@
             "The distances from $y=3$ to the boundaries are 3 and $3-x$."
           ],
           "unacceptable": [
-            "Measuring from $y=4$ places the axis one unit too high and shifts both radii."
+            "The radii are $x$ and $3-x$, with the outer radius measured from the line $y=0$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Evaluates the volume as 28pi/3.",
+        "criterion": "(a) Evaluates the volume as $28\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
             "An antiderivative is $3x^2-x^3/3$; at 2 it gives $12-8/3=28/3$, so the volume is $28\\pi/3$."
           ],
           "unacceptable": [
-            "Dividing the washer integral by 4 gives $7\\pi/3$."
+            "Forgetting to subtract the inner disk gives $\\pi\\int_0^2 9\\,dx=18\\pi$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates the disk volume about y=0 as 8pi/3.",
+        "criterion": "(b) Evaluates the disk volume about $y=0$ as $8\\pi/3$.",
         "scoringNotes": {
           "acceptable": [
             "The disk radius is x, so $\\pi\\int_0^2x^2dx=8\\pi/3$."
@@ -305,7 +305,7 @@
             "The rotation axis $y=3$ is outside the region, so the middle around that axis stays empty."
           ],
           "unacceptable": [
-            "The washers reach the axis because $y=3$ lies above the region."
+            "The hole appears because the boundary $y=x$ is sloped; a horizontal boundary would leave none."
           ]
         }
       }

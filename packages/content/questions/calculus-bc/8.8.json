@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.8-q03",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "A solid has triangular cross sections perpendicular to the $x$-axis on $0\\le x\\le3$. At position $x$, each triangle has base and height $3-x$. What is the volume obtained by integrating the cross-sectional areas?",
+    "stem": "A solid has triangular cross sections perpendicular to the $x$-axis on $0\\le x\\le3$. At position $x$, each triangle has base and height $3-x$. What is the volume of this solid?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-8.8-q05",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "A solid extends from $x=0$ to $x=5$. Perpendicular cross sections are equilateral triangles with side length $2-x/5$. What is the volume?",
+    "stem": "A solid extends from $x=0$ to $x=5$. Perpendicular cross sections are equilateral triangles with side length $2-x/5$. What is the volume of the solid, in cubic units?",
     "options": [
       {
         "key": "A",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-8.8-q07",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "Cross sections perpendicular to the $x$-axis are isosceles right triangles with hypotenuse $2x$ for $0\\le x\\le2$. What is the volume?",
+    "stem": "Cross sections perpendicular to the $x$-axis are isosceles right triangles with hypotenuse $2x$ for $0\\le x\\le2$. What is the volume of the solid with these cross sections?",
     "options": [
       {
         "key": "A",
         "text": "$4/3$ cubic units",
-        "rationale": "Not quite: This halves the correct isosceles-triangle area $x^2$ a second time."
+        "rationale": "Not quite: Taking a leg to be $x$ (instead of $\\sqrt2x$) gives area $x^2/2$ and $\\int_0^2x^2/2\\,dx=4/3$."
       },
       {
         "key": "B",
@@ -324,10 +324,10 @@
         "criterion": "(a) Converts hypotenuse $x$ to legs $x/\\sqrt2$ and area $x^2/4$.",
         "scoringNotes": {
           "acceptable": [
-            "For hypotenuse $x$, each leg is $x/\\sqrt2$, so the area is $x^2/4$."
+            "Hypotenuse $x$ gives legs $x/\\sqrt2$, so the area is $\\tfrac12(x/\\sqrt2)^2=x^2/4$."
           ],
           "unacceptable": [
-            "The hypotenuse itself is one leg of length $x$."
+            "The hypotenuse is $x$, so each leg is $x/2$ and the area is $x^2/8$."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(a) Integrates $x^2/4$ to get $9/4$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $x^2/4$ from 0 to 3 gives $9/4$."
+            "Integrating the slice area from 0 to 3 gives $\\left[x^3/12\\right]_0^3=27/12=9/4$."
           ],
           "unacceptable": [
-            "Integrating the area gives $9/5$ cubic units."
+            "Integrating $x^2/4$ gives $x^3/4$, so the volume is $27/4$."
           ]
         }
       },
@@ -348,10 +348,10 @@
         "criterion": "(b) Uses leg-area formula $x^2/2$ to obtain $9/2$.",
         "scoringNotes": {
           "acceptable": [
-            "When $x$ is a leg, the area is $x^2/2$ and volume is $\\int_0^3x^2/2 dx=9/2$."
+            "Each leg is $x$, so the area is $\\tfrac12x^2$ and $\\int_0^3\\tfrac12x^2\\,dx=27/6=9/2$."
           ],
           "unacceptable": [
-            "The volume with leg $x$ is 9 cubic units."
+            "Using area $x^2$ for a leg $x$ gives $\\int_0^3x^2\\,dx=9$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Explains the second volume is twice the first because the area coefficient doubles.",
         "scoringNotes": {
           "acceptable": [
-            "Using a leg instead of the hypotenuse doubles each slice area from $x^2/4$ to $x^2/2$, so the volume doubles."
+            "A leg-based slice has area $x^2/2$ versus $x^2/4$, so every slice is twice as large and $9/2=2\\cdot9/4$."
           ],
           "unacceptable": [
-            "The second volume is $3/2$ times the first."
+            "The second volume is larger because the base is wider in part (b)."
           ]
         }
       }
@@ -385,7 +385,7 @@
             "The region touches the axis, so each cross section is a disk with radius $\\sqrt{1+\\sin(x^2)}$."
           ],
           "unacceptable": [
-            "The disk radius is half the distance from the curve to the axis."
+            "Washers are needed because the curve is above the axis, with outer radius $\\sqrt{1+\\sin(x^2)}$ and inner radius 1."
           ]
         }
       },
@@ -397,7 +397,7 @@
             "Squaring the radius gives $V=\\pi\\int_0^1(1+\\sin(x^2))dx$."
           ],
           "unacceptable": [
-            "The disk area retains a square root of $1+\\sin(x^2)$."
+            "Leaving the radius unsquared gives an integral with $\\sqrt{1+\\sin(x^2)}$ in the integrand."
           ]
         }
       },
@@ -409,7 +409,7 @@
             "Numerical integration gives approximately 4.116 cubic units."
           ],
           "unacceptable": [
-            "The calculation gives approximately 3.142 cubic units."
+            "Forgetting the factor $\\pi$ in the calculator entry gives about 1.310 cubic units."
           ]
         }
       },
@@ -421,7 +421,7 @@
             "The height-1 rectangle generates volume $\\pi$ cubic units."
           ],
           "unacceptable": [
-            "The height-1 rectangle generates volume $2\\pi$ cubic units."
+            "Revolving the rectangle gives volume 1 cubic unit, since its area is 1."
           ]
         }
       },
@@ -433,7 +433,7 @@
             "Numerical integration gives about $4.116$ cubic units for the curved solid."
           ],
           "unacceptable": [
-            "The curved solid encloses $\\pi$ cubic units."
+            "The solid from the curve holds 1.310 cubic units, which is the integral before multiplying by $\\pi$."
           ]
         }
       },

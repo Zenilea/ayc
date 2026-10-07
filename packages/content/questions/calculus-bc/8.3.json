@@ -7,12 +7,12 @@
     "options": [
       {
         "key": "A",
-        "text": "4",
+        "text": "$4$",
         "rationale": "Correct: $A(2)=[t^3-t^2]_0^2=8-4=4$."
       },
       {
         "key": "B",
-        "text": "8",
+        "text": "$8$",
         "rationale": "Not quite: Omitting $-2t$ gives $\\int_0^2 3t^2dt=8$; the negative term contributes -4, so $A(2)=4$."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: The integral is $[t^3-t^2]_0^2=4$, so it does not cancel to zero."
       }
     ],
@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.3-q04",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "For $F(x)=\\int_1^x\\sin t\\,dt$, what is $F'(\\pi)$?",
+    "stem": "For $F(x)=\\int_1^{2x}\\cos t\\,dt$, what is $F'(\\pi/6)$?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
-        "rationale": "Not quite: The Fundamental Theorem gives $F'(\\pi)=\\sin\\pi=0$; using $-\\cos\\pi$ gives 1."
+        "text": "$1/2$",
+        "rationale": "Not quite: Evaluating $\\cos(2x)$ at $x=\\pi/6$ gives $\\cos(\\pi/3)=1/2$ but omits the chain-rule factor 2."
       },
       {
         "key": "B",
-        "text": "$-1$",
-        "rationale": "Not quite: Differentiating the integrand instead of applying the Fundamental Theorem gives $\\cos\\pi=-1$."
+        "text": "$\\sqrt3/2$",
+        "rationale": "Not quite: Evaluating $\\cos x$ at $x=\\pi/6$ ignores that the upper limit is $2x$, not $x$."
       },
       {
         "key": "C",
-        "text": "$\\pi$",
-        "rationale": "Not quite: The input $\\pi$ is not the derivative value; the Fundamental Theorem gives $F'(\\pi)=\\sin(\\pi)=0$."
+        "text": "$\\sqrt3$",
+        "rationale": "Not quite: Replacing $\\cos t$ by its antiderivative gives $2\\sin(\\pi/3)=\\sqrt3$ instead of evaluating the integrand."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Correct: By the Fundamental Theorem, $F'(\\pi)=\\sin\\pi=0$."
+        "text": "$1$",
+        "rationale": "Correct: By the Fundamental Theorem and the chain rule, $F'(x)=2\\cos(2x)$, so $F'(\\pi/6)=2\\cos(\\pi/3)=1$."
       }
     ],
     "answer": "D",
@@ -259,15 +259,13 @@
     "id": "calculus-bc-8.3-q09",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A stream enters a pond at $12+3t$ liters per hour and leaves at 4 liters per hour, where $t$ is hours after noon. (a) What is the net flow rate? (b) What is the net water change from noon to 4 p.m.? (c) Does the pond level rise or fall overall?",
+    "stem": "A stream enters a pond at $12+3t$ liters per hour and leaves at 4 liters per hour, where $t$ is hours after noon. (a) What is the net flow rate? (b) What is the net water change from noon to 4 p.m.? (c) If the pond holds 100 liters at noon, how many liters does it hold at 4 p.m.?",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) 1 point is earned for subtracting the outflow to write the net rate $(12+3t)-4=8+3t$.",
         "scoringNotes": {
-          "acceptable": [
-            "Net flow is $(12+3t)-4=8+3t$ L/h."
-          ],
+          "acceptable": ["Net flow is $(12+3t)-4=8+3t$ L/h."],
           "unacceptable": [
             "Combining 12 and 3 as constants gives a stated net rate of 15 L/h."
           ]
@@ -287,13 +285,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for concluding that the pond level rises because the net change is positive.",
+        "criterion": "(c) 1 point is earned for adding the net change to the initial amount to get 156 liters.",
         "scoringNotes": {
           "acceptable": [
-            "A net gain of 56 L means the pond level rises over the interval."
+            "The amount at 4 p.m. is the starting amount plus the net change, $100+56=156$ liters."
           ],
           "unacceptable": [
-            "A negative net change would mean the level falls; here the net change is positive."
+            "A student subtracts the net change from the starting amount and reports $100-56=44$ liters."
           ]
         }
       }
@@ -311,9 +309,7 @@
         "points": 1,
         "criterion": "(a) 1 point is earned for integrating the rate from 0 to 4 to find an 8 mg/L concentration change.",
         "scoringNotes": {
-          "acceptable": [
-            "The rate integrates to $[6t-t^2]_0^4=8$ mg/L."
-          ],
+          "acceptable": ["The rate integrates to $[6t-t^2]_0^4=8$ mg/L."],
           "unacceptable": [
             "Holding the ending rate of -2 mg/L per hour for four hours gives a change of -8 mg/L."
           ]
@@ -323,9 +319,7 @@
         "points": 1,
         "criterion": "(b) 1 point is earned for solving $6-2t=0$ to find the sign change at 3 hours.",
         "scoringNotes": {
-          "acceptable": [
-            "Solving $6-2t=0$ gives $t=3$ hours."
-          ],
+          "acceptable": ["Solving $6-2t=0$ gives $t=3$ hours."],
           "unacceptable": [
             "The rate changes sign at 3 hours, so concentration is lowest then."
           ]
@@ -369,9 +363,7 @@
         "points": 1,
         "criterion": "(a) Uses semicircle area $A(x)=\\pi d(x)^2/8$.",
         "scoringNotes": {
-          "acceptable": [
-            "A semicircle is half a disk, so $A=\\pi d^2/8$."
-          ],
+          "acceptable": ["A semicircle is half a disk, so $A=\\pi d^2/8$."],
           "unacceptable": [
             "A full disk uses the complete circle formula, $A=\\pi d^2/4$."
           ]
@@ -379,13 +371,23 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Sets up $V=\\frac{\\pi}{8}\\int_0^1e^{-2x^2}dx$.",
+        "criterion": "(b) Includes the constant factor $\\pi/8$ in the volume integral.",
         "scoringNotes": {
           "acceptable": [
-            "Squaring the diameter gives integrand $\\pi e^{-2x^2}/8$."
+            "The semicircle area $\\pi e^{-2x^2}/8$ has the constant $\\pi/8$, which comes outside the integral."
           ],
           "unacceptable": [
-            "With no squaring, the result is $\\frac{\\pi}{8}\\int_0^1e^{-x^2}dx$."
+            "A student uses the full-disk factor $\\pi/4$ for the cross sections."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Uses the integrand $e^{-2x^2}$.",
+        "scoringNotes": {
+          "acceptable": ["Squaring the diameter $e^{-x^2}$ gives $e^{-2x^2}$."],
+          "unacceptable": [
+            "A student leaves the integrand as $e^{-x^2}$ without squaring."
           ]
         }
       },
@@ -397,31 +399,19 @@
             "The base runs from $x=0$ to $x=1$, so those are the integration limits."
           ],
           "unacceptable": [
-            "Symmetry doubles the volume because the region lies on both sides of the axis."
+            "A student integrates from $-1$ to $1$ because $e^{-x^2}$ is an even function."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Numerically evaluates $\\int_0^1e^{-2x^2}dx\\approx0.598$.",
+        "criterion": "(c) Evaluates $\\int_0^1e^{-2x^2}dx\\approx0.598$ numerically and reports $V\\approx0.235$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "Numerical evaluation of the integral without the factor $\\pi/8$ gives about 0.598."
+            "A graphing calculator gives $\\int_0^1e^{-2x^2}dx\\approx0.598$, so $V=(\\pi/8)(0.598)\\approx0.235$ cubic units."
           ],
           "unacceptable": [
-            "The endpoint value $e^{-2}$ is used as the constant integrand over the whole interval."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(c) Reports volume $V\\approx0.235$ cubic units.",
-        "scoringNotes": {
-          "acceptable": [
-            "Rounding the numerical result to three decimals gives 0.235 cubic units."
-          ],
-          "unacceptable": [
-            "Reporting 0.598 as the volume omits the factor $\\pi/8$ from the cross-sectional area."
+            "A student reports 0.598 as the volume and omits the factor $\\pi/8$."
           ]
         }
       },
@@ -453,11 +443,9 @@
         "points": 1,
         "criterion": "(d) Reports the new volume as approximately 0.940 cubic units.",
         "scoringNotes": {
-          "acceptable": [
-            "Four times 0.235 is 0.940 cubic units."
-          ],
+          "acceptable": ["Four times 0.235 is 0.940 cubic units."],
           "unacceptable": [
-            "The enlarged volume is reported as 0.705 cubic units."
+            "A student doubles the volume and reports 0.470 cubic units."
           ]
         }
       }

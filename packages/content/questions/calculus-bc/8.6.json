@@ -67,27 +67,27 @@
     "id": "calculus-bc-8.6-q03",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "A particle has vertical velocity $v(t)=\\sin t$ during one cycle, $0<t<2\\pi$. At what time does its velocity change from positive to negative?",
+    "stem": "A particle has vertical velocity $v(t)=\\sin t$ for $0\\le t\\le2\\pi$. What is the total distance the particle travels?",
     "options": [
       {
         "key": "A",
-        "text": "$t=\\pi/2$",
-        "rationale": "Not quite: At $\\pi/2$, the velocity reaches its positive maximum rather than crossing zero."
+        "text": "$0$",
+        "rationale": "Not quite: This is the displacement, since the positive and negative areas cancel; distance adds their magnitudes."
       },
       {
         "key": "B",
-        "text": "$t=\\pi$",
-        "rationale": "Correct: $\\sin t$ is positive just before $\\pi$ and negative just after it."
+        "text": "$4$",
+        "rationale": "Correct: The distance is $\\int_0^{2\\pi}|\\sin t|\\,dt=2\\int_0^{\\pi}\\sin t\\,dt=2(2)=4$."
       },
       {
         "key": "C",
-        "text": "$t=3\\pi/2$",
-        "rationale": "Not quite: At $3\\pi/2$, velocity reaches its negative minimum, not the positive-to-negative crossing."
+        "text": "$2$",
+        "rationale": "Not quite: This counts only the interval $[0,\\pi]$ where $v$ is positive and omits the return trip."
       },
       {
         "key": "D",
-        "text": "$t=2\\pi$",
-        "rationale": "Not quite: $2\\pi$ is an endpoint of the cycle, where the velocity returns to zero."
+        "text": "$8$",
+        "rationale": "Not quite: Doubling the correct total $4$ counts both lobes twice."
       }
     ],
     "answer": "B",
@@ -231,18 +231,18 @@
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The signed lobes cancel to 0; total area adds the magnitude 4 from each side to get 8."
+        "text": "$0$",
+        "rationale": "Not quite: The signed lobes cancel to $0$; total area adds the magnitude $4$ from each side to get $8$."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: The lobe on [0,2] has area 4; the lobe on [-2,0] has the same area, so the total is 8."
+        "text": "$4$",
+        "rationale": "Not quite: The lobe on $[0,2]$ has area $4$; the lobe on $[-2,0]$ has the same area, so the total is $8$."
       },
       {
         "key": "C",
-        "text": "8",
-        "rationale": "Correct: The two opposite-sign lobes each have area 4, giving total area 8."
+        "text": "$8$",
+        "rationale": "Correct: The two opposite-sign lobes each have area $4$, giving total area $8$."
       },
       {
         "key": "D",
@@ -348,10 +348,10 @@
         "criterion": "(b) Identifies the curve as above the axis on $(-\\sqrt3,0)$.",
         "scoringNotes": {
           "acceptable": [
-            "The signed integral on the right lobe is $-9/4$, while its geometric area is $9/4$."
+            "At $x=-1$, $(-1)^3-3(-1)=2>0$, so the curve is above the axis on $(-\\sqrt3,0)$."
           ],
           "unacceptable": [
-            "The right-lobe integral is $9/4$ because the area is positive; the signed integral is negative below the axis."
+            "At $x=-1$ the curve value is negative, so it lies below the axis on $(-\\sqrt3,0)$."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(b) Identifies the curve as below the axis on $(0,\\sqrt3)$.",
         "scoringNotes": {
           "acceptable": [
-            "The two lobes are symmetric and each contributes $9/4$, so the total area is $9/2$."
+            "At $x=1$, $1-3=-2<0$, so the curve is below the axis on $(0,\\sqrt3)$."
           ],
           "unacceptable": [
-            "At $x=1$, the curve value is positive."
+            "At $x=1$ the curve value is positive, so the curve is above the axis on $(0,\\sqrt3)$."
           ]
         }
       },
