@@ -149,18 +149,20 @@ named `pg.pre-restore-<UTC timestamp>` before the staged database is installed.
 
 ## Checks you can reproduce
 
-From the repository root, run the desktop and Pixel 7 axe sweeps with:
+From the repository root, run the desktop and Pixel 7 axe sweeps together so
+their test-specific records can be aggregated after the run:
 
 ```sh
-pnpm --filter @ayc/web exec playwright test --project=dev e2e/accessibility.spec.ts
-pnpm --filter @ayc/web exec playwright test --project=mobile e2e/accessibility.mobile.spec.ts
+pnpm --filter @ayc/web exec playwright test --project=dev --project=mobile e2e/accessibility.spec.ts e2e/accessibility.mobile.spec.ts
+pnpm --filter @ayc/web axe:summary
 ```
 
 They check the shared routes plus saved practice and mock-exam states against
 WCAG 2 A and AA. The Pixel 7 sweep also checks a deterministic wide stimulus
-table. Each run records the project and state in
-`apps/web/test-results/axe-summary.json`; running both commands accumulates
-desktop and Pixel 7 results in that file.
+table. Each test writes its project and state to an isolated file under
+`apps/web/test-results/axe-summaries/`. The aggregation command writes the
+combined desktop and Pixel 7 results to
+`apps/web/test-results/axe-summary.json`.
 
 To measure answer and mock-submit latency, follow the setup in
 [`performance.md`](performance.md#reproduce), then run

@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import pathModule from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type TestInfo } from '@playwright/test';
+import type { AxeSummary } from '../src/lib/axe-summary';
 import { gotoReady, saveAfter } from './helpers';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -26,23 +27,11 @@ export const accessibilityPages = [
   '/not-a-real-page',
 ] as const;
 
-type AccessibilitySummary = {
-  project: string;
-  state: string;
-  violationCount: number;
-  violations: Array<{
-    ruleId: string;
-    impact: string;
-    target: string;
-    help: string;
-  }>;
-};
-
 async function auditPage(
   page: Page,
   project: string,
   state: string,
-): Promise<AccessibilitySummary> {
+): Promise<AxeSummary> {
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   const violations = results.violations.flatMap((violation) =>
     violation.nodes.map((node) => ({
@@ -78,22 +67,27 @@ function oneLine(text: string): string {
 
 export async function expectAccessible(
   page: Page,
-  project: string,
+  testInfo: TestInfo,
   state: string,
 ) {
+  const project = testInfo.project.name;
   const summary = await auditPage(page, project, state);
-  await recordSummary(summary);
+  await recordSummary(summary, testInfo);
   expect(summary.violations, `${project} ${state}: see axe output`).toEqual([]);
 }
 
-export async function runStaticAccessibilitySweep(page: Page, project: string) {
-  const summaries: AccessibilitySummary[] = [];
-  await clearProjectSummary(project);
+export async function runStaticAccessibilitySweep(
+  page: Page,
+  testInfo: TestInfo,
+) {
+  const project = testInfo.project.name;
+  const summaries: AxeSummary[] = [];
+  await clearTestSummary(testInfo);
   for (const path of accessibilityPages) {
     await gotoReady(page, path);
     const summary = await auditPage(page, project, path);
     summaries.push(summary);
-    await recordSummary(summary);
+    await recordSummary(summary, testInfo);
   }
   expect(
     summaries.flatMap((summary) => summary.violations),
@@ -102,18 +96,19 @@ export async function runStaticAccessibilitySweep(page: Page, project: string) {
 }
 
 export async function expectAxeSummaryStates(
-  project: string,
+  testInfo: TestInfo,
   states: string[],
 ) {
-  const summaries = await readSummary(summaryPath());
+  const project = testInfo.project.name;
+  const summaries = await readSummary(summaryPath(testInfo));
   const savedStates = summaries
     .filter((summary) => summary.project === project)
     .map((summary) => summary.state);
   expect(savedStates).toEqual(expect.arrayContaining(states));
 }
 
-async function recordSummary(summary: AccessibilitySummary) {
-  const path = summaryPath();
+async function recordSummary(summary: AxeSummary, testInfo: TestInfo) {
+  const path = summaryPath(testInfo);
   const existing = await readSummary(path);
   const combined = existing.filter(
     (item) => item.project !== summary.project || item.state !== summary.state,
@@ -123,19 +118,28 @@ async function recordSummary(summary: AccessibilitySummary) {
   await writeFile(path, `${JSON.stringify(combined, null, 2)}\n`);
 }
 
-async function clearProjectSummary(project: string) {
-  const path = summaryPath();
-  const existing = await readSummary(path);
-  const combined = existing.filter((item) => item.project !== project);
+async function clearTestSummary(testInfo: TestInfo) {
+  const path = summaryPath(testInfo);
   await mkdir(pathModule.dirname(path), { recursive: true });
-  await writeFile(path, `${JSON.stringify(combined, null, 2)}\n`);
+  await writeFile(path, '[]\n');
 }
 
-function summaryPath() {
-  return pathModule.join(process.cwd(), 'test-results', 'axe-summary.json');
+function summaryPath(testInfo: TestInfo) {
+  const project = encodeURIComponent(testInfo.project.name);
+  const testId = encodeURIComponent(testInfo.testId);
+  return pathModule.join(
+    process.cwd(),
+    'test-results',
+    'axe-summaries',
+    project,
+    `${testId}.json`,
+  );
 }
 
-export async function checkAccessibleStudyStates(page: Page, project: string) {
+export async function checkAccessibleStudyStates(
+  page: Page,
+  testInfo: TestInfo,
+) {
   await gotoReady(page, '/c/biology/mock-exam');
   const created = page.waitForResponse(
     (response) =>
@@ -145,7 +149,7 @@ export async function checkAccessibleStudyStates(page: Page, project: string) {
   await page.getByRole('button', { name: 'Start half-length exam' }).click();
   expect((await created).status()).toBe(201);
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
-  await expectAccessible(page, project, 'mock exam in progress');
+  await expectAccessible(page, testInfo, 'mock exam in progress');
 
   await gotoReady(page, '/c/biology/u/1/t/1.1/practice');
   const question = page
@@ -157,7 +161,7 @@ export async function checkAccessibleStudyStates(page: Page, project: string) {
   expect(storedKey).toBeTruthy();
   await saveAfter(page, () => option.check());
   await expect(question.locator('fieldset p')).not.toHaveCount(0);
-  await expectAccessible(page, project, 'practice answer revealed');
+  await expectAccessible(page, testInfo, 'practice answer revealed');
 
   await gotoReady(page, '/c/psychology/u/1/t/1.1/practice');
   await page.getByText('Practice options', { exact: true }).click();
@@ -178,7 +182,7 @@ export async function checkAccessibleStudyStates(page: Page, project: string) {
     { urlPattern: /\/api\/frq-grades$/ },
   );
   await expect(frq.getByRole('heading', { name: 'AI grade' })).toBeVisible();
-  await expectAccessible(page, project, 'graded free-response answer');
+  await expectAccessible(page, testInfo, 'graded free-response answer');
 
   await gotoReady(page, '/c/biology/mock-exam');
   await expect(page.locator('[data-exam-hydrated="true"]')).toBeVisible();
@@ -203,12 +207,12 @@ export async function checkAccessibleStudyStates(page: Page, project: string) {
   await expect(
     page.getByRole('heading', { name: 'Mock exam report' }),
   ).toBeVisible();
-  await expectAccessible(page, project, 'submitted mock exam report');
+  await expectAccessible(page, testInfo, 'submitted mock exam report');
 }
 
-async function readSummary(path: string): Promise<AccessibilitySummary[]> {
+async function readSummary(path: string): Promise<AxeSummary[]> {
   try {
-    return JSON.parse(await readFile(path, 'utf8')) as AccessibilitySummary[];
+    return JSON.parse(await readFile(path, 'utf8')) as AxeSummary[];
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT')
       return [];

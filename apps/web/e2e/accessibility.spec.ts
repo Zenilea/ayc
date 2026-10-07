@@ -12,9 +12,9 @@ test('desktop pages and saved study states pass WCAG 2 A and AA checks', async (
   page,
 }, testInfo) => {
   test.setTimeout(120_000);
-  await runStaticAccessibilitySweep(page, testInfo.project.name);
-  await checkAccessibleStudyStates(page, testInfo.project.name);
-  await expectAxeSummaryStates(testInfo.project.name, [
+  await runStaticAccessibilitySweep(page, testInfo);
+  await checkAccessibleStudyStates(page, testInfo);
+  await expectAxeSummaryStates(testInfo, [
     ...accessibilityPages,
     'mock exam in progress',
     'practice answer revealed',

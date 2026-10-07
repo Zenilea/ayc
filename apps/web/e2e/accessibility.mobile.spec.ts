@@ -16,9 +16,9 @@ test('Pixel 7 pages and saved study states pass WCAG 2 A and AA checks', async (
   page,
 }, testInfo) => {
   test.setTimeout(120_000);
-  await runStaticAccessibilitySweep(page, testInfo.project.name);
-  await checkAccessibleStudyStates(page, testInfo.project.name);
-  await expectAxeSummaryStates(testInfo.project.name, [
+  await runStaticAccessibilitySweep(page, testInfo);
+  await checkAccessibleStudyStates(page, testInfo);
+  await expectAxeSummaryStates(testInfo, [
     ...accessibilityPages,
     'mock exam in progress',
     'practice answer revealed',
@@ -65,10 +65,10 @@ test('Pixel 7 can reach a wide stimulus table wrapper by keyboard', async ({
     .toBe(true);
   await expectAccessible(
     page,
-    testInfo.project.name,
+    testInfo,
     'wide stimulus table on Biology practice',
   );
-  await expectAxeSummaryStates(testInfo.project.name, [
+  await expectAxeSummaryStates(testInfo, [
     'wide stimulus table on Biology practice',
   ]);
 });
