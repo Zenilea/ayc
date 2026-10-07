@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "0",
-        "rationale": "Not quite: The curves do not coincide across the interval; their vertical gap is positive except at the right endpoint, so the area is $10/3$."
+        "text": "$5/3$",
+        "rationale": "Not quite: This subtracts the initial gap from the final gap as though their difference were the total area."
       },
       {
         "key": "D",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-8.4-q02",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "What is the area between $y=4$ and $y=x^2$ on $-2\\le x\\le2$?",
+    "stem": "For $y=4$ and $y=x^2$ on $-2\\le x\\le2$, what is the total enclosed area?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.4-q03",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "On $0\\le x\\le1,$ y=2x+1 lies above y=x. What is the area between them?",
+    "stem": "On $0\\le x\\le1$, the curves are $y=2x+1$ and $y=x$. What is the area between them?",
     "options": [
       {
         "key": "A",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\int_0^3(3-x)\\,dx$",
-        "rationale": "Not quite: The expression $3-x$ is not the vertical distance between $3x$ and $x^2$."
+        "rationale": "Not quite: This uses only the linear curve’s distance from zero; the area requires the vertical gap $3x-x^2$ between the two curves."
       }
     ],
     "answer": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-8.4-q05",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "Between y=2 and y=x on $0\\le x\\le2,$ what area is enclosed?",
+    "stem": "What is the area enclosed by $y=2$, $y=x$, and $0\\le x\\le2$?",
     "options": [
       {
         "key": "A",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "1",
-        "rationale": "Not quite: The triangle under $y=x$ has area 2; half of that is 1, but the enclosed gap also has area 2."
+        "rationale": "Not quite: This halves the correct triangular area by using only one half of the base interval."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: The curves meet only at $x=2$; the positive gap on [0,2) integrates to area 2."
+        "text": "$2$",
+        "rationale": "Not quite: This uses the endpoint height as a constant width over the interval."
       }
     ],
     "answer": "A",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "2",
-        "rationale": "Not quite: This is the interval width; average distance requires dividing area by that width."
+        "rationale": "Not quite: Using the maximum gap of 1 across the full width 2 gives rectangle area 2, but the actual gap varies with x."
       },
       {
         "key": "B",
         "text": "2/3",
-        "rationale": "Correct: The two lobes total $4/3$; normalizing over the 2-unit domain gives average gap $2/3$."
+        "rationale": "Correct: The area is $\\int_{-1}^{1}(1-x^2)dx=4/3$; dividing by interval length 2 gives average gap $2/3$."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: The curves meet only at the endpoints; their separation is positive throughout the interior."
+        "text": "$1$",
+        "rationale": "Not quite: This is the gap at an interior input, not the average gap over the whole interval."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.4-q08",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "The region between $y=2x+2$ and $y=2$ for $0\\le x\\le3$ is a triangle. What are its base and height?",
+    "stem": "For the region between $y=2x+2$ and $y=2$ on $0\\le x\\le3$, what is its area?",
     "options": [
       {
         "key": "A",
-        "text": "Base 2 and height 6",
-        "rationale": "Not quite: The constant value of the lower curve does not set the horizontal base length."
+        "text": "$6$ square units",
+        "rationale": "Not quite: This uses half the interval width as the area; the vertical gap also changes across the region."
       },
       {
         "key": "B",
-        "text": "Base 6 and height 3",
-        "rationale": "Not quite: The endpoint gap is a vertical height, while the horizontal base remains the interval length 3."
+        "text": "$12$ square units",
+        "rationale": "Not quite: This doubles the triangular area by counting the region twice."
       },
       {
         "key": "C",
-        "text": "Base 3 and height 2",
-        "rationale": "Not quite: The value 2 is the lower curve, not the gap at $x=3$."
+        "text": "$18$ square units",
+        "rationale": "Not quite: This uses the maximum gap 6 as a constant across width 3, giving a rectangle instead of the triangle."
       },
       {
         "key": "D",
-        "text": "Base 3 and height 6",
-        "rationale": "Correct: The horizontal interval has length 3, and the vertical gap grows from 0 to 6."
+        "text": "$9$ square units",
+        "rationale": "Correct: The vertical gap is $(2x+2)-2=2x$, so $\\int_0^3 2x\\,dx=9$ square units."
       }
     ],
     "answer": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.4-q09",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "A region is bounded by y=6-x, $y=x^{2},$ and vertical lines x=0 and x=2. (a) Identify the upper curve, (b) set up and evaluate area, (c) state units if coordinates are meters.",
+    "stem": "A region is bounded by $y=6-x$, $y=x^2$, $x=0$, and $x=2$. (a) Which curve is above the other on the interval? (b) What is the area between the curves? (c) If each coordinate is measured in meters, what are the area units?",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "For $0\\le x\\le2$, $6-x\\ge x^2$; equality holds at $x=2$."
           ],
           "unacceptable": [
-            "The line $6-x$ falls below $x^2$ at $x=1$."
+            "At $x=1$, the line is below the parabola."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The calculation gives $\\int_0^2[(6-x)-x^2]dx=12-2-8/3=22/3$ m²."
           ],
           "unacceptable": [
-            "Integrating only $6-x$ over [0,2] gives 10 m²."
+            "Integrating the line alone gives 10 square meters."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "The area is measured in m² because each coordinate is in meters."
           ],
           "unacceptable": [
-            "The area is measured in m³."
+            "The area unit is cubic meters."
           ]
         }
       }
@@ -305,41 +305,41 @@
     "id": "calculus-bc-8.4-q10",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "A finite region is enclosed by $y=4-x^{2}$ and the x-axis. (a) Find their intersection points, (b) set up the area integral using upper minus lower, (c) evaluate the total area.",
+    "stem": "The cross section of an arch is modeled by $y=4-x^2$ above level ground, with the arch meeting the ground at its endpoints. (a) Find the endpoint coordinates. (b) Set up an integral for the cross-sectional area. (c) Find the area in square units.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for solving $4-x^2=0$ to find intersections at $x=-2$ and $x=2$.",
+        "criterion": "(a) Finds intersections at x=-2 and x=2.",
         "scoringNotes": {
           "acceptable": [
-            "$4-x^2=0$ gives $x^2=4$, so the crossings are $x=-2$ and $x=2$."
+            "The arch meets level ground where $4-x^2=0$, giving endpoints $x=-2$ and $x=2$."
           ],
           "unacceptable": [
-            "The only reported crossing is $x=2$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) 1 point is earned for using bounds $-2$ and 2; a second point is earned for setting up the upper-minus-lower integral $\\int_{-2}^2(4-x^2)dx$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The area setup is $\\int_{-2}^2(4-x^2)dx$ square units."
-          ],
-          "unacceptable": [
-            "Integrating $x^2-5$ from $-1$ to $1$ gives $-28/3$ square units."
+            "A student solves $4-x=0$ after dropping the square on $x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for evaluating the enclosed area as $32/3$ square units.",
+        "criterion": "(b) Uses bounds -2 and 2 with upper curve 4-x squared.",
         "scoringNotes": {
           "acceptable": [
-            "Two equal halves each contribute $16/3$ square units, so the region totals $32/3$ square units."
+            "The arch stays above ground between the two endpoints, so its height is $4-x^2$."
           ],
           "unacceptable": [
-            "Reversing the bounds gives an area of $-32/3$ square units."
+            "A student uses $x^2-4$ as the height above ground."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the area as 32/3 square units.",
+        "scoringNotes": {
+          "acceptable": [
+            "The antiderivative is $4x-x^3/3$; evaluating it from -2 to 2 gives $32/3$."
+          ],
+          "unacceptable": [
+            "A student uses $[4x-x^3/3]_{-1}^{1}$ and obtains $22/3$."
           ]
         }
       }
@@ -351,77 +351,113 @@
     "id": "calculus-bc-8.4-q12",
     "topicId": "8.4",
     "kind": "frq",
-    "stem": "A planar region lies between the polar curves $r=2$ and $r=1+\\cos\\theta$ for $0\\le\\theta\\le\\pi/2$. Both curves are measured from the pole, and the requested region is the part between them over this angular interval. (a) Identify the outer and inner radii on this interval. (b) Set up the area between the curves. (c) Evaluate the exact area. (d) Give the area in square units and explain why the radii do not switch order.",
+    "stem": "The region between the polar curves $r=2$ and $r=1+\\cos\\theta$ for $0\\le\\theta\\le\\pi/2$ is bounded by these curves and the rays at the interval endpoints. (a) Identify the outer and inner radii. (b) Set up the exact area integral. (c) Evaluate the integral. (d) Explain how the sign of the radius difference determines whether the curves switch order.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Identifies $2$ as outer and $1+\\cos\\theta$ as inner on $[0,\\pi/2]$.",
+        "points": 1,
+        "criterion": "(a) Identifies $r=2$ as the outer radius.",
         "scoringNotes": {
           "acceptable": [
-            "On $[0,\\pi/2]$, $1+\\cos\\theta$ ranges from 2 down to 1, so radius 2 is outer."
+            "On this interval, $1+\\cos\\theta\\le2$, so $r=2$ is outer."
           ],
           "unacceptable": [
-            "The cardioid radius is larger than 2 throughout the interval."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Sets up $A=\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]d\\theta$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The polar area integral is $\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]d\\theta$."
-          ],
-          "unacceptable": [
-            "Squaring the radial gap gives the setup $\\frac12\\int_0^{\\pi/2}(1-\\cos\\theta)^2d\\theta$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Evaluates to $A=5\\pi/8-1$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Expanding and integrating gives $\\frac12\\int_0^{\\pi/2}(3-2\\cos\\theta-\\cos^2\\theta)d\\theta=5\\pi/8-1$."
-          ],
-          "unacceptable": [
-            "Changing the cross term to positive gives $5\\pi/8+1$ square units."
+            "At $\\theta=\\pi/2$, the cardioid radius is 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Reports the area as $5\\pi/8-1$ square units.",
+        "criterion": "(a) Identifies $r=1+\\cos\\theta$ as the inner radius.",
         "scoringNotes": {
           "acceptable": [
-            "The region has area $5\\pi/8-1$ square units."
+            "The inner radius is $1+\\cos\\theta$, which ranges from 2 to 1."
           ],
           "unacceptable": [
-            "The region has area $5\\pi/8-1$ cubic units."
+            "The inner radius is the constant radius 2."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Establishes that $r=2$ remains the outer radius on the interval.",
+        "criterion": "(b) Uses one half times outer radius squared minus inner radius squared.",
         "scoringNotes": {
           "acceptable": [
-            "For every angle in the interval, $2-(1+\\cos\\theta)=1-\\cos\\theta\\ge0$."
+            "The integrand is $\\frac12[2^2-(1+\\cos\\theta)^2]$."
           ],
           "unacceptable": [
-            "The radii switch because $1+\\cos\\theta$ exceeds 2 throughout the interval."
+            "Using the radial difference $2-(1+\\cos\\theta)$ as the radius gives an incorrect area integrand."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Connects the nonnegative radius difference to the fixed order.",
+        "criterion": "(b) Uses the bounds $0$ and $\\pi/2$.",
         "scoringNotes": {
           "acceptable": [
-            "Since the difference never becomes negative, the two radii do not switch order."
+            "The area setup is $\\frac12\\int_0^{\\pi/2}[4-(1+\\cos\\theta)^2]\\,d\\theta$."
           ],
           "unacceptable": [
-            "Since the difference is negative, $r=2$ stays outer throughout."
+            "The bounds are $0$ and $\\pi$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Expands the squared inner radius as $1+2\\cos\\theta+\\cos^2\\theta$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Expanding the inner radius square produces a cross term of $2\\cos\\theta$."
+          ],
+          "unacceptable": [
+            "The cross term is negative because the binomial is $1-\\cos\\theta$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Integrates to $5\\pi/8-1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Evaluating the expanded integral gives the exact area $5\\pi/8-1$."
+          ],
+          "unacceptable": [
+            "Changing the sign of the cosine term gives $5\\pi/8+1$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States $2-(1+\\cos\\theta)=1-\\cos\\theta$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The difference between the radii simplifies to $1-\\cos\\theta$."
+          ],
+          "unacceptable": [
+            "Using $\\cos\\theta-1$ reverses the order of the two radii."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Establishes that $1-\\cos\\theta\\ge0$ on the interval.",
+        "scoringNotes": {
+          "acceptable": [
+            "On this interval cosine is at most 1, so $1-\\cos\\theta$ is nonnegative."
+          ],
+          "unacceptable": [
+            "At $\\theta=0$, cosine is zero."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Concludes the radii do not switch order.",
+        "scoringNotes": {
+          "acceptable": [
+            "Because the difference never becomes negative, the outer and inner radii keep their order."
+          ],
+          "unacceptable": [
+            "The curves switch order where the difference is zero."
           ]
         }
       }
@@ -434,27 +470,27 @@
     "id": "calculus-bc-8.4-q13",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "A monitoring design uses the two response models above. At what positive input other than $x=0$ do the models intersect?",
+    "stem": "The stimulus gives two response models that intersect at $x=0$ and at one positive input. What is the positive input where they intersect?",
     "options": [
       {
         "key": "A",
         "text": "1.579",
-        "rationale": "Not quite: Substituting slope 0.60 for 0.675 in the model equation gives a positive crossing near 1.579; the stated models cross near 1.097."
+        "rationale": "Not quite: Using slope 0.60 instead of the stated 0.675 gives a nonzero crossing near 1.579."
       },
       {
         "key": "B",
         "text": "0.964",
-        "rationale": "Not quite: Dropping the factor of $x$ gives $\\ln(1+x)=0.675$, or $x=e^{0.675}-1\\approx0.964$; the stated curves cross near 1.097."
+        "rationale": "Not quite: This solves $\\ln(1+x)=0.675$ and drops the factor of $x$ from the model equation."
       },
       {
         "key": "C",
         "text": "1.097",
-        "rationale": "Correct: Solving $\\ln(1+x)=0.675x$ for its positive nonzero root gives $x\\approx1.097$."
+        "rationale": "Correct: Solving $\\ln(1+x)=0.675x$ for the positive nonzero root gives $x\\approx1.097$."
       },
       {
         "key": "D",
         "text": "1.242",
-        "rationale": "Not quite: This crossing uses coefficient 0.65; the stated coefficient 0.675 gives a positive root near 1.097."
+        "rationale": "Not quite: This crossing comes from a different coefficient; the stimulus uses 0.675."
       }
     ],
     "answer": "C",
@@ -467,27 +503,27 @@
     "id": "calculus-bc-8.4-q14",
     "topicId": "8.4",
     "kind": "mcq",
-    "stem": "At what positive input do the two calibration curves meet?",
+    "stem": "The stimulus models two optical steering responses. At what positive input do their curves intersect?",
     "options": [
       {
         "key": "A",
         "text": "1.355",
-        "rationale": "Not quite: Replacing the stated slope 0.79 with 0.69 moves the nonzero crossing to about 1.355; the given curves meet near 0.984."
+        "rationale": "Not quite: Replacing the stated slope 0.79 with 0.69 moves the nonzero crossing to about 1.355."
       },
       {
         "key": "B",
         "text": "1.009",
-        "rationale": "Not quite: Dropping the factor $x$ gives $\\arctan x=0.79$, so $x=\\tan(0.79)\\approx1.009$; the actual nonzero crossing is about 0.984."
+        "rationale": "Not quite: Solving $\\arctan x=0.79$ drops the factor $x$ from the right side of the model equation."
       },
       {
         "key": "C",
         "text": "0.638",
-        "rationale": "Not quite: Replacing slope 0.79 by 0.89 gives a crossing near 0.638; the displayed models cross near 0.984."
+        "rationale": "Not quite: This is the crossing for slope 0.89, rather than the 0.79 given in the stimulus."
       },
       {
         "key": "D",
         "text": "0.984",
-        "rationale": "Correct: The positive nonzero solution of $\\arctan(x)=0.79x$ is approximately 0.984."
+        "rationale": "Correct: The positive nonzero solution of $\\arctan x=0.79x$ is approximately 0.984."
       }
     ],
     "answer": "D",
@@ -547,8 +583,8 @@
       },
       {
         "key": "C",
-        "text": "-0.348 normalized response-input units",
-        "rationale": "Not quite: Reversing the gap to response minus threshold produces -0.348; area uses the positive threshold-minus-response difference."
+        "text": "0.900 normalized response-input units",
+        "rationale": "Not quite: This reports the crossing input as though it were the area, without integrating the gap between the curves."
       },
       {
         "key": "D",

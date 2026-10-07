@@ -18,12 +18,12 @@
       {
         "key": "C",
         "text": "2",
-        "rationale": "Not quite: Substituting the upper bound 2 without evaluating the accumulated integral gives 2; the endpoint difference is 4."
+        "rationale": "Not quite: Substituting only the upper endpoint into the integrand gives $3(2)^2-2(2)=8$, not the accumulated integral."
       },
       {
         "key": "D",
         "text": "0",
-        "rationale": "Not quite: The integral accumulates to 4, not 0; the integrand changes sign but its positive contribution is larger."
+        "rationale": "Not quite: The integral is $[t^3-t^2]_0^2=4$, so it does not cancel to zero."
       }
     ],
     "answer": "A",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-8.3-q02",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Water enters a tank at r(t)=5+2t liters/min. How much enters from t=1 to t=4?",
+    "stem": "What volume of water enters a tank from $t=1$ to $t=4$ when the rate is $r(t)=5+2t$ liters per minute?",
     "options": [
       {
         "key": "A",
-        "text": "20 liters",
-        "rationale": "Not quite: Adding the endpoint-rate numbers, $7+13=20$, does not integrate the rate over the three-minute interval; the accumulation is 30 L."
+        "text": "The volume is 20 liters.",
+        "rationale": "Not quite: Adding endpoint-rate values $7+13=20$ does not integrate the rate over three minutes."
       },
       {
         "key": "B",
-        "text": "30 liters",
-        "rationale": "Correct: $[5t+t^2]_1^4=(20+16)-(5+1)=30$ L."
+        "text": "The volume is 30 liters.",
+        "rationale": "Correct: $[5t+t^2]_1^4=(20+16)-(5+1)=30$ liters."
       },
       {
         "key": "C",
-        "text": "15 liters",
-        "rationale": "Not quite: Integrating only the changing term gives $\\int_1^4 2t\\,dt=15$ L; the constant 5 L/min also contributes."
+        "text": "The volume is 15 liters.",
+        "rationale": "Not quite: Integrating only $2t$ omits the constant rate of 5 liters per minute."
       },
       {
         "key": "D",
-        "text": "7 liters",
-        "rationale": "Not quite: The initial rate $r(1)=7$ L/min is one instantaneous reading, not the amount accumulated over three minutes."
+        "text": "The volume is 7 liters.",
+        "rationale": "Not quite: The value $r(1)=7$ is an instantaneous rate, not the amount accumulated over the interval."
       }
     ],
     "answer": "B",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "1",
-        "rationale": "Not quite: $\\cos(\\pi)=-1$ is the cosine value; the derivative is $\\sin(\\pi)=0$."
+        "text": "$1$",
+        "rationale": "Not quite: The Fundamental Theorem gives $F\\prime(\\pi)=\\sin\\pi=0$; using $-\\cos\\pi$ gives 1."
       },
       {
         "key": "B",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "pi",
-        "rationale": "Not quite: The input $\\pi$ is not the derivative value; the Fundamental Theorem gives $F\\prime(\\pi)=\\sin(\\pi)=0$."
+        "text": "$\\pi$",
+        "rationale": "Not quite: The input $\\pi$ is not the derivative value; the Fundamental Theorem gives $F'(\\pi)=\\sin(\\pi)=0$."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Correct: Differentiating the accumulation function gives $F\\prime(x)=\\sin x$, so $F\\prime(\\pi)=0$."
+        "text": "$0$",
+        "rationale": "Correct: By the Fundamental Theorem of Calculus, $F\\prime(\\pi)=\\sin\\pi=0$."
       }
     ],
     "answer": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-8.3-q07",
     "topicId": "8.3",
     "kind": "mcq",
-    "stem": "Flow is 4 L/min from minute 0 to 3, then -2 L/min from minute 3 to 5. What is the net volume change?",
+    "stem": "A tank receives water at 4 liters per minute from minute 0 to 3, then drains at 2 liters per minute from minute 3 to 5. What is the net volume change?",
     "options": [
       {
         "key": "A",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "4 liters",
-        "rationale": "Not quite: The second rate lasts 2 minutes, not 1; net change is $4(3)-2(2)=8$ L."
+        "rationale": "Not quite: Using a one-minute duration for the second interval gives $4(3)-2(1)=10$ liters, not 4."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "6",
-        "rationale": "Not quite: At $t=3$, the constant term contributes 1, so $H\\prime(3)=2(3)+1=7$, not 6."
+        "rationale": "Not quite: At $t=3$, the constant term contributes 1, so $H'(3)=2(3)+1=7$, not 6."
       },
       {
         "key": "B",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "7",
-        "rationale": "Correct: By the Fundamental Theorem, $H\\prime(3)=2(3)+1=7$."
+        "rationale": "Correct: By the Fundamental Theorem, $H'(3)=2(3)+1=7$."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.3-q09",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A stream enters a pond at 12+3t liters/hour and leaves at 4 liters/hour, with t hours after noon. (a) Write net rate, (b) find net water change from t=0 to 4, (c) state whether level rises or falls overall.",
+    "stem": "A stream enters a pond at $12+3t$ liters per hour and leaves at 4 liters per hour, where $t$ is hours after noon. (a) What is the net flow rate? (b) What is the net water change from noon to 4 p.m.? (c) Does the pond level rise or fall overall?",
     "rubric": [
       {
         "points": 1,
@@ -278,7 +278,7 @@
         "criterion": "(b) 1 point is earned for integrating the net rate from 0 to 4 to find a 56-liter change.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the flow rate from 0 to 4 minutes gives $\\int_0^4(8+3t)dt=56$ L."
+            "Integrating from 0 to 4 hours gives $\\int_0^4(8+3t)dt=56$ liters."
           ],
           "unacceptable": [
             "Integrating only $3t$ gives 24 L over the four-hour interval."
@@ -293,7 +293,7 @@
             "A net gain of 56 L means the pond level rises over the interval."
           ],
           "unacceptable": [
-            "A net gain of 56 L means the pond level falls."
+            "A positive net gain means the pond loses water by 56 liters."
           ]
         }
       }
@@ -305,14 +305,14 @@
     "id": "calculus-bc-8.3-q10",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A medication concentration has rate 6-2t mg/L per hour. (a) Find net concentration change over the first 4 hours, (b) determine when rate changes sign, (c) explain the effect on accumulation after that time.",
+    "stem": "A medication concentration changes at a rate of $6-2t$ mg/L per hour. (a) What is the net concentration change over the first 4 hours? (b) When does the rate change sign? (c) What happens to the concentration after that time?",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) 1 point is earned for integrating the rate from 0 to 4 to find an 8 mg/L concentration change.",
         "scoringNotes": {
           "acceptable": [
-            "The constant-rate contribution is 24 mg/L and the declining term removes 16 mg/L, leaving 8 mg/L."
+            "The rate integrates to $[6t-t^2]_0^4=8$ mg/L."
           ],
           "unacceptable": [
             "Holding the ending rate of -2 mg/L per hour for four hours gives a change of -8 mg/L."
@@ -324,10 +324,10 @@
         "criterion": "(b) 1 point is earned for solving $6-2t=0$ to find the sign change at 3 hours.",
         "scoringNotes": {
           "acceptable": [
-            "The rate reaches zero at the end of hour 3."
+            "Solving $6-2t=0$ gives $t=3$ hours."
           ],
           "unacceptable": [
-            "The rate changes sign at hour 4."
+            "The rate changes sign at 4 hours."
           ]
         }
       },
@@ -336,10 +336,10 @@
         "criterion": "(c) 1 point is earned for explaining that concentration increases while the rate is positive and decreases after $t=3$.",
         "scoringNotes": {
           "acceptable": [
-            "The concentration rises while $6-2t$ is positive, then falls once the rate is negative after hour 3."
+            "The concentration rises before 3 hours and then falls because the rate becomes negative."
           ],
           "unacceptable": [
-            "The concentration rises after hour 3."
+            "The concentration continues rising after the rate becomes negative."
           ]
         }
       }
@@ -351,77 +351,113 @@
     "id": "calculus-bc-8.3-q12",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A solid has base $0\\le x\\le1$ under $y=e^{-x^2}$. Cross sections perpendicular to the $x$-axis are semicircles whose diameters run from the curve to the $x$-axis. (a) Write the cross-sectional area $A(x)$ in terms of the diameter. (b) Set up the volume integral. (c) Use a numerical definite integral to find the volume to three decimal places. (d) Find the volume if every diameter is doubled, to three decimal places, and explain the scale factor.",
+    "stem": "A base extends over $0\\le x\\le1$ under $y=e^{-x^2}$. Cross sections perpendicular to the $x$-axis are semicircles whose diameters run from the curve to the $x$-axis. (a) Express the diameter and cross-sectional area as functions of $x$. (b) Set up the volume integral. (c) Use a numerical definite integral to estimate the volume and report it to three decimals. (d) If every diameter doubles, find the new volume and explain why the volume changes by that factor.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Uses diameter $d=e^{-x^2}$ and semicircle area $A=\\pi d^2/8$.",
+        "points": 1,
+        "criterion": "(a) Gives diameter $d(x)=e^{-x^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "With diameter $d=e^{-x^2}$, a semicircle has $A=\\frac12\\pi(d/2)^2=\\pi d^2/8$."
+            "At each $x$, the vertical distance from the axis to the curve is $e^{-x^2}$."
           ],
           "unacceptable": [
-            "Using $\\pi d^2/4$ gives the full-circle area for each cross section."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Sets up $V=\\frac\\pi8\\int_0^1e^{-2x^2}\\,dx$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Squaring the diameter gives $V=\\frac\\pi8\\int_0^1e^{-2x^2}dx$."
-          ],
-          "unacceptable": [
-            "Using $e^{-x^2}$ as the squared diameter leaves out one factor of $e^{-x^2}$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Evaluates the integral as $V\\approx0.235$ cubic units.",
-        "scoringNotes": {
-          "acceptable": [
-            "Numerical integration gives $V\\approx0.235$ cubic units."
-          ],
-          "unacceptable": [
-            "The full-circle factor gives a volume of about 0.470 cubic units."
+            "The diameter is half the curve height, $d(x)=e^{-x^2}/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Recognizes that doubling every diameter multiplies each semicircle area by 4.",
+        "criterion": "(a) Uses semicircle area $A(x)=\\pi d(x)^2/8$.",
         "scoringNotes": {
           "acceptable": [
-            "Each new semicircle area is four times its original area because area depends on diameter squared."
+            "A semicircle is half a disk, so $A=\\pi d^2/8$."
           ],
           "unacceptable": [
-            "Each new semicircle area is twice its original area because the diameter doubles."
+            "A full disk uses the complete circle formula, $A=\\pi d^2/4$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Finds the new volume is four times the original volume.",
+        "criterion": "(b) Sets up $V=\\frac{\\pi}{8}\\int_0^1e^{-2x^2}dx$.",
         "scoringNotes": {
           "acceptable": [
-            "The enlarged solid has volume $4V$."
+            "Squaring the diameter gives integrand $\\pi e^{-2x^2}/8$."
           ],
           "unacceptable": [
-            "The enlarged solid has volume $2V$."
+            "With no squaring, the result is $\\frac{\\pi}{8}\\int_0^1e^{-x^2}dx$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives the enlarged volume as about $0.940$ cubic units.",
+        "criterion": "(b) Uses bounds $0$ and $1$.",
         "scoringNotes": {
           "acceptable": [
-            "The new volume is about $0.940$ cubic units."
+            "The base runs from $x=0$ to $x=1$, so those are the integration limits."
           ],
           "unacceptable": [
-            "The new volume is about $0.470$ cubic units."
+            "Symmetry doubles the volume because the region lies on both sides of the axis."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the definite integral numerically.",
+        "scoringNotes": {
+          "acceptable": [
+            "A numerical integration of the stated function gives a value near 0.235."
+          ],
+          "unacceptable": [
+            "The endpoint slice at x=1 is used as a constant area across the whole base."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Reports volume $V\\approx0.235$ cubic units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Rounding the numerical result to three decimals gives 0.235 cubic units."
+          ],
+          "unacceptable": [
+            "Rounding 0.2349 to three decimals gives 0.470."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that doubling each diameter multiplies each semicircle area by 4.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since area is proportional to diameter squared, a doubled diameter gives four times the area."
+          ],
+          "unacceptable": [
+            "Replacing $d$ by $2d$ in $A=\\pi d^2/8$ gives $2\\pi d^2/8$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the same factor to the full volume.",
+        "scoringNotes": {
+          "acceptable": [
+            "Every cross-sectional area is four times as large, so the integrated volume is also four times as large."
+          ],
+          "unacceptable": [
+            "The base length doubles along with the cross sections."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Reports the new volume as approximately 0.940 cubic units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Four times 0.235 is 0.940 cubic units."
+          ],
+          "unacceptable": [
+            "The enlarged volume is reported as 0.705 cubic units."
           ]
         }
       }

@@ -3,27 +3,27 @@
     "id": "calculus-bc-8.7-q01",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "What volume do the square slices with side length $3-x$ enclose on $0\\le x\\le2$?",
+    "stem": "Square cross sections perpendicular to the $x$-axis have side length $3-x$ for $0\\le x\\le2$. What volume do they enclose?",
     "options": [
       {
         "key": "A",
-        "text": "$26/3$",
-        "rationale": "Correct: An antiderivative of $(3-x)^2$ is $-(3-x)^3/3$; its endpoint change from 0 to 2 is $-1/3+9=26/3$."
+        "text": "$26/3$ cubic units",
+        "rationale": "Correct: $V=\\int_0^2(3-x)^2\\,dx=[-(3-x)^3/3]_0^2=26/3$ cubic units."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: This treats the side length as the cross-sectional area and integrates $3-x$."
+        "text": "$4$ cubic units",
+        "rationale": "Not quite: This integrates the side length $3-x$ instead of the square area $(3-x)^2$."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Not quite: Holding the endpoint square area $1^2=1$ across the length 2 gives volume 2."
+        "text": "$2$ cubic units",
+        "rationale": "Not quite: This holds the final slice area, $1$, constant over a length of 2."
       },
       {
         "key": "D",
-        "text": "10/3",
-        "rationale": "Not quite: Using $3-x^2$ instead of $(3-x)^2$ gives $\\int_0^2(3-x^2)dx=10/3$."
+        "text": "$10/3$ cubic units",
+        "rationale": "Not quite: This integrates $3-x^2$, treating the squared side as a difference instead of $(3-x)^2$."
       }
     ],
     "answer": "A",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "$9$",
-        "rationale": "Not quite: Using half the rectangular cross section misses the triangle’s factor of $2$ in its height."
+        "text": "$9$ cubic units",
+        "rationale": "Not quite: This uses triangular area $xh/2$ even though each cross section is specified as a rectangle, whose area is base times height."
       }
     ],
     "answer": "B",
@@ -72,22 +72,22 @@
       {
         "key": "A",
         "text": "$9$",
-        "rationale": "Not quite: The square at the endpoint has side $2$ and area $4$; treating that area as constant ignores how the cross sections vary."
+        "rationale": "Not quite: At $x=1$, the square has side $2(1)+1=3$ and area 9; that single endpoint area is not the volume."
       },
       {
         "key": "B",
-        "text": "7/3",
-        "rationale": "Not quite: Dropping the cross term $4x$ leaves $\\int_0^1(4x^2+1)dx=7/3$."
+        "text": "$7/3$",
+        "rationale": "Not quite: Omitting the cross term gives $\\int_0^1(4x^2+1)\\,dx=7/3$."
       },
       {
         "key": "C",
         "text": "$13/3$",
-        "rationale": "Correct: Expand to $4x^2+4x+1$ and integrate on $[0,1]$ to get $13/3$."
+        "rationale": "Correct: Integrating the area $(2x+1)^2=4x^2+4x+1$ from 0 to 1 gives $13/3$."
       },
       {
         "key": "D",
         "text": "$4/3$",
-        "rationale": "Not quite: This squares only the variable term and omits the constant and cross term."
+        "rationale": "Not quite: This integrates only $4x^2$ and omits the cross term and constant term."
       }
     ],
     "answer": "C",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "-50/3",
-        "rationale": "Not quite: Reversing the endpoint subtraction gives $-50/3$, while the requested accumulated volume is positive."
+        "text": "$-50/3$ cubic units",
+        "rationale": "Not quite: Reversing the endpoint subtraction gives a negative integral, but the cross-sectional areas and accumulated volume are nonnegative."
       }
     ],
     "answer": "C",
@@ -135,26 +135,26 @@
     "options": [
       {
         "key": "A",
-        "text": "$1/4$",
-        "rationale": "Not quite: The power rule raises the exponent to $4$, but the integral also divides by $4$."
+        "text": "$13\\pi/3$",
+        "rationale": "Correct: Each semicircle has area $\\frac{\\pi}{2}(x+1)^2$, so the volume is $\\frac{\\pi}{2}\\int_0^2(x+1)^2dx=13\\pi/3$."
       },
       {
         "key": "B",
-        "text": "$1$",
-        "rationale": "Not quite: The area at the endpoint is one slice, not the accumulated volume over the interval."
+        "text": "$7\\pi/3$",
+        "rationale": "Not quite: This uses $x^2+1$ in place of $(x+1)^2$, omitting the cross term before integration."
       },
       {
         "key": "C",
-        "text": "$1/3$",
-        "rationale": "Not quite: This integrates the side $x^2$ without squaring it."
+        "text": "$13/3$",
+        "rationale": "Not quite: This evaluates the polynomial integral but omits the semicircle area factor $\\pi/2$."
       },
       {
         "key": "D",
-        "text": "$1/5$",
-        "rationale": "Correct: The area is $(x^2)^2=x^4$, and $\\int_0^1x^4dx=1/5$."
+        "text": "$13\\pi/6$",
+        "rationale": "Not quite: This includes the factor $\\pi$ for a full circle; each cross section is a semicircle."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$3$",
-        "rationale": "Not quite: This misses the constant height factor 3."
+        "rationale": "Not quite: This integrates only the base, $\\int_0^2(2-x)\\,dx=2$, and omits the stated height factor 3."
       },
       {
         "key": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.7-q07",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Square cross sections have side $1+x$ on $[-1,1]$. What volume results after integrating the square areas?",
+    "stem": "Square cross sections perpendicular to the $x$-axis have side length $1+x$ on $-1\\le x\\le1$. What is the volume?",
     "options": [
       {
         "key": "A",
-        "text": "$2$",
-        "rationale": "Not quite: This integrates only the constant part and omits $x^2$."
+        "text": "$2$ cubic units",
+        "rationale": "Not quite: This integrates the constant term but omits the $x^2$ contribution in $(1+x)^2$."
       },
       {
         "key": "B",
-        "text": "$8/3$",
-        "rationale": "Correct: Integrate $(1+x)^2$: the odd term integrates to zero and $\\int_{-1}^1(1+x^2)dx=8/3$."
+        "text": "$8/3$ cubic units",
+        "rationale": "Correct: $\\int_{-1}^1(1+x)^2dx=\\int_{-1}^1(1+2x+x^2)dx=8/3$."
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Not quite: This uses symmetry but evaluates the endpoint area instead of integrating."
+        "text": "$4$ cubic units",
+        "rationale": "Not quite: This uses the endpoint area at $x=1$ across the full interval instead of integrating the changing slices."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: This incorrectly treats the signed side expression as signed area."
+        "text": "$0$ cubic units",
+        "rationale": "Not quite: The odd term integrates to zero, but the constant and $x^2$ terms have positive integrals."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.7-q08",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "On $[0,2]$, each rectangular cross section has base $x+1$ and height $2(x+1)$. What total volume do the slices enclose?",
+    "stem": "A solid has rectangular cross sections perpendicular to the $x$-axis on $[0,2]$. Each rectangle has base $x+1$ and height $2(x+1)$. What is the volume of the solid?",
     "options": [
       {
         "key": "A",
         "text": "$18$",
-        "rationale": "Not quite: This multiplies the endpoint area 18 by no integration average."
+        "rationale": "Not quite: This is the endpoint cross-sectional area at $x=2$ multiplied by the interval length; the area varies with $x$."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: Integrating only the base gives $\\int_0^2(x+1)\\,dx=4$; slice area also includes the height factor."
+        "text": "$4$",
+        "rationale": "Not quite: This integrates only the base width and omits the rectangle height."
       },
       {
         "key": "C",
-        "text": "6",
-        "rationale": "Not quite: Integrating only the height gives $\\int_0^2 2(x+1)\\,dx=6$; slice area is base times height."
+        "text": "$8$",
+        "rationale": "Not quite: Integrating only the height gives $\\int_0^2 2(x+1)\\,dx=8$; the cross-sectional area is base times height."
       },
       {
         "key": "D",
         "text": "$52/3$",
-        "rationale": "Correct: The slice area is $2(x+1)^2$, whose primitive is $2(x+1)^3/3$; the endpoint change is $54/3-2/3=52/3$."
+        "rationale": "Correct: The area is $2(x+1)^2$, and $\\int_0^2 2(x+1)^2dx=2[(x+1)^3/3]_0^2=52/3$."
       }
     ],
     "answer": "D",
@@ -324,10 +324,10 @@
         "criterion": "(a) Uses base length $2-x$ for each slice.",
         "scoringNotes": {
           "acceptable": [
-            "At position $x$, the vertical base segment has length $2-x$."
+            "At a fixed $x$, the vertical segment from $y=0$ to $y=2-x$ has length $2-x$."
           ],
           "unacceptable": [
-            "The full triangular base area is used as the slice length."
+            "The cross-sectional base is the slanted boundary length, not the vertical segment."
           ]
         }
       },
@@ -375,77 +375,113 @@
     "id": "calculus-bc-8.7-q11",
     "topicId": "8.7",
     "kind": "frq",
-    "stem": "The base of a solid is the region under $y=2-x$ above the $x$-axis for $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares, so each square has a side along the vertical segment in the base. (a) State the side length of a cross section at $x$. (b) Find its area function. (c) Set up and evaluate the exact volume integral. (d) State the units if lengths are measured in centimeters and explain why the volume is positive.",
+    "stem": "A solid has a base bounded by $y=0$, $y=2-x$, and $0\\le x\\le2$. Cross sections perpendicular to the $x$-axis are squares. (a) Give the side length at position $x$. (b) Give the cross-sectional area. (c) Set up and evaluate the exact volume. (d) State the units when lengths are measured in centimeters.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives square side length $s(x)=2-x$.",
+        "points": 1,
+        "criterion": "(a) Gives side length $2-x$.",
         "scoringNotes": {
           "acceptable": [
-            "At each $x$, the vertical segment between $y=0$ and $y=2-x$ has length $2-x$."
+            "The vertical distance from 0 to $2-x$ is $2-x$ cm."
           ],
           "unacceptable": [
-            "The square side is $x$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Finds $A(x)=(2-x)^2$.",
-        "scoringNotes": {
-          "acceptable": [
-            "A square with side $2-x$ has area $(2-x)^2$."
-          ],
-          "unacceptable": [
-            "The slice area is $2(2-x)$ square units."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Evaluates $\\int_0^2(2-x)^2dx=8/3$.",
-        "scoringNotes": {
-          "acceptable": [
-            "Using antiderivative $-(2-x)^3/3$ gives an endpoint change of $8/3$ cubic units."
-          ],
-          "unacceptable": [
-            "The volume integral evaluates to $4/3$ cubic units."
+            "The side length is the horizontal coordinate $x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Gives the volume as $8/3$.",
+        "criterion": "(a) Identifies that this distance is the square side.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the square areas gives $8/3$."
+            "The square side follows the vertical segment in the base, so $s(x)=2-x$."
           ],
           "unacceptable": [
-            "Integrating the square areas gives $4/3$."
+            "The square side is twice the vertical segment."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Uses cubic centimeters for the volume.",
+        "criterion": "(b) Gives $A(x)=(2-x)^2$.",
         "scoringNotes": {
           "acceptable": [
-            "A side has units cm, so square-centimeter slices integrated over centimeters give cm³."
+            "Squaring the side gives $A(x)=(2-x)^2$ square centimeters."
           ],
           "unacceptable": [
-            "The computed $8/3$ has units cm²."
+            "The area is $2(2-x)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Recognizes that the square cross-sectional areas are nonnegative.",
+        "criterion": "(b) Uses square units for cross-sectional area.",
         "scoringNotes": {
           "acceptable": [
-            "Every cross section has a nonnegative area, so the computed volume is positive."
+            "Since the side is in centimeters, the area is in square centimeters."
           ],
           "unacceptable": [
-            "The volume integral includes signed side lengths, so part of the volume is negative."
+            "The area is measured in cubic centimeters."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Sets up $\\int_0^2(2-x)^2dx$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The volume setup is $\\int_0^2(2-x)^2\\,dx$."
+          ],
+          "unacceptable": [
+            "The setup integrates $2-x$ rather than its square."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Evaluates the volume as $8/3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The integral evaluates to $8/3$ cubic centimeters."
+          ],
+          "unacceptable": [
+            "The integral evaluates to $4/3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that volume is measured in cubic centimeters.",
+        "scoringNotes": {
+          "acceptable": [
+            "The solid’s volume is measured in cubic centimeters."
+          ],
+          "unacceptable": [
+            "The volume is in square centimeters."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives the volume units as $\\mathrm{cm}^3$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The computed volume is $8/3\\,\\mathrm{cm}^3$."
+          ],
+          "unacceptable": [
+            "The computed volume is $8/3\\,\\mathrm{cm}^2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Connects cubic units to area accumulated over length.",
+        "scoringNotes": {
+          "acceptable": [
+            "Cross-sectional area in $\\mathrm{cm}^2$ is integrated over centimeters, producing $\\mathrm{cm}^3$."
+          ],
+          "unacceptable": [
+            "Integrating area over length still gives square centimeters."
           ]
         }
       }
@@ -458,7 +494,7 @@
     "id": "calculus-bc-8.7-q12",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "What is the canopy volume?",
+    "stem": "The canopy described in the stimulus has the stated square cross sections. What is its volume?",
     "options": [
       {
         "key": "A",
@@ -491,7 +527,7 @@
     "id": "calculus-bc-8.7-q13",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "What is the roof volume?",
+    "stem": "Using the triangular cross sections described in the stimulus, what volume does the roof have?",
     "options": [
       {
         "key": "A",

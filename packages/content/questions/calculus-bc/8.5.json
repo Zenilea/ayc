@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "$\\int_0^9(9-y^2)\\,dx$",
-        "rationale": "Not quite: The changing slice width is integrated with respect to $y$, whose bounds are $-3$ and 3."
+        "text": "$0$",
+        "rationale": "Not quite: The integrand must use horizontal width, not a mixture of a y expression with x limits."
       }
     ],
     "answer": "C",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: The curves meet at $y=0$, so the horizontal width there is $0$; a single endpoint width does not give the area across $0\\le y\\le2$."
+        "text": "$8$",
+        "rationale": "Not quite: This doubles the enclosed area by counting the same horizontal region twice."
       }
     ],
     "answer": "B",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: Half of the correct triangular region is 1; the whole region over $0\\le y\\le2$ has area 2."
+        "rationale": "Not quite: Using the midpoint height 1 as a constant over width 2 gives 2; the triangular width decreases linearly from 2 to 0, so the area is 2, not 1."
       }
     ],
     "answer": "A",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: At $y=0$ the curves meet, so the width there is 0; the full width integral gives area 1."
+        "text": "$1/2$",
+        "rationale": "Not quite: This halves the area by treating the width profile as though it were a triangle with half the actual height."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.5-q07",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $x=4$ and $x=2-y^2$ on $-2\\le y\\le0$, how wide is the horizontal slice at $y=-1$?",
+    "stem": "For the region between $x=4$ and $x=2-y^2$ on $-2\\le y\\le0$, what is the horizontal slice width at $y=-1$?",
     "options": [
       {
         "key": "A",
-        "text": "5",
-        "rationale": "Not quite: Adding the endpoint coordinates gives 5, but width is right minus left."
+        "text": "$5$",
+        "rationale": "Not quite: Adding the endpoint coordinates gives 5, but width is right endpoint minus left endpoint."
       },
       {
         "key": "B",
-        "text": "3",
-        "rationale": "Correct: At $y=-1$, the left endpoint is $x=1$ and the right endpoint is $x=4$, giving width 3."
+        "text": "$3$",
+        "rationale": "Correct: At $y=-1$, the endpoints are $x=1$ and $x=4$, so the width is $4-1=3$."
       },
       {
         "key": "C",
-        "text": "4",
-        "rationale": "Not quite: This uses the right endpoint as the width and ignores the slice's positive left endpoint."
+        "text": "$4$",
+        "rationale": "Not quite: This uses only the right endpoint and omits the positive left endpoint."
       },
       {
         "key": "D",
-        "text": "1",
-        "rationale": "Not quite: This is the left endpoint $x=2-(-1)^2$, not the distance across the slice."
+        "text": "$1$",
+        "rationale": "Not quite: This is the left endpoint $x=2-(-1)^2$, not the distance between endpoints."
       }
     ],
     "answer": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-8.5-q08",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "The horizontal slice between $x=6$ and $x=2y+2$ has width 2 at which value of $y$ on $0\\le y\\le2$?",
+    "stem": "At what $y$-value is the horizontal width 2 for the region between $x=6$ and $x=2y+2$ on $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "3",
-        "rationale": "Not quite: This lies outside the stated interval and would make the alleged width negative."
+        "text": "$1/2$",
+        "rationale": "Not quite: A width of 3 occurs at $y=1/2$; the requested width is 2."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.5-q09",
     "topicId": "8.5",
     "kind": "frq",
-    "stem": "A region is bounded by x=5 and $x=y^{2},$ with horizontal boundaries y=0 and y=2. (a) Identify right and left curves, (b) set up the area integral, (c) evaluate it.",
+    "stem": "A region is bounded by $x=5$, $x=y^2$, $y=0$, and $y=2$. (a) Which curves are the right and left boundaries? (b) What integral gives the area? (c) What is the area?",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "For $0\\le y\\le2$, $x=5$ is right of $x=y^2$."
           ],
           "unacceptable": [
-            "The right boundary is $x=6$."
+            "The line $x=5$ is the left boundary because it is the smaller x-value."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) 1 point is earned for setting up $\\int_0^2(5-y^2)dy$.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation gives $A=\\int_0^2(5-y^2)dy$."
+            "At each y, subtracting the parabola from 5 gives width $5-y^2$."
           ],
           "unacceptable": [
-            "The calculation gives $A=\\int_0^2(6-y^2)dy$ square units."
+            "Using $6-y^2$ adds one unit of width that is not in the region."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Across the two-unit height, the antiderivative change is $10-8/3=22/3$ square units."
           ],
           "unacceptable": [
-            "The enclosed area is 1 square unit."
+            "Using the maximum width for the full height gives an area of 1."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-8.5-q10",
     "topicId": "8.5",
     "kind": "frq",
-    "stem": "A region is enclosed by $x=4-y^{2}$ and x=y+2. (a) Find the y-coordinates of intersections, (b) identify the right curve between them, (c) compute the enclosed area.",
+    "stem": "A region is enclosed by $x=4-y^2$ and $x=y+2$. (a) What are the y-coordinates of the intersections? (b) Which curve forms the right boundary between them? (c) What is the enclosed area?",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "$4-y^2=y+2$ factors as $(y+2)(y-1)=0$, giving $y=-2$ and $y=1$."
           ],
           "unacceptable": [
-            "The upper intersection occurs at $y=2$."
+            "Solving the intersection equation gives an upper y-value of 2."
           ]
         }
       },
@@ -324,7 +324,7 @@
         "criterion": "(b) 1 point is earned for identifying $4-y^2$ as the right boundary on $[-2,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "At $y=0$, $4-y^2=4$ while $y+2=2$, so $x=4-y^2$ is the right curve."
+            "At $y=0$, $4-y^2=4$ is to the right of $y+2=2$."
           ],
           "unacceptable": [
             "The enclosed interval extends from $y=-2$ to $y=2$."
@@ -336,10 +336,10 @@
         "criterion": "(c) 1 point is earned for integrating the horizontal width to find area $9/2$.",
         "scoringNotes": {
           "acceptable": [
-            "The width is $2-y-y^2$; integrating on [-2,1] gives $9/2$ square units."
+            "Integrating width $(4-y^2)-(y+2)$ from -2 to 1 gives $9/2$ square units."
           ],
           "unacceptable": [
-            "The area is $\\int_{-2}^1(2-y-y^2)dy=1$ square unit."
+            "An area of 1 is reported after evaluating the horizontal-width integral."
           ]
         }
       }
