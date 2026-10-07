@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\frac{5.2 - 1.1}{5.2} \\times 100 \\approx 79\\%$",
-        "rationale": "Correct: The decrease is $5.2 - 1.1 = 4.1$ µmol, and dividing by the pH 7 value gives $4.1/5.2 \\approx 0.79$, a decrease of about 79%."
+        "text": "Compare the mean decrease with the starting mean: $(5.2-1.1)/5.2\\times100\\approx79\\%$, then note that the pH 7 and pH 9 confidence intervals do not overlap.",
+        "rationale": "Correct: The decrease is 4.1 µmol; $4.1/5.2\\approx0.79$, or about 79%. The nonoverlapping pH 7 and pH 9 confidence intervals support a difference in means."
       },
       {
         "key": "B",
-        "text": "$\\frac{1.1}{5.2} \\times 100 \\approx 21\\%$",
-        "rationale": "Not quite: This gives the pH 9 value as a percent of the pH 7 value, the amount remaining, not the amount of decrease."
+        "text": "Compare the final mean with the starting mean: $1.1/5.2\\times100\\approx21\\%$, the fraction remaining rather than the decrease.",
+        "rationale": "Not quite: This computes the fraction remaining, about 21%, not the decrease from the starting pH 7 value."
       },
       {
         "key": "C",
-        "text": "$\\frac{5.2 - 1.1}{4.8} \\times 100 \\approx 85\\%$",
-        "rationale": "Not quite: This divides by 4.8 µmol, the pH 6 value, instead of the pH 7 starting value of 5.2 µmol."
+        "text": "Divide the decrease by the pH 6 mean: $(5.2-1.1)/4.8\\times100\\approx85\\%$, then use it as the pH 7 decrease.",
+        "rationale": "Not quite: The pH 6 mean is not the baseline; the decrease is relative to the pH 7 mean of 5.2 µmol."
       },
       {
         "key": "D",
-        "text": "$\\frac{5.2 - 1.1}{1.1} \\times 100 \\approx 373\\%$",
-        "rationale": "Not quite: This divides by the pH 9 (final) value; percent decrease is relative to the starting pH 7 value."
+        "text": "Divide the decrease by the pH 9 mean: $(5.2-1.1)/1.1\\times100\\approx373\\%$, because the final mean sets the baseline.",
+        "rationale": "Not quite: Percent decrease uses the initial value as denominator, not the final pH 9 value."
       }
     ],
     "answer": "A",
@@ -197,23 +197,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Synthesis on that strand stops, because the next phosphodiester bond requires a 3′ hydroxyl group that the analog lacks.",
-        "rationale": "Correct: The 3′ -OH of the last nucleotide is where the next nucleotide is joined, so extension stops."
+        "text": "Extension stops after incorporation because the next nucleotide does not form a phosphodiester bond at the analog’s 3′ end.",
+        "rationale": "Correct: DNA polymerase extends a strand through its terminal 3′ hydroxyl; without that group, the next phosphodiester bond does not form."
       },
       {
         "key": "B",
-        "text": "Synthesis on that strand continues from the 5′ end of the analog, because the polymerase can join nucleotides to either end of a nucleotide.",
-        "rationale": "Not quite: DNA polymerase adds nucleotides only to a 3′ end, so it cannot extend from the 5′ end."
+        "text": "Extension continues with the next nucleotide attached to the analog’s 5′ phosphate instead of its sugar.",
+        "rationale": "Not quite: DNA polymerase extends the growing strand at its 3′ hydroxyl, and the analog lacks the group needed at that end."
       },
       {
         "key": "C",
-        "text": "Synthesis on that strand continues normally, because the next nucleotide bonds to the phosphate group of the analog.",
-        "rationale": "Not quite: The incoming nucleotide is joined to the 3′ -OH of the last nucleotide, not to its phosphate, so the missing hydroxyl blocks the bond."
+        "text": "Extension continues because the next nucleotide can form a phosphodiester bond with a base on the analog.",
+        "rationale": "Not quite: Phosphodiester bonds form through sugar hydroxyl groups, not by attaching the incoming nucleotide to a base."
       },
       {
         "key": "D",
-        "text": "Synthesis on that strand continues, because base pairing with the template alone positions the next nucleotide.",
-        "rationale": "Not quite: Base pairing positions the incoming nucleotide, but a covalent phosphodiester bond must still form at a 3′ -OH, and without it no bond forms."
+        "text": "Extension continues after a polymerase removes the analog’s terminal phosphate and exposes a new 3′ hydroxyl.",
+        "rationale": "Not quite: The analog lacks the 3′ oxygen needed for extension, and polymerase does not restore that atom by removing a phosphate."
       }
     ],
     "answer": "A",
@@ -255,14 +255,14 @@
     "id": "biology-1.3-q09",
     "topicId": "1.3",
     "kind": "frq",
-    "stem": "A cell-free mixture contains glucose monomers and an enzyme that extends a starch chain at one end. In a first run, chains lengthen from 5 to 40 glucose units as 350 µmol of new glycosidic bonds form, and the free water in the mixture increases by 350 µmol. In a second run, a protein that binds the enzyme’s active site is added; chain length stays at 5 units and the free water does not change. In a third run, a second enzyme digests the long chains in water containing a heavy oxygen isotope, and 350 µmol of glycosidic bonds are cleaved. (a) Explain why the increase in free water in the first run matches the number of new bonds. (b) Predict where the heavy oxygen would appear after digestion in the third run, and justify your prediction using the amount of water the cleavage requires. (c) Explain, using both observations, why chain length and free water stay unchanged in the second run.",
+    "stem": "A cell-free mixture contains glucose monomers and an enzyme that extends a starch chain at one end. In a first run, chains lengthen from 5 to 40 glucose units; replicate assays measure 331, 347, 358, and 372 µmol of new glycosidic bonds and a free-water increase of 327, 345, 361, and 377 µmol. In a second run, a protein that binds the enzyme’s active site is added; chain length stays near 5 units and free-water measurements remain near the starting value. In a third run, a second enzyme digests long chains in heavy-oxygen water and 350 µmol of glycosidic bonds are cleaved. (a) Explain the relationship between the first-run bond formation and free-water measurements. (b) Predict where the heavy oxygen would appear after digestion in the third run, and justify your prediction using the water required. (c) Explain why chain length and free water remain near their starting values in the second run.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Explains that each glycosidic bond formed between glucose monomers releases one water molecule (dehydration synthesis), so 350 µmol of bonds release 350 µmol of water.",
+        "criterion": "(a) Relates the similar first-run bond-formation and water-increase measurements to one water molecule being released per glycosidic bond formed.",
         "scoringNotes": {
           "acceptable": [
-            "Every glycosidic bond that forms gives off one water, so 350 µmol of new bonds gives 350 µmol more free water."
+            "The bond and water measurements rise by similar amounts because forming each glycosidic bond releases one water molecule."
           ],
           "unacceptable": [
             "Water is used up to join the glucose units, so free water would decrease."
@@ -271,37 +271,37 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Predicts that the heavy oxygen would appear in the glucose or short-chain products of digestion.",
+        "criterion": "(b) Predicts that heavy oxygen appears in glucose or short-chain digestion products.",
         "scoringNotes": {
           "acceptable": [
-            "The label would end up in the glucose units and shorter chains made by digestion."
+            "The label would appear in the glucose and shorter chains made during digestion."
           ],
           "unacceptable": [
-            "The label would stay in the surrounding water and not appear in the products."
+            "The label stays only in the surrounding water and cannot enter products."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Justifies the prediction by stating that hydrolysis adds the atoms of one water molecule across each cleaved bond, so 350 µmol of water is consumed and its oxygen enters the products.",
+        "criterion": "(b) Explains that hydrolysis consumes one water molecule per cleaved bond and incorporates water atoms into products.",
         "scoringNotes": {
           "acceptable": [
-            "Digestion uses water to break each bond, so atoms from the labeled water are added to the products."
+            "Hydrolysis adds atoms from water across each cleaved bond, so labeled oxygen enters the products."
           ],
           "unacceptable": [
-            "Digestion releases water as the bonds break, so the label leaves the products."
+            "Digestion releases water as bonds break, so the label leaves the products."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the bound protein blocks the active site, so the enzyme cannot catalyze new bond formation, and with no new bonds no additional water is released.",
+        "criterion": "(c) Explains that the active-site-binding protein blocks catalysis, preventing new bond formation and its associated water release.",
         "scoringNotes": {
           "acceptable": [
-            "The active site is occupied, so no new glucose is joined and no more water is given off."
+            "The inhibitor occupies the active site, so the enzyme joins few new glucose units and releases little additional water."
           ],
           "unacceptable": [
-            "The protein digests the chain, so the length stays the same."
+            "The bound protein uses the glucose monomers, leaving fewer available for chain extension."
           ]
         }
       }
@@ -341,7 +341,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Predicts that the number of free amino groups increases.",
+        "criterion": "(c) Predicts that the number of free amino groups increases during digestion.",
         "scoringNotes": {
           "acceptable": [
             "There would be more free amino groups after digestion than before."
@@ -353,10 +353,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that each cleaved peptide bond creates a new free amino group on one product, so the count rises from one to 60.",
+        "criterion": "(c) Explains that cleavage of peptide bonds creates additional free amino termini, increasing the count.",
         "scoringNotes": {
           "acceptable": [
-            "Each time a peptide bond is cut, one of the pieces gets a new free amino end, giving 60 in total."
+            "Each cleaved peptide bond creates a new amino end on a product, so the mixture has more free amino groups after digestion."
           ],
           "unacceptable": [
             "Free amino groups increase because hydrolysis builds new amino acids from the water."

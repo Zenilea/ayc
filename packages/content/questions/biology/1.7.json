@@ -7,26 +7,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The 10 nM rate is clearly higher than the 5 nM rate, because its mean value is larger.",
-        "rationale": "Not quite: The means differ by only 0.2 µmol/min, which is similar in size to the SE values, so a higher rate is not clearly shown."
+        "text": "The 10 nM mean is 0.2 µmol/min above the 5 nM mean, a gap similar to the SE values.",
+        "rationale": "Correct: The mean difference of 0.2 µmol/min is comparable to the SE values of 0.13 and 0.18, so the data do not clearly distinguish the means."
       },
       {
         "key": "B",
-        "text": "The 10 nM rate is not clearly different, because the 0.2 µmol/min gap is similar to the SE values.",
-        "rationale": "Correct: 3.9 − 3.7 = 0.2 µmol/min, while the SE values are 0.13 and 0.18 µmol/min, so the uncertainty is comparable to the difference."
+        "text": "The 10 nM rate is clearly higher because its mean is 0.2 µmol/min larger.",
+        "rationale": "Not quite: A slightly larger mean alone does not show a clear difference when the gap is comparable to the SE values."
       },
       {
         "key": "C",
-        "text": "The 10 nM mean is more precise, because its SE is larger than the SE at 5 nM.",
-        "rationale": "Not quite: A larger SE (0.18 versus 0.13 µmol/min) means the mean is estimated less precisely."
+        "text": "The 10 nM mean is more precise because its SE is 0.18 rather than 0.13 µmol/min.",
+        "rationale": "Not quite: The larger SE at 10 nM indicates less precise estimation."
       },
       {
         "key": "D",
-        "text": "The rate is proportional to subunit concentration, because the means rise from 0 to 10 nM.",
-        "rationale": "Not quite: The rate rises by about 3.6 µmol/min from 0 to 5 nM but by only 0.2 µmol/min from 5 to 10 nM, so it is not proportional."
+        "text": "The rate is proportional to concentration because both means rise as concentration increases.",
+        "rationale": "Not quite: A 3.6 increase from 0 to 5 nM followed by only a 0.2 increase from 5 to 10 nM is not proportional."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "stimulusId": "biology-s19"
@@ -162,27 +162,27 @@
     "id": "biology-1.7-q06",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A researcher treats a single-chain protein with a reagent that breaks hydrogen bonds between backbone C=O and N-H groups. Mass spectrometry shows the amino-acid sequence is unchanged, a circular dichroism scan shows less signal from repeating coils and sheets, and a disulfide bond between two cysteine side chains remains. Which level of protein structure was most directly disrupted?",
+    "stem": "A single-chain protein is treated with a reagent that weakens hydrogen bonding between backbone groups. After treatment, a spectroscopy assay shows less signal from alpha helices and beta sheets, while the amino-acid sequence and a disulfide bond remain unchanged. Which level of protein structure is most directly affected?",
     "options": [
       {
         "key": "A",
         "text": "Secondary structure",
-        "rationale": "Correct: Repeating coils and sheets are local backbone patterns held by hydrogen bonds, which is secondary structure."
+        "rationale": "Correct: Alpha helices and beta sheets are local backbone arrangements stabilized by hydrogen bonds."
       },
       {
         "key": "B",
         "text": "Quaternary structure",
-        "rationale": "Not quite: Quaternary structure requires more than one polypeptide, and this protein has a single chain."
+        "rationale": "Not quite: Quaternary structure describes interactions among multiple polypeptide subunits; this protein has one chain."
       },
       {
         "key": "C",
         "text": "Primary structure",
-        "rationale": "Not quite: The amino-acid sequence is unchanged, so primary structure is intact."
+        "rationale": "Not quite: The amino-acid sequence remains unchanged, so the primary structure is not altered."
       },
       {
         "key": "D",
         "text": "Tertiary structure",
-        "rationale": "Not quite: Tertiary structure is the overall fold set by R-group interactions, and the disulfide bond between R groups remains intact."
+        "rationale": "Not quite: The measured change is in local helices and sheets, while the stated disulfide interaction remains intact."
       }
     ],
     "answer": "A",
@@ -255,7 +255,7 @@
     "id": "biology-1.7-q09",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "A protein is made of two associated polypeptide subunits. A mutation replaces one charged residue in the first subunit with a nonpolar residue; the residue lies at the surface where the two subunits contact each other. (a) A student claims the first subunit becomes shorter. Evaluate the claim using primary structure. (b) Predict one way the replacement could affect tertiary folding of the first subunit. (c) Predict how the replacement could affect the stability of the two-subunit complex and justify the prediction using the interactions at the contact surface.",
+    "stem": "A protein is made of two associated polypeptide subunits. A mutation replaces one charged residue in the first subunit with a nonpolar residue; the residue lies at the surface where the two subunits contact each other and forms a salt bridge with an oppositely charged residue on the second subunit. (a) A student claims the first subunit becomes shorter. Evaluate the claim using primary structure. (b) Predict one way the replacement could affect tertiary folding of the first subunit. (c) Predict how the replacement could affect the stability of the two-subunit complex and justify the prediction using the interactions at the contact surface.",
     "rubric": [
       {
         "points": 1,
@@ -283,10 +283,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Predicts that the complex is less stable, justified by loss of the charge-based interactions at the contact surface between subunits.",
+        "criterion": "(c) Predicts that the complex is less stable and explains that replacing the charged residue removes the stated salt bridge at the subunit interface.",
         "scoringNotes": {
           "acceptable": [
-            "The charged residue likely attracted a partner group on the second subunit, so replacing it with a nonpolar one weakens the interaction and the complex."
+            "The replacement removes the salt bridge with the second subunit, weakening an interaction that helps hold the complex together."
           ],
           "unacceptable": [
             "The association is unchanged because the mutated residue is in the first subunit and not in the second."
@@ -558,7 +558,7 @@
             "The 25°C mean of 38 units/min is greater than the other two measured means."
           ],
           "unacceptable": [
-            "The 25°C result establishes the enzyme's optimum under every possible condition."
+            "The 50°C condition is best because it is the warmest of the three measured temperatures."
           ]
         }
       },
