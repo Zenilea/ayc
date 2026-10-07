@@ -39,17 +39,17 @@
     "options": [
       {
         "key": "A",
-        "text": "G has a local minimum at c.",
+        "text": "$G$ has a local minimum at $c$.",
         "rationale": "Not quite: Negative-to-positive derivative change would be needed."
       },
       {
         "key": "B",
-        "text": "G has a local maximum at c.",
+        "text": "$G$ has a local maximum at $c$.",
         "rationale": "Correct: $G'=f$ changes from positive to negative."
       },
       {
         "key": "C",
-        "text": "G has a point of inflection at c.",
+        "text": "$G$ has a point of inflection at $c$.",
         "rationale": "Not quite: $G'$ sign change implies an extremum, not necessarily concavity change."
       },
       {
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Because $G'=f$ and $f$ increases, the graph of $G$ is concave up.",
-        "rationale": "Correct: Since $G'=f$, an increasing derivative makes $G$ concave up."
+        "text": "The slopes of $G$ become larger, so $G$ is concave up.",
+        "rationale": "Correct: $G'=f$, and increasing slope means positive second derivative."
       },
       {
         "key": "B",
-        "text": "An increasing $f$ makes the accumulated function $G$ concave down.",
-        "rationale": "Not quite: This treats an increasing rate as a decreasing derivative; since $Gprime=f$ increases, $G$ is concave up."
+        "text": "The slopes of $G$ become more negative, so $G$ is concave down.",
+        "rationale": "Not quite: The rate is increasing, so slopes become larger rather than more negative."
       },
       {
         "key": "C",
-        "text": "The function $G$ decreases wherever its derivative $f$ is increasing.",
-        "rationale": "Not quite: The sign of $f$ determines whether $G$ decreases; knowing only that $f$ increases is not enough."
+        "text": "$G$ decreases throughout the interval.",
+        "rationale": "Not quite: The sign of the rate is not specified, so increase or decrease cannot be determined."
       },
       {
         "key": "D",
-        "text": "The function $G$ has a local maximum because its derivative is increasing.",
-        "rationale": "Not quite: A local maximum requires $G'=f$ to change from positive to negative, which is not implied by an increasing $f$."
+        "text": "$G$ reaches a local maximum where the rate turns upward.",
+        "rationale": "Not quite: Increasing derivative gives concavity, but a local maximum requires a positive-to-negative sign change."
       }
     ],
     "answer": "A",
@@ -163,17 +163,17 @@
     "id": "calculus-bc-6.5-q06",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "If $G'(x)=f(x),$ and the graph of f has a local maximum at x=3, what does that alone imply about G?",
+    "stem": "A measured rate curve has a local maximum at $x=3$, and a cumulative total $G$ is defined from that rate. What feature of $G$ is guaranteed at $x=3$?",
     "options": [
       {
         "key": "A",
-        "text": "G has a local maximum at x=3.",
+        "text": "$G$ has a local maximum at $x=3$.",
         "rationale": "Not quite: An extremum of G requires f to change sign, which is not implied."
       },
       {
         "key": "B",
         "text": "$G'$ has a local maximum at $x=3$.",
-        "rationale": "Correct: Since $G'=f$, a local maximum of $f$ is a local maximum of the derivative $G'$."
+        "rationale": "Correct: The measured rate is $G'$, so its local maximum is a local maximum of the derivative."
       },
       {
         "key": "C",
@@ -182,7 +182,7 @@
       },
       {
         "key": "D",
-        "text": "G is concave down on both sides of x=3.",
+        "text": "$G$ is concave down on both sides of $x=3$.",
         "rationale": "Not quite: Concavity of $G$ depends on whether $f=G'$ is increasing or decreasing nearby; a local maximum alone does not establish that it decreases on both sides."
       }
     ],
@@ -195,26 +195,26 @@
     "id": "calculus-bc-6.5-q07",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "A cumulative cost $G$ has derivative $Gprime=f$, where the rate $f$ is negative and decreasing over an interval. What happens to $G$ there?",
+    "stem": "A cumulative cost $G$ has derivative $G\\prime=f$, where the rate $f$ is negative and decreasing over an interval. Which description fits $G$ on that interval?",
     "options": [
       {
         "key": "A",
-        "text": "G decreases and is concave up.",
+        "text": "$G$ decreases and is concave up.",
         "rationale": "Not quite: A decreasing f makes $G'$ decrease, so G is concave down."
       },
       {
         "key": "B",
-        "text": "G increases and is concave down.",
+        "text": "$G$ increases and is concave down.",
         "rationale": "Not quite: Negative f means G decreases."
       },
       {
         "key": "C",
-        "text": "G has a local minimum.",
-        "rationale": "Not quite: A decreasing derivative makes $G$ concave down, even though the negative derivative means $G$ decreases."
+        "text": "$G$ has a local minimum.",
+        "rationale": "Not quite: A local minimum would require $G'$ to switch from negative to positive; here it remains negative and decreases."
       },
       {
         "key": "D",
-        "text": "G decreases and is concave down.",
+        "text": "$G$ decreases and is concave down.",
         "rationale": "Correct: Negative f makes G decrease; decreasing f makes $G'$ decrease and G concave down."
       }
     ],
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.5-q08",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "A running total is defined by $G(x)=\\int_{1}^{x}f(t)\\,dt$. At $x=c$, measurements show $f(c)=0$ and $f$ changes from negative to positive. Which conclusion is justified about $G(c)$?",
+    "stem": "Suppose $G'=f$, with $f(c)=0$ and $f$ changing from negative to positive at $c$. Which local behavior follows for $G$?",
     "options": [
       {
         "key": "A",
-        "text": "$G(c)=0$.",
-        "rationale": "Not quite: The endpoint rate being zero gives $G'(c)=0$; it does not make the accumulated total from 1 to c zero."
+        "text": "The accumulated total is zero at $c$.",
+        "rationale": "Not quite: The endpoint rate gives $G'(c)=0$, while $G(c)$ depends on the whole interval."
       },
       {
         "key": "B",
-        "text": "$G(c)=f(c)=0$.",
-        "rationale": "Not quite: The accumulated total is an integral over an interval, not just the rate at its endpoint."
+        "text": "$G$ has a local maximum because the rate changes sign.",
+        "rationale": "Not quite: A negative-to-positive change in $G'$ makes $G$ decrease and then increase."
       },
       {
         "key": "C",
-        "text": "The value of $G(c)$ depends on the rates from 1 to c.",
-        "rationale": "Correct: The value $G(c)$ is the signed accumulation over the entire interval from 1 to c, so the endpoint value $f(c)$ is not enough to determine it."
+        "text": "$G$ decreases before $c$ and increases after $c$.",
+        "rationale": "Correct: The derivative changes from negative to positive, so $G$ decreases then increases."
       },
       {
         "key": "D",
-        "text": "$G$ has a local maximum at $c$.",
-        "rationale": "Not quite: A change in $G'=f$ from negative to positive makes $G$ have a local minimum, not a maximum."
+        "text": "$G(c)$ equals the average rate from 1 to $c$.",
+        "rationale": "Not quite: The accumulated value is an integral; an average rate also requires division by the interval length."
       }
     ],
     "answer": "C",

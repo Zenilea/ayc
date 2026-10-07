@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "4",
-        "rationale": "Not quite: Using the right endpoint height $f(2)=4$ for both width-1 rectangles gives $4+4=8$, not 4."
+        "rationale": "Not quite: This uses only the final sample height $f(2)=4$ and omits the height $f(1)=1$ on the other left rectangle."
       },
       {
         "key": "C",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.2-q03",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "A cooling system’s rate of heat removal increases throughout a time interval. On the same partition, how does the left-endpoint estimate compare with the total heat removal?",
+    "stem": "A cooling system removes heat at a continuously increasing rate. For the same partition, which statement correctly compares its endpoint estimates with the total heat removed?",
     "options": [
       {
         "key": "A",
-        "text": "The left sum is at least the integral.",
-        "rationale": "Not quite: For an increasing rate, each left-endpoint value is no greater than the later values on its subinterval."
+        "text": "The right sum exceeds the total heat removed.",
+        "rationale": "Not quite: For an increasing rate, the right endpoints are no smaller than the rate elsewhere in each panel."
       },
       {
         "key": "B",
-        "text": "The right sum is at most the integral.",
-        "rationale": "Not quite: The right sum uses values no smaller than the earlier values, so it is an overestimate for an increasing rate."
+        "text": "The right sum is lower than the left sum.",
+        "rationale": "Not quite: Increasing endpoint heights make each right rectangle at least as tall as its left counterpart."
       },
       {
         "key": "C",
-        "text": "The midpoint sum equals the integral.",
-        "rationale": "Not quite: A midpoint estimate is not generally exact merely because the rate increases."
+        "text": "A midpoint estimate is exact because the rate is monotone.",
+        "rationale": "Not quite: Monotonicity alone does not make a midpoint estimate exact."
       },
       {
         "key": "D",
-        "text": "The left sum is at most the integral.",
-        "rationale": "Correct: On each subinterval an increasing rate is at least its left-endpoint value, so the left sum underestimates the accumulated heat removal."
+        "text": "The left sum is at most the total heat removed.",
+        "rationale": "Correct: Each left endpoint value is no greater than the increasing rate across that panel."
       }
     ],
     "answer": "D",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.2-q05",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "A position graph is concave up throughout an interval. If a student estimates its signed change using one trapezoid joining the endpoint values, which bias is expected?",
+    "stem": "A position function is concave up on an interval, and a student uses one trapezoid between its endpoint values to estimate the integral of the function. Which statement describes the estimate?",
     "options": [
       {
         "key": "A",
-        "text": "The rule overestimates the integral.",
-        "rationale": "Correct: Chords lie above a concave-up graph."
+        "text": "The endpoint chord stays above the graph, so the estimate is too large.",
+        "rationale": "Correct: Concavity upward places the chord above the curve over the interval."
       },
       {
         "key": "B",
-        "text": "The rule underestimates the integral.",
-        "rationale": "Not quite: That is typical for concave-down graphs."
+        "text": "Concavity has no effect on the sign of trapezoidal error.",
+        "rationale": "Not quite: The chord comparison depends on the graph bending upward or downward."
       },
       {
         "key": "C",
-        "text": "The rule may be exact for any concave-up function.",
-        "rationale": "Not quite: Concavity alone does not make the graph coincide with its endpoint chord; exactness occurs only in special cases such as a linear function."
+        "text": "The estimate equals the integral only when the endpoints are zero.",
+        "rationale": "Not quite: Exactness depends on the shape between endpoints, not whether endpoint values are zero."
       },
       {
         "key": "D",
-        "text": "The rule may overestimate or underestimate depending on the interval width.",
-        "rationale": "Not quite: For a concave-up graph, the endpoint chord lies above the graph throughout the interval, so the trapezoidal estimate is an overestimate."
+        "text": "The curve rises above its endpoint chord, making the estimate too small.",
+        "rationale": "Not quite: A concave-up curve lies below its chords, not above them."
       }
     ],
     "answer": "A",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.2-q08",
     "topicId": "6.2",
     "kind": "mcq",
-    "stem": "A continuously increasing attendance rate is sampled at the endpoints of each interval in a partition. Which comparison must hold between the left and right sums?",
+    "stem": "An attendance rate increases continuously over each subinterval of a partition. A student forms left- and right-endpoint sums from the same partition. Which comparison follows?",
     "options": [
       {
         "key": "A",
-        "text": "The left sum is greater than the right sum.",
-        "rationale": "Not quite: Increasing rates have right-endpoint values at least as large as left-endpoint values on each subinterval."
+        "text": "The left sum exceeds the right sum.",
+        "rationale": "Not quite: This reverses the endpoint heights; for an increasing rate, each right endpoint is at least as high as the matching left endpoint."
       },
       {
         "key": "B",
-        "text": "The left sum is at most the right sum.",
-        "rationale": "Correct: Right endpoint heights are at least the matching left endpoint heights."
+        "text": "The left sum is no greater than the right sum.",
+        "rationale": "Correct: Every right-endpoint rectangle is at least as tall as its left-endpoint partner on the same partition."
       },
       {
         "key": "C",
-        "text": "The left and right sums are equal for every partition.",
-        "rationale": "Not quite: They are equal only in special cases such as constant functions."
+        "text": "The two sums are equal on every partition.",
+        "rationale": "Not quite: Equality on every partition would require equal endpoint heights, as for a constant rate."
       },
       {
         "key": "D",
-        "text": "Their order changes with the width of each interval.",
-        "rationale": "Not quite: For a common partition, increasing values make each right-endpoint rectangle at least as tall as its corresponding left-endpoint rectangle."
+        "text": "The ordering depends on the widths in the partition.",
+        "rationale": "Not quite: Positive widths multiply the endpoint heights, so each paired rectangle preserves the ordering for an increasing rate."
       }
     ],
     "answer": "B",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-6.2-q09",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "A sensor measures $f(x)=x^2$ on $[0,3]$ at three equal intervals. (a) Find the left sum. (b) Find the right sum. (c) Explain why one estimate is low and the other is high.",
+    "stem": "A flow sensor measures a rate that is approximately $x^2$ on $[0,3]$. Its readings at $x=0,1,2,3$ are $0.2,0.9,4.3,8.7$, reflecting small measurement errors. (a) Find the left sum. (b) Find the right sum. (c) Explain why one estimate is low and the other is high.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses Δx=1 and left values 0,1,4 to get L₃=5.",
+        "criterion": "(a) Uses width 1 and measured left heights 0.2, 0.9, and 4.3 to get $L_3=5.4$.",
         "scoringNotes": {
           "acceptable": [
-            "The left-endpoint sample has heights 0, 1, and 4; with width 1, the rectangle areas total 5."
+            "The three left readings total $0.2+0.9+4.3=5.4$; each has width 1."
           ],
           "unacceptable": [
-            "Including x=3 produces a left sum of 14."
+            "Including the final reading gives a left sum of 14.1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Uses right values 1,4,9 to get R₃=14.",
+        "criterion": "(b) Uses measured right heights 0.9, 4.3, and 8.7 to get $R_3=13.9$.",
         "scoringNotes": {
           "acceptable": [
-            "Right-endpoint heights 1, 4, and 9 give three unit-width rectangles with combined area 14."
+            "The right readings total $0.9+4.3+8.7=13.9$ with width 1."
           ],
           "unacceptable": [
-            "Adding only the last two heights gives a right sum of 13."
+            "Using only readings at $x=0,1,2$ gives a right sum of 5.4."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that $x^2$ increases on $[0,3]$, so the left sum underestimates and the right sum overestimates the integral.",
+        "criterion": "(c) Explains that the underlying function increases, so left rectangles underestimate and right rectangles overestimate the integral; the noisy readings are sampled values.",
         "scoringNotes": {
           "acceptable": [
-            "Since the measured function rises across each interval, each left rectangle is below the curve and each right rectangle is above it."
+            "The underlying rate increases across the interval, so left samples tend to sit below each panel and right samples above it."
           ],
           "unacceptable": [
-            "The left estimate is an overestimate for the increasing function $x^2$."
+            "The right sum must be lower because the final reading has a small measurement error."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.2-q10",
     "topicId": "6.2",
     "kind": "frq",
-    "stem": "A pump’s flow rate $f$ is sampled at times $x=0,1,3,5$, with rates 2, 4, 3, and 7 L/min. (a) Find the trapezoidal estimate of total flow. (b) Find the left sum. (c) Compare the estimates for these readings.",
+    "stem": "A pump flow rate is sampled at times $0,1,3,5$, with readings $2,4,3,7$ L/min. (a) Find the trapezoidal estimate of total flow. (b) Find the left sum. (c) Explain why the trapezoidal estimate differs from the left sum by the amount it does for these readings.",
     "rubric": [
       {
         "points": 2,
@@ -333,13 +333,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States the trapezoidal estimate exceeds the left sum by 4 for these data.",
+        "criterion": "(c) Explains that on each interval the trapezoid-minus-left contribution is half the interval width times the change in endpoint rates, totaling 4 L.",
         "scoringNotes": {
           "acceptable": [
-            "The trapezoidal estimate exceeds the left sum by $20-16=4$ units."
+            "The trapezoid adds half of each panel width times its endpoint rate change; the three contributions are $1,-1,4$, totaling 4 L."
           ],
           "unacceptable": [
-            "The left estimate exceeds the trapezoidal estimate by 4 L because the trapezoids use average endpoint heights."
+            "The trapezoidal estimate is 4 L larger because trapezoids use average endpoint heights."
           ]
         }
       }

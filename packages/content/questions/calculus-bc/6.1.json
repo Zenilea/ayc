@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.1-q01",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A treatment tank receives solution at a net rate r(t), measured in liters per hour. Over the first 4 hours, sensors show that the signed area under the rate graph is 18 liters. What is the change in the tank volume during those 4 hours?",
+    "stem": "A tank receives solution at a rate that rises linearly from 2 to 7 liters per hour during the first 4 hours. What is the volume change over this interval?",
     "options": [
       {
         "key": "A",
-        "text": "18 liters per hour",
-        "rationale": "Not quite: Integrating a rate over time gives liters, not liters per hour."
+        "text": "The average rate is $4.5$ liters per hour.",
+        "rationale": "Not quite: This reports the average rate, not the accumulated volume change over four hours."
       },
       {
         "key": "B",
-        "text": "4 liters",
-        "rationale": "Not quite: Four hours is the width of the interval, while the stated integral gives the volume change over that interval."
+        "text": "The volume increases by 4 liters.",
+        "rationale": "Not quite: The interval width is 4 hours, but the volume change is the area of a trapezoid under the rate graph."
       },
       {
         "key": "C",
-        "text": "$-18$ liters",
-        "rationale": "Not quite: The rate is positive, so the signed accumulated change is positive."
+        "text": "The volume decreases by 18 liters.",
+        "rationale": "Not quite: Both endpoint rates are positive, so the signed area and volume change are positive."
       },
       {
         "key": "D",
-        "text": "18 liters",
-        "rationale": "Correct: Accumulated change is the signed integral of the rate, so the volume rises by 18 liters."
+        "text": "The volume increases by 18 liters.",
+        "rationale": "Correct: The trapezoid area is $\\frac{2+7}{2}(4)=18$ liters."
       }
     ],
     "answer": "D",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.1-q02",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A particle moves along a line. Its velocity graph is above the time axis from t=0 to t=3 and has geometric area 12 meters. Which statement gives its displacement over this interval?",
+    "stem": "A particle moves along a line with velocity that increases linearly from 0 to 8 meters per second during the first 3 seconds. What is its displacement over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "The displacement is $-12$ units.",
-        "rationale": "Not quite: Area above the axis contributes positively to displacement, so it cannot be $-12$ units."
+        "text": "The displacement is $-12$ meters.",
+        "rationale": "Not quite: The velocity is nonnegative, so the signed area cannot be negative."
       },
       {
         "key": "B",
-        "text": "The displacement is $12$ units.",
-        "rationale": "Correct: The positive signed area under velocity equals displacement, which is $12$ units."
+        "text": "The displacement is $12$ meters.",
+        "rationale": "Correct: The velocity-time graph is a triangle with area $\\frac12(3)(8)=12$ meters."
       },
       {
         "key": "C",
-        "text": "The displacement is $12$ units per time.",
-        "rationale": "Not quite: Integrating velocity over time yields position units, not units per time."
+        "text": "The displacement is $12$ meters per second.",
+        "rationale": "Not quite: The graph height is a rate, while its area multiplies by seconds and has units of meters."
       },
       {
         "key": "D",
-        "text": "The displacement is $36$ units.",
-        "rationale": "Not quite: Multiplying the total area 12 by the 3-second interval counts time twice; the area itself is the displacement."
+        "text": "The displacement is $24$ meters.",
+        "rationale": "Not quite: Using a rectangle with height 8 over all 3 seconds ignores that the velocity rises from 0."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.1-q03",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A reservoir has a net outflow rate of 4 gallons per minute for 5 minutes. What is the change in the reservoir volume over that interval?",
+    "stem": "A reservoir has a net outflow rate that increases linearly from 2 to 6 gallons per minute over 5 minutes. What is the change in the reservoir volume?",
     "options": [
       {
         "key": "A",
         "text": "$-20$ gallons",
-        "rationale": "Correct: Change equals rate times time: $(-4)(5)=-20$ gallons."
+        "rationale": "Correct: The signed rate is negative, and the trapezoid gives $-\\frac{2+6}{2}(5)=-20$ gallons."
       },
       {
         "key": "B",
         "text": "20 gallons",
-        "rationale": "Not quite: This ignores the negative rate and reverses the direction of change."
+        "rationale": "Not quite: This uses the magnitude of the outflow and loses the negative sign of the volume change."
       },
       {
         "key": "C",
-        "text": "$-4$ gallons",
-        "rationale": "Not quite: The value $-4$ gallons per minute is a rate; multiplying it by 5 minutes gives the accumulated change in gallons."
+        "text": "$-8$ gallons",
+        "rationale": "Not quite: This adds the endpoint rates but omits accumulation across the 5-minute interval."
       },
       {
         "key": "D",
         "text": "$-20$ gallons per minute",
-        "rationale": "Not quite: Multiplying rate by time removes the per-minute unit."
+        "rationale": "Not quite: Integrating a rate over 5 minutes gives gallons, not gallons per minute."
       }
     ],
     "answer": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.1-q05",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "A channel’s inflow rate rises linearly from 0 to 5 L/min during the first 6 minutes. What volume enters the channel during that interval?",
+    "stem": "What value results for the volume entering a channel if its inflow rate rises linearly from 0 to 5 L/min over 6 minutes?",
     "options": [
       {
         "key": "A",
-        "text": "30 L",
-        "rationale": "Not quite: This uses a rectangle $base\\times height$ instead of the triangular area."
+        "text": "The average rate is 2.5 L/min.",
+        "rationale": "Not quite: This gives the average of the two endpoint rates, not the total volume."
       },
       {
         "key": "B",
-        "text": "15 L",
-        "rationale": "Correct: The signed area is (1/2)(6)(5)=15 L."
+        "text": "The channel receives 15 L.",
+        "rationale": "Correct: The triangle area is $\\frac12(6)(5)=15$ liters."
       },
       {
         "key": "C",
-        "text": "15 L/min",
-        "rationale": "Not quite: The area multiplies minutes by liters per minute, giving liters."
+        "text": "The channel receives 15 L/min.",
+        "rationale": "Not quite: Multiplying rate by minutes gives volume in liters."
       },
       {
         "key": "D",
-        "text": "$-15$ L",
-        "rationale": "Not quite: The triangular graph lies above the axis, so its contribution is positive."
+        "text": "The channel loses 15 L.",
+        "rationale": "Not quite: The inflow rate is positive throughout the interval, so the volume gain is positive."
       }
     ],
     "answer": "B",
@@ -172,8 +172,8 @@
       },
       {
         "key": "B",
-        "text": "Its displacement is $-7$ m.",
-        "rationale": "Not quite: This uses only the first interval’s velocity times time and omits the later $+3$ m displacement."
+        "text": "$-14$ m",
+        "rationale": "Not quite: This uses $(-2)(7)=-14$ m for the first phase and omits the later $+3$ m displacement."
       },
       {
         "key": "C",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "8 units",
-        "rationale": "Not quite: The signed area below the axis reduces the integral, so adding both geometric areas overstates the net change."
+        "rationale": "Not quite: This keeps the positive area but ignores the 3 units of signed area below the axis."
       },
       {
         "key": "D",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "Years per person",
-        "rationale": "Not quite: Dividing the time units by the population-rate units reverses the units; integration multiplies people/year by years."
+        "text": "People-years",
+        "rationale": "Not quite: Multiplying people per year by years cancels the year units, rather than multiplying both time units together."
       },
       {
         "key": "D",
@@ -315,7 +315,7 @@
             "The triangular inflow is $\\frac12(4)(3)=6$ L and the later outflow is $3(-1)=-3$ L, so the net change is 3 L."
           ],
           "unacceptable": [
-            "$6+6=12$ L is the net volume change."
+            "The net change is $6+3=9$ L because both regions have area 3 L."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "The tank receives 6 L and loses 3 L, so the total transferred is $6+3=9$ L."
           ],
           "unacceptable": [
-            "$6-6=0$ L is the total amount transferred."
+            "The total transferred is $6-3=3$ L after the outflow is subtracted."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The final volume is the initial 20 L plus the 3 L net gain, or 23 L."
           ],
           "unacceptable": [
-            "$20+9=29$ L is the final volume."
+            "The final volume is $20-3=17$ L because the net change is treated as a loss."
           ]
         }
       }
@@ -549,7 +549,7 @@
     "id": "calculus-bc-6.1-q18",
     "topicId": "6.1",
     "kind": "mcq",
-    "stem": "At the final observation time, a hatchery adds fish at 10.152 thousand fish per day and removes fish at 8 thousand fish per day. What is the population’s instantaneous net rate of change at that time?",
+    "stem": "According to the final row of the hatchery stimulus, what is the instantaneous net population rate when 10.152 thousand fish per day are added and 8 thousand fish per day are removed?",
     "options": [
       {
         "key": "A",

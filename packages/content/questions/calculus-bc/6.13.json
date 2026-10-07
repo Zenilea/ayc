@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: Omitting the factor 2 in the antiderivative $2\\sqrt{x}$ gives the value 1, not $1/2$; the listed value $1/2$ comes from halving the interval’s upper endpoint instead of evaluating the antiderivative."
+        "rationale": "Not quite: This treats the singular endpoint as if the integral were a rectangle of width 1 and height 1/2; the integrand is not constant on the interval."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.13-q03",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "A model predicts cumulative exposure proportional to $\\int_1^b\\frac1x\\,dx$ as the monitoring period $b$ grows. Which statement correctly describes the accumulated exposure as $b\\to\\infty$?",
+    "stem": "A model accumulates exposure at positive rate $1/x$ from time 1 onward. Which statement describes total exposure as the monitoring period $b$ increases without bound?",
     "options": [
       {
         "key": "A",
-        "text": "It grows without bound because the truncated integral is $\\ln b$.",
-        "rationale": "Correct: Evaluating from 1 to b gives $\\ln b$, which increases without bound as the monitoring period grows."
+        "text": "It increases without bound, since its accumulated amount is $\\ln b$.",
+        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which increases without bound."
       },
       {
         "key": "B",
-        "text": "It approaches 1 because the integrand approaches 0.",
-        "rationale": "Not quite: A decreasing integrand approaching zero does not guarantee finite accumulation; here the truncated total $\\ln b$ is unbounded."
+        "text": "It approaches a finite positive value, since the rate approaches zero.",
+        "rationale": "Not quite: A rate approaching zero does not ensure finite accumulated exposure; here $\\ln b$ is unbounded."
       },
       {
         "key": "C",
-        "text": "It approaches 0 because each later contribution is smaller.",
-        "rationale": "Not quite: Each later rate is smaller, but the accumulated total includes all earlier contributions and grows as $\\ln b$."
+        "text": "It approaches zero, since each later contribution is smaller.",
+        "rationale": "Not quite: The contributions shrink, but the total retains all earlier contributions and grows as $\\ln b$."
       },
       {
         "key": "D",
-        "text": "It decreases without bound because the rate is negative.",
-        "rationale": "Not quite: The rate $1/x$ is positive for every $x\\ge1$, so the accumulated exposure increases rather than decreases."
+        "text": "It decreases without bound, since the exposure rate is positive.",
+        "rationale": "Not quite: A positive rate makes accumulated exposure increase, not decrease."
       }
     ],
     "answer": "A",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Converges to $1$",
+        "text": "Converges to $1$.",
         "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but the antiderivative grows without bound as $x\\to0^-$."
       },
       {
         "key": "B",
-        "text": "Diverges to $-\\infty$",
-        "rationale": "Not quite: The integrand $1/x^2$ stays positive, so the divergent accumulation is toward $+\\infty$, not $-\\infty$."
+        "text": "It converges to 1 because the exponent of $x$ is greater than 1.",
+        "rationale": "Not quite: The p-test threshold applies to $1/x^p$ at infinity, but here the singularity is at 0 and the integral diverges positively."
       },
       {
         "key": "C",
-        "text": "Diverges to $+\\infty$",
+        "text": "Diverges to $+\\infty$.",
         "rationale": "Correct: $\\lim_{a\\to0^-}[-1/x]_{-1}^a=+\\infty$."
       },
       {
         "key": "D",
-        "text": "Converges to $0$",
-        "rationale": "Not quite: The integrand has no finite limit at 0; the area near the singular endpoint does not shrink to zero."
+        "text": "It diverges because the density grows without bound near 0.",
+        "rationale": "Not quite: Unboundedness alone does not decide convergence; evaluating $[-1/x]_{-1}^a$ shows positive unbounded accumulation."
       }
     ],
     "answer": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.13-q07",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "A long-term model has rate $x^{-p}$ for $x\\ge1$. For which values of $p$ does the total accumulation over an unbounded interval remain finite?",
+    "stem": "A sensor has sensitivity $x^{-p}$ at distance $x\\ge1$. For which values of $p$ is its total accumulated sensitivity $\\int_1^\\infty x^{-p}\\,dx$ finite?",
     "options": [
       {
         "key": "A",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: This is the power-rule coefficient without evaluating $2\\sqrt{x}$ from 0 to 4."
+        "rationale": "Not quite: The exponent rule gives antiderivative $2\\sqrt{x}$; $1/2$ is the resulting exponent, while the coefficient is 2."
       },
       {
         "key": "D",

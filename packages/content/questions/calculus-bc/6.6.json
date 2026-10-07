@@ -35,30 +35,30 @@
     "id": "calculus-bc-6.6-q02",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A sensor’s signed accumulation from time 1 to time 4 is 7 units. What is the accumulation over the same interval traversed from time 4 back to time 1?",
+    "stem": "A sensor records rate $r(t)=2t$ units per minute for $1\\le t\\le4$. What signed accumulation results if the same interval is traversed from $t=4$ back to $t=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$7$",
-        "rationale": "Not quite: Reversing integration bounds negates the result."
+        "text": "$15$",
+        "rationale": "Not quite: This is the forward integral $[t^2]_1^4=15$; reversing the bounds changes its sign."
       },
       {
         "key": "B",
-        "text": "$1/7$",
-        "rationale": "Not quite: Integral reversal does not take a reciprocal."
+        "text": "$-15$",
+        "rationale": "Correct: $\\int_4^1 2t\\,dt=[t^2]_4^1=1-16=-15$."
       },
       {
         "key": "C",
-        "text": "$0$",
-        "rationale": "Not quite: The interval has nonzero length and its forward integral is 7."
+        "text": "$-7$",
+        "rationale": "Not quite: This subtracts the endpoints 4 and 1 but omits the antiderivative $t^2$."
       },
       {
         "key": "D",
-        "text": "$-7$",
-        "rationale": "Correct: Reversing the limits changes the sign."
+        "text": "$1/15$",
+        "rationale": "Not quite: Reversing bounds negates the integral; it does not take the reciprocal."
       }
     ],
-    "answer": "D",
+    "answer": "B",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\pi$",
-        "rationale": "Not quite: A semicircle of radius 1 has area $\\pi/2$; this graph has radius 2, so its area is $2\\pi$."
+        "rationale": "Not quite: This uses $\\frac12\\pi r$ instead of semicircle area $\\frac12\\pi r^2$; for $r=2$ this gives $2\\pi$, not $\\pi$."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.6-q05",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A sensor’s readings stay between -4 and 4 except for one abrupt switch at an interior time. Does the sensor’s graph have a Riemann integral over the measurement interval?",
+    "stem": "A sensor is bounded between -4 and 4 and has one jump discontinuity. Which statement correctly describes its Riemann integrability?",
     "options": [
       {
         "key": "A",
-        "text": "Its signed area fails to exist because the switch makes readings unbounded.",
-        "rationale": "Not quite: The readings stay between -4 and 4, so the abrupt switch does not make the function unbounded."
+        "text": "It fails because a jump forces the function to be unbounded at that point.",
+        "rationale": "Not quite: The stem states the readings stay between -4 and 4, so the jump does not make them unbounded."
       },
       {
         "key": "B",
-        "text": "Its signed area fails to exist because each reading needs a derivative.",
-        "rationale": "Not quite: A definite integral does not require the function to be differentiable at every input."
+        "text": "The function is integrable only if it is differentiable at the jump.",
+        "rationale": "Not quite: Riemann integrability does not require differentiability."
       },
       {
         "key": "C",
-        "text": "Its signed area fails to exist because a change in value prevents integration.",
-        "rationale": "Not quite: A bounded piecewise-continuous function can have a jump and still be Riemann integrable."
+        "text": "The function is not integrable because a bounded rate has no signed area.",
+        "rationale": "Not quite: Boundedness allows a signed area to be defined; a jump alone does not prevent it."
       },
       {
         "key": "D",
-        "text": "Its signed area exists because one finite jump still permits integration.",
-        "rationale": "Correct: A bounded piecewise-continuous function with one jump is Riemann integrable."
+        "text": "Its integral exists despite a single discontinuity.",
+        "rationale": "Correct: A bounded piecewise-continuous function with one discontinuity is Riemann integrable."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.6-q07",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A machine produces at a constant rate of 2 units per minute for 5 minutes. How much does its output increase?",
+    "stem": "A machine produces at rate $r(t)=t+1$ units per minute for $0\\le t\\le5$. What accumulated increase does the integral of this rate give?",
     "options": [
       {
         "key": "A",
-        "text": "10",
-        "rationale": "Correct: The integral is rectangle area 2·5=10."
+        "text": "$35/2$",
+        "rationale": "Correct: $\\int_0^5(t+1)\\,dt=[t^2/2+t]_0^5=25/2+5=35/2$ units."
       },
       {
         "key": "B",
-        "text": "7",
-        "rationale": "Not quite: Adding the rate and elapsed time gives 7, but accumulation is rate times time."
+        "text": "$15$",
+        "rationale": "Not quite: This uses the final rate 6 for half the interval width, rather than integrating the changing rate."
       },
       {
         "key": "C",
-        "text": "2",
-        "rationale": "Not quite: A function value is an instantaneous rate; accumulating it over an interval of length $5$ requires integration."
+        "text": "$5$",
+        "rationale": "Not quite: This accumulates only the constant 1-unit-per-minute term and omits the $t$ term."
       },
       {
         "key": "D",
-        "text": "$-10$",
-        "rationale": "Not quite: A positive constant above the axis has positive integral."
+        "text": "$-35/2$",
+        "rationale": "Not quite: The rate is positive throughout $[0,5]$, so its signed accumulation is positive."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.6-q08",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, what is $\\int_c^a f(x)\\,dx$?",
+    "stem": "Given $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, which value equals $\\int_c^a f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.6-q09",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "A fluid level changes by 3 L from minute 0 to 2 and then by -1 L from minute 2 to 5. (a) Find its net change over the full interval. (b) Find the signed change from minute 5 back to minute 0. (c) If the rate is $f(t)$, find $\\int_0^5(2f(t)+1)\\,dt$.",
+    "stem": "A fluid level changes by 3 L from minute 0 to 2 and then by -1 L from minute 2 to 5. (a) Show how the adjacent interval changes combine to give the net change from 0 to 5. (b) Explain the signed change from minute 5 back to minute 0. (c) If the rate is $f(t)$, evaluate $\\int_0^5(2f(t)+1)\\,dt$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Adds adjacent intervals to get ∫₀⁵f=2.",
+        "criterion": "(a) Uses additivity to combine $3+(-1)=2$ L over $[0,5]$.",
         "scoringNotes": {
           "acceptable": [
-            "The first interval adds 3 L and the second removes 1 L, so the net change is 2 L."
+            "The two adjacent intervals cover $[0,5]$ without overlap, so $3+(-1)=2$ L."
           ],
           "unacceptable": [
             "$4$ is the signed integral from 0 to 5."
@@ -275,10 +275,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Reverses bounds to obtain ∫₅⁰f=−2.",
+        "criterion": "(b) Explains that reversing the interval changes the sign, giving $-2$ L.",
         "scoringNotes": {
           "acceptable": [
-            "Reversing the direction changes the sign, so the backward change is -2 L."
+            "The backward traversal reverses orientation, so the accumulated change is $-2$ L."
           ],
           "unacceptable": [
             "The reversed accumulated value is 2."
@@ -287,10 +287,10 @@
       },
       {
         "points": 2,
-        "criterion": "(c) Uses linearity: 2·2+1·5=9.",
+        "criterion": "(c) Uses linearity and interval length to evaluate $2(2)+5=9$.",
         "scoringNotes": {
           "acceptable": [
-            "Linearity gives $2\\int_0^5 f(x)\\,dx+\\int_0^5 1\\,dx=2(2)+5=9$."
+            "The constant term contributes 5 over five minutes, while twice the measured net change contributes 4, for a total of 9."
           ],
           "unacceptable": [
             "$2(2)+2=6$ for the combined integral."

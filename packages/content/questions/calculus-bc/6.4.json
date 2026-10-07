@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.4-q01",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $G(x)=\\int_2^x(t^2+1)\\,dt$, what is $G'(x)$?",
+    "stem": "What is the derivative of the running total $G(x)=\\int_2^x(t^2+1)\\,dt$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.4-q02",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $H(x)=\\int_x^4\\cos(t)\\,dt$, what is $H'(x)$?",
+    "stem": "If $H(x)=\\int_x^4\\cos(t)\\,dt$, what is the derivative of this accumulated quantity?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$-\\cos x$",
-        "rationale": "Correct: A variable lower endpoint gives $H\\prime(x)=-\\cos x$."
+        "rationale": "Correct: A variable lower endpoint gives $H'(x)=-\\cos x$."
       }
     ],
     "answer": "D",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.4-q03",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $F(x)=\\int_0^x\\sqrt{1+t^3}\\,dt$, what is $F'(2)$?",
+    "stem": "If $F(x)=\\int_0^x\\sqrt{1+t^3}\\,dt$, what is the numerical value of $F'(2)$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sqrt{1+x^{3}}$",
-        "rationale": "Not quite: This gives the general derivative formula, not its value at 2."
+        "text": "$4$",
+        "rationale": "Not quite: This omits the square root and uses $1+2^3$ as the value."
       },
       {
         "key": "B",
-        "text": "12",
-        "rationale": "Not quite: This differentiates the integrand unnecessarily."
+        "text": "$12$",
+        "rationale": "Not quite: This uses the radicand $1+2^3$ without taking its square root."
       },
       {
         "key": "C",
-        "text": "3",
-        "rationale": "Correct: FTC gives $\\sqrt{1+2^{3}}=\\sqrt9=3.$"
+        "text": "$3$",
+        "rationale": "Correct: The integrand at the upper endpoint is $\\sqrt{1+2^3}=3$."
       },
       {
         "key": "D",
         "text": "$-3$",
-        "rationale": "Not quite: An upper limit produces no negative sign."
+        "rationale": "Not quite: This applies the negative sign for a moving lower endpoint, although 2 is the upper endpoint."
       }
     ],
     "answer": "C",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.4-q04",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "A running total is defined as $A(x)=\\int_1^x f(t)\\,dt$. What is the accumulated change when the starting and ending input values are both 1?",
+    "stem": "A running total is defined by $A(x)=\\int_1^x(2t+1)\\,dt$. What is the accumulated change $A(4)$?",
     "options": [
       {
         "key": "A",
-        "text": "$f(1)$",
-        "rationale": "Not quite: That is $A'(1),$ not A(1)."
+        "text": "$9$",
+        "rationale": "Not quite: This substitutes the upper input 4 into the integrand without integrating over the interval."
       },
       {
         "key": "B",
-        "text": "$0$",
-        "rationale": "Correct: A(1)=$\\int_{1}^{1}f(t)dt$=0 because the limits are equal."
+        "text": "$18$",
+        "rationale": "Correct: $A(4)=[t^2+t]_1^4=(16+4)-(1+1)=18$."
       },
       {
         "key": "C",
-        "text": "$\\int_{0}^{1}f(t)dt$",
-        "rationale": "Not quite: The interval from 1 to 0 reverses the endpoint order and is not the accumulation from 1 to 1."
+        "text": "$20$",
+        "rationale": "Not quite: This integrates from 0 to 4 and includes the interval before the running total starts at 1."
       },
       {
         "key": "D",
-        "text": "$1$",
-        "rationale": "Not quite: Equal upper and lower limits make the integral zero, regardless of the endpoint value."
+        "text": "$0$",
+        "rationale": "Not quite: Equal endpoints give zero only for $A(1)$; the requested accumulation runs from 1 to 4."
       }
     ],
     "answer": "B",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.4-q05",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $F(x)=\\int_3^x(2t-1)\\,dt$, what is $F'(x)$?",
+    "stem": "What is the derivative of the accumulation $F(x)=\\int_3^x(2t-1)\\,dt$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.4-q06",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $G(x)=\\int_x^{2x}f(t)\\,dt$, what is $G'(x)$?",
+    "stem": "Which expression is $G\\prime(x)$ when $G(x)=\\int_x^{2x}f(t)\\,dt$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.4-q07",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $g(x)=\\int_0^x te^t\\,dt$, what is $g'(x)$?",
+    "stem": "What is the derivative of $g(x)=\\int_0^x te^t\\,dt$?",
     "options": [
       {
         "key": "A",
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "$\\int_0^x te^t\\,dt$",
-        "rationale": "Not quite: This restates $g(x)$, not $g'(x)$."
+        "text": "$e^x(x+1)$",
+        "rationale": "Not quite: This comes from adding the integration-by-parts terms; differentiating gives $e^x(x+2)$, not $xe^x$."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.4-q08",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "If $Q(x)=\\int_x^0(t^2+4)\\,dt$, what is $Q'(x)$?",
+    "stem": "What is the derivative of $Q(x)=\\int_x^0(t^2+4)\\,dt$?",
     "options": [
       {
         "key": "A",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-6.4-q09",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "A function $G$ is defined by $G(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $Gprime$. (b) Determine where $G$ increases and decreases. (c) Find its absolute extrema.",
+    "stem": "A function $G$ is defined by $G(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $G\\prime(x)$. (b) Determine where $G$ increases and decreases. (c) Evaluate $G$ at both endpoints and any interior critical point. (d) Identify its absolute extrema.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds G′=x²−4x=x(x−4).",
+        "criterion": "(a) Uses the Fundamental Theorem to find $G'(x)=x^2-4x=x(x-4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Applying the Fundamental Theorem gives $Gprime(x)=x^2-4x=x(x-4)$."
+            "Applying the Fundamental Theorem gives $G'(x)=x^2-4x=x(x-4)$."
           ],
           "unacceptable": [
-            "The derivative is $G\\prime(x)=2x-4$."
+            "Differentiating the integrand gives $G\\prime(x)=2x-4$."
           ]
         }
       },
@@ -286,14 +286,26 @@
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Checks endpoints and critical point: G(0)=5/3, G(4)=−9, G(5)=−20/3; absolute maximum is 5/3 at x=0 and absolute minimum is −9 at x=4.",
+        "points": 1,
+        "criterion": "(c) Evaluates $G$ at the endpoints and interior critical point: $G(0)=5/3$, $G(4)=-9$, and $G(5)=-20/3$.",
         "scoringNotes": {
           "acceptable": [
-            "$G(0)=5/3$, $G(4)=-9$, and $G(5)=-20/3$; the absolute maximum is $5/3$ at 0 and minimum is $-9$ at 4."
+            "Substitution gives the three candidate values $5/3,-9,-20/3$."
           ],
           "unacceptable": [
-            "The absolute minimum is $G(5)=-20/3$."
+            "Using only the endpoints gives $G(0)=5/3$ and $G(5)=-20/3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the absolute maximum $5/3$ at $x=0$ and minimum $-9$ at $x=4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Among those candidate values, $5/3$ is largest and $-9$ is smallest."
+          ],
+          "unacceptable": [
+            "The endpoint value $-20/3$ is the absolute minimum."
           ]
         }
       }
@@ -305,13 +317,13 @@
     "id": "calculus-bc-6.4-q10",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "Let $F(x)=\\int_x^{2x}(t^2+1)\\,dt$ for $x>0$. (a) Find $Fprime(x)$ using the two variable endpoints. (b) Simplify the result. (c) Determine the intervals of increase and decrease and identify any critical points.",
+    "stem": "Let $F(x)=\\int_x^{2x}(t^2+1)\\,dt$ for $x>0$. (a) Apply the rule for integrals with two variable endpoints. (b) Simplify the derivative. (c) Determine the intervals of increase and decrease and identify any critical points.",
     "rubric": [
       {
         "criterion": "(a) Uses $F'(x)=2[(2x)^2+1]-(x^2+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The upper endpoint contributes $2((2x)^2+1)$ and the lower endpoint contributes $-(x^2+1)$, so $F\\prime(x)=2((2x)^2+1)-(x^2+1)$."
+            "The upper endpoint contributes $2((2x)^2+1)$ by the chain rule, while the lower endpoint contributes $-(x^2+1)$."
           ],
           "unacceptable": [
             "The derivative is $F\\prime(x)=2((2x)^2+1)$."
@@ -338,7 +350,7 @@
             "For every $x>0$, $7x^2+1$ is positive, so $F$ increases throughout its domain."
           ],
           "unacceptable": [
-            "$F$ has a positive critical point at $x=1/\\sqrt7$."
+            "The function decreases for $x>0$ because its lower endpoint moves with $x$."
           ]
         },
         "points": 2
@@ -373,7 +385,7 @@
             "$f'$ switches from positive to negative at $x=-1$ and from negative to positive at $x=2$, so the first point is a local maximum and the second a local minimum."
           ],
           "unacceptable": [
-            "There are no local extrema because the derivative is never zero."
+            "At $x=-1$ the derivative changes from negative to positive, so that point is a local minimum."
           ]
         }
       },
@@ -385,7 +397,7 @@
             "The slope $f'$ decreases until $x=0$ and increases afterward, so the graph of $f$ bends downward before 0 and upward after 0."
           ],
           "unacceptable": [
-            "The graph changes concavity at $x=2$."
+            "The graph is concave up on $(-3,0)$ because its derivative is decreasing there."
           ]
         }
       },
@@ -421,7 +433,7 @@
             "The Intermediate Value Theorem gives a $c\\in(2,5)$ with $f'(c)=1$."
           ],
           "unacceptable": [
-            "There is no input between 2 and 5 where $f'$ equals 1."
+            "The endpoint values do not straddle 1, so the theorem gives no such input."
           ]
         }
       }

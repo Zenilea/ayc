@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.9-q01",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "Using $u=x^2$, what antiderivative follows for $2x\\cos(x^2)$?",
+    "stem": "A rate integral contains the factor $2x\\cos(x^2)$. Which antiderivative follows by choosing the inner expression as the substitution variable?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.9-q02",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "For $\\int_{0}^{1}2x(x^2+1)^3\\\\,dx$, what exact value results from the substitution $u=x^2+1$?",
+    "stem": "What value does $\\int_0^1 2x(x^2+1)^3\\,dx$ have after the substitution $u=x^2+1$?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$15/2$",
-        "rationale": "Not quite: The primitive of $u^3$ is $u^4/4$, not $u^3/2$; using $u^3/2$ gives the stated incorrect value."
+        "rationale": "Not quite: Using $u^3/2$ as a primitive corresponds to integrating as $u^4/2$; the correct primitive is $u^4/4$."
       },
       {
         "key": "C",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-6.9-q03",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "For $\\int \\frac{x}{x^2+4}\\\\,dx$, which substitution makes the denominator equal to $u$ while the numerator is proportional to $du$?",
+    "stem": "For $\\int \\frac{x}{x^2+4}\\,dx$, which substitution both simplifies the denominator and matches its differential to the numerator?",
     "options": [
       {
         "key": "A",
         "text": "$u=x^{2}+4$",
-        "rationale": "Correct: With $u=x^2+4$, $du=2x\\,dx$ and the denominator becomes $u$, so the integral reduces to $\\frac12\\int du/u$."
+        "rationale": "Correct: With $u=x^2+4$, $du=2x\\,dx$ and the integral becomes $\\frac12\\int du/u$."
       },
       {
         "key": "B",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$u=x$",
-        "rationale": "Not quite: $u=x^{2}+4$ is useful because $du=2x\\\\,dx$, proportional to the numerator."
+        "rationale": "Not quite: With $u=x$, the denominator remains $x^2+4$ and the differential is still $dx$, so the numerator is not proportional to $du$."
       },
       {
         "key": "D",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$4\\sqrt{5}/3$",
-        "rationale": "Not quite: Substituting $u=x^2+1$ sends the bounds 0 and 2 to 1 and 5; replacing the lower u-bound 1 by $\\sqrt5$ confuses a transformed endpoint with its square root."
+        "rationale": "Not quite: This uses the square root of the transformed upper endpoint as the lower bound; the transformed lower endpoint is $u=1$."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$(5\\sqrt{5}-1)/6$",
-        "rationale": "Not quite: The factor from $du=2x\\,dx$ is $1/2$ and the power-rule factor is $2/3$, so together they give $1/3$, not $1/6$."
+        "rationale": "Not quite: This applies the factor $1/2$ from $du=2x\\,dx$ twice; the power rule contributes $2/3$, giving a net factor of $1/3$."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.9-q05",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $\\cos(3x)$?",
+    "stem": "What is an antiderivative of $\\cos(3x)$?",
     "options": [
       {
         "key": "A",
@@ -163,30 +163,30 @@
     "id": "calculus-bc-6.9-q06",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "A definite integral uses $u=x^2-1$ to transform the interval $1\\le x\\le2$. What are the new lower and upper bounds?",
+    "stem": "Which interval results for $u$ when the bounds $x=1$ and $x=2$ are changed using $u=x^2-1$?",
     "options": [
       {
         "key": "A",
         "text": "$u=2$ to $u=5$",
-        "rationale": "Correct: Substitute the original endpoints: $1^{2}+1=2$ and $2^{2}+1=5$."
+        "rationale": "Not quite: These bounds come from substituting $x^2+1$; the given substitution subtracts 1."
       },
       {
         "key": "B",
         "text": "$u=1$ to $u=2$",
-        "rationale": "Not quite: These are the original $x$ bounds, not their $u$ values."
+        "rationale": "Not quite: These are the original $x$ bounds; substitute each into $x^2-1$."
       },
       {
         "key": "C",
         "text": "$u=0$ to $u=3$",
-        "rationale": "Not quite: Subtracting 1 from the original x endpoints gives 0 and 1, but the substitution is applied to $x^2$, giving bounds $0$ and $3$."
+        "rationale": "Correct: $1^2-1=0$ and $2^2-1=3$."
       },
       {
         "key": "D",
         "text": "$u=2$ to $u=4$",
-        "rationale": "Not quite: The upper endpoint transforms to $2^{2}+1=5$."
+        "rationale": "Not quite: The transformed bounds are 0 and 3."
       }
     ],
-    "answer": "A",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.9-q07",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $x^2(x^3+1)^4$?",
+    "stem": "What function is a primitive for $x^2(x^3+1)^4$?",
     "options": [
       {
         "key": "A",
@@ -227,17 +227,17 @@
     "id": "calculus-bc-6.9-q08",
     "topicId": "6.9",
     "kind": "mcq",
-    "stem": "For $\\int_{0}^{\\pi/2}\\sin x\\cos x\\\\,dx$, what exact value results from the substitution $u=\\sin x$?",
+    "stem": "What exact value does $\\int_0^{\\pi/2}\\sin x\\cos x\\,dx$ have after the substitution $u=\\sin x$?",
     "options": [
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: After $u=\\sin x$, the bounds are 0 and 1; the primitive $u^2/2$ evaluates to $1/2$, not 1."
+        "rationale": "Not quite: This doubles the correct result, as if the factor $1/2$ from integrating $u$ were omitted."
       },
       {
         "key": "B",
         "text": "$1/2$",
-        "rationale": "Correct: Then $du=\\cos x\\\\,dx$ and the bounds are $0$ to $1$, giving $\\int_{0}^{1}u\\,du=1/2$."
+        "rationale": "Correct: The substitution gives $du=\\cos x\\,dx$, bounds 0 and 1, and $\\int_0^1u\\,du=1/2$."
       },
       {
         "key": "C",
@@ -263,13 +263,13 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Sets $u=x^{3}+1$ and $du=3x^{2}\\\\,dx$.",
+        "criterion": "(a) Sets $u=x^{3}+1$ and $du=3x^{2}\\,dx$.",
         "scoringNotes": {
           "acceptable": [
             "Use the inside expression $u=x^3+1$ as the substitution; then its derivative supplies the factor $3x^2\\,dx$."
           ],
           "unacceptable": [
-            "Taking $u=3x^2$ leaves the radical unchanged and does not simplify the integrand."
+            "Keeping the original bounds 0 and 1 after substituting $u=x^3+1$ leads to the wrong integral."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "At $x=0$ and 1 the new variable is 1 and 2, leaving $\\int_1^2u^{1/2}\\,du$."
           ],
           "unacceptable": [
-            "Keeping the original endpoints 0 and 1 after changing variables gives the wrong interval for u."
+            "The antiderivative is $x^3+2x$."
           ]
         }
       },
@@ -309,13 +309,13 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses $u=x^{2}+1$ with $du=2x\\\\,dx$, rewriting the integrand with factor $1/2$.",
+        "criterion": "(a) Uses $u=x^{2}+1$ with $du=2x\\,dx$, rewriting the integrand with factor $1/2$.",
         "scoringNotes": {
           "acceptable": [
-            "With $u=x^2+1$, $du=2x\\\\,dx$ and $x\\\\,dx=du/2$."
+            "With $u=x^2+1$, $du=2x\\,dx$ and $x\\,dx=du/2$."
           ],
           "unacceptable": [
-            "Taking $u=x$ does not simplify the denominator or absorb the numerator into $du$."
+            "The differential is $du=2x\\,dx$, so omitting the factor 2 changes the transformed integral."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "The substitution sends the endpoints 0 and 2 to 1 and 5."
           ],
           "unacceptable": [
-            "The endpoint $x=2$ maps to $u=5$, not $u=2$."
+            "Using $u=2$ for the transformed endpoint skips substituting $x=2$ into $x^2+1$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The value is $\\frac12(\\ln5-\\ln1)=\\frac12\\ln5$."
           ],
           "unacceptable": [
-            "$\\ln5-\\ln1=\\ln4$ is the endpoint difference."
+            "Subtracting 1 from 5 gives 4, but $\\ln5-\\ln1=\\ln5$."
           ]
         }
       }

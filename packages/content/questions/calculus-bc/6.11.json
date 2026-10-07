@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.11-q01",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $xe^{2x}$?",
+    "stem": "What is an antiderivative of $xe^{2x}$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.11-q02",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What is the exact value of $\\int_0^1x\\cos x\\,dx$?",
+    "stem": "What exact endpoint expression results from integration by parts for $\\int_0^1x\\cos x\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -44,8 +44,8 @@
       },
       {
         "key": "B",
-        "text": "$\\cos(1)$",
-        "rationale": "Not quite: Using $v=\\sin x$ but keeping only the boundary product at 1 gives $\\sin(1)$; the remaining integral and lower endpoint are still needed."
+        "text": "$\\sin(1)$",
+        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin(1)$ and drops the remaining integral and lower endpoint."
       },
       {
         "key": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.11-q06",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What is the exact value of $\\int_0^1te^{-t}\\,dt$?",
+    "stem": "What number results from evaluating the integration-by-parts expression for $\\int_0^1te^{-t}\\,dt$ at 0 and 1?",
     "options": [
       {
         "key": "A",
@@ -227,12 +227,12 @@
     "id": "calculus-bc-6.11-q08",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What is the exact value of $\\int_0^1x\\ln(1+x)\\,dx$?",
+    "stem": "What rational value does $\\int_0^1x\\ln(1+x)\\,dx$ equal after the logarithmic terms cancel?",
     "options": [
       {
         "key": "A",
-        "text": "$1/2$",
-        "rationale": "Not quite: Approximating $\\ln2$ by 1 in the boundary term and omitting the residual integral gives 1/2, not the exact value."
+        "text": "$\\frac12\\ln2$",
+        "rationale": "Not quite: Keeping only the upper boundary product $\\frac12\\ln2$ omits the remaining integral from integration by parts."
       },
       {
         "key": "B",
@@ -241,8 +241,8 @@
       },
       {
         "key": "C",
-        "text": "$\\frac12\\ln2$",
-        "rationale": "Not quite: This is only the boundary product at x=1; evaluating the remaining integral gives a total of 1/4."
+        "text": "$\\ln2-\\frac14$",
+        "rationale": "Not quite: This adds the residual integral contribution instead of subtracting half of it."
       },
       {
         "key": "D",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.11-q09",
     "topicId": "6.11",
     "kind": "frq",
-    "stem": "A sensor model leads to $J=\\int_0^2te^t\\,dt$. (a) Choose an integration-by-parts assignment and state the resulting $u,dv$. (b) Evaluate $J$ exactly. (c) How much greater is $J$ than $e^2$?",
+    "stem": "For $J=\\int_0^2te^t\\,dt$, (a) choose $u$ and $dv$ for integration by parts, (b) evaluate $J$, and (c) explain how the endpoint values determine the result.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Selects $u=t$ and $dv=e^t\\,dt$ (or an equivalent valid assignment).",
+        "criterion": "(a) Chooses $u=t$ and $dv=e^t\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "Taking $u=t$ and $dv=e^t\\,dt$ makes the remaining integral simpler because the polynomial factor drops from degree 1 to degree 0."
+            "This choice makes $du=dt$ and $v=e^t$, leaving a simpler integral."
           ],
           "unacceptable": [
             "Choose $u=e^t$ and $dv=t\\,dt$."
@@ -278,7 +278,7 @@
         "criterion": "(b) Evaluates $J=[(t-1)e^t]_0^2=e^2+1$.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint expression is $[(t-1)e^t]_0^2=e^2+1$."
+            "The parts calculation gives $[(t-1)e^t]_0^2=e^2+1$."
           ],
           "unacceptable": [
             "The integral evaluates to $J=e^2-1$."
@@ -287,10 +287,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes $J>e^2$ because the exact value is $e^2+1$.",
+        "criterion": "(c) Evaluates the boundary expression at 2 and 0 to obtain $J=e^2+1$.",
         "scoringNotes": {
           "acceptable": [
-            "The extra 1 in $e^2+1$ means the integral is exactly 1 greater than $e^2$."
+            "At 2 the expression is $e^2$ and at 0 it is $-1$, so their difference is $e^2+1$."
           ],
           "unacceptable": [
             "$J=e^2-1$, so it is 1 less than $e^2$."
@@ -315,7 +315,7 @@
             "Taking $u=x$ and $dv=\\cos x\\,dx$ gives $v=\\sin x$ and $K=[x\\sin x]_0^\\pi-\\int_0^\\pi\\sin x\\,dx$."
           ],
           "unacceptable": [
-            "For $dv=\\cos x\\,dx$, an antiderivative is $v=-\\sin x$."
+            "The antiderivative $-\\sin x$ differentiates to $-\\cos x$, not the integrand $x\\cos x$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Cosine is positive only on the first part of the interval, where x is small; its negative values are multiplied by larger x, so the negative contribution is greater in magnitude."
           ],
           "unacceptable": [
-            "The negative value means the particle moves in the negative direction."
+            "The negative integral value describes signed accumulation, not the direction of a particle in this problem."
           ]
         }
       }

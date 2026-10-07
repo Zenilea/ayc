@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.10-q02",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $\\frac{2x^2+3x+5}{x+2}$?",
+    "stem": "Which expression has derivative $\\frac{2x^2+3x+5}{x+2}$?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$2x^2+3x+5\\ln|x+2|+C$",
-        "rationale": "Not quite: This treats the numerator as a coefficient of $\\ln|x+2|$; differentiating would introduce the extra product-rule term $(4x+3)\\ln|x+2|$."
+        "rationale": "Not quite: Differentiating this gives $4x+3+5/(x+2)$, not the given quotient."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.10-q05",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $\\frac{x^2+4}{x-1}$?",
+    "stem": "What function has derivative $\\frac{x^2+4}{x-1}$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.10-q06",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "An antiderivative $F$ satisfies $Fprime(x)=\\frac{3x^2+2x+7}{x+1}$. Which expression could be $F(x)$?",
+    "stem": "An antiderivative $F$ satisfies $F'(x)=\\frac{3x^2+2x+7}{x+1}$. Which expression could represent $F(x)$?",
     "options": [
       {
         "key": "A",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-6.10-q07",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "Which expression is an antiderivative of $\\frac{1}{(x+1)^2+4}$?",
+    "stem": "Which function is an antiderivative of $1/((x+1)^2+4)$?",
     "options": [
       {
         "key": "A",
         "text": "$\\frac12\\arctan(x+1)+C$",
-        "rationale": "Not quite: $\\frac12\\arctan(x+1)$ differentiates to $1/[2(1+(x+1)^2)]$, missing the denominator scale 4."
+        "rationale": "Not quite: Differentiating gives $1/[2(1+(x+1)^2)]$; this uses scale 1 inside the arctangent rather than scale 2."
       },
       {
         "key": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$\\frac12\\arctan\\left(\\frac{x+1}{2}\\right)+C$",
-        "rationale": "Correct: Complete the square to $(x+1)^2+4$; scaling gives the factor $1/2$."
+        "rationale": "Correct: Differentiation gives $\\frac12\\cdot\\frac{1/2}{1+((x+1)/2)^2}=1/((x+1)^2+4)$."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.10-q08",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "An antiderivative $F$ satisfies $Fprime(x)=\\frac{x^2+9}{x+2}$. Which expression can represent $F$?",
+    "stem": "An antiderivative $F$ satisfies $F'(x)=\\frac{x^2+9}{x+2}$. Which expression could represent $F(x)$?",
     "options": [
       {
         "key": "A",
@@ -278,10 +278,10 @@
         "criterion": "(b) Integrates both terms to obtain $x^2/2+x+4\\ln|x+1|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $x+2$ gives $x^2/2+2x$, and integrating $-1/(x+1)$ gives $-\\ln|x+1|+C$."
+            "The divided form is $x+1+4/(x+1)$, whose terms integrate to $x^2/2+x+4\\ln|x+1|+C$."
           ],
           "unacceptable": [
-            "An antiderivative with a positive logarithm term is $x^2/2+2x+\\ln|x+1|+C$, so its derivative has the wrong remainder sign."
+            "Using $-\\ln|x+1|$ gives a negative remainder term, although the divided expression has remainder $+4/(x+1)$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Differentiating $x^2/2+x+4\\ln|x+1|$ returns $x+1+4/(x+1)$, the divided form of $R$."
           ],
           "unacceptable": [
-            "Differentiating $+\\ln|x+1|$ gives $+1/(x+1)$, so the remainder has the wrong sign."
+            "Differentiating the logarithm term gives $4/(x+1)$, not $1/(x+1)$."
           ]
         }
       }
@@ -312,7 +312,7 @@
         "criterion": "(a) Rewrites the denominator as $(x+4)^2+4$.",
         "scoringNotes": {
           "acceptable": [
-            "Completing the square gives $(x+4)^2+4$ for the denominator."
+            "The middle coefficient 8 splits as $4+4$, producing $(x+4)^2+4$."
           ],
           "unacceptable": [
             "The denominator is $(x+4)^2+20$."
@@ -327,7 +327,7 @@
             "Since $x^2+8x+20=(x+4)^2+4$, integration gives $\\frac12\\arctan((x+4)/2)+C$."
           ],
           "unacceptable": [
-            "Using $\\arctan(x+4)$ gives derivative $1/(1+(x+4)^2)$; the denominator here is $(x+4)^2+4$, so a scale factor is missing."
+            "Using $\\arctan(x+4)$ omits the factor 2 in the translated denominator and changes the derivative."
           ]
         }
       },
