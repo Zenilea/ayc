@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "G is concave up",
-        "rationale": "Correct: $G'=f$ and increasing f means $G'$ increases."
+        "text": "Because $G\\prime=f$ and $f$ increases, the graph of $G$ is concave up.",
+        "rationale": "Correct: Since $G\\prime=f$, an increasing derivative makes $G$ concave up."
       },
       {
         "key": "B",
-        "text": "G is concave down",
-        "rationale": "Not quite: That would follow if f were decreasing."
+        "text": "An increasing $f$ makes the accumulated function $G$ concave down.",
+        "rationale": "Not quite: An increasing derivative makes $G$ concave up, not concave down."
       },
       {
         "key": "C",
-        "text": "G is decreasing",
-        "rationale": "Not quite: The sign of f, not its increase, controls whether G decreases."
+        "text": "The function $G$ decreases wherever its derivative $f$ is increasing.",
+        "rationale": "Not quite: The sign of $f$ determines whether $G$ decreases; knowing only that $f$ increases is not enough."
       },
       {
         "key": "D",
-        "text": "G has a local maximum",
-        "rationale": "Not quite: Increasing f alone does not force f to cross zero."
+        "text": "The function $G$ has a local maximum because its derivative is increasing.",
+        "rationale": "Not quite: A local maximum requires $G\\prime=f$ to change from positive to negative, which is not implied by an increasing $f$."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-6.5-q09",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "Let G(x)=$\\int_{0}^{x} f(t)dt$. The graph information says f<0 on (0,2), f>0 on (2,5), f is decreasing on (0,1), and increasing on (1,5). (a) Describe G monotonicity. (b) Describe G concavity. (c) Identify extrema/inflection features.",
+    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$. The graph information says $f<0$ on $(0,2)$, $f>0$ on $(2,5)$, $f$ decreases on $(0,1)$, and $f$ increases on $(1,5)$. (a) State where $G$ increases and decreases. (b) State where $G$ is concave up and concave down. (c) Use the sign changes of $f$ and $f\\prime$ to classify the local extrema of $G$ and identify its inflection point, if any.",
     "rubric": [
       {
         "points": 1,
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.5-q10",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "Let $f(x)=(x-1)(x-4)$ for 0<x<5, and let G(x)=$\\int_{0}^{x} f(t)dt$. (a) Locate the local extrema of G. (b) Identify the intervals where G is concave up or down. (c) Find the inflection point of G.",
+    "stem": "Let $f(x)=(x-1)(x-4)$ for $0<x<5$, and let $G(x)=\\int_0^x f(t)\\,dt$. (a) Find the $x$-values of the local extrema of $G$. (b) State the intervals where $G$ is concave up and concave down. (c) Find the coordinates of the inflection point of $G$.",
     "rubric": [
       {
         "points": 1,
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) States the probe ends moving left because $v(t)<0$ after its only zero.",
+        "points": 1,
+        "criterion": "(d) Evaluates the final velocity as $v(2)=e^{-4}-0.2<0$.",
         "scoringNotes": {
           "acceptable": [
-            "Because $e^{-4}-0.2<0$, the probe has negative velocity and moves left at $t=2$."
+            "The final velocity is $v(2)=e^{-4}-0.2<0$."
           ],
           "unacceptable": [
-            "The probe ends with positive velocity."
+            "At $t=2$, the velocity is positive."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the probe as moving left at $t=2$ because its velocity is negative.",
+        "scoringNotes": {
+          "acceptable": [
+            "A negative velocity at the final time means the probe is moving left."
+          ],
+          "unacceptable": [
+            "The probe moves right at the final time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Connects the negative velocity at $t=2$ to the interval after the velocity zero.",
+        "scoringNotes": {
+          "acceptable": [
+            "The probe moves left after its velocity changes sign and is still moving left at $t=2$."
+          ],
+          "unacceptable": [
+            "The probe is moving left only before its velocity changes sign."
           ]
         }
       }

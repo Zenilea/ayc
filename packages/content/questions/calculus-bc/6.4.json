@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.4-q01",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "G(x)=$\\int_{2}^{x}(t^{2}+1)dt$; find $G'(x).$",
+    "stem": "If $G(x)=\\int_2^x(t^2+1)\\,dt$, what is $G\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.4-q02",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "$H(x)=\\int_x^4\\cos(t)\\,dt$. Find $H\\prime(x)$.",
+    "stem": "If $H(x)=\\int_x^4\\cos(t)\\,dt$, what is $H\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.4-q03",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "F(x)=$\\int_{0}^{x}\\sqrt{1+t^{3}}dt$; find $F'(2).$",
+    "stem": "If $F(x)=\\int_0^x\\sqrt{1+t^3}\\,dt$, what is $F\\prime(2)$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.4-q04",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "A(x)=$\\int_{1}^{x}f(t)dt$; find A(1).",
+    "stem": "If $A(x)=\\int_1^x f(t)\\,dt$, what is $A(1)$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.4-q05",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "F(x)=$\\int_{3}^{x}(2t-1)dt$; find $F'(x).$",
+    "stem": "If $F(x)=\\int_3^x(2t-1)\\,dt$, what is $F\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.4-q06",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "Let $G(x)=\\int_x^{2x}f(t)\\,dt$. Find $G'(x).$",
+    "stem": "If $G(x)=\\int_x^{2x}f(t)\\,dt$, what is $G\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.4-q07",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "Let $g(x)=\\int_0^x te^t\\,dt$. Find $g'(x)$.",
+    "stem": "If $g(x)=\\int_0^x te^t\\,dt$, what is $g\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.4-q08",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "Q(x)=$\\int_{x}^{0}(t^{2}+4)dt$; find $Q'(x).$",
+    "stem": "If $Q(x)=\\int_x^0(t^2+4)\\,dt$, what is $Q\\prime(x)$?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "$G\\prime(x)=x^2-4x=x(x-4)$ follows by differentiating the upper-limit expression."
           ],
           "unacceptable": [
-            "$G\\prime(x)=2x-4$."
+            "The derivative is $G\\prime(x)=2x-4$."
           ]
         }
       },
@@ -314,7 +314,7 @@
             "The upper endpoint contributes $2((2x)^2+1)$ and the lower endpoint contributes $-(x^2+1)$, so $F\\prime(x)=2((2x)^2+1)-(x^2+1)$."
           ],
           "unacceptable": [
-            "$F\\prime(x)=2((2x)^2+1)$."
+            "The derivative is $F\\prime(x)=2((2x)^2+1)$."
           ]
         },
         "points": 1
@@ -326,7 +326,7 @@
             "Expansion and subtraction give $8x^2+2-x^2-1=7x^2+1$."
           ],
           "unacceptable": [
-            "$F\\prime(x)=7x^2+2$."
+            "After simplifying the derivative expression, $F\\prime(x)=7x^2+2$."
           ]
         },
         "points": 1
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Notes continuity of $f\\prime$ and its endpoint values $-2$ at 0 and 2 at 5; IVT gives a point in $(2,5)$ with value 1.",
+        "points": 1,
+        "criterion": "(d) States that $f\\prime$ is continuous on $[2,5]$ because $f$ is smooth.",
         "scoringNotes": {
           "acceptable": [
-            "Because $f\\prime$ is continuous and goes from 0 at $x=2$ to 2 at $x=5$, it must equal 1 at some point between those inputs."
+            "Since $f$ is smooth, $f\\prime$ is continuous on $[2,5]$."
           ],
           "unacceptable": [
-            "$c=0$."
+            "The derivative is discontinuous between 2 and 5."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives the endpoint values $f\\prime(2)=0$ and $f\\prime(5)=2$, which straddle 1.",
+        "scoringNotes": {
+          "acceptable": [
+            "The endpoint values are $f\\prime(2)=0$ and $f\\prime(5)=2$, so 1 lies between them."
+          ],
+          "unacceptable": [
+            "Both endpoint values of $f\\prime$ are below 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the Intermediate Value Theorem to conclude that $f\\prime(c)=1$ for some $c\\in(2,5)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The Intermediate Value Theorem gives a $c\\in(2,5)$ with $f\\prime(c)=1$."
+          ],
+          "unacceptable": [
+            "There is no input between 2 and 5 where $f\\prime$ equals 1."
           ]
         }
       }

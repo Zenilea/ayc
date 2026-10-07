@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.6-q01",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{2}f=3$ and $\\int_{2}^{5}f=-1,$ find $\\int_{0}^{5}f.$",
+    "stem": "Given $\\int_0^2 f(x)\\,dx=3$ and $\\int_2^5 f(x)\\,dx=-1$, what is $\\int_0^5 f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.6-q03",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{3}f=5,$ evaluate $\\int_{0}^{3}[2f(x)-1]dx$.",
+    "stem": "Given $\\int_0^3 f(x)\\,dx=5$, what is $\\int_0^3[2f(x)-1]\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.6-q06",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{0}^{2}f=4,$ find $\\int_{0}^{2}3f.$",
+    "stem": "Given $\\int_0^2 f(x)\\,dx=4$, what is $\\int_0^2 3f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.6-q08",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, evaluate $\\int_c^a f(x)\\,dx$.",
+    "stem": "If $\\int_a^b f(x)\\,dx=6$ and $\\int_b^c f(x)\\,dx=-2$, what is $\\int_c^a f(x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -290,7 +290,7 @@
         "criterion": "(c) Uses linearity: 2·2+1·5=9.",
         "scoringNotes": {
           "acceptable": [
-            "$2\\int_0^5 f(x)\\,dx+\\int_0^5 1\\,dx=2(2)+5=9$."
+            "Linearity gives $2\\int_0^5 f(x)\\,dx+\\int_0^5 1\\,dx=2(2)+5=9$."
           ],
           "unacceptable": [
             "$2(2)+2=6$ for the combined integral."
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Finds $A(1.846)\\approx42.050$ liters and justifies a maximum by the positive-to-negative net-rate change.",
+        "points": 1,
+        "criterion": "(d) Reports the maximum amount as approximately 42.050 liters at $t\\approx1.846$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t\\approx1.846$ min the amount is $42.050$ L, where the net rate changes from positive to negative."
+            "The amount at $t\\approx1.846$ min is about 42.050 L."
           ],
           "unacceptable": [
-            "$40+0.5=40.5$ L."
+            "The maximum amount is about 40.5 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Shows that $A\\prime=R-L$ changes from positive to negative near $t=1.846$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The net rate $R-L$ is positive before about 1.846 min and negative afterward."
+          ],
+          "unacceptable": [
+            "The net rate stays positive throughout the interval."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses the positive-to-negative derivative change to justify a local maximum there.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $A\\prime$ changes from positive to negative, $A$ has a maximum near that time."
+          ],
+          "unacceptable": [
+            "A negative-to-positive change in $A\\prime$ shows a maximum there."
           ]
         }
       }

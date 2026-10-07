@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.8-q01",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int(3x^{2}-4)dx$.",
+    "stem": "Which function has derivative $3x^2-4$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.8-q02",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int \\cos x dx$.",
+    "stem": "The derivative of a function is $\\cos x$. Which expression could be that function?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.8-q03",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int1/x dx$ for x>0.",
+    "stem": "What function has slope $1/x$ for $x>0$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.8-q04",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int e^{x} dx$.",
+    "stem": "An integrand is $e^x$. What is one primitive function?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.8-q05",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int ((2x+1)^5\\cdot 2)\\,dx$.",
+    "stem": "Which expression differentiates to $2(2x+1)^5$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.8-q06",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Find $\\int x^{-2} dx$.",
+    "stem": "The derivative is $x^{-2}$. Which function could have this derivative?",
     "options": [
       {
         "key": "A",
@@ -290,10 +290,10 @@
         "criterion": "(c) Differentiates the result to recover 6x⁵−4x³+2/x.",
         "scoringNotes": {
           "acceptable": [
-            "$\\frac{d}{dx}(x^6-x^4+2\\ln x)=6x^5-4x^3+2/x$."
+            "Differentiating $x^6-x^4+2\\ln x$ gives $6x^5-4x^3+2/x$."
           ],
           "unacceptable": [
-            "$F\\prime=6x^5-4x^3+2/x^2$."
+            "The derivative is $F\\prime=6x^5-4x^3+2/x^2$."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "Differentiation returns $3\\cos x+2e^x-x^{-2}$."
           ],
           "unacceptable": [
-            "$\\frac{d}{dx}x^{-1}=-x^{-1}$."
+            "Differentiating $x^{-1}$ gives $-x^{-1}$."
           ]
         }
       }
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Uses continuity and endpoint amounts 60 and 75 liters to apply the IVT at 70 liters.",
+        "points": 1,
+        "criterion": "(d) States that the amount is continuous on $[0,4]$.",
         "scoringNotes": {
           "acceptable": [
-            "Because the continuous amount starts at 60 L and ends at 75 L, it takes the value 70 L in between."
+            "The amount changes continuously over the four-minute interval."
           ],
           "unacceptable": [
-            "The amount never equals 70 L between its starting and ending times."
+            "The amount can jump between the recorded times."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the endpoint amounts as 60 liters and 75 liters, which lie on opposite sides of 70.",
+        "scoringNotes": {
+          "acceptable": [
+            "The amount starts at 60 L and ends at 75 L, placing 70 L between the endpoint values."
+          ],
+          "unacceptable": [
+            "The amount starts at 70 L and ends at 75 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the Intermediate Value Theorem to conclude the tank reaches 70 liters.",
+        "scoringNotes": {
+          "acceptable": [
+            "By the Intermediate Value Theorem, the amount equals 70 L at some time in $[0,4]$."
+          ],
+          "unacceptable": [
+            "The tank never contains 70 L during the interval."
           ]
         }
       }
