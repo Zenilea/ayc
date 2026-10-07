@@ -17,13 +17,13 @@
       },
       {
         "key": "C",
-        "text": "The predicted friction force is $100\\,\\text{N}$.",
-        "rationale": "Not quite: Taking the $100$ N increase in normal force as the friction force confuses a change in $N$ with $f_k$."
+        "text": "The predicted friction force is $90\\,\\text{N}$.",
+        "rationale": "Not quite: Adding the original $30$ N reading to the predicted increase of $60$ N counts the baseline force twice."
       },
       {
         "key": "D",
-        "text": "The predicted friction force is $90\\,\\text{N}$.",
-        "rationale": "Not quite: Adding the original $30$ N reading to the new $60$ N prediction counts the first measurement twice."
+        "text": "The predicted friction force is $100\\,\\text{N}$.",
+        "rationale": "Not quite: Using the new $200$ N normal force itself as the friction force confuses normal force with kinetic friction."
       }
     ],
     "answer": "B",
@@ -65,27 +65,27 @@
     "id": "physics-1-2.7-q03",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A crate sits on a floor and is pushed horizontally with 20 N, but it does not move. What is the magnitude of the static friction force on the crate?",
+    "stem": "A crate remains at rest while a horizontal force sensor reads $20\\,\\text{N}$ pushing it east. A student slowly increases the eastward push to $30\\,\\text{N}$, and the crate still does not move. What is the static-friction force at the end of the trial?",
     "options": [
       {
         "key": "A",
-        "text": "The static friction force is zero because the crate does not move.",
-        "rationale": "Not quite: Friction is needed to balance the push."
+        "text": "$0\\,\\text{N}$ west",
+        "rationale": "Not quite: No motion means the net force is zero, so an opposing force must balance the eastward push."
       },
       {
         "key": "B",
-        "text": "The static friction force is more than 20 N because it prevents motion.",
-        "rationale": "Not quite: A larger friction force would push the crate backward."
+        "text": "$20\\,\\text{N}$ west",
+        "rationale": "Not quite: The expression the earlier push reading; while the crate remains at rest, static friction adjusts to the current $30$ N push."
       },
       {
         "key": "C",
-        "text": "The static friction force is 20 N.",
-        "rationale": "Correct: Static friction adjusts to equal the push, giving zero net force."
+        "text": "$30\\,\\text{N}$ west",
+        "rationale": "Correct: At rest the net horizontal force is zero, so static friction balances the current $30$ N eastward push."
       },
       {
         "key": "D",
-        "text": "The static friction force equals the crate’s weight.",
-        "rationale": "Not quite: Friction is related to the horizontal push, not the weight."
+        "text": "The crate’s weight west",
+        "rationale": "Not quite: The weight acts vertically, while static friction balances the horizontal push."
       }
     ],
     "answer": "C",
@@ -228,12 +228,12 @@
       {
         "key": "A",
         "text": "The crate travels $16\\,\\text{m}$ before stopping.",
-        "rationale": "Not quite: This uses $v^2/a$ instead of $v^2/(2a)$."
+        "rationale": "Not quite: Using  $v^2/a$ instead of $v^2/(2a)$."
       },
       {
         "key": "B",
         "text": "The crate travels $24\\,\\text{m}$ before stopping.",
-        "rationale": "Not quite: This uses positive acceleration in the stopping equation, giving an excessive distance."
+        "rationale": "Not quite: Using the positive acceleration magnitude in $d=v_it+\\frac12at^2$ with the 2.0 s stopping time gives $8(2)+\\frac12(4)(2)^2=24$ m, but acceleration points opposite the motion."
       },
       {
         "key": "C",
@@ -243,7 +243,7 @@
       {
         "key": "D",
         "text": "The crate travels $2.0\\,\\text{m}$ before stopping.",
-        "rationale": "Not quite: This treats the calculated stopping time as a distance."
+        "rationale": "Not quite: Treating  the calculated stopping time as a distance."
       }
     ],
     "answer": "C",
@@ -530,7 +530,7 @@
     "kind": "frq",
     "frqType": "experimental-design-analysis",
     "difficulty": 3,
-    "stem": "A class compares kinetic friction for two surface pairs using a block, force sensor, motion sensor, balance, and added masses. The force-sensor uncertainty is $\\pm0.05\\,\\text{N}$. (a) Identify the variable that distinguishes the surface pairs and the force to measure. Describe how to keep normal force controlled and collect steady-sliding measurements. (b) Calculate $F_k/N$ for each pair at 4 N and 8 N. (c) Describe a graph that compares the coefficients and explain what its slope represents. (d) Give one control and one source of uncertainty.\n\n| Surface pair | $N$ (N) | $F_k$ (N) |\n|:---|---:|---:|\n| Rubber on tile | 4 | 2.00 |\n| Rubber on tile | 8 | 4.08 |\n| Wood on tile | 4 | 1.20 |\n| Wood on tile | 8 | 2.44 |",
+    "stem": "A class compares kinetic friction for two surface pairs using a block, force sensor, motion sensor, balance, and added masses. The force-sensor uncertainty is $\\pm0.05\\,\\text{N}$. (a) Identify the variable that distinguishes the surface pairs and the force to measure. Describe how to keep normal force controlled and collect steady-sliding measurements. (b) Use all three trials to estimate the mean value of $F_k/N$ for each surface pair. (c) Describe a graph that compares the coefficients and explain what its slope represents. (d) Give one control and one source of uncertainty.\n\n| Surface pair | $N$ (N) | $F_k$ (N) |\n|:---|---:|---:|\n| Rubber on tile | 4 | 2.03 |\n| Rubber on tile | 6 | 3.02 |\n| Rubber on tile | 8 | 4.08 |\n| Wood on tile | 4 | 1.17 |\n| Wood on tile | 6 | 1.85 |\n| Wood on tile | 8 | 2.44 |",
     "rubric": [
       {
         "points": 1,
@@ -570,25 +570,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Calculates rubber-tile ratios near 0.50 and 0.51.",
+        "criterion": "(b) Estimates the rubber-tile coefficient as about 0.51 using all three trials.",
         "scoringNotes": {
           "acceptable": [
-            "For rubber on tile, $2.00/4=0.50$ and $4.08/8=0.51$."
+            "The three rubber-tile ratios average to about 0.51."
           ],
           "unacceptable": [
-            "For rubber on tile, the ratios are 2.0 and 4.1."
+            "The three rubber-tile ratios sum to about 1.52, so the coefficient is 1.52."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Calculates wood-tile ratios near 0.30 and 0.31.",
+        "criterion": "(b) Estimates the wood-tile coefficient as about 0.30 using all three trials.",
         "scoringNotes": {
           "acceptable": [
-            "For wood on tile, $1.20/4=0.30$ and $2.44/8=0.305$."
+            "The three wood-tile ratios average to about 0.30."
           ],
           "unacceptable": [
-            "For wood on tile, the ratios are 3.3 and 3.3."
+            "The three wood-tile ratios sum to about 0.91, so the coefficient is 0.91."
           ]
         }
       },
@@ -618,10 +618,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Compares the larger rubber-tile slope with the smaller wood-tile slope.",
+        "criterion": "(c) Compares the larger rubber-tile slope near 0.51 with the smaller wood-tile slope near 0.30.",
         "scoringNotes": {
           "acceptable": [
-            "Rubber on tile has a slope near 0.50, greater than wood on tile near 0.30."
+            "Rubber on tile has a greater estimated coefficient, about 0.51 compared with 0.30 for wood on tile."
           ],
           "unacceptable": [
             "The wood-tile coefficient is larger because its force is smaller."
