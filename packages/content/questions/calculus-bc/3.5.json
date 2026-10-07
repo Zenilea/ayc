@@ -67,27 +67,27 @@
     "id": "calculus-bc-3.5-q03",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "A sensor response follows $y=\\ln(1+x^2)$. At input 1, what value does its derivative take?",
+    "stem": "A sensor response is modeled by $y=\\ln(1+x^2)$. At input 1, what instantaneous response rate does the model predict?",
     "options": [
       {
         "key": "A",
-        "text": "$1$",
+        "text": "The response rate is $1$.",
         "rationale": "Correct: $y'=2x/(1+x^2)$, so $y'(1)=2/2=1$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: At $x=1$, $y'=2x/(1+x^2)=1$; differentiating only the inside gives 2 before dividing by the logarithm's argument."
+        "text": "The response rate is $2$.",
+        "rationale": "Not quite: The calculation uses only the inner derivative $2x=2$ at 1 and omits division by the logarithm argument $1+x^2=2$."
       },
       {
         "key": "C",
-        "text": "$1/2$",
-        "rationale": "Not quite: This uses $2x/(1+x^2)^2$ at 1, adding a denominator factor that the logarithm rule does not produce."
+        "text": "The response rate is $1/2$.",
+        "rationale": "Not quite: The calculation uses $2x/(1+x^2)^2$ at 1, adding a denominator factor that the logarithm rule does not produce."
       },
       {
         "key": "D",
-        "text": "$-1$",
-        "rationale": "Not quite: The logarithm derivative and inner derivative are both positive at 1, so their product is positive."
+        "text": "The response rate is $-1$.",
+        "rationale": "Not quite: The calculation assigns a negative sign to $2x/(1+x^2)$ even though both numerator and denominator are positive at $x=1$."
       }
     ],
     "answer": "A",
@@ -400,22 +400,22 @@
     "options": [
       {
         "key": "A",
-        "text": "-1.700",
+        "text": "$-1.700$ watts per input unit",
         "rationale": "Correct: The centered quotient is (43.86-44.20)/0.2, or -1.700 watts per input unit."
       },
       {
         "key": "B",
-        "text": "1.700",
+        "text": "$1.700$ watts per input unit",
         "rationale": "Not quite: The centered change is $43.86-44.20=-0.34$ over $0.2$, so the estimated rate is negative."
       },
       {
         "key": "C",
-        "text": "-1.400",
+        "text": "$-1.400$ watts per input unit",
         "rationale": "Not quite: The quotient $(43.86-44.00)/0.1=-1.400$ uses the forward readings only; a centered estimate also uses the reading below $x=1.3$."
       },
       {
         "key": "D",
-        "text": "-2.000",
+        "text": "$-2.000$ watts per input unit",
         "rationale": "Not quite: The backward difference is $(44.00-44.20)/0.1=-2.000$; it uses only the left neighboring interval rather than a centered estimate."
       }
     ],
@@ -429,26 +429,26 @@
     "id": "calculus-bc-3.5-q15",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "Pressure follows $P(x)=205+2e^{-x}\\sin(3x)$. What is the instantaneous pressure rate at $x=0.5$?",
+    "stem": "A pressure sensor follows $P(x)=205+2e^{-x}\\sin(3x)$. What is the instantaneous rate of change of pressure at $x=0.5$?",
     "options": [
       {
         "key": "A",
-        "text": "0.953",
+        "text": "$0.953$ pressure units per input unit",
         "rationale": "Not quite: Changing the sign of the pressure slope at $x=0.5$ gives $0.953$."
       },
       {
         "key": "B",
-        "text": "0.257",
+        "text": "$0.257$ pressure units per input unit",
         "rationale": "Not quite: Omitting the derivative of the exponential factor gives $0.257$."
       },
       {
         "key": "C",
-        "text": "-0.953",
+        "text": "$-0.953$ pressure units per input unit",
         "rationale": "Correct: $P'(x)=2e^{-x}(3\\cos(3x)-\\sin(3x))$, so $P'(0.5)=2e^{-0.5}(3\\cos1.5-\\sin1.5)\\approx-0.953$."
       },
       {
         "key": "D",
-        "text": "-1.124",
+        "text": "$-1.124$ pressure units per input unit",
         "rationale": "Not quite: Omitting the inner factor $3$ from differentiating $\\sin(3x)$ gives $-1.124$."
       }
     ],
@@ -461,26 +461,26 @@
     "id": "calculus-bc-3.5-q16",
     "topicId": "3.5",
     "kind": "mcq",
-    "stem": "Panel output follows $W(x)=44+3e^{-0.2x}\\cos(x^2)$. What is the instantaneous output rate at $x=1.3$?",
+    "stem": "A panel output follows $W(x)=44+3e^{-0.2x}\\cos(x^2)$. What is the instantaneous rate of change of output at $x=1.3$?",
     "options": [
       {
         "key": "A",
-        "text": "-5.972",
+        "text": "$-5.972$ watts per input unit",
         "rationale": "Not quite: Omitting the derivative of the exponential factor gives $-5.972$."
       },
       {
         "key": "B",
-        "text": "-5.917",
+        "text": "$-5.917$ watts per input unit",
         "rationale": "Correct: $W'(x)=3e^{-0.2x}[-0.2\\cos(x^2)-2x\\sin(x^2)]$, so at 1.3 the rate is approximately $-5.917$ watts per input unit."
       },
       {
         "key": "C",
-        "text": "5.917",
+        "text": "$5.917$ watts per input unit",
         "rationale": "Not quite: Reversing the panel-output slope at $x=1.3$ changes $-5.917$ to $5.917$."
       },
       {
         "key": "D",
-        "text": "-2.242",
+        "text": "$-2.242$ watts per input unit",
         "rationale": "Not quite: Omitting the $2x$ chain factor from differentiating $\\cos(x^2)$ gives $-2.242$."
       }
     ],
