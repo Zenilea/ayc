@@ -2,21 +2,29 @@ import { describe, expect, it } from 'vitest';
 import { aggregateAxeSummaries, type AxeSummary } from './axe-summary';
 
 describe('aggregateAxeSummaries', () => {
-  it('keeps each project state and deduplicates repeated states', () => {
+  it('merges isolated test files by project and state', () => {
     const desktop: AxeSummary = {
       project: 'dev',
       state: '/c/biology',
       violationCount: 0,
       violations: [],
     };
-    const mobile = {
+    const desktopSavedPractice = {
+      ...desktop,
+      state: 'practice answer revealed',
+    };
+    const mobileReport = {
       ...desktop,
       project: 'mobile',
+      state: 'submitted mock exam report',
     };
 
-    expect(aggregateAxeSummaries([[desktop], [mobile, desktop]])).toEqual([
-      desktop,
-      mobile,
-    ]);
+    expect(
+      aggregateAxeSummaries([
+        [desktop],
+        [desktopSavedPractice],
+        [mobileReport, desktop],
+      ]),
+    ).toEqual([desktop, desktopSavedPractice, mobileReport]);
   });
 });
