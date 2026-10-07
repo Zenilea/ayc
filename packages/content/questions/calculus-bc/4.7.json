@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: Treating numerator and denominator as having the same linear growth gives the ratio of leading coefficients, 1, but the denominator grows exponentially."
+        "rationale": "Not quite: This treats $x$ and $e^x$ as if they had equal degrees, so the ratio is the leading coefficients, 1; but $e^x$ outgrows $x$, so the quotient goes to 0."
       },
       {
         "key": "B",
@@ -312,12 +312,8 @@
         "points": 1,
         "criterion": "Uses $\\sin x=x-x^3/6+O(x^5)$ near zero.",
         "scoringNotes": {
-          "acceptable": [
-            "The Maclaurin series begins $x-x^3/6+O(x^5)$."
-          ],
-          "unacceptable": [
-            "The cubic term in the sine series is $+x^3/6$."
-          ]
+          "acceptable": ["The Maclaurin series begins $x-x^3/6+O(x^5)$."],
+          "unacceptable": ["The cubic term in the sine series is $+x^3/6$."]
         }
       },
       {

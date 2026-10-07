@@ -268,9 +268,7 @@
           "acceptable": [
             "The wall, ground, and ladder form a right triangle, so $y=\\sqrt{10^2-6^2}=8$ ft."
           ],
-          "unacceptable": [
-            "The ladder height is 4 ft."
-          ]
+          "unacceptable": ["The ladder height is 4 ft."]
         }
       },
       {
@@ -314,9 +312,7 @@
           "acceptable": [
             "The radius-to-height ratio is $4/12=1/3$, so at any depth $r=h/3$."
           ],
-          "unacceptable": [
-            "Reversing the ratio gives $h/r=1/3$, or $r=3h$."
-          ]
+          "unacceptable": ["Reversing the ratio gives $h/r=1/3$, or $r=3h$."]
         }
       },
       {
@@ -326,9 +322,7 @@
           "acceptable": [
             "Substituting into $V=\\pi r^{2}h/3$ gives $V=\\pi(h/3)^{2}h/3=\\pi h^{3}/27$."
           ],
-          "unacceptable": [
-            "Using $r=h/3$ gives $V=\\pi h^{2}/9$."
-          ]
+          "unacceptable": ["Using $r=h/3$ gives $V=\\pi h^{2}/9$."]
         }
       },
       {
@@ -363,7 +357,7 @@
     "id": "calculus-bc-4.5-q11",
     "topicId": "4.5",
     "kind": "frq",
-    "stem": "A spherical weather balloon has radius $r(t)=1+0.2e^{-t^2}$ meters for $0\\le t\\le2$ minutes, and volume $V=\\frac43\\pi r^3$. (a) Find the average radius change per minute from $t=0$ to $t=1$ and the radius at $t=1$, each to three decimal places. (b) Differentiate the volume equation and solve for $dr/dt$ in terms of $dV/dt$ and $r$. (c) Use the centered difference with $h=0.05$ at $t=1$, namely $[r(1.05)-r(0.95)]/0.10$ to find $dr/dt$ and $dV/dt$, both to three decimal places. (d) State whether radius and volume are increasing or decreasing and give units for both rates.",
+    "stem": "A spherical weather balloon has radius $r(t)=1+0.2e^{-t^2}$ meters for $0\\le t\\le2$ minutes, and volume $V=\\frac43\\pi r^3$. (a) Find the average radius change per minute from $t=0$ to $t=1$ and the radius at $t=1$, each to three decimal places. (b) Differentiate the volume equation and solve for $dr/dt$ in terms of $dV/dt$ and $r$. (c) Use the centered difference with $h=0.05$ at $t=1$, namely $[r(1.05)-r(0.95)]/0.10$ to find $dr/dt$ to three decimal places and $dV/dt$ to two decimal places. (d) State whether radius and volume are increasing or decreasing and give units for both rates.",
     "rubric": [
       {
         "points": 1,
@@ -372,18 +366,14 @@
           "acceptable": [
             "The change is $(1.074-1.200)/1\\approx-0.126$ m/min."
           ],
-          "unacceptable": [
-            "The average change is $1.074/1=1.074$ m/min."
-          ]
+          "unacceptable": ["The average change is $1.074/1=1.074$ m/min."]
         }
       },
       {
         "points": 1,
         "criterion": "(a) Finds $r(1)\\approx1.074$ m.",
         "scoringNotes": {
-          "acceptable": [
-            "Substitution gives $1+0.2e^{-1}\\approx1.074$ m."
-          ],
+          "acceptable": ["Substitution gives $1+0.2e^{-1}\\approx1.074$ m."],
           "unacceptable": [
             "The value at one minute is $1+0.2e\\approx1.544$ m."
           ]
@@ -393,9 +383,7 @@
         "points": 1,
         "criterion": "(b) Differentiates $V=\\frac43\\pi r^3$ to obtain $dV/dt=4\\pi r^2(dr/dt)$.",
         "scoringNotes": {
-          "acceptable": [
-            "The chain rule gives $dV/dt=4\\pi r^2(dr/dt)$."
-          ],
+          "acceptable": ["The chain rule gives $dV/dt=4\\pi r^2(dr/dt)$."],
           "unacceptable": [
             "Differentiation gives $dV/dt=\\frac43\\pi(3r^2)$ without a radius-rate factor."
           ]
@@ -405,12 +393,8 @@
         "points": 1,
         "criterion": "(b) Solves for $dr/dt=(dV/dt)/(4\\pi r^2)$.",
         "scoringNotes": {
-          "acceptable": [
-            "Dividing by $4\\pi r^2$ isolates the radius rate."
-          ],
-          "unacceptable": [
-            "The radius rate is $(dV/dt)(4\\pi r^2)$."
-          ]
+          "acceptable": ["Dividing by $4\\pi r^2$ isolates the radius rate."],
+          "unacceptable": ["The radius rate is $(dV/dt)(4\\pi r^2)$."]
         }
       },
       {
@@ -420,17 +404,15 @@
           "acceptable": [
             "The centered quotient $[r(1.05)-r(0.95)]/0.10$ is about $-0.147$ m/min."
           ],
-          "unacceptable": [
-            "The quotient $[r(1.05)-r(1)]/0.05$ is used."
-          ]
+          "unacceptable": ["The quotient $[r(1.05)-r(1)]/0.05$ is used."]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Finds $dV/dt\\approx-2.130$ m$^3$/min at $t=1$.",
+        "criterion": "(c) Finds $dV/dt\\approx-2.13$ m$^3$/min at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Using the unrounded values $r(1)=1.073575888\\ldots$ and $r'(1)\\approx-0.147029119\\ldots$ gives $4\\pi r^2r'\\approx-2.129505265\\ldots$, or $-2.130$ m$^3$/min."
+            "Using $dV/dt=4\\pi r^2(dr/dt)$ with $r(1)\\approx1.074$ and $dr/dt\\approx-0.147$ gives about $-2.13$ m$^3$/min."
           ],
           "unacceptable": [
             "The volume rate is positive $2.130$ m$^3$/min, using the magnitude of the radius rate."
@@ -468,9 +450,7 @@
           "acceptable": [
             "Radius rate uses meters per minute; volume rate uses cubic meters per minute."
           ],
-          "unacceptable": [
-            "Both rates have units of m$^3$/min."
-          ]
+          "unacceptable": ["Both rates have units of m$^3$/min."]
         }
       }
     ],
@@ -482,7 +462,7 @@
     "id": "calculus-bc-4.5-q12",
     "topicId": "4.5",
     "kind": "mcq",
-    "stem": "A spherical weather balloon’s measured radii appear in the stimulus. Using a centered difference with the two measurements immediately surrounding $t=0.8$ minute, what is the rate of change of its volume at that time, to the nearest thousandth of a cubic meter per minute?",
+    "stem": "A spherical balloon’s measured radii appear in the stimulus. Using a centered difference with the two measurements immediately surrounding $t=0.8$ minute, what is the rate of change of its volume at that time, to the nearest thousandth of a cubic meter per minute?",
     "options": [
       {
         "key": "A",

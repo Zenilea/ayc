@@ -99,27 +99,27 @@
     "id": "calculus-bc-4.6-q04",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "A calibration function $f$ converts an input $x$ to a sensor reading. At $x=2$, the calibration curve has $f''(x)>0$ nearby, and $L(x)$ is its tangent line. For nearby inputs, how does the actual reading compare with the tangent estimate?",
+    "stem": "A calibration function $f$ has $f(2)=5$, $f'(2)=3$, and $f''(x)>0$ for $x$ near 2. The tangent line at $x=2$ is used to estimate $f(2.1)$ as $5.3$. Which statement about the estimate is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The derivative of the calibration curve decreases as the input increases.",
-        "rationale": "Not quite: Since the second derivative is positive nearby, the first derivative increases rather than decreases."
+        "text": "$f(2.1)<5.3$, since concave-up graphs lie below their tangent lines.",
+        "rationale": "Not quite: A positive second derivative makes the graph concave up, so the curve lies above its tangent line; this reverses the concavity rule."
       },
       {
         "key": "B",
-        "text": "The actual reading is above the tangent estimate.",
-        "rationale": "Correct: A positive second derivative means the graph is concave up and lies above its tangent line nearby."
+        "text": "$f(2.1)>5.3$, since $f''>0$ places the curve above the tangent.",
+        "rationale": "Correct: Since $f''>0$ near 2, the graph is concave up and lies above its tangent line, so $f(2.1)$ exceeds the tangent estimate $5.3$."
       },
       {
         "key": "C",
-        "text": "The actual reading falls as the input increases.",
-        "rationale": "Not quite: A positive second derivative describes increasing slope, not whether the function itself is falling."
+        "text": "$f(2.1)<5.3$, since $f'$ is increasing and $f$ gains less than $0.3$ from $x=2$ to $x=2.1$.",
+        "rationale": "Not quite: An increasing derivative means the slope grows after $x=2$, so $f$ gains more than the tangent line predicts, not less."
       },
       {
         "key": "D",
-        "text": "The actual reading matches the tangent estimate at nearby inputs.",
-        "rationale": "Not quite: The line agrees at the contact input, but positive curvature separates the curve from the tangent nearby."
+        "text": "$f(2.1)\\approx5.3$, since the step is small and concavity has no effect on the estimate.",
+        "rationale": "Not quite: The tangent line matches $f$ only at $x=2$; positive curvature separates the curve from the line at $x=2.1$, so the estimate is too small."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-4.6-q07",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "For $g(x)=\\ln x$, compare the tangent line drawn at $x=1$ with $g(1.02)$. Which conclusion follows?",
+    "stem": "For $g(x)=x^3$, the tangent line at $x=1$ is used to estimate $g(1.02)$ as $1.06$. Which statement about the estimate is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The tangent line is above the logarithm near $x=1$.",
-        "rationale": "Correct: Since $g''(x)=-1/x^2<0$, the curve is concave down and lies below its tangent line near $x=1$."
+        "text": "The tangent estimate falls short of $g(1.02)$, because $g''(1)=6>0$ places the curve above the tangent line.",
+        "rationale": "Correct: The tangent line at $x=1$ is $1+3(x-1)$, giving $1.06$. Since $g''(x)=6x>0$, the graph is concave up and lies above the tangent, and $g(1.02)=1.061208$."
       },
       {
         "key": "B",
-        "text": "The function has zero slope at $x=1.02$.",
-        "rationale": "Not quite: The derivative is $g'(x)=1/x$, so the slope at $1.02$ is positive, not zero."
+        "text": "The tangent estimate exceeds $g(1.02)$, because the slope $3x^2$ is increasing and the line stays ahead of the curve.",
+        "rationale": "Not quite: A growing slope means the curve gains more than the line after $x=1$, so the line falls below the curve."
       },
       {
         "key": "C",
-        "text": "The logarithm is decreasing near $x=1$ because its second derivative is negative.",
-        "rationale": "Not quite: A negative second derivative describes concavity; the first derivative $1/x$ is positive near 1."
+        "text": "The tangent estimate exceeds $g(1.02)$, because concave-up graphs lie below their tangent lines.",
+        "rationale": "Not quite: This reverses the concavity rule: a concave-up graph lies above its tangent line, so the estimate is too small."
       },
       {
         "key": "D",
-        "text": "The tangent estimate is less than $g(1.02)$.",
-        "rationale": "Not quite: The concave-down curve lies below its tangent estimate at a nearby input."
+        "text": "The tangent estimate agrees with $g(1.02)$, because the line and curve share the point and slope at $x=1$.",
+        "rationale": "Not quite: Sharing a point and slope at $x=1$ gives agreement only there; $g(1.02)=1.061208$ differs from $1.06$ because of the curvature."
       }
     ],
     "answer": "A",
@@ -268,9 +268,7 @@
           "acceptable": [
             "At 4, $f=3$ and $f'=1/(2\\sqrt9)=1/6$, giving tangent approximation $L(x)=3+(x-4)/6$."
           ],
-          "unacceptable": [
-            "A rate of one third is assigned to the tangent."
-          ]
+          "unacceptable": ["A rate of one third is assigned to the tangent."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "At 3.9, the linear estimate is $L=3-0.1/6=3-1/60\\approx2.9833$."
           ],
-          "unacceptable": [
-            "At input 3.9 the estimated height is 3.0167."
-          ]
+          "unacceptable": ["At input 3.9 the estimated height is 3.0167."]
         }
       },
       {
@@ -292,9 +288,7 @@
           "acceptable": [
             "The second derivative is negative, so the graph bends below its tangent line near 4; the line estimates above it."
           ],
-          "unacceptable": [
-            "The tangent underestimates the function."
-          ]
+          "unacceptable": ["The tangent underestimates the function."]
         }
       }
     ],
@@ -314,18 +308,14 @@
           "acceptable": [
             "At 1, $g=2$ and $g'=2x-x^{-2}=1$, so the linearization is $2+(x-1)$."
           ],
-          "unacceptable": [
-            "At the base point, the tangent has slope 3."
-          ]
+          "unacceptable": ["At the base point, the tangent has slope 3."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Finds $L(1.1)=2.1$.",
         "scoringNotes": {
-          "acceptable": [
-            "The linear model at 1 gives $L(1.1)=2+0.1=2.1$."
-          ],
+          "acceptable": ["The linear model at 1 gives $L(1.1)=2+0.1=2.1$."],
           "unacceptable": [
             "Using $g(1)=3$ in the tangent estimate gives $L(1.1)=3.1$."
           ]
