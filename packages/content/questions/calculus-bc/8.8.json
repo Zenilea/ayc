@@ -35,12 +35,12 @@
     "id": "calculus-bc-8.8-q02",
     "topicId": "8.8",
     "kind": "mcq",
-    "stem": "A solid has semicircular slices whose diameter is $2x$ for $0\\le x\\le1$. What is the total volume?",
+    "stem": "A solid has semicircular cross sections perpendicular to the $x$-axis. Each diameter is $2x$ for $0\\le x\\le1$. What is the total volume?",
     "options": [
       {
         "key": "A",
         "text": "$\\pi/24$",
-        "rationale": "Not quite: Halving the diameter after converting to radius gives $r=x/2$ and volume $\\int_0^1\\pi x^2/8\\,dx=\\pi/24$."
+        "rationale": "Not quite: Using $x$ as the diameter instead of $2x$ gives radius $x/2$ and volume $\\int_0^1\\pi x^2/8\\,dx=\\pi/24$."
       },
       {
         "key": "B",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$\\pi/3$",
-        "rationale": "Not quite: This uses full-circle area and doubles the cross sections."
+        "rationale": "Not quite: Using full-circle area with radius $x$ gives $\\int_0^1\\pi x^2\\,dx=\\pi/3$, twice the semicircle area."
       }
     ],
     "answer": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$2$ cubic units",
-        "rationale": "Not quite: This accumulates a linear length instead of the changing triangular areas."
+        "rationale": "Not quite: Integrating half the hypotenuse gives $\\int_0^2 x\\,dx=2$; volume requires integrating the triangular cross-sectional area $x^2$."
       },
       {
         "key": "D",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "$26\\pi/3$",
-        "rationale": "Not quite: Treating the diameter as radius uses $\\pi(3-x)^2$; its integral from 0 to 2 is $26\\pi/3$."
+        "rationale": "Not quite: Treating the diameter $3-x$ as the radius and using full disks gives $\\pi\\int_0^2(3-x)^2\\,dx=26\\pi/3$; both the radius conversion and semicircle factor are missed."
       },
       {
         "key": "B",

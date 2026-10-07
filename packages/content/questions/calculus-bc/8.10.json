@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$19\\pi/3$",
-        "rationale": "Not quite: Treating the diameter as the radius gives $\\pi(x+2)^2$ and overstates every slice by a factor of 8."
+        "rationale": "Not quite: Treating the diameter as the radius and using full disks gives $\\pi\\int_0^1(x+2)^2\\,dx=19\\pi/3$; that combines two errors."
       },
       {
         "key": "D",
@@ -387,27 +387,27 @@
     "id": "calculus-bc-8.10-q11",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "Model the inner radius as 1 m and the outer radius as $R(y)=2+y$ m for $0\\le y\\le1$. Using this model, what is the volume, in cubic meters, of the material in the wall?",
+    "stem": "The table lists inner and outer radii at three heights in a duct wall formed by rotation about the y-axis. What volume does the composite trapezoidal rule estimate from the washer cross-sectional areas?",
     "options": [
       {
         "key": "A",
-        "text": "$19\\pi/3$",
-        "rationale": "Not quite: Using only the outer disk, $\\pi\\int_0^1(2+y)^2dy=19\\pi/3$, fills the central opening instead of subtracting the inner disk."
+        "text": "$20.061$ cubic meters",
+        "rationale": "Not quite: Using outer disks alone gives $\\pi T[(2.03)^2,(2.48)^2,(3.02)^2]\\approx20.061$ cubic meters and fills the inner opening."
       },
       {
         "key": "B",
-        "text": "$3\\pi/2$",
-        "rationale": "Not quite: Integrating the radius difference rather than the difference of squares gives $\\pi\\int_0^1((2+y)-1)\\,dy=3\\pi/2$."
+        "text": "$7.556$ cubic meters",
+        "rationale": "Not quite: Squaring the radius difference gives $\\pi T[(2.03-1.01)^2,(2.48-0.98)^2,(3.02-1.00)^2]\\approx7.556$; washer areas subtract the squares instead."
       },
       {
         "key": "C",
-        "text": "$16\\pi/3$",
-        "rationale": "Correct: Washers have outer radius $2+y$ and inner radius 1, so $V=\\pi\\int_0^1((2+y)^2-1^2)\\,dy=\\pi\\int_0^1(3+4y+y^2)\\,dy=\\pi(3+2+1/3)=16\\pi/3$."
+        "text": "$16.965$ cubic meters",
+        "rationale": "Correct: The washer areas are $\\pi(R^2-r^2)$; applying trapezoids at $y=0,0.5,1$ gives $\\pi(5.4003)\\approx16.965$ cubic meters."
       },
       {
         "key": "D",
-        "text": "$7\\pi/3$",
-        "rationale": "Not quite: Squaring the difference of radii, $\\pi\\int_0^1(1+y)^2dy=7\\pi/3$, is not the washer area, because $(R-r)^2\\ne R^2-r^2$."
+        "text": "$23.156$ cubic meters",
+        "rationale": "Not quite: Adding inner and outer disk areas gives $\\pi T[R^2+r^2]\\approx23.156$, while the wall volume excludes the inner disks."
       }
     ],
     "answer": "C",
@@ -420,27 +420,27 @@
     "id": "calculus-bc-8.10-q12",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "Using cylindrical shells, what is the volume of the diffuser?",
+    "stem": "Measured wall heights for a diffuser are listed in the table. What volume does the cylindrical-shell method with a composite trapezoidal estimate give when the region is revolved about the y-axis?",
     "options": [
       {
         "key": "A",
         "text": "$2\\pi$",
-        "rationale": "Not quite: Keeping shell height 2 throughout gives $2\\pi\\int_0^1 2x\\,dx=2\\pi$; the height actually decreases as $2-x$."
+        "rationale": "Not quite: Holding the maximum measured height 2 constant gives $2\\pi T[2x]$ and overestimates the shells near the outer edge."
       },
       {
         "key": "B",
-        "text": "$4\\pi/3$",
-        "rationale": "Correct: The shell integral is $2\\pi\\int_0^1x(2-x)\\,dx=2\\pi(1-1/3)=4\\pi/3$."
+        "text": "$1.31\\pi$",
+        "rationale": "Correct: Applying trapezoids to $xh(x)$ gives $T=0.655$, so the shell estimate is $2\\pi(0.655)=1.31\\pi$ cubic meters."
       },
       {
         "key": "C",
         "text": "$\\pi/3$",
-        "rationale": "Not quite: Using height $1-x$ instead gives $2\\pi\\int_0^1x(1-x)\\,dx=\\pi/3$; the region height is $2-x$."
+        "rationale": "Not quite: Using $1-x$ as the shell height gives $2\\pi\\int_0^1x(1-x)\\,dx=\\pi/3$, below the measured wall heights."
       },
       {
         "key": "D",
         "text": "$3\\pi$",
-        "rationale": "Not quite: Omitting the shell radius $x$ gives $2\\pi\\int_0^1(2-x)\\,dx=2\\pi(3/2)=3\\pi$."
+        "rationale": "Not quite: Omitting shell radius $x$ gives $2\\pi\\int_0^1(2-x)\\,dx=3\\pi$, which accumulates height without weighting distance from the axis."
       }
     ],
     "answer": "B",
