@@ -30,6 +30,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Stimulus sets for exam-style questions. Each course has a `stimuli.json`, and each set is one experiment, data set or study summary that every question in it needs. Biology has 40 sets of 4 or 5 questions (31% of its multiple-choice questions), Physics 1 has 26 sets of 2 to 5 (25%), and Psychology has 30 sets of 3 to 5 (30%). Calculus BC has 60 single-question tables and function definitions. In a mock a set stays together, in order, and sets fill at most 40% of a Biology or Psychology part and 30% of a Physics 1 part. Every Calculus BC multiple-choice question is flagged for calculator use, and 60 require one, which fills Part B of Section I.
 - Free-response questions are typed to fill the exam's slots, with 6 questions of every type: 36 for Biology, 24 for Physics 1, 24 for Calculus BC (16 no-calculator and 8 calculator-active) and 12 for Psychology. The banks support 6 distinct full mocks for Biology, 4 for Calculus BC, 6 for Physics 1 and 4 for Psychology.
 - `scripts/measure-latency.mjs` measures the answer and mock submit routes against a running build. On the production build with an on-disk database, 50 sequential requests each measured a p95 of 4 ms for answers and 3 ms for mock submits.
+- `apps/web/scripts/note-audit.ts` sends every free-response scoring note to the live grader and lists each row where an acceptable note loses its point or an unacceptable note earns one. See docs/operations.md.
 
 ### Changed
 
@@ -53,6 +54,16 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- On phones, a wide data table in an exam question no longer widens the page: the table scrolls inside its box, and the fixed exam controls no longer cover the last answer.
+- Starting the same exam twice at once, with a double tap or from two tabs, resumes the one open exam instead of failing with a server error, and the exam launcher shows a readable message when a start fails.
+- Mock exam reports no longer print "Section I · Section I" or a second "No answer", and the multiple-choice review shows each option's text beside its letter.
+- Tutor tables scroll inside a keyboard-focusable region on phones, and tutor headings never outrank the page heading.
+- Physics 1 has 16 more typed free-response questions, so each exam type has 10 and the course supports 8 full mock exams instead of 6. Rebuilt stimulus sets hold the data their questions need, measured data carry realistic scatter instead of sitting exactly on the model, and the set answer key is balanced (A 27, B 21, C 21, D 27).
+- Calculus BC rationales open with the option's own step or slip instead of a stock phrase. Every computed distractor in units 6 to 10 was recomputed against the slip its rationale names, unit 8 volume questions use the varied forms the exam uses, and unit 10 series questions use wrong answers specific to each item.
+- Biology sets ask for a follow-up procedure in 4 sets instead of 7, set 1's trials vary like real measurements, set 14 is a factorial design with replicates, and two questions that cued or trivialized their answer are rewritten.
+- Psychology applied questions are written for their own study instead of one shared template, and two acceptable scoring examples now earn their points.
+- Math that was mis-delimited or missing its delimiters in six Calculus BC questions renders correctly, and a Physics 1 table that showed literal "\n" characters displays as a table.
+- `content:check` rejects repeated option ideas, repeated stem templates, stock rationale openers, untrimmed strings, math commands that lost their backslash, and unbalanced or missing math delimiters (decision 70).
 - Mock exam reports show each free-response row as its criterion and the points earned, instead of a run-on "pathway.: 0 of 1 points", and grading feedback no longer repeats the criterion under its own heading. Free-response answers no longer nest a block inside a paragraph, which caused a hydration error in development. The free-response grading e2e test fails on any console error, and the accessibility checks now cover the study plan, the unit-test launcher and a submitted mock report.
 - Calculus BC math renders correctly: 26 items wrote function names such as ln and sin without a backslash inside math, which showed them as italic letters. `content:check` now rejects that. Calculus BC 8.12 q07 states its region, and each wrong value follows from its stated mistake; 1.16 q04 and the unit 4, polar and series rubrics are corrected.
 - Physics 1 stimuli 15, 17 and 19-26 are each one experiment with one varied quantity and realistic lab values, and their linked questions need the data, including predictions for untested inputs. Physics 1 rubric rows are labelled with their part and say what earns the point.
