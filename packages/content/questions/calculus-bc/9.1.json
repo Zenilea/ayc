@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$-1/2$",
-        "rationale": "Not quite: Reversing the derivative quotient gives $-1/2$."
+        "rationale": "Not quite: Reversing the quotient gives $2/1=2$, not $-1/2$; the negative sign comes from $dy/dt=2t-3$."
       },
       {
         "key": "D",
@@ -72,12 +72,12 @@
       {
         "key": "A",
         "text": "$3/4$",
-        "rationale": "Not quite: Using $dx/dt=8$ in place of the derivative of $4t-1$ gives $dy/dx=6/8=3/4$."
+        "rationale": "Not quite: Differentiating $x=4t-1$ gives $dx/dt=4$, not 8; using 8 produces the shown $6/8$."
       },
       {
         "key": "B",
         "text": "$6$",
-        "rationale": "Not quite: Does not divide $dy/dt$ by $dx/dt$."
+        "rationale": "Not quite: The quotient $dy/dt$ alone is 6; divide by $dx/dt=4$ to get the slope."
       },
       {
         "key": "C",
@@ -114,12 +114,12 @@
       {
         "key": "C",
         "text": "$-\\sqrt2$",
-        "rationale": "Not quite: Using one component derivative alone gives $-\\sqrt2$."
+        "rationale": "Not quite: Using only $dy/dt=\\sqrt2/2$ omits division by $dx/dt=-\\sqrt2/2$."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: Confusing the point with its slope gives $0$."
+        "rationale": "Not quite: At $t=\\pi/4$, the point is $(\\sqrt2/2,\\sqrt2/2)$; the tangent slope comes from the derivative quotient, not the point coordinates."
       }
     ],
     "answer": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.1-q05",
     "topicId": "9.1",
     "kind": "mcq",
-    "stem": "For $x=t^3$, $y=t^2+1$, what is the slope at $t=1$?",
+    "stem": "A curve is parametrized by $x=t^3$ and $y=t^2+1$. What is its tangent slope when $t=1$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-9.1-q06",
     "topicId": "9.1",
     "kind": "mcq",
-    "stem": "At a point where $dx/dt=5$ and $dy/dt=-10$, what is the tangent slope $dy/dx$?",
+    "stem": "During a short test, a robot moves with horizontal rate $dx/dt=5$ meters per second and vertical rate $dy/dt=-10$ meters per second. What is the tangent slope $dy/dx$?",
     "options": [
       {
         "key": "A",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$-5$",
-        "rationale": "Not quite: Subtracts rates instead of dividing."
+        "rationale": "Not quite: Subtracting the component rates gives $-10-5=-15$, not $-5$; the slope is their quotient."
       }
     ],
     "answer": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-9.1-q07",
     "topicId": "9.1",
     "kind": "mcq",
-    "stem": "For $x=2t^2-1$, $y=t^3+4t$, what is the slope at $t=1$?",
+    "stem": "For the parametric path $x=2t^2-1$, $y=t^3+4t$, what tangent slope occurs at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -232,12 +232,12 @@
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: Differentiates only x."
+        "rationale": "Not quite: Differentiating only $x=e^t$ gives $dx/dt=1$ at zero; the slope also needs $dy/dt=2$."
       },
       {
         "key": "B",
         "text": "$0$",
-        "rationale": "Not quite: Subtracts component rates."
+        "rationale": "Not quite: Subtracting the rates gives $2-1=1$, not 0; the tangent slope is the quotient $2/1$."
       },
       {
         "key": "C",
@@ -263,22 +263,22 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Evaluates the point as $(5,2)$.",
+        "criterion": "(a) Finds the point on the parametric curve at t=2 as (5,2).",
         "scoringNotes": {
           "acceptable": [
-            "At t=2, $x=5$ and $y=8-6=2$, so the point is $(5,2)$."
+            "Substituting $t=2$ gives $x=5$ and $y=2$, so the point is $(5,2)$."
           ],
           "unacceptable": [
-            "The calculation gives $(x,y)=(10,18)$ at $t=3$."
+            "Substituting $t=3$ gives $(10,18)$, which uses the wrong parameter value."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Computes slope $(3t^2-3)/(2t)$ at 2 as $9/4$.",
+        "criterion": "(a) Computes the tangent slope at t=2 as 9/4.",
         "scoringNotes": {
           "acceptable": [
-            "$x\\prime=2t$, $y\\prime=3t^2-3$, hence at 2 the ratio is $9/4$."
+            "Since $dx/dt=2t$ and $dy/dt=3t^2-3$, the slope at 2 is $9/4$."
           ],
           "unacceptable": [
             "The tangent slope is $dy/dx=9/5$."
@@ -287,25 +287,25 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Writes $y-2=\\frac94(x-5)$.",
+        "criterion": "(b) Writes the tangent line at (5,2) with slope 9/4.",
         "scoringNotes": {
           "acceptable": [
-            "Point-slope form is $y-2=\\frac94(x-5)$."
+            "Point-slope form gives $y-2=\\frac94(x-5)$."
           ],
           "unacceptable": [
-            "The calculation gives $y-2=\\frac94(x-6)$."
+            "Using the wrong point gives $y-2=\\frac94(x-6)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $dx/dt$ must be nonzero.",
+        "criterion": "(c) Identifies the condition needed to use dy/dx=(dy/dt)/(dx/dt) at t=2.",
         "scoringNotes": {
           "acceptable": [
-            "At t=2, $dx/dt=4\\ne0$, which is required to divide by it."
+            "At $t=2$, $dx/dt=4$, so the denominator is nonzero and the quotient is defined."
           ],
           "unacceptable": [
-            "If $dx/dt=0$, the quotient formula divides by zero and cannot give a finite $dy/dx$."
+            "At $t=2$, $dx/dt=0$, so the quotient is undefined."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "At $t=\\pi/3$, the position is $(1,3\\sqrt3/2)$."
           ],
           "unacceptable": [
-            "The calculation gives $(x,y)=(1,\\sqrt3)$."
+            "The tangent is horizontal because $dy/dt=0$ at the point."
           ]
         }
       },
@@ -336,7 +336,7 @@
         "criterion": "(a) Computes the derivative ratio $(3\\cos t)/(-2\\sin t)$.",
         "scoringNotes": {
           "acceptable": [
-            "$dy/dx=(3\\cos t)/(-2\\sin t)$, which at $\\pi/3$ equals $-\\sqrt3/2$."
+            "At the point, the line has slope $-\\sqrt3/2$ and passes through $(1,3\\sqrt3/2)$, so point-slope form gives the tangent."
           ],
           "unacceptable": [
             "The ratio calculation is $dy/dx=-\\sqrt3/3$."

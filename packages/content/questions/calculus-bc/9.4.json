@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\langle4,6\\rangle$",
-        "rationale": "Not quite: Doubling both component derivatives gives $\\langle4,6\\rangle$."
+        "rationale": "Not quite: Doubling both components of $\\mathbf r\\prime(2)=\\langle4,3\\rangle$ would give $\\langle8,6\\rangle$, not this option."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.4-q02",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle\\sin t,\\cos t\\rangle$, what is the velocity at $t=0$?",
+    "stem": "For $\\mathbf r(t)=\\langle\\sin t,\\cos t\\rangle$, what instantaneous velocity vector occurs at $t=0$?",
     "options": [
       {
         "key": "A",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$\\langle6,1\\rangle$",
-        "rationale": "Not quite: Failing to differentiate second component twice gives $\\langle6,1\\rangle$."
+        "rationale": "Not quite: The second derivative of $t^2$ is 2; using its position value at 1 gives the incorrect second component 1."
       }
     ],
     "answer": "B",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "$\\langle1,1\\rangle$",
-        "rationale": "Not quite: Using derivative of second component at t=1 gives $\\langle1,1\\rangle$."
+        "rationale": "Not quite: At zero, the derivative of $t^2$ is 0, not 1; the vector is $\\langle1,0\\rangle$."
       },
       {
         "key": "B",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$\\langle1,2\\rangle$",
-        "rationale": "Not quite: Evaluates at t=1."
+        "rationale": "Not quite: Substituting $t=1$ gives $\\langle e,2\\rangle$; at zero the derivative vector is $\\langle1,0\\rangle$."
       },
       {
         "key": "D",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$\\langle4,1\\rangle$",
-        "rationale": "Not quite: Returns position instead of rate."
+        "rationale": "Not quite: The position at 2 is $\\langle6,1\\rangle$; the velocity is found by differentiating, giving $\\langle4,-4\\rangle$."
       }
     ],
     "answer": "C",
@@ -205,12 +205,12 @@
       {
         "key": "B",
         "text": "$\\langle4,2\\rangle$",
-        "rationale": "Not quite: Returns position values."
+        "rationale": "Not quite: The position at 4 is $\\langle17,2\\rangle$; differentiating gives velocity $\\langle8,1/4\\rangle$."
       },
       {
         "key": "C",
         "text": "$\\langle2,1/4\\rangle$",
-        "rationale": "Not quite: Evaluates first rate at t=1."
+        "rationale": "Not quite: Evaluating the first component rate at 1 gives 2, but at 4 it is 8; the second rate is 1/4."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.4-q08",
     "topicId": "9.4",
     "kind": "mcq",
-    "stem": "For $\\mathbf r(t)=\\langle2\\cos t,2\\sin t\\rangle$, what is the velocity at $t=\\pi/2$?",
+    "stem": "A particle has position $\\mathbf r(t)=\\langle2\\cos t,2\\sin t\\rangle$. What is its velocity vector at $t=\\pi/2$?",
     "options": [
       {
         "key": "A",
@@ -259,53 +259,65 @@
     "id": "calculus-bc-9.4-q09",
     "topicId": "9.4",
     "kind": "frq",
-    "stem": "(a) A particle has position $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$. Find velocity and acceleration at $t=2$. (b) Find speed then. (c) State what vector gives its instantaneous direction.",
+    "stem": "A position sensor tracks a particle at $\\mathbf r(t)=\\langle t^2,3t-1\\rangle$ meters. At $t=2$ seconds, (a) find velocity, (b) find acceleration, (c) find speed, and (d) state the instantaneous direction of travel.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Differentiates components to velocity $\\langle2t,3\\rangle$.",
+        "criterion": "(a) Finds velocity $\\mathbf v(t)=\\langle2t,3\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the coordinates gives $v(t)=\\langle2t,3\\rangle$."
+            "The coordinate rates are $2t$ and 3, so the velocity has those components."
           ],
           "unacceptable": [
-            "The derivative of $3t-1$ is 4."
+            "Differentiating $3t-1$ gives a vertical rate of 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Finds velocity $\\langle4,3\\rangle$ and acceleration $\\langle2,0\\rangle$.",
+        "criterion": "(a) Evaluates velocity as $\\langle4,3\\rangle$ m/s at $t=2$.",
         "scoringNotes": {
           "acceptable": [
-            "At t=2, $v=\\langle4,3\\rangle$ and $a=\\langle2,0\\rangle$."
+            "Substituting $t=2$ into the component rates gives $(4,3)$ meters per second."
           ],
           "unacceptable": [
-            "The linear coordinate has acceleration 1."
+            "A rate of $\\langle2,3\\rangle$ m/s comes from doubling the horizontal coordinate only."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes speed 5.",
+        "criterion": "(b) Finds acceleration $\\mathbf a=\\langle2,0\\rangle$ m/s$^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The speed is $|v|=\\sqrt{4^2+3^2}=5$."
+            "Differentiating velocity gives constant acceleration $\\langle2,0\\rangle$."
           ],
           "unacceptable": [
-            "The speed is $|v|=4+3=7$."
+            "The constant vertical velocity 3 gives vertical acceleration 3."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies velocity as the vector giving instantaneous direction.",
+        "criterion": "(c) Finds speed 5 m/s.",
         "scoringNotes": {
           "acceptable": [
-            "Instantaneous travel direction is along the velocity vector $\\langle4,3\\rangle$."
+            "The velocity magnitude is $\\sqrt{4^2+3^2}=5$ m/s."
           ],
           "unacceptable": [
-            "The position vector locates the particle."
+            "Adding the components gives speed 7 m/s."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives instantaneous direction along $\\langle4,3\\rangle$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The velocity vector points along the particle's path at that instant."
+          ],
+          "unacceptable": [
+            "The position vector points from the particle toward its direction of motion."
           ]
         }
       }
@@ -324,10 +336,10 @@
         "criterion": "(a) Computes velocity $\\langle-\\sin t,\\cos t\\rangle$.",
         "scoringNotes": {
           "acceptable": [
-            "$d\\langle\\cos t,\\sin t\\rangle/dt=\\langle-\\sin t,\\cos t\\rangle$."
+            "At $t=\\pi/2$, $\\mathbf v=\\langle-1,0\\rangle$ and $\\mathbf a=\\langle0,-1\\rangle$."
           ],
           "unacceptable": [
-            "The derivative of $\\cos t$ is $+\\sin t$."
+            "The velocity magnitude is $\\sqrt{(-1)^2+0^2}=1$, not 2."
           ]
         }
       },

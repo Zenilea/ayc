@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: Stops after differentiating slope in t."
+        "rationale": "Not quite: This is $y\\prime\\prime(1)=6$, the second derivative with respect to $t$, before converting to $d^2y/dx^2$."
       },
       {
         "key": "B",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-9.2-q02",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2+1$, $y=t^2+3t$, what is the second derivative at $t=1$?",
+    "stem": "For $x=t^2+1$, $y=t^2+3t$, what value does $d^2y/dx^2$ have at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -50,7 +50,7 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: Treating the second x derivative as $-y\\prime\\prime/x\\prime\\prime$ gives $-2/2=-1$."
+        "rationale": "Not quite: This uses $-y''/x''=-2/2=-1$, but parametric second derivative requires differentiating $dy/dx$ and dividing by $dx/dt$."
       },
       {
         "key": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-9.2-q03",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t$, $y=t^3-2t$, what is the second derivative at $t=2$?",
+    "stem": "For $x=t$ and $y=t^3-2t$, what is the value of the second derivative with respect to $x$ at $t=2$?",
     "options": [
       {
         "key": "A",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$4$",
-        "rationale": "Not quite: Differentiates $t^3$ incorrectly."
+        "rationale": "Not quite: The value 4 is $y(2)$; the second derivative for $x=t$ is $6t$, which gives 12."
       },
       {
         "key": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-9.2-q04",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^2$, $y=t^2+t$, what is the second derivative at $t=1$?",
+    "stem": "For $x=t^2$, $y=t^2+t$, what value does $d^2y/dx^2$ take at $t=1$?",
     "options": [
       {
         "key": "A",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$1/4$",
-        "rationale": "Not quite: Differentiating $1+1/(2t)$ gives a negative value, not a positive one."
+        "rationale": "Not quite: Dropping the negative sign when differentiating $1/(2t)$ gives the positive value $1/4$."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: This keeps only the derivative of the reciprocal term in the first derivative."
+        "rationale": "Not quite: Keeping only the derivative of $1/(2t)$ gives $-1/2$ before conversion, not $1/2$."
       }
     ],
     "answer": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-9.2-q05",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=t^3$, $y=t^2$, what is the second derivative at $t=1$?",
+    "stem": "For $x=t^3$, $y=t^2$, what is $d^2y/dx^2$ when $t=1$?",
     "options": [
       {
         "key": "A",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$-2/9$",
-        "rationale": "Correct: For $x=t^3$ and $y=t^2$, the second derivative is $(y\\prime\\prime x\\prime-y\\prime x\\prime\\prime)/(x\\prime)^3$; at 1 this is $(6-12)/27=-2/9$."
+        "rationale": "Correct: Using $x'=3t^2$, $x''=6t$, $y'=2t$, and $y''=2$ gives $(y''x'-y'x'')/(x')^3=-2/9$ at $t=1$."
       },
       {
         "key": "D",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$3$",
-        "rationale": "Not quite: For $x=2t$, $d^2y/dx^2$ requires dividing the slope derivative by 2."
+        "rationale": "Not quite: This is the first derivative with respect to $t$ at 1; converting to the second derivative with respect to $x$ requires dividing by $dx/dt=2$ after differentiating the slope."
       },
       {
         "key": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Not quite: Differentiating $t^3+t$ must retain both terms before dividing by $dx/dt$."
+        "rationale": "Not quite: Dropping the derivative of the $+t$ term gives $3t^2/2$ for the slope, whose derivative and conversion at 1 give $3/2$, not 1."
       },
       {
         "key": "D",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-9.2-q08",
     "topicId": "9.2",
     "kind": "mcq",
-    "stem": "For $x=\\sin t$, $y=\\cos t$, what is the second derivative at $t=\\pi/4$?",
+    "stem": "For $x=\\sin t$ and $y=\\cos t$, what is $d^2y/dx^2$ when $t=\\pi/4$?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "$dy/dx=(3t^2-3)/(2t)$, and at 2 this is $9/4$."
           ],
           "unacceptable": [
-            "At $t=2$, the slope is $dy/dx=4$."
+            "At $t=2$, I used the tangent slope as the second derivative."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Differentiating the ratio gives $3/2+3/(2t^2)$; dividing by $dx/dt=2t$ converts it to an x derivative."
           ],
           "unacceptable": [
-            "The second derivative is $15/8$."
+            "$d^2y/dx^2=15/128$ at $t=2$ after dividing by $dx/dt$ twice."
           ]
         }
       },
