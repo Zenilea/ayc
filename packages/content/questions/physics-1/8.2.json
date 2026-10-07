@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Pressure is a scalar $900\\,\\text{Pa}$, and the wall force points perpendicular to the patch.",
-        "rationale": "Correct: $P=F/A=18/0.020=900$ Pa is scalar, while the force is a horizontal vector normal to the wall."
+        "text": "Pressure is a scalar equal to $900\\,\\text{Pa}$, the force per unit area $18/0.020$.",
+        "rationale": "Correct: $P=F/A=18/0.020=900$ Pa; pressure is a scalar, and the force it produces on the wall is a vector perpendicular to the patch."
       },
       {
         "key": "B",
-        "text": "Pressure is a downward vector of $900\\,\\text{Pa}$, and the wall force points horizontally.",
-        "rationale": "Not quite: The magnitude is right, but pressure is scalar and has no downward direction."
+        "text": "Pressure is a vector equal to $900\\,\\text{Pa}$, pointing in the direction of the $18\\,\\text{N}$ force.",
+        "rationale": "Not quite: The magnitude is right, but pressure is a scalar; only the resulting force has a direction."
       },
       {
         "key": "C",
-        "text": "Pressure is $0.0011\\,\\text{Pa}$ because the patch area is divided by force.",
+        "text": "Pressure is a scalar equal to $0.0011\\,\\text{Pa}$, the area per unit force $0.020/18$.",
         "rationale": "Not quite: This reverses $F/A$ and gives units of area per force."
       },
       {
         "key": "D",
-        "text": "Pressure is scalar, so the force on the wall has no direction.",
-        "rationale": "Not quite: Pressure is scalar, but the resulting force is a vector perpendicular to the wall."
+        "text": "Pressure is a scalar equal to $18\\,\\text{Pa}$, the force on the patch with its area ignored.",
+        "rationale": "Not quite: Pressure is force per unit area, so the $0.020\\,\\text{m}^2$ area must be used: $18/0.020=900$ Pa."
       }
     ],
     "answer": "A",
@@ -96,27 +96,27 @@
     "id": "physics-1-8.2-q04",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A hydraulic piston exerts 120 N on a fluid over an area of $0.030\\,\\text{m}^2$. What pressure does the piston add to the fluid?",
+    "stem": "A hydraulic piston of area $0.030\\,\\text{m}^2$ exerts $120\\,\\text{N}$ on a fluid. The fluid pushes on a second piston of area $0.30\\,\\text{m}^2$ at the same height. What force does the fluid exert on the second piston?",
     "options": [
       {
         "key": "A",
-        "text": "$2.5\\times10^{-4}\\,\\text{Pa}$",
-        "rationale": "Not quite: This calculates $A/F=0.030/120$, the inverse ratio."
+        "text": "$12\\,\\text{N}$",
+        "rationale": "Not quite: This scales the force by the inverse area ratio: $120(0.030/0.30)=12$ N, so the larger piston would exert less force."
       },
       {
         "key": "B",
-        "text": "$4.0\\times10^3\\,\\text{Pa}$",
-        "rationale": "Correct: $P=F/A=120/0.030=4.0\\times10^3$ Pa."
+        "text": "$1.2\\times10^{3}\\,\\text{N}$",
+        "rationale": "Correct: The added pressure is $P=F/A=120/0.030=4.0\\times10^{3}$ Pa, and the second piston has $F=PA=(4.0\\times10^{3})(0.30)=1.2\\times10^{3}$ N."
       },
       {
         "key": "C",
-        "text": "$3.6\\,\\text{Pa}$",
-        "rationale": "Not quite: This multiplies force by area, $(120)(0.030)=3.6$, instead of dividing force by area."
+        "text": "$120\\,\\text{N}$",
+        "rationale": "Not quite: This assumes the force is transmitted unchanged; it is the pressure that is transmitted, so the force scales with area."
       },
       {
         "key": "D",
-        "text": "$120\\,\\text{Pa}$",
-        "rationale": "Not quite: That calculation treats the piston as acting over $1.0\\,\\text{m}^2$ rather than the stated area."
+        "text": "$36\\,\\text{N}$",
+        "rationale": "Not quite: This multiplies the force by the second area, $(120)(0.30)=36$, instead of multiplying the pressure by that area."
       }
     ],
     "answer": "B",
@@ -127,27 +127,27 @@
     "id": "physics-1-8.2-q05",
     "topicId": "8.2",
     "kind": "mcq",
-    "stem": "A swimmer is $3.0\\,\\text{m}$ below the surface of water with density $1000\\,\\text{kg/m}^3$. Take $g=10\\,\\text{m/s}^2$. What gauge pressure does the water exert?",
+    "stem": "A sensor on a swimmer reads an absolute pressure of $1.3\\times10^{5}\\,\\text{Pa}$ in water of density $1000\\,\\text{kg/m}^3$. Atmospheric pressure is $1.0\\times10^{5}\\,\\text{Pa}$, and $g=10\\,\\text{m/s}^2$. How far below the surface is the swimmer?",
     "options": [
       {
         "key": "A",
-        "text": "$1.3\\times10^5$ Pa",
-        "rationale": "Not quite: $1.3\\times10^5$ Pa includes atmospheric pressure, so it is an absolute-pressure value rather than gauge pressure."
+        "text": "The swimmer is $13\\,\\text{m}$ below the surface.",
+        "rationale": "Not quite: This treats the absolute pressure as gauge pressure: $1.3\\times10^{5}/[(1000)(10)]=13$ m."
       },
       {
         "key": "B",
-        "text": "$3.0\\times10^3$ Pa",
-        "rationale": "Not quite: $3.0\\times10^3$ Pa leaves out the factor of $g$ in $P_{gauge}=\\rho gh$."
+        "text": "The swimmer is $30\\,\\text{m}$ below the surface.",
+        "rationale": "Not quite: This leaves out $g$: $3.0\\times10^{4}/1000=30$ m."
       },
       {
         "key": "C",
-        "text": "$3.0\\times10^4$ Pa",
-        "rationale": "Correct: Gauge pressure is $\\rho gh=(1000)(10)(3.0)=3.0\\times10^4$ Pa."
+        "text": "The swimmer is $3.0\\,\\text{m}$ below the surface.",
+        "rationale": "Correct: The gauge pressure is $1.3\\times10^{5}-1.0\\times10^{5}=3.0\\times10^{4}$ Pa, and $h=P/(\\rho g)=3.0\\times10^{4}/[(1000)(10)]=3.0$ m."
       },
       {
         "key": "D",
-        "text": "$3.0\\times10^7$ Pa",
-        "rationale": "Not quite: Converting 3.0 m to 3000 m gives $(1000)(10)(3000)=3.0\\times10^7$ Pa, but the depth is already in meters."
+        "text": "The swimmer is $10\\,\\text{m}$ below the surface.",
+        "rationale": "Not quite: This uses the atmospheric pressure alone: $1.0\\times10^{5}/[(1000)(10)]=10$ m."
       }
     ],
     "answer": "C",
@@ -162,23 +162,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The mean pressure is $15\\,\\text{kPa}$, found from 600 N over $0.040\\,\\text{m}^2$.",
-        "rationale": "Correct: Both soles support 600 N over $2(0.020)=0.040$ m², so $P=15{,}000$ Pa or 15 kPa."
+        "text": "The pressure is $15\\,\\text{kPa}$, from $600\\,\\text{N}$ over $0.040\\,\\text{m}^2$.",
+        "rationale": "Correct: Both soles support 600 N over $2(0.020)=0.040$ m², so $P=15{,}000$ Pa $=15$ kPa."
       },
       {
         "key": "B",
-        "text": "The pressure is $30\\,\\text{kPa}$ from applying the full weight to one sole.",
-        "rationale": "Not quite: The hiker’s weight is shared between the two soles."
+        "text": "The pressure is $30\\,\\text{kPa}$, from $600\\,\\text{N}$ over $0.020\\,\\text{m}^2$.",
+        "rationale": "Not quite: This applies the full weight to a single sole’s area; the total area of both soles must be used."
       },
       {
         "key": "C",
-        "text": "The pressure is $7.5\\,\\text{kPa}$ because each sole supports the full weight.",
-        "rationale": "Not quite: Each sole supports half the weight, so total force and total area should both include two soles."
+        "text": "The pressure is $7.5\\,\\text{kPa}$, from $300\\,\\text{N}$ over $0.040\\,\\text{m}^2$.",
+        "rationale": "Not quite: This splits the weight between the soles, $600/2=300$ N, and also uses the total area, so the sharing is counted twice."
       },
       {
         "key": "D",
-        "text": "The pressure is $15{,}000\\,\\text{kPa}$ after converting the force to pressure units.",
-        "rationale": "Not quite: $15{,}000$ Pa equals 15 kPa; converting to kPa divides by 1000."
+        "text": "The pressure is $15{,}000\\,\\text{kPa}$, from $600\\,\\text{N}$ over $0.040\\,\\text{m}^2$.",
+        "rationale": "Not quite: The value $600/0.040=15{,}000$ is in pascals; reading it as kilopascals makes the answer 1000 times too large."
       }
     ],
     "answer": "A",
@@ -260,9 +260,7 @@
           "acceptable": [
             "Absolute pressure includes the atmospheric pressure baseline."
           ],
-          "unacceptable": [
-            "Absolute pressure excludes the atmosphere."
-          ]
+          "unacceptable": ["Absolute pressure excludes the atmosphere."]
         }
       },
       {
@@ -308,9 +306,7 @@
           "acceptable": [
             "Pressure is the measured response as sensor depth changes."
           ],
-          "unacceptable": [
-            "Depth is measured as the response to pressure."
-          ]
+          "unacceptable": ["Depth is measured as the response to pressure."]
         }
       },
       {
@@ -332,9 +328,7 @@
           "acceptable": [
             "The pressure-versus-depth slope equals fluid density times gravity."
           ],
-          "unacceptable": [
-            "The slope equals the tank’s cross-sectional area."
-          ]
+          "unacceptable": ["The slope equals the tank’s cross-sectional area."]
         }
       },
       {
@@ -344,9 +338,7 @@
           "acceptable": [
             "The water adds forty thousand pascals of gauge pressure."
           ],
-          "unacceptable": [
-            "The gauge pressure is four thousand pascals."
-          ]
+          "unacceptable": ["The gauge pressure is four thousand pascals."]
         }
       },
       {
@@ -415,9 +407,7 @@
           "acceptable": [
             "Deeper locations should have greater gauge pressure."
           ],
-          "unacceptable": [
-            "Gauge pressure should decrease as depth increases."
-          ]
+          "unacceptable": ["Gauge pressure should decrease as depth increases."]
         }
       },
       {
@@ -427,9 +417,7 @@
           "acceptable": [
             "For a single liquid, pressure should rise linearly with depth."
           ],
-          "unacceptable": [
-            "Pressure should grow exponentially with depth."
-          ]
+          "unacceptable": ["Pressure should grow exponentially with depth."]
         }
       },
       {
@@ -451,9 +439,7 @@
           "acceptable": [
             "Set the sensor zero at the free surface before lowering it."
           ],
-          "unacceptable": [
-            "Set the gauge zero at the tank bottom."
-          ]
+          "unacceptable": ["Set the gauge zero at the tank bottom."]
         }
       },
       {
@@ -472,12 +458,8 @@
         "points": 1,
         "criterion": "(b) Keeps the sensor level and consistently oriented.",
         "scoringNotes": {
-          "acceptable": [
-            "Keep the sensor level at each measured depth."
-          ],
-          "unacceptable": [
-            "Tilt the sensor differently at each depth."
-          ]
+          "acceptable": ["Keep the sensor level at each measured depth."],
+          "unacceptable": ["Tilt the sensor differently at each depth."]
         }
       },
       {
