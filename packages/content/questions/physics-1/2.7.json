@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The friction stays about the same because the surface pair and normal force are unchanged.",
-        "rationale": "Correct: The model $f_k=\\mu_kN$ depends on the surface pair and normal force, not apparent contact area."
+        "text": "The friction force is unchanged because the normal force and the materials in contact do not depend on which face is down.",
+        "rationale": "Correct: The model $f_k=\\mu_kN$ depends on the surface pair and the normal force, not on the apparent contact area."
       },
       {
         "key": "B",
-        "text": "The friction increases because the narrow face raises pressure and contact resistance.",
+        "text": "The friction force increases because the narrow face raises the pressure and the contact resistance.",
         "rationale": "Not quite: Pressure is not the controlling variable in this kinetic-friction model; $N$ and $\\mu_k$ are unchanged."
       },
       {
         "key": "C",
-        "text": "The friction decreases because the narrow face has less apparent area touching the table.",
+        "text": "The friction force decreases because the narrow face has less apparent area touching the table.",
         "rationale": "Not quite: The model does not scale friction with apparent contact area."
       },
       {
         "key": "D",
-        "text": "The friction changes because turning the block changes the material pair at the contact.",
-        "rationale": "Not quite: The same wooden block still contacts the same table, so the material pair is unchanged."
+        "text": "The friction force changes because the block’s weight is spread over a different area, which changes the normal force.",
+        "rationale": "Not quite: The normal force on a block at rest on a level table equals its weight, regardless of the contact area."
       }
     ],
     "answer": "A",
@@ -100,23 +100,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It begins sliding because the maximum static friction is $10$ N.",
-        "rationale": "Not quite: This multiplies the coefficient by mass instead of the 200 N normal force."
+        "text": "It begins sliding because the maximum static friction is $10\\,\\text{N}$.",
+        "rationale": "Not quite: This multiplies the coefficient by the mass instead of by the $200$ N normal force."
       },
       {
         "key": "B",
-        "text": "It begins sliding because static friction is zero before motion starts.",
-        "rationale": "Not quite: Static friction can match the applied force up to its maximum."
+        "text": "It begins sliding because the maximum static friction is $40\\,\\text{N}$.",
+        "rationale": "Not quite: This multiplies the coefficient by the $80$ N applied force instead of by the $200$ N normal force."
       },
       {
         "key": "C",
-        "text": "It moves opposite the pull because static friction points against the applied force.",
-        "rationale": "Not quite: Static friction opposes impending relative motion and balances this pull while the crate remains at rest."
+        "text": "It remains at rest because static friction supplies its full $100\\,\\text{N}$ maximum.",
+        "rationale": "Not quite: Static friction adjusts to match the applied force; a $100$ N friction force would push the crate back against the $80$ N pull."
       },
       {
         "key": "D",
-        "text": "It remains at rest because static friction supplies $80$ N, below its $100$ N maximum.",
-        "rationale": "Correct: $f_{s,max}=0.50(20)(10)=100$ N, so static friction can balance the 80 N pull."
+        "text": "It remains at rest because static friction supplies $80\\,\\text{N}$, below its $100\\,\\text{N}$ maximum.",
+        "rationale": "Correct: $f_{s,max}=0.50(20)(10)=100$ N, so static friction can balance the $80$ N pull."
       }
     ],
     "answer": "D",
@@ -159,27 +159,27 @@
     "id": "physics-1-2.7-q06",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "When the crate slides east after the push is removed, which way does kinetic friction act?",
+    "stem": "After the push is removed and the crate slides east, what is the crate’s acceleration?",
     "options": [
       {
         "key": "A",
-        "text": "East, in the direction of the earlier push.",
-        "rationale": "Not quite: Kinetic friction opposes the crate’s current sliding relative to the floor, not the earlier push."
+        "text": "$2.0\\,\\text{m/s}^2$ east",
+        "rationale": "Not quite: This is the acceleration $(120-80)/20=2.0$ m/s² while the push was still applied; the push has been removed."
       },
       {
         "key": "B",
-        "text": "Upward, because the floor’s normal force points upward.",
-        "rationale": "Not quite: The upward normal force balances weight; kinetic friction acts horizontally opposite the crate’s sliding."
+        "text": "$0.40\\,\\text{m/s}^2$ west",
+        "rationale": "Not quite: This is $\\mu_k=0.40$ used as an acceleration; friction is $\\mu_kmg$, and dividing by the mass gives $\\mu_kg$."
       },
       {
         "key": "C",
-        "text": "West, opposite the crate’s eastward sliding.",
-        "rationale": "Correct: The contact friction force opposes the crate’s current eastward motion relative to the floor."
+        "text": "$4.0\\,\\text{m/s}^2$ west",
+        "rationale": "Correct: Kinetic friction is $0.40(20)(10)=80$ N west, so $a=80/20=4.0$ m/s² west."
       },
       {
         "key": "D",
-        "text": "Zero, because no applied push remains.",
-        "rationale": "Not quite: Sliding contact still produces kinetic friction after the applied push is removed."
+        "text": "$6.0\\,\\text{m/s}^2$ west",
+        "rationale": "Not quite: The earlier $120$ N push is treated as the net force on the crate, giving $120/20=6.0$ m/s²."
       }
     ],
     "answer": "C",
@@ -359,9 +359,7 @@
           "acceptable": [
             "Downhill gravity is 30 N and friction is 20 N, leaving $10\\,\\text{N}$ downhill."
           ],
-          "unacceptable": [
-            "The net force is $30-32=-2$ N down the incline."
-          ]
+          "unacceptable": ["The net force is $30-32=-2$ N down the incline."]
         }
       },
       {
@@ -371,9 +369,7 @@
           "acceptable": [
             "Thus $a=10/5.0=2.0\\,\\text{m/s}^2$ down the incline."
           ],
-          "unacceptable": [
-            "Dividing the remaining 10 N by 50 kg gives 0.20."
-          ]
+          "unacceptable": ["Dividing the remaining 10 N by 50 kg gives 0.20."]
         }
       },
       {
@@ -493,9 +489,7 @@
           "acceptable": [
             "The slope estimates $\\mu_k$ for this pair of surfaces."
           ],
-          "unacceptable": [
-            "The slope gives the block’s mass in kilograms."
-          ]
+          "unacceptable": ["The slope gives the block’s mass in kilograms."]
         }
       },
       {
@@ -575,21 +569,15 @@
           "acceptable": [
             "For rubber on tile, $2.00/4=0.50$ and $4.08/8=0.51$."
           ],
-          "unacceptable": [
-            "For rubber on tile, the ratios are 2.0 and 4.1."
-          ]
+          "unacceptable": ["For rubber on tile, the ratios are 2.0 and 4.1."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Calculates wood-tile ratios near 0.30 and 0.31.",
         "scoringNotes": {
-          "acceptable": [
-            "For wood on tile, $1.20/4=0.30$ and $2.44/8=0.305$."
-          ],
-          "unacceptable": [
-            "For wood on tile, the ratios are 3.3 and 3.3."
-          ]
+          "acceptable": ["For wood on tile, $1.20/4=0.30$ and $2.44/8=0.305$."],
+          "unacceptable": ["For wood on tile, the ratios are 3.3 and 3.3."]
         }
       },
       {
@@ -611,9 +599,7 @@
           "acceptable": [
             "The slope of each line is the corresponding $\\mu_k$."
           ],
-          "unacceptable": [
-            "The intercept of each line gives the block’s mass."
-          ]
+          "unacceptable": ["The intercept of each line gives the block’s mass."]
         }
       },
       {
