@@ -69,23 +69,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The first sprinter’s acceleration is greater because the first velocity change is 9.0 m/s.",
+        "text": "The first sprinter’s acceleration is greater because its velocity change is larger in the same time.",
         "rationale": "Correct: The first has $9.0/3.0=3.0$ m/s²; the second has $(8.0-2.0)/3.0=2.0$ m/s²."
       },
       {
         "key": "B",
-        "text": "The second acceleration is greater because its final speed is close to the first sprinter’s.",
-        "rationale": "Not quite: Acceleration depends on velocity change per time; the second changes by 6.0 m/s in 3.0 s, less than the first’s 9.0 m/s change."
+        "text": "The second sprinter’s acceleration is greater because it starts with a larger initial velocity.",
+        "rationale": "Not quite: Initial velocity does not set acceleration. The second sprinter’s velocity changes by only 6.0 m/s in 3.0 s, less than the first sprinter’s 9.0 m/s."
       },
       {
         "key": "C",
-        "text": "Their accelerations are equal because both intervals last 3.0 s.",
-        "rationale": "Not quite: Equal time intervals do not imply equal acceleration when the velocity changes differ."
+        "text": "The accelerations are equal because both sprinters are timed over the same 3.0 s interval.",
+        "rationale": "Not quite: Equal time intervals give equal accelerations only if the velocity changes are equal; here they are 9.0 m/s and 6.0 m/s."
       },
       {
         "key": "D",
-        "text": "The second sprinter’s acceleration is 6.0 m/s² because its velocity changes by 6.0 m/s.",
-        "rationale": "Not quite: Its 6.0 m/s change must be divided by 3.0 s, giving 2.0 m/s²."
+        "text": "The first sprinter’s acceleration is slightly greater because the final velocities differ by $1.0\\,\\text{m/s}$.",
+        "rationale": "Not quite: This compares final velocities (9.0 vs 8.0 m/s) instead of velocity changes. The accelerations are 3.0 and 2.0 m/s², so the first is 1.5 times the second."
       }
     ],
     "answer": "A",
@@ -193,23 +193,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The runner maintains $8.0\\,\\text{m/s}$ because $100/12.5=8.0$.",
-        "rationale": "Not quite: That is one possible history, but the average does not show the speed stayed constant."
+        "text": "The average speed equals the instantaneous speed because the runner moves along a straight track.",
+        "rationale": "Not quite: A straight track fixes the direction of motion but not the speed history; the speed can change along it."
       },
       {
         "key": "B",
-        "text": "The runner reaches $16\\,\\text{m/s}$ halfway because the average is $8.0\\,\\text{m/s}$.",
-        "rationale": "Not quite: An average speed does not determine a speed at the halfway time."
+        "text": "The average speed of $8.0\\,\\text{m/s}$ shows that the speed stayed at or above $8.0\\,\\text{m/s}$ throughout the run.",
+        "rationale": "Not quite: An average can include speeds below it, such as during the start of the run, so it is not a minimum speed."
       },
       {
         "key": "C",
-        "text": "The runner moves at $8.0\\,\\text{m/s}$ after starting from rest because the track is straight.",
-        "rationale": "Not quite: A straight track fixes direction, not the speed history."
+        "text": "The distance is fixed at $100\\,\\text{m}$, so the speed stays the same throughout the run.",
+        "rationale": "Not quite: A fixed total distance does not require a constant speed; the runner could speed up or slow down along the way."
       },
       {
         "key": "D",
-        "text": "The recorded distance and time allow steady or changing speed histories.",
-        "rationale": "Correct: They establish an average of $8.0$ m/s but do not determine the instantaneous speed throughout the run."
+        "text": "The distance and time give an average speed, which does not fix the speed at any given instant.",
+        "rationale": "Correct: The calculation $100/12.5=8.0$ m/s is an average over the run, which is consistent with many different instantaneous speed histories."
       }
     ],
     "answer": "D",
@@ -269,9 +269,7 @@
         "points": 1,
         "criterion": "(b) Predicts $v=12+(2.0)(2.0)=+16\\,\\text{m/s}$ at 2.0 s.",
         "scoringNotes": {
-          "acceptable": [
-            "After two seconds, $v=12+2(2)=16$ m/s forward."
-          ],
+          "acceptable": ["After two seconds, $v=12+2(2)=16$ m/s forward."],
           "unacceptable": [
             "At 2.0 s I use the final 20 m/s value from the 4.0 s mark."
           ]
@@ -338,12 +336,8 @@
       {
         "points": 1,
         "scoringNotes": {
-          "acceptable": [
-            "The negative acceleration is toward the left."
-          ],
-          "unacceptable": [
-            "The acceleration points right."
-          ]
+          "acceptable": ["The negative acceleration is toward the left."],
+          "unacceptable": ["The acceleration points right."]
         },
         "criterion": "(b) States the direction is left (negative)."
       },
@@ -416,9 +410,7 @@
           "acceptable": [
             "Velocity rises linearly to 3 s, then stays at 8 m/s through 5 s."
           ],
-          "unacceptable": [
-            "Velocity keeps increasing from 3 s through 5 s."
-          ]
+          "unacceptable": ["Velocity keeps increasing from 3 s through 5 s."]
         }
       },
       {
@@ -452,9 +444,7 @@
           "acceptable": [
             "Position rises with increasing slope during the first interval."
           ],
-          "unacceptable": [
-            "Position decreases while velocity is positive."
-          ]
+          "unacceptable": ["Position decreases while velocity is positive."]
         }
       },
       {
@@ -485,36 +475,24 @@
         "points": 1,
         "criterion": "(d) Calculates the first interval’s signed area as 15 m.",
         "scoringNotes": {
-          "acceptable": [
-            "The first trapezoid has area $(2+8)(3)/2=15$ m."
-          ],
-          "unacceptable": [
-            "The first interval’s area is $8(3)=24$ m."
-          ]
+          "acceptable": ["The first trapezoid has area $(2+8)(3)/2=15$ m."],
+          "unacceptable": ["The first interval’s area is $8(3)=24$ m."]
         }
       },
       {
         "points": 1,
         "criterion": "(d) Calculates the second interval’s signed area as 16 m.",
         "scoringNotes": {
-          "acceptable": [
-            "The final rectangle adds $8(2)=16$ m."
-          ],
-          "unacceptable": [
-            "The final interval adds 2 m because it lasts 2 s."
-          ]
+          "acceptable": ["The final rectangle adds $8(2)=16$ m."],
+          "unacceptable": ["The final interval adds 2 m because it lasts 2 s."]
         }
       },
       {
         "points": 1,
         "criterion": "(d) Finds total signed area and displacement as 31 m.",
         "scoringNotes": {
-          "acceptable": [
-            "The two positive areas sum to a 31 m displacement."
-          ],
-          "unacceptable": [
-            "The signed areas sum to 1 m of displacement."
-          ]
+          "acceptable": ["The two positive areas sum to a 31 m displacement."],
+          "unacceptable": ["The signed areas sum to 1 m of displacement."]
         }
       },
       {
@@ -555,12 +533,8 @@
         "points": 1,
         "criterion": "(a) Plots the initial point $(0,-2.0)$ and the point $(3.0,4.0)$.",
         "scoringNotes": {
-          "acceptable": [
-            "The graph marks $(0,-2.0)$ and $(3.0,4.0)$."
-          ],
-          "unacceptable": [
-            "The plotted points are $(0,2.0)$ and $(3.0,-4.0)$."
-          ]
+          "acceptable": ["The graph marks $(0,-2.0)$ and $(3.0,4.0)$."],
+          "unacceptable": ["The plotted points are $(0,2.0)$ and $(3.0,-4.0)$."]
         }
       },
       {
@@ -579,9 +553,7 @@
         "points": 1,
         "criterion": "(b) Gives $v=-2+2t$ for $0\\le t\\le3$.",
         "scoringNotes": {
-          "acceptable": [
-            "For the first interval, $v=-2.0+2.0t$."
-          ],
+          "acceptable": ["For the first interval, $v=-2.0+2.0t$."],
           "unacceptable": [
             "For the first interval, I used the final velocity as the slope and wrote $v=-2.0+4.0t$."
           ]
@@ -591,12 +563,8 @@
         "points": 1,
         "criterion": "(b) Gives $v=4$ for $3\\le t\\le5$.",
         "scoringNotes": {
-          "acceptable": [
-            "For 3 to 5 s, the velocity is $4.0\\,\\text{m/s}$."
-          ],
-          "unacceptable": [
-            "For 3 to 5 s, the velocity is $2.0\\,\\text{m/s}$."
-          ]
+          "acceptable": ["For 3 to 5 s, the velocity is $4.0\\,\\text{m/s}$."],
+          "unacceptable": ["For 3 to 5 s, the velocity is $2.0\\,\\text{m/s}$."]
         }
       },
       {
@@ -651,12 +619,8 @@
         "points": 1,
         "criterion": "(d) Finds the signed area from 0 to 1.0 s as $-1$ m.",
         "scoringNotes": {
-          "acceptable": [
-            "The negative triangle has area $-(1)(2)/2=-1$ m."
-          ],
-          "unacceptable": [
-            "The first triangle contributes positive 1 m."
-          ]
+          "acceptable": ["The negative triangle has area $-(1)(2)/2=-1$ m."],
+          "unacceptable": ["The first triangle contributes positive 1 m."]
         }
       },
       {
@@ -666,9 +630,7 @@
           "acceptable": [
             "The positive triangle is 4 m and the final rectangle is 8 m."
           ],
-          "unacceptable": [
-            "The two later regions have areas 3 m and 8 m."
-          ]
+          "unacceptable": ["The two later regions have areas 3 m and 8 m."]
         }
       },
       {

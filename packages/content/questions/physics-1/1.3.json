@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The first car moves $10\\,\\text{m}$ because it keeps its final speed throughout the interval.",
-        "rationale": "Not quite: This assumes the car immediately reaches 10 m/s instead of speeding up from rest."
+        "text": "The first car moves $50\\,\\text{m}$ because it travels at its final speed of $10\\,\\text{m/s}$ for the whole interval.",
+        "rationale": "Not quite: This applies the final speed $10\\,\\text{m/s}$ for all $5.0\\,\\text{s}$, giving $(10)(5.0)=50$ m, but the car's speed rises from zero."
       },
       {
         "key": "B",
-        "text": "The first car moves 50 m because acceleration acts throughout the interval.",
-        "rationale": "Not quite: This omits the one-half in $x=\\frac12at^2$ for a car starting from rest."
+        "text": "The first car moves $10\\,\\text{m}$ because its displacement is $x=at$ with $a=2.0\\,\\text{m/s}^2$ and $t=5.0\\,\\text{s}$.",
+        "rationale": "Not quite: The product $at=10$ is the final speed in m/s, not a displacement; displacement uses $x=\\frac12at^2$."
       },
       {
         "key": "C",
-        "text": "Both cars move 25 m because the first car’s average speed is 5.0 m/s.",
-        "rationale": "Correct: The first car’s speed rises uniformly from 0 to 10 m/s, giving a 5.0 m/s average; both displacements are 25 m."
+        "text": "The cars move equal distances of $25\\,\\text{m}$ because the first car's average speed is $5.0\\,\\text{m/s}$.",
+        "rationale": "Correct: The first car's speed rises uniformly from 0 to 10 m/s, so its average speed is 5.0 m/s and $x=\\frac12(2.0)(5.0)^2=25$ m; the second car also moves $(5.0)(5.0)=25$ m."
       },
       {
         "key": "D",
-        "text": "The second car moves $20\\,\\text{m}$ because its speed is treated as $4.0\\,\\text{m/s}$ for 5.0 s.",
-        "rationale": "Not quite: The stimulus gives the second car a constant speed of 5.0 m/s, so using 4.0 m/s does not match its data."
+        "text": "The second car moves $25\\,\\text{m}$ and the first car moves $12.5\\,\\text{m}$ because the first car averages half of its speed gain.",
+        "rationale": "Not quite: The average speed of 5.0 m/s is already half of the final 10 m/s; halving again gives 2.5 m/s and $(2.5)(5.0)=12.5$ m, which undercounts the first car's displacement."
       }
     ],
     "answer": "C",
@@ -65,27 +65,27 @@
     "id": "physics-1-1.3-q03",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "A dropped sensor package falls freely near Earth, starting from rest. Ignore air resistance and use $g=9.8\\,\\text{m/s}^2$. What speed does the package reach after 3.0 s?",
+    "stem": "A sensor package is released from rest from a hovering drone and falls freely. Ignore air resistance and use $g=9.8\\,\\text{m/s}^2$. Which pair gives the package's speed and distance fallen after $3.0\\,\\text{s}$?",
     "options": [
       {
         "key": "A",
-        "text": "$58.8\\,\\text{m/s}$",
-        "rationale": "Not quite: This doubles the elapsed time and calculates $(9.8\\,\\text{m/s}^2)(6.0\\,\\text{s})$ instead of using 3.0 s."
+        "text": "$29\\,\\text{m/s}$ and $88\\,\\text{m}$",
+        "rationale": "Not quite: The speed $v=gt=29.4$ m/s is right, but $y=gt^2=88$ m omits the factor of $\\frac12$ in $y=\\frac12gt^2$."
       },
       {
         "key": "B",
-        "text": "$10\\,\\text{m/s}$",
-        "rationale": "Not quite: This rounds the gravitational acceleration to 10 and treats its numerical value as the speed after 1 s, omitting the 3.0 s interval."
+        "text": "$15\\,\\text{m/s}$ and $44\\,\\text{m}$",
+        "rationale": "Not quite: This reports the average speed $\\frac12(29.4)=14.7$ m/s as the speed at 3.0 s; the speed at that instant is $gt$."
       },
       {
         "key": "C",
-        "text": "$29.4\\,\\text{m/s}$",
-        "rationale": "Correct: Starting from rest, $v=gt=(9.8)(3.0)=29.4\\,\\text{m/s}$ downward."
+        "text": "$29\\,\\text{m/s}$ and $44\\,\\text{m}$",
+        "rationale": "Correct: Starting from rest, $v=gt=(9.8)(3.0)=29.4$ m/s and $y=\\frac12gt^2=\\frac12(9.8)(3.0)^2=44.1$ m."
       },
       {
         "key": "D",
-        "text": "$3.3\\,\\text{m/s}$",
-        "rationale": "Not quite: Dividing 9.8 by 3.0 reverses the multiplication needed for the change in velocity."
+        "text": "$88\\,\\text{m/s}$ and $44\\,\\text{m}$",
+        "rationale": "Not quite: This squares the time in the velocity equation, $v=gt^2=(9.8)(9.0)=88$ m/s, instead of $v=gt$."
       }
     ],
     "answer": "C",
@@ -127,7 +127,7 @@
     "id": "physics-1-1.3-q05",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "The stimulus gives a drive-run velocity of $2.0\\,\\text{m/s}$ initially with acceleration $3.0\\,\\text{m/s}^2$ for 4.0 s, and a braking-run graph that starts at $+6.0\\,\\text{m/s}$ and reaches zero at 3.0 s. Assuming each run is linear in time, how much greater is the drive-run velocity than the braking-run velocity at 4.0 s?",
+    "stem": "At $t=4.0\\,\\text{s}$, how much greater is the velocity in the drive run than the velocity in the braking run, assuming each velocity changes linearly with time?",
     "options": [
       {
         "key": "A",
@@ -159,26 +159,26 @@
     "id": "physics-1-1.3-q06",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "In the stimulus braking run, the velocity falls linearly from $+6.0\\,\\text{m/s}$ at $t=0$ to zero at $t=3.0\\,\\text{s}$. What is the cart’s velocity at $t=4.0\\,\\text{s}$, and what does its sign indicate?",
+    "stem": "In the braking run, the cart's velocity falls linearly from $+6.0\\,\\text{m/s}$ at $t=0$ to zero at $t=3.0\\,\\text{s}$, where positive is the cart's initial direction of motion. What is the cart's velocity at $t=4.0\\,\\text{s}$, and what does its sign indicate?",
     "options": [
       {
         "key": "A",
-        "text": "$+2.0\\,\\text{m/s}$ because the velocity change has positive magnitude.",
-        "rationale": "Not quite: The velocity is decreasing through zero, so its value after 3.0 s is negative."
+        "text": "The velocity is $+2.0\\,\\text{m/s}$, so the cart still moves in its initial direction.",
+        "rationale": "Not quite: The magnitude is right, but the velocity passes through zero at 3.0 s and is negative afterward."
       },
       {
         "key": "B",
-        "text": "$-0.50\\,\\text{m/s}$ because the time is divided by the velocity change.",
-        "rationale": "Not quite: Dividing time by velocity change gives reciprocal acceleration units, not velocity."
+        "text": "The velocity is $-0.50\\,\\text{m/s}$, so the cart has slowed but not yet turned around.",
+        "rationale": "Not quite: Dividing the time $3.0$ s by the velocity change $-6.0$ m/s gives a reciprocal acceleration, not a velocity; a negative velocity also means the motion has reversed."
       },
       {
         "key": "C",
-        "text": "The velocity is $-2.0\\,\\text{m/s}$, so the cart moves west.",
-        "rationale": "Correct: The velocity slope is $(0-6.0)/3.0=-2.0$ m/s²; one second past zero gives $-2.0$ m/s, westward."
+        "text": "The velocity is $-2.0\\,\\text{m/s}$, so the cart moves opposite its initial direction.",
+        "rationale": "Correct: The slope is $(0-6.0)/3.0=-2.0$ $\\text{m/s}^2$; one second past zero gives $-2.0$ m/s, which is opposite the initial direction."
       },
       {
         "key": "D",
-        "text": "$-6.0\\,\\text{m/s}$ because the full velocity change is its velocity after 4.0 s.",
+        "text": "The velocity is $-6.0\\,\\text{m/s}$, so the cart moves opposite its initial direction.",
         "rationale": "Not quite: The $-6.0$ m/s change occurs over 3.0 s; extending the line one more second gives $-2.0$ m/s."
       }
     ],
@@ -276,9 +276,7 @@
           "acceptable": [
             "The mean speed is 15 m/s for six seconds, giving a braking path of 90 m."
           ],
-          "unacceptable": [
-            "The braking path is 180 m."
-          ]
+          "unacceptable": ["The braking path is 180 m."]
         }
       },
       {
@@ -343,9 +341,7 @@
         "points": 1,
         "criterion": "(b) Uses $v=v_0+at=5.0+10(3.0)=35\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "After 3 s the downward speed is $5+10(3)=35$ m/s."
-          ],
+          "acceptable": ["After 3 s the downward speed is $5+10(3)=35$ m/s."],
           "unacceptable": [
             "The speed is 35 m/s upward because upward is usually positive."
           ]
@@ -355,12 +351,8 @@
         "points": 1,
         "criterion": "(c) Describes a line from $5.0\\,\\text{m/s}$ with slope $+10\\,\\text{m/s}^2$ to $35\\,\\text{m/s}$ at $t=3.0\\,\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "Velocity rises linearly from 5 to 35 m/s in 3 s."
-          ],
-          "unacceptable": [
-            "The velocity stays at 5 m/s until the ball hits."
-          ]
+          "acceptable": ["Velocity rises linearly from 5 to 35 m/s in 3 s."],
+          "unacceptable": ["The velocity stays at 5 m/s until the ball hits."]
         }
       },
       {
@@ -415,18 +407,18 @@
     "id": "physics-1-1.3-q12",
     "topicId": "1.3",
     "kind": "mcq",
-    "stem": "What acceleration is inferred from the cart’s position-time data in the stimulus?",
+    "stem": "Using $x=\\frac12at^2$ and the $\\pm0.2\\,\\text{m}$ position uncertainty, which acceleration is best supported by the cart's position-time data in the stimulus?",
     "stimulusId": "physics-1-s01",
     "options": [
       {
         "key": "A",
         "text": "$1.5\\,\\text{m/s}^2$",
-        "rationale": "Not quite: That calculation treats the 1.5 coefficient in $x=1.5t^2$ as acceleration; the coefficient is $a/2$."
+        "rationale": "Not quite: The ratio $x/t^2$ is about 1.5 $\\text{m/s}^2$ at each time, but that equals $a/2$, not $a$."
       },
       {
         "key": "B",
         "text": "$3.0\\,\\text{m/s}^2$",
-        "rationale": "Correct: Matching $x=1.5t^2$ to $x=\\frac12at^2$ gives $a=3.0$ m/s²."
+        "rationale": "Correct: The values of $2x/t^2$ are 3.2, 2.95, 3.02 and 2.99 $\\text{m/s}^2$ for the four times, all about $3.0\\,\\text{m/s}^2$ within the uncertainty."
       },
       {
         "key": "C",
@@ -436,7 +428,7 @@
       {
         "key": "D",
         "text": "$6.0\\,\\text{m/s}^2$",
-        "rationale": "Not quite: This doubles the acceleration again after the coefficient has already been matched to $a/2$."
+        "rationale": "Not quite: This doubles the acceleration again after $2x/t^2$ has already accounted for the factor of $\\frac12$."
       }
     ],
     "answer": "B",
@@ -489,9 +481,7 @@
         "points": 1,
         "criterion": "(a) Uses $v=v_0+at$ with $v_0=0$ to obtain $v=at$.",
         "scoringNotes": {
-          "acceptable": [
-            "Starting from rest gives $v=at$ after time $t$."
-          ],
+          "acceptable": ["Starting from rest gives $v=at$ after time $t$."],
           "unacceptable": [
             "The equation uses $v=at^2$ because acceleration acts for time $t$."
           ]
@@ -513,9 +503,7 @@
         "points": 1,
         "criterion": "(b) Substitutes $a=2.0\\,\\text{m/s}^2$ and $t=5.0\\,\\text{s}$ to find $v=10\\,\\text{m/s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The final speed is $at=(2.0)(5.0)=10$ m/s."
-          ],
+          "acceptable": ["The final speed is $at=(2.0)(5.0)=10$ m/s."],
           "unacceptable": [
             "The final speed is 50 m/s after multiplying acceleration by time squared."
           ]
@@ -525,9 +513,7 @@
         "points": 1,
         "criterion": "(b) Substitutes the same values to find displacement $x=25\\,\\text{m}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The displacement is $\\frac12(2.0)(5.0)^2=25$ m."
-          ],
+          "acceptable": ["The displacement is $\\frac12(2.0)(5.0)^2=25$ m."],
           "unacceptable": [
             "The displacement is 50 m because I leave out the one-half."
           ]
@@ -549,12 +535,8 @@
         "points": 1,
         "criterion": "(c) Solves the equation for the positive time $t=\\sqrt{12}=3.46\\,\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The positive solution is $t=\\sqrt{12}=3.46$ s."
-          ],
-          "unacceptable": [
-            "The cart reaches 12 m at 6.0 s from $12=2t$."
-          ]
+          "acceptable": ["The positive solution is $t=\\sqrt{12}=3.46$ s."],
+          "unacceptable": ["The cart reaches 12 m at 6.0 s from $12=2t$."]
         }
       },
       {
@@ -619,9 +601,7 @@
         "points": 1,
         "criterion": "(a) Uses $v_f=v_0+at$ to express final velocity.",
         "scoringNotes": {
-          "acceptable": [
-            "After time $t$, the cart velocity is $v_0+at$."
-          ],
+          "acceptable": ["After time $t$, the cart velocity is $v_0+at$."],
           "unacceptable": [
             "The final-velocity expression incorrectly includes a time-squared term."
           ]
@@ -751,24 +731,16 @@
         "points": 1,
         "criterion": "(a) Uses $v=v_0+gt$ for the downward-positive motion.",
         "scoringNotes": {
-          "acceptable": [
-            "With downward positive, the velocity is $v_0+gt$."
-          ],
-          "unacceptable": [
-            "The velocity is $v_0-gt$ because down is negative."
-          ]
+          "acceptable": ["With downward positive, the velocity is $v_0+gt$."],
+          "unacceptable": ["The velocity is $v_0-gt$ because down is negative."]
         }
       },
       {
         "points": 1,
         "criterion": "(a) Uses $\\Delta y=v_0t+\\frac12gt^2$ for the fall distance.",
         "scoringNotes": {
-          "acceptable": [
-            "The downward distance is $v_0t+gt^2/2$."
-          ],
-          "unacceptable": [
-            "The downward distance is $v_0t+gt$."
-          ]
+          "acceptable": ["The downward distance is $v_0t+gt^2/2$."],
+          "unacceptable": ["The downward distance is $v_0t+gt$."]
         }
       },
       {
@@ -778,21 +750,15 @@
           "acceptable": [
             "Combining the equations gives $v^2=v_0^2+2g\\Delta y$."
           ],
-          "unacceptable": [
-            "Combining the equations gives $v^2=g\\Delta y$."
-          ]
+          "unacceptable": ["Combining the equations gives $v^2=g\\Delta y$."]
         }
       },
       {
         "points": 1,
         "criterion": "(b) Substitutes $g=10$ m/s² and $\\Delta y=20$ m to find speed 20 m/s.",
         "scoringNotes": {
-          "acceptable": [
-            "The speed is $\\sqrt{2(10)(20)}=20$ m/s."
-          ],
-          "unacceptable": [
-            "The speed is $2(10)(20)=400$ m/s."
-          ]
+          "acceptable": ["The speed is $\\sqrt{2(10)(20)}=20$ m/s."],
+          "unacceptable": ["The speed is $2(10)(20)=400$ m/s."]
         }
       },
       {
@@ -802,9 +768,7 @@
           "acceptable": [
             "Since the ball starts from rest, $t=v/g=20/10=2.0$ s."
           ],
-          "unacceptable": [
-            "The time is $20(10)=200$ s."
-          ]
+          "unacceptable": ["The time is $20(10)=200$ s."]
         }
       },
       {
@@ -823,12 +787,8 @@
         "points": 1,
         "criterion": "(c) Calculates the new speed as 40 m/s using $v=\\sqrt{2g\\Delta y}$.",
         "scoringNotes": {
-          "acceptable": [
-            "For 80 m, $v=\\sqrt{2(10)(80)}=40$ m/s."
-          ],
-          "unacceptable": [
-            "For 80 m, the speed is 80 m/s."
-          ]
+          "acceptable": ["For 80 m, $v=\\sqrt{2(10)(80)}=40$ m/s."],
+          "unacceptable": ["For 80 m, the speed is 80 m/s."]
         }
       },
       {
@@ -838,9 +798,7 @@
           "acceptable": [
             "The time gives $v=10(2.0)=20$ m/s, matching part (b)."
           ],
-          "unacceptable": [
-            "The time gives a speed of $10+2=12$ m/s."
-          ]
+          "unacceptable": ["The time gives a speed of $10+2=12$ m/s."]
         }
       },
       {
@@ -850,9 +808,7 @@
           "acceptable": [
             "The distance is $\\frac12(10)(2.0)^2=20$ m, matching the stated fall."
           ],
-          "unacceptable": [
-            "The distance is $gt=10(2.0)=20$ m."
-          ]
+          "unacceptable": ["The distance is $gt=10(2.0)=20$ m."]
         }
       },
       {

@@ -38,23 +38,23 @@
     "options": [
       {
         "key": "A",
-        "text": "22 m/s west",
-        "rationale": "Not quite: Adding the passenger’s backward velocity gives $20+(-2.0)=18$ m/s east; $22$ m/s west would require reversing the train’s direction and adding the magnitudes."
+        "text": "$22\\,\\text{m/s}$ east",
+        "rationale": "Not quite: This adds $20+2.0$, treating the passenger’s backward walking velocity as if it were in the train’s direction."
       },
       {
         "key": "B",
-        "text": "18 m/s east",
+        "text": "$18\\,\\text{m/s}$ east",
         "rationale": "Correct: Taking east as positive gives $20+(-2.0)=18$ m/s, so the passenger still moves east relative to the ground."
       },
       {
         "key": "C",
-        "text": "18 m/s west",
+        "text": "$18\\,\\text{m/s}$ west",
         "rationale": "Not quite: The passenger’s backward motion reduces the train’s eastward speed but does not reverse the ground direction."
       },
       {
         "key": "D",
-        "text": "2.0 m/s west",
-        "rationale": "Not quite: This 2.0 m/s value is measured relative to the train, not the ground."
+        "text": "$2.0\\,\\text{m/s}$ west",
+        "rationale": "Not quite: This $2.0$ m/s value is measured relative to the train, not the ground."
       }
     ],
     "answer": "B",
@@ -69,7 +69,7 @@
     "options": [
       {
         "key": "A",
-        "text": "The passenger measures the pole as moving at 10 m/s east.",
+        "text": "The passenger measures the pole as moving at $10\\,\\text{m/s}$ east.",
         "rationale": "Not quite: The passenger sees the pole moving opposite the train's motion."
       },
       {
@@ -79,8 +79,8 @@
       },
       {
         "key": "C",
-        "text": "The passenger measures the pole as moving at 10 m/s west.",
-        "rationale": "Correct: Relative to the train the ground and pole move at $-10$ m/s, 10 m/s west."
+        "text": "The passenger measures the pole as moving at $10\\,\\text{m/s}$ west.",
+        "rationale": "Correct: Relative to the train, the ground and pole move at $-10$ m/s, which is $10$ m/s west."
       },
       {
         "key": "D",
@@ -309,7 +309,7 @@
     "id": "physics-1-1.4-q10",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction relating position to time squared and identify the measured quantities. (b) Describe a procedure with repeated trials, keeping the track tilt fixed. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope. (d) Explain what the slope means physically, use it to estimate acceleration, and give one limitation of the data.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.67 |\n| 1.50 | 0.91 |",
+    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction relating position to time squared and identify the measured quantities. (b) Describe a procedure that uses the sensor and timer to record position at several times, releases the cart from rest at the same marked position, repeats trials, and keeps the track tilt fixed. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope. (d) Explain what the slope means physically, use it to estimate acceleration, and give one limitation of the data.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.67 |\n| 1.50 | 0.91 |",
     "rubric": [
       {
         "points": 1,
@@ -328,10 +328,10 @@
         "criterion": "(a) Identifies elapsed time as the independent variable and position as the measured quantity.",
         "scoringNotes": {
           "acceptable": [
-            "For example, I set the elapsed times and record the cart’s position at each one."
+            "The times are chosen in advance and the cart's position is recorded at each one."
           ],
           "unacceptable": [
-            "For example, I move the position sensor between trials so it stays near the cart."
+            "The cart's speed is recorded at each position, with time left out."
           ]
         }
       },
@@ -340,10 +340,10 @@
         "criterion": "(b) Releases the cart from rest at the same marked position.",
         "scoringNotes": {
           "acceptable": [
-            "The cart starts from rest at the same mark in each trial."
+            "The cart is placed on the same mark and let go from rest every run."
           ],
           "unacceptable": [
-            "A push at release gives the cart an unmeasured initial velocity."
+            "The cart is given a small push at release so that it starts moving right away."
           ]
         }
       },
@@ -352,10 +352,10 @@
         "criterion": "(b) Records several position readings at known times using the sensor and timer.",
         "scoringNotes": {
           "acceptable": [
-            "The sensor records cart position and matching elapsed time throughout each run."
+            "The sensor logs position and the timer logs the matching time for each run."
           ],
           "unacceptable": [
-            "Recording just the final position leaves no position-time trend to analyze."
+            "Only the cart's final position at the end of the track is recorded."
           ]
         }
       },
@@ -364,10 +364,10 @@
         "criterion": "(b) Repeats trials while keeping the track tilt fixed.",
         "scoringNotes": {
           "acceptable": [
-            "For example, I leave the ramp’s incline setting untouched during every repeat."
+            "The track is left at the same angle for every repeat."
           ],
           "unacceptable": [
-            "For example, I raise the track between trials to make the cart speed up more."
+            "The track is raised a little between trials to make the cart speed up more."
           ]
         }
       },
@@ -376,10 +376,10 @@
         "criterion": "(c) Plots $x$ versus $t^2$ and checks for a linear pattern.",
         "scoringNotes": {
           "acceptable": [
-            "Plot position against squared time and check for a straight-line pattern."
+            "Position is plotted against time squared to see whether the points fall on a line."
           ],
           "unacceptable": [
-            "Plotting position against time and expecting a straight line misses the acceleration pattern."
+            "Position is plotted against time, expecting a straight line."
           ]
         }
       },
@@ -388,10 +388,10 @@
         "criterion": "(c) Estimates the best-fit slope as about $0.40\\,\\text{m/s}^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The graph rises about 0.40 m per second squared."
+            "The best-fit line rises about $0.40\\,\\text{m}$ for each $1\\,\\text{s}^{2}$ of $t^{2}$."
           ],
           "unacceptable": [
-            "The slope is about 0.40 m/s because position is divided by time."
+            "The slope is about $0.40\\,\\text{m/s}$, found by dividing position by time."
           ]
         }
       },
@@ -424,10 +424,10 @@
         "criterion": "(d) Uses the measured slope to estimate $a\\approx0.80\\,\\text{m/s}^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Twice a slope near 0.40 gives an acceleration near 0.80 m/s²."
+            "Twice the slope of about $0.40$ gives an acceleration near $0.80\\,\\text{m/s}^{2}$."
           ],
           "unacceptable": [
-            "The acceleration is just the slope, about 0.40 m/s²."
+            "The acceleration is the slope itself, about $0.40\\,\\text{m/s}^{2}$."
           ]
         }
       }
