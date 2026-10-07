@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$2$",
-        "rationale": "Not quite: This uses a right-triangle area factor $1/2$ instead of the equilateral-triangle factor."
+        "text": "4/3",
+        "rationale": "Not quite: Using right-triangle area $x^2/2$ gives $\\int_0^2 x^2/2\\,dx=4/3$; the slices are equilateral."
       },
       {
         "key": "B",
@@ -39,8 +39,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\pi/12$",
-        "rationale": "Not quite: This halves the radius after already converting diameter to radius."
+        "text": "$\\pi/24$",
+        "rationale": "Not quite: Halving the diameter after converting to radius gives $r=x/2$ and volume $\\int_0^1\\pi x^2/8\\,dx=\\pi/24$."
       },
       {
         "key": "B",
@@ -86,8 +86,8 @@
       },
       {
         "key": "D",
-        "text": "$3$",
-        "rationale": "Not quite: This integrates width instead of cross-sectional area."
+        "text": "9/2",
+        "rationale": "Not quite: Integrating width alone gives $\\int_0^3(3-x)\\,dx=9/2$, not the triangle areas."
       }
     ],
     "answer": "A",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$14\\pi/3$",
-        "rationale": "Not quite: This uses full circles rather than semicircles."
+        "text": "$26\\pi/3$",
+        "rationale": "Not quite: Full-circle slices double the semicircle volume, giving $2(13\\pi/3)=26\\pi/3$."
       },
       {
         "key": "B",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "$3\\pi$",
-        "rationale": "Not quite: This treats the radius as the endpoint value 3 everywhere."
+        "text": "$18\\pi$",
+        "rationale": "Not quite: Holding the endpoint radius 3 across length 2 gives cylinder volume $\\pi(3)^2(2)=18\\pi$."
       },
       {
         "key": "D",
-        "text": "$7\\pi/6$",
-        "rationale": "Not quite: This halves the semicircle area a second time."
+        "text": "$13\\pi/6$",
+        "rationale": "Not quite: Halving the semicircle area a second time gives half the correct $13\\pi/3$, or $13\\pi/6$."
       }
     ],
     "answer": "B",
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "text": "$20\\sqrt3$",
-        "rationale": "Not quite: For a square with diagonal $d$, the area is $d^2/2$; dividing by $4$ treats the diagonal as a side length."
+        "text": "20",
+        "rationale": "Not quite: Treating each side-2 equilateral triangle as a square gives area $2^2=4$ and volume 20."
       },
       {
         "key": "C",
@@ -172,18 +172,18 @@
       },
       {
         "key": "B",
-        "text": "$\\pi/4$",
-        "rationale": "Not quite: This uses only the initial cross section."
+        "text": "$\\pi/8$",
+        "rationale": "Not quite: The initial diameter 1 gives radius $1/2$ and a single semicircle area $\\pi/8$."
       },
       {
         "key": "C",
-        "text": "$7\\pi/6$",
-        "rationale": "Not quite: This uses a full circle and doubles each area."
+        "text": "$7\\pi/12$",
+        "rationale": "Not quite: Full circles double the correct semicircle volume $7\\pi/24$."
       },
       {
         "key": "D",
-        "text": "$7\\pi/3$",
-        "rationale": "Not quite: The semicircle radius is half the stated diameter, so substituting the diameter as $r$ quadruples the cross-sectional area."
+        "text": "$7\\pi/6$",
+        "rationale": "Not quite: Treating the diameter as radius multiplies every semicircle area by 4, giving $4(7\\pi/24)=7\\pi/6$."
       }
     ],
     "answer": "A",
@@ -231,8 +231,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$7\\pi/3$",
-        "rationale": "Not quite: This treats the diameter as the radius."
+        "text": "$26\\pi/3$",
+        "rationale": "Not quite: Treating the diameter as radius uses $\\pi(3-x)^2$; its integral from 0 to 2 is $26\\pi/3$."
       },
       {
         "key": "B",
@@ -241,13 +241,13 @@
       },
       {
         "key": "C",
-        "text": "$3\\pi/4$",
-        "rationale": "Not quite: This uses a single midpoint slice as if its area were constant."
+        "text": "$\\pi$",
+        "rationale": "Not quite: The midpoint slice at $x=1$ has radius 1 and area $\\pi/2$; holding it over width 2 gives $\\pi$."
       },
       {
         "key": "D",
-        "text": "$7\\pi/6$",
-        "rationale": "Not quite: This uses full disks instead of semicircles."
+        "text": "$13\\pi/6$",
+        "rationale": "Not quite: Full disks double the semicircle volume, giving $2(13\\pi/12)=13\\pi/6$."
       }
     ],
     "answer": "B",
@@ -397,7 +397,7 @@
             "Squaring the radius gives $V=\\pi\\int_0^1(1+\\sin(x^2))dx$."
           ],
           "unacceptable": [
-            "The disk area retains a square root of $1+\\sin(x^2)$. "
+            "The disk area retains a square root of $1+\\sin(x^2)$."
           ]
         }
       },

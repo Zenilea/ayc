@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because the ratio limit is 3.",
-        "rationale": "Not quite: The factorial ratio contributes division by $n+1$; the limit is 0, not 3."
+        "text": "$L=3$; diverges",
+        "rationale": "Not quite: This drops the factor $1/(n+1)$ from $a_{n+1}/a_n=3/(n+1)$."
       },
       {
         "key": "B",
-        "text": "The test is inconclusive because the ratio limit is 1.",
-        "rationale": "Not quite: The limit is 0, which is strictly below 1."
+        "text": "$a_n/a_{n+1}\\to\\infty$; diverges",
+        "rationale": "Not quite: $a_n/a_{n+1}\\to\\infty$ means the terms shrink; equivalently, the ratio used by the test tends to 0."
       },
       {
         "key": "C",
-        "text": "The series converges because its terms alternate.",
-        "rationale": "Not quite: All terms are positive; convergence follows from the ratio test."
+        "text": "$L=1/3$; converges",
+        "rationale": "Not quite: Reversing the exponential factor alone gives $1/3$, but the correct quotient also includes $1/(n+1)$."
       },
       {
         "key": "D",
-        "text": "The series converges because the ratio limit is 0.",
+        "text": "$L=0$; converges",
         "rationale": "Correct: $|a_{n+1}/a_n|=3/(n+1)\\to0<1$."
       }
     ],
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges because factorials are in the denominator.",
-        "rationale": "Not quite: Here the factorial is in the numerator, and the ratio exceeds 1 eventually."
+        "text": "$L=0$; converges",
+        "rationale": "Not quite: Reversing $a_{n+1}/a_n=(n+1)/5$ gives $5/(n+1)\\to0$, but the ratio test uses the forward quotient."
       },
       {
         "key": "B",
-        "text": "It diverges because the ratio limit is greater than 1.",
+        "text": "$L=\\infty$; diverges",
         "rationale": "Correct: The ratio is $(n+1)/5\\to\\infty>1$, so terms eventually grow and the series diverges."
       },
       {
         "key": "C",
-        "text": "It converges because the ratio limit is 1/5.",
-        "rationale": "Not quite: That reverses the ratio: $a_{n+1}/a_n=(n+1)/5$."
+        "text": "$L=1/5$; converges",
+        "rationale": "Not quite: The factor $(n+1)$ from the factorial quotient cannot be dropped, so the forward ratio grows without bound."
       },
       {
         "key": "D",
-        "text": "The ratio test is inconclusive because the terms tend to zero.",
-        "rationale": "Not quite: The ratio limit is infinite, so the test establishes divergence."
+        "text": "$L=1$; inconclusive",
+        "rationale": "Not quite: Dropping the growing factor $n+1$ would produce a finite value, but the actual ratio $(n+1)/5$ tends to infinity."
       }
     ],
     "answer": "B",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges since the ratio limit is $1/4$.",
+        "text": "$L=1/4$; converges",
         "rationale": "Correct: The ratio is $((n+1)/n)^2/4\\to1/4<1$."
       },
       {
         "key": "B",
-        "text": "It diverges because the ratio limit is 4.",
+        "text": "$L=4$; diverges",
         "rationale": "Not quite: The ratio test uses $a_{n+1}/a_n$; taking its reciprocal reverses the ratio and changes the test limit."
       },
       {
         "key": "C",
-        "text": "The test is inconclusive because the ratio limit is 1.",
-        "rationale": "Not quite: The limit is $1/4$, not 1."
+        "text": "$L=1/4$; diverges",
+        "rationale": "Not quite: A ratio limit below 1 proves convergence; here $((n+1)/n)^2/4\\to1/4$."
       },
       {
         "key": "D",
-        "text": "It converges because $n^2$ is a p-series term.",
-        "rationale": "Not quite: The terms include exponential decay; the ratio test gives the direct justification."
+        "text": "$a_n>1/n^2$; diverges",
+        "rationale": "Not quite: The exponential denominator makes $n^2/4^n$ eventually smaller than $1/n^2$."
       }
     ],
     "answer": "A",
@@ -103,23 +103,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges because the ratio limit is 1/2.",
+        "text": "$L=1/2$; converges",
         "rationale": "Not quite: That is the reciprocal ratio, not $|a_{n+1}/a_n|$."
       },
       {
         "key": "B",
-        "text": "It converges because $1/n^2$ is summable.",
-        "rationale": "Not quite: Multiplication by $2^n$ changes the behavior; terms do not even tend to zero."
+        "text": "$a_n/(1/n^2)\\to\\infty$; diverges",
+        "rationale": "Not quite: The ratio to $1/n^2$ is $2^n$, which grows without bound; that comparison does not by itself prove divergence."
       },
       {
         "key": "C",
-        "text": "The series diverges because the ratio limit is 2.",
+        "text": "$L=2$; diverges",
         "rationale": "Correct: The ratio is $2(n/(n+1))^2\\to2>1$."
       },
       {
         "key": "D",
-        "text": "The test is inconclusive because the ratio limit is 1.",
-        "rationale": "Not quite: The limit is 2, strictly greater than 1."
+        "text": "$n^2/2^n\\to0$; converges",
+        "rationale": "Not quite: A zero term limit does not prove convergence; the forward ratio is $2(n/(n+1))^2\\to2>1$."
       }
     ],
     "answer": "C",
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It diverges because the ratio limit is 1.",
-        "rationale": "Not quite: The factorial ratio is $1/(n+1)$, tending to 0."
+        "text": "$a_n/a_{n+1}\\to\\infty$; diverges",
+        "rationale": "Not quite: $a_n/a_{n+1}=n+1\\to\\infty$ means the forward ratio tends to 0."
       },
       {
         "key": "B",
-        "text": "It converges because the ratio limit is 0.",
+        "text": "$L=0$; converges",
         "rationale": "Correct: The ratio is $1/(n+1)\\to0<1$."
       },
       {
         "key": "C",
-        "text": "It converges because its terms alternate.",
-        "rationale": "Not quite: The series has positive terms and does not rely on alternation."
+        "text": "$a_n<0$; converges",
+        "rationale": "Not quite: Every term $1/n!$ is positive; the ratio $1/(n+1)$ proves convergence."
       },
       {
         "key": "D",
-        "text": "The ratio test is inconclusive because the limit is 0.",
+        "text": "$L=0$; diverges",
         "rationale": "Not quite: Only limit 1 is inconclusive; limit 0 implies convergence."
       }
     ],
@@ -167,22 +167,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The limit is $1/7$, so it converges.",
-        "rationale": "Not quite: This ignores the factor $(n+1)^2$ from the factorial quotient."
+        "text": "$L=1/7$; converges",
+        "rationale": "Not quite: This omits the factor $(n+1)^2$ contributed by $((n+1)!)^2/(n!)^2$."
       },
       {
         "key": "B",
-        "text": "The limit is 1, so the test is inconclusive.",
-        "rationale": "Not quite: The ratio grows without bound, rather than tending to 1."
+        "text": "$L=1$; inconclusive",
+        "rationale": "Not quite: The exact ratio is $(n+1)^2/7$, which grows without bound."
       },
       {
         "key": "C",
-        "text": "The limit is infinite, so the series diverges.",
+        "text": "$L=\\infty$; diverges",
         "rationale": "Correct: The ratio is $(n+1)^2/7$, which tends to infinity and is eventually greater than 1."
       },
       {
         "key": "D",
-        "text": "It converges because factorial terms are small.",
+        "text": "$n!$ is small; converges",
         "rationale": "Not quite: Factorials in the numerator grow rapidly; the ratio confirms divergence."
       }
     ],
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The ratio tends to 4/10, so the series converges.",
+        "text": "$L=2/5$; converges",
         "rationale": "Correct: With $a_n=(2n)!/((n!)^2 10^n)$, $a_{n+1}/a_n=((2n+2)(2n+1))/((n+1)^2 10)\\to4/10<1$."
       },
       {
         "key": "B",
-        "text": "The ratio tends to 10/4, so it diverges.",
+        "text": "$L=5/2$; diverges",
         "rationale": "Not quite: This inverts the ratio; the denominator contributes the factor 10."
       },
       {
         "key": "C",
-        "text": "The ratio tends to 1, so the test is inconclusive.",
-        "rationale": "Not quite: The central-binomial factor contributes a limiting factor 4, giving $0.4$."
+        "text": "$L=4$; diverges",
+        "rationale": "Not quite: This omits the denominator factor 10; the central-binomial quotient tends to 4 before division by 10."
       },
       {
         "key": "D",
-        "text": "It diverges because $(2n)!$ is larger than $n!$.",
-        "rationale": "Not quite: The exponential denominator $10^n$ must be included; the complete ratio is below 1."
+        "text": "$L=1/10$; converges",
+        "rationale": "Not quite: This omits the central-binomial quotient, whose limit is 4; the full ratio is $4/10=2/5$, not $1/10$."
       }
     ],
     "answer": "A",
@@ -231,22 +231,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It diverges; the ratio limit is 3.",
+        "text": "$L=3$; diverges",
         "rationale": "Not quite: The needed limit is the next term divided by the current term; this choice inverts that ratio."
       },
       {
         "key": "B",
-        "text": "The test is inconclusive; the ratio limit is 1.",
-        "rationale": "Not quite: The exponential denominator leaves a ratio limit of $1/3$."
+        "text": "$L=1$; inconclusive",
+        "rationale": "Not quite: Omitting the factor $1/3$ from $3^n$ leaves $(n+2)/(n+1)\\to1$, but the actual ratio tends to $1/3$."
       },
       {
         "key": "C",
-        "text": "It converges because it is a p-series.",
-        "rationale": "Not quite: The terms are not a p-series; the ratio test proves convergence."
+        "text": "$L=1/3$; diverges",
+        "rationale": "Not quite: A ratio limit of $1/3$ is below 1, so the ratio test proves convergence."
       },
       {
         "key": "D",
-        "text": "It converges; the ratio limit is $1/3$.",
+        "text": "$L=1/3$; converges",
         "rationale": "Correct: The ratio is $((n+2)/(n+1))/3\\to1/3<1$."
       }
     ],
@@ -269,7 +269,7 @@
             "$a_{n+1}/a_n=4^{n+1}/(n+1)!\\cdot n!/4^n=4/(n+1)$."
           ],
           "unacceptable": [
-            "$a_{n+1}/a_n=4/(n+2)$. "
+            "$a_{n+1}/a_n=4/(n+2)$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "$4/(n+1)\\to0$."
           ],
           "unacceptable": [
-            "$a_{n+1}/a_n\\to4$. "
+            "$a_{n+1}/a_n\\to4$."
           ]
         }
       },

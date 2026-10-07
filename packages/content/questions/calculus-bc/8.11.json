@@ -45,12 +45,12 @@
       {
         "key": "B",
         "text": "$3\\pi$",
-        "rationale": "Not quite: At $x=1$, the washer area is $3\\pi$; using that endpoint slice over the full interval gives $3\\pi$, not $3\\pi$? The interval has length 1, so the correct volume is $\\pi$."
+        "rationale": "Not quite: At $x=1$ the washer area is $3\\pi$; using that endpoint slice across width 1 ignores how the area changes from 0 to $3\\pi$."
       },
       {
         "key": "C",
         "text": "$4\\pi/3$",
-        "rationale": "Not quite: The washer area at $x=1$ is $3\\pi$; reporting that single cross section misses the integral over [0,1], which is $\\pi$."
+        "rationale": "Not quite: Using outer disks only gives $\\pi\\int_0^1 4x^2\\,dx=4\\pi/3$; the inner disks must be subtracted."
       },
       {
         "key": "D",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$19\\pi/3$",
-        "rationale": "Not quite: Integrating outer disks only gives $\\pi\\int_0^2(1+x)^2dx=26\\pi/3$; the inner disk area must be removed."
+        "text": "$26\\pi/3$",
+        "rationale": "Not quite: Outer disks alone give $\\pi\\int_0^2(1+x)^2\\,dx=26\\pi/3$; subtract the inner unit disks."
       },
       {
         "key": "B",
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "$8\\pi$",
-        "rationale": "Not quite: Holding the endpoint outer radius 3 across length 2 gives $18\\pi$ before removing the inner disks."
+        "text": "$18\\pi$",
+        "rationale": "Not quite: Holding the endpoint outer radius 3 over length 2 gives $\\pi(3)^2(2)=18\\pi$ before subtracting the inner disks."
       }
     ],
     "answer": "C",
@@ -204,8 +204,8 @@
       },
       {
         "key": "B",
-        "text": "$16\\pi/15$",
-        "rationale": "Not quite: Subtracting the radii gives $2x-x^2$; washer area instead subtracts the squared radii, $\\pi[(2x)^2-(x^2)^2]$."
+        "text": "$4\\pi/3$",
+        "rationale": "Not quite: Subtracting radii gives $\\pi\\int_0^2(2x-x^2)\\,dx=4\\pi/3$; washer area subtracts the squared radii."
       },
       {
         "key": "C",
@@ -379,13 +379,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$2\\pi$",
-        "rationale": "Not quite: The washer area is pi(4-1), not pi times a single unit disk."
+        "text": "$4\\pi$",
+        "rationale": "Not quite: Using only the outer radius gives $\\pi(2^2)(1)=4\\pi$; remove the inner disk."
       },
       {
         "key": "B",
-        "text": "$4\\pi$",
-        "rationale": "Not quite: This subtracts radii before squaring; washers subtract squared radii."
+        "text": "$\\pi$",
+        "rationale": "Not quite: Subtracting radii before squaring gives $\\pi(2-1)^2=\\pi$ for the unit interval."
       },
       {
         "key": "C",
@@ -412,13 +412,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\pi$",
-        "rationale": "Not quite: The cross section has an inner radius as well as an outer radius, so its area is not the area of the outer disk alone."
+        "text": "$7\\pi/3$",
+        "rationale": "Not quite: Outer disks alone give $\\pi\\int_0^1(1+x)^2\\,dx=7\\pi/3$; subtract the inner disks."
       },
       {
         "key": "B",
-        "text": "$3\\pi/2$",
-        "rationale": "Not quite: This squares the radius difference instead of subtracting the squared radii."
+        "text": "$\\pi$",
+        "rationale": "Not quite: Subtracting radii first gives a constant gap 1, so this mistaken slice area is $\\pi(1)^2=\\pi$."
       },
       {
         "key": "C",
@@ -427,8 +427,8 @@
       },
       {
         "key": "D",
-        "text": "$5\\pi/2$",
-        "rationale": "Not quite: This adds the two disk areas instead of subtracting the inner disk."
+        "text": "$8\\pi/3$",
+        "rationale": "Not quite: Adding outer and inner disk areas gives $\\pi\\int_0^1((1+x)^2+x^2)\\,dx=8\\pi/3$."
       }
     ],
     "answer": "C",

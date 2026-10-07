@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges by the alternating series test.",
+        "text": "$|a_n|\\downarrow0$; converges",
         "rationale": "Not quite: The magnitudes do not tend to zero, violating a necessary condition."
       },
       {
         "key": "B",
-        "text": "It converges absolutely by comparison with $1/n^2$.",
+        "text": "$|a_n|/(1/n^2)\\to\\infty$; absolutely converges",
         "rationale": "Not quite: The magnitudes approach 1, so they cannot be bounded by a vanishing p-series tail."
       },
       {
         "key": "C",
-        "text": "It diverges because its terms do not approach 0.",
+        "text": "$|a_n|\\to1$; diverges",
         "rationale": "Correct: The magnitude $n/(n+1)\\to1$, so the nth-term test proves divergence."
       },
       {
         "key": "D",
-        "text": "The alternating series test is inconclusive, so it converges.",
-        "rationale": "Not quite: Inconclusive never means convergence, and the nth-term test already proves divergence."
+        "text": "$|a_n|\\to1$; converges",
+        "rationale": "Not quite: A nonzero magnitude limit rules out convergence of the original terms, regardless of alternating signs."
       }
     ],
     "answer": "C",
@@ -167,22 +167,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges by the alternating series test since $(n+1)/(n^2+4)$ decreases eventually to 0.",
+        "text": "$b_n\\downarrow0$; converges",
         "rationale": "Correct: The magnitudes behave like $1/n$, tend to 0, and are decreasing for all sufficiently large $n$; finitely many initial terms do not affect convergence."
       },
       {
         "key": "B",
-        "text": "It diverges because the corresponding harmonic series diverges.",
-        "rationale": "Not quite: That concerns absolute convergence; alternation can yield conditional convergence."
+        "text": "$\\sum |a_n|$ diverges; $\\sum a_n$ diverges",
+        "rationale": "Not quite: The absolute series behaves like the harmonic series, but the alternating original series converges conditionally."
       },
       {
         "key": "C",
-        "text": "It converges because alternating signs alone guarantee convergence.",
-        "rationale": "Not quite: The needed decreasing-to-zero magnitude condition must also be checked."
+        "text": "$b_n\\to1$; diverges",
+        "rationale": "Not quite: $(n+1)/(n^2+4)$ tends to 0; the alternating series test applies after checking eventual decrease."
       },
       {
         "key": "D",
-        "text": "It diverges because its term limit is 1.",
+        "text": "$a_n\\to1$; diverges",
         "rationale": "Not quite: The signed terms tend to 0, as their magnitudes are asymptotic to $1/n$."
       }
     ],

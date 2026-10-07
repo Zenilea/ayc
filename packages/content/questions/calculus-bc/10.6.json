@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It diverges by limit comparison with $\\sum1/n$.",
+        "text": "$a_n/(1/n)\\to0$; diverges",
         "rationale": "Not quite: The ratio to $1/n$ tends to 0, so that comparison does not establish divergence."
       },
       {
         "key": "B",
-        "text": "It diverges because the numerator grows.",
-        "rationale": "Not quite: The denominator has cubic growth, leaving terms comparable to $3/n^2$."
+        "text": "$\\deg(3n+1)>\\deg(n^3+2)$; diverges",
+        "rationale": "Not quite: The numerator has degree 1 and the denominator degree 3, so the terms are comparable to $3/n^2$."
       },
       {
         "key": "C",
-        "text": "It converges because the term limit is zero.",
-        "rationale": "Not quite: A zero term limit alone is inconclusive; the valid reason is limit comparison."
+        "text": "$a_n/(1/n^2)\\to3$; diverges",
+        "rationale": "Not quite: A positive finite comparison limit transfers the comparison series behavior, and $\\sum 1/n^2$ converges."
       },
       {
         "key": "D",
-        "text": "It converges by limit comparison with $\\sum 1/n^2$.",
+        "text": "$a_n/(1/n^2)\\to3$; converges",
         "rationale": "Correct: The term ratio to $1/n^2$ is $n^2(3n+1)/(n^3+2)\\to3$, a positive finite limit; $\\sum1/n^2$ converges."
       }
     ],
@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "It diverges by limit comparison with $\\sum 1/n$.",
+        "text": "$a_n/(1/n)\\to1$; diverges",
         "rationale": "Correct: The ratio $[n/(n^2+7)]/(1/n)=n^2/(n^2+7)\\to1$; the harmonic series diverges."
       },
       {
         "key": "B",
-        "text": "It converges by comparison with $\\sum1/n^2$.",
+        "text": "$a_n/(1/n^2)\\to\\infty$; converges",
         "rationale": "Not quite: Its terms are asymptotic to $1/n$, not $1/n^2$."
       },
       {
         "key": "C",
-        "text": "It converges because each term tends to zero.",
-        "rationale": "Not quite: The nth-term test is inconclusive when the term limit is zero."
+        "text": "$a_n/(1/n)\\to1$; converges",
+        "rationale": "Not quite: This limit matches the harmonic series, which diverges; the stated convergence conclusion reverses that result."
       },
       {
         "key": "D",
-        "text": "It diverges by comparing above with $1/\\sqrt n$.",
+        "text": "$a_n/(1/\\sqrt n)\\to0$; diverges",
         "rationale": "Not quite: That larger divergent comparison is not the useful direct-comparison direction; limit comparison with $1/n$ is decisive."
       }
     ],
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It diverges like $\\sum1/n$.",
+        "text": "$a_n/(1/n)\\to0$; diverges",
         "rationale": "Not quite: The leading powers give terms comparable to $2/n^2$, not $1/n$."
       },
       {
         "key": "B",
-        "text": "It converges by limit comparison with $\\sum1/n^2$.",
+        "text": "$a_n/(1/n^2)\\to2$; converges",
         "rationale": "Correct: The ratio to $1/n^2$ is $n^2(2n^2+1)/(n^4+3)\\to2$, so both series share convergence behavior."
       },
       {
         "key": "C",
-        "text": "It converges because the terms approach zero.",
-        "rationale": "Not quite: That fact alone is insufficient; limit comparison supplies the proof."
+        "text": "$a_n/(1/n^2)\\to2$; diverges",
+        "rationale": "Not quite: A positive finite limit transfers the behavior of $\\sum1/n^2$, which converges."
       },
       {
         "key": "D",
-        "text": "Limit comparison gives divergence because the limit is 2.",
-        "rationale": "Not quite: A finite positive ratio transfers the behavior of the comparison series, which converges."
+        "text": "$a_n/(1/n)\\to0$; converges",
+        "rationale": "Not quite: A zero limit against the divergent harmonic series is inconclusive; the useful comparison is with $1/n^2$."
       }
     ],
     "answer": "B",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges by comparison with $\\sum1/n^2$.",
-        "rationale": "Not quite: The leading behavior is $4/n$, too large for an upper bound by a constant times $1/n^2$."
+        "text": "$a_n/(1/n^2)\\to\\infty$; converges",
+        "rationale": "Not quite: The ratio grows like $4n$, so this is not an upper bound by a convergent $1/n^2$ series."
       },
       {
         "key": "B",
-        "text": "It converges because its terms decrease to zero.",
-        "rationale": "Not quite: Decreasing to zero is not a convergence criterion for positive series."
+        "text": "$a_n/(1/n)\\to4$; converges",
+        "rationale": "Not quite: A finite positive comparison limit transfers the harmonic series behavior, which is divergence."
       },
       {
         "key": "C",
-        "text": "It diverges by limit comparison with $\\sum1/n$.",
+        "text": "$a_n/(1/n)\\to4$; diverges",
         "rationale": "Correct: The ratio $a_n/(1/n)=n(4n+3)/(n^2+9n)\\to4$; the harmonic comparison diverges."
       },
       {
         "key": "D",
-        "text": "The ratio limit 4 means the terms are four times a convergent series.",
-        "rationale": "Not quite: The comparison series is harmonic and divergent, so a positive finite ratio implies divergence."
+        "text": "$a_n/(1/n^3)\\to\\infty$; converges",
+        "rationale": "Not quite: The ratio grows like $4n^2$; an infinite comparison limit with a convergent series does not establish convergence."
       }
     ],
     "answer": "C",

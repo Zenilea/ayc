@@ -8,12 +8,12 @@
       {
         "key": "A",
         "text": "12",
-        "rationale": "Not quite: This integrates $3x^{2}$ as $6x^{2}$ rather than $x^{3}.$"
+        "rationale": "Not quite: Evaluating the integrand at the upper endpoint gives $3(2^2)=12$, but the question asks for accumulated area."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: This omits evaluating the antiderivative at the upper limit 2."
+        "text": "6",
+        "rationale": "Not quite: Treating the antiderivative as $3x$ gives $3(2)=6$; integrating $3x^2$ raises the power."
       },
       {
         "key": "C",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "8",
-        "rationale": "Not quite: The constant term contributes $1$ across a width of $2$, adding $2$ to the integral."
+        "rationale": "Not quite: Integrating only $2x$ gives 8 and omits the constant term across the interval."
       },
       {
         "key": "C",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "6",
-        "rationale": "Not quite: This is not the net antiderivative change from 1 to 3."
+        "text": "2",
+        "rationale": "Not quite: Integrating only the constant 1 over width 2 gives 2 and omits the $2x$ term."
       }
     ],
     "answer": "C",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$-1$",
-        "rationale": "Not quite: $\\sin(\\pi)-\\sin(0)=0$, not $-1$."
+        "rationale": "Not quite: Integrating only the negative lobe from $\\pi/2$ to $\\pi$ gives $-1$ and omits the positive lobe."
       },
       {
         "key": "C",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "1",
-        "rationale": "Not quite: The antiderivative has value zero at both endpoints."
+        "rationale": "Not quite: The positive lobe alone has area $\\int_0^{\\pi/2}\\cos x\\,dx=1$; the negative lobe also belongs in the requested integral."
       }
     ],
     "answer": "C",
@@ -146,12 +146,12 @@
       {
         "key": "C",
         "text": "$\\ln(e-1)$",
-        "rationale": "Not quite: The endpoint evaluations subtract logarithms: $\\ln e-\\ln 1$."
+        "rationale": "Not quite: Subtracting the endpoints before applying the logarithm gives $\\ln(e-1)$, rather than $\\ln e-\\ln1$."
       },
       {
         "key": "D",
-        "text": "$0$",
-        "rationale": "Not quite: The integrand is positive, and the antiderivative changes by $1$."
+        "text": "$-1$",
+        "rationale": "Not quite: Reversing the endpoints gives $\\int_e^1 1/x\\,dx=-1$, opposite the requested integral."
       }
     ],
     "answer": "A",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "4",
-        "rationale": "Not quite: This is not the full endpoint change of the antiderivative."
+        "rationale": "Not quite: A right-endpoint rectangle uses height $f(2)=2$ across width 2, giving 4 instead of the exact integral."
       },
       {
         "key": "C",
@@ -232,7 +232,7 @@
       {
         "key": "A",
         "text": "1",
-        "rationale": "Not quite: The two integrated terms cancel: $1-1=0.$"
+        "rationale": "Not quite: Integrating only $6x^5$ gives 1 and omits the negative contribution from $-2x$."
       },
       {
         "key": "B",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "$-1$",
-        "rationale": "Not quite: The first term contributes +1, canceling the $-1$ from the second."
+        "rationale": "Not quite: Keeping only the second term gives $\\int_0^1-2x\\,dx=-1$ and drops the $6x^5$ contribution."
       },
       {
         "key": "D",
