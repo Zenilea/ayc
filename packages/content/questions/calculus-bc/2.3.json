@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$4$",
-        "rationale": "Not quite: This is the forward difference $(8-4)/(3-2)=4$, not the centered estimate."
+        "rationale": "Not quite: $(8-4)/(3-2)=4$ is the forward difference; the centered estimate uses readings on both sides."
       },
       {
         "key": "D",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$1$",
-        "rationale": "Not quite: This is the backward slope $(7.02-6.92)/0.1=1$, not the centered estimate."
+        "rationale": "Not quite: $(7.02-6.92)/0.1=1$ is the backward slope, not the centered estimate."
       },
       {
         "key": "D",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "$2.5$",
-        "rationale": "Not quite: This is the backward slope $(10.7-10.2)/0.2=2.5$."
+        "rationale": "Not quite: $(10.7-10.2)/0.2=2.5$ uses the backward readings only."
       },
       {
         "key": "B",
@@ -114,7 +114,7 @@
       {
         "key": "C",
         "text": "$4.5$",
-        "rationale": "Not quite: This is the forward slope $(11.6-10.7)/0.2=4.5$."
+        "rationale": "Not quite: $(11.6-10.7)/0.2=4.5$ uses the forward readings only."
       },
       {
         "key": "D",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$0.7$ volts per second",
-        "rationale": "Not quite: This is the output change $4.5-3.8=0.7$ without dividing by the 0.2-second width."
+        "rationale": "Not quite: $4.5-3.8=0.7$ is an output change; divide by the 0.2-second interval to get a rate."
       }
     ],
     "answer": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$s=\\frac52t+1$",
-        "rationale": "Not quite: This reverses the negative change in position, giving a positive rate even though the measured position decreases."
+        "rationale": "Not quite: The measured change is $1-6=-5$ m over 2 s, so velocity is $-2.5$ m/s and the position model has negative slope."
       },
       {
         "key": "B",
@@ -268,7 +268,9 @@
           "acceptable": [
             "The concentration rises 5 units from time 1 to time 2, so the backward rate is 5 units per time unit."
           ],
-          "unacceptable": ["Computing $(3-8)/(2-1)$ gives a rate of $-5$."]
+          "unacceptable": [
+            "Computing $(3-8)/(2-1)$ gives a rate of $-5$."
+          ]
         }
       },
       {
@@ -278,7 +280,9 @@
           "acceptable": [
             "From time 2 to time 3 the concentration rises 6 units, giving a forward rate of 6."
           ],
-          "unacceptable": ["The forward rate is 14 units per time unit."]
+          "unacceptable": [
+            "The forward rate is 14 units per time unit."
+          ]
         }
       },
       {
@@ -288,7 +292,9 @@
           "acceptable": [
             "The two secant rates are 5 before time 2 and 6 after it, so their centered estimate is 5.5 and the later secant is steeper."
           ],
-          "unacceptable": ["The symmetric estimate is $(14-3)/(3-2)=11$."]
+          "unacceptable": [
+            "The symmetric estimate is $(14-3)/(3-2)=11$."
+          ]
         }
       },
       {

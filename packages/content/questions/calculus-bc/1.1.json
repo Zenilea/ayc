@@ -3,7 +3,7 @@
     "id": "calculus-bc-1.1-q01",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A technician models a test chamber's output by $f(x)=x^3+3x$. As the setting changes from 3 to 4 units, what is the average rate of change in output per unit?",
+    "stem": "As the setting changes from 3 to 4 units, what is the average rate of change in output per unit?",
     "options": [
       {
         "key": "A",
@@ -23,13 +23,14 @@
       {
         "key": "D",
         "text": "$76$ output units per setting unit",
-        "rationale": "Not quite: This uses the ending output as the rate without subtracting the starting output and dividing by the input change."
+        "rationale": "Not quite: $f(4)=76$ is only the ending output; the rate uses $(76-36)/(4-3)=40$."
       }
     ],
     "answer": "B",
     "difficulty": 1,
     "source": "generated",
-    "calculator": "none"
+    "calculator": "none",
+    "stimulusId": "calculus-bc-s95"
   },
   {
     "id": "calculus-bc-1.1-q02",
@@ -45,7 +46,7 @@
       {
         "key": "B",
         "text": "The rate is $4$ liters per second.",
-        "rationale": "Not quite: Differentiating only $t^2$ gives $2(2)=4$ and omits the derivative of $5t$."
+        "rationale": "Not quite: At $t=2$, the derivative of $t^2$ is 4, but the term $5t$ contributes another 5, so the rate is 9."
       },
       {
         "key": "C",
@@ -168,7 +169,7 @@
       {
         "key": "A",
         "text": "$4$",
-        "rationale": "Not quite: This uses the $2x$ derivative contribution at 2, giving 4, and leaves out the derivative of $-4x$."
+        "rationale": "Not quite: For $f(x)=x^2-4x$, the two derivative contributions at 2 are $4$ and $-4$, so the secant slopes approach 0."
       },
       {
         "key": "B",
@@ -195,7 +196,7 @@
     "id": "calculus-bc-1.1-q07",
     "topicId": "1.1",
     "kind": "mcq",
-    "stem": "A device draws current according to $I(t)=t^2+6t$ amperes. What average current change per second occurs from $t=3$ to $t=3+h$, for $h>0$?",
+    "stem": "What average current change per second occurs from $t=3$ to $t=3+h$, for $h>0$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +206,7 @@
       {
         "key": "B",
         "text": "$6$ amperes per second",
-        "rationale": "Not quite: This uses the coefficient 6 of the linear term as the whole rate and leaves out the changing quadratic term."
+        "rationale": "Not quite: At $t=3$, the linear term contributes 6 and $t^2$ contributes 6; the quotient is $12+h$, not 6."
       },
       {
         "key": "C",
@@ -221,7 +222,8 @@
     "answer": "A",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "none"
+    "calculator": "none",
+    "stimulusId": "calculus-bc-s96"
   },
   {
     "id": "calculus-bc-1.1-q08",

@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$0.1000$",
-        "rationale": "Not quite: Stopping at the linear term gives $P_1=h=0.1000$ and omits the quadratic term $-h^2/2$ required for degree 2."
+        "rationale": "Not quite: The degree-2 estimate includes $-h^2/2$, so at $h=0.1$ it is $0.1-0.005=0.095$; $0.1000$ is only the linear estimate."
       },
       {
         "key": "C",
@@ -268,7 +268,9 @@
           "acceptable": [
             "$f(1)=0$ and $f'(1)=1$, so these set the constant and linear terms."
           ],
-          "unacceptable": ["The constant term is $f(1)=1$."]
+          "unacceptable": [
+            "The constant term is $f(1)=1$."
+          ]
         }
       },
       {
@@ -333,8 +335,12 @@
         "points": 1,
         "criterion": "(b) Evaluates $1+0.04/2-(0.04)^2/8$ for the estimate.",
         "scoringNotes": {
-          "acceptable": ["The calculation gives $1+.02-.0002=1.0198$."],
-          "unacceptable": ["The calculation gives $1+.02+.0002=1.0202$."]
+          "acceptable": [
+            "The calculation gives $1+.02-.0002=1.0198$."
+          ],
+          "unacceptable": [
+            "The calculation gives $1+.02+.0002=1.0202$."
+          ]
         }
       },
       {
@@ -363,8 +369,12 @@
         "points": 1,
         "criterion": "(a) Gives the constant and linear Taylor terms $0+(x-1)$.",
         "scoringNotes": {
-          "acceptable": ["At the center, $\\ln1=0$ and the slope is 1."],
-          "unacceptable": ["The constant term is 1 because the center is 1."]
+          "acceptable": [
+            "At the center, $\\ln1=0$ and the slope is 1."
+          ],
+          "unacceptable": [
+            "The constant term is 1 because the center is 1."
+          ]
         }
       },
       {
@@ -395,7 +405,9 @@
         "points": 1,
         "criterion": "(b) Substitutes $h=1/5$ in the polynomial.",
         "scoringNotes": {
-          "acceptable": ["At 1.2 the displacement from 1 is $h=0.2=1/5$."],
+          "acceptable": [
+            "At 1.2 the displacement from 1 is $h=0.2=1/5$."
+          ],
           "unacceptable": [
             "The displacement is $1.2$ because the center is ignored."
           ]
@@ -429,8 +441,12 @@
         "points": 1,
         "criterion": "(c) Evaluates the omitted term at 1.2 as $-1/2500$.",
         "scoringNotes": {
-          "acceptable": ["Using $h=1/5$, the next term is $-h^4/4=-1/2500$."],
-          "unacceptable": ["At $h=1/5$, division by 5 gives $-1/3125$."]
+          "acceptable": [
+            "Using $h=1/5$, the next term is $-h^4/4=-1/2500$."
+          ],
+          "unacceptable": [
+            "At $h=1/5$, division by 5 gives $-1/3125$."
+          ]
         }
       },
       {
