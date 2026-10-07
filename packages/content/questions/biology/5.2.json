@@ -110,8 +110,8 @@
       },
       {
         "key": "C",
-        "text": "Fertilization changed the paternal alleles in each zygote to match the alleles carried by the mother’s egg.",
-        "rationale": "Not quite: Fertilization combines the sperm’s alleles with the egg’s alleles and does not alter either set; the difference arose before fertilization."
+        "text": "Because A and B are dominant, the father transmits them to more children, so the child with a and b came from a rare sperm.",
+        "rationale": "Not quite: Dominance affects which allele is expressed, not how often it is transmitted; meiosis gives equal numbers of sperm carrying A or a, and B or b."
       },
       {
         "key": "D",
@@ -193,13 +193,13 @@
     "options": [
       {
         "key": "A",
-        "text": "Crossing over between the R and S genes, and independent assortment of the two chromosome pairs.",
-        "rationale": "Correct: An exchange between the R and S genes regroups alleles on one chromosome, giving the 8% recombinant gametes, while independent orientation of the two pairs pairs T or t with R about equally often."
+        "text": "Crossing over between R and S, and independent assortment of the two pairs.",
+        "rationale": "Correct: An exchange between the R and S genes regroups alleles on one chromosome, giving the 8% recombinant gametes, while independent orientation of the two chromosome pairs places T or t with R about equally often."
       },
       {
         "key": "B",
-        "text": "Independent assortment of the R and S genes, and crossing over between the two chromosome pairs.",
-        "rationale": "Not quite: The roles are reversed; R and S lie on one chromosome and do not assort independently, and crossing over occurs between homologs of one pair, not between different pairs."
+        "text": "Independent assortment of the R and S genes, and linkage between the R and T genes.",
+        "rationale": "Not quite: R and S lie on one chromosome and mostly stay together (92%), so they do not assort independently; and R and T are on different chromosome pairs, so they are not linked, which is why T appears with R only about half the time."
       },
       {
         "key": "C",
@@ -208,8 +208,8 @@
       },
       {
         "key": "D",
-        "text": "Mutation of the R and S genes in some cells, and independent assortment of the two chromosome pairs.",
-        "rationale": "Not quite: Mutation creates new alleles and is far too rare to account for 8% of gametes carrying regrouped existing alleles."
+        "text": "Crossing over between the R and S genes, and crossing over between the R and T genes.",
+        "rationale": "Not quite: R and T lie on different chromosome pairs, and crossing over occurs between homologs of one pair, so it cannot account for T appearing with R about half the time; independent assortment does."
       }
     ],
     "answer": "A",
@@ -309,41 +309,53 @@
     "id": "biology-5.2-q10",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "Two siblings have different marker combinations although they have the same biological parents. (a) Explain how a crossover can change linked markers in a gamete. (b) Explain how chromosome orientation changes the whole chromosomes in a gamete. (c) Explain how fertilization contributes to differences between siblings. (d) Two marker pairs are inherited by the siblings: one pair lies close together on a chromosome and the other pair lies at opposite ends of the same chromosome. Predict which pair is more likely to show different combinations in the siblings because of crossing over, and explain your reasoning.",
+    "stem": "Two siblings have different marker combinations although they have the same biological parents. Their mother has genotype AB/ab for two markers on one chromosome pair and Cc for a marker on a different pair. Among 200 of her gametes, 88 are AB, 88 are ab, 12 are Ab, and 12 are aB. (a) Calculate the percentage of these gametes that are recombinant for the A and B markers, and explain how a crossover produced them. (b) Predict how often a gamete carrying A also carries C, and justify your prediction using chromosome orientation. (c) Both siblings received an AB gamete from their mother but still differ; explain how fertilization contributes to their differences. (d) Two marker pairs are inherited by the siblings: one pair lies close together on a chromosome and the other pair lies at opposite ends of the same chromosome. Predict which pair is more likely to show different combinations in the siblings because of crossing over, and explain your reasoning.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Explains exchange between homologous nonsister chromatids creates new linked combinations.",
+        "criterion": "(a) Calculates that 12% of the gametes are recombinant, because the 12 Ab and 12 aB gametes make 24 of 200.",
         "scoringNotes": {
           "acceptable": [
-            "A crossover can place a segment from one homolog onto a chromatid of the other."
+            "The Ab and aB gametes total 12 + 12 = 24 of 200, so 12% are recombinant."
           ],
           "unacceptable": [
-            "Crossing over between identical sister chromatids produces new alleles at each marker."
+            "Only the 12 Ab gametes are recombinant, so 12 of 200 gives 6%."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Explains independent homolog orientations produce different chromosome combinations.",
+        "criterion": "(a) Explains that exchange between homologous nonsister chromatids regrouped the A and B alleles into the Ab and aB combinations.",
         "scoringNotes": {
           "acceptable": [
-            "Different pair orientations can place different maternal and paternal homologs together."
+            "A crossover between the A and B markers swapped segments between the two homologs, so one chromatid carried A with b."
           ],
           "unacceptable": [
-            "Chromosome orientation changes the alleles themselves, creating new alleles in the gamete."
+            "Crossing over changed the A allele into a, which created the Ab and aB gametes."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains different sperm and egg combinations can unite by chance.",
+        "criterion": "(b) Predicts that about half of the gametes carrying A also carry C, because the two chromosome pairs orient independently at metaphase I.",
         "scoringNotes": {
           "acceptable": [
-            "Different gametes can unite in separate fertilization events, producing different combinations."
+            "About 50%, because the pair carrying A and the pair carrying C line up independently, so A goes with C or c equally often."
           ],
           "unacceptable": [
-            "Fertilization changes the alleles of the sperm and egg when they fuse, which makes siblings differ."
+            "Nearly all A gametes carry C, because A and C are always inherited together as a unit."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that a different sperm, with its own allele combination, fuses with each egg by chance, so siblings who received the same maternal gamete still differ.",
+        "scoringNotes": {
+          "acceptable": [
+            "The siblings were fertilized by different sperm, each with its own combination, so they differ even with the same egg type."
+          ],
+          "unacceptable": [
+            "Siblings differ only through the mother's gametes, because all of the sperm carry the same alleles."
           ]
         }
       },
