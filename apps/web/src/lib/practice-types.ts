@@ -18,8 +18,7 @@ type BaseItem = {
 export type McqItemData = BaseItem & { kind: 'mcq'; options: McqOption[] };
 export type FrqItemData = BaseItem & {
   kind: 'frq';
-  frqType?: string;
-  points: number;
+  frqLabel: string;
 };
 export type PracticeQuestion = McqItemData | FrqItemData;
 

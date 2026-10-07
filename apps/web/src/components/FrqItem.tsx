@@ -16,7 +16,6 @@ import {
 import { FlagForm } from './FlagForm';
 import { frqGradeResponseSchema } from '@/lib/api-schemas';
 import { formatCriterionResult, formatPointScore } from '@/lib/frq-format';
-import { frqDisplayLabel } from '@/lib/frq-label';
 import type {
   FrqGradeDisplay,
   FrqResumedAnswer,
@@ -122,9 +121,7 @@ export function FrqItem({
         <span className="text-xs font-bold text-muted">
           {difficultyLabel(question.difficulty)}
         </span>
-        <span className="text-xs text-muted">
-          {frqDisplayLabel(question.frqType, question.points)}
-        </span>
+        <span className="text-xs text-muted">{question.frqLabel}</span>
         <FlagForm
           course={question.course}
           topicId={question.topicId}

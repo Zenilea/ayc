@@ -16,8 +16,7 @@ export type MockExamState = {
     id: string;
     stem: string;
     difficulty: 1 | 2 | 3;
-    frqType?: string;
-    points: number;
+    frqLabel: string;
   }[];
   section: 'mcq' | 'frq';
   frqAnswers: Record<string, string>;

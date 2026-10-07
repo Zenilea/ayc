@@ -4,6 +4,7 @@ import type {
   PracticeQuestion,
   Reveal,
 } from '@/lib/practice-types';
+import { frqDisplayLabel } from './frq-label';
 
 export type McqPracticeQuestion = Omit<
   Extract<PracticeQuestion, { kind: 'mcq' }>,
@@ -43,8 +44,10 @@ export function usableQuestions(
       {
         ...base,
         kind: 'frq',
-        ...(question.frqType ? { frqType: question.frqType } : {}),
-        points: question.rubric.reduce((sum, item) => sum + item.points, 0),
+        frqLabel: frqDisplayLabel(
+          question.frqType,
+          question.rubric.reduce((sum, item) => sum + item.points, 0),
+        ),
       },
     ];
   });

@@ -15,7 +15,7 @@ describe('FrqItem', () => {
           course: 'biology',
           topicId: '1.1',
           unitNumber: 1,
-          points: 1,
+          frqLabel: 'Short-answer practice, 1 point',
         },
         onAnswered: () => {},
         onReported: () => {},
@@ -40,7 +40,7 @@ describe('FrqItem', () => {
           course: 'biology',
           topicId: '1.1',
           unitNumber: 1,
-          points: 1,
+          frqLabel: 'Short-answer practice, 1 point',
         },
         resumed: {
           questionId: 'biology-1.1-q01',

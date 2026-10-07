@@ -6,6 +6,7 @@ import {
 } from '@/lib/practice-questions';
 import type { Course } from '@ayc/content';
 import type { MockExamLength } from '@ayc/db';
+import { frqDisplayLabel } from './frq-label';
 import { shuffled, seededRandom } from './mock-exam-random';
 export { shuffled, seededRandom } from './mock-exam-random';
 export { fillFrqSlots } from './mock-exam-frq';
@@ -376,8 +377,10 @@ export function safeFrqPayload(
             id: question.id,
             stem: question.stem,
             difficulty: question.difficulty,
-            ...(question.frqType ? { frqType: question.frqType } : {}),
-            points: question.rubric.reduce((sum, item) => sum + item.points, 0),
+            frqLabel: frqDisplayLabel(
+              question.frqType,
+              question.rubric.reduce((sum, item) => sum + item.points, 0),
+            ),
           },
         ]
       : [];

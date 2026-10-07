@@ -6,6 +6,7 @@ import {
 } from './frq-format';
 import { frqDisplayLabel } from './frq-label';
 import { mockFrqAnswerStatus } from '@ayc/db';
+import { FrqTypeNames, FrqTypeSchema } from '@ayc/content';
 
 describe('frqDisplayLabel', () => {
   it('names typed exam formats and labels untyped practice by points', () => {
@@ -18,6 +19,15 @@ describe('frqDisplayLabel', () => {
     expect(frqDisplayLabel(undefined, 1)).toBe(
       'Short-answer practice, 1 point',
     );
+  });
+
+  it('has a non-empty display name for every typed exam FRQ', () => {
+    for (const frqType of FrqTypeSchema.options) {
+      expect(FrqTypeNames[frqType]).toBeTruthy();
+      expect(frqDisplayLabel(frqType, 10)).not.toContain(
+        'Short-answer practice',
+      );
+    }
   });
 });
 
