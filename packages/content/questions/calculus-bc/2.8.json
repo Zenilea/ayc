@@ -8,22 +8,22 @@
       {
         "key": "A",
         "text": "$2x\\cos x+x^2\\sin x$",
-        "rationale": "Not quite: This swaps the derivatives of sine and cosine: differentiating $x^2$ gives $2x\\sin x$, while differentiating $\\sin x$ gives $x^2\\cos x$."
+        "rationale": "Not quite: The product rule terms should be $2x\\sin x$ and $x^2\\cos x$; this choice switches the trigonometric factors."
       },
       {
         "key": "B",
         "text": "$2x\\sin x+x^2\\sin x$",
-        "rationale": "Not quite: The derivative of the second factor $\\sin x$ is $\\cos x$."
+        "rationale": "Not quite: The derivative of the second factor $\\sin x$ is $\\cos x$, not $\\sin x$."
       },
       {
         "key": "C",
         "text": "$2x\\sin x$",
-        "rationale": "Not quite: The product rule also includes $x^2\\cos x$ from differentiating sine."
+        "rationale": "Not quite: This omits the product-rule contribution from differentiating $\\sin x$."
       },
       {
         "key": "D",
         "text": "$2x\\sin x+x^2\\cos x$",
-        "rationale": "Correct: Use $u=x^2$, $v=\\sin x$: $u'v+uv'=2x\\sin x+x^2\\cos x$."
+        "rationale": "Correct: With $u=x^2$ and $v=\\sin x$, the product rule gives $u'v+uv'=2x\\sin x+x^2\\cos x$."
       }
     ],
     "answer": "D",
@@ -168,12 +168,12 @@
       {
         "key": "A",
         "text": "$5x^4-3x^2+2$",
-        "rationale": "Not quite: Differentiating $-2x$ gives $-2$, so expanding first gives $5x^4-3x^2-2$, not the positive constant 2."
+        "rationale": "Not quite: Differentiating $-2x$ gives $-2$, not $+2$."
       },
       {
         "key": "B",
         "text": "$2x(x^3-2x)$",
-        "rationale": "Not quite: Differentiating the first factor alone gives $2x(x^3-2x)$; the product rule also differentiates the second factor."
+        "rationale": "Not quite: This differentiates the first factor only; the product rule also differentiates $x^3-2x$."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "$6x^4-4x^2-2$",
-        "rationale": "Not quite: This differentiates the expanded term $x^5$ using exponent 6 instead of its actual exponent 5, and makes the same coefficient error on $-2x^3$."
+        "text": "$5x^4-6x^2-2$",
+        "rationale": "Not quite: This omits the $+x^3$ cross product when expanding; differentiating $x^5-2x^3-2x$ gives the listed expression."
       }
     ],
     "answer": "C",
@@ -305,41 +305,53 @@
     "id": "calculus-bc-2.8-q10",
     "topicId": "2.8",
     "kind": "frq",
-    "stem": "A sensor output is $S(t)=t^2\\cos t$ for time $t$ in seconds. (a) Find its rate function. (b) Evaluate the rate at $t=\\pi$. (c) State the contribution of the changing $t^2$ factor and the changing cosine factor at this time.",
+    "stem": "A sensor output is $S(t)=t^2\\cos t$ for time $t$ in seconds. (a) Find its rate function. (b) Evaluate the rate at $t=\\pi$. (c) State whether the output is increasing or decreasing at that instant and explain using the rate sign. (d) Identify the contributions from the changing power and changing cosine factors at $t=\\pi$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
+        "criterion": "Finds $S'(t)=2t\\cos t-t^2\\sin t$ using the product rule.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating $t^2$ gives $2t$, so the first product term is $2t\\cos t$; differentiating cosine gives $-\\sin t$, so the other term is $-t^2\\sin t$."
+            "Differentiating each factor gives $2t\\cos t-t^2\\sin t$."
           ],
           "unacceptable": [
-            "The calculation differentiates $t^2$ but leave the cosine factor unchanged, giving only $2t\\cos t$."
+            "The rate is $2t\\cos t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $S'(\\pi)=-2\\pi$.",
+        "criterion": "Finds $S'(\\pi)=-2\\pi$.",
         "scoringNotes": {
           "acceptable": [
-            "At $t=\\pi$, $2t\\cos t=2\\pi(-1)=-2\\pi$ and $-t^2\\sin t=0$."
+            "At $t=\\pi$, the first term is $-2\\pi$ and the sine term is zero."
           ],
           "unacceptable": [
-            "At $t=\\pi$ the slope is positive $2\\pi$."
+            "The rate at $t=\\pi$ is $2\\pi$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Identifies that differentiating $t^2$ contributes $2t\\cos t=-2\\pi$, while differentiating cosine contributes $-t^2\\sin t=0$.",
+        "criterion": "Concludes that the output is decreasing at $t=\\pi$ because its derivative is negative.",
         "scoringNotes": {
           "acceptable": [
-            "The changing power contributes $-2\\pi$ and the changing cosine contributes 0, so their sum is $-2\\pi$."
+            "The rate $-2\\pi$ is negative, so the output is decreasing at that instant."
           ],
           "unacceptable": [
-            "The cosine term is $2\\pi$ because $\\cos\\pi=1$."
+            "A negative rate means the output is increasing."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Identifies the power-factor contribution as $2t\\cos t=-2\\pi$ and the cosine-factor contribution as $-t^2\\sin t=0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The changing power contributes $-2\\pi$, while the changing cosine contributes 0."
+          ],
+          "unacceptable": [
+            "The cosine contribution at $t=\\pi$ is $2\\pi$."
           ]
         }
       }

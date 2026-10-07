@@ -35,27 +35,27 @@
     "id": "calculus-bc-2.2-q02",
     "topicId": "2.2",
     "kind": "mcq",
-    "stem": "For the curve $y=x^3+4x$, which limit gives its slope function from first principles?",
+    "stem": "A sensor response curve is $y=x^3+4x$. What value is obtained by evaluating the first-principles difference quotient for its instantaneous sensitivity at $x=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4(x+h)-(x^3+4x)}{h}$",
-        "rationale": "Correct: The full difference quotient includes the change in both terms; expansion gives $3x^2+3xh+h^2+4$, with limit $3x^2+4$."
+        "text": "$16$",
+        "rationale": "Correct: Expanding the first-principles quotient at $x=2$ gives $16+6h+h^2$, whose limit is 16."
       },
       {
         "key": "B",
-        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3-x^3}{h}$",
-        "rationale": "Not quite: This includes the cubic change but leaves out the change in $4x$."
+        "text": "$12$",
+        "rationale": "Not quite: This computes $3(2)^2=12$ from the cubic part and leaves the linear part’s rate uncounted."
       },
       {
         "key": "C",
-        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4x-(x^3+4x)}{h}$",
-        "rationale": "Not quite: This omits the change in $4x$, so its limit misses the constant contribution 4."
+        "text": "$20$",
+        "rationale": "Not quite: This adds the cubic rate 12 to the linear function value $4(2)=8$, using a value instead of its rate 4."
       },
       {
         "key": "D",
-        "text": "$\\lim_{h\\to0}\\frac{(x+h)^3+4(x+h)}{h}$",
-        "rationale": "Not quite: This divides the new function value by $h$ without subtracting the original value, so the numerator does not approach zero."
+        "text": "$28$",
+        "rationale": "Not quite: This adds the curve value 16 to the cubic rate contribution 12 instead of finding the total instantaneous rate."
       }
     ],
     "answer": "A",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$t=1$ second",
-        "rationale": "Not quite: Solving $4-t=0$ reflects omitting the factor 2 in the derivative of $t^2$."
+        "rationale": "Not quite: This results from using $4-4t=0$, doubling the coefficient when differentiating $-t^2$."
       },
       {
         "key": "B",
@@ -210,12 +210,12 @@
       {
         "key": "C",
         "text": "$t=4$ seconds",
-        "rationale": "Not quite: This sets the height $4t-t^2$ equal to zero; the question asks when its rate is zero."
+        "rationale": "Not quite: This solves $p(t)=0$ for a height of zero rather than setting the rate $p'(t)$ to zero."
       },
       {
         "key": "D",
         "text": "$t=0$ seconds",
-        "rationale": "Not quite: The initial rate is $p'(0)=4$, so the height is not stationary at time zero."
+        "rationale": "Not quite: The initial rate is $p'(0)=4$, so the modeled height is not stationary at time zero."
       }
     ],
     "answer": "B",

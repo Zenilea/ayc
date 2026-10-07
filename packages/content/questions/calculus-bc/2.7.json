@@ -3,27 +3,27 @@
     "id": "calculus-bc-2.7-q01",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A sensor combines two signals as $r(x)=\\sin(x^2)+e^x$. What is the instantaneous rate of change at $x=1$?",
+    "stem": "A sensor combines two signals as $r(x)=\\sin(x^2)+e^x$. What exact expression gives the instantaneous rate of change at $x=1$?",
     "options": [
       {
         "key": "A",
-        "text": "$3.259$",
-        "rationale": "Not quite: This uses $2\\cos(1)+e$ with the inner factor 2 omitted from differentiating $\\sin(x^2)$, giving $\\cos1+e\\approx3.259$."
+        "text": "$\\cos1+e$",
+        "rationale": "Not quite: This omits the chain factor 2 from differentiating $\\sin(x^2)$."
       },
       {
         "key": "B",
-        "text": "$4.401$",
-        "rationale": "Not quite: This uses $2\\sin1+e$, treating the derivative of sine as sine."
+        "text": "$2\\sin1+e$",
+        "rationale": "Not quite: This uses sine itself instead of its derivative cosine."
       },
       {
         "key": "C",
-        "text": "$3.799$",
-        "rationale": "Correct: The chain rule gives $r'(1)=2\\cos1+e\\approx3.799$."
+        "text": "$2\\cos1+e$",
+        "rationale": "Correct: The chain rule gives $r'(x)=2x\\cos(x^2)+e^x$, so $r'(1)=2\\cos1+e$."
       },
       {
         "key": "D",
-        "text": "$2.081$",
-        "rationale": "Not quite: This uses $2\\cos1+1$ by replacing the derivative of $e^x$ at 1 with 1."
+        "text": "$2\\cos1+1$",
+        "rationale": "Not quite: The derivative of $e^x$ at 1 is $e$, not 1."
       }
     ],
     "answer": "C",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-2.7-q09",
     "topicId": "2.7",
     "kind": "frq",
-    "stem": "Let $f(x)=\\sin x+e^x-\\ln x$ for $x>0$. (a) Find $f'(x)$. (b) Evaluate $f'(1)$. (c) Interpret the sign of this derivative as the local behavior of the function at 1.",
+    "stem": "A sensor signal is modeled by $f(x)=\\sin x+e^x-\\ln x$ for positive inputs. (a) Find its rate function. (b) Evaluate the rate at $x=1$. (c) Use that rate to estimate the output change for an input increase of 0.05 from 1. (d) Decide whether the signal is increasing or decreasing near 1 and justify your conclusion.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $f'(x)=\\cos x+e^x-1/x$.",
+        "criterion": "Finds $f'(x)=\\cos x+e^x-1/x$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating each term gives $f'(x)=\\cos x+e^x-1/x$."
+            "Differentiating the three terms gives cosine, $e^x$, and $-1/x$."
           ],
           "unacceptable": [
-            "The logarithm term is assigned a positive reciprocal."
+            "The derivative of $-\\ln x$ is $1/x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Finds $f'(1)=\\cos 1+e-1$.",
+        "criterion": "Evaluates $f'(1)=\\cos1+e-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution into the derivative gives $\\cos(1)+e-1\\approx2.259$."
+            "At 1, the derivative is $\\cos1+e-1$."
           ],
           "unacceptable": [
-            "At 1 the exponential term is differentiated, but the cosine and reciprocal terms are both omitted, giving $e$."
+            "The derivative at 1 is $e$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that $f'(1)=\\cos1+e-1>0$, so $f$ is increasing locally at 1.",
+        "criterion": "Uses the differential estimate $\\Delta f\\approx f'(1)(0.05)=0.05(\\cos1+e-1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The positive slope means nearby outputs rise as the input increases through 1."
+            "For a small input change of 0.05, the estimated output change is $0.05(\\cos1+e-1)$."
           ],
           "unacceptable": [
-            "Because the derivative is positive, I conclude the function is decreasing as inputs increase near 1."
+            "The estimated output change is $f'(1)$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Concludes that $f$ is increasing locally at 1 because $f'(1)>0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The rate is positive, so nearby outputs rise as the input increases through 1."
+          ],
+          "unacceptable": [
+            "A positive derivative means the output decreases as the input increases."
           ]
         }
       }

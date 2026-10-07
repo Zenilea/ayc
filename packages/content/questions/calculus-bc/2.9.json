@@ -259,41 +259,65 @@
     "id": "calculus-bc-2.9-q09",
     "topicId": "2.9",
     "kind": "frq",
-    "stem": "A concentration model is $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate the rate at $x=1$. (c) State which input is excluded by the original model and why.",
+    "stem": "A concentration model is $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate the rate at $x=1$. (c) Identify the input excluded by the original model. (d) Describe the model’s one-sided behavior near that input and explain why it cannot be assigned a finite value there.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
+        "criterion": "Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
         "scoringNotes": {
           "acceptable": [
-            "The quotient-rule numerator is $2x(x+1)-(x^2+2)=x^2+2x-2$; dividing by $(x+1)^2$ gives the stated derivative."
+            "The quotient-rule numerator is $2x(x+1)-(x^2+2)=x^2+2x-2$, over $(x+1)^2$."
           ],
           "unacceptable": [
-            "The calculation uses $[2x(x+1)-(x^2+2)]/(x+1)$, forgetting to square the denominator."
+            "The derivative denominator is $x+1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates $f'(1)=1/4$.",
+        "criterion": "Evaluates $f'(1)=1/4$.",
         "scoringNotes": {
           "acceptable": [
-            "At one, the top is $1+2-2=1$ and the bottom is $2^2=4$, so slope is $1/4$."
+            "At 1 the numerator is 1 and the denominator is $2^2=4$, so the rate is $1/4$."
           ],
           "unacceptable": [
-            "At $x=1$, the quotient rule gives $f'(1)=1/2$."
+            "At 1, the derivative denominator is 2 and the rate is $1/2$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) States $x\\ne-1$, where the original denominator is zero.",
+        "criterion": "Identifies $x=-1$ as the excluded input because the original denominator is zero there.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=-1$, the original denominator is zero, so the model is not defined there."
+            "At $x=-1$, the original denominator $x+1$ is zero."
           ],
           "unacceptable": [
-            "The calculation solves $x+1=0$ as $x=1$, so I exclude the wrong input."
+            "The excluded input is 1."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Finds that $f(x)$ approaches $-\\infty$ from the left of $-1$ and $+\\infty$ from the right.",
+        "scoringNotes": {
+          "acceptable": [
+            "The numerator stays positive near $-1$, while the denominator changes from negative to positive across it."
+          ],
+          "unacceptable": [
+            "The limit at $x=-1$ is finite."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that unbounded one-sided behavior prevents assigning a finite value at $x=-1$ to make the model continuous.",
+        "scoringNotes": {
+          "acceptable": [
+            "The outputs are unbounded on either side, so no finite assigned value can match a limit."
+          ],
+          "unacceptable": [
+            "The assigned output at $x=-1$ is zero."
           ]
         }
       }

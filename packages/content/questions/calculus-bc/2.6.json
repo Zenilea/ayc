@@ -8,12 +8,12 @@
       {
         "key": "A",
         "text": "$y=10x+1$",
-        "rationale": "Correct: $s(1)=11$ and $s'(1)=12-2=10$, so the tangent is $y-11=10(x-1)$, or $y=10x+1$."
+        "rationale": "Correct: $s(1)=11$ and $s'(1)=12-2=10$, giving $y-11=10(x-1)$, or $y=10x+1$."
       },
       {
         "key": "B",
-        "text": "$y=11x-2$",
-        "rationale": "Not quite: This uses the point height 11 as the slope rather than evaluating $s'(1)$."
+        "text": "$y=11x$",
+        "rationale": "Not quite: This uses the point height 11 as the slope and draws a line through the origin rather than using slope 10 and point $(1,11)$."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$y=10x+11$",
-        "rationale": "Not quite: This uses the correct slope but fails to pass through $(1,11)$."
+        "rationale": "Not quite: This uses the correct slope but the line does not pass through $(1,11)$."
       }
     ],
     "answer": "A",
@@ -263,37 +263,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds $A'(x)=8x^3-6x+5$ by differentiating each term.",
+        "criterion": "Finds $A'(x)=8x^3-6x+5$ by differentiating each term.",
         "scoringNotes": {
           "acceptable": [
-            "The powers contribute $8x^3$ and $-6x$, the linear term contributes 5, and the constant drops out: $A'=8x^3-6x+5$."
+            "The power terms give $8x^3-6x$, the linear term gives 5, and the constant differentiates to zero."
           ],
           "unacceptable": [
-            "Keeping the constant term after differentiation produces $A'(x)=8x^3-6x+5-1$."
+            "The derivative is $8x^3-6x+5-1$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates $A'(1)=7$.",
+        "criterion": "Evaluates $A'(1)=7$.",
         "scoringNotes": {
           "acceptable": [
-            "At 1 the derivative is $8-6+5=7$."
+            "At 1, the derivative is $8-6+5=7$."
           ],
           "unacceptable": [
-            "The calculation evaluates $8-6+5$ as 1, making an arithmetic error in the derivative value."
+            "The derivative at 1 is 1."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Explains that adding the fixed term $-1$ shifts every cost value down by one but leaves the marginal-cost function unchanged.",
+        "criterion": "Explains that the fixed term $-1$ shifts cost values but does not change marginal cost.",
         "scoringNotes": {
           "acceptable": [
-            "For any production level, removing $-1$ raises the cost by one while the difference in cost between nearby production levels stays the same."
+            "Removing the constant raises every modeled cost by one, while differences between nearby costs stay unchanged."
           ],
           "unacceptable": [
-            "The calculation shows include $-1$ as a term in $a'(x)$ because it appears in the original cost formula."
+            "The derivative includes the constant term $-1$."
           ]
         }
       }

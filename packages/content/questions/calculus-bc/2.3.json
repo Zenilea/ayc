@@ -35,30 +35,30 @@
     "id": "calculus-bc-2.3-q02",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A lab table records 20 units at input 2, 24 units at input 3, and 26 units at input 4. What is the average rate over the full interval from 2 to 4?",
+    "stem": "A lab table records 20 units at input 2, 24 units at input 3, and 26 units at input 4. What do the two one-unit rates show about the full-interval average rate?",
     "options": [
       {
         "key": "A",
-        "text": "$-3$",
-        "rationale": "Not quite: This reverses the subtraction order even though the output increases from 20 to 26."
+        "text": "The rates are 4 and 2; their mean is 3 units per input unit over the full interval.",
+        "rationale": "Correct: The subinterval rates are $(24-20)=4$ and $(26-24)=2$; equal widths make the full rate their mean, 3."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: This uses only the two-unit input change and omits the six-unit output change."
+        "text": "The rates are 4 and 2; the full-interval rate is 6 units per input unit.",
+        "rationale": "Not quite: Six is the total output change; the input changes by two units over the full interval."
       },
       {
         "key": "C",
-        "text": "$3$",
-        "rationale": "Correct: The full-interval quotient is $(26-20)/(4-2)=6/2=3$."
+        "text": "The rates are 3 and 3; the full-interval rate is 3 units per input unit.",
+        "rationale": "Not quite: The middle reading gives a first change of 4 and a second change of 2 over equal input intervals."
       },
       {
         "key": "D",
-        "text": "$6$",
-        "rationale": "Not quite: This reports the total output change without dividing by the two-unit input interval."
+        "text": "The rates are 4 and 2; the full-interval rate is 2 units per input unit.",
+        "rationale": "Not quite: This uses only the later interval’s rate; the full interval averages both one-unit changes."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-2.3-q07",
     "topicId": "2.3",
     "kind": "mcq",
-    "stem": "A tangent line to $y=f(x)$ passes through $(2,6)$ and $(4,1)$. Which equation represents this tangent line?",
+    "stem": "A motion sensor records an object at position 6 m after 2 s and 1 m after 4 s. Assuming constant velocity between those measurements, which equation models its position $s$ as a function of time $t$?",
     "options": [
       {
         "key": "A",
-        "text": "$y=\\frac52x+1$",
-        "rationale": "Not quite: This reverses the sign of the downward change, so it has positive slope."
+        "text": "$s=\\frac52t+1$",
+        "rationale": "Not quite: This reverses the negative change in position, giving a positive rate even though the measured position decreases."
       },
       {
         "key": "B",
-        "text": "$y=-\\frac25x+\\frac{34}{5}$",
-        "rationale": "Not quite: This uses run over rise instead of rise over run."
+        "text": "$s=-\\frac25t+\\frac{34}{5}$",
+        "rationale": "Not quite: This uses elapsed time divided by position change rather than position change divided by elapsed time."
       },
       {
         "key": "C",
-        "text": "$y=-\\frac52x+11$",
-        "rationale": "Correct: Its slope is $(1-6)/(4-2)=-5/2$; through $(2,6)$ the line is $y=-5x/2+11$."
+        "text": "$s=-\\frac52t+11$",
+        "rationale": "Correct: The velocity is $(1-6)/(4-2)=-5/2$ m/s; using $(2,6)$ gives intercept 11."
       },
       {
         "key": "D",
-        "text": "$y=-\\frac52x+6$",
-        "rationale": "Not quite: This uses the correct slope but sets the vertical intercept to the point height 6 instead of solving for the intercept."
+        "text": "$s=-\\frac52t+6$",
+        "rationale": "Not quite: This uses the correct rate but treats the position 6 at $t=2$ as the vertical intercept."
       }
     ],
     "answer": "C",
@@ -259,41 +259,53 @@
     "id": "calculus-bc-2.3-q09",
     "topicId": "2.3",
     "kind": "frq",
-    "stem": "A table of a changing quantity gives $f(1)=3$, $f(2)=8$, and $f(3)=14$. (a) Estimate $f'(2)$ with a backward difference. (b) Estimate it with a forward difference. (c) Find the symmetric secant estimate and explain why it only estimates the local derivative.",
+    "stem": "A lab tracks a changing concentration $f(t)$ and records $f(1)=3$, $f(2)=8$, and $f(3)=14$. (a) Estimate the rate at $t=2$ from the preceding interval. (b) Estimate it from the following interval. (c) Find a symmetric estimate at $t=2$ and compare the two one-sided rates. (d) Explain why the symmetric estimate may differ from the instantaneous rate.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Computes (8-3)/(2-1)=5.",
+        "criterion": "Computes the preceding-interval rate as $(8-3)/(2-1)=5$.",
         "scoringNotes": {
           "acceptable": [
-            "The backward quotient is $(8-3)/(2-1)=5$; the output rises five units over the one-unit step."
+            "The concentration rises 5 units from time 1 to time 2, so the backward rate is 5 units per time unit."
           ],
           "unacceptable": [
-            "The calculation reverses the output subtraction and get $(3-8)/1=-5$."
+            "Computing $(3-8)/(2-1)$ gives a rate of $-5$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes the forward slope $(14-8)/(3-2)=6$.",
+        "criterion": "Computes the following-interval rate as $(14-8)/(3-2)=6$.",
         "scoringNotes": {
           "acceptable": [
-            "The forward secant rises $14-8=6$ over one input unit, giving slope 6."
+            "From time 2 to time 3 the concentration rises 6 units, giving a forward rate of 6."
           ],
           "unacceptable": [
-            "The calculation divides the final output 14 by the one-unit step and report 14."
+            "The forward rate is 14 units per time unit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and explains it is an estimate because finite secants use distinct inputs.",
+        "criterion": "Computes the symmetric estimate as $(14-3)/(3-1)=5.5$ and notes the forward rate exceeds the backward rate.",
         "scoringNotes": {
           "acceptable": [
-            "The outer-point quotient is $(14-3)/2=5.5$; it averages finite secants and so estimates, rather than fixes, the instantaneous slope."
+            "The central estimate is $11/2=5.5$, between rates 5 and 6, with a larger rate after time 2."
           ],
           "unacceptable": [
-            "The calculation adds the endpoint outputs, $14+3=17$, then divide by the two-unit span."
+            "The mean of the concentrations 3, 8, and 14 is the rate, $25/3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "Explains that finite secants over intervals do not determine the instantaneous rate at exactly $t=2$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Each secant uses a nonzero time interval, so its slope can differ from the rate at the instant."
+          ],
+          "unacceptable": [
+            "The symmetric secant gives the exact instantaneous rate."
           ]
         }
       }
@@ -453,23 +465,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.121",
-        "rationale": "Correct: Differentiate the position: $s'(t)=-1.2e^{-0.3t}+2t\\cos(t^2)$. At $t=0.6$, this is about $-0.999+1.120=0.121$."
+        "text": "$0.121$ m/s",
+        "rationale": "Correct: $s'(t)=-1.2e^{-0.3t}+2t\\cos(t^2)$. At $t=0.6$, the terms are about $-1.0023$ and $1.1231$, so the velocity is about $0.1208$, or $0.121$ m/s."
       },
       {
         "key": "B",
-        "text": "2.125",
-        "rationale": "Not quite: Reversing the sign of the exponential derivative gives $2.125$."
+        "text": "$2.125$ m/s",
+        "rationale": "Not quite: Reversing the sign of the exponential derivative gives $1.0023+1.1231=2.1254$ m/s."
       },
       {
         "key": "C",
-        "text": "1.123",
-        "rationale": "Not quite: Omitting the derivative of the exponential term leaves the sine-term rate $1.123$."
+        "text": "$1.123$ m/s",
+        "rationale": "Not quite: This includes the derivative of the sine term but omits the exponential contribution $-1.0023$."
       },
       {
         "key": "D",
-        "text": "-0.066",
-        "rationale": "Not quite: Omitting the $2x$ chain factor in the sine derivative gives $-0.066$."
+        "text": "$-0.066$ m/s",
+        "rationale": "Not quite: Omitting the chain factor $2t=1.2$ gives $-1.0023+\\cos(0.36)\\approx-0.0664$ m/s."
       }
     ],
     "answer": "A",
