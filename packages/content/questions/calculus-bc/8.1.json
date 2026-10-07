@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: The height $f(\\sqrt2)$ is one interior value, while the mean uses the full interval."
+        "rationale": "Not quite: Averaging the heights $f(0)=4$ and $f(2)=0$ gives $(4+0)/2=2$, which ignores the curvature of the profile between those points."
       }
     ],
     "answer": "B",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-8.1-q09",
     "topicId": "8.1",
     "kind": "frq",
-    "stem": "A pump flow rate is $q(t)=t^2+2$ liters per minute on $0\\le t\\le3$. (a) Find its average flow. (b) Find its total delivered volume. (c) Compare this volume with that delivered by a second pump running at 5 liters per minute for the same time.",
+    "stem": "A pump flow rate is $q(t)=t^2+2$ liters per minute on $0\\le t\\le3$. (a) Find its average flow. (b) Find its total delivered volume. (c) A second pump runs at a constant rate equal to the first pump's average flow for the same 3 minutes. Compare the volumes the two pumps deliver, and explain why the result follows from the meaning of average value.",
     "rubric": [
       {
         "points": 1,
@@ -287,13 +287,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds the second pump volume as 15 liters and concludes the volumes are equal.",
+        "criterion": "(c) Finds that the second pump delivers $5\\cdot3=15$ liters, the same volume as the first pump.",
         "scoringNotes": {
           "acceptable": [
             "At 5 L/min for 3 minutes, the second pump delivers 15 L, matching the variable pump."
           ],
           "unacceptable": [
             "The second pump delivers 5 liters because 5 is its flow rate."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that average rate times elapsed time equals the definite integral of the rate, so the volumes must match.",
+        "scoringNotes": {
+          "acceptable": [
+            "The average value is defined so that (average rate)(3 minutes) equals $\\int_0^3q\\,dt$; the first pump runs slower than 5 early and faster later, and these balance."
+          ],
+          "unacceptable": [
+            "The first pump delivers more because its rate reaches 11 L/min by the end."
           ]
         }
       }
@@ -314,9 +326,7 @@
           "acceptable": [
             "The average is $T_{avg}=\\frac14\\int_0^4(10+4t-t^2)\\,dt$."
           ],
-          "unacceptable": [
-            "The average is the final value $T(4)$."
-          ]
+          "unacceptable": ["The average is the final value $T(4)$."]
         }
       },
       {

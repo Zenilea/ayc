@@ -13,17 +13,17 @@
       {
         "key": "B",
         "text": "$8$",
-        "rationale": "Not quite: Omitting $-2t$ gives $\\int_0^2 3t^2dt=8$; the negative term contributes -4, so $A(2)=4$."
+        "rationale": "Not quite: Omitting $-2t$ gives $\\int_0^2 3t^2dt=8$; the negative term contributes $-4$, so $A(2)=4$."
       },
       {
         "key": "C",
-        "text": "$2$",
-        "rationale": "Not quite: Replacing $t^2$ by $t$ at the endpoint gives $3(2)-2(2)=2$, but the integral requires an antiderivative."
+        "text": "$12$",
+        "rationale": "Not quite: A sign error that integrates $-2t$ as $+t^2$ gives $[t^3+t^2]_0^2=8+4=12$; the antiderivative of $-2t$ is $-t^2$."
       },
       {
         "key": "D",
         "text": "$0$",
-        "rationale": "Not quite: The integral is $[t^3-t^2]_0^2=4$, so it does not cancel to zero."
+        "rationale": "Not quite: Integrating $-2t$ as $-2t^2$, without dividing by 2, gives $[t^3-2t^2]_0^2=8-8=0$; the correct antiderivative is $t^3-t^2$."
       }
     ],
     "answer": "A",
@@ -259,39 +259,53 @@
     "id": "calculus-bc-8.3-q09",
     "topicId": "8.3",
     "kind": "frq",
-    "stem": "A stream enters a pond at $12+3t$ liters per hour and leaves at 4 liters per hour, where $t$ is hours after noon. (a) What is the net flow rate? (b) What is the net water change from noon to 4 p.m.? (c) If the pond holds 100 liters at noon, how many liters does it hold at 4 p.m.?",
+    "stem": "Water enters a pond at a rate of $12-3t$ liters per hour and leaves at a constant 4 liters per hour, where $t$ is the number of hours after noon and $0\\le t\\le4$. The pond holds 100 liters at noon. (a) Write the net rate of change of the amount of water, and determine when the amount of water in the pond is greatest. Justify your answer. (b) Find the net change in the amount of water from noon to 4 p.m. (c) How many liters does the pond hold at 4 p.m.?",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) 1 point is earned for subtracting the outflow to write the net rate $(12+3t)-4=8+3t$.",
+        "criterion": "(a) 1 point is earned for subtracting the outflow to write the net rate $(12-3t)-4=8-3t$.",
         "scoringNotes": {
-          "acceptable": ["Net flow is $(12+3t)-4=8+3t$ L/h."],
+          "acceptable": [
+            "The net rate is inflow minus outflow, $(12-3t)-4=8-3t$ liters per hour."
+          ],
           "unacceptable": [
-            "Combining 12 and 3 as constants gives a stated net rate of 15 L/h."
+            "The net rate is inflow plus outflow, $(12-3t)+4=16-3t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) 1 point is earned for integrating the net rate from 0 to 4 to find a 56-liter change.",
+        "criterion": "(a) 1 point is earned for finding $t=8/3$ and justifying a maximum because the net rate changes from positive to negative there.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating from 0 to 4 hours gives $\\int_0^4(8+3t)dt=56$ liters."
+            "The net rate $8-3t$ is zero at $t=8/3$, positive before that and negative after, so the amount of water is greatest at $t=8/3$ hours."
           ],
           "unacceptable": [
-            "Integrating only $3t$ gives 24 L over the four-hour interval."
+            "Setting the inflow $12-3t$ equal to 0 gives $t=4$, so the pond holds the most water at 4 p.m."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for adding the net change to the initial amount to get 156 liters.",
+        "criterion": "(b) 1 point is earned for integrating the net rate from 0 to 4 to find a net change of 8 liters.",
         "scoringNotes": {
           "acceptable": [
-            "The amount at 4 p.m. is the starting amount plus the net change, $100+56=156$ liters."
+            "The net change is $\\int_0^4(8-3t)\\,dt=32-24=8$ liters."
           ],
           "unacceptable": [
-            "A student subtracts the net change from the starting amount and reports $100-56=44$ liters."
+            "Integrating only the inflow gives $\\int_0^4(12-3t)\\,dt=24$ liters as the net change."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) 1 point is earned for adding the net change to the initial amount to get 108 liters.",
+        "scoringNotes": {
+          "acceptable": [
+            "The amount at 4 p.m. is the starting amount plus the net change, $100+8=108$ liters."
+          ],
+          "unacceptable": [
+            "A student subtracts the net change from the starting amount and reports $100-8=92$ liters."
           ]
         }
       }
@@ -309,7 +323,9 @@
         "points": 1,
         "criterion": "(a) 1 point is earned for integrating the rate from 0 to 4 to find an 8 mg/L concentration change.",
         "scoringNotes": {
-          "acceptable": ["The rate integrates to $[6t-t^2]_0^4=8$ mg/L."],
+          "acceptable": [
+            "The rate integrates to $[6t-t^2]_0^4=8$ mg/L."
+          ],
           "unacceptable": [
             "Holding the ending rate of -2 mg/L per hour for four hours gives a change of -8 mg/L."
           ]
@@ -319,7 +335,9 @@
         "points": 1,
         "criterion": "(b) 1 point is earned for solving $6-2t=0$ to find the sign change at 3 hours.",
         "scoringNotes": {
-          "acceptable": ["Solving $6-2t=0$ gives $t=3$ hours."],
+          "acceptable": [
+            "Solving $6-2t=0$ gives $t=3$ hours."
+          ],
           "unacceptable": [
             "The rate changes sign at 3 hours, so concentration is lowest then."
           ]
@@ -363,9 +381,11 @@
         "points": 1,
         "criterion": "(a) Uses semicircle area $A(x)=\\pi d(x)^2/8$.",
         "scoringNotes": {
-          "acceptable": ["A semicircle is half a disk, so $A=\\pi d^2/8$."],
+          "acceptable": [
+            "A semicircle is half a disk, so $A=\\pi d^2/8$."
+          ],
           "unacceptable": [
-            "A full disk uses the complete circle formula, $A=\\pi d^2/4$."
+            "Treating each cross section as a full circle of diameter $d$ gives $A=\\pi d^2/4$."
           ]
         }
       },
@@ -385,7 +405,9 @@
         "points": 1,
         "criterion": "(b) Uses the integrand $e^{-2x^2}$.",
         "scoringNotes": {
-          "acceptable": ["Squaring the diameter $e^{-x^2}$ gives $e^{-2x^2}$."],
+          "acceptable": [
+            "Squaring the diameter $e^{-x^2}$ gives $e^{-2x^2}$."
+          ],
           "unacceptable": [
             "A student leaves the integrand as $e^{-x^2}$ without squaring."
           ]
@@ -435,7 +457,7 @@
             "Every cross-sectional area is four times as large, so the integrated volume is also four times as large."
           ],
           "unacceptable": [
-            "Doubling each diameter doubles volume only if area scaled linearly; semicircle area scales with the diameter squared."
+            "Each diameter is doubled, so the new volume is also doubled."
           ]
         }
       },
@@ -443,9 +465,11 @@
         "points": 1,
         "criterion": "(d) Reports the new volume as approximately 0.940 cubic units.",
         "scoringNotes": {
-          "acceptable": ["Four times 0.235 is 0.940 cubic units."],
+          "acceptable": [
+            "Four times 0.235 is 0.940 cubic units."
+          ],
           "unacceptable": [
-            "A student doubles the volume and reports 0.470 cubic units."
+            "A student multiplies 0.598 by 4 and omits the factor $\\pi/8$, reporting 2.392 cubic units."
           ]
         }
       }
