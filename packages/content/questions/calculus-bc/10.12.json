@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$0.300$",
-        "rationale": "Not quite: This omits the second-order distance factor; $M|x-a|^2/2!=1(0.3)^2/2=0.045$."
+        "rationale": "Not quite: For a degree-1 remainder, use the squared distance and divide by $2!$; $0.300$ is only $M|x-a|$."
       },
       {
         "key": "B",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$|R_2|\\le(3/8)(0.1)^2/2$.",
-        "rationale": "Not quite: The polynomial’s last retained degree is not the exponent used for the first omitted term in the error estimate."
+        "rationale": "Not quite: For a degree-2 polynomial the first omitted order is 3, so the bound uses displacement $0.1^3$ and factorial $3!$, not exponent 2 and $2!$."
       },
       {
         "key": "B",
@@ -510,23 +510,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.818",
-        "rationale": "Correct: For the sine polynomial, the absolute remainder first reaches 0.003 near x=0.818."
+        "text": "$0.818$",
+        "rationale": "Correct: Numerically solving $|\\sin x-(x-x^3/6)|=0.003$ gives the first positive crossing at $x\\approx0.818$."
       },
       {
         "key": "B",
-        "text": "0.748",
-        "rationale": "Not quite: At x=0.748, the sine remainder is about 0.00193, below the 0.003 target."
+        "text": "$0.591$",
+        "rationale": "Not quite: Solving $x^5/4!=0.003$ gives $x\\approx0.591$; the sine series first omitted term has denominator $5!$."
       },
       {
         "key": "C",
-        "text": "0.878",
-        "rationale": "Not quite: At x=0.878, the sine remainder is about 0.00427, past the first 0.003 crossing."
+        "text": "$0.815$",
+        "rationale": "Not quite: Setting only the first omitted term $x^5/5!$ equal to $0.003$ gives $x\\approx0.815$; the actual sine error includes later terms."
       },
       {
         "key": "D",
-        "text": "0.938",
-        "rationale": "Not quite: At x=0.938, the sine remainder is about 0.00593, past the first 0.003 crossing."
+        "text": "$1.167$",
+        "rationale": "Not quite: Using $x^5/6!$ for the first omitted sine term gives $x\\approx(0.003\\cdot720)^{1/5}=1.167$."
       }
     ],
     "answer": "A",
@@ -543,23 +543,23 @@
     "options": [
       {
         "key": "A",
-        "text": "1.128",
-        "rationale": "Not quite: At angle 1.128, the cosine remainder is about 0.00280, below the 0.004 target."
+        "text": "$0.538$",
+        "rationale": "Not quite: Using $x^6/6$ and omitting the factorial in the first omitted cosine term gives $x\\approx(0.004\\cdot6)^{1/6}=0.538$."
       },
       {
         "key": "B",
-        "text": "1.198",
-        "rationale": "Correct: The cosine polynomial error reaches 0.004 at approximately 1.198 radians."
+        "text": "$1.198$",
+        "rationale": "Correct: Numerically solving $|\\cos x-(1-x^2/2+x^4/24)|=0.004$ gives the first positive crossing at $x\\approx1.198$ radians."
       },
       {
         "key": "C",
-        "text": "1.258",
-        "rationale": "Not quite: At angle 1.258, the cosine remainder is about 0.00535, beyond the first crossing."
+        "text": "$0.626$",
+        "rationale": "Not quite: Using the retained fourth-degree term $x^4/4!$ as the error gives $x\\approx(0.004\\cdot24)^{1/4}=0.626$."
       },
       {
         "key": "D",
-        "text": "1.318",
-        "rationale": "Not quite: At angle 1.318, the cosine remainder is about 0.00706, beyond the first crossing."
+        "text": "$1.193$",
+        "rationale": "Not quite: Setting only the first omitted term $x^6/6!$ equal to $0.004$ gives $x\\approx1.193$; the actual cosine error includes later terms."
       }
     ],
     "answer": "B",
@@ -576,23 +576,23 @@
     "options": [
       {
         "key": "A",
-        "text": "0.806",
-        "rationale": "Not quite: At x=0.806, the exponential remainder is about 0.00326, below the 0.005 target."
+        "text": "$0.654$",
+        "rationale": "Not quite: Using $x^5/4!$ in place of the exponential remainder term $x^5/5!$ gives $x\\approx(0.005\\cdot24)^{1/5}=0.654$."
       },
       {
         "key": "B",
-        "text": "0.936",
-        "rationale": "Not quite: At x=0.936, the exponential remainder is about 0.00706, past the first crossing."
+        "text": "$0.903$",
+        "rationale": "Not quite: Setting only the first omitted term $x^5/5!$ equal to $0.005$ gives $x\\approx0.903$; the actual exponential error includes later positive terms."
       },
       {
         "key": "C",
-        "text": "0.876",
-        "rationale": "Correct: For the exponential polynomial, the remainder reaches 0.005 near x=0.876."
+        "text": "$0.876$",
+        "rationale": "Correct: Numerically solving $|e^x-(1+x+x^2/2+x^3/6+x^4/24)|=0.005$ gives the first positive crossing at $x\\approx0.876$."
       },
       {
         "key": "D",
-        "text": "0.996",
-        "rationale": "Not quite: At x=0.996, the exponential remainder is about 0.00974, past the first crossing."
+        "text": "$1.292$",
+        "rationale": "Not quite: Using $x^5/6!$ for the first omitted exponential term gives $x\\approx(0.005\\cdot720)^{1/5}=1.292$."
       }
     ],
     "answer": "C",

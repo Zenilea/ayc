@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n)\\to0$; diverges",
-        "rationale": "Not quite: The ratio to $1/n$ tends to 0, so that comparison does not establish divergence."
+        "text": "Comparing with $1/n$ gives ratio 0, so the series diverges.",
+        "rationale": "Not quite: A zero comparison ratio against the divergent harmonic series is inconclusive."
       },
       {
         "key": "B",
-        "text": "$\\deg(3n+1)>\\deg(n^3+2)$; diverges",
-        "rationale": "Not quite: The numerator has degree 1 and the denominator degree 3, so the terms are comparable to $3/n^2$."
+        "text": "The summands approach 0, so the series converges.",
+        "rationale": "Not quite: A zero term limit is necessary but does not prove convergence."
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n^2)\\to3$; converges",
-        "rationale": "Correct: The term ratio to $1/n^2$ is $n^2(3n+1)/(n^3+2)\\to3$, a positive finite limit; $\\sum1/n^2$ converges."
+        "text": "Limit comparison with $1/n^2$ gives ratio 3; the series converges.",
+        "rationale": "Correct: $\\frac{(3n+1)/(n^3+2)}{1/n^2}=\\frac{n^2(3n+1)}{n^3+2}\\to3$, and $\\sum1/n^2$ converges."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/n^2)\\to3$; diverges",
-        "rationale": "Not quite: A positive finite comparison limit transfers the comparison series behavior, and $\\sum 1/n^2$ converges."
+        "text": "Limit comparison with $1/n^2$ gives ratio 3; the series diverges.",
+        "rationale": "Not quite: A positive finite ratio transfers the convergence of $\\sum1/n^2$."
       }
     ],
     "answer": "C",
@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n^2)\\to\\infty$; converges",
-        "rationale": "Not quite: Its terms are asymptotic to $1/n$, not $1/n^2$."
+        "text": "Compared with $1/n^2$, the ratio grows without bound; this proves convergence.",
+        "rationale": "Not quite: A term larger than a convergent comparison series does not establish convergence."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n)\\to1$; converges",
-        "rationale": "Not quite: This limit matches the harmonic series, which diverges; the stated convergence conclusion reverses that result."
+        "text": "The terms have harmonic size, so their series converges.",
+        "rationale": "Not quite: Terms comparable to $1/n$ give the divergent harmonic behavior."
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n)\\to1$; diverges",
-        "rationale": "Correct: The ratio $[n/(n^2+7)]/(1/n)=n^2/(n^2+7)\\to1$; the harmonic series diverges."
+        "text": "Comparison with $1/n$ has limit 1, so the series diverges.",
+        "rationale": "Correct: $\\frac{n/(n^2+7)}{1/n}=\\frac{n^2}{n^2+7}\\to1$, and the harmonic series diverges."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/\\sqrt n)\\to0$; diverges",
-        "rationale": "Not quite: That larger divergent comparison is not the useful direct-comparison direction; limit comparison with $1/n$ is decisive."
+        "text": "The terms are below $1/\\sqrt n$, so their sum must diverge.",
+        "rationale": "Not quite: Being smaller than a divergent series does not establish divergence."
       }
     ],
     "answer": "C",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$a_n/(1/n^2)\\to2$; converges",
-        "rationale": "Correct: The ratio to $1/n^2$ is $n^2(2n^2+1)/(n^4+3)\\to2$, so both series share convergence behavior."
+        "text": "A positive finite ratio to $1/n^2$ gives convergence.",
+        "rationale": "Correct: $\\frac{(2n^2+1)/(n^4+3)}{1/n^2}\\to2$, and $\\sum1/n^2$ converges."
       },
       {
         "key": "B",
-        "text": "$a_n/(1/n)\\to0$; diverges",
-        "rationale": "Not quite: The leading powers give terms comparable to $2/n^2$, not $1/n$."
+        "text": "The denominator degree is twice the numerator degree, so this series diverges.",
+        "rationale": "Not quite: The terms are asymptotic to $2/n^2$, whose series converges."
       },
       {
         "key": "C",
-        "text": "$a_n/(1/n^2)\\to2$; diverges",
-        "rationale": "Not quite: A positive finite limit transfers the behavior of $\\sum1/n^2$, which converges."
+        "text": "The ratio to $1/n^2$ tends to 2, so this series diverges.",
+        "rationale": "Not quite: A positive finite limit transfers convergence from $\\sum1/n^2$."
       },
       {
         "key": "D",
-        "text": "$a_n/(1/n)\\to0$; converges",
-        "rationale": "Not quite: A zero limit against the divergent harmonic series is inconclusive; the useful comparison is with $1/n^2$."
+        "text": "The ratio to $1/n$ tends to 0; this alone settles convergence.",
+        "rationale": "Not quite: A zero limit against the harmonic series is inconclusive; comparison with $1/n^2$ is decisive."
       }
     ],
     "answer": "A",

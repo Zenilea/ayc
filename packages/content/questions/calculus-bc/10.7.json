@@ -231,8 +231,8 @@
     "options": [
       {
         "key": "A",
-        "text": "It converges conditionally by the alternating-series test.",
-        "rationale": "Correct: The magnitudes $n/(n^2+1)$ decrease to zero, while their absolute-value series behaves like the harmonic series."
+        "text": "It converges conditionally: the alternating-series test gives convergence, and the absolute-value series diverges.",
+        "rationale": "Correct: The magnitudes decrease to zero, so the alternating-series test gives convergence; since $n/(n^2+1)$ is comparable to $1/n$, the absolute-value series diverges."
       },
       {
         "key": "B",
@@ -299,13 +299,25 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Applies the alternating series test to conclude convergence.",
+        "criterion": "(c) Applies the alternating-series test to conclude that $S$ converges.",
         "scoringNotes": {
           "acceptable": [
-            "The signs alternate, magnitudes decrease, and their limit is zero; the alternating test applies."
+            "The signs alternate, the magnitudes decrease, and their limit is zero, so the alternating-series test proves convergence."
           ],
           "unacceptable": [
             "Alternating signs alone prove convergence."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Shows that the absolute-value series diverges and classifies $S$ as conditionally convergent.",
+        "scoringNotes": {
+          "acceptable": [
+            "The magnitudes behave like $1/n$, whose series diverges, so the convergence is conditional."
+          ],
+          "unacceptable": [
+            "The terms alternate, so the series converges absolutely."
           ]
         }
       }
