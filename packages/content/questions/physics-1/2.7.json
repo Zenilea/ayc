@@ -3,27 +3,27 @@
     "id": "physics-1-2.7-q01",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A force sensor records 30 N of kinetic friction on a 10 kg box sliding across a level floor. If the same surfaces are used and the box’s normal force is doubled, what friction force does the model predict?",
+    "stem": "In one trial, a block slides on a level surface pair and a sensor records 30 N of kinetic friction. In a second trial, the same pair is used while the normal force is doubled. What friction force does the kinetic-friction model predict in the second trial?",
     "options": [
       {
         "key": "A",
-        "text": "The force is 15 N because friction decreases when normal force increases.",
-        "rationale": "With the same surfaces, kinetic friction is proportional to normal force, so doubling the normal force does not halve friction."
+        "text": "The model predicts 15 N because friction varies inversely with normal force.",
+        "rationale": "The inverse relation would halve the force, but the kinetic-friction model is proportional to normal force for the same surfaces."
       },
       {
         "key": "B",
-        "text": "The force is 60 N because doubling normal force doubles kinetic friction.",
-        "rationale": "The measured coefficient is $30/100=0.30$; doubling normal force to 200 N predicts $0.30(200)=60$ N."
+        "text": "The model predicts 60 N because friction scales directly with normal force.",
+        "rationale": "The first trial has a 30 N friction force; doubling the normal force doubles the predicted friction to 60 N."
       },
       {
         "key": "C",
-        "text": "The force is 30 N because contact area sets friction, not normal force.",
-        "rationale": "The normal force changed while the surfaces stayed the same, so the friction model predicts a change."
+        "text": "The model predicts 30 N because friction depends on contact area alone.",
+        "rationale": "The model does not keep friction fixed when the normal force doubles; for the same pair, the friction force scales with normal force."
       },
       {
         "key": "D",
-        "text": "The force is 90 N because friction increases by the added normal force.",
-        "rationale": "The coefficient multiplies the new normal force; it is not added to the original friction force."
+        "text": "The model predicts 90 N because friction rises by the added normal force.",
+        "rationale": "The added normal force is not added directly to the friction reading; doubling the normal force doubles 30 N to 60 N."
       }
     ],
     "answer": "B",
@@ -223,22 +223,22 @@
     "id": "physics-1-2.7-q08",
     "topicId": "2.7",
     "kind": "mcq",
-    "stem": "A 20 kg crate slides east at 8.0 m/s on a level floor after the push is removed. The kinetic-friction coefficient is 0.40, and $g=10\\,\\text{m/s}^2$. How far does it slide before stopping?",
+    "stem": "After a 20 kg crate receives an eastward velocity of 8.0 m/s, the horizontal push is removed. It slides on level ground under kinetic friction with coefficient 0.40. Take $g=10\\,\\text{m/s}^2$. What distance does the crate travel before stopping?",
     "options": [
       {
         "key": "A",
         "text": "It slides 4.0 m because the stopping-distance denominator is doubled.",
-        "rationale": "Using $d=v^2/(4a)$ instead of $v^2/(2a)$ halves the correct 8.0 m stopping distance."
+        "rationale": "Using $d=v^2/(4a)$ instead of $d=v^2/(2a)$ makes the calculated stopping distance $64/16=4.0$ m."
       },
       {
         "key": "B",
         "text": "It slides 16 m because the deceleration is taken as 2.0 m/s².",
-        "rationale": "Using half the actual $4.0\\,\\text{m/s}^2$ deceleration doubles the predicted distance to 16 m."
+        "rationale": "Using $a=2.0\\,\\text{m/s}^2$ gives $d=8.0^2/[2(2.0)]=16$ m; the friction-based deceleration is 4.0 m/s²."
       },
       {
         "key": "C",
         "text": "It slides 2.0 m because the stopping time is used as distance.",
-        "rationale": "The stopping time is $8.0/4.0=2.0$ s; that value is not a distance in meters."
+        "rationale": "The stopping time is $8.0/4.0=2.0$ s, but substituting time for distance gives the wrong quantity and unit."
       },
       {
         "key": "D",
@@ -262,22 +262,22 @@
         "criterion": "(a) Normal force is $500\\,\\text{N}$ and maximum static friction is $0.60(500)=300\\,\\text{N}$.",
         "scoringNotes": {
           "acceptable": [
-            "The floor’s normal is $50(10)=500\\,\\text{N}$, so the static-friction ceiling is $0.60(500)=300\\,\\text{N}$."
+            "Gravity on the 50 kg crate supplies 500 N downward, making the static limit 300 N."
           ],
           "unacceptable": [
-            "$f_{s,max}=0.60(50)=30\\,\\text{N}$."
+            "Using the 50 kg mass directly gives a 30 N friction limit."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) States the crate does not move because 250 N < 300 N.",
+        "criterion": "(b) Predicts whether motion occurs in the 250 N trial.",
         "scoringNotes": {
           "acceptable": [
-            "A 250 N push is below the 300 N threshold, so static friction balances it and the crate stays still."
+            "The contact force can match the applied push while the floor reaction limit has not been reached."
           ],
           "unacceptable": [
-            "Any nonzero push starts the crate sliding."
+            "The floor offers no static friction whenever a small push is applied."
           ]
         }
       },
@@ -286,7 +286,7 @@
         "criterion": "(b) Friction is static and equal to 250 N.",
         "scoringNotes": {
           "acceptable": [
-            "At rest, static friction matches the 250 N push and points opposite it."
+            "At rest, friction matches the 250 N push in the opposite direction."
           ],
           "unacceptable": [
             "The crate experiences 300 N of static friction under the 250 N push."
@@ -298,10 +298,10 @@
         "criterion": "(c) Kinetic friction is $0.40(500)=200\\,\\text{N}$.",
         "scoringNotes": {
           "acceptable": [
-            "Once sliding, $f_k=0.40(500)=200\\,\\text{N}$."
+            "After sliding begins, kinetic friction has magnitude 200 N."
           ],
           "unacceptable": [
-            "$f_k=0.60(500)=300\\,\\text{N}$."
+            "The maximum static value is carried over as kinetic friction."
           ]
         }
       },
@@ -310,7 +310,7 @@
         "criterion": "(d) Explains that the 300 N value is a maximum; at rest, friction adjusts to 250 N to balance the applied push.",
         "scoringNotes": {
           "acceptable": [
-            "The 300 N value is only a limit; here static friction is 250 N to match the push."
+            "The 300 N value is a ceiling; this trial needs only 250 N."
           ],
           "unacceptable": [
             "Static friction is always at its 300 N maximum."
@@ -359,7 +359,7 @@
             "Downhill gravity is 30 N and friction is 20 N, leaving $10\\,\\text{N}$ downhill."
           ],
           "unacceptable": [
-            "$F_{net}=30-32=-2\\,\\text{N}$."
+            "The net force is $30-32=-2$ N down the incline."
           ]
         }
       },
@@ -406,10 +406,10 @@
         "criterion": "(a) Identifies normal force as the independent variable.",
         "scoringNotes": {
           "acceptable": [
-            "I vary the normal force by adding known masses."
+            "The setup varies the normal force by adding known masses."
           ],
           "unacceptable": [
-            "I vary the block’s surface material in this trial."
+            "The setup varies the block’s surface material in this trial."
           ]
         }
       },
@@ -418,10 +418,10 @@
         "criterion": "(a) Identifies kinetic friction force as the dependent measurement.",
         "scoringNotes": {
           "acceptable": [
-            "I measure the steady sliding friction with the force sensor."
+            "The sensor measures the steady sliding friction with the force sensor."
           ],
           "unacceptable": [
-            "I measure only the block’s mass as the response."
+            "The sensor measures only the block’s mass as the response."
           ]
         }
       },
@@ -430,10 +430,10 @@
         "criterion": "(b) Describes pulling the block so it moves at constant speed while measuring force.",
         "scoringNotes": {
           "acceptable": [
-            "I record the steady pull force while the block slides at constant speed."
+            "The sensor records the steady pulling force while the block slides at constant speed."
           ],
           "unacceptable": [
-            "I use the force peak when the block first breaks free."
+            "The peak reading at the instant the block starts moving is used instead."
           ]
         }
       },
@@ -442,10 +442,10 @@
         "criterion": "(b) Describes changing normal force with added masses.",
         "scoringNotes": {
           "acceptable": [
-            "I add known masses to change the normal force between trials."
+            "Added masses change the normal force between trials."
           ],
           "unacceptable": [
-            "I increase the pull force while keeping the normal force unknown."
+            "The applied pull changes while the normal force is left unknown."
           ]
         }
       },
@@ -454,10 +454,10 @@
         "criterion": "(b) Keeps the surface pair the same and repeats at four or more loads.",
         "scoringNotes": {
           "acceptable": [
-            "I use the same block face and table for at least four loads."
+            "The same block face slides over the same table in at least four load trials."
           ],
           "unacceptable": [
-            "I change the block face and table material on each run."
+            "The block face and table material change from one run to the next."
           ]
         }
       },
@@ -466,10 +466,10 @@
         "criterion": "(c) Describes a graph with normal force on the horizontal axis, kinetic friction on the vertical axis, and points near a straight line through the origin.",
         "scoringNotes": {
           "acceptable": [
-            "I plot $F_k$ vertically against $N$ horizontally and expect a line near the origin."
+            "Plot $F_k$ on the vertical axis and $N$ on the horizontal axis; the points should lie near a line through the origin."
           ],
           "unacceptable": [
-            "I plot friction against time and expect a curved line."
+            "Plot friction against time and look for a curved trend."
           ]
         }
       },
@@ -478,10 +478,10 @@
         "criterion": "(c) Estimates the slope as about $0.30$.",
         "scoringNotes": {
           "acceptable": [
-            "The fitted slope is about 0.30 newton of friction per newton of normal force."
+            "A best-fit slope near 0.30 N/N estimates the kinetic-friction coefficient."
           ],
           "unacceptable": [
-            "The slope is about 3.3 because I plot normal force over friction."
+            "A slope near 3.3 N/N comes from putting normal force over friction."
           ]
         }
       },
@@ -499,13 +499,25 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Names a control and a realistic source of measurement uncertainty.",
+        "criterion": "(d) Names the object-surface pair as a controlled variable.",
         "scoringNotes": {
           "acceptable": [
-            "I keep the surface pair fixed; sensor resolution can shift a force reading."
+            "The same block face and table surface are used in each trial."
           ],
           "unacceptable": [
-            "I change the surface each time and assume readings are exact."
+            "A different surface pair is used at every normal force."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Names sensor resolution as a source of measurement uncertainty.",
+        "scoringNotes": {
+          "acceptable": [
+            "The force sensor resolution can shift an individual friction measurement."
+          ],
+          "unacceptable": [
+            "The force readings are exact and have no uncertainty."
           ]
         }
       }
@@ -524,10 +536,10 @@
         "criterion": "(a) Identifies surface pair as the independent variable and kinetic friction force as the measured response.",
         "scoringNotes": {
           "acceptable": [
-            "I compare rubber-tile with wood-tile and measure the steady sliding force."
+            "The comparison is rubber-tile with wood-tile and measure the steady sliding force."
           ],
           "unacceptable": [
-            "I vary the normal force and measure the block’s mass."
+            "The trial varies the normal force and measure the block’s mass."
           ]
         }
       },
@@ -536,10 +548,10 @@
         "criterion": "(a) Describes holding normal force constant between surface-pair comparisons.",
         "scoringNotes": {
           "acceptable": [
-            "I use the same 4 N normal force for both surface pairs in one comparison."
+            "The setup uses the same 4 N normal force for both surface pairs in one comparison."
           ],
           "unacceptable": [
-            "I use different normal forces and attribute every change to material."
+            "The setup uses different normal forces and attribute every change to material."
           ]
         }
       },
@@ -548,10 +560,10 @@
         "criterion": "(a) Describes pulling each block at constant speed and recording the force sensor.",
         "scoringNotes": {
           "acceptable": [
-            "I record the force while each surface pair slides steadily."
+            "The measurement records the force while each surface pair slides steadily."
           ],
           "unacceptable": [
-            "I record only the peak force before either block begins sliding."
+            "The measurement records only the peak force before either block begins sliding."
           ]
         }
       },
@@ -584,10 +596,10 @@
         "criterion": "(c) Describes plotting friction force against normal force separately for each surface pair.",
         "scoringNotes": {
           "acceptable": [
-            "I graph $F_k$ versus $N$ and use separate lines for the two pairs."
+            "The graph shows $F_k$ versus $N$ and use separate lines for the two pairs."
           ],
           "unacceptable": [
-            "I put the surface names on both axes and do not plot force."
+            "The graph puts the surface names on both axes and do not plot force."
           ]
         }
       },
@@ -620,10 +632,10 @@
         "criterion": "(d) Names a control such as normal force or block face.",
         "scoringNotes": {
           "acceptable": [
-            "I keep the normal force and block face consistent between surface pairs."
+            "The setup keeps the normal force and block face consistent between surface pairs."
           ],
           "unacceptable": [
-            "I change both the load and the surface in every trial."
+            "The setup changes both the load and the surface in every trial."
           ]
         }
       },
