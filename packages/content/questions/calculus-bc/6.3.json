@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.3-q02",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A sensor records a rate on $[0,4]$ and partitions the interval into $n$ equal panels. A second logger reports $n=8$. What is the width of each panel, and which right-endpoint sample expression would be used?",
+    "stem": "A sensor records a rate on $[0,4]$. The interval is partitioned into $n=8$ equal panels. What is the width of each panel, and what is the $i$th right-endpoint sample point $t_i$?",
     "options": [
       {
         "key": "A",
-        "text": "$1/2$ and $t_i=i/2$",
-        "rationale": "Correct: Eight equal panels have width $4/8=1/2$, and the right endpoints are $0+i/2$."
+        "text": "$\\frac12$ and $t_i=\\frac{i}{2}$",
+        "rationale": "Correct: Eight equal panels have width $\\frac48=\\frac12$, and the right endpoints are $0+i\\cdot\\frac12$."
       },
       {
         "key": "B",
-        "text": "$1/2$ and $t_i=4i$",
-        "rationale": "Not quite: The width is $1/2$, but advancing by $4i$ places samples outside the interval."
+        "text": "$\\frac12$ and $t_i=\\frac{i-1}{2}$",
+        "rationale": "Not quite: The width is correct, but $\\frac{i-1}{2}$ is the left endpoint of the $i$th panel."
       },
       {
         "key": "C",
         "text": "$2$ and $t_i=2i$",
-        "rationale": "Not quite: These values correspond to two panels, not the eight specified."
+        "rationale": "Not quite: This inverts the ratio, using $\\frac84=2$ for the width, which puts samples beyond $t=4$."
       },
       {
         "key": "D",
-        "text": "$8$ and $t_i=8i$",
-        "rationale": "Not quite: This uses the panel count as the width and produces points outside $[0,4]$."
+        "text": "$\\frac12$ and $t_i=\\frac{i+1}{2}$",
+        "rationale": "Not quite: The width is correct, but $\\frac{i+1}{2}$ shifts every sample one panel to the right of the $i$th right endpoint."
       }
     ],
     "answer": "A",
@@ -67,31 +67,31 @@
     "id": "calculus-bc-6.3-q03",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A continuous rate $f$ is sampled on $[1,3]$ with increasingly fine partitions. If $S_n$ is the sum of each sampled rate times its panel width, which accumulated quantity is the limit of $S_n$ as the largest width approaches zero?",
+    "stem": "Which of the following is equal to $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sqrt{1+\\frac{4i}{n}}\\cdot\\frac4n$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\int_1^3 f(x)\\,dx$",
-        "rationale": "Correct: Refining the rate-sample rectangles gives the signed accumulated quantity over the stated interval."
+        "text": "$\\int_0^4\\sqrt{1+x}\\,dx$",
+        "rationale": "Correct: The width is $\\frac4n$ and the sample points are $x_i=\\frac{4i}{n}$, so the sums represent $\\int_0^4\\sqrt{1+x}\\,dx$."
       },
       {
         "key": "B",
-        "text": "$\\frac12\\int_1^3 f(x)\\,dx$",
-        "rationale": "Not quite: This halves the accumulated amount without a corresponding width or scaling in the sums."
+        "text": "$\\int_0^1\\sqrt{1+4x}\\,dx$",
+        "rationale": "Not quite: This rescales the sample points to $[0,1]$ but drops the factor of 4 from the width, so it is one fourth of the limit."
       },
       {
         "key": "C",
-        "text": "$f(3)-f(1)$",
-        "rationale": "Not quite: This compares endpoint rates; the sums accumulate rate across the whole interval."
+        "text": "$\\int_0^4\\sqrt{1+4x}\\,dx$",
+        "rationale": "Not quite: This treats $\\frac{4i}{n}$ as the variable $4x$ while keeping the interval $[0,4]$."
       },
       {
         "key": "D",
-        "text": "$f'(x)$",
-        "rationale": "Not quite: Differentiating gives a local rate of change of $f$, not the accumulated amount represented by the rectangles."
+        "text": "$\\int_0^4 4\\sqrt{1+x}\\,dx$",
+        "rationale": "Not quite: This counts the width $\\frac4n$ a second time as a constant factor in the integrand."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.3-q05",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A lab records three measurement errors, $-2$, $1$, and $3$. Which expression gives the sum of their squared errors?",
+    "stem": "Which of the following is the right-endpoint Riemann sum for $f(x)=x^2$ on $[0,2]$ using 4 equal subintervals?",
     "options": [
       {
         "key": "A",
-        "text": "$(-2+1+3)^2$",
-        "rationale": "Not quite: Squaring the sum combines the errors before squaring them."
+        "text": "$\\sum_{i=0}^{3}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Not quite: This samples at left endpoints $0,\\frac12,1,\\frac32$ instead of right endpoints."
       },
       {
         "key": "B",
-        "text": "$(-2)^2+1^2+3^2$",
-        "rationale": "Correct: Squaring each error gives $4+1+9=14$."
+        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac12$",
+        "rationale": "Correct: The width is $\\frac24=\\frac12$ and the right endpoints are $x_i=\\frac i2$ for $i=1,\\dots,4$."
       },
       {
         "key": "C",
-        "text": "$-2^2+1^2+3^2$",
-        "rationale": "Not quite: Without parentheses, the first term is $-(2^2)$, so the negative error is not squared as a whole."
+        "text": "$\\sum_{i=1}^{4}\\left(\\frac{i}{2}\\right)^2\\cdot\\frac14$",
+        "rationale": "Not quite: This uses $\\frac1n=\\frac14$ for the width instead of $\\frac{2-0}{4}=\\frac12$."
       },
       {
         "key": "D",
-        "text": "$(-2)^3+1^3+3^3$",
-        "rationale": "Not quite: Cubing preserves the negative sign and does not give the requested squared-error total."
+        "text": "$\\sum_{i=1}^{4}i^2\\cdot\\frac12$",
+        "rationale": "Not quite: This samples at $x=i$, which ignores the spacing of $\\frac12$ and reaches $x=4$, beyond the interval."
       }
     ],
     "answer": "B",
@@ -163,31 +163,31 @@
     "id": "calculus-bc-6.3-q06",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A function is sampled at equal intervals from $x=-1$ to $x=2$. If each subinterval has width $\\frac{3}{8}$, how many subintervals are there?",
+    "stem": "A right Riemann sum for a function $f$ on $[-1,2]$ uses $n$ equal subintervals. The sample point of the 3rd subinterval is $x_3=\\frac12$. How many subintervals does the sum use?",
     "options": [
       {
         "key": "A",
-        "text": "There are $8$ subintervals.",
-        "rationale": "Correct: The total length is $2-(-1)=3$, and $3/(3/8)=8$."
+        "text": "There are $6$ subintervals.",
+        "rationale": "Correct: The width is $\\frac3n$, so $x_3=-1+\\frac9n=\\frac12$, which gives $\\frac9n=\\frac32$ and $n=6$."
       },
       {
         "key": "B",
-        "text": "There are $\\frac{3}{8}$ subintervals.",
-        "rationale": "Not quite: This is the width of one subinterval, not the number of subintervals."
+        "text": "There are $4$ subintervals.",
+        "rationale": "Not quite: This uses the left endpoint $-1+\\frac{6}{n}=\\frac12$ of the 3rd subinterval instead of the right endpoint."
       },
       {
         "key": "C",
-        "text": "There are $24$ subintervals.",
-        "rationale": "Not quite: Dropping the numerator 3 from the width and using $1/8$ gives $3/(1/8)=24$ subintervals."
+        "text": "There are $12$ subintervals.",
+        "rationale": "Not quite: This leaves out the starting point $-1$ and uses the left endpoint, $\\frac6n=\\frac12$."
       },
       {
         "key": "D",
-        "text": "There are $\\frac{1}{8}$ subintervals.",
-        "rationale": "Not quite: Dividing the width by the full interval length gives $(3/8)/3=1/8$, which is not the number of subintervals."
+        "text": "There are $18$ subintervals.",
+        "rationale": "Not quite: This leaves out the starting point $-1$ and solves $\\frac9n=\\frac12$."
       }
     ],
     "answer": "A",
-    "difficulty": 2,
+    "difficulty": 3,
     "source": "generated",
     "calculator": "none"
   },
@@ -209,13 +209,13 @@
       },
       {
         "key": "C",
-        "text": "$0$",
-        "rationale": "Not quite: The integral is zero only if the signed forward accumulation is zero, but it is 12 here."
+        "text": "$-6$",
+        "rationale": "Not quite: This negates only the $2x$ term, $-9+3=-6$, but reversing bounds negates the whole integral."
       },
       {
         "key": "D",
-        "text": "$1/12$",
-        "rationale": "Not quite: Reversing the direction negates the accumulation rather than taking its reciprocal."
+        "text": "$6$",
+        "rationale": "Not quite: This negates only the constant term, $9-3=6$, but reversing bounds negates the whole integral."
       }
     ],
     "answer": "B",
@@ -263,13 +263,13 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies the interval $[1,3]$ and width $2/n$ represented by the sum.",
+        "criterion": "(a) Identifies the width $2/n$ and the sample points $x_i=1+2i/n$, so the sum covers the interval $[1,3]$.",
         "scoringNotes": {
           "acceptable": [
-            "The first sample is at $1+2/n$ and the final endpoint is 3, so the interval is $[1,3]$ with width $2/n$."
+            "The samples $1+2i/n$ start just past 1 and reach 3 when $i=n$, so the interval is $[1,3]$ with width $2/n$."
           ],
           "unacceptable": [
-            "The sum can be rewritten as $\\int_0^2(1+x)^2\\,dx=26/3$, so the represented integral is $\\int_1^3x^2\\,dx$."
+            "The width is $1/n$ and the interval is $[1,2]$."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Writes an equivalent integral, such as $\\int_1^3x^2\\,dx$ or $\\int_0^2(1+x)^2\\,dx$.",
         "scoringNotes": {
           "acceptable": [
-            "Using $x_i=1+2i/n$ gives $\\int_1^3x^2\\,dx$; the substitution $u=x-1$ also gives $\\int_0^2(1+u)^2\\,du$."
+            "With $x_i=1+2i/n$ the limit is $\\int_1^3x^2\\,dx$; shifting by $u=x-1$ gives the equivalent $\\int_0^2(1+u)^2\\,du$."
           ],
           "unacceptable": [
             "The limiting sum is $\\int_0^2x^2\\,dx=8/3$."
@@ -290,10 +290,10 @@
         "criterion": "(c) Evaluates [x³/3]₁³=26/3.",
         "scoringNotes": {
           "acceptable": [
-            "Evaluating either equivalent integral gives $[x^3/3]_1^3=26/3$."
+            "The antiderivative is $x^3/3$, and $\\frac{27}{3}-\\frac13=\\frac{26}{3}$."
           ],
           "unacceptable": [
-            "The definite integral evaluates to 9."
+            "Evaluating only at the upper limit gives $\\frac{27}{3}=9$."
           ]
         }
       }

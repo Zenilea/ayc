@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.7-q01",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "A particle has velocity $v(x)=3x^2$ for $0\\le x\\le2$. What is its displacement over that interval?",
+    "stem": "A particle moves along a line with velocity $v(t)=3t^2-4t$ meters per second for $0\\le t\\le2$. What is the displacement of the particle over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "$8$",
-        "rationale": "Correct: An antiderivative is $x^3$, so the displacement is $x^3|_0^2=8$."
+        "text": "$0$",
+        "rationale": "Correct: An antiderivative is $t^3-2t^2$, so the displacement is $(8-8)-0=0$ meters."
       },
       {
         "key": "B",
-        "text": "6",
-        "rationale": "Not quite: Treating the antiderivative as $3x$ gives $3(2)=6$; integrating $3x^2$ raises the power."
+        "text": "$4$",
+        "rationale": "Not quite: This uses the velocity at the end of the interval, $v(2)=12-8=4$, as the displacement."
       },
       {
         "key": "C",
-        "text": "$8/3$",
-        "rationale": "Not quite: This omits the coefficient 3 and evaluates $\\int_0^2x^2\\,dx=8/3$."
+        "text": "$8$",
+        "rationale": "Not quite: This integrates only $3t^2$, giving $t^3|_0^2=8$, and omits the $-4t$ term."
       },
       {
         "key": "D",
-        "text": "$12$",
-        "rationale": "Not quite: This uses endpoint velocity $v(2)=12$ as the displacement instead of integrating over the interval."
+        "text": "$-8$",
+        "rationale": "Not quite: This integrates only $-4t$, giving $-2t^2|_0^2=-8$, and omits the $3t^2$ term."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.7-q02",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "What total fluid amount results from integrating the rate $2x+1$ units per minute on $[1,3]$?",
+    "stem": "Fluid enters a tank at rate $2x+1$ units per minute, where $x$ is time in minutes. How many units of fluid enter the tank from $x=1$ to $x=3$?",
     "options": [
       {
         "key": "A",
@@ -67,31 +67,31 @@
     "id": "calculus-bc-6.7-q03",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "A rate $f(x)=2x+1$ describes a changing quantity, and $F'(x)=f(x)$. What accumulated change occurs from $x=1$ to $x=3$?",
+    "stem": "The rate of change of a quantity $Q$ is $Q'(x)=6x^2-2$, and $Q(1)=5$. What is $Q(3)$?",
     "options": [
       {
         "key": "A",
-        "text": "$-10$",
-        "rationale": "Not quite: This reverses the endpoint difference, giving $F(1)-F(3)$ instead of $F(3)-F(1)$."
+        "text": "$-43$",
+        "rationale": "Not quite: This subtracts the accumulated change from the initial value, $5-48$, as if the endpoints were reversed."
       },
       {
         "key": "B",
-        "text": "$10$",
-        "rationale": "Correct: An antiderivative is $F(x)=x^2+x$, so $F(3)-F(1)=12-2=10$."
+        "text": "$53$",
+        "rationale": "Correct: An antiderivative of $Q'$ is $2x^3-2x$, so $Q(3)=Q(1)+[2x^3-2x]_1^3=5+(48-0)=53$."
       },
       {
         "key": "C",
-        "text": "$4$",
-        "rationale": "Not quite: This is the endpoint rate difference $f(3)-f(1)=7-3$, not accumulated change."
+        "text": "$52$",
+        "rationale": "Not quite: This is the rate $Q'(3)=54-2=52$, not the value of the quantity."
       },
       {
         "key": "D",
-        "text": "$5$",
-        "rationale": "Not quite: This averages the endpoint rates $(3+7)/2$ rather than accumulating over the interval."
+        "text": "$48$",
+        "rationale": "Not quite: This is the accumulated change from $x=1$ to $x=3$ and omits the initial value $Q(1)=5$."
       }
     ],
     "answer": "B",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.7-q05",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "What value results from integrating current rate $I(t)=1/t$ amperes from $t=1$ hour to $t=e$ hours?",
+    "stem": "A circuit carries current $I(t)=1/t$ amperes, where $t$ is in hours, for $1\\le t\\le e$. What is the total charge that passes through the circuit during this interval, in ampere-hours?",
     "options": [
       {
         "key": "A",
-        "text": "$1$ coulomb",
-        "rationale": "Correct: $\\int_1^e1/t\\,dt=\\ln e-\\ln1=1$ coulomb."
+        "text": "$1$",
+        "rationale": "Correct: $\\int_1^e 1/t\\,dt=\\ln e-\\ln1=1$ ampere-hour."
       },
       {
         "key": "B",
-        "text": "$e-1$ coulombs",
+        "text": "$e-1$",
         "rationale": "Not quite: This integrates $1/t$ as if its antiderivative were $t$."
       },
       {
         "key": "C",
-        "text": "$\\ln(e-1)$ coulombs",
-        "rationale": "Not quite: The logarithm applies separately to the endpoints, not to their difference."
+        "text": "$\\ln(e-1)$",
+        "rationale": "Not quite: The logarithm applies separately to the endpoints, $\\ln e-\\ln1$, not to their difference."
       },
       {
         "key": "D",
-        "text": "$-1$ coulomb",
-        "rationale": "Not quite: The bounds increase from 1 to e, so the signed accumulation is positive."
+        "text": "$-1$",
+        "rationale": "Not quite: The bounds increase from 1 to $e$ and the current is positive, so the accumulation is positive."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.7-q06",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "A particle’s velocity is $v(x)=4-x$ on $0\\le x\\le2$. What is its displacement over that interval?",
+    "stem": "A particle moves along a line with velocity $v(t)=4-t$ meters per second for $0\\le t\\le2$, and its position at $t=0$ is $3$ meters. What is its position at $t=2$?",
     "options": [
       {
         "key": "A",
-        "text": "$6$",
-        "rationale": "Correct: Evaluating $4x-x^2/2$ at 2 and 0 gives $(8-2)-0=6$."
+        "text": "$9$ meters",
+        "rationale": "Correct: The displacement is $[4t-t^2/2]_0^2=8-2=6$, so the position is $3+6=9$ meters."
       },
       {
         "key": "B",
-        "text": "$4$",
-        "rationale": "Not quite: A single right-endpoint rectangle has area $2\\cdot2=4$; integrating the decreasing height across the interval gives 6."
+        "text": "$6$ meters",
+        "rationale": "Not quite: This is the displacement alone and omits the initial position of 3 meters."
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Not quite: 8 integrates only the constant term and omits the contribution from $-x.$"
+        "text": "$7$ meters",
+        "rationale": "Not quite: This adds 3 to a single right-endpoint rectangle, $2\\cdot v(2)=4$, rather than integrating the decreasing velocity."
       },
       {
         "key": "D",
-        "text": "$-2$",
-        "rationale": "Not quite: This is the integral of only the $-x$ term, $-\\int_0^2x\\,dx=-2$; the constant term contributes 8."
+        "text": "$1$ meter",
+        "rationale": "Not quite: This adds 3 to the integral of only the $-t$ term, $-2$, and omits the contribution $8$ from the constant 4."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "(a) Writes $\\lim_{n\\to\\infty}\\sum_{i=1}^n r(3i/n)(3/n)$.",
         "scoringNotes": {
           "acceptable": [
-            "Right endpoints are $3i/n$ and each panel has width $3/n$, giving the required sum."
+            "With $\\Delta x=3/n$ and right endpoints $x_i=3i/n$, the integral is $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\left(2(3i/n)^2-4(3i/n)+1\\right)(3/n)$."
           ],
           "unacceptable": [
-            "Using left endpoints gives the same limit but does not write the requested right-endpoint sum."
+            "The integral is $\\lim_{n\\to\\infty}\\sum_{i=1}^n r(i/n)(3/n)$, with sample points $i/n$."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Uses an antiderivative $F(x)=\\frac23x^3-2x^2+x$ and obtains $F(3)-F(0)=3$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives $F(3)=18-18+3=3$ and $F(0)=0$."
+            "An antiderivative is $\\frac23x^3-2x^2+x$, so $F(3)=18-18+3=3$ and $F(0)=0$, and the integral is 3."
           ],
           "unacceptable": [
-            "Using $-4x^2$ in the antiderivative produces an incorrect derivative."
+            "Using $\\frac23x^3-4x^2+x$ gives $F(3)=18-36+3=-15$."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Interprets 3 as a positive net change of three units over the interval.",
         "scoringNotes": {
           "acceptable": [
-            "The positive integral means the final quantity is three units above its starting amount."
+            "The positive integral means the quantity at $x=3$ is three units greater than at $x=0$; this is net change, since the rate is negative on part of the interval."
           ],
           "unacceptable": [
-            "The final quantity is three units below its starting amount."
+            "The quantity equals 3 units at $x=3$."
           ]
         }
       }
@@ -305,41 +305,53 @@
     "id": "calculus-bc-6.7-q10",
     "topicId": "6.7",
     "kind": "frq",
-    "stem": "A particle moves with velocity $v(t)=3t^2-6t$ for $0\\le t\\le4$. (a) Find its displacement. (b) Give an antiderivative of the velocity. (c) Explain what the signed result says about the particle’s final position relative to its initial position.",
+    "stem": "A particle moves along a line with velocity $v(t)=3t^2-6t$ for $0\\le t\\le4$. (a) Find its displacement. (b) Find the total distance it travels. (c) Explain what the displacement says about the particle’s final position relative to its initial position.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Evaluates displacement as $[t^3-3t^2]_0^4=64-48=16$.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint difference is $[t^3-3t^2]_0^4=16$, so the displacement is 16 units."
+            "An antiderivative is $t^3-3t^2$, so the displacement is $(64-48)-0=16$ units."
           ],
           "unacceptable": [
-            "The displacement from 0 to 4 is 15 units because the endpoint values are subtracted in reverse order."
+            "Integrating $-6t$ as $-6t^2$ gives $64-96=-32$ units."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Gives an antiderivative $t^3-3t^2+C$.",
+        "criterion": "(b) Finds that $v(t)=3t(t-2)$ changes sign at $t=2$ and splits the interval there.",
         "scoringNotes": {
           "acceptable": [
-            "$t^3-3t^2+C$ differentiates to $3t^2-6t$."
+            "Since $v(t)=3t(t-2)$, the velocity is negative on $(0,2)$ and positive on $(2,4)$, so the particle turns around at $t=2$."
           ],
           "unacceptable": [
-            "The expression $t^3-6t^2$ differentiates to $3t^2-12t$, not the stated velocity."
+            "Because the final position is positive, the particle never moves backward."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Interprets the positive signed displacement as a final position 16 units in the positive direction from the initial position.",
+        "points": 1,
+        "criterion": "(b) Computes total distance as $|{-4}|+20=24$ units.",
         "scoringNotes": {
           "acceptable": [
-            "The particle ends 16 units to the positive side of where it started; this net change does not give its full path length."
+            "The displacement is $-4$ on $[0,2]$ and $20$ on $[2,4]$, so the distance is $4+20=24$ units."
           ],
           "unacceptable": [
-            "The total distance traveled is 16 units."
+            "The distance is $-4+20=16$ units, found by adding the signed pieces."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Interprets the positive displacement as a final position 16 units in the positive direction from the initial position.",
+        "scoringNotes": {
+          "acceptable": [
+            "The particle ends 16 units on the positive side of where it started; the 16 does not tell how far it traveled along the way."
+          ],
+          "unacceptable": [
+            "The particle travels 16 units in total."
           ]
         }
       }

@@ -12,18 +12,18 @@
       },
       {
         "key": "B",
-        "text": "$(1/2)\\ln|x+1|+\\ln|x+3|+C$",
-        "rationale": "Not quite: Differentiating gives separate factors $1/(x+1)$ and $1/(x+3)$, which do not match the given denominator."
+        "text": "$\\frac12\\ln|x^2+x|+C$",
+        "rationale": "Not quite: The factor $\\frac12$ makes the derivative $\\frac{2x+1}{2(x^2+x)}$, half of the given expression."
       },
       {
         "key": "C",
-        "text": "$\\ln|(x+1)/(x+3)|+C$",
-        "rationale": "Not quite: The log quotient introduces factors $x+1$ and $x+3$, neither of which appears in the given denominator."
+        "text": "$\\ln|x|-\\ln|x+1|+C$",
+        "rationale": "Not quite: This differentiates to $\\frac1x-\\frac1{x+1}=\\frac1{x^2+x}$; subtracting the logarithms drops the numerator $2x+1$."
       },
       {
         "key": "D",
-        "text": "$(1/2)\\ln|(x+1)/(x+3)|+C$",
-        "rationale": "Not quite: This differentiates to $1/(x^2+x)$ and omits the numerator derivative $2x+1$."
+        "text": "$\\ln|2x+1|+C$",
+        "rationale": "Not quite: This differentiates to $\\frac{2}{2x+1}$, treating the numerator as the inside function and ignoring the denominator."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "(a) Finds $A=3/2$ and $B=1/2$ in $A/(x+1)+B/(x+3)$.",
         "scoringNotes": {
           "acceptable": [
-            "Matching coefficients in $A(x+5)+B(x+2)=x+7$ gives $A=5/3$ and $B=-2/3$."
+            "Matching $A(x+3)+B(x+1)=2x+5$ at $x=-1$ and $x=-3$ gives $A=3/2$ and $B=1/2$."
           ],
           "unacceptable": [
-            "The decomposition uses coefficients $A=3/2$ and $B=1/2$."
+            "$A=2$ and $B=5$, reading the numerator coefficients as the constants."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Integrates the two terms to obtain $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the terms $5/[3(x+2)]$ and $-2/[3(x+5)]$ produces the two logarithms."
+            "Integrating $\\frac{3}{2(x+1)}$ and $\\frac{1}{2(x+3)}$ gives $(3/2)\\ln|x+1|+(1/2)\\ln|x+3|+C$."
           ],
           "unacceptable": [
             "An antiderivative is $(3/2)\\ln|x+1|+(3/2)\\ln|x+3|+C$."
@@ -293,7 +293,7 @@
             "The denominator vanishes when $x=-1$ or $x=-3$, so those inputs are excluded."
           ],
           "unacceptable": [
-            "The factors $x+2$ and $x+5$ exclude $x=-2$ and $x=-5$ from the domain."
+            "Excludes $x=1$ and $x=3$, the values that make $x-1$ and $x-3$ zero."
           ]
         }
       }
@@ -314,9 +314,7 @@
           "acceptable": [
             "Combining $A/x+B/(x+2)$ over a common denominator gives $A=4$ and $B=-3$."
           ],
-          "unacceptable": [
-            "The decomposition is $G(x)=4/x+3/(x+2)$."
-          ]
+          "unacceptable": ["The decomposition is $G(x)=4/x+3/(x+2)$."]
         }
       },
       {
@@ -326,9 +324,7 @@
           "acceptable": [
             "$\\ln\\left|x^4/(x+2)^3\\right|+C$ has derivative $4/x-3/(x+2)$."
           ],
-          "unacceptable": [
-            "An antiderivative is $\\ln|x^4(x+2)^3|+C$."
-          ]
+          "unacceptable": ["An antiderivative is $\\ln|x^4(x+2)^3|+C$."]
         }
       },
       {

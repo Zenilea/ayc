@@ -71,18 +71,18 @@
     "options": [
       {
         "key": "A",
-        "text": "$4$",
-        "rationale": "Not quite: This omits the square root and uses $1+2^3$ as the value."
+        "text": "$9$",
+        "rationale": "Not quite: This uses the radicand $1+2^3=9$ without taking its square root."
       },
       {
         "key": "B",
-        "text": "$12$",
-        "rationale": "Not quite: This uses the radicand $1+2^3$ without taking its square root."
+        "text": "$2$",
+        "rationale": "Not quite: This differentiates the integrand, $\\frac{3t^2}{2\\sqrt{1+t^3}}$ at $t=2$, instead of applying the Fundamental Theorem."
       },
       {
         "key": "C",
         "text": "$3$",
-        "rationale": "Correct: The integrand at the upper endpoint is $\\sqrt{1+2^3}=3$."
+        "rationale": "Correct: $F'(x)=\\sqrt{1+x^3}$, so $F'(2)=\\sqrt{1+2^3}=3$."
       },
       {
         "key": "D",
@@ -205,12 +205,12 @@
       {
         "key": "B",
         "text": "$e^x+xe^x$",
-        "rationale": "Not quite: This differentiates the integrand rather than the accumulation."
+        "rationale": "Not quite: This differentiates the integrand $te^t$ with the product rule instead of evaluating it at $x$."
       },
       {
         "key": "C",
-        "text": "$e^x(x+1)$",
-        "rationale": "Not quite: This comes from adding the integration-by-parts terms; differentiating gives $e^x(x+2)$, not $xe^x$."
+        "text": "$xe^x-e^x$",
+        "rationale": "Not quite: This is an antiderivative of $te^t$ found by parts, so it is $g$ up to a constant rather than $g'$."
       },
       {
         "key": "D",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.4-q09",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "A function $G$ is defined by $G(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $G'(x)$. (b) Determine where $G$ increases and decreases. (c) Evaluate $G$ at both endpoints and any interior critical point. (d) Identify its absolute extrema.",
+    "stem": "A function $G$ is defined by $G(x)=\\int_1^x(t^2-4t)\\,dt$ on $[0,5]$. (a) Find $G'(x)$. (b) Determine where $G$ increases and decreases. (c) Find the value of $G$ at its interior critical point. (d) Find the values of $G$ at both endpoints and identify the absolute extrema.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Uses the Fundamental Theorem to find $G'(x)=x^2-4x=x(x-4)$.",
         "scoringNotes": {
           "acceptable": [
-            "Applying the Fundamental Theorem gives $G'(x)=x^2-4x=x(x-4)$."
+            "The upper limit is $x$ and the lower limit is constant, so $G'$ is the integrand at $x$, namely $x^2-4x$."
           ],
           "unacceptable": [
             "Differentiating the integrand gives $G'(x)=2x-4$."
@@ -275,10 +275,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) States G decreases on (0,4) and increases on (4,5).",
+        "criterion": "(b) States $G$ decreases on $(0,4)$ and increases on $(4,5)$.",
         "scoringNotes": {
           "acceptable": [
-            "$x(x-4)$ is negative between 0 and 4, then positive from 4 to 5; $G$ falls and then rises."
+            "$x(x-4)$ is negative between 0 and 4 and positive from 4 to 5, so $G$ falls and then rises."
           ],
           "unacceptable": [
             "$G$ increases on $(0,4)$."
@@ -287,25 +287,37 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates $G$ at the endpoints and interior critical point: $G(0)=5/3$, $G(4)=-9$, and $G(5)=-20/3$.",
+        "criterion": "(c) Evaluates $G(4)=-9$ at the critical point $x=4$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution gives the three candidate values $5/3,-9,-20/3$."
+            "Substituting the critical point $x=4$ into the accumulation function gives $G(4)=\\frac{64}{3}-32+\\frac53=-9$."
           ],
           "unacceptable": [
-            "Using only the endpoints gives $G(0)=5/3$ and $G(5)=-20/3$."
+            "Putting $x=4$ into the integrand instead gives the value $16-16=0$ for $G(4)$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies the absolute maximum $5/3$ at $x=0$ and minimum $-9$ at $x=4$.",
+        "criterion": "(d) Evaluates the endpoints $G(0)=5/3$ and $G(5)=-20/3$.",
         "scoringNotes": {
           "acceptable": [
-            "Among those candidate values, $5/3$ is largest and $-9$ is smallest."
+            "Evaluating at the left endpoint gives $G(0)=-\\int_0^1(t^2-4t)\\,dt=\\frac53$, and at the right endpoint $G(5)=-\\frac{20}{3}$."
           ],
           "unacceptable": [
-            "The endpoint value $-20/3$ is the absolute minimum."
+            "The value at 0 is $-\\frac53$ because the integral runs backward from 1 to 0, and the value at 5 is $-\\frac{20}{3}$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies the absolute maximum $5/3$ at $x=0$ and absolute minimum $-9$ at $x=4$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Comparing $\\frac53$, $-9$ and $-\\frac{20}{3}$, the largest is $\\frac53$ at $x=0$ and the smallest is $-9$ at $x=4$."
+          ],
+          "unacceptable": [
+            "The endpoint value $-\\frac{20}{3}$ is the absolute minimum."
           ]
         }
       }
@@ -317,43 +329,55 @@
     "id": "calculus-bc-6.4-q10",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "Let $F(x)=\\int_x^{2x}(t^2+1)\\,dt$ for $x>0$. (a) Apply the rule for integrals with two variable endpoints. (b) Simplify the derivative. (c) Determine the intervals of increase and decrease and identify any critical points.",
+    "stem": "Let $F(x)=\\int_x^{2x}(t^2+1)\\,dt$ for $x>0$. (a) Write $F'(x)$ in terms of the integrand and the two limits of integration. (b) Simplify $F'(x)$. (c) On what intervals is $F$ increasing or decreasing, and where are its critical points?",
     "rubric": [
       {
+        "points": 1,
         "criterion": "(a) Uses $F'(x)=2[(2x)^2+1]-(x^2+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The upper endpoint contributes $2((2x)^2+1)$ by the chain rule, while the lower endpoint contributes $-(x^2+1)$."
+            "With $f(t)=t^2+1$, the upper limit $2x$ gives $f(2x)\\cdot2$ by the chain rule and the lower limit $x$ gives $-f(x)$."
           ],
           "unacceptable": [
-            "The derivative is $F'(x)=2((2x)^2+1)$."
+            "The chain rule is skipped for the upper limit, so the derivative is $F'(x)=(2x)^2+1-(x^2+1)$."
           ]
-        },
-        "points": 1
+        }
       },
       {
+        "points": 1,
         "criterion": "(b) Simplifies to $7x^2+1$.",
         "scoringNotes": {
           "acceptable": [
-            "Expansion and subtraction give $8x^2+2-x^2-1=7x^2+1$."
+            "$2(4x^2+1)=8x^2+2$, and subtracting $x^2+1$ leaves $7x^2+1$."
           ],
           "unacceptable": [
-            "After simplifying the derivative expression, $F'(x)=7x^2+2$."
+            "Subtracting the two endpoint terms and simplifying leaves the constant as 2, so $F'(x)=7x^2+2$."
           ]
-        },
-        "points": 1
+        }
       },
       {
-        "criterion": "(c) Concludes $F'(x)>0$ for $x>0$, so $F$ is increasing and has no critical points.",
+        "points": 1,
+        "criterion": "(c) Concludes $F'(x)>0$ for $x>0$, so $F$ is increasing on $(0,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
-            "For every $x>0$, $7x^2+1$ is positive, so $F$ increases throughout its domain."
+            "$7x^2+1$ is at least 1 for every $x>0$, so $F$ is increasing on its whole domain."
           ],
           "unacceptable": [
             "The function decreases for $x>0$ because its lower endpoint moves with $x$."
           ]
-        },
-        "points": 2
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Concludes $F$ has no critical points since $F'(x)=0$ has no solution for $x>0$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Setting $7x^2+1=0$ gives $x^2=-\\frac17$, which has no real solution, so there is no critical point."
+          ],
+          "unacceptable": [
+            "The only critical point is at $x=0$, where $7x^2+1$ is smallest."
+          ]
+        }
       }
     ],
     "difficulty": 3,
@@ -370,10 +394,10 @@
         "criterion": "(a) Uses the sign of $f'$ to give increase on $(-3,-1)$ and $(2,5)$ and decrease on $(-1,2)$.",
         "scoringNotes": {
           "acceptable": [
-            "$f$ rises on the intervals where the described slope $f'$ is positive, namely from $-3$ to $-1$ and from $2$ to $5$. It falls between those zeros."
+            "The graph of $f'$ is above the axis from $-3$ to $-1$ and from 2 to 5, so $f$ rises there. It is below the axis on $(-1,2)$, so $f$ falls."
           ],
           "unacceptable": [
-            "The function increases throughout $(-3,5)$."
+            "$f$ is decreasing on $(-3,-1)$ because $f'$ is decreasing there."
           ]
         }
       },
@@ -382,10 +406,10 @@
         "criterion": "(b) Identifies a local maximum at $x=-1$ and local minimum at $x=2$.",
         "scoringNotes": {
           "acceptable": [
-            "$f'$ switches from positive to negative at $x=-1$ and from negative to positive at $x=2$, so the first point is a local maximum and the second a local minimum."
+            "$f'$ changes from positive to negative at $x=-1$ and from negative to positive at $x=2$, giving a local maximum and then a local minimum."
           ],
           "unacceptable": [
-            "At $x=-1$ the derivative changes from negative to positive, so that point is a local minimum."
+            "$f$ has a local minimum at $x=0$ because $f'$ reaches its smallest value there."
           ]
         }
       },
@@ -394,7 +418,7 @@
         "criterion": "(c) States concave down on $(-3,0)$ and concave up on $(0,5)$.",
         "scoringNotes": {
           "acceptable": [
-            "The slope $f'$ decreases until $x=0$ and increases afterward, so the graph of $f$ bends downward before 0 and upward after 0."
+            "$f'$ is falling until $x=0$ and rising afterward, so the graph of $f$ bends down on $(-3,0)$ and up on $(0,5)$."
           ],
           "unacceptable": [
             "The graph is concave up on $(-3,0)$ because its derivative is decreasing there."
@@ -406,10 +430,10 @@
         "criterion": "(d) States that $f'$ is continuous on $[2,5]$ because $f$ is smooth.",
         "scoringNotes": {
           "acceptable": [
-            "Since $f$ is smooth, $f'$ is continuous on $[2,5]$."
+            "$f$ is smooth, so $f'$ is continuous on $[2,5]$, which the Intermediate Value Theorem requires."
           ],
           "unacceptable": [
-            "The derivative is discontinuous between 2 and 5."
+            "The Intermediate Value Theorem needs no continuity condition, only the endpoint values."
           ]
         }
       },
@@ -418,10 +442,10 @@
         "criterion": "(d) Gives the endpoint values $f'(2)=0$ and $f'(5)=2$, which straddle 1.",
         "scoringNotes": {
           "acceptable": [
-            "The endpoint values are $f'(2)=0$ and $f'(5)=2$, so 1 lies between them."
+            "$f'(2)=0$ and $f'(5)=2$, and 1 lies between 0 and 2."
           ],
           "unacceptable": [
-            "Both endpoint values of $f'$ are below 1."
+            "$f'(-1)=0$ and $f'(5)=2$, so 1 is between them."
           ]
         }
       },
@@ -430,10 +454,10 @@
         "criterion": "(d) Applies the Intermediate Value Theorem to conclude that $f'(c)=1$ for some $c\\in(2,5)$.",
         "scoringNotes": {
           "acceptable": [
-            "The Intermediate Value Theorem gives a $c\\in(2,5)$ with $f'(c)=1$."
+            "$f'$ is continuous on $[2,5]$ and 1 lies between $f'(2)=0$ and $f'(5)=2$, so the Intermediate Value Theorem gives $c\\in(2,5)$ with $f'(c)=1$."
           ],
           "unacceptable": [
-            "The endpoint values do not straddle 1, so the theorem gives no such input."
+            "By the Mean Value Theorem, $f'(c)=1$ for some $c\\in(2,5)$."
           ]
         }
       }

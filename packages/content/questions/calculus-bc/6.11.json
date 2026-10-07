@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.11-q02",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What exact endpoint expression results from integration by parts for $\\int_0^1x\\cos x\\,dx$?",
+    "stem": "A student applies integration by parts with $u=x$ to $\\int_0^1x\\cos x\\,dx$. What is the exact result?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$\\sin(1)$",
-        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin(1)$ and drops the remaining integral and lower endpoint."
+        "rationale": "Not quite: Keeping only the boundary product $x\\sin x$ at the upper endpoint gives $\\sin1$ and drops the remaining integral $-\\int_0^1\\sin x\\,dx$."
       },
       {
         "key": "C",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$\\sin(1)+\\cos(1)$",
-        "rationale": "Not quite: Keeping only the upper-bound value gives $\\sin1+\\cos1$; subtracting the lower value 1 makes the integral $\\sin1+\\cos1-1$."
+        "rationale": "Not quite: Evaluating $x\\sin x+\\cos x$ only at the upper limit gives $\\sin1+\\cos1$; subtracting its value $1$ at $x=0$ gives $\\sin1+\\cos1-1$."
       }
     ],
     "answer": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.11-q06",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What number results from evaluating the integration-by-parts expression for $\\int_0^1te^{-t}\\,dt$ at 0 and 1?",
+    "stem": "Integration by parts with $u=t$ is applied to $\\int_0^1te^{-t}\\,dt$. What is the exact result?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.11-q08",
     "topicId": "6.11",
     "kind": "mcq",
-    "stem": "What rational value does $\\int_0^1x\\ln(1+x)\\,dx$ equal after the logarithmic terms cancel?",
+    "stem": "With $u=\\ln(1+x)$ and $dv=x\\,dx$, which value results for $\\int_0^1x\\ln(1+x)\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$\\ln2-1/2$",
-        "rationale": "Not quite: $\\ln2-1/2$ is the residual integral $\\int_0^1x^2/(1+x)\\,dx$; parts also includes a boundary term and a factor $-1/2$."
+        "rationale": "Not quite: $\\ln2-1/2$ is the residual integral $\\int_0^1x^2/(1+x)\\,dx$; parts also requires the boundary term $\\frac12\\ln2$ and the factor $-\\frac12$ on that integral."
       },
       {
         "key": "C",
         "text": "$\\ln2-\\frac14$",
-        "rationale": "Not quite: This adds the residual integral contribution instead of subtracting half of it."
+        "rationale": "Not quite: This adds the residual integral, $\\frac12\\ln2+\\frac12(\\ln2-\\frac12)=\\ln2-\\frac14$, instead of subtracting half of it."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-6.11-q09",
     "topicId": "6.11",
     "kind": "frq",
-    "stem": "For $J=\\int_0^2te^t\\,dt$, (a) choose $u$ and $dv$ for integration by parts, (b) evaluate $J$, and (c) explain how the endpoint values determine the result.",
+    "stem": "For $J=\\int_0^2te^t\\,dt$, (a) choose $u$ and $dv$ for integration by parts, (b) evaluate $J$, and (c) use the integrand to explain why $J>2$.",
     "rubric": [
       {
         "points": 1,
@@ -269,31 +269,43 @@
             "This choice makes $du=dt$ and $v=e^t$, leaving a simpler integral."
           ],
           "unacceptable": [
-            "Choose $u=e^t$ and $dv=t\\,dt$."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Evaluates $J=[(t-1)e^t]_0^2=e^2+1$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The parts calculation gives $[(t-1)e^t]_0^2=e^2+1$."
-          ],
-          "unacceptable": [
-            "The integral evaluates to $J=e^2-1$."
+            "Takes $u=e^t$ and $dv=t\\,dt$, so $v=t^2/2$ and the new integral contains $t^2e^t$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates the boundary expression at 2 and 0 to obtain $J=e^2+1$.",
+        "criterion": "(b) Writes $J=[te^t]_0^2-\\int_0^2e^t\\,dt$.",
         "scoringNotes": {
           "acceptable": [
-            "At 2 the expression is $e^2$ and at 0 it is $-1$, so their difference is $e^2+1$."
+            "Parts gives $J=2e^2-\\int_0^2e^t\\,dt$, with the boundary term evaluated at 2 and 0."
           ],
           "unacceptable": [
-            "$J=e^2-1$, so it is 1 less than $e^2$."
+            "$J=[te^t]_0^2=2e^2$, dropping the remaining integral."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Evaluates $J=[(t-1)e^t]_0^2=e^2+1$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Subtracting the antiderivative values gives $2e^2-(e^2-1)=e^2+1$ for the integral."
+          ],
+          "unacceptable": [
+            "$J=e^2-1$, from $2e^2-e^2-1$ with a sign error at $t=0$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that $te^t>t$ for $t>0$, so $J>\\int_0^2t\\,dt=2$, consistent with $J=e^2+1\\approx8.39$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $e^t>1$ for $t>0$, $te^t>t$, and the integral of $t$ over $[0,2]$ is 2, so $J$ must exceed 2."
+          ],
+          "unacceptable": [
+            "$J=e^2+1$ is positive, so the answer is reasonable."
           ]
         }
       }
@@ -315,7 +327,7 @@
             "Taking $u=x$ and $dv=\\cos x\\,dx$ gives $v=\\sin x$ and $K=[x\\sin x]_0^\\pi-\\int_0^\\pi\\sin x\\,dx$."
           ],
           "unacceptable": [
-            "The antiderivative $-\\sin x$ differentiates to $-\\cos x$, not the integrand $x\\cos x$."
+            "Takes $u=\\cos x$ and $dv=x\\,dx$, so $v=x^2/2$ and the new integral is harder."
           ]
         }
       },
@@ -326,9 +338,7 @@
           "acceptable": [
             "The endpoint calculation is $[x\\sin x+\\cos x]_0^\\pi=-1-1=-2$."
           ],
-          "unacceptable": [
-            "The definite integral has value $K=-1$."
-          ]
+          "unacceptable": ["The definite integral has value $K=-1$."]
         }
       },
       {
@@ -339,7 +349,7 @@
             "Cosine is positive only on the first part of the interval, where x is small; its negative values are multiplied by larger x, so the negative contribution is greater in magnitude."
           ],
           "unacceptable": [
-            "The negative integral value describes signed accumulation, not the direction of a particle in this problem."
+            "The integral is negative because $\\cos x$ is negative on the whole interval from 0 to $\\pi$."
           ]
         }
       }

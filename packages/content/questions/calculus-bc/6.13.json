@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: This treats the singular endpoint as if the integral were a rectangle of width 1 and height 1/2; the integrand is not constant on the interval."
+        "rationale": "Not quite: This takes the exponent $1/2$ as the value instead of evaluating the antiderivative $2\\sqrt{x}$ at the endpoints."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.13-q03",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "A model accumulates exposure at positive rate $1/x$ from time 1 onward. Which statement describes total exposure as the monitoring period $b$ increases without bound?",
+    "stem": "A model accumulates exposure at positive rate $1/x$ from time 1 onward. Which statement describes total exposure as the monitoring period $b$ becomes arbitrarily long?",
     "options": [
       {
         "key": "A",
-        "text": "It increases without bound, since its accumulated amount is $\\ln b$.",
-        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which increases without bound."
+        "text": "It increases indefinitely, because $\\int_1^b1/x\\,dx=\\ln b$.",
+        "rationale": "Correct: Evaluating $\\int_1^b1/x\\,dx$ gives $\\ln b$, which grows indefinitely."
       },
       {
         "key": "B",
-        "text": "It approaches a finite positive value, since the rate approaches zero.",
+        "text": "It approaches a finite value, because the rate $1/x$ approaches zero.",
         "rationale": "Not quite: A rate approaching zero does not ensure finite accumulated exposure; here $\\ln b$ is unbounded."
       },
       {
         "key": "C",
-        "text": "It approaches zero, since each later contribution is smaller.",
-        "rationale": "Not quite: The contributions shrink, but the total retains all earlier contributions and grows as $\\ln b$."
+        "text": "It increases linearly with $b$, because the rate stays positive.",
+        "rationale": "Not quite: Linear growth would need a constant rate; the accumulated exposure $\\ln b$ grows far more slowly than $b$."
       },
       {
         "key": "D",
-        "text": "It decreases without bound, since the exposure rate is positive.",
-        "rationale": "Not quite: A positive rate makes accumulated exposure increase, not decrease."
+        "text": "It stays below $1$, because the rate is at most $1$ when $x\\ge1$.",
+        "rationale": "Not quite: A bound on the rate does not bound the total; $\\ln b$ exceeds $1$ once $b>e$."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.13-q06",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "A nonnegative density is $1/x^2$ on $[-1,0)$. What happens to the accumulated amount as the upper endpoint approaches 0 from below?",
+    "stem": "A sensor's sensitivity at position $x$ in $[-1,0)$ is $1/x^2$. What happens to $\\int_{-1}^{a}\\frac{1}{x^2}\\,dx$ as $a\\to0^-$?",
     "options": [
       {
         "key": "A",
-        "text": "Converges to $1$.",
-        "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but the antiderivative grows without bound as $x\\to0^-$."
+        "text": "It converges to $1$, the value of $-1/x$ at $x=-1$.",
+        "rationale": "Not quite: Substituting only the finite endpoint $x=-1$ yields 1, but $-1/a$ grows without bound as $a\\to0^-$."
       },
       {
         "key": "B",
-        "text": "It converges to 1 because the exponent of $x$ is greater than 1.",
-        "rationale": "Not quite: The p-test threshold applies to $1/x^p$ at infinity, but here the singularity is at 0 and the integral diverges positively."
+        "text": "It converges to a finite value, because the exponent $2$ is greater than $1$.",
+        "rationale": "Not quite: The $p>1$ test applies to $\\int_1^\\infty x^{-p}\\,dx$; here the singularity is at $0$, and the integral diverges."
       },
       {
         "key": "C",
-        "text": "Diverges to $+\\infty$.",
-        "rationale": "Correct: $\\lim_{a\\to0^-}[-1/x]_{-1}^a=+\\infty$."
+        "text": "It diverges to $+\\infty$, because $-1/a\\to+\\infty$ as $a\\to0^-$.",
+        "rationale": "Correct: $\\lim_{a\\to0^-}[-1/x]_{-1}^a=\\lim_{a\\to0^-}(-1/a-1)=+\\infty$."
       },
       {
         "key": "D",
-        "text": "It diverges because the density grows without bound near 0.",
-        "rationale": "Not quite: Unboundedness alone does not decide convergence; evaluating $[-1/x]_{-1}^a$ shows positive unbounded accumulation."
+        "text": "It diverges to $-\\infty$, because the antiderivative $-1/x$ is negative near $0$.",
+        "rationale": "Not quite: For $x<0$, $-1/x$ is positive, and the integrand is positive, so the accumulation is $+\\infty$."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.13-q07",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "A sensor has sensitivity $x^{-p}$ at distance $x\\ge1$. For which values of $p$ is its total accumulated sensitivity $\\int_1^\\infty x^{-p}\\,dx$ finite?",
+    "stem": "For which values of $k$ does $\\int_1^\\infty x^{1-2k}\\,dx$ converge?",
     "options": [
       {
         "key": "A",
-        "text": "$p\\geq0$",
-        "rationale": "Not quite: $p=0$ gives a constant rate whose accumulation is unbounded, so nonnegative p is not enough."
+        "text": "$k>1/2$",
+        "rationale": "Not quite: This only makes the exponent $1-2k$ negative; convergence needs $2k-1>1$, and at $k=1$ the integrand is $1/x$, which diverges."
       },
       {
         "key": "B",
-        "text": "$p>1$",
-        "rationale": "Correct: The limit is finite exactly when $b^{1-p}\\to0$, which requires $p>1$."
+        "text": "$k>1$",
+        "rationale": "Correct: The integrand is $x^{-(2k-1)}$, which converges exactly when $2k-1>1$, so $k>1$."
       },
       {
         "key": "C",
-        "text": "$p<1$",
-        "rationale": "Not quite: For $p<1$, the power antiderivative grows without bound at infinity; convergence requires $p>1$."
+        "text": "$k>2$",
+        "rationale": "Not quite: This solves $k-1>1$, forgetting the factor of 2 in $2k-1>1$."
       },
       {
         "key": "D",
-        "text": "$p\\neq1$",
-        "rationale": "Not quite: This excludes only the logarithmic boundary case $p=1$."
+        "text": "$k\\ge1$",
+        "rationale": "Not quite: At $k=1$ the integrand is $1/x$, and $\\int_1^b1/x\\,dx=\\ln b$ is unbounded."
       }
     ],
     "answer": "B",
@@ -268,9 +268,7 @@
           "acceptable": [
             "For finite $b>1$, the accumulated cost is $\\int_1^b3x^{-2}\\,dx$; the improper value is its limit as $b\\to\\infty$."
           ],
-          "unacceptable": [
-            "The evaluation is $[-3/x]_1^\\infty$."
-          ]
+          "unacceptable": ["The evaluation is $[-3/x]_1^\\infty$."]
         }
       },
       {
@@ -280,9 +278,7 @@
           "acceptable": [
             "At finite $b$, the value is $3-3/b$, which approaches 3 as the bound increases."
           ],
-          "unacceptable": [
-            "The limit of $3-3/b$ is 0."
-          ]
+          "unacceptable": ["The limit of $3-3/b$ is 0."]
         }
       },
       {
@@ -292,9 +288,7 @@
           "acceptable": [
             "The model accumulates 3 total cost units over the entire unbounded range."
           ],
-          "unacceptable": [
-            "The total accumulated cost is infinite."
-          ]
+          "unacceptable": ["The total accumulated cost is infinite."]
         }
       }
     ],
@@ -314,9 +308,7 @@
           "acceptable": [
             "Because the integrand is unbounded at its right endpoint, take $b$ upward to 4 from below in $\\int_0^b(4-x)^{-1/2}\\,dx$."
           ],
-          "unacceptable": [
-            "The endpoint is approached with $b>4$."
-          ]
+          "unacceptable": ["The endpoint is approached with $b>4$."]
         }
       },
       {
@@ -326,9 +318,7 @@
           "acceptable": [
             "Evaluating $-2\\sqrt{4-x}$ at the bounds and taking $b\\to4^-$ gives 4."
           ],
-          "unacceptable": [
-            "$2\\sqrt{4-x}$ is an antiderivative."
-          ]
+          "unacceptable": ["$2\\sqrt{4-x}$ is an antiderivative."]
         }
       },
       {
@@ -338,9 +328,7 @@
           "acceptable": [
             "The antiderivative has a finite limit at 4, so the unbounded integrand still has a finite accumulated value."
           ],
-          "unacceptable": [
-            "The improper integral diverges."
-          ]
+          "unacceptable": ["The improper integral diverges."]
         }
       }
     ],

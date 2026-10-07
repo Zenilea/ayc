@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.8-q02",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "A position function $s$ has velocity $s'(x)=\\cos x$. Which function could represent $s(x)$?",
+    "stem": "A particle moves along a line with velocity $v(t)=2\\cos t+3t^2$, and its position at $t=0$ is $5$. Which expression gives its position $s(t)$?",
     "options": [
       {
         "key": "A",
-        "text": "$-\\sin x+C$",
-        "rationale": "Not quite: Differentiating $-\\sin x$ gives $-\\cos x$, whereas the stated velocity is positive cosine."
+        "text": "$-2\\sin t+t^3+5$",
+        "rationale": "Not quite: The antiderivative of $\\cos t$ is $\\sin t$; the negative sign belongs to the derivative of cosine, not the antiderivative."
       },
       {
         "key": "B",
-        "text": "$-\\cos x+C$",
-        "rationale": "Not quite: The slope of $-\\cos x$ is $\\sin x$, so this candidate recovers sine rather than the cosine integrand."
+        "text": "$2\\sin t+t^3$",
+        "rationale": "Not quite: This has $s(0)=0$ and omits the initial position of 5."
       },
       {
         "key": "C",
-        "text": "$\\sin x+C$",
-        "rationale": "Correct: Since $\\frac{d}{dx}(\\sin x)=\\cos x$, this is an antiderivative."
+        "text": "$2\\sin t+t^3+5$",
+        "rationale": "Correct: Antidifferentiating gives $2\\sin t+t^3+C$, and $s(0)=C=5$."
       },
       {
         "key": "D",
-        "text": "$\\cos x+C$",
-        "rationale": "Not quite: Cosine differentiates to $-\\sin x$, so cosine itself cannot be its own primitive."
+        "text": "$2\\sin t+6t+5$",
+        "rationale": "Not quite: This differentiates $3t^2$ to $6t$ instead of antidifferentiating it to $t^3$."
       }
     ],
     "answer": "C",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.8-q04",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Which expression gives the total amount added when a tank receives fluid at rate $R(t)=e^t$ liters per minute for $0\\le t\\le1$?",
+    "stem": "A tank receives fluid at rate $R(t)=3e^t-2$ liters per minute for $0\\le t\\le1$. What is the total amount of fluid added during this interval, in liters?",
     "options": [
       {
         "key": "A",
-        "text": "$e$ liters",
-        "rationale": "Not quite: This uses only the rate at the final minute and omits the accumulation over time."
+        "text": "$3e-2$",
+        "rationale": "Not quite: This is the antiderivative evaluated only at the upper bound, $F(1)=3e-2$; the value $F(0)=3$ is not subtracted."
       },
       {
         "key": "B",
-        "text": "$1$ liter",
-        "rationale": "Not quite: This uses the interval length as the accumulated amount and ignores the changing rate."
+        "text": "$3e-3$",
+        "rationale": "Not quite: This accumulates only $3e^t$, giving $3(e-1)$, and omits the $-2$ term."
       },
       {
         "key": "C",
-        "text": "$e+1$ liters",
-        "rationale": "Not quite: This adds the endpoint rates instead of integrating the rate across the interval."
+        "text": "$3e-1$",
+        "rationale": "Not quite: This adds $+2$ for the constant term instead of subtracting it, $3(e-1)+2$."
       },
       {
         "key": "D",
-        "text": "$e-1$ liters",
-        "rationale": "Correct: An antiderivative is $e^t$, so the accumulated amount is $[e^t]_0^1=e-1$ liters."
+        "text": "$3e-5$",
+        "rationale": "Correct: An antiderivative is $3e^t-2t$, so the amount added is $(3e-2)-3=3e-5$ liters."
       }
     ],
     "answer": "D",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.8-q08",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "A lab needs an exact elementary expression for the accumulated signal $\\int_0^1 e^{-x^2}\\,dx$. Which statement describes the antiderivative needed to evaluate this integral?",
+    "stem": "A lab models an accumulated signal using $\\int_0^1 e^{-x^2}\\,dx$. Which of the following correctly identifies an antiderivative of $e^{-x^2}$ and justifies it?",
     "options": [
       {
         "key": "A",
-        "text": "An elementary antiderivative is $e^{-x^2}+C$.",
-        "rationale": "Not quite: Differentiating $e^{-x^2}$ introduces a factor of $-2x$, so it does not return the integrand."
+        "text": "$e^{-x^2}+C$, because the exponential function is its own antiderivative",
+        "rationale": "Not quite: Differentiating $e^{-x^2}$ gives $-2xe^{-x^2}$, not $e^{-x^2}$; the inner function changes the derivative."
       },
       {
         "key": "B",
-        "text": "An elementary antiderivative is $-\\frac12e^{-x^2}+C$.",
-        "rationale": "Not quite: A constant multiple can change the coefficient, but it cannot remove the variable factor $-2x$ produced by the chain rule."
+        "text": "$-\\frac12e^{-x^2}+C$, because dividing by the exponent's derivative $-2x$ undoes the chain rule",
+        "rationale": "Not quite: The chain-rule factor $-2x$ is not a constant, so dividing by it is not valid; the derivative of this expression still contains the factor $x$."
       },
       {
         "key": "C",
-        "text": "No elementary antiderivative exists for $e^{-x^2}$.",
-        "rationale": "Correct: The antiderivative is not an elementary function; it is represented using the error function."
+        "text": "$\\int_0^x e^{-t^2}\\,dt+C$, because no elementary function has derivative $e^{-x^2}$",
+        "rationale": "Correct: The antiderivative cannot be written with elementary functions, so it is expressed as an accumulation function (related to the error function)."
       },
       {
         "key": "D",
-        "text": "An elementary antiderivative is $\\ln|e^{-x^2}|+C$.",
-        "rationale": "Not quite: This logarithm simplifies to $-x^2+C$, whose derivative is $-2x$."
+        "text": "$\\ln|e^{-x^2}|+C$, because the logarithm undoes the exponential function",
+        "rationale": "Not quite: $\\ln|e^{-x^2}|=-x^2$, whose derivative is $-2x$, not $e^{-x^2}$."
       }
     ],
     "answer": "C",
@@ -259,11 +259,11 @@
     "id": "calculus-bc-6.8-q09",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "A rate is $f(x)=6x^5-4x^3+2/x$ for $x>0$. Find the general accumulated function $F$ with this derivative, including the constant of integration. (a) Integrate the polynomial terms. (b) Integrate the reciprocal term and combine the terms. (c) Verify the result by differentiation.",
+    "stem": "A rate is $f(x)=6x^5-4x^3+2/x$ for $x>0$. Find the function $F$ with $F'(x)=f(x)$ and $F(1)=4$. (a) Integrate the polynomial terms. (b) Integrate the reciprocal term and combine the terms with a constant of integration. (c) Use $F(1)=4$ to find the constant. (d) Verify the result by differentiation.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Finds x⁶−x⁴ for the polynomial terms.",
+        "criterion": "(a) Finds $x^6-x^4$ for the polynomial terms.",
         "scoringNotes": {
           "acceptable": [
             "The power rule gives $x^6-x^4$ for the first two terms."
@@ -278,7 +278,7 @@
         "criterion": "(b) Adds $2\\ln x$ to obtain $F(x)=x^6-x^4+2\\ln x+C$ for $x>0$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $d(2\\ln x)/dx=2/x$, the reciprocal term contributes $2\\ln x$."
+            "Since $\\frac{d}{dx}(2\\ln x)=2/x$, the reciprocal term contributes $2\\ln x$."
           ],
           "unacceptable": [
             "The antiderivative is $x^6-x^4+C$ with no logarithm term."
@@ -286,14 +286,26 @@
         }
       },
       {
-        "points": 2,
-        "criterion": "(c) Differentiates $F(x)=x^6-x^4+2\\ln x+C$ to recover $6x^5-4x^3+2/x$.",
+        "points": 1,
+        "criterion": "(c) Uses $F(1)=1-1+2\\ln1+C=4$ to find $C=4$ and $F(x)=x^6-x^4+2\\ln x+4$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the combined expression reproduces each of the three terms in the given rate."
+            "Because $1^6-1^4=0$ and $\\ln1=0$, $F(1)=C$, so $C=4$."
           ],
           "unacceptable": [
-            "Differentiating the logarithm gives $2/x^2$, so the reciprocal term has not been recovered."
+            "$F(1)=1-1+2\\ln1+C=4$ gives $C=2$, because $2\\ln1=2$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Differentiates $F(x)=x^6-x^4+2\\ln x+4$ to recover $6x^5-4x^3+2/x$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Differentiating gives $6x^5-4x^3+2/x+0$, matching the given rate."
+          ],
+          "unacceptable": [
+            "Differentiating $2\\ln x$ gives $2/x^2$, so the reciprocal term has not been recovered."
           ]
         }
       }
@@ -308,14 +320,26 @@
     "stem": "For $x\\ne0$, a function has derivative $f(x)=3\\cos x+2e^x-x^{-2}$. (a) Find an antiderivative on each interval of the domain. (b) Explain how the constants of integration may vary. (c) Verify by differentiation.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Gives F(x)=3sin x+2eˣ+x⁻¹+C.",
+        "points": 1,
+        "criterion": "(a) Finds antiderivatives $3\\sin x$ and $2e^x$ for the terms $3\\cos x$ and $2e^x$.",
         "scoringNotes": {
           "acceptable": [
-            "The sine term differentiates to $3\\cos x$, the exponential to $2e^x$, and $x^{-1}$ to $-x^{-2}$."
+            "The antiderivative of $3\\cos x$ is $3\\sin x$, and $2e^x$ is its own antiderivative."
           ],
           "unacceptable": [
-            "$3\\sin x+2e^x-x^{-1}+C$ is an antiderivative."
+            "The antiderivative of $3\\cos x$ is $-3\\sin x$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(a) Finds that $-x^{-2}$ has antiderivative $x^{-1}$, giving $F(x)=3\\sin x+2e^x+x^{-1}+C$ on each interval.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $\\frac{d}{dx}x^{-1}=-x^{-2}$, the antiderivative is $F(x)=3\\sin x+2e^x+x^{-1}+C$."
+          ],
+          "unacceptable": [
+            "Integrating $-x^{-2}$ gives $-x^{-1}$, so $F(x)=3\\sin x+2e^x-x^{-1}+C$."
           ]
         }
       },
@@ -327,16 +351,16 @@
             "The negative and positive half-lines are disconnected, so a different constant can be used on each."
           ],
           "unacceptable": [
-            "The same constant must be used on both disconnected intervals."
+            "One constant $C$ applies on both intervals, so $F$ is determined up to a single constant."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Differentiates to recover 3cos x+2eˣ−x⁻².",
+        "criterion": "(c) Differentiates to recover $3\\cos x+2e^x-x^{-2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating each term reproduces the three components of $f(x)$."
+            "Differentiating each term of $F$ gives back $3\\cos x$, $2e^x$, and $-x^{-2}$."
           ],
           "unacceptable": [
             "Differentiating $x^{-1}$ gives $-x^{-1}$."
@@ -361,7 +385,7 @@
             "At zero, inflow 5 minus outflow 1 gives 4 L/min."
           ],
           "unacceptable": [
-            "The rates add to 6 L/min."
+            "Adds the rates: $5+1=6$ L/min."
           ]
         }
       },
@@ -373,7 +397,7 @@
             "At one minute, the difference is $6-2=4$ L/min."
           ],
           "unacceptable": [
-            "At one minute, the net rate is 8 L/min."
+            "Adds the rates: $6+2=8$ L/min."
           ]
         }
       },
@@ -385,7 +409,7 @@
             "At two minutes, inflow exceeds outflow by $7-2=5$ L/min."
           ],
           "unacceptable": [
-            "The net rate at t=2 is 9 L/min."
+            "Adds the rates: $7+2=9$ L/min."
           ]
         }
       },
@@ -397,7 +421,7 @@
             "At three minutes, the difference is $6-3=3$ L/min."
           ],
           "unacceptable": [
-            "At three minutes, the net rate is 9 L/min."
+            "Adds the rates: $6+3=9$ L/min."
           ]
         }
       },
@@ -415,13 +439,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds average net rate $12.5/3=25/6$ L/min.",
+        "criterion": "(c) Finds the final volume $60+12.5=72.5$ L.",
         "scoringNotes": {
           "acceptable": [
-            "The starting 60 L plus the 12.5-L gain gives 72.5 L."
+            "The tank starts with 60 L and gains 12.5 L, so it ends with 72.5 L."
           ],
           "unacceptable": [
-            "Subtracting the gain gives 47.5 L."
+            "The final volume is 12.5 L, since the net change is the amount in the tank."
           ]
         }
       },
@@ -445,7 +469,7 @@
             "Linear rates give a continuous volume curve from 60 L to 72.5 L, with 70 L between those amounts."
           ],
           "unacceptable": [
-            "The amount starts at 70 L and ends above it."
+            "The tank ends at 72.5 L, which is above 70 L, so it must reach 70 L."
           ]
         }
       },
@@ -457,7 +481,7 @@
             "Continuity and the endpoint values guarantee an intermediate time with 70 L."
           ],
           "unacceptable": [
-            "The tank jumps from 60 L directly to 72.5 L."
+            "The average net rate is positive, so the volume must pass through 70 L."
           ]
         }
       }
