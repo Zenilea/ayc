@@ -3,27 +3,27 @@
     "id": "physics-1-6.4-q01",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "A spinning platform turns at a steady rate while the net external torque about its axle is negligible. Which change to the platform’s angular momentum is expected over this interval?",
+    "stem": "A turntable is isolated from external torque for 10 s. What relationship should a student find between its angular momentum at the beginning and end of the interval?",
     "options": [
       {
         "key": "A",
-        "text": "It increases because the platform keeps rotating.",
-        "rationale": "Not quite: Continued rotation does not mean angular momentum is increasing; a net external torque is needed for that change."
+        "text": "The final value is larger than the initial value.",
+        "rationale": "Continued rotation does not increase angular momentum without a net external torque."
       },
       {
         "key": "B",
-        "text": "It decreases as friction between platform parts acts.",
-        "rationale": "Not quite: Internal forces between parts cannot change the platform system’s total angular momentum."
+        "text": "The final value is smaller than the initial value.",
+        "rationale": "Internal forces cannot change the total angular momentum of the platform system."
       },
       {
         "key": "C",
-        "text": "It remains constant.",
-        "rationale": "Correct: With negligible net external torque, the platform’s total angular momentum remains constant."
+        "text": "The two measured values are equal.",
+        "rationale": "Correct: Negligible external torque means no change in total angular momentum."
       },
       {
         "key": "D",
-        "text": "It becomes zero because the rotation rate is steady.",
-        "rationale": "Not quite: Steady angular speed can correspond to nonzero angular momentum."
+        "text": "The final value is zero if its rate is steady.",
+        "rationale": "A steady nonzero angular speed can correspond to nonzero angular momentum."
       }
     ],
     "answer": "C",
@@ -84,8 +84,8 @@
       },
       {
         "key": "D",
-        "text": "96 kg$^2$·m$^4$/s$^2$.",
-        "rationale": "Not quite: Angular momentum contributions add as signed vectors; multiplying them gives the wrong quantity and units."
+        "text": "The product is $96\\,\\text{kg}^2\\text{·m}^4/\\text{s}^2$.",
+        "rationale": "Multiplying the two angular momenta gives units of angular momentum squared, not a total angular momentum."
       }
     ],
     "answer": "A",
@@ -147,7 +147,7 @@
       {
         "key": "D",
         "text": "1.0 rad/s",
-        "rationale": "Not quite: This divides by the wrong total inertia; the combined $I$ is 6.0, not 12."
+        "rationale": "Using $I=12$ combines $I_1+I_2$ with the initial angular speed 6; the actual combined inertia is $2+4=6$."
       }
     ],
     "answer": "B",
@@ -158,7 +158,7 @@
     "id": "physics-1-6.4-q06",
     "topicId": "6.4",
     "kind": "mcq",
-    "stem": "For the two sticking disks (disk 1: $I=2.0$, $\\omega=6.0$ rad/s; disk 2: $I=4.0$, at rest; final $\\omega=2.0$ rad/s), which statement is correct?",
+    "stem": "Disk 1 has $I_1=2.0\\,\\text{kg·m}^2$ and initially spins at $6.0\\,\\text{rad/s}$. Disk 2 has $I_2=4.0\\,\\text{kg·m}^2$ and starts at rest. They stick together on a frictionless axle and rotate at $2.0\\,\\text{rad/s}$. Which statement about the two-disk system is correct?",
     "options": [
       {
         "key": "A",
@@ -168,7 +168,7 @@
       {
         "key": "B",
         "text": "Rotational kinetic energy is conserved, but angular momentum decreases.",
-        "rationale": "Not quite: It is the other way around."
+        "rationale": "This reverses the conservation result: angular momentum stays 12 kg·m²/s, while kinetic energy falls from 36 J to 12 J."
       },
       {
         "key": "C",
@@ -193,23 +193,23 @@
     "options": [
       {
         "key": "A",
-        "text": "Disk 1's angular momentum changes, because disk 2 exerts an external torque on it; the two-disk system's angular momentum does not.",
-        "rationale": "Correct: The friction torque between disks is external to disk 1 alone but internal to the two-disk system."
+        "text": "Disk 1's angular momentum changes from a torque exerted by disk 2; the two-disk total stays constant.",
+        "rationale": "Correct: Disk 2's friction torque is external to disk 1 alone and internal to the two-disk system."
       },
       {
         "key": "B",
-        "text": "Disk 1's angular momentum is conserved, because it is the one that was spinning.",
-        "rationale": "Not quite: Disk 2 exerts a torque on disk 1, so disk 1 alone loses angular momentum."
+        "text": "Disk 1's angular momentum stays constant because it initially rotates.",
+        "rationale": "Disk 2 exerts a torque on disk 1 during contact, changing disk 1's angular momentum."
       },
       {
         "key": "C",
-        "text": "The two-disk system loses angular momentum during their collision.",
-        "rationale": "Not quite: The two-disk system conserves angular momentum here because the net external torque about the axle is negligible."
+        "text": "The two-disk system loses angular momentum when the disks stick together.",
+        "rationale": "With negligible external torque, internal friction does not change the total system angular momentum."
       },
       {
         "key": "D",
-        "text": "The two-disk system's angular momentum changes, because friction acts between the disks.",
-        "rationale": "Not quite: Friction between the disks is internal and cannot change the system's total."
+        "text": "The two-disk total changes because friction acts between the disks.",
+        "rationale": "Friction between the disks is internal to the chosen two-disk system."
       }
     ],
     "answer": "A",
@@ -240,7 +240,7 @@
       {
         "key": "D",
         "text": "0.67 rad/s",
-        "rationale": "Not quite: This divides by an inertia that is too large; the total is $300+200=500$, not 900."
+        "rationale": "Treating the child as if the added inertia were 600 gives $600/900\\opprox0.67$; the point-mass inertia is $50(2.0)^2=200$."
       }
     ],
     "answer": "C",
@@ -257,48 +257,32 @@
         "points": 1,
         "criterion": "(a) $L=I\\omega=(3.0)(4.0)=12\\,\\text{kg·m}^2/\\text{s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "The initial state carries $12\\,\\text{kg·m}^2/\\text{s}$ of angular momentum."
-          ],
-          "unacceptable": [
-            "$L=\\tfrac12(3.0)(4.0)=6.0\\,\\text{kg·m}^2/\\text{s}$."
-          ]
+          "acceptable": "The skater initially has $L=(3.0)(4.0)=12$ kg·m²/s.",
+          "unacceptable": "The initial angular momentum is $3.0+4.0=7.0$ kg·m²/s."
         }
       },
       {
         "points": 1,
         "criterion": "(b) Conservation of $L$ gives $\\omega_f=12/1.2=10\\,\\text{rad/s}$.",
         "scoringNotes": {
-          "acceptable": [
-            "$\\omega_f=\\frac{12\\,\\text{kg·m}^2/\\text{s}}{1.2\\,\\text{kg·m}^2}=10\\,\\text{rad/s}$."
-          ],
-          "unacceptable": [
-            "$L_f=(1.2)(4.0)=4.8\\,\\text{kg·m}^2/\\text{s}$."
-          ]
+          "acceptable": "Conservation gives $12=(1.2)\\omega_f$, so the final rate is 10 rad/s.",
+          "unacceptable": "The final rate is 4.0 rad/s because angular speed is conserved."
         }
       },
       {
         "points": 1,
         "criterion": "(c) $K_i=\\tfrac12(3.0)(4.0)^2=24\\,\\text{J}$ and $K_f=\\tfrac12(1.2)(10)^2=60\\,\\text{J}$.",
         "scoringNotes": {
-          "acceptable": [
-            "$K_i=\\frac12(3.0)(4.0)^2=24\\,\\text{J}$; $K_f=\\frac12(1.2)(10)^2=60\\,\\text{J}$."
-          ],
-          "unacceptable": [
-            "The momentum product for both states gives 12 J each."
-          ]
+          "acceptable": "The initial energy is 24 J and the final energy is 60 J.",
+          "unacceptable": "The energy must stay constant because angular momentum stays constant."
         }
       },
       {
         "points": 1,
         "criterion": "(c) Explains the extra $36\\,\\text{J}$ comes from work done by the skater’s muscles pulling her arms inward, not from an external torque.",
         "scoringNotes": {
-          "acceptable": [
-            "$W_{muscles}=K_f-K_i=60\\,\\text{J}-24\\,\\text{J}=36\\,\\text{J}$."
-          ],
-          "unacceptable": [
-            "$W_{external}=60\\,\\text{J}-24\\,\\text{J}=36\\,\\text{J}$."
-          ]
+          "acceptable": "The skater’s muscles supply the additional rotational energy.",
+          "unacceptable": "An external torque supplies the extra 36 J during the motion."
         }
       }
     ],
@@ -309,11 +293,11 @@
     "id": "physics-1-6.4-q10",
     "topicId": "6.4",
     "kind": "frq",
-    "stem": "A turntable with rotational inertia 0.80 $\\text{kg m}^2$ spins at 6.0 rad/s about a frictionless axle. A 1.0 kg lump of clay, initially at rest, is dropped onto the turntable and sticks 0.40 m from the axis. (a) Calculate the initial angular momentum of the turntable. (b) Calculate the final angular speed of the turntable-clay system. (c) Explain, using system choice, why the turntable alone does not conserve angular momentum but the turntable-plus-clay system does.",
+    "stem": "A turntable with rotational inertia 0.80 $\\text{kg·m}^2$ spins at 6.0 rad/s about a frictionless axle. A 1.0 kg lump of clay, initially at rest, is dropped onto the turntable and sticks 0.40 m from the axis. (a) Calculate the initial angular momentum of the turntable. (b) Calculate the final angular speed of the turntable-clay system. (c) Explain, using system choice, why the turntable alone does not conserve angular momentum but the turntable-plus-clay system does.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) L_i = (0.80)(6.0) = 4.8 kg m^2/s.",
+        "criterion": "(a) $L_i=(0.80)(6.0)=4.8\\,\\text{kg·m}^2/\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
             "The turntable starts with $4.8\\,\\text{kg·m}^2/\\text{s}$ of angular momentum."
@@ -324,14 +308,26 @@
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) I_clay = (1.0)(0.40)^2 = 0.16, I_total = 0.96; omega_f = 4.8/0.96 = 5.0 rad/s.",
+        "points": 1,
+        "criterion": "(b) Calculates $I_{clay}=(1.0)(0.40)^2=0.16\\,\\text{kg·m}^2$ and $I_{total}=0.96\\,\\text{kg·m}^2$.",
         "scoringNotes": {
           "acceptable": [
             "Joining the clay raises the combined rotational inertia by 0.16 to 0.96 kg·m²; the shared angular speed is 5.0 rad/s."
           ],
           "unacceptable": [
             "Leaving the clay out gives the turntable a post-contact speed of 6.0 rad/s."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Uses $L_i=I_{total}\\omega_f$ to obtain $\\omega_f=4.8/0.96=5.0\\,\\text{rad/s}$.",
+        "scoringNotes": {
+          "acceptable": [
+            "Dividing conserved angular momentum by combined inertia gives 5.0 rad/s."
+          ],
+          "unacceptable": [
+            "Using the original inertia alone leaves the final rate at 6.0 rad/s."
           ]
         }
       },
