@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$y=e^{x^2/2}+C$",
-        "rationale": "Not quite: Exponentiating $\\ln|y|=x^2/2+C$ gives $y=Ce^{x^2/2}$, not an added constant outside the exponential."
+        "rationale": "Not quite: Exponentiating the separated relation gives $y=Ce^{x^2/2}$; adding a constant after the exponential does not satisfy the original proportional-rate equation."
       }
     ],
     "answer": "A",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "$y=e^x+C$",
-        "rationale": "Not quite: This gives $y\\prime=e^x$, while the right side is $e^x/y$; the derivative must include division by the current $y$."
+        "rationale": "Not quite: This candidate differentiates to $e^x$, but the equation requires that derivative to equal $e^x/y$; the equality fails for general y."
       },
       {
         "key": "B",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\ln|y|=e^x+C$",
-        "rationale": "Not quite: Differentiating $\\ln|y|=e^x+C$ gives $y\\prime/y=e^x$, not $y\\prime=e^x/y$."
+        "rationale": "Not quite: The proposed logarithmic relation implies $y\\prime/y=e^x$, hence $y\\prime=ye^x$; the equation instead requires $e^x/y$."
       }
     ],
     "answer": "C",
@@ -146,7 +146,7 @@
       {
         "key": "C",
         "text": "$\\ln|y|=x^2+C$",
-        "rationale": "Not quite: Integrating $y^{-2}$ gives $-1/y$, not $\\ln|y|$; the logarithm rule is for $1/y$."
+        "rationale": "Not quite: The separated left side is $y^{-2}dy$, whose primitive is $-1/y$; a logarithm would come from $dy/y$."
       },
       {
         "key": "D",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$\\ln|y|=x\\sin x+C$",
-        "rationale": "Not quite: Since $\\int\\sin x\\,dx=-\\cos x$, the separated equation gives $\\ln|y|=-\\cos x+C$, not $x\\sin x+C$."
+        "rationale": "Not quite: The right side integrates to $-\\cos x+C$, since $d(-\\cos x)/dx=\\sin x$; the proposed $x\\sin x$ also introduces an unwanted $x\\cos x$ term."
       },
       {
         "key": "D",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$y^2/2=x+C$",
-        "rationale": "Not quite: Multiplying by $y$ gives $y\\,dy=dx/x$, whose integral is $y^2/2=\\ln|x|+C$."
+        "rationale": "Not quite: Differentiating $y^2/2=x+C$ gives $yy\\prime=1$, while the differential equation requires $yy\\prime=1/x$."
       },
       {
         "key": "B",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$\\ln(1+y^2)=x^2+C$",
-        "rationale": "Not quite: Dividing by $1+y^2$ gives $\\arctan y=x^2+C$; the logarithm does not integrate that left side."
+        "rationale": "Not quite: The separated equation has primitive $\\arctan y$, not $\\ln(1+y^2)$."
       },
       {
         "key": "C",
         "text": "$\\arctan(y)=2x+C$",
-        "rationale": "Not quite: Integrating the right side $2x$ gives $x^2$, not $2x$, so the proposed relation has derivative 2."
+        "rationale": "Not quite: Differentiating the proposed relation gives $y\\prime=2(1+y^2)$; the original equation has an additional factor x."
       },
       {
         "key": "D",

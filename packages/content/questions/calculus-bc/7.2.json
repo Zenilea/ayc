@@ -3,27 +3,27 @@
     "id": "calculus-bc-7.2-q01",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Does $y=3e^(2x)$ solve y'=2y? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "For real $x$, does $y=3e^{2x}$ satisfy the differential equation $y'=2y$ for every $x$?",
     "options": [
       {
         "key": "A",
-        "text": "No: $y'=3e^(2x)$",
-        "rationale": "Not quite: Differentiating $3e^{2x}$ gives $6e^{2x}$, so this option omits the chain-rule factor of 2."
+        "text": "No; the derivative is $3e^{2x}$, so the two sides differ.",
+        "rationale": "Not quite: The chain rule gives $y\\prime=6e^{2x}$, not $3e^{2x}$."
       },
       {
         "key": "B",
-        "text": "No: $2y=3e^(2x)$",
-        "rationale": "Not quite: The right side is $2y=6e^{2x}$, not $3e^{2x}$."
+        "text": "No; twice the function is $3e^{2x}$, so the two sides differ.",
+        "rationale": "Not quite: Multiplying $y=3e^{2x}$ by 2 gives $6e^{2x}$."
       },
       {
         "key": "C",
-        "text": "Yes: both sides equal $6e^(2x)$",
-        "rationale": "Correct: Differentiate with the chain rule: $y'=6e^(2x)=2y.$"
+        "text": "Yes; $y\\prime=6e^{2x}=2y$ for every real x.",
+        "rationale": "Correct: Differentiation gives $6e^{2x}$, and $2y$ is also $6e^{2x}$ for every real x."
       },
       {
         "key": "D",
-        "text": "Yes, because y(0)=3",
-        "rationale": "Not quite: Matching the initial value at $x=0$ does not show that the equation holds for all real $x$."
+        "text": "No; the initial value $y(0)=3$ alone does not verify the differential equation.",
+        "rationale": "Not quite: The candidate must satisfy the differential equation for every x; its initial value alone is insufficient."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.2-q03",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Which function solves y'+y=0? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "Which function satisfies $y\\prime+y=0$ for every real value of $x$?",
     "options": [
       {
         "key": "A",
@@ -99,12 +99,12 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Does y=sin(x) solve y'=cos(x)? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "For every real $x$, does $y=\\sin x$ satisfy $y\\prime=\\cos x$?",
     "options": [
       {
         "key": "A",
         "text": "No; its derivative is -cos(x)",
-        "rationale": "Not quite: The derivative of $\\sin x$ is $\\cos x$; $-\\cos x$ would come from differentiating $\\sin x$ incorrectly."
+        "rationale": "Not quite: Since $d(\\sin x)/dx=\\cos x$, this claimed negative derivative has the sign reversed."
       },
       {
         "key": "B",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "Yes; its derivative is cos(x)",
-        "rationale": "Correct: The derivative of sin(x) is cos(x)."
+        "rationale": "Correct: Sine changes at rate cosine for every real x, so this candidate satisfies the stated equation."
       }
     ],
     "answer": "D",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "It fails because $xy=x^2e^(x^2/2)$",
-        "rationale": "Not quite: Multiplying the candidate by $x$ gives $xy=xe^{x^2/2}$; the extra $x$ in this option is counted twice."
+        "rationale": "Not quite: Substitution gives $y\\prime=xe^{x^2/2}$, whereas $xy=xe^{x^2/2}$; the extra x in the choice makes the two sides unequal."
       },
       {
         "key": "C",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "No; left side is 3x",
-        "rationale": "Not quite: Differentiating $x^3$ gives $3x^2$, not the stated left side $3x$; substitution into the equation is needed."
+        "rationale": "Not quite: Differentiating the candidate gives $3x^2$; the right side also simplifies to $3x^2$, so this option drops an x when it reports the derivative."
       },
       {
         "key": "B",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.2-q07",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "Which function solves y'=y+2? Treat x as real and check the candidate throughout its stated domain.",
+    "stem": "Which family of functions satisfies $y\\prime=y+2$ for every real $x$?",
     "options": [
       {
         "key": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$x^2+1$ and $x^3$",
-        "rationale": "Not quite: The derivative of $x^3$ is $3x^2$, which does not equal $2x$ for every real $x$."
+        "rationale": "Not quite: For this candidate to solve the equation, $3x^2$ would have to equal $2x$ for every real x; it does not."
       }
     ],
     "answer": "B",

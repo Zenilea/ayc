@@ -8,7 +8,7 @@
       {
         "key": "A",
         "text": "$x^2/2-x+2\\ln|x+1|+C$",
-        "rationale": "Correct: Divide to write the integrand as $x-1+2/(x+1)$, then integrate each term. An antiderivative is $x^2/2-x+2\\ln|x+1|+C$."
+        "rationale": "Correct: Polynomial division gives $x-1+2/(x+1)$, whose separate primitives are $x^2/2-x$ and $2\\ln|x+1|$."
       },
       {
         "key": "B",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$\\ln|x^2+1|+C$",
-        "rationale": "Not quite: This treats the numerator $x^2+1$ as the argument of a logarithm and ignores the denominator x+1; its derivative is $2x/(x^2+1),$ not the given rational function."
+        "rationale": "Not quite: A logarithmic derivative of $x^2+1$ yields $2x/(x^2+1)$, leaving the factor $x+1$ in the denominator unaccounted for."
       }
     ],
     "answer": "A",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$x^2-x+7/(x+2)+C$",
-        "rationale": "Not quite: Division leaves $7/(x+2)$; keeping it unevaluated gives $x^2-x+7/(x+2)+C$ instead of its logarithmic antiderivative."
+        "rationale": "Not quite: Dividing the numerator by $x+2$ leaves a remainder $7/(x+2)$, whose integral is $7\\ln|x+2|$ rather than a rational term."
       },
       {
         "key": "B",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$\\frac12\\arctan(x+3)+C$",
-        "rationale": "Not quite: Differentiating $\\frac12\\arctan(x+3)$ gives $1/[2(1+(x+3)^2)]$, which does not scale the shifted denominator by 4."
+        "rationale": "Not quite: Complete the square first: $x^2+6x+13=(x+3)^2+4$. The proposed coefficient leaves denominator $1+(x+3)^2$ without the required factor adjustment."
       },
       {
         "key": "B",
@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$\\ln(x^2+6x+13)+C$",
-        "rationale": "Not quite: The derivative of $\\ln(x^2+6x+13)$ has numerator $2x+6$, not 1."
+        "rationale": "Not quite: Logarithmic differentiation of the quadratic produces numerator $2x+6$, so it cannot yield the constant numerator 1."
       },
       {
         "key": "D",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$\\ln((x-2)^2+4)+C$",
-        "rationale": "Not quite: Differentiating the logarithm gives $2(x-2)/((x-2)^2+4)$, not the reciprocal quadratic."
+        "rationale": "Not quite: Writing the denominator as $(x-2)^2+4$ shows that the logarithm derivative introduces a factor $2(x-2)$; the integrand has no such numerator."
       },
       {
         "key": "C",
@@ -168,7 +168,7 @@
       {
         "key": "A",
         "text": "$3x^2/2-x+8/(x+1)+C$",
-        "rationale": "Not quite: Division leaves $8/(x+1)$; integrating that term gives $8\\ln|x+1|$, not $8/(x+1)$."
+        "rationale": "Not quite: Polynomial division leaves $8/(x+1)$ after the quotient $3x-1$; that remainder integrates to $8\\ln|x+1|$, not $8/(x+1)$."
       },
       {
         "key": "B",

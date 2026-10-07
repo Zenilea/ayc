@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$y=3e^(x^{2}/2)$",
-        "rationale": "Not quite: The derivative of $3e^{x^2/2}$ is $3xe^{x^2/2}$, half of $2xy$."
+        "rationale": "Not quite: The candidate changes at rate $3xe^{x^2/2}$, while the right side $2xy$ is $6xe^{x^2/2}$."
       },
       {
         "key": "D",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "y=6x",
-        "rationale": "Not quite: The solution is $y=Cx$; the condition $y(2)=6$ gives $C=3$, not 6."
+        "rationale": "Not quite: At x=2 the proposed function has value 12, which does not match the specified value 6."
       },
       {
         "key": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.7-q06",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Solve $y'=3(1+y^{2}),$ y(0)=0. Use the solution interval containing the given initial x-value.",
+    "stem": "Solve $y\\prime=3(1+y^2)$ with $y(0)=0$. Which solution satisfies the initial condition on the interval containing 0?",
     "options": [
       {
         "key": "A",
-        "text": "y=tan(x)",
+        "text": "$y=\\tan(x)$",
         "rationale": "Not quite: Omitting the coefficient 3 gives $\\tan x$; the separated equation is $\\arctan y=3x+C$."
       },
       {
         "key": "B",
-        "text": "y=tan(3x)",
+        "text": "$y=\\tan(3x)$",
         "rationale": "Correct: Separation gives arctan(y)=3x."
       },
       {
         "key": "C",
-        "text": "y=3tan(x)",
+        "text": "$y=3\\tan(x)$",
         "rationale": "Not quite: The coefficient belongs inside the tangent argument, so $3\\tan x$ differentiates to $3\\sec^2x$, not $3(1+y^2)$."
       },
       {
         "key": "D",
-        "text": "y=arctan(3x)",
-        "rationale": "Not quite: Inverting $\\arctan y=3x$ gives $y=\\tan(3x)$, not $y=\\arctan(3x)$."
+        "text": "$y=\\arctan(3x)$",
+        "rationale": "Not quite: Solving $\\arctan y=3x$ requires applying tangent to both sides, yielding $y=\\tan(3x)$; applying arctangent again does not undo the left side."
       }
     ],
     "answer": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "0",
-        "rationale": "Not quite: At $y=1/2$, the rate is $(1/2)(1/2)=1/4$, not an equilibrium slope of 0."
+        "rationale": "Not quite: At $y=1/2$, the right side is $(1/2)(1-1/2)=1/4$, so the initial slope is positive, not zero."
       },
       {
         "key": "D",

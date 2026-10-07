@@ -71,23 +71,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sum x^{2n}$.",
+        "text": "$\\sum_{n=0}^\\infty x^{2n}$",
         "rationale": "Not quite: Replacing $x$ by $-x^2$ in $1/(1-x)$ gives alternating powers; $1/(1-x^2)$ has no alternating signs."
       },
       {
         "key": "B",
-        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n}$",
         "rationale": "Correct: Substitute $-x^2$ into $1/(1-u)=\\sum u^n$ to obtain $\\sum(-x^2)^n$."
       },
       {
         "key": "C",
-        "text": "$\\sum(-1)^n x^n$.",
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^n$",
         "rationale": "Not quite: The denominator depends on $x^2$, so the resulting powers are even."
       },
       {
         "key": "D",
-        "text": "$1- x^2$ exactly.",
-        "rationale": "Not quite: That is only a two-term truncation, not the full series representation."
+        "text": "$\\sum_{n=0}^\\infty(-1)^n x^{2n+1}$",
+        "rationale": "Not quite: This series has odd powers of x, while $1/(1+x^2)$ is an even function and its geometric expansion uses powers $x^{2n}$."
       }
     ],
     "answer": "B",
@@ -199,22 +199,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$1/720$.",
+        "text": "$1/720$, giving the term $x^6/720$.",
         "rationale": "Not quite: The degree-6 cosine term has negative sign."
       },
       {
         "key": "B",
-        "text": "$-1/120$.",
+        "text": "$-1/120$, giving the term $-x^6/120$.",
         "rationale": "Not quite: This uses $5!$ instead of $6!$."
       },
       {
         "key": "C",
-        "text": "$-1/720$, giving $-x^6/720$.",
+        "text": "$-1/720$, giving the term $-x^6/720$.",
         "rationale": "Correct: Cosine has coefficient $(-1)^3/6!=-1/720$ at degree 6."
       },
       {
         "key": "D",
-        "text": "$-1/6$.",
+        "text": "$-1/6$, giving the term $-x^6/6$.",
         "rationale": "Not quite: The factorial coefficient is $1/6!$, not $1/6$."
       }
     ],
