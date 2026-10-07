@@ -281,7 +281,7 @@
             "$A'=40-4x=0$ gives width 10 and remaining side $40-20=20$ m."
           ],
           "unacceptable": [
-            "$x=40$."
+            "Setting the area derivative to zero gives $x=40$ as the rectangle width."
           ]
         }
       },
@@ -315,7 +315,7 @@
             "The box dimensions after cutting are $x$ by $16-2x$ by $16-2x$, so $V=x(16-2x)^2$ and $0<x<8$."
           ],
           "unacceptable": [
-            "$V(x)=x(16-x)^2$."
+            "The volume model is $V(x)=x(16-x)^2$ for the cut-square construction."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "Factoring $V'$ gives roots 8 and $8/3$; 8 is the zero-volume boundary, leaving $8/3$ as the physical interior candidate."
           ],
           "unacceptable": [
-            "$x=3/8$."
+            "The critical value is reported as $x=3/8$ after reversing the factors in the derivative."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "At $x=8/3$, the volume is $(8/3)(32/3)^2=8192/27\\approx303.407$ cm³, larger than the zero-volume endpoints."
           ],
           "unacceptable": [
-            "$V(8/3)=256/27$ cm$^3$."
+            "At $x=8/3$, dropping one factor of $16-2x$ gives $V(8/3)=256/27$ cm$^3$."
           ]
         }
       }
@@ -390,11 +390,35 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Distinguishes signed net change from path length and labels both in meters.",
+        "points": 1,
+        "criterion": "(d) Distinguishes displacement as signed net change from distance as total path length.",
         "scoringNotes": {
           "acceptable": [
-            "Displacement is the signed change in position and distance is total path length; each is measured in meters."
+            "Displacement keeps the sign of motion, while distance adds the lengths of all parts of the path."
+          ],
+          "unacceptable": [
+            "Displacement adds every traveled length without regard to direction."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Explains that a change in direction makes distance and displacement differ on this interval.",
+        "scoringNotes": {
+          "acceptable": [
+            "The cart reverses direction, so travel along the track exceeds its net change in position."
+          ],
+          "unacceptable": [
+            "The cart never reverses, so distance and displacement differ."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that both displacement and distance are measured in meters.",
+        "scoringNotes": {
+          "acceptable": [
+            "Both quantities describe lengths along the track, so their units are meters."
           ],
           "unacceptable": [
             "Distance is measured in m/s."

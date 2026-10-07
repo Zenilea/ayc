@@ -99,7 +99,7 @@
     "id": "calculus-bc-5.11-q04",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A model gives a minimum material cost at $x=5$, but feasible designs require $x\\ge8.$ What is the correct optimization domain?",
+    "stem": "A model gives a minimum material cost at $x=5$, but feasible designs require $x\\ge8$. What domain should be used for the constrained optimization?",
     "options": [
       {
         "key": "A",
@@ -227,30 +227,30 @@
     "id": "calculus-bc-5.11-q08",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "An optimization model gives a negative value for a length. How should that critical point be handled in the physical problem?",
+    "stem": "A 24-inch by 16-inch sheet is made into an open-top box by cutting squares of side $x$ from its corners and folding up the sides. Its volume is $V(x)=x(24-2x)(16-2x)$. Which critical value of $V$ is feasible for the box dimensions?",
     "options": [
       {
         "key": "A",
-        "text": "Report the negative length as the mathematical optimum.",
-        "rationale": "Not quite: The result is outside the physical feasible set."
+        "text": "$x=(20-4\\sqrt7)/3$ inches, because this critical value is in $0<x<8$.",
+        "rationale": "Correct: Solving $V\\prime(x)=0$ gives $(20\\pm4\\sqrt7)/3$; the smaller root is about 3.14 inches and is feasible, while the larger exceeds 8 inches."
       },
       {
         "key": "B",
-        "text": "Reject it as physically infeasible and optimize over the meaningful domain.",
-        "rationale": "Correct: A negative length violates the context even if it solves the derivative equation."
+        "text": "$x=(20+4\\sqrt7)/3$ inches, because every root of $V\\prime(x)=0$ gives an admissible box.",
+        "rationale": "Not quite: This root is about 10.19 inches, larger than the maximum cut size of 8 inches, so the folded side lengths would not be positive."
       },
       {
         "key": "C",
-        "text": "Take its absolute value without checking the model.",
-        "rationale": "Not quite: Changing the input can alter the objective and does not follow from the model."
+        "text": "$x=8$ inches, because the largest possible cut gives the greatest volume.",
+        "rationale": "Not quite: At 8 inches one side length is zero, so the volume is zero rather than an interior maximum."
       },
       {
         "key": "D",
-        "text": "Conclude that calculus is not useful for this applied problem.",
-        "rationale": "Not quite: The issue is domain feasibility, which should be incorporated into optimization."
+        "text": "$x=0$ inches, because leaving the sheet uncut preserves its full area.",
+        "rationale": "Not quite: With no corner cuts the folded box has height zero and therefore no volume."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 3,
     "source": "generated",
     "calculator": "none"

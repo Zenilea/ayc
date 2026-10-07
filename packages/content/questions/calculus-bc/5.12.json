@@ -3,7 +3,7 @@
     "id": "calculus-bc-5.12-q01",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^{2}+y^{2}=25,$ find dy/dx.",
+    "stem": "For $x^2+y^2=25$, what is $dy/dx$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-5.12-q06",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^{2}+xy=6,$ what is dy/dx?",
+    "stem": "On the curve $x^2+xy=6$, what is the tangent slope in terms of $x$ and $y$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-5.12-q08",
     "topicId": "5.12",
     "kind": "mcq",
-    "stem": "For $x^{2}+y^{2}=10,$ compute $d^{2}y/dx^{2}$ in terms of x and y.",
+    "stem": "For $x^2+y^2=10$, what is $d^2y/dx^2$ in terms of $x$ and $y$?",
     "options": [
       {
         "key": "A",
@@ -269,7 +269,7 @@
             "Implicit differentiation gives $2x+y+xy'+2yy'=0$, so $y'=-(2x+y)/(x+2y)$."
           ],
           "unacceptable": [
-            "$y\\prime=-(2x+y)/y$."
+            "Implicit differentiation gives $y\\prime=-(2x+y)/y$."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "At $(1,2)$, the numerator is 4 and denominator 5, so the tangent slope is $-4/5$."
           ],
           "unacceptable": [
-            "$y\\prime(1,2)=-1$."
+            "At $(1,2)$, the slope is $y\\prime(1,2)=-1$."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Differentiating $(x+2y)y'=-(2x+y)$ gives $5y''+12/25=-6/5$ at $(1,2)$, so $y''=-42/125$."
           ],
           "unacceptable": [
-            "$y\\prime\\prime=-6/25$."
+            "At the point, the second derivative is $y\\prime\\prime=-6/25$."
           ]
         }
       }
@@ -315,7 +315,7 @@
             "Differentiation yields $2x+2yy'=0$, hence $y'=-x/y$ when $y\\ne0$."
           ],
           "unacceptable": [
-            "$y\\prime=-x$."
+            "Differentiation gives $y\\prime=-x$ after dropping the factor of $y$ in the denominator."
           ]
         }
       },
@@ -327,7 +327,7 @@
             "At $(3,\\sqrt7)$ the slope is $-3/\\sqrt7$."
           ],
           "unacceptable": [
-            "$y\\prime(3,\\sqrt7)=-3/7$."
+            "At $(3,\\sqrt7)$, the slope is $y\\prime(3,\\sqrt7)=-3/7$."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "Horizontal tangents occur at $(0,4)$ and $(0,-4)$; vertical tangents occur at $(4,0)$ and $(-4,0)$."
           ],
           "unacceptable": [
-            "Horizontal tangents occur at $(\\pm4,0)$; vertical tangents at $(0,\\pm4)$."
+            "Setting $y=0$ gives horizontal tangencies at $(\\pm4,0)$, and setting $x=0$ gives vertical ones at $(0,\\pm4)$."
           ]
         }
       }
@@ -390,14 +390,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Cites continuity on $[-2,6]$ and differentiability on $(-2,6)$.",
+        "points": 1,
+        "criterion": "(d) States that $f$ is continuous on $[-2,6]$.",
         "scoringNotes": {
           "acceptable": [
-            "The function is continuous on the closed interval and differentiable on its interior, satisfying MVT's hypotheses."
+            "Differentiability on the interval ensures no breaks between the endpoints."
           ],
           "unacceptable": [
-            "A positive derivative is the MVT condition."
+            "The function is continuous only at the endpoints."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that $f$ is differentiable on $(-2,6)$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The derivative exists throughout the interior from $-2$ to $6$."
+          ],
+          "unacceptable": [
+            "The function is differentiable at the two endpoints only."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Connects these interval conditions to the hypotheses of the Mean Value Theorem.",
+        "scoringNotes": {
+          "acceptable": [
+            "These closed-interval continuity and open-interval differentiability conditions allow the Mean Value Theorem to apply."
+          ],
+          "unacceptable": [
+            "A positive derivative is the only condition needed for the Mean Value Theorem."
           ]
         }
       }
