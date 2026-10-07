@@ -4,18 +4,18 @@ import {
   contentStringValues,
   type ContentStringSources,
 } from './content-string-values';
+import { splitMathSegments } from './math-segments';
 import type { Question, Stimulus } from './schema';
 
-const mathSegmentPattern = /(?<!\\)(\$\$|\$)([\s\S]*?)(?<!\\)\1/gu;
 const commandLikeGroupPattern = /(?<![A-Za-z\\])([A-Za-z]+)\{/gu;
 
 type LostBackslash = { token: string; offset: number };
 
 function lostBackslashTokens(text: string): LostBackslash[] {
   const problems: LostBackslash[] = [];
-  for (const segment of text.matchAll(mathSegmentPattern)) {
-    const math = segment[2];
-    if (math === undefined) continue;
+  for (const segment of splitMathSegments(text).segments) {
+    if (segment.kind !== 'math') continue;
+    const math = segment.text;
     for (const match of math.matchAll(commandLikeGroupPattern)) {
       const token = match[1];
       if (
@@ -25,10 +25,7 @@ function lostBackslashTokens(text: string): LostBackslash[] {
       ) {
         problems.push({
           token,
-          offset:
-            (segment.index ?? 0) +
-            (segment[1]?.length ?? 0) +
-            (match.index ?? 0),
+          offset: segment.start + segment.delimiter.length + (match.index ?? 0),
         });
       }
     }
