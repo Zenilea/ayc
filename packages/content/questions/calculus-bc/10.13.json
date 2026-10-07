@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.13-q07",
     "topicId": "10.13",
     "kind": "mcq",
-    "stem": "A velocity model is represented by a power series with radius of convergence 1. The series is integrated term by term from 0 to $x$ to obtain position. What is the radius of convergence of the position series?",
+    "stem": "A power series for a velocity function has radius of convergence 1. Its term-by-term antiderivative gives position, and the velocity coefficients are $c_n=1/n$ for $n\\ge1$. The integrated coefficient of $x^{n+1}$ is $c_n/(n+1)$. Which root-test limit determines the radius of the position series?",
     "options": [
       {
         "key": "A",
-        "text": "Radius $1/2$",
-        "rationale": "Not quite: Increasing each exponent by one during integration does not halve the radius."
+        "text": "$\\limsup |c_n/(n+1)|^{1/n}=1/2$",
+        "rationale": "Not quite: Dividing coefficients by $n+1$ contributes a factor whose nth root tends to 1, not $1/2$."
       },
       {
         "key": "B",
-        "text": "Radius $2$",
-        "rationale": "Not quite: Integrating coefficients does not double their exponential rate of decay."
+        "text": "$\\limsup |c_n/(n+1)|^{1/n}=2$",
+        "rationale": "Not quite: Integration does not multiply coefficients by $n+1$; it divides by that factor."
       },
       {
         "key": "C",
-        "text": "Infinite radius",
-        "rationale": "Not quite: Dividing coefficients by their new exponents does not create infinite radius from a finite one."
+        "text": "$\\limsup |c_n/(n+1)|^{1/n}=0$",
+        "rationale": "Not quite: The coefficient roots still approach 1 because $c_n=1/n$ has nth-root limit 1."
       },
       {
         "key": "D",
-        "text": "Radius $1$",
-        "rationale": "Correct: The coefficient factor $1/(n+1)$ has nth root tending to 1, so integration preserves radius 1."
+        "text": "$\\limsup |c_n/(n+1)|^{1/n}=1$",
+        "rationale": "Correct: $(1/[n(n+1)])^{1/n}\\to1$, so the integrated series has radius 1."
       }
     ],
     "answer": "D",
@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.13-q12",
     "topicId": "10.13",
     "kind": "frq",
-    "stem": "A sensor model uses the power series $\\sum_{n=1}^{\\infty}(x-1)^n/(n3^n)$ for real inputs near $x=1$. (a) Use the ratio test to find its radius. (b) Test convergence at $x=-2$. (c) Test convergence at $x=4$ and state the interval. (d) Explain how the two endpoint tests determine the interval.",
+    "stem": "A sensor model uses the power series $\\sum_{n=1}^{\\infty}(x-1)^n/(n3^n)$ for real inputs near $x=1$. (a) Use the ratio test to find its radius. (b) Test convergence at $x=-2$. (c) Test convergence at $x=4$ and state the interval. (d) Explain why endpoints require separate tests from interior points.",
     "rubric": [
       {
         "points": 2,
@@ -427,10 +427,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Connects the left endpoint inclusion to alternating convergence.",
+        "criterion": "(d) Explains that the ratio test gives absolute convergence only for interior points.",
         "scoringNotes": {
           "acceptable": [
-            "The alternating harmonic behavior keeps $x=-2$ in the interval."
+            "For $|x-1|<3$, the ratio limit is less than 1, so the series converges absolutely."
           ],
           "unacceptable": [
             "The left endpoint gives a positive harmonic series."
@@ -439,10 +439,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Connects the right endpoint exclusion to harmonic divergence.",
+        "criterion": "(d) Explains why the boundary points need separate tests.",
         "scoringNotes": {
           "acceptable": [
-            "At $x=4$ the terms are positive harmonic, so that endpoint is excluded."
+            "At $|x-1|=3$ the ratio limit is 1 and gives no conclusion, so another test is needed."
           ],
           "unacceptable": [
             "The right endpoint alternates and converges."

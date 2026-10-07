@@ -7,12 +7,12 @@
     "options": [
       {
         "key": "A",
-        "text": "The model predicts a factor of $1.24$.",
+        "text": "The model predicts a factor of $1.2400$.",
         "rationale": "Not quite: This omits $2!$ and uses $(0.2)^2$ rather than $(0.2)^2/2$."
       },
       {
         "key": "B",
-        "text": "The model predicts a factor of $1.12$.",
+        "text": "The model predicts a factor of $1.1200$.",
         "rationale": "Not quite: This halves the linear contribution, although the derivative of $e^x$ at zero is 1."
       },
       {
@@ -22,7 +22,7 @@
       },
       {
         "key": "D",
-        "text": "The model predicts a factor of $1.22$.",
+        "text": "The model predicts a factor of $1.2200$.",
         "rationale": "Correct: $1+0.2+(0.2)^2/2=1.22$."
       }
     ],
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.11-q06",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "What is the degree-2 Maclaurin polynomial for $\\sqrt{1+x}$ about $x=0$?",
+    "stem": "An engineer estimates $\\sqrt{1.04}$ using a degree-2 Taylor model for $f(x)=\\sqrt{1+x}$ centered at 0. Which polynomial should the model use?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.11-q07",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "Using the degree-2 Taylor polynomial of $\\ln x$ centered at 1, what is the approximation of $\\ln(1.1)$?",
+    "stem": "A calibration ratio is 1.1. Using the degree-2 Taylor polynomial for $\\ln x$ centered at 1, what estimate does the model give for $\\ln(1.1)$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$0.05$.",
-        "rationale": "Not quite: Taking $h/2=0.05$ confuses the linear term with its coefficient; the polynomial is $h-h^2/2=0.095$."
+        "rationale": "Not quite: Using half the displacement $h/2=0.05$ as the estimate omits the full linear term $h=0.1$."
       },
       {
         "key": "C",
@@ -327,7 +327,7 @@
             "$f''(0)=-1/4$ gives coefficient $-1/8$ after division by $2!$."
           ],
           "unacceptable": [
-            "The coefficient is $P_2(x)=1+x/2-x^2/4$."
+            "The quadratic coefficient is $-1/4$, using $f''(0)$ without dividing by $2!$."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "The $x^2$ coefficient is $f''(0)/2!=-1/8$."
           ],
           "unacceptable": [
-            "At $x=0.04$, I used $1+0.04/2+(0.04)^2/8=1.0202$."
+            "Substituting $x=0.04$ answers the estimate part, but it does not identify the derivative that sets the quadratic coefficient."
           ]
         }
       }
@@ -421,7 +421,7 @@
             "Substitution into the Taylor polynomial gives $1/5-1/50+1/375=137/750$."
           ],
           "unacceptable": [
-            "Using $h=1/5$ gives about 0.0953."
+            "Substituting $x=1.2$ directly for the displacement gives $1.2-1.2^2/2+1.2^3/3=1.056$."
           ]
         }
       },
@@ -457,7 +457,7 @@
             "At this input, each successive term magnitude becomes smaller."
           ],
           "unacceptable": [
-            "The terms grow because each denominator gets larger."
+            "The alternating pattern stops after the cubic term, so later terms do not get smaller."
           ]
         }
       },

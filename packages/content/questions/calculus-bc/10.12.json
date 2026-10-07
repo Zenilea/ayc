@@ -173,12 +173,12 @@
       {
         "key": "B",
         "text": "$|R_3|\\le6(0.05)^4/4!$.",
-        "rationale": "Correct: Use the given $M=6$ and $|x-a|^{4}/4!$."
+        "rationale": "Correct: For $f(x)=\\ln x$, $f^{(4)}(x)=-6/x^4$, so $|f^{(4)}(x)|\\le6$ on $[1,1.05]$; the cubic remainder is $6(0.05)^4/4!$."
       },
       {
         "key": "C",
         "text": "$|R_3|\\le4(0.05)^4/4!$.",
-        "rationale": "Not quite: The stated derivative bound is 6, not the derivative order 4."
+        "rationale": "Not quite: The derivative order is 4, but $f^{(4)}(x)=-6/x^4$ and its magnitude is bounded by 6 on this interval."
       },
       {
         "key": "D",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.12-q09",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "A computer model uses the degree-2 Maclaurin polynomial for $e^x$ to approximate $e^{0.1}$. (a) Write the polynomial. (b) Give a bound for the magnitude of the third derivative on $[0,0.1]$. (c) Apply the Lagrange remainder formula. (d) Substitute the derivative bound to give a numerical error bound.",
+    "stem": "A computer uses the degree-2 Maclaurin polynomial for $e^x$ to approximate $e^{0.1}$. (a) Write the polynomial. (b) Find a bound for the magnitude of the third derivative on $[0,0.1]$. (c) Use the Lagrange remainder formula to find a numerical upper bound for the error, rounded to six decimal places.",
     "rubric": [
       {
         "points": 1,
@@ -299,13 +299,13 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Gives $e^{0.1}(0.1)^3/6$ as the numerical expression.",
+        "criterion": "(c) Substitutes $M=e^{0.1}$ and reports an error bound of approximately $0.000184$.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting $M=e^{0.1}$ gives about $0.000184$."
+            "The bound is $e^{0.1}(0.1)^3/6\\approx0.000184$."
           ],
           "unacceptable": [
-            "Using $M=1$ gives $(0.1)^3/6\\approx0.000167$."
+            "Using $M=1$ gives $(0.1)^3/6\\approx0.000167$, which is not the requested derivative bound."
           ]
         }
       }
@@ -339,7 +339,7 @@
             "The fourth derivative is $\\cos x$, whose magnitude has maximum 1 on this interval."
           ],
           "unacceptable": [
-            "The maximum magnitude is $1/2$, the quadratic coefficient."
+            "Evaluating $|f^{(4)}|$ only at the right endpoint gives $|\\cos(0.3)|\\approx0.955$, missing the larger value 1."
           ]
         }
       },
@@ -360,7 +360,7 @@
         "criterion": "(c) Explains that a degree-3 Taylor polynomial has a remainder involving the next, fourth derivative.",
         "scoringNotes": {
           "acceptable": [
-            "After degree 3, the first omitted Taylor contribution is controlled by a fourth derivative."
+            "The degree-3 polynomial stops at cubic terms, so the next Taylor contribution depends on $f^{(4)}$."
           ],
           "unacceptable": [
             "A cubic approximation uses the third derivative in the remainder."
@@ -375,11 +375,11 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$ on $[0,1]$. (a) Write the equation whose solution gives the largest $b$ such that $e^x-P_4(x)<0.005$ for every $x$ in $[0,b]$, and use a calculator to find $b$. (b) State the interval on which the error is below $0.005$ and find the actual error at $x=1$. (c) Use a Lagrange remainder bound to determine whether the error at $x=0.7$ is guaranteed to be below $0.005.",
+    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$ on $[0,1]$. (a) Write the equation whose solution gives the threshold $b$ where $e^b-P_4(b)=0.005 for every $x$ in $[0,b]$, and use a calculator to find $b$. (b) State the interval on which the error is below $0.005$ and find the actual error at $x=1$. (c) Use a Lagrange remainder bound to determine whether the error at $x=0.7$ is guaranteed to be below $0.005.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses the equation $e^b-P_4(b)=0.005$.",
+        "criterion": "(a) Sets the threshold equation $e^b-P_4(b)=0.005$.",
         "scoringNotes": {
           "acceptable": [
             "The boundary equation is $e^b-(1+b+b^2/2+b^3/6+b^4/24)=0.005$."
@@ -403,10 +403,10 @@
       },
       {
         "points": 1,
-        "criterion": "(a) Identifies $b$ as the largest endpoint with error below the tolerance on the whole interval.",
+        "criterion": "(a) Identifies $b$ as the point where the error reaches the tolerance.",
         "scoringNotes": {
           "acceptable": [
-            "The remainder grows on $[0,1]$, so values before this crossing stay below the tolerance."
+            "At the threshold, the error equals $0.005$; below it, the error is smaller."
           ],
           "unacceptable": [
             "The error is below the tolerance after the crossing."
@@ -433,7 +433,7 @@
             "At x=1, the error is $e-P_4(1)\\approx0.009948$."
           ],
           "unacceptable": [
-            "At 1, $P_4(1)-e\\approx-0.009948$, so the error magnitude is negative."
+            "At $x=1$, $P_4(1)-e$ is negative, so I report a negative error magnitude."
           ]
         }
       },
@@ -481,7 +481,7 @@
             "Because $0.00282<0.005$, the theorem guarantees the requested accuracy there."
           ],
           "unacceptable": [
-            "The actual error at 1 exceeds the tolerance, so the bound at 0.7 cannot guarantee accuracy."
+            "The bound at 0.7 is not useful because the actual error at 1 is larger."
           ]
         }
       }
@@ -663,13 +663,13 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.017$",
-        "rationale": "Not quite: The general bound $|f^{(5)}|\\le1$ gives $1(1.15)^5/5!\\approx0.017$; the stimulus supplies the sharper maximum $M=\\sin(1.15)$."
+        "text": "$0.015$",
+        "rationale": "Not quite: This substitutes the sharper derivative maximum $\\sin(1.15)$ instead of using the specified bound $M=1$."
       },
       {
         "key": "B",
-        "text": "$0.015$",
-        "rationale": "Correct: On the interval, the maximum fifth-derivative magnitude is $\\sin(1.15)$. Thus $|R_4(1.15)|\\le\\sin(1.15)(1.15)^5/5!\\approx0.0153$, which rounds to $0.015$."
+        "text": "$0.017$",
+        "rationale": "Correct: With the stated $M=1$, the bound is $1(1.15)^5/5!=0.0168\\ldots$, which rounds to $0.017$."
       },
       {
         "key": "C",
@@ -735,7 +735,7 @@
       {
         "key": "B",
         "text": "The bound is $0.101$, so the error is not certified below $0.060$.",
-        "rationale": "Not quite: A degree-2 Lagrange remainder uses the cube of the displacement. Using $2(0.55)^3/3!$ gives $0.055458$, not $0.101$."
+        "rationale": "Not quite: Squaring the displacement instead of cubing it gives $2(0.55)^2/3!=0.100833\\ldots$, which rounds to $0.101$."
       },
       {
         "key": "C",

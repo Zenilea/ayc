@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.1-q04",
     "topicId": "10.1",
     "kind": "mcq",
-    "stem": "A process contributes $a_n=2^{-n}$ units in cycle $n$, starting at $n=1$. What is the total contribution over all cycles?",
+    "stem": "A water sensor records a correction of $2^{-n}$ units during cycle $n$, beginning with cycle 1. Which calculation gives the total correction over the first four cycles?",
     "options": [
       {
         "key": "A",
-        "text": "The total is 2 units.",
-        "rationale": "Not quite: Starting the geometric series at $n=0$ adds a term 1 that this process does not include."
+        "text": "$7/8$ unit",
+        "rationale": "Not quite: Omitting the fourth-cycle term gives $1/2+1/4+1/8=7/8$."
       },
       {
         "key": "B",
-        "text": "The total is $1/2$ unit.",
-        "rationale": "Not quite: This is the first cycle contribution, not the sum of all later contributions."
+        "text": "$1-2^{-5}=31/32$ units",
+        "rationale": "Not quite: The four listed powers sum to $15/16$; using the fifth power as a term adds one extra cycle."
       },
       {
         "key": "C",
-        "text": "The total is 1 unit.",
-        "rationale": "Correct: The first term is $1/2$ and the ratio is $1/2$, so the geometric sum is $(1/2)/(1-1/2)=1$."
+        "text": "$15/16$ unit",
+        "rationale": "Correct: $1/2+1/4+1/8+1/16=15/16$."
       },
       {
         "key": "D",
-        "text": "The total grows without bound.",
-        "rationale": "Not quite: The common ratio has magnitude below 1, so the geometric series has a finite sum."
+        "text": "$1/16$ unit",
+        "rationale": "Not quite: This is only the fourth cycle’s correction, not the four-cycle total."
       }
     ],
     "answer": "C",
@@ -172,8 +172,8 @@
       },
       {
         "key": "B",
-        "text": "The reading approaches $9/2$.",
-        "rationale": "Not quite: This is the first update $s_1=(0+5)/2$, not the limiting value."
+        "text": "The reading approaches $5/2$.",
+        "rationale": "Not quite: $s_1=(0+5)/2=5/2$ is the first update, not the limiting value."
       },
       {
         "key": "C",
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The squeeze theorem gives a limit of 3.",
-        "rationale": "Correct: The correction lies between $-1/n$ and $1/n$, and both bounds approach zero."
+        "text": "The correction vanishes because its absolute value is bounded by $1/n$.",
+        "rationale": "Correct: $|(-1)^n/n|=1/n\\to0$, so the reading approaches 3."
       },
       {
         "key": "B",
-        "text": "The reading fails to converge because the correction changes sign.",
-        "rationale": "Not quite: The alternating correction has magnitude $1/n$, which shrinks to zero, so its sign changes do not prevent convergence."
+        "text": "The correction keeps the sequence from converging because its sign alternates.",
+        "rationale": "Not quite: Alternating signs do not prevent convergence when the correction magnitude $1/n$ tends to zero."
       },
       {
         "key": "C",
-        "text": "The reading approaches $7/2$, the second recorded value.",
-        "rationale": "Not quite: $s_2=7/2$ is one reading; the correction tends to zero as $n$ grows."
+        "text": "The correction settles at $1/2$, so the reading approaches $7/2$.",
+        "rationale": "Not quite: $1/n$ tends to zero, not $1/2$; $s_2=7/2$ is just one term."
       },
       {
         "key": "D",
-        "text": "The reading approaches 2, the first recorded value.",
-        "rationale": "Not quite: $s_1=2$ is a finite-cycle value; later corrections shrink toward zero around 3."
+        "text": "The correction settles at $-1$, so the reading approaches 2.",
+        "rationale": "Not quite: The correction at $n=1$ is $-1$, but its magnitude shrinks toward zero."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.1-q09",
     "topicId": "10.1",
     "kind": "frq",
-    "stem": "A process starts with 4 units and adds $2/[n(n+1)]$ units during cycle $n$, for $n=1,2,\\ldots$. (a) Rewrite the added amount using partial fractions and find the limiting total. (b) Find the total after cycles 1 and 2. (c) Explain why neither early total must equal the limiting total.",
+    "stem": "A process starts with 4 units and adds $2/[n(n+1)]$ units during cycle $n$, for $n=1,2,\\ldots$. (a) Rewrite the added amount using partial fractions and find the limiting total. (b) Find the total after cycles 1 and 2. (c) Explain why neither early total needs to equal the limiting total.",
     "rubric": [
       {
         "points": 1,
@@ -290,7 +290,7 @@
         "criterion": "(b) Finds totals after cycles 1 and 2 as 5 and $16/3$ units.",
         "scoringNotes": {
           "acceptable": [
-            "After the first two cycles the totals are 5 and $16/3$ units."
+            "Cycle 1 adds 1 for a total of 5; cycle 2 adds 2/3, bringing the total to 16/3."
           ],
           "unacceptable": [
             "After cycles 1 and 2, the added amounts are 1 and $2/3$, so the balance is $5+2/3$ units."
@@ -305,7 +305,7 @@
             "After any finite cycle, later positive additions remain, but their telescoping tail shrinks toward zero."
           ],
           "unacceptable": [
-            "Each finite total already equals the limit because the next addition is small."
+            "The total after cycle 2 is already the limit because the remaining additions are small."
           ]
         }
       }

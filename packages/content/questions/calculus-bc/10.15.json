@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$|x|\\le1$",
-        "rationale": "Correct: For $|x|<1$ the series converges absolutely; at $x=\\pm1$ it is the alternating harmonic series."
+        "text": "$[-1,1]$",
+        "rationale": "Correct: For $|x|<1$ convergence is absolute; at $x=\\pm1$ the series is alternating harmonic."
       },
       {
         "key": "B",
-        "text": "$|x|<1$",
-        "rationale": "Not quite: This gives the radius interior but omits the convergent alternating-harmonic endpoints."
+        "text": "$(-1,1)$",
+        "rationale": "Not quite: This omits both endpoints, where the series is alternating harmonic and converges."
       },
       {
         "key": "C",
-        "text": "$(-1,1)$",
-        "rationale": "Not quite: For $|x|>1$ the terms fail to approach zero."
+        "text": "$[-1,1)$",
+        "rationale": "Not quite: At $x=-1$, the factor $x^{2n}$ is 1, so the alternating harmonic series also converges there."
       },
       {
         "key": "D",
-        "text": "$[-1,1)$",
-        "rationale": "Not quite: For $|x|>1$, the term magnitudes $|x|^{2n}/n$ do not approach zero."
+        "text": "$(-1,1]$",
+        "rationale": "Not quite: At $x=-1$, the terms are $(-1)^{n-1}/n$, which also converge."
       }
     ],
     "answer": "A",
@@ -269,7 +269,7 @@
             "Differentiation changes each $x^n$ to $nx^{n-1}$, starting at $n=1$."
           ],
           "unacceptable": [
-            "Differentiating $x^n$ leaves $x^n$ because the exponent stays unchanged."
+            "Differentiating $x^n$ gives $nx^n$ because the exponent is copied unchanged."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Setting $m=n-1$ gives coefficients $m+1$, hence $1+2x+3x^2+\\cdots$."
           ],
           "unacceptable": [
-            "Reindexing from n=1 leaves the constant term 1 as the first term."
+            "Reindexing with $m=n-1$ gives $m x^m$ and removes the constant term."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "At $x=1$, the series is $1-1/3+1/5-1/7+\\cdots$; at $x=-1$ its sign reverses, and both converge."
           ],
           "unacceptable": [
-            "At $x=1$, alternating signs make the positive harmonic series converge."
+            "At $x=1$, the positive odd-reciprocal series diverges."
           ]
         }
       },
@@ -375,50 +375,38 @@
     "id": "calculus-bc-10.15-q11",
     "topicId": "10.15",
     "kind": "frq",
-    "stem": "For $|x|<1$, the geometric series gives $1/(1+x^2)=\\sum_{n=0}^{\\infty}(-1)^n x^{2n}$. This expansion can approximate angles through the inverse tangent function. (a) Integrate term by term from 0 to $x$ to obtain a series for $\\arctan x$. (b) Write the first four nonzero terms. (c) Find the interval of convergence by checking the endpoints. (d) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
+    "stem": "The geometric expansion $1/(1-u)=\\sum_{n=0}^{\\infty}u^n$ is valid for $|u|<1$. (a) Use it to obtain a series for $1/(1+x^2)$, then integrate term by term from 0 to $x$ to get a series for $\\arctan x$ and write its first four nonzero terms. (b) Test both endpoints and give the interval of convergence. (c) Use the alternating-series estimate to bound the error after four terms at $x=1/2$.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Substitutes $u=-x^2$ in the geometric expansion.",
+        "criterion": "(a) Substitutes $u=-x^2$ to obtain $1-x^2+x^4-\\cdots$.",
         "scoringNotes": {
           "acceptable": [
-            "Replacing $u$ with $-x^2$ generates alternating even powers."
+            "Replacing $u$ with $-x^2$ gives alternating even powers."
           ],
           "unacceptable": [
-            "Using $u=x^2$ makes the terms alternate."
+            "Using $u=x^2$ gives all positive powers."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(a) Obtains $1-x^2+x^4-x^6+\\cdots$ for $1/(1+x^2)$.",
+        "criterion": "(a) Integrates term by term to obtain $\\sum_{n=0}^{\\infty}(-1)^n x^{2n+1}/(2n+1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The reciprocal series begins $1-x^2+x^4-x^6+\\cdots$."
+            "Integrating each even power gives $x-x^3/3+x^5/5-\\cdots$."
           ],
           "unacceptable": [
-            "Positive powers would result from substituting $u=x^2$ rather than $u=-x^2$."
+            "The integrated terms retain even powers of $x$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Integrates each term from 0 to $x$ to form $\\sum(-1)^n x^{2n+1}/(2n+1)$.",
+        "criterion": "(a) Gives the first four nonzero terms $x-x^3/3+x^5/5-x^7/7$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating $t^{2n}$ from zero produces $x^{2n+1}/(2n+1)$."
-          ],
-          "unacceptable": [
-            "Integration leaves each even power unchanged."
-          ]
-        }
-      },
-      {
-        "points": 1,
-        "criterion": "(b) Writes the first four nonzero terms $x-x^3/3+x^5/5-x^7/7$.",
-        "scoringNotes": {
-          "acceptable": [
-            "The terms are $x$, $-x^3/3$, $x^5/5$, and $-x^7/7$."
+            "The terms through degree 7 are $x$, $-x^3/3$, $x^5/5$, and $-x^7/7$."
           ],
           "unacceptable": [
             "The third term is $x^5/3$."
@@ -427,61 +415,73 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds radius 1 from the geometric condition $|x|<1$.",
+        "criterion": "(b) Shows convergence at $x=1$ by the alternating-series test.",
         "scoringNotes": {
           "acceptable": [
-            "The original geometric series requires $|x|<1$, so the radius is 1."
+            "At 1 the terms alternate as odd reciprocals with magnitudes decreasing to zero."
           ],
           "unacceptable": [
-            "The radius is 2 because the powers are even."
+            "At 1 the positive harmonic series diverges."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Shows convergence at $x=1$ by the alternating-series test.",
+        "criterion": "(b) Shows convergence at $x=-1$.",
         "scoringNotes": {
           "acceptable": [
-            "At 1 the terms are alternating odd reciprocals and decrease to zero."
+            "At $-1$ the signs reverse, giving another convergent alternating odd-reciprocal series."
           ],
           "unacceptable": [
-            "At 1 the series is positive harmonic."
+            "At $-1$ all terms are positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Shows convergence at $x=-1$ and reports interval $[-1,1]$.",
+        "criterion": "(b) Reports the interval of convergence $[-1,1]$.",
         "scoringNotes": {
           "acceptable": [
-            "At $-1$ the signs reverse, giving another convergent alternating odd-reciprocal series; both endpoints are included."
+            "Both endpoints converge, so the interval is $[-1,1]$."
           ],
           "unacceptable": [
-            "The interval is $(-1,1)$ because endpoint tests are unnecessary."
+            "The interval is $(-1,1)$ because endpoints are never tested."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Identifies the first omitted term magnitude $(1/2)^9/9=1/4608$.",
+        "criterion": "(c) Identifies the first omitted term magnitude $(1/2)^9/9=1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "After the $x^7$ term, the next magnitude at $1/2$ is $(1/2)^9/9=1/4608$."
+            "After the $x^7$ term, the next magnitude is $(1/2)^9/9$."
           ],
           "unacceptable": [
-            "The omitted term is $(1/2)^8/8$."
+            "The next power is $x^8$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Applies the alternating-series estimate to bound the error by $1/4608$.",
+        "criterion": "(c) Uses the alternating-series estimate to bound error by $1/4608$.",
         "scoringNotes": {
           "acceptable": [
-            "The later magnitudes decrease, so the error is at most $1/4608$."
+            "The error is at most the first omitted magnitude $1/4608$."
           ],
           "unacceptable": [
-            "The error equals the omitted term exactly."
+            "The error equals the first omitted term exactly."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States the numerical bound is approximately $0.000218$.",
+        "scoringNotes": {
+          "acceptable": [
+            "$1/4608\\approx0.000217$, so $0.000218$ is a rounded upper bound."
+          ],
+          "unacceptable": [
+            "The bound is $1/512$."
           ]
         }
       }
