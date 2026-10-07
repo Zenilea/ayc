@@ -34,27 +34,27 @@
     "id": "physics-1-5.6-q02",
     "topicId": "5.6",
     "kind": "mcq",
-    "stem": "A flywheel rotates at a steady 40 rad/s while its net torque is zero. What is its angular acceleration?",
+    "stem": "A pulley with rotational inertia $0.50\\,\\text{kg}\\cdot\\text{m}^2$ experiences a net torque of $2.0\\,\\text{N}\\cdot\\text{m}$ for 3.0 s from rest. What angular acceleration does it have?",
     "options": [
       {
         "key": "A",
-        "text": "$0\\,\\text{rad/s}^2$",
-        "rationale": "Correct: From $\\sum\\tau=I\\alpha$, zero net torque gives zero angular acceleration."
+        "text": "$4.0\\,\\text{rad/s}^2$",
+        "rationale": "Correct: $\\alpha=\\tau/I=2.0/0.50=4.0$ rad/s²."
       },
       {
         "key": "B",
-        "text": "$40\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: This treats angular speed as angular acceleration, although they have different units."
+        "text": "$1.5\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: This multiplies torque by time rather than dividing by rotational inertia."
       },
       {
         "key": "C",
-        "text": "$80\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: Dividing the 40 rad/s speed by the 0.50 s interval invents an interval not given in the steady rotation."
+        "text": "$6.0\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: This multiplies torque by the time interval and treats angular impulse as acceleration."
       },
       {
         "key": "D",
-        "text": "$-40\\,\\text{rad/s}^2$",
-        "rationale": "Not quite: Rotation alone does not imply angular acceleration; the stated net torque is zero."
+        "text": "$0.25\\,\\text{rad/s}^2$",
+        "rationale": "Not quite: This divides inertia by torque rather than using $\\tau=I\\alpha$."
       }
     ],
     "answer": "A",
@@ -258,10 +258,10 @@
         "criterion": "(a) Calculates $\\tau=rF=(0.50)(16)=8.0$ N·m.",
         "scoringNotes": {
           "acceptable": [
-            "The tangential pull creates 8.0 N·m of torque on the wheel."
+            "With the 0.50 m radius and tangent pull, $\\tau=0.50(16)=8.0$ N·m."
           ],
           "unacceptable": [
-            "The torque is 16 N·m from using a 1.0 m radius."
+            "For example, I use the 1.0 m diameter and get 16 N·m."
           ]
         }
       },
@@ -270,10 +270,10 @@
         "criterion": "(b) Uses $\\alpha=\\tau/I=8.0/0.80=10$ rad/s².",
         "scoringNotes": {
           "acceptable": [
-            "Dividing 8.0 N·m by 0.80 kg·m² gives 10 rad/s²."
+            "The angular acceleration is $8.0/0.80=10$ rad/s²."
           ],
           "unacceptable": [
-            "Multiplying torque and inertia gives 6.4 in mixed units."
+            "For example, I multiply 8.0 N·m by 0.80 kg·m²."
           ]
         }
       },
@@ -282,10 +282,10 @@
         "criterion": "(c) From rest, calculates $\\omega=\\alpha t=(10)(3.0)=30$ rad/s.",
         "scoringNotes": {
           "acceptable": [
-            "From rest, the wheel reaches 30 rad/s after three seconds."
+            "Starting from rest, $\\omega=(10)(3.0)=30$ rad/s."
           ],
           "unacceptable": [
-            "The result is $3.0/30=0.10$ rad/s after interchanging angular acceleration and final speed."
+            "For example, I divide 3.0 s by 30 rad/s and get 0.10 rad/s."
           ]
         }
       },
@@ -294,10 +294,10 @@
         "criterion": "(d) Predicts doubled angular acceleration because net torque doubles while rotational inertia stays fixed.",
         "scoringNotes": {
           "acceptable": [
-            "Doubling the force doubles torque and angular acceleration for fixed inertia."
+            "Twice the force gives 16 N·m and $\\alpha=16/0.80=20$ rad/s²."
           ],
           "unacceptable": [
-            "A stronger pull halves acceleration because the wheel resists more."
+            "Doubling the force halves the angular acceleration to 5 rad/s²."
           ]
         }
       }
@@ -313,55 +313,104 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Block: $mg-T=ma$; pulley: $TR=I\\alpha$ with $\\alpha=a/R$.",
+        "criterion": "(a) Writes block equation $mg-T=ma$.",
         "scoringNotes": {
           "acceptable": [
-            "The block and pulley equations include tension, weight, and rotational torque."
+            "Taking downward positive gives $mg-T=ma$."
           ],
           "unacceptable": [
-            "The tension equals the full block weight during acceleration."
+            "For example, I write $T-mg=ma$ while taking down as positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) $T=(I/R^2)a=4a$, so $10=(1+4)a$ and $a=2.0$ m/s².",
+        "criterion": "(a) Writes pulley equation $TR=I\\alpha$.",
         "scoringNotes": {
           "acceptable": [
-            "Solving the coupled equations gives a downward acceleration of 2.0 m/s²."
+            "String torque is $TR$, so $TR=I\\alpha$."
           ],
           "unacceptable": [
-            "The acceleration is negative from subtracting the pulley term."
+            "For example, I set torque equal to $I/\\alpha$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) $T=m(g-a)=8.0$ N and $\\alpha=a/R=20$ rad/s².",
+        "criterion": "(a) Relates motion with $a=\\alpha R$.",
         "scoringNotes": {
           "acceptable": [
-            "The string tension is 8.0 N and pulley angular acceleration is 20 rad/s²."
+            "The rim tangential acceleration gives $a=\\alpha R$."
           ],
           "unacceptable": [
-            "Using the wrong radius gives a tension of 10 N and angular acceleration of 25 rad/s²."
+            "The response is: I use $a=\\alpha/R$."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that the block accelerates downward, so net force is downward and $T<mg$.",
+        "criterion": "(b) Uses $T=(I/R^2)a=4a$.",
         "scoringNotes": {
           "acceptable": [
-            "The block accelerates downward, so its weight exceeds tension."
+            "Since $I/R^2=0.040/0.010=4.0$, tension is $T=4a$."
           ],
           "unacceptable": [
-            "The block accelerates downward because tension is greater than its weight."
+            "For example, I use $I/R=0.40$ as the coefficient."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Solves for downward acceleration $a=2.0$ m/s².",
+        "scoringNotes": {
+          "acceptable": [
+            "$10=(1+4)a$, so $a=2.0$ m/s² downward."
+          ],
+          "unacceptable": [
+            "For example, I subtract the pulley term and get 10 m/s²."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates tension as 8.0 N.",
+        "scoringNotes": {
+          "acceptable": [
+            "The response is: $T=1.0(10-2.0)=8.0$ N."
+          ],
+          "unacceptable": [
+            "Tension is 10 N while the block accelerates."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Calculates angular acceleration as 20 rad/s².",
+        "scoringNotes": {
+          "acceptable": [
+            "The response is: $\\alpha=a/R=2.0/0.10=20$ rad/s²."
+          ],
+          "unacceptable": [
+            "For example, I multiply by radius and get 0.20 rad/s²."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Explains that downward acceleration requires $mg>T$.",
+        "scoringNotes": {
+          "acceptable": [
+            "The block has a downward net force, so its weight exceeds tension."
+          ],
+          "unacceptable": [
+            "It accelerates down because tension exceeds its weight."
           ]
         }
       }
     ],
     "difficulty": 3,
-    "source": "generated"
+    "source": "generated",
+    "points": 8
   },
   {
     "id": "physics-1-5.6-q11",
