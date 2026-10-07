@@ -34,7 +34,7 @@
     "id": "physics-1-1.4-q02",
     "topicId": "1.4",
     "kind": "mcq",
-    "stem": "The same passenger now walks toward the back of the train at 2.0 m/s relative to the train, which still moves at 20 m/s east relative to the ground. What is her velocity relative to the ground?",
+    "stem": "A train travels east at 20 m/s relative to the ground. A passenger walks toward the back of the train at 2.0 m/s relative to the train. What is the passenger’s velocity relative to the ground?",
     "options": [
       {
         "key": "A",
@@ -44,7 +44,7 @@
       {
         "key": "B",
         "text": "18 m/s east",
-        "rationale": "Correct: Take east positive, so $20 + (-2.0) = +18$ m/s, east."
+        "rationale": "Taking east as positive gives $20+(-2.0)=18$ m/s, so the passenger still moves east relative to the ground."
       },
       {
         "key": "C",
@@ -84,8 +84,8 @@
       },
       {
         "key": "D",
-        "text": "The passenger measures the pole as moving at 20 m/s west because the ground and pole each move west relative to the train.",
-        "rationale": "Not quite: The pole and ground share one motion in the train frame; they are not two separate 10 m/s motions to add."
+        "text": "The passenger measures the pole as moving at 5 m/s west.",
+        "rationale": "This incorrectly assigns half the relative speed to the pole, even though its velocity in the passenger’s frame is set by the full train speed."
       }
     ],
     "answer": "C",
@@ -309,59 +309,132 @@
     "id": "physics-1-1.4-q10",
     "topicId": "1.4",
     "kind": "frq",
-    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction and identify the measured quantities. (b) Describe a procedure with repeated trials and one controlled variable. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope, noting the anomalous reading.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.82 |\n| 1.50 | 0.91 |\n\n(d) Explain what the slope means physically and give one limitation of the data.",
+    "stem": "Students test whether a cart released from rest has constant acceleration on a low-friction track. They have a cart, track, motion sensor, and timer. (a) State a testable prediction and identify the measured quantities. (b) Describe a procedure with repeated trials and one controlled variable. (c) The table gives position $x$ versus time $t$; transform the data to test a linear model and estimate its slope.\n\n| $t$ (s) | $x$ (m) |\n|---:|---:|\n| 0.50 | 0.11 |\n| 0.75 | 0.23 |\n| 1.00 | 0.39 |\n| 1.25 | 0.82 |\n| 1.50 | 0.91 |\n\n(d) Explain what the slope means physically and give one limitation of the data.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Predicts $x\\propto t^2$ for release from rest with constant acceleration and identifies time and position.",
+        "points": 1,
+        "criterion": "(a) Predicts that position is proportional to time squared for release from rest at constant acceleration.",
         "scoringNotes": {
           "acceptable": [
-            "If acceleration is constant from rest, position should scale with squared elapsed time; record $t$ and $x$."
+            "If acceleration is constant from rest, equal increases in time squared correspond to a linear position trend."
           ],
           "unacceptable": [
-            "A constant-acceleration cart should travel equal distances in equal time intervals."
+            "The cart travels equal distances in equal time intervals as it speeds up."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(b) Describes releasing from the same point without a push, measuring positions at set times, and repeating with fixed cart/track.",
+        "points": 1,
+        "criterion": "(a) Identifies elapsed time as the independent quantity and position as the dependent measurement.",
         "scoringNotes": {
           "acceptable": [
-            "Start the cart from rest at the marked location, log sensor position at each time, repeat runs, and keep the track tilt unchanged."
+            "I vary the recorded time and measure the cart’s position."
           ],
           "unacceptable": [
-            "Change the track angle for every reading so the acceleration varies."
+            "I vary the position and measure how much time the sensor has."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(c) Plots $x$ against $t^2$, identifies 1.25 s, 0.82 m as an anomalously high measurement, and gives an inlier-fit slope from $0.38$ to $0.42\\,\\text{m/s}^2$.",
+        "points": 1,
+        "criterion": "(b) Describes releasing the cart from rest at the same marked starting point.",
         "scoringNotes": {
           "acceptable": [
-            "With the 1.25 s trial set aside, the line through the remaining $x$ versus $t^2$ readings rises about $0.40\\,\\text{m}$ per $\\text{s}^2$."
+            "I release the cart from rest at the same mark for each run."
           ],
           "unacceptable": [
-            "The 1.25 s position confirms the trend, so the $x$ versus $t$ plot is a straight line with slope 0.40 m/s."
+            "I give the cart a different push from different starting marks."
           ]
         }
       },
       {
-        "points": 2,
-        "criterion": "(d) Relates the slope of $x$ versus $t^2$ to $a/2$ and notes sensor timing or residual friction as limitations.",
+        "points": 1,
+        "criterion": "(b) Records position at known elapsed times with the motion sensor and timer.",
         "scoringNotes": {
           "acceptable": [
-            "Since $x=\\frac12at^2$, the fitted slope estimates half the acceleration; sensor resolution can limit this estimate."
+            "I record sensor position at several timed points during each run."
           ],
           "unacceptable": [
-            "The slope of the $x$ versus $t^2$ graph is the cart velocity."
+            "I record the cart’s final position without recording when it gets there."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Repeats trials and keeps the track tilt fixed.",
+        "scoringNotes": {
+          "acceptable": [
+            "I repeat the runs while keeping the track angle unchanged."
+          ],
+          "unacceptable": [
+            "I tilt the track differently on every trial."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Plots position against squared elapsed time to test the predicted linear relationship.",
+        "scoringNotes": {
+          "acceptable": [
+            "I graph $x$ vertically against $t^2$ horizontally and check whether the points follow a line."
+          ],
+          "unacceptable": [
+            "I plot position against time and expect a horizontal line."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Estimates a positive best-fit slope near $0.40\\,\\text{m/s}^2$ from the plotted data.",
+        "scoringNotes": {
+          "acceptable": [
+            "The fitted line rises about 0.40 m for each second squared."
+          ],
+          "unacceptable": [
+            "The graph’s slope is about 0.40 m/s because position is divided by time."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Relates the slope of position versus time squared to half the acceleration.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $x=\\frac12at^2$, the slope of this graph is $a/2$."
+          ],
+          "unacceptable": [
+            "The slope of position versus time squared is the cart’s velocity."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Identifies a limitation such as sensor resolution or residual friction.",
+        "scoringNotes": {
+          "acceptable": [
+            "Sensor resolution may make the measured positions differ from the model."
+          ],
+          "unacceptable": [
+            "There are no possible measurement limits in this experiment."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Connects the measured slope to an estimated acceleration using $a=2(\\text{slope})$.",
+        "scoringNotes": {
+          "acceptable": [
+            "A slope near 0.40 gives an acceleration near 0.80 m/s²."
+          ],
+          "unacceptable": [
+            "The acceleration equals the slope, about 0.40 m/s²."
           ]
         }
       }
     ],
     "difficulty": 3,
     "source": "generated",
-    "frqType": "experimental-design-analysis"
+    "frqType": "experimental-design-analysis",
+    "points": 10
   }
 ]
