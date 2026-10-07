@@ -385,7 +385,7 @@
             "Each cross section touches the rotation axis, so it is a disk with radius $\\sqrt{1+\\sin(x^2)}$."
           ],
           "unacceptable": [
-            "The radius is half the distance from the curve to the x-axis."
+            "The calculation gives half the distance from the curve to the x-axis."
           ]
         }
       },
@@ -409,19 +409,43 @@
             "Numerical integration gives approximately 4.116 cubic units."
           ],
           "unacceptable": [
-            "The volume is approximately 3.142 cubic units."
+            "The calculation gives approximately 3.142 cubic units."
           ]
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Gives rectangle volume $\\pi\\approx3.142$ and states the curved solid is larger.",
+        "points": 1,
+        "criterion": "(d) Gives the rectangle solid volume as $\\pi$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "The curved solid has volume 4.116 cubic units; the unit-height cylinder has volume $\\pi\\approx3.142$ cubic units."
+            "The height-1 rectangle generates volume $\\pi$ cubic units."
           ],
           "unacceptable": [
-            "The curve falls below height 1 on part of the interval, so its solid has less volume than the cylinder."
+            "The height-1 rectangle generates volume $2\\pi$ cubic units."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Gives the curved solid volume as about $4.116$ cubic units.",
+        "scoringNotes": {
+          "acceptable": [
+            "Numerical integration gives about $4.116$ cubic units for the curved solid."
+          ],
+          "unacceptable": [
+            "The curved solid encloses $\\pi$ cubic units."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States that the curved solid has greater volume.",
+        "scoringNotes": {
+          "acceptable": [
+            "Since $4.116>3.142$, the curved solid encloses more volume."
+          ],
+          "unacceptable": [
+            "The difference $4.116-\\pi$ is negative."
           ]
         }
       }

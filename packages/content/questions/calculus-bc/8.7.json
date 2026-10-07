@@ -3,7 +3,7 @@
     "id": "calculus-bc-8.7-q01",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "A solid has square cross sections perpendicular to the x-axis for $0≤x≤2$. The side length is $3-x$. Find its volume.",
+    "stem": "What volume do the square slices with side length $3-x$ enclose on $0\\le x\\le2$?",
     "options": [
       {
         "key": "A",
@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "$54$",
-        "rationale": "Not quite: This evaluates $2x^2$ at the endpoint and multiplies by the interval length."
+        "rationale": "Not quite: The cross-sectional area at $x=3$ is 18; treating that maximum slice as constant gives 54."
       },
       {
         "key": "B",
@@ -336,7 +336,7 @@
         "criterion": "(a) Integrates $3(2-x)^2$ on $[0,2]$ and obtains $8$.",
         "scoringNotes": {
           "acceptable": [
-            "The area is $3(2-x)^2$, so $\\int_0^2 3(2-x)^2dx=8$."
+            "The volume is $3(2-x)^2$, so $\\int_0^2 3(2-x)^2dx=8$."
           ],
           "unacceptable": [
             "Integrating only the width gives a volume of 2 cubic units."
@@ -414,14 +414,38 @@
         }
       },
       {
-        "points": 3,
-        "criterion": "(d) Reports $8/3$ cubic centimeters and notes square areas are nonnegative on the base.",
+        "points": 1,
+        "criterion": "(d) Gives the volume as $8/3$.",
         "scoringNotes": {
           "acceptable": [
-            "The volume is $8/3$ cm$^3$, and every square area is nonnegative on $[0,2]$."
+            "Integrating the square areas gives $8/3$."
           ],
           "unacceptable": [
-            "The volume is $8/3$ cm$^2$."
+            "Integrating the square areas gives $4/3$."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Uses cubic centimeters for the volume.",
+        "scoringNotes": {
+          "acceptable": [
+            "A side has units cm, so square-centimeter slices integrated over centimeters give cm³."
+          ],
+          "unacceptable": [
+            "The computed $8/3$ has units cm²."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Recognizes that the square cross-sectional areas are nonnegative.",
+        "scoringNotes": {
+          "acceptable": [
+            "Every cross section has a nonnegative area, so the computed volume is positive."
+          ],
+          "unacceptable": [
+            "The volume integral includes signed side lengths, so part of the volume is negative."
           ]
         }
       }
@@ -434,7 +458,7 @@
     "id": "calculus-bc-8.7-q12",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Find the canopy volume.",
+    "stem": "What is the canopy volume?",
     "options": [
       {
         "key": "A",
@@ -467,7 +491,7 @@
     "id": "calculus-bc-8.7-q13",
     "topicId": "8.7",
     "kind": "mcq",
-    "stem": "Find the roof volume.",
+    "stem": "What is the roof volume?",
     "options": [
       {
         "key": "A",

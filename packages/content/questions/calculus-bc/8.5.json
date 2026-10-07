@@ -3,27 +3,27 @@
     "id": "calculus-bc-8.5-q01",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find the area between $x=9$ and $x=y^2$ for $-3\\le y\\le3$.",
+    "stem": "Using horizontal slices, which integral gives the area enclosed by $x=9$ and $x=y^2$ for $-3\\le y\\le3$?",
     "options": [
       {
         "key": "A",
-        "text": "54",
-        "rationale": "Not quite: The full rectangle has width 9 and height 6, so its area is 54; subtracting the area under $y^2$ gives 36."
+        "text": "$\\int_{-3}^{3}(9+y^2)\\,dy$",
+        "rationale": "Not quite: Adding the x-coordinates does not measure the slice width."
       },
       {
         "key": "B",
-        "text": "18",
-        "rationale": "Not quite: Integrating only from $y=0$ to 3 gives one half of the symmetric region, area 18; the requested interval includes both halves, totaling 36."
+        "text": "$\\int_{-3}^{3}(y^2-9)\\,dy$",
+        "rationale": "Not quite: This reverses right and left endpoints, producing negative widths."
       },
       {
         "key": "C",
-        "text": "36",
-        "rationale": "Correct: $\\int_{-3}^3(9-y^2)dy=54-18=36$."
+        "text": "$\\int_{-3}^{3}(9-y^2)\\,dy$",
+        "rationale": "Correct: Each horizontal slice runs from $x=y^2$ to $x=9$, so its width is $9-y^2$."
       },
       {
         "key": "D",
-        "text": "27",
-        "rationale": "Not quite: The half-interval rectangle has area $9(3)=27$; subtracting the curved boundary on that half gives area 18, then the other half adds another 18."
+        "text": "$\\int_0^9(9-y^2)\\,dx$",
+        "rationale": "Not quite: The changing slice width is integrated with respect to $y$, whose bounds are $-3$ and 3."
       }
     ],
     "answer": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-8.5-q02",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $0\\le y\\le2,$ curves are x=2y+1 and x=1. Find the area. Include the full region between the curves over the stated y-interval.",
+    "stem": "What area lies between $x=2y+1$ and $x=1$ for $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-8.5-q03",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find area between x=3 and x=y+1 for $0\\le y\\le2.$ Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=3$ and $x=y+1$ on $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-8.5-q04",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $-1\\le y\\le1,$ x=2 and $x=y^{2}$ bound a region. Find its area. Include the full region between the curves over the stated y-interval.",
+    "stem": "For the region between $x=2$ and $x=y^2$ on $-1\\le y\\le1$, what is the greatest horizontal width of a slice?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Not quite: The full rectangle of width 2 and height 2 has area 4; the curved boundary removes part of it."
+        "text": "1",
+        "rationale": "Not quite: At either endpoint the width is $2-1=1$, but interior slices are wider."
       },
       {
         "key": "B",
-        "text": "2/3",
-        "rationale": "Not quite: $\\int_{-1}^1y^2dy=2/3$ is the curved-boundary area, not the region width $2-y^2$."
+        "text": "10/3",
+        "rationale": "Not quite: This is the total area, not the width of the widest individual slice."
       },
       {
         "key": "C",
-        "text": "5/3",
-        "rationale": "Not quite: The mean horizontal width is $5/3$; multiplying by height 2 gives area $10/3$."
+        "text": "4",
+        "rationale": "Not quite: This doubles the maximum width even though one horizontal slice extends only from 0 to 2."
       },
       {
         "key": "D",
-        "text": "10/3",
-        "rationale": "Correct: $\\int_{-1}^1(2-y^2)dy=4-2/3=10/3$ square units."
+        "text": "2",
+        "rationale": "Correct: The width is $2-y^2$, which reaches its maximum 2 at $y=0$."
       }
     ],
     "answer": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-8.5-q05",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Between x=5-y and x=1 for $0\\le y\\le3,$ find area. Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=5-y$ and $x=1$ for $0\\le y\\le3$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-8.5-q06",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Find area between x=y+2 and x=2-y on $0\\le y\\le1.$ Include the full region between the curves over the stated y-interval.",
+    "stem": "What is the area between $x=y+2$ and $x=2-y$ on $0\\le y\\le1$?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.5-q07",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "For $-2\\le y\\le0,$ x=4 and $x=2-y^{2}$ bound a region. Find its area. Include the full region between the curves over the stated y-interval.",
+    "stem": "For $x=4$ and $x=2-y^2$ on $-2\\le y\\le0$, how wide is the horizontal slice at $y=-1$?",
     "options": [
       {
         "key": "A",
-        "text": "-20/3",
-        "rationale": "Not quite: Reversing right and left gives $\\int_{-2}^0[-(2+y^2)]dy=-20/3$ square units."
+        "text": "5",
+        "rationale": "Not quite: Adding the endpoint coordinates gives 5, but width is right minus left."
       },
       {
         "key": "B",
-        "text": "20/3",
-        "rationale": "Correct: The width is $4-(2-y^2)=2+y^2$; integrating from -2 to 0 gives $4+8/3=20/3$."
+        "text": "3",
+        "rationale": "Correct: At $y=-1$, the left endpoint is $x=1$ and the right endpoint is $x=4$, giving width 3."
       },
       {
         "key": "C",
         "text": "4",
-        "rationale": "Not quite: The fixed width 2 contributes $2(2)=4$; the extra $y^2$ term contributes another $8/3$."
+        "rationale": "Not quite: This uses the right endpoint as the width and ignores the slice's positive left endpoint."
       },
       {
         "key": "D",
-        "text": "8/3",
-        "rationale": "Not quite: $\\int_{-2}^0y^2dy=8/3$ is only the curved part of the width; the constant width adds 4."
+        "text": "1",
+        "rationale": "Not quite: This is the left endpoint $x=2-(-1)^2$, not the distance across the slice."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-8.5-q08",
     "topicId": "8.5",
     "kind": "mcq",
-    "stem": "Between x=6 and x=2y+2 for $0\\le y\\le2,$ find the area. Include the full region between the curves over the stated y-interval.",
+    "stem": "The horizontal slice between $x=6$ and $x=2y+2$ has width 2 at which value of $y$ on $0\\le y\\le2$?",
     "options": [
       {
         "key": "A",
-        "text": "4",
-        "rationale": "Correct: The width is $6-(2y+2)=4-2y$, and its integral from 0 to 2 is 4."
+        "text": "1",
+        "rationale": "Correct: Solving $6-(2y+2)=2$ gives $y=1$."
       },
       {
         "key": "B",
-        "text": "8",
-        "rationale": "Not quite: Holding the initial width 4 across height 2 gives rectangle area 8; the slanted boundary narrows the region to area 4."
+        "text": "0",
+        "rationale": "Not quite: At $y=0$, the horizontal width is $6-2=4$."
       },
       {
         "key": "C",
         "text": "2",
-        "rationale": "Not quite: The average width is 2; multiplying by the interval height 2 gives area 4, so 2 alone is not the area."
+        "rationale": "Not quite: At $y=2$, the two x-values meet and the width is zero."
       },
       {
         "key": "D",
-        "text": "12",
-        "rationale": "Not quite: Integrating the fixed boundary $x=6$ across height 2 gives 12; subtracting the area under $x=2y+2$ leaves 4."
+        "text": "3",
+        "rationale": "Not quite: This lies outside the stated interval and would make the alleged width negative."
       }
     ],
     "answer": "A",
@@ -278,10 +278,10 @@
         "criterion": "(b) 1 point is earned for setting up $\\int_0^2(5-y^2)dy$.",
         "scoringNotes": {
           "acceptable": [
-            "$A=\\int_0^2(5-y^2)dy$."
+            "The calculation gives $A=\\int_0^2(5-y^2)dy$."
           ],
           "unacceptable": [
-            "$A=\\int_0^2(6-y^2)dy$ square units."
+            "The calculation gives $A=\\int_0^2(6-y^2)dy$ square units."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The width is $2-y-y^2$; integrating on [-2,1] gives $9/2$ square units."
           ],
           "unacceptable": [
-            "$\\int_{-2}^1(2-y-y^2)dy=1$ square unit."
+            "The area is $\\int_{-2}^1(2-y-y^2)dy=1$ square unit."
           ]
         }
       }

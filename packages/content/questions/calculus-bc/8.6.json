@@ -3,27 +3,27 @@
     "id": "calculus-bc-8.6-q01",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Find total area between y=x and $y=x^{3}$ for $-1\\le x\\le1;$ the curves meet at both endpoints and at zero.",
+    "stem": "The graphs $y=x$ and $y=x^3$ meet at $x=-1,0,1$. Which sum of integrals gives their total area on $[-1,1]$?",
     "options": [
       {
         "key": "A",
-        "text": "1/2",
-        "rationale": "Correct: Each lobe has area $\\int_0^1(x-x^3)dx=1/4$; symmetry gives total area $1/2$."
+        "text": "$\\int_{-1}^{0}(x^3-x)\\,dx+\\int_0^1(x-x^3)\\,dx$",
+        "rationale": "Correct: The upper curve changes at 0, so each integral uses the positive vertical gap on its subinterval."
       },
       {
         "key": "B",
-        "text": "0",
-        "rationale": "Not quite: The signed integrals of the two lobes cancel to 0; total area adds their positive magnitudes to $1/2$."
+        "text": "$\\int_{-1}^{1}(x^3-x)\\,dx$",
+        "rationale": "Not quite: The signed integral cancels the equal areas on opposite sides of zero."
       },
       {
         "key": "C",
-        "text": "1/4",
-        "rationale": "Not quite: One lobe has area $1/4$; the symmetric second lobe contributes another $1/4$."
+        "text": "$\\int_{-1}^{1}(x-x^3)\\,dx$",
+        "rationale": "Not quite: The integrand changes sign at zero, so this signed integral also cancels rather than totals both lobes."
       },
       {
         "key": "D",
-        "text": "1",
-        "rationale": "Not quite: Multiplying one lobe area $1/4$ by four gives 1; symmetry calls for two equal lobes, totaling $1/2$."
+        "text": "$\\int_{-1}^{0}(x-x^3)\\,dx+\\int_0^1(x^3-x)\\,dx$",
+        "rationale": "Not quite: Both integrands are negative on their stated intervals because the curve order is reversed."
       }
     ],
     "answer": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-8.6-q02",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Curves $y=x^{3}-3x$ and y=0 form lobes between -sqrt(3), 0, and sqrt(3). Find their combined area.",
+    "stem": "Curves $y=x^{3}-3x$ and y=0 form lobes between -sqrt(3), 0, and sqrt(3). What is their combined area?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-8.6-q04",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Find total area between y=cos(x) and the x-axis on [0,2pi]. Count each enclosed region on the interval as positive area.",
+    "stem": "What is the total area between y=cos(x) and the x-axis on [0,2pi]?",
     "options": [
       {
         "key": "A",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-8.6-q05",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Find total area between $y=x^{2}-1$ and y=0 on [-1,2]. Count each enclosed region on the interval as positive area.",
+    "stem": "For $y=x^2-1$ and $y=0$ on $[-1,2]$, at which interior x-value must an area integral split because the curves exchange order?",
     "options": [
       {
         "key": "A",
-        "text": "8/3",
-        "rationale": "Correct: The area on [-1,1] is $4/3$ and the area on [1,2] is $4/3$, totaling $8/3$."
+        "text": "1",
+        "rationale": "Correct: Solving $x^2-1=0$ gives intersections at $-1$ and 1; only 1 is an interior split point."
       },
       {
         "key": "B",
         "text": "0",
-        "rationale": "Not quite: The negative and positive signed integrals cancel to 0; total area adds the two lobe magnitudes and equals $8/3$."
+        "rationale": "Not quite: At zero the parabola is below the axis, and the curves do not intersect there."
       },
       {
         "key": "C",
-        "text": "4/3",
-        "rationale": "Not quite: The lobe on [-1,1] has area $4/3$; the lobe on [1,2] contributes another $4/3$."
+        "text": "2",
+        "rationale": "Not quite: This is the interval endpoint, where the parabola is above the axis, not an interior intersection."
       },
       {
         "key": "D",
-        "text": "16/3",
-        "rationale": "Not quite: Doubling the first lobe twice gives $4(4/3)=16/3$; symmetry requires one doubling, so the total is $8/3$."
+        "text": "-1",
+        "rationale": "Not quite: The curves meet at the left endpoint, but the order does not change inside the interval until $x=1$."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-8.6-q06",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Curves $y=x^{2}$ and y=2x intersect at 0 and 2. Find total area between them on [0,3].",
+    "stem": "The curves $y=x^2$ and $y=2x$ switch order at $x=2$. Which expression gives their total area on $[0,3]$?",
     "options": [
       {
         "key": "A",
-        "text": "4/3",
-        "rationale": "Not quite: The region from 0 to 2 has area $4/3$; the region from 2 to 3 also has area $4/3$, so the total is $8/3$."
+        "text": "$\\int_0^2(2x-x^2)\\,dx+\\int_2^3(2x-x^2)\\,dx$",
+        "rationale": "Not quite: After $x=2$, the expression changes sign and cannot represent positive area there."
       },
       {
         "key": "B",
-        "text": "0",
-        "rationale": "Not quite: The signed integrals over [0,2] and [2,3] cancel to 0; total area adds their magnitudes."
+        "text": "$\\int_0^3(2x-x^2)\\,dx$",
+        "rationale": "Not quite: This signed integral subtracts the portion on $[2,3]$ where the parabola is above the line."
       },
       {
         "key": "C",
-        "text": "17/6",
-        "rationale": "Not quite: A trapezoid over [2,3] with endpoint gaps 0 and 3 has area $3/2$; adding the first lobe $4/3$ gives $17/6$."
+        "text": "$\\int_0^2(x^2-2x)\\,dx+\\int_2^3(2x-x^2)\\,dx$",
+        "rationale": "Not quite: Each subinterval uses lower minus upper, so both contributions are negative."
       },
       {
         "key": "D",
-        "text": "8/3",
-        "rationale": "Correct: Each side of the crossing contributes $4/3$, so the total area is $8/3$."
+        "text": "$\\int_0^2(2x-x^2)\\,dx+\\int_2^3(x^2-2x)\\,dx$",
+        "rationale": "Correct: The line is above the parabola before 2, and the parabola is above the line after 2."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-8.6-q07",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "Find total area between $y=x^{3}-x$ and y=0 on [-1,1]. Count each enclosed region on the interval as positive area.",
+    "stem": "The curve $y=x^3-x$ is odd. Which statement correctly uses symmetry to find its total area with the x-axis on $[-1,1]$?",
     "options": [
       {
         "key": "A",
-        "text": "0",
-        "rationale": "Not quite: The two signed lobe integrals cancel to 0; their positive area magnitudes sum to $1/2$."
+        "text": "Use $\\int_{-1}^1(x^3-x)\\,dx=0$ as the total area.",
+        "rationale": "Not quite: The signed integrals cancel, although each lobe has positive area."
       },
       {
         "key": "B",
-        "text": "1/2",
-        "rationale": "Correct: Each lobe has area $1/4$, so total area is $1/2$."
+        "text": "Double $\\int_0^1(x-x^3)\\,dx$ to obtain $1/2$.",
+        "rationale": "Correct: The two lobes have equal area, and the right-hand gap is $x-x^3$."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Not quite: Doubling the correct total area $1/2$ counts both lobes twice, giving 1."
+        "text": "Double $\\int_0^1(x^3-x)\\,dx$ to obtain $-1/2$.",
+        "rationale": "Not quite: On $[0,1]$ the curve is below the axis, so the integrand must be reversed for area."
       },
       {
         "key": "D",
-        "text": "1/4",
-        "rationale": "Not quite: One lobe has area $1/4$; the equal lobe on the other side of zero must also be counted."
+        "text": "Use $\\int_0^1(x-x^3)\\,dx=1/4$ as the total area.",
+        "rationale": "Not quite: This is only one lobe; odd symmetry gives an equal lobe on $[-1,0]$."
       }
     ],
     "answer": "B",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-8.6-q08",
     "topicId": "8.6",
     "kind": "mcq",
-    "stem": "For $y=x^{3}-4x$ and y=0 on [-2,2], compute total area. Count each enclosed region on the interval as positive area.",
+    "stem": "For $y=x^{3}-4x$ and y=0 on [-2,2], what is total area?",
     "options": [
       {
         "key": "A",
