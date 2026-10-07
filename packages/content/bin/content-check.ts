@@ -88,6 +88,12 @@ const qualityRuleNames: ContentQualityRule[] = [
   'mcq-stem-form',
   'mcq-option-form',
   'rationale-arithmetic',
+  'tex-paren-script',
+  'stale-referent',
+  'closing-repeat',
+  'note-substance',
+  'lumped-criterion',
+  'giveaway',
 ];
 const sampledFindingRules = new Set<ContentQualityRule>([
   'repeated-option-ideas',
@@ -314,9 +320,13 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
       const ruleFindings = qualityFindings.filter(
         (finding) => finding.rule === rule,
       );
-      console.log(`${course.slug}: ${rule}: ${ruleFindings.length} violations`);
+      const findingLabel =
+        rule === 'giveaway' ? 'advisory candidates' : 'violations';
+      console.log(
+        `${course.slug}: ${rule}: ${ruleFindings.length} ${findingLabel}`,
+      );
       for (const finding of ruleFindings) {
-        failed = true;
+        if (!finding.advisory) failed = true;
         const questionIds = finding.questionIds ?? [];
         const examples = sampledFindingRules.has(finding.rule)
           ? questionIds.slice(0, 3)
@@ -460,6 +470,7 @@ for (const slug of courseSlugs) {
   for (const rule of [
     'near-duplicate-option',
     'unacceptable-close-to-acceptable',
+    'giveaway',
   ]) {
     const candidates = courseFindings.filter(
       (finding) => finding.rule === rule,
