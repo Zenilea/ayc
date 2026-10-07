@@ -259,7 +259,7 @@
     "id": "calculus-bc-9.8-q09",
     "topicId": "9.8",
     "kind": "frq",
-    "stem": "(a) For $r=2\\sin\\theta$, find the area swept from $\\theta=0$ to $\\pi/2$. (b) Find the area swept from $0$ to $\\pi$. (c) Explain how the symmetry of $r^2$ over the two half-intervals relates the results.",
+    "stem": "(a) For $r=2\\sin\\theta$, find the area swept from $\\theta=0$ to $\\theta=\\pi/2$. (b) Find the area swept from $\\theta=0$ to $\\theta=\\pi$. (c) Explain how the area in part (b) compares with the area in part (a).",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "The polar area formula is $A=\\frac12\\int r^2d\\theta$, giving $2\\int_0^{\\pi/2}\\sin^2\\theta d\\theta$."
           ],
           "unacceptable": [
-            "The polar area setup omits the factor one-half."
+            "The area is $\\frac12\\int_0^{\\pi/2}r\\,d\\theta=\\int_0^{\\pi/2}\\sin\\theta\\,d\\theta=1$."
           ]
         }
       },
@@ -299,10 +299,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Explains that r squared repeats symmetrically on the two half-intervals, so the second area is twice the first.",
+        "criterion": "(c) Explains that $r^2$ repeats symmetrically on the two half-intervals, so the area on $[0,\\pi]$ is twice the area on $[0,\\pi/2]$.",
         "scoringNotes": {
           "acceptable": [
-            "Because $\\sin^2\\theta$ mirrors across $\\pi/2$, each half contributes equal area."
+            "Since $\\sin(\\pi-\\theta)=\\sin\\theta$, the graph of $r^2$ on $[\\pi/2,\\pi]$ mirrors $[0,\\pi/2]$, so the total is twice the first area."
           ],
           "unacceptable": [
             "The radius is negative in the second half, so that part cancels the first half."
@@ -427,7 +427,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Uses $\\cos^2\\theta=\\frac{1+\\cos2\\theta}{2}$ to integrate the squared term.",
+        "criterion": "(c) Rewrites $(1+\\cos\\theta)^2$ in a form that can be integrated, for example by using a double-angle identity for $\\cos^2\\theta$.",
         "scoringNotes": {
           "acceptable": [
             "Rewriting $\\cos^2\\theta$ as $\\frac{1+\\cos2\\theta}{2}$ makes the integrand $\\frac32+2\\cos\\theta+\\frac12\\cos2\\theta$."
@@ -439,7 +439,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Finds an antiderivative $\\frac12\\left(\\frac32\\theta+2\\sin\\theta+\\frac14\\sin2\\theta\\right)$.",
+        "criterion": "(c) Finds a correct antiderivative of the rewritten integrand.",
         "scoringNotes": {
           "acceptable": [
             "Integrating term by term gives $\\frac32\\theta+2\\sin\\theta+\\frac14\\sin2\\theta$ inside the factor $\\frac12$."

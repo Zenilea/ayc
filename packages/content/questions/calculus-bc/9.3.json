@@ -67,31 +67,31 @@
     "id": "calculus-bc-9.3-q03",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A sensor traces $x=2t$, $y=t^2$ for $0\\le t\\le1$. What path length does it record, to the nearest thousandth?",
+    "stem": "A sensor traces $x=t^2$, $y=\\frac23t^3$ for $0\\le t\\le1$. What path length does it record?",
     "options": [
       {
         "key": "A",
-        "text": "$2.296$",
-        "rationale": "Correct: $L=\\int_0^1\\sqrt{4+4t^2}dt=\\sqrt2+\\operatorname{asinh}(1)\\approx2.296$."
+        "text": "$\\frac{4\\sqrt2-2}{3}$",
+        "rationale": "Correct: The speed is $\\sqrt{(2t)^2+(2t^2)^2}=2t\\sqrt{1+t^2}$, so $L=\\int_0^1 2t\\sqrt{1+t^2}\\,dt=\\frac23\\left[(1+t^2)^{3/2}\\right]_0^1=\\frac{4\\sqrt2-2}{3}$."
       },
       {
         "key": "B",
-        "text": "$2$",
-        "rationale": "Not quite: This is the horizontal displacement and ignores vertical change along the path."
+        "text": "$\\frac{\\sqrt{13}}{3}$",
+        "rationale": "Not quite: This is the straight-line distance from $(0,0)$ to $(1,2/3)$, which ignores the curvature of the path."
       },
       {
         "key": "C",
-        "text": "$2.828$",
-        "rationale": "Not quite: This treats endpoint speed $2\\sqrt2$ as constant for the whole interval."
+        "text": "$2\\sqrt2-1$",
+        "rationale": "Not quite: Omitting the factor $2/3$ from the antiderivative gives $\\left[(1+t^2)^{3/2}\\right]_0^1=2\\sqrt2-1$."
       },
       {
         "key": "D",
-        "text": "$1.414$",
-        "rationale": "Not quite: Dropping the factor 2 from both $x'=2$ and $y'=2t$ gives speed $\\sqrt{1+t^2}$, and evaluating it at $t=1$ gives $\\sqrt2\\approx1.414$ instead of integrating."
+        "text": "$2\\sqrt2$",
+        "rationale": "Not quite: This treats the endpoint speed $2\\sqrt2$ as constant for the whole interval."
       }
     ],
     "answer": "A",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -330,9 +330,7 @@
           "acceptable": [
             "Constant speed 3 over $0\\le t\\le\\pi$ gives path length $3\\pi$."
           ],
-          "unacceptable": [
-            "The path is not straight because its velocity direction changes as $t$ changes."
-          ]
+          "unacceptable": ["Path length is 3, because the speed is 3."]
         }
       },
       {
@@ -355,7 +353,7 @@
             "The arc accumulates motion along a semicircle, while displacement is the straight 6-unit chord."
           ],
           "unacceptable": [
-            "The trajectory is straight, so path length and displacement are equal."
+            "They differ because the particle speeds up near $t=\\pi$, so it travels farther than the chord."
           ]
         }
       }
@@ -400,27 +398,27 @@
     "id": "calculus-bc-9.3-q12",
     "topicId": "9.3",
     "kind": "mcq",
-    "stem": "A sensor follows the parametric route described in the stimulus from $t=0$ to $t=1$. What is the path length, to the nearest thousandth?",
+    "stem": "A sensor moves along the track $x(t)=3.406e^{-t}$, $y(t)=0.3t^2$ for $0\\le t\\le1$, where $x$ and $y$ are in meters. How far, in meters, does the sensor travel along the track?",
     "options": [
       {
         "key": "A",
-        "text": "$2.153$",
-        "rationale": "Not quite: Integrating only horizontal speed gives $|x(1)-x(0)|=2.153$."
+        "text": "The sensor travels $2.153$ m.",
+        "rationale": "Not quite: Integrating only horizontal speed gives $|x(1)-x(0)|=2.153$ m."
       },
       {
         "key": "B",
-        "text": "$2.453$",
-        "rationale": "Not quite: Adding horizontal and vertical travel gives $2.153+0.300=2.453$, rather than integrating speed."
+        "text": "The sensor travels $2.453$ m.",
+        "rationale": "Not quite: Adding horizontal and vertical travel gives $2.153+0.300=2.453$ m, rather than integrating speed."
       },
       {
         "key": "C",
-        "text": "$2.174$",
-        "rationale": "Not quite: The straight-line endpoint displacement is $\\sqrt{(3.406e^{-1}-3.406)^2+0.3^2}\\approx2.174$."
+        "text": "The sensor travels $2.174$ m.",
+        "rationale": "Not quite: The straight-line endpoint displacement is $\\sqrt{(3.406e^{-1}-3.406)^2+0.3^2}\\approx2.174$ m."
       },
       {
         "key": "D",
-        "text": "$2.190$",
-        "rationale": "Correct: Integrating $\\sqrt{(dx/dt)^2+(dy/dt)^2}$ over $[0,1]$ gives approximately $2.190$."
+        "text": "The sensor travels $2.190$ m.",
+        "rationale": "Correct: Integrating $\\sqrt{(dx/dt)^2+(dy/dt)^2}$ over $[0,1]$ gives approximately $2.190$ m."
       }
     ],
     "answer": "D",
