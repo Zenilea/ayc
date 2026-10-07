@@ -17,13 +17,13 @@
       },
       {
         "key": "C",
-        "text": "The minimum is $-1$ at $x=1$; the maximum is $5$ at $x=-1$ and $x=3$.",
-        "rationale": "Not quite: Substitution gives $f(-1)=f(3)=3$, not 5."
+        "text": "The minimum is $-1$ at $x=1$; the maximum is 3 at $x=3$, with the tie omitted.",
+        "rationale": "Not quite: The endpoint at $x=-1$ also has value 3, so the maximum is tied at both endpoints."
       },
       {
         "key": "D",
         "text": "The minimum is $-1$ at $x=1$; the maximum is $3$ at $x=-1$ and $x=3$.",
-        "rationale": "Correct: $f(1)=-1$, while the endpoint values are $f(-1)=f(3)=3$. "
+        "rationale": "Correct: $f(1)=-1$, while the endpoint values are $f(-1)=f(3)=3$."
       }
     ],
     "answer": "D",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-5.5-q03",
     "topicId": "5.5",
     "kind": "mcq",
-    "stem": "A continuous function on $[0,5]$ has exactly one critical number, $x=3$, where it has a local minimum. The function is differentiable elsewhere, and $f(0)>f(3)$ and $f(5)>f(3)$. Which conclusion follows?",
+    "stem": "A continuous sensor response has one interior critical input at $x=3$ on $[0,5]$, with $f(0)=8$, $f(3)=2$, and $f(5)=6$. Which pair reports the absolute minimum and maximum values with their locations?",
     "options": [
       {
         "key": "A",
-        "text": "The function reaches its absolute minimum at $x=3$.",
-        "rationale": "Correct: The local minimum at 3 is below both endpoint values, and no other interior critical number can be an absolute minimum."
+        "text": "Minimum: $2$ at $x=3$; maximum: $8$ at $x=0$",
+        "rationale": "Correct: The interior critical value 2 is below both endpoint values, and 8 is the larger endpoint value."
       },
       {
         "key": "B",
-        "text": "The function reaches its absolute maximum at $x=3$.",
-        "rationale": "Not quite: The stem identifies a local minimum at 3 and gives endpoint values above $f(3)$. "
+        "text": "Minimum: $8$ at $x=0$; maximum: $6$ at $x=5$",
+        "rationale": "Not quite: The interior response of 2 is below the value of 8 at the left endpoint."
       },
       {
         "key": "C",
-        "text": "The function reaches its absolute minimum at an endpoint.",
-        "rationale": "Not quite: Both endpoint values are greater than the value at the interior minimum $x=3$. "
+        "text": "Minimum: $2$ at $x=3$; maximum: $6$ at $x=5$",
+        "rationale": "Not quite: The endpoint at 0 has response 8, above the value 6 at 5."
       },
       {
         "key": "D",
-        "text": "The information does not determine whether the local minimum is absolute.",
-        "rationale": "Not quite: On the closed interval, an absolute minimum must occur at an endpoint or critical number; the only critical number and both endpoint comparisons are given."
+        "text": "Minimum: $6$ at $x=5$; maximum: $8$ at $x=0$",
+        "rationale": "Not quite: The response at the interior critical input is 2, below the value 6 at 5."
       }
     ],
     "answer": "A",
@@ -236,18 +236,18 @@
       },
       {
         "key": "B",
-        "text": "$-2,0,1,2,4$",
-        "rationale": "Not quite: The derivative roots are $-1$, 0, and 1; 4 is not in the interval and $-1$ was omitted."
+        "text": "$-2,-1,1,2$",
+        "rationale": "Not quite: This set omits $0$, another zero of $f\\prime(x)=x^3-x$ in the interval."
       },
       {
         "key": "C",
-        "text": "$-3,-1,0,1,2$",
-        "rationale": "Not quite: The critical inputs are correct, but $-3$ is not an endpoint of the stated interval; the endpoint is $-2$."
+        "text": "$-2,0,1,2$",
+        "rationale": "Not quite: This set omits $-1$, a zero of $f\\prime(x)=x^3-x$ in the interval."
       },
       {
         "key": "D",
-        "text": "$-2,-1,0,2,3$",
-        "rationale": "Not quite: The critical input 1 is omitted and 3 is not an endpoint; the interval ends at 2."
+        "text": "$-2,-1,0,1$",
+        "rationale": "Not quite: This set omits the right endpoint $2$ of the stated interval."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-5.5-q09",
     "topicId": "5.5",
     "kind": "frq",
-    "stem": "For $f(x)=x^3-3x^2+1$ on $[-1,3]$, (a) find interior critical numbers, (b) evaluate $f$ at those numbers and the endpoints, and (c) report the absolute extrema and their locations.",
+    "stem": "A sensor response is modeled by $f(x)=x^3-3x^2+1$ for $-1\\le x\\le3$. (a) Find its interior critical inputs. (b) Evaluate the response at those inputs and both endpoints. (c) Report the absolute extrema and their locations.",
     "rubric": [
       {
         "points": 1,
@@ -269,7 +269,7 @@
             "Factoring $f'=3x(x-2)$ and solving gives 0 and 2."
           ],
           "unacceptable": [
-            "The derivative factors as $3x(x+2)$, giving a negative critical input."
+            "The derivative has roots at $0$ and $-2$, so those are the critical inputs."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "Substitution into $x^{3}-3x^{2}+1$ gives 1 at zero and $8-12+1=-3$ at 2."
           ],
           "unacceptable": [
-            "The inputs 0 and 2 are reported as their function values."
+            "The response at 0 is 0, and the response at 2 is 2."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "The endpoint substitutions give $-1-3+1=-3$ and $27-27+1=1$."
           ],
           "unacceptable": [
-            "Dropping the negative sign on $(-1)^{3}$ gives an endpoint value of $-1$."
+            "At the left endpoint, $(-1)^3$ is positive, so I get $f(-1)=1$."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "The lowest entries in the comparison are $f(-1)=f(2)=-3$."
           ],
           "unacceptable": [
-            "The minimum is reported at $x=2$ while the tied value at $x=-1$ is omitted."
+            "The lower response is $-3$ at $x=2$; the equal reading at $x=-1$ is not included."
           ]
         }
       },
@@ -317,7 +317,7 @@
             "The largest entries are $f(0)=f(3)=1$."
           ],
           "unacceptable": [
-            "The value at 3 is reported as zero after dropping the constant term."
+            "The larger response is 1 at $x=3$; the same value at $x=0$ is omitted."
           ]
         }
       }

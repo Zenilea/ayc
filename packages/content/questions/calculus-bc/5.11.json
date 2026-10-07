@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$x=80$ units",
-        "rationale": "Not quite: Solving $2x-80=0$ as $x-80=0$ drops the factor 2 from the derivative."
+        "text": "$x=20$ units",
+        "rationale": "Not quite: The incorrect step $2x-80=0\\Rightarrow2x=40$ gives $x=20$ after dividing by 2."
       },
       {
         "key": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-5.11-q02",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A fixed-length ladder leans against a wall while its foot moves along the floor. The foot is closest to the wall at $t=3$ seconds. Which observation would justify that this distance is a minimum?",
+    "stem": "A ladder’s foot is measured 5.01 m, 5.00 m, and 5.02 m from the wall at 2.9 s, 3.0 s, and 3.1 s, respectively. Which conclusion is supported by these nearby observations?",
     "options": [
       {
         "key": "A",
-        "text": "Its distance is greater just before and just after 3 seconds than it is at 3.",
-        "rationale": "Correct: Nearby distances exceed the value at 3, so the distance has a local minimum there."
+        "text": "The distance reaches a local minimum.",
+        "rationale": "Correct: The value at 3.0 s is smaller than both nearby readings, supporting a local low point."
       },
       {
         "key": "B",
-        "text": "Its distance decreases before 3 and continues decreasing after 3.",
-        "rationale": "Not quite: Continued decrease after 3 would make a nearby later distance smaller than the value at 3."
+        "text": "The absolute minimum is established at 3.0 s.",
+        "rationale": "Not quite: Nearby data do not compare the full interval needed to establish an absolute minimum."
       },
       {
         "key": "C",
-        "text": "Its derivative is zero at 3, with no information about the signs on either side.",
-        "rationale": "Not quite: A zero derivative alone does not establish a minimum; the nearby distance comparison is needed."
+        "text": "A high point occurs near 3.0 s.",
+        "rationale": "Not quite: The center reading is lower, not higher, than the adjacent readings."
       },
       {
         "key": "D",
-        "text": "The foot’s speed is greatest at 3, which makes its distance smallest there.",
-        "rationale": "Not quite: The foot’s speed does not determine whether its distance from the wall is minimized."
+        "text": "No nearby low is indicated by the measurements.",
+        "rationale": "Not quite: The center reading is less than the readings just before and after it."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-5.11-q04",
     "topicId": "5.11",
     "kind": "mcq",
-    "stem": "A material-cost model has an unconstrained minimum at $x=5$, while feasible designs require $8\\le x\\le20$. Which approach finds a minimum over the feasible designs?",
+    "stem": "A material cost function $C(x)$ has an unconstrained minimum at $x=5$, while feasible designs require $8\\le x\\le20$. Which candidate set is sufficient to find a feasible minimum?",
     "options": [
       {
         "key": "A",
-        "text": "Use $x=5$ because the unconstrained model has its minimum there.",
-        "rationale": "Not quite: A design at 5 violates the feasible condition $8\\le x\\le20$."
+        "text": "Evaluate the cost at the feasible endpoints and at zeros of its second derivative.",
+        "rationale": "Not quite: Second-derivative zeros can mark concavity changes, but they are not the extrema candidates for the cost."
       },
       {
         "key": "B",
-        "text": "Use $x=8$ because it is the first feasible design.",
-        "rationale": "Not quite: The boundary is a candidate, but feasible critical points must also be compared."
+        "text": "Check the derivative zeros while ignoring boundary inputs.",
+        "rationale": "Not quite: This set omits the feasible endpoints, which can have lower cost than interior critical inputs."
       },
       {
         "key": "C",
-        "text": "Compare the cost at both feasible boundaries and any critical points in $[8,20]$.",
-        "rationale": "Correct: A continuous cost on a closed feasible interval attains its minimum at a boundary or an interior critical point."
+        "text": "Compare both feasible endpoints with interior stationary inputs.",
+        "rationale": "Correct: A continuous cost on a closed interval reaches a minimum at an endpoint or interior critical input."
       },
       {
         "key": "D",
-        "text": "Conclude that no feasible minimum exists because $x=5$ is outside the interval.",
-        "rationale": "Not quite: Excluding the unconstrained minimizer does not prevent a minimum on the closed feasible interval."
+        "text": "Choose the feasible input where the cost derivative is smallest.",
+        "rationale": "Not quite: Minimizing the derivative finds the steepest decrease in cost, not the input where cost itself is least."
       }
     ],
     "answer": "C",
@@ -167,22 +167,22 @@
     "options": [
       {
         "key": "A",
-        "text": "A square garden with 12 m sides and area 144 m$^{2}$.",
-        "rationale": "Correct: The fixed perimeter gives side length $48/4=12$ m, and the area is $12\\cdot12=144$ m$^{2}$. "
+        "text": "12 m by 12 m; area 144 m²",
+        "rationale": "Correct: The fixed perimeter gives side length $48/4=12$ m, and the area is $12\\cdot12=144$ m$^{2}$."
       },
       {
         "key": "B",
-        "text": "A square garden with 24 m sides and area 576 m$^{2}$.",
+        "text": "10 m by 14 m; area 140 m²",
         "rationale": "Not quite: Those dimensions require 96 m of fencing, twice the available perimeter."
       },
       {
         "key": "C",
-        "text": "A rectangle with 16 m and 8 m sides and area 128 m$^{2}$.",
+        "text": "8 m by 16 m; area 128 m²",
         "rationale": "Not quite: It uses the 48 m perimeter, but its area is below the 144 m$^{2}$ area of the 12 m square."
       },
       {
         "key": "D",
-        "text": "A rectangle with 20 m and 4 m sides and area 80 m$^{2}$.",
+        "text": "20 m by 4 m; area 80 m²",
         "rationale": "Not quite: It also uses 48 m of fencing, but $20\\cdot4=80$ m$^{2}$, less than the square’s area."
       }
     ],
@@ -209,8 +209,8 @@
       },
       {
         "key": "C",
-        "text": "An inflection point is guaranteed at $t=2$ because $D'(2)=0$.",
-        "rationale": "Not quite: A zero first derivative does not give second-derivative or concavity information."
+        "text": "The graph has an inflection at $t=2$ because its first derivative is zero.",
+        "rationale": "Not quite: A zero first derivative does not establish a change in concavity."
       },
       {
         "key": "D",
@@ -339,7 +339,7 @@
             "Solving $A'(x)=50-2x=0$ gives a width of 25 m."
           ],
           "unacceptable": [
-            "The vertex is placed at 50 m, which leaves the other side length zero."
+            "“The maximizing width is 50 m,” leaving the other side length equal to zero."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "Since $x+y=50$, a 25 m side leaves 25 m for the other side."
           ],
           "unacceptable": [
-            "A 30 m side gives a 20 m side and area 600 m$^{2}$, which is incorrectly taken as larger than 625 m$^{2}$."
+            "“The 30 m by 20 m rectangle is largest because its area is 600 m$^2$.”"
           ]
         }
       },

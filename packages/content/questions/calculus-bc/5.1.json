@@ -35,27 +35,27 @@
     "id": "calculus-bc-5.1-q02",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "Can the Mean Value Theorem be applied to $f(x)=|x|$ on $[-1,1]$?",
+    "stem": "For $f(x)=|x|$ on $[-1,1]$, which Mean Value Theorem condition fails?",
     "options": [
       {
         "key": "A",
-        "text": "It applies because $f$ is continuous on $[-1,1]$.",
-        "rationale": "Not quite: Continuity on the closed interval is necessary, but the corner at the interior input 0 violates differentiability."
+        "text": "Continuity on the closed interval",
+        "rationale": "Not quite: $|x|$ is continuous on the full closed interval."
       },
       {
         "key": "B",
-        "text": "It applies because the endpoint slopes are finite.",
-        "rationale": "Not quite: Finite endpoint slopes do not address differentiability at every interior input; $|x|$ has a corner at 0."
+        "text": "Differentiability at the endpoints",
+        "rationale": "Not quite: Endpoint differentiability is not required by the theorem."
       },
       {
         "key": "C",
-        "text": "It does not apply because the endpoint values match.",
-        "rationale": "Not quite: Equal endpoint values do not prevent the theorem from applying; the interior corner is the failed hypothesis."
+        "text": "Equality of endpoint values",
+        "rationale": "Not quite: Equal endpoint values do not prevent application of the theorem."
       },
       {
         "key": "D",
-        "text": "It does not apply because $f$ is not differentiable at $x=0$.",
-        "rationale": "Correct: $|x|$ is continuous on $[-1,1]$, but its left and right derivatives at 0 differ, so it is not differentiable throughout $(-1,1).$"
+        "text": "Differentiability throughout the open interval",
+        "rationale": "Correct: The corner at 0 means $|x|$ is not differentiable throughout $(-1,1).$"
       }
     ],
     "answer": "D",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-5.1-q04",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A sensor reading $f(t)$ is continuous on $[2,7]$ and differentiable on $(2,7)$. Its values are $f(2)=10$ and $f(7)=25$. What does the Mean Value Theorem guarantee?",
+    "stem": "A sensor reading changes from 10 at $t=2$ to 25 at $t=7$, and satisfies the Mean Value Theorem hypotheses on $[2,7]$. What derivative value must occur inside the interval?",
     "options": [
       {
         "key": "A",
-        "text": "The rate is $3$ at each input in $(2,7)$.",
-        "rationale": "Not quite: The theorem guarantees one interior input with the average rate, not a constant rate throughout the interval."
+        "text": "$3$",
+        "rationale": "Correct: The average rate is $(25-10)/(7-2)=3$, so the theorem guarantees that derivative value at an interior input."
       },
       {
         "key": "B",
-        "text": "The rate is $3$ at some input in $(2,7)$.",
-        "rationale": "Correct: The average rate is $(25-10)/(7-2)=3$, so the Mean Value Theorem guarantees such an interior input."
+        "text": "$15$",
+        "rationale": "Not quite: This is the net change in the reading, not a derivative value."
       },
       {
         "key": "C",
-        "text": "The rate stays at $3$ throughout $(2,7)$.",
-        "rationale": "Not quite: The theorem guarantees existence of an input with that rate, not that it holds across the interval."
+        "text": "$5$",
+        "rationale": "Not quite: This is the interval length, not the average rate."
       },
       {
         "key": "D",
-        "text": "The reading changes by $3$ from $t=2$ to $t=7$.",
-        "rationale": "Not quite: The net change is $25-10=15$; $3$ is the average rate per time unit."
+        "text": "$75$",
+        "rationale": "Not quite: Multiplying the endpoint change by the interval length does not give the secant slope."
       }
     ],
-    "answer": "B",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$0.000$ s",
-        "rationale": "Not quite: This is the left endpoint, while Rolle’s Theorem gives an interior time."
+        "text": "$0.709$ s",
+        "rationale": "Not quite: Differentiating $t^3$ as $t^2$ leads to the incorrect equation $t^2-12t+8=0$ and a smaller root near 0.709."
       },
       {
         "key": "B",
         "text": "$0.845$ s",
-        "rationale": "Correct: $f\\prime(t)=3t^{2}-12t+8=0$ has roots $2\\pm2\\sqrt{3}/3$; the first is about $0.845$ s."
+        "rationale": "Correct: The roots of $3t^2-12t+8=0$ are $2\\pm2\\sqrt3/3$; the first is about 0.845."
       },
       {
         "key": "C",
         "text": "$2.000$ s",
-        "rationale": "Not quite: The midpoint is not stationary; $f\\prime(2)=12-24+8=-4$."
+        "rationale": "Not quite: At the midpoint $t=2$, the derivative is $-4$, not zero."
       },
       {
         "key": "D",
         "text": "$3.155$ s",
-        "rationale": "Not quite: This is the later root $2+2\\sqrt{3}/3$, not the first interior time."
+        "rationale": "Not quite: This is the later root, not the first interior time."
       }
     ],
     "answer": "B",
@@ -296,7 +296,7 @@
             "Equating the derivative to 2 gives $2c-2=2$, so the interior input is $c=2$."
           ],
           "unacceptable": [
-            "Setting $2c-2=0$ finds a stationary point at $c=1$ instead of matching the average rate."
+            "Solving $2c-2=0$ gives the reported input $c=1$."
           ]
         }
       }

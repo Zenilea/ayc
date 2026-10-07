@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "text": "$P(x)=2x+200x$",
-        "rationale": "Not quite: This treats the area relation $xy=100$ as $y=100x$ instead of solving $y=100/x$."
+        "text": "$P(x)=4x+200/x$",
+        "rationale": "Not quite: This counts four sides of length $x$ rather than the two such sides in a rectangle."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-5.10-q09",
     "topicId": "5.10",
     "kind": "frq",
-    "stem": "A rectangle is built against a wall and uses 40 m of fencing on its other three sides. Let $x$ be either perpendicular side. (a) Write area $A(x)$. (b) Find the dimensions that maximize area and show the critical width. (c) Justify the maximum and state its value.",
+    "stem": "A rectangle is built against a wall and uses 40 m of fencing on its other three sides. Let $x$ be either perpendicular side. (a) Write area $A(x)$. (b) Find the dimensions that maximize area and show the critical width. (c) Justify why the area is maximized and state the maximum area.",
     "rubric": [
       {
         "points": 1,
@@ -299,13 +299,25 @@
       },
       {
         "points": 1,
-        "criterion": "Justifies the maximum using the downward-opening area function and gives $A(10)=200$ m$^{2}$.",
+        "criterion": "(c) Justifies that the downward-opening area function reaches a maximum on the feasible interval.",
         "scoringNotes": {
           "acceptable": [
             "The area quadratic opens downward, and the dimensions $10$ m by $20$ m enclose $200$ m$^{2}$."
           ],
           "unacceptable": [
-            "A rectangle with sides 10 m and 20 m has area 30 square meters."
+            "The area function is described as upward-opening, so the endpoint values are claimed to be the largest."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) States the maximum area is $200$ m$^2$ for a 10 m by 20 m design.",
+        "scoringNotes": {
+          "acceptable": [
+            "The maximizing rectangle is 10 m by 20 m, so its area is 200 m$^2$."
+          ],
+          "unacceptable": [
+            "The two side lengths 10 and 20 are added and reported as area 30 m$^2$."
           ]
         }
       }
@@ -469,7 +481,7 @@
             "The cart ends about 0.405 m from its start but travels about 0.807 m along the track."
           ],
           "unacceptable": [
-            "Displacement counts every traveled meter, while distance keeps direction signs."
+            "The cart’s signed displacement is used as its path length even though velocity changes sign."
           ]
         }
       },
@@ -481,7 +493,7 @@
             "The backward segment subtracts from net displacement but adds its length to the trip distance."
           ],
           "unacceptable": [
-            "Because the cart reverses, its displacement is larger than its total path length."
+            "After a reversal, the signed displacement is used as the total distance traveled."
           ]
         }
       },

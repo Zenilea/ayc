@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$-(2x+y)/(x+2y)$",
+        "text": "$dy/dx=-\\frac{2x+y}{x+2y}$",
         "rationale": "Correct: Differentiating gives $2x+y+xy'+2y y'=0$, which solves to this quotient."
       },
       {
         "key": "B",
-        "text": "$(2x+y)/(x+2y)$",
+        "text": "$dy/dx=\\frac{2x+y}{x+2y}$",
         "rationale": "Not quite: This moves $2x+y$ to the other side without changing its sign."
       },
       {
         "key": "C",
-        "text": "$-(2x+y)/(x+y)$",
+        "text": "$dy/dx=-\\frac{2x+y}{x+y}$",
         "rationale": "Not quite: This comes from differentiating $y^{2}$ as $yy'$ and omitting its factor of 2."
       },
       {
         "key": "D",
-        "text": "$-(2x+2y)/(x+2y)$",
+        "text": "$dy/dx=-\\frac{2x+2y}{x+2y}$",
         "rationale": "Not quite: This comes from differentiating the product $xy$ as $2y+xy'$, counting its $y$ term twice."
       }
     ],
@@ -140,18 +140,18 @@
       },
       {
         "key": "B",
-        "text": "Horizontal tangents occur at $(0,4)$ and $(0,-4)$.",
-        "rationale": "Not quite: This correctly identifies horizontal tangents, but the question asks for vertical ones."
+        "text": "Vertical tangents occur at $(0,4)$ and $(0,-4)$.",
+        "rationale": "Not quite: At these points the implicit slope is zero, so the tangents are horizontal."
       },
       {
         "key": "C",
-        "text": "Vertical tangents occur at $(0,4)$ and $(0,-4)$.",
-        "rationale": "Not quite: At these points $y'=-x/y=0$, so the tangents are horizontal."
+        "text": "Vertical tangents occur at $(2\\sqrt3,2)$ and $(-2\\sqrt3,-2)$.",
+        "rationale": "Not quite: The slope $-x/y$ is finite at these points, so the tangents are not vertical."
       },
       {
         "key": "D",
-        "text": "Horizontal tangents occur at $(4,0)$ and $(-4,0)$.",
-        "rationale": "Not quite: At these points the slope formula has denominator zero, indicating vertical tangents."
+        "text": "Vertical tangents occur at $(2,2\\sqrt3)$ and $(-2,-2\\sqrt3)$.",
+        "rationale": "Not quite: The slope is finite at these circle points."
       }
     ],
     "answer": "A",
@@ -433,7 +433,7 @@
             "The derivative is zero at 0 and 4."
           ],
           "unacceptable": [
-            "The stationary inputs are found by solving $f'(x)=0$."
+            "The critical inputs are reported as $0$ and $-4$ after expanding $x(x-4)$ incorrectly."
           ]
         }
       },
@@ -445,7 +445,7 @@
             "The reading changes from rising to falling at 0, making a nearby high."
           ],
           "unacceptable": [
-            "The positive-to-negative derivative change at 0 gives a local minimum."
+            "The positive derivative before 0 is used to classify the point as a local minimum."
           ]
         }
       },
@@ -457,7 +457,7 @@
             "The reading falls before 4 and rises afterward, making a nearby low."
           ],
           "unacceptable": [
-            "The negative-to-positive derivative change at 4 gives a local maximum."
+            "The response is said to have a maximum at 4 because its derivative is negative just before that input."
           ]
         }
       },

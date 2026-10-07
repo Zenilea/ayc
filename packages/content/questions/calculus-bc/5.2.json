@@ -167,26 +167,26 @@
     "options": [
       {
         "key": "A",
-        "text": "The graph has a local minimum at $c$ and rises afterward.",
-        "rationale": "Not quite: A local minimum would require the function to decrease before $c$; its values rise on both sides."
+        "text": "It turns upward at a local minimum.",
+        "rationale": "Not quite: The derivative is nonnegative on both sides, so the curve does not turn upward from decreasing."
       },
       {
         "key": "B",
-        "text": "The graph has a horizontal tangent at $c$ but keeps increasing through it.",
-        "rationale": "Correct: The zero derivative gives a horizontal tangent, while the stated rise on both sides rules out a local extremum."
+        "text": "It turns downward at a local maximum.",
+        "rationale": "Not quite: The derivative does not change from positive to negative."
       },
       {
         "key": "C",
-        "text": "The graph has a local maximum at $c$ and falls afterward.",
-        "rationale": "Not quite: A local maximum would require the function to decrease after $c$, but its values rise on both sides."
+        "text": "It keeps rising through a horizontal tangent.",
+        "rationale": "Correct: The derivative is zero at $c$ and positive on both sides, so the curve keeps rising."
       },
       {
         "key": "D",
-        "text": "The graph changes concavity at $c$ because its slope is zero.",
-        "rationale": "Not quite: A zero first derivative and rising values do not determine concavity; no second-derivative information is given."
+        "text": "It changes concavity at a stationary point.",
+        "rationale": "Not quite: A zero first derivative does not establish a change in concavity."
       }
     ],
-    "answer": "B",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.2-q07",
     "topicId": "5.2",
     "kind": "mcq",
-    "stem": "A greenhouse temperature is modeled by $T(t)=|t-2|$ on the closed interval $[0,4]$. The model has a corner at $t=2$. Which fact guarantees that it attains both an absolute highest and an absolute lowest temperature?",
+    "stem": "The greenhouse model is $T(t)=|t-2|$ on $[0,4]$, with a corner at $t=2$. Which property allows the Extreme Value Theorem to apply over the model’s domain?",
     "options": [
       {
         "key": "A",
-        "text": "Differentiability at interior times.",
-        "rationale": "Not quite: Interior differentiability does not ensure continuity at the endpoints or attainment."
+        "text": "Differentiability at the interior point",
+        "rationale": "Not quite: The model has a corner at 2 and is not differentiable there; this theorem does not require differentiability."
       },
       {
         "key": "B",
-        "text": "A stationary time in the interval.",
-        "rationale": "Not quite: A stationary point alone does not guarantee that both absolute extremes are attained."
+        "text": "Equality of endpoint values",
+        "rationale": "Not quite: Equal endpoint values are not the hypothesis that ensures attained extrema."
       },
       {
         "key": "C",
-        "text": "Continuity on the closed interval.",
-        "rationale": "Correct: $|t-2|$ is continuous on $[0,4]$, so the Extreme Value Theorem guarantees attained extrema."
+        "text": "Continuity over a compact domain",
+        "rationale": "Correct: The model is continuous on the closed interval $[0,4]$, so its extrema are attained."
       },
       {
         "key": "D",
-        "text": "Bounded readings at interior times.",
-        "rationale": "Not quite: Bounded interior values alone do not establish the hypotheses for attained extrema on the full interval."
+        "text": "Bounded readings on an open domain",
+        "rationale": "Not quite: Boundedness on an open domain alone does not ensure that a maximum or minimum is attained."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-5.2-q09",
     "topicId": "5.2",
     "kind": "frq",
-    "stem": "Let $f(x)=x^{3}-3x$ on $[-2,2]$. (a) Find its critical numbers. (b) Evaluate the function at each critical number and endpoint. (c) State the absolute maximum and minimum values and where they occur.",
+    "stem": "A chemical sensor response is $f(x)=x^3-3x$ for inputs $-2\\le x\\le2$. (a) Find its critical numbers. (b) Evaluate the response at those inputs and both endpoints. (c) State its absolute maximum and minimum responses, their locations, and why the candidate inputs suffice.",
     "rubric": [
       {
         "part": "a",
@@ -270,20 +270,20 @@
             "Solving $f'(x)=3x^{2}-3=0$ gives the critical inputs $x=-1$ and $x=1$."
           ],
           "unacceptable": [
-            "The critical number is $x=0$ because that is where the second derivative is zero."
+            "The second derivative is zero at $x=0$, so I list 0 as the critical number."
           ]
         }
       },
       {
         "part": "b",
         "points": 1,
-        "criterion": "Evaluates $f(-1)=2$ and $f(1)=-2$.",
+        "criterion": "(b) Evaluates $f(-1)=2$, $f(1)=-2$, $f(-2)=-2$, and $f(2)=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Substituting the critical inputs gives $f(-1)=2$ and $f(1)=-2$."
+            "The candidate responses are 2, -2, -2, and 2 at inputs -1, 1, -2, and 2."
           ],
           "unacceptable": [
-            "The critical values are $-1$ and $1$, the inputs themselves."
+            "Substituting the candidate inputs into $f\\prime$ gives values that are reported as the sensor responses."
           ]
         }
       },
@@ -296,7 +296,7 @@
             "At the endpoints, substitution gives $f(-2)=-2$ and $f(2)=2$."
           ],
           "unacceptable": [
-            "The endpoint values are found by evaluating the derivative instead of $f$."
+            "Among the critical inputs, the response 2 at $x=-1$ is reported as the smaller value."
           ]
         }
       },
@@ -309,20 +309,20 @@
             "The smallest comparison values are $f(1)=f(-2)=-2$."
           ],
           "unacceptable": [
-            "The absolute minimum is $-2$ at $x=-2$ only."
+            "The endpoint response $-2$ at $x=-2$ is reported as the largest value."
           ]
         }
       },
       {
         "part": "c",
         "points": 1,
-        "criterion": "Identifies the absolute maximum value $2$ at $x=-1$ and $x=2$.",
+        "criterion": "(c) Explains that continuity on the closed interval makes endpoints and interior critical inputs sufficient candidates for absolute extrema.",
         "scoringNotes": {
           "acceptable": [
-            "The largest comparison values are $f(-1)=f(2)=2$."
+            "The Extreme Value Theorem and critical-number test make the endpoints and interior critical inputs the full candidate set."
           ],
           "unacceptable": [
-            "The absolute maximum is $2$ at $x=2$ only."
+            "Endpoints alone are checked because an interior critical input cannot give an absolute extremum."
           ]
         }
       }
