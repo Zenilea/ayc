@@ -94,6 +94,10 @@ const qualityRuleNames: ContentQualityRule[] = [
   'note-substance',
   'lumped-criterion',
   'giveaway',
+  'option-duplicate',
+  'repeated-phrase',
+  'math-percent',
+  'math-mangled-command',
 ];
 const sampledFindingRules = new Set<ContentQualityRule>([
   'repeated-option-ideas',

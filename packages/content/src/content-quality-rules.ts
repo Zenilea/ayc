@@ -14,6 +14,12 @@ import { checkMcqFormQuality } from './mcq-form-rules';
 import { checkSlotIntentQuality } from './slot-intent-rules';
 import { checkStringWhitespaceQuality } from './string-whitespace-rules';
 import { checkMathLostBackslashQuality } from './math-lost-backslash-rules';
+import {
+  checkMathCommandQuality,
+  checkMathPercentQuality,
+  checkOptionDuplicateQuality,
+  checkRepeatedPhraseQuality,
+} from './item-text-defect-rules';
 import { checkMathDelimiterQuality } from './math-delimiters-rules';
 import { checkMathMarkup } from './math-markup-rules';
 import { checkStructuralContentQuality } from './structural-content-rules';
@@ -402,6 +408,25 @@ export function checkContentQuality(
       input.sourceValues,
     ),
     ...checkMathDelimiterQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkOptionDuplicateQuality(course, input.questions),
+    ...checkRepeatedPhraseQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathPercentQuality(
+      course,
+      input.questions,
+      input.stimuli,
+      input.sourceValues,
+    ),
+    ...checkMathCommandQuality(
       course,
       input.questions,
       input.stimuli,
