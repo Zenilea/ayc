@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.7-q03",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "For $a_n=(-1)^{n-1}/(n+2)$, which condition lets the alternating-series test establish convergence?",
+    "stem": "Which statement about $\\sum_{n=1}^\\infty a_n$, where $a_n=(-1)^{n-1}/(n+2)$, is correct?",
     "options": [
       {
         "key": "A",
-        "text": "The signed terms increase to 0.",
-        "rationale": "Not quite: The signed sequence changes sign; the test examines the positive magnitudes."
+        "text": "The series converges absolutely because the magnitudes $1/(n+2)$ decrease to zero.",
+        "rationale": "Not quite: The magnitudes form a shifted harmonic series, which diverges, so absolute convergence fails."
       },
       {
         "key": "B",
-        "text": "The terms alternate and their magnitudes decrease to zero.",
-        "rationale": "Correct: The signs alternate, and $1/(n+2)$ decreases to zero, so the alternating-series test applies."
+        "text": "The series converges conditionally, since the magnitudes decrease to zero but $\\sum1/(n+2)$ diverges.",
+        "rationale": "Correct: The alternating-series test gives convergence, and the shifted harmonic series of magnitudes diverges, so convergence is conditional."
       },
       {
         "key": "C",
-        "text": "The signed terms decrease to 0.",
-        "rationale": "Not quite: Although the magnitudes decrease, the signed terms do not form a decreasing sequence because their signs alternate."
+        "text": "The series diverges because $\\sum1/(n+2)$ diverges.",
+        "rationale": "Not quite: Divergence of the absolute series does not make an alternating series diverge; the alternating-series test still applies."
       },
       {
         "key": "D",
-        "text": "The magnitudes decrease to zero, so the series converges absolutely.",
-        "rationale": "Not quite: The magnitudes form a shifted harmonic series, which diverges, so convergence is conditional rather than absolute."
+        "text": "The series diverges because the partial sums alternate between two values.",
+        "rationale": "Not quite: The partial sums oscillate with shrinking size and approach a single limit rather than alternating between two values."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.7-q07",
     "topicId": "10.7",
     "kind": "mcq",
-    "stem": "Which conclusion about $\\sum_{n=1}^\\infty(-1)^{n-1}/(3n+1)$ follows from its term behavior?",
+    "stem": "A signal's total is $S=\\sum_{n=1}^\\infty(-1)^{n-1}/(3n+1)$, with partial sums $S_n$. By the alternating series error bound, what is the least $n$ that guarantees $|S-S_n|\\le0.005$?",
     "options": [
       {
         "key": "A",
-        "text": "The term limit is nonzero, so the series fails the nth-term test.",
-        "rationale": "Not quite: $1/(3n+1)\\to0$."
+        "text": "$65$",
+        "rationale": "Not quite: Solving $3n+4\\ge200$ gives $n\\ge65.33$; rounding down to 65 gives bound $1/199>0.005$."
       },
       {
         "key": "B",
-        "text": "The alternating-series test fails because magnitudes do not decrease.",
-        "rationale": "Not quite: These positive magnitudes decrease as $n$ increases."
+        "text": "$67$",
+        "rationale": "Not quite: This bounds the error by $a_n=1/(3n+1)$ instead of the first omitted term $a_{n+1}$, and gives $n\\ge66.33$, so 67."
       },
       {
         "key": "C",
-        "text": "The magnitudes decrease to zero, so the alternating-series test proves convergence.",
-        "rationale": "Correct: The signs alternate and $1/(3n+1)$ decreases to zero."
+        "text": "$66$",
+        "rationale": "Correct: The error is at most $a_{n+1}=1/(3n+4)$, and $3n+4\\ge200$ gives $n\\ge65.33$, so $n=66$."
       },
       {
         "key": "D",
-        "text": "The absolute-value sum is bounded by a convergent p-series.",
-        "rationale": "Not quite: The absolute terms have harmonic size and their sum diverges."
+        "text": "$200$",
+        "rationale": "Not quite: This is the value the denominator $3n+4$ must reach, not the value of $n$."
       }
     ],
     "answer": "C",
@@ -268,9 +268,7 @@
           "acceptable": [
             "$(-1)^{n-1}$ alternates the signs; the positive magnitude is $(n+2)/(n^2+3)$."
           ],
-          "unacceptable": [
-            "$b_n=(-1)^{n-1}/n$ is the term magnitude."
-          ]
+          "unacceptable": ["$b_n=(-1)^{n-1}/n$ is the term magnitude."]
         }
       },
       {
@@ -292,9 +290,7 @@
           "acceptable": [
             "$b_{n+1}-b_n$ has numerator $-n^2-5n+1$ over positive denominators, so it is negative for $n\\ge1$."
           ],
-          "unacceptable": [
-            "The magnitude sequence $b_n$ increases."
-          ]
+          "unacceptable": ["The magnitude sequence $b_n$ increases."]
         }
       },
       {
@@ -304,9 +300,7 @@
           "acceptable": [
             "The signs alternate, magnitudes decrease, and their limit is zero; the alternating test applies."
           ],
-          "unacceptable": [
-            "Alternating signs alone prove convergence."
-          ]
+          "unacceptable": ["Alternating signs alone prove convergence."]
         }
       }
     ],
@@ -323,9 +317,7 @@
         "points": 1,
         "criterion": "(a) Gives correction magnitude $n/(n+1)$.",
         "scoringNotes": {
-          "acceptable": [
-            "For each step, $|a_n|=n/(n+1)$."
-          ],
+          "acceptable": ["For each step, $|a_n|=n/(n+1)$."],
           "unacceptable": [
             "The magnitude is $-n/(n+1)$ because the sign alternates."
           ]
@@ -339,7 +331,7 @@
             "Dividing numerator and denominator by n gives $|a_n|\\to1$."
           ],
           "unacceptable": [
-            "The quotient approaches 1 because the numerator and denominator have the same degree."
+            "The magnitude limit is 0 because the factor $(-1)^n$ alternates and cancels the terms."
           ]
         }
       },
@@ -351,7 +343,7 @@
             "The quotient of consecutive magnitudes is $1+1/[n(n+2)]$, which exceeds 1."
           ],
           "unacceptable": [
-            "Since the consecutive-magnitude ratio is greater than 1, the magnitudes increase."
+            "Each magnitude $n/(n+1)$ is less than 1, so the magnitudes must be decreasing."
           ]
         }
       },
@@ -363,7 +355,7 @@
             "The signed terms have magnitudes approaching 1, so their limit is not zero and the series diverges."
           ],
           "unacceptable": [
-            "The term magnitudes approach 1, so the necessary term-limit condition for convergence fails."
+            "The terms alternate in sign, so the alternating series test shows the series converges."
           ]
         }
       }

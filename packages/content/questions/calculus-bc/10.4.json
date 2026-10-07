@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.4-q02",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "What does the integral test conclude about $\\sum_{n=1}^\\infty 1/n$?",
+    "stem": "For $\\sum_{n=1}^\\infty 1/n$, a student finds $\\int_1^b (1/x)\\,dx=\\ln b$ and notes that $1/n\\to0$. Which conclusion does the integral test support?",
     "options": [
       {
         "key": "A",
-        "text": "The test gives no convergence conclusion from the improper integral.",
-        "rationale": "Not quite: The integral test compares convergence behavior; the harmonic integral diverges, so the series diverges."
+        "text": "The series converges because the terms approach 0 as $n$ increases.",
+        "rationale": "Not quite: A zero term limit is necessary but does not establish convergence; the integral test gives the verdict here."
       },
       {
         "key": "B",
-        "text": "The harmonic partial sums remain bounded because the terms shrink.",
-        "rationale": "Not quite: The harmonic partial sums grow without bound, as shown by the divergent integral."
+        "text": "The series converges because $\\ln b$ grows more slowly than $b$.",
+        "rationale": "Not quite: Slow growth is not boundedness; $\\ln b\\to\\infty$, so the partial sums are unbounded."
       },
       {
         "key": "C",
-        "text": "The harmonic integral diverges, so the harmonic series diverges.",
-        "rationale": "Correct: $\\int_1^\\infty 1/x\\,dx$ diverges, so the harmonic series diverges."
+        "text": "The series diverges because $\\ln b\\to\\infty$ as $b\\to\\infty$.",
+        "rationale": "Correct: $\\int_1^\\infty 1/x\\,dx$ diverges, so by the integral test the harmonic series diverges."
       },
       {
         "key": "D",
-        "text": "A zero term limit is enough to make this total finite.",
-        "rationale": "Not quite: A zero term limit is necessary but does not establish convergence."
+        "text": "The test is inconclusive because the terms approach 0 while the integral grows.",
+        "rationale": "Not quite: The integral test is conclusive for a positive, continuous, decreasing $f$; the divergent integral forces divergence."
       }
     ],
     "answer": "C",
@@ -71,22 +71,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Taking absolute values preserves the signed terms, so the integral test applies directly.",
-        "rationale": "Not quite: Taking absolute values changes the alternating series into a different, positive series."
+        "text": "The test applies directly because the improper integral of $1/x^2$ converges, so the signed series converges.",
+        "rationale": "Not quite: The integral test applies only to positive-term series; the convergent integral of $1/x^2$ concerns the absolute values, not the signed terms."
       },
       {
         "key": "B",
-        "text": "The signed terms change sign, so the integral test does not apply directly.",
+        "text": "The test does not apply directly because the terms change sign instead of staying positive.",
         "rationale": "Correct: The integral test requires a positive-term series, and $(-1)^n/n^2$ changes sign."
       },
       {
         "key": "C",
-        "text": "The positive comparison integral converges, so the test proves the signed series diverges.",
-        "rationale": "Not quite: The integral of $1/x^2$ converges, but the test neither applies directly to the signed terms nor implies divergence."
+        "text": "The test does not apply directly because the terms fail to approach 0, so the series diverges.",
+        "rationale": "Not quite: The terms $(-1)^n/n^2$ do approach 0; the test fails to apply because of the sign changes, and inapplicability does not imply divergence."
       },
       {
         "key": "D",
-        "text": "The magnitudes decrease to zero, so the integral test applies to the signed series.",
+        "text": "The test applies directly because the magnitudes of the terms decrease to 0.",
         "rationale": "Not quite: Decreasing positive magnitudes support the alternating-series test; the signed terms still fail the positivity condition."
       }
     ],
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.4-q04",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "What is the value of $\\int_1^{\\infty}x^{-3}\\,dx$, the improper integral used to test $\\sum_{n=1}^{\\infty}1/n^3$?",
+    "stem": "A student applies the integral test to $\\sum_{n=1}^{\\infty}1/n^3$ by evaluating $\\int_1^{\\infty}x^{-3}\\,dx$. What is the value of this integral, and what does it show about the series?",
     "options": [
       {
         "key": "A",
-        "text": "$1/2$",
+        "text": "The integral equals $1/2$, so the series converges.",
         "rationale": "Correct: The antiderivative is $-1/(2x^2)$, giving limit $0-(-1/2)=1/2$."
       },
       {
         "key": "B",
-        "text": "$1/3$",
-        "rationale": "Not quite: The antiderivative is $-1/(2x^2)$, and its endpoint change is $1/2$, not $1/6$."
+        "text": "The integral equals $1/3$, so the series converges.",
+        "rationale": "Not quite: Writing the antiderivative as $-x^{-3}/3$ (dividing by 3 without changing the exponent) gives $1/3$; the correct antiderivative is $-1/(2x^2)$, giving $1/2$."
       },
       {
         "key": "C",
-        "text": "$1$",
+        "text": "The integral equals $1$, so the series converges.",
         "rationale": "Not quite: The value comes from $\\int_1^\\infty x^{-2}\\,dx$, not the integral with exponent 3."
       },
       {
         "key": "D",
-        "text": "The integral diverges.",
-        "rationale": "Not quite: The antiderivative approaches a finite limit at infinity because the exponent is greater than 1."
+        "text": "The integral diverges, so the series diverges.",
+        "rationale": "Not quite: The antiderivative $-1/(2x^2)$ approaches 0 at infinity because the exponent is greater than 1, so the integral is finite."
       }
     ],
     "answer": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.4-q08",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "Which expression equals $\\int_1^b x^{-1/2}\\,dx$ for $b\\ge1$?",
+    "stem": "To test whether $\\int_1^\\infty x^{-1/2}\\,dx$ converges, a student first evaluates the integral on $[1,b]$. Which expression equals $\\int_1^b x^{-1/2}\\,dx$ for $b\\ge1$?",
     "options": [
       {
         "key": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "$1-1/\\sqrt{b}$",
-        "rationale": "Not quite: Omitting the coefficient 2 in the antiderivative $2\\sqrt{x}$ gives $\\sqrt b-1$, not the displayed reciprocal-root expression."
+        "text": "$\\sqrt{b}-1$",
+        "rationale": "Not quite: Omitting the coefficient 2 in the antiderivative $2\\sqrt{x}$ gives $\\sqrt b-1$."
       }
     ],
     "answer": "C",
@@ -269,7 +269,7 @@
             "For every $x\\ge1$, $x^{-2}>0$ and its derivative $-2x^{-3}$ is negative."
           ],
           "unacceptable": [
-            "The function $x^{-2}$ increases for $x\\ge1$."
+            "Since the terms $1/n^2$ are positive, the integral test applies and no monotonic check is needed."
           ]
         }
       },
@@ -281,7 +281,7 @@
             "The improper integral is finite, so the sum of the positive increments converges."
           ],
           "unacceptable": [
-            "A finite integral means the series has unbounded partial sums."
+            "The terms $1/n^2$ approach 0, which is enough to show the total increment is finite."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "An antiderivative is $-1/x$, which gives limit 1."
           ],
           "unacceptable": [
-            "The upper endpoint contributes zero, so the integral is $-1$."
+            "Subtracting in the wrong order, $-1/1-0$, gives $-1$ for the area."
           ]
         }
       },
@@ -305,7 +305,7 @@
             "The integral compares the discrete sum with nearby rectangles; it does not give the exact series total $\\pi^2/6$."
           ],
           "unacceptable": [
-            "The integral and series must have identical totals."
+            "The area under the curve is 1, so the series must add up to 1."
           ]
         }
       }

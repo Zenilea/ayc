@@ -35,27 +35,27 @@
     "id": "calculus-bc-10.3-q02",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "For the positive series $\\sum_{n=1}^\\infty1/n^2$, what does the nth-term test establish?",
+    "stem": "Which of the following series can be shown to diverge by the nth-term test?",
     "options": [
       {
         "key": "A",
-        "text": "The term limit is zero, so the nth-term test leaves convergence undecided.",
-        "rationale": "Correct: Since $1/n^2\\to0$, the nth-term test does not decide this series."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{n}{n+1}$",
+        "rationale": "Correct: $\\frac{n}{n+1}\\to1\\ne0$, so the terms do not approach zero and the series diverges."
       },
       {
         "key": "B",
-        "text": "The sum is finite because its terms are positive and decrease.",
-        "rationale": "Not quite: Positive decreasing terms tending to zero do not alone prove convergence."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{1}{n^2}$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; the series converges by the $p$-series test."
       },
       {
         "key": "C",
-        "text": "Each positive term is below 1, so the infinite sum is bounded.",
-        "rationale": "Not quite: Bounding each term by 1 does not bound the partial sums by a fixed number."
+        "text": "$\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt{n}}$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; divergence here comes from the $p$-series test."
       },
       {
         "key": "D",
-        "text": "The terms shrink to zero, which proves that the series is divergent.",
-        "rationale": "Not quite: A zero term limit does not prove divergence."
+        "text": "$\\sum_{n=1}^{\\infty}\\left(\\frac12\\right)^n$",
+        "rationale": "Not quite: The terms approach 0, so the nth-term test is inconclusive; this geometric series converges."
       }
     ],
     "answer": "A",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.3-q03",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "As $n$ increases, what value does $\\frac{3n+1}{n+2}$ approach?",
+    "stem": "As $n$ increases, what value does $\\dfrac{3n^2+1}{\\sqrt{n^4+2n}}$ approach?",
     "options": [
       {
         "key": "A",
         "text": "$1/3$",
-        "rationale": "Not quite: Reversing the ratio gives $(n+2)/(3n+1)\\to1/3$, not the requested expression."
+        "rationale": "Not quite: Reversing the ratio gives $\\sqrt{n^4+2n}/(3n^2+1)\\to1/3$, not the requested expression."
       },
       {
         "key": "B",
-        "text": "3",
-        "rationale": "Correct: Dividing numerator and denominator by $n$ leaves $(3+1/n)/(1+2/n)$, whose limit is 3."
+        "text": "$3$",
+        "rationale": "Correct: Dividing numerator and denominator by $n^2$ gives $(3+1/n^2)/\\sqrt{1+2/n^3}\\to3$."
       },
       {
         "key": "C",
-        "text": "1",
-        "rationale": "Not quite: Omitting the leading coefficient 3 in the numerator gives $n/n\\to1$; retaining it gives a limit of 3."
+        "text": "$1$",
+        "rationale": "Not quite: Omitting the coefficient 3 in the numerator gives $n^2/n^2\\to1$."
       },
       {
         "key": "D",
         "text": "$\\infty$",
-        "rationale": "Not quite: Keeping the numerator’s growth but omitting the denominator’s linear growth suggests infinity; both have degree 1, so their ratio has a finite limit."
+        "rationale": "Not quite: Treating $\\sqrt{n^4}$ as $n$ instead of $n^2$ makes the denominator grow more slowly and suggests infinity."
       }
     ],
     "answer": "B",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.3-q05",
     "topicId": "10.3",
     "kind": "mcq",
-    "stem": "A process adds positive contributions $a_n=1/\\sqrt{n}$ for $n=1,2,\\ldots$. Which statement describes what the term-limit test establishes about the infinite sum?",
+    "stem": "A process adds positive contributions $a_n=1/\\sqrt{n}$ for $n=1,2,\\ldots$. Based on the nth-term test alone, which conclusion about the infinite sum is justified?",
     "options": [
       {
         "key": "A",
-        "text": "The term-limit test establishes a finite sum from terms approaching zero.",
-        "rationale": "Not quite: A term limit of zero is necessary for convergence, but it does not guarantee a finite sum."
+        "text": "The series converges because $a_n\\to0$.",
+        "rationale": "Not quite: A term limit of zero is necessary for convergence but does not guarantee a finite sum."
       },
       {
         "key": "B",
-        "text": "The term-limit test proves divergence because each positive term adds to the total.",
-        "rationale": "Not quite: Positive terms make partial sums increase, but the term-limit test does not prove divergence when terms tend to zero."
+        "text": "The series diverges because each $a_n$ is positive.",
+        "rationale": "Not quite: Positive terms do not by themselves force divergence; many positive series converge, and the nth-term test says nothing about positivity."
       },
       {
         "key": "C",
-        "text": "The term-limit test shows the total is zero when individual contributions vanish.",
-        "rationale": "Not quite: Terms approaching zero do not imply that their accumulated sum is zero."
+        "text": "The series diverges because $a_n\\to0$.",
+        "rationale": "Not quite: This reverses the test; a term limit of zero does not show divergence, whereas a nonzero limit would."
       },
       {
         "key": "D",
-        "text": "The term-limit test gives no conclusion here because $a_n$ tends to zero.",
-        "rationale": "Correct: Since $a_n=1/\\sqrt n\\to0$, the nth-term test is inconclusive."
+        "text": "The test is inconclusive because $a_n\\to0$.",
+        "rationale": "Correct: Since $a_n=1/\\sqrt n\\to0$, the nth-term test cannot decide convergence or divergence."
       }
     ],
     "answer": "D",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$S_N>3N$",
-        "rationale": "Not quite: This would require $\\sum_{n=1}^N1/n>N$; for $N=1$, the sum is 3, not greater than 3."
+        "rationale": "Not quite: This would require $\\sum_{n=1}^N1/n>N$, but for $N=2$, $S_2=5.5$, which is less than $3N=6$."
       },
       {
         "key": "C",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "$S_N>2N+1$",
-        "rationale": "Not quite: At $N=1$, $S_1=3$, so it does not exceed $2N+1=3$."
+        "text": "$S_N>2N+2$",
+        "rationale": "Not quite: This would require $\\sum_{n=1}^N1/n>2$, but for $N=2$, $S_2=5.5$, which is less than $2N+2=6$."
       }
     ],
     "answer": "A",
@@ -292,9 +292,7 @@
           "acceptable": [
             "A zero term limit is necessary but not sufficient; for example, harmonic terms approach zero while their series diverges."
           ],
-          "unacceptable": [
-            "A zero term limit proves the series converges."
-          ]
+          "unacceptable": ["A zero term limit proves the series converges."]
         }
       }
     ],
@@ -311,12 +309,8 @@
         "points": 1,
         "criterion": "(a) Computes term limit zero.",
         "scoringNotes": {
-          "acceptable": [
-            "The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."
-          ],
-          "unacceptable": [
-            "The terms approach 1."
-          ]
+          "acceptable": ["The terms satisfy $n/(n^2+1)=(1/n)/(1+1/n^2)\\to0$."],
+          "unacceptable": ["The terms approach 1."]
         }
       },
       {
@@ -326,9 +320,7 @@
           "acceptable": [
             "A zero term limit only leaves the nth-term test inconclusive."
           ],
-          "unacceptable": [
-            "Zero terms force the sum to converge."
-          ]
+          "unacceptable": ["Zero terms force the sum to converge."]
         }
       },
       {
@@ -350,9 +342,7 @@
           "acceptable": [
             "The lower harmonic bound diverges, so the given positive series diverges."
           ],
-          "unacceptable": [
-            "The larger series converges."
-          ]
+          "unacceptable": ["The larger series converges."]
         }
       }
     ],

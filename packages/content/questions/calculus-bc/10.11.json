@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.11-q01",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "A normalized growth process has factor $e^x$ after a small change $x=0.2$. Using the degree-2 Maclaurin model, what factor does the model predict?",
+    "stem": "The degree-2 Maclaurin polynomial for $f(x)=e^{2x}$ is used to model a growth factor. What value does this polynomial give for $e^{0.2}$?",
     "options": [
       {
         "key": "A",
-        "text": "The model predicts a factor of $1.2400$.",
-        "rationale": "Not quite: This omits $2!$ and uses $(0.2)^2$ rather than $(0.2)^2/2$."
+        "text": "$1.2400$",
+        "rationale": "Not quite: Using $(2x)^2=4x^2$ without dividing by $2!$ gives $1+0.2+4(0.01)=1.24$."
       },
       {
         "key": "B",
-        "text": "The model predicts a factor of $1.1200$.",
-        "rationale": "Not quite: This halves the linear contribution, although the derivative of $e^x$ at zero is 1."
+        "text": "$1.1200$",
+        "rationale": "Not quite: Omitting the factor 2 from the linear term gives $1+0.1+0.02=1.12$."
       },
       {
         "key": "C",
-        "text": "The model predicts a factor of $1.2213$.",
-        "rationale": "Not quite: Adding the cubic term gives $1.22+(0.2)^3/6\\approx1.2213$, but the requested model stops at degree 2."
+        "text": "$1.2213$",
+        "rationale": "Not quite: Adding the cubic term $(0.2)^3/6\\approx0.0013$ to $1.22$ gives $1.2213$, but the requested polynomial stops at degree 2."
       },
       {
         "key": "D",
-        "text": "The model predicts a factor of $1.2200$.",
-        "rationale": "Correct: $1+0.2+(0.2)^2/2=1.22$."
+        "text": "$1.2200$",
+        "rationale": "Correct: $P_2(x)=1+2x+2x^2$, and at $x=0.1$ this is $1+0.2+0.02=1.22$."
       }
     ],
     "answer": "D",
@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$0.105$.",
-        "rationale": "Not quite: Adding the quadratic correction gives $.1+.005=.105$."
+        "rationale": "Not quite: Adding the quadratic term instead of subtracting it gives $0.1+0.005=0.105$."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$0.0995$.",
-        "rationale": "Not quite: This uses a cubic-sized correction rather than $h^2/2=0.005$."
+        "rationale": "Not quite: Subtracting $h^3/2=0.0005$ instead of $h^2/2=0.005$ gives $0.1-0.0005=0.0995$."
       }
     ],
     "answer": "C",
@@ -305,7 +305,7 @@
     "id": "calculus-bc-10.11-q10",
     "topicId": "10.11",
     "kind": "frq",
-    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) Explain which derivative determines the quadratic coefficient.",
+    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) The next term of the Maclaurin series is $x^3/16$. Use it to decide whether your estimate in (b) is an overestimate or an underestimate of $f(0.04)$.",
     "rubric": [
       {
         "points": 1,
@@ -345,13 +345,13 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies the second derivative at the center, divided by $2!$, as the quadratic coefficient.",
+        "criterion": "(c) Concludes the estimate is an underestimate because the next term, $(0.04)^3/16=0.000004$, is positive.",
         "scoringNotes": {
           "acceptable": [
-            "The $x^2$ coefficient is $f''(0)/2!=-1/8$."
+            "The next term is $+0.000004$, and the alternating terms shrink, so the true value is slightly larger and $1.0198$ underestimates $f(0.04)$."
           ],
           "unacceptable": [
-            "Substituting $x=0.04$ answers the estimate part, but it does not identify the derivative that sets the quadratic coefficient."
+            "The next term is negative because the signs alternate, so the estimate is an overestimate."
           ]
         }
       }

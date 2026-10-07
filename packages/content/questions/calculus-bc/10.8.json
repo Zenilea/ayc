@@ -3,31 +3,31 @@
     "id": "calculus-bc-10.8-q01",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "A lab records geometric contributions $a_n=3^n$ and defines $L=\\lim|a_{n+1}/a_n|$. What does the ratio test conclude?",
+    "stem": "A lab records contributions $a_n=n(3/2)^n$ and defines $L=\\lim|a_{n+1}/a_n|$. What does the ratio test conclude?",
     "options": [
       {
         "key": "A",
-        "text": "The series converges because $L=3>1$.",
-        "rationale": "Not quite: A ratio limit above 1 indicates divergence."
+        "text": "The series converges because $L=3/2>1$.",
+        "rationale": "Not quite: A ratio limit above 1 indicates divergence, not convergence."
       },
       {
         "key": "B",
-        "text": "The series diverges because $L=3>1$.",
-        "rationale": "Correct: $|a_{n+1}/a_n|=3$, so $L=3>1$ and the series diverges."
+        "text": "The series diverges because $L=3/2>1$.",
+        "rationale": "Correct: $a_{n+1}/a_n=\\frac{n+1}{n}\\cdot\\frac32\\to\\frac32>1$, so the series diverges."
       },
       {
         "key": "C",
-        "text": "The test is inconclusive because $L$ is finite.",
-        "rationale": "Not quite: The inconclusive case is $L=1$, not $L=3$."
+        "text": "The test is inconclusive because the factor $n$ makes $L=1$.",
+        "rationale": "Not quite: $(n+1)/n\\to1$ only removes the polynomial factor; the limit is still $3/2$, not 1."
       },
       {
         "key": "D",
-        "text": "The ratio test gives convergence when terms alternate in sign.",
-        "rationale": "Not quite: The ratio test applies to absolute values; here its limit is 3, which proves divergence."
+        "text": "The series converges because $L=2/3<1$.",
+        "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n$, whose limit is $3/2$."
       }
     ],
     "answer": "B",
-    "difficulty": 1,
+    "difficulty": 2,
     "source": "generated",
     "calculator": "none"
   },
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.8-q03",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty n^2/4^n$, which conclusion follows from the ratio test?",
+    "stem": "Which conclusion follows from the ratio test for $\\sum_{n=1}^\\infty n^2/4^n$?",
     "options": [
       {
         "key": "A",
-        "text": "Since the forward ratio approaches $1/4$, the series has a finite sum.",
-        "rationale": "Correct: $a_{n+1}/a_n=((n+1)/n)^2/4\\to1/4<1$."
+        "text": "Since $a_{n+1}/a_n\\to1/4<1$, the series converges.",
+        "rationale": "Correct: $a_{n+1}/a_n=((n+1)/n)^2\\cdot\\frac14\\to\\frac14<1$."
       },
       {
         "key": "B",
-        "text": "The reciprocal ratio approaches 4, so the given series grows without bound.",
-        "rationale": "Not quite: The ratio test uses the forward quotient, with limit $1/4$."
+        "text": "The quotient $a_{n+1}/a_n$ tends to $4$, so the series diverges.",
+        "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n$, with limit $1/4$."
       },
       {
         "key": "C",
-        "text": "The quotient approaches $1/4$, so its terms approach a nonzero constant.",
-        "rationale": "Not quite: A quotient limit does not give the term limit; here the ratio test proves convergence."
+        "text": "Because $(n+1)^2/n^2\\to1$, the ratio test is inconclusive.",
+        "rationale": "Not quite: This drops the factor $1/4$ from $4^n$; the limit is $1\\cdot\\frac14$."
       },
       {
         "key": "D",
-        "text": "A positive quotient limit leaves the convergence question unresolved.",
-        "rationale": "Not quite: A positive limit below 1 is decisive."
+        "text": "The ratio tends to $1/16$, which is below 1, so the series converges.",
+        "rationale": "Not quite: This squares the factor $1/4$; only $(n+1)^2/n^2$ is squared, and it tends to 1, so the limit is $1/4$."
       }
     ],
     "answer": "A",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.8-q04",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does $\\sum_{n=1}^\\infty 2^n/n^2$ converge or diverge?",
+    "stem": "Which conclusion follows from the ratio test for $\\sum_{n=1}^\\infty 2^n/n^2$?",
     "options": [
       {
         "key": "A",
-        "text": "The backward ratio tends to $1/2$, which predicts a finite sum.",
-        "rationale": "Not quite: The ratio test uses the forward quotient, whose limit is 2."
+        "text": "The reciprocal quotient tends to $1/2$, so the series converges.",
+        "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n$, whose limit is 2."
       },
       {
         "key": "B",
-        "text": "A lower bound by $1/n^2$ does not prove divergence.",
-        "rationale": "Not quite: $1/n^2$ itself converges, so being larger than it does not establish divergence."
+        "text": "Since $n^2$ dominates the ratio, its limit is $1$ and the test fails.",
+        "rationale": "Not quite: $(n/(n+1))^2\\to1$ is multiplied by the factor 2 from $2^n$, so the limit is 2, not 1."
       },
       {
         "key": "C",
-        "text": "Its forward ratio tends to 2, so the terms fail to approach zero.",
-        "rationale": "Correct: $a_{n+1}/a_n=2(n/(n+1))^2\\to2>1$, so the terms fail to approach zero."
+        "text": "The quotient $a_{n+1}/a_n$ tends to $2>1$, so the series diverges.",
+        "rationale": "Correct: $a_{n+1}/a_n=2(n/(n+1))^2\\to2>1$."
       },
       {
         "key": "D",
-        "text": "Positive terms make the ratio test inconclusive.",
-        "rationale": "Not quite: Positivity does not prevent the ratio test; its limit is greater than 1."
+        "text": "With ratio limit $2$, the series converges by comparison with $1/n^2$.",
+        "rationale": "Not quite: A ratio limit above 1 means divergence; comparison with $1/n^2$ does not apply because $2^n$ grows faster."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-10.8-q05",
     "topicId": "10.8",
     "kind": "mcq",
-    "stem": "Does $\\sum_{n=1}^\\infty 1/n!$ converge or diverge?",
+    "stem": "Which conclusion follows from the ratio test for $\\sum_{n=1}^\\infty 1/n!$?",
     "options": [
       {
         "key": "A",
-        "text": "Using $a_n/a_{n+1}=n+1$ as the ratio limit predicts divergence.",
-        "rationale": "Not quite: The test uses $a_{n+1}/a_n=1/(n+1)$, not its reciprocal."
+        "text": "Since $n+1$ grows without bound, the ratio test shows divergence.",
+        "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n=1/(n+1)$."
       },
       {
         "key": "B",
-        "text": "The forward quotient tends to zero, so the series converges.",
+        "text": "Because $a_{n+1}/a_n=1/(n+1)\\to0<1$, the series converges.",
         "rationale": "Correct: $a_{n+1}/a_n=1/(n+1)\\to0<1$."
       },
       {
         "key": "C",
-        "text": "The quotient tends to 1 because factorials grow at similar rates.",
-        "rationale": "Not quite: The factorial quotient simplifies to $1/(n+1)$, whose limit is zero."
+        "text": "Factorials grow alike, so the ratio tends to $1$ and the test fails.",
+        "rationale": "Not quite: The quotient simplifies to $1/(n+1)$, whose limit is 0."
       },
       {
         "key": "D",
-        "text": "Positive terms make the ratio test inconclusive.",
-        "rationale": "Not quite: Positivity does not make the test inconclusive; the quotient tends to zero."
+        "text": "The ratio tends to $0$, so the test fails because the terms approach $0$.",
+        "rationale": "Not quite: This confuses the ratio test with the nth-term test; a ratio limit below 1 is decisive."
       }
     ],
     "answer": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "Omitting $10^{-n}$ gives ratio limit 4 and predicts divergence.",
-        "rationale": "Not quite: The binomial factor tends to 4, but the base contributes a factor of 10."
+        "rationale": "Not quite: The binomial factor tends to 4, but the $10^n$ in the denominator divides the ratio by 10, so the base does not cancel."
       },
       {
         "key": "D",
@@ -231,22 +231,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The series diverges because its terms are positive.",
-        "rationale": "Not quite: Positive terms can form a convergent series."
+        "text": "The limit of $a_{n+1}/a_n$ is $3$, so the series diverges.",
+        "rationale": "Not quite: This keeps only the ratio $3^{n+1}/3^n$ and ignores the factor $1/(n+1)$ from the factorials."
       },
       {
         "key": "B",
-        "text": "The test is inconclusive because the ratio limit is finite.",
-        "rationale": "Not quite: A finite limit below 1 is decisive."
+        "text": "The limit of $a_{n+1}/a_n$ is $1$, so the test is inconclusive.",
+        "rationale": "Not quite: The quotient simplifies to $3/(n+1)$, whose limit is 0, not 1."
       },
       {
         "key": "C",
-        "text": "The series diverges because the ratio limit is positive.",
-        "rationale": "Not quite: A positive ratio limit can establish convergence when it is below 1."
+        "text": "The limit of $a_n/a_{n+1}=(n+1)/3$ is infinite, so the series diverges.",
+        "rationale": "Not quite: This inverts the quotient; the test uses $a_{n+1}/a_n$."
       },
       {
         "key": "D",
-        "text": "The series converges because $a_{n+1}/a_n=3/(n+1)\\to0$.",
+        "text": "The limit of $a_{n+1}/a_n=3/(n+1)$ is $0<1$, so the series converges.",
         "rationale": "Correct: The ratio is $3/(n+1)\\to0<1$, so the series converges."
       }
     ],

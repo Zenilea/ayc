@@ -3,27 +3,27 @@
     "id": "calculus-bc-10.2-q01",
     "topicId": "10.2",
     "kind": "mcq",
-    "stem": "A sensor contributes $5(1/3)^n$ units to a running total at step $n$, starting at $n=0$. What is the total contribution?",
+    "stem": "A sensor's reading at step $n$ combines two contributions, $5(1/3)^n$ and $2(1/2)^n$, starting at $n=0$. What is the total of all readings?",
     "options": [
       {
         "key": "A",
-        "text": "The total is $15/2$.",
-        "rationale": "Correct: The first contribution is 5 and the ratio is $1/3$, so the total is $5/(1-1/3)=15/2$."
+        "text": "$23/2$",
+        "rationale": "Correct: Each geometric series converges: $5/(1-1/3)=15/2$ and $2/(1-1/2)=4$, so the total is $15/2+4=23/2$."
       },
       {
         "key": "B",
-        "text": "The total is $5/3$.",
-        "rationale": "Not quite: Taking only the $n=1$ term gives $5(1/3)=5/3$ instead of summing from $n=0$."
+        "text": "$9/2$",
+        "rationale": "Not quite: Starting both series at $n=1$ gives $5/2+2=9/2$ instead of summing from $n=0$."
       },
       {
         "key": "C",
-        "text": "The total is 15.",
-        "rationale": "Not quite: For first term 5 and ratio $1/3$, the geometric sum is $5/(1-1/3)=15/2$; dividing by the ratio gives the distractor value 15."
+        "text": "$15/2$",
+        "rationale": "Not quite: This sums only the first contribution and omits the second series, which adds 4."
       },
       {
         "key": "D",
-        "text": "The series has no finite total.",
-        "rationale": "Not quite: The ratio has magnitude below 1, so the contributions have a finite total."
+        "text": "$42$",
+        "rationale": "Not quite: Adding the ratios to get $5/6$ and the first terms to get 7 gives $7/(1-5/6)=42$, but each series needs its own ratio."
       }
     ],
     "answer": "A",
@@ -49,13 +49,13 @@
       },
       {
         "key": "C",
-        "text": "Alternating signs cancel successive terms and make the partial sums settle at 0.",
-        "rationale": "Not quite: Adjacent terms have unequal, increasing magnitudes, so they do not cancel."
+        "text": "The series converges by the alternating series test because the terms alternate in sign.",
+        "rationale": "Not quite: The alternating series test also requires the term magnitudes to decrease to zero, but these grow."
       },
       {
         "key": "D",
-        "text": "The negative ratio makes the partial sums diverge, regardless of its magnitude.",
-        "rationale": "Not quite: A negative ratio can yield convergence when its magnitude is below 1; here divergence follows because the term magnitudes grow."
+        "text": "The series converges to $-4$ because $4/(1-2)=-4$.",
+        "rationale": "Not quite: The formula $a/(1-r)$ applies only when $|r|<1$; with $r=-2$ the series diverges."
       }
     ],
     "answer": "B",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-10.2-q04",
     "topicId": "10.2",
     "kind": "mcq",
-    "stem": "A calibration process adds corrections $3(-1/4)^n$ beginning at $n=0$. What is the net total correction?",
+    "stem": "A calibration process adds corrections $3(-1/4)^n$ at step $n$, beginning at $n=1$. What is the net total correction?",
     "options": [
       {
         "key": "A",
-        "text": "$12/5$",
-        "rationale": "Correct: Sum is $3/[1-(-1/4)]=12/5.$"
+        "text": "$-3/5$",
+        "rationale": "Correct: The first term is $-3/4$ and $r=-1/4$, so the sum is $(-3/4)/(1+1/4)=-3/5$."
       },
       {
         "key": "B",
-        "text": "4",
-        "rationale": "Not quite: The ratio is negative, so the denominator is $1+1/4=5/4$; using $3/4$ instead changes the sum to 4."
+        "text": "$12/5$",
+        "rationale": "Not quite: Starting at $n=0$ gives $3/(1+1/4)=12/5$, but the sum here begins at $n=1$."
       },
       {
         "key": "C",
-        "text": "$-12/5$",
-        "rationale": "Not quite: Reversing the sign of every term would produce $-12/5$; the given first term is positive and the ratio is $-1/4$."
+        "text": "$3/5$",
+        "rationale": "Not quite: Dropping the negative sign of the first term $-3/4$ gives $(3/4)/(5/4)=3/5$."
       },
       {
         "key": "D",
-        "text": "Diverges",
-        "rationale": "Not quite: A geometric series converges when the ratio magnitude is below 1; here $|-1/4|<1$."
+        "text": "$-1$",
+        "rationale": "Not quite: Using $1-1/4=3/4$ as the denominator, as if $r=+1/4$, gives $(-3/4)/(3/4)=-1$."
       }
     ],
     "answer": "A",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-10.2-q06",
     "topicId": "10.2",
     "kind": "mcq",
-    "stem": "A decaying signal contributes $7(0.2)^n$ units at step $n$, beginning with $n=0$. What is the accumulated signal?",
+    "stem": "A decaying signal contributes $7(0.2)^n$ units at step $n$, but recording begins at $n=2$. What is the accumulated signal?",
     "options": [
       {
         "key": "A",
-        "text": "Diverges",
-        "rationale": "Not quite: The terms equal $7(0.2)^n$ and shrink geometrically, so this is not divergent."
+        "text": "$35/4$",
+        "rationale": "Not quite: Summing from $n=0$ gives $7/(1-0.2)=35/4$, which includes the two unrecorded steps."
       },
       {
         "key": "B",
-        "text": "$7$",
-        "rationale": "Not quite: The $n=0$ term is 7; reporting that first term omits the remaining geometric tail."
+        "text": "$7/4$",
+        "rationale": "Not quite: Summing from $n=1$ gives $1.4/0.8=7/4$, which still includes the unrecorded step $n=1$."
       },
       {
         "key": "C",
-        "text": "$35$",
-        "rationale": "Not quite: Dividing the first term by $r$ gives $7/0.2$; the geometric sum divides by $1-r=0.8$."
+        "text": "$7/25$",
+        "rationale": "Not quite: $7(0.2)^2=7/25$ is only the first recorded term and omits the geometric tail."
       },
       {
         "key": "D",
-        "text": "$35/4$",
-        "rationale": "Correct: Compute $7/(1-0.2)=35/4.$"
+        "text": "$7/20$",
+        "rationale": "Correct: The first recorded term is $7(0.2)^2=0.28$ and $r=0.2$, so the sum is $0.28/(1-0.2)=7/20$."
       }
     ],
     "answer": "D",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-10.2-q09",
     "topicId": "10.2",
     "kind": "frq",
-    "stem": "A ball travels 12 cm on its first bounce, and each later bounce covers $3/5$ of the previous distance. (a) Find the total outward distance over all bounces. (b) If each bounce is followed by an equal return distance, find total travel. (c) Explain why the infinitely many bounce distances have a finite total.",
+    "stem": "A ball travels 12 cm on its first bounce, and each later bounce covers $3/5$ of the previous distance. (a) Write the total outward distance over all bounces as an infinite series and find its sum. (b) If each bounce is followed by an equal return distance, find total travel. (c) Explain why the infinitely many bounce distances have a finite total.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies first term 12 and ratio 3/5.",
+        "criterion": "(a) Writes the outward distance as the series $\\sum_{n=0}^{\\infty}12(3/5)^n$ (or an equivalent form).",
         "scoringNotes": {
           "acceptable": [
-            "The first bounce is 12 cm, and the next is $12(3/5)=7.2$ cm, confirming a common ratio of $3/5$."
+            "The outward distance is $\\sum_{n=0}^{\\infty}12(3/5)^n$, where $n=0$ is the 12 cm first bounce."
           ],
           "unacceptable": [
-            "The ratio calculation is $r=2/5$."
+            "The series is $\\sum_{n=0}^{\\infty}12(5/3)^n$."
           ]
         }
       },

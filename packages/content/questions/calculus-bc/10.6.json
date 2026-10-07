@@ -12,8 +12,8 @@
       },
       {
         "key": "B",
-        "text": "A decreasing sequence of positive terms with limit zero has finite sum.",
-        "rationale": "Not quite: Positivity, decrease, and a zero limit do not by themselves prove convergence."
+        "text": "The terms tend to zero, so the series has finite sum.",
+        "rationale": "Not quite: A zero term limit is necessary for convergence but does not prove it."
       },
       {
         "key": "C",
@@ -22,8 +22,8 @@
       },
       {
         "key": "D",
-        "text": "Adding 4 to the denominator makes each term larger than $1/n^2$.",
-        "rationale": "Not quite: The added 4 makes the denominator larger and the fraction smaller."
+        "text": "Each term is at least $1/(5n^2)$, whose p-series has finite sum.",
+        "rationale": "Not quite: A lower bound by a convergent series says nothing; convergence needs an upper bound, as in $1/(n^2+4)\\le1/n^2$."
       }
     ],
     "answer": "C",
@@ -103,8 +103,8 @@
     "options": [
       {
         "key": "A",
-        "text": "The denominator $n^2+1$ gives terms at least as large as $5/n^2$.",
-        "rationale": "Not quite: The denominator $n^2+1$ is larger than $n^2$, reversing that inequality."
+        "text": "The terms exceed $5/(2n^2)$, a convergent p-series, so the sum is finite.",
+        "rationale": "Not quite: Lying above a convergent series does not force convergence; only an upper bound does."
       },
       {
         "key": "B",
@@ -113,13 +113,13 @@
       },
       {
         "key": "C",
-        "text": "The term test gives no answer, so no comparison can settle this sum.",
-        "rationale": "Not quite: The nth-term test is inconclusive here, but comparison with $5/n^2$ works."
+        "text": "The terms are at most $5/n$, so the harmonic series shows divergence.",
+        "rationale": "Not quite: Being below a divergent series settles nothing; the sum converges by comparison with $5/n^2$."
       },
       {
         "key": "D",
-        "text": "Since $5/(n^2+1)\\le5/n^2$, comparison with the p-series proves convergence.",
-        "rationale": "Correct: The terms are bounded above by a convergent p-series."
+        "text": "Since $5/(n^2+1)<5/n^2$, the terms are bounded above by a convergent p-series.",
+        "rationale": "Correct: The terms are bounded above by $5/n^2$, a constant multiple of a convergent p-series."
       }
     ],
     "answer": "D",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-10.6-q07",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "A lab approximates $\\ln2=\\int_0^1(1+x)^{-1}dx$ with the alternating expansion $1-1/2+1/3-1/4+\\cdots$. What bracket for $\\ln2$ follows from its fourth and fifth partial sums?",
+    "stem": "A lab approximates $\\ln2$ with the alternating series $1-1/2+1/3-1/4+\\cdots$, using the partial sum $S_4=1-1/2+1/3-1/4$. By the alternating series error bound, what is the upper bound on $|\\ln2-S_4|$?",
     "options": [
       {
         "key": "A",
-        "text": "$7/12<\\ln2<47/60$",
-        "rationale": "Correct: $S_4=1-1/2+1/3-1/4=7/12$ and $S_5=S_4+1/5=47/60$, so the alternating sum lies between them."
+        "text": "$1/5$",
+        "rationale": "Correct: The error is at most the magnitude of the first omitted term, $a_5=1/5$."
       },
       {
         "key": "B",
-        "text": "$47/60<\\ln2<7/12$",
-        "rationale": "Not quite: The fourth partial sum is $7/12<47/60$, so the bounds must appear in the opposite order."
+        "text": "$1/4$",
+        "rationale": "Not quite: The last included term $a_4=1/4$ is not the bound; the bound uses the first omitted term $a_5$."
       },
       {
         "key": "C",
-        "text": "$7/12<\\ln2<41/60$",
-        "rationale": "Not quite: The next term is $1/5$, not $1/6$; the fifth partial sum is $47/60$."
+        "text": "$1/6$",
+        "rationale": "Not quite: The term $a_6=1/6$ skips the first omitted term $a_5=1/5$."
       },
       {
         "key": "D",
-        "text": "$47/60<\\ln2<1$",
-        "rationale": "Not quite: The fourth partial sum $7/12$ is the lower bound, and $47/60$ is the upper bound."
+        "text": "$11/30$",
+        "rationale": "Not quite: This adds the two omitted terms $1/5+1/6$; the bound is only the first omitted term."
       }
     ],
     "answer": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "The term test proves divergence since each term tends to zero.",
-        "rationale": "Not quite: The nth-term test proves divergence only when the term limit is nonzero."
+        "text": "The term test proves convergence since each term tends to zero.",
+        "rationale": "Not quite: The nth-term test can show divergence but never convergence; a zero limit is only necessary."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.6-q09",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Choose a familiar comparison series. (b) Compute the limit of the ratio of terms. (c) Use that limit and the comparison series to classify the given series.",
+    "stem": "Consider the positive series $\\sum_{n=1}^\\infty(3n+2)/(n^3+5)$. (a) Select a comparison series, based on the dominant behavior of the terms. (b) Decide which comparison test to apply and carry it out. (c) Verify the test's condition and classify the given series.",
     "rubric": [
       {
         "points": 1,
@@ -268,20 +268,19 @@
           "acceptable": [
             "The leading terms have ratio $(3n)/(n^3)=3/n^2$, so comparison with $1/n^2$ applies."
           ],
-          "unacceptable": [
-            "The matching comparison is $\\sum1/n^3$."
-          ]
+          "unacceptable": ["The matching comparison is $\\sum1/n^3$."]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Computes $\\lim [(3n+2)/(n^3+5)]/(1/n^2)=3$.",
+        "criterion": "(b) Applies a valid comparison with $\\sum1/n^2$: the ratio of terms has limit 3, or each term is at most $5/n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation gives $n^2(3n+2)/(n^3+5)=(3+2/n)/(1+5/n^3)\\to3$."
+            "Limit comparison gives $n^2(3n+2)/(n^3+5)\\to3$.",
+            "Since $3n+2\\le5n$ and $n^3+5>n^3$, each term is at most $5/n^2$."
           ],
           "unacceptable": [
-            "Dividing the leading coefficients as $3/5$ gives the wrong limit."
+            "Dividing the leading coefficients as $3/5$ gives the limit."
           ]
         }
       },
@@ -290,7 +289,7 @@
         "criterion": "(c) Uses the finite positive limit to transfer convergence from $\\sum1/n^2$.",
         "scoringNotes": {
           "acceptable": [
-            "The term ratio approaches 3, strictly between zero and infinity, so limit comparison with $1/n^2$ gives convergence."
+            "The limit 3 is finite and positive, so limit comparison applies; or the bound $\\le5/n^2$ holds for all $n\\ge1$."
           ],
           "unacceptable": [
             "The ratio limit is 3, so the given series diverges because 3 is greater than 1."
@@ -304,9 +303,7 @@
           "acceptable": [
             "A positive finite ratio limit means both series share convergence behavior, so this total is finite."
           ],
-          "unacceptable": [
-            "Positive terms alone imply the series diverges."
-          ]
+          "unacceptable": ["Positive terms alone imply the series diverges."]
         }
       }
     ],
@@ -326,9 +323,7 @@
           "acceptable": [
             "Because $n^2+4n$ is at least $n^2$, each positive term is at most $1/n^2$."
           ],
-          "unacceptable": [
-            "The calculation gives $1/(n^2+4n)\\ge1/n^2$."
-          ]
+          "unacceptable": ["The calculation gives $1/(n^2+4n)\\ge1/n^2$."]
         }
       },
       {
@@ -338,9 +333,7 @@
           "acceptable": [
             "The comparison series is $1/n^2$, and its exponent $p=2$ is greater than 1."
           ],
-          "unacceptable": [
-            "An exponent above 1 makes a p-series divergent."
-          ]
+          "unacceptable": ["An exponent above 1 makes a p-series divergent."]
         }
       },
       {

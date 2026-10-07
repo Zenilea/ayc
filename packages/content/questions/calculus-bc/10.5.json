@@ -7,22 +7,22 @@
     "options": [
       {
         "key": "A",
-        "text": "The annual-cost total is unbounded because $p=3/2$ exceeds 1.",
-        "rationale": "Not quite: A p-series converges when its exponent exceeds 1."
+        "text": "The total diverges because the p-series test requires $p<1$.",
+        "rationale": "Not quite: This reverses the p-series test; exponents above 1 give convergence, not divergence."
       },
       {
         "key": "B",
-        "text": "The sum is conditional because its positive terms tend to zero.",
-        "rationale": "Not quite: Conditional convergence requires sign changes; these costs are positive."
+        "text": "The total is finite because the terms $1/n^{3/2}$ approach zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; $1/n$ has terms approaching zero and still diverges."
       },
       {
         "key": "C",
-        "text": "The nth-term test decides convergence from the zero term limit.",
-        "rationale": "Not quite: The nth-term test is inconclusive when terms approach zero."
+        "text": "The total is undetermined because the nth-term test is inconclusive.",
+        "rationale": "Not quite: The nth-term test is inconclusive here, but the p-series test decides convergence."
       },
       {
         "key": "D",
-        "text": "The cost total is finite because the p-series exponent is $3/2>1$.",
+        "text": "The total is finite because the exponent $3/2$ exceeds 1.",
         "rationale": "Correct: This positive p-series has $p=3/2>1$, so the accumulated cost is finite."
       }
     ],
@@ -39,23 +39,23 @@
     "options": [
       {
         "key": "A",
-        "text": "The partial sums approach a finite limit.",
-        "rationale": "Not quite: The harmonic series diverges, so its partial sums do not approach a finite limit."
+        "text": "The partial sums approach a finite limit because the terms approach zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; the harmonic series diverges."
       },
       {
         "key": "B",
-        "text": "The partial sums grow without bound, at a slow rate.",
-        "rationale": "Correct: The harmonic series diverges, although its partial sums grow logarithmically rather than rapidly."
+        "text": "The partial sums grow without bound even though the terms approach zero.",
+        "rationale": "Correct: The harmonic series diverges, although its terms $1/n$ approach zero and its partial sums grow only logarithmically."
       },
       {
         "key": "C",
-        "text": "The terms fail to approach zero.",
-        "rationale": "Not quite: Its terms $1/n$ approach zero; the series still diverges."
+        "text": "The series diverges because its terms fail to approach zero.",
+        "rationale": "Not quite: The terms $1/n$ do approach zero; divergence comes from the sum, not from the term limit."
       },
       {
         "key": "D",
-        "text": "The partial sums grow roughly in proportion to the number of terms.",
-        "rationale": "Not quite: Harmonic partial sums grow on the order of $\\ln n$, not in proportion to $n$."
+        "text": "The partial sums approach a finite limit because $p=1$ lies on the convergence boundary.",
+        "rationale": "Not quite: The boundary case $p=1$ is included with the divergent exponents; the convergent range is $p>1$."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-10.5-q03",
     "topicId": "10.5",
     "kind": "mcq",
-    "stem": "A conservation team compares three yearly cost models: $1/n^{1/2}$, $1/n$, and $1/n^{3/2}$. Which exponent model has a finite lifetime total, and why?",
+    "stem": "A conservation team compares three yearly cost models: $1/n^{1/2}$, $1/n$, and $1/n^{3/2}$. Which statement correctly identifies the models with a finite lifetime total?",
     "options": [
       {
         "key": "A",
-        "text": "$0<p<1$",
-        "rationale": "Not quite: These exponents are below the convergence threshold for a p-series."
+        "text": "The models $1/n$ and $1/n^{3/2}$, because their exponents are at least 1.",
+        "rationale": "Not quite: The endpoint $p=1$ gives the divergent harmonic series, so only exponents above 1 converge."
       },
       {
         "key": "B",
-        "text": "$p\\ge1$",
-        "rationale": "Not quite: The endpoint $p=1$ gives the divergent harmonic series."
+        "text": "The three models, because each term approaches zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient; $1/n^{1/2}$ and $1/n$ still diverge."
       },
       {
         "key": "C",
-        "text": "$p>1$",
-        "rationale": "Correct: The p-series converges when its exponent exceeds 1."
+        "text": "The model $1/n^{3/2}$, because its exponent exceeds 1.",
+        "rationale": "Correct: The p-series converges only when its exponent exceeds 1, and $3/2$ is the only exponent above 1."
       },
       {
         "key": "D",
-        "text": "$p>0$",
-        "rationale": "Not quite: Positive values below or equal to 1 do not all give convergence."
+        "text": "The models $1/n^{1/2}$ and $1/n$, because their exponents are at most 1.",
+        "rationale": "Not quite: Exponents at most 1 give divergent p-series; this reverses the p-series test."
       }
     ],
     "answer": "C",
@@ -177,13 +177,13 @@
       },
       {
         "key": "C",
-        "text": "The series converges because the exponent $2/3$ is positive.",
+        "text": "The partial sums are bounded because the exponent $2/3$ is positive.",
         "rationale": "Not quite: A positive exponent alone does not ensure convergence; p-series converge only when $p>1$."
       },
       {
         "key": "D",
-        "text": "The series converges because $2/3$ exceeds the threshold $1/2$.",
-        "rationale": "Not quite: The p-series convergence threshold is 1; here $2/3<1$ and the partial sums are unbounded."
+        "text": "The partial sums are bounded because the terms approach zero.",
+        "rationale": "Not quite: Terms approaching zero is necessary but not sufficient for convergence; here $p=2/3<1$."
       }
     ],
     "answer": "A",
@@ -246,8 +246,8 @@
       },
       {
         "key": "D",
-        "text": "The ratio test is inconclusive because successive-term ratios approach 1.",
-        "rationale": "Not quite: A ratio limit of 1 does not decide convergence, but the p-series test does; $p=0.9<1$ gives divergence."
+        "text": "The series converges because successive-term ratios approach 1.",
+        "rationale": "Not quite: A ratio limit of 1 makes the ratio test inconclusive, and the p-series test with $p=0.9<1$ gives divergence."
       }
     ],
     "answer": "A",
@@ -259,22 +259,23 @@
     "id": "calculus-bc-10.5-q09",
     "topicId": "10.5",
     "kind": "frq",
-    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $1/n^{3/2}$ mm for C. (a) Classify the lifetime drift for A. (b) Classify it for B and identify the comparison with A. (c) Classify it for C and state the exponent threshold for finite lifetime drift.",
+    "stem": "A conservation team compares cumulative drift for three actuators. Each cycle contributes $1/n^{1/2}$ mm for A, $1/n$ mm for B, or $1/n^{3/2}$ mm for C. (a) Classify the lifetime drift for A and justify your answer with the p-series test. (b) Classify it for B and compare it with A. (c) Classify it for C and state the exponent threshold for finite lifetime drift.",
     "rubric": [
       {
         "points": 1,
+        "criterion": "(a) Classifies actuator A as having unbounded total drift because its p-exponent is below 1.",
         "scoringNotes": {
           "acceptable": [
-            "For A, $p=1/2$, so the positive drift accumulates without bound."
+            "For A, $p=1/2\\le1$, so the positive drift accumulates without bound."
           ],
           "unacceptable": [
             "A has finite total drift because each cycle adds less than one millimeter."
           ]
-        },
-        "criterion": "(a) Classifies actuator A as having unbounded total drift because its p-exponent is below 1."
+        }
       },
       {
         "points": 1,
+        "criterion": "(b) Classifies actuator B as having unbounded harmonic total drift.",
         "scoringNotes": {
           "acceptable": [
             "B is the harmonic case; its partial sums keep growing, though each new correction shrinks."
@@ -282,18 +283,17 @@
           "unacceptable": [
             "B has finite total drift because $p=1$ is in the convergent range."
           ]
-        },
-        "criterion": "(b) Classifies actuator B as having unbounded harmonic total drift."
+        }
       },
       {
         "points": 1,
-        "criterion": "(b) Relates B to A by the boundary exponent $p=1$.",
+        "criterion": "(b) Compares B with A: both diverge, with B's exponent $p=1$ at the boundary and A's exponent below it.",
         "scoringNotes": {
           "acceptable": [
             "B sits at the boundary $p=1$, while A has a smaller exponent and also diverges."
           ],
           "unacceptable": [
-            "B converges because its exponent is exactly the boundary value 1."
+            "B grows faster than A because its exponent $p=1$ is larger."
           ]
         }
       },
@@ -324,7 +324,7 @@
         "criterion": "(a) Correctly classifies $A$ as divergent by the p-series threshold.",
         "scoringNotes": {
           "acceptable": [
-            "The exponent $2/3$ is below 1, so the accumulated total $A$ is unbounded."
+            "The exponent $2/3$ is at most 1, so the p-series $A$ diverges and its total is unbounded."
           ],
           "unacceptable": [
             "Because the increments tend to zero, $A$ must have a finite total."
@@ -339,7 +339,7 @@
             "Since the exponent 2 exceeds 1, $B$ has a finite sum."
           ],
           "unacceptable": [
-            "Because $p=2$ is above 1, the total $B$ grows without bound."
+            "$B$ diverges because its terms $1/n^2$ get smaller but never reach zero."
           ]
         }
       },
@@ -351,7 +351,7 @@
             "The harmonic series $\\sum1/n$ still has unbounded partial sums even though its individual terms tend to zero."
           ],
           "unacceptable": [
-            "Every sequence of increments tending to zero has a finite sum."
+            "Since the terms tend to zero, both sums must converge."
           ]
         }
       },
@@ -360,10 +360,10 @@
         "criterion": "(c) Classifies $p=1$ as divergent and identifies it as the boundary case.",
         "scoringNotes": {
           "acceptable": [
-            "At the boundary exponent 1, the harmonic total diverges."
+            "At the boundary exponent 1, the harmonic total diverges, separating the divergent $A$ from the convergent $B$."
           ],
           "unacceptable": [
-            "The boundary exponent 1 belongs to the convergent range."
+            "At $p=1$ the series converges, since the terms go to zero and 1 is the threshold."
           ]
         }
       }
