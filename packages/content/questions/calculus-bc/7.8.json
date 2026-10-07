@@ -39,22 +39,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$80e^{0.5}$",
+        "text": "The model predicts $80e^{0.5}$ mg.",
         "rationale": "Not quite: A positive exponent predicts growth to $80e^{0.5}\\approx132$ mg; the negative rate gives $80e^{-0.5}\\approx48.5$ mg."
       },
       {
         "key": "B",
-        "text": "$80-0.1(5)$",
+        "text": "The model predicts $80-0.1(5)$ mg.",
         "rationale": "Not quite: Subtracting $0.1(5)=0.5$ linearly gives 79.5 mg, but proportional decay is exponential."
       },
       {
         "key": "C",
-        "text": "$80e^{-5}$",
+        "text": "The model predicts $80e^{-5}$ mg.",
         "rationale": "Not quite: Using exponent $-5$ omits the rate factor 0.1 and gives $80e^{-5}\\approx0.539$ mg."
       },
       {
         "key": "D",
-        "text": "$80e^{-0.5}$",
+        "text": "The model predicts $80e^{-0.5}$ mg.",
         "rationale": "Correct: $A=80e^{-0.1t},$ so the exponent at t=5 is -0.5."
       }
     ],
@@ -118,8 +118,8 @@
       },
       {
         "key": "D",
-        "text": "$-1/4$",
-        "rationale": "Not quite: The sample falls by 75%, not 25%; moreover proportional decay uses $k=\\ln(0.25)/4=-\\ln2/2$, not a linear loss rate."
+        "text": "$-3/16$",
+        "rationale": "Not quite: Dividing the total 75% decrease by four hours gives a linear average change of $-0.75/4=-3/16$ per hour, but proportional decay requires a logarithmic rate."
       }
     ],
     "answer": "B",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-7.8-q05",
     "topicId": "7.8",
     "kind": "mcq",
-    "stem": "A quantity satisfies $dQ/dt=3Q$ and $Q(0)=7$. What is its instantaneous rate of change at $t=0$?",
+    "stem": "What is the increase in instantaneous rate as the culture grows from 7 to 14 units under $dQ/dt=3Q$?",
     "options": [
       {
         "key": "A",
-        "text": "3",
-        "rationale": "Not quite: The constant 3 is the rate per unit of Q; at $Q=7$ the instantaneous rate is $3(7)=21$."
+        "text": "The instantaneous rate increases by $21$ units per time.",
+        "rationale": "Correct: At Q=14 the rate is 42, and at Q=7 it is 21. The rate increase is 42-21=21 units per time."
       },
       {
         "key": "B",
-        "text": "7",
-        "rationale": "Not quite: The current amount is 7, but its derivative at zero is $3(7)=21$ units per time."
+        "text": "The instantaneous rate increases by $3$ units per time.",
+        "rationale": "Not quite: The coefficient 3 is the rate per unit of Q. Compare the rates at Q=14 and Q=7 to obtain their increase."
       },
       {
         "key": "C",
-        "text": "21",
-        "rationale": "Correct: At the initial time, rate equals 3(7)=21."
+        "text": "The instantaneous rate increases by $7$ units per time.",
+        "rationale": "Not quite: The value 7 is the difference between the amounts; the question asks how far apart the two rates are."
       },
       {
         "key": "D",
-        "text": "$7e^3$",
-        "rationale": "Not quite: The equation gives $Q\\prime(0)=3Q(0)=21$; $7e^3$ is a quantity value at a later time, not the requested initial rate."
+        "text": "The instantaneous rate increases by $42$ units per time.",
+        "rationale": "Not quite: This is the rate at Q=14 alone. Subtract $3(7)=21$ to find the increase."
       }
     ],
-    "answer": "C",
+    "answer": "A",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -167,22 +167,22 @@
     "options": [
       {
         "key": "A",
-        "text": "1/3",
+        "text": "$1/3$",
         "rationale": "Not quite: Dividing 30 by 10 gives three half-life periods; multiplying the remaining fraction by 3 does not model repeated halving."
       },
       {
         "key": "B",
-        "text": "1/8",
+        "text": "$1/8$",
         "rationale": "Correct: Three half-lives leave $(1/2)^3=1/8.$"
       },
       {
         "key": "C",
-        "text": "1/16",
+        "text": "$1/16$",
         "rationale": "Not quite: Four halvings give $1/16$; 30 days at a 10-day half-life is three halvings, or $1/8$."
       },
       {
         "key": "D",
-        "text": "1/2",
+        "text": "$1/2$",
         "rationale": "Not quite: One half-life leaves $1/2$; three half-lives leave $(1/2)^3=1/8$."
       }
     ],
@@ -199,23 +199,23 @@
     "options": [
       {
         "key": "A",
-        "text": "$4/0.4$",
+        "text": "$\\frac{4}{0.4}$",
         "rationale": "Not quite: Linear growth to four times the amount gives $4/0.4=10$ h; exponential growth reaches 48 at $\\ln4/0.4\\approx3.466$ h."
       },
       {
         "key": "B",
-        "text": "$\\ln4$",
-        "rationale": "Not quite: $\\ln4$ is the needed exponent; dividing by $k=0.4$ gives about 3.466 h."
+        "text": "$\\frac{\\ln4}{1}$",
+        "rationale": "Not quite: $\\ln4$ is the needed exponent; dividing by the growth constant $0.4$ is required to solve for time."
       },
       {
         "key": "C",
-        "text": "$0.4\\ln4$",
-        "rationale": "Not quite: Multiplying gives $0.4\\ln4\\approx0.555$ h; solving $e^{0.4t}=4$ requires division by 0.4."
+        "text": "$\\frac{0.4\\ln4}{1}$",
+        "rationale": "Not quite: Multiplying $0.4$ by $\\ln4$ instead of dividing gives about $0.555$ h."
       },
       {
         "key": "D",
         "text": "$\\frac{\\ln4}{0.4}$",
-        "rationale": "Correct: $12e^{0.4t}=48$ gives $t=\\frac{\\ln4}{0.4}$."
+        "rationale": "Correct: $12e^{0.4t}=48$ gives $e^{0.4t}=4$, so $t=\\frac{\\ln4}{0.4}$."
       }
     ],
     "answer": "D",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-7.8-q09",
     "topicId": "7.8",
     "kind": "frq",
-    "stem": "A yeast culture begins with 200 cells and grows at a rate proportional to its size, with constant 0.15 per hour. (a) Write the differential equation and initial value. (b) Find $P(t)$. (c) Estimate the population after 4 hours.",
+    "stem": "A yeast culture starts with 200 cells and grows at a rate proportional to its size, with constant $0.15$ per hour. (a) Write the differential equation and initial value. (b) Solve the separable equation for $P(t)$. (c) Use the model to estimate the population after four hours.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Writes $dP/dt=0.15P$ with $P(0)=200$.",
         "scoringNotes": {
           "acceptable": [
-            "The model is $P\\prime=0.15P$ with initial count $P(0)=200$."
+            "The model is $P'=0.15P$ with initial count $P(0)=200$."
           ],
           "unacceptable": [
-            "The culture has no cells initially, so $P(0)=0$."
+            "If the 200 initial cells are added as a constant source, the model would be $P'=0.15P+200$, not the stated proportional-growth model."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Solves the model to obtain $P(t)=200e^{0.15t}$.",
         "scoringNotes": {
           "acceptable": [
-            "Solving $P\\prime/P=0.15$ gives $P(t)=200e^{0.15t}$."
+            "Separating gives $dP/P=0.15dt$, so the exponential factor has rate 0.15 and the initial population sets its multiplier."
           ],
           "unacceptable": [
             "The population model is $P(t)=200e^{1.15t}$."
@@ -293,7 +293,7 @@
             "At four hours, $200e^{0.6}\\approx364.4$, or about 364 cells."
           ],
           "unacceptable": [
-            "The model $P(t)=200e^{0.15+t}$ incorrectly adds the initial count to the exponent."
+            "Using $0.15(4)=0.6$ as the multiplier gives about 120 cells, rather than applying it in the exponent."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-7.8-q10",
     "topicId": "7.8",
     "kind": "frq",
-    "stem": "A medicine amount is 120 mg initially and halves after 3 hours under proportional decay. (a) Determine k, (b) write A(t), (c) find when it reaches 15 mg and interpret the time.",
+    "stem": "A medicine amount is 120 mg initially and halves after 3 hours under proportional decay. (a) Determine $k$ in $A'=kA$. (b) Write a model for $A(t)$. (c) Find when the amount reaches 15 mg and interpret that time.",
     "rubric": [
       {
         "points": 1,
@@ -327,7 +327,7 @@
             "The decay curve is $A(t)=120e^{-(\\ln2)t/3}$."
           ],
           "unacceptable": [
-            "At 3 hours, one half-life has passed, so the amount is $120/2=60$ mg."
+            "Using $A(t)=120e^{-kt}$ without substituting the value of $k$ leaves the model incomplete."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "The amount falls from 120 mg to 15 mg by three successive halvings, so it takes 9 hours."
           ],
           "unacceptable": [
-            "After two 3-hour periods the amount is 30 mg, so it has not yet reached 15 mg."
+            "Three half-lives take 9 hours; stopping after two half-lives gives 30 mg, not the target 15 mg."
           ]
         }
       }
@@ -351,77 +351,113 @@
     "id": "calculus-bc-7.8-q11",
     "topicId": "7.8",
     "kind": "frq",
-    "stem": "A water treatment plant measures flow into and out of a tank at integer times. Assume each rate varies linearly between consecutive measurements. The tank holds 80 liters at $t=0$; rates are liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 6 | 7 | 6 | 5 | 5 |\n| Outflow $O(t)$ | 2 | 2 | 3 | 3 | 4 |\n\n(a) Find the net rates. (b) Estimate the net volume change with the trapezoidal rule. (c) Estimate the amount at $t=4$ and the average net rate. (d) Given the linear-rate model and continuous accumulation, justify that the tank contains 90 liters at some time.",
+    "stem": "A water treatment plant measures flow into and out of a tank at integer times. Assume each rate varies linearly between measurements. The tank holds 80 liters at $t=0$; rates are liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---:|---:|---:|---:|\n| Inflow $I(t)$ | 6 | 7 | 6 | 5 |\n| Outflow $O(t)$ | 2 | 2 | 3 | 3 |\n\n(a) Find the net rate at each listed time. (b) Find the exact volume change over three minutes. (c) Find the final amount and average net rate. (d) Given continuous accumulation, justify that the tank contains 90 liters at some time.",
     "rubric": [
       {
-        "points": 2,
-        "criterion": "(a) Computes net rates $4,5,3,2,1$ liters per minute.",
+        "points": 1,
+        "criterion": "(a) Finds the net rate at $t=0$ as 4 L/min.",
         "scoringNotes": {
           "acceptable": [
-            "Subtracting the outflow values gives net rates $4,5,3,2,1$ L/min."
+            "At the start, inflow minus outflow is $6-2=4$ L/min."
           ],
           "unacceptable": [
-            "The net rate at $t=2$ is 4 L/min."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(b) Uses trapezoids to estimate net change as $12.5$ liters.",
-        "scoringNotes": {
-          "acceptable": [
-            "The trapezoids have areas 4.5, 4, 2.5, and 1.5 L, totaling 12.5 L."
-          ],
-          "unacceptable": [
-            "$5+3+2+1=11$ L is the trapezoidal change."
-          ]
-        }
-      },
-      {
-        "points": 2,
-        "criterion": "(c) Gets 92.5 liters and average net rate $12.5/4=3.125$ liters per minute.",
-        "scoringNotes": {
-          "acceptable": [
-            "Starting from 80 L, the estimated 12.5-L gain gives 92.5 L; dividing that gain by four minutes gives 3.125 L/min."
-          ],
-          "unacceptable": [
-            "Dividing the 12.5-L gain by the five listed measurements gives 2.5 L/min."
+            "The net rate is the sum, 8 L/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) States that continuous accumulation makes the amount continuous on $[0,4]$.",
+        "criterion": "(a) Finds the net rate at $t=1$ as 5 L/min.",
         "scoringNotes": {
           "acceptable": [
-            "Linear flow rates produce a continuous accumulated amount over $[0,4]$."
+            "At one minute, $7-2=5$ L/min enters net."
           ],
           "unacceptable": [
-            "The amount is discontinuous during the interval."
+            "The net rate is 9 L/min."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Applies the Intermediate Value Theorem to conclude the amount is 90 liters at some time.",
+        "criterion": "(a) Finds the net rate at $t=2$ as 3 L/min.",
         "scoringNotes": {
           "acceptable": [
-            "Because 90 lies between the endpoint amounts, the amount reaches 90 L in between."
+            "The two-minute net rate is $6-3=3$ L/min."
           ],
           "unacceptable": [
-            "The amount skips 90 L as it rises from 80 to 92.5."
+            "The tank volume at t=2 is 9 L."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(d) Applies the Intermediate Value Theorem to conclude that the amount equals 90 L at some time.",
+        "criterion": "(a) Finds the net rate at $t=3$ as 2 L/min.",
         "scoringNotes": {
           "acceptable": [
-            "The continuous amount changes from 80 L to 92.5 L, so it takes the intermediate value 90 L."
+            "At three minutes, $5-3=2$ L/min."
           ],
           "unacceptable": [
-            "Since the estimated endpoint amount is 92.5 L, the tank skips all values between 80 and 92.5 L."
+            "The net rate is 8 L/min."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(b) Uses exact trapezoid areas of the piecewise-linear net rate to find a volume change of 11 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "The panel areas are $4.5+4+2.5=11$ L."
+          ],
+          "unacceptable": [
+            "Left rectangles give a volume change of 14 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Adds the change to the initial 80 L to find 91 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "The initial 80 L plus the 11-L increase gives 91 L."
+          ],
+          "unacceptable": [
+            "Subtracting the gain gives 69 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(c) Finds average net rate $11/3$ L/min.",
+        "scoringNotes": {
+          "acceptable": [
+            "The 11-L gain over 3 minutes gives an average rate of $11/3$ L/min."
+          ],
+          "unacceptable": [
+            "Dividing the change by the four time readings gives 2.75 L/min."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) States continuity and endpoint amounts 80 L and 91 L, which straddle 90 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "The amount changes continuously from 80 L to 91 L, with 90 L between the endpoints."
+          ],
+          "unacceptable": [
+            "The tank starts at 90 L and ends at 91 L."
+          ]
+        }
+      },
+      {
+        "points": 1,
+        "criterion": "(d) Applies the Intermediate Value Theorem to conclude the tank reaches 90 L.",
+        "scoringNotes": {
+          "acceptable": [
+            "The Intermediate Value Theorem guarantees an intermediate time when the amount is 90 L."
+          ],
+          "unacceptable": [
+            "The amount jumps directly from 80 L to 91 L."
           ]
         }
       }

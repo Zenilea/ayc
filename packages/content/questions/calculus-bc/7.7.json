@@ -67,27 +67,27 @@
     "id": "calculus-bc-7.7-q03",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "If $y'=4y$ and $y(0)=2$, what is $y(1)$?",
+    "stem": "A cell culture has growth rate $y'=4y$ and starts with 2 thousand cells. Which function models its size after $x$ hours?",
     "options": [
       {
         "key": "A",
-        "text": "$8$",
-        "rationale": "Not quite: Multiplying 4 by the initial value gives 8, but solving $y'=4y$ yields $y(1)=2e^4$."
+        "text": "$y=2+4x$",
+        "rationale": "Not quite: This adds a constant amount each hour, while the rate is proportional to the current population."
       },
       {
         "key": "B",
-        "text": "$2e^4$",
-        "rationale": "Correct: The solution is $2e^{4x},$ so $y(1)=2e^4.$"
+        "text": "$y=2e^{4x}$",
+        "rationale": "Correct: Separation gives $dy/y=4dx$, so $y=Ce^{4x}$; the initial value sets $C=2$."
       },
       {
         "key": "C",
-        "text": "$2e$",
-        "rationale": "Not quite: The exponent must be $4x$; using $x$ gives $2e$ at 1 instead of $2e^4$."
+        "text": "$y=2e^x$",
+        "rationale": "Not quite: This model has relative growth rate 1 rather than 4."
       },
       {
         "key": "D",
-        "text": "$e^8$",
-        "rationale": "Not quite: The initial multiplier 2 belongs outside the exponential, giving $2e^4$, not $e^8$."
+        "text": "$y=4e^{2x}$",
+        "rationale": "Not quite: This uses the growth constant as the initial multiplier and halves the exponent rate; the initial value should set the multiplier to 2."
       }
     ],
     "answer": "B",
@@ -135,22 +135,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\sqrt(6)$",
+        "text": "$\\sqrt{6}$",
         "rationale": "Not quite: Solving $4=1+C$ requires $C=3$; subtracting in the reverse order gives $C=-3$ and then $y(3)=\\sqrt6$."
       },
       {
         "key": "B",
         "text": "$4$",
-        "rationale": "Not quite: A linear extrapolation gives 6, but the differential equation yields $y^2=x^2+3$ and hence $y(3)=2\\sqrt3$, not 4."
+        "rationale": "Not quite: The tangent slope at $(1,2)$ is $1/2$, so a linear step of 2 would give 3, not 6; the exact implicit solution gives $2\\sqrt3$."
       },
       {
         "key": "C",
-        "text": "$2\\sqrt(3)$",
+        "text": "$2\\sqrt{3}$",
         "rationale": "Correct: Integration gives $y^{2}=x^{2}+C;$ C=3, hence y(3)=sqrt(12)=2sqrt(3)."
       },
       {
         "key": "D",
-        "text": "$2\\sqrt(2)$",
+        "text": "$2\\sqrt{2}$",
         "rationale": "Not quite: Using the incorrect constant $-1$ gives $y^2=8$ and $2\\sqrt2$; the initial point requires constant 3."
       }
     ],
@@ -163,7 +163,7 @@
     "id": "calculus-bc-7.7-q06",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "Which solution of $yprime=3(1+y^2)$ passes through $(0,0)$ on the interval containing 0?",
+    "stem": "Which function solves $y'=3(1+y^2)$ with $y(0)=0$ on the interval containing 0?",
     "options": [
       {
         "key": "A",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-7.7-q07",
     "topicId": "7.7",
     "kind": "mcq",
-    "stem": "At the initial value $y(0)=1/2$, what slope does $yprime=y(1-y)$ assign?",
+    "stem": "A population fraction satisfies $y'=y(1-y)$ and starts at $y(0)=0.5$. A student uses Euler's method with step size $0.25$ for two steps. What estimate does the method give for $y(0.5)$?",
     "options": [
       {
         "key": "A",
-        "text": "$$1/4$$",
-        "rationale": "Correct: Substitution gives (1/2)(1-1/2)=1/4."
+        "text": "$0.624$",
+        "rationale": "Correct: The first step gives $y_1=0.5+0.25(0.25)=0.5625$. The next slope is $0.5625(1-0.5625)=0.24609375$, so $y_2=0.5625+0.25(0.24609375)\\approx0.624$."
       },
       {
         "key": "B",
-        "text": "$$1/2$$",
-        "rationale": "Not quite: Using $y$ alone gives $1/2$; the equation also includes $1-y=1/2$, so $y'=1/4$."
+        "text": "$0.625$",
+        "rationale": "Not quite: Using the initial slope $0.25$ for both steps gives $0.5+2(0.25)(0.25)=0.625$; Euler updates the slope after the first step."
       },
       {
         "key": "C",
-        "text": "$$0$$",
-        "rationale": "Not quite: At $y=1/2$, the right side is $(1/2)(1-1/2)=1/4$, so the initial slope is positive, not zero."
+        "text": "$0.746$",
+        "rationale": "Not quite: Adding the second slope without multiplying by the step size gives $0.5625+0.24609375\\approx0.809$, not this estimate; this value comes from adding the second slope to the initial value."
       },
       {
         "key": "D",
-        "text": "$-1/4$",
-        "rationale": "Not quite: The two positive factors give $(1/2)(1/2)=+1/4$, not $-1/4$."
+        "text": "$0.438$",
+        "rationale": "Not quite: Subtracting the first Euler increment instead of adding it gives $0.5-0.0625=0.4375$ and moves in the wrong direction."
       }
     ],
     "answer": "A",
@@ -236,7 +236,7 @@
       },
       {
         "key": "B",
-        "text": "$5\\sqrt(2)$",
+        "text": "$5\\sqrt{2}$",
         "rationale": "Not quite: Square-root scaling gives $5\\sqrt2$; integrating $y'/y=2/x$ instead yields quadratic scaling and 20."
       },
       {
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.7-q09",
     "topicId": "7.7",
     "kind": "frq",
-    "stem": "A model satisfies $yprime=2xy$ and $y(0)=1$. (a) Separate and integrate. (b) Use the initial value. (c) State the solution and its real domain.",
+    "stem": "A model satisfies $y'=2xy$ and $y(0)=1$. (a) Separate and integrate. (b) Use the initial value to determine the multiplier. (c) State the solution and explain its real domain.",
     "rubric": [
       {
         "points": 1,
@@ -278,10 +278,10 @@
         "criterion": "(b) Applies $y(0)=1$ to set the multiplicative constant to $1$.",
         "scoringNotes": {
           "acceptable": [
-            "At zero the exponential factor is 1, so the multiplier is also 1."
+            "At $x=0$, the exponential factor is 1, so the multiplier must equal the starting value 1."
           ],
           "unacceptable": [
-            "The multiplier is 2."
+            "Using the exponent coefficient 2 as the multiplier gives $y(0)=2$, not 1."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) States $y=e^{x^2}$, which is defined for every real $x$.",
         "scoringNotes": {
           "acceptable": [
-            "The solution $e^{x^2}$ exists for every real input."
+            "For every real input, $x^2$ is real and its exponential is defined and positive."
           ],
           "unacceptable": [
-            "The formula $e^{x^2}$ is finite for every real x, not only for positive x."
+            "The formula is defined only when $x$ is positive."
           ]
         }
       }
@@ -305,14 +305,14 @@
     "id": "calculus-bc-7.7-q10",
     "topicId": "7.7",
     "kind": "frq",
-    "stem": "A curve satisfies $yprime=y^2$ and passes through $(0,1)$. (a) Separate and integrate. (b) Apply the initial value. (c) State the maximal interval containing zero on which the solution remains finite.",
+    "stem": "A curve satisfies $y'=y^2$ and passes through $(0,1)$. (a) Separate and integrate. (b) Apply the initial value. (c) State the maximal interval containing zero on which the solution remains finite.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Separates and integrates to obtain $-1/y=x+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Separating and integrating gives $-1/y=x+C$."
+            "Since $d(1/y)/dx=-y^{-2}y'=-1$, integrating gives $1/y=1-x$ after using the initial value."
           ],
           "unacceptable": [
             "Integrating $y^{-2}$ gives $-1/y$, so $+1/y=x+C$ has the wrong sign."
@@ -324,10 +324,10 @@
         "criterion": "(b) Applies the initial value to obtain $y=1/(1-x)$.",
         "scoringNotes": {
           "acceptable": [
-            "The initial point fixes $C=-1$, giving $y=1/(1-x)$."
+            "Substituting $x=0,y=1$ into $-1/y=x+C$ gives $C=-1$."
           ],
           "unacceptable": [
-            "Using $y(0)=1$ in $y=1/(1-x)$ gives the constant already shown; replacing 1 by 2 fails the initial condition."
+            "Choosing $C=1$ gives $y=-1/(x+1)$, which misses the point $(0,1)$."
           ]
         }
       },

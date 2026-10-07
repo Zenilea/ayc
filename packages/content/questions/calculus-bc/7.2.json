@@ -7,23 +7,23 @@
     "options": [
       {
         "key": "A",
-        "text": "No; differentiating gives $3e^{2x}$, which is not $2y$.",
-        "rationale": "Not quite: The chain rule gives $y'=6e^{2x}$, not $3e^{2x}$."
+        "text": "The candidate fails because its derivative is $3e^{2x}$.",
+        "rationale": "Not quite: This differentiates the outside coefficient but omits the factor 2 from the chain rule."
       },
       {
         "key": "B",
-        "text": "No; twice the function is $3e^{2x}$, so the two sides differ.",
-        "rationale": "Not quite: Multiplying $y=3e^{2x}$ by 2 gives $6e^{2x}$."
+        "text": "The candidate fails because $2y$ simplifies to $3e^{2x}$.",
+        "rationale": "Not quite: Multiplying $3e^{2x}$ by 2 gives $6e^{2x}$; the coefficient does not stay 3."
       },
       {
         "key": "C",
-        "text": "Yes; differentiating gives $6e^{2x}$, equal to $2y$.",
-        "rationale": "Correct: Differentiation gives $6e^{2x}$, and $2y$ is also $6e^{2x}$ for every real x."
+        "text": "The candidate works because both sides simplify to $6e^{2x}$.",
+        "rationale": "Correct: The chain rule gives $y'=6e^{2x}$, and $2y=6e^{2x}$ for every real $x$."
       },
       {
         "key": "D",
-        "text": "No; the initial value $y(0)=3$ alone does not verify the differential equation.",
-        "rationale": "Not quite: The candidate must satisfy the differential equation for every x; its initial value alone is insufficient."
+        "text": "The candidate works only at $x=0$, where its initial value is 3.",
+        "rationale": "Not quite: Checking one input does not show the equation holds at other inputs; here differentiating confirms equality for every $x$."
       }
     ],
     "answer": "C",
@@ -54,8 +54,8 @@
       },
       {
         "key": "D",
-        "text": "It satisfies the equation because its values are positive.",
-        "rationale": "Not quite: Positive function values alone do not establish the derivative relation, even though this candidate does satisfy it."
+        "text": "It fails for negative $x$ because $y$ is positive while $2x$ is negative.",
+        "rationale": "Not quite: For negative $x$, both $y'=2x$ and the right side $2x$ are negative, so the candidate still satisfies the equation."
       }
     ],
     "answer": "A",
@@ -99,30 +99,30 @@
     "id": "calculus-bc-7.2-q04",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A position model is $y=\\sin x$. Does it satisfy the rate equation $y'=\\cos x$ for every real x?",
+    "stem": "A position model proposes $y=\\sin(x^2)$ and rate $y'=2x\\cos(x^2)$. Which comparison verifies the proposed model?",
     "options": [
       {
         "key": "A",
-        "text": "No; its derivative is $-\\cos x$.",
-        "rationale": "Not quite: Since $d(\\sin x)/dx=\\cos x$, this claimed negative derivative has the sign reversed."
+        "text": "It fails because differentiating gives $-2x\\sin(x^2)$.",
+        "rationale": "Not quite: This differentiates cosine rather than the stated sine position."
       },
       {
         "key": "B",
-        "text": "No; its derivative is $\\sin x$.",
-        "rationale": "Not quite: Differentiating $\\sin x$ produces $\\cos x$, not the original function $\\sin x$."
+        "text": "It fails because differentiating gives $2x\\sin(x^2)$.",
+        "rationale": "Not quite: This uses the derivative of $-\\cos(x^2)$; the derivative of sine is cosine."
       },
       {
         "key": "C",
-        "text": "No; $\\sin x$ and $\\cos x$ differ at some inputs.",
-        "rationale": "Not quite: The equation compares $y'$ with $\\cos x$, not y itself with its derivative; differentiating sine gives cosine."
+        "text": "It works because differentiating gives $2x\\cos(x^2)$, matching the rate.",
+        "rationale": "Correct: The chain rule gives $y'=2x\\cos(x^2)$, exactly the proposed rate."
       },
       {
         "key": "D",
-        "text": "Yes; its derivative is $\\cos x$.",
-        "rationale": "Correct: Sine changes at rate cosine for every real x, so this candidate satisfies the stated equation."
+        "text": "It works because differentiating gives $\\cos(x^2)$, matching the rate.",
+        "rationale": "Not quite: This omits the chain-rule factor $2x$ from the inner function $x^2$."
       }
     ],
-    "answer": "D",
+    "answer": "C",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -145,13 +145,13 @@
       },
       {
         "key": "C",
-        "text": "It satisfies the equation at $x=0$, but that alone does not verify the equation for all x.",
-        "rationale": "Not quite: Matching $y(0)=1$ checks one value only; the equation also requires $y'=xy$ throughout the domain."
+        "text": "It fails because matching the equation at $x=0$ does not establish equality at other inputs.",
+        "rationale": "Not quite: A check at one point is insufficient by itself, but here the derivative calculation shows the two sides agree for every input."
       },
       {
         "key": "D",
-        "text": "It satisfies the equation because $yprime=xe^{x^2/2}=xy$.",
-        "rationale": "Correct: The chain rule gives y'=x $e^{x^2/2},$ matching xy."
+        "text": "It works because differentiating the candidate gives $y'=xe^{x^2/2}=xy$.",
+        "rationale": "Correct: The chain rule gives $y'=xe^{x^2/2}$, which equals $xy$."
       }
     ],
     "answer": "D",
@@ -167,23 +167,23 @@
     "options": [
       {
         "key": "A",
-        "text": "No; left side is 3x.",
-        "rationale": "Not quite: Differentiating the candidate gives $3x^2$; the right side also simplifies to $3x^2$, so this option drops an x when it reports the derivative."
+        "text": "It fails because $y'=3x$.",
+        "rationale": "Not quite: The power rule gives $y'=3x^2$, not $3x$."
       },
       {
         "key": "B",
-        "text": "Yes; both sides are $3x^2$.",
-        "rationale": "Correct: $y'=3x^2$ and $3y/x=3x^3/x=3x^2.$"
+        "text": "It works because $y'=3x^2$ and $3y/x=3x^2$.",
+        "rationale": "Correct: Since $y=x^3$, both sides simplify to $3x^2$ for $x>0$."
       },
       {
         "key": "C",
-        "text": "No; differentiating $x^3$ gives $3x$, not $3x^2$.",
-        "rationale": "Not quite: The power rule gives $3x^2$; then $3y/x=3x^2$ as well, so the candidate satisfies the equation for all $x>0$."
+        "text": "It fails because $3y/x=3x^3$.",
+        "rationale": "Not quite: Dividing $3x^3$ by $x$ lowers the power to $3x^2$."
       },
       {
         "key": "D",
-        "text": "No; a function must equal its derivative to solve a differential equation.",
-        "rationale": "Not quite: The equation compares the derivative with $3y/x$, not with y itself; both sides equal $3x^2$."
+        "text": "It works because the function and its derivative are both positive.",
+        "rationale": "Not quite: Positivity alone does not establish equality; the two expressions must simplify to the same value."
       }
     ],
     "answer": "B",
@@ -259,17 +259,17 @@
     "id": "calculus-bc-7.2-q09",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "For $y'=2y-3$, consider $y=Ce^{2x}+3/2$. (a) Differentiate the candidate. (b) Simplify $2y-3$. (c) Determine the values of $C$ for which it solves the equation.",
+    "stem": "A family of models is proposed for $y'=2y-3$: $y=Ce^{2x}+3/2$. (a) Differentiate the family. (b) Simplify the right side. (c) If an experiment gives $y(0)=4$, find $C$ and verify the model.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Differentiates the candidate to obtain $y'=2Ce^{2x}$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the exponential term gives $y'=2Ce^{2x}$."
+            "The chain rule multiplies the exponential term by its exponent rate 2, leaving the constant term derivative zero."
           ],
           "unacceptable": [
-            "Differentiating the candidate function gives $y'=3Ce^{2x}$."
+            "Applying the power rule to the exponential gives $y'=3Ce^{2x}$."
           ]
         }
       },
@@ -278,7 +278,7 @@
         "criterion": "(b) Simplifies the right side to $2y-3=2Ce^{2x}$.",
         "scoringNotes": {
           "acceptable": [
-            "Substitution into the right side gives $2y-3=2Ce^{2x}$."
+            "The constant terms $3$ and $-3$ cancel after substituting the candidate."
           ],
           "unacceptable": [
             "Substituting the function gives $2y-3=2Ce^{2x}+3$."
@@ -287,10 +287,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes that the two expressions agree for every value of $C$.",
+        "criterion": "(c) Uses $y(0)=4$ to find $C=5/2$ and confirms the two sides agree.",
         "scoringNotes": {
           "acceptable": [
-            "Both sides equal $2Ce^{2x}$ for every real choice of $C$."
+            "At zero, $C+3/2=4$ gives $C=5/2$; the derivative and right side both equal $2Ce^{2x}$."
           ],
           "unacceptable": [
             "Only $C=0$ gives a solution."
@@ -305,14 +305,14 @@
     "id": "calculus-bc-7.2-q10",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A candidate for $y'=x+y$ is $y=2e^x-x-1$. (a) Find its derivative. (b) Simplify $x+y$. (c) Does the candidate solve the equation for every real $x$?",
+    "stem": "A model candidate for $y'=x+y$ is $y=2e^x-x-1$. (a) Find its derivative using the chain and sum rules. (b) Simplify $x+y$. (c) Explain why the candidate satisfies the differential equation for every real $x$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Differentiates the candidate to obtain $y'=2e^x-1$.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative of the candidate is $2e^x-1$."
+            "The exponential term keeps its form under differentiation, the linear term contributes $-1$, and the constant contributes zero."
           ],
           "unacceptable": [
             "Differentiating the candidate function gives $y'=2e^x-2$."
@@ -324,7 +324,7 @@
         "criterion": "(b) Simplifies the right side to $x+y=2e^x-1$.",
         "scoringNotes": {
           "acceptable": [
-            "Adding $x$ cancels the $-x$ term, leaving $x+y=2e^x-1$."
+            "The input term cancels the candidate’s $-x$ term, leaving $2e^x-1$."
           ],
           "unacceptable": [
             "Adding the terms gives $x+y=2e^x+x-1$."
@@ -336,7 +336,7 @@
         "criterion": "(c) Concludes that the expressions agree for every real $x$, so the candidate solves the equation on $\\mathbb R$.",
         "scoringNotes": {
           "acceptable": [
-            "For every real $x$, the derivative and $x+y$ both simplify to $2e^x-1$."
+            "Both expressions reduce to $2e^x-1$, so they agree for every real input."
           ],
           "unacceptable": [
             "Agreement at $x=0$ shows the equation holds for every real $x$."

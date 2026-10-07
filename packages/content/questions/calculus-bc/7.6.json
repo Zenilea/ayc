@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$\\ln|y|=x+C$",
-        "rationale": "Not quite: The separated right side integrates to $x^2/2$, not $x$, so this exponent misses half the quadratic term."
+        "rationale": "Not quite: Separating gives $dy/y=x\\,dx$, whose right side integrates to $x^2/2$; this option drops the square entirely."
       },
       {
         "key": "D",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.6-q03",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "What implicit general solution follows from $y'=x/y$?",
+    "stem": "For $y'=x/y$, which implicit relation results after separating variables and integrating both sides?",
     "options": [
       {
         "key": "A",
@@ -77,7 +77,7 @@
       {
         "key": "B",
         "text": "$y^{2}=2x+C$",
-        "rationale": "Not quite: The equation gives $yy'=x$, so integration yields $y^2/2=x^2/2+C$, not $y^2=2x+C$."
+        "rationale": "Not quite: This treats the right side as $x$ after multiplying by $y$ but fails to integrate it; $\\int x\\,dx=x^2/2$."
       },
       {
         "key": "C",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "$y=x+C$",
-        "rationale": "Not quite: Differentiating $y=x+C$ gives $yprime=1$, while $x/y$ varies with x and y."
+        "rationale": "Not quite: Differentiating $y=x+C$ gives $y'=1$, while $x/y$ varies with x and y."
       }
     ],
     "answer": "C",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-7.6-q04",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which implicit relation is the general solution of $yprime=e^x/y$?",
+    "stem": "Which implicit relation is the general solution of $y'=e^x/y$?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.6-q07",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which implicit relation describes the general solutions of $yprime=1/(xy)$?",
+    "stem": "Which implicit relation describes the general solutions of $y'=1/(xy)$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-7.6-q08",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "Which implicit relation describes the general solutions of $yprime=2x(1+y^2)$?",
+    "stem": "Which implicit relation describes the general solutions of $y'=2x(1+y^2)$?",
     "options": [
       {
         "key": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$y^2=x^2+C$",
-        "rationale": "Not quite: Differentiating $y^2=x^2+C$ gives $yprime=x/y$, not the stated nonlinear rate."
+        "rationale": "Not quite: Differentiating $y^2=x^2+C$ gives $y'=x/y$, not the stated nonlinear rate."
       }
     ],
     "answer": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-7.6-q09",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "A solution of $yprime=xy$ may be nonzero. (a) Separate variables and integrate. (b) Apply the initial condition $y(0)=2$ to find the particular solution. (c) Explain whether dividing by y could omit any solutions.",
+    "stem": "A solution of $y'=xy$ has $y(0)=2$. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Explain whether dividing by $y$ could omit a solution.",
     "rubric": [
       {
         "points": 1,
@@ -274,14 +274,14 @@
         }
       },
       {
-        "points": 2,
-        "criterion": "(b) Integrates to obtain $\\ln|y|=x^2/2+C$, equivalently $y=Ce^{x^2/2}$.",
+        "points": 1,
+        "criterion": "(b) Uses $y(0)=2$ to obtain $y=2e^{x^2/2}$.",
         "scoringNotes": {
           "acceptable": [
-            "Integration yields $\\ln|y|=x^2/2+C$, or $y=Ce^{x^2/2}$."
+            "At zero the exponential equals 1, so the initial value makes the multiplier 2."
           ],
           "unacceptable": [
-            "Integrating gives $y=Ce^{x^2/3}$, which uses the wrong coefficient in the exponent."
+            "The condition $y(0)=2$ gives multiplier 1 because the exponential is 2 at zero."
           ]
         }
       },
@@ -305,7 +305,7 @@
     "id": "calculus-bc-7.6-q10",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "A solution of $yprime=x/y$ passes through $(0,2)$. (a) Separate variables and integrate. (b) Apply the initial condition. (c) Select the solution branch through the initial point.",
+    "stem": "A solution of $y'=x/y$ passes through $(0,2)$. (a) Separate variables and integrate. (b) Apply the initial condition. (c) State the explicit solution through $(0,2)$.",
     "rubric": [
       {
         "points": 1,
@@ -315,7 +315,7 @@
             "Multiplying by $y$ gives $y\\,dy=x\\,dx$, hence $y^2/2=x^2/2+C$."
           ],
           "unacceptable": [
-            "Integrating $y,dy$ gives $y^2/2=x^2/3+C$, using the wrong power-rule coefficient."
+            "Integrating $y\\,dy$ gives $y^2/2=x^2/3+C$, using the wrong power-rule coefficient."
           ]
         }
       },
@@ -333,7 +333,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Uses the initial condition to choose the solution that is positive at x=0.",
+        "criterion": "(c) Selects the positive branch $y=\\sqrt{x^2+4}$.",
         "scoringNotes": {
           "acceptable": [
             "The branch with positive y takes the value 2 when x=0."
@@ -391,7 +391,7 @@
       },
       {
         "points": 2,
-        "criterion": "(d) Differentiates $P(t)=3e^{t^2}$ to obtain $Pprime(t)=6te^{t^2}$ and verifies the equation $Pprime=2tP$.",
+        "criterion": "(d) Differentiates $P(t)=3e^{t^2}$ to obtain $P'(t)=6te^{t^2}$ and verifies $P'=2tP$.",
         "scoringNotes": {
           "acceptable": [
             "Differentiating the model $P(t)=3e^{t^2}$ gives $P'(t)=6te^{t^2}$."
@@ -409,7 +409,7 @@
             "Both the multiplier 3 and exponential factor are positive for every real $t$."
           ],
           "unacceptable": [
-            "Replacing the exponential solution with $3+t^2$ makes it positive but does not satisfy the differential equation."
+            "A polynomial such as $3+t^2$ does not keep the positive initial population growing proportionally at rate $2t$."
           ]
         }
       }

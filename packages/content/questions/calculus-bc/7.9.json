@@ -3,27 +3,27 @@
     "id": "calculus-bc-7.9-q01",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A wildlife reserve models population by $\\frac{dP}{dt}=0.4P(1-P/1000)$. At what population does the growth rate return to zero after the population has grown?",
+    "stem": "A wildlife reserve uses $dP/dt=0.4P(1-P/1000)$. When the population is above zero, what population makes the growth rate zero?",
     "options": [
       {
         "key": "A",
-        "text": "0.4",
-        "rationale": "Not quite: The 0.4 is the proportional rate constant; setting $1-P/1000=0$ gives carrying capacity 1000."
+        "text": "$0.4$ animals",
+        "rationale": "Not quite: This is the proportionality constant, not a population value."
       },
       {
         "key": "B",
-        "text": "400",
-        "rationale": "Not quite: Multiplying 0.4 by 1000 gives 400, but the capacity is the denominator scale 1000."
+        "text": "$400$ animals",
+        "rationale": "Not quite: Multiplying 0.4 by 1000 gives 400, but the positive rate-law root comes from setting $1-P/1000=0$."
       },
       {
         "key": "C",
-        "text": "1000",
-        "rationale": "Correct: The positive equilibrium occurs at P=1000."
+        "text": "$1000$ animals",
+        "rationale": "Correct: Solving $1-P/1000=0$ gives the positive equilibrium $P=1000$."
       },
       {
         "key": "D",
-        "text": "1/1000",
-        "rationale": "Not quite: $1/1000$ is the reciprocal capacity factor; solving for zero growth gives $P=1000$."
+        "text": "$0$ animals",
+        "rationale": "Not quite: Zero is also a root, but the prompt asks for the positive population after growth."
       }
     ],
     "answer": "C",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-7.9-q03",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For $\\frac{dP}{dt}=0.5P(1-P/600)$, what is the growth rate when $P=600$?",
+    "stem": "At a fish farm, growth follows $dP/dt=0.5P(1-P/600)$. Which evaluation correctly gives the growth rate when the population is at capacity?",
     "options": [
       {
         "key": "A",
@@ -87,7 +87,7 @@
       {
         "key": "D",
         "text": "0",
-        "rationale": "Correct: At capacity, the factor 1-P/600 is zero."
+        "rationale": "Correct: At capacity $P=600$, the factor $1-P/600=0$, so the growth rate is zero."
       }
     ],
     "answer": "D",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-7.9-q04",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A logistic population follows $\\frac{dP}{dt}=kP(1-P/K)$ with $k>0$, and currently $P=120$ while $K=500$. Is the population increasing or decreasing?",
+    "stem": "A logistic population follows $dP/dt=kP(1-P/K)$ with $k>0$, and currently $P=120$ while $K=500$. Which statement describes its direction of change?",
     "options": [
       {
         "key": "A",
-        "text": "Because $P>K$, the rate is negative.",
-        "rationale": "Not quite: At 120, both factors $P=120$ and $1-120/500=0.76$ are positive, so the population increases."
+        "text": "The population is decreasing because it is below capacity.",
+        "rationale": "Not quite: Below capacity, both $P$ and $1-P/K$ are positive, so the rate is positive."
       },
       {
         "key": "B",
-        "text": "Since $0<P<K$, both factors are positive and the population grows.",
-        "rationale": "Correct: Both P and 1-P/K are positive below capacity."
+        "text": "The population is increasing because both factors are positive.",
+        "rationale": "Correct: At 120, $P>0$ and $1-120/500>0$, making $dP/dt$ positive."
       },
       {
         "key": "C",
-        "text": "At a nonzero equilibrium, the population remains constant.",
-        "rationale": "Not quite: Equilibrium requires $P=0$ or $P=500$; 120 lies between those roots and has positive growth."
+        "text": "The population is constant because it is between the equilibria.",
+        "rationale": "Not quite: The equilibria are 0 and 500; an interior value has positive rate."
       },
       {
         "key": "D",
-        "text": "The sign cannot be fixed without knowing how P changes.",
-        "rationale": "Not quite: With $P=120$ and $K=500$, both factors are already known to be positive, so the population is increasing."
+        "text": "The direction is unknown because the value of $k$ is not specified.",
+        "rationale": "Not quite: The magnitude depends on $k$, but its positive sign and the two population factors determine an increasing direction."
       }
     ],
     "answer": "B",
@@ -131,30 +131,30 @@
     "id": "calculus-bc-7.9-q05",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "For $\\frac{dP}{dt}=0.3P(1-P/900)$, what is the growth rate when $P=450$?",
+    "stem": "A reserve follows $dP/dt=0.3P(1-P/900)$. Growth is monitored at populations 300, 450, 600, and 900. At which tested population is the growth rate greatest?",
     "options": [
       {
         "key": "A",
-        "text": "67.5",
-        "rationale": "Correct: 0.3(450)(1/2)=67.5."
+        "text": "$P=300$",
+        "rationale": "Not quite: The rate is $0.3(300)(2/3)=60$, below the rate at 450."
       },
       {
         "key": "B",
-        "text": "135",
-        "rationale": "Not quite: Omitting the factor $1-P/900=1/2$ gives $0.3(450)=135$, double the rate."
+        "text": "$P=450$",
+        "rationale": "Correct: This is half of capacity, where the logistic product is largest; the rate is $0.3(450)(1/2)=67.5$."
       },
       {
         "key": "C",
-        "text": "450",
-        "rationale": "Not quite: The value 450 is the current population, not its growth rate; substituting gives $0.3(450)(1-450/900)=67.5$."
+        "text": "$P=600$",
+        "rationale": "Not quite: The rate is $0.3(600)(1/3)=60$, below its maximum at half-capacity."
       },
       {
         "key": "D",
-        "text": "0",
-        "rationale": "Not quite: Half capacity is not an equilibrium; $0.3(450)(0.5)=67.5$, not zero."
+        "text": "$P=900$",
+        "rationale": "Not quite: At capacity, $1-P/900=0$, so the growth rate is zero."
       }
     ],
-    "answer": "A",
+    "answer": "B",
     "difficulty": 2,
     "source": "generated",
     "calculator": "none"
@@ -163,27 +163,27 @@
     "id": "calculus-bc-7.9-q06",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A logistic model has $k,K>0$ and obeys $\\frac{dP}{dt}=kP(1-P/K)$. What long-term population does it predict for a positive initial population below K?",
+    "stem": "A fish population follows $dP/dt=kP(1-P/K)$ with $k,K>0$. It begins at $P=K/4$ and grows under this model. Which long-term behavior is consistent with the direction of the rate?",
     "options": [
       {
         "key": "A",
-        "text": "The population approaches 0 from a positive initial value.",
-        "rationale": "Not quite: Starting below K gives positive growth, so the population moves away from zero and toward K."
+        "text": "It approaches zero because the population is below capacity.",
+        "rationale": "Not quite: For $0<P<K$, the rate is positive, so the population moves away from zero."
       },
       {
         "key": "B",
-        "text": "The population grows without bound.",
-        "rationale": "Not quite: The factor $1-P/K$ shrinks toward zero as P nears K, preventing unbounded growth."
+        "text": "It grows without bound because its rate is positive at first.",
+        "rationale": "Not quite: As $P$ approaches $K$, the factor $1-P/K$ approaches zero and limits further growth."
       },
       {
         "key": "C",
-        "text": "The population stays at its starting value.",
-        "rationale": "Not quite: Only $P=0$ and $P=K$ are equilibria; an interior positive starting value has nonzero growth."
+        "text": "It approaches its initial value because the rate is proportional to population.",
+        "rationale": "Not quite: The positive capacity factor gives a positive rate at $K/4$, so the amount changes."
       },
       {
         "key": "D",
-        "text": "The population approaches $K$.",
-        "rationale": "Correct: The positive equilibrium K is stable for positive initial populations."
+        "text": "It approaches $K$ as its growth rate decreases toward zero.",
+        "rationale": "Correct: Below capacity the rate is positive, and it vanishes at the stable positive equilibrium $K$."
       }
     ],
     "answer": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-7.9-q07",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A population follows $\\frac{dP}{dt}=0.1P(1-P/400)$. At which population levels is it in equilibrium?",
+    "stem": "A population follows $dP/dt=0.1P(1-P/400)$. Which two levels make the rate zero and therefore allow constant-population solutions?",
     "options": [
       {
         "key": "A",
@@ -209,13 +209,13 @@
       },
       {
         "key": "C",
-        "text": "$P=40$ and $P=400$",
-        "rationale": "Not quite: At $P=40$, both factors are positive, so the rate is not zero; equilibrium occurs at the roots 0 and 400."
+        "text": "$P=0$ and $P=40$",
+        "rationale": "Not quite: At 40 both factors are positive; the roots are 0 and 400."
       },
       {
         "key": "D",
-        "text": "$P=1$ and $P=400$",
-        "rationale": "Not quite: The coefficient 0.1 scales the rate but is not a root; setting the population factors to zero gives 0 and 400."
+        "text": "$P=0$ and $P=1$",
+        "rationale": "Not quite: The coefficient 0.1 does not make a root; the population factors vanish at 0 and 400."
       }
     ],
     "answer": "B",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-7.9-q08",
     "topicId": "7.9",
     "kind": "mcq",
-    "stem": "A population follows $\\frac{dP}{dt}=0.02P(1-P/300)$. As it grows from 10 toward capacity, how does its growth rate change?",
+    "stem": "Which statement describes the growth rate as a population grows from 10 toward capacity 300 under $dP/dt=0.02P(1-P/300)$?",
     "options": [
       {
         "key": "A",
-        "text": "The growth rate decreases from $P=10$ through $P=300$.",
-        "rationale": "Not quite: The rate rises while $P<150$, then falls after the logistic product reaches its peak at half of 300."
+        "text": "It first declines, then rises as P approaches 300.",
+        "rationale": "Not quite: The product $P(1-P/300)$ rises before its vertex at 150."
       },
       {
         "key": "B",
-        "text": "The growth rate increases until $P=300$ and then becomes zero.",
-        "rationale": "Not quite: This overlooks the maximum at the quadratic vertex $P=150$; growth decreases after that point."
+        "text": "It rises through P=300 and then becomes zero.",
+        "rationale": "Not quite: The rate reaches its maximum at 150, halfway to capacity."
       },
       {
         "key": "C",
-        "text": "The growth rate increases to a maximum at $P=150$, then decreases to zero at $P=300$.",
-        "rationale": "Correct: The logistic rate peaks at K/2=150 and vanishes at K."
+        "text": "It rises to a maximum at 150, then falls to zero at 300.",
+        "rationale": "Correct: The logistic rate is a downward-opening quadratic with vertex at $K/2=150$ and root at capacity 300."
       },
       {
         "key": "D",
-        "text": "The growth rate rises continuously as the population moves from $P=10$ to $P=300$.",
-        "rationale": "Not quite: Growth peaks at $P=150$ and then declines to zero at capacity 300."
+        "text": "It continues increasing all the way to capacity.",
+        "rationale": "Not quite: Above 150 the product decreases, reaching zero when $P=300$."
       }
     ],
     "answer": "C",
@@ -263,37 +263,37 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Solves the equilibrium condition for both constant population levels.",
+        "criterion": "(a) Gives equilibrium populations $P=0$ and $P=1200$ fish.",
         "scoringNotes": {
           "acceptable": [
-            "The right side factors as $0.25P(1-P/1200)$, with zeros at 0 and 1200 fish."
+            "Setting each population factor equal to zero gives zero fish or the 1200-fish capacity."
           ],
           "unacceptable": [
-            "The capacity equilibrium is 1201 fish."
+            "Set the constant coefficient $0.25$ equal to zero to find the first equilibrium."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) Determines the population at the vertex of the quadratic growth-rate function.",
+        "criterion": "(b) Finds maximum growth at $P=600$ fish.",
         "scoringNotes": {
           "acceptable": [
-            "The product is a downward-opening quadratic with roots 0 and 1200; its midpoint is 600 fish."
+            "The rate quadratic is symmetric about the midpoint of its roots, 600 fish."
           ],
           "unacceptable": [
-            "At zero fish the rate is zero, but the question asks where the maximum occurs; the quadratic peaks midway between 0 and 1200."
+            "The peak occurs when the population reaches its capacity."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Substitutes the maximizing population into the rate law to evaluate the greatest rate.",
+        "criterion": "(c) Computes the maximum rate as 75 fish per time unit.",
         "scoringNotes": {
           "acceptable": [
-            "At 600 fish the remaining-capacity factor is 1/2, giving $0.25(600)(0.5)=75$ fish per time unit."
+            "At 600 fish, half the capacity remains, so the rate is $0.25(600)(0.5)=75$."
           ],
           "unacceptable": [
-            "The maximum rate is 76 fish per time unit."
+            "Substituting 600 fish gives a rate of 600 fish per time unit."
           ]
         }
       }
