@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.3-q02",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "For the integral $\\int_0^4 f(x)\\,dx$, the interval is divided into n equal subintervals. What is the width of each subinterval?",
+    "stem": "A sensor records a quantity from $x=0$ to $x=4$. The interval is divided into $n$ equal-width pieces for a Riemann sum. What is the width of each piece?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.3-q03",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "As the largest width in a partition approaches zero, what quantity does the Riemann sum $\\sum_i f(x_i^*)\\,\\Delta x_i$ approach?",
+    "stem": "A continuous rate $f$ is sampled on $[1,3]$ with finer partitions and the largest subinterval width approaching zero. What quantity do the corresponding Riemann sums approach?",
     "options": [
       {
         "key": "A",
@@ -77,16 +77,16 @@
       {
         "key": "B",
         "text": "the average value of $f$",
-        "rationale": "Not quite: An average requires dividing the integral by $b-a$."
+        "rationale": "Not quite: An average value would divide the accumulated integral by the interval length $3-1$."
       },
       {
         "key": "C",
-        "text": "$f(b)-f(a)$",
+        "text": "$f(3)-f(1)$",
         "rationale": "Not quite: Endpoint difference is not generally accumulated area."
       },
       {
         "key": "D",
-        "text": "$f'(x)$",
+        "text": "$fprime(x)$",
         "rationale": "Not quite: Riemann sums accumulate area rather than instantaneous rate."
       }
     ],
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.3-q05",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "Which summation represents $1^2+2^2+\\cdots+n^2$?",
+    "stem": "A data analyst needs the total of squared deviations for values indexed from 1 through n. Which summation represents $1^2+2^2+\\cdots+n^2$?",
     "options": [
       {
         "key": "A",
-        "text": "$\\sum_{i=0}^{n}i$",
-        "rationale": "Not quite: $\\sum_{i=0}^{n}i$ sums integers, includes zero, and does not square the terms."
+        "text": "$\\sum_{i=1}^{n}i$",
+        "rationale": "Not quite: This totals the index values without squaring each deviation."
       },
       {
         "key": "B",
         "text": "$\\sum_{i=1}^{n}2i$",
-        "rationale": "Not quite: That sums even numbers rather than squares."
+        "rationale": "Not quite: This doubles each index instead of squaring it."
       },
       {
         "key": "C",
-        "text": "$\\sum_{i=1}^{n}i$",
-        "rationale": "Not quite: That sums integers without squaring."
+        "text": "$\\sum_{i=1}^{n}i^3$",
+        "rationale": "Not quite: This cubes each index, producing a different total from squared deviations."
       },
       {
         "key": "D",
         "text": "$\\sum_{i=1}^{n}i^{2}$",
-        "rationale": "Correct: The sum of the squares is $\\sum_{i=1}^{n}i^{2}.$"
+        "rationale": "Correct: Squaring each indexed value gives $1^2+2^2+\\cdots+n^2=\\sum_{i=1}^{n}i^2$."
       }
     ],
     "answer": "D",
@@ -163,17 +163,17 @@
     "id": "calculus-bc-6.3-q06",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "For right endpoints $x_i=-1+3i/n$ on $[-1,2]$, what is the width $\\Delta x$ of each subinterval?",
+    "stem": "A partition divides the interval from $x=-1$ to $x=2$ into $n$ equal widths. Which expression gives the width of each subinterval?",
     "options": [
       {
         "key": "A",
-        "text": "2/n",
-        "rationale": "Not quite: This does not subtract the lower endpoint."
+        "text": "$2/n$",
+        "rationale": "Not quite: The full interval length is $2-(-1)=3$, so dividing by n gives its width."
       },
       {
         "key": "B",
-        "text": "3/n",
-        "rationale": "Correct: The interval spans from -1 to 2, a total width of 3; dividing that span into n equal pieces gives 3/n."
+        "text": "$3/n$",
+        "rationale": "Correct: The interval length is $2-(-1)=3$, and n equal subintervals each have width $3/n$."
       },
       {
         "key": "C",
@@ -182,7 +182,7 @@
       },
       {
         "key": "D",
-        "text": "3n",
+        "text": "$3n$",
         "rationale": "Not quite: Widths decrease as n grows."
       }
     ],
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.3-q07",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "How are $\\int_{3}^{0}f(x)dx$ and $\\int_{0}^{3}f(x)dx$ related?",
+    "stem": "A signed accumulation is measured from $x=0$ to $x=3$. How does changing the direction of integration affect its value?",
     "options": [
       {
         "key": "A",
-        "text": "They are equal",
-        "rationale": "Not quite: Reversing bounds changes orientation."
+        "text": "It keeps the same value.",
+        "rationale": "Not quite: Reversing the direction changes the sign of the signed accumulation."
       },
       {
         "key": "B",
-        "text": "Their product is $-1$",
-        "rationale": "Not quite: The relation is a negative, not reciprocal."
+        "text": "It changes the value to its reciprocal.",
+        "rationale": "Not quite: Reversing the endpoints changes only the sign, not the magnitude by taking a reciprocal."
       },
       {
         "key": "C",
-        "text": "The reversed integral is zero",
-        "rationale": "Not quite: It is zero only if the forward integral is zero."
+        "text": "It makes the value zero.",
+        "rationale": "Not quite: A zero value would require the original accumulation to be zero; reversing endpoints negates it."
       },
       {
         "key": "D",
-        "text": "$\\int_3^0 f(x)\\,dx=-\\int_0^3 f(x)\\,dx$",
-        "rationale": "Correct: Reversing limits reverses the sign, so $\\int_3^0 f(x)\\,dx=-\\int_0^3 f(x)\\,dx$."
+        "text": "It changes the value to its opposite.",
+        "rationale": "Correct: Reversing the limits gives $\\int_3^0f(x)\\,dx=-\\int_0^3f(x)\\,dx$."
       }
     ],
     "answer": "D",
@@ -263,10 +263,10 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies [1,3], right endpoint 1+2i/n, width 2/n.",
+        "criterion": "(a) Identifies the interval $[1,3]$ and width $2/n$ represented by the sum.",
         "scoringNotes": {
           "acceptable": [
-            "The partition runs from $x_0=1$ to $x_n=3$, with width $2/n$ on each of its $n$ pieces."
+            "The first sample is at $1+2/n$ and the final endpoint is 3, so the interval is $[1,3]$ with width $2/n$."
           ],
           "unacceptable": [
             "The partition is $[0,2]$ with width $2/n$."
@@ -278,7 +278,7 @@
         "criterion": "(b) Writes ∫₁³x²dx.",
         "scoringNotes": {
           "acceptable": [
-            "Using $x_i=1+2i/n$ as the sample point, the limiting area is under $y=x^2$ from 1 to 3."
+            "The sample expression is $x_i=1+2i/n$, so the sum represents $\\int_1^3x^2\\,dx$."
           ],
           "unacceptable": [
             "The limiting sum is $\\int_0^2x^2\\,dx=8/3$."
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.3-q10",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "For right sums of $f(x)=x^{2}$ on [0,2], (a) write nth sum, (b) express limit as integral, (c) evaluate.",
+    "stem": "A sensor records $f(x)=x^2$ from $x=0$ to $x=2$. Right-endpoint rectangles with n equal subintervals estimate the accumulated quantity. (a) Write the nth right sum. (b) Express its limit as a definite integral. (c) Evaluate the integral.",
     "rubric": [
       {
         "points": 1,
@@ -324,7 +324,7 @@
         "criterion": "(b) Identifies ∫₀²x²dx.",
         "scoringNotes": {
           "acceptable": [
-            "As the partition is refined, its right-endpoint rectangles cover the area under $y=x^2$ from 0 to 2."
+            "As the right-endpoint rectangles are refined, they approach the area under $y=x^2$ on $[0,2]$, namely $\\int_0^2x^2\\,dx$."
           ],
           "unacceptable": [
             "The limiting area is under $y=x^2$ from 1 to 2."

@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "$-4$",
-        "rationale": "Not quite: The positive contribution 3 must be included."
+        "rationale": "Not quite: Subtracting the first contribution from the second gives $-1-3=-4$, but adjacent signed integrals are added in order: $3+(-1)=2$."
       },
       {
         "key": "D",
@@ -35,21 +35,21 @@
     "id": "calculus-bc-6.6-q02",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If $\\int_{1}^{4}f(x)dx$=7, what is $\\int_{4}^{1}f(x)dx$?",
+    "stem": "A sensor’s signed accumulation from time 1 to time 4 is 7 units. What is the accumulation over the same interval traversed from time 4 back to time 1?",
     "options": [
       {
         "key": "A",
-        "text": "7",
+        "text": "$7$",
         "rationale": "Not quite: Reversing integration bounds negates the result."
       },
       {
         "key": "B",
-        "text": "1/7",
+        "text": "$1/7$",
         "rationale": "Not quite: Integral reversal does not take a reciprocal."
       },
       {
         "key": "C",
-        "text": "0",
+        "text": "$0$",
         "rationale": "Not quite: The interval has nonzero length and its forward integral is 7."
       },
       {
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.6-q04",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A semicircle of radius 2 lies above the x-axis on $[-2,2].$ What is its integral?",
+    "stem": "A rate graph is the upper semicircle of radius 2 on $[-2,2]$. What net change does this rate produce?",
     "options": [
       {
         "key": "A",
@@ -119,7 +119,7 @@
       {
         "key": "D",
         "text": "$\\pi$",
-        "rationale": "Not quite: This uses radius 1 rather than 2."
+        "rationale": "Not quite: A semicircle of radius 1 has area $\\pi/2$; this graph has radius 2, so its area is $2\\pi$."
       }
     ],
     "answer": "C",
@@ -131,27 +131,27 @@
     "id": "calculus-bc-6.6-q05",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If f has a jump discontinuity at one point but is otherwise bounded and piecewise continuous, can its definite integral exist?",
+    "stem": "A sensor’s readings stay between -4 and 4 except for one abrupt switch at an interior time. Which assessment is correct?",
     "options": [
       {
         "key": "A",
-        "text": "No; different one-sided limits make the function unbounded.",
-        "rationale": "Not quite: A jump can be bounded, and bounded piecewise-continuous functions are integrable."
+        "text": "Its signed area fails to exist because the switch makes readings unbounded.",
+        "rationale": "Not quite: The readings stay between -4 and 4, so the abrupt switch does not make the function unbounded."
       },
       {
         "key": "B",
-        "text": "No; the function must be continuous at every point.",
-        "rationale": "Not quite: Continuity everywhere is sufficient, but a bounded piecewise-continuous function may have jumps and remain integrable."
+        "text": "Its signed area fails to exist because each reading needs a derivative.",
+        "rationale": "Not quite: A definite integral does not require the function to be differentiable at every input."
       },
       {
         "key": "C",
-        "text": "No; the function must be differentiable at the jump.",
-        "rationale": "Not quite: Differentiability at the discontinuity is not required for the definite integral to exist."
+        "text": "Its signed area fails to exist because a change in value prevents integration.",
+        "rationale": "Not quite: A bounded piecewise-continuous function can have a jump and still be Riemann integrable."
       },
       {
         "key": "D",
-        "text": "Yes, the bounded piecewise-continuous function is integrable.",
-        "rationale": "Correct: A finite number of jump discontinuities does not prevent Riemann integrability."
+        "text": "Its signed area exists because one finite jump still permits integration.",
+        "rationale": "Correct: A bounded piecewise-continuous function with one jump is Riemann integrable."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.6-q06",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "Given $\\int_0^2 f(x)\\,dx=4$, what is $\\int_0^2 3f(x)\\,dx$?",
+    "stem": "A concentration rate is three times a measured function whose signed accumulation is 4 units over a fixed interval. What is the accumulation of the scaled rate over that interval?",
     "options": [
       {
         "key": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.6-q07",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "If f(x)=2 on [0,5], what is $\\int_{0}^{5}f(x)dx$?",
+    "stem": "A machine produces at a constant rate of 2 units per minute for 5 minutes. How much does its output increase?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "7",
-        "rationale": "Not quite: 7 adds the height and width; the integral is height times interval length."
+        "rationale": "Not quite: Adding the rate and elapsed time gives 7, but accumulation is rate times time."
       },
       {
         "key": "C",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$-8$",
-        "rationale": "Not quite: The combined forward integral is $4$, so its reversal is $-4$."
+        "rationale": "Not quite: The forward accumulation is $6+(-2)=4$; reversing its limits gives $-4$, not $-(6+2)=-8$."
       }
     ],
     "answer": "A",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.6-q09",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "Given $\\int_{0}^{2}f=3,$ $\\int_{2}^{5}f=-1,$ (a) find $\\int_{0}^{5}f,$ (b) find $\\int_{5}^{0}f,$ and (c) evaluate $\\int_{0}^{5}(2f(x)+1)dx$.",
+    "stem": "A fluid level changes by 3 L from minute 0 to 2 and then by -1 L from minute 2 to 5. (a) Find its net change over the full interval. (b) Find the signed change from minute 5 back to minute 0. (c) If the rate is $f(t)$, find $\\int_0^5(2f(t)+1)\\,dt$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Adds adjacent intervals to get ∫₀⁵f=2.",
         "scoringNotes": {
           "acceptable": [
-            "The pieces contribute $+3$ and $-1$, so their combined signed value is 2."
+            "The first interval adds 3 L and the second removes 1 L, so the net change is 2 L."
           ],
           "unacceptable": [
             "$4$ is the signed integral from 0 to 5."
@@ -278,7 +278,7 @@
         "criterion": "(b) Reverses bounds to obtain ∫₅⁰f=−2.",
         "scoringNotes": {
           "acceptable": [
-            "Changing the endpoints negates the combined value, giving $-2$ over the reversed interval."
+            "Reversing the direction changes the sign, so the backward change is -2 L."
           ],
           "unacceptable": [
             "The reversed accumulated value is 2."
@@ -351,7 +351,7 @@
     "id": "calculus-bc-6.6-q12",
     "topicId": "6.6",
     "kind": "frq",
-    "stem": "A reservoir contains 40 liters at time 0. Water enters at $R(t)=5+\\sin(t^2)$ liters per minute and leaves at $L(t)=4+0.4t$ liters per minute for $0\\le t\\le2$. Let $A(t)$ be the amount of water. (a) Write $A(t)$ as an accumulation integral. (b) Use a numerical integral to find $A(2)$ to three decimal places. (c) Use a numerical equation solve to find when $A$ is greatest on $[0,2]$, to three decimal places. (d) Report that maximum amount to three decimal places and justify the location using $A\\prime=R-L$.",
+    "stem": "A reservoir contains 40 liters at time 0. Water enters at $R(t)=5+\\sin(t^2)$ liters per minute and leaves at $L(t)=4+0.4t$ liters per minute for $0\\le t\\le2$. Let $A(t)$ be the amount of water. (a) Write $A(t)$ as an accumulation integral. (b) Use a numerical integral to find $A(2)$ to three decimal places. (c) Use a numerical equation solve to find when $A$ is greatest on $[0,2]$, to three decimal places. (d) Report that maximum amount to three decimal places and justify the location using $A'=R-L$.",
     "rubric": [
       {
         "points": 2,
@@ -382,7 +382,7 @@
         "criterion": "(c) Solves $1+\\sin(t^2)-0.4t=0$ and reports $t\\approx1.846$ minutes.",
         "scoringNotes": {
           "acceptable": [
-            "$A\\prime(t)=1+\\sin(t^2)-0.4t$ vanishes at $t\\approx1.846$ min."
+            "$A'(t)=1+\\sin(t^2)-0.4t$ vanishes at $t\\approx1.846$ min."
           ],
           "unacceptable": [
             "The maximizing time is $t=1.000$ min."
@@ -403,7 +403,7 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Shows that $A\\prime=R-L$ changes from positive to negative near $t=1.846$.",
+        "criterion": "(d) Shows that $A'=R-L$ changes from positive to negative near $t=1.846$.",
         "scoringNotes": {
           "acceptable": [
             "The net rate $R-L$ is positive before about 1.846 min and negative afterward."
@@ -418,10 +418,10 @@
         "criterion": "(d) Uses the positive-to-negative derivative change to justify a local maximum there.",
         "scoringNotes": {
           "acceptable": [
-            "Since $A\\prime$ changes from positive to negative, $A$ has a maximum near that time."
+            "Since $A'$ changes from positive to negative, $A$ has a maximum near that time."
           ],
           "unacceptable": [
-            "A negative-to-positive change in $A\\prime$ shows a maximum there."
+            "A negative-to-positive change in $A'$ shows a maximum there."
           ]
         }
       }

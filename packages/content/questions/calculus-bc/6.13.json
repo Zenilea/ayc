@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$1/2$",
-        "rationale": "Not quite: This overlooks the antiderivative coefficient $2$."
+        "rationale": "Not quite: Omitting the factor 2 in the antiderivative $2\\sqrt{x}$ gives the value 1, not $1/2$; the listed value $1/2$ comes from halving the interval’s upper endpoint instead of evaluating the antiderivative."
       }
     ],
     "answer": "B",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-6.13-q03",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "Does $\\int_1^\\infty \\frac{1}{x}\\,dx$ converge, and what feature of its truncated integral determines the result?",
+    "stem": "A model predicts cumulative exposure proportional to $\\int_1^b\\frac1x\\,dx$ as the monitoring period $b$ grows. Which statement correctly describes the accumulated exposure as $b\\to\\infty$?",
     "options": [
       {
         "key": "A",
-        "text": "No. The integral diverges logarithmically.",
-        "rationale": "Correct: The truncated integral is $\\ln b$ and grows without bound."
+        "text": "It grows without bound because the truncated integral is $\\ln b$.",
+        "rationale": "Correct: Evaluating from 1 to b gives $\\ln b$, which increases without bound as the monitoring period grows."
       },
       {
         "key": "B",
-        "text": "Yes. The integral converges to 1.",
-        "rationale": "Not quite: The value 1 belongs to the p-test formula at $p=2$; with $p=1$, the antiderivative is $\\ln x$ and grows without bound."
+        "text": "It approaches 1 because the integrand approaches 0.",
+        "rationale": "Not quite: A decreasing integrand approaching zero does not guarantee finite accumulation; here the truncated total $\\ln b$ is unbounded."
       },
       {
         "key": "C",
-        "text": "Yes. The integral converges to 0.",
-        "rationale": "Not quite: Although $1/x$ tends to 0, its antiderivative $\\ln x$ grows without bound."
+        "text": "It approaches 0 because each later contribution is smaller.",
+        "rationale": "Not quite: Each later rate is smaller, but the accumulated total includes all earlier contributions and grows as $\\ln b$."
       },
       {
         "key": "D",
-        "text": "No. The integral diverges because its integrand is negative.",
-        "rationale": "Not quite: The integrand is positive on $[1,\\infty)$, so a negative-area sign cannot support divergence."
+        "text": "It decreases without bound because the rate is negative.",
+        "rationale": "Not quite: The rate $1/x$ is positive for every $x\\ge1$, so the accumulated exposure increases rather than decreases."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-6.13-q04",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "An endpoint singularity occurs in $\\int_0^2\\frac{1}{\\sqrt{2-x}}\\,dx$. What is the improper integral’s value?",
+    "stem": "What is the value of $\\int_0^2\\frac{1}{\\sqrt{2-x}}\\,dx$?",
     "options": [
       {
         "key": "A",
@@ -113,8 +113,8 @@
       },
       {
         "key": "C",
-        "text": "$8$",
-        "rationale": "Not quite: Squaring the correct value $2\\sqrt{2}$ gives 8; the integral is not the square of its value."
+        "text": "$2$",
+        "rationale": "Not quite: Evaluating $-2\\sqrt{2-x}$ at the endpoints gives $0-(-2\\sqrt2)=2\\sqrt2$; dropping the square-root factor at the lower endpoint gives 2."
       },
       {
         "key": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.13-q06",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "As $x$ approaches 0 from the left, what happens to $\\int_{-1}^0\\frac{1}{x^2}\\,dx$?",
+    "stem": "A nonnegative density is $1/x^2$ on $[-1,0)$. What happens to the accumulated amount as the upper endpoint approaches 0 from below?",
     "options": [
       {
         "key": "A",
@@ -195,12 +195,12 @@
     "id": "calculus-bc-6.13-q07",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "For which values of $p$ does $\\int_1^\\infty x^{-p}\\,dx$ converge?",
+    "stem": "A long-term model has rate $x^{-p}$ for $x\\ge1$. For which values of $p$ does the total accumulation over an unbounded interval remain finite?",
     "options": [
       {
         "key": "A",
         "text": "$p\\geq0$",
-        "rationale": "Not quite: This uses nonnegative $p$ as the criterion."
+        "rationale": "Not quite: $p=0$ gives a constant rate whose accumulation is unbounded, so nonnegative p is not enough."
       },
       {
         "key": "B",
@@ -210,7 +210,7 @@
       {
         "key": "C",
         "text": "$p<1$",
-        "rationale": "Not quite: The p-test condition is $p>1$; reversing it selects divergent powers."
+        "rationale": "Not quite: For $p<1$, the power antiderivative grows without bound at infinity; convergence requires $p>1$."
       },
       {
         "key": "D",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.13-q08",
     "topicId": "6.13",
     "kind": "mcq",
-    "stem": "What finite area, if any, is represented by $\\int_0^1\\frac{1}{\\sqrt{x}}\\,dx$?",
+    "stem": "What is the value of the improper integral $\\int_0^4\\frac{1}{\\sqrt{x}}\\,dx$?",
     "options": [
       {
         "key": "A",
         "text": "Diverges",
-        "rationale": "Not quite: The singularity has exponent $1/2<1$, and $2\\sqrt{x}$ gives a finite value of 2."
+        "rationale": "Not quite: The singularity at 0 is integrable; the antiderivative $2\\sqrt{x}$ has finite endpoint difference."
       },
       {
         "key": "B",
-        "text": "$1$",
-        "rationale": "Not quite: This evaluates the limit as $1$."
+        "text": "$2$",
+        "rationale": "Not quite: This is the value of the same integral over $[0,1]$; extending the upper endpoint to 4 doubles the antiderivative value."
       },
       {
         "key": "C",
         "text": "$1/2$",
-        "rationale": "Not quite: Integrating $x^{-1/2}$ multiplies $x^{1/2}$ by 2, so the value is 2 rather than $1/2$."
+        "rationale": "Not quite: This is the power-rule coefficient without evaluating $2\\sqrt{x}$ from 0 to 4."
       },
       {
         "key": "D",
-        "text": "$2$",
-        "rationale": "Correct: $\\lim_{a\\to0^{+}}\\int_{a}^{1}x^{-1/2}\\,dx=\\lim_{a\\to0^{+}}2(1-\\sqrt{a})=2$."
+        "text": "$4$",
+        "rationale": "Correct: $\\lim_{a\\to0^+}\\int_a^4x^{-1/2}dx=2\\sqrt4-2\\sqrt a=4$."
       }
     ],
     "answer": "D",

@@ -3,27 +3,27 @@
     "id": "calculus-bc-6.14-q01",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Which technique is most direct for $\\int 2x\\cos(x^2)dx$?",
+    "stem": "A substitution is being considered for $\\int 2x\\cos(x^2)\\,dx$. Which method reduces the integral directly?",
     "options": [
       {
         "key": "A",
-        "text": "Integration by parts with $u=2x$.",
-        "rationale": "Not quite: The factor $2x$ matches $du$ for $u=x^2$, so integration by parts adds an unnecessary step."
+        "text": "Use $u=x^2$ and integrate $\\cos u$.",
+        "rationale": "Not quite: With $u=x^2$, $du=2x,dx$, so the integral becomes $\\int\\cos u\\,du$."
       },
       {
         "key": "B",
-        "text": "Substitution with $u=x^2$.",
-        "rationale": "Correct: Since $du=2x dx$, the integral becomes $\\int\\cos udu=\\sin(x^2)+C$."
+        "text": "Use partial fractions on the integrand.",
+        "rationale": "Correct: Partial fractions apply to rational functions, while this integrand contains a cosine."
       },
       {
         "key": "C",
-        "text": "Partial fractions.",
-        "rationale": "Not quite: Partial fractions apply to rational functions, while this integrand contains a trigonometric factor."
+        "text": "Use long division on the integrand.",
+        "rationale": "Not quite: Polynomial division does not simplify a product of $2x$ and $\\cos(x^2)$.."
       },
       {
         "key": "D",
-        "text": "Polynomial long division.",
-        "rationale": "Not quite: Polynomial division needs a polynomial quotient, but the cosine factor is not part of a rational function."
+        "text": "Complete the square in the exponent.",
+        "rationale": "Not quite: The exponent is already a square, and completing the square does not use the matching factor $2x,dx$."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-6.14-q02",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "For $\\int x e^x dx$, which setup immediately reduces the polynomial degree?",
+    "stem": "For $\\int xe^x\\,dx$, which first choice of $u$ in integration by parts reduces the polynomial degree?",
     "options": [
       {
         "key": "A",
-        "text": "Substitute $u=x^2$",
-        "rationale": "Not quite: With $u=x^2$, the remaining $e^x$ is not expressed in terms of $u$; parts directly lowers the polynomial degree."
+        "text": "Choose $u=x$ and $dv=e^x\\,dx$.",
+        "rationale": "Not quite: Then $du=dx$ and $v=e^x$, so the remaining integral has a lower-degree polynomial factor."
       },
       {
         "key": "B",
-        "text": "Complete the square",
-        "rationale": "Not quite: Completing a square does not simplify the product $xe^x$; integration by parts lowers the power of $x$."
+        "text": "Choose $u=e^x$ and $dv=x\\,dx$.",
+        "rationale": "Not quite: This makes $v=x^2/2$ and leaves a higher-degree polynomial factor multiplied by $e^x$."
       },
       {
         "key": "C",
-        "text": "Use partial fractions",
-        "rationale": "Not quite: Partial fractions require a rational function, but $e^x$ is not rational."
+        "text": "Factor the integrand into linear factors.",
+        "rationale": "Not quite: The exponential product is not a rational function with linear factors."
       },
       {
         "key": "D",
-        "text": "Integration by parts",
-        "rationale": "Correct: Parts gives $xe^x-\\int e^xdx=e^x(x-1)+C$."
+        "text": "Complete the square in the exponent.",
+        "rationale": "Correct: The exponent is linear, so there is no quadratic expression to complete."
       }
     ],
     "answer": "D",
@@ -99,27 +99,27 @@
     "id": "calculus-bc-6.14-q04",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "What method directly evaluates $\\int dx/(x^2+4)$?",
+    "stem": "Which antiderivative equals $\\int \\frac{1}{x^2+4}\\,dx$?",
     "options": [
       {
         "key": "A",
-        "text": "Integration by parts is the method that directly evaluates this integral.",
-        "rationale": "Not quite: Integration by parts does not simplify this reciprocal quadratic; its denominator matches the arctangent form."
+        "text": "$\\arctan(x/2)+C$",
+        "rationale": "Not quite: Differentiating this gives $2/(x^2+4)$, twice the integrand."
       },
       {
         "key": "B",
-        "text": "Linear partial fractions over real factors directly evaluate this integral.",
-        "rationale": "Not quite: The denominator $x^2+4$ has no real linear factors, so linear partial fractions do not apply."
+        "text": "$\\ln|x^2+4|+C$",
+        "rationale": "Not quite: Differentiating the logarithm gives $2x/(x^2+4)$, which has an extra factor of x."
       },
       {
         "key": "C",
-        "text": "Completing the square and using arctangent directly evaluates this integral.",
-        "rationale": "Correct: The denominator is already a square plus a positive constant, matching the arctangent antiderivative."
+        "text": "$\\frac12\\arctan(x/2)+C$",
+        "rationale": "Correct: The derivative is $\\frac12\\cdot\\frac{1/2}{1+(x/2)^2}=1/(x^2+4)$."
       },
       {
         "key": "D",
-        "text": "Substitution with $u=x^2$ directly evaluates this integral.",
-        "rationale": "Not quite: The differential $du=2x\\,dx$ introduces a factor of $x$ that is absent from the integrand."
+        "text": "$\\arctan(x^2)+C$",
+        "rationale": "Not quite: The chain rule introduces a factor of $2x$, and this derivative does not simplify to $1/(x^2+4)$."
       }
     ],
     "answer": "C",
@@ -163,27 +163,27 @@
     "id": "calculus-bc-6.14-q06",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "For $\\int_1^\\infty 1/x^2 dx$, what must be done before assigning a value?",
+    "stem": "A student wants to use the definition of an improper integral to evaluate $\\int_1^\\infty f(x)\\,dx$. Which expression rewrites this integral using a limit?",
     "options": [
       {
         "key": "A",
-        "text": "Substitute infinity directly into an antiderivative",
-        "rationale": "Not quite: Infinity is not a real endpoint for direct substitution; define the integral by a limit."
+        "text": "It is the limit of integrals with finite upper bounds.",
+        "rationale": "Not quite: The lower bound remains 1 and the upper bound must increase without bound."
       },
       {
         "key": "B",
-        "text": "Express it as a limit with an upper endpoint tending to infinity",
-        "rationale": "Correct: Improper integrals with infinite bounds are defined by a limit, here $\\lim_{b\\to\\infty}\\int_1^b x^{-2}dx=1$."
+        "text": "It is the limit of integrals with upper bounds tending to infinity.",
+        "rationale": "Correct: By definition, $\\int_1^\\infty f(x)dx=\\lim_{b\\to\\infty}\\int_1^bf(x)dx$, when the limit exists."
       },
       {
         "key": "C",
-        "text": "Apply integration by parts",
-        "rationale": "Not quite: Integration by parts does not handle the infinite bound; the integral must be defined by a limit."
+        "text": "It is evaluated by integrating by parts at infinity.",
+        "rationale": "Not quite: Integration by parts may evaluate a finite-interval integral, but it does not replace the limit needed for an infinite endpoint."
       },
       {
         "key": "D",
-        "text": "Treat it as a finite interval from 1 to 0",
-        "rationale": "Not quite: Setting the upper endpoint to 0 lands on the singularity of $x^{-2}$; it is not a finite replacement for infinity."
+        "text": "It is the integral over the finite interval from 0 to 1.",
+        "rationale": "Not quite: This changes the interval and does not represent the accumulation from 1 to infinity."
       }
     ],
     "answer": "B",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-6.14-q07",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "Which method fits $\\int x\\ln x dx$ most naturally?",
+    "stem": "For $\\int x\\ln x\\,dx$, which integration-by-parts assignment reduces the remaining integral to a power-rule calculation?",
     "options": [
       {
         "key": "A",
-        "text": "Substitution $u=\\ln x$ alone",
-        "rationale": "Not quite: With $u=\\ln x$, substitution leaves an unmatched $x$ factor; parts uses the derivative $1/x$."
+        "text": "Substitution $u=\\ln x$ alone.",
+        "rationale": "Not quite: Substitution by $u=\\ln x$ alone leaves a factor of $e^{2u}$ and does not simplify to a power integral."
       },
       {
         "key": "B",
-        "text": "Partial fractions",
-        "rationale": "Not quite: Partial fractions apply to rational functions, not an integrand containing $\\ln x$."
+        "text": "Partial fractions.",
+        "rationale": "Not quite: Partial fractions require a rational function, while this integrand contains a logarithm."
       },
       {
         "key": "C",
-        "text": "Integration by parts",
-        "rationale": "Correct: Taking $u=\\ln x$ and $dv=x dx$ leaves the elementary integral $\\int x/2 dx$."
+        "text": "Set $u=\\ln x$ and $dv=x\\,dx$.",
+        "rationale": "Correct: With $u=\\ln x$ and $dv=x\\,dx$, the remaining integral is $\\frac12\\int x\\,dx$."
       },
       {
         "key": "D",
-        "text": "Complete the square",
-        "rationale": "Not quite: Completing the square applies to a quadratic denominator, but this integrand contains a logarithm."
+        "text": "Complete the square.",
+        "rationale": "Not quite: Completing the square applies to a quadratic expression, which is absent here."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.14-q08",
     "topicId": "6.14",
     "kind": "mcq",
-    "stem": "A proper rational function has denominator $(x-2)(x+3)$ and a constant numerator. Which integration method uses these distinct linear factors directly?",
+    "stem": "A rational integrand has denominator $(x-1)(x+2)$ and numerator degree less than the denominator. Which method decomposes it into simpler terms?",
     "options": [
       {
         "key": "A",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "Use integration by parts.",
-        "rationale": "Not quite: The factored denominator points to partial fractions; integration by parts would complicate this rational form."
+        "rationale": "Not quite: Integration by parts would introduce a logarithmic derivative and does not simplify this already factored rational function."
       }
     ],
     "answer": "A",
@@ -266,10 +266,10 @@
         "criterion": "(a) Selects polynomial long division because the numerator degree is at least the denominator degree.",
         "scoringNotes": {
           "acceptable": [
-            "The numerator and denominator have equal degree, so division gives $x+2-1/(x+1)$."
+            "Since the numerator degree is 2 and the denominator degree is 1, division lowers the rational function to a linear polynomial plus a proper fraction."
           ],
           "unacceptable": [
-            "Partial fractions are applied before division."
+            "Long division gives $x+2-1/(x+1)$, but partial fractions can be used before division here."
           ]
         }
       },
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.14-q10",
     "topicId": "6.14",
     "kind": "frq",
-    "stem": "For $L=\\int x^2\\ln x dx$ on $x>0$, (a) select a method and assignments, (b) evaluate L, and (c) differentiate the result to verify.",
+    "stem": "For $L=\\int x^2\\ln x\\,dx$ on $x>0$, (a) select an integration-by-parts assignment. (b) Find $L$. (c) Differentiate your result to verify it.",
     "rubric": [
       {
         "points": 1,
@@ -333,10 +333,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Differentiates the expression and cancels the logarithmic terms to recover $x^2\\ln x$.",
+        "criterion": "(c) Identifies that the $x^2/3$ terms cancel when the two antiderivatives are combined.",
         "scoringNotes": {
           "acceptable": [
-            "The derivative is $x^2\\ln x+x^2/3-x^2/3=x^2\\ln x$."
+            "The two expressions contain the same $x^2/3$ term, so subtracting them cancels those terms and leaves the logarithmic difference."
           ],
           "unacceptable": [
             "Differentiation leaves an extra $x^2/3$ term."

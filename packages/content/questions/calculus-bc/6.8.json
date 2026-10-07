@@ -3,12 +3,12 @@
     "id": "calculus-bc-6.8-q01",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Which function has derivative $3x^2-4$?",
+    "stem": "A model requires an antiderivative of $3x^2-4$ on the real line. Which function is one valid choice?",
     "options": [
       {
         "key": "A",
         "text": "$x^{3}-4x+C$",
-        "rationale": "Correct: Reverse the power rule and include the arbitrary constant."
+        "rationale": "Correct: Differentiating $x^3-4x+C$ gives $3x^2-4$ for any constant C."
       },
       {
         "key": "B",
@@ -17,8 +17,8 @@
       },
       {
         "key": "C",
-        "text": "$x^{3}-4x$",
-        "rationale": "Not quite: An indefinite integral must include +C for the family of antiderivatives."
+        "text": "$x^3-4+C$",
+        "rationale": "Not quite: Differentiating $x^3-4+C$ gives $3x^2$, so it omits the derivative $-4$ contributed by the term $-4x$."
       },
       {
         "key": "D",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.8-q02",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "The derivative of a function is $\\cos x$. Which expression could be that function?",
+    "stem": "A position function $s$ has velocity $sprime(x)=\\cos x$. Which function could represent $s(x)$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.8-q03",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "What function has slope $1/x$ for $x>0$?",
+    "stem": "For positive x, the marginal cost of producing x items is $1/x$. Which function could represent the cost, up to an additive constant?",
     "options": [
       {
         "key": "A",
@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "ln x+C",
+        "text": "$\\ln x+C$",
         "rationale": "Correct: On x>0, $\\ln x$ changes at rate $1/x$, exactly the displayed integrand."
       },
       {
         "key": "C",
         "text": "$1/x^{2}+C$",
-        "rationale": "Not quite: Differentiating this does not return 1/x."
+        "rationale": "Not quite: Differentiating $1/x^2$ gives $-2/x^3$, not the marginal cost $1/x$."
       },
       {
         "key": "D",
@@ -108,18 +108,18 @@
       },
       {
         "key": "B",
-        "text": "$e^{x}+1$",
-        "rationale": "Not quite: An indefinite integral needs a constant of integration."
+        "text": "$e^{-x}+1$",
+        "rationale": "Not quite: Differentiating $e^{-x}+1$ gives $-e^{-x}$, not $e^x$."
       },
       {
         "key": "C",
-        "text": "ln x+C",
-        "rationale": "Not quite: For positive x, $\\ln x$ changes at rate $1/x$."
+        "text": "$\\ln x+C$",
+        "rationale": "Not quite: For positive x, the derivative of $\\ln x$ is $1/x$, not $e^x$."
       },
       {
         "key": "D",
         "text": "$e^{x}+C$",
-        "rationale": "Correct: The exponential is its own derivative."
+        "rationale": "Correct: Differentiating $e^x+1$ gives $e^x$, so this is one primitive."
       }
     ],
     "answer": "D",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.8-q06",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "The derivative is $x^{-2}$. Which function could have this derivative?",
+    "stem": "A model’s rate is $x^{-2}$ for $x\\ne0$. Which function is an antiderivative on either interval of its domain?",
     "options": [
       {
         "key": "A",
@@ -177,7 +177,7 @@
       },
       {
         "key": "C",
-        "text": "ln|x|+C",
+        "text": "$\\ln|x|+C$",
         "rationale": "Not quite: The logarithm rule applies to $x^{-1},$ not $x^{-2}.$"
       },
       {
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.8-q07",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Which function is an antiderivative of $4\\sin x$?",
+    "stem": "A sensor records a rate $4\\sin x$. Which function is an antiderivative of this rate?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$4\\sin x$",
-        "rationale": "Not quite: $4\\sin x$ differentiates to $4\\cos x$; that differentiates the integrand instead of finding its antiderivative."
+        "rationale": "Not quite: Differentiating $4\\sin x$ gives $4\\cos x$, so it does not reproduce the measured sine rate."
       },
       {
         "key": "C",
@@ -227,27 +227,27 @@
     "id": "calculus-bc-6.8-q08",
     "topicId": "6.8",
     "kind": "mcq",
-    "stem": "Is there an elementary-function antiderivative for $\\int e^{-x^2}\\,dx$?",
+    "stem": "Which statement correctly describes antiderivatives of $e^{-x^2}$ in terms of elementary functions?",
     "options": [
       {
         "key": "A",
-        "text": "Yes, $e^{-x^2}+C$",
-        "rationale": "Not quite: Differentiating this candidate introduces the factor $-2x$, producing $-2xe^{-x^2}$ rather than $e^{-x^2}$."
+        "text": "An elementary antiderivative is $e^{-x^2}+C$.",
+        "rationale": "Not quite: Differentiating $e^{-x^2}$ introduces a factor of $-2x$, so it does not return the integrand."
       },
       {
         "key": "B",
-        "text": "Yes, $-\\frac12e^{-x^2}+C$",
-        "rationale": "Not quite: Differentiation still introduces a factor of $x$."
+        "text": "An elementary antiderivative is $-\\frac12e^{-x^2}+C$.",
+        "rationale": "Not quite: The coefficient does not remove the factor of $x$ introduced by the chain rule."
       },
       {
         "key": "C",
-        "text": "No elementary antiderivative exists",
-        "rationale": "Correct: This integrand has no elementary antiderivative; its integral is represented with a special function."
+        "text": "No elementary antiderivative exists for $e^{-x^2}$.",
+        "rationale": "Correct: The antiderivative is not an elementary function; it is represented using the error function."
       },
       {
         "key": "D",
-        "text": "Yes, $\\ln|e^{-x^2}|+C$",
-        "rationale": "Not quite: Because $\\ln(e^{-x^2})=-x^2$, this candidate differentiates to $-2x$ and loses the exponential factor."
+        "text": "An elementary antiderivative is $\\ln|e^{-x^2}|+C$.",
+        "rationale": "Not quite: This logarithm simplifies to $-x^2+C$, whose derivative is $-2x$."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-6.8-q09",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "Find the general antiderivative of $f(x)=6x^{5}-4x^{3}+2/x$ for x>0. (a) Integrate polynomial terms. (b) Integrate reciprocal term. (c) Verify by differentiation.",
+    "stem": "A rate is $f(x)=6x^5-4x^3+2/x$ for $x>0$. Find an accumulated function $F$ with this derivative. (a) Integrate the polynomial terms. (b) Include an antiderivative of the reciprocal term. (c) Verify your result by differentiation.",
     "rubric": [
       {
         "points": 1,
@@ -281,19 +281,19 @@
             "Including the reciprocal term gives $F(x)=x^6-x^4+2\\ln x+C$ for $x>0$."
           ],
           "unacceptable": [
-            "$3\\ln x$ is the antiderivative of $2/x$."
+            "The reciprocal term contributes $2x$, since the derivative of $2x$ is $2/x$."
           ]
         }
       },
       {
         "points": 2,
-        "criterion": "(c) Differentiates the result to recover 6x⁵−4x³+2/x.",
+        "criterion": "(c) Differentiates $F(x)=x^6-x^4+2\\ln x+C$ to recover $6x^5-4x^3+2/x$.",
         "scoringNotes": {
           "acceptable": [
             "Differentiating $x^6-x^4+2\\ln x$ gives $6x^5-4x^3+2/x$."
           ],
           "unacceptable": [
-            "The derivative is $F\\prime=6x^5-4x^3+2/x^2$."
+            "Differentiating the logarithm gives $2/x^2$, so the reciprocal term has not been recovered."
           ]
         }
       }
@@ -305,7 +305,7 @@
     "id": "calculus-bc-6.8-q10",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "Find an antiderivative F of f(x)=3cos $x+2e^{x}-x^{-2}$ on $x\\ne0.$ The constant may differ on $(-\\infty,0)$ and $(0,\\infty).$ (a) Integrate each term. (b) Include the constant. (c) Verify by differentiation.",
+    "stem": "For $x\\ne0$, a function has derivative $f(x)=3\\cos x+2e^x-x^{-2}$. (a) Find an antiderivative on each interval of the domain. (b) State how the constants of integration may vary. (c) Verify by differentiation.",
     "rubric": [
       {
         "points": 2,
@@ -321,13 +321,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Recognizes that the arbitrary constant may be chosen independently on (−∞,0) and (0,∞).",
+        "criterion": "(b) States that the constants may be chosen independently on $(-\\infty,0)$ and $(0,\\infty)$.",
         "scoringNotes": {
           "acceptable": [
             "The constants can be $C_-$ for negative inputs and $C_+$ for positive inputs."
           ],
           "unacceptable": [
-            "A single constant must be used on the entire domain."
+            "The same constant must be used on both disconnected intervals."
           ]
         }
       },
@@ -351,7 +351,7 @@
     "id": "calculus-bc-6.8-q12",
     "topicId": "6.8",
     "kind": "frq",
-    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 | 5 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 | 3 |\n\nA tank sensor confirms the amount is 75 liters at $t=4$. (a) Compute the net rate at each listed time. (b) Use the trapezoidal rule to estimate the change over four minutes. (c) Estimate the final amount and the average net rate. (d) If the amount is continuous, explain why it reaches 70 liters.",
+    "stem": "A mixing tank begins with 60 liters of solution. Measurements at one-minute intervals give inflow and outflow rates in liters per minute:\n\n| $t$ | 0 | 1 | 2 | 3 | 4 |\n|---|---:|---:|---:|---:|---:|\n| Inflow $I(t)$ | 5 | 6 | 7 | 6 | 5 |\n| Outflow $O(t)$ | 1 | 2 | 2 | 3 | 3 |\n\nAssume the inflow and outflow rates vary linearly between the listed times. (a) Compute the net rate at each listed time. (b) Use the trapezoidal rule to estimate the change over four minutes. (c) Estimate the final amount and the average net rate. (d) If the amount is continuous, explain why it reaches 70 liters.",
     "rubric": [
       {
         "points": 2,
@@ -391,10 +391,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) States that the amount is continuous on $[0,4]$.",
+        "criterion": "(d) Uses the initial amount 60 L and final amount 75 L to show that 70 lies between them.",
         "scoringNotes": {
           "acceptable": [
-            "The amount changes continuously over the four-minute interval."
+            "The tank amount changes continuously from 60 L to 75 L, and 70 L lies between those endpoint values."
           ],
           "unacceptable": [
             "The amount can jump between the recorded times."

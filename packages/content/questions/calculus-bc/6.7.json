@@ -3,12 +3,12 @@
     "id": "calculus-bc-6.7-q01",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "Using the power rule, how much area does $3x^2$ accumulate from 0 to 2?",
+    "stem": "A particle has velocity $v(x)=3x^2$ for $0\\le x\\le2$. What is its displacement over that interval?",
     "options": [
       {
         "key": "A",
-        "text": "12",
-        "rationale": "Not quite: Evaluating the integrand at the upper endpoint gives $3(2^2)=12$, but the question asks for accumulated area."
+        "text": "$8$",
+        "rationale": "Correct: An antiderivative is $x^3$, so the displacement is $x^3|_0^2=8$."
       },
       {
         "key": "B",
@@ -17,16 +17,16 @@
       },
       {
         "key": "C",
-        "text": "$x^{3}+C$",
-        "rationale": "Not quite: That is an indefinite antiderivative, not the requested definite value."
+        "text": "$12$",
+        "rationale": "Not quite: $x^3+C$ is an antiderivative, not the definite change; evaluating from 0 to 2 gives 8."
       },
       {
         "key": "D",
-        "text": "8",
-        "rationale": "Correct: Since $d(x^3)/dx=3x^2$, evaluating the primitive at the bounds gives $2^3-0^3=8$."
+        "text": "$12$",
+        "rationale": "Not quite: This uses the velocity at the endpoint, $v(2)=3(2)^2=12$, rather than integrating velocity over the interval."
       }
     ],
-    "answer": "D",
+    "answer": "A",
     "difficulty": 1,
     "source": "generated",
     "calculator": "none"
@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.7-q02",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "Which number is obtained by evaluating $\\int_1^3(2x+1)\\,dx$?",
+    "stem": "A flow rate is $2x+1$ units per minute for $1le xle3$. How much fluid flows during this interval?",
     "options": [
       {
         "key": "A",
@@ -67,12 +67,12 @@
     "id": "calculus-bc-6.7-q03",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "If $F' (x)=f(x)$ on $[a,b]$, what value does the Fundamental Theorem give for $\\int_a^b f(x)\\,dx$?",
+    "stem": "A differentiable model $F$ describes a changing quantity, and its rate is $f(x)=Fprime(x)$. What net change does the rate accumulation from a to b give?",
     "options": [
       {
         "key": "A",
         "text": "$F(a)-F(b)$",
-        "rationale": "Not quite: This reverses the required endpoint order."
+        "rationale": "Not quite: The signed accumulation equals the change in F, not its endpoint change with the order reversed."
       },
       {
         "key": "B",
@@ -81,8 +81,8 @@
       },
       {
         "key": "C",
-        "text": "$F'(b)-F'(a)$",
-        "rationale": "Not quite: The theorem uses antiderivative values, not its derivative values."
+        "text": "$Fprime(b)-Fprime(a)$",
+        "rationale": "Not quite: This subtracts the endpoint rates; integrating the rate gives the change in the modeled quantity."
       },
       {
         "key": "D",
@@ -99,17 +99,17 @@
     "id": "calculus-bc-6.7-q04",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "Over one half-cycle, what is the signed integral of $\\cos x$ from 0 to $\\pi$?",
+    "stem": "A sensor’s signed output follows $f(x)=\\cos x$ for $0\\le x\\le\\pi$. What is its net accumulated output?",
     "options": [
       {
         "key": "A",
         "text": "2",
-        "rationale": "Not quite: The positive and negative cosine areas cancel over $[0,\\pi].$"
+        "rationale": "Not quite: Adding the magnitudes of the two lobes gives 2, but their signed contributions cancel."
       },
       {
         "key": "B",
         "text": "$-1$",
-        "rationale": "Not quite: The positive cosine lobe on [0, $\\pi/2$] has area 1 and cancels the negative lobe."
+        "rationale": "Not quite: The negative lobe on $[\\pi/2,\\pi]$ cancels the positive lobe on $[0,\\pi/2]$; counting only that lobe would give -1."
       },
       {
         "key": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.7-q05",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "The integrand is the reciprocal function on $[1,e]$. What is its definite integral?",
+    "stem": "A current has rate $I(t)=1/t$ amperes for $1le tle e$ hours. What total charge passes through the circuit?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.7-q06",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "What signed area is bounded by $y=4-x$, the $x$-axis, and the vertical lines $x=0$ and $x=2$?",
+    "stem": "A particle’s velocity is $v(x)=4-x$ on $0le xle2$. What is its displacement over that interval?",
     "options": [
       {
         "key": "A",
@@ -183,7 +183,7 @@
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: This is only the integral of x over [0,2], without the constant term."
+        "rationale": "Not quite: Integrating only the $-x$ term gives $-2$; the constant velocity term also contributes $4(2)=8$."
       }
     ],
     "answer": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.7-q07",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "An odd integrand is integrated symmetrically from $-1$ to 1. What value does $\\int_{-1}^1 2x^3\\,dx$ have?",
+    "stem": "A sensor records the odd rate $f(x)=2x^3$ on $[-1,1]$. What is the net change accumulated over this interval?",
     "options": [
       {
         "key": "A",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$-2$",
-        "rationale": "Not quite: The odd function has equal opposite contributions."
+        "rationale": "Not quite: This describes the cancellation that produces zero, rather than a nonzero accumulated value."
       }
     ],
     "answer": "B",
@@ -227,12 +227,12 @@
     "id": "calculus-bc-6.7-q08",
     "topicId": "6.7",
     "kind": "mcq",
-    "stem": "What number results from integrating $6x^5-2x$ over the unit interval?",
+    "stem": "What is $\\int_0^1(6x^5-2x)\\,dx$?",
     "options": [
       {
         "key": "A",
         "text": "$1$",
-        "rationale": "Not quite: The $-2x$ term contributes -1 on [0,1], canceling the area 1 from $6x^5$."
+        "rationale": "Not quite: Integrating both terms gives $1-1=0$; a value of 1 results from dropping the $-2x$ term."
       },
       {
         "key": "B",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.7-q09",
     "topicId": "6.7",
     "kind": "frq",
-    "stem": "Evaluate $\\int_{0}^{3}(2x^{2}-4x+1)dx$. (a) Find an antiderivative. (b) Apply the Fundamental Theorem. (c) Give the value.",
+    "stem": "A sensor has rate $r(x)=2x^2-4x+1$ over $[0,3]$. (a) Find an antiderivative. (b) Evaluate its endpoint difference. (c) State the net accumulated change.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Gives antiderivative (2/3)x³−2x²+x.",
         "scoringNotes": {
           "acceptable": [
-            "$F(x)=\\frac23x^3-2x^2+x+C$ differentiates to the given integrand."
+            "One antiderivative is $F(x)=\\frac23x^3-2x^2+x$, whose derivative is the measured rate."
           ],
           "unacceptable": [
             "An antiderivative is $F(x)=\\frac23x^3-4x^2+x+C$."
@@ -275,10 +275,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Substitutes upper endpoint 3 and lower endpoint 0 in upper-minus-lower order.",
+        "criterion": "(b) Evaluates the net change as $F(3)-F(0)$.",
         "scoringNotes": {
           "acceptable": [
-            "For the definite integral the endpoint difference is $F(3)-F(0)$."
+            "The accumulated change is the endpoint difference $F(3)-F(0)$."
           ],
           "unacceptable": [
             "The endpoint order is $F(0)-F(3)$."
@@ -287,7 +287,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Obtains 18−18+3=3.",
+        "criterion": "(c) Computes the endpoint difference as $18-18+3=3$.",
         "scoringNotes": {
           "acceptable": [
             "At 3, the terms are $18-18+3$, so the integral equals 3."
@@ -305,14 +305,14 @@
     "id": "calculus-bc-6.7-q10",
     "topicId": "6.7",
     "kind": "frq",
-    "stem": "A particle velocity is $v(t)=3t^{2}-6t$ for $0\\le t\\le4.$ (a) Find displacement. (b) Find an antiderivative. (c) Interpret signed result.",
+    "stem": "A particle moves with velocity $v(t)=3t^2-6t$ for $0le tle4$. (a) Find its displacement. (b) Give an antiderivative of the velocity. (c) Explain what the signed result says about the particle’s final position relative to its initial position.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Uses an antiderivative t³−3t².",
+        "criterion": "(a) Evaluates displacement as $[t^3-3t^2]_0^4=64-48=16$.",
         "scoringNotes": {
           "acceptable": [
-            "$t^3-3t^2$ differentiates to $3t^2-6t$."
+            "The endpoint difference is $[t^3-3t^2]_0^4=16$, so the displacement is 16 units."
           ],
           "unacceptable": [
             "$t^3-6t^2$ is an antiderivative."
@@ -321,10 +321,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Evaluates [t³−3t²]₀⁴=64−48=16.",
+        "criterion": "(b) Gives an antiderivative $t^3-3t^2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "The change in position is $[t^3-3t^2]_0^4=64-48=16$."
+            "$t^3-3t^2+C$ differentiates to $3t^2-6t$."
           ],
           "unacceptable": [
             "The displacement from 0 to 4 is 15 units."
@@ -333,13 +333,13 @@
       },
       {
         "points": 2,
-        "criterion": "(c) States net displacement is 16 distance units in the positive direction; integral is signed change, not necessarily total distance.",
+        "criterion": "(c) Interprets the positive signed displacement as a final position 16 units in the positive direction from the initial position.",
         "scoringNotes": {
           "acceptable": [
-            "A net displacement of 16 units is toward the positive direction; path length would require splitting at $t=2$."
+            "The particle ends 16 units to the positive side of where it started; this net change does not give its full path length."
           ],
           "unacceptable": [
-            "The total distance is 16 units."
+            "The total distance traveled is 16 units."
           ]
         }
       }

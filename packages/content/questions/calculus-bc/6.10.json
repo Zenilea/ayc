@@ -35,7 +35,7 @@
     "id": "calculus-bc-6.10-q02",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "What result follows when $\\frac{2x^2+3x+5}{x+2}$ is integrated with respect to $x$?",
+    "stem": "Which expression is an antiderivative of $\\frac{2x^2+3x+5}{x+2}$?",
     "options": [
       {
         "key": "A",
@@ -45,7 +45,7 @@
       {
         "key": "B",
         "text": "$x^2+x+7\\ln|x+2|+C$",
-        "rationale": "Not quite: The quotient has a negative constant term, which changes the sign of the logarithmic contribution."
+        "rationale": "Not quite: Division gives quotient $2x-1$, so the linear term integrates to $-x$; this option uses $+x$."
       },
       {
         "key": "C",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$2x^2+3x+5\\ln|x+2|+C$",
-        "rationale": "Not quite: Treating the numerator as a log coefficient creates an extra product-rule term $(4x+3)\\ln|x+2|$ when differentiated."
+        "rationale": "Not quite: This treats the numerator as a coefficient of $\\ln|x+2|$; differentiating would introduce the extra product-rule term $(4x+3)\\ln|x+2|$."
       }
     ],
     "answer": "C",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$\\frac12\\arctan(x+3)+C$",
-        "rationale": "Not quite: Complete the square first: $x^2+6x+13=(x+3)^2+4$. The proposed coefficient leaves denominator $1+(x+3)^2$ without the required factor adjustment."
+        "rationale": "Not quite: Using $\\frac12\\arctan(x+3)$ without scaling the input gives derivative $\\frac{1}{2(1+(x+3)^2)}$, which does not equal the integrand."
       },
       {
         "key": "B",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.10-q05",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "What expression results from evaluating $\\int \\frac{x^2+4}{x-1}\\,dx$?",
+    "stem": "Which expression is an antiderivative of $\\frac{x^2+4}{x-1}$?",
     "options": [
       {
         "key": "A",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$x^2/2-x+5\\ln|x-1|+C$",
-        "rationale": "Not quite: The quotient’s constant remainder has the opposite sign from the one used here."
+        "rationale": "Not quite: Division gives $x+1+5/(x-1)$, whose linear term integrates to $+x$; this option uses $-x$ even though its logarithmic coefficient is correct."
       },
       {
         "key": "C",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-6.10-q06",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "If $F\\prime(x)=\\frac{3x^2+2x+7}{x+1}$, which expression could be $F(x)$?",
+    "stem": "An antiderivative $F$ satisfies $Fprime(x)=\\frac{3x^2+2x+7}{x+1}$. Which expression could be $F(x)$?",
     "options": [
       {
         "key": "A",
@@ -178,7 +178,7 @@
       {
         "key": "C",
         "text": "$3x^2/2+x+8\\ln|x+1|+C$",
-        "rationale": "Not quite: The quotient remainder has the opposite sign, so its logarithmic term must also change sign."
+        "rationale": "Not quite: Division gives quotient $3x-1$, so its integral contains $-x$; this option uses $+x$ while the logarithmic term is correct."
       },
       {
         "key": "D",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-6.10-q07",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "The denominator is a completed square plus 4. Which antiderivative follows for $\\frac{1}{x^2+2x+5}$?",
+    "stem": "Which expression is an antiderivative of $\\frac{1}{(x+1)^2+4}$?",
     "options": [
       {
         "key": "A",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-6.10-q08",
     "topicId": "6.10",
     "kind": "mcq",
-    "stem": "An antiderivative $F$ satisfies $F\\prime(x)=\\frac{x^2+9}{x+2}$. Which expression can represent $F$?",
+    "stem": "An antiderivative $F$ satisfies $Fprime(x)=\\frac{x^2+9}{x+2}$. Which expression can represent $F$?",
     "options": [
       {
         "key": "A",
@@ -237,12 +237,12 @@
       {
         "key": "B",
         "text": "$x^2/2-2x+9\\ln|x+2|+C$",
-        "rationale": "Not quite: This option has an arithmetic error in the quotient remainder."
+        "rationale": "Not quite: Division gives remainder 13 because $x^2+9=(x+2)(x-2)+13$; coefficient 9 does not reproduce the numerator."
       },
       {
         "key": "C",
         "text": "$x^2/2+2x+13\\ln|x+2|+C$",
-        "rationale": "Not quite: The quotient remainder is negative, so the logarithmic term must carry that negative coefficient."
+        "rationale": "Not quite: The quotient is $x-2$, so its integral contains $-2x$; this option uses $+2x$."
       },
       {
         "key": "D",
@@ -266,10 +266,10 @@
         "criterion": "(a) Rewrites $R(x)$ as $x+1+4/(x+1)$ using polynomial division.",
         "scoringNotes": {
           "acceptable": [
-            "Division gives $R(x)=x+1+4/(x+1)$; multiplying through by $x+1$ recovers $x^2+2x+5$."
+            "The numerator has degree 2 and the denominator has degree 1, so division produces a polynomial plus a proper fraction."
           ],
           "unacceptable": [
-            "Polynomial division gives $R(x)=x+1+4/(x+2)$."
+            "I get $x^2/2+2x+\\ln|x+1|+C$ after integrating the remainder with a positive sign."
           ]
         }
       },
@@ -278,10 +278,10 @@
         "criterion": "(b) Integrates both terms to obtain $x^2/2+x+4\\ln|x+1|+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating the two terms gives $x^2/2+x+4\\ln|x+1|+C$."
+            "Integrating $x+2$ gives $x^2/2+2x$, and integrating $-1/(x+1)$ gives $-\\ln|x+1|+C$."
           ],
           "unacceptable": [
-            "$x^2/2+x+4\\ln|x+2|+C$ is an antiderivative."
+            "An antiderivative with a positive logarithm term is $x^2/2+2x+\\ln|x+1|+C$, so its derivative has the wrong remainder sign."
           ]
         }
       },
@@ -293,7 +293,7 @@
             "Differentiating $x^2/2+x+4\\ln|x+1|$ returns $x+1+4/(x+1)$, the divided form of $R$."
           ],
           "unacceptable": [
-            "Differentiating $x^2/2+x+4\\ln|x+2|$ gives $x+1+4/(x+2)$."
+            "Differentiating $+\\ln|x+1|$ gives $+1/(x+1)$, so the remainder has the wrong sign."
           ]
         }
       }
@@ -327,7 +327,7 @@
             "Since $x^2+8x+20=(x+4)^2+4$, integration gives $\\frac12\\arctan((x+4)/2)+C$."
           ],
           "unacceptable": [
-            "The derivative is $2/((x+4)^2+4)$."
+            "Using $\\arctan(x+4)$ gives derivative $1/(1+(x+4)^2)$; the denominator here is $(x+4)^2+4$, so a scale factor is missing."
           ]
         }
       },
