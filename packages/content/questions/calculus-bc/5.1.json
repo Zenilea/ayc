@@ -44,8 +44,8 @@
       },
       {
         "key": "B",
-        "text": "No; it is not continuous at the endpoints.",
-        "rationale": "Not quite: Absolute value is continuous at both -1 and 1."
+        "text": "Yes, because the function has finite slopes at both endpoints.",
+        "rationale": "Not quite: The issue is the corner at zero, where the two one-sided derivatives disagree."
       },
       {
         "key": "C",
@@ -99,26 +99,26 @@
     "id": "calculus-bc-5.1-q04",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A function is continuous on [a,b] and differentiable on (a,b). What does the MVT guarantee?",
+    "stem": "A sensor reading $f(t)$ is continuous on $[2,7]$ and differentiable on $(2,7)$. Its values are $f(2)=10$ and $f(7)=25$. What does the Mean Value Theorem guarantee?",
     "options": [
       {
         "key": "A",
-        "text": "Every $c$ in $(a,b)$ has derivative $[f(b)-f(a)]/(b-a)$.",
+        "text": "Every $c$ in $(2,7)$ has $f'(c)=3$.",
         "rationale": "Not quite: The theorem guarantees at least one such interior point, not that every point has this derivative."
       },
       {
         "key": "B",
-        "text": "Some c in (a,b) has $f'(c)=[f(b)-f(a)]/(b-a)$.",
-        "rationale": "Correct: The theorem equates an interior tangent slope with the secant slope across the interval."
+        "text": "At least one $c$ in $(2,7)$ has $f'(c)=3$.",
+        "rationale": "Correct: The endpoint secant slope is $(25-10)/(7-2)=3$, and the theorem guarantees an interior tangent with that slope."
       },
       {
         "key": "C",
-        "text": "Some c in [a,b] has that derivative value.",
+        "text": "At least one $c$ in $[2,7]$ has $f'(c)=3$.",
         "rationale": "Not quite: The point is guaranteed in the open interval, excluding endpoints."
       },
       {
         "key": "D",
-        "text": "The function is constant on [a,b].",
+        "text": "The sensor reading is constant on $[2,7]$.",
         "rationale": "Not quite: That conclusion requires equal endpoint values and does not follow in general."
       }
     ],
@@ -163,7 +163,7 @@
     "id": "calculus-bc-5.1-q06",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "Suppose f is continuous on [2,7] and differentiable on (2,7), with $f(2)=10$ and $f(7)=25$. What average rate does the MVT guarantee at some interior input?",
+    "stem": "A function is continuous on $[2,7]$ and differentiable on $(2,7)$, with $f(2)=10$ and $f(7)=25$. Which value must equal $f'(c)$ for some $c$ in $(2,7)$?",
     "options": [
       {
         "key": "A",
@@ -182,8 +182,8 @@
       },
       {
         "key": "D",
-        "text": "35",
-        "rationale": "Not quite: This multiplies rather than divides the endpoint changes."
+        "text": "$35$",
+        "rationale": "Not quite: This adds the endpoint values, $10+25=35$, instead of dividing their difference by the input interval length."
       }
     ],
     "answer": "C",
@@ -195,27 +195,27 @@
     "id": "calculus-bc-5.1-q07",
     "topicId": "5.1",
     "kind": "mcq",
-    "stem": "A function f is continuous on [0,4] and differentiable on (0,4), with f(0)=f(4). What does Rolle’s Theorem guarantee?",
+    "stem": "A sensor reading $f(t)$ is continuous from $t=0$ to $t=4$ and differentiable between them. The reading is the same at both times. What does Rolle’s Theorem guarantee?",
     "options": [
       {
         "key": "A",
-        "text": "The function has a maximum at $c$.",
-        "rationale": "Not quite: A point with zero derivative need not be a maximum."
+        "text": "Some interior point has a derivative of 4.",
+        "rationale": "Not quite: Equal endpoint readings guarantee a zero derivative somewhere, but that point need not be a maximum."
       },
       {
         "key": "B",
-        "text": "The function is constant on $[0,4]$.",
-        "rationale": "Not quite: Equal endpoint values do not imply constant values between them."
+        "text": "The function has equal values at all points of the interval.",
+        "rationale": "Not quite: Matching readings at the two endpoints do not force the sensor reading to be constant between them."
       },
       {
         "key": "C",
-        "text": "$f'(0)=0$.",
-        "rationale": "Not quite: Rolle’s point is guaranteed in the open interval, not at an endpoint."
+        "text": "The derivative equals zero at one of the endpoints.",
+        "rationale": "Not quite: The theorem gives an interior point, not a derivative condition at an endpoint."
       },
       {
         "key": "D",
-        "text": "There is at least one $c$ in $(0,4)$ with $f'(c)=0$.",
-        "rationale": "Correct: Rolle’s Theorem is the MVT when endpoint values match, so the secant slope is zero."
+        "text": "The derivative equals zero at some point strictly between the endpoints.",
+        "rationale": "Correct: Equal endpoint readings make the secant slope zero, so Rolle’s Theorem gives an interior point with zero derivative."
       }
     ],
     "answer": "D",
@@ -231,22 +231,22 @@
     "options": [
       {
         "key": "A",
-        "text": "$c=2$",
+        "text": "The MVT point is $c=2$.",
         "rationale": "Correct: Endpoint values are both 0, so the secant slope is 0; $f'=2x-4=0$ at $c=2$."
       },
       {
         "key": "B",
-        "text": "$c=0$",
+        "text": "The MVT point is $c=0$.",
         "rationale": "Not quite: The theorem point lies inside (0,4), not at an endpoint."
       },
       {
         "key": "C",
-        "text": "$c=4$",
+        "text": "The MVT point is $c=4$.",
         "rationale": "Not quite: The derivative at the endpoint is 4, not the secant slope 0."
       },
       {
         "key": "D",
-        "text": "No MVT point",
+        "text": "There is no MVT point in $(0,4)$.",
         "rationale": "Not quite: Equal endpoints give slope zero, and Rolle’s Theorem guarantees an interior point."
       }
     ],
@@ -278,10 +278,10 @@
         "criterion": "(b) Finds average rate $[f(4)-f(0)]/4=(8-0)/4=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Here $f(4)=8$ and $f(0)=0$, so the secant rate is $(8-0)/4=2$."
+            "The endpoint outputs are 8 and 0, making the rise 8 across four input units."
           ],
           "unacceptable": [
-            "An eight-unit rise across two x-units gives rate four."
+            "Using the input interval as the total change gives an average rate of 1."
           ]
         }
       },
@@ -290,10 +290,10 @@
         "criterion": "(c) Solves $2c-2=2$ to find $c=2$.",
         "scoringNotes": {
           "acceptable": [
-            "Set $2c-2=2$; then $2c=4$ and the interior point is $c=2$."
+            "Setting the tangent rate equal to 2 gives an interior input of 2."
           ],
           "unacceptable": [
-            "Solving the endpoint slope condition gives $c=0$."
+            "Setting $2c-2=0$ gives $c=1$, which I use as the MVT point."
           ]
         }
       }
@@ -312,10 +312,10 @@
         "criterion": "(a) States there must be c in (1,5) with $f'(c)=[f(5)-f(1)]/(5-1)$.",
         "scoringNotes": {
           "acceptable": [
-            "The theorem supplies an interior $c$ with tangent slope equal to the endpoint secant slope $(15-3)/(5-1)$."
+            "The theorem gives an interior point whose derivative equals the endpoint secant rate."
           ],
           "unacceptable": [
-            "The MVT point is $c=5$."
+            "The right endpoint is included in the closed interval, so it is the theorem point."
           ]
         }
       },
@@ -339,7 +339,7 @@
             "MVT forces some interior derivative to equal 3, which contradicts the assertion that every such derivative is less than 3."
           ],
           "unacceptable": [
-            "The data are consistent because $3<15$."
+            "The average rate is 3, but I compare that with the endpoint value 15, so the two statements can both hold."
           ]
         }
       }

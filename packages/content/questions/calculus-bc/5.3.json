@@ -3,27 +3,27 @@
     "id": "calculus-bc-5.3-q01",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "For $f(x)=x^{3}-3x^{2},$ on which intervals is f increasing?",
+    "stem": "A model for a machine position has derivative $f'(x)=3x(x-2)$. On which intervals is the position increasing?",
     "options": [
       {
         "key": "A",
-        "text": "(0,2)",
-        "rationale": "Not quite: There $f'$ is negative because $x>0$ while $x-2<0.$"
+        "text": "The position increases on $(0,2)$ and $(2,\\infty)$.",
+        "rationale": "Not quite: $3x(x-2)$ is negative between 0 and 2, so the machine position is decreasing there."
       },
       {
         "key": "B",
-        "text": "$(-\\infty,0)$ and $(2,\\infty)$",
-        "rationale": "Correct: $f'=3x(x-2)$ is positive when both factors have the same sign: $x<0$ or $x>2$."
+        "text": "The position increases on $(-\\infty,0)$ and $(2,\\infty)$.",
+        "rationale": "Correct: $3x(x-2)$ is positive when both factors have the same sign, for $x<0$ or $x>2$."
       },
       {
         "key": "C",
-        "text": "$(-\\infty,2)$",
-        "rationale": "Not quite: This includes (0,2), where the function is decreasing."
+        "text": "The position increases on $(-\\infty,0)$ and $(0,2)$.",
+        "rationale": "Not quite: This includes $(0,2)$, where the derivative is negative."
       },
       {
         "key": "D",
-        "text": "$(-\\infty,0)$",
-        "rationale": "Not quite: For $x>2$ both factors are positive, so f increases there as well."
+        "text": "The position increases on $(-\\infty,2)$ and $(2,\\infty)$.",
+        "rationale": "Not quite: This includes $(0,2)$, where the derivative is negative, and omits $x<0$."
       }
     ],
     "answer": "B",
@@ -35,27 +35,27 @@
     "id": "calculus-bc-5.3-q02",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "If $f'(x)=-(x+1)(x-3),$ where is f decreasing?",
+    "stem": "A differentiable altitude model has derivative $f'(x)=-(x+1)(x-3)$. During which intervals is the modeled altitude decreasing?",
     "options": [
       {
         "key": "A",
-        "text": "$(-1,3)$",
+        "text": "The altitude decreases on $(-1,3)$ and $(3,\\infty)$.",
         "rationale": "Not quite: Between the roots the product is negative, making $f'$ positive."
       },
       {
         "key": "B",
-        "text": "$(-\\infty,3)$",
+        "text": "The altitude decreases on $(-\\infty,-1)$ and $(-1,3)$.",
         "rationale": "Not quite: This includes $(-1,3),$ where $f'$ is positive."
       },
       {
         "key": "C",
-        "text": "$(-1,\\infty)$",
-        "rationale": "Not quite: $(-1,\\infty)$ includes $(-1,3),$ where $f'$ is positive and f is increasing."
+        "text": "The altitude decreases on $(-\\infty,-1)$ and $(1,3)$.",
+        "rationale": "Not quite: This includes $(1,3)$ where the derivative is positive and omits $(3,\\infty)$, where it is negative."
       },
       {
         "key": "D",
-        "text": "$(-\\infty,-1)$ and $(3,\\infty)$",
-        "rationale": "Correct: $f'$ is negative outside the roots $-1$ and 3, so f decreases on $(-\\infty,-1)$ and $(3,\\infty).$"
+        "text": "The altitude decreases on $(-\\infty,-1)$ and $(3,\\infty)$.",
+        "rationale": "Correct: The negative sign makes the derivative negative outside the roots, so altitude falls on these two intervals."
       }
     ],
     "answer": "D",
@@ -67,27 +67,27 @@
     "id": "calculus-bc-5.3-q03",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "A differentiable function has $f\\prime(x)>0$ on $(-2,1)$ and $f\\prime(x)<0$ on $(1,4)$. How does the function behave on those intervals?",
+    "stem": "A differentiable drone altitude $h(t)$ has rate $h'(t)>0$ for $-2<t<1$ and $h'(t)<0$ for $1<t<4$. How does its altitude change on these intervals?",
     "options": [
       {
         "key": "A",
-        "text": "$f$ increases on $(-2,1)$ and decreases on $(1,4)$.",
-        "rationale": "Correct: The derivative sign gives the monotonicity on each interval."
+        "text": "The model predicts an increase to a local maximum at time 1, then a decrease.",
+        "rationale": "Correct: The positive rate makes altitude rise before time 1, and the negative rate makes it fall afterward."
       },
       {
         "key": "B",
-        "text": "$f$ decreases on both intervals.",
-        "rationale": "Not quite: The positive derivative on $(-2,1)$ means f increases there."
+        "text": "The model predicts a decrease to a local minimum at time 1, then an increase.",
+        "rationale": "Not quite: This reverses both signs; the positive rate before time 1 means altitude increases."
       },
       {
         "key": "C",
-        "text": "$f$ increases on both intervals.",
-        "rationale": "Not quite: The negative derivative on (1,4) means f decreases there."
+        "text": "The model predicts an increase on both intervals with no turn at time 1.",
+        "rationale": "Not quite: The negative rate after time 1 means altitude decreases then."
       },
       {
         "key": "D",
-        "text": "$f$ is constant on $(-2,1)$.",
-        "rationale": "Not quite: A strictly positive derivative indicates increase, not constancy."
+        "text": "The model predicts no change on either interval, with no turn at time 1.",
+        "rationale": "Not quite: Both given rates are nonzero, so the altitude changes on both intervals."
       }
     ],
     "answer": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-5.3-q04",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "For $f(x)=\\ln(x)-x$ on its domain $x>0$, where is $f$ increasing?",
+    "stem": "For $f(x)=\\ln x-x$ on its domain $x>0$, what is the maximal interval where $f'(x)>0$?",
     "options": [
       {
         "key": "A",
@@ -113,8 +113,8 @@
       },
       {
         "key": "C",
-        "text": "$(-\\infty,1)$",
-        "rationale": "Not quite: The function is not defined for nonpositive x."
+        "text": "$(0,1/2)$",
+        "rationale": "Not quite: This is only part of the interval where $f'$ is positive; it remains positive up to $x=1$."
       },
       {
         "key": "D",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-5.3-q05",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "Given $f'(x)=(x-4)/(x^{2}+1),$ which interval has f decreasing?",
+    "stem": "Given $f'(x)=(x-4)/(x^2+1)$, what is the maximal interval on which $f$ is decreasing?",
     "options": [
       {
         "key": "A",
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "text": "(0,4)",
-        "rationale": "Not quite: The function is also decreasing for all $x<0$ because the same sign argument applies."
+        "text": "$(0,4)$",
+        "rationale": "Not quite: This is a decreasing subinterval, but it is not maximal because $f'(x)<0$ for every $x<4$."
       }
     ],
     "answer": "A",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-5.3-q07",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "For $f(x)=x^{4}-4x^{2},$ on which interval is f decreasing?",
+    "stem": "For $f(x)=x^4-4x^2$, which interval of positive $x$-values is an interval where $f$ is decreasing?",
     "options": [
       {
         "key": "A",
@@ -214,8 +214,8 @@
       },
       {
         "key": "D",
-        "text": "$(-\\infty,-\\sqrt2)$",
-        "rationale": "Not quite: Both x and $x^{2}-2$ are negative, making their product positive."
+        "text": "$(0,\\infty)$",
+        "rationale": "Not quite: The derivative becomes positive after $x=\\sqrt2$, so it is not decreasing on the whole positive axis."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-5.3-q08",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "For $f\\prime(x)=\\sin x$ on $[0,2\\pi]$, where is $f$ increasing?",
+    "stem": "For $f'(x)=\\sin x$ on $[0,2\\pi]$, where is $f$ increasing?",
     "options": [
       {
         "key": "A",
@@ -237,7 +237,7 @@
       {
         "key": "B",
         "text": "$(0,\\pi)$",
-        "rationale": "Correct: $\\sin x$ is positive on $(0,\\pi)$, so $f\\prime>0$ there."
+        "rationale": "Correct: $\\sin x$ is positive on $(0,\\pi)$, so $f'>0$ there."
       },
       {
         "key": "C",
@@ -259,41 +259,41 @@
     "id": "calculus-bc-5.3-q09",
     "topicId": "5.3",
     "kind": "frq",
-    "stem": "Let $f'(x)=(x+2)(x-1)$ on $[-3,3].$ (a) Make a sign chart for $f'.$ (b) State intervals of increase and decrease. (c) Identify the local extrema behavior at the critical numbers.",
+    "stem": "A particle has velocity $v(t)=(t+2)(t-1)$ for $-3\\le t\\le3$. (a) Identify the times when velocity is zero and its sign on each interval. (b) State when the particle moves forward and backward. (c) Describe what happens to its direction at each zero.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Identifies critical numbers −2 and 1 and tests signs: positive on (−3,−2), negative on (−2,1), positive on (1,3).",
+        "criterion": "(a) Finds zeros $t=-2$ and $t=1$ and identifies velocity signs $+,-,+$ from left to right.",
         "scoringNotes": {
           "acceptable": [
-            "The zeros are $-2$ and 1; testing the intervals gives signs $+,-,+$ from left to right."
+            "Testing one time in each region gives positive, negative, then positive velocity."
           ],
           "unacceptable": [
-            "Between -2 and 1, the factor product is positive."
+            "Treating both factors as negative between the roots makes their product appear positive."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(b) States f increases on (−3,−2) and (1,3), and decreases on (−2,1).",
+        "criterion": "(b) States the particle moves forward on $(-3,-2)$ and $(1,3)$ and backward on $(-2,1)$.",
         "scoringNotes": {
           "acceptable": [
-            "Positive derivative on $(-3,-2)$ and $(1,3)$ means rising there; a negative derivative makes the curve fall on $(-2,1)$."
+            "The particle travels forward where velocity is positive and backward where it is negative."
           ],
           "unacceptable": [
-            "The function increases on $(-2,1)$."
+            "The particle moves forward on $(-2,1)$ because the velocity is negative there."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) Uses the sign changes to identify a local maximum at −2 and a local minimum at 1.",
+        "criterion": "(c) States the particle reverses direction at both $t=-2$ and $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "At $-2$ the sign switches up-to-down, and at 1 it switches down-to-up."
+            "The velocity changes sign at each zero, so the particle reverses at both times."
           ],
           "unacceptable": [
-            "The turns are a minimum at -2 and a maximum at 1."
+            "The particle pauses at $t=-2$ but keeps moving in the same direction afterward."
           ]
         }
       }
@@ -351,27 +351,27 @@
     "id": "calculus-bc-5.3-q11",
     "topicId": "5.3",
     "kind": "mcq",
-    "stem": "According to the response model in the stimulus, at what input in $[0,0.5]$ is the slope $0.25$, to the nearest thousandth?",
+    "stem": "A response model is given in the stimulus. At which input in $[0,0.5]$ is its slope $0.25$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "$0.414$",
-        "rationale": "Not quite: At $x=0.414$, the slope is about $0.407$, above the target."
+        "rationale": "Not quite: At input 0.414, substitution into the derivative gives about 0.407, above 0.25."
       },
       {
         "key": "B",
         "text": "$0.464$",
-        "rationale": "Correct: Solving $e^{-x}(2\\cos(2x)-\\sin(2x))=0.25$ on the interval gives $x\\approx0.464$."
+        "rationale": "Correct: Solving the model slope equation on the stated interval gives $x\\approx0.464$."
       },
       {
         "key": "C",
         "text": "$0.514$",
-        "rationale": "Not quite: At $x=0.514$, the slope is about $0.106$, below the target."
+        "rationale": "Not quite: Input 0.514 gives a derivative near 0.106, below the target."
       },
       {
         "key": "D",
         "text": "$0.564$",
-        "rationale": "Not quite: At $x=0.564$, the slope is about $-0.027$, below the target."
+        "rationale": "Not quite: At 0.564, the derivative is about -0.027, so the target was passed."
       }
     ],
     "answer": "B",
