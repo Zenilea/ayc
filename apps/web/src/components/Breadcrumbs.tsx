@@ -21,12 +21,15 @@ export function Breadcrumbs({
             {item.href ? (
               <Link
                 className={[
-                  'min-h-11 max-w-56 truncate py-3 font-semibold underline',
-                  'underline-offset-2 hover:text-ink sm:max-w-72',
+                  // min-h-11 and min-w-11 keep every crumb a 44px target, so a
+                  // short label never drops under the 24px minimum.
+                  'inline-flex min-h-11 min-w-11 max-w-56 items-center py-3',
+                  'font-semibold underline underline-offset-2 hover:text-ink',
+                  'sm:max-w-72',
                 ].join(' ')}
                 href={item.href}
               >
-                {item.label}
+                <span className="truncate">{item.label}</span>
               </Link>
             ) : (
               <span
