@@ -104,8 +104,8 @@ describe('rationale arithmetic checks', () => {
   });
 });
 
-describe('distractor rationales recompute to their own option', () => {
-  it('checks a distractor equality against the distractor value, not the key', () => {
+describe('distractor equalities are internally true', () => {
+  it('accepts two distractor rationales whose stated results are true', () => {
     const q: Extract<Question, { kind: 'mcq' }> = {
       id: 'calculus-bc-3.5-q13',
       topicId: '3.5',
@@ -135,7 +135,7 @@ describe('distractor rationales recompute to their own option', () => {
     expect(ok.equalitiesChecked).toBeGreaterThanOrEqual(2);
   });
 
-  it('flags a distractor whose stated result contradicts its own value', () => {
+  it('flags a distractor rationale whose stated equality is false', () => {
     const q: Extract<Question, { kind: 'mcq' }> = {
       id: 'broken',
       topicId: '3.5',

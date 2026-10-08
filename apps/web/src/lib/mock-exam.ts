@@ -195,7 +195,12 @@ function unseenFirst<T extends { id: string }>(
   ];
 }
 
-/** Unseen before seen, and vocabulary-recall items only after every other item. */
+/**
+ * A selection priority, not a display order: never-seen items are chosen
+ * before seen ones, and a vocabulary-recall item is chosen only after every
+ * applied item has been used. `pickMcqPart` finishes by reshuffling the
+ * selection, so recall items are not pinned to the end of the exam.
+ */
 function orderDiscrete(
   candidates: Extract<Question, { kind: 'mcq' }>[],
   seen: Set<string>,
