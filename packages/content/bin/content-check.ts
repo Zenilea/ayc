@@ -89,6 +89,7 @@ const qualityRuleNames: ContentQualityRule[] = [
   'mcq-option-form',
   'rationale-arithmetic',
   'tex-paren-script',
+  'rubric-part-labels',
   'stale-referent',
   'closing-repeat',
   'note-substance',

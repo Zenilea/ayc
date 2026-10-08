@@ -5,8 +5,8 @@ The question bank and the checks that guard it.
 ## Layout
 
 ```
-courses/<slug>/course.yaml     course metadata (topic list, exam blueprint)
-courses/<slug>/units/          per-unit lesson and flashcard files
+courses/<slug>/course.yaml    course metadata (topic list, exam blueprint)
+courses/<slug>/units/         per-unit lesson and flashcard files
 questions/<slug>/
   stimuli.json                shared stimulus catalog (keyed by stimulusId)
   <unit>.<topic>.json         the items for one topic
