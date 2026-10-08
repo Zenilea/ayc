@@ -29,7 +29,7 @@ describe('isRecallStem', () => {
 describe('bank-derived fixtures', () => {
   it.each([
     // AP Biology: a 10-month-old repeats "ba-ba-ba"-style sounds.
-    'A 10-month-old repeats sounds like \'ba-ba-ba\'. Which term describes this pattern?',
+    "A 10-month-old repeats sounds like 'ba-ba-ba'. Which term describes this pattern?",
     // AP Psychology: subject uses term-naming climate & a distinctive trial.
     'Which term describes the blink to the tone alone after pairings?',
   ])('flags a real recall MCQ from the bank: %s', (stem) => {
