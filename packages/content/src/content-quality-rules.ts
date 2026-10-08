@@ -23,6 +23,7 @@ import {
 import { checkMathDelimiterQuality } from './math-delimiters-rules';
 import { checkMathMarkup } from './math-markup-rules';
 import { checkStructuralContentQuality } from './structural-content-rules';
+import { checkRubricPartLabelsQuality } from './rubric-part-label-rules';
 import type { ContentStringSources } from './content-string-values';
 
 export { CONTENT_QUALITY_THRESHOLDS } from './content-quality-config';
@@ -394,6 +395,7 @@ export function checkContentQuality(
     ...checkMcqItemQuality(course, input.questions),
     ...checkMcqFormQuality(course, input.questions),
     ...checkStructuralContentQuality(course, input.questions, input.stimuli),
+    ...checkRubricPartLabelsQuality(course, input.questions),
     ...checkSlotIntentQuality(course, input.questions, input.stimuli),
     ...checkStringWhitespaceQuality(
       course,
