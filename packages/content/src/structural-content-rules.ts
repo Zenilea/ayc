@@ -289,7 +289,7 @@ function giveawayFindings(
             course,
             question.id,
             `key repeats ${keyOverlap} stem or stimulus content words; strongest distractor repeats ${bestDistractor}`,
-            true,
+            false,
           ),
         ]
       : [];

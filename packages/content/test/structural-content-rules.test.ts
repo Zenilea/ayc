@@ -322,7 +322,7 @@ describe('structural content quality', () => {
     );
   });
 
-  it('reports strong answer wording overlap as advisory only', () => {
+  it('reports strong answer wording overlap as enforcing', () => {
     // Copied from biology-1.3-q04 and its biology-s15 stimulus.
     const question = {
       ...mcq(
@@ -366,7 +366,7 @@ describe('structural content quality', () => {
     expect(findings.some((finding) => finding.rule === 'giveaway')).toBe(true);
     expect(
       findings.find((finding) => finding.rule === 'giveaway')?.advisory,
-    ).toBe(true);
+    ).toBe(false);
 
     const unrelatedKey = mcq(
       'no-giveaway',

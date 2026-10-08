@@ -180,7 +180,7 @@ describe('round 8 content quality rules', () => {
     expect(
       findings.find((entry) => entry.rule === 'near-duplicate-option')
         ?.advisory,
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it('keeps parallel value and direction choices out of near-duplicate review', () => {
@@ -277,7 +277,7 @@ describe('round 8 content quality rules', () => {
     const candidate = checkScoringNoteIntegrity('physics-1', [question]).find(
       (entry) => entry.rule === 'unacceptable-close-to-acceptable',
     );
-    expect(candidate?.advisory).toBe(true);
+    expect(candidate?.advisory).toBe(false);
   });
 
   it('compares math-heavy notes after punctuation changes', () => {
