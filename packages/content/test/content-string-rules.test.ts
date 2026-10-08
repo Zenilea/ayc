@@ -83,6 +83,39 @@ describe('content string rules', () => {
     );
   });
 
+  it('rejects an interior double space, the fingerprint of a deleted math segment', () => {
+    // Real damage from physics-1 round 12: an inline math span was removed from
+    // the middle of a sentence, leaving "Multiplying  by g as well".
+    const question = parseQuestion(fixture.whitespaceQuestion);
+    if (question.kind !== 'mcq') throw new Error('Fixture must be an MCQ');
+    const damaged = structuredClone(question);
+    // clear the fixture's own trailing-space defect so only the injected one remains
+    for (const entry of damaged.options)
+      entry.rationale = entry.rationale.trim();
+    const option = damaged.options[1];
+    if (!option) throw new Error('Expected option B in the fixture');
+    option.rationale = 'Not quite: Multiplying  $\\rho V$ by $g$ as well.';
+
+    const findings = checkStringWhitespaceQuality('physics-1', [damaged], []);
+    expect(findings).toEqual([
+      expect.objectContaining({
+        rule: 'string-whitespace',
+        message: expect.stringContaining('interior run of two or more spaces'),
+      }),
+    ]);
+  });
+
+  it('allows a blank line inside a stimulus body', () => {
+    const stimulus: Stimulus = {
+      id: 'physics-1-s98',
+      title: 'Paragraphed body',
+      body: 'First paragraph.\n\nSecond paragraph.',
+    };
+    expect(checkStringWhitespaceQuality('physics-1', [], [stimulus])).toEqual(
+      [],
+    );
+  });
+
   it('checks every raw file string, including schema-unknown fields', () => {
     const findings = checkStringWhitespaceQuality('biology', [], [], {
       questions: [{ id: 'biology-raw-q01', extension: ' extra ' }],

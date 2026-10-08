@@ -5,7 +5,8 @@ The question bank and the checks that guard it.
 ## Layout
 
 ```
-courses/<slug>.yml            course metadata
+courses/<slug>/course.yaml     course metadata (topic list, exam blueprint)
+courses/<slug>/units/          per-unit lesson and flashcard files
 questions/<slug>/
   stimuli.json                shared stimulus catalog (keyed by stimulusId)
   <unit>.<topic>.json         the items for one topic
@@ -13,11 +14,12 @@ src/                          the content:check rule modules
 test/                         rule tests and regression fixtures
 ```
 
-An item file holds a `questions` array. Each item carries `id`, `kind`
-(`mcq` or `frq`), `difficulty`, `source`, and for MCQs an `options`
-array plus an `answer` letter. Free-response items carry a `rubric`
-whose `criteria` each have `points`, a `criterion` sentence, and
-`scoringNotes` with `acceptable` and `unacceptable` student answers.
+An item file holds a bare top-level JSON **array** of items. Each item
+carries `id`, `topicId`, `kind` (`mcq` or `frq`), `difficulty`, `source`,
+and for MCQs an `options` array plus an `answer` letter. Free-response
+items carry a `rubric` whose `criteria` each have `points`, a `criterion`
+sentence, and `scoringNotes` with `acceptable` and `unacceptable` student
+answers.
 
 ## The two classes of free-response item (decision 71)
 

@@ -26,20 +26,20 @@ describe('isRecallStem', () => {
   });
 });
 
-describe('bank-derived fixtures', () => {
+describe('application-stem holdouts', () => {
   it.each([
-    // AP Biology: a 10-month-old repeats "ba-ba-ba"-style sounds.
+    // Hand-written in the style of the bank (AP Psychology language items).
     "A 10-month-old repeats sounds like 'ba-ba-ba'. Which term describes this pattern?",
-    // AP Psychology: subject uses term-naming climate & a distinctive trial.
+    // Hand-written in the style of the bank (AP Psychology learning items).
     'Which term describes the blink to the tone alone after pairings?',
   ])('flags a real recall MCQ from the bank: %s', (stem) => {
     expect(isRecallStem(stem)).toBe(true);
   });
 
   it.each([
-    // AP Physics: a data display asks which figure to use, not a label.
+    // Hand-written in the style of the bank (AP Biology unit 1 heat-transfer
+    // items, paraphrased rather than quoted).
     'A student wants one figure that compares how the still-air and fan samples cooled. Which display best shows both treatments cooling to a common room temperature over time?',
-    // AP Biology: a prediction from a table.
     'Water samples in still air and moving air are held in the same room, and the moving-air samples cool faster. Which result in the table is most consistent with that claim?',
   ])('does not flag a real application MCQ from the bank: %s', (stem) => {
     expect(isRecallStem(stem)).toBe(false);

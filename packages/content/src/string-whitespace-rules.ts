@@ -15,12 +15,19 @@ function findingForString(
   value: string,
 ): ContentQualityFinding | undefined {
   const hasEdgeWhitespace = value !== value.trim();
+  // A run of two or more spaces inside a value is the fingerprint of an inline
+  // math segment that was deleted from the middle of a sentence. Only horizontal
+  // whitespace counts: a blank line inside a stimulus body is intentional.
+  const collapsedSpace = value.replace(/[ \t]{2,}/g, ' ');
+  const hasInteriorRun = collapsedSpace !== value;
   const probableCommands = commandsAtControlCharacters(value);
   const controls = [...new Set(value)].filter(isForbiddenControl);
-  if (!hasEdgeWhitespace && controls.length === 0) return undefined;
+  if (!hasEdgeWhitespace && !hasInteriorRun && controls.length === 0)
+    return undefined;
 
   const reasons = [
     hasEdgeWhitespace ? 'leading or trailing whitespace' : undefined,
+    hasInteriorRun ? 'an interior run of two or more spaces' : undefined,
     controls.length > 0
       ? `forbidden controls ${controls
           .map((character) => controlDescription(character, probableCommands))
@@ -33,7 +40,7 @@ function findingForString(
     ...(itemType === 'question'
       ? { questionId: itemId }
       : { stimulusIds: [itemId] }),
-    message: `${itemType} field ${path} has ${reasons.join(' and ')}; trim the value and remove controls`,
+    message: `${itemType} field ${path} has ${reasons.join(' and ')}; trim the value, collapse interior spaces and remove controls`,
   };
 }
 
