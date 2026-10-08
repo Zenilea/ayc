@@ -103,3 +103,64 @@ describe('rationale arithmetic checks', () => {
     ]);
   });
 });
+
+describe('distractor rationales recompute to their own option', () => {
+  it('checks a distractor equality against the distractor value, not the key', () => {
+    const q: Extract<Question, { kind: 'mcq' }> = {
+      id: 'calculus-bc-3.5-q13',
+      topicId: '3.5',
+      kind: 'mcq',
+      stem: 'centred difference rate',
+      difficulty: 2,
+      source: 'generated',
+      answer: 'B',
+      options: [
+        { key: 'A', text: '$-1.000$', rationale: 'Correct: not.' },
+        {
+          key: 'B',
+          text: '$-1.500$',
+          rationale: 'Correct: $(204.8-205.1)/(0.6-0.4)=-1.500$.',
+        },
+        {
+          key: 'C',
+          text: '$-0.500$',
+          rationale:
+            'Not quite: Dividing by the input value $0.6$ gives $(204.8-205.1)/0.6=-0.500$.',
+        },
+      ],
+    };
+    // Both rationales state true equalities and match their own option values.
+    const ok = checkArithmeticRationales('calculus-bc', [q]);
+    expect(ok.findings).toHaveLength(0);
+    expect(ok.equalitiesChecked).toBeGreaterThanOrEqual(2);
+  });
+
+  it('flags a distractor whose stated result contradicts its own value', () => {
+    const q: Extract<Question, { kind: 'mcq' }> = {
+      id: 'broken',
+      topicId: '3.5',
+      kind: 'mcq',
+      stem: 'centred difference rate',
+      difficulty: 2,
+      source: 'generated',
+      answer: 'B',
+      options: [
+        { key: 'A', text: '$-1.000$', rationale: 'Correct: not.' },
+        {
+          key: 'B',
+          text: '$-1.500$',
+          rationale: 'Correct: $(204.8-205.1)/(0.6-0.4)=-1.500$.',
+        },
+        {
+          key: 'C',
+          // states the key's arithmetic ($-1.500$) but lists -0.500 as its value
+          text: '$-0.500$',
+          rationale:
+            'Not quite: Dividing by the input value $0.6$ gives $(204.8-205.1)/0.6=-1.500$.',
+        },
+      ],
+    };
+    const bad = checkArithmeticRationales('calculus-bc', [q]);
+    expect(bad.findings.length).toBeGreaterThanOrEqual(1);
+  });
+});
