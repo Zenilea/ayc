@@ -146,29 +146,18 @@ export function pickByUnit(
     const candidates = pool.filter(
       (question) => unitOf(question.topicId) === unit.number,
     );
-    const unseen = candidates.filter((q) => !seen.has(q.id));
-    const ordered = [
-      ...shuffled(unseen, random),
-      ...shuffled(
-        candidates.filter((question) => seen.has(question.id)),
-        random,
+    output.push(
+      ...unseenFirst(candidates, seen, random).slice(
+        0,
+        allocation[unit.number] ?? 0,
       ),
-    ];
-    output.push(...ordered.slice(0, allocation[unit.number] ?? 0));
+    );
   }
   if (output.length < count) {
     const selected = new Set(output.map((question) => question.id));
     const remaining = pool.filter((question) => !selected.has(question.id));
-    const unseen = shuffled(
-      remaining.filter((question) => !seen.has(question.id)),
-      random,
-    );
-    const seenQuestions = shuffled(
-      remaining.filter((question) => seen.has(question.id)),
-      random,
-    );
     output.push(
-      ...[...unseen, ...seenQuestions].slice(0, count - output.length),
+      ...unseenFirst(remaining, seen, random).slice(0, count - output.length),
     );
   }
   return shuffleOutput ? shuffled(output, random) : output;
@@ -188,6 +177,24 @@ function shuffleMcqQuestionUnits(
   return shuffled([...groups.values()], random).flat();
 }
 
+/** Shuffles `candidates`, listing never-seen items before seen ones. */
+function unseenFirst<T extends { id: string }>(
+  candidates: T[],
+  seen: Set<string>,
+  random: () => number,
+): T[] {
+  return [
+    ...shuffled(
+      candidates.filter((q) => !seen.has(q.id)),
+      random,
+    ),
+    ...shuffled(
+      candidates.filter((q) => seen.has(q.id)),
+      random,
+    ),
+  ];
+}
+
 /** Unseen before seen, and vocabulary-recall items only after every other item. */
 function orderDiscrete(
   candidates: Extract<Question, { kind: 'mcq' }>[],
@@ -196,16 +203,7 @@ function orderDiscrete(
 ): Extract<Question, { kind: 'mcq' }>[] {
   const applied = candidates.filter((question) => !isRecallStem(question.stem));
   const recall = candidates.filter((question) => isRecallStem(question.stem));
-  return [applied, recall].flatMap((group) => [
-    ...shuffled(
-      group.filter((question) => !seen.has(question.id)),
-      random,
-    ),
-    ...shuffled(
-      group.filter((question) => seen.has(question.id)),
-      random,
-    ),
-  ]);
+  return [applied, recall].flatMap((group) => unseenFirst(group, seen, random));
 }
 
 /** Keep shared stimulus groups intact while filling one timed MCQ part. */

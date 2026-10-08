@@ -100,7 +100,7 @@ function nearDuplicateFindings(
           course,
           questionId: question.id,
           message: `options ${first.key} and ${second.key} contain a near-duplicate claim`,
-          advisory: true,
+          advisory: false,
         });
       }
     }

@@ -237,7 +237,7 @@ function unacceptableSimilarityFindings(
             course,
             questionId: note.questionId,
             message: `unacceptable note row ${note.row} closely matches an acceptable note`,
-            advisory: true,
+            advisory: false,
           },
         ]
       : [];
