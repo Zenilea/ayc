@@ -1,0 +1,7 @@
+<task>
+Workstream Qphys-a (round 7), course physics-1. You own the topic files of units 1-3 (1.*.json to 3.*.json) and stimuli physics-1-s01, s02 and s03 in stimuli.json (edit no other stimulus).
+- Scoring notes: 99.8% of Physics 1 unacceptable notes start "I <verb> ..." and many end with a reason clause (physics-1-5.3-q09: "...; the force is only 0.45 m from the hinge"). Rewrite every scoring note (acceptable and unacceptable) of every FRQ in your units as the student's written work: worked lines with symbols, numbers and units, or a sentence of reasoning as a student writes it on a College Board answer sheet. Unacceptable notes show only the flawed work and its result, never the correction or a reason. Verify every number with python3. Then read every MCQ rationale in your units once and fix any that is generic or numerically wrong.
+- R7-m1: physics-1-s01, s02 and s03 append "Additional independent cases used by linked questions"; rebuild each as one coherent investigation that its linked items genuinely need. physics-1-2.2-q08 (Case E does not need the table): make it need its stimulus or unlink it.
+- R7-M2: physics-1-2.7-q01 option D rationale: 100/0.30 = 333, not 33; fix and check every rationale number in that item.
+</task>
+<acceptance>content:check on physics-1 has no findings in units 1-3 or s01-s03; report note counts before and after and the python3 checks.</acceptance>

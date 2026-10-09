@@ -1,0 +1,8 @@
+Round 3 fixes merged to main (see CHANGELOG [Unreleased] and docs/decisions.md 39-57 for the claimed changes):
+- EXAM: May 2027 College Board formats in course.yaml (Physics 1 now 42 MCQ/85 min + 4 FRQ/95; Calculus BC Section I 42/100 split Part A 29/62 no calculator, Part B 13/38 calculator; Section II Part A 2/30 calculator, Part B 4/60 no calculator), timed parts with locking (migration 0015), typed FRQ slots, per-course stimuli.json with sets kept whole, Calculus calculator flags, numeric {min,max} unit weights with corrected Calc BC weights, Fisher-Yates shuffle, stems rendered as markdown, mobile timer.
+- Content: every MCQ audited per course; new typed FRQs (Biology 24, Physics 1 16, Calculus BC 24 with numerically verified answers, Psychology 8 AAQ/EBQ with source summaries); stimulus sets; scoring notes on every FRQ criterion (no templates); banks support Biology 3, Calc 4, Physics 3, Psych 3 distinct full mocks (content:check).
+- BUDGET: atomic per-user AI budget (migration 0016; 40 grades shared by practice and mock Section II, 200 tutor replies); plan mocks anchored to exam dates, per-day caps, time estimates.
+- UI: practice options disclosure, coarse-pointer hints hidden, Review single summary, Home label, search groups, success-colour progress, tutor hint, mobile overflow e2e.
+- QUALITY: zod-parsed client/server responses, parseDay, framework-free save sequencing, migration rehearsal test from the 1.0.0 schema, react-hooks and jsx-a11y lint, claimMockExam removed.
+- CI e2e waits on responses.
+The May 2027 format reference the supervisor verified on AP Central is /tmp/ayc-codex/r3/exam-format.md.

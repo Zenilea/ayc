@@ -1,0 +1,1 @@
+Your previous turn stopped with a server error ("Selected model is at capacity"). Continue the same task from where you left off: check `git status` and `git log --oneline main..HEAD` to see what is already done, then finish every remaining item in scope, run the verification loop, commit, and give the full report from the output contract.
