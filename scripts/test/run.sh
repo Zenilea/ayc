@@ -16,6 +16,7 @@ bash "$ROOT/scripts/test/ports.sh"
 bash "$ROOT/scripts/test/tutor-bridge.sh"
 bash "$ROOT/scripts/test/backup-job.sh"
 bash "$ROOT/scripts/test/backup-restore-safety.sh"
+bash "$ROOT/scripts/test/wt-prune.sh"
 bash "$ROOT/scripts/test/install-dry-run.sh"
 grep -Fq 'export HOSTNAME=127.0.0.1' "$ROOT/scripts/run-web.sh" || fail 'run-web.sh must export HOSTNAME=127.0.0.1'
 pass 'run-web.sh always exports HOSTNAME=127.0.0.1'

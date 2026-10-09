@@ -21,6 +21,21 @@ outside the repo:
 
 AYC runs as a per-user macOS LaunchAgent on the Mini. The production web server listens only on `127.0.0.1:8790`; development and Playwright use `127.0.0.1:8795`. Tailscale Serve publishes production on HTTPS port `8443`. The existing app using ports `80` and `443` is not managed by AYC.
 
+## Worker worktrees
+
+Worker worktrees live under `~/Projects/ayc-wt/<round>-<name>`. The real disk
+cost is mainly `apps/web/.next` after a build or dev run, at about 1 GB per
+worktree. `node_modules` are cheap clones of the pnpm store, although Finder,
+`du` and Storage settings count them at full size.
+
+When a worker finishes, delete its `apps/web/.next` directory. After the round's
+integration branch is merged into `main`, run `bash scripts/wt-prune.sh
+--dry-run`, read the output, then run `bash scripts/wt-prune.sh`.
+
+Keep anything a later session needs, such as round handoffs, reviews and worker
+prompts, in `docs/handoff/rounds/`, not in `~/Projects/ayc-wt` or `/tmp`, which
+cleanup deletes.
+
 ## Install
 
 From the repository checkout on the Mini, run:
