@@ -3,7 +3,7 @@ format_version: 1
 id: PLAN-0002
 status: active
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-10
 current_item: W-006
 ---
 
@@ -113,6 +113,6 @@ Acceptance: At least two content workers and one code worker run through scripts
 Instructions: []
 Steps:
 1. [status: done] Run the trial round and record the guard's before, during and after reports.
-2. [status: in_progress] Run the harsh Opus review; send findings to Codex and re-review until every dimension is 9 or more.
-3. [status: todo] Add a CHANGELOG entry and record the result in the vault AYC Log.
-Evidence: []
+2. [status: done] Run the harsh Opus review; send findings to Codex and re-review until every dimension is 9 or more.
+3. [status: done] Add a CHANGELOG entry and record the result in the vault AYC Log.
+Evidence: [2026-10-10 trial2: 2 content + 1 code worker; round.sh killed at 20 s; close 4 then 0; no .next in worktrees; guard ok (docs/handoff/rounds/2026-10-10-trial2/trial2-log.md), 2026-10-10 harsh Opus review rounds 1-11 (w006-review-r1..r11.md); r11 at f2d622bb scored 9 in every dimension and found no path to ayc-deploy or non-generated data, 2026-10-10 local gates at 359586e2: script suites 146 PASS; lint 0; typecheck 0; vitest 449/182/65/49; prettier; content:check; visual patterns 0; CHANGELOG and vault AYC Log written, CI on main not observed: 28 commits await the owner's push]
