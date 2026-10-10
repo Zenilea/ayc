@@ -168,7 +168,7 @@ for branch in "${WORKTREE_BRANCHES[@]}"; do
 done
 
 branch_protected_for_entry() {
-  local candidate="$1" current_index="$2" protected other_index registered=0 folded_candidate folded_protected
+  local candidate="$1" current_index="$2" protected other_index other_folded registered=0 folded_candidate folded_protected
   [ -n "$candidate" ] || return 1
   folded_candidate="$(fold_ref_name "$candidate")"
   for protected in "${PROTECTED_BRANCHES[@]}"; do
@@ -206,9 +206,11 @@ is_symlinked_recorded_path() {
 }
 
 is_protected_ref_casefold() {
-  local candidate="$1" current_index="$2" candidate_folded ref ref_name ref_folded protected protected_folded other_index other_folded
+  local candidate="$1" current_index="$2" candidate_folded ref ref_name ref_folded protected protected_folded other_index other_folded refs_file
   [ -n "$candidate" ] || return 1
   candidate_folded="$(fold_ref_name "$candidate")"
+  refs_file="$TMP_ROOT/protected-refs"
+  if ! : > "$refs_file" || ! git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads > "$refs_file"; then return 0; fi
   while IFS= read -r ref; do
     case "$ref" in refs/heads/*) ;; *) continue ;; esac
     ref_name="${ref#refs/heads/}"
@@ -224,7 +226,7 @@ is_protected_ref_casefold() {
       other_folded="$(fold_ref_name "${WORKTREE_BRANCHES[$other_index]}")"
       [ "$ref_folded" = "$other_folded" ] && return 0
     done
-  done < <(git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads)
+  done < "$refs_file"
   return 1
 }
 
@@ -283,7 +285,9 @@ def is_build(path):
     parts = [part for part in path.rstrip(b"/").split(b"/") if part]
     if not parts: return False
     base = parts[-1]
-    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
+    if parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base == b".DS_Store":
+        return True
+    return len(parts) >= 3 and parts[0] in {b"apps", b"packages"} and parts[2] in build_names
 def display(path):
     return os.fsdecode(path).replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
 with open(sys.argv[1], "rb") as stream: records = stream.read().split(b"\0")

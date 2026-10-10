@@ -53,6 +53,8 @@ cat > "$BIN/pnpm" <<'PNPM'
 printf '%s\n' "$*" >> "$AYC_TEST_PNPM_CALLS"
 mkdir -p node_modules
 touch node_modules/.pnpm-shim
+mkdir -p apps/web/node_modules/.bin packages/db/dist
+touch apps/web/node_modules/.bin/x packages/db/dist/x
 PNPM
 chmod +x "$BIN/pnpm"
 cat > "$BIN/node" <<'NODE'
@@ -63,7 +65,7 @@ chmod +x "$BIN/node"
 git -C "$T" init -b main >/dev/null
 git -C "$T" config user.name 'Round Test'
 git -C "$T" config user.email 'round@example.test'
-printf 'node_modules/\n.next/\n.runs/\n' > "$T/.gitignore"
+printf 'node_modules/\n.next/\ndist/\n.runs/\n' > "$T/.gitignore"
 mkdir -p "$T/packages/content" "$T/apps/web"
 touch "$T/packages/content/.keep" "$T/apps/web/.keep"
 git -C "$T" add .gitignore packages/content/.keep apps/web/.keep
@@ -259,6 +261,10 @@ pass 'open records the main base commit and post-guard measurement'
 
 REPLACE_ROUND='2026-10-10-replace-close'
 (cd "$T" && bash scripts/round.sh open "$REPLACE_ROUND") > "$TEST_ROOT/replace-close-open.out" || fail 'replace-ref close fixture round did not open'
+REPLACE_WT="$WT_DIR/$REPLACE_ROUND-worker"
+(cd "$T" && git worktree add -b "$REPLACE_ROUND/worker" "$REPLACE_WT" main >/dev/null)
+mkdir -p "$REPLACE_WT/apps/web/.next"
+printf 'keep until close is allowed\n' > "$REPLACE_WT/apps/web/.next/keep"
 git -C "$T" commit --allow-empty -m 'replacement commit' >/dev/null
 REPLACEMENT_COMMIT="$(git -C "$T" rev-parse HEAD)"
 git -C "$T" replace "$BASE_COMMIT" "$REPLACEMENT_COMMIT"
@@ -269,8 +275,11 @@ set -e
 git -C "$T" replace -d "$BASE_COMMIT" >/dev/null
 [ "$REPLACE_CLOSE_STATUS" -eq 1 ] || fail 'round close did not refuse a planted replace ref'
 grep -Fq 'refusing replace refs or grafts' "$TEST_ROOT/replace-close.out" || fail 'round close replace-ref refusal was unclear'
+(grep -Fq 'wt-prune failed during close' "$TEST_ROOT/replace-close.out") && fail 'round close reached wt-prune instead of refusing replace refs first'
+[ -f "$REPLACE_WT/apps/web/.next/keep" ] || fail 'refused close cleaned .next before rejecting replace refs'
 (cd "$T" && bash scripts/round.sh close "$REPLACE_ROUND") > "$TEST_ROOT/replace-close-clean.out" || fail 'close failed after removing the planted replace ref'
-pass 'round close refuses replace refs before pruning'
+[ ! -e "$REPLACE_WT" ] || fail 'successful close did not prune the replace-ref fixture worktree'
+pass 'round close refuses replace refs before cleaning or pruning worktrees'
 
 CASE_CLOSE_ROUND='2026-10-10-case-close'
 (cd "$T" && bash scripts/round.sh open "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-open.out"
@@ -429,6 +438,8 @@ pass 'worker stdin is detached from the terminal and a read command exits prompt
 (cd "$T" && bash scripts/round.sh worker "$ROUND" code-one --code -- sh -c 'printf code > "$AYC_WORKER_OUT"') > "$TEST_ROOT/code.out"
 CODE_WT="$WT_DIR/$ROUND-code-one"
 [ -f "$CODE_WT/node_modules/.pnpm-shim" ] || fail 'code worker pnpm shim did not create node_modules marker'
+[ -f "$CODE_WT/apps/web/node_modules/.bin/x" ] || fail 'code worker pnpm shim did not create apps/web node_modules output'
+[ -f "$CODE_WT/packages/db/dist/x" ] || fail 'code worker pnpm shim did not create packages/db dist output'
 [ "$(cat "$PNPM_CALLS")" = 'install --frozen-lockfile --offline' ] || fail 'code worker pnpm arguments were incorrect'
 pass 'code worker installs offline through pnpm shim before running the command'
 
@@ -593,6 +604,7 @@ CLOSE_STATUS=$?
 set -e
 [ "$CLOSE_STATUS" -eq 4 ] || fail "close should return 4 for retained worktrees, got $CLOSE_STATUS"
 [ ! -e "$WT_DIR/$ROUND-integrated" ] || fail 'close kept the merged worker worktree'
+[ ! -e "$CODE_WT" ] || { cat "$TEST_ROOT/close.out" >&2; fail 'close did not prune the clean code worktree with workspace build outputs'; }
 if ! grep -Fq "$CONFLICT_WT: commits not in base" "$TEST_ROOT/close.out"; then fail 'close did not name the rebased/conflicting branch reason'; fi
 grep -Fq "$UNMERGED_WT: commits not in base" "$TEST_ROOT/close.out" || fail 'close did not name the unmerged branch reason'
 grep -Fq "$WT_DIR/$ROUND-cherry-picked: commits not in base" "$TEST_ROOT/close.out" || fail 'close did not retain the non-equivalent cherry-pick'

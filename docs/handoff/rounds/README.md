@@ -38,9 +38,13 @@ Put new round handoffs, reviews and worker prompts here, named
   `git branch -D <branch>`. Close deletes ignored build output only when the
   first path segment or basename is exactly `node_modules`, `.next`, `.turbo`,
   `dist`, `coverage`, `playwright-report`, or `test-results`, or the basename
-  ends in `.tsbuildinfo` or is exactly `.DS_Store`. For example,
-  `imports/dist/report.csv` is not build output. Every other ignored or
-  untracked path keeps the worktree and names the first one. Worktrees with
+  ends in `.tsbuildinfo` or is exactly `.DS_Store`. It also counts when the
+  first path segment is `apps` or `packages` and the third path segment is
+  exactly one of those build names. Thus `apps/web/node_modules/.bin/next`,
+  `packages/db/dist/index.js`, and `apps/web/.next/cache/x` are build output;
+  `apps/web/src/dist.txt`, `packages/db/imports/dist/x`, and
+  `imports/dist/report.csv` are not. Every other ignored or untracked path
+  keeps the worktree and names the first one. Worktrees with
   skip-worktree or assume-unchanged files, sparse checkout, or submodules are
   always kept. If a round worktree directory is gone, close removes only its
   Git worktree registration and leaves its branch; it never changes other

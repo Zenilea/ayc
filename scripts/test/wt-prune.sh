@@ -6,6 +6,7 @@ TEST_ROOT="$(cd "$(mktemp -d)" >/dev/null 2>&1 && pwd -P)"
 PROCESS_PID=''
 cleanup() {
   if [ -n "$PROCESS_PID" ]; then kill "$PROCESS_PID" >/dev/null 2>&1 || true; wait "$PROCESS_PID" 2>/dev/null || true; fi
+  chmod -R u+rwx "$TEST_ROOT" 2>/dev/null || true
   rm -rf "$TEST_ROOT"
 }
 trap cleanup EXIT
@@ -21,7 +22,7 @@ git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
 git -C "$FIXTURE" config status.showUntrackedFiles no
-printf 'node_modules/\n.next/\n.env*\nimports/\ndist/\n*.log\nsecret.db\n' > "$FIXTURE/.gitignore"
+printf 'node_modules/\n.next/\n.env*\nimports/\ndist/\n*.log\nsecret.db\ndist.txt\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
@@ -508,6 +509,27 @@ git -C "$FIXTURE" merge --no-ff imports/dist-test -m 'merge imports dist fixture
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix imports/dist-test > "$TEST_ROOT/imports-dist.out" 2>&1 || fail 'imports/dist dry run failed'
 grep -Fq "keep $IMPORTS_DIST: ignored files: imports/dist/report.csv" "$TEST_ROOT/imports-dist.out" || fail 'nested dist path was incorrectly classified as build output'
 pass 'imports/dist/report.csv is retained because dist is not its first segment or basename'
+
+workspace_candidate() {
+  local suffix="$1" relative_path="$2" worktree="$WORKTREES/workspace-$1"
+  add_branch_worktree "workspace/$suffix" "$worktree"
+  mkdir -p "$(dirname "$worktree/$relative_path")"
+  printf 'ignored fixture\n' > "$worktree/$relative_path"
+  git -C "$FIXTURE" merge --no-ff "workspace/$suffix" -m "merge workspace $suffix" >/dev/null
+  printf '%s\n' "$worktree"
+}
+WORKSPACE_NODE_MODULES="$(workspace_candidate apps-node-modules apps/web/node_modules/.bin/next)"
+WORKSPACE_DB_DIST="$(workspace_candidate packages-db-dist packages/db/dist/index.js)"
+WORKSPACE_WEB_NEXT="$(workspace_candidate apps-web-next apps/web/.next/cache/x)"
+WORKSPACE_SRC_DIST="$(workspace_candidate apps-src-dist apps/web/src/dist.txt)"
+WORKSPACE_DB_IMPORTS_DIST="$(workspace_candidate packages-db-imports-dist packages/db/imports/dist/x)"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix workspace/ > "$TEST_ROOT/workspace-builds.out" 2>&1 || fail 'workspace build-output classification failed'
+for build_path in "$WORKSPACE_NODE_MODULES" "$WORKSPACE_DB_DIST" "$WORKSPACE_WEB_NEXT"; do
+  grep -Fq "[dry-run] remove $build_path" "$TEST_ROOT/workspace-builds.out" || fail "workspace build path was not allowlisted: $build_path"
+done
+grep -Fq "[dry-run] keep $WORKSPACE_SRC_DIST: ignored files: apps/web/src/dist.txt" "$TEST_ROOT/workspace-builds.out" || fail 'apps/web/src/dist.txt was incorrectly allowlisted'
+grep -Fq "[dry-run] keep $WORKSPACE_DB_IMPORTS_DIST: ignored files: packages/db/imports/dist/x" "$TEST_ROOT/workspace-builds.out" || fail 'packages/db/imports/dist/x was incorrectly allowlisted'
+pass 'workspace package build outputs are allowlisted only at the third segment'
 
 RACE_WT="$WORKTREES/race-cherry"
 add_branch_worktree race/cherry "$RACE_WT"

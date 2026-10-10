@@ -71,8 +71,13 @@ ancestor of the selected base, deleting their ignored build output. The ignored
 build allowlist is `node_modules`, `.next`, `.turbo`, `dist`, `coverage`,
 `playwright-report`, and `test-results` when the name is exactly the first path
 segment or basename, plus basenames ending in `.tsbuildinfo` or exactly
-`.DS_Store`. For example, `imports/dist/report.csv` is not build output. Every
-other ignored or untracked path keeps the worktree and names the first one in
+`.DS_Store`. Workspace package output also counts when the first path segment
+is `apps` or `packages` and the third path segment is exactly one of those
+build names. For example, `apps/web/node_modules/.bin/next`,
+`packages/db/dist/index.js`, and `apps/web/.next/cache/x` are build output;
+`apps/web/src/dist.txt` and `packages/db/imports/dist/x` are not. The first
+segment or basename rule still applies, so `imports/dist/report.csv` is not
+build output. Every other ignored or untracked path keeps the worktree and names the first one in
 its reason. Worktrees with skip-worktree or assume-unchanged
 files, sparse checkout, or submodules are always kept.
 Any case-insensitive `.git` entry at least two levels below a worktree root
