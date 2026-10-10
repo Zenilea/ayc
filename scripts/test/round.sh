@@ -26,18 +26,20 @@ fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
 pass() { printf 'PASS %s\n' "$*"; }
 
 T="$TEST_ROOT/repo"
-WT_DIR="$TEST_ROOT/worktrees"
+WT_DIR="$TEST_ROOT/WT-UPPER"
 DEPLOY="$TEST_ROOT/deploy"
 HOME_FIXTURE="$TEST_ROOT/home"
+OWNER_HOME="$TEST_ROOT/owner-home"
 BIN="$TEST_ROOT/bin"
 PNPM_CALLS="$TEST_ROOT/pnpm.calls"
 NODE_CALLS="$TEST_ROOT/node.calls"
-mkdir -p "$T/scripts/test" "$WT_DIR" "$DEPLOY/apps/web/.next" "$HOME_FIXTURE/Projects/ayc-deploy/apps/web/.next" "$BIN" "$TEST_ROOT/data" "$TEST_ROOT/store" "$TEST_ROOT/deploy-override/apps/web/.next"
+mkdir -p "$T/scripts/test" "$WT_DIR" "$DEPLOY/apps/web/.next" "$HOME_FIXTURE/Projects/ayc-deploy/apps/web/.next" "$OWNER_HOME/Projects/ayc-deploy/apps/web/.next" "$BIN" "$TEST_ROOT/data" "$TEST_ROOT/store" "$TEST_ROOT/deploy-override/apps/web/.next"
 for script in lib.sh footprint.sh footprint-guard.sh wt-prune.sh round.sh; do cp "$ROOT/scripts/$script" "$T/scripts/$script"; done
 mkdir -p "$T/scripts/test"
 cp "$ROOT/scripts/test/round.sh" "$T/scripts/test/round.sh"
 printf 'deploy output\n' > "$DEPLOY/apps/web/.next/keep"
 printf 'default deploy output\n' > "$HOME_FIXTURE/Projects/ayc-deploy/apps/web/.next/keep"
+printf 'owner deploy output\n' > "$OWNER_HOME/Projects/ayc-deploy/apps/web/.next/keep"
 printf 'override deploy output\n' > "$TEST_ROOT/deploy-override/apps/web/.next/keep"
 cat > "$BIN/pnpm" <<'PNPM'
 #!/bin/sh
@@ -65,7 +67,7 @@ export AYC_DATA_DIR="$TEST_ROOT/data" AYC_PNPM_STORE="$TEST_ROOT/store" AYC_TEST
 export PATH="$BIN:$PATH" AYC_MAIN_DIR="$T" AYC_BUDGET_REAL_GB=8 AYC_BUDGET_FREE_GB=0 AYC_BUDGET_SHOWN_GB=20
 
 PROTECT_ROUND='2026-10-10-protect'
-protected_inventory() { find "$DEPLOY" "$HOME_FIXTURE/Projects/ayc-deploy" "$TEST_ROOT/deploy-override" -print | sort; }
+protected_inventory() { find "$DEPLOY" "$HOME_FIXTURE/Projects/ayc-deploy" "$OWNER_HOME/Projects/ayc-deploy" "$TEST_ROOT/deploy-override" -print | sort; }
 PROTECTED_BEFORE="$(protected_inventory)"
 CASE_DEPLOY="$(printf '%s' "$DEPLOY" | tr '[:lower:]' '[:upper:]')"
 for bad_wt in "$DEPLOY" "$CASE_DEPLOY" "$TEST_ROOT/deploy-override/worktrees"; do
@@ -92,6 +94,14 @@ set -e
 [ "$MISSING_DEPLOY_STATUS" -eq 1 ] && grep -Fq 'AYC_DEPLOY_DIR does not exist' "$TEST_ROOT/missing-deploy-refusal.out" || fail 'round.sh did not reject a missing deploy override'
 [ "$PROTECTED_BEFORE" = "$(protected_inventory)" ] || fail 'missing deploy override changed protected output'
 pass 'exact, case-variant, and override deploy roots refuse round actions without touching deploy outputs'
+set +e
+(cd "$T" && HOME="$TEST_ROOT/home-without-deploy" AYC_OWNER_HOME="$OWNER_HOME" AYC_WT_DIR="$OWNER_HOME/Projects/ayc-deploy/worktrees" env -u AYC_DEPLOY_DIR bash scripts/round.sh status "$PROTECT_ROUND") > "$TEST_ROOT/owner-deploy-refusal.out" 2>&1
+OWNER_DEPLOY_STATUS=$?
+set -e
+[ "$OWNER_DEPLOY_STATUS" -eq 1 ] || fail 'round.sh did not protect the owner-home deploy root when HOME differed'
+grep -Fq 'protected deploy directory' "$TEST_ROOT/owner-deploy-refusal.out" || fail 'owner-home deploy refusal was unclear'
+[ -f "$OWNER_HOME/Projects/ayc-deploy/apps/web/.next/keep" ] || fail 'owner-home deploy output was changed'
+pass 'round protects the owner-home deploy when HOME points elsewhere and no override is set'
 
 MERGED_ROUND='2026-10-10-merged'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-open.out"
@@ -182,7 +192,7 @@ for _ in $(seq 1 100); do [ -s "$T/.runs/$ROUND/$LIVE_NAME.pgid" ] && [ -d "$LIV
 WORKER_PGID="$(cat "$T/.runs/$ROUND/$LIVE_NAME.pgid")"
 (cd "$T" && bash scripts/round.sh status "$ROUND") > "$TEST_ROOT/live-status.out"
 grep -Fq "worker $LIVE_NAME still running (pgid $WORKER_PGID)" "$TEST_ROOT/live-status.out" || fail 'status did not report the live worker group'
-CASE_WT_DIR="$(printf '%s' "$WT_DIR" | tr '[:lower:]' '[:upper:]')"
+CASE_WT_DIR="$(printf '%s' "$WT_DIR" | tr '[:upper:]' '[:lower:]')"
 set +e
 (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/live-close.out" 2>&1
 LIVE_CLOSE_STATUS=$?
@@ -214,7 +224,11 @@ CONTENT_WT="$WT_DIR/$ROUND-content-one"
 grep -Fq -- '--import' "$CONTENT_CHECK_FILE" && grep -Fq 'tsx/dist/esm/index.mjs' "$CONTENT_CHECK_FILE" && grep -Fq -- '--root' "$CONTENT_CHECK_FILE" && grep -Fq "$CONTENT_WT" "$CONTENT_CHECK_FILE" || fail 'content check command lacks loader, root option, or worktree path'
 grep -Fq -- '--import' "$NODE_CALLS" && grep -Fq 'tsx/dist/esm/index.mjs' "$NODE_CALLS" && grep -Fq -- "--root $CONTENT_WT/packages/content" "$NODE_CALLS" || fail 'executed content check did not pass the loader and worktree root to node'
 [ ! -e "$PNPM_CALLS" ] || fail 'pnpm shim ran for content worker'
-[ -f "$T/.runs/$ROUND/content-one.pgid" ] || fail 'worker process group id was not recorded'
+[ ! -e "$T/.runs/$ROUND/content-one.pgid" ] || fail 'finalized worker kept its process group file'
+printf '1\n' > "$T/.runs/$ROUND/content-one.pgid"
+(cd "$T" && bash scripts/round.sh status "$ROUND") > "$TEST_ROOT/pgid-status.out"
+if grep -Fq 'worker content-one still running' "$TEST_ROOT/pgid-status.out"; then fail 'status treated a stale pgid file with a status file as live'; fi
+rm -f "$T/.runs/$ROUND/content-one.pgid"
 set +e
 (cd "$T" && bash scripts/round.sh worker "$ROUND" content-one --content -- true) > "$TEST_ROOT/reused-worker.out" 2>&1
 REUSED_STATUS=$?
@@ -384,6 +398,14 @@ grep -Fq 'worker status content-one:' "$TEST_ROOT/status.out" && grep -Fq 'exit_
 pass 'status lists branch-scoped round worktrees and worker status summaries'
 
 set +e
+(cd "$T" && AYC_BUDGET_REAL_GB=0.000001 bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/kept-and-blocked.out" 2>&1
+KEPT_BLOCKED_STATUS=$?
+set -e
+[ "$KEPT_BLOCKED_STATUS" -eq 4 ] || fail 'kept worktrees did not take priority over the budget exit code'
+grep -Fq 'BLOCK: real usage' "$TEST_ROOT/kept-and-blocked.out" || fail 'close omitted the budget block when worktrees remained'
+pass 'kept worktrees plus a guard block return 4 and print the block'
+
+set +e
 (cd "$T" && bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/close.out" 2>&1
 CLOSE_STATUS=$?
 set -e
@@ -417,9 +439,11 @@ IN_USE_WT="$WT_DIR/$ROUND-in-use"
 git -C "$T" worktree add -b "$ROUND/in-use" "$IN_USE_WT" main >/dev/null
 mkdir -p "$IN_USE_WT/apps/web/.next"
 printf keep > "$IN_USE_WT/apps/web/.next/keep"
-(cd "$IN_USE_WT" && exec sleep 60) &
+(cd "$CASE_WT_DIR/$ROUND-in-use" && exec sleep 60) &
 SLEEP_PID=$!
 sleep 0.3
+IN_USE_PHYSICAL="$(cd "$IN_USE_WT" >/dev/null 2>&1 && /bin/pwd -P)"
+if ! lsof -d cwd -Fn 2>/dev/null | grep -F "n$IN_USE_PHYSICAL" >/dev/null; then fail 'lsof did not report the on-disk case for round in-use worker'; fi
 set +e
 (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/in-use-close.out" 2>&1
 IN_USE_CLOSE_STATUS=$?
@@ -452,6 +476,20 @@ git -C "$COLLISION_WT" commit -m collision >/dev/null
 grep -Fq 'worktrees: none' "$TEST_ROOT/collision-status.out" || fail 'prefix-collision status listed the other round worktree'
 if grep -Fq "kept $COLLISION_WT:" "$TEST_ROOT/collision-close.out"; then fail 'prefix-collision close listed the other round as kept'; fi
 pass 'branch scoping leaves a longer-prefix round untouched and unlisted'
+
+OUTSIDE_ROUND='2026-10-10-outside-wt'
+OUTSIDE_ROUND_WT="$TEST_ROOT/outside-round-worktree"
+mkdir -p "$T/.runs/$OUTSIDE_ROUND"
+cp "$T/.runs/$COLLISION_ROUND/round.json" "$T/.runs/$OUTSIDE_ROUND/round.json"
+git -C "$T" worktree add -b "$OUTSIDE_ROUND/worker" "$OUTSIDE_ROUND_WT" main >/dev/null
+set +e
+(cd "$T" && bash scripts/round.sh close "$OUTSIDE_ROUND") > "$TEST_ROOT/outside-round-close.out" 2>&1
+OUTSIDE_ROUND_STATUS=$?
+set -e
+[ "$OUTSIDE_ROUND_STATUS" -eq 4 ] || fail 'close did not retain a round worktree outside AYC_WT_DIR'
+grep -Fq "kept $OUTSIDE_ROUND_WT: outside AYC_WT_DIR" "$TEST_ROOT/outside-round-close.out" || fail 'close did not report outside AYC_WT_DIR'
+[ -d "$OUTSIDE_ROUND_WT" ] || fail 'close removed a round worktree outside AYC_WT_DIR'
+pass 'close reports and preserves round worktrees outside AYC_WT_DIR'
 
 LINKED="$TEST_ROOT/linked-checkout"
 git -C "$T" worktree add --detach "$LINKED" main >/dev/null

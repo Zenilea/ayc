@@ -9,7 +9,7 @@ T="$(cd "$T" >/dev/null 2>&1 && pwd -P)"
 SLEEP_PID=''
 cleanup() { if [ -n "$SLEEP_PID" ]; then kill "$SLEEP_PID" >/dev/null 2>&1 || true; wait "$SLEEP_PID" 2>/dev/null || true; fi; rm -rf "$T"; }
 trap cleanup EXIT
-mkdir -p "$T/repo/scripts" "$T/wt" "$T/deploy/apps/web/.next" "$T/deploy/scripts" "$T/home/Projects/ayc-deploy/apps/web/.next" "$T/data/logs" "$T/store" "$T/outside/next-target" "$T/outside/web/apps/web/.next"
+mkdir -p "$T/repo/scripts" "$T/wt" "$T/deploy/apps/web/.next" "$T/deploy/scripts" "$T/home/Projects/ayc-deploy/apps/web/.next" "$T/owner-home/Projects/ayc-deploy/candidate/apps/web/.next" "$T/data/logs" "$T/store" "$T/outside/next-target" "$T/outside/web/apps/web/.next"
 cp "$ROOT/scripts/lib.sh" "$ROOT/scripts/footprint.sh" "$ROOT/scripts/wt-prune.sh" "$ROOT/scripts/footprint-guard.sh" "$T/repo/scripts/"
 cp "$ROOT/scripts/lib.sh" "$ROOT/scripts/footprint.sh" "$ROOT/scripts/wt-prune.sh" "$ROOT/scripts/footprint-guard.sh" "$T/deploy/scripts/"
 git -C "$T/repo" init -b main >/dev/null
@@ -32,6 +32,7 @@ cp -c "$T/wt/busy/apps/web/.next/busy.bin" "$T/cp-clone-check" || { printf 'SKIP
 dd if=/dev/urandom of="$T/repo/apps/web/.next/main.bin" bs=1048576 count=1 >/dev/null 2>&1
 dd if=/dev/urandom of="$T/deploy/apps/web/.next/deploy.bin" bs=1048576 count=1 >/dev/null 2>&1
 dd if=/dev/urandom of="$T/home/Projects/ayc-deploy/apps/web/.next/default-deploy.bin" bs=1048576 count=1 >/dev/null 2>&1
+printf 'owner deployment\n' > "$T/owner-home/Projects/ayc-deploy/candidate/apps/web/.next/owner.bin"
 dd if=/dev/urandom of="$T/outside/next-target/linked.bin" bs=1048576 count=1 >/dev/null 2>&1
 dd if=/dev/urandom of="$T/outside/web/apps/web/.next/linked.bin" bs=1048576 count=1 >/dev/null 2>&1
 printf 'source\n' > "$T/wt/idle/src/a.ts"
@@ -115,6 +116,18 @@ for path in ("/wt/deploy-shadow/apps/web/.next", "/wt/home-deploy-worktree/apps/
     assert items[prefix + path]["reason"] == "inside deploy directory"
 PY
 pass 'default deploy and explicit deploy override are both protected'
+
+env -u AYC_DEPLOY_DIR HOME="$T/home-without-deploy" AYC_OWNER_HOME="$T/owner-home" AYC_WT_DIR="$T/owner-home/Projects/ayc-deploy" /bin/bash "$T/repo/scripts/footprint-guard.sh" --dry-run --json > "$T/owner-deploy.json" || fail 'owner-home deploy protection failed when HOME differed'
+/usr/bin/python3 - "$T/owner-deploy.json" "$T" <<'PY' || fail 'owner-home deploy candidate was not explicitly protected'
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+prefix = sys.argv[2]
+items = {item["path"]: item for item in data["candidates"]}
+candidate = prefix + "/owner-home/Projects/ayc-deploy/candidate/apps/web/.next"
+assert items[candidate]["action"] == "keep" and items[candidate]["reason"] == "inside deploy directory"
+PY
+[ -f "$T/owner-home/Projects/ayc-deploy/candidate/apps/web/.next/owner.bin" ] || fail 'owner-home deploy output changed'
+pass 'owner-home deploy is protected when HOME points elsewhere and no override is set'
 
 /bin/bash "$T/deploy/scripts/footprint-guard.sh" --report-only --json > "$T/deploy-copy.json" || fail 'guard copy in deploy failed'
 /usr/bin/python3 - "$T/deploy-copy.json" "$T" <<'PY' || fail 'deploy-installed guard did not use the main checkout'

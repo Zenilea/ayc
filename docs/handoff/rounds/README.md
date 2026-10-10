@@ -29,8 +29,9 @@ Put new round handoffs, reviews and worker prompts here, named
 - Integration: the integration worktree is the main checkout itself. Merge
   worker branches there with `git merge --no-ff <round>/<name>`, run the
   needed checks there, then wait for CI. Push only with the owner's approval.
-- After: run `bash scripts/round.sh close <round>`; confirm the guard report is within
-  0.2 GB of the baseline recorded in `.runs/<round>/round.json`, compared with
-  the after measurement in `close.json`. Remember close also prunes other clean
-  worktrees already integrated into its base. Keep nothing needed later in
-  `/tmp` or `~/Projects/ayc-wt`.
+- After: run `bash scripts/round.sh close <round>`; confirm the guard report is
+  within 0.2 GB of the baseline in `.runs/<round>/round.json`, compared with
+  `close.json`. Close prunes only this round's clean worktrees under
+  `AYC_WT_DIR` whose commits are in the base, removing ignored build output.
+  It keeps worktrees with other ignored files and names the first path. Keep
+  nothing needed later in `/tmp` or `~/Projects/ayc-wt`.

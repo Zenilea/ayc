@@ -61,14 +61,16 @@ git merge --no-ff 2026-10-10-r18/content-review
 Run the checks needed for integration in the main checkout, then wait for CI.
 Push only with the owner's approval. The merge preserves worker commits so
 `wt-prune` can identify them. Rebases and cherry-picks are kept when their
-patches differ from the base and must be cleaned by hand. Close removes unused
-`.next` output, then runs `wt-prune` only for worktrees under `AYC_WT_DIR` whose
-branch starts with `<round>/`. It keeps a worktree containing an ignored path
-whose basename starts with `.env`, except `.env.example`. Close reports each
-remaining worktree and reason, then records a footprint report. Exit 4 means
-one or more round worktrees remain; otherwise exit 2 means the guard blocks on
-budget, and exit 0 means close completed within budget. Inspect any kept reason
-and resolve or clean those branches before retrying close. Use
+patches differ from the base and must be cleaned by hand. Close first removes
+unused `.next` from safe round worktrees. It then prunes only this round's clean
+worktrees under `AYC_WT_DIR` whose commits are in the selected base, deleting
+their ignored build output, including `node_modules`, `.next`, `dist`, and test
+reports. A worktree with other ignored files is kept with the first path in
+its reason, such as `ignored files: imports/user-upload.csv`. Close reports
+each remaining worktree and reason, then records a footprint report. Exit 4
+means one or more round worktrees remain; otherwise exit 2 means the guard
+blocks on budget, and exit 0 means close completed within budget. Inspect any
+kept reason and resolve or clean those branches before retrying close. Use
 `close --base <ref>` to select another integration base. A SIGKILL of
 `round.sh` skips worker cleanup; close catches the leftover `.next` when no
 process is using that worktree.

@@ -15,7 +15,13 @@ file_identity() {
 
 path_is_inside_identity() {
   [ "$#" -eq 2 ] || return 1
-  local probe="$1" target_id="$2" probe_id
+  local probe="$1" target_id="$2" probe_id parent
+  if [ -d "$probe" ]; then
+    probe="$(canonical_dir "$probe")" || return 1
+  elif [ -e "$probe" ] || [ -L "$probe" ]; then
+    parent="$(canonical_dir "$(dirname "$probe")")" || return 1
+    probe="$parent/$(basename "$probe")"
+  fi
   while :; do
     if [ -e "$probe" ] || [ -L "$probe" ]; then
       if probe_id="$(file_identity "$probe" 2>/dev/null)"; then
@@ -28,9 +34,31 @@ path_is_inside_identity() {
   return 1
 }
 
+protected_deploy_roots() {
+  local candidate owner_home username
+  candidate="$HOME/Projects/ayc-deploy"
+  [ ! -d "$candidate" ] || printf '%s\n' "$candidate"
+
+  if [ "${AYC_OWNER_HOME+x}" = x ]; then
+    owner_home="$AYC_OWNER_HOME"
+  else
+    username="$(id -un 2>/dev/null || true)"
+    owner_home=''
+    if [ -n "$username" ]; then
+      owner_home="$(dscl . -read "/Users/$username" NFSHomeDirectory 2>/dev/null | awk '$1 == "NFSHomeDirectory" {print $2}')" || owner_home=''
+    fi
+  fi
+  if [ -n "$owner_home" ]; then
+    candidate="$owner_home/Projects/ayc-deploy"
+    [ ! -d "$candidate" ] || printf '%s\n' "$candidate"
+  fi
+}
+
 cwd_in_use() {
   [ "$#" -ge 1 ] && [ "$#" -le 2 ] || return 0
-  local target="$1" lsof_output cwd_path cwd_real
+  local target="$1" lsof_output cwd_path cwd_real target_lower names lower_names
+  local i cwd_lower
+  local -a cwd_paths=() lower_paths=()
   if [ "$#" -eq 2 ]; then
     lsof_output="$2"
   else
@@ -43,17 +71,28 @@ cwd_in_use() {
       return 0
     fi
   fi
-  while IFS= read -r cwd_path; do
+  target="$(canonical_dir "$target" 2>/dev/null)" || return 0
+  names="$(printf '%s\n' "$lsof_output" | sed -n 's/^n//p' | sed 's#^[^/]#/#')"
+  lower_names="$(printf '%s\n' "$names" | tr '[:upper:]' '[:lower:]')"
+  target_lower="$(printf '%s' "$target" | tr '[:upper:]' '[:lower:]')"
+  while IFS= read -r cwd_path; do cwd_paths[${#cwd_paths[@]}]="$cwd_path"; done <<EOF
+$names
+EOF
+  while IFS= read -r cwd_path; do lower_paths[${#lower_paths[@]}]="$cwd_path"; done <<EOF
+$lower_names
+EOF
+  for i in "${!cwd_paths[@]}"; do
+    cwd_path="${cwd_paths[$i]}"
     case "$cwd_path" in /*) ;; *) cwd_path="/$cwd_path" ;; esac
+    cwd_lower="${lower_paths[$i]}"
+    case "$cwd_lower/" in "$target_lower/"*) ;; *) continue ;; esac
     if [ -d "$cwd_path" ]; then
       cwd_real="$(canonical_dir "$cwd_path")" || return 0
     else
       cwd_real="$cwd_path"
     fi
     case "$cwd_real/" in "$target/"*) return 0 ;; esac
-  done <<EOF
-$(printf '%s\n' "$lsof_output" | sed -n 's/^n//p')
-EOF
+  done
   return 1
 }
 

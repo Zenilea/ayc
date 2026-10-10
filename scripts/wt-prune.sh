@@ -106,6 +106,84 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$TMP_ROOT/worktrees"
 finish_entry
 
+path_under_scope() {
+  local candidate="$1" resolved suffix='' parent
+  if [ -d "$candidate" ]; then
+    resolved="$(canonical_dir "$candidate")" || return 1
+  else
+    resolved="$candidate"
+    while [ ! -d "$resolved" ]; do
+      [ "$resolved" != / ] || return 1
+      suffix="/$(basename "$resolved")$suffix"
+      parent="$(dirname "$resolved")"
+      [ "$parent" != "$resolved" ] || return 1
+      resolved="$parent"
+    done
+    resolved="$(canonical_dir "$resolved")$suffix"
+  fi
+  case "$resolved/" in "$UNDER_DIR/"*) return 0 ;; esac
+  return 1
+}
+
+inspect_ignored_paths() {
+  local worktree="$1" report
+  git -C "$worktree" status --porcelain --ignored -z > "$TMP_ROOT/ignored-status" || die "could not inspect ignored paths: $worktree"
+  find "$worktree" \( -name node_modules -o -name .git \) -prune -o \
+    -name '.env*' ! -name '.env.example' -print0 > "$TMP_ROOT/env-paths" || die "could not find environment files: $worktree"
+  report="$(/usr/bin/python3 - "$TMP_ROOT/ignored-status" "$TMP_ROOT/env-paths" "$worktree" <<'PY'
+import os, sys
+build_names = {b"node_modules", b".next", b".turbo", b"dist", b"coverage",
+               b"playwright-report", b"test-results", b".runs"}
+def is_build(path):
+    parts = [part for part in path.rstrip(b"/").split(b"/") if part]
+    if not parts: return False
+    base = parts[-1]
+    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base.endswith(b".log") or base == b".DS_Store"
+def display(path):
+    return os.fsdecode(path).replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
+with open(sys.argv[1], "rb") as stream: records = stream.read().split(b"\0")
+root = os.fsencode(sys.argv[3])
+ignored = [record[3:] for record in records if record.startswith(b"!! ")]
+build_count = 0
+unsafe = []
+def inspect(path):
+    global build_count
+    if is_build(path):
+        build_count += 1
+        return
+    disk_path = os.path.join(root, path.rstrip(b"/"))
+    if not path.endswith(b"/") or not os.path.isdir(disk_path):
+        unsafe.append(path)
+        return
+    found = False
+    for parent, dirs, files in os.walk(disk_path):
+        dirs.sort(); files.sort()
+        for name in list(dirs):
+            relative = os.path.relpath(os.path.join(parent, name), root)
+            if is_build(relative):
+                build_count += 1
+                dirs.remove(name)
+                found = True
+        for name in files:
+            relative = os.path.relpath(os.path.join(parent, name), root)
+            if is_build(relative): build_count += 1
+            else: unsafe.append(relative)
+            found = True
+    if not found: unsafe.append(path)
+for path in ignored: inspect(path)
+with open(sys.argv[2], "rb") as stream: env_paths = [path for path in stream.read().split(b"\0") if path]
+if env_paths:
+    for path in env_paths:
+        if path.startswith(root + os.sep.encode()): path = path[len(root) + 1:]
+        unsafe.append(path)
+first = display(unsafe[0]) if unsafe else ""
+print(f"{build_count}\t{first}")
+PY
+)" || die "could not classify ignored paths: $worktree"
+  IGNORED_BUILD_COUNT="${report%%$'\t'*}"
+  IGNORED_FIRST_UNSAFE="${report#*$'\t'}"
+}
+
 REMOVED=0
 KEPT=0
 STALE=0
@@ -120,7 +198,11 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     continue
   fi
   if [ ! -d "$path" ]; then
-    if [ -z "$UNDER_DIR" ] && { [ -z "$BRANCH_PREFIX" ] || [[ "$branch" == "$BRANCH_PREFIX"* ]]; }; then
+    if [ -n "$BRANCH_PREFIX" ] && [[ "$branch" != "$BRANCH_PREFIX"* ]]; then continue; fi
+    if [ -z "$UNDER_DIR" ]; then
+      printf '%sprune %s: directory missing\n' "$prefix" "$path"
+      STALE=$((STALE + 1))
+    elif path_under_scope "$path"; then
       printf '%sprune %s: directory missing\n' "$prefix" "$path"
       STALE=$((STALE + 1))
     fi
@@ -128,7 +210,7 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   fi
   physical_path="$(canonical_dir "$path")" || die "could not resolve worktree path: $path"
   if [ -n "$UNDER_DIR" ]; then
-    case "$physical_path/" in "$UNDER_DIR/"*) ;; *) continue ;; esac
+    path_under_scope "$physical_path" || continue
   fi
   if [ -n "$BRANCH_PREFIX" ]; then
     case "$branch" in "$BRANCH_PREFIX"*) ;; *) continue ;; esac
@@ -147,17 +229,10 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   if [ "$physical_path" = "$ROOT" ]; then
     continue
   fi
-  IGNORE_COUNTS="$(git -C "$path" status --porcelain --ignored -z | /usr/bin/python3 -c 'import os,sys; records=sys.stdin.buffer.read().split(b"\0"); secrets=other=0
-for record in records:
-    if not record.startswith(b"!! "): continue
-    base=os.path.basename(record[3:].rstrip(b"/"))
-    if base.startswith(b".env") and base != b".env.example": secrets += 1
-    else: other += 1
-print(f"{secrets}\t{other}")')" || die "could not inspect ignored paths: $path"
-  SECRET_COUNT="${IGNORE_COUNTS%%$'\t'*}"
-  OTHER_IGNORED_COUNT="${IGNORE_COUNTS#*$'\t'}"
-  if [ "$SECRET_COUNT" -gt 0 ]; then
-    printf '%skeep %s: ignored secrets\n' "$prefix" "$path"
+  inspect_ignored_paths "$path"
+  OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
+  if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
+    printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
     KEPT=$((KEPT + 1))
     continue
   fi

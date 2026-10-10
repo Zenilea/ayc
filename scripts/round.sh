@@ -72,8 +72,12 @@ add_protected_deploy() {
   DEPLOY_DIRS[${#DEPLOY_DIRS[@]}]="$resolved"
   DEPLOY_IDS[${#DEPLOY_IDS[@]}]="$identity"
 }
-DEFAULT_DEPLOY_DIR="$HOME/Projects/ayc-deploy"
-if [ -d "$DEFAULT_DEPLOY_DIR" ]; then add_protected_deploy "$DEFAULT_DEPLOY_DIR"; fi
+PROTECTED_DEPLOYS="$(protected_deploy_roots)" || die 'could not list protected deploy directories'
+while IFS= read -r deploy_path; do
+  [ -n "$deploy_path" ] && add_protected_deploy "$deploy_path"
+done <<EOF
+$PROTECTED_DEPLOYS
+EOF
 if [ "${AYC_DEPLOY_DIR+x}" = x ]; then
   [ -d "$AYC_DEPLOY_DIR" ] || die "AYC_DEPLOY_DIR does not exist: $AYC_DEPLOY_DIR"
   add_protected_deploy "$AYC_DEPLOY_DIR"
@@ -211,6 +215,135 @@ worker_pgid_for_pid() {
   printf '%s\n' "$1"
 }
 
+worktree_is_under_wt_dir() {
+  local path="$1" resolved
+  resolved="$(canonical_future_dir "$path")" || return 1
+  case "$resolved/" in "$WT_DIR/"*) return 0 ;; esac
+  return 1
+}
+
+clean_round_next() {
+  local branch worktree name expected pgid_file pgid_value
+  LIVE_BRANCHES=()
+  LIVE_NAMES=()
+  LIVE_PGIDS=()
+  while IFS=$'\t' read -r branch worktree; do
+    [ -n "$worktree" ] || continue
+    assert_not_deploy "$worktree" 'round worktree to clean'
+    if ! worktree_is_under_wt_dir "$worktree"; then
+      continue
+    fi
+    [ -d "$worktree" ] || continue
+    name="${branch#refs/heads/$ROUND/}"
+    valid_name "$name" || continue
+    expected="$WT_DIR/$ROUND-$name"
+    [ "$worktree" = "$expected" ] || { printf 'kept %s: unexpected path\n' "$worktree"; continue; }
+    pgid_file="$RUN_DIR/$name.pgid"
+    if [ -f "$pgid_file" ] && [ ! -f "$RUN_DIR/$name.status" ]; then
+      pgid_value="$(cat "$pgid_file")"
+      if worker_group_live "$pgid_value"; then
+        printf 'worker %s still running (pgid %s)\n' "$name" "$pgid_value"
+        LIVE_BRANCHES[${#LIVE_BRANCHES[@]}]="$ROUND/$name"
+        LIVE_NAMES[${#LIVE_NAMES[@]}]="$name"
+        LIVE_PGIDS[${#LIVE_PGIDS[@]}]="$pgid_value"
+        continue
+      fi
+    fi
+    if ! cwd_in_use "$(canonical_dir "$worktree")"; then
+      cleanup_next_if_safe "$worktree" "$name"
+    fi
+  done <<EOF
+$ROUND_WORKTREE_LIST
+EOF
+}
+
+prune_round() {
+  local live_branch
+  TMP_PRUNE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-prune.XXXXXX")" || die 'could not create prune report file'
+  TMP_GUARD="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard.XXXXXX")" || die 'could not create guard report file'
+  trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD"' EXIT
+  PRUNE_ARGS=(--base "$BASE" --under "$WT_DIR" --branch-prefix "$ROUND/")
+  if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
+    for live_branch in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$live_branch"); done
+  fi
+  if ! bash "$SCRIPT_DIR/wt-prune.sh" "${PRUNE_ARGS[@]}" > "$TMP_PRUNE" 2>&1; then
+    cat "$TMP_PRUNE"
+    die 'wt-prune failed during close'
+  fi
+  cat "$TMP_PRUNE"
+  ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees after prune'
+  set +e
+  bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD" 2>&1
+  GUARD_STATUS=$?
+  set -e
+  [ "$GUARD_STATUS" -eq 0 ] || [ "$GUARD_STATUS" -eq 2 ] || die "footprint guard failed during close (exit $GUARD_STATUS)"
+  cat "$TMP_GUARD"
+}
+
+report_kept() {
+  local branch worktree reason prune_line live_index
+  KEPT_PATHS=()
+  KEPT_REASONS=()
+  while IFS=$'\t' read -r branch worktree; do
+    [ -n "$worktree" ] || continue
+    reason='reason unavailable'
+    if ! worktree_is_under_wt_dir "$worktree"; then
+      reason='outside AYC_WT_DIR'
+    else
+      while IFS= read -r prune_line; do
+        case "$prune_line" in
+          "keep $worktree: "*) reason="${prune_line#keep $worktree: }" ;;
+          "prune $worktree: "*) reason="${prune_line#prune $worktree: }" ;;
+        esac
+      done < "$TMP_PRUNE"
+    fi
+    if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
+      for live_index in "${!LIVE_BRANCHES[@]}"; do
+        if [ "${LIVE_BRANCHES[$live_index]}" = "${branch#refs/heads/}" ]; then
+          reason="worker still running (pgid ${LIVE_PGIDS[$live_index]})"
+        fi
+      done
+    fi
+    KEPT_PATHS[${#KEPT_PATHS[@]}]="$worktree"
+    KEPT_REASONS[${#KEPT_REASONS[@]}]="$reason"
+    printf 'kept %s: %s\n' "$worktree" "$reason"
+  done <<EOF
+$ROUND_WORKTREE_LIST
+EOF
+}
+
+write_close_json() {
+  local kept_count="$1" timestamp_value="$2" index
+  local args=("$kept_count")
+  for ((index = 0; index < kept_count; index++)); do args+=("${KEPT_PATHS[$index]}"); done
+  args+=(--)
+  for ((index = 0; index < kept_count; index++)); do args+=("${KEPT_REASONS[$index]}"); done
+  /usr/bin/python3 - "$TMP_GUARD" "$RUN_DIR/close.json" "$timestamp_value" "${args[@]}" <<'PY'
+import json, sys
+try:
+    report_path, output_path, timestamp, count = sys.argv[1:5]
+    count = int(count)
+    paths = sys.argv[5:5 + count]
+    separator = 5 + count
+    if sys.argv[separator] != "--": raise ValueError("invalid kept-worktree arguments")
+    reasons = sys.argv[separator + 1:]
+    with open(report_path, encoding="utf-8") as source: report = json.load(source)
+    blocks = report["budget"]["blocks"]
+    if not isinstance(blocks, list): raise ValueError("blocks is not a list")
+    after = report["after"]
+    kept = [{"path": path, "reason": reason} for path, reason in zip(paths, reasons)]
+    with open(output_path, "w", encoding="utf-8") as target:
+        json.dump({"time": timestamp, "kept_worktrees": kept,
+                   "measurement": {"real_bytes": after["total_real_bytes"],
+                                   "shown_bytes": after["total_shown_bytes"],
+                                   "free_bytes": after["disk"]["free_bytes"]}}, target, indent=2)
+        target.write("\n")
+    for block in blocks: print(block)
+except Exception:
+    raise SystemExit(1)
+PY
+}
+
 case "$ACTION" in
   open)
     [ "$#" -eq 2 ] || { usage >&2; exit 1; }
@@ -306,6 +439,7 @@ PY
       fi
       END_TIME="$(timestamp)"
       printf 'exit_status=%s\nstart=%s\nend=%s\nworktree=%s\n' "$WORKER_EXIT" "$START_TIME" "$END_TIME" "$WORKTREE" > "$STATUS_FILE"
+      rm -f "$PGID_FILE"
       printf 'worker %s exit %s, output %s\n' "$NAME" "$WORKER_EXIT" "$OUTPUT"
     }
     on_signal() {
@@ -371,126 +505,12 @@ PY
     if [ "$#" -gt 2 ]; then [ "$3" = --base ] && [ "$#" -eq 4 ] || { usage >&2; exit 1; }; BASE="$4"; fi
     [ -f "$RUN_DIR/round.json" ] || die 'round was never opened'
     ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees'
-    while IFS=$'\t' read -r BRANCH WORKTREE; do
-      [ -n "$WORKTREE" ] || continue
-      assert_not_deploy "$WORKTREE" 'round worktree to clean'
-    done <<EOF
-$ROUND_WORKTREE_LIST
-EOF
-    LIVE_BRANCHES=()
-    LIVE_NAMES=()
-    LIVE_PGIDS=()
-    while IFS=$'\t' read -r BRANCH WORKTREE; do
-      [ -n "$WORKTREE" ] || continue
-      [ -d "$WORKTREE" ] || continue
-      NAME="${BRANCH#refs/heads/$ROUND/}"
-      valid_name "$NAME" || continue
-      EXPECTED_WORKTREE="$WT_DIR/$ROUND-$NAME"
-      if [ "$WORKTREE" != "$EXPECTED_WORKTREE" ]; then
-        printf 'kept %s/apps/web/.next: unexpected path\n' "$WORKTREE"
-        continue
-      fi
-      PGID_FILE="$RUN_DIR/$NAME.pgid"
-      if [ -f "$PGID_FILE" ]; then
-        PGID_VALUE="$(cat "$PGID_FILE")"
-        if worker_group_live "$PGID_VALUE"; then
-          printf 'worker %s still running (pgid %s)\n' "$NAME" "$PGID_VALUE"
-          LIVE_BRANCHES[${#LIVE_BRANCHES[@]}]="$ROUND/$NAME"
-          LIVE_NAMES[${#LIVE_NAMES[@]}]="$NAME"
-          LIVE_PGIDS[${#LIVE_PGIDS[@]}]="$PGID_VALUE"
-          continue
-        fi
-      fi
-      if ! cwd_in_use "$(canonical_dir "$WORKTREE")"; then
-        cleanup_next_if_safe "$WORKTREE" "$NAME"
-      fi
-    done <<EOF
-$ROUND_WORKTREE_LIST
-EOF
-    TMP_PRUNE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-prune.XXXXXX")" || die 'could not create prune report file'
-    TMP_GUARD="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard.XXXXXX")" || die 'could not create guard report file'
-    TMP_BLOCKS="$(mktemp "${TMPDIR:-/tmp}/ayc-round-blocks.XXXXXX")" || die 'could not create guard block file'
-    trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD" "$TMP_BLOCKS"' EXIT
-    PRUNE_ARGS=(--base "$BASE" --under "$WT_DIR" --branch-prefix "$ROUND/")
-    if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
-      for LIVE_BRANCH in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$LIVE_BRANCH"); done
-    fi
-    bash "$SCRIPT_DIR/wt-prune.sh" "${PRUNE_ARGS[@]}" > "$TMP_PRUNE"
-    cat "$TMP_PRUNE"
-    ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees after prune'
-    set +e
-    bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD"
-    GUARD_STATUS=$?
-    set -e
-    [ "$GUARD_STATUS" -eq 0 ] || [ "$GUARD_STATUS" -eq 2 ] || die "footprint guard failed during close (exit $GUARD_STATUS)"
-    cat "$TMP_GUARD"
-    if ! /usr/bin/python3 - "$TMP_GUARD" > "$TMP_BLOCKS" <<'PY'
-import json, sys
-try:
-    with open(sys.argv[1], encoding="utf-8") as stream: report = json.load(stream)
-    blocks = report["budget"]["blocks"]
-    if not isinstance(blocks, list): raise ValueError("blocks is not a list")
-except Exception:
-    raise SystemExit(1)
-for block in blocks: print(block)
-PY
-    then
-      die 'footprint guard returned an invalid JSON report during close'
-    fi
-    cat "$TMP_BLOCKS"
-    KEPT_PATHS=()
-    KEPT_REASONS=()
-    while IFS=$'\t' read -r BRANCH WORKTREE; do
-      [ -n "$WORKTREE" ] || continue
-      REASON='reason unavailable'
-      while IFS= read -r PRUNE_LINE; do
-        case "$PRUNE_LINE" in "keep $WORKTREE: "*) REASON="${PRUNE_LINE#keep $WORKTREE: }" ;; esac
-      done < "$TMP_PRUNE"
-      if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
-        for LIVE_INDEX in "${!LIVE_BRANCHES[@]}"; do
-          if [ "${LIVE_BRANCHES[$LIVE_INDEX]}" = "${BRANCH#refs/heads/}" ]; then
-            REASON="worker still running (pgid ${LIVE_PGIDS[$LIVE_INDEX]})"
-          fi
-        done
-      fi
-      KEPT_PATHS[${#KEPT_PATHS[@]}]="$WORKTREE"
-      KEPT_REASONS[${#KEPT_REASONS[@]}]="$REASON"
-      printf 'kept %s: %s\n' "$WORKTREE" "$REASON"
-    done <<EOF
-$ROUND_WORKTREE_LIST
-EOF
+    clean_round_next
+    prune_round
+    report_kept
     NOW="$(timestamp)"
     KEPT_COUNT="${#KEPT_PATHS[@]}"
-    CLOSE_ARGS=("$KEPT_COUNT")
-    if [ "$KEPT_COUNT" -gt 0 ]; then
-      for ((INDEX = 0; INDEX < KEPT_COUNT; INDEX++)); do CLOSE_ARGS+=("${KEPT_PATHS[$INDEX]}"); done
-    fi
-    CLOSE_ARGS+=(--)
-    if [ "$KEPT_COUNT" -gt 0 ]; then
-      for ((INDEX = 0; INDEX < KEPT_COUNT; INDEX++)); do CLOSE_ARGS+=("${KEPT_REASONS[$INDEX]}"); done
-    fi
-    if ! /usr/bin/python3 - "$TMP_GUARD" "$RUN_DIR/close.json" "$NOW" "${CLOSE_ARGS[@]}" <<'PY'
-import json, sys
-try:
-    report_path, output_path, timestamp, count = sys.argv[1:5]
-    count = int(count)
-    paths = sys.argv[5:5 + count]
-    separator = 5 + count
-    if sys.argv[separator] != "--": raise ValueError("invalid kept-worktree arguments")
-    reasons = sys.argv[separator + 1:]
-    with open(report_path, encoding="utf-8") as source: report = json.load(source)
-    after = report["after"]
-    kept = [{"path": path, "reason": reason} for path, reason in zip(paths, reasons)]
-    with open(output_path, "w", encoding="utf-8") as target:
-        json.dump({"time": timestamp, "kept_worktrees": kept,
-                   "measurement": {"real_bytes": after["total_real_bytes"],
-                                   "shown_bytes": after["total_shown_bytes"],
-                                   "free_bytes": after["disk"]["free_bytes"]}}, target, indent=2)
-        target.write("\n")
-except Exception:
-    raise SystemExit(1)
-PY
-    then
+    if ! write_close_json "$KEPT_COUNT" "$NOW"; then
       die 'could not record close report from footprint guard measurement'
     fi
     printf 'round %s closed, kept %s\n' "$ROUND" "$KEPT_COUNT"
@@ -528,6 +548,7 @@ EOF
     shopt -u nullglob
     if [ "${#PGID_FILES[@]}" -gt 0 ]; then
       for PGID_FILE in "${PGID_FILES[@]}"; do
+        [ ! -f "${PGID_FILE%.pgid}.status" ] || continue
         PGID_VALUE="$(cat "$PGID_FILE")"
         if worker_group_live "$PGID_VALUE"; then
           printf 'worker %s still running (pgid %s)\n' "$(basename "$PGID_FILE" .pgid)" "$PGID_VALUE"

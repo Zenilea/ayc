@@ -78,8 +78,12 @@ add_deploy_root() {
   DEPLOY_DIRS[${#DEPLOY_DIRS[@]}]="$resolved"
   DEPLOY_IDS[${#DEPLOY_IDS[@]}]="$identity"
 }
-DEFAULT_DEPLOY_DIR="$HOME/Projects/ayc-deploy"
-add_deploy_root "$DEFAULT_DEPLOY_DIR"
+PROTECTED_DEPLOYS="$(protected_deploy_roots)" || die 'could not list protected deploy directories'
+while IFS= read -r deploy_path; do
+  [ -n "$deploy_path" ] && add_deploy_root "$deploy_path"
+done <<EOF
+$PROTECTED_DEPLOYS
+EOF
 if [ "${AYC_DEPLOY_DIR+x}" = x ]; then
   [ -d "$AYC_DEPLOY_DIR" ] || die "AYC_DEPLOY_DIR does not exist: $AYC_DEPLOY_DIR"
   add_deploy_root "$AYC_DEPLOY_DIR"
@@ -101,7 +105,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-AYC_DEPLOY_DIR="${AYC_DEPLOY_DIR:-$DEFAULT_DEPLOY_DIR}"
+AYC_DEPLOY_DIR="${AYC_DEPLOY_DIR:-$HOME/Projects/ayc-deploy}"
 export AYC_DEPLOY_DIR
 WT_DIR="${AYC_WT_DIR:-$HOME/Projects/ayc-wt}"
 WT_DIR_INPUT="$WT_DIR"
