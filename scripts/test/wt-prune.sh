@@ -20,6 +20,7 @@ chmod +x "$FIXTURE/scripts/wt-prune.sh"
 git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
+git -C "$FIXTURE" config status.showUntrackedFiles no
 printf 'node_modules/\n.next/\n.env*\nimports/\n*.log\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
@@ -138,7 +139,7 @@ grep -Fq '[dry-run] remove '"$MERGED"' (branch merged-branch, 0 ignored paths)' 
 grep -Fq '[dry-run] remove '"$CHERRY"' (branch cherry-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify the cherry-picked branch worktree'
 grep -Fq '[dry-run] keep '"$AHEAD"': 1 commits not in main' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the unmerged commit'
 grep -Fq '[dry-run] keep '"$TRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the tracked modification'
-grep -Fq '[dry-run] keep '"$UNTRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the untracked file'
+grep -Fq '[dry-run] keep '"$UNTRACKED"': uncommitted changes: untracked.txt' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep and name the untracked file despite status.showUntrackedFiles=no'
 grep -Fq '[dry-run] remove '"$IGNORED"' (branch ignored-branch, 2 ignored paths)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'build-output ignored paths were not counted correctly'; }
 grep -Fq '[dry-run] remove '"$DETACHED"' (detached, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify detached worktree'
 grep -Fq '[dry-run] remove '"$SPACED"' (branch spaced-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not preserve a spaced path'
@@ -155,7 +156,7 @@ pass 'dry run reports decisions and leaves worktrees and branches unchanged'
 
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant prune failed'
 grep -Fq '[dry-run] keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-in-use.out" || fail 'case-variant lsof path was not recognized without --under'
-grep -Fq "keep $CASE_WORKTREES/in-use: in use" "$TEST_ROOT/case-in-use.out" || fail 'in-use assertion did not use the path Git recorded'
+git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $CASE_WORKTREES/in-use" || fail 'Git did not record the case-variant worktree path'
 pass 'case-variant Git path and lsof path still detect in-use worktrees without --under'
 
 cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
@@ -274,15 +275,12 @@ source = source.replace('CURRENT_STATUS="$(git -C "$path" status --porcelain)" |
 source = source.replace('CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"', 'CURRENT_CHERRY=""', 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
-set +e
 AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-mutant-count" AYC_RACE_WORKTREE="$RACE_MUTANT_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/mutant' > "$TEST_ROOT/race-prune-mutant.out" 2>&1
-RACE_MUTANT_STATUS=$?
-set -e
 mv "$TEST_ROOT/race-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
-[ "$RACE_MUTANT_STATUS" -eq 1 ] || fail 'pre-delete HEAD/status/cherry mutant did not fail its branch-ref check'
-[ ! -d "$RACE_MUTANT_WT" ] || fail 'race mutant did not trigger the expected unsafe deletion'
+[ ! -d "$RACE_MUTANT_WT" ] || fail 'race mutant did not trigger the expected worktree removal'
+grep -Fq "remove $RACE_MUTANT_WT (branch race/mutant kept: moved)" "$TEST_ROOT/race-prune-mutant.out" || fail 'CAS failure did not report that the moved branch was kept'
 git -C "$FIXTURE" show-ref --verify --quiet refs/heads/race/mutant || fail 'race mutant removed the moved branch ref'
-pass 'race test catches a mutant that omits the pre-delete commit/status/cherry recheck'
+pass 'CAS branch movement after removal is reported and does not abort pruning'
 
 DEPLOY_ROOT="$TEST_ROOT/deploy-root"
 mkdir -p "$DEPLOY_ROOT"
@@ -355,8 +353,92 @@ pass 'locked worktree with a missing directory is kept and excluded from prune c
 SCOPED_STALE="$WORKTREES/scope-stale"
 add_branch_worktree scope/inside-stale "$SCOPED_STALE"
 rm -rf "$SCOPED_STALE"
+COMMON_DIR="$(git -C "$FIXTURE" rev-parse --git-common-dir)"
+case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$FIXTURE/$COMMON_DIR" ;; esac
+COMMON_DIR="$(cd -P "$COMMON_DIR" && /bin/pwd -P)"
+/usr/bin/python3 - "$COMMON_DIR/worktrees" "$SCOPED_STALE/.git" <<'PY'
+import os, sys
+root, expected = sys.argv[1:]
+for name in os.listdir(root):
+    admin = os.path.join(root, name)
+    marker = os.path.join(admin, "gitdir")
+    if not os.path.isfile(marker):
+        continue
+    with open(marker, encoding="utf-8") as stream:
+        value = stream.read().strip()
+    if os.path.normpath(value if os.path.isabs(value) else os.path.join(admin, value)) == os.path.normpath(expected):
+        with open(marker, "w", encoding="utf-8") as stream:
+            stream.write(os.path.relpath(expected, admin) + "\n")
+        break
+else:
+    raise SystemExit("could not find scoped stale admin record")
+PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix 'scope/' > "$TEST_ROOT/scoped-stale.out" 2>&1 || fail 'scoped stale prune failed'
 grep -Fq "prune $SCOPED_STALE: directory missing" "$TEST_ROOT/scoped-stale.out" || fail 'scoped stale worktree was not reported as pruned'
 if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $SCOPED_STALE"; then fail 'scoped stale worktree metadata remains'; fi
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed an out-of-scope stale registration'
 pass 'scoped prune removes only the in-scope stale admin record'
+
+if git worktree add -h 2>&1 | grep -q -- '--relative-paths'; then
+  RELATIVE_STALE="$WORKTREES/relative-stale"
+  git -C "$FIXTURE" worktree add --relative-paths -b scope/relative-stale "$RELATIVE_STALE" main >/dev/null 2>&1 || fail 'git advertises --relative-paths but cannot create the worktree'
+  rm -rf "$RELATIVE_STALE"
+  /bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix 'scope/relative-stale' > "$TEST_ROOT/relative-stale.out" 2>&1 || fail 'native relative-path stale prune failed'
+  grep -Fq "prune $RELATIVE_STALE: directory missing" "$TEST_ROOT/relative-stale.out" || fail 'native relative gitdir record was not pruned'
+  pass 'native relative gitdir records are resolved and pruned'
+else
+  printf 'NOTE git worktree add --relative-paths unavailable; hand-written relative gitdir fixture passed\n'
+fi
+
+NOTES="$WORKTREES/notes-untracked"
+add_branch_worktree notes/untracked "$NOTES"
+printf 'merged baseline\n' > "$NOTES/notes-base.txt"
+git -C "$NOTES" add notes-base.txt
+git -C "$NOTES" commit -m 'notes baseline' >/dev/null
+git -C "$FIXTURE" merge --no-ff notes/untracked -m 'merge notes baseline' >/dev/null
+printf 'untracked evidence\n' > "$NOTES/notes.txt"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix notes/untracked > "$TEST_ROOT/notes-untracked.out" 2>&1 || fail 'untracked-notes dry run failed'
+grep -Fq "keep $NOTES: uncommitted changes: notes.txt" "$TEST_ROOT/notes-untracked.out" || fail 'merged worktree with untracked notes was not retained by name'
+pass 'merged clean worktree with untracked notes is kept despite status.showUntrackedFiles=no'
+
+NOTES_MUTANT="$WORKTREES/notes-mutant"
+add_branch_worktree notes/mutant "$NOTES_MUTANT"
+printf 'mutant baseline\n' > "$NOTES_MUTANT/notes-base.txt"
+git -C "$NOTES_MUTANT" add notes-base.txt
+git -C "$NOTES_MUTANT" commit -m 'mutant notes baseline' >/dev/null
+git -C "$FIXTURE" merge --no-ff notes/mutant -m 'merge mutant notes baseline' >/dev/null
+printf 'hidden untracked evidence\n' > "$NOTES_MUTANT/notes.txt"
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/untracked-flag.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read().replace(" --untracked-files=all", "")
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix notes/mutant > "$TEST_ROOT/untracked-flag-mutant.out" 2>&1 || fail 'untracked flag mutant run failed'
+mv "$TEST_ROOT/untracked-flag.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+grep -Fq "[dry-run] remove $NOTES_MUTANT" "$TEST_ROOT/untracked-flag-mutant.out" || fail 'item-1 test did not detect removal of --untracked-files=all'
+pass 'untracked-notes test fails under a mutant that removes --untracked-files=all'
+
+SKIP="$WORKTREES/skip-worktree"
+add_branch_worktree index/skip "$SKIP"
+printf 'index baseline\n' > "$SKIP/index-base.txt"
+git -C "$SKIP" add index-base.txt
+git -C "$SKIP" commit -m 'index baseline' >/dev/null
+git -C "$FIXTURE" merge --no-ff index/skip -m 'merge index baseline' >/dev/null
+git -C "$SKIP" update-index --skip-worktree tracked.txt
+printf 'edited beneath skip-worktree\n' > "$SKIP/tracked.txt"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix index/skip > "$TEST_ROOT/skip-worktree.out" 2>&1 || fail 'skip-worktree dry run failed'
+grep -Fq "keep $SKIP: skip-worktree or assume-unchanged files" "$TEST_ROOT/skip-worktree.out" || fail 'skip-worktree file was not retained'
+pass 'skip-worktree and assume-unchanged index flags prevent clean classification'
+
+git -C "$FIXTURE" checkout -b r/x main >/dev/null
+SAME_BRANCH="$WORKTREES/same-branch"
+git -C "$FIXTURE" worktree add -f "$SAME_BRANCH" r/x >/dev/null 2>&1 || fail 'could not create duplicate checkout of main branch'
+MAIN_R_X_BEFORE="$(git -C "$FIXTURE" rev-parse HEAD)"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix r/ > "$TEST_ROOT/same-branch.out" 2>&1 || fail 'same-branch prune failed'
+[ ! -e "$SAME_BRANCH" ] || fail 'duplicate checkout was not removed'
+[ "$(git -C "$FIXTURE" rev-parse HEAD)" = "$MAIN_R_X_BEFORE" ] || fail 'main worktree moved while pruning duplicate branch checkout'
+git -C "$FIXTURE" show-ref --verify --quiet refs/heads/r/x || fail 'branch checked out in main was deleted'
+git -C "$FIXTURE" checkout main >/dev/null
+pass 'branch checked out in the main worktree is retained when another checkout is pruned'

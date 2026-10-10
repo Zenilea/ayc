@@ -122,19 +122,14 @@ CURRENT_DIR="$(canonical_dir "$PWD")" || die 'could not resolve current director
 ENTRY_PATH=''
 ENTRY_BRANCH=''
 ENTRY_LOCKED=0
-FIRST_ENTRY=1
 WORKTREE_PATHS=()
 WORKTREE_BRANCHES=()
 WORKTREE_LOCKED=()
 finish_entry() {
   [ -n "$ENTRY_PATH" ] || return 0
-  if [ "$FIRST_ENTRY" -eq 1 ]; then
-    FIRST_ENTRY=0
-  else
-    WORKTREE_PATHS[${#WORKTREE_PATHS[@]}]="$ENTRY_PATH"
-    WORKTREE_BRANCHES[${#WORKTREE_BRANCHES[@]}]="$ENTRY_BRANCH"
-    WORKTREE_LOCKED[${#WORKTREE_LOCKED[@]}]="$ENTRY_LOCKED"
-  fi
+  WORKTREE_PATHS[${#WORKTREE_PATHS[@]}]="$ENTRY_PATH"
+  WORKTREE_BRANCHES[${#WORKTREE_BRANCHES[@]}]="$ENTRY_BRANCH"
+  WORKTREE_LOCKED[${#WORKTREE_LOCKED[@]}]="$ENTRY_LOCKED"
   ENTRY_PATH=''
   ENTRY_BRANCH=''
   ENTRY_LOCKED=0
@@ -177,8 +172,22 @@ remove_scoped_stale_record() {
   for admin in "$admin_root"/*; do
     [ -d "$admin" ] && [ ! -L "$admin" ] || continue
     [ -f "$admin/gitdir" ] || continue
-    gitdir="$(cat "$admin/gitdir")" || continue
-    [ "$gitdir" = "$missing/.git" ] || continue
+    gitdir="$(/usr/bin/python3 - "$admin" "$admin/gitdir" <<'PY'
+import os, sys
+admin, marker = sys.argv[1:]
+with open(marker, encoding="utf-8") as stream:
+    gitdir = stream.read().strip()
+if not os.path.isabs(gitdir):
+    gitdir = os.path.join(admin, gitdir)
+print(os.path.normpath(gitdir))
+PY
+)" || continue
+    expected_gitdir="$(/usr/bin/python3 - "$missing/.git" <<'PY'
+import os, sys
+print(os.path.normpath(sys.argv[1]))
+PY
+)" || continue
+    [ "$gitdir" = "$expected_gitdir" ] || continue
     case "$admin/" in "$admin_root/"*) ;; *) die "refusing to remove worktree admin path outside $admin_root: $admin" ;; esac
     path_is_inside_identity "$admin" "$admin_root_id" || die "refusing to remove worktree admin path outside $admin_root: $admin"
     admin_id="$(file_identity "$admin")" || die "could not identify worktree admin directory: $admin"
@@ -192,7 +201,7 @@ remove_scoped_stale_record() {
 
 inspect_ignored_paths() {
   local worktree="$1" report
-  git -C "$worktree" status --porcelain --ignored -z > "$TMP_ROOT/ignored-status" || die "could not inspect ignored paths: $worktree"
+  git -C "$worktree" status --porcelain --untracked-files=all --ignored -z > "$TMP_ROOT/ignored-status" || die "could not inspect ignored paths: $worktree"
   find "$worktree" \( -name node_modules -o -name .git \) -prune -o \
     -name '.env*' ! -name '.env.example' -print0 > "$TMP_ROOT/env-paths" || die "could not find environment files: $worktree"
   report="$(/usr/bin/python3 - "$TMP_ROOT/ignored-status" "$TMP_ROOT/env-paths" "$worktree" <<'PY'
@@ -203,7 +212,7 @@ def is_build(path):
     parts = [part for part in path.rstrip(b"/").split(b"/") if part]
     if not parts: return False
     base = parts[-1]
-    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
+    return any(part in build_names for part in parts) or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
 def display(path):
     return os.fsdecode(path).replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
 with open(sys.argv[1], "rb") as stream: records = stream.read().split(b"\0")
@@ -272,14 +281,11 @@ for i in "${!WORKTREE_PATHS[@]}"; do
       KEPT=$((KEPT + 1))
       continue
     fi
-    if [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; then
-      printf '%sprune %s: directory missing\n' "$prefix" "$path"
-      STALE=$((STALE + 1))
-    else
-      printf '%sprune %s: directory missing\n' "$prefix" "$path"
-      STALE=$((STALE + 1))
-      if [ "$DRY_RUN" -eq 0 ]; then remove_scoped_stale_record "$path"; fi
+    if [ "$DRY_RUN" -eq 0 ] && { [ -n "$UNDER_DIR" ] || [ -n "$BRANCH_PREFIX" ]; }; then
+      remove_scoped_stale_record "$path"
     fi
+    printf '%sprune %s: directory missing\n' "$prefix" "$path"
+    STALE=$((STALE + 1))
     continue
   fi
   physical_path="$(canonical_dir "$path")" || die "could not resolve worktree path: $path"
@@ -314,6 +320,12 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   if [ "$physical_path" = "$ROOT" ]; then
     continue
   fi
+  INDEX_FLAGS="$(git -C "$path" ls-files -v)" || die "could not inspect index flags: $path"
+  if printf '%s\n' "$INDEX_FLAGS" | grep -Eq '^(S|[a-z])'; then
+    printf '%skeep %s: skip-worktree or assume-unchanged files\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   inspect_ignored_paths "$path"
   OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
   cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
@@ -340,9 +352,9 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
-  STATUS_OUTPUT="$(git -C "$path" status --porcelain)" || die "could not inspect worktree status: $path"
+  STATUS_OUTPUT="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not inspect worktree status: $path"
   if [ -n "$STATUS_OUTPUT" ]; then
-    git -C "$path" status --porcelain -z > "$TMP_ROOT/status" || die "could not inspect worktree status: $path"
+    git -C "$path" status --porcelain --untracked-files=all -z > "$TMP_ROOT/status" || die "could not inspect worktree status: $path"
     FIRST_STATUS_PATH="$(/usr/bin/python3 - "$TMP_ROOT/status" <<'PY'
 import os, sys
 data = open(sys.argv[1], "rb").read().split(b"\0")
@@ -390,7 +402,7 @@ PY
     continue
   fi
   CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"
-  CURRENT_STATUS="$(git -C "$path" status --porcelain)" || die "could not recheck worktree status: $path"
+  CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"
   CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"
   CURRENT_AHEAD="$(printf '%s\n' "$CURRENT_CHERRY" | awk '/^\+/{count++} END {print count+0}')"
   if [ "$CURRENT_HEAD" != "$RECORDED_HEAD" ] || [ -n "$CURRENT_STATUS" ] || [ "$CURRENT_AHEAD" -gt 0 ]; then
@@ -404,7 +416,11 @@ PY
     for j in "${!WORKTREE_BRANCHES[@]}"; do
       if [ "$j" -ne "$i" ] && [ "${WORKTREE_BRANCHES[$j]}" = "$branch" ]; then BRANCH_IN_USE=1; fi
     done
-    if [ "$BRANCH_IN_USE" -eq 0 ]; then git -C "$ROOT" update-ref -d "refs/heads/$branch" "$RECORDED_HEAD" || die "could not delete unchanged branch ref: $branch"; fi
+    if [ "$BRANCH_IN_USE" -eq 0 ] && ! git -C "$ROOT" update-ref -d "refs/heads/$branch" "$RECORDED_HEAD"; then
+      printf 'remove %s (branch %s kept: moved)\n' "$path" "$branch"
+      REMOVED=$((REMOVED + 1))
+      continue
+    fi
   fi
   if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$OTHER_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$OTHER_IGNORED_COUNT"; fi
   REMOVED=$((REMOVED + 1))

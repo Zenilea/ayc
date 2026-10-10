@@ -1,0 +1,11 @@
+Fifth harsh review at 1b6f7239: safety 5 because of a new HIGH. Fix all six items in scripts/wt-prune.sh and its test; report under 250 words with each verification result line.
+
+1. HIGH: every `git status` call in wt-prune.sh must pass `--untracked-files=all` (the flag beats `status.showUntrackedFiles` config) and `--ignored` where ignored paths are inspected; also pass `-c status.showUntrackedFiles=all` is NOT enough on its own, use the flag. Test: set `git config status.showUntrackedFiles no` in the fixture repo, create a merged clean worktree with untracked notes.txt, assert it is kept with reason naming the untracked file; same for an ignored-only non-build file.
+2. MEDIUM: before classifying a worktree clean, run `git ls-files -v` in it and keep the worktree with reason `skip-worktree or assume-unchanged files` if any line starts with `S` or a lowercase letter. Test: edit a tracked file, `git update-index --skip-worktree` it, assert kept.
+3. MEDIUM: in remove_scoped_stale_record, when the admin dir's `gitdir` content is relative, resolve it against the admin dir with Python os.path.normpath before comparing with the missing path's `.git`. Test: a fixture using `git worktree add --relative-paths` (skip with NOTE if this git lacks the flag; also test by writing a relative gitdir file by hand).
+4. LOW: include the main worktree (first `worktree list --porcelain` entry) in the branch-in-use set; never delete a branch checked out anywhere. Test: main on branch r/x, `worktree add -f` on r/x, assert the branch survives and main is unaffected.
+5. LOW: when the `update-ref -d` CAS fails after the worktree was removed, print `remove <path> (branch <b> kept: moved)` and continue; count it as removed with branch kept. Do not die.
+6. LOW: print the `prune <path>: directory missing` line only after remove_scoped_stale_record succeeds; merge the identical if/else arms.
+Also remove the redundant substring assertion at test/wt-prune.sh:158 or make it assert something distinct.
+
+Verify: /bin/bash -n scripts/wt-prune.sh scripts/test/wt-prune.sh; /bin/bash scripts/test/wt-prune.sh; /bin/bash scripts/test/round.sh (foreground); confirm the item-1 test fails if `--untracked-files=all` is removed (restore afterwards; git diff must show only intended changes).
