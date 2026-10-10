@@ -168,36 +168,63 @@ for branch in "${WORKTREE_BRANCHES[@]}"; do
 done
 
 branch_protected_for_entry() {
-  local candidate="$1" current_index="$2" protected other_index registered=0
+  local candidate="$1" current_index="$2" protected other_index registered=0 folded_candidate folded_protected
   [ -n "$candidate" ] || return 1
+  folded_candidate="$(fold_ref_name "$candidate")"
   for protected in "${PROTECTED_BRANCHES[@]}"; do
-    if [ "$candidate" = "$protected" ]; then registered=1; break; fi
+    folded_protected="$(fold_ref_name "$protected")"
+    if [ "$folded_candidate" = "$folded_protected" ]; then registered=1; break; fi
   done
   [ "$registered" -eq 1 ] || return 1
-  for protected in main master "$BASE_BRANCH"; do [ -n "$protected" ] && [ "$candidate" = "$protected" ] && return 0; done
+  for protected in main master "$BASE_BRANCH"; do
+    [ -n "$protected" ] || continue
+    folded_protected="$(fold_ref_name "$protected")"
+    [ "$folded_candidate" = "$folded_protected" ] && return 0
+  done
   for other_index in "${!WORKTREE_BRANCHES[@]}"; do
     [ "$other_index" -eq "$current_index" ] && continue
-    [ "${WORKTREE_BRANCHES[$other_index]}" = "$candidate" ] && return 0
+    other_folded="$(fold_ref_name "${WORKTREE_BRANCHES[$other_index]}")"
+    [ "$other_folded" = "$folded_candidate" ] && return 0
   done
   return 1
 }
 
-path_under_scope() {
-  local candidate="$1" resolved suffix='' parent
-  if [ -d "$candidate" ]; then
-    resolved="$(canonical_dir "$candidate")" || return 1
-  else
-    resolved="$candidate"
-    while [ ! -d "$resolved" ]; do
-      [ "$resolved" != / ] || return 1
-      suffix="/$(basename "$resolved")$suffix"
-      parent="$(dirname "$resolved")"
-      [ "$parent" != "$resolved" ] || return 1
-      resolved="$parent"
+fold_ref_name() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+
+is_symlinked_recorded_path() {
+  local recorded="$1" physical="$2" anchor="$3" probe parent
+  if [ -n "$physical" ] && [ "$(fold_ref_name "$recorded")" != "$(fold_ref_name "$physical")" ]; then return 0; fi
+  probe="$recorded"
+  while :; do
+    [ ! -L "$probe" ] || return 0
+    [ "$(fold_ref_name "$probe")" != "$(fold_ref_name "$anchor")" ] || break
+    parent="$(dirname "$probe")"
+    [ "$parent" != "$probe" ] || break
+    probe="$parent"
+  done
+  return 1
+}
+
+is_protected_ref_casefold() {
+  local candidate="$1" current_index="$2" candidate_folded ref ref_name ref_folded protected protected_folded other_index other_folded
+  [ -n "$candidate" ] || return 1
+  candidate_folded="$(fold_ref_name "$candidate")"
+  while IFS= read -r ref; do
+    case "$ref" in refs/heads/*) ;; *) continue ;; esac
+    ref_name="${ref#refs/heads/}"
+    ref_folded="$(fold_ref_name "$ref_name")"
+    [ "$ref_folded" = "$candidate_folded" ] || continue
+    for protected in main master "$BASE_BRANCH"; do
+      [ -n "$protected" ] || continue
+      protected_folded="$(fold_ref_name "$protected")"
+      [ "$ref_folded" = "$protected_folded" ] && return 0
     done
-    resolved="$(canonical_dir "$resolved")$suffix"
-  fi
-  case "$resolved/" in "$UNDER_DIR/"*) return 0 ;; esac
+    for other_index in "${!WORKTREE_BRANCHES[@]}"; do
+      [ "$other_index" -eq "$current_index" ] && continue
+      other_folded="$(fold_ref_name "${WORKTREE_BRANCHES[$other_index]}")"
+      [ "$ref_folded" = "$other_folded" ] && return 0
+    done
+  done < <(git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads)
   return 1
 }
 
@@ -238,11 +265,17 @@ PY
 }
 
 inspect_ignored_paths() {
-  local worktree="$1" report
+  local worktree="$1" physical_path="$2" report find_status
   git -C "$worktree" status --porcelain --untracked-files=all --ignored -z > "$TMP_ROOT/ignored-status" || die "could not inspect ignored paths: $worktree"
-  find "$worktree" \( -name node_modules -o -name .git \) -prune -o \
-    -name '.env*' ! -name '.env.example' -print0 > "$TMP_ROOT/env-paths" || die "could not find environment files: $worktree"
-  report="$(/usr/bin/python3 - "$TMP_ROOT/ignored-status" "$TMP_ROOT/env-paths" "$worktree" <<'PY'
+  : > "$TMP_ROOT/find-err"
+  if find "$physical_path/" \( -name node_modules -o -name .git \) -prune -o \
+    -name '.env*' ! -name '.env.example' -print0 > "$TMP_ROOT/env-paths" 2>"$TMP_ROOT/find-err"; then
+    find_status=0
+  else
+    find_status=$?
+  fi
+  [ "$find_status" -eq 0 ] && [ ! -s "$TMP_ROOT/find-err" ] || return 2
+  report="$(/usr/bin/python3 - "$TMP_ROOT/ignored-status" "$TMP_ROOT/env-paths" "$physical_path" <<'PY'
 import os, sys
 build_names = {b"node_modules", b".next", b".turbo", b"dist", b"coverage",
                b"playwright-report", b"test-results"}
@@ -307,12 +340,18 @@ is_merged() {
 }
 
 inspect_nested_repository() {
-  local worktree="$1" nested_path nested_parent
+  local worktree="$1" physical_path="$2" nested_path nested_parent find_status
   NESTED_REPOSITORY=''
-  nested_path="$(find "$worktree" -mindepth 2 -iname .git -prune -print -quit)" || die "could not inspect nested repositories: $worktree"
+  : > "$TMP_ROOT/find-err"
+  if nested_path="$(find "$physical_path/" -mindepth 2 -iname .git -prune -print -quit 2>"$TMP_ROOT/find-err")"; then
+    find_status=0
+  else
+    find_status=$?
+  fi
+  [ "$find_status" -eq 0 ] && [ ! -s "$TMP_ROOT/find-err" ] || return 2
   [ -n "$nested_path" ] || return 1
   nested_parent="$(dirname "$nested_path")"
-  NESTED_REPOSITORY="${nested_parent#"$worktree"/}"
+  NESTED_REPOSITORY="${nested_parent#"$physical_path"/}"
   return 0
 }
 
@@ -329,11 +368,20 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   if [ "$path" = "$ROOT" ]; then
     continue
   fi
+  if [ -n "$BRANCH_PREFIX" ]; then
+    case "$branch" in "$BRANCH_PREFIX"*) ;; *) continue ;; esac
+  fi
+  if [ -n "$UNDER_DIR" ]; then
+    case "$(fold_ref_name "$path")/" in "$(fold_ref_name "$UNDER_DIR")/"*) ;; *) continue ;; esac
+  fi
+  SYMLINK_ANCHOR="${UNDER_DIR:-${AYC_WT_DIR:-$path}}"
+  if [ -n "$UNDER_DIR" ] && [ -d "$UNDER_DIR" ]; then SYMLINK_ANCHOR="$UNDER_DIR"; fi
+  if is_symlinked_recorded_path "$path" '' "$SYMLINK_ANCHOR"; then
+    printf '%skeep %s: symlinked path\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   if [ ! -d "$path" ]; then
-    if [ -n "$BRANCH_PREFIX" ] && [[ "$branch" != "$BRANCH_PREFIX"* ]]; then continue; fi
-    IN_SCOPE=1
-    if [ -n "$UNDER_DIR" ] && ! path_under_scope "$path"; then IN_SCOPE=0; fi
-    [ "$IN_SCOPE" -eq 1 ] || continue
     if [ "${WORKTREE_LOCKED[$i]}" -eq 1 ]; then
       printf '%skeep %s: locked, directory missing\n' "$prefix" "$path"
       KEPT=$((KEPT + 1))
@@ -347,11 +395,10 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     continue
   fi
   physical_path="$(canonical_dir "$path")" || die "could not resolve worktree path: $path"
-  if [ -n "$UNDER_DIR" ]; then
-    path_under_scope "$physical_path" || continue
-  fi
-  if [ -n "$BRANCH_PREFIX" ]; then
-    case "$branch" in "$BRANCH_PREFIX"*) ;; *) continue ;; esac
+  if is_symlinked_recorded_path "$path" "$physical_path" "$SYMLINK_ANCHOR"; then
+    printf '%skeep %s: symlinked path\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
   fi
   IN_DEPLOY=0
   if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
@@ -369,15 +416,22 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
-  if inspect_nested_repository "$path"; then
+  if inspect_nested_repository "$path" "$physical_path"; then
     printf '%skeep %s: nested repository: %s\n' "$prefix" "$path" "$NESTED_REPOSITORY"
     KEPT=$((KEPT + 1))
     continue
+  else
+    FIND_STATUS=$?
+    if [ "$FIND_STATUS" -eq 2 ]; then
+      printf '%skeep %s: unreadable directory\n' "$prefix" "$path"
+      KEPT=$((KEPT + 1))
+      continue
+    fi
   fi
   KEEP_BRANCH=0
   if [ "${#KEEP_BRANCHES[@]}" -gt 0 ]; then
     for keep_branch in "${KEEP_BRANCHES[@]}"; do
-      if [ "$branch" = "$keep_branch" ]; then KEEP_BRANCH=1; break; fi
+      if [ "$(fold_ref_name "$branch")" = "$(fold_ref_name "$keep_branch")" ]; then KEEP_BRANCH=1; break; fi
     done
   fi
   if [ "$KEEP_BRANCH" -eq 1 ]; then
@@ -426,15 +480,19 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
-  inspect_ignored_paths "$path"
+  if inspect_ignored_paths "$path" "$physical_path"; then :; else
+    FIND_STATUS=$?
+    if [ "$FIND_STATUS" -eq 2 ]; then
+      printf '%skeep %s: unreadable directory\n' "$prefix" "$path"
+      KEPT=$((KEPT + 1))
+      continue
+    fi
+  fi
   OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
   cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
   cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
-    case "$IGNORED_FIRST_UNSAFE" in
-      'nested repository: '*) printf '%skeep %s: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE" ;;
-      *) printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE" ;;
-    esac
+    printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -468,26 +526,45 @@ PY
     continue
   fi
 
-  inspect_ignored_paths "$path"
+  if cwd_in_use "$path"; then
+    printf 'keep %s: changed during run\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if is_symlinked_recorded_path "$path" "$(canonical_dir "$path" 2>/dev/null || true)" "$SYMLINK_ANCHOR"; then
+    printf 'keep %s: symlinked path\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if inspect_ignored_paths "$path" "$physical_path"; then :; else
+    FIND_STATUS=$?
+    if [ "$FIND_STATUS" -eq 2 ]; then
+      printf 'keep %s: unreadable directory\n' "$path"
+      KEPT=$((KEPT + 1))
+      continue
+    fi
+  fi
   FINAL_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
     printf 'keep %s: changed during run\n' "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
-  if inspect_nested_repository "$path"; then
+  if inspect_nested_repository "$path" "$physical_path"; then
     printf 'keep %s: nested repository: %s\n' "$path" "$NESTED_REPOSITORY"
     KEPT=$((KEPT + 1))
     continue
+  else
+    FIND_STATUS=$?
+    if [ "$FIND_STATUS" -eq 2 ]; then
+      printf 'keep %s: unreadable directory\n' "$path"
+      KEPT=$((KEPT + 1))
+      continue
+    fi
   fi
   if [ "$FINAL_IGNORED_COUNT" -ne "$OTHER_IGNORED_COUNT" ] ||
     ! cmp -s "$TMP_ROOT/initial-ignored-status" "$TMP_ROOT/ignored-status" ||
     ! cmp -s "$TMP_ROOT/initial-env-paths" "$TMP_ROOT/env-paths"; then
-    printf 'keep %s: changed during run\n' "$path"
-    KEPT=$((KEPT + 1))
-    continue
-  fi
-  if cwd_in_use "$path"; then
     printf 'keep %s: changed during run\n' "$path"
     KEPT=$((KEPT + 1))
     continue
@@ -512,6 +589,11 @@ PY
   fi
   if has_submodules "$path"; then
     printf 'keep %s: submodules\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if is_protected_ref_casefold "$branch" "$i"; then
+    printf 'keep %s: protected branch %s\n' "$path" "$branch"
     KEPT=$((KEPT + 1))
     continue
   fi

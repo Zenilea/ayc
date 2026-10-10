@@ -27,6 +27,10 @@ git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
 FIXTURE_BASE="$(git -C "$FIXTURE" rev-parse main)"
 
+(cd "$FIXTURE" && GIT_DIR="$FIXTURE/.git" GIT_WORK_TREE="$FIXTURE" /bin/bash -c '. scripts/lib.sh; clear_git_env; [ "$GIT_NO_REPLACE_OBJECTS" = 1 ]; git rev-parse --show-toplevel' > "$TEST_ROOT/clear-git-env.out") || fail 'clear_git_env did not clear inherited git state or set GIT_NO_REPLACE_OBJECTS'
+grep -Fqx "$FIXTURE" "$TEST_ROOT/clear-git-env.out" || fail 'clear_git_env left the wrong repository context'
+pass 'clear_git_env unsets local Git variables and exports GIT_NO_REPLACE_OBJECTS=1'
+
 RELATIVE_SUPPORT=0
 RELATIVE_PROBE="$TEST_ROOT/relative-probe-repo"
 mkdir -p "$RELATIVE_PROBE"
@@ -256,6 +260,83 @@ pass 'real run preserves unmerged, modified, untracked, ignored-user-data, neste
 pass 'main worktree and main branch remain untouched'
 pass 'ancestor branches are pruned while cherry-picked branches are retained even when their patch matches'
 
+UNREADABLE_WT="$WORKTREES/unreadable"
+UNREADABLE_SIBLING="$WORKTREES/unreadable-sibling"
+git -C "$FIXTURE" worktree add -b unreadable/candidate "$UNREADABLE_WT" main >/dev/null
+mkdir -p "$UNREADABLE_WT/private"
+printf 'secret\n' > "$UNREADABLE_WT/private/secret.db"
+chmod 000 "$UNREADABLE_WT/private"
+git -C "$FIXTURE" merge --no-ff unreadable/candidate -m 'merge unreadable candidate' >/dev/null
+git -C "$FIXTURE" worktree add -b unreadable/sibling "$UNREADABLE_SIBLING" main >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix unreadable/ > "$TEST_ROOT/unreadable.out" 2>&1 || fail 'unreadable directory prune aborted'
+chmod 700 "$UNREADABLE_WT/private"
+grep -Fq "keep $UNREADABLE_WT: unreadable directory" "$TEST_ROOT/unreadable.out" || fail 'unreadable directory was not retained with its reason'
+grep -Fq 'Summary:' "$TEST_ROOT/unreadable.out" || fail 'unreadable directory prevented the summary'
+[ -d "$UNREADABLE_WT" ] && [ ! -e "$UNREADABLE_SIBLING" ] || fail 'unreadable scan did not keep the candidate and remove its merged sibling'
+pass 'find errors keep unreadable worktrees and pruning continues for siblings'
+
+SYMLINK_REAL="$TEST_ROOT/elsewhere/a"
+mkdir -p "$(dirname "$SYMLINK_REAL")" "$WORKTREES"
+git -C "$FIXTURE" worktree add -b symlink/unsafe "$SYMLINK_REAL" main >/dev/null
+SYMLINK_ADMIN="$(git -C "$SYMLINK_REAL" rev-parse --absolute-git-dir)"
+printf 'gitdir: %s\n' "$SYMLINK_ADMIN" > "$SYMLINK_REAL/.git"
+printf '%s\n' "$WORKTREES/a/.git" > "$SYMLINK_ADMIN/gitdir"
+mkdir -p "$SYMLINK_REAL/packages/x/.git"
+git -C "$SYMLINK_REAL/packages/x" init -b nested >/dev/null
+git -C "$SYMLINK_REAL/packages/x" config user.name nested
+git -C "$SYMLINK_REAL/packages/x" config user.email nested@example.test
+printf 'nested\n' > "$SYMLINK_REAL/packages/x/file"
+git -C "$SYMLINK_REAL/packages/x" add file
+git -C "$SYMLINK_REAL/packages/x" commit -m nested >/dev/null
+ln -s "$SYMLINK_REAL" "$WORKTREES/a"
+git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $WORKTREES/a" || fail 'Git did not record the symlinked worktree spelling'
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix symlink/ > "$TEST_ROOT/symlinked-path.out" 2>&1 || fail 'symlinked worktree prune failed'
+grep -Fq "keep $WORKTREES/a: symlinked path" "$TEST_ROOT/symlinked-path.out" || fail 'symlinked worktree path was not retained'
+[ -f "$SYMLINK_REAL/packages/x/.git/HEAD" ] && [ -f "$SYMLINK_REAL/packages/x/file" ] || fail 'symlink target nested repository was touched'
+pass 'symlinked worktree records are kept without touching their physical target'
+
+RACE_NESTED_WT="$WORKTREES/race-nested"
+git -C "$FIXTURE" worktree add -b race/nested "$RACE_NESTED_WT" main >/dev/null
+git -C "$FIXTURE" merge --no-ff race/nested -m 'merge nested race candidate' >/dev/null
+RACE_NESTED_BIN="$TEST_ROOT/race-nested-bin"
+mkdir -p "$RACE_NESTED_BIN"
+cat > "$RACE_NESTED_BIN/lsof" <<'LSOF_NESTED_RACE'
+#!/bin/sh
+case "$*" in '-d cwd '*|*' -d cwd '*)
+  count_file="$AYC_NESTED_LSOF_COUNT"
+  count=0
+  [ ! -f "$count_file" ] || count="$(cat "$count_file")"
+  count=$((count + 1))
+  printf '%s\n' "$count" > "$count_file"
+  if [ "$count" -eq 2 ]; then mkdir -p "$AYC_NESTED_RACE_WT/packages/x/.git"; fi
+  printf 'p123\ncfixture\nn/\n'
+  ;;
+*) exit 1 ;;
+esac
+LSOF_NESTED_RACE
+chmod +x "$RACE_NESTED_BIN/lsof"
+: > "$TEST_ROOT/nested-lsof-count"
+(cd "$FIXTURE" && AYC_NESTED_RACE_WT="$RACE_NESTED_WT" AYC_NESTED_LSOF_COUNT="$TEST_ROOT/nested-lsof-count" PATH="$RACE_NESTED_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix race/nested) > "$TEST_ROOT/nested-race.out" 2>&1 || fail 'nested-repository race run failed'
+grep -Fq "keep $RACE_NESTED_WT: nested repository: packages/x" "$TEST_ROOT/nested-race.out" || fail 'nested repository created during the pre-delete recheck was not found'
+[ -d "$RACE_NESTED_WT" ] || fail 'pre-delete nested repository race removed its worktree'
+pass 'pre-delete recheck catches a nested repository created after the first inspection'
+
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/symlink-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+start = source.index('is_symlinked_recorded_path() {')
+end = source.index('\n}\n', start) + 3
+assert end > start, "symlink mutant function end was not found"
+source = source[:start] + 'is_symlinked_recorded_path() { return 1; }\n' + source[end:]
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --under "$WORKTREES" --branch-prefix symlink/ > "$TEST_ROOT/symlink-mutant.out" 2>&1 || fail 'symlink guard mutant failed before assertion'
+if grep -Fq "keep $WORKTREES/a: symlinked path" "$TEST_ROOT/symlink-mutant.out"; then fail 'symlink path assertion did not detect the symlink mutant'; fi
+mv "$TEST_ROOT/symlink-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+pass 'symlink-path assertion fails when the symlink component check is removed'
+
 MERGE_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
 MERGE_EVIL="$WORKTREES/merge-evil"
 git -C "$FIXTURE" worktree add -b merge/evil "$MERGE_EVIL" "$MERGE_BASELINE" >/dev/null
@@ -344,6 +425,16 @@ grep -Fq 'ambiguous base: main' "$TEST_ROOT/base-ambiguous.out" || fail 'ambiguo
 git -C "$FIXTURE" tag -d main >/dev/null
 pass 'base resolution accepts plain main and refuses a branch/tag name collision'
 
+git -C "$FIXTURE" update-ref refs/heads/origin/main main
+git -C "$FIXTURE" update-ref refs/remotes/origin/main main
+set +e
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --base origin/main > "$TEST_ROOT/base-remote-ambiguous.out" 2>&1
+REMOTE_AMBIGUOUS_STATUS=$?
+set -e
+[ "$REMOTE_AMBIGUOUS_STATUS" -eq 1 ] || fail 'branch/remote name collision was not refused as ambiguous'
+grep -Fq 'ambiguous base: origin/main' "$TEST_ROOT/base-remote-ambiguous.out" || fail 'branch/remote ambiguity message was unclear'
+pass 'base resolution refuses an ambiguous branch and remote-tracking name'
+
 REPLACE_HEAD="$(git -C "$FIXTURE" rev-parse main)"
 REPLACE_PARENT="$(git -C "$FIXTURE" rev-parse main^)"
 git -C "$FIXTURE" replace "$REPLACE_HEAD" "$REPLACE_PARENT"
@@ -391,9 +482,9 @@ cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/nested-prune.good.sh"
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-old = 'nested_path="$(find "$worktree" -mindepth 2 -iname .git -prune -print -quit)"'
+old = 'if nested_path="$(find "$physical_path/" -mindepth 2 -iname .git -prune -print -quit 2>"$TMP_ROOT/find-err")"; then'
 assert old in source, "nested-find mutant search did not match"
-source = source.replace(old, "nested_path=''", 1)
+source = source.replace(old, "if nested_path=''; then", 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/tracked > "$TEST_ROOT/tracked-nested-mutant.out" 2>&1 || fail 'nested-find mutant run failed'
@@ -541,7 +632,7 @@ git -C "$FIXTURE" worktree lock "$LOCKED_STALE"
 rm -rf "$LOCKED_STALE"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix locked-missing > "$TEST_ROOT/locked-stale.out" 2>&1 || fail 'locked stale worktree check failed'
 grep -Fq "keep $LOCKED_STALE: locked, directory missing" "$TEST_ROOT/locked-stale.out" || fail 'missing locked worktree was not identified as locked'
-grep -Fq 'Summary: removed 0, kept 1, stale 0' "$TEST_ROOT/locked-stale.out" || fail 'locked stale worktree was counted as prunable'
+grep -Fq 'Summary: removed 0, kept 1, stale 0' "$TEST_ROOT/locked-stale.out" || { cat "$TEST_ROOT/locked-stale.out" >&2; fail 'locked stale worktree was counted as prunable'; }
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $LOCKED_STALE" || fail 'locked stale record was removed'
 pass 'locked worktree with a missing directory is kept and excluded from prune counts'
 
@@ -765,3 +856,34 @@ AYC_MAIN_DIR="$MISSING_REPO" AYC_MISSING_OBJECT_PATH="$MISSING_OBJECT_PATH" AYC_
 grep -Fq "keep $MISSING_WT: commits not in base" "$TEST_ROOT/missing-object.out" || fail 'missing comparison object was not retained'
 grep -Fq 'Summary:' "$TEST_ROOT/missing-object.out" || fail 'missing comparison object prevented summary output'
 pass 'missing comparison object is kept without aborting the prune run'
+
+
+git -C "$FIXTURE" switch feature >/dev/null
+MAIN_CASE_WT="$WORKTREES/case-Main"
+FEATURE_CASE_WT="$WORKTREES/case-Feature"
+git -C "$FIXTURE" worktree add "$MAIN_CASE_WT" main >/dev/null
+MAIN_CASE_ADMIN="$(git -C "$MAIN_CASE_WT" rev-parse --absolute-git-dir)"
+printf 'ref: refs/heads/Main\n' > "$MAIN_CASE_ADMIN/HEAD"
+git -C "$FIXTURE" worktree add --force "$FEATURE_CASE_WT" feature >/dev/null
+FEATURE_CASE_ADMIN="$(git -C "$FEATURE_CASE_WT" rev-parse --absolute-git-dir)"
+printf 'ref: refs/heads/Feature\n' > "$FEATURE_CASE_ADMIN/HEAD"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" > "$TEST_ROOT/case-branches.out" 2>&1 || fail 'case-insensitive protected branch prune failed'
+grep -Fq "keep $MAIN_CASE_WT: protected branch Main" "$TEST_ROOT/case-branches.out" || fail 'case variant of main was not protected'
+grep -Fq "keep $FEATURE_CASE_WT: protected branch Feature" "$TEST_ROOT/case-branches.out" || fail 'case variant of a branch checked out in the main worktree was not protected'
+git -C "$FIXTURE" show-ref --verify --quiet refs/heads/main || fail 'case-insensitive pruning deleted refs/heads/main'
+git -C "$FIXTURE" show-ref --verify --quiet refs/heads/feature || fail 'case-insensitive pruning deleted refs/heads/feature'
+pass 'case-insensitive protected branches Main and Feature are kept with their refs'
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/case-fold-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+old = 'fold_ref_name() { printf \'%s\' "$1" | tr \'[:upper:]\' \'[:lower:]\'; }'
+assert old in source, "case-insensitive branch mutant search did not match"
+source = source.replace(old, 'fold_ref_name() { printf \'%s\' "$1"; }', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix Main > "$TEST_ROOT/case-branch-mutant.out" 2>&1 || fail 'case-fold branch mutant failed before assertion'
+if grep -Fq "keep $MAIN_CASE_WT: protected branch Main" "$TEST_ROOT/case-branch-mutant.out"; then cat "$TEST_ROOT/case-branch-mutant.out" >&2; fail 'case-insensitive branch test did not detect the case-fold mutant'; fi
+mv "$TEST_ROOT/case-fold-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+pass 'case-insensitive protected branch assertion fails under the case-fold mutant'

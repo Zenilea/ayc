@@ -50,6 +50,10 @@ Put new round handoffs, reviews and worker prompts here, named
   `node_modules`. Worktrees on `main`, `master`, the selected base branch, or a
   branch checked out in another worktree are kept as `protected branch <name>`;
   unborn or dangling HEADs are kept as `no commit at HEAD`. Grafts or replace
-  refs make the tools refuse to run. There is a small window between the final
-  recheck and `git worktree remove` in which another process could change a
-  worktree. Keep nothing needed later in `/tmp` or `~/Projects/ayc-wt`.
+  refs make the tools refuse to run. Protected branch comparisons ignore case;
+  a base name resolving to multiple local, tag, or remote-tracking refs is
+  refused as `ambiguous base`. Symlinked worktree paths are kept as
+  `symlinked path`, and failed or noisy filesystem scans keep the worktree as
+  `unreadable directory`. There is a small window between the final recheck and
+  `git worktree remove` in which another process could change a worktree. Keep
+  nothing needed later in `/tmp` or `~/Projects/ayc-wt`.

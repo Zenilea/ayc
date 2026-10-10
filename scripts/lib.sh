@@ -5,21 +5,23 @@ die() { log "ERROR: $*" >&2; exit 1; }
 
 clear_git_env() {
   local git_env_vars env_name
-  export GIT_NO_REPLACE_OBJECTS=1
-  git_env_vars="$(git rev-parse --local-env-vars 2>/dev/null)" || return 0
-  [ -n "$git_env_vars" ] || return 0
+  git_env_vars="$(git rev-parse --local-env-vars 2>/dev/null)" || git_env_vars=''
   for env_name in $git_env_vars; do unset "$env_name"; done
+  export GIT_NO_REPLACE_OBJECTS=1
 }
 
 resolve_base_commit() {
   [ "$#" -eq 3 ] || return 1
-  local root="$1" base="$2" explicit="$3" symbolic branch_oid tag_oid
+  local root="$1" base="$2" explicit="$3" symbolic candidate_oid matches prefix
   if [ "$explicit" -eq 1 ]; then
     symbolic="$(git -C "$root" rev-parse --symbolic-full-name --quiet "$base" 2>/dev/null || true)"
     if [ -z "$symbolic" ]; then
-      branch_oid="$(git -C "$root" rev-parse --verify --quiet "refs/heads/$base^{commit}" 2>/dev/null || true)"
-      tag_oid="$(git -C "$root" rev-parse --verify --quiet "refs/tags/$base^{commit}" 2>/dev/null || true)"
-      [ -z "$branch_oid" ] || [ -z "$tag_oid" ] || return 2
+      matches=0
+      for prefix in refs/heads refs/tags refs/remotes; do
+        candidate_oid="$(git -C "$root" rev-parse --verify --quiet "$prefix/$base^{commit}" 2>/dev/null || true)"
+        [ -z "$candidate_oid" ] || matches=$((matches + 1))
+      done
+      [ "$matches" -lt 2 ] || return 2
     fi
   fi
   git -C "$root" rev-parse --verify --quiet "$base^{commit}"

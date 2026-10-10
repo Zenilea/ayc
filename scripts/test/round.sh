@@ -257,6 +257,21 @@ assert set(value["measurement"]) == {"real_bytes", "shown_bytes", "free_bytes"}
 PY
 pass 'open records the main base commit and post-guard measurement'
 
+REPLACE_ROUND='2026-10-10-replace-close'
+(cd "$T" && bash scripts/round.sh open "$REPLACE_ROUND") > "$TEST_ROOT/replace-close-open.out" || fail 'replace-ref close fixture round did not open'
+git -C "$T" commit --allow-empty -m 'replacement commit' >/dev/null
+REPLACEMENT_COMMIT="$(git -C "$T" rev-parse HEAD)"
+git -C "$T" replace "$BASE_COMMIT" "$REPLACEMENT_COMMIT"
+set +e
+(cd "$T" && bash scripts/round.sh close "$REPLACE_ROUND") > "$TEST_ROOT/replace-close.out" 2>&1
+REPLACE_CLOSE_STATUS=$?
+set -e
+git -C "$T" replace -d "$BASE_COMMIT" >/dev/null
+[ "$REPLACE_CLOSE_STATUS" -eq 1 ] || fail 'round close did not refuse a planted replace ref'
+grep -Fq 'refusing replace refs or grafts' "$TEST_ROOT/replace-close.out" || fail 'round close replace-ref refusal was unclear'
+(cd "$T" && bash scripts/round.sh close "$REPLACE_ROUND") > "$TEST_ROOT/replace-close-clean.out" || fail 'close failed after removing the planted replace ref'
+pass 'round close refuses replace refs before pruning'
+
 CASE_CLOSE_ROUND='2026-10-10-case-close'
 (cd "$T" && bash scripts/round.sh open "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-open.out"
 CASE_WT_DIR="$(printf '%s' "$WT_DIR" | tr '[:upper:]' '[:lower:]')"

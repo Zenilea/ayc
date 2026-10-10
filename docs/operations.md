@@ -82,6 +82,11 @@ the selected base branch, or a branch checked out in another worktree are kept
 as `protected branch <name>`. An unborn or dangling HEAD is kept with the
 reason `no commit at HEAD`. The tools refuse to run when grafts or replace refs
 exist because they can change ancestry results.
+Protected branch comparisons ignore letter case. A base name that resolves to
+two or more of a local branch, tag, or remote-tracking branch is refused as an
+`ambiguous base`. A worktree path, or one of its ancestors up to the worktree
+root, that is a symlink is kept as `symlinked path`. If a filesystem scan fails
+or reports an error, the worktree is kept as `unreadable directory`.
 
 For a round worktree whose directory is already gone, close removes only its
 Git worktree registration and leaves its branch. It never changes other
