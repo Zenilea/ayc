@@ -191,7 +191,16 @@ pnpm exec ayc backup --dir ~/ayc-backups
 After deploying, run the first backup by hand from the production checkout with
 `bash scripts/backup.sh`; the default `~/ayc-backups` directory does not exist yet.
 
-`ayc doctor` reports LaunchAgent state, verifies that port `8790` has only a `127.0.0.1` listener, checks `/api/health`, checks the Tailscale Serve `:8443` endpoint, confirms the data directory is writable, and checks the env file mode. `scripts/smoke.sh` checks health (`ok:true`, `db:"ok"`), the home title, the Physics 1 route, and Tailscale Serve status. For a live app, use `scripts/backup.sh`: it asks the owning web process to create the archive and uses the CLI only if it cannot connect. In Tailscale auth mode it needs `AYC_OWNER_EMAIL`. Run `ayc backup` only after stopping the app. Backups are timestamped, mode `0600`, stored in a mode `0700` directory, and the newest seven are retained.
+`ayc doctor` reports LaunchAgent state. It also reports whether the footprint agent
+is loaded. It verifies that port `8790` has only a `127.0.0.1` listener, checks
+`/api/health`, checks the Tailscale Serve `:8443` endpoint, confirms the data
+directory is writable, and checks the env file mode. `scripts/smoke.sh` checks
+health (`ok:true`, `db:"ok"`), the home title, the Physics 1 route, and Tailscale
+Serve status. For a live app, use `scripts/backup.sh`: it asks the owning web
+process to create the archive and uses the CLI only if it cannot connect. In
+Tailscale auth mode it needs `AYC_OWNER_EMAIL`. Run `ayc backup` only after
+stopping the app. Backups are timestamped, mode `0600`, stored in a mode `0700`
+directory, and the newest seven are retained.
 
 Restore only while `ai.ayc.web` is stopped. The CLI also checks the local health endpoint and open files under the target `pg/`, including when `--force` is supplied. Choose the newest archive in a directory or one archive file:
 
