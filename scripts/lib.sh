@@ -5,9 +5,46 @@ die() { log "ERROR: $*" >&2; exit 1; }
 
 clear_git_env() {
   local git_env_vars env_name
+  export GIT_NO_REPLACE_OBJECTS=1
   git_env_vars="$(git rev-parse --local-env-vars 2>/dev/null)" || return 0
   [ -n "$git_env_vars" ] || return 0
   for env_name in $git_env_vars; do unset "$env_name"; done
+}
+
+resolve_base_commit() {
+  [ "$#" -eq 3 ] || return 1
+  local root="$1" base="$2" explicit="$3" symbolic branch_oid tag_oid
+  if [ "$explicit" -eq 1 ]; then
+    symbolic="$(git -C "$root" rev-parse --symbolic-full-name --quiet "$base" 2>/dev/null || true)"
+    if [ -z "$symbolic" ]; then
+      branch_oid="$(git -C "$root" rev-parse --verify --quiet "refs/heads/$base^{commit}" 2>/dev/null || true)"
+      tag_oid="$(git -C "$root" rev-parse --verify --quiet "refs/tags/$base^{commit}" 2>/dev/null || true)"
+      [ -z "$branch_oid" ] || [ -z "$tag_oid" ] || return 2
+    fi
+  fi
+  git -C "$root" rev-parse --verify --quiet "$base^{commit}"
+}
+
+refuse_replace_refs() {
+  [ "$#" -eq 2 ] || die 'internal replace-ref check requires ROOT and common directory'
+  local root="$1" common="$2" refs
+  [ ! -e "$common/info/grafts" ] || die "refusing replace refs or grafts: $common/info/grafts exists"
+  if [ -d "$common/refs/replace" ] && find "$common/refs/replace" -mindepth 1 -print -quit | grep -q .; then
+    die "refusing replace refs or grafts: $common/refs/replace is not empty"
+  fi
+  refs="$(git -C "$root" for-each-ref refs/replace)" || die 'could not inspect replace refs'
+  [ -z "$refs" ] || die 'refusing replace refs or grafts: refs/replace has entries'
+}
+
+resolve_round_base() {
+  [ "$#" -eq 2 ] || die 'internal base resolution requires a ref and explicit flag'
+  if BASE_OID="$(resolve_base_commit "$ROOT" "$1" "$2")"; then
+    return 0
+  else
+    local base_status=$?
+    [ "$base_status" -ne 2 ] || die "ambiguous base: $1"
+    die "base is not a commit: $1"
+  fi
 }
 
 canonical_dir() {

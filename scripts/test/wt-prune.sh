@@ -332,6 +332,30 @@ git -C "$FIXTURE" merge --no-ff base/head-merged -m 'merge for HEAD base test' >
 [ ! -e "$BASE_HEAD_MERGED" ] || fail '--base HEAD did not remove an ancestor worktree'
 pass '--base HEAD and @ resolve in the main checkout for kept and merged worktrees'
 
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --base main --branch-prefix base/head > "$TEST_ROOT/base-main-unambiguous.out" 2>&1 || fail 'plain --base main failed without a tag collision'
+grep -Fq "keep $BASE_HEAD_WT: commits not in base" "$TEST_ROOT/base-main-unambiguous.out" || fail 'plain --base main did not use the branch base'
+git -C "$FIXTURE" tag main main
+set +e
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --base main > "$TEST_ROOT/base-ambiguous.out" 2>&1
+AMBIGUOUS_BASE_STATUS=$?
+set -e
+[ "$AMBIGUOUS_BASE_STATUS" -eq 1 ] || fail '--base main accepted a branch/tag ambiguity'
+grep -Fq 'ambiguous base: main' "$TEST_ROOT/base-ambiguous.out" || fail 'ambiguous base refusal was unclear'
+git -C "$FIXTURE" tag -d main >/dev/null
+pass 'base resolution accepts plain main and refuses a branch/tag name collision'
+
+REPLACE_HEAD="$(git -C "$FIXTURE" rev-parse main)"
+REPLACE_PARENT="$(git -C "$FIXTURE" rev-parse main^)"
+git -C "$FIXTURE" replace "$REPLACE_HEAD" "$REPLACE_PARENT"
+set +e
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/replace-ref.out" 2>&1
+REPLACE_STATUS=$?
+set -e
+git -C "$FIXTURE" replace -d "$REPLACE_HEAD" >/dev/null
+[ "$REPLACE_STATUS" -eq 1 ] || fail 'wt-prune accepted a planted replace ref'
+grep -Fq 'refusing replace refs or grafts' "$TEST_ROOT/replace-ref.out" || fail 'replace-ref refusal was unclear'
+pass 'wt-prune refuses replace refs before classifying worktrees'
+
 NESTED_REPO="$WORKTREES/nested-repository"
 add_branch_worktree nested/repository "$NESTED_REPO"
 mkdir -p "$NESTED_REPO/imports/dist/.git"
@@ -347,6 +371,36 @@ git -C "$FIXTURE" merge --no-ff nested/plain-dist -m 'merge plain dist fixture' 
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/plain-dist > "$TEST_ROOT/plain-dist.out" 2>&1 || fail 'plain dist dry run failed'
 grep -Fq "remove $PLAIN_DIST" "$TEST_ROOT/plain-dist.out" || fail 'plain ignored dist output was not removable'
 pass 'nested repositories are retained while plain dist build output is removable'
+
+TRACKED_NESTED="$WORKTREES/tracked-nested-repository"
+add_branch_worktree nested/tracked "$TRACKED_NESTED"
+mkdir -p "$TRACKED_NESTED/packages/x"
+printf 'tracked source\n' > "$TRACKED_NESTED/packages/x/index.ts"
+git -C "$TRACKED_NESTED" add packages/x/index.ts
+git -C "$TRACKED_NESTED" commit -m 'add tracked nested repository source' >/dev/null
+git -C "$FIXTURE" merge --no-ff nested/tracked -m 'merge tracked nested repository source' >/dev/null
+git -C "$TRACKED_NESTED/packages/x" init >/dev/null
+git -C "$TRACKED_NESTED/packages/x" config user.name Nested
+git -C "$TRACKED_NESTED/packages/x" config user.email nested@example.test
+git -C "$TRACKED_NESTED/packages/x" add index.ts
+git -C "$TRACKED_NESTED/packages/x" commit -m nested >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/tracked > "$TEST_ROOT/tracked-nested.out" 2>&1 || fail 'tracked nested repository dry run failed'
+grep -Fq "keep $TRACKED_NESTED: nested repository: packages/x" "$TEST_ROOT/tracked-nested.out" || fail 'nested repository under tracked source was not retained'
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/nested-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+old = 'nested_path="$(find "$worktree" -mindepth 2 -iname .git -prune -print -quit)"'
+assert old in source, "nested-find mutant search did not match"
+source = source.replace(old, "nested_path=''", 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/tracked > "$TEST_ROOT/tracked-nested-mutant.out" 2>&1 || fail 'nested-find mutant run failed'
+mv "$TEST_ROOT/nested-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+if grep -Fq "keep $TRACKED_NESTED: nested repository" "$TEST_ROOT/tracked-nested-mutant.out"; then fail 'nested repository assertion did not catch the find mutant'; fi
+grep -Fq "remove $TRACKED_NESTED" "$TEST_ROOT/tracked-nested-mutant.out" || fail 'nested-find mutant did not make the tracked candidate removable'
+pass 'tracked nested repositories are retained and the find mutant is detected'
 
 SECRET_DB="$WORKTREES/env-secret"
 add_branch_worktree env/secret "$SECRET_DB"
@@ -405,7 +459,7 @@ import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
 replacements = [
-    ('CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"', 'CURRENT_HEAD="$RECORDED_HEAD"'),
+    ('if ! CURRENT_HEAD="$(git -C "$path" rev-parse --verify --quiet \'HEAD^{commit}\' 2>/dev/null)"; then\n    printf \'keep %s: no commit at HEAD\\n\' "$path"\n    KEPT=$((KEPT + 1))\n    continue\n  fi', 'CURRENT_HEAD="$RECORDED_HEAD"'),
     ('CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"', 'CURRENT_STATUS=""'),
     ('if is_merged "$CURRENT_HEAD"; then', 'if true; then'),
 ]
@@ -592,11 +646,23 @@ SAME_BRANCH="$WORKTREES/same-branch"
 git -C "$FIXTURE" worktree add -f "$SAME_BRANCH" r/x >/dev/null 2>&1 || fail 'could not create duplicate checkout of main branch'
 MAIN_R_X_BEFORE="$(git -C "$FIXTURE" rev-parse HEAD)"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix r/ > "$TEST_ROOT/same-branch.out" 2>&1 || fail 'same-branch prune failed'
-[ ! -e "$SAME_BRANCH" ] || fail 'duplicate checkout was not removed'
+[ -d "$SAME_BRANCH" ] || fail 'duplicate checkout of a branch in use elsewhere was removed'
+grep -Fq "keep $SAME_BRANCH: protected branch r/x" "$TEST_ROOT/same-branch.out" || fail 'duplicate checked-out branch was not named as protected'
 [ "$(git -C "$FIXTURE" rev-parse HEAD)" = "$MAIN_R_X_BEFORE" ] || fail 'main worktree moved while pruning duplicate branch checkout'
 git -C "$FIXTURE" show-ref --verify --quiet refs/heads/r/x || fail 'branch checked out in main was deleted'
 git -C "$FIXTURE" checkout main >/dev/null
-pass 'branch checked out in the main worktree is retained when another checkout is pruned'
+pass 'branch checked out in another worktree is retained with its protected-branch reason'
+
+git -C "$FIXTURE" checkout -b feature >/dev/null
+PROTECTED_MAIN_WT="$WORKTREES/protected-main"
+git -C "$FIXTURE" worktree add "$PROTECTED_MAIN_WT" main >/dev/null 2>&1 || fail 'could not check out main while main checkout uses feature'
+MAIN_BRANCH_BEFORE="$(git -C "$FIXTURE" rev-parse refs/heads/main)"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --base HEAD --branch-prefix main > "$TEST_ROOT/protected-main.out" 2>&1 || fail 'protected main branch prune failed'
+grep -Fq "keep $PROTECTED_MAIN_WT: protected branch main" "$TEST_ROOT/protected-main.out" || fail 'main branch worktree was not kept with --base HEAD'
+[ -d "$PROTECTED_MAIN_WT" ] && [ "$(git -C "$FIXTURE" rev-parse refs/heads/main)" = "$MAIN_BRANCH_BEFORE" ] || fail 'main branch worktree or ref was removed'
+pass 'main is protected when the main checkout is on feature and prune uses --base HEAD'
+git -C "$FIXTURE" worktree remove "$PROTECTED_MAIN_WT"
+git -C "$FIXTURE" checkout main >/dev/null
 
 SUBMODULE_REPO="$TEST_ROOT/submodule-repo"
 mkdir -p "$SUBMODULE_REPO"
@@ -613,8 +679,8 @@ git -C "$SUBMODULE_WT" add .gitmodules deps/module
 git -C "$SUBMODULE_WT" commit -m 'add submodule' >/dev/null
 git -C "$FIXTURE" merge --no-ff submodule/kept -m 'merge submodule fixture' >/dev/null
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/kept > "$TEST_ROOT/submodule.out" 2>&1 || fail 'submodule dry run failed'
-grep -Fq "keep $SUBMODULE_WT: submodules" "$TEST_ROOT/submodule.out" || fail 'worktree with submodules was not retained'
-pass 'worktree with a gitlink submodule is always retained'
+grep -Fq "keep $SUBMODULE_WT: nested repository: deps/module" "$TEST_ROOT/submodule.out" || { cat "$TEST_ROOT/submodule.out" >&2; fail 'worktree with a nested submodule repository was not retained'; }
+pass 'worktree with a gitlink submodule is retained as a nested repository'
 
 MODULES_WT="$WORKTREES/modules-directory"
 git -C "$FIXTURE" worktree add -b submodule/modules-directory "$MODULES_WT" "$FIXTURE_BASE" >/dev/null
@@ -637,3 +703,65 @@ mv "$TEST_ROOT/modules-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
 if grep -Fq "keep $MODULES_WT: submodules" "$TEST_ROOT/modules-directory-mutant.out"; then cat "$TEST_ROOT/modules-directory-mutant.out" >&2; fail '$git_dir/modules test did not catch the mutant'; fi
 grep -Fq "remove $MODULES_WT" "$TEST_ROOT/modules-directory-mutant.out" || { cat "$TEST_ROOT/modules-directory-mutant.out" >&2; fail '$git_dir/modules mutant did not make its candidate removable'; }
 pass '$git_dir/modules keeps worktrees and its false mutant is detected'
+
+NO_COMMIT_REPO="$TEST_ROOT/no-commit-repo"
+NO_COMMIT_WT="$TEST_ROOT/no-commit-worktrees"
+mkdir -p "$NO_COMMIT_REPO/scripts" "$NO_COMMIT_WT"
+cp "$ROOT/scripts/wt-prune.sh" "$ROOT/scripts/lib.sh" "$NO_COMMIT_REPO/scripts/"
+git -C "$NO_COMMIT_REPO" init -b main >/dev/null
+git -C "$NO_COMMIT_REPO" config user.name 'No Commit Test'
+git -C "$NO_COMMIT_REPO" config user.email 'no-commit@example.test'
+printf 'base\n' > "$NO_COMMIT_REPO/base.txt"
+git -C "$NO_COMMIT_REPO" add base.txt
+git -C "$NO_COMMIT_REPO" commit -m base >/dev/null
+git -C "$NO_COMMIT_REPO" worktree add --orphan -b no-commit/unborn "$NO_COMMIT_WT/unborn" >/dev/null
+git -C "$NO_COMMIT_REPO" worktree add -b no-commit/dangling "$NO_COMMIT_WT/dangling" main >/dev/null
+DANGLING_ADMIN="$(git -C "$NO_COMMIT_WT/dangling" rev-parse --absolute-git-dir)"
+printf 'ref: refs/heads/gone\n' > "$DANGLING_ADMIN/HEAD"
+git -C "$NO_COMMIT_REPO" worktree add -b no-commit/missing-object "$NO_COMMIT_WT/missing-object" main >/dev/null
+MISSING_ADMIN="$(git -C "$NO_COMMIT_WT/missing-object" rev-parse --absolute-git-dir)"
+printf 'ffffffffffffffffffffffffffffffffffffffff\n' > "$MISSING_ADMIN/HEAD"
+git -C "$NO_COMMIT_REPO" worktree add -b no-commit/merged "$NO_COMMIT_WT/merged" main >/dev/null
+printf 'merged sibling\n' > "$NO_COMMIT_WT/merged/merged.txt"
+git -C "$NO_COMMIT_WT/merged" add merged.txt
+git -C "$NO_COMMIT_WT/merged" commit -m merged >/dev/null
+git -C "$NO_COMMIT_REPO" merge --no-ff no-commit/merged -m 'merge no-commit sibling' >/dev/null
+(cd "$NO_COMMIT_REPO" && AYC_MAIN_DIR="$NO_COMMIT_REPO" /bin/bash scripts/wt-prune.sh --under "$NO_COMMIT_WT") > "$TEST_ROOT/no-commit.out" 2>&1 || fail 'unborn and dangling HEAD prune run failed'
+grep -Fq "keep $NO_COMMIT_WT/unborn: no commit at HEAD" "$TEST_ROOT/no-commit.out" || fail 'orphan worktree was not kept without a commit at HEAD'
+grep -Fq "keep $NO_COMMIT_WT/dangling: no commit at HEAD" "$TEST_ROOT/no-commit.out" || fail 'dangling symbolic HEAD was not kept without a commit'
+grep -Fq "keep $NO_COMMIT_WT/missing-object: no commit at HEAD" "$TEST_ROOT/no-commit.out" || fail 'missing-object HEAD was not kept'
+[ ! -e "$NO_COMMIT_WT/merged" ] || fail 'merged sibling was not removed alongside no-commit worktrees'
+grep -Fq 'Summary: removed 1, kept 3, stale 0' "$TEST_ROOT/no-commit.out" || fail 'no-commit run did not continue through all candidates and print its summary'
+pass 'unborn, dangling and missing-object HEADs are kept while a merged sibling is removed'
+
+MISSING_REPO="$TEST_ROOT/missing-object-repo"
+MISSING_WT="$TEST_ROOT/missing-object-worktrees/candidate"
+MISSING_BIN="$TEST_ROOT/missing-object-bin"
+mkdir -p "$MISSING_REPO/scripts" "$MISSING_BIN"
+cp "$ROOT/scripts/wt-prune.sh" "$ROOT/scripts/lib.sh" "$MISSING_REPO/scripts/"
+git -C "$MISSING_REPO" init -b main >/dev/null
+git -C "$MISSING_REPO" config user.name 'Missing Object Test'
+git -C "$MISSING_REPO" config user.email 'missing-object@example.test'
+printf 'base object\n' > "$MISSING_REPO/base.txt"
+git -C "$MISSING_REPO" add base.txt
+git -C "$MISSING_REPO" commit -m base >/dev/null
+MISSING_BASE_OID="$(git -C "$MISSING_REPO" rev-parse main)"
+MISSING_OBJECT_PATH="$MISSING_REPO/.git/objects/${MISSING_BASE_OID:0:2}/${MISSING_BASE_OID:2}"
+[ -f "$MISSING_OBJECT_PATH" ] || fail 'missing-object test requires a loose base commit object'
+git -C "$MISSING_REPO" worktree add -b missing/object "$MISSING_WT" main >/dev/null
+printf 'worker commit\n' > "$MISSING_WT/worker.txt"
+git -C "$MISSING_WT" add worker.txt
+git -C "$MISSING_WT" commit -m worker >/dev/null
+cat > "$MISSING_BIN/lsof" <<'LSOF_MISSING'
+#!/bin/sh
+if [ ! -e "$AYC_MISSING_OBJECT_MARKER" ]; then
+  rm -f "$AYC_MISSING_OBJECT_PATH"
+  touch "$AYC_MISSING_OBJECT_MARKER"
+fi
+exec "$AYC_REAL_LSOF" "$@"
+LSOF_MISSING
+chmod +x "$MISSING_BIN/lsof"
+AYC_MAIN_DIR="$MISSING_REPO" AYC_MISSING_OBJECT_PATH="$MISSING_OBJECT_PATH" AYC_MISSING_OBJECT_MARKER="$TEST_ROOT/missing-object-deleted" AYC_REAL_LSOF="$(command -v lsof)" PATH="$MISSING_BIN:$PATH" /bin/bash "$MISSING_REPO/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/missing-object.out" 2>&1 || fail 'missing base object caused wt-prune to abort'
+grep -Fq "keep $MISSING_WT: commits not in base" "$TEST_ROOT/missing-object.out" || fail 'missing comparison object was not retained'
+grep -Fq 'Summary:' "$TEST_ROOT/missing-object.out" || fail 'missing comparison object prevented summary output'
+pass 'missing comparison object is kept without aborting the prune run'

@@ -51,18 +51,23 @@ assert_outside_deploy "$ROOT" 'wt-prune checkout'
 COMMON_DIR="$(git -C "$ROOT" rev-parse --git-common-dir 2>/dev/null)" || die 'could not resolve git common directory'
 case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$ROOT/$COMMON_DIR" ;; esac
 COMMON_DIR="$(canonical_dir "$COMMON_DIR")" || die 'could not resolve git common directory'
+refuse_replace_refs "$ROOT" "$COMMON_DIR"
 
 usage() {
   cat <<'USAGE'
 Usage: bash scripts/wt-prune.sh [--dry-run] [--base <ref>] [--under <dir>] [--branch-prefix <prefix>] [--keep-branch <branch>]... [-h|--help]
 
-Safely remove clean worker worktrees whose commits are present in the base ref.
+Safely remove clean worker worktrees only when HEAD is an ancestor of the
+base commit. Keeps protected branches, worktrees without a commit at HEAD,
+and any worktree containing a nested repository. Refuses replace refs and
+grafts.
 Set AYC_MAIN_DIR to select the checkout whose worktrees are managed.
 USAGE
 }
 
 DRY_RUN=0
-BASE=main
+BASE=refs/heads/main
+BASE_EXPLICIT=0
 UNDER_INPUT=''
 BRANCH_PREFIX=''
 KEEP_BRANCHES=()
@@ -72,6 +77,7 @@ while [ "$#" -gt 0 ]; do
     --base)
       [ "$#" -ge 2 ] || { usage >&2; die '--base requires a ref'; }
       BASE="$2"
+      BASE_EXPLICIT=1
       shift 2
       ;;
     --under)
@@ -116,7 +122,17 @@ TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/ayc-wt-prune.XXXXXX")" || die 'could not 
 cleanup() { rm -rf "$TMP_ROOT"; }
 trap cleanup EXIT
 
-BASE_OID="$(git -C "$ROOT" rev-parse --verify --quiet "$BASE^{commit}")" || die "base is not a commit: $BASE"
+if BASE_OID="$(resolve_base_commit "$ROOT" "$BASE" "$BASE_EXPLICIT")"; then
+  :
+else
+  BASE_STATUS=$?
+  [ "$BASE_STATUS" -ne 2 ] || die "ambiguous base: $BASE"
+  die "base is not a commit: $BASE"
+fi
+BASE_SYMBOLIC_REF="${AYC_PRUNE_BASE_REF:-$BASE}"
+BASE_SYMBOLIC_NAME="$(git -C "$ROOT" rev-parse --symbolic-full-name --quiet "$BASE_SYMBOLIC_REF" 2>/dev/null || true)"
+BASE_BRANCH=''
+case "$BASE_SYMBOLIC_NAME" in refs/heads/*) BASE_BRANCH="${BASE_SYMBOLIC_NAME#refs/heads/}" ;; esac
 git -C "$ROOT" worktree list --porcelain > "$TMP_ROOT/worktrees" || die 'could not list git worktrees'
 
 CURRENT_DIR="$(canonical_dir "$PWD")" || die 'could not resolve current directory'
@@ -144,6 +160,27 @@ while IFS= read -r line || [ -n "$line" ]; do
   esac
 done < "$TMP_ROOT/worktrees"
 finish_entry
+
+PROTECTED_BRANCHES=(main master)
+[ -z "$BASE_BRANCH" ] || PROTECTED_BRANCHES[${#PROTECTED_BRANCHES[@]}]="$BASE_BRANCH"
+for branch in "${WORKTREE_BRANCHES[@]}"; do
+  [ -z "$branch" ] || PROTECTED_BRANCHES[${#PROTECTED_BRANCHES[@]}]="$branch"
+done
+
+branch_protected_for_entry() {
+  local candidate="$1" current_index="$2" protected other_index registered=0
+  [ -n "$candidate" ] || return 1
+  for protected in "${PROTECTED_BRANCHES[@]}"; do
+    if [ "$candidate" = "$protected" ]; then registered=1; break; fi
+  done
+  [ "$registered" -eq 1 ] || return 1
+  for protected in main master "$BASE_BRANCH"; do [ -n "$protected" ] && [ "$candidate" = "$protected" ] && return 0; done
+  for other_index in "${!WORKTREE_BRANCHES[@]}"; do
+    [ "$other_index" -eq "$current_index" ] && continue
+    [ "${WORKTREE_BRANCHES[$other_index]}" = "$candidate" ] && return 0
+  done
+  return 1
+}
 
 path_under_scope() {
   local candidate="$1" resolved suffix='' parent
@@ -224,13 +261,6 @@ unsafe = []
 def inspect(path):
     global build_count
     disk_path = os.path.join(root, path.rstrip(b"/"))
-    ancestor = disk_path if os.path.isdir(disk_path) else os.path.dirname(disk_path)
-    while ancestor.startswith(root + os.sep.encode()):
-        if os.path.lexists(os.path.join(ancestor, b".git")):
-            relative = os.path.relpath(ancestor, root)
-            unsafe.append(b"nested repository: " + relative)
-            return
-        ancestor = os.path.dirname(ancestor)
     if not path.endswith(b"/") or not os.path.isdir(disk_path):
         if is_build(path): build_count += 1
         else: unsafe.append(path)
@@ -238,10 +268,6 @@ def inspect(path):
     found = False
     for parent, dirs, files in os.walk(disk_path):
         dirs.sort(); files.sort()
-        if b".git" in dirs or b".git" in files:
-            relative = os.path.relpath(parent, root)
-            unsafe.append(b"nested repository: " + relative)
-            dirs[:] = [name for name in dirs if name != b".git"]
         for name in files:
             relative = os.path.relpath(os.path.join(parent, name), root)
             if is_build(relative): build_count += 1
@@ -278,6 +304,16 @@ has_submodules() {
 
 is_merged() {
   git -C "$ROOT" merge-base --is-ancestor "$1" "$BASE_OID"
+}
+
+inspect_nested_repository() {
+  local worktree="$1" nested_path nested_parent
+  NESTED_REPOSITORY=''
+  nested_path="$(find "$worktree" -mindepth 2 -iname .git -prune -print -quit)" || die "could not inspect nested repositories: $worktree"
+  [ -n "$nested_path" ] || return 1
+  nested_parent="$(dirname "$nested_path")"
+  NESTED_REPOSITORY="${nested_parent#"$worktree"/}"
+  return 0
 }
 
 REMOVED=0
@@ -328,6 +364,16 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
+  if ! WORKTREE_HEAD="$(git -C "$path" rev-parse --verify --quiet 'HEAD^{commit}' 2>/dev/null)"; then
+    printf '%skeep %s: no commit at HEAD\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if inspect_nested_repository "$path"; then
+    printf '%skeep %s: nested repository: %s\n' "$prefix" "$path" "$NESTED_REPOSITORY"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   KEEP_BRANCH=0
   if [ "${#KEEP_BRANCHES[@]}" -gt 0 ]; then
     for keep_branch in "${KEEP_BRANCHES[@]}"; do
@@ -336,6 +382,11 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   fi
   if [ "$KEEP_BRANCH" -eq 1 ]; then
     printf '%skeep %s: retained by caller\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if branch_protected_for_entry "$branch" "$i"; then
+    printf '%skeep %s: protected branch %s\n' "$prefix" "$path" "$branch"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -403,7 +454,7 @@ PY
     KEPT=$((KEPT + 1))
     continue
   fi
-  RECORDED_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not record worktree HEAD: $path"
+  RECORDED_HEAD="$WORKTREE_HEAD"
   if is_merged "$RECORDED_HEAD"; then
     :
   else
@@ -424,6 +475,11 @@ PY
     KEPT=$((KEPT + 1))
     continue
   fi
+  if inspect_nested_repository "$path"; then
+    printf 'keep %s: nested repository: %s\n' "$path" "$NESTED_REPOSITORY"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   if [ "$FINAL_IGNORED_COUNT" -ne "$OTHER_IGNORED_COUNT" ] ||
     ! cmp -s "$TMP_ROOT/initial-ignored-status" "$TMP_ROOT/ignored-status" ||
     ! cmp -s "$TMP_ROOT/initial-env-paths" "$TMP_ROOT/env-paths"; then
@@ -436,7 +492,11 @@ PY
     KEPT=$((KEPT + 1))
     continue
   fi
-  CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"
+  if ! CURRENT_HEAD="$(git -C "$path" rev-parse --verify --quiet 'HEAD^{commit}' 2>/dev/null)"; then
+    printf 'keep %s: no commit at HEAD\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"
   if [ "$CURRENT_HEAD" != "$RECORDED_HEAD" ] || [ -n "$CURRENT_STATUS" ]; then
     printf 'keep %s: changed during run\n' "$path"

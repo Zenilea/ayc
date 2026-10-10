@@ -40,10 +40,16 @@ Put new round handoffs, reviews and worker prompts here, named
   `dist`, `coverage`, `playwright-report`, or `test-results`, or the basename
   ends in `.tsbuildinfo` or is exactly `.DS_Store`. For example,
   `imports/dist/report.csv` is not build output. Every other ignored or
-  untracked path keeps the worktree and names the first one. An ignored
-  directory containing `.git` is kept as a nested repository. Worktrees with
+  untracked path keeps the worktree and names the first one. Worktrees with
   skip-worktree or assume-unchanged files, sparse checkout, or submodules are
   always kept. If a round worktree directory is gone, close removes only its
   Git worktree registration and leaves its branch; it never changes other
   worktrees' registrations. `wt-prune.sh` refuses to run inside the deploy
-  checkout. Keep nothing needed later in `/tmp` or `~/Projects/ayc-wt`.
+  checkout. Any case-insensitive `.git` entry at least two levels below a
+  worktree root keeps it as `nested repository: <path>`, including under
+  `node_modules`. Worktrees on `main`, `master`, the selected base branch, or a
+  branch checked out in another worktree are kept as `protected branch <name>`;
+  unborn or dangling HEADs are kept as `no commit at HEAD`. Grafts or replace
+  refs make the tools refuse to run. There is a small window between the final
+  recheck and `git worktree remove` in which another process could change a
+  worktree. Keep nothing needed later in `/tmp` or `~/Projects/ayc-wt`.

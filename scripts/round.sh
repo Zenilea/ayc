@@ -10,6 +10,7 @@ case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$ROOT/$COMMON_DIR" ;; esac
 COMMON_DIR="$(canonical_dir "$COMMON_DIR")" || die 'round.sh runs from the main checkout; could not resolve the git common directory'
 ROOT_GIT_DIR="$(canonical_dir "$ROOT/.git")" || die 'round.sh runs from the main checkout; .git must be a directory'
 [ "$COMMON_DIR" = "$ROOT_GIT_DIR" ] || die 'round.sh runs from the main checkout, not a linked worktree'
+refuse_replace_refs "$ROOT" "$COMMON_DIR"
 export AYC_MAIN_DIR="$ROOT"
 
 usage() {
@@ -269,7 +270,7 @@ prune_round() {
   if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
     for live_branch in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$live_branch"); done
   fi
-  if ! bash "$SCRIPT_DIR/wt-prune.sh" "${PRUNE_ARGS[@]}" > "$TMP_PRUNE" 2>&1; then
+  if ! AYC_PRUNE_BASE_REF="$BASE" bash "$SCRIPT_DIR/wt-prune.sh" "${PRUNE_ARGS[@]}" > "$TMP_PRUNE" 2>&1; then
     cat "$TMP_PRUNE"
     die 'wt-prune failed during close'
   fi
@@ -378,7 +379,7 @@ case "$ACTION" in
     fi
     [ ! -s "$TMP_ERR" ] || cat "$TMP_ERR" >&2
     cat "$TMP_FILE"
-    BASE_COMMIT="$(git -C "$ROOT" rev-parse --verify 'main^{commit}')" || die 'main does not resolve to a commit'
+    BASE_COMMIT="$(git -C "$ROOT" rev-parse --verify --quiet 'refs/heads/main^{commit}')" || die 'main does not resolve to a commit'
     mkdir -p "$RUN_DIR" "$HANDOFF_DIR"
     NOW="$(timestamp)"
     /usr/bin/python3 - "$TMP_FILE" "$RUN_DIR/round.json" "$ROUND" "$BASE_COMMIT" "$NOW" <<'PY'
@@ -407,19 +408,20 @@ PY
     fi
     shift 3
     KIND=''
-    BASE='main'
+    BASE='refs/heads/main'
+    BASE_EXPLICIT=0
     while [ "$#" -gt 0 ]; do
       case "$1" in
         --content) [ -z "$KIND" ] || die 'choose exactly one worker kind'; KIND=content; shift ;;
         --code) [ -z "$KIND" ] || die 'choose exactly one worker kind'; KIND=code; shift ;;
-        --base) [ "$#" -ge 2 ] || die '--base requires a ref'; BASE="$2"; shift 2 ;;
+        --base) [ "$#" -ge 2 ] || die '--base requires a ref'; BASE="$2"; BASE_EXPLICIT=1; shift 2 ;;
         --) shift; break ;;
         *) die "unknown worker option: $1" ;;
       esac
     done
     [ -n "$KIND" ] || die 'worker requires --content or --code'
     [ "$#" -gt 0 ] || die 'worker requires a command after --'
-    git -C "$ROOT" rev-parse --verify "$BASE^{commit}" >/dev/null 2>&1 || die "base ref does not resolve to a commit: $BASE"
+    resolve_round_base "$BASE" "$BASE_EXPLICIT"
     BRANCH="$ROUND/$NAME"
     WORKTREE="$WT_DIR/$ROUND-$NAME"
     OUTPUT="$ROOT/docs/handoff/rounds/$ROUND/$NAME.md"
@@ -431,7 +433,7 @@ PY
     if git -C "$ROOT" show-ref --verify --quiet "refs/heads/$BRANCH"; then die "branch already exists: $BRANCH"; fi
     [ ! -e "$WORKTREE" ] || die "worktree path already exists: $WORKTREE"
     mkdir -p "$WT_DIR" "$HANDOFF_DIR" "$RUN_DIR"
-    git -C "$ROOT" worktree add -b "$BRANCH" "$WORKTREE" "$BASE"
+    git -C "$ROOT" worktree add -b "$BRANCH" "$WORKTREE" "$BASE_OID"
     START_TIME="$(timestamp)"
     WORKER_EXIT=0
     WORKER_PID=''
@@ -515,10 +517,11 @@ PY
 
   close)
     [ "$#" -le 4 ] || { usage >&2; exit 1; }
-    BASE='main'
-    if [ "$#" -gt 2 ]; then [ "$3" = --base ] && [ "$#" -eq 4 ] || { usage >&2; exit 1; }; BASE="$4"; fi
+    BASE='refs/heads/main'
+    BASE_EXPLICIT=0
+    if [ "$#" -gt 2 ]; then [ "$3" = --base ] && [ "$#" -eq 4 ] || { usage >&2; exit 1; }; BASE="$4"; BASE_EXPLICIT=1; fi
     [ -f "$RUN_DIR/round.json" ] || die 'round was never opened'
-    BASE_OID="$(git -C "$ROOT" rev-parse --verify --quiet "$BASE^{commit}")" || die "base is not a commit: $BASE"
+    resolve_round_base "$BASE" "$BASE_EXPLICIT"
     ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees'
     clean_round_next
     prune_round

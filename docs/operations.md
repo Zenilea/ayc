@@ -73,9 +73,16 @@ build allowlist is `node_modules`, `.next`, `.turbo`, `dist`, `coverage`,
 segment or basename, plus basenames ending in `.tsbuildinfo` or exactly
 `.DS_Store`. For example, `imports/dist/report.csv` is not build output. Every
 other ignored or untracked path keeps the worktree and names the first one in
-its reason. An ignored directory containing a `.git` file or directory is also
-kept as a nested repository. Worktrees with skip-worktree or assume-unchanged
+its reason. Worktrees with skip-worktree or assume-unchanged
 files, sparse checkout, or submodules are always kept.
+Any case-insensitive `.git` entry at least two levels below a worktree root
+keeps it as `nested repository: <path>`, including repositories under
+`node_modules` and tracked source directories. Worktrees on `main`, `master`,
+the selected base branch, or a branch checked out in another worktree are kept
+as `protected branch <name>`. An unborn or dangling HEAD is kept with the
+reason `no commit at HEAD`. The tools refuse to run when grafts or replace refs
+exist because they can change ancestry results.
+
 For a round worktree whose directory is already gone, close removes only its
 Git worktree registration and leaves its branch. It never changes other
 worktrees' registrations. `wt-prune.sh` refuses to run from inside the deploy
@@ -83,10 +90,11 @@ checkout. Close reports each remaining worktree and reason, then records a
 footprint report. Exit 4 means one or more round worktrees remain. If none
 remain, exit 2 means the guard blocks on budget; exit 0 means close completed
 within budget. Inspect a kept reason and resolve or clean that branch before
-retrying close. Use
-`close --base <ref>` to select another integration base. A SIGKILL of
-`round.sh` skips worker cleanup; close catches the leftover `.next` when no
-process is using that worktree.
+retrying close. Use `close --base <ref>` to select another integration base.
+There is a small window between the final recheck and `git worktree remove` in
+which another process could change a worktree. A SIGKILL of `round.sh` skips
+worker cleanup; close catches the leftover `.next` when no process is using
+that worktree.
 
 Worker logs, status, and process-group files are in the git-ignored
 `.runs/<round>/`; worker outputs belong in `docs/handoff/rounds/<round>/`.

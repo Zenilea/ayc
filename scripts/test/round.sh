@@ -147,6 +147,15 @@ pass 'default HOME deploy protection refuses creation, and its mutant is caught'
 
 MERGED_ROUND='2026-10-10-merged'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-open.out"
+git -C "$T" tag main main
+set +e
+(cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" ambiguous --content --base main -- true) > "$TEST_ROOT/round-ambiguous-base.out" 2>&1
+ROUND_AMBIGUOUS_STATUS=$?
+set -e
+git -C "$T" tag -d main >/dev/null
+[ "$ROUND_AMBIGUOUS_STATUS" -eq 1 ] && grep -Fq 'ambiguous base: main' "$TEST_ROOT/round-ambiguous-base.out" || fail 'round worker accepted an ambiguous branch/tag base'
+[ ! -e "$WT_DIR/$MERGED_ROUND-ambiguous" ] || fail 'ambiguous round base created a worktree'
+pass 'round worker refuses a tag and branch with the same base name'
 (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" foo --content -- sh -c 'printf merged > merged.txt; git add merged.txt; git commit -m merged >/dev/null') > "$TEST_ROOT/merged-worker.out"
 if (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/duplicate-open.out" 2>&1; then fail 'open accepted an existing round with a worktree'; fi
 grep -Fq 'round already has worktrees' "$TEST_ROOT/duplicate-open.out" || fail 'duplicate open did not report the existing round worktree'
