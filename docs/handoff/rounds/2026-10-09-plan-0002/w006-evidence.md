@@ -10,3 +10,7 @@ Full log: docs/handoff/rounds/2026-10-10-trial/trial-log.md (run-trial.sh, run-s
 - Close (01:37 EDT): wt-prune removed all four worktrees and branches; kept 0; close.json real 0.280 GB, shown 3.009 GB, free 92.82 GB. Guard afterwards: leftovers 0, Result ok, total real 0.28 GB. Difference from baseline: 0.00 GB (limit 0.2 GB), within budget.
 - Nothing needed later is in /tmp: prompts, outputs and logs are in docs/handoff/rounds/2026-10-10-trial/ and .runs/ (git-ignored logs).
 - CI on main: needs the owner's push (pending).
+
+## Second trial, 2026-10-10-trial2 (after the harsh review's fixes, commit b427a908)
+
+Log: docs/handoff/rounds/2026-10-10-trial2/trial2-log.md. One content worker (Physics 1 1.2) started through round.sh; its round.sh was SIGKILLed 20 s in and its Codex process group killed. No status file was written (cleanup skipped as designed) and the worktree stayed with one uncommitted edit; 100 MiB of fake build output was planted in its apps/web/.next. `status` listed the worktree. First `close`: deleted the .next, kept the worktree with reason "uncommitted changes", exit 4. The interrupted edit was discarded by hand (`git checkout -- .`); second `close`: wt-prune removed the clean worktree and branch, kept 0, exit 0. close.json real 0.294 GB against round.json 0.293 GB (difference 0.000 GB, limit 0.2 GB); guard afterwards leftovers 0, Result ok, exit 0. Only the main worktree remains; /tmp holds nothing needed later.
