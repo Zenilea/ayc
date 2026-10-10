@@ -69,11 +69,14 @@ their ignored build output. The ignored build allowlist is `node_modules`,
 `*.tsbuildinfo`, and `.DS_Store`, when the name is the first path segment or
 basename. Every other ignored or untracked path keeps the worktree and names
 the first one in its reason, such as `ignored files: imports/user-upload.csv`.
-Close reports
-each remaining worktree and reason, then records a footprint report. Exit 4
-means one or more round worktrees remain; otherwise exit 2 means the guard
-blocks on budget, and exit 0 means close completed within budget. Inspect any
-kept reason and resolve or clean those branches before retrying close. Use
+For a round worktree whose directory is already gone, close removes only its
+Git worktree registration and leaves its branch. It never changes other
+worktrees' registrations. `wt-prune.sh` refuses to run from inside the deploy
+checkout. Close reports each remaining worktree and reason, then records a
+footprint report. Exit 4 means one or more round worktrees remain. If none
+remain, exit 2 means the guard blocks on budget; exit 0 means close completed
+within budget. Inspect a kept reason and resolve or clean that branch before
+retrying close. Use
 `close --base <ref>` to select another integration base. A SIGKILL of
 `round.sh` skips worker cleanup; close catches the leftover `.next` when no
 process is using that worktree.

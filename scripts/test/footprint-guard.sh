@@ -136,7 +136,7 @@ if [ -d "$REAL_OWNER_DEPLOY" ]; then
   HOME="$T/home-without-deploy" env -u AYC_OWNER_HOME -u AYC_DEPLOY_DIR /bin/bash -c '. "$1"; protected_deploy_roots' _ "$T/repo/scripts/lib.sh" > "$T/real-owner-roots.txt" || fail 'protected deploy root helper failed with HOME overridden'
   grep -Fqx "$REAL_OWNER_CANONICAL" "$T/real-owner-roots.txt" || fail 'real owner deploy root was missing when HOME was overridden'
   mkdir -p "$T/wt/real-owner-probe/apps/web"
-  ln -s "$REAL_OWNER_DEPLOY/apps/web/.next" "$T/wt/real-owner-probe/apps/web/.next"
+  ln -s "$REAL_OWNER_DEPLOY" "$T/wt/real-owner-probe/apps/web/.next"
   env -u AYC_OWNER_HOME -u AYC_DEPLOY_DIR HOME="$T/home-without-deploy" AYC_WT_DIR="$T/wt" /bin/bash "$T/repo/scripts/footprint-guard.sh" --dry-run --json > "$T/real-owner-candidate.json" || fail 'guard failed against the real owner deploy candidate'
   /usr/bin/python3 - "$T/real-owner-candidate.json" "$T/wt/real-owner-probe/apps/web/.next" <<'PY' || fail 'guard did not keep the candidate inside the real owner deploy identity'
 import json, sys

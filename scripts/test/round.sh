@@ -253,41 +253,83 @@ printf retained > "$CASE_CLOSE_WT/apps/web/.next/keep"
 (cd "$CASE_CLOSE_WT" && exec sleep 300) &
 SLEEP_PID=$!
 sleep 1
-if ! lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$WT_DIR/$CASE_CLOSE_ROUND-in-use"; then
-  printf 'NOTE round.sh: APFS/lsof did not report on-disk uppercase spelling for case-close fixture\n'
-else
-  cp "$T/scripts/lib.sh" "$TEST_ROOT/case-close-lib.good.sh"
-  /usr/bin/python3 - "$T/scripts/lib.sh" <<'PY'
+CASE_CLOSE_PHYSICAL="$(cd -P "$CASE_CLOSE_WT" && /bin/pwd -P)"
+[ "$CASE_CLOSE_PHYSICAL" != "$CASE_CLOSE_WT" ] || fail 'case-close fixture did not produce different Git and on-disk spellings'
+CASE_LSOF_BIN="$TEST_ROOT/case-lsof-bin"
+mkdir -p "$CASE_LSOF_BIN"
+cat > "$CASE_LSOF_BIN/lsof" <<'LSOF_CASE'
+#!/bin/sh
+printf 'p12345\nn%s\n' "$AYC_CASE_CWD"
+LSOF_CASE
+chmod +x "$CASE_LSOF_BIN/lsof"
+if ! AYC_CASE_CWD="$CASE_CLOSE_PHYSICAL" PATH="$CASE_LSOF_BIN:$PATH" /bin/bash -c '. "$1"; cwd_in_use "$2" "$3"' _ "$T/scripts/lib.sh" "$CASE_CLOSE_WT" "$(printf 'p12345\nn%s\n' "$CASE_CLOSE_PHYSICAL")"; then
+  fail 'cwd_in_use did not canonicalize the captured case-variant lsof fixture'
+fi
+cp "$T/scripts/lib.sh" "$TEST_ROOT/case-close-lib.good.sh"
+/usr/bin/python3 - "$T/scripts/lib.sh" <<'PY'
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
 source = source.replace('target="$(canonical_dir "$target" 2>/dev/null)" || return 0', 'target="$target"', 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
-  set +e
-  (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-mutant.out" 2>&1
-  CASE_CLOSE_MUTANT_STATUS=$?
-  set -e
-  mv "$TEST_ROOT/case-close-lib.good.sh" "$T/scripts/lib.sh"
-  [ "$CASE_CLOSE_MUTANT_STATUS" -eq 4 ] || fail 'case-variant round mutant did not leave its unmerged worktree'
-  if grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close-mutant.out"; then fail 'case-variant round assertion did not detect the raw-path mutant'; fi
-  [ ! -e "$CASE_CLOSE_WT/apps/web/.next" ] || fail 'raw-path mutant unexpectedly recognized the in-use worktree'
-  mkdir -p "$CASE_CLOSE_WT/apps/web/.next"
-  printf retained > "$CASE_CLOSE_WT/apps/web/.next/keep"
-  set +e
-  (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close.out" 2>&1
-  CASE_CLOSE_STATUS=$?
-  set -e
-  [ "$CASE_CLOSE_STATUS" -eq 4 ] || fail 'case-variant in-use round close did not keep the worktree'
-  grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close.out" || fail 'round close case-variant in-use reason was missing'
-  [ -f "$CASE_CLOSE_WT/apps/web/.next/keep" ] && [ -d "$CASE_CLOSE_WT" ] || fail 'round close removed case-variant in-use worktree output'
-  kill "$SLEEP_PID" >/dev/null 2>&1 || true
-  wait "$SLEEP_PID" 2>/dev/null || true
-  SLEEP_PID=''
-  git -C "$T" merge --no-ff "$CASE_CLOSE_ROUND/in-use" -m 'integrate case close fixture' >/dev/null
-  (cd "$T" && bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-again.out"
-  pass 'round close case-variant assertion catches the raw-path mutant and preserves the busy worktree'
-fi
+set +e
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" AYC_CASE_CWD="$CASE_CLOSE_PHYSICAL" PATH="$CASE_LSOF_BIN:$PATH" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-mutant-a.out" 2>&1
+CASE_CLOSE_MUTANT_A_STATUS=$?
+set -e
+mv "$TEST_ROOT/case-close-lib.good.sh" "$T/scripts/lib.sh"
+[ "$CASE_CLOSE_MUTANT_A_STATUS" -eq 4 ] || fail 'case-variant round mutant (a) did not leave its unmerged worktree'
+if grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close-mutant-a.out"; then fail 'round close did not detect raw-path mutant (a)'; fi
+[ ! -e "$CASE_CLOSE_WT/apps/web/.next" ] || fail 'raw-path mutant (a) unexpectedly recognized the in-use worktree'
+mkdir -p "$CASE_CLOSE_WT/apps/web/.next"
+printf retained > "$CASE_CLOSE_WT/apps/web/.next/keep"
+
+cp "$T/scripts/wt-prune.sh" "$TEST_ROOT/case-close-prune.good.sh"
+/usr/bin/python3 - "$T/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('if cwd_in_use "$path"; then', '''if lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$path"; then''')
+open(path, "w", encoding="utf-8").write(source)
+PY
+set +e
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" AYC_CASE_CWD="$CASE_CLOSE_PHYSICAL" PATH="$CASE_LSOF_BIN:$PATH" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-mutant-b.out" 2>&1
+CASE_CLOSE_MUTANT_B_STATUS=$?
+set -e
+mv "$TEST_ROOT/case-close-prune.good.sh" "$T/scripts/wt-prune.sh"
+[ "$CASE_CLOSE_MUTANT_B_STATUS" -eq 4 ] || fail 'case-variant round mutant (b) did not leave its unmerged worktree'
+if grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close-mutant-b.out"; then fail 'round close did not detect exact-case wt-prune mutant (b)'; fi
+[ -f "$CASE_CLOSE_WT/apps/web/.next/keep" ] || fail 'exact-case wt-prune mutant (b) removed the busy worktree output'
+
+set +e
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" AYC_CASE_CWD="$CASE_CLOSE_PHYSICAL" PATH="$CASE_LSOF_BIN:$PATH" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close.out" 2>&1
+CASE_CLOSE_STATUS=$?
+set -e
+[ "$CASE_CLOSE_STATUS" -eq 4 ] || fail 'case-variant in-use round close did not keep the worktree'
+grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close.out" || fail 'round close case-variant in-use reason was missing'
+[ -f "$CASE_CLOSE_WT/apps/web/.next/keep" ] && [ -d "$CASE_CLOSE_WT" ] || fail 'round close removed case-variant in-use worktree output'
+kill "$SLEEP_PID" >/dev/null 2>&1 || true
+wait "$SLEEP_PID" 2>/dev/null || true
+SLEEP_PID=''
+git -C "$T" merge --no-ff "$CASE_CLOSE_ROUND/in-use" -m 'integrate case close fixture' >/dev/null
+(cd "$T" && bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-again.out"
+pass 'round close case-variant assertion catches both raw-path and exact-case mutants'
+
+WARN_LSOF_BIN="$TEST_ROOT/warning-lsof-bin"
+mkdir -p "$WARN_LSOF_BIN"
+cat > "$WARN_LSOF_BIN/lsof" <<'LSOF_FAIL'
+#!/bin/sh
+exit 1
+LSOF_FAIL
+chmod +x "$WARN_LSOF_BIN/lsof"
+WARN_ROUND='2026-10-10-warning-lsof'
+(cd "$T" && PATH="$WARN_LSOF_BIN:$PATH" bash scripts/round.sh open "$WARN_ROUND") > "$TEST_ROOT/warning-open.out" 2>&1 || fail 'open with a failing lsof shim failed to parse guard JSON'
+grep -Fq 'lsof failed; treating every candidate as in use' "$TEST_ROOT/warning-open.out" || fail 'open did not print the guard warning from stderr'
+[ -f "$T/.runs/$WARN_ROUND/round.json" ] || fail 'open with lsof warning did not create round.json'
+(cd "$T" && PATH="$WARN_LSOF_BIN:$PATH" bash scripts/round.sh close "$WARN_ROUND") > "$TEST_ROOT/warning-close.out" 2>&1 || fail 'close with a failing lsof shim failed to parse guard JSON'
+grep -Fq 'lsof failed; treating every candidate as in use' "$TEST_ROOT/warning-close.out" || fail 'close did not print the guard warning from stderr'
+[ -f "$T/.runs/$WARN_ROUND/close.json" ] || fail 'close with lsof warning did not create close.json'
+pass 'open and close keep guard JSON parseable while printing failing-lsof warnings'
 
 LIVE_NAME='live-group'
 LIVE_WT="$WT_DIR/$ROUND-$LIVE_NAME"

@@ -36,5 +36,8 @@ Put new round handoffs, reviews and worker prompts here, named
   (`node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`,
   `test-results`, `*.tsbuildinfo`, and `.DS_Store`, when the name is the first
   path segment or basename). Every other ignored or untracked path keeps the
-  worktree and names the first one. Keep
-  nothing needed later in `/tmp` or `~/Projects/ayc-wt`.
+  worktree and names the first one. If a round worktree directory is gone,
+  close removes only its Git worktree registration and leaves its branch; it
+  never changes other worktrees' registrations. `wt-prune.sh` refuses to run
+  inside the deploy checkout. Keep nothing needed later in `/tmp` or
+  `~/Projects/ayc-wt`.

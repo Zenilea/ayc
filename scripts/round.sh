@@ -262,7 +262,8 @@ prune_round() {
   local live_branch
   TMP_PRUNE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-prune.XXXXXX")" || die 'could not create prune report file'
   TMP_GUARD="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard.XXXXXX")" || die 'could not create guard report file'
-  trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD"' EXIT
+  TMP_GUARD_ERR="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard-err.XXXXXX")" || die 'could not create guard error file'
+  trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD" "$TMP_GUARD_ERR"' EXIT
   PRUNE_ARGS=(--base "$BASE" --under "$WT_DIR" --branch-prefix "$ROUND/")
   if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
     for live_branch in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$live_branch"); done
@@ -274,9 +275,10 @@ prune_round() {
   cat "$TMP_PRUNE"
   ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees after prune'
   set +e
-  bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD" 2>&1
+  bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD" 2> "$TMP_GUARD_ERR"
   GUARD_STATUS=$?
   set -e
+  [ ! -s "$TMP_GUARD_ERR" ] || cat "$TMP_GUARD_ERR" >&2
   if [ "$GUARD_STATUS" -ne 0 ] && [ "$GUARD_STATUS" -ne 2 ]; then
     tail -n 20 "$TMP_GUARD"
     die "footprint guard failed during close (exit $GUARD_STATUS)"
@@ -359,18 +361,21 @@ case "$ACTION" in
       [ -z "$EXISTING_ROUND_WORKTREES" ] || die "round already has worktrees: $ROUND"
     fi
     TMP_FILE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-open.XXXXXX")" || die 'could not create temporary report file'
-    cleanup_tmp() { rm -f "$TMP_FILE"; }
+    TMP_ERR="$(mktemp "${TMPDIR:-/tmp}/ayc-round-open-err.XXXXXX")" || die 'could not create temporary error file'
+    cleanup_tmp() { rm -f "$TMP_FILE" "$TMP_ERR"; }
     trap cleanup_tmp EXIT
     set +e
-    bash "$SCRIPT_DIR/footprint-guard.sh" --fail-on-leftovers --json > "$TMP_FILE"
+    bash "$SCRIPT_DIR/footprint-guard.sh" --fail-on-leftovers --json > "$TMP_FILE" 2> "$TMP_ERR"
     GUARD_STATUS=$?
     set -e
     if [ "$GUARD_STATUS" -ne 0 ]; then
       tail -n 20 "$TMP_FILE"
+      [ ! -s "$TMP_ERR" ] || tail -n 20 "$TMP_ERR" >&2
       case "$GUARD_STATUS" in 2) CAUSE='over budget' ;; 3) CAUSE='leftover worktrees' ;; *) CAUSE='footprint guard failed' ;; esac
       printf 'round open refused: %s\n' "$CAUSE" >&2
       exit "$GUARD_STATUS"
     fi
+    [ ! -s "$TMP_ERR" ] || cat "$TMP_ERR" >&2
     cat "$TMP_FILE"
     BASE_COMMIT="$(git -C "$ROOT" rev-parse --verify 'main^{commit}')" || die 'main does not resolve to a commit'
     mkdir -p "$RUN_DIR" "$HANDOFF_DIR"

@@ -155,6 +155,7 @@ pass 'dry run reports decisions and leaves worktrees and branches unchanged'
 
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant prune failed'
 grep -Fq '[dry-run] keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-in-use.out" || fail 'case-variant lsof path was not recognized without --under'
+grep -Fq "keep $CASE_WORKTREES/in-use: in use" "$TEST_ROOT/case-in-use.out" || fail 'in-use assertion did not use the path Git recorded'
 pass 'case-variant Git path and lsof path still detect in-use worktrees without --under'
 
 cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
@@ -182,8 +183,9 @@ open(path, "w", encoding="utf-8").write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-raw-cwd-mutant.out" 2>&1 || fail 'raw cwd mutant failed before assertion'
 if grep -Fq 'keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-raw-cwd-mutant.out"; then fail 'case-variant test did not detect raw cwd comparison mutant'; fi
+if grep -Fq "keep $CASE_WORKTREES/in-use: in use" "$TEST_ROOT/case-raw-cwd-mutant.out"; then fail 'Git-recorded path assertion unexpectedly survived raw-path mutant'; fi
 mv "$TEST_ROOT/lib.good.sh" "$FIXTURE/scripts/lib.sh"
-pass 'case-variant assertion trips the raw case-sensitive cwd_path mutant'
+pass 'Git-recorded path assertion is present with canonicalization and absent under raw-path mutant'
 
 cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/prune.good.sh"
 /usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
@@ -227,6 +229,102 @@ pass 'real run removes merged, cherry-picked, build-output-only ignored, detache
 pass 'real run preserves unmerged, modified, untracked, ignored-user-data, nested-env, locked, in-use, and current worktrees and prunes stale metadata'
 pass 'main worktree and main branch remain untouched'
 
+RACE_WT="$WORKTREES/race-cherry"
+add_branch_worktree race/cherry "$RACE_WT"
+printf 'already merged\n' > "$RACE_WT/race.txt"
+git -C "$RACE_WT" add race.txt
+git -C "$RACE_WT" commit -m 'initial race candidate' >/dev/null
+git -C "$FIXTURE" merge --no-ff race/cherry -m 'merge initial race candidate' >/dev/null
+RACE_BIN="$TEST_ROOT/race-bin"
+mkdir -p "$RACE_BIN"
+cat > "$RACE_BIN/lsof" <<'LSOF_RACE'
+#!/bin/sh
+count=0
+[ ! -f "$AYC_LSOF_COUNT" ] || count="$(cat "$AYC_LSOF_COUNT")"
+count=$((count + 1))
+printf '%s\n' "$count" > "$AYC_LSOF_COUNT"
+if [ "$count" -eq 2 ]; then
+  printf 'racing commit\n' > "$AYC_RACE_WORKTREE/raced.txt"
+  git -C "$AYC_RACE_WORKTREE" add raced.txt
+  git -C "$AYC_RACE_WORKTREE" commit -m 'commit during prune' >/dev/null
+fi
+exec "$AYC_REAL_LSOF" "$@"
+LSOF_RACE
+chmod +x "$RACE_BIN/lsof"
+AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-count" AYC_RACE_WORKTREE="$RACE_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/' > "$TEST_ROOT/race-prune.out" 2>&1 || { cat "$TEST_ROOT/race-prune.out" >&2; fail 'race prune failed'; }
+grep -Fq "keep $RACE_WT: changed during run" "$TEST_ROOT/race-prune.out" || fail 'commit made during lsof recheck was not kept as changed during run'
+RACE_HEAD="$(git -C "$RACE_WT" rev-parse HEAD)"
+[ "$(git -C "$FIXTURE" rev-parse refs/heads/race/cherry)" = "$RACE_HEAD" ] || fail 'race branch ref did not retain the new commit'
+[ -d "$RACE_WT" ] || fail 'race prune removed the changed worktree'
+pass 'lsof-triggered commit during pruning is kept and its moved branch ref survives'
+
+RACE_MUTANT_WT="$WORKTREES/race-mutant"
+add_branch_worktree race/mutant "$RACE_MUTANT_WT"
+printf 'already merged mutant\n' > "$RACE_MUTANT_WT/race-mutant.txt"
+git -C "$RACE_MUTANT_WT" add race-mutant.txt
+git -C "$RACE_MUTANT_WT" commit -m 'initial race mutant candidate' >/dev/null
+git -C "$FIXTURE" merge --no-ff race/mutant -m 'merge initial race mutant candidate' >/dev/null
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/race-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"', 'CURRENT_HEAD="$RECORDED_HEAD"', 1)
+source = source.replace('CURRENT_STATUS="$(git -C "$path" status --porcelain)" || die "could not recheck worktree status: $path"', 'CURRENT_STATUS=""', 1)
+source = source.replace('CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"', 'CURRENT_CHERRY=""', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+set +e
+AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-mutant-count" AYC_RACE_WORKTREE="$RACE_MUTANT_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/mutant' > "$TEST_ROOT/race-prune-mutant.out" 2>&1
+RACE_MUTANT_STATUS=$?
+set -e
+mv "$TEST_ROOT/race-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+[ "$RACE_MUTANT_STATUS" -eq 1 ] || fail 'pre-delete HEAD/status/cherry mutant did not fail its branch-ref check'
+[ ! -d "$RACE_MUTANT_WT" ] || fail 'race mutant did not trigger the expected unsafe deletion'
+git -C "$FIXTURE" show-ref --verify --quiet refs/heads/race/mutant || fail 'race mutant removed the moved branch ref'
+pass 'race test catches a mutant that omits the pre-delete commit/status/cherry recheck'
+
+DEPLOY_ROOT="$TEST_ROOT/deploy-root"
+mkdir -p "$DEPLOY_ROOT"
+DEPLOY_WT="$DEPLOY_ROOT/checkout"
+add_branch_worktree deploy/inside "$DEPLOY_WT"
+AYC_DEPLOY_DIR="$DEPLOY_ROOT" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'deploy/' > "$TEST_ROOT/deploy-prune-dry.out" 2>&1 || fail 'deploy candidate dry run failed'
+grep -Fq "[dry-run] keep $DEPLOY_WT: inside deploy directory" "$TEST_ROOT/deploy-prune-dry.out" || fail 'dry run did not name an in-deploy candidate'
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/deploy-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('  if [ "$IN_DEPLOY" -eq 1 ]; then\n    printf \'%skeep %s: inside deploy directory\\n\' "$prefix" "$path"\n    KEPT=$((KEPT + 1))\n    continue\n  fi\n', '', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+AYC_DEPLOY_DIR="$DEPLOY_ROOT" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'deploy/' > "$TEST_ROOT/deploy-prune-mutant.out" 2>&1 || fail 'deploy-protection mutant dry run failed'
+grep -Fq "[dry-run] remove $DEPLOY_WT" "$TEST_ROOT/deploy-prune-mutant.out" || fail 'deploy candidate test did not catch a mutant removing candidate protection'
+mv "$TEST_ROOT/deploy-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+AYC_DEPLOY_DIR="$DEPLOY_ROOT" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'deploy/' > "$TEST_ROOT/deploy-prune.out" 2>&1 || fail 'deploy candidate prune failed'
+grep -Fq "keep $DEPLOY_WT: inside deploy directory" "$TEST_ROOT/deploy-prune.out" || fail 'real prune did not keep an in-deploy candidate'
+[ -d "$DEPLOY_WT" ] && git -C "$FIXTURE" show-ref --verify --quiet refs/heads/deploy/inside || fail 'in-deploy worktree or branch was removed'
+pass 'main-copy wt-prune keeps deploy-root worktrees and its candidate-protection mutant is caught'
+
+DEPLOY_HOME="$TEST_ROOT/deploy-home"
+DEPLOY_CHECKOUT="$DEPLOY_HOME/Projects/ayc-deploy"
+mkdir -p "$DEPLOY_CHECKOUT/scripts"
+cp "$ROOT/scripts/lib.sh" "$ROOT/scripts/wt-prune.sh" "$DEPLOY_CHECKOUT/scripts/"
+git -C "$DEPLOY_CHECKOUT" init -b main >/dev/null
+git -C "$DEPLOY_CHECKOUT" config user.name deploy-test
+git -C "$DEPLOY_CHECKOUT" config user.email deploy@example.test
+git -C "$DEPLOY_CHECKOUT" add scripts
+git -C "$DEPLOY_CHECKOUT" commit -m deploy-fixture >/dev/null
+DEPLOY_INVENTORY_BEFORE="$(find "$DEPLOY_CHECKOUT" -print | sort)"
+set +e
+(cd "$TEST_ROOT" && env -u AYC_MAIN_DIR -u AYC_DEPLOY_DIR -u AYC_OWNER_HOME HOME="$DEPLOY_HOME" /bin/bash "$DEPLOY_CHECKOUT/scripts/wt-prune.sh") > "$TEST_ROOT/self-deploy-prune.out" 2>&1
+SELF_DEPLOY_STATUS=$?
+set -e
+[ "$SELF_DEPLOY_STATUS" -eq 1 ] || fail 'wt-prune ran from inside a deploy checkout'
+grep -Fq 'wt-prune checkout is inside a protected deploy directory' "$TEST_ROOT/self-deploy-prune.out" || fail 'self-deploy refusal message was unclear'
+[ "$DEPLOY_INVENTORY_BEFORE" = "$(find "$DEPLOY_CHECKOUT" -print | sort)" ] || fail 'wt-prune changed its deploy checkout'
+pass 'wt-prune refuses its own deploy checkout and preserves its files'
+
 OUTSIDE="$TEST_ROOT/outside/scope-target"
 mkdir -p "$(dirname "$OUTSIDE")"
 add_branch_worktree scope/outside "$OUTSIDE"
@@ -244,10 +342,21 @@ git -C "$FIXTURE" show-ref --verify --quiet refs/heads/scope/outside || fail '--
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed out-of-scope stale metadata'
 pass '--under and --branch-prefix leave matching worktrees and stale metadata outside scope untouched'
 
+LOCKED_STALE="$WORKTREES/locked-missing"
+add_branch_worktree locked-missing "$LOCKED_STALE"
+git -C "$FIXTURE" worktree lock "$LOCKED_STALE"
+rm -rf "$LOCKED_STALE"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix locked-missing > "$TEST_ROOT/locked-stale.out" 2>&1 || fail 'locked stale worktree check failed'
+grep -Fq "keep $LOCKED_STALE: locked, directory missing" "$TEST_ROOT/locked-stale.out" || fail 'missing locked worktree was not identified as locked'
+grep -Fq 'Summary: removed 0, kept 1, stale 0' "$TEST_ROOT/locked-stale.out" || fail 'locked stale worktree was counted as prunable'
+git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $LOCKED_STALE" || fail 'locked stale record was removed'
+pass 'locked worktree with a missing directory is kept and excluded from prune counts'
+
 SCOPED_STALE="$WORKTREES/scope-stale"
 add_branch_worktree scope/inside-stale "$SCOPED_STALE"
 rm -rf "$SCOPED_STALE"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix 'scope/' > "$TEST_ROOT/scoped-stale.out" 2>&1 || fail 'scoped stale prune failed'
 grep -Fq "prune $SCOPED_STALE: directory missing" "$TEST_ROOT/scoped-stale.out" || fail 'scoped stale worktree was not reported as pruned'
 if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $SCOPED_STALE"; then fail 'scoped stale worktree metadata remains'; fi
-pass 'scoped prune runs git worktree prune for in-scope missing directories'
+git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed an out-of-scope stale registration'
+pass 'scoped prune removes only the in-scope stale admin record'

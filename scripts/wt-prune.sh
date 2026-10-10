@@ -8,6 +8,49 @@ ROOT="${AYC_MAIN_DIR:-$(cd -P "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)}"
 [ -d "$ROOT" ] || die "main checkout is not a directory: $ROOT"
 ROOT="$(canonical_dir "$ROOT")" || die "could not resolve main checkout: $ROOT"
 
+DEPLOY_DIRS=()
+DEPLOY_IDS=()
+PROTECTED_DEPLOYS="$(protected_deploy_roots)" || die 'could not list protected deploy directories'
+while IFS= read -r deploy_path; do
+  [ -n "$deploy_path" ] || continue
+  deploy_id="$(file_identity "$deploy_path")" || die "could not identify protected deploy directory: $deploy_path"
+  duplicate=0
+  if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
+    for existing_id in "${DEPLOY_IDS[@]}"; do [ "$existing_id" != "$deploy_id" ] || duplicate=1; done
+  fi
+  if [ "$duplicate" -eq 0 ]; then
+    DEPLOY_DIRS[${#DEPLOY_DIRS[@]}]="$deploy_path"
+    DEPLOY_IDS[${#DEPLOY_IDS[@]}]="$deploy_id"
+  fi
+done <<EOF
+$PROTECTED_DEPLOYS
+EOF
+if [ "${AYC_DEPLOY_DIR+x}" = x ]; then
+  [ -d "$AYC_DEPLOY_DIR" ] || die "AYC_DEPLOY_DIR does not exist: $AYC_DEPLOY_DIR"
+  explicit_deploy="$(canonical_dir "$AYC_DEPLOY_DIR")" || die "could not resolve AYC_DEPLOY_DIR: $AYC_DEPLOY_DIR"
+  explicit_id="$(file_identity "$explicit_deploy")" || die "could not identify AYC_DEPLOY_DIR: $AYC_DEPLOY_DIR"
+  duplicate=0
+  if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
+    for existing_id in "${DEPLOY_IDS[@]}"; do [ "$existing_id" != "$explicit_id" ] || duplicate=1; done
+  fi
+  if [ "$duplicate" -eq 0 ]; then DEPLOY_DIRS[${#DEPLOY_DIRS[@]}]="$explicit_deploy"; DEPLOY_IDS[${#DEPLOY_IDS[@]}]="$explicit_id"; fi
+fi
+assert_outside_deploy() {
+  local candidate="$1" identity
+  [ "${#DEPLOY_IDS[@]}" -gt 0 ] || return 0
+  for identity in "${DEPLOY_IDS[@]}"; do
+    if path_is_inside_identity "$candidate" "$identity"; then
+      die "$2 is inside a protected deploy directory: $candidate"
+    fi
+  done
+  return 0
+}
+assert_outside_deploy "$ROOT" 'wt-prune checkout'
+
+COMMON_DIR="$(git -C "$ROOT" rev-parse --git-common-dir 2>/dev/null)" || die 'could not resolve git common directory'
+case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$ROOT/$COMMON_DIR" ;; esac
+COMMON_DIR="$(canonical_dir "$COMMON_DIR")" || die 'could not resolve git common directory'
+
 usage() {
   cat <<'USAGE'
 Usage: bash scripts/wt-prune.sh [--dry-run] [--base <ref>] [--under <dir>] [--branch-prefix <prefix>] [--keep-branch <branch>]... [-h|--help]
@@ -125,6 +168,28 @@ path_under_scope() {
   return 1
 }
 
+remove_scoped_stale_record() {
+  local missing="$1" admin_root="$COMMON_DIR/worktrees" admin admin_id admin_root_id gitdir
+  [ ! -e "$missing" ] && [ ! -L "$missing" ] || die "stale worktree directory reappeared: $missing"
+  [ -d "$admin_root" ] || die "git worktree admin directory is missing: $admin_root"
+  admin_root="$(canonical_dir "$admin_root")" || die "could not resolve git worktree admin directory: $admin_root"
+  admin_root_id="$(file_identity "$admin_root")" || die "could not identify git worktree admin directory: $admin_root"
+  for admin in "$admin_root"/*; do
+    [ -d "$admin" ] && [ ! -L "$admin" ] || continue
+    [ -f "$admin/gitdir" ] || continue
+    gitdir="$(cat "$admin/gitdir")" || continue
+    [ "$gitdir" = "$missing/.git" ] || continue
+    case "$admin/" in "$admin_root/"*) ;; *) die "refusing to remove worktree admin path outside $admin_root: $admin" ;; esac
+    path_is_inside_identity "$admin" "$admin_root_id" || die "refusing to remove worktree admin path outside $admin_root: $admin"
+    admin_id="$(file_identity "$admin")" || die "could not identify worktree admin directory: $admin"
+    [ ! -e "$missing" ] && [ ! -L "$missing" ] || die "stale worktree directory reappeared: $missing"
+    [ ! -L "$admin" ] && [ "$(file_identity "$admin")" = "$admin_id" ] || die "worktree admin directory changed: $admin"
+    rm -rf "$admin"
+    return 0
+  done
+  die "could not find worktree admin record for missing directory: $missing"
+}
+
 inspect_ignored_paths() {
   local worktree="$1" report
   git -C "$worktree" status --porcelain --ignored -z > "$TMP_ROOT/ignored-status" || die "could not inspect ignored paths: $worktree"
@@ -187,7 +252,6 @@ PY
 REMOVED=0
 KEPT=0
 STALE=0
-SCOPED_STALE=0
 for i in "${!WORKTREE_PATHS[@]}"; do
   path="${WORKTREE_PATHS[$i]}"
   branch="${WORKTREE_BRANCHES[$i]}"
@@ -200,14 +264,21 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   fi
   if [ ! -d "$path" ]; then
     if [ -n "$BRANCH_PREFIX" ] && [[ "$branch" != "$BRANCH_PREFIX"* ]]; then continue; fi
-    if [ -z "$UNDER_DIR" ]; then
+    IN_SCOPE=1
+    if [ -n "$UNDER_DIR" ] && ! path_under_scope "$path"; then IN_SCOPE=0; fi
+    [ "$IN_SCOPE" -eq 1 ] || continue
+    if [ "${WORKTREE_LOCKED[$i]}" -eq 1 ]; then
+      printf '%skeep %s: locked, directory missing\n' "$prefix" "$path"
+      KEPT=$((KEPT + 1))
+      continue
+    fi
+    if [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; then
       printf '%sprune %s: directory missing\n' "$prefix" "$path"
       STALE=$((STALE + 1))
-      SCOPED_STALE=1
-    elif path_under_scope "$path"; then
+    else
       printf '%sprune %s: directory missing\n' "$prefix" "$path"
       STALE=$((STALE + 1))
-      SCOPED_STALE=1
+      if [ "$DRY_RUN" -eq 0 ]; then remove_scoped_stale_record "$path"; fi
     fi
     continue
   fi
@@ -217,6 +288,17 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   fi
   if [ -n "$BRANCH_PREFIX" ]; then
     case "$branch" in "$BRANCH_PREFIX"*) ;; *) continue ;; esac
+  fi
+  IN_DEPLOY=0
+  if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
+    for deploy_id in "${DEPLOY_IDS[@]}"; do
+      if path_is_inside_identity "$path" "$deploy_id"; then IN_DEPLOY=1; break; fi
+    done
+  fi
+  if [ "$IN_DEPLOY" -eq 1 ]; then
+    printf '%skeep %s: inside deploy directory\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
   fi
   KEEP_BRANCH=0
   if [ "${#KEEP_BRANCHES[@]}" -gt 0 ]; then
@@ -234,6 +316,8 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   fi
   inspect_ignored_paths "$path"
   OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
+  cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
+  cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
     printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
     KEPT=$((KEPT + 1))
@@ -272,14 +356,14 @@ PY
     KEPT=$((KEPT + 1))
     continue
   fi
-  CHERRY_OUTPUT="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not compare $path with base $BASE"
+  RECORDED_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not record worktree HEAD: $path"
+  CHERRY_OUTPUT="$(git -C "$path" cherry "$BASE" "$RECORDED_HEAD")" || die "could not compare $path with base $BASE"
   AHEAD="$(printf '%s\n' "$CHERRY_OUTPUT" | awk '/^\+/{count++} END {print count+0}')"
   if [ "$AHEAD" -gt 0 ]; then
     printf '%skeep %s: %s commits not in %s\n' "$prefix" "$path" "$AHEAD" "$BASE"
     KEPT=$((KEPT + 1))
     continue
   fi
-
   if [ "$DRY_RUN" -eq 1 ]; then
     if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$OTHER_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$OTHER_IGNORED_COUNT"; fi
     REMOVED=$((REMOVED + 1))
@@ -287,13 +371,30 @@ PY
   fi
 
   inspect_ignored_paths "$path"
+  FINAL_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
-    printf 'keep %s: ignored files: %s\n' "$path" "$IGNORED_FIRST_UNSAFE"
+    printf 'keep %s: changed during run\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if [ "$FINAL_IGNORED_COUNT" -ne "$OTHER_IGNORED_COUNT" ] ||
+    ! cmp -s "$TMP_ROOT/initial-ignored-status" "$TMP_ROOT/ignored-status" ||
+    ! cmp -s "$TMP_ROOT/initial-env-paths" "$TMP_ROOT/env-paths"; then
+    printf 'keep %s: changed during run\n' "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
   if cwd_in_use "$path"; then
-    printf 'keep %s: in use\n' "$path"
+    printf 'keep %s: changed during run\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"
+  CURRENT_STATUS="$(git -C "$path" status --porcelain)" || die "could not recheck worktree status: $path"
+  CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"
+  CURRENT_AHEAD="$(printf '%s\n' "$CURRENT_CHERRY" | awk '/^\+/{count++} END {print count+0}')"
+  if [ "$CURRENT_HEAD" != "$RECORDED_HEAD" ] || [ -n "$CURRENT_STATUS" ] || [ "$CURRENT_AHEAD" -gt 0 ]; then
+    printf 'keep %s: changed during run\n' "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -303,7 +404,7 @@ PY
     for j in "${!WORKTREE_BRANCHES[@]}"; do
       if [ "$j" -ne "$i" ] && [ "${WORKTREE_BRANCHES[$j]}" = "$branch" ]; then BRANCH_IN_USE=1; fi
     done
-    if [ "$BRANCH_IN_USE" -eq 0 ]; then git -C "$ROOT" branch -D "$branch" || die "could not delete branch: $branch"; fi
+    if [ "$BRANCH_IN_USE" -eq 0 ]; then git -C "$ROOT" update-ref -d "refs/heads/$branch" "$RECORDED_HEAD" || die "could not delete unchanged branch ref: $branch"; fi
   fi
   if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$OTHER_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$OTHER_IGNORED_COUNT"; fi
   REMOVED=$((REMOVED + 1))
@@ -315,7 +416,7 @@ if [ "$DRY_RUN" -eq 1 ]; then
   fi
   printf 'Summary: would remove %s, kept %s, stale %s\n' "$REMOVED" "$KEPT" "$STALE"
 else
-  if { [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; } || [ "$SCOPED_STALE" -eq 1 ]; then
+  if [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; then
     git -C "$ROOT" worktree prune >/dev/null || die 'could not prune stale worktree records'
   fi
   printf 'Summary: removed %s, kept %s, stale %s\n' "$REMOVED" "$KEPT" "$STALE"

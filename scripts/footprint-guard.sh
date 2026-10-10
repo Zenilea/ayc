@@ -105,8 +105,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-AYC_DEPLOY_DIR="${AYC_DEPLOY_DIR:-$HOME/Projects/ayc-deploy}"
-export AYC_DEPLOY_DIR
+if [ "${AYC_DEPLOY_DIR+x}" != x ]; then
+  DEFAULT_DEPLOY_DIR="${HOME:-}/Projects/ayc-deploy"
+  if [ -d "$DEFAULT_DEPLOY_DIR" ]; then AYC_DEPLOY_DIR="$DEFAULT_DEPLOY_DIR"; export AYC_DEPLOY_DIR; else unset AYC_DEPLOY_DIR; fi
+fi
 WT_DIR="${AYC_WT_DIR:-$HOME/Projects/ayc-wt}"
 WT_DIR_INPUT="$WT_DIR"
 if [ -d "$WT_DIR" ]; then WT_DIR="$(canonical_dir "$WT_DIR")" || die "could not resolve worktree directory: $WT_DIR"; fi
