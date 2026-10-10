@@ -1,7 +1,8 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
 import { fileURLToPath } from 'node:url';
+import { resolveContentRoot } from '../src/content-root.js';
 import {
   CourseSchema,
   TopicSchema,
@@ -28,7 +29,30 @@ import {
 import { logNoteEchoSimilarityDistribution } from '../src/content-quality-report.js';
 import { checkArithmeticRationales } from '../src/arithmetic-rationale-rules.js';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
+const usage = 'Usage: content-check [--root <dir>] | --help';
+const argv = process.argv.slice(2);
+const contentRoot = resolveContentRoot(argv, defaultRoot);
+if ('help' in contentRoot) {
+  console.log(usage);
+  process.exit(0);
+}
+if ('error' in contentRoot) {
+  console.error(`${usage}\n${contentRoot.error}`);
+  process.exit(2);
+}
+const root = contentRoot.root;
+const hasExplicitRoot = argv.length > 0;
+if (hasExplicitRoot) {
+  try {
+    if (!(await stat(path.join(root, 'courses'))).isDirectory()) {
+      throw new Error();
+    }
+  } catch {
+    console.error(`content-check: --root ${root} has no courses directory`);
+    process.exit(2);
+  }
+}
 const coursesRoot = path.join(root, 'courses');
 const questionsRoot = path.join(root, 'questions');
 let failed = false;
@@ -463,7 +487,10 @@ for (const dir of (await readdir(coursesRoot, { withFileTypes: true })).filter(
     });
   } catch (error) {
     failed = true;
-    console.error(`${dir.name}: ${String(error)}`);
+    const location = hasExplicitRoot
+      ? ` (${path.relative(process.cwd(), path.join(coursesRoot, dir.name))})`
+      : '';
+    console.error(`${dir.name}${location}: ${String(error)}`);
   }
 }
 console.table(rows);

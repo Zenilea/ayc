@@ -4,7 +4,7 @@ id: PLAN-0002
 status: active
 created: 2026-10-09
 updated: 2026-10-09
-current_item: W-004
+current_item: W-005
 ---
 
 # Keep AYC's disk footprint bounded by tooling, not by remembered rules
@@ -76,7 +76,7 @@ Evidence: 18 guard tests, run.sh 62 PASS; Mini reclaimed 0.52 GB vs df 521 MB; O
 
 ### W-004 content:check validates a given worktree with the main checkout's tools
 
-Status: in_progress
+Status: done
 Depends on: []
 Blocked by: []
 Decisions: [ADR-0002, ADR-0004]
@@ -84,13 +84,13 @@ Outcome: content:check accepts a content root, so a worktree without node_module
 Acceptance: Without the option, behaviour and CI are unchanged. Tests show a fixture tree with a known defect failing under the option while main passes. From inside codex exec -s workspace-write, in a worktree with no node_modules, the main checkout's tsx run by absolute path with the option reports that worktree's content, not main's.
 Instructions: []
 Steps:
-1. [status: in_progress] Add the root option to packages/content/bin/content-check.ts (its root is fixed at line 31) with tests.
-2. [status: todo] Run the sandbox check above and record the result.
-Evidence: []
+1. [status: done] Add the root option to packages/content/bin/content-check.ts (its root is fixed at line 31) with tests.
+2. [status: done] Run the sandbox check above and record the result.
+Evidence: vitest 4 passed, run.sh 65 PASS, default output unchanged; sandbox run validated the worktree's defect only via node --import loader (tsx CLI needs a socket). w004-evidence.md
 
 ### W-005 Round tooling creates, tracks and tears down every worker worktree
 
-Status: todo
+Status: in_progress
 Depends on: [W-003, W-004]
 Blocked by: []
 Decisions: [ADR-0002, ADR-0004]
@@ -98,7 +98,7 @@ Outcome: scripts/round.sh is how rounds create worker worktrees. open checks the
 Acceptance: Tests on a throwaway repo show open refusing on leftovers or an over-budget guard; content worktrees made as ADR-0004 states; normal and failing worker exits cleaning up and saving outputs; close leaving no worktree for a round integrated by merge; a rebased or unmerged branch kept, named and causing a non-zero exit; a SIGKILLed worker's leftovers caught by close. It never uses --force and never touches ayc-deploy. docs/operations.md describes the commands, worker roles, that only the integration worktree and CI build or run e2e, and that rounds integrate by merge.
 Instructions: []
 Steps:
-1. [status: todo] Implement scripts/round.sh and its tests and add them to scripts/test/run.sh.
+1. [status: in_progress] Implement scripts/round.sh and its tests and add them to scripts/test/run.sh.
 2. [status: todo] Rewrite the Worker worktrees section of docs/operations.md and add an orchestrator checklist to docs/handoff/rounds/README.md.
 Evidence: []
 
