@@ -4,7 +4,7 @@ id: PLAN-0002
 status: active
 created: 2026-10-09
 updated: 2026-10-09
-current_item: W-002
+current_item: W-003
 ---
 
 # Keep AYC's disk footprint bounded by tooling, not by remembered rules
@@ -48,7 +48,7 @@ Evidence: scripts/test/run.sh 41 PASS; 1 GB add/remove matched df within 1.2%, r
 
 ### W-002 The main checkout's node_modules shares the pnpm store again
 
-Status: in_progress
+Status: done
 Depends on: [W-001]
 Blocked by: []
 Decisions: [ADR-0002]
@@ -56,12 +56,12 @@ Outcome: The main checkout's node_modules is made of clones of the pnpm store, a
 Acceptance: scripts/footprint.sh reports under 0.05 GB real for ~/Projects/ayc/node_modules. pnpm-lock.yaml is unchanged. pnpm typecheck and bash scripts/test/run.sh pass in the main checkout.
 Instructions: []
 Steps:
-1. [status: in_progress] With no dev server or build running from the main checkout, delete node_modules and run pnpm install --frozen-lockfile outside any Codex sandbox, then measure.
-Evidence: []
+1. [status: done] With no dev server or build running from the main checkout, delete node_modules and run pnpm install --frozen-lockfile outside any Codex sandbox, then measure.
+Evidence: node_modules 0.57 GB real before, 0.00 after; lockfile md5 unchanged; typecheck exit 0; run.sh 41 PASS. docs/handoff/rounds/2026-10-09-plan-0002/w002-evidence.md
 
 ### W-003 A footprint guard reclaims unused build output and enforces the disk budget
 
-Status: todo
+Status: in_progress
 Depends on: [W-001]
 Blocked by: []
 Decisions: [ADR-0002, ADR-0003, ADR-0005]
@@ -69,7 +69,7 @@ Outcome: scripts/footprint-guard.sh deletes only .next directories that no proce
 Acceptance: Tests show an idle worktree's .next deleted; a .next under a running process's working directory kept; ayc-deploy, source, node_modules, docs/handoff/rounds and run logs never deleted; --dry-run deleting nothing; each budget threshold blocking or warning as ADR-0005 states. On the Mini the reclaimed space it reports matches the df change within 10%.
 Instructions: []
 Steps:
-1. [status: todo] Implement the guard and its tests, reusing wt-prune.sh's lsof working-directory check, and add the tests to scripts/test/run.sh.
+1. [status: in_progress] Implement the guard and its tests, reusing wt-prune.sh's lsof working-directory check, and add the tests to scripts/test/run.sh.
 2. [status: todo] Add the schedule ADR-0003 accepts; any LaunchAgent goes through launchd/ and scripts/install.sh and is installed only with owner approval.
 3. [status: todo] Run the guard on the Mini and record its report and the df comparison.
 Evidence: []
