@@ -3,6 +3,13 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd -P)"
 [ "$(uname -s)" = Darwin ] || { printf 'SKIP round.sh: footprint guard requires APFS\n'; exit 0; }
+if trap -p INT | grep -Eq "trap -- '' (INT|SIGINT)$"; then
+  printf 'NOTE round.sh: INT signal case skipped because the test shell ignores SIGINT\n'
+  SKIP_INT_TEST=1
+else
+  trap - INT
+  SKIP_INT_TEST=0
+fi
 TEST_ROOT="$(cd "$(mktemp -d)" >/dev/null 2>&1 && pwd -P)"
 ROUND_PID=''
 SLEEP_PID=''
@@ -70,7 +77,8 @@ PROTECT_ROUND='2026-10-10-protect'
 protected_inventory() { find "$DEPLOY" "$HOME_FIXTURE/Projects/ayc-deploy" "$OWNER_HOME/Projects/ayc-deploy" "$TEST_ROOT/deploy-override" -print | sort; }
 PROTECTED_BEFORE="$(protected_inventory)"
 CASE_DEPLOY="$(printf '%s' "$DEPLOY" | tr '[:lower:]' '[:upper:]')"
-for bad_wt in "$DEPLOY" "$CASE_DEPLOY" "$TEST_ROOT/deploy-override/worktrees"; do
+ln -s "$DEPLOY" "$TEST_ROOT/deploy-link"
+for bad_wt in "$DEPLOY" "$CASE_DEPLOY" "$TEST_ROOT/deploy-override/worktrees" "$TEST_ROOT/deploy-link/worktrees"; do
   if [ "$bad_wt" = "$TEST_ROOT/deploy-override/worktrees" ]; then
     set +e
     (cd "$T" && AYC_WT_DIR="$bad_wt" AYC_DEPLOY_DIR="$TEST_ROOT/deploy-override" bash scripts/round.sh status "$PROTECT_ROUND") > "$TEST_ROOT/deploy-refusal.out" 2>&1
@@ -103,6 +111,32 @@ grep -Fq 'protected deploy directory' "$TEST_ROOT/owner-deploy-refusal.out" || f
 [ -f "$OWNER_HOME/Projects/ayc-deploy/apps/web/.next/keep" ] || fail 'owner-home deploy output was changed'
 pass 'round protects the owner-home deploy when HOME points elsewhere and no override is set'
 
+DEFAULT_PROTECT_ROUND='2026-10-10-default-protect'
+DEFAULT_DEPLOY_BEFORE="$(find "$HOME_FIXTURE/Projects/ayc-deploy" -print | sort)"
+set +e
+(cd "$T" && HOME="$HOME_FIXTURE" AYC_WT_DIR="$HOME_FIXTURE/Projects/ayc-deploy/worktrees" env -u AYC_DEPLOY_DIR -u AYC_OWNER_HOME bash scripts/round.sh status "$DEFAULT_PROTECT_ROUND") > "$TEST_ROOT/default-deploy-refusal.out" 2>&1
+DEFAULT_DEPLOY_STATUS=$?
+set -e
+[ "$DEFAULT_DEPLOY_STATUS" -eq 1 ] || fail 'default HOME deploy protection did not refuse the worktree directory'
+grep -Fq 'protected deploy directory' "$TEST_ROOT/default-deploy-refusal.out" || fail 'default HOME deploy refusal was unclear'
+[ "$DEFAULT_DEPLOY_BEFORE" = "$(find "$HOME_FIXTURE/Projects/ayc-deploy" -print | sort)" ] || fail 'default HOME deploy refusal changed deploy output'
+[ ! -e "$T/.runs/$DEFAULT_PROTECT_ROUND" ] && [ ! -e "$T/docs/handoff/rounds/$DEFAULT_PROTECT_ROUND" ] || fail 'default deploy refusal created round files'
+cp "$T/scripts/lib.sh" "$TEST_ROOT/lib.roots.sh"
+/usr/bin/python3 - "$T/scripts/lib.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('candidates[${#candidates[@]}]="${HOME:-}/Projects/ayc-deploy"', ': # mutant removes HOME deploy candidate', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+set +e
+(cd "$T" && HOME="$HOME_FIXTURE" AYC_WT_DIR="$HOME_FIXTURE/Projects/ayc-deploy/worktrees" env -u AYC_DEPLOY_DIR -u AYC_OWNER_HOME bash scripts/round.sh status "$DEFAULT_PROTECT_ROUND") > "$TEST_ROOT/default-deploy-mutant.out" 2>&1
+DEFAULT_MUTANT_STATUS=$?
+set -e
+mv "$TEST_ROOT/lib.roots.sh" "$T/scripts/lib.sh"
+[ "$DEFAULT_MUTANT_STATUS" -ne 1 ] || fail 'default deploy test did not catch a mutant removing the HOME deploy root'
+pass 'default HOME deploy protection refuses creation, and its mutant is caught'
+
 MERGED_ROUND='2026-10-10-merged'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-open.out"
 (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" foo --content -- sh -c 'printf merged > merged.txt; git add merged.txt; git commit -m merged >/dev/null') > "$TEST_ROOT/merged-worker.out"
@@ -120,7 +154,7 @@ set -e
 cp "$T/scripts/footprint-guard.sh" "$TEST_ROOT/footprint-guard.original.sh"
 cat > "$T/scripts/footprint-guard.sh" <<'GUARD_FAIL'
 #!/bin/bash
-printf 'Traceback (fixture failure)\n'
+printf 'GUARD FAILURE DETAIL\n'
 exit 1
 GUARD_FAIL
 set +e
@@ -130,7 +164,7 @@ set -e
 cp "$TEST_ROOT/footprint-guard.original.sh" "$T/scripts/footprint-guard.sh"
 [ "$CLOSE_GUARD_ERROR_STATUS" -eq 1 ] || fail 'close did not fail clearly when footprint guard failed'
 grep -Fq 'footprint guard failed during close (exit 1)' "$TEST_ROOT/close-guard-error.out" || fail 'close guard failure message was unclear'
-if grep -Fq 'Traceback' "$TEST_ROOT/close-guard-error.out"; then fail 'close leaked a Python traceback from its guard'; fi
+grep -Fq 'GUARD FAILURE DETAIL' "$TEST_ROOT/close-guard-error.out" || fail 'close did not print the captured guard failure tail'
 if (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" after-close --content -- true) > "$TEST_ROOT/closed-worker.out" 2>&1; then fail 'worker was allowed after close'; fi
 grep -Fq 'run open again' "$TEST_ROOT/closed-worker.out" || fail 'closed-round refusal did not direct the orchestrator to open again'
 printf 'malformed close marker\n' > "$T/.runs/$MERGED_ROUND/close.json"
@@ -138,6 +172,19 @@ if (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" malformed-marker --c
 grep -Fq 'run open again' "$TEST_ROOT/malformed-close.out" || fail 'malformed close marker refusal did not direct open'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-refresh.out"
 [ ! -e "$T/.runs/$MERGED_ROUND/close.json" ] || fail 'reopening did not remove stale close.json'
+cp "$T/scripts/wt-prune.sh" "$TEST_ROOT/wt-prune.original.sh"
+cat > "$T/scripts/wt-prune.sh" <<'PRUNE_FAIL'
+#!/bin/bash
+printf 'fixture wt-prune failure detail\n'
+exit 5
+PRUNE_FAIL
+set +e
+(cd "$T" && bash scripts/round.sh close "$MERGED_ROUND") > "$TEST_ROOT/close-prune-error.out" 2>&1
+CLOSE_PRUNE_STATUS=$?
+set -e
+cp "$TEST_ROOT/wt-prune.original.sh" "$T/scripts/wt-prune.sh"
+[ "$CLOSE_PRUNE_STATUS" -eq 1 ] || fail 'close did not fail when wt-prune failed'
+grep -Fq 'fixture wt-prune failure detail' "$TEST_ROOT/close-prune-error.out" || fail 'close did not print captured wt-prune output'
 pass 'close prunes merged worktrees, prioritizes retained and budget exit codes, and reports guard failures clearly'
 
 set +e
@@ -152,6 +199,16 @@ ROOT_WT_STATUS=$?
 set -e
 [ "$ROOT_WT_STATUS" -eq 1 ] || fail 'round.sh accepted AYC_WT_DIR=/'
 pass 'close refuses unopened rounds and round.sh refuses a root worktree directory'
+
+STALE_ROUND='2026-10-10-stale-round'
+(cd "$T" && bash scripts/round.sh open "$STALE_ROUND") > "$TEST_ROOT/stale-open.out"
+STALE_WT="$WT_DIR/$STALE_ROUND-missing"
+(cd "$T" && git worktree add -b "$STALE_ROUND/missing" "$STALE_WT" main >/dev/null)
+rm -rf "$STALE_WT"
+(cd "$T" && bash scripts/round.sh close "$STALE_ROUND") > "$TEST_ROOT/stale-close.out"
+[ ! -e "$STALE_WT" ] && ! git -C "$T" worktree list --porcelain | grep -Fqx "worktree $STALE_WT" || fail 'close did not prune stale round worktree metadata'
+(cd "$T" && bash scripts/round.sh open "$STALE_ROUND") > "$TEST_ROOT/stale-reopen.out"
+pass 'close prunes an in-scope missing worktree record and open succeeds afterwards'
 
 ROUND='2026-10-10-r18'
 LEFTOVER="$WT_DIR/pre-existing"
@@ -182,6 +239,55 @@ assert value["base_commit"] == sys.argv[2]
 assert set(value["measurement"]) == {"real_bytes", "shown_bytes", "free_bytes"}
 PY
 pass 'open records the main base commit and post-guard measurement'
+
+CASE_CLOSE_ROUND='2026-10-10-case-close'
+(cd "$T" && bash scripts/round.sh open "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-open.out"
+CASE_WT_DIR="$(printf '%s' "$WT_DIR" | tr '[:upper:]' '[:lower:]')"
+CASE_CLOSE_WT="$CASE_WT_DIR/$CASE_CLOSE_ROUND-in-use"
+(cd "$T" && git worktree add -b "$CASE_CLOSE_ROUND/in-use" "$CASE_CLOSE_WT" main >/dev/null)
+printf 'case close fixture\n' > "$CASE_CLOSE_WT/case-close.txt"
+git -C "$CASE_CLOSE_WT" add case-close.txt
+git -C "$CASE_CLOSE_WT" commit -m 'case close fixture' >/dev/null
+mkdir -p "$CASE_CLOSE_WT/apps/web/.next"
+printf retained > "$CASE_CLOSE_WT/apps/web/.next/keep"
+(cd "$CASE_CLOSE_WT" && exec sleep 300) &
+SLEEP_PID=$!
+sleep 1
+if ! lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$WT_DIR/$CASE_CLOSE_ROUND-in-use"; then
+  printf 'NOTE round.sh: APFS/lsof did not report on-disk uppercase spelling for case-close fixture\n'
+else
+  cp "$T/scripts/lib.sh" "$TEST_ROOT/case-close-lib.good.sh"
+  /usr/bin/python3 - "$T/scripts/lib.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('target="$(canonical_dir "$target" 2>/dev/null)" || return 0', 'target="$target"', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+  set +e
+  (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-mutant.out" 2>&1
+  CASE_CLOSE_MUTANT_STATUS=$?
+  set -e
+  mv "$TEST_ROOT/case-close-lib.good.sh" "$T/scripts/lib.sh"
+  [ "$CASE_CLOSE_MUTANT_STATUS" -eq 4 ] || fail 'case-variant round mutant did not leave its unmerged worktree'
+  if grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close-mutant.out"; then fail 'case-variant round assertion did not detect the raw-path mutant'; fi
+  [ ! -e "$CASE_CLOSE_WT/apps/web/.next" ] || fail 'raw-path mutant unexpectedly recognized the in-use worktree'
+  mkdir -p "$CASE_CLOSE_WT/apps/web/.next"
+  printf retained > "$CASE_CLOSE_WT/apps/web/.next/keep"
+  set +e
+  (cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close.out" 2>&1
+  CASE_CLOSE_STATUS=$?
+  set -e
+  [ "$CASE_CLOSE_STATUS" -eq 4 ] || fail 'case-variant in-use round close did not keep the worktree'
+  grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close.out" || fail 'round close case-variant in-use reason was missing'
+  [ -f "$CASE_CLOSE_WT/apps/web/.next/keep" ] && [ -d "$CASE_CLOSE_WT" ] || fail 'round close removed case-variant in-use worktree output'
+  kill "$SLEEP_PID" >/dev/null 2>&1 || true
+  wait "$SLEEP_PID" 2>/dev/null || true
+  SLEEP_PID=''
+  git -C "$T" merge --no-ff "$CASE_CLOSE_ROUND/in-use" -m 'integrate case close fixture' >/dev/null
+  (cd "$T" && bash scripts/round.sh close "$CASE_CLOSE_ROUND") > "$TEST_ROOT/case-close-again.out"
+  pass 'round close case-variant assertion catches the raw-path mutant and preserves the busy worktree'
+fi
 
 LIVE_NAME='live-group'
 LIVE_WT="$WT_DIR/$ROUND-$LIVE_NAME"
@@ -364,8 +470,10 @@ PY
 }
 run_signal_worker TERM term-stop 143
 pass 'TERM stops the worker process group, cleans .next, and records exit 143'
-run_signal_worker INT int-stop 130
-pass 'INT stops the worker process group, cleans .next, and records exit 130'
+if [ "$SKIP_INT_TEST" -eq 0 ]; then
+  run_signal_worker INT int-stop 130
+  pass 'INT stops the worker process group, cleans .next, and records exit 130'
+fi
 run_signal_worker HUP hup-stop 129
 pass 'HUP stops the worker process group, cleans .next, and records exit 129'
 

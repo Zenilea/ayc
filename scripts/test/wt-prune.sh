@@ -20,7 +20,7 @@ chmod +x "$FIXTURE/scripts/wt-prune.sh"
 git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
-printf 'node_modules/\n.next/\n.env*\nimports/\n' > "$FIXTURE/.gitignore"
+printf 'node_modules/\n.next/\n.env*\nimports/\n*.log\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
@@ -81,8 +81,9 @@ add_branch_worktree stale-branch "$STALE"
 rm -rf "$STALE"
 
 IN_USE="$WORKTREES/in-use"
-add_branch_worktree in-use-branch "$IN_USE"
-(cd "$(printf '%s' "$WORKTREES" | tr '[:upper:]' '[:lower:]')/in-use" && exec sleep 300) &
+CASE_WORKTREES="$(printf '%s' "$WORKTREES" | tr '[:upper:]' '[:lower:]')"
+add_branch_worktree in-use-branch "$CASE_WORKTREES/in-use"
+(cd "$CASE_WORKTREES/in-use" && exec sleep 300) &
 PROCESS_PID=$!
 
 CURRENT="$WORKTREES/current directory"
@@ -103,6 +104,12 @@ add_branch_worktree secret-branch "$SECRET"
 mkdir -p "$SECRET/config/private"
 printf 'fixture secret\n' > "$SECRET/config/private/.env.local"
 git -C "$FIXTURE" merge --no-ff secret-branch -m 'merge secret worktree branch' >/dev/null
+
+LOG_EVIDENCE="$WORKTREES/log-evidence"
+add_branch_worktree log-evidence-branch "$LOG_EVIDENCE"
+mkdir -p "$LOG_EVIDENCE/docs/handoff/x"
+printf 'evidence\n' > "$LOG_EVIDENCE/docs/handoff/x/codex.log"
+git -C "$FIXTURE" merge --no-ff log-evidence-branch -m 'merge log evidence branch' >/dev/null
 
 if ! command -v lsof >/dev/null 2>&1; then
   fail 'lsof is unavailable, so the required in-use process case cannot be verified in this environment'
@@ -137,18 +144,18 @@ grep -Fq '[dry-run] remove '"$DETACHED"' (detached, 0 ignored paths)' "$TEST_ROO
 grep -Fq '[dry-run] remove '"$SPACED"' (branch spaced-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not preserve a spaced path'
 grep -Fq '[dry-run] keep '"$IGNORED_USER"': ignored files: imports/user-upload.csv' "$TEST_ROOT/dry-run.out" || fail 'ignored user upload was not named and retained'
 grep -Fq '[dry-run] keep '"$SECRET"': ignored files: config/private/.env.local' "$TEST_ROOT/dry-run.out" || fail 'nested .env secret was not named and retained'
+grep -Fq '[dry-run] keep '"$LOG_EVIDENCE"': ignored files: docs/handoff/x/codex.log' "$TEST_ROOT/dry-run.out" || fail 'ignored log evidence was not named and retained'
 grep -Fq '[dry-run] keep '"$LOCKED"': locked' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the locked worktree'
 grep -Fq '[dry-run] prune '"$STALE"': directory missing' "$TEST_ROOT/dry-run.out" || fail 'dry run did not report the missing worktree for pruning'
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE" || fail 'dry run removed stale worktree metadata'
-grep -Fq '[dry-run] keep '"$IN_USE"': in use' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the worktree with a running process'
+grep -Fq '[dry-run] keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the worktree with a running process'
 grep -Fq '[dry-run] remove '"$CURRENT"' (branch current-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not classify the current-directory candidate as removable'
-grep -Fq 'Summary: would remove 6, kept 7, stale 1' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry-run summary counts were incorrect'; }
+grep -Fq 'Summary: would remove 6, kept 8, stale 1' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry-run summary counts were incorrect'; }
 pass 'dry run reports decisions and leaves worktrees and branches unchanged'
 
-CASE_WORKTREES="$(printf '%s' "$WORKTREES" | tr '[:upper:]' '[:lower:]')"
-/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --under "$CASE_WORKTREES" --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant scoped prune failed'
-grep -Fq '[dry-run] keep '"$IN_USE"': in use' "$TEST_ROOT/case-in-use.out" || fail 'case-variant --under did not recognize lsof cwd inside worktree'
-pass 'case-variant --under paths still detect a worktree process as in use'
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant prune failed'
+grep -Fq '[dry-run] keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-in-use.out" || fail 'case-variant lsof path was not recognized without --under'
+pass 'case-variant Git path and lsof path still detect in-use worktrees without --under'
 
 cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
 /usr/bin/python3 - "$FIXTURE/scripts/lib.sh" <<'PY'
@@ -161,7 +168,35 @@ PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --under "$CASE_WORKTREES" --branch-prefix 'in-use-' > "$TEST_ROOT/case-broken.out" 2>&1 || fail 'broken canonicalization fixture failed before assertion'
 if grep -Fq '[dry-run] keep '"$IN_USE"': in use' "$TEST_ROOT/case-broken.out"; then fail 'case-variant test did not detect broken canonicalization'; fi
 mv "$TEST_ROOT/lib.good.sh" "$FIXTURE/scripts/lib.sh"
-pass 'case-variant in-use test fails when canonicalization is deliberately broken'
+pass 'case-variant assertion fails when cwd_in_use canonicalization is deliberately broken'
+
+cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/lib.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('target="$(canonical_dir "$target" 2>/dev/null)" || return 0', 'target="$target"', 1)
+source = source.replace('cwd_real="$(canonical_dir "$cwd_path")" || return 0', 'cwd_real="$cwd_path"', 1)
+source = source.replace('case "$cwd_real/" in "$target/"*) return 0 ;; esac', 'case "$cwd_path/" in "$target/"*) return 0 ;; esac', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-raw-cwd-mutant.out" 2>&1 || fail 'raw cwd mutant failed before assertion'
+if grep -Fq 'keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-raw-cwd-mutant.out"; then fail 'case-variant test did not detect raw cwd comparison mutant'; fi
+mv "$TEST_ROOT/lib.good.sh" "$FIXTURE/scripts/lib.sh"
+pass 'case-variant assertion trips the raw case-sensitive cwd_path mutant'
+
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+source = source.replace('if cwd_in_use "$path"; then', '''if lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$path"; then''')
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-prune-mutant.out" 2>&1 || fail 'exact-case wt-prune mutant failed before assertion'
+if grep -Fq 'keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/case-prune-mutant.out"; then fail 'case-variant test did not detect wt-prune exact-case mutant'; fi
+mv "$TEST_ROOT/prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+pass 'case-variant assertion trips the exact-case lsof match mutant in wt-prune'
 
 if ! (cd "$CURRENT" && /bin/bash "$FIXTURE/scripts/wt-prune.sh") > "$TEST_ROOT/real-run.out" 2>&1; then
   cat "$TEST_ROOT/real-run.out" >&2
@@ -170,7 +205,7 @@ fi
 for path in "$MERGED" "$CHERRY" "$IGNORED" "$DETACHED" "$SPACED"; do
   [ ! -e "$path" ] || fail "expected worktree to be removed: $path"
 done
-for path in "$AHEAD" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT" "$IGNORED_USER" "$SECRET"; do
+for path in "$AHEAD" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT" "$IGNORED_USER" "$SECRET" "$LOG_EVIDENCE"; do
   [ -d "$path" ] || fail "expected worktree to be kept: $path"
 done
 if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE"; then fail 'real run did not prune stale worktree metadata'; fi
@@ -186,7 +221,8 @@ grep -Fq 'keep '"$CURRENT"': current directory' "$TEST_ROOT/real-run.out" || fai
 grep -Fq 'prune '"$STALE"': directory missing' "$TEST_ROOT/real-run.out" || fail 'real run did not report the stale worktree for pruning'
 grep -Fq 'keep '"$IGNORED_USER"': ignored files: imports/user-upload.csv' "$TEST_ROOT/real-run.out" || fail 'real run did not report the ignored upload'
 grep -Fq 'keep '"$SECRET"': ignored files: config/private/.env.local' "$TEST_ROOT/real-run.out" || fail 'real run did not report nested environment file'
-grep -Fq 'Summary: removed 5, kept 8, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
+grep -Fq 'keep '"$LOG_EVIDENCE"': ignored files: docs/handoff/x/codex.log' "$TEST_ROOT/real-run.out" || fail 'real run did not preserve log evidence'
+grep -Fq 'Summary: removed 5, kept 9, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
 pass 'real run removes merged, cherry-picked, build-output-only ignored, detached, and spaced worktrees'
 pass 'real run preserves unmerged, modified, untracked, ignored-user-data, nested-env, locked, in-use, and current worktrees and prunes stale metadata'
 pass 'main worktree and main branch remain untouched'
@@ -207,3 +243,11 @@ rm -rf "$OUTSIDE_STALE"
 git -C "$FIXTURE" show-ref --verify --quiet refs/heads/scope/outside || fail '--under deleted an outside worktree branch'
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed out-of-scope stale metadata'
 pass '--under and --branch-prefix leave matching worktrees and stale metadata outside scope untouched'
+
+SCOPED_STALE="$WORKTREES/scope-stale"
+add_branch_worktree scope/inside-stale "$SCOPED_STALE"
+rm -rf "$SCOPED_STALE"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix 'scope/' > "$TEST_ROOT/scoped-stale.out" 2>&1 || fail 'scoped stale prune failed'
+grep -Fq "prune $SCOPED_STALE: directory missing" "$TEST_ROOT/scoped-stale.out" || fail 'scoped stale worktree was not reported as pruned'
+if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $SCOPED_STALE"; then fail 'scoped stale worktree metadata remains'; fi
+pass 'scoped prune runs git worktree prune for in-scope missing directories'

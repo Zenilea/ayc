@@ -29,29 +29,34 @@ path_is_inside_identity() {
       fi
     fi
     [ "$probe" != / ] || break
-    probe="$(dirname "$probe")"
+    parent="$(dirname "$probe")"
+    [ "$parent" != "$probe" ] || break
+    probe="$parent"
   done
   return 1
 }
 
 protected_deploy_roots() {
-  local candidate owner_home username
-  candidate="$HOME/Projects/ayc-deploy"
-  [ ! -d "$candidate" ] || printf '%s\n' "$candidate"
-
-  if [ "${AYC_OWNER_HOME+x}" = x ]; then
-    owner_home="$AYC_OWNER_HOME"
-  else
+  local candidate owner_home username canonical seen
+  local -a candidates=()
+  candidates[${#candidates[@]}]="${HOME:-}/Projects/ayc-deploy"
+  owner_home="$(/usr/bin/python3 -c 'import os,pwd;print(pwd.getpwuid(os.getuid()).pw_dir)' 2>/dev/null || true)"
+  if [ -z "$owner_home" ]; then
     username="$(id -un 2>/dev/null || true)"
-    owner_home=''
     if [ -n "$username" ]; then
-      owner_home="$(dscl . -read "/Users/$username" NFSHomeDirectory 2>/dev/null | awk '$1 == "NFSHomeDirectory" {print $2}')" || owner_home=''
+      owner_home="$(dscl . -read "/Users/$username" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory: //p' | head -n 1 || true)"
     fi
   fi
-  if [ -n "$owner_home" ]; then
-    candidate="$owner_home/Projects/ayc-deploy"
-    [ ! -d "$candidate" ] || printf '%s\n' "$candidate"
-  fi
+  [ -z "$owner_home" ] || candidates[${#candidates[@]}]="$owner_home/Projects/ayc-deploy"
+  [ -z "${AYC_OWNER_HOME:-}" ] || candidates[${#candidates[@]}]="$AYC_OWNER_HOME/Projects/ayc-deploy"
+  seen=' '
+  for candidate in "${candidates[@]}"; do
+    [ -d "$candidate" ] || continue
+    canonical="$(canonical_dir "$candidate")" || continue
+    case "$seen" in *" $canonical "*) continue ;; esac
+    printf '%s\n' "$canonical"
+    seen="$seen$canonical "
+  done
 }
 
 cwd_in_use() {

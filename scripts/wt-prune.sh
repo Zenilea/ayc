@@ -133,12 +133,12 @@ inspect_ignored_paths() {
   report="$(/usr/bin/python3 - "$TMP_ROOT/ignored-status" "$TMP_ROOT/env-paths" "$worktree" <<'PY'
 import os, sys
 build_names = {b"node_modules", b".next", b".turbo", b"dist", b"coverage",
-               b"playwright-report", b"test-results", b".runs"}
+               b"playwright-report", b"test-results"}
 def is_build(path):
     parts = [part for part in path.rstrip(b"/").split(b"/") if part]
     if not parts: return False
     base = parts[-1]
-    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base.endswith(b".log") or base == b".DS_Store"
+    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
 def display(path):
     return os.fsdecode(path).replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
 with open(sys.argv[1], "rb") as stream: records = stream.read().split(b"\0")
@@ -187,6 +187,7 @@ PY
 REMOVED=0
 KEPT=0
 STALE=0
+SCOPED_STALE=0
 for i in "${!WORKTREE_PATHS[@]}"; do
   path="${WORKTREE_PATHS[$i]}"
   branch="${WORKTREE_BRANCHES[$i]}"
@@ -202,9 +203,11 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     if [ -z "$UNDER_DIR" ]; then
       printf '%sprune %s: directory missing\n' "$prefix" "$path"
       STALE=$((STALE + 1))
+      SCOPED_STALE=1
     elif path_under_scope "$path"; then
       printf '%sprune %s: directory missing\n' "$prefix" "$path"
       STALE=$((STALE + 1))
+      SCOPED_STALE=1
     fi
     continue
   fi
@@ -248,14 +251,24 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
-  if cwd_in_use "$physical_path"; then
+  if cwd_in_use "$path"; then
     printf '%skeep %s: in use\n' "$prefix" "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
   STATUS_OUTPUT="$(git -C "$path" status --porcelain)" || die "could not inspect worktree status: $path"
   if [ -n "$STATUS_OUTPUT" ]; then
-    printf '%skeep %s: uncommitted changes\n' "$prefix" "$path"
+    git -C "$path" status --porcelain -z > "$TMP_ROOT/status" || die "could not inspect worktree status: $path"
+    FIRST_STATUS_PATH="$(/usr/bin/python3 - "$TMP_ROOT/status" <<'PY'
+import os, sys
+data = open(sys.argv[1], "rb").read().split(b"\0")
+for record in data:
+    if record:
+        print(os.fsdecode(record[3:]).replace("\\", "\\\\").replace("\n", "\\n"))
+        break
+PY
+)" || die "could not read worktree status: $path"
+    printf '%skeep %s: uncommitted changes: %s\n' "$prefix" "$path" "$FIRST_STATUS_PATH"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -273,6 +286,17 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     continue
   fi
 
+  inspect_ignored_paths "$path"
+  if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
+    printf 'keep %s: ignored files: %s\n' "$path" "$IGNORED_FIRST_UNSAFE"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if cwd_in_use "$path"; then
+    printf 'keep %s: in use\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   git -C "$ROOT" worktree remove "$path" || die "could not remove worktree: $path"
   if [ -n "$branch" ] && [ "$branch" != "$BASE" ]; then
     BRANCH_IN_USE=0
@@ -291,7 +315,7 @@ if [ "$DRY_RUN" -eq 1 ]; then
   fi
   printf 'Summary: would remove %s, kept %s, stale %s\n' "$REMOVED" "$KEPT" "$STALE"
 else
-  if [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; then
+  if { [ -z "$UNDER_DIR" ] && [ -z "$BRANCH_PREFIX" ]; } || [ "$SCOPED_STALE" -eq 1 ]; then
     git -C "$ROOT" worktree prune >/dev/null || die 'could not prune stale worktree records'
   fi
   printf 'Summary: removed %s, kept %s, stale %s\n' "$REMOVED" "$KEPT" "$STALE"

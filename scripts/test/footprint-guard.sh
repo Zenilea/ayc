@@ -129,6 +129,27 @@ PY
 [ -f "$T/owner-home/Projects/ayc-deploy/candidate/apps/web/.next/owner.bin" ] || fail 'owner-home deploy output changed'
 pass 'owner-home deploy is protected when HOME points elsewhere and no override is set'
 
+REAL_OWNER_HOME="$(/usr/bin/python3 -c 'import os,pwd;print(pwd.getpwuid(os.getuid()).pw_dir)' 2>/dev/null || true)"
+REAL_OWNER_DEPLOY="$REAL_OWNER_HOME/Projects/ayc-deploy"
+if [ -d "$REAL_OWNER_DEPLOY" ]; then
+  REAL_OWNER_CANONICAL="$(cd -P "$REAL_OWNER_DEPLOY" && /bin/pwd -P)"
+  HOME="$T/home-without-deploy" env -u AYC_OWNER_HOME -u AYC_DEPLOY_DIR /bin/bash -c '. "$1"; protected_deploy_roots' _ "$T/repo/scripts/lib.sh" > "$T/real-owner-roots.txt" || fail 'protected deploy root helper failed with HOME overridden'
+  grep -Fqx "$REAL_OWNER_CANONICAL" "$T/real-owner-roots.txt" || fail 'real owner deploy root was missing when HOME was overridden'
+  mkdir -p "$T/wt/real-owner-probe/apps/web"
+  ln -s "$REAL_OWNER_DEPLOY/apps/web/.next" "$T/wt/real-owner-probe/apps/web/.next"
+  env -u AYC_OWNER_HOME -u AYC_DEPLOY_DIR HOME="$T/home-without-deploy" AYC_WT_DIR="$T/wt" /bin/bash "$T/repo/scripts/footprint-guard.sh" --dry-run --json > "$T/real-owner-candidate.json" || fail 'guard failed against the real owner deploy candidate'
+  /usr/bin/python3 - "$T/real-owner-candidate.json" "$T/wt/real-owner-probe/apps/web/.next" <<'PY' || fail 'guard did not keep the candidate inside the real owner deploy identity'
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+item = next(item for item in data["candidates"] if item["path"] == sys.argv[2])
+assert item["action"] == "keep" and item["reason"] == "inside deploy directory"
+PY
+  pass 'real owner deploy stays protected when HOME is overridden and owner override is unset'
+else
+  printf 'NOTE footprint-guard: real owner deploy path is absent; owner-path integration skipped\n'
+fi
+BEFORE="$(inventory)"
+
 /bin/bash "$T/deploy/scripts/footprint-guard.sh" --report-only --json > "$T/deploy-copy.json" || fail 'guard copy in deploy failed'
 /usr/bin/python3 - "$T/deploy-copy.json" "$T" <<'PY' || fail 'deploy-installed guard did not use the main checkout'
 import json, sys

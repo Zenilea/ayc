@@ -64,9 +64,12 @@ Push only with the owner's approval. The merge preserves worker commits so
 patches differ from the base and must be cleaned by hand. Close first removes
 unused `.next` from safe round worktrees. It then prunes only this round's clean
 worktrees under `AYC_WT_DIR` whose commits are in the selected base, deleting
-their ignored build output, including `node_modules`, `.next`, `dist`, and test
-reports. A worktree with other ignored files is kept with the first path in
-its reason, such as `ignored files: imports/user-upload.csv`. Close reports
+their ignored build output. The ignored build allowlist is `node_modules`,
+`.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`,
+`*.tsbuildinfo`, and `.DS_Store`, when the name is the first path segment or
+basename. Every other ignored or untracked path keeps the worktree and names
+the first one in its reason, such as `ignored files: imports/user-upload.csv`.
+Close reports
 each remaining worktree and reason, then records a footprint report. Exit 4
 means one or more round worktrees remain; otherwise exit 2 means the guard
 blocks on budget, and exit 0 means close completed within budget. Inspect any
@@ -295,17 +298,19 @@ Web logs are at `~/.local/share/ayc/logs/web.log`; doc-sync logs are at
 pushes unpublished commits on `main`, adds today's commit subjects and
 `ayc doctor` result to `Projects/AYC/AYC Log.md` if today's heading is absent,
 and updates `Last synced:` in `Projects/AYC/AYC.md`. It does not run Git inside
-the vault. The `ai.ayc.footprint` LaunchAgent runs
-`scripts/footprint-guard.sh --report-only --fail-on-leftovers --notify` daily
-at 09:15, deletes nothing, logs to `~/.local/share/ayc/logs/footprint.log`, and
-posts a notification when AYC is over budget or a worker worktree is left
-over.
+the vault.
 
 Preview doc sync without changing files or pushing:
 
 ```sh
 scripts/doc-sync.sh --dry-run
 ```
+
+The `ai.ayc.footprint` LaunchAgent runs
+`scripts/footprint-guard.sh --report-only --fail-on-leftovers --notify` daily
+at 09:15, deletes nothing, logs to `~/.local/share/ayc/logs/footprint.log`, and
+posts a notification when AYC is over budget or a worker worktree is left
+over.
 
 Run `bash scripts/footprint.sh` to measure by hand, or
 `bash scripts/footprint-guard.sh --dry-run` to preview cleanup. The guard exits

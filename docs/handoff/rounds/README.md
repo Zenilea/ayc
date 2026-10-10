@@ -19,10 +19,10 @@ Put new round handoffs, reviews and worker prompts here, named
 
 ## Orchestrator checklist
 
-- Before: run `bash scripts/round.sh open <round>`; confirm its guard passes
-  and review current usage. For example, use `2026-10-10-r18` as `<round>`.
+- Open: run `bash scripts/round.sh open 2026-10-10-r18`; confirm its guard
+  passes and review current usage before starting workers.
 - Per worker: run
-  `bash scripts/round.sh worker <round> <name> --content -- <command> [args...]`
+  `bash scripts/round.sh worker 2026-10-10-r18 <name> --content -- <command> [args...]`
   or use `--code`. Tell workers not to build or run e2e. Content workers run
   `sh -c "$AYC_CONTENT_CHECK"`. Run Codex with `-s workspace-write` inside the
   worker worktree.
@@ -32,6 +32,9 @@ Put new round handoffs, reviews and worker prompts here, named
 - After: run `bash scripts/round.sh close <round>`; confirm the guard report is
   within 0.2 GB of the baseline in `.runs/<round>/round.json`, compared with
   `close.json`. Close prunes only this round's clean worktrees under
-  `AYC_WT_DIR` whose commits are in the base, removing ignored build output.
-  It keeps worktrees with other ignored files and names the first path. Keep
+  `AYC_WT_DIR` whose commits are in the base, removing ignored build output
+  (`node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`,
+  `test-results`, `*.tsbuildinfo`, and `.DS_Store`, when the name is the first
+  path segment or basename). Every other ignored or untracked path keeps the
+  worktree and names the first one. Keep
   nothing needed later in `/tmp` or `~/Projects/ayc-wt`.

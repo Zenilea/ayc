@@ -223,7 +223,7 @@ worktree_is_under_wt_dir() {
 }
 
 clean_round_next() {
-  local branch worktree name expected pgid_file pgid_value
+  local branch worktree name expected pgid_file pgid_value resolved_worktree
   LIVE_BRANCHES=()
   LIVE_NAMES=()
   LIVE_PGIDS=()
@@ -237,7 +237,8 @@ clean_round_next() {
     name="${branch#refs/heads/$ROUND/}"
     valid_name "$name" || continue
     expected="$WT_DIR/$ROUND-$name"
-    [ "$worktree" = "$expected" ] || { printf 'kept %s: unexpected path\n' "$worktree"; continue; }
+    resolved_worktree="$(canonical_future_dir "$worktree")" || { printf 'kept %s: unexpected path\n' "$worktree"; continue; }
+    [ "$resolved_worktree" = "$expected" ] || { printf 'kept %s: unexpected path\n' "$worktree"; continue; }
     pgid_file="$RUN_DIR/$name.pgid"
     if [ -f "$pgid_file" ] && [ ! -f "$RUN_DIR/$name.status" ]; then
       pgid_value="$(cat "$pgid_file")"
@@ -249,8 +250,8 @@ clean_round_next() {
         continue
       fi
     fi
-    if ! cwd_in_use "$(canonical_dir "$worktree")"; then
-      cleanup_next_if_safe "$worktree" "$name"
+    if ! cwd_in_use "$worktree"; then
+      cleanup_next_if_safe "$expected" "$name"
     fi
   done <<EOF
 $ROUND_WORKTREE_LIST
@@ -276,8 +277,14 @@ prune_round() {
   bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD" 2>&1
   GUARD_STATUS=$?
   set -e
-  [ "$GUARD_STATUS" -eq 0 ] || [ "$GUARD_STATUS" -eq 2 ] || die "footprint guard failed during close (exit $GUARD_STATUS)"
-  cat "$TMP_GUARD"
+  if [ "$GUARD_STATUS" -ne 0 ] && [ "$GUARD_STATUS" -ne 2 ]; then
+    tail -n 20 "$TMP_GUARD"
+    die "footprint guard failed during close (exit $GUARD_STATUS)"
+  elif [ "$GUARD_STATUS" -eq 2 ]; then
+    tail -n 20 "$TMP_GUARD"
+  else
+    cat "$TMP_GUARD"
+  fi
 }
 
 report_kept() {
@@ -358,12 +365,13 @@ case "$ACTION" in
     bash "$SCRIPT_DIR/footprint-guard.sh" --fail-on-leftovers --json > "$TMP_FILE"
     GUARD_STATUS=$?
     set -e
-    cat "$TMP_FILE"
     if [ "$GUARD_STATUS" -ne 0 ]; then
+      tail -n 20 "$TMP_FILE"
       case "$GUARD_STATUS" in 2) CAUSE='over budget' ;; 3) CAUSE='leftover worktrees' ;; *) CAUSE='footprint guard failed' ;; esac
       printf 'round open refused: %s\n' "$CAUSE" >&2
       exit "$GUARD_STATUS"
     fi
+    cat "$TMP_FILE"
     BASE_COMMIT="$(git -C "$ROOT" rev-parse --verify 'main^{commit}')" || die 'main does not resolve to a commit'
     mkdir -p "$RUN_DIR" "$HANDOFF_DIR"
     NOW="$(timestamp)"
