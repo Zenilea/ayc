@@ -23,7 +23,11 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const courses = await loadCourses();
   return (
-    <html lang="en" className={`${inter.variable} ${nunito.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${nunito.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <AppShell courses={courses}>{children}</AppShell>
       </body>
