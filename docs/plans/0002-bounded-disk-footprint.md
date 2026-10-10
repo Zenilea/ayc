@@ -112,7 +112,7 @@ Outcome: A round of small real tasks runs through the tooling and leaves AYC at 
 Acceptance: At least two content workers and one code worker run through scripts/round.sh, one killed with SIGKILL. No worker worktree contains apps/web/.next during the round. After close no worktree remains for the round, and the guard reports real usage within 0.2 GB of the pre-round baseline and within budget. Nothing needed later is in /tmp. CI is green on main. A harsh Opus review of round.sh and the guard scores every dimension 9 or more and finds no path that deletes non-generated content or touches ayc-deploy.
 Instructions: []
 Steps:
-1. [status: in_progress] Run the trial round and record the guard's before, during and after reports.
-2. [status: todo] Run the harsh Opus review; send findings to Codex and re-review until every dimension is 9 or more.
+1. [status: done] Run the trial round and record the guard's before, during and after reports.
+2. [status: in_progress] Run the harsh Opus review; send findings to Codex and re-review until every dimension is 9 or more.
 3. [status: todo] Add a CHANGELOG entry and record the result in the vault AYC Log.
 Evidence: []
