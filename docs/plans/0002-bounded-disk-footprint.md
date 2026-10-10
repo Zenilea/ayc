@@ -4,7 +4,7 @@ id: PLAN-0002
 status: active
 created: 2026-10-09
 updated: 2026-10-09
-current_item: W-001
+current_item: W-002
 ---
 
 # Keep AYC's disk footprint bounded by tooling, not by remembered rules
@@ -34,7 +34,7 @@ Plan-wide constraints:
 
 ### W-001 One command reports AYC's real and shown disk use
 
-Status: todo
+Status: done
 Depends on: []
 Blocked by: []
 Decisions: [ADR-0002]
@@ -42,13 +42,13 @@ Outcome: scripts/footprint.sh reports shown size, real (unshared) size and disk 
 Acceptance: A test in scripts/test/run.sh shows an APFS clone (cp -c) counted in shown size but not real size, and a unique file counted in both. On the Mini, adding and removing a 1 GB unique file changes the reported real total within 10% of the df change. It installs nothing (bash plus macOS /usr/bin/python3 3.9 or the repo's Node 22).
 Instructions: []
 Steps:
-1. [status: todo] Implement scripts/footprint.sh with real size from the APFS private-size attribute (getattrlist ATTR_CMNEXT_PRIVATESIZE), plus its test, and add the test to scripts/test/run.sh.
-2. [status: todo] Run it on the Mini with the 1 GB df check and record the output.
-Evidence: []
+1. [status: done] Implement scripts/footprint.sh with real size from the APFS private-size attribute (getattrlist ATTR_CMNEXT_PRIVATESIZE), plus its test, and add the test to scripts/test/run.sh.
+2. [status: done] Run it on the Mini with the 1 GB df check and record the output.
+Evidence: scripts/test/run.sh 41 PASS; 1 GB add/remove matched df within 1.2%, report in docs/handoff/rounds/2026-10-09-plan-0002/w001-evidence.md
 
 ### W-002 The main checkout's node_modules shares the pnpm store again
 
-Status: todo
+Status: in_progress
 Depends on: [W-001]
 Blocked by: []
 Decisions: [ADR-0002]
@@ -56,7 +56,7 @@ Outcome: The main checkout's node_modules is made of clones of the pnpm store, a
 Acceptance: scripts/footprint.sh reports under 0.05 GB real for ~/Projects/ayc/node_modules. pnpm-lock.yaml is unchanged. pnpm typecheck and bash scripts/test/run.sh pass in the main checkout.
 Instructions: []
 Steps:
-1. [status: todo] With no dev server or build running from the main checkout, delete node_modules and run pnpm install --frozen-lockfile outside any Codex sandbox, then measure.
+1. [status: in_progress] With no dev server or build running from the main checkout, delete node_modules and run pnpm install --frozen-lockfile outside any Codex sandbox, then measure.
 Evidence: []
 
 ### W-003 A footprint guard reclaims unused build output and enforces the disk budget
