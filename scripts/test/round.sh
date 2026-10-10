@@ -73,6 +73,14 @@ export HOME="$HOME_FIXTURE" AYC_WT_DIR="$WT_DIR" AYC_DEPLOY_DIR="$DEPLOY"
 export AYC_DATA_DIR="$TEST_ROOT/data" AYC_PNPM_STORE="$TEST_ROOT/store" AYC_TEST_PNPM_CALLS="$PNPM_CALLS" AYC_TEST_NODE_CALLS="$NODE_CALLS"
 export PATH="$BIN:$PATH" AYC_MAIN_DIR="$T" AYC_BUDGET_REAL_GB=8 AYC_BUDGET_FREE_GB=0 AYC_BUDGET_SHOWN_GB=20
 
+OTHER_GIT="$TEST_ROOT/other-git"
+mkdir -p "$OTHER_GIT"
+git -C "$OTHER_GIT" init -b elsewhere >/dev/null
+(cd "$T" && env GIT_DIR="$OTHER_GIT/.git" GIT_WORK_TREE="$OTHER_GIT" bash scripts/round.sh open 2026-10-10-git-env) > "$TEST_ROOT/git-env-open.out" 2>&1 || fail 'round open honored inherited GIT_DIR/GIT_WORK_TREE'
+[ -f "$T/.runs/2026-10-10-git-env/round.json" ] || fail 'round open with inherited Git environment did not create round metadata'
+(cd "$T" && bash scripts/round.sh close 2026-10-10-git-env) > "$TEST_ROOT/git-env-close.out" 2>&1 || fail 'round close after inherited Git environment failed'
+pass 'round open and close clear inherited GIT_DIR and GIT_WORK_TREE'
+
 PROTECT_ROUND='2026-10-10-protect'
 protected_inventory() { find "$DEPLOY" "$HOME_FIXTURE/Projects/ayc-deploy" "$OWNER_HOME/Projects/ayc-deploy" "$TEST_ROOT/deploy-override" -print | sort; }
 PROTECTED_BEFORE="$(protected_inventory)"

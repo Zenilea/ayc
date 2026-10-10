@@ -265,7 +265,7 @@ prune_round() {
   TMP_GUARD="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard.XXXXXX")" || die 'could not create guard report file'
   TMP_GUARD_ERR="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard-err.XXXXXX")" || die 'could not create guard error file'
   trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD" "$TMP_GUARD_ERR"' EXIT
-  PRUNE_ARGS=(--base "$BASE" --under "$WT_DIR" --branch-prefix "$ROUND/")
+  PRUNE_ARGS=(--base "$BASE_OID" --under "$WT_DIR" --branch-prefix "$ROUND/")
   if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
     for live_branch in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$live_branch"); done
   fi
@@ -518,6 +518,7 @@ PY
     BASE='main'
     if [ "$#" -gt 2 ]; then [ "$3" = --base ] && [ "$#" -eq 4 ] || { usage >&2; exit 1; }; BASE="$4"; fi
     [ -f "$RUN_DIR/round.json" ] || die 'round was never opened'
+    BASE_OID="$(git -C "$ROOT" rev-parse --verify --quiet "$BASE^{commit}")" || die "base is not a commit: $BASE"
     ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees'
     clean_round_next
     prune_round

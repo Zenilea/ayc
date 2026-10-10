@@ -32,15 +32,18 @@ Put new round handoffs, reviews and worker prompts here, named
 - After: run `bash scripts/round.sh close <round>`; confirm the guard report is
   within 0.2 GB of the baseline in `.runs/<round>/round.json`, compared with
   `close.json`. Close prunes only this round's clean worktrees under
-  `AYC_WT_DIR` whose commits are in the base, removing ignored build output
-  (`node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`,
-  and `test-results` only when the name is the first path segment or basename,
-  plus basenames ending in `.tsbuildinfo` or exactly `.DS_Store`). For example,
+  `AYC_WT_DIR` whose recorded HEAD is an ancestor of the selected base. Rebases,
+  cherry-picks (even identical patches), and branches with unintegrated merge
+  commits are kept; remove them by hand with `git worktree remove <path>` then
+  `git branch -D <branch>`. Close deletes ignored build output only when the
+  first path segment or basename is exactly `node_modules`, `.next`, `.turbo`,
+  `dist`, `coverage`, `playwright-report`, or `test-results`, or the basename
+  ends in `.tsbuildinfo` or is exactly `.DS_Store`. For example,
   `imports/dist/report.csv` is not build output. Every other ignored or
-  untracked path keeps the worktree and names the first one. Worktrees with
+  untracked path keeps the worktree and names the first one. An ignored
+  directory containing `.git` is kept as a nested repository. Worktrees with
   skip-worktree or assume-unchanged files, sparse checkout, or submodules are
-  always kept. If a round worktree directory is gone,
-  close removes only its Git worktree registration and leaves its branch; it
-  never changes other worktrees' registrations. `wt-prune.sh` refuses to run
-  inside the deploy checkout. Keep nothing needed later in `/tmp` or
-  `~/Projects/ayc-wt`.
+  always kept. If a round worktree directory is gone, close removes only its
+  Git worktree registration and leaves its branch; it never changes other
+  worktrees' registrations. `wt-prune.sh` refuses to run inside the deploy
+  checkout. Keep nothing needed later in `/tmp` or `~/Projects/ayc-wt`.

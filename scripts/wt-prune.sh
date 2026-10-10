@@ -116,7 +116,7 @@ TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/ayc-wt-prune.XXXXXX")" || die 'could not 
 cleanup() { rm -rf "$TMP_ROOT"; }
 trap cleanup EXIT
 
-git -C "$ROOT" rev-parse --verify "$BASE^{commit}" >/dev/null || die "base ref does not resolve to a commit: $BASE"
+BASE_OID="$(git -C "$ROOT" rev-parse --verify --quiet "$BASE^{commit}")" || die "base is not a commit: $BASE"
 git -C "$ROOT" worktree list --porcelain > "$TMP_ROOT/worktrees" || die 'could not list git worktrees'
 
 CURRENT_DIR="$(canonical_dir "$PWD")" || die 'could not resolve current directory'
@@ -223,22 +223,37 @@ build_count = 0
 unsafe = []
 def inspect(path):
     global build_count
-    if is_build(path):
-        build_count += 1
-        return
     disk_path = os.path.join(root, path.rstrip(b"/"))
+    ancestor = disk_path if os.path.isdir(disk_path) else os.path.dirname(disk_path)
+    while ancestor.startswith(root + os.sep.encode()):
+        if os.path.lexists(os.path.join(ancestor, b".git")):
+            relative = os.path.relpath(ancestor, root)
+            unsafe.append(b"nested repository: " + relative)
+            return
+        ancestor = os.path.dirname(ancestor)
     if not path.endswith(b"/") or not os.path.isdir(disk_path):
-        unsafe.append(path)
+        if is_build(path): build_count += 1
+        else: unsafe.append(path)
         return
     found = False
     for parent, dirs, files in os.walk(disk_path):
         dirs.sort(); files.sort()
+        if b".git" in dirs or b".git" in files:
+            relative = os.path.relpath(parent, root)
+            unsafe.append(b"nested repository: " + relative)
+            dirs[:] = [name for name in dirs if name != b".git"]
         for name in files:
             relative = os.path.relpath(os.path.join(parent, name), root)
             if is_build(relative): build_count += 1
             else: unsafe.append(relative)
             found = True
-    if not found: unsafe.append(path)
+        for name in dirs:
+            relative = os.path.relpath(os.path.join(parent, name), root)
+            if is_build(relative): build_count += 1
+            found = True
+    if not found:
+        if is_build(path): build_count += 1
+        else: unsafe.append(path)
 for path in ignored: inspect(path)
 with open(sys.argv[2], "rb") as stream: env_paths = [path for path in stream.read().split(b"\0") if path]
 if env_paths:
@@ -261,28 +276,8 @@ has_submodules() {
   [ -e "$git_dir/modules" ]
 }
 
-commits_merged_into_base() {
-  local worktree="$1" head="$2" ancestor_status merge_count merge_base commit patch_id
-  if git -C "$worktree" merge-base --is-ancestor "$head" "$BASE"; then return 0; else ancestor_status=$?; fi
-  [ "$ancestor_status" -eq 1 ] || return 2
-  merge_count="$(git -C "$worktree" rev-list --merges --count "$BASE..$head")" || return 2
-  [ "$merge_count" -eq 0 ] || return 1
-  merge_base="$(git -C "$worktree" merge-base "$BASE" "$head")" || return 2
-  git -C "$worktree" rev-list --no-merges "$merge_base..$BASE" > "$TMP_ROOT/base-commits" || return 2
-  : > "$TMP_ROOT/base-patch-ids"
-  while IFS= read -r commit || [ -n "$commit" ]; do
-    [ -n "$commit" ] || continue
-    patch_id="$(git -C "$worktree" show --format= "$commit" | git -C "$worktree" patch-id --verbatim | awk 'NR == 1 { print $1 }')" || return 2
-    [ -n "$patch_id" ] && printf '%s\n' "$patch_id" >> "$TMP_ROOT/base-patch-ids"
-  done < "$TMP_ROOT/base-commits"
-  git -C "$worktree" rev-list --no-merges "$BASE..$head" > "$TMP_ROOT/worker-commits" || return 2
-  while IFS= read -r commit || [ -n "$commit" ]; do
-    [ -n "$commit" ] || continue
-    patch_id="$(git -C "$worktree" show --format= "$commit" | git -C "$worktree" patch-id --verbatim | awk 'NR == 1 { print $1 }')" || return 2
-    [ -n "$patch_id" ] || return 1
-    grep -Fqx "$patch_id" "$TMP_ROOT/base-patch-ids" || return 1
-  done < "$TMP_ROOT/worker-commits"
-  return 0
+is_merged() {
+  git -C "$ROOT" merge-base --is-ancestor "$1" "$BASE_OID"
 }
 
 REMOVED=0
@@ -385,7 +380,10 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
   cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
-    printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
+    case "$IGNORED_FIRST_UNSAFE" in
+      'nested repository: '*) printf '%skeep %s: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE" ;;
+      *) printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE" ;;
+    esac
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -406,11 +404,9 @@ PY
     continue
   fi
   RECORDED_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not record worktree HEAD: $path"
-  if commits_merged_into_base "$path" "$RECORDED_HEAD"; then
+  if is_merged "$RECORDED_HEAD"; then
     :
   else
-    MERGE_CHECK_STATUS=$?
-    [ "$MERGE_CHECK_STATUS" -eq 1 ] || die "could not compare $path with base $BASE"
     printf '%skeep %s: commits not in base\n' "$prefix" "$path"
     KEPT=$((KEPT + 1))
     continue
@@ -447,12 +443,10 @@ PY
     KEPT=$((KEPT + 1))
     continue
   fi
-  if commits_merged_into_base "$path" "$CURRENT_HEAD"; then
+  if is_merged "$CURRENT_HEAD"; then
     :
   else
-    MERGE_CHECK_STATUS=$?
-    [ "$MERGE_CHECK_STATUS" -eq 1 ] || die "could not recheck worktree commits: $path"
-    printf 'keep %s: changed during run\n' "$path"
+    printf 'keep %s: commits not in base\n' "$path"
     KEPT=$((KEPT + 1))
     continue
   fi

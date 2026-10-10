@@ -59,19 +59,23 @@ git merge --no-ff 2026-10-10-r18/content-review
 ```
 
 Run the checks needed for integration in the main checkout, then wait for CI.
-Push only with the owner's approval. The merge preserves worker commits so
-`wt-prune` can identify them. Rebases and cherry-picks are kept when their
-patches differ from the base and must be cleaned by hand. Close first removes
-unused `.next` from safe round worktrees. It then prunes only this round's clean
-worktrees under `AYC_WT_DIR` whose commits are in the selected base, deleting
-their ignored build output. The ignored build allowlist is `node_modules`,
-`.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, and `test-results`
-only when the name is the first path segment or basename, plus basenames ending
-in `.tsbuildinfo` or exactly `.DS_Store`. For example,
-`imports/dist/report.csv` is not build output. Every other ignored or untracked
-path keeps the worktree and names the first one in its reason. Worktrees with
-skip-worktree or assume-unchanged files, sparse checkout, or submodules are
-always kept.
+Push only with the owner's approval. A worker worktree is merged only when
+its recorded HEAD is an ancestor of the selected base commit. Rebases,
+cherry-picks (even identical patches), and branches with unintegrated merge
+commits are kept and must be removed by hand with `git worktree remove <path>`
+followed by `git branch -D <branch>`.
+
+Close first removes unused `.next` from safe round worktrees. It then prunes
+only this round's clean worktrees under `AYC_WT_DIR` whose recorded HEAD is an
+ancestor of the selected base, deleting their ignored build output. The ignored
+build allowlist is `node_modules`, `.next`, `.turbo`, `dist`, `coverage`,
+`playwright-report`, and `test-results` when the name is exactly the first path
+segment or basename, plus basenames ending in `.tsbuildinfo` or exactly
+`.DS_Store`. For example, `imports/dist/report.csv` is not build output. Every
+other ignored or untracked path keeps the worktree and names the first one in
+its reason. An ignored directory containing a `.git` file or directory is also
+kept as a nested repository. Worktrees with skip-worktree or assume-unchanged
+files, sparse checkout, or submodules are always kept.
 For a round worktree whose directory is already gone, close removes only its
 Git worktree registration and leaves its branch. It never changes other
 worktrees' registrations. `wt-prune.sh` refuses to run from inside the deploy

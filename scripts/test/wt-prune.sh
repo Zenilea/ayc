@@ -21,10 +21,11 @@ git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
 git -C "$FIXTURE" config status.showUntrackedFiles no
-printf 'node_modules/\n.next/\n.env*\nimports/\n*.log\nsecret.db\n' > "$FIXTURE/.gitignore"
+printf 'node_modules/\n.next/\n.env*\nimports/\ndist/\n*.log\nsecret.db\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
+FIXTURE_BASE="$(git -C "$FIXTURE" rev-parse main)"
 
 RELATIVE_SUPPORT=0
 RELATIVE_PROBE="$TEST_ROOT/relative-probe-repo"
@@ -56,7 +57,11 @@ printf 'cherry picked\n' > "$CHERRY/cherry.txt"
 git -C "$CHERRY" add cherry.txt
 git -C "$CHERRY" commit -m 'cherry picked change' >/dev/null
 CHERRY_COMMIT="$(git -C "$CHERRY" rev-parse HEAD)"
+printf 'advance base before cherry-pick\n' > "$FIXTURE/advance-before-cherry.txt"
+git -C "$FIXTURE" add advance-before-cherry.txt
+git -C "$FIXTURE" commit -m 'advance main before cherry-pick' >/dev/null
 git -C "$FIXTURE" cherry-pick "$CHERRY_COMMIT" >/dev/null
+[ "$(git -C "$FIXTURE" rev-parse HEAD)" != "$CHERRY_COMMIT" ] || fail 'cherry-pick did not create a distinct commit SHA'
 
 AHEAD="$WORKTREES/ahead"
 add_branch_worktree ahead-branch "$AHEAD"
@@ -147,7 +152,7 @@ fi
 [ "$(git -C "$FIXTURE" branch --list)" = "$BRANCH_LIST_BEFORE" ] || fail 'dry run changed the branch list'
 [ "$(git -C "$FIXTURE" rev-parse main)" = "$MAIN_COMMIT_BEFORE" ] || fail 'dry run changed main'
 grep -Fq '[dry-run] remove '"$MERGED"' (branch merged-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry run did not identify the merged branch worktree'; }
-grep -Fq '[dry-run] remove '"$CHERRY"' (branch cherry-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify the cherry-picked branch worktree'
+grep -Fq '[dry-run] keep '"$CHERRY"': commits not in base' "$TEST_ROOT/dry-run.out" || fail 'dry run did not retain the cherry-picked branch with a distinct commit'
 grep -Fq '[dry-run] keep '"$AHEAD"': commits not in base' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the unmerged commit'
 grep -Fq '[dry-run] keep '"$TRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the tracked modification'
 grep -Fq '[dry-run] keep '"$UNTRACKED"': uncommitted changes: untracked.txt' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep and name the untracked file despite status.showUntrackedFiles=no'
@@ -162,7 +167,7 @@ grep -Fq '[dry-run] prune '"$STALE"': directory missing' "$TEST_ROOT/dry-run.out
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE" || fail 'dry run removed stale worktree metadata'
 grep -Fq '[dry-run] keep '"$CASE_WORKTREES/in-use"': in use' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the worktree with a running process'
 grep -Fq '[dry-run] remove '"$CURRENT"' (branch current-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not classify the current-directory candidate as removable'
-grep -Fq 'Summary: would remove 6, kept 8, stale 1' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry-run summary counts were incorrect'; }
+grep -Fq 'Summary: would remove 5, kept 9, stale 1' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry-run summary counts were incorrect'; }
 pass 'dry run reports decisions and leaves worktrees and branches unchanged'
 
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant prune failed'
@@ -225,17 +230,17 @@ if ! (cd "$CURRENT" && /bin/bash "$FIXTURE/scripts/wt-prune.sh") > "$TEST_ROOT/r
   cat "$TEST_ROOT/real-run.out" >&2
   fail 'real run failed'
 fi
-for path in "$MERGED" "$CHERRY" "$IGNORED" "$DETACHED" "$SPACED"; do
+for path in "$MERGED" "$IGNORED" "$DETACHED" "$SPACED"; do
   [ ! -e "$path" ] || fail "expected worktree to be removed: $path"
 done
-for path in "$AHEAD" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT" "$IGNORED_USER" "$SECRET" "$LOG_EVIDENCE"; do
+for path in "$AHEAD" "$CHERRY" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT" "$IGNORED_USER" "$SECRET" "$LOG_EVIDENCE"; do
   [ -d "$path" ] || fail "expected worktree to be kept: $path"
 done
 if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE"; then fail 'real run did not prune stale worktree metadata'; fi
-for branch in merged-branch cherry-branch ignored-branch spaced-branch; do
+for branch in merged-branch ignored-branch spaced-branch; do
   if git -C "$FIXTURE" show-ref --verify --quiet "refs/heads/$branch"; then fail "expected branch to be deleted: $branch"; fi
 done
-for branch in ahead-branch tracked-branch untracked-branch locked-branch in-use-branch current-branch ignored-user-branch secret-branch; do
+for branch in ahead-branch cherry-branch tracked-branch untracked-branch locked-branch in-use-branch current-branch ignored-user-branch secret-branch; do
   git -C "$FIXTURE" show-ref --verify --quiet "refs/heads/$branch" || fail "expected branch to be kept: $branch"
 done
 [ "$(git -C "$FIXTURE" rev-parse main)" = "$MAIN_COMMIT_BEFORE" ] || fail 'main branch moved unexpectedly'
@@ -245,11 +250,11 @@ grep -Fq 'prune '"$STALE"': directory missing' "$TEST_ROOT/real-run.out" || fail
 grep -Fq 'keep '"$IGNORED_USER"': ignored files: imports/user-upload.csv' "$TEST_ROOT/real-run.out" || fail 'real run did not report the ignored upload'
 grep -Fq 'keep '"$SECRET"': ignored files: config/private/.env.local' "$TEST_ROOT/real-run.out" || fail 'real run did not report nested environment file'
 grep -Fq 'keep '"$LOG_EVIDENCE"': ignored files: docs/handoff/x/codex.log' "$TEST_ROOT/real-run.out" || fail 'real run did not preserve log evidence'
-grep -Fq 'Summary: removed 5, kept 9, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
-pass 'real run removes merged, cherry-picked, build-output-only ignored, detached, and spaced worktrees'
+grep -Fq 'Summary: removed 4, kept 10, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
+pass 'real run removes ancestor, build-output-only ignored, detached, and spaced worktrees while retaining the cherry-pick'
 pass 'real run preserves unmerged, modified, untracked, ignored-user-data, nested-env, locked, in-use, and current worktrees and prunes stale metadata'
 pass 'main worktree and main branch remain untouched'
-pass 'ancestor branches and cherry-picked identical patches are pruned'
+pass 'ancestor branches are pruned while cherry-picked branches are retained even when their patch matches'
 
 MERGE_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
 MERGE_EVIL="$WORKTREES/merge-evil"
@@ -276,28 +281,72 @@ git -C "$FIXTURE" add tracked.txt
 git -C "$FIXTURE" commit -m 'one trailing space' >/dev/null
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix merge/whitespace > "$TEST_ROOT/merge-whitespace.out" 2>&1 || fail 'whitespace patch dry run failed'
 grep -Fq "keep $WS_WT: commits not in base" "$TEST_ROOT/merge-whitespace.out" || fail 'whitespace-only patch difference was not retained'
-pass 'verbatim patch-id distinguishes whitespace-only patch differences'
+pass 'whitespace-only diverged worktree is retained because its commit is not an ancestor'
 
-cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/merge-prune.good.sh"
+ORPHAN_WT="$WORKTREES/orphan-history"
+add_branch_worktree orphan/seed "$ORPHAN_WT"
+git -C "$ORPHAN_WT" checkout --orphan orphan/unrelated >/dev/null 2>&1 || fail 'could not create orphan history'
+git -C "$ORPHAN_WT" rm -rf --cached . >/dev/null 2>&1 || true
+git -C "$ORPHAN_WT" clean -fdx >/dev/null
+printf 'unrelated root\n' > "$ORPHAN_WT/orphan.txt"
+git -C "$ORPHAN_WT" add orphan.txt
+git -C "$ORPHAN_WT" commit -m 'unrelated orphan history' >/dev/null
+ORPHAN_MERGED="$WORKTREES/orphan-merged"
+add_branch_worktree orphan/merged "$ORPHAN_MERGED"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix orphan/ > "$TEST_ROOT/orphan-prune.out" 2>&1 || fail 'orphan history prune failed'
+grep -Fq "keep $ORPHAN_WT: commits not in base" "$TEST_ROOT/orphan-prune.out" || fail 'orphan history was not retained'
+[ ! -e "$ORPHAN_MERGED" ] || fail 'sibling ancestor worktree was not removed after orphan history'
+pass 'orphan history is kept and does not block removal of a merged sibling'
+
+BASE_HEAD_WT="$WORKTREES/base-head"
+add_branch_worktree base/head "$BASE_HEAD_WT"
+printf 'base HEAD candidate\n' > "$BASE_HEAD_WT/base-head.txt"
+git -C "$BASE_HEAD_WT" add base-head.txt
+git -C "$BASE_HEAD_WT" commit -m 'base HEAD unmerged commit' >/dev/null
+for ref in HEAD @; do
+  /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --base "$ref" --branch-prefix base/head > "$TEST_ROOT/base-${ref//@/at}.out" 2>&1 || fail "--base $ref dry run failed"
+  grep -Fq "keep $BASE_HEAD_WT: commits not in base" "$TEST_ROOT/base-${ref//@/at}.out" || fail "--base $ref was resolved in the worker rather than ROOT"
+done
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/base-head-prune.good.sh"
 /usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
-import re, sys
+import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-pattern = r'commits_merged_into_base\(\) \{.*?\n\}'
-replacement = '''commits_merged_into_base() {
-  local result
-  result="$(git -C "$1" cherry "$BASE" "$2")" || return 2
-  if printf '%s\\n' "$result" | grep -q '^+'; then return 1; fi
-  return 0
-}'''
-source, count = re.subn(pattern, lambda match: replacement, source, count=1, flags=re.S)
-assert count == 1, "old-cherry mutant function search did not match"
+old = 'git -C "$ROOT" merge-base --is-ancestor "$1" "$BASE_OID"'
+assert old in source, "base-in-worktree mutant search did not match"
+source = source.replace(old, 'git -C "$path" merge-base --is-ancestor "$1" "$BASE"', 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
-/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix merge/evil > "$TEST_ROOT/merge-cherry-mutant.out" 2>&1 || fail 'old-cherry mutant run failed'
-mv "$TEST_ROOT/merge-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
-grep -Fq "[dry-run] remove $MERGE_EVIL" "$TEST_ROOT/merge-cherry-mutant.out" || fail 'merge-commit test did not detect the old cherry-only rule'
-pass 'merge-commit test fails when the rule is replaced with git cherry'
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --base HEAD --branch-prefix base/head > "$TEST_ROOT/base-head-mutant.out" 2>&1 || fail 'base-in-worktree mutant failed before assertion'
+mv "$TEST_ROOT/base-head-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+if grep -Fq "keep $BASE_HEAD_WT: commits not in base" "$TEST_ROOT/base-head-mutant.out"; then fail '--base HEAD test did not catch resolving HEAD inside a worktree'; fi
+grep -Fq "remove $BASE_HEAD_WT" "$TEST_ROOT/base-head-mutant.out" || fail 'base-in-worktree mutant did not misclassify its candidate'
+pass '--base HEAD regression detects base resolution inside the worker checkout'
+BASE_HEAD_MERGED="$WORKTREES/base-head-merged"
+add_branch_worktree base/head-merged "$BASE_HEAD_MERGED"
+printf 'merged HEAD candidate\n' > "$BASE_HEAD_MERGED/base-head-merged.txt"
+git -C "$BASE_HEAD_MERGED" add base-head-merged.txt
+git -C "$BASE_HEAD_MERGED" commit -m 'base HEAD merged commit' >/dev/null
+git -C "$FIXTURE" merge --no-ff base/head-merged -m 'merge for HEAD base test' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --base HEAD --branch-prefix base/head-merged > "$TEST_ROOT/base-head-merged.out" 2>&1 || fail '--base HEAD merged prune failed'
+[ ! -e "$BASE_HEAD_MERGED" ] || fail '--base HEAD did not remove an ancestor worktree'
+pass '--base HEAD and @ resolve in the main checkout for kept and merged worktrees'
+
+NESTED_REPO="$WORKTREES/nested-repository"
+add_branch_worktree nested/repository "$NESTED_REPO"
+mkdir -p "$NESTED_REPO/imports/dist/.git"
+printf 'nested repo payload\n' > "$NESTED_REPO/imports/dist/report.csv"
+git -C "$FIXTURE" merge --no-ff nested/repository -m 'merge nested repository fixture' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/repository > "$TEST_ROOT/nested-repository.out" 2>&1 || fail 'nested repository dry run failed'
+grep -Fq "keep $NESTED_REPO: nested repository: imports/dist" "$TEST_ROOT/nested-repository.out" || { cat "$TEST_ROOT/nested-repository.out" >&2; fail 'ignored nested repository was not identified'; }
+PLAIN_DIST="$WORKTREES/plain-dist"
+add_branch_worktree nested/plain-dist "$PLAIN_DIST"
+mkdir -p "$PLAIN_DIST/dist"
+printf 'build output\n' > "$PLAIN_DIST/dist/report.csv"
+git -C "$FIXTURE" merge --no-ff nested/plain-dist -m 'merge plain dist fixture' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix nested/plain-dist > "$TEST_ROOT/plain-dist.out" 2>&1 || fail 'plain dist dry run failed'
+grep -Fq "remove $PLAIN_DIST" "$TEST_ROOT/plain-dist.out" || fail 'plain ignored dist output was not removable'
+pass 'nested repositories are retained while plain dist build output is removable'
 
 SECRET_DB="$WORKTREES/env-secret"
 add_branch_worktree env/secret "$SECRET_DB"
@@ -358,7 +407,7 @@ source = open(path, encoding="utf-8").read()
 replacements = [
     ('CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"', 'CURRENT_HEAD="$RECORDED_HEAD"'),
     ('CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"', 'CURRENT_STATUS=""'),
-    ('if commits_merged_into_base "$path" "$CURRENT_HEAD"; then', 'if true; then'),
+    ('if is_merged "$CURRENT_HEAD"; then', 'if true; then'),
 ]
 for old, new in replacements:
     assert old in source, "race-check mutant search did not match: " + old
@@ -566,3 +615,25 @@ git -C "$FIXTURE" merge --no-ff submodule/kept -m 'merge submodule fixture' >/de
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/kept > "$TEST_ROOT/submodule.out" 2>&1 || fail 'submodule dry run failed'
 grep -Fq "keep $SUBMODULE_WT: submodules" "$TEST_ROOT/submodule.out" || fail 'worktree with submodules was not retained'
 pass 'worktree with a gitlink submodule is always retained'
+
+MODULES_WT="$WORKTREES/modules-directory"
+git -C "$FIXTURE" worktree add -b submodule/modules-directory "$MODULES_WT" "$FIXTURE_BASE" >/dev/null
+MODULES_GIT_DIR="$(git -C "$MODULES_WT" rev-parse --absolute-git-dir)"
+mkdir -p "$MODULES_GIT_DIR/modules"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/modules-directory > "$TEST_ROOT/modules-directory.out" 2>&1 || fail 'modules-directory dry run failed'
+grep -Fq "keep $MODULES_WT: submodules" "$TEST_ROOT/modules-directory.out" || fail '$git_dir/modules directory did not retain the worktree'
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/modules-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY_MUTANT'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+old = '[ -e "$git_dir/modules" ]'
+assert old in source, "modules-directory mutant search did not match"
+source = source.replace(old, 'false', 1)
+open(path, "w", encoding="utf-8").write(source)
+PY_MUTANT
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/modules-directory > "$TEST_ROOT/modules-directory-mutant.out" 2>&1 || fail 'modules-directory mutant dry run failed'
+mv "$TEST_ROOT/modules-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+if grep -Fq "keep $MODULES_WT: submodules" "$TEST_ROOT/modules-directory-mutant.out"; then cat "$TEST_ROOT/modules-directory-mutant.out" >&2; fail '$git_dir/modules test did not catch the mutant'; fi
+grep -Fq "remove $MODULES_WT" "$TEST_ROOT/modules-directory-mutant.out" || { cat "$TEST_ROOT/modules-directory-mutant.out" >&2; fail '$git_dir/modules mutant did not make its candidate removable'; }
+pass '$git_dir/modules keeps worktrees and its false mutant is detected'

@@ -56,6 +56,17 @@ grep -E '^\[dry-run\] delete ' "$T/dry-run.txt" | grep -Fq "$T/wt/idle/apps/web/
 if grep -E '^(\[dry-run\] )?delete ' "$T/dry-run.txt" | grep -Fq "$T/wt/busy/apps/web/.next"; then fail '--dry-run marked busy output for deletion'; fi
 [ "$BEFORE" = "$(inventory)" ] || fail '--dry-run changed fixture inventory'
 pass '--dry-run reports idle output and deletes nothing'
+OTHER_GIT="$T/other-git"
+mkdir -p "$OTHER_GIT"
+git -C "$OTHER_GIT" init -b elsewhere >/dev/null
+env GIT_DIR="$OTHER_GIT/.git" GIT_WORK_TREE="$OTHER_GIT" /bin/bash "$T/repo/scripts/footprint-guard.sh" --dry-run --json > "$T/git-env-candidates.json" || fail 'guard honored inherited GIT_DIR/GIT_WORK_TREE'
+/usr/bin/python3 - "$T/git-env-candidates.json" "$T/wt/idle/apps/web/.next" <<'PY' || fail 'guard did not scan AYC_WT_DIR after clearing inherited Git environment'
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+paths = {item["path"] for item in data["candidates"]}
+assert sys.argv[2] in paths
+PY
+pass 'footprint guard clears inherited GIT_DIR and GIT_WORK_TREE and scans AYC_WT_DIR'
 mkdir -p "$T/failing-bin"
 cat > "$T/failing-bin/lsof" <<'LOSF'
 #!/bin/sh
