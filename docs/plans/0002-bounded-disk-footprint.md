@@ -4,7 +4,7 @@ id: PLAN-0002
 status: active
 created: 2026-10-09
 updated: 2026-10-09
-current_item: W-003
+current_item: W-004
 ---
 
 # Keep AYC's disk footprint bounded by tooling, not by remembered rules
@@ -61,7 +61,7 @@ Evidence: node_modules 0.57 GB real before, 0.00 after; lockfile md5 unchanged; 
 
 ### W-003 A footprint guard reclaims unused build output and enforces the disk budget
 
-Status: in_progress
+Status: done
 Depends on: [W-001]
 Blocked by: []
 Decisions: [ADR-0002, ADR-0003, ADR-0005]
@@ -69,14 +69,14 @@ Outcome: scripts/footprint-guard.sh deletes only .next directories that no proce
 Acceptance: Tests show an idle worktree's .next deleted; a .next under a running process's working directory kept; ayc-deploy, source, node_modules, docs/handoff/rounds and run logs never deleted; --dry-run deleting nothing; each budget threshold blocking or warning as ADR-0005 states. On the Mini the reclaimed space it reports matches the df change within 10%.
 Instructions: []
 Steps:
-1. [status: in_progress] Implement the guard and its tests, reusing wt-prune.sh's lsof working-directory check, and add the tests to scripts/test/run.sh.
-2. [status: todo] Add the schedule ADR-0003 accepts; any LaunchAgent goes through launchd/ and scripts/install.sh and is installed only with owner approval.
-3. [status: todo] Run the guard on the Mini and record its report and the df comparison.
-Evidence: []
+1. [status: done] Implement the guard and its tests, reusing wt-prune.sh's lsof working-directory check, and add the tests to scripts/test/run.sh.
+2. [status: done] Add the schedule ADR-0003 accepts; any LaunchAgent goes through launchd/ and scripts/install.sh and is installed only with owner approval.
+3. [status: done] Run the guard on the Mini and record its report and the df comparison.
+Evidence: 18 guard tests, run.sh 62 PASS; Mini reclaimed 0.52 GB vs df 521 MB; Opus review r2 no blockers, r3-r4 fixes applied; LaunchAgent template added, not installed. See w003-evidence.md
 
 ### W-004 content:check validates a given worktree with the main checkout's tools
 
-Status: todo
+Status: in_progress
 Depends on: []
 Blocked by: []
 Decisions: [ADR-0002, ADR-0004]
@@ -84,7 +84,7 @@ Outcome: content:check accepts a content root, so a worktree without node_module
 Acceptance: Without the option, behaviour and CI are unchanged. Tests show a fixture tree with a known defect failing under the option while main passes. From inside codex exec -s workspace-write, in a worktree with no node_modules, the main checkout's tsx run by absolute path with the option reports that worktree's content, not main's.
 Instructions: []
 Steps:
-1. [status: todo] Add the root option to packages/content/bin/content-check.ts (its root is fixed at line 31) with tests.
+1. [status: in_progress] Add the root option to packages/content/bin/content-check.ts (its root is fixed at line 31) with tests.
 2. [status: todo] Run the sandbox check above and record the result.
 Evidence: []
 

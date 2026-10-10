@@ -4,13 +4,16 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 # shellcheck source=scripts/lib.sh
 . "$SCRIPT_DIR/lib.sh"
-ROOT="$(cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)"
+ROOT="${AYC_MAIN_DIR:-$(cd -P "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)}"
+[ -d "$ROOT" ] || die "main checkout is not a directory: $ROOT"
+ROOT="$(cd -P "$ROOT" >/dev/null 2>&1 && pwd -P)" || die "could not resolve main checkout: $ROOT"
 
 usage() {
   cat <<'USAGE'
 Usage: bash scripts/wt-prune.sh [--dry-run] [--base <ref>] [-h|--help]
 
 Safely remove clean worker worktrees whose commits are present in the base ref.
+Set AYC_MAIN_DIR to select the checkout whose worktrees are managed.
 USAGE
 }
 

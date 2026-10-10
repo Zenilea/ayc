@@ -18,6 +18,7 @@ bash "$ROOT/scripts/test/backup-job.sh"
 bash "$ROOT/scripts/test/backup-restore-safety.sh"
 bash "$ROOT/scripts/test/wt-prune.sh"
 bash "$ROOT/scripts/test/footprint.sh"
+bash "$ROOT/scripts/test/footprint-guard.sh"
 bash "$ROOT/scripts/test/install-dry-run.sh"
 grep -Fq 'export HOSTNAME=127.0.0.1' "$ROOT/scripts/run-web.sh" || fail 'run-web.sh must export HOSTNAME=127.0.0.1'
 pass 'run-web.sh always exports HOSTNAME=127.0.0.1'
@@ -43,6 +44,17 @@ grep -Fq "$RENDER_DATA/logs/tutor.log" "$RENDERED_TUTOR" || fail 'tutor plist DA
 grep -Fq '<string>ai.ayc.tutor</string>' "$RENDERED_TUTOR" || fail 'tutor plist label'
 if grep -Fq '{{' "$RENDERED_TUTOR"; then fail 'tutor plist left an unsubstituted placeholder'; fi
 pass 'tutor plist renders with the shared substitutions'
+
+RENDERED_FOOTPRINT="$TEST_ROOT/rendered-footprint.plist"
+render_plist "$ROOT/launchd/ai.ayc.footprint.plist.tmpl" "$RENDERED_FOOTPRINT" "$RENDER_ROOT" "$RENDER_DATA" "$RENDER_PATH"
+grep -Fq 'scripts/footprint-guard.sh' "$RENDERED_FOOTPRINT" || fail 'footprint plist script argument'
+grep -Fq '<string>--report-only</string>' "$RENDERED_FOOTPRINT" || fail 'footprint plist report-only argument'
+grep -Fq '<string>--fail-on-leftovers</string>' "$RENDERED_FOOTPRINT" || fail 'footprint plist fail-on-leftovers argument'
+grep -Fq '<string>--notify</string>' "$RENDERED_FOOTPRINT" || fail 'footprint plist notify argument'
+grep -Fq 'logs/footprint.log' "$RENDERED_FOOTPRINT" || fail 'footprint plist log path'
+grep -Fq '<string>ai.ayc.footprint</string>' "$RENDERED_FOOTPRINT" || fail 'footprint plist label'
+if grep -Fq '{{' "$RENDERED_FOOTPRINT"; then fail 'footprint plist left an unsubstituted placeholder'; fi
+pass 'footprint plist renders with the shared substitutions'
 
 # run-tutor.sh must say what to do rather than starting a service that cannot work.
 if [ -f "$ROOT/apps/tutor-bridge/dist/index.js" ]; then

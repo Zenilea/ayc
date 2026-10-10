@@ -22,7 +22,13 @@ printf '%s\n' "$OUTPUT" | grep -Fq 'generate a 64-character AYC_TUTOR_SECRET' ||
 printf '%s\n' "$OUTPUT" | grep -Fq 'remove group and other permissions recursively' || fail 'dry-run did not report data permission tightening'
 printf '%s\n' "$OUTPUT" | grep -Fq 'kickstart -k gui/' || fail 'dry-run did not report web/tutor kickstarts'
 if printf '%s\n' "$OUTPUT" | grep -Fq "kickstart -k gui/$(id -u)/ai.ayc.backup"; then fail 'dry-run reports a backup kickstart'; fi
+printf '%s\n' "$OUTPUT" | grep -Fq 'ai.ayc.footprint.plist' || fail 'dry-run omitted footprint plist'
+if printf '%s\n' "$OUTPUT" | grep -Fq "kickstart -k gui/$(id -u)/ai.ayc.footprint"; then fail 'dry-run reports a footprint kickstart'; fi
 pass 'install.sh --dry-run reports actions without calling launchctl or writing under HOME'
+OUTPUT="$(HOME="$HOME_FIXTURE" PATH="$SHIM_DIR:$PATH" LAUNCHCTL_LOG="$TEST_ROOT/launchctl.log" bash "$ROOT/scripts/install.sh" --dry-run --footprint-only 2>&1)" || fail 'footprint-only dry-run failed'
+printf '%s\n' "$OUTPUT" | grep -Fq 'ai.ayc.footprint.plist' || fail 'footprint-only dry-run omitted its plist'
+if printf '%s\n' "$OUTPUT" | grep -Fq "kickstart -k gui/$(id -u)/ai.ayc.footprint"; then fail 'footprint-only dry-run reports a kickstart'; fi
+pass 'install.sh --footprint-only dry-run reports plist without kickstart'
 
 # Existing agents rooted in another checkout must block even a dry run unless the
 # operator explicitly chooses relocation.

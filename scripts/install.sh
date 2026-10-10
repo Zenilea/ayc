@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/lib.sh"
 usage() {
   cat <<'USAGE'
-Usage: scripts/install.sh [--dry-run] [--relocate] [--web-only | --tutor-only | --docsync-only | --backup-only | --uninstall]
+Usage: scripts/install.sh [--dry-run] [--relocate] [--web-only | --tutor-only | --docsync-only | --backup-only | --footprint-only | --uninstall]
 Install or remove AYC LaunchAgents for the current macOS user.
 USAGE
 }
@@ -20,6 +20,7 @@ for arg in "$@"; do
     --tutor-only) mode=tutor ;;
     --docsync-only) mode=docsync ;;
     --backup-only) mode=backup ;;
+    --footprint-only) mode=footprint ;;
     --uninstall) mode=uninstall ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -31,7 +32,7 @@ AGENT_DIR="$HOME/Library/LaunchAgents"
 UID_NUM="$(id -u)"
 DOMAIN="gui/$UID_NUM"
 if [ "$mode" = uninstall ]; then
-  for label in ai.ayc.web ai.ayc.tutor ai.ayc.docsync ai.ayc.backup; do
+  for label in ai.ayc.web ai.ayc.tutor ai.ayc.docsync ai.ayc.backup ai.ayc.footprint; do
     if [ "$dry_run" = true ]; then
       log "DRY RUN: launchctl bootout $DOMAIN/$label"
       log "DRY RUN: remove $AGENT_DIR/$label.plist"
@@ -121,13 +122,13 @@ install_agent() {
     log "DRY RUN: LaunchAgent PATH=$launch_path"
     log "DRY RUN: launchctl bootout $DOMAIN/$label"
     log "DRY RUN: launchctl bootstrap $DOMAIN $target"
-    if [ "$label" != ai.ayc.backup ]; then log "DRY RUN: launchctl kickstart -k $DOMAIN/$label"; fi
+    if [ "$label" != ai.ayc.backup ] && [ "$label" != ai.ayc.footprint ]; then log "DRY RUN: launchctl kickstart -k $DOMAIN/$label"; fi
     return
   fi
   render_plist "$ROOT/launchd/$template" "$target" "$ROOT" "$DATA_DIR" "$launch_path"
   launchctl bootout "$DOMAIN/$label" >/dev/null 2>&1 || true
   launchctl bootstrap "$DOMAIN" "$target"
-  if [ "$label" != ai.ayc.backup ]; then launchctl kickstart -k "$DOMAIN/$label"; fi
+  if [ "$label" != ai.ayc.backup ] && [ "$label" != ai.ayc.footprint ]; then launchctl kickstart -k "$DOMAIN/$label"; fi
   log "Installed $label"
 }
 case "$mode" in
@@ -150,4 +151,7 @@ case "$mode" in
 esac
 case "$mode" in
   all|backup) install_agent ai.ayc.backup ai.ayc.backup.plist.tmpl ;;
+esac
+case "$mode" in
+  all|footprint) install_agent ai.ayc.footprint ai.ayc.footprint.plist.tmpl ;;
 esac

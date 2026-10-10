@@ -54,14 +54,15 @@ containing the `node` executable resolved during installation and, when found,
 the directory containing the Tailscale CLI. These extra directories let the web,
 bridge and Node CLI find Node, and let `ayc doctor` find a Tailscale CLI for nightly
 doc sync; other agent commands are available from system paths or use absolute paths.
-The installer renders and bootstraps the four LaunchAgents. It kickstarts web, tutor,
-and doc sync after installation; it does not kickstart the scheduled backup agent.
+The installer renders and bootstraps the five LaunchAgents. It kickstarts web, tutor,
+and doc sync after installation; it does not kickstart the scheduled backup or
+footprint agents.
 Use `--dry-run` to print planned paths and `launchctl` commands without writing
 files or calling `launchctl`. If installed agents point to a different checkout,
 installation stops; pass `--relocate` when intentionally moving the agents. Use
-`--web-only`, `--tutor-only`, `--docsync-only`, or `--backup-only` to install one
-agent. `--uninstall` boots out and removes the four LaunchAgents while retaining
-config and application data.
+`--web-only`, `--tutor-only`, `--docsync-only`, `--backup-only`, or
+`--footprint-only` to install one agent. `--uninstall` boots out and removes the
+five LaunchAgents while retaining config and application data.
 
 ## Environment
 
@@ -231,7 +232,14 @@ lsof -nP -iTCP:8790 -sTCP:LISTEN
 
 ## Logs and nightly doc sync
 
-Web logs are at `~/.local/share/ayc/logs/web.log`; doc-sync logs are at `~/.local/share/ayc/logs/docsync.log`. The `ai.ayc.docsync` LaunchAgent runs `scripts/doc-sync.sh` daily at 21:00 local time. If `AYC_VAULT_DIR` is set, it pushes unpublished commits on `main`, adds today's commit subjects and `ayc doctor` result to `Projects/AYC/AYC Log.md` if today's heading is absent, and updates `Last synced:` in `Projects/AYC/AYC.md`. It does not run Git inside the vault. Preview it without changing files or pushing:
+Web logs are at `~/.local/share/ayc/logs/web.log`; doc-sync logs are at `~/.local/share/ayc/logs/docsync.log`. The `ai.ayc.docsync` LaunchAgent runs `scripts/doc-sync.sh` daily at 21:00 local time. If `AYC_VAULT_DIR` is set, it pushes unpublished commits on `main`, adds today's commit subjects and `ayc doctor` result to `Projects/AYC/AYC Log.md` if today's heading is absent, and updates `Last synced:` in `Projects/AYC/AYC.md`. It does not run Git inside the vault. The `ai.ayc.footprint` LaunchAgent runs `scripts/footprint-guard.sh --report-only --fail-on-leftovers --notify` daily at 09:15, deletes nothing, logs to `~/.local/share/ayc/logs/footprint.log`, and posts a notification when AYC is over budget or a worker worktree is left over. Preview doc sync without changing files or pushing:
+
+Run `bash scripts/footprint.sh` to measure by hand, or
+`bash scripts/footprint-guard.sh --dry-run` to preview cleanup. The guard exits 0 within
+budget, 1 for usage or internal errors, 2 when over budget, and 3 for leftovers
+with `--fail-on-leftovers`. Its budget is 8 GB real, 40 GB free, and a warning
+above 20 GB shown size. Set `AYC_MAIN_DIR` to select the main checkout when
+running the scripts from another copy.
 
 ```sh
 scripts/doc-sync.sh --dry-run

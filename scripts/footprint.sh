@@ -4,7 +4,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 # shellcheck source=scripts/lib.sh
 . "$SCRIPT_DIR/lib.sh"
-ROOT="$(repo_root)"
+if [ "${AYC_MAIN_DIR+x}" = x ]; then
+  [ -d "$AYC_MAIN_DIR" ] || die "AYC_MAIN_DIR is not a directory: $AYC_MAIN_DIR"
+  ROOT="$(cd -P "$AYC_MAIN_DIR" >/dev/null 2>&1 && pwd -P)" || die "could not resolve AYC_MAIN_DIR: $AYC_MAIN_DIR"
+else
+  ROOT="$(repo_root)"
+fi
 
 usage() {
   cat <<'USAGE'
@@ -13,7 +18,8 @@ Usage: bash scripts/footprint.sh [--json] [--target <path>]... [-h|--help]
 Reports disk use for AYC's checkout, worktrees, production checkout, run logs,
 and pnpm store. Shown size is allocated space counted by Finder; real size is
 the APFS private size, the space deleting a file alone would free. GB uses
-decimal units (1 GB = 1,000,000,000 bytes), as in Finder.
+decimal units (1 GB = 1,000,000,000 bytes), as in Finder. Set AYC_MAIN_DIR to
+choose the main checkout used for the main target and the disk free-space check.
 USAGE
 }
 

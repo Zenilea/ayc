@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.ayc.footprint</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>{{REPO_ROOT}}/scripts/footprint-guard.sh</string><string>--report-only</string><string>--fail-on-leftovers</string><string>--notify</string></array>
+  <key>WorkingDirectory</key><string>{{REPO_ROOT}}</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>{{PATH}}</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>15</integer></dict>
+  <key>StandardOutPath</key><string>{{DATA_DIR}}/logs/footprint.log</string>
+  <key>StandardErrorPath</key><string>{{DATA_DIR}}/logs/footprint.log</string>
+</dict>
+</plist>
