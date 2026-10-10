@@ -1,10 +1,9 @@
 ---
 format_version: 1
 id: PLAN-0001
-status: active
+status: draft
 created: 2026-10-06
-updated: 2026-10-07
-current_item: W-001
+updated: 2026-10-09
 ---
 
 # Close the review loop, then build the trustworthy bank, adaptive daily queue and exam-score layer
@@ -38,7 +37,7 @@ Plan-wide constraints:
 
 ### W-001 Review loop closes at 9 or more on every dimension
 
-Status: in_progress
+Status: paused
 Depends on: []
 Blocked by: []
 Decisions: [ADR-0001]
@@ -48,7 +47,7 @@ Instructions: []
 Steps:
 1. [status: done] Finish the round 7 branches (r7-*), merge them through r7-int, run gates, and merge to main with CI green.
 2. [status: in_progress] Run the next harsh review, fix its findings, and repeat until every dimension is 9 or more.
-Evidence: [Round 7 merged as e0435e5 with gates from clean on r7-int (unit 49/64/92/385; content:check 0 findings; e2e 95/95; axe 27 pages 0 violations), CI run 37526870243 success on e0435e5, grader eval after round 7 69/70 exact and 70/70 within one (docs/tutor.md), Round 8 review /tmp/ayc-review/round8.md BLOCK (overall 6; sample 14/30 defective), Round 8 merged as 65aa81e with gates from clean on r8-int (unit 49/64/104/390; content:check 0 enforcing findings; e2e 95/95; axe 21 states 0 violations), grader eval after round 8 unchanged at 69/70 exact, CI run 37535422233 failed: Pixel 7 axe scrollable-region-focusable in the mock report on wide stimulus tables, Round 9 review /tmp/ayc-review/round9.md BLOCK (scores 5 to 8; sample 12/30 defective); round 9 fixes running, Round 10 merged and gated, Round 11 merged as 5ab00a1, Round 12 merged as c377a34e with CI green on 37526870243, whole-bank blind sweep repaired (70 clear found), round 13 opencode integration of the five sweep branches plus r13-code gated (content:check 0, unit 49/65/169/445, lint/typecheck/format 0, e2e 97/97, build 0) and pushed main to 6c124f76, round 13 harsh zen-model review /tmp/ayc-review/round13.md PASS with conditions (0 clear defects in four 30-item samples), rounds 14-16 review loop run and defects fixed: content:check now 0 enforcing AND 0 advisory across all four courses with near-duplicate-option/unacceptable-close-to-acceptable/giveaway promoted to enforcing, 37 rationales/stems damaged by a deleted inline math segment rewritten and guarded by a new enforcing interior-double-space rule, new enforcing rubric-part-labels rule, breadcrumb target-size axe fix, content README layout corrected; main 4134bdfd with unit tests 49/65/178/449, lint/typecheck/format/build 0, e2e 97/97 and CI green; AI-tutor-grading still cannot be scored because the live grader eval is blocked on the owner-side Vertex 403]
+Evidence: [Round 7 merged as e0435e5 with gates from clean on r7-int (unit 49/64/92/385; content:check 0 findings; e2e 95/95; axe 27 pages 0 violations), CI run 37526870243 success on e0435e5, grader eval after round 7 69/70 exact and 70/70 within one (docs/tutor.md), Round 8 review /tmp/ayc-review/round8.md BLOCK (overall 6; sample 14/30 defective), Round 8 merged as 65aa81e with gates from clean on r8-int (unit 49/64/104/390; content:check 0 enforcing findings; e2e 95/95; axe 21 states 0 violations), grader eval after round 8 unchanged at 69/70 exact, CI run 37535422233 failed: Pixel 7 axe scrollable-region-focusable in the mock report on wide stimulus tables, Round 9 review /tmp/ayc-review/round9.md BLOCK (scores 5 to 8; sample 12/30 defective); round 9 fixes running, Round 10 merged and gated, Round 11 merged as 5ab00a1, Round 12 merged as c377a34e with CI green on 37526870243, whole-bank blind sweep repaired (70 clear found), round 13 opencode integration of the five sweep branches plus r13-code gated (content:check 0, unit 49/65/169/445, lint/typecheck/format 0, e2e 97/97, build 0) and pushed main to 6c124f76, round 13 harsh zen-model review /tmp/ayc-review/round13.md PASS with conditions (0 clear defects in four 30-item samples), rounds 14-16 review loop run and defects fixed: content:check now 0 enforcing AND 0 advisory in all four courses; near-duplicate-option/unacceptable-close-to-acceptable/giveaway promoted to enforcing, 37 rationales/stems damaged by a deleted inline math segment rewritten and guarded by a new enforcing interior-double-space rule, new enforcing rubric-part-labels rule, breadcrumb target-size axe fix, content README layout corrected; main 4134bdfd with unit tests 49/65/178/449, lint/typecheck/format/build 0, e2e 97/97 and CI green; AI-tutor-grading still cannot be scored because the live grader eval is blocked on the owner-side Vertex 403]
 
 ### W-002 Answer keys are independently verified
 
