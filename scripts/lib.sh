@@ -3,6 +3,60 @@
 log() { printf '[ayc] %s\n' "$*"; }
 die() { log "ERROR: $*" >&2; exit 1; }
 
+canonical_dir() {
+  [ "$#" -eq 1 ] && [ -d "$1" ] || return 1
+  (cd -P "$1" >/dev/null 2>&1 && /bin/pwd -P)
+}
+
+file_identity() {
+  [ "$#" -eq 1 ] || return 1
+  stat -f '%d:%i' "$1"
+}
+
+path_is_inside_identity() {
+  [ "$#" -eq 2 ] || return 1
+  local probe="$1" target_id="$2" probe_id
+  while :; do
+    if [ -e "$probe" ] || [ -L "$probe" ]; then
+      if probe_id="$(file_identity "$probe" 2>/dev/null)"; then
+        [ "$probe_id" = "$target_id" ] && return 0
+      fi
+    fi
+    [ "$probe" != / ] || break
+    probe="$(dirname "$probe")"
+  done
+  return 1
+}
+
+cwd_in_use() {
+  [ "$#" -ge 1 ] && [ "$#" -le 2 ] || return 0
+  local target="$1" lsof_output cwd_path cwd_real
+  if [ "$#" -eq 2 ]; then
+    lsof_output="$2"
+  else
+    if ! command -v lsof >/dev/null 2>&1; then
+      log 'WARNING: lsof is unavailable; treating every candidate as in use' >&2
+      return 0
+    fi
+    if ! lsof_output="$(lsof -d cwd -Fn 2>/dev/null)"; then
+      log 'WARNING: lsof failed; treating every candidate as in use' >&2
+      return 0
+    fi
+  fi
+  while IFS= read -r cwd_path; do
+    case "$cwd_path" in /*) ;; *) cwd_path="/$cwd_path" ;; esac
+    if [ -d "$cwd_path" ]; then
+      cwd_real="$(canonical_dir "$cwd_path")" || return 0
+    else
+      cwd_real="$cwd_path"
+    fi
+    case "$cwd_real/" in "$target/"*) return 0 ;; esac
+  done <<EOF
+$(printf '%s\n' "$lsof_output" | sed -n 's/^n//p')
+EOF
+  return 1
+}
+
 find_tailscale() {
   if command -v tailscale >/dev/null 2>&1; then
     command -v tailscale

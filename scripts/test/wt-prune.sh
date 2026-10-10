@@ -20,7 +20,7 @@ chmod +x "$FIXTURE/scripts/wt-prune.sh"
 git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
-printf 'node_modules/\n' > "$FIXTURE/.gitignore"
+printf 'node_modules/\n.env*\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
@@ -64,6 +64,7 @@ IGNORED="$WORKTREES/ignored"
 add_branch_worktree ignored-branch "$IGNORED"
 mkdir -p "$IGNORED/node_modules"
 printf 'ignored\n' > "$IGNORED/node_modules/x"
+printf 'template\n' > "$IGNORED/.env.example"
 
 DETACHED="$WORKTREES/detached"
 git -C "$FIXTURE" worktree add --detach "$DETACHED" main >/dev/null
@@ -91,6 +92,11 @@ git -C "$CURRENT" add current.txt
 git -C "$CURRENT" commit -m 'current directory fixture' >/dev/null
 git -C "$FIXTURE" merge --no-ff current-branch -m 'merge current directory fixture' >/dev/null
 
+SECRET="$WORKTREES/secret"
+add_branch_worktree secret-branch "$SECRET"
+printf 'fixture secret\n' > "$SECRET/.env.local"
+git -C "$FIXTURE" merge --no-ff secret-branch -m 'merge secret worktree branch' >/dev/null
+
 if ! command -v lsof >/dev/null 2>&1; then
   fail 'lsof is unavailable, so the required in-use process case cannot be verified in this environment'
 fi
@@ -114,21 +120,27 @@ fi
 [ "$(git -C "$FIXTURE" worktree list --porcelain)" = "$WORKTREE_PORCELAIN_BEFORE" ] || fail 'dry run changed porcelain worktree state'
 [ "$(git -C "$FIXTURE" branch --list)" = "$BRANCH_LIST_BEFORE" ] || fail 'dry run changed the branch list'
 [ "$(git -C "$FIXTURE" rev-parse main)" = "$MAIN_COMMIT_BEFORE" ] || fail 'dry run changed main'
-grep -Fq '[dry-run] remove '"$MERGED"' (branch merged-branch)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry run did not identify the merged branch worktree'; }
-grep -Fq '[dry-run] remove '"$CHERRY"' (branch cherry-branch)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify the cherry-picked branch worktree'
+grep -Fq '[dry-run] remove '"$MERGED"' (branch merged-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry run did not identify the merged branch worktree'; }
+grep -Fq '[dry-run] remove '"$CHERRY"' (branch cherry-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify the cherry-picked branch worktree'
 grep -Fq '[dry-run] keep '"$AHEAD"': 1 commits not in main' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the unmerged commit'
 grep -Fq '[dry-run] keep '"$TRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the tracked modification'
 grep -Fq '[dry-run] keep '"$UNTRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the untracked file'
-grep -Fq '[dry-run] remove '"$IGNORED"' (branch ignored-branch)' "$TEST_ROOT/dry-run.out" || fail 'ignored files incorrectly blocked removal in dry run'
-grep -Fq '[dry-run] remove '"$DETACHED"' (detached)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify detached worktree'
-grep -Fq '[dry-run] remove '"$SPACED"' (branch spaced-branch)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not preserve a spaced path'
+grep -Fq '[dry-run] remove '"$IGNORED"' (branch ignored-branch, 2 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'ignored files incorrectly blocked removal in dry run or ignored path count was wrong'
+grep -Fq '[dry-run] remove '"$DETACHED"' (detached, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify detached worktree'
+grep -Fq '[dry-run] remove '"$SPACED"' (branch spaced-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not preserve a spaced path'
+grep -Fq '[dry-run] keep '"$SECRET"': ignored secrets' "$TEST_ROOT/dry-run.out" || fail 'ignored .env secret did not keep its worktree'
 grep -Fq '[dry-run] keep '"$LOCKED"': locked' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the locked worktree'
 grep -Fq '[dry-run] prune '"$STALE"': directory missing' "$TEST_ROOT/dry-run.out" || fail 'dry run did not report the missing worktree for pruning'
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE" || fail 'dry run removed stale worktree metadata'
 grep -Fq '[dry-run] keep '"$IN_USE"': in use' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the worktree with a running process'
-grep -Fq '[dry-run] remove '"$CURRENT"' (branch current-branch)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not classify the current-directory candidate as removable'
-grep -Fq 'Summary: would remove 6, kept 5, stale 1' "$TEST_ROOT/dry-run.out" || fail 'dry-run summary counts were incorrect'
+grep -Fq '[dry-run] remove '"$CURRENT"' (branch current-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not classify the current-directory candidate as removable'
+grep -Fq 'Summary: would remove 6, kept 6, stale 1' "$TEST_ROOT/dry-run.out" || fail 'dry-run summary counts were incorrect'
 pass 'dry run reports decisions and leaves worktrees and branches unchanged'
+
+CASE_WORKTREES="$(printf '%s' "$WORKTREES" | tr '[:lower:]' '[:upper:]')"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --under "$CASE_WORKTREES" --branch-prefix 'in-use-' > "$TEST_ROOT/case-in-use.out" 2>&1 || fail 'case-variant scoped prune failed'
+grep -Fq '[dry-run] keep '"$IN_USE"': in use' "$TEST_ROOT/case-in-use.out" || fail 'case-variant --under did not recognize lsof cwd inside worktree'
+pass 'case-variant --under paths still detect a worktree process as in use'
 
 if ! (cd "$CURRENT" && /bin/bash "$FIXTURE/scripts/wt-prune.sh") > "$TEST_ROOT/real-run.out" 2>&1; then
   cat "$TEST_ROOT/real-run.out" >&2
@@ -137,21 +149,38 @@ fi
 for path in "$MERGED" "$CHERRY" "$IGNORED" "$DETACHED" "$SPACED"; do
   [ ! -e "$path" ] || fail "expected worktree to be removed: $path"
 done
-for path in "$AHEAD" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT"; do
+for path in "$AHEAD" "$TRACKED" "$UNTRACKED" "$LOCKED" "$IN_USE" "$CURRENT" "$SECRET"; do
   [ -d "$path" ] || fail "expected worktree to be kept: $path"
 done
 if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $STALE"; then fail 'real run did not prune stale worktree metadata'; fi
 for branch in merged-branch cherry-branch ignored-branch spaced-branch; do
   if git -C "$FIXTURE" show-ref --verify --quiet "refs/heads/$branch"; then fail "expected branch to be deleted: $branch"; fi
 done
-for branch in ahead-branch tracked-branch untracked-branch locked-branch in-use-branch current-branch; do
+for branch in ahead-branch tracked-branch untracked-branch locked-branch in-use-branch current-branch secret-branch; do
   git -C "$FIXTURE" show-ref --verify --quiet "refs/heads/$branch" || fail "expected branch to be kept: $branch"
 done
 [ "$(git -C "$FIXTURE" rev-parse main)" = "$MAIN_COMMIT_BEFORE" ] || fail 'main branch moved unexpectedly'
 [ -d "$FIXTURE/.git" ] || fail 'main worktree was removed'
 grep -Fq 'keep '"$CURRENT"': current directory' "$TEST_ROOT/real-run.out" || fail 'real run did not preserve and report its current worktree'
 grep -Fq 'prune '"$STALE"': directory missing' "$TEST_ROOT/real-run.out" || fail 'real run did not report the stale worktree for pruning'
-grep -Fq 'Summary: removed 5, kept 6, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
+grep -Fq 'keep '"$SECRET"': ignored secrets' "$TEST_ROOT/real-run.out" || fail 'real run did not report ignored secrets'
+grep -Fq 'Summary: removed 5, kept 7, stale 1' "$TEST_ROOT/real-run.out" || fail 'real-run summary counts were incorrect'
 pass 'real run removes merged, cherry-picked, ignored-only, detached, and spaced worktrees'
-pass 'real run preserves unmerged, modified, untracked, locked, in-use, and current worktrees and prunes stale metadata'
+pass 'real run preserves unmerged, modified, untracked, ignored-secret, locked, in-use, and current worktrees and prunes stale metadata'
 pass 'main worktree and main branch remain untouched'
+
+OUTSIDE="$TEST_ROOT/outside/scope-target"
+mkdir -p "$(dirname "$OUTSIDE")"
+add_branch_worktree scope/outside "$OUTSIDE"
+printf 'outside\n' > "$OUTSIDE/outside.txt"
+git -C "$OUTSIDE" add outside.txt
+git -C "$OUTSIDE" commit -m outside >/dev/null
+git -C "$FIXTURE" merge --no-ff scope/outside -m 'merge outside scope branch' >/dev/null
+OUTSIDE_STALE="$TEST_ROOT/outside/scope-stale"
+add_branch_worktree scope/stale "$OUTSIDE_STALE"
+rm -rf "$OUTSIDE_STALE"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --under "$WORKTREES" --branch-prefix 'scope/' > "$TEST_ROOT/scoped.out" 2>&1 || fail 'scoped prune failed'
+[ -d "$OUTSIDE" ] || fail '--under removed a merged worktree outside its directory'
+git -C "$FIXTURE" show-ref --verify --quiet refs/heads/scope/outside || fail '--under deleted an outside worktree branch'
+git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed out-of-scope stale metadata'
+pass '--under and --branch-prefix leave matching worktrees and stale metadata outside scope untouched'

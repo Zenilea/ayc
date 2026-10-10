@@ -3,12 +3,11 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 . "$SCRIPT_DIR/lib.sh"
-ROOT="$(repo_root)"
-ROOT="$(cd -P "$ROOT" >/dev/null 2>&1 && pwd -P)" || die 'could not resolve main checkout'
+ROOT="$(canonical_dir "$(repo_root)")" || die 'could not resolve main checkout'
 COMMON_DIR="$(git -C "$ROOT" rev-parse --git-common-dir 2>/dev/null)" || die 'round.sh runs from the main checkout; could not resolve the git common directory'
 case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$ROOT/$COMMON_DIR" ;; esac
-COMMON_DIR="$(cd -P "$COMMON_DIR" >/dev/null 2>&1 && pwd -P)" || die 'round.sh runs from the main checkout; could not resolve the git common directory'
-ROOT_GIT_DIR="$(cd -P "$ROOT/.git" >/dev/null 2>&1 && pwd -P)" || die 'round.sh runs from the main checkout; .git must be a directory'
+COMMON_DIR="$(canonical_dir "$COMMON_DIR")" || die 'round.sh runs from the main checkout; could not resolve the git common directory'
+ROOT_GIT_DIR="$(canonical_dir "$ROOT/.git")" || die 'round.sh runs from the main checkout; .git must be a directory'
 [ "$COMMON_DIR" = "$ROOT_GIT_DIR" ] || die 'round.sh runs from the main checkout, not a linked worktree'
 export AYC_MAIN_DIR="$ROOT"
 
@@ -29,9 +28,9 @@ Content workers run the provided validation command with: sh -c "$AYC_CONTENT_CH
 
 Exit codes: open returns 0 when accepted, 2 when over budget, or 3 when
 worktrees remain; refusals create nothing. Worker returns the worker command
-status. Close returns 0 when no round worktrees remain and 4 when any remain.
-Status returns 0 for a valid round name, including unknown rounds, and 1 for
-invalid input.
+status. Close returns 4 when worktrees remain, otherwise 2 when the guard
+blocks on budget, otherwise 0. Status returns 0 for a valid round name,
+including unknown rounds, and 1 for invalid input.
 USAGE
 }
 
@@ -46,20 +45,52 @@ valid_round "$ROUND" || die "invalid round name: $ROUND (expected YYYY-MM-DD-slu
 case "$ACTION" in open|worker|close|status) ;; *) usage >&2; die "unknown command: $ACTION" ;; esac
 
 WT_DIR_INPUT="${AYC_WT_DIR:-$HOME/Projects/ayc-wt}"
-DEPLOY_DIR="${AYC_DEPLOY_DIR:-$HOME/Projects/ayc-deploy}"
-WT_DIR="$(/usr/bin/python3 - "$WT_DIR_INPUT" <<'PY'
-import os, sys
-print(os.path.realpath(sys.argv[1]))
-PY
-)" || die "could not resolve worktree directory: $WT_DIR_INPUT"
-DEPLOY_REAL="$(/usr/bin/python3 - "$DEPLOY_DIR" <<'PY'
-import os, sys
-print(os.path.realpath(sys.argv[1]))
-PY
-)" || die "could not resolve deploy directory: $DEPLOY_DIR"
-case "$WT_DIR/" in "$DEPLOY_REAL/"|"$DEPLOY_REAL"/*) die "AYC_WT_DIR resolves inside the protected deploy directory: $WT_DIR" ;; esac
-case "$WT_DIR/" in "$ROOT/"|"$ROOT"/*) die "AYC_WT_DIR resolves inside the main checkout: $WT_DIR" ;; esac
+canonical_future_dir() {
+  local path="$1" suffix='' parent resolved
+  while [ ! -d "$path" ]; do
+    [ "$path" != / ] || return 1
+    suffix="/$(basename "$path")$suffix"
+    parent="$(dirname "$path")"
+    [ "$parent" != "$path" ] || return 1
+    path="$parent"
+  done
+  resolved="$(canonical_dir "$path")" || return 1
+  printf '%s%s\n' "$resolved" "$suffix"
+}
+WT_DIR="$(canonical_future_dir "$WT_DIR_INPUT")" || die "could not resolve worktree directory: $WT_DIR_INPUT"
 [ "$WT_DIR" != / ] || die 'AYC_WT_DIR must not resolve to /'
+
+DEPLOY_DIRS=()
+DEPLOY_IDS=()
+add_protected_deploy() {
+  local path="$1" resolved identity existing_id
+  resolved="$(canonical_dir "$path")" || die "could not resolve protected deploy directory: $path"
+  identity="$(file_identity "$resolved")" || die "could not identify protected deploy directory: $path"
+  if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
+    for existing_id in "${DEPLOY_IDS[@]}"; do [ "$existing_id" != "$identity" ] || return 0; done
+  fi
+  DEPLOY_DIRS[${#DEPLOY_DIRS[@]}]="$resolved"
+  DEPLOY_IDS[${#DEPLOY_IDS[@]}]="$identity"
+}
+DEFAULT_DEPLOY_DIR="$HOME/Projects/ayc-deploy"
+if [ -d "$DEFAULT_DEPLOY_DIR" ]; then add_protected_deploy "$DEFAULT_DEPLOY_DIR"; fi
+if [ "${AYC_DEPLOY_DIR+x}" = x ]; then
+  [ -d "$AYC_DEPLOY_DIR" ] || die "AYC_DEPLOY_DIR does not exist: $AYC_DEPLOY_DIR"
+  add_protected_deploy "$AYC_DEPLOY_DIR"
+fi
+ROOT_ID="$(file_identity "$ROOT")" || die "could not identify main checkout: $ROOT"
+assert_not_deploy() {
+  local candidate="$1" description="$2" deploy_id
+  [ "${#DEPLOY_IDS[@]}" -gt 0 ] || return 0
+  for deploy_id in "${DEPLOY_IDS[@]}"; do
+    if path_is_inside_identity "$candidate" "$deploy_id"; then
+      die "$description is inside a protected deploy directory: $candidate"
+    fi
+  done
+}
+assert_not_deploy "$ROOT" 'main checkout'
+assert_not_deploy "$WT_DIR" 'AYC_WT_DIR'
+path_is_inside_identity "$WT_DIR" "$ROOT_ID" && die "AYC_WT_DIR resolves inside the main checkout: $WT_DIR"
 
 RUN_DIR="$ROOT/.runs/$ROUND"
 HANDOFF_DIR="$ROOT/docs/handoff/rounds/$ROUND"
@@ -112,7 +143,7 @@ round_worktrees() {
 }
 
 cleanup_next_if_safe() {
-  local worktree="$1" name="$2" expected="$WT_DIR/$ROUND-$2" next_path web_real
+  local worktree="$1" name="$2" expected="$WT_DIR/$ROUND-$2" next_path web_dir expected_web web_real
   next_path="$worktree/apps/web/.next"
   [ -d "$next_path" ] || [ -L "$next_path" ] || return 0
   if [ "$worktree" != "$expected" ]; then
@@ -123,17 +154,70 @@ cleanup_next_if_safe() {
     printf 'kept %s: symlinked path\n' "$next_path"
     return 0
   fi
-  web_real="$(cd -P "$worktree/apps/web" >/dev/null 2>&1 && pwd -P)" || web_real=''
-  if [ "$web_real" != "$expected/apps/web" ]; then
+  if [ -L "$next_path" ]; then
+    printf 'kept %s: symlinked path\n' "$next_path"
+    return 0
+  fi
+  web_dir="$worktree/apps/web"
+  expected_web="$expected/apps/web"
+  web_real="$(canonical_dir "$web_dir")" || web_real=''
+  if [ "$web_real" != "$expected_web" ]; then
     printf 'kept %s: unexpected path\n' "$next_path"
     return 0
   fi
-  rm -rf "$expected/apps/web/.next"
+  assert_not_deploy "$worktree" 'round worktree to clean'
+  if (cd -P "$web_dir" >/dev/null 2>&1 && [ "$(/bin/pwd -P)" = "$expected_web" ] && [ ! -L .next ] && rm -rf ./.next); then
+    :
+  else
+    if [ -L "$next_path" ]; then
+      printf 'kept %s: symlinked path\n' "$next_path"
+    elif [ "$(canonical_dir "$web_dir" 2>/dev/null)" != "$expected_web" ]; then
+      printf 'kept %s: unexpected path\n' "$next_path"
+    else
+      die "could not remove round output: $next_path"
+    fi
+  fi
+}
+
+worker_group_live() {
+  local pgid="$1"
+  [[ "$pgid" =~ ^[0-9]+$ ]] || return 1
+  if command -v pgrep >/dev/null 2>&1 && pgrep -g "$pgid" >/dev/null 2>&1; then return 0; fi
+  # Some managed macOS sessions deny pgrep's process-table query; kill -0 is the fallback.
+  kill -0 -- -"$pgid" >/dev/null 2>&1
+}
+
+stop_worker_group() {
+  local pid="$1" pgid="$2" seconds=0
+  [ -n "$pgid" ] || return 0
+  kill -TERM -- -"$pgid" >/dev/null 2>&1 || true
+  while [ "$seconds" -lt 10 ] && worker_group_live "$pgid"; do
+    sleep 1
+    seconds=$((seconds + 1))
+  done
+  if worker_group_live "$pgid"; then
+    kill -KILL -- -"$pgid" >/dev/null 2>&1 || true
+    seconds=0
+    while [ "$seconds" -lt 2 ] && worker_group_live "$pgid"; do
+      sleep 1
+      seconds=$((seconds + 1))
+    done
+  fi
+  if [ -n "$pid" ]; then set +e; { wait "$pid"; } 2>/dev/null; set -e; fi
+}
+
+worker_pgid_for_pid() {
+  # With job control enabled, Bash makes the async job leader its process-group leader.
+  printf '%s\n' "$1"
 }
 
 case "$ACTION" in
   open)
     [ "$#" -eq 2 ] || { usage >&2; exit 1; }
+    if [ -f "$RUN_DIR/round.json" ]; then
+      EXISTING_ROUND_WORKTREES="$(round_worktrees)" || die 'could not list round worktrees'
+      [ -z "$EXISTING_ROUND_WORKTREES" ] || die "round already has worktrees: $ROUND"
+    fi
     TMP_FILE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-open.XXXXXX")" || die 'could not create temporary report file'
     cleanup_tmp() { rm -f "$TMP_FILE"; }
     trap cleanup_tmp EXIT
@@ -146,10 +230,6 @@ case "$ACTION" in
       case "$GUARD_STATUS" in 2) CAUSE='over budget' ;; 3) CAUSE='leftover worktrees' ;; *) CAUSE='footprint guard failed' ;; esac
       printf 'round open refused: %s\n' "$CAUSE" >&2
       exit "$GUARD_STATUS"
-    fi
-    ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees'
-    if [ -f "$RUN_DIR/round.json" ] && [ -n "$ROUND_WORKTREE_LIST" ]; then
-      die "round already has worktrees: $ROUND"
     fi
     BASE_COMMIT="$(git -C "$ROOT" rev-parse --verify 'main^{commit}')" || die 'main does not resolve to a commit'
     mkdir -p "$RUN_DIR" "$HANDOFF_DIR"
@@ -198,6 +278,9 @@ PY
     OUTPUT="$ROOT/docs/handoff/rounds/$ROUND/$NAME.md"
     LOG="$RUN_DIR/$NAME.log"
     STATUS_FILE="$RUN_DIR/$NAME.status"
+    PGID_FILE="$RUN_DIR/$NAME.pgid"
+    [ ! -e "$STATUS_FILE" ] && [ ! -e "$PGID_FILE" ] || die "worker name already used: $NAME"
+    assert_not_deploy "$WORKTREE" 'round worktree to create'
     if git -C "$ROOT" show-ref --verify --quiet "refs/heads/$BRANCH"; then die "branch already exists: $BRANCH"; fi
     [ ! -e "$WORKTREE" ] || die "worktree path already exists: $WORKTREE"
     mkdir -p "$WT_DIR" "$HANDOFF_DIR" "$RUN_DIR"
@@ -205,6 +288,7 @@ PY
     START_TIME="$(timestamp)"
     WORKER_EXIT=0
     WORKER_PID=''
+    WORKER_PGID=''
     WORKER_FINALIZED=0
     printf -v CONTENT_CHECK 'node --import %q %q --root %q' \
       "$ROOT/packages/content/node_modules/tsx/dist/esm/index.mjs" \
@@ -228,49 +312,53 @@ PY
       WORKER_EXIT="$1"
       trap '' INT TERM HUP
       if [ -n "$WORKER_PID" ]; then
-        kill -TERM -- -"$WORKER_PID" >/dev/null 2>&1 || true
-        set +e
-        SIGNAL_WAIT=0
-        while [ "$SIGNAL_WAIT" -lt 10 ] && kill -0 -- -"$WORKER_PID" >/dev/null 2>&1; do
-          sleep 1
-          SIGNAL_WAIT=$((SIGNAL_WAIT + 1))
-        done
-        kill -KILL -- -"$WORKER_PID" >/dev/null 2>&1 || true
-        { wait "$WORKER_PID"; } 2>/dev/null
-        set -e
+        SIGNAL_PID="$WORKER_PID"
+        SIGNAL_PGID="$WORKER_PGID"
+        WORKER_PID=''
+        WORKER_PGID=''
+        stop_worker_group "$SIGNAL_PID" "$SIGNAL_PGID"
       fi
-      WORKER_PID=''
       finalize_worker
       exit "$WORKER_EXIT"
+    }
+    launch_worker_process() {
+      set -m
+      (cd "$WORKTREE" && "$@") < /dev/null >> "$LOG" 2>&1 &
+      WORKER_PID=$!
+      set +m
+      WORKER_PGID="$(worker_pgid_for_pid "$WORKER_PID")" || WORKER_PGID=''
+      if ! [[ "$WORKER_PGID" =~ ^[0-9]+$ ]]; then
+        kill -TERM -- -"$WORKER_PID" >/dev/null 2>&1 || true
+        die 'could not determine worker process group'
+      fi
+      printf '%s\n' "$WORKER_PGID" > "$PGID_FILE"
     }
     trap 'on_signal 130' INT
     trap 'on_signal 143' TERM
     trap 'on_signal 129' HUP
     if [ "$KIND" = code ]; then
-      set -m
-      (cd "$WORKTREE" && pnpm install --frozen-lockfile --offline) < /dev/null >> "$LOG" 2>&1 &
-      WORKER_PID=$!
-      set +m
+      launch_worker_process pnpm install --frozen-lockfile --offline
       set +e
       { wait "$WORKER_PID"; } 2>/dev/null
       WORKER_EXIT=$?
       set -e
       COMPLETED_WORKER_PID="$WORKER_PID"
-      kill -TERM -- -"$COMPLETED_WORKER_PID" >/dev/null 2>&1 || true
+      COMPLETED_WORKER_PGID="$WORKER_PGID"
+      stop_worker_group "$COMPLETED_WORKER_PID" "$COMPLETED_WORKER_PGID"
       WORKER_PID=''
+      WORKER_PGID=''
     fi
     if [ "$WORKER_EXIT" -eq 0 ]; then
-      set -m
-      (cd "$WORKTREE" && "$@") < /dev/null >> "$LOG" 2>&1 &
-      WORKER_PID=$!
-      set +m
+      launch_worker_process "$@"
       set +e
       { wait "$WORKER_PID"; } 2>/dev/null
       WORKER_EXIT=$?
       set -e
       COMPLETED_WORKER_PID="$WORKER_PID"
-      kill -TERM -- -"$COMPLETED_WORKER_PID" >/dev/null 2>&1 || true
+      COMPLETED_WORKER_PGID="$WORKER_PGID"
+      stop_worker_group "$COMPLETED_WORKER_PID" "$COMPLETED_WORKER_PGID"
       WORKER_PID=''
+      WORKER_PGID=''
     fi
     trap '' INT TERM HUP
     finalize_worker
@@ -283,7 +371,15 @@ PY
     if [ "$#" -gt 2 ]; then [ "$3" = --base ] && [ "$#" -eq 4 ] || { usage >&2; exit 1; }; BASE="$4"; fi
     [ -f "$RUN_DIR/round.json" ] || die 'round was never opened'
     ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees'
-    if command -v lsof >/dev/null 2>&1 && LSOF_OUTPUT="$(lsof -d cwd -Fn 2>/dev/null)"; then LSOF_OK=1; else LSOF_OK=0; LSOF_OUTPUT=''; fi
+    while IFS=$'\t' read -r BRANCH WORKTREE; do
+      [ -n "$WORKTREE" ] || continue
+      assert_not_deploy "$WORKTREE" 'round worktree to clean'
+    done <<EOF
+$ROUND_WORKTREE_LIST
+EOF
+    LIVE_BRANCHES=()
+    LIVE_NAMES=()
+    LIVE_PGIDS=()
     while IFS=$'\t' read -r BRANCH WORKTREE; do
       [ -n "$WORKTREE" ] || continue
       [ -d "$WORKTREE" ] || continue
@@ -294,17 +390,18 @@ PY
         printf 'kept %s/apps/web/.next: unexpected path\n' "$WORKTREE"
         continue
       fi
-      IN_USE=0
-      if [ "$LSOF_OK" -eq 0 ]; then IN_USE=1; else
-        while IFS= read -r CWD_PATH; do
-          CWD_PATH="${CWD_PATH#n}"
-          case "$CWD_PATH" in /*) ;; *) CWD_PATH="/$CWD_PATH" ;; esac
-          case "$CWD_PATH" in "$WORKTREE"|"$WORKTREE"/*) IN_USE=1; break ;; esac
-        done <<EOF
-$(printf '%s\n' "$LSOF_OUTPUT" | sed -n 's/^n//p')
-EOF
+      PGID_FILE="$RUN_DIR/$NAME.pgid"
+      if [ -f "$PGID_FILE" ]; then
+        PGID_VALUE="$(cat "$PGID_FILE")"
+        if worker_group_live "$PGID_VALUE"; then
+          printf 'worker %s still running (pgid %s)\n' "$NAME" "$PGID_VALUE"
+          LIVE_BRANCHES[${#LIVE_BRANCHES[@]}]="$ROUND/$NAME"
+          LIVE_NAMES[${#LIVE_NAMES[@]}]="$NAME"
+          LIVE_PGIDS[${#LIVE_PGIDS[@]}]="$PGID_VALUE"
+          continue
+        fi
       fi
-      if [ "$IN_USE" -eq 0 ]; then
+      if ! cwd_in_use "$(canonical_dir "$WORKTREE")"; then
         cleanup_next_if_safe "$WORKTREE" "$NAME"
       fi
     done <<EOF
@@ -312,15 +409,35 @@ $ROUND_WORKTREE_LIST
 EOF
     TMP_PRUNE="$(mktemp "${TMPDIR:-/tmp}/ayc-round-prune.XXXXXX")" || die 'could not create prune report file'
     TMP_GUARD="$(mktemp "${TMPDIR:-/tmp}/ayc-round-guard.XXXXXX")" || die 'could not create guard report file'
-    trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD"' EXIT
-    bash "$SCRIPT_DIR/wt-prune.sh" --base "$BASE" > "$TMP_PRUNE"
+    TMP_BLOCKS="$(mktemp "${TMPDIR:-/tmp}/ayc-round-blocks.XXXXXX")" || die 'could not create guard block file'
+    trap 'rm -f "$TMP_PRUNE" "$TMP_GUARD" "$TMP_BLOCKS"' EXIT
+    PRUNE_ARGS=(--base "$BASE" --under "$WT_DIR" --branch-prefix "$ROUND/")
+    if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
+      for LIVE_BRANCH in "${LIVE_BRANCHES[@]}"; do PRUNE_ARGS+=(--keep-branch "$LIVE_BRANCH"); done
+    fi
+    bash "$SCRIPT_DIR/wt-prune.sh" "${PRUNE_ARGS[@]}" > "$TMP_PRUNE"
     cat "$TMP_PRUNE"
     ROUND_WORKTREE_LIST="$(round_worktrees)" || die 'could not list round worktrees after prune'
     set +e
     bash "$SCRIPT_DIR/footprint-guard.sh" --report-only --json > "$TMP_GUARD"
     GUARD_STATUS=$?
     set -e
+    [ "$GUARD_STATUS" -eq 0 ] || [ "$GUARD_STATUS" -eq 2 ] || die "footprint guard failed during close (exit $GUARD_STATUS)"
     cat "$TMP_GUARD"
+    if ! /usr/bin/python3 - "$TMP_GUARD" > "$TMP_BLOCKS" <<'PY'
+import json, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as stream: report = json.load(stream)
+    blocks = report["budget"]["blocks"]
+    if not isinstance(blocks, list): raise ValueError("blocks is not a list")
+except Exception:
+    raise SystemExit(1)
+for block in blocks: print(block)
+PY
+    then
+      die 'footprint guard returned an invalid JSON report during close'
+    fi
+    cat "$TMP_BLOCKS"
     KEPT_PATHS=()
     KEPT_REASONS=()
     while IFS=$'\t' read -r BRANCH WORKTREE; do
@@ -329,6 +446,13 @@ EOF
       while IFS= read -r PRUNE_LINE; do
         case "$PRUNE_LINE" in "keep $WORKTREE: "*) REASON="${PRUNE_LINE#keep $WORKTREE: }" ;; esac
       done < "$TMP_PRUNE"
+      if [ "${#LIVE_BRANCHES[@]}" -gt 0 ]; then
+        for LIVE_INDEX in "${!LIVE_BRANCHES[@]}"; do
+          if [ "${LIVE_BRANCHES[$LIVE_INDEX]}" = "${BRANCH#refs/heads/}" ]; then
+            REASON="worker still running (pgid ${LIVE_PGIDS[$LIVE_INDEX]})"
+          fi
+        done
+      fi
       KEPT_PATHS[${#KEPT_PATHS[@]}]="$WORKTREE"
       KEPT_REASONS[${#KEPT_REASONS[@]}]="$REASON"
       printf 'kept %s: %s\n' "$WORKTREE" "$REASON"
@@ -345,26 +469,33 @@ EOF
     if [ "$KEPT_COUNT" -gt 0 ]; then
       for ((INDEX = 0; INDEX < KEPT_COUNT; INDEX++)); do CLOSE_ARGS+=("${KEPT_REASONS[$INDEX]}"); done
     fi
-    /usr/bin/python3 - "$TMP_GUARD" "$RUN_DIR/close.json" "$NOW" "${CLOSE_ARGS[@]}" <<'PY'
+    if ! /usr/bin/python3 - "$TMP_GUARD" "$RUN_DIR/close.json" "$NOW" "${CLOSE_ARGS[@]}" <<'PY'
 import json, sys
-report_path, output_path, timestamp, count = sys.argv[1:5]
-count = int(count)
-paths = sys.argv[5:5 + count]
-separator = 5 + count
-if sys.argv[separator] != "--": raise SystemExit("invalid kept-worktree arguments")
-reasons = sys.argv[separator + 1:]
-with open(report_path, encoding="utf-8") as source: report = json.load(source)
-after = report["after"]
-kept = [{"path": path, "reason": reason} for path, reason in zip(paths, reasons)]
-with open(output_path, "w", encoding="utf-8") as target:
-    json.dump({"time": timestamp, "kept_worktrees": kept,
-               "measurement": {"real_bytes": after["total_real_bytes"],
-                               "shown_bytes": after["total_shown_bytes"],
-                               "free_bytes": after["disk"]["free_bytes"]}}, target, indent=2)
-    target.write("\n")
+try:
+    report_path, output_path, timestamp, count = sys.argv[1:5]
+    count = int(count)
+    paths = sys.argv[5:5 + count]
+    separator = 5 + count
+    if sys.argv[separator] != "--": raise ValueError("invalid kept-worktree arguments")
+    reasons = sys.argv[separator + 1:]
+    with open(report_path, encoding="utf-8") as source: report = json.load(source)
+    after = report["after"]
+    kept = [{"path": path, "reason": reason} for path, reason in zip(paths, reasons)]
+    with open(output_path, "w", encoding="utf-8") as target:
+        json.dump({"time": timestamp, "kept_worktrees": kept,
+                   "measurement": {"real_bytes": after["total_real_bytes"],
+                                   "shown_bytes": after["total_shown_bytes"],
+                                   "free_bytes": after["disk"]["free_bytes"]}}, target, indent=2)
+        target.write("\n")
+except Exception:
+    raise SystemExit(1)
 PY
+    then
+      die 'could not record close report from footprint guard measurement'
+    fi
     printf 'round %s closed, kept %s\n' "$ROUND" "$KEPT_COUNT"
     if [ "$KEPT_COUNT" -gt 0 ]; then exit 4; fi
+    if [ "$GUARD_STATUS" -eq 2 ]; then exit 2; fi
     ;;
 
   status)
@@ -391,6 +522,17 @@ EOF
       done
     else
       printf 'worker statuses: none\n'
+    fi
+    shopt -s nullglob
+    PGID_FILES=("$RUN_DIR"/*.pgid)
+    shopt -u nullglob
+    if [ "${#PGID_FILES[@]}" -gt 0 ]; then
+      for PGID_FILE in "${PGID_FILES[@]}"; do
+        PGID_VALUE="$(cat "$PGID_FILE")"
+        if worker_group_live "$PGID_VALUE"; then
+          printf 'worker %s still running (pgid %s)\n' "$(basename "$PGID_FILE" .pgid)" "$PGID_VALUE"
+        fi
+      done
     fi
     ;;
 esac

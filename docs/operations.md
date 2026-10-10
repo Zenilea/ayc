@@ -28,12 +28,15 @@ Use `scripts/round.sh` for every worker worktree. A round name looks like
 
 ```sh
 bash scripts/round.sh open 2026-10-10-r18
-bash scripts/round.sh worker 2026-10-10-r18 content-review --content -- codex exec -s workspace-write "Review the content task; do not build or run e2e."
+bash scripts/round.sh worker <round> <name> --content -- sh -c 'codex exec -s workspace-write --skip-git-repo-check --add-dir "$(dirname "$AYC_WORKER_OUT")" -o "$AYC_WORKER_OUT" - < "$1"' sh docs/handoff/rounds/<round>/<name>-prompt.md
 bash scripts/round.sh worker 2026-10-10-r18 app-fix --code -- codex exec -s workspace-write "Make the app change; do not build or run e2e."
 bash scripts/round.sh status 2026-10-10-r18
 bash scripts/round.sh close 2026-10-10-r18
 bash scripts/round.sh close 2026-10-10-r18 --base main
 ```
+
+Give each parallel worker a separate `worker` command and run those commands
+in the background, then wait for all of them before integrating.
 
 Open runs the footprint guard, which removes only unused `apps/web/.next`
 output and blocks rounds over budget or with leftover worktrees. Each worker
@@ -59,20 +62,22 @@ Run the checks needed for integration in the main checkout, then wait for CI.
 Push only with the owner's approval. The merge preserves worker commits so
 `wt-prune` can identify them. Rebases and cherry-picks are kept when their
 patches differ from the base and must be cleaned by hand. Close removes unused
-`.next` output, runs `wt-prune`, reports this round's remaining worktrees and
-their reasons, then records a footprint report. `wt-prune` also removes any
-other clean worktree whose commits are already in the selected base. Exit 4
-means one or more worktrees for this round remain; inspect the reported reason
-and resolve or clean those branches by hand before retrying close. Use
+`.next` output, then runs `wt-prune` only for worktrees under `AYC_WT_DIR` whose
+branch starts with `<round>/`. It keeps a worktree containing an ignored path
+whose basename starts with `.env`, except `.env.example`. Close reports each
+remaining worktree and reason, then records a footprint report. Exit 4 means
+one or more round worktrees remain; otherwise exit 2 means the guard blocks on
+budget, and exit 0 means close completed within budget. Inspect any kept reason
+and resolve or clean those branches before retrying close. Use
 `close --base <ref>` to select another integration base. A SIGKILL of
 `round.sh` skips worker cleanup; close catches the leftover `.next` when no
 process is using that worktree.
 
-Worker logs and status files are in the git-ignored `.runs/<round>/`; worker
-outputs belong in `docs/handoff/rounds/<round>/`. `.runs/<round>/round.json`
-records the opening measurement as the before-round baseline, and
-`close.json` records the after-round measurement for comparison. Check the
-footprint guard before opening a round and use its daily report-only
+Worker logs, status, and process-group files are in the git-ignored
+`.runs/<round>/`; worker outputs belong in `docs/handoff/rounds/<round>/`.
+`.runs/<round>/round.json` records the opening measurement as the before-round
+baseline, and `close.json` records the after-round measurement for comparison.
+Check the footprint guard before opening a round and use its daily report-only
 LaunchAgent report to track usage. Keep anything a later session needs in the
 repository. `/tmp` and `~/Projects/ayc-wt` are not for material a later
 session needs.
@@ -282,18 +287,30 @@ lsof -nP -iTCP:8790 -sTCP:LISTEN
 
 ## Logs and nightly doc sync
 
-Web logs are at `~/.local/share/ayc/logs/web.log`; doc-sync logs are at `~/.local/share/ayc/logs/docsync.log`. The `ai.ayc.docsync` LaunchAgent runs `scripts/doc-sync.sh` daily at 21:00 local time. If `AYC_VAULT_DIR` is set, it pushes unpublished commits on `main`, adds today's commit subjects and `ayc doctor` result to `Projects/AYC/AYC Log.md` if today's heading is absent, and updates `Last synced:` in `Projects/AYC/AYC.md`. It does not run Git inside the vault. The `ai.ayc.footprint` LaunchAgent runs `scripts/footprint-guard.sh --report-only --fail-on-leftovers --notify` daily at 09:15, deletes nothing, logs to `~/.local/share/ayc/logs/footprint.log`, and posts a notification when AYC is over budget or a worker worktree is left over. Preview doc sync without changing files or pushing:
+Web logs are at `~/.local/share/ayc/logs/web.log`; doc-sync logs are at
+`~/.local/share/ayc/logs/docsync.log`. The `ai.ayc.docsync` LaunchAgent runs
+`scripts/doc-sync.sh` daily at 21:00 local time. If `AYC_VAULT_DIR` is set, it
+pushes unpublished commits on `main`, adds today's commit subjects and
+`ayc doctor` result to `Projects/AYC/AYC Log.md` if today's heading is absent,
+and updates `Last synced:` in `Projects/AYC/AYC.md`. It does not run Git inside
+the vault. The `ai.ayc.footprint` LaunchAgent runs
+`scripts/footprint-guard.sh --report-only --fail-on-leftovers --notify` daily
+at 09:15, deletes nothing, logs to `~/.local/share/ayc/logs/footprint.log`, and
+posts a notification when AYC is over budget or a worker worktree is left
+over.
 
-Run `bash scripts/footprint.sh` to measure by hand, or
-`bash scripts/footprint-guard.sh --dry-run` to preview cleanup. The guard exits 0 within
-budget, 1 for usage or internal errors, 2 when over budget, and 3 for leftovers
-with `--fail-on-leftovers`. Its budget is 8 GB real, 40 GB free, and a warning
-above 20 GB shown size. Set `AYC_MAIN_DIR` to select the main checkout when
-running the scripts from another copy.
+Preview doc sync without changing files or pushing:
 
 ```sh
 scripts/doc-sync.sh --dry-run
 ```
+
+Run `bash scripts/footprint.sh` to measure by hand, or
+`bash scripts/footprint-guard.sh --dry-run` to preview cleanup. The guard exits
+0 within budget, 1 for usage or internal errors, 2 when over budget, and 3 for
+leftovers with `--fail-on-leftovers`. Its budget is 8 GB real, 40 GB free, and
+a warning above 20 GB shown size. Set `AYC_MAIN_DIR` to select the main checkout
+when running the scripts from another copy.
 
 ## Safety
 

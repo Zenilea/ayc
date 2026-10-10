@@ -55,10 +55,10 @@ PY
 then :; else die 'budget values must be finite, non-negative decimal GB values'; fi
 
 [ -d "$MAIN_DIR" ] || die "main checkout is not a directory: $MAIN_DIR"
-MAIN_DIR="$(cd -P "$MAIN_DIR" >/dev/null 2>&1 && pwd -P)" || die 'could not resolve main checkout'
+MAIN_DIR="$(canonical_dir "$MAIN_DIR")" || die 'could not resolve main checkout'
 MAIN_TOP="$(git -C "$MAIN_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "main directory is not a git checkout: $MAIN_DIR"
-MAIN_ID="$(stat -f '%d:%i' "$MAIN_DIR")" || die "could not identify main checkout: $MAIN_DIR"
-MAIN_TOP_ID="$(stat -f '%d:%i' "$MAIN_TOP")" || die "could not identify main checkout root: $MAIN_TOP"
+MAIN_ID="$(file_identity "$MAIN_DIR")" || die "could not identify main checkout: $MAIN_DIR"
+MAIN_TOP_ID="$(file_identity "$MAIN_TOP")" || die "could not identify main checkout root: $MAIN_TOP"
 [ "$MAIN_ID" = "$MAIN_TOP_ID" ] || die "AYC_MAIN_DIR must be the git checkout root: $MAIN_DIR"
 COMMON_DIR="$(git -C "$MAIN_DIR" rev-parse --git-common-dir 2>/dev/null)" || die "could not identify main git directory: $MAIN_DIR"
 case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$MAIN_DIR/$COMMON_DIR" ;; esac
@@ -70,8 +70,8 @@ DEPLOY_IDS=()
 add_deploy_root() {
   local path="$1" resolved identity existing_id
   [ -d "$path" ] || return 0
-  resolved="$(cd "$path" >/dev/null 2>&1 && pwd -P)" || die "could not resolve deploy directory: $path"
-  identity="$(stat -f '%d:%i' "$resolved")" || die "could not identify deploy directory: $path"
+  resolved="$(canonical_dir "$path")" || die "could not resolve deploy directory: $path"
+  identity="$(file_identity "$resolved")" || die "could not identify deploy directory: $path"
   if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
     for existing_id in "${DEPLOY_IDS[@]}"; do [ "$existing_id" != "$identity" ] || return 0; done
   fi
@@ -84,17 +84,6 @@ if [ "${AYC_DEPLOY_DIR+x}" = x ]; then
   [ -d "$AYC_DEPLOY_DIR" ] || die "AYC_DEPLOY_DIR does not exist: $AYC_DEPLOY_DIR"
   add_deploy_root "$AYC_DEPLOY_DIR"
 fi
-
-path_is_inside_identity() {
-  local path="$1" target_id="$2" probe="$1" probe_id
-  while :; do
-    probe_id="$(stat -f '%d:%i' "$probe" 2>/dev/null)" || return 1
-    [ "$probe_id" = "$target_id" ] && return 0
-    [ "$probe" != / ] || break
-    probe="$(dirname "$probe")"
-  done
-  return 1
-}
 
 if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
   for deploy_id in "${DEPLOY_IDS[@]}"; do
@@ -116,13 +105,13 @@ AYC_DEPLOY_DIR="${AYC_DEPLOY_DIR:-$DEFAULT_DEPLOY_DIR}"
 export AYC_DEPLOY_DIR
 WT_DIR="${AYC_WT_DIR:-$HOME/Projects/ayc-wt}"
 WT_DIR_INPUT="$WT_DIR"
-if [ -d "$WT_DIR" ]; then WT_DIR="$(cd -P "$WT_DIR" >/dev/null 2>&1 && pwd -P)" || die "could not resolve worktree directory: $WT_DIR"; fi
+if [ -d "$WT_DIR" ]; then WT_DIR="$(canonical_dir "$WT_DIR")" || die "could not resolve worktree directory: $WT_DIR"; fi
 WT_DIR_SYMLINK=0
 if [ -L "$WT_DIR_INPUT" ]; then
   WT_DIR_SYMLINK=1
   log 'WARNING: AYC_WT_DIR is a symlink; every worktree candidate will be kept' >&2
 fi
-CURRENT_DIR="$(pwd -P)"
+CURRENT_DIR="$(canonical_dir "$PWD")" || die 'could not resolve current directory'
 
 bash "$SCRIPT_DIR/footprint.sh" --json > "$TMP_ROOT/before.json" || die 'could not measure AYC footprint before cleanup'
 
@@ -136,21 +125,6 @@ capture_lsof() {
   fi
 }
 capture_lsof
-
-is_in_use() {
-  local candidate="$1" candidate_lower cwd_path cwd_lower
-  [ "$LSOF_FAILED" -eq 0 ] || return 0
-  candidate_lower="$(printf '%s' "$candidate" | tr '[:upper:]' '[:lower:]')"
-  while IFS= read -r cwd_path; do
-    # Some macOS lsof builds omit the leading slash from -Fn name fields.
-    case "$cwd_path" in /*) ;; *) cwd_path="/$cwd_path" ;; esac
-    cwd_lower="$(printf '%s' "$cwd_path" | tr '[:upper:]' '[:lower:]')"
-    case "$cwd_lower" in "$candidate_lower"|"$candidate_lower"/*) return 0 ;; esac
-  done <<EOF
-$(printf '%s\n' "$LSOF_OUTPUT" | sed -n 's/^n//p')
-EOF
-  return 1
-}
 
 CANDIDATE_PATHS=()
 CANDIDATE_ACTIONS=()
@@ -170,9 +144,9 @@ scan_candidate() {
   [ -d "$candidate" ] || [ -L "$candidate" ] || return 0
 
   # This absolute production exclusion is deliberately the first candidate check.
-  real_path="$(cd "$candidate" >/dev/null 2>&1 && pwd -P)" || real_path="$candidate"
+  real_path="$(canonical_dir "$candidate")" || real_path="$candidate"
   checkout="$(dirname "$(dirname "$(dirname "$candidate")")")"
-  checkout_real="$(cd "$checkout" >/dev/null 2>&1 && pwd -P)" || checkout_real="$checkout"
+  checkout_real="$(canonical_dir "$checkout")" || checkout_real="$checkout"
   if [ "${#DEPLOY_IDS[@]}" -gt 0 ]; then
     for deploy_id in "${DEPLOY_IDS[@]}"; do
       if path_is_inside_identity "$real_path" "$deploy_id" || path_is_inside_identity "$checkout_real" "$deploy_id"; then
@@ -191,8 +165,8 @@ scan_candidate() {
   fi
   expected="$checkout_real/apps/web/.next"
   if [ "$real_path" != "$expected" ]; then record_candidate "$candidate" keep 'symlinked path' 0; return 0; fi
-  checkout_id="$(stat -f '%d:%i' "$checkout_real")" || die "could not identify candidate checkout: $checkout_real"
-  if is_in_use "$checkout_real"; then record_candidate "$candidate" keep 'in use' 0; return 0; fi
+  checkout_id="$(file_identity "$checkout_real")" || die "could not identify candidate checkout: $checkout_real"
+  if [ "$LSOF_FAILED" -eq 1 ] || cwd_in_use "$checkout_real" "$LSOF_OUTPUT"; then record_candidate "$candidate" keep 'in use' 0; return 0; fi
   if path_is_inside_identity "$CURRENT_DIR" "$checkout_id"; then record_candidate "$candidate" keep 'current directory' 0; return 0; fi
 
   output="$(bash "$SCRIPT_DIR/footprint.sh" --json --target "$real_path")" || die "could not measure candidate: $candidate"
@@ -205,8 +179,8 @@ scan_candidate() {
     reason='unused build output'
   else
     capture_lsof
-    if is_in_use "$checkout_real"; then record_candidate "$candidate" keep 'in use' 0; return 0; fi
-    fresh_real_path="$(cd -P "$candidate" >/dev/null 2>&1 && pwd -P)" || fresh_real_path=''
+    if [ "$LSOF_FAILED" -eq 1 ] || cwd_in_use "$checkout_real" "$LSOF_OUTPUT"; then record_candidate "$candidate" keep 'in use' 0; return 0; fi
+    fresh_real_path="$(canonical_dir "$candidate")" || fresh_real_path=''
     expected="$checkout_real/apps/web/.next"
     if [ -z "$fresh_real_path" ] || [ "$fresh_real_path" != "$expected" ] || [ -L "$candidate" ] || [ -L "$checkout/apps" ] || [ -L "$checkout/apps/web" ]; then
       record_candidate "$candidate" keep 'changed before delete' 0
@@ -220,8 +194,14 @@ scan_candidate() {
         fi
       done
     fi
-    # The only destructive operation in this script is this checked candidate.
-    rm -rf "$fresh_real_path" || die "could not remove candidate: $candidate"
+    web_dir="$checkout/apps/web"
+    expected_web="$checkout_real/apps/web"
+    # Recheck the literal parent in the deletion subshell to close the symlink-swap race.
+    if ! (cd -P "$web_dir" >/dev/null 2>&1 && [ "$(/bin/pwd -P)" = "$expected_web" ] && [ ! -L .next ] && rm -rf ./.next); then
+      if [ -L "$candidate" ]; then record_candidate "$candidate" keep 'symlink' 0; return 0; fi
+      if [ "$(canonical_dir "$web_dir" 2>/dev/null)" != "$expected_web" ]; then record_candidate "$candidate" keep 'changed before delete' 0; return 0; fi
+      die "could not remove candidate: $candidate"
+    fi
     action=delete
     reason='unused build output'
     RECLAIMED=$((RECLAIMED + bytes))
@@ -233,7 +213,7 @@ shopt -s nullglob
 for candidate in "$WT_DIR"/*/apps/web/.next; do scan_candidate "$candidate" worktree; done
 shopt -u nullglob
 scan_candidate "$MAIN_DIR/apps/web/.next" main
-SCRIPT_ROOT_ID="$(stat -f '%d:%i' "$SCRIPT_ROOT")" || die "could not identify script checkout: $SCRIPT_ROOT"
+SCRIPT_ROOT_ID="$(file_identity "$SCRIPT_ROOT")" || die "could not identify script checkout: $SCRIPT_ROOT"
 if [ "$SCRIPT_ROOT_ID" != "$MAIN_ID" ]; then scan_candidate "$SCRIPT_ROOT/apps/web/.next" script; fi
 
 bash "$SCRIPT_DIR/wt-prune.sh" --dry-run > "$TMP_ROOT/wt-prune.txt" || die 'wt-prune dry-run failed'
@@ -252,7 +232,19 @@ with open(sys.argv[3], "w", encoding="utf-8") as stream:
         stream.write(path + "\n")
 PY
 bash "$SCRIPT_DIR/footprint.sh" --json > "$TMP_ROOT/after.json" || die 'could not measure AYC footprint after cleanup'
-bash "$SCRIPT_DIR/footprint.sh" > "$TMP_ROOT/table.txt" || die 'could not format AYC footprint'
+/usr/bin/python3 - "$TMP_ROOT/after.json" > "$TMP_ROOT/table.txt" <<'PY' || die 'could not format AYC footprint from measurement'
+import datetime, json, sys
+with open(sys.argv[1], encoding="utf-8") as stream: data = json.load(stream)
+when = datetime.datetime.fromisoformat(data["generated_at"]).astimezone()
+print("AYC disk footprint — " + when.strftime("%Y-%m-%d %H:%M:%S %Z"))
+print(f"{'Target':24} {'Path':48} {'Shown GB':>10} {'Real GB':>10} {'Files':>10}  Status")
+for item in data["targets"]:
+    status = "missing" if not item["exists"] else (f"{item['skipped']} skipped" if item["skipped"] else "")
+    print(f"{item['label']:24} {item['path']:48} {item['shown_bytes'] / 1_000_000_000:10.2f} {item['real_bytes'] / 1_000_000_000:10.2f} {item['files']:10d}  {status}")
+print(f"{'total':24} {'':48} {data['total_shown_bytes'] / 1_000_000_000:10.2f} {data['total_real_bytes'] / 1_000_000_000:10.2f}")
+disk = data["disk"]
+print(f"Disk: {disk['path']} — {disk['size_bytes'] / 1_000_000_000:.2f} GB volume, {disk['free_bytes'] / 1_000_000_000:.2f} GB free")
+PY
 
 ASSEMBLY_ARGS=("$TMP_ROOT/candidates.json")
 for i in "${!CANDIDATE_PATHS[@]}"; do

@@ -19,15 +19,17 @@ Put new round handoffs, reviews and worker prompts here, named
 
 ## Orchestrator checklist
 
-- Before: run `bash scripts/footprint-guard.sh`; confirm it passes and review
-  current usage before opening the round.
-- Per worker: use `bash scripts/round.sh worker`; tell workers not to build or
-  run e2e. Content workers run `sh -c "$AYC_CONTENT_CHECK"`. Run Codex with
-  `-s workspace-write` inside the worker worktree.
+- Before: run `bash scripts/round.sh open <round>`; confirm its guard passes
+  and review current usage. For example, use `2026-10-10-r18` as `<round>`.
+- Per worker: run
+  `bash scripts/round.sh worker <round> <name> --content -- <command> [args...]`
+  or use `--code`. Tell workers not to build or run e2e. Content workers run
+  `sh -c "$AYC_CONTENT_CHECK"`. Run Codex with `-s workspace-write` inside the
+  worker worktree.
 - Integration: the integration worktree is the main checkout itself. Merge
   worker branches there with `git merge --no-ff <round>/<name>`, run the
   needed checks there, then wait for CI. Push only with the owner's approval.
-- After: run `bash scripts/round.sh close`; confirm the guard report is within
+- After: run `bash scripts/round.sh close <round>`; confirm the guard report is within
   0.2 GB of the baseline recorded in `.runs/<round>/round.json`, compared with
   the after measurement in `close.json`. Remember close also prunes other clean
   worktrees already integrated into its base. Keep nothing needed later in

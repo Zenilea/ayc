@@ -266,7 +266,7 @@ set +e
 /bin/bash "$T/repo/scripts/footprint-guard.sh" --fail-on-leftovers --json > "$T/real-run.json" 2>&1
 STATUS=$?
 set -e
-[ "$STATUS" -eq 3 ] || [ "$STATUS" -eq 0 ] || fail 'real run returned unexpected status'
+[ "$STATUS" -eq 3 ] || fail "real run returned $STATUS instead of expected exit 3"
 [ ! -e "$T/wt/idle/apps/web/.next" ] || fail 'idle output remains after real run'
 [ ! -e "$T/repo/apps/web/.next" ] || fail 'main fixture output remains after real run'
 [ -e "$T/wt/busy/apps/web/.next/busy.bin" ] || fail 'busy output was deleted'
@@ -314,7 +314,9 @@ dd if=/dev/urandom of="$T/wt/idle/apps/web/.next/home-delete.bin" bs=1024 count=
 dd if=/dev/urandom of="$T/repo/apps/web/.next/home-delete.bin" bs=1024 count=1 >/dev/null 2>&1
 ln -s "$T/repo" "$T/home-copy/Projects/ayc"
 ln -s "$T/deploy" "$T/home-copy/Projects/ayc-deploy"
-env -u AYC_MAIN_DIR -u AYC_DEPLOY_DIR HOME="$T/home-copy" /bin/bash "$T/deploy/scripts/footprint-guard.sh" --json > "$T/deploy-home-delete.json" || fail 'deployed-copy HOME-selected delete-mode run failed'
+mkdir -p "$T/deploy/candidate-worktree/apps/web/.next"
+printf 'protected candidate\n' > "$T/deploy/candidate-worktree/apps/web/.next/protected.bin"
+env -u AYC_MAIN_DIR -u AYC_DEPLOY_DIR HOME="$T/home-copy" AYC_WT_DIR="$T/deploy" /bin/bash "$T/deploy/scripts/footprint-guard.sh" --json > "$T/deploy-home-delete.json" || fail 'deployed-copy HOME-selected delete-mode run failed'
 [ -e "$T/deploy/apps/web/.next/deploy.bin" ] || fail 'deployed-copy guard deleted deploy output'
 /usr/bin/python3 - "$T/deploy-home-delete.json" "$T" <<'PY' || fail 'deployed-copy HOME run did not list fixture worktrees or keep deploy output'
 import json, sys
@@ -324,6 +326,8 @@ assert set(data["leftovers"]) == {prefix + "/wt/idle", prefix + "/wt/busy"}
 items = {item["path"]: item for item in data["candidates"]}
 assert items[prefix + "/deploy/apps/web/.next"]["action"] == "keep"
 assert items[prefix + "/deploy/apps/web/.next"]["reason"] == "inside deploy directory"
+assert items[prefix + "/deploy/candidate-worktree/apps/web/.next"]["action"] == "keep"
+assert items[prefix + "/deploy/candidate-worktree/apps/web/.next"]["reason"] == "inside deploy directory"
 assert any(prefix + "/wt/idle" in line for line in data["wt_prune"])
 assert any(prefix + "/wt/busy" in line for line in data["wt_prune"])
 PY
@@ -348,10 +352,12 @@ assert sys.argv[2] in lines and sys.argv[3] in lines
 PY
 [ -d "$T/wt/idle" ] && [ -d "$T/wt/busy" ] || fail 'guard removed a worktree'
 pass 'wt-prune preview names both worktrees and guard keeps them'
-/usr/bin/python3 - "$T/candidates.json" "$T/deploy" <<'PY' || fail 'deploy path appeared as a candidate action'
+/usr/bin/python3 - "$T/deploy-home-delete.json" "$T/deploy" <<'PY' || fail 'deploy path did not appear as a protected candidate action'
 import json, sys
 data = json.load(open(sys.argv[1], encoding="utf-8"))
-assert all(sys.argv[2] not in item["path"] for item in data["candidates"])
+path = sys.argv[2] + "/candidate-worktree/apps/web/.next"
+item = next(item for item in data["candidates"] if item["path"] == path)
+assert item["action"] == "keep" and item["reason"] == "inside deploy directory"
 PY
-[ -e "$T/deploy/apps/web/.next/deploy.bin" ] || fail 'deploy candidate changed'
-pass 'deploy output is excluded from candidate actions'
+[ -e "$T/deploy/apps/web/.next/deploy.bin" ] && [ -e "$T/deploy/candidate-worktree/apps/web/.next/protected.bin" ] || fail 'deploy candidate changed'
+pass 'deploy worktree-shaped candidate is scanned and explicitly kept'

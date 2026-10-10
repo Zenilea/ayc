@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd -P)"
 TEST_ROOT="$(cd "$(mktemp -d)" >/dev/null 2>&1 && pwd -P)"
 ROUND_PID=''
 SLEEP_PID=''
+WORKER_PGID=''
 SLEEP_PID_FILE=''
 ROUND_PID_FILE=''
 cleanup() {
@@ -16,6 +17,7 @@ cleanup() {
     kill -9 "$ROUND_PID" >/dev/null 2>&1 || true
     wait "$ROUND_PID" 2>/dev/null || true
   fi
+  if [ -n "$WORKER_PGID" ]; then kill -9 -- -"$WORKER_PGID" >/dev/null 2>&1 || true; fi
   if [ -n "$SLEEP_PID" ]; then kill -9 "$SLEEP_PID" >/dev/null 2>&1 || true; fi
   rm -rf "$TEST_ROOT"
 }
@@ -30,11 +32,13 @@ HOME_FIXTURE="$TEST_ROOT/home"
 BIN="$TEST_ROOT/bin"
 PNPM_CALLS="$TEST_ROOT/pnpm.calls"
 NODE_CALLS="$TEST_ROOT/node.calls"
-mkdir -p "$T/scripts/test" "$WT_DIR" "$DEPLOY/apps/web/.next" "$HOME_FIXTURE" "$BIN" "$TEST_ROOT/data" "$TEST_ROOT/store"
+mkdir -p "$T/scripts/test" "$WT_DIR" "$DEPLOY/apps/web/.next" "$HOME_FIXTURE/Projects/ayc-deploy/apps/web/.next" "$BIN" "$TEST_ROOT/data" "$TEST_ROOT/store" "$TEST_ROOT/deploy-override/apps/web/.next"
 for script in lib.sh footprint.sh footprint-guard.sh wt-prune.sh round.sh; do cp "$ROOT/scripts/$script" "$T/scripts/$script"; done
 mkdir -p "$T/scripts/test"
 cp "$ROOT/scripts/test/round.sh" "$T/scripts/test/round.sh"
 printf 'deploy output\n' > "$DEPLOY/apps/web/.next/keep"
+printf 'default deploy output\n' > "$HOME_FIXTURE/Projects/ayc-deploy/apps/web/.next/keep"
+printf 'override deploy output\n' > "$TEST_ROOT/deploy-override/apps/web/.next/keep"
 cat > "$BIN/pnpm" <<'PNPM'
 #!/bin/sh
 printf '%s\n' "$*" >> "$AYC_TEST_PNPM_CALLS"
@@ -60,13 +64,63 @@ export HOME="$HOME_FIXTURE" AYC_WT_DIR="$WT_DIR" AYC_DEPLOY_DIR="$DEPLOY"
 export AYC_DATA_DIR="$TEST_ROOT/data" AYC_PNPM_STORE="$TEST_ROOT/store" AYC_TEST_PNPM_CALLS="$PNPM_CALLS" AYC_TEST_NODE_CALLS="$NODE_CALLS"
 export PATH="$BIN:$PATH" AYC_MAIN_DIR="$T" AYC_BUDGET_REAL_GB=8 AYC_BUDGET_FREE_GB=0 AYC_BUDGET_SHOWN_GB=20
 
+PROTECT_ROUND='2026-10-10-protect'
+protected_inventory() { find "$DEPLOY" "$HOME_FIXTURE/Projects/ayc-deploy" "$TEST_ROOT/deploy-override" -print | sort; }
+PROTECTED_BEFORE="$(protected_inventory)"
+CASE_DEPLOY="$(printf '%s' "$DEPLOY" | tr '[:lower:]' '[:upper:]')"
+for bad_wt in "$DEPLOY" "$CASE_DEPLOY" "$TEST_ROOT/deploy-override/worktrees"; do
+  if [ "$bad_wt" = "$TEST_ROOT/deploy-override/worktrees" ]; then
+    set +e
+    (cd "$T" && AYC_WT_DIR="$bad_wt" AYC_DEPLOY_DIR="$TEST_ROOT/deploy-override" bash scripts/round.sh status "$PROTECT_ROUND") > "$TEST_ROOT/deploy-refusal.out" 2>&1
+    PROTECT_STATUS=$?
+    set -e
+  else
+    set +e
+    (cd "$T" && AYC_WT_DIR="$bad_wt" bash scripts/round.sh status "$PROTECT_ROUND") > "$TEST_ROOT/deploy-refusal.out" 2>&1
+    PROTECT_STATUS=$?
+    set -e
+  fi
+  [ "$PROTECT_STATUS" -eq 1 ] || fail 'round.sh did not refuse a worktree directory inside a protected deploy root'
+  grep -Fq 'protected deploy directory' "$TEST_ROOT/deploy-refusal.out" || fail 'deploy refusal did not identify the protected root'
+  [ "$PROTECTED_BEFORE" = "$(protected_inventory)" ] || fail 'deploy refusal changed a protected deploy directory'
+done
+[ ! -e "$T/.runs/$PROTECT_ROUND" ] && [ ! -e "$T/docs/handoff/rounds/$PROTECT_ROUND" ] || fail 'deploy refusal created round outputs'
+set +e
+(cd "$T" && AYC_DEPLOY_DIR="$TEST_ROOT/missing-deploy" bash scripts/round.sh status "$PROTECT_ROUND") > "$TEST_ROOT/missing-deploy-refusal.out" 2>&1
+MISSING_DEPLOY_STATUS=$?
+set -e
+[ "$MISSING_DEPLOY_STATUS" -eq 1 ] && grep -Fq 'AYC_DEPLOY_DIR does not exist' "$TEST_ROOT/missing-deploy-refusal.out" || fail 'round.sh did not reject a missing deploy override'
+[ "$PROTECTED_BEFORE" = "$(protected_inventory)" ] || fail 'missing deploy override changed protected output'
+pass 'exact, case-variant, and override deploy roots refuse round actions without touching deploy outputs'
+
 MERGED_ROUND='2026-10-10-merged'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-open.out"
 (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" foo --content -- sh -c 'printf merged > merged.txt; git add merged.txt; git commit -m merged >/dev/null') > "$TEST_ROOT/merged-worker.out"
+if (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/duplicate-open.out" 2>&1; then fail 'open accepted an existing round with a worktree'; fi
+grep -Fq 'round already has worktrees' "$TEST_ROOT/duplicate-open.out" || fail 'duplicate open did not report the existing round worktree'
 git -C "$T" merge --no-ff "$MERGED_ROUND/foo" -m 'merge worker' >/dev/null
 BASE_COMMIT="$(git -C "$T" rev-parse main)"
 (cd "$T" && bash scripts/round.sh close "$MERGED_ROUND") > "$TEST_ROOT/merged-close.out"
 [ ! -e "$WT_DIR/$MERGED_ROUND-foo" ] || fail 'close retained the only clean, merged worker worktree'
+set +e
+(cd "$T" && AYC_BUDGET_REAL_GB=0.000001 bash scripts/round.sh close "$MERGED_ROUND") > "$TEST_ROOT/close-budget.out" 2>&1
+CLOSE_BUDGET_STATUS=$?
+set -e
+[ "$CLOSE_BUDGET_STATUS" -eq 2 ] && grep -Fq 'BLOCK: real usage' "$TEST_ROOT/close-budget.out" || fail 'close did not return 2 and print the guard block'
+cp "$T/scripts/footprint-guard.sh" "$TEST_ROOT/footprint-guard.original.sh"
+cat > "$T/scripts/footprint-guard.sh" <<'GUARD_FAIL'
+#!/bin/bash
+printf 'Traceback (fixture failure)\n'
+exit 1
+GUARD_FAIL
+set +e
+(cd "$T" && bash scripts/round.sh close "$MERGED_ROUND") > "$TEST_ROOT/close-guard-error.out" 2>&1
+CLOSE_GUARD_ERROR_STATUS=$?
+set -e
+cp "$TEST_ROOT/footprint-guard.original.sh" "$T/scripts/footprint-guard.sh"
+[ "$CLOSE_GUARD_ERROR_STATUS" -eq 1 ] || fail 'close did not fail clearly when footprint guard failed'
+grep -Fq 'footprint guard failed during close (exit 1)' "$TEST_ROOT/close-guard-error.out" || fail 'close guard failure message was unclear'
+if grep -Fq 'Traceback' "$TEST_ROOT/close-guard-error.out"; then fail 'close leaked a Python traceback from its guard'; fi
 if (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" after-close --content -- true) > "$TEST_ROOT/closed-worker.out" 2>&1; then fail 'worker was allowed after close'; fi
 grep -Fq 'run open again' "$TEST_ROOT/closed-worker.out" || fail 'closed-round refusal did not direct the orchestrator to open again'
 printf 'malformed close marker\n' > "$T/.runs/$MERGED_ROUND/close.json"
@@ -74,7 +128,7 @@ if (cd "$T" && bash scripts/round.sh worker "$MERGED_ROUND" malformed-marker --c
 grep -Fq 'run open again' "$TEST_ROOT/malformed-close.out" || fail 'malformed close marker refusal did not direct open'
 (cd "$T" && bash scripts/round.sh open "$MERGED_ROUND") > "$TEST_ROOT/merged-refresh.out"
 [ ! -e "$T/.runs/$MERGED_ROUND/close.json" ] || fail 'reopening did not remove stale close.json'
-pass 'close prunes a clean merged round; reopening refreshes state and clears the close marker'
+pass 'close prunes merged worktrees, prioritizes retained and budget exit codes, and reports guard failures clearly'
 
 set +e
 (cd "$T" && bash scripts/round.sh close 2026-10-10-never-opened) > "$TEST_ROOT/never-opened.out" 2>&1
@@ -119,6 +173,36 @@ assert set(value["measurement"]) == {"real_bytes", "shown_bytes", "free_bytes"}
 PY
 pass 'open records the main base commit and post-guard measurement'
 
+LIVE_NAME='live-group'
+LIVE_WT="$WT_DIR/$ROUND-$LIVE_NAME"
+(cd "$T" && exec bash scripts/round.sh worker "$ROUND" "$LIVE_NAME" --content -- sh -c 'mkdir -p apps/web/.next; sleep 60') > "$TEST_ROOT/live-worker.out" 2>&1 &
+ROUND_PID=$!
+for _ in $(seq 1 100); do [ -s "$T/.runs/$ROUND/$LIVE_NAME.pgid" ] && [ -d "$LIVE_WT/apps/web/.next" ] && break; sleep 0.1; done
+[ -s "$T/.runs/$ROUND/$LIVE_NAME.pgid" ] || fail 'live worker did not record its process group'
+WORKER_PGID="$(cat "$T/.runs/$ROUND/$LIVE_NAME.pgid")"
+(cd "$T" && bash scripts/round.sh status "$ROUND") > "$TEST_ROOT/live-status.out"
+grep -Fq "worker $LIVE_NAME still running (pgid $WORKER_PGID)" "$TEST_ROOT/live-status.out" || fail 'status did not report the live worker group'
+CASE_WT_DIR="$(printf '%s' "$WT_DIR" | tr '[:lower:]' '[:upper:]')"
+set +e
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/live-close.out" 2>&1
+LIVE_CLOSE_STATUS=$?
+set -e
+[ "$LIVE_CLOSE_STATUS" -eq 4 ] || fail 'close did not refuse to prune the live worker group'
+grep -Fq "worker $LIVE_NAME still running (pgid $WORKER_PGID)" "$TEST_ROOT/live-close.out" || fail 'close did not name the live worker group'
+[ -d "$LIVE_WT/apps/web/.next" ] && [ -d "$LIVE_WT" ] || fail 'close removed a live worker worktree or its .next output'
+kill -TERM -- -"$WORKER_PGID" >/dev/null 2>&1 || true
+set +e
+wait "$ROUND_PID"
+LIVE_WORKER_STATUS=$?
+set -e
+ROUND_PID=''
+WORKER_PGID=''
+[ "$LIVE_WORKER_STATUS" -eq 143 ] || fail 'live worker command did not finish after its group was stopped'
+(cd "$T" && bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/live-close-again.out" 2>&1 || fail 'close failed after the live worker group exited'
+[ ! -e "$LIVE_WT" ] || fail 'close did not prune the now-idle live worker worktree'
+(cd "$T" && bash scripts/round.sh open "$ROUND") > "$TEST_ROOT/reopen-after-live.out"
+pass 'status and close detect live worker groups, preserve them, and prune after the group exits'
+
 CONTENT_CHECK_FILE="$TEST_ROOT/content-check.env"
 export CONTENT_CHECK_FILE
 (cd "$T" && bash scripts/round.sh worker "$ROUND" content-one --content -- sh -c 'mkdir -p apps/web/.next && printf x > apps/web/.next/f && printf done > "$AYC_WORKER_OUT" && printf "%s" "$AYC_CONTENT_CHECK" > "$CONTENT_CHECK_FILE" && sh -c "$AYC_CONTENT_CHECK" && test -z "$(ls -A node_modules 2>/dev/null)"') > "$TEST_ROOT/content.out"
@@ -130,6 +214,12 @@ CONTENT_WT="$WT_DIR/$ROUND-content-one"
 grep -Fq -- '--import' "$CONTENT_CHECK_FILE" && grep -Fq 'tsx/dist/esm/index.mjs' "$CONTENT_CHECK_FILE" && grep -Fq -- '--root' "$CONTENT_CHECK_FILE" && grep -Fq "$CONTENT_WT" "$CONTENT_CHECK_FILE" || fail 'content check command lacks loader, root option, or worktree path'
 grep -Fq -- '--import' "$NODE_CALLS" && grep -Fq 'tsx/dist/esm/index.mjs' "$NODE_CALLS" && grep -Fq -- "--root $CONTENT_WT/packages/content" "$NODE_CALLS" || fail 'executed content check did not pass the loader and worktree root to node'
 [ ! -e "$PNPM_CALLS" ] || fail 'pnpm shim ran for content worker'
+[ -f "$T/.runs/$ROUND/content-one.pgid" ] || fail 'worker process group id was not recorded'
+set +e
+(cd "$T" && bash scripts/round.sh worker "$ROUND" content-one --content -- true) > "$TEST_ROOT/reused-worker.out" 2>&1
+REUSED_STATUS=$?
+set -e
+[ "$REUSED_STATUS" -eq 1 ] && grep -Fq 'worker name already used: content-one' "$TEST_ROOT/reused-worker.out" || fail 'worker name reuse was not refused from its status/pgid record'
 pass 'content worker uses the loader command with --import and --root, without node_modules or pnpm'
 
 /usr/bin/python3 - "$T" "$ROUND" "$TEST_ROOT/read-worker.out" <<'PY'
@@ -230,7 +320,8 @@ with open(output_file, "w", encoding="utf-8") as output:
         worker_group = os.getpgid(sleep_pid)
         os.kill(proc.pid, getattr(signal, "SIG" + signal_name))
         status = proc.wait(timeout=15)
-        if status != (143 if signal_name == "TERM" else 130): raise RuntimeError(f"unexpected round status {status}")
+        expected_status = {"TERM": 143, "INT": 130, "HUP": 129}[signal_name]
+        if status != expected_status: raise RuntimeError(f"unexpected round status {status}")
         for _ in range(40):
             try: os.kill(sleep_pid, 0)
             except ProcessLookupError: break
@@ -261,6 +352,8 @@ run_signal_worker TERM term-stop 143
 pass 'TERM stops the worker process group, cleans .next, and records exit 143'
 run_signal_worker INT int-stop 130
 pass 'INT stops the worker process group, cleans .next, and records exit 130'
+run_signal_worker HUP hup-stop 129
+pass 'HUP stops the worker process group, cleans .next, and records exit 129'
 
 # Integration occurs in the main checkout fixture.
 (cd "$T" && bash scripts/round.sh worker "$ROUND" integrated --content -- sh -c 'printf integrated > integrated.txt; git add integrated.txt; git commit -m integrated >/dev/null') > "$TEST_ROOT/integrated.out"
@@ -328,7 +421,7 @@ printf keep > "$IN_USE_WT/apps/web/.next/keep"
 SLEEP_PID=$!
 sleep 0.3
 set +e
-(cd "$T" && bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/in-use-close.out" 2>&1
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/in-use-close.out" 2>&1
 IN_USE_CLOSE_STATUS=$?
 set -e
 [ "$IN_USE_CLOSE_STATUS" -eq 4 ] || fail 'close did not report the in-use worktree'
@@ -337,7 +430,7 @@ grep -Fq "$IN_USE_WT: in use" "$TEST_ROOT/in-use-close.out" || fail 'close did n
 kill -9 "$SLEEP_PID" >/dev/null 2>&1 || true
 wait "$SLEEP_PID" 2>/dev/null || true
 SLEEP_PID=''
-(cd "$T" && bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/in-use-close-again.out" 2>&1 || [ "$?" -eq 4 ] || fail 'close after releasing the in-use worker failed'
+(cd "$T" && AYC_WT_DIR="$CASE_WT_DIR" bash scripts/round.sh close "$ROUND") > "$TEST_ROOT/in-use-close-again.out" 2>&1 || [ "$?" -eq 4 ] || fail 'close after releasing the in-use worker failed'
 [ ! -e "$IN_USE_WT" ] || fail 'close did not prune the now-idle clean worktree'
 pass 'close keeps an in-use worktree and its .next, then prunes it after its process exits'
 
