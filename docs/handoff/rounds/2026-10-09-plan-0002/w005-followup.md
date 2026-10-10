@@ -1,0 +1,23 @@
+Review of round.sh found two blockers and several should-fix items. Fix all of the following, rerun verification, report. Same scope (round.sh, its test, docs/operations.md Worker worktrees section, docs/handoff/rounds/README.md checklist); do not change footprint-guard.sh, wt-prune.sh or footprint.sh.
+
+1. BLOCKER, symlinks before rm. In finalize_worker and in close, before any `rm -rf`, require `[ ! -L "$WORKTREE" ] && [ ! -L "$WORKTREE/apps" ] && [ ! -L "$WORKTREE/apps/web" ]` and that `cd -P "$WORKTREE/apps/web" && pwd -P` equals exactly `$WT_DIR/<round>-<name>/apps/web` (WT_DIR already resolved); otherwise skip the deletion and print `kept <path>/apps/web/.next: symlinked path`. Never resolve the worktree with cd -P and then delete under the resolved path; delete only under the literal expected path after the checks. Add a test: a content worker that runs `rm -rf apps/web && ln -s "$AYC_DEPLOY_DIR/apps/web" apps/web` must leave the fake deploy's apps/web/.next intact after both the worker exit and close.
+
+2. BLOCKER, round scoping. Identify a round's worktrees by branch, not path prefix: parse `git worktree list --porcelain` and select entries whose `branch` line is `refs/heads/<round>/<name>`; use that in close and status. Keep the flat path layout `$WT_DIR/<round>-<name>`. Add a test: round 2026-10-10-r1-x with worker foo is untouched and unlisted by `close 2026-10-10-r1` and `status 2026-10-10-r1`.
+
+3. INT/TERM must stop the worker command. Launch the command in its own process group (`set -m` before the background launch, `set +m` after) and on a signal send `kill -TERM -- -"$WORKER_PID"`, then `wait` for it, then finalize. Add tests that a TERM to round.sh leaves no `sleep` from the worker running and writes the status file with exit 143, and the same for INT with 130.
+
+4. ROOT must be the main checkout: require `git -C "$ROOT" rev-parse --git-common-dir` (resolved) to equal `$ROOT/.git` and die otherwise with a message saying round.sh runs from the main checkout; export AYC_MAIN_DIR="$ROOT" before calling footprint-guard.sh and wt-prune.sh. The tests may keep exporting AYC_MAIN_DIR but the script must not depend on it.
+
+5. worker refuses when `$RUN_DIR/close.json` exists and is newer than round.json, with a message to run open again. open on a closed round refreshes round.json only if no round worktrees exist (as now) and removes the stale close.json.
+
+6. Build AYC_CONTENT_CHECK with `printf '%q '` for each of the three paths so any character is safe, and document in --help and docs/operations.md that workers run it as `sh -c "$AYC_CONTENT_CHECK"`.
+
+7. Tests to add (one pass line each): INT and TERM (item 3); close exits 0 for a round whose only worker branch was merged with --no-ff and whose worktree is clean, and leaves no worktree; a real cherry-pick case (commit in the worker, `git cherry-pick` it onto main from the main checkout, then `git commit --amend` on main to change the message so the patch differs; close must keep it, name it, exit 4); close keeps a worktree in use (a background sleep with cwd inside it) and does not delete its .next; AYC_CONTENT_CHECK as seen by a worker contains `--import` and `tsx/dist/esm/index.mjs` and `--root`; status lists the round's worktrees and statuses; the symlink case (item 1); the prefix collision (item 2). Every background process the test starts is killed in its trap.
+
+8. Docs: the integration worktree is the main checkout itself: the orchestrator merges each worker branch into main there with `git merge --no-ff <round>/<name>`, runs the checks it needs there (that is the only place besides CI where a build or e2e may run), and pushes with the owner's approval. Say that close's wt-prune also removes any other clean worktree whose commits are already in the base, not only this round's. Explain open's exit codes (2 over budget, 3 leftover worktrees, both with nothing created), `close --base <ref>`, and that `.runs/<round>/round.json` and `close.json` record the before and after measurements so the two can be compared. Make the orchestrator checklist consistent with this. Wrap for Prettier.
+
+9. Set WORKER_FINALIZED=1 at the start of finalize_worker and ignore INT/TERM during it (`trap '' INT TERM`), so a second signal cannot re-run cleanup or change the exit status.
+
+10. close on a round with no round.json dies with `round was never opened`; refuse AYC_WT_DIR that resolves to `/`.
+
+Verify: bash -n on touched scripts; /bin/bash scripts/test/round.sh; /bin/bash scripts/test/footprint-guard.sh; /bin/bash scripts/test/wt-prune.sh; bash scripts/round.sh --help; grep -n 'rm -rf\|--force\|cd -P' scripts/round.sh. Report under 300 words with each command's result line and any remaining risk.

@@ -16,3 +16,19 @@ The notes are kept as written. Paths inside them under `/tmp/ayc-codex/`,
 
 Put new round handoffs, reviews and worker prompts here, named
 `YYYY-MM-DD-<what>.md`.
+
+## Orchestrator checklist
+
+- Before: run `bash scripts/footprint-guard.sh`; confirm it passes and review
+  current usage before opening the round.
+- Per worker: use `bash scripts/round.sh worker`; tell workers not to build or
+  run e2e. Content workers run `sh -c "$AYC_CONTENT_CHECK"`. Run Codex with
+  `-s workspace-write` inside the worker worktree.
+- Integration: the integration worktree is the main checkout itself. Merge
+  worker branches there with `git merge --no-ff <round>/<name>`, run the
+  needed checks there, then wait for CI. Push only with the owner's approval.
+- After: run `bash scripts/round.sh close`; confirm the guard report is within
+  0.2 GB of the baseline recorded in `.runs/<round>/round.json`, compared with
+  the after measurement in `close.json`. Remember close also prunes other clean
+  worktrees already integrated into its base. Keep nothing needed later in
+  `/tmp` or `~/Projects/ayc-wt`.

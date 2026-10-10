@@ -20,6 +20,7 @@ bash "$ROOT/scripts/test/wt-prune.sh"
 bash "$ROOT/scripts/test/footprint.sh"
 bash "$ROOT/scripts/test/content-check-root.sh"
 bash "$ROOT/scripts/test/footprint-guard.sh"
+bash "$ROOT/scripts/test/round.sh"
 bash "$ROOT/scripts/test/install-dry-run.sh"
 grep -Fq 'export HOSTNAME=127.0.0.1' "$ROOT/scripts/run-web.sh" || fail 'run-web.sh must export HOSTNAME=127.0.0.1'
 pass 'run-web.sh always exports HOSTNAME=127.0.0.1'

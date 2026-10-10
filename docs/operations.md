@@ -23,18 +23,59 @@ AYC runs as a per-user macOS LaunchAgent on the Mini. The production web server 
 
 ## Worker worktrees
 
-Worker worktrees live under `~/Projects/ayc-wt/<round>-<name>`. The real disk
-cost is mainly `apps/web/.next` after a build or dev run, at about 1 GB per
-worktree. `node_modules` are cheap clones of the pnpm store, although Finder,
-`du` and Storage settings count them at full size.
+Use `scripts/round.sh` for every worker worktree. A round name looks like
+`2026-10-10-r18`; worker names use lowercase letters, digits and hyphens.
 
-When a worker finishes, delete its `apps/web/.next` directory. After the round's
-integration branch is merged into `main`, run `bash scripts/wt-prune.sh
---dry-run`, read the output, then run `bash scripts/wt-prune.sh`.
+```sh
+bash scripts/round.sh open 2026-10-10-r18
+bash scripts/round.sh worker 2026-10-10-r18 content-review --content -- codex exec -s workspace-write "Review the content task; do not build or run e2e."
+bash scripts/round.sh worker 2026-10-10-r18 app-fix --code -- codex exec -s workspace-write "Make the app change; do not build or run e2e."
+bash scripts/round.sh status 2026-10-10-r18
+bash scripts/round.sh close 2026-10-10-r18
+bash scripts/round.sh close 2026-10-10-r18 --base main
+```
 
-Keep anything a later session needs, such as round handoffs, reviews and worker
-prompts, in `docs/handoff/rounds/`, not in `~/Projects/ayc-wt` or `/tmp`, which
-cleanup deletes.
+Open runs the footprint guard, which removes only unused `apps/web/.next`
+output and blocks rounds over budget or with leftover worktrees. Each worker
+gets a checkout under `${AYC_WT_DIR:-$HOME/Projects/ayc-wt}`. Open exits 2
+when over budget or 3 when worktrees remain; both refusals create no round
+files. Content workers have no `node_modules`. They validate by running
+`sh -c "$AYC_CONTENT_CHECK"`; the command loads the main checkout's `tsx`
+loader by absolute path through `node --import` and passes the worker content
+directory with `--root`. Do not use the `tsx` CLI, which needs a socket blocked
+by the sandbox, or run `pnpm` in a content worker. Code workers get
+`node_modules` installed offline by `round.sh` before their command runs.
+
+Workers never run `next build`, `next dev` or e2e. Only the round's integration
+worktree and CI build or run e2e. The integration worktree is the main checkout
+itself. Merge each completed worker branch into `main` there with a
+no-fast-forward merge, for example:
+
+```sh
+git merge --no-ff 2026-10-10-r18/content-review
+```
+
+Run the checks needed for integration in the main checkout, then wait for CI.
+Push only with the owner's approval. The merge preserves worker commits so
+`wt-prune` can identify them. Rebases and cherry-picks are kept when their
+patches differ from the base and must be cleaned by hand. Close removes unused
+`.next` output, runs `wt-prune`, reports this round's remaining worktrees and
+their reasons, then records a footprint report. `wt-prune` also removes any
+other clean worktree whose commits are already in the selected base. Exit 4
+means one or more worktrees for this round remain; inspect the reported reason
+and resolve or clean those branches by hand before retrying close. Use
+`close --base <ref>` to select another integration base. A SIGKILL of
+`round.sh` skips worker cleanup; close catches the leftover `.next` when no
+process is using that worktree.
+
+Worker logs and status files are in the git-ignored `.runs/<round>/`; worker
+outputs belong in `docs/handoff/rounds/<round>/`. `.runs/<round>/round.json`
+records the opening measurement as the before-round baseline, and
+`close.json` records the after-round measurement for comparison. Check the
+footprint guard before opening a round and use its daily report-only
+LaunchAgent report to track usage. Keep anything a later session needs in the
+repository. `/tmp` and `~/Projects/ayc-wt` are not for material a later
+session needs.
 
 ## Install
 

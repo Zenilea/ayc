@@ -4,7 +4,7 @@ id: PLAN-0002
 status: active
 created: 2026-10-09
 updated: 2026-10-09
-current_item: W-005
+current_item: W-006
 ---
 
 # Keep AYC's disk footprint bounded by tooling, not by remembered rules
@@ -90,7 +90,7 @@ Evidence: vitest 4 passed, run.sh 65 PASS, default output unchanged; sandbox run
 
 ### W-005 Round tooling creates, tracks and tears down every worker worktree
 
-Status: in_progress
+Status: done
 Depends on: [W-003, W-004]
 Blocked by: []
 Decisions: [ADR-0002, ADR-0004]
@@ -98,13 +98,13 @@ Outcome: scripts/round.sh is how rounds create worker worktrees. open checks the
 Acceptance: Tests on a throwaway repo show open refusing on leftovers or an over-budget guard; content worktrees made as ADR-0004 states; normal and failing worker exits cleaning up and saving outputs; close leaving no worktree for a round integrated by merge; a rebased or unmerged branch kept, named and causing a non-zero exit; a SIGKILLed worker's leftovers caught by close. It never uses --force and never touches ayc-deploy. docs/operations.md describes the commands, worker roles, that only the integration worktree and CI build or run e2e, and that rounds integrate by merge.
 Instructions: []
 Steps:
-1. [status: in_progress] Implement scripts/round.sh and its tests and add them to scripts/test/run.sh.
-2. [status: todo] Rewrite the Worker worktrees section of docs/operations.md and add an orchestrator checklist to docs/handoff/rounds/README.md.
-Evidence: []
+1. [status: done] Implement scripts/round.sh and its tests and add them to scripts/test/run.sh.
+2. [status: done] Rewrite the Worker worktrees section of docs/operations.md and add an orchestrator checklist to docs/handoff/rounds/README.md.
+Evidence: round test 21 PASS, run.sh 86 PASS; two Opus reviews, blockers fixed, safety 8 at r2; docs rewritten. docs/handoff/rounds/2026-10-09-plan-0002/w005-evidence.md
 
 ### W-006 A trial round proves the footprint stays bounded
 
-Status: todo
+Status: in_progress
 Depends on: [W-002, W-005]
 Blocked by: []
 Decisions: [ADR-0002]
@@ -112,7 +112,7 @@ Outcome: A round of small real tasks runs through the tooling and leaves AYC at 
 Acceptance: At least two content workers and one code worker run through scripts/round.sh, one killed with SIGKILL. No worker worktree contains apps/web/.next during the round. After close no worktree remains for the round, and the guard reports real usage within 0.2 GB of the pre-round baseline and within budget. Nothing needed later is in /tmp. CI is green on main. A harsh Opus review of round.sh and the guard scores every dimension 9 or more and finds no path that deletes non-generated content or touches ayc-deploy.
 Instructions: []
 Steps:
-1. [status: todo] Run the trial round and record the guard's before, during and after reports.
+1. [status: in_progress] Run the trial round and record the guard's before, during and after reports.
 2. [status: todo] Run the harsh Opus review; send findings to Codex and re-review until every dimension is 9 or more.
 3. [status: todo] Add a CHANGELOG entry and record the result in the vault AYC Log.
 Evidence: []
