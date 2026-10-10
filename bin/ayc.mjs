@@ -115,6 +115,16 @@ async function doctor() {
     backupAgent.status === 0,
     backupAgent.status === 0 ? 'loaded' : 'not loaded',
   );
+  const footprintAgent = run('launchctl', [
+    'print',
+    `${domain}/ai.ayc.footprint`,
+  ]);
+  addCheck(
+    rows,
+    'LaunchAgent ai.ayc.footprint loaded',
+    footprintAgent.status === 0,
+    footprintAgent.status === 0 ? 'loaded' : 'not loaded',
+  );
   const newest = await newestBackupAge(backupDir);
   addCheck(
     rows,
@@ -358,7 +368,7 @@ async function restore(args) {
   let appAnswered = false;
   try {
     await fetch(`http://127.0.0.1:${process.env.PORT || 8790}/api/health`, {
-      signal: AbortSignal.timeout(1500),
+      signal: globalThis.AbortSignal.timeout(1500),
     });
     appAnswered = true;
   } catch {
