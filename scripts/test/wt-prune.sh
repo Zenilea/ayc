@@ -1,8 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd -P)"
-TEST_ROOT="$(cd "$(mktemp -d)" >/dev/null 2>&1 && pwd -P)"
+if [ "$(uname -s)" != Darwin ]; then
+  printf 'SKIP wt-prune: needs macOS APFS (case-insensitive paths, BSD stat)\n'
+  exit 0
+fi
+
+fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
+pass() { printf 'PASS %s\n' "$*"; }
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd -P)" || fail 'could not locate repository root'
+TEST_ROOT="$(cd "$(mktemp -d)" >/dev/null 2>&1 && pwd -P)" || fail 'could not create test directory'
 PROCESS_PID=''
 cleanup() {
   if [ -n "$PROCESS_PID" ]; then kill "$PROCESS_PID" >/dev/null 2>&1 || true; wait "$PROCESS_PID" 2>/dev/null || true; fi
@@ -10,9 +18,6 @@ cleanup() {
   rm -rf "$TEST_ROOT"
 }
 trap cleanup EXIT
-fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
-pass() { printf 'PASS %s\n' "$*"; }
-
 FIXTURE="$TEST_ROOT/repo"
 mkdir -p "$FIXTURE/scripts"
 cp "$ROOT/scripts/wt-prune.sh" "$FIXTURE/scripts/wt-prune.sh"
@@ -26,7 +31,7 @@ printf 'node_modules/\n.next/\n.env*\nimports/\ndist/\n*.log\nsecret.db\ndist.tx
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
-FIXTURE_BASE="$(git -C "$FIXTURE" rev-parse main)"
+FIXTURE_BASE="$(git -C "$FIXTURE" rev-parse main)" || fail 'could not resolve fixture base commit'
 
 (cd "$FIXTURE" && GIT_DIR="$FIXTURE/.git" GIT_WORK_TREE="$FIXTURE" /bin/bash -c '. scripts/lib.sh; clear_git_env; [ "$GIT_NO_REPLACE_OBJECTS" = 1 ]; git rev-parse --show-toplevel' > "$TEST_ROOT/clear-git-env.out") || fail 'clear_git_env did not clear inherited git state or set GIT_NO_REPLACE_OBJECTS'
 grep -Fqx "$FIXTURE" "$TEST_ROOT/clear-git-env.out" || fail 'clear_git_env left the wrong repository context'
@@ -61,7 +66,7 @@ add_branch_worktree cherry-branch "$CHERRY"
 printf 'cherry picked\n' > "$CHERRY/cherry.txt"
 git -C "$CHERRY" add cherry.txt
 git -C "$CHERRY" commit -m 'cherry picked change' >/dev/null
-CHERRY_COMMIT="$(git -C "$CHERRY" rev-parse HEAD)"
+CHERRY_COMMIT="$(git -C "$CHERRY" rev-parse HEAD)" || fail 'could not resolve cherry-pick fixture commit'
 printf 'advance base before cherry-pick\n' > "$FIXTURE/advance-before-cherry.txt"
 git -C "$FIXTURE" add advance-before-cherry.txt
 git -C "$FIXTURE" commit -m 'advance main before cherry-pick' >/dev/null
@@ -103,7 +108,7 @@ add_branch_worktree stale-branch "$STALE"
 rm -rf "$STALE"
 
 IN_USE="$WORKTREES/in-use"
-CASE_WORKTREES="$(printf '%s' "$WORKTREES" | tr '[:upper:]' '[:lower:]')"
+CASE_WORKTREES="$(printf '%s' "$WORKTREES" | tr '[:upper:]' '[:lower:]')" || fail 'could not create case-variant worktree path'
 add_branch_worktree in-use-branch "$CASE_WORKTREES/in-use"
 (cd "$CASE_WORKTREES/in-use" && exec sleep 300) &
 PROCESS_PID=$!
@@ -139,15 +144,15 @@ fi
 if ! lsof -d cwd -Fn >/dev/null 2>&1; then
   fail 'lsof -d cwd -Fn failed, so the required in-use process case cannot be verified in this environment'
 fi
-IN_USE_PHYSICAL="$(cd "$IN_USE" >/dev/null 2>&1 && /bin/pwd -P)"
+IN_USE_PHYSICAL="$(cd "$IN_USE" >/dev/null 2>&1 && /bin/pwd -P)" || fail "could not resolve physical in-use path: $IN_USE"
 if ! lsof -d cwd -Fn 2>/dev/null | grep -F "n$IN_USE_PHYSICAL" >/dev/null; then
   fail 'lsof did not report the background process working directory; case k cannot be verified in this environment'
 fi
 
-WORKTREE_LIST_BEFORE="$(git -C "$FIXTURE" worktree list)"
-WORKTREE_PORCELAIN_BEFORE="$(git -C "$FIXTURE" worktree list --porcelain)"
-BRANCH_LIST_BEFORE="$(git -C "$FIXTURE" branch --list)"
-MAIN_COMMIT_BEFORE="$(git -C "$FIXTURE" rev-parse main)"
+WORKTREE_LIST_BEFORE="$(git -C "$FIXTURE" worktree list)" || fail 'could not capture fixture worktree list'
+WORKTREE_PORCELAIN_BEFORE="$(git -C "$FIXTURE" worktree list --porcelain)" || fail 'could not capture fixture worktree records'
+BRANCH_LIST_BEFORE="$(git -C "$FIXTURE" branch --list)" || fail 'could not capture fixture branches'
+MAIN_COMMIT_BEFORE="$(git -C "$FIXTURE" rev-parse main)" || fail 'could not resolve fixture main commit'
 if ! /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/dry-run.out" 2>&1; then
   cat "$TEST_ROOT/dry-run.out" >&2
   fail 'dry run failed'
@@ -279,7 +284,7 @@ pass 'find errors keep unreadable worktrees and pruning continues for siblings'
 SYMLINK_REAL="$TEST_ROOT/elsewhere/a"
 mkdir -p "$(dirname "$SYMLINK_REAL")" "$WORKTREES"
 git -C "$FIXTURE" worktree add -b symlink/unsafe "$SYMLINK_REAL" main >/dev/null
-SYMLINK_ADMIN="$(git -C "$SYMLINK_REAL" rev-parse --absolute-git-dir)"
+SYMLINK_ADMIN="$(git -C "$SYMLINK_REAL" rev-parse --absolute-git-dir)" || fail 'could not resolve symlink worktree admin directory'
 printf 'gitdir: %s\n' "$SYMLINK_ADMIN" > "$SYMLINK_REAL/.git"
 printf '%s\n' "$WORKTREES/a/.git" > "$SYMLINK_ADMIN/gitdir"
 mkdir -p "$SYMLINK_REAL/packages/x/.git"
@@ -338,7 +343,7 @@ if grep -Fq "keep $WORKTREES/a: symlinked path" "$TEST_ROOT/symlink-mutant.out";
 mv "$TEST_ROOT/symlink-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
 pass 'symlink-path assertion fails when the symlink component check is removed'
 
-MERGE_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
+MERGE_BASELINE="$(git -C "$FIXTURE" rev-parse main)" || fail 'could not resolve merge fixture baseline'
 MERGE_EVIL="$WORKTREES/merge-evil"
 git -C "$FIXTURE" worktree add -b merge/evil "$MERGE_EVIL" "$MERGE_BASELINE" >/dev/null
 printf 'main-side divergence\n' > "$FIXTURE/main-side.txt"
@@ -352,7 +357,7 @@ git -C "$MERGE_EVIL" commit -m 'merge with extra evil file' >/dev/null
 grep -Fq "keep $MERGE_EVIL: commits not in base" "$TEST_ROOT/merge-evil.out" || fail 'merge commit containing extra content was not retained'
 pass 'merge commit with extra content is retained'
 
-WS_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
+WS_BASELINE="$(git -C "$FIXTURE" rev-parse main)" || fail 'could not resolve whitespace fixture baseline'
 WS_WT="$WORKTREES/whitespace-only"
 git -C "$FIXTURE" worktree add -b merge/whitespace "$WS_WT" "$WS_BASELINE" >/dev/null
 printf 'base  \n' > "$WS_WT/tracked.txt"
@@ -436,8 +441,8 @@ set -e
 grep -Fq 'ambiguous base: origin/main' "$TEST_ROOT/base-remote-ambiguous.out" || fail 'branch/remote ambiguity message was unclear'
 pass 'base resolution refuses an ambiguous branch and remote-tracking name'
 
-REPLACE_HEAD="$(git -C "$FIXTURE" rev-parse main)"
-REPLACE_PARENT="$(git -C "$FIXTURE" rev-parse main^)"
+REPLACE_HEAD="$(git -C "$FIXTURE" rev-parse main)" || fail 'could not resolve replace-ref fixture head'
+REPLACE_PARENT="$(git -C "$FIXTURE" rev-parse main^)" || fail 'could not resolve replace-ref fixture parent'
 git -C "$FIXTURE" replace "$REPLACE_HEAD" "$REPLACE_PARENT"
 set +e
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/replace-ref.out" 2>&1
@@ -513,18 +518,19 @@ pass 'imports/dist/report.csv is retained because dist is not its first segment 
 workspace_candidate() {
   local suffix="$1" relative_path="$2" worktree="$WORKTREES/workspace-$1"
   add_branch_worktree "workspace/$suffix" "$worktree"
-  mkdir -p "$(dirname "$worktree/$relative_path")"
+  candidate_parent="$(dirname "$worktree/$relative_path")" || fail "could not resolve parent for workspace candidate: $relative_path"
+  mkdir -p "$candidate_parent" || fail "could not create parent for workspace candidate: $relative_path"
   printf 'ignored fixture\n' > "$worktree/$relative_path"
   git -C "$FIXTURE" merge --no-ff "workspace/$suffix" -m "merge workspace $suffix" >/dev/null
   printf '%s\n' "$worktree"
 }
-WORKSPACE_NODE_MODULES="$(workspace_candidate apps-node-modules apps/web/node_modules/.bin/next)"
-WORKSPACE_DB_DIST="$(workspace_candidate packages-db-dist packages/db/dist/index.js)"
-WORKSPACE_WEB_NEXT="$(workspace_candidate apps-web-next apps/web/.next/cache/x)"
-WORKSPACE_SRC_DIST="$(workspace_candidate apps-src-dist apps/web/src/dist.txt)"
-WORKSPACE_DB_IMPORTS_DIST="$(workspace_candidate packages-db-imports-dist packages/db/imports/dist/x)"
-WORKSPACE_SRC_WEB_DIST="$(workspace_candidate src-web-dist src/web/dist/x)"
-WORKSPACE_IMPORTS_A_DIST="$(workspace_candidate imports-a-dist imports/a/dist/x)"
+WORKSPACE_NODE_MODULES="$(workspace_candidate apps-node-modules apps/web/node_modules/.bin/next)" || fail 'could not create node_modules workspace candidate'
+WORKSPACE_DB_DIST="$(workspace_candidate packages-db-dist packages/db/dist/index.js)" || fail 'could not create packages db dist workspace candidate'
+WORKSPACE_WEB_NEXT="$(workspace_candidate apps-web-next apps/web/.next/cache/x)" || fail 'could not create apps web next workspace candidate'
+WORKSPACE_SRC_DIST="$(workspace_candidate apps-src-dist apps/web/src/dist.txt)" || fail 'could not create apps source dist workspace candidate'
+WORKSPACE_DB_IMPORTS_DIST="$(workspace_candidate packages-db-imports-dist packages/db/imports/dist/x)" || fail 'could not create packages db imports workspace candidate'
+WORKSPACE_SRC_WEB_DIST="$(workspace_candidate src-web-dist src/web/dist/x)" || fail 'could not create src web dist workspace candidate'
+WORKSPACE_IMPORTS_A_DIST="$(workspace_candidate imports-a-dist imports/a/dist/x)" || fail 'could not create imports a dist workspace candidate'
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix workspace/ > "$TEST_ROOT/workspace-builds.out" 2>&1 || fail 'workspace build-output classification failed'
 for build_path in "$WORKSPACE_NODE_MODULES" "$WORKSPACE_DB_DIST" "$WORKSPACE_WEB_NEXT"; do
   grep -Fq "[dry-run] remove $build_path" "$TEST_ROOT/workspace-builds.out" || fail "workspace build path was not allowlisted: $build_path"
@@ -558,7 +564,7 @@ git -C "$REF_FAILURE_WT" commit -m 'ref enumeration candidate' >/dev/null
 git -C "$FIXTURE" merge --no-ff ref-enumeration/failure -m 'merge ref enumeration candidate' >/dev/null
 REF_FAILURE_BIN="$TEST_ROOT/ref-failure-bin"
 mkdir -p "$REF_FAILURE_BIN"
-REAL_GIT="$(command -v git)"
+REAL_GIT="$(command -v git)" || fail 'could not locate git for branch-enumeration shim'
 cat > "$REF_FAILURE_BIN/git" <<'GIT_FAIL_BRANCH_ENUM'
 #!/bin/sh
 case "$*" in
@@ -594,9 +600,10 @@ fi
 exec "$AYC_REAL_LSOF" "$@"
 LSOF_RACE
 chmod +x "$RACE_BIN/lsof"
-AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-count" AYC_RACE_WORKTREE="$RACE_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/' > "$TEST_ROOT/race-prune.out" 2>&1 || { cat "$TEST_ROOT/race-prune.out" >&2; fail 'race prune failed'; }
+REAL_LSOF="$(command -v lsof)" || fail 'could not locate lsof for race shim'
+AYC_REAL_LSOF="$REAL_LSOF" AYC_LSOF_COUNT="$TEST_ROOT/lsof-count" AYC_RACE_WORKTREE="$RACE_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/' > "$TEST_ROOT/race-prune.out" 2>&1 || { cat "$TEST_ROOT/race-prune.out" >&2; fail 'race prune failed'; }
 grep -Fq "keep $RACE_WT: changed during run" "$TEST_ROOT/race-prune.out" || fail 'commit made during lsof recheck was not kept as changed during run'
-RACE_HEAD="$(git -C "$RACE_WT" rev-parse HEAD)"
+RACE_HEAD="$(git -C "$RACE_WT" rev-parse HEAD)" || fail 'could not resolve racing worktree commit'
 [ "$(git -C "$FIXTURE" rev-parse refs/heads/race/cherry)" = "$RACE_HEAD" ] || fail 'race branch ref did not retain the new commit'
 [ -d "$RACE_WT" ] || fail 'race prune removed the changed worktree'
 pass 'lsof-triggered commit during pruning is kept and its moved branch ref survives'
@@ -622,7 +629,7 @@ for old, new in replacements:
     source = source.replace(old, new, 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
-AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-mutant-count" AYC_RACE_WORKTREE="$RACE_MUTANT_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/mutant' > "$TEST_ROOT/race-prune-mutant.out" 2>&1
+AYC_REAL_LSOF="$REAL_LSOF" AYC_LSOF_COUNT="$TEST_ROOT/lsof-mutant-count" AYC_RACE_WORKTREE="$RACE_MUTANT_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/mutant' > "$TEST_ROOT/race-prune-mutant.out" 2>&1
 mv "$TEST_ROOT/race-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
 [ ! -d "$RACE_MUTANT_WT" ] || fail 'race mutant did not trigger the expected worktree removal'
 grep -Fq "remove $RACE_MUTANT_WT (branch race/mutant kept: moved)" "$TEST_ROOT/race-prune-mutant.out" || fail 'CAS failure did not report that the moved branch was kept'
@@ -662,7 +669,7 @@ git -C "$DEPLOY_CHECKOUT" config user.name deploy-test
 git -C "$DEPLOY_CHECKOUT" config user.email deploy@example.test
 git -C "$DEPLOY_CHECKOUT" add scripts
 git -C "$DEPLOY_CHECKOUT" commit -m deploy-fixture >/dev/null
-DEPLOY_INVENTORY_BEFORE="$(find "$DEPLOY_CHECKOUT" -print | sort)"
+DEPLOY_INVENTORY_BEFORE="$(find "$DEPLOY_CHECKOUT" -print | sort)" || fail 'could not inventory deploy fixture before refusal test'
 set +e
 (cd "$TEST_ROOT" && env -u AYC_MAIN_DIR -u AYC_DEPLOY_DIR -u AYC_OWNER_HOME HOME="$DEPLOY_HOME" /bin/bash "$DEPLOY_CHECKOUT/scripts/wt-prune.sh") > "$TEST_ROOT/self-deploy-prune.out" 2>&1
 SELF_DEPLOY_STATUS=$?
@@ -702,9 +709,9 @@ pass 'locked worktree with a missing directory is kept and excluded from prune c
 SCOPED_STALE="$WORKTREES/scope-stale"
 add_branch_worktree scope/inside-stale "$SCOPED_STALE"
 rm -rf "$SCOPED_STALE"
-COMMON_DIR="$(git -C "$FIXTURE" rev-parse --git-common-dir)"
+COMMON_DIR="$(git -C "$FIXTURE" rev-parse --git-common-dir)" || fail 'could not resolve fixture common Git directory'
 case "$COMMON_DIR" in /*) ;; *) COMMON_DIR="$FIXTURE/$COMMON_DIR" ;; esac
-COMMON_DIR="$(cd -P "$COMMON_DIR" && /bin/pwd -P)"
+COMMON_DIR="$(cd -P "$COMMON_DIR" && /bin/pwd -P)" || fail 'could not resolve physical common Git directory'
 /usr/bin/python3 - "$COMMON_DIR/worktrees" "$SCOPED_STALE/.git" <<'PY'
 import os, sys
 root, expected = sys.argv[1:]
@@ -798,7 +805,7 @@ pass 'assume-unchanged index flag prevents clean classification'
 git -C "$FIXTURE" checkout -b r/x main >/dev/null
 SAME_BRANCH="$WORKTREES/same-branch"
 git -C "$FIXTURE" worktree add -f "$SAME_BRANCH" r/x >/dev/null 2>&1 || fail 'could not create duplicate checkout of main branch'
-MAIN_R_X_BEFORE="$(git -C "$FIXTURE" rev-parse HEAD)"
+MAIN_R_X_BEFORE="$(git -C "$FIXTURE" rev-parse HEAD)" || fail 'could not resolve main r/x commit'
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix r/ > "$TEST_ROOT/same-branch.out" 2>&1 || fail 'same-branch prune failed'
 [ -d "$SAME_BRANCH" ] || fail 'duplicate checkout of a branch in use elsewhere was removed'
 grep -Fq "keep $SAME_BRANCH: protected branch r/x" "$TEST_ROOT/same-branch.out" || fail 'duplicate checked-out branch was not named as protected'
@@ -810,7 +817,7 @@ pass 'branch checked out in another worktree is retained with its protected-bran
 git -C "$FIXTURE" checkout -b feature >/dev/null
 PROTECTED_MAIN_WT="$WORKTREES/protected-main"
 git -C "$FIXTURE" worktree add "$PROTECTED_MAIN_WT" main >/dev/null 2>&1 || fail 'could not check out main while main checkout uses feature'
-MAIN_BRANCH_BEFORE="$(git -C "$FIXTURE" rev-parse refs/heads/main)"
+MAIN_BRANCH_BEFORE="$(git -C "$FIXTURE" rev-parse refs/heads/main)" || fail 'could not resolve protected main branch commit'
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --base HEAD --branch-prefix main > "$TEST_ROOT/protected-main.out" 2>&1 || fail 'protected main branch prune failed'
 grep -Fq "keep $PROTECTED_MAIN_WT: protected branch main" "$TEST_ROOT/protected-main.out" || fail 'main branch worktree was not kept with --base HEAD'
 [ -d "$PROTECTED_MAIN_WT" ] && [ "$(git -C "$FIXTURE" rev-parse refs/heads/main)" = "$MAIN_BRANCH_BEFORE" ] || fail 'main branch worktree or ref was removed'
@@ -838,7 +845,7 @@ pass 'worktree with a gitlink submodule is retained as a nested repository'
 
 MODULES_WT="$WORKTREES/modules-directory"
 git -C "$FIXTURE" worktree add -b submodule/modules-directory "$MODULES_WT" "$FIXTURE_BASE" >/dev/null
-MODULES_GIT_DIR="$(git -C "$MODULES_WT" rev-parse --absolute-git-dir)"
+MODULES_GIT_DIR="$(git -C "$MODULES_WT" rev-parse --absolute-git-dir)" || fail 'could not resolve modules fixture git directory'
 mkdir -p "$MODULES_GIT_DIR/modules"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/modules-directory > "$TEST_ROOT/modules-directory.out" 2>&1 || fail 'modules-directory dry run failed'
 grep -Fq "keep $MODULES_WT: submodules" "$TEST_ROOT/modules-directory.out" || fail '$git_dir/modules directory did not retain the worktree'
@@ -870,10 +877,10 @@ git -C "$NO_COMMIT_REPO" add base.txt
 git -C "$NO_COMMIT_REPO" commit -m base >/dev/null
 git -C "$NO_COMMIT_REPO" worktree add --orphan -b no-commit/unborn "$NO_COMMIT_WT/unborn" >/dev/null
 git -C "$NO_COMMIT_REPO" worktree add -b no-commit/dangling "$NO_COMMIT_WT/dangling" main >/dev/null
-DANGLING_ADMIN="$(git -C "$NO_COMMIT_WT/dangling" rev-parse --absolute-git-dir)"
+DANGLING_ADMIN="$(git -C "$NO_COMMIT_WT/dangling" rev-parse --absolute-git-dir)" || fail 'could not resolve dangling worktree admin directory'
 printf 'ref: refs/heads/gone\n' > "$DANGLING_ADMIN/HEAD"
 git -C "$NO_COMMIT_REPO" worktree add -b no-commit/missing-object "$NO_COMMIT_WT/missing-object" main >/dev/null
-MISSING_ADMIN="$(git -C "$NO_COMMIT_WT/missing-object" rev-parse --absolute-git-dir)"
+MISSING_ADMIN="$(git -C "$NO_COMMIT_WT/missing-object" rev-parse --absolute-git-dir)" || fail 'could not resolve missing-object worktree admin directory'
 printf 'ffffffffffffffffffffffffffffffffffffffff\n' > "$MISSING_ADMIN/HEAD"
 git -C "$NO_COMMIT_REPO" worktree add -b no-commit/merged "$NO_COMMIT_WT/merged" main >/dev/null
 printf 'merged sibling\n' > "$NO_COMMIT_WT/merged/merged.txt"
@@ -899,7 +906,7 @@ git -C "$MISSING_REPO" config user.email 'missing-object@example.test'
 printf 'base object\n' > "$MISSING_REPO/base.txt"
 git -C "$MISSING_REPO" add base.txt
 git -C "$MISSING_REPO" commit -m base >/dev/null
-MISSING_BASE_OID="$(git -C "$MISSING_REPO" rev-parse main)"
+MISSING_BASE_OID="$(git -C "$MISSING_REPO" rev-parse main)" || fail 'could not resolve missing-object fixture base'
 MISSING_OBJECT_PATH="$MISSING_REPO/.git/objects/${MISSING_BASE_OID:0:2}/${MISSING_BASE_OID:2}"
 [ -f "$MISSING_OBJECT_PATH" ] || fail 'missing-object test requires a loose base commit object'
 git -C "$MISSING_REPO" worktree add -b missing/object "$MISSING_WT" main >/dev/null
@@ -915,7 +922,7 @@ fi
 exec "$AYC_REAL_LSOF" "$@"
 LSOF_MISSING
 chmod +x "$MISSING_BIN/lsof"
-AYC_MAIN_DIR="$MISSING_REPO" AYC_MISSING_OBJECT_PATH="$MISSING_OBJECT_PATH" AYC_MISSING_OBJECT_MARKER="$TEST_ROOT/missing-object-deleted" AYC_REAL_LSOF="$(command -v lsof)" PATH="$MISSING_BIN:$PATH" /bin/bash "$MISSING_REPO/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/missing-object.out" 2>&1 || fail 'missing base object caused wt-prune to abort'
+AYC_MAIN_DIR="$MISSING_REPO" AYC_MISSING_OBJECT_PATH="$MISSING_OBJECT_PATH" AYC_MISSING_OBJECT_MARKER="$TEST_ROOT/missing-object-deleted" AYC_REAL_LSOF="$REAL_LSOF" PATH="$MISSING_BIN:$PATH" /bin/bash "$MISSING_REPO/scripts/wt-prune.sh" --dry-run > "$TEST_ROOT/missing-object.out" 2>&1 || fail 'missing base object caused wt-prune to abort'
 grep -Fq "keep $MISSING_WT: commits not in base" "$TEST_ROOT/missing-object.out" || fail 'missing comparison object was not retained'
 grep -Fq 'Summary:' "$TEST_ROOT/missing-object.out" || fail 'missing comparison object prevented summary output'
 pass 'missing comparison object is kept without aborting the prune run'
@@ -925,10 +932,10 @@ git -C "$FIXTURE" switch feature >/dev/null
 MAIN_CASE_WT="$WORKTREES/case-Main"
 FEATURE_CASE_WT="$WORKTREES/case-Feature"
 git -C "$FIXTURE" worktree add "$MAIN_CASE_WT" main >/dev/null
-MAIN_CASE_ADMIN="$(git -C "$MAIN_CASE_WT" rev-parse --absolute-git-dir)"
+MAIN_CASE_ADMIN="$(git -C "$MAIN_CASE_WT" rev-parse --absolute-git-dir)" || fail 'could not resolve case-main worktree admin directory'
 printf 'ref: refs/heads/Main\n' > "$MAIN_CASE_ADMIN/HEAD"
 git -C "$FIXTURE" worktree add --force "$FEATURE_CASE_WT" feature >/dev/null
-FEATURE_CASE_ADMIN="$(git -C "$FEATURE_CASE_WT" rev-parse --absolute-git-dir)"
+FEATURE_CASE_ADMIN="$(git -C "$FEATURE_CASE_WT" rev-parse --absolute-git-dir)" || fail 'could not resolve case-feature worktree admin directory'
 printf 'ref: refs/heads/Feature\n' > "$FEATURE_CASE_ADMIN/HEAD"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" > "$TEST_ROOT/case-branches.out" 2>&1 || fail 'case-insensitive protected branch prune failed'
 grep -Fq "keep $MAIN_CASE_WT: protected branch Main" "$TEST_ROOT/case-branches.out" || fail 'case variant of main was not protected'
