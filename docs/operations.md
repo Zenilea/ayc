@@ -75,10 +75,11 @@ segment or basename, plus basenames ending in `.tsbuildinfo` or exactly
 is `apps` or `packages` and the third path segment is exactly one of those
 build names. For example, `apps/web/node_modules/.bin/next`,
 `packages/db/dist/index.js`, and `apps/web/.next/cache/x` are build output;
-`apps/web/src/dist.txt` and `packages/db/imports/dist/x` are not. The first
-segment or basename rule still applies, so `imports/dist/report.csv` is not
-build output. Every other ignored or untracked path keeps the worktree and names the first one in
-its reason. Worktrees with skip-worktree or assume-unchanged
+`apps/web/src/dist.txt` and `packages/db/imports/dist/x` are not. Paths outside
+`apps/` and `packages/` use only the first-segment or basename rule, so
+`imports/dist/report.csv` is not build output. Any untracked path that is not
+ignored keeps the worktree. Every other ignored path keeps the worktree and
+names the first one in its reason. Worktrees with skip-worktree or assume-unchanged
 files, sparse checkout, or submodules are always kept.
 Any case-insensitive `.git` entry at least two levels below a worktree root
 keeps it as `nested repository: <path>`, including repositories under

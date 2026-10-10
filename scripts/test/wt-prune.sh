@@ -523,13 +523,54 @@ WORKSPACE_DB_DIST="$(workspace_candidate packages-db-dist packages/db/dist/index
 WORKSPACE_WEB_NEXT="$(workspace_candidate apps-web-next apps/web/.next/cache/x)"
 WORKSPACE_SRC_DIST="$(workspace_candidate apps-src-dist apps/web/src/dist.txt)"
 WORKSPACE_DB_IMPORTS_DIST="$(workspace_candidate packages-db-imports-dist packages/db/imports/dist/x)"
+WORKSPACE_SRC_WEB_DIST="$(workspace_candidate src-web-dist src/web/dist/x)"
+WORKSPACE_IMPORTS_A_DIST="$(workspace_candidate imports-a-dist imports/a/dist/x)"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix workspace/ > "$TEST_ROOT/workspace-builds.out" 2>&1 || fail 'workspace build-output classification failed'
 for build_path in "$WORKSPACE_NODE_MODULES" "$WORKSPACE_DB_DIST" "$WORKSPACE_WEB_NEXT"; do
   grep -Fq "[dry-run] remove $build_path" "$TEST_ROOT/workspace-builds.out" || fail "workspace build path was not allowlisted: $build_path"
 done
 grep -Fq "[dry-run] keep $WORKSPACE_SRC_DIST: ignored files: apps/web/src/dist.txt" "$TEST_ROOT/workspace-builds.out" || fail 'apps/web/src/dist.txt was incorrectly allowlisted'
 grep -Fq "[dry-run] keep $WORKSPACE_DB_IMPORTS_DIST: ignored files: packages/db/imports/dist/x" "$TEST_ROOT/workspace-builds.out" || fail 'packages/db/imports/dist/x was incorrectly allowlisted'
+grep -Fq "[dry-run] keep $WORKSPACE_SRC_WEB_DIST: ignored files: src/web/dist/x" "$TEST_ROOT/workspace-builds.out" || fail 'src/web/dist/x was incorrectly allowlisted outside apps/ and packages/'
+grep -Fq "[dry-run] keep $WORKSPACE_IMPORTS_A_DIST: ignored files: imports/a/dist/x" "$TEST_ROOT/workspace-builds.out" || fail 'imports/a/dist/x was incorrectly allowlisted outside apps/ and packages/'
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/workspace-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+old = 'return len(parts) >= 3 and parts[0] in {b"apps", b"packages"} and parts[2] in build_names'
+assert old in source, "workspace-index mutant search did not match"
+source = source.replace(old, 'return len(parts) >= 3 and parts[2] in build_names', 1)
+assert source != open(path, encoding="utf-8").read(), "workspace-index mutant made no change"
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix workspace/ > "$TEST_ROOT/workspace-builds-mutant.out" 2>&1 || fail 'workspace-index mutant run failed'
+mv "$TEST_ROOT/workspace-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+grep -Fq "[dry-run] remove $WORKSPACE_SRC_WEB_DIST" "$TEST_ROOT/workspace-builds-mutant.out" || fail 'workspace-index mutant did not misclassify src/web/dist/x'
+grep -Fq "[dry-run] remove $WORKSPACE_IMPORTS_A_DIST" "$TEST_ROOT/workspace-builds-mutant.out" || fail 'workspace-index mutant did not misclassify imports/a/dist/x'
 pass 'workspace package build outputs are allowlisted only at the third segment'
+
+REF_FAILURE_WT="$WORKTREES/ref-enumeration-failure"
+add_branch_worktree ref-enumeration/failure "$REF_FAILURE_WT"
+printf 'merged ref failure candidate\n' > "$REF_FAILURE_WT/ref-failure.txt"
+git -C "$REF_FAILURE_WT" add ref-failure.txt
+git -C "$REF_FAILURE_WT" commit -m 'ref enumeration candidate' >/dev/null
+git -C "$FIXTURE" merge --no-ff ref-enumeration/failure -m 'merge ref enumeration candidate' >/dev/null
+REF_FAILURE_BIN="$TEST_ROOT/ref-failure-bin"
+mkdir -p "$REF_FAILURE_BIN"
+REAL_GIT="$(command -v git)"
+cat > "$REF_FAILURE_BIN/git" <<'GIT_FAIL_BRANCH_ENUM'
+#!/bin/sh
+case "$*" in
+  *"for-each-ref --format=%(refname) refs/heads"*) exit 23 ;;
+esac
+exec "$AYC_REAL_GIT" "$@"
+GIT_FAIL_BRANCH_ENUM
+chmod +x "$REF_FAILURE_BIN/git"
+AYC_REAL_GIT="$REAL_GIT" PATH="$REF_FAILURE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix ref-enumeration/ > "$TEST_ROOT/ref-enumeration-failure.out" 2>&1 || fail 'branch enumeration failure run failed'
+grep -Fq "keep $REF_FAILURE_WT: could not list branches" "$TEST_ROOT/ref-enumeration-failure.out" || fail 'for-each-ref failure was not reported as could not list branches'
+[ -d "$REF_FAILURE_WT" ] || fail 'branch enumeration failure removed its worktree'
+pass 'branch enumeration failures keep the worktree with a distinct reason'
 
 RACE_WT="$WORKTREES/race-cherry"
 add_branch_worktree race/cherry "$RACE_WT"

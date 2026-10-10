@@ -42,9 +42,11 @@ Put new round handoffs, reviews and worker prompts here, named
   first path segment is `apps` or `packages` and the third path segment is
   exactly one of those build names. Thus `apps/web/node_modules/.bin/next`,
   `packages/db/dist/index.js`, and `apps/web/.next/cache/x` are build output;
-  `apps/web/src/dist.txt`, `packages/db/imports/dist/x`, and
-  `imports/dist/report.csv` are not. Every other ignored or untracked path
-  keeps the worktree and names the first one. Worktrees with
+  `apps/web/src/dist.txt` and `packages/db/imports/dist/x` are not. Paths
+  outside `apps/` and `packages/` use
+  only the first-segment or basename rule, so `imports/dist/report.csv` is not
+  build output. Any untracked path that is not ignored keeps the worktree.
+  Every other ignored path keeps the worktree and names the first one. Worktrees with
   skip-worktree or assume-unchanged files, sparse checkout, or submodules are
   always kept. If a round worktree directory is gone, close removes only its
   Git worktree registration and leaves its branch; it never changes other

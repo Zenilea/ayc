@@ -210,7 +210,11 @@ is_protected_ref_casefold() {
   [ -n "$candidate" ] || return 1
   candidate_folded="$(fold_ref_name "$candidate")"
   refs_file="$TMP_ROOT/protected-refs"
-  if ! : > "$refs_file" || ! git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads > "$refs_file"; then return 0; fi
+  BRANCH_ENUMERATION_FAILED=0
+  if ! : > "$refs_file" || ! git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads > "$refs_file"; then
+    BRANCH_ENUMERATION_FAILED=1
+    return 0
+  fi
   while IFS= read -r ref; do
     case "$ref" in refs/heads/*) ;; *) continue ;; esac
     ref_name="${ref#refs/heads/}"
@@ -425,8 +429,8 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   else
-    FIND_STATUS=$?
-    if [ "$FIND_STATUS" -eq 2 ]; then
+    SCAN_STATUS=$?
+    if [ "$SCAN_STATUS" -eq 2 ]; then
       printf '%skeep %s: unreadable directory\n' "$prefix" "$path"
       KEPT=$((KEPT + 1))
       continue
@@ -485,14 +489,14 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     continue
   fi
   if inspect_ignored_paths "$path" "$physical_path"; then :; else
-    FIND_STATUS=$?
-    if [ "$FIND_STATUS" -eq 2 ]; then
+    SCAN_STATUS=$?
+    if [ "$SCAN_STATUS" -eq 2 ]; then
       printf '%skeep %s: unreadable directory\n' "$prefix" "$path"
       KEPT=$((KEPT + 1))
       continue
     fi
   fi
-  OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
+  BUILD_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
   cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
   cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
   if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
@@ -525,7 +529,7 @@ PY
     continue
   fi
   if [ "$DRY_RUN" -eq 1 ]; then
-    if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$OTHER_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$OTHER_IGNORED_COUNT"; fi
+    if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$BUILD_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$BUILD_IGNORED_COUNT"; fi
     REMOVED=$((REMOVED + 1))
     continue
   fi
@@ -541,8 +545,8 @@ PY
     continue
   fi
   if inspect_ignored_paths "$path" "$physical_path"; then :; else
-    FIND_STATUS=$?
-    if [ "$FIND_STATUS" -eq 2 ]; then
+    SCAN_STATUS=$?
+    if [ "$SCAN_STATUS" -eq 2 ]; then
       printf 'keep %s: unreadable directory\n' "$path"
       KEPT=$((KEPT + 1))
       continue
@@ -566,7 +570,7 @@ PY
       continue
     fi
   fi
-  if [ "$FINAL_IGNORED_COUNT" -ne "$OTHER_IGNORED_COUNT" ] ||
+  if [ "$FINAL_IGNORED_COUNT" -ne "$BUILD_IGNORED_COUNT" ] ||
     ! cmp -s "$TMP_ROOT/initial-ignored-status" "$TMP_ROOT/ignored-status" ||
     ! cmp -s "$TMP_ROOT/initial-env-paths" "$TMP_ROOT/env-paths"; then
     printf 'keep %s: changed during run\n' "$path"
@@ -597,7 +601,11 @@ PY
     continue
   fi
   if is_protected_ref_casefold "$branch" "$i"; then
-    printf 'keep %s: protected branch %s\n' "$path" "$branch"
+    if [ "$BRANCH_ENUMERATION_FAILED" -eq 1 ]; then
+      printf 'keep %s: could not list branches\n' "$path"
+    else
+      printf 'keep %s: protected branch %s\n' "$path" "$branch"
+    fi
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -613,7 +621,7 @@ PY
       continue
     fi
   fi
-  if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$OTHER_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$OTHER_IGNORED_COUNT"; fi
+  if [ -n "$branch" ]; then printf '%sremove %s (branch %s, %s ignored paths)\n' "$prefix" "$path" "$branch" "$BUILD_IGNORED_COUNT"; else printf '%sremove %s (detached, %s ignored paths)\n' "$prefix" "$path" "$BUILD_IGNORED_COUNT"; fi
   REMOVED=$((REMOVED + 1))
 done
 
