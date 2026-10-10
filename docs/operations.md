@@ -220,11 +220,11 @@ reviewing a future upgrade.
 ## Checks and backup
 
 ```sh
-pnpm exec ayc doctor
+pnpm ayc doctor
 bash scripts/smoke.sh
 bash scripts/smoke.sh 'https://<magicdns>:8443'
-pnpm exec ayc backup
-pnpm exec ayc backup --dir ~/ayc-backups
+pnpm ayc backup
+pnpm ayc backup --dir ~/ayc-backups
 ```
 
 After deploying, run the first backup by hand from the production checkout with
@@ -244,8 +244,8 @@ directory, and the newest seven are retained.
 Restore only while `ai.ayc.web` is stopped. The CLI also checks the local health endpoint and open files under the target `pg/`, including when `--force` is supplied. Choose the newest archive in a directory or one archive file:
 
 ```sh
-pnpm exec ayc restore --from ~/ayc-backups --into ~/.local/share/ayc
-pnpm exec ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz --into ~/.local/share/ayc --force
+pnpm ayc restore --from ~/ayc-backups --into ~/.local/share/ayc
+pnpm ayc restore --file ~/ayc-backups/ayc-2026-10-05T01-02-03.004Z.tar.gz --into ~/.local/share/ayc --force
 ```
 
 `--force` is required to replace non-empty database data. The restore target must be a dedicated absolute data directory, not `/` or your home directory.

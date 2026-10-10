@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.8.1",
   "scripts": {
     "lint": "pnpm -r --workspace-concurrency=1 lint",
+    "ayc": "node bin/ayc.mjs",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "typecheck": "pnpm --filter @ayc/db build && pnpm --filter @ayc/tutor-bridge build && pnpm -r --workspace-concurrency=1 typecheck",
