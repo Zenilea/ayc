@@ -21,10 +21,21 @@ git -C "$FIXTURE" init -b main >/dev/null
 git -C "$FIXTURE" config user.name 'WT Prune Test'
 git -C "$FIXTURE" config user.email 'wt-prune@example.test'
 git -C "$FIXTURE" config status.showUntrackedFiles no
-printf 'node_modules/\n.next/\n.env*\nimports/\n*.log\n' > "$FIXTURE/.gitignore"
+printf 'node_modules/\n.next/\n.env*\nimports/\n*.log\nsecret.db\n' > "$FIXTURE/.gitignore"
 printf 'base\n' > "$FIXTURE/tracked.txt"
 git -C "$FIXTURE" add .gitignore tracked.txt
 git -C "$FIXTURE" commit -m 'initial main' >/dev/null
+
+RELATIVE_SUPPORT=0
+RELATIVE_PROBE="$TEST_ROOT/relative-probe-repo"
+mkdir -p "$RELATIVE_PROBE"
+git -C "$RELATIVE_PROBE" init -b main >/dev/null
+git -C "$RELATIVE_PROBE" config user.name 'Relative Path Probe'
+git -C "$RELATIVE_PROBE" config user.email 'relative-path@example.test'
+printf 'probe\n' > "$RELATIVE_PROBE/probe.txt"
+git -C "$RELATIVE_PROBE" add probe.txt
+git -C "$RELATIVE_PROBE" commit -m probe >/dev/null
+if git -C "$RELATIVE_PROBE" worktree add --relative-paths -b probe "$TEST_ROOT/relative-probe-wt" main >/dev/null 2>&1; then RELATIVE_SUPPORT=1; fi
 
 WORKTREES="$TEST_ROOT/WT-UPPER"
 mkdir -p "$WORKTREES"
@@ -63,9 +74,9 @@ printf 'untracked\n' > "$UNTRACKED/untracked.txt"
 
 IGNORED="$WORKTREES/ignored"
 add_branch_worktree ignored-branch "$IGNORED"
-mkdir -p "$IGNORED/node_modules" "$IGNORED/apps/web/.next"
+mkdir -p "$IGNORED/node_modules" "$IGNORED/.next"
 printf 'ignored\n' > "$IGNORED/node_modules/x"
-printf 'build output\n' > "$IGNORED/apps/web/.next/y"
+printf 'build output\n' > "$IGNORED/.next/y"
 
 DETACHED="$WORKTREES/detached"
 git -C "$FIXTURE" worktree add --detach "$DETACHED" main >/dev/null
@@ -137,7 +148,7 @@ fi
 [ "$(git -C "$FIXTURE" rev-parse main)" = "$MAIN_COMMIT_BEFORE" ] || fail 'dry run changed main'
 grep -Fq '[dry-run] remove '"$MERGED"' (branch merged-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'dry run did not identify the merged branch worktree'; }
 grep -Fq '[dry-run] remove '"$CHERRY"' (branch cherry-branch, 0 ignored paths)' "$TEST_ROOT/dry-run.out" || fail 'dry run did not identify the cherry-picked branch worktree'
-grep -Fq '[dry-run] keep '"$AHEAD"': 1 commits not in main' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the unmerged commit'
+grep -Fq '[dry-run] keep '"$AHEAD"': commits not in base' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the unmerged commit'
 grep -Fq '[dry-run] keep '"$TRACKED"': uncommitted changes' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep the tracked modification'
 grep -Fq '[dry-run] keep '"$UNTRACKED"': uncommitted changes: untracked.txt' "$TEST_ROOT/dry-run.out" || fail 'dry run did not keep and name the untracked file despite status.showUntrackedFiles=no'
 grep -Fq '[dry-run] remove '"$IGNORED"' (branch ignored-branch, 2 ignored paths)' "$TEST_ROOT/dry-run.out" || { cat "$TEST_ROOT/dry-run.out" >&2; fail 'build-output ignored paths were not counted correctly'; }
@@ -164,7 +175,9 @@ cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
 import sys
 path = sys.argv[1]
 with open(path, encoding="utf-8") as stream: source = stream.read()
-source = source.replace('(cd -P "$1" >/dev/null 2>&1 && /bin/pwd -P)', 'printf "%s\\n" "$1"', 1)
+old = '(cd -P "$1" >/dev/null 2>&1 && /bin/pwd -P)'
+assert old in source, "canonical_dir mutant search did not match"
+source = source.replace(old, 'printf "%s\\n" "$1"', 1)
 with open(path, "w", encoding="utf-8") as stream: stream.write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --under "$CASE_WORKTREES" --branch-prefix 'in-use-' > "$TEST_ROOT/case-broken.out" 2>&1 || fail 'broken canonicalization fixture failed before assertion'
@@ -177,9 +190,14 @@ cp "$FIXTURE/scripts/lib.sh" "$TEST_ROOT/lib.good.sh"
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-source = source.replace('target="$(canonical_dir "$target" 2>/dev/null)" || return 0', 'target="$target"', 1)
-source = source.replace('cwd_real="$(canonical_dir "$cwd_path")" || return 0', 'cwd_real="$cwd_path"', 1)
-source = source.replace('case "$cwd_real/" in "$target/"*) return 0 ;; esac', 'case "$cwd_path/" in "$target/"*) return 0 ;; esac', 1)
+replacements = [
+    ('target="$(canonical_dir "$target" 2>/dev/null)" || return 0', 'target="$target"'),
+    ('cwd_real="$(canonical_dir "$cwd_path")" || return 0', 'cwd_real="$cwd_path"'),
+    ('case "$cwd_real/" in "$target/"*) return 0 ;; esac', 'case "$cwd_path/" in "$target/"*) return 0 ;; esac'),
+]
+for old, new in replacements:
+    assert old in source, "cwd_in_use mutant search did not match: " + old
+    source = source.replace(old, new, 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-raw-cwd-mutant.out" 2>&1 || fail 'raw cwd mutant failed before assertion'
@@ -193,7 +211,9 @@ cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/prune.good.sh"
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-source = source.replace('if cwd_in_use "$path"; then', '''if lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$path"; then''')
+old = 'if cwd_in_use "$path"; then'
+assert old in source, "wt-prune exact-case mutant search did not match"
+source = source.replace(old, '''if lsof -d cwd -Fn 2>/dev/null | grep -Fqx "n$path"; then''', 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'in-use-' > "$TEST_ROOT/case-prune-mutant.out" 2>&1 || fail 'exact-case wt-prune mutant failed before assertion'
@@ -229,6 +249,71 @@ grep -Fq 'Summary: removed 5, kept 9, stale 1' "$TEST_ROOT/real-run.out" || fail
 pass 'real run removes merged, cherry-picked, build-output-only ignored, detached, and spaced worktrees'
 pass 'real run preserves unmerged, modified, untracked, ignored-user-data, nested-env, locked, in-use, and current worktrees and prunes stale metadata'
 pass 'main worktree and main branch remain untouched'
+pass 'ancestor branches and cherry-picked identical patches are pruned'
+
+MERGE_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
+MERGE_EVIL="$WORKTREES/merge-evil"
+git -C "$FIXTURE" worktree add -b merge/evil "$MERGE_EVIL" "$MERGE_BASELINE" >/dev/null
+printf 'main-side divergence\n' > "$FIXTURE/main-side.txt"
+git -C "$FIXTURE" add main-side.txt
+git -C "$FIXTURE" commit -m 'advance main for merge fixture' >/dev/null
+git -C "$MERGE_EVIL" merge --no-ff --no-commit main >/dev/null
+printf 'not covered by the merge base\n' > "$MERGE_EVIL/evil.txt"
+git -C "$MERGE_EVIL" add evil.txt
+git -C "$MERGE_EVIL" commit -m 'merge with extra evil file' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix merge/evil > "$TEST_ROOT/merge-evil.out" 2>&1 || fail 'merge-commit dry run failed'
+grep -Fq "keep $MERGE_EVIL: commits not in base" "$TEST_ROOT/merge-evil.out" || fail 'merge commit containing extra content was not retained'
+pass 'merge commit with extra content is retained'
+
+WS_BASELINE="$(git -C "$FIXTURE" rev-parse main)"
+WS_WT="$WORKTREES/whitespace-only"
+git -C "$FIXTURE" worktree add -b merge/whitespace "$WS_WT" "$WS_BASELINE" >/dev/null
+printf 'base  \n' > "$WS_WT/tracked.txt"
+git -C "$WS_WT" add tracked.txt
+git -C "$WS_WT" commit -m 'two trailing spaces' >/dev/null
+printf 'base \n' > "$FIXTURE/tracked.txt"
+git -C "$FIXTURE" add tracked.txt
+git -C "$FIXTURE" commit -m 'one trailing space' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix merge/whitespace > "$TEST_ROOT/merge-whitespace.out" 2>&1 || fail 'whitespace patch dry run failed'
+grep -Fq "keep $WS_WT: commits not in base" "$TEST_ROOT/merge-whitespace.out" || fail 'whitespace-only patch difference was not retained'
+pass 'verbatim patch-id distinguishes whitespace-only patch differences'
+
+cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/merge-prune.good.sh"
+/usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
+import re, sys
+path = sys.argv[1]
+source = open(path, encoding="utf-8").read()
+pattern = r'commits_merged_into_base\(\) \{.*?\n\}'
+replacement = '''commits_merged_into_base() {
+  local result
+  result="$(git -C "$1" cherry "$BASE" "$2")" || return 2
+  if printf '%s\\n' "$result" | grep -q '^+'; then return 1; fi
+  return 0
+}'''
+source, count = re.subn(pattern, lambda match: replacement, source, count=1, flags=re.S)
+assert count == 1, "old-cherry mutant function search did not match"
+open(path, "w", encoding="utf-8").write(source)
+PY
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix merge/evil > "$TEST_ROOT/merge-cherry-mutant.out" 2>&1 || fail 'old-cherry mutant run failed'
+mv "$TEST_ROOT/merge-prune.good.sh" "$FIXTURE/scripts/wt-prune.sh"
+grep -Fq "[dry-run] remove $MERGE_EVIL" "$TEST_ROOT/merge-cherry-mutant.out" || fail 'merge-commit test did not detect the old cherry-only rule'
+pass 'merge-commit test fails when the rule is replaced with git cherry'
+
+SECRET_DB="$WORKTREES/env-secret"
+add_branch_worktree env/secret "$SECRET_DB"
+printf 'private database\n' > "$SECRET_DB/secret.db"
+GIT_DIR="$FIXTURE/.git" GIT_WORK_TREE="$FIXTURE" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix env/secret > "$TEST_ROOT/git-env-secret.out" 2>&1 || fail 'wt-prune failed with inherited GIT_DIR and GIT_WORK_TREE'
+grep -Fq "keep $SECRET_DB: ignored files: secret.db" "$TEST_ROOT/git-env-secret.out" || fail 'git environment variables hid the ignored secret from wt-prune'
+pass 'wt-prune clears inherited Git repository variables and retains ignored secret.db'
+
+IMPORTS_DIST="$WORKTREES/imports-dist"
+add_branch_worktree imports/dist-test "$IMPORTS_DIST"
+mkdir -p "$IMPORTS_DIST/imports/dist"
+printf 'user file\n' > "$IMPORTS_DIST/imports/dist/report.csv"
+git -C "$FIXTURE" merge --no-ff imports/dist-test -m 'merge imports dist fixture' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix imports/dist-test > "$TEST_ROOT/imports-dist.out" 2>&1 || fail 'imports/dist dry run failed'
+grep -Fq "keep $IMPORTS_DIST: ignored files: imports/dist/report.csv" "$TEST_ROOT/imports-dist.out" || fail 'nested dist path was incorrectly classified as build output'
+pass 'imports/dist/report.csv is retained because dist is not its first segment or basename'
 
 RACE_WT="$WORKTREES/race-cherry"
 add_branch_worktree race/cherry "$RACE_WT"
@@ -270,9 +355,14 @@ cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/race-prune.good.sh"
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-source = source.replace('CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"', 'CURRENT_HEAD="$RECORDED_HEAD"', 1)
-source = source.replace('CURRENT_STATUS="$(git -C "$path" status --porcelain)" || die "could not recheck worktree status: $path"', 'CURRENT_STATUS=""', 1)
-source = source.replace('CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"', 'CURRENT_CHERRY=""', 1)
+replacements = [
+    ('CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"', 'CURRENT_HEAD="$RECORDED_HEAD"'),
+    ('CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"', 'CURRENT_STATUS=""'),
+    ('if commits_merged_into_base "$path" "$CURRENT_HEAD"; then', 'if true; then'),
+]
+for old, new in replacements:
+    assert old in source, "race-check mutant search did not match: " + old
+    source = source.replace(old, new, 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
 AYC_REAL_LSOF="$(command -v lsof)" AYC_LSOF_COUNT="$TEST_ROOT/lsof-mutant-count" AYC_RACE_WORKTREE="$RACE_MUTANT_WT" PATH="$RACE_BIN:$PATH" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --branch-prefix 'race/mutant' > "$TEST_ROOT/race-prune-mutant.out" 2>&1
@@ -293,7 +383,9 @@ cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/deploy-prune.good.sh"
 import sys
 path = sys.argv[1]
 source = open(path, encoding="utf-8").read()
-source = source.replace('  if [ "$IN_DEPLOY" -eq 1 ]; then\n    printf \'%skeep %s: inside deploy directory\\n\' "$prefix" "$path"\n    KEPT=$((KEPT + 1))\n    continue\n  fi\n', '', 1)
+old = '  if [ "$IN_DEPLOY" -eq 1 ]; then\n    printf \'%skeep %s: inside deploy directory\\n\' "$prefix" "$path"\n    KEPT=$((KEPT + 1))\n    continue\n  fi\n'
+assert old in source, "deploy mutant search did not match"
+source = source.replace(old, '', 1)
 open(path, "w", encoding="utf-8").write(source)
 PY
 AYC_DEPLOY_DIR="$DEPLOY_ROOT" /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix 'deploy/' > "$TEST_ROOT/deploy-prune-mutant.out" 2>&1 || fail 'deploy-protection mutant dry run failed'
@@ -379,7 +471,7 @@ if git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $SCOPED_STA
 git -C "$FIXTURE" worktree list --porcelain | grep -Fqx "worktree $OUTSIDE_STALE" || fail 'scoped prune removed an out-of-scope stale registration'
 pass 'scoped prune removes only the in-scope stale admin record'
 
-if git worktree add -h 2>&1 | grep -q -- '--relative-paths'; then
+if [ "$RELATIVE_SUPPORT" -eq 1 ]; then
   RELATIVE_STALE="$WORKTREES/relative-stale"
   git -C "$FIXTURE" worktree add --relative-paths -b scope/relative-stale "$RELATIVE_STALE" main >/dev/null 2>&1 || fail 'git advertises --relative-paths but cannot create the worktree'
   rm -rf "$RELATIVE_STALE"
@@ -412,7 +504,9 @@ cp "$FIXTURE/scripts/wt-prune.sh" "$TEST_ROOT/untracked-flag.good.sh"
 /usr/bin/python3 - "$FIXTURE/scripts/wt-prune.sh" <<'PY'
 import sys
 path = sys.argv[1]
-source = open(path, encoding="utf-8").read().replace(" --untracked-files=all", "")
+source = open(path, encoding="utf-8").read()
+assert " --untracked-files=all" in source, "untracked-status mutant search did not match"
+source = source.replace(" --untracked-files=all", "")
 open(path, "w", encoding="utf-8").write(source)
 PY
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix notes/mutant > "$TEST_ROOT/untracked-flag-mutant.out" 2>&1 || fail 'untracked flag mutant run failed'
@@ -430,7 +524,19 @@ git -C "$SKIP" update-index --skip-worktree tracked.txt
 printf 'edited beneath skip-worktree\n' > "$SKIP/tracked.txt"
 /bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix index/skip > "$TEST_ROOT/skip-worktree.out" 2>&1 || fail 'skip-worktree dry run failed'
 grep -Fq "keep $SKIP: skip-worktree or assume-unchanged files" "$TEST_ROOT/skip-worktree.out" || fail 'skip-worktree file was not retained'
-pass 'skip-worktree and assume-unchanged index flags prevent clean classification'
+pass 'skip-worktree index flag prevents clean classification'
+
+ASSUME="$WORKTREES/assume-unchanged"
+add_branch_worktree index/assume "$ASSUME"
+printf 'assume baseline\n' > "$ASSUME/assume-base.txt"
+git -C "$ASSUME" add assume-base.txt
+git -C "$ASSUME" commit -m 'assume baseline' >/dev/null
+git -C "$FIXTURE" merge --no-ff index/assume -m 'merge assume baseline' >/dev/null
+git -C "$ASSUME" update-index --assume-unchanged tracked.txt
+printf 'edited beneath assume-unchanged\n' > "$ASSUME/tracked.txt"
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix index/assume > "$TEST_ROOT/assume-unchanged.out" 2>&1 || fail 'assume-unchanged dry run failed'
+grep -Fq "keep $ASSUME: skip-worktree or assume-unchanged files" "$TEST_ROOT/assume-unchanged.out" || fail 'assume-unchanged file was not retained'
+pass 'assume-unchanged index flag prevents clean classification'
 
 git -C "$FIXTURE" checkout -b r/x main >/dev/null
 SAME_BRANCH="$WORKTREES/same-branch"
@@ -442,3 +548,21 @@ MAIN_R_X_BEFORE="$(git -C "$FIXTURE" rev-parse HEAD)"
 git -C "$FIXTURE" show-ref --verify --quiet refs/heads/r/x || fail 'branch checked out in main was deleted'
 git -C "$FIXTURE" checkout main >/dev/null
 pass 'branch checked out in the main worktree is retained when another checkout is pruned'
+
+SUBMODULE_REPO="$TEST_ROOT/submodule-repo"
+mkdir -p "$SUBMODULE_REPO"
+git -C "$SUBMODULE_REPO" init -b main >/dev/null
+git -C "$SUBMODULE_REPO" config user.name 'Submodule Test'
+git -C "$SUBMODULE_REPO" config user.email 'submodule@example.test'
+printf 'submodule data\n' > "$SUBMODULE_REPO/data.txt"
+git -C "$SUBMODULE_REPO" add data.txt
+git -C "$SUBMODULE_REPO" commit -m 'submodule base' >/dev/null
+SUBMODULE_WT="$WORKTREES/with-submodule"
+add_branch_worktree submodule/kept "$SUBMODULE_WT"
+git -C "$SUBMODULE_WT" -c protocol.file.allow=always submodule add "$SUBMODULE_REPO" deps/module >/dev/null
+git -C "$SUBMODULE_WT" add .gitmodules deps/module
+git -C "$SUBMODULE_WT" commit -m 'add submodule' >/dev/null
+git -C "$FIXTURE" merge --no-ff submodule/kept -m 'merge submodule fixture' >/dev/null
+/bin/bash "$FIXTURE/scripts/wt-prune.sh" --dry-run --branch-prefix submodule/kept > "$TEST_ROOT/submodule.out" 2>&1 || fail 'submodule dry run failed'
+grep -Fq "keep $SUBMODULE_WT: submodules" "$TEST_ROOT/submodule.out" || fail 'worktree with submodules was not retained'
+pass 'worktree with a gitlink submodule is always retained'

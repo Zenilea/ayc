@@ -65,10 +65,13 @@ patches differ from the base and must be cleaned by hand. Close first removes
 unused `.next` from safe round worktrees. It then prunes only this round's clean
 worktrees under `AYC_WT_DIR` whose commits are in the selected base, deleting
 their ignored build output. The ignored build allowlist is `node_modules`,
-`.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`,
-`*.tsbuildinfo`, and `.DS_Store`, when the name is the first path segment or
-basename. Every other ignored or untracked path keeps the worktree and names
-the first one in its reason, such as `ignored files: imports/user-upload.csv`.
+`.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, and `test-results`
+only when the name is the first path segment or basename, plus basenames ending
+in `.tsbuildinfo` or exactly `.DS_Store`. For example,
+`imports/dist/report.csv` is not build output. Every other ignored or untracked
+path keeps the worktree and names the first one in its reason. Worktrees with
+skip-worktree or assume-unchanged files, sparse checkout, or submodules are
+always kept.
 For a round worktree whose directory is already gone, close removes only its
 Git worktree registration and leaves its branch. It never changes other
 worktrees' registrations. `wt-prune.sh` refuses to run from inside the deploy

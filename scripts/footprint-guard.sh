@@ -3,6 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 . "$SCRIPT_DIR/lib.sh"
+clear_git_env
 ROOT="$(repo_root)"
 SCRIPT_ROOT="$ROOT"
 if [ "${AYC_MAIN_DIR+x}" = x ]; then MAIN_DIR="$AYC_MAIN_DIR"; else MAIN_DIR="$HOME/Projects/ayc"; fi

@@ -3,6 +3,13 @@
 log() { printf '[ayc] %s\n' "$*"; }
 die() { log "ERROR: $*" >&2; exit 1; }
 
+clear_git_env() {
+  local git_env_vars env_name
+  git_env_vars="$(git rev-parse --local-env-vars 2>/dev/null)" || return 0
+  [ -n "$git_env_vars" ] || return 0
+  for env_name in $git_env_vars; do unset "$env_name"; done
+}
+
 canonical_dir() {
   [ "$#" -eq 1 ] && [ -d "$1" ] || return 1
   (cd -P "$1" >/dev/null 2>&1 && /bin/pwd -P)

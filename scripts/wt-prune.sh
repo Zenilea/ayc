@@ -4,6 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 # shellcheck source=scripts/lib.sh
 . "$SCRIPT_DIR/lib.sh"
+clear_git_env
 ROOT="${AYC_MAIN_DIR:-$(cd -P "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd -P)}"
 [ -d "$ROOT" ] || die "main checkout is not a directory: $ROOT"
 ROOT="$(canonical_dir "$ROOT")" || die "could not resolve main checkout: $ROOT"
@@ -212,7 +213,7 @@ def is_build(path):
     parts = [part for part in path.rstrip(b"/").split(b"/") if part]
     if not parts: return False
     base = parts[-1]
-    return any(part in build_names for part in parts) or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
+    return parts[0] in build_names or base in build_names or base.endswith(b".tsbuildinfo") or base == b".DS_Store"
 def display(path):
     return os.fsdecode(path).replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
 with open(sys.argv[1], "rb") as stream: records = stream.read().split(b"\0")
@@ -232,12 +233,6 @@ def inspect(path):
     found = False
     for parent, dirs, files in os.walk(disk_path):
         dirs.sort(); files.sort()
-        for name in list(dirs):
-            relative = os.path.relpath(os.path.join(parent, name), root)
-            if is_build(relative):
-                build_count += 1
-                dirs.remove(name)
-                found = True
         for name in files:
             relative = os.path.relpath(os.path.join(parent, name), root)
             if is_build(relative): build_count += 1
@@ -256,6 +251,38 @@ PY
 )" || die "could not classify ignored paths: $worktree"
   IGNORED_BUILD_COUNT="${report%%$'\t'*}"
   IGNORED_FIRST_UNSAFE="${report#*$'\t'}"
+}
+
+has_submodules() {
+  local worktree="$1" git_dir
+  git -C "$worktree" ls-files -s > "$TMP_ROOT/index-stages" || die "could not inspect submodules: $worktree"
+  if grep -q '^160000 ' "$TMP_ROOT/index-stages"; then return 0; fi
+  git_dir="$(git -C "$worktree" rev-parse --absolute-git-dir)" || die "could not resolve worktree git directory: $worktree"
+  [ -e "$git_dir/modules" ]
+}
+
+commits_merged_into_base() {
+  local worktree="$1" head="$2" ancestor_status merge_count merge_base commit patch_id
+  if git -C "$worktree" merge-base --is-ancestor "$head" "$BASE"; then return 0; else ancestor_status=$?; fi
+  [ "$ancestor_status" -eq 1 ] || return 2
+  merge_count="$(git -C "$worktree" rev-list --merges --count "$BASE..$head")" || return 2
+  [ "$merge_count" -eq 0 ] || return 1
+  merge_base="$(git -C "$worktree" merge-base "$BASE" "$head")" || return 2
+  git -C "$worktree" rev-list --no-merges "$merge_base..$BASE" > "$TMP_ROOT/base-commits" || return 2
+  : > "$TMP_ROOT/base-patch-ids"
+  while IFS= read -r commit || [ -n "$commit" ]; do
+    [ -n "$commit" ] || continue
+    patch_id="$(git -C "$worktree" show --format= "$commit" | git -C "$worktree" patch-id --verbatim | awk 'NR == 1 { print $1 }')" || return 2
+    [ -n "$patch_id" ] && printf '%s\n' "$patch_id" >> "$TMP_ROOT/base-patch-ids"
+  done < "$TMP_ROOT/base-commits"
+  git -C "$worktree" rev-list --no-merges "$BASE..$head" > "$TMP_ROOT/worker-commits" || return 2
+  while IFS= read -r commit || [ -n "$commit" ]; do
+    [ -n "$commit" ] || continue
+    patch_id="$(git -C "$worktree" show --format= "$commit" | git -C "$worktree" patch-id --verbatim | awk 'NR == 1 { print $1 }')" || return 2
+    [ -n "$patch_id" ] || return 1
+    grep -Fqx "$patch_id" "$TMP_ROOT/base-patch-ids" || return 1
+  done < "$TMP_ROOT/worker-commits"
+  return 0
 }
 
 REMOVED=0
@@ -320,18 +347,19 @@ for i in "${!WORKTREE_PATHS[@]}"; do
   if [ "$physical_path" = "$ROOT" ]; then
     continue
   fi
-  INDEX_FLAGS="$(git -C "$path" ls-files -v)" || die "could not inspect index flags: $path"
-  if printf '%s\n' "$INDEX_FLAGS" | grep -Eq '^(S|[a-z])'; then
-    printf '%skeep %s: skip-worktree or assume-unchanged files\n' "$prefix" "$path"
+  if [ "$(git -C "$path" config --bool core.sparseCheckout 2>/dev/null || true)" = true ]; then
+    printf '%skeep %s: sparse checkout\n' "$prefix" "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
-  inspect_ignored_paths "$path"
-  OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
-  cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
-  cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
-  if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
-    printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
+  if has_submodules "$path"; then
+    printf '%skeep %s: submodules\n' "$prefix" "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  INDEX_FLAGS="$(git -C "$path" ls-files -v)" || die "could not inspect index flags: $path"
+  if printf '%s\n' "$INDEX_FLAGS" | grep -Eq '^(S|[a-z])'; then
+    printf '%skeep %s: skip-worktree or assume-unchanged files\n' "$prefix" "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -352,6 +380,15 @@ for i in "${!WORKTREE_PATHS[@]}"; do
     KEPT=$((KEPT + 1))
     continue
   fi
+  inspect_ignored_paths "$path"
+  OTHER_IGNORED_COUNT="$IGNORED_BUILD_COUNT"
+  cp "$TMP_ROOT/ignored-status" "$TMP_ROOT/initial-ignored-status"
+  cp "$TMP_ROOT/env-paths" "$TMP_ROOT/initial-env-paths"
+  if [ -n "$IGNORED_FIRST_UNSAFE" ]; then
+    printf '%skeep %s: ignored files: %s\n' "$prefix" "$path" "$IGNORED_FIRST_UNSAFE"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
   STATUS_OUTPUT="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not inspect worktree status: $path"
   if [ -n "$STATUS_OUTPUT" ]; then
     git -C "$path" status --porcelain --untracked-files=all -z > "$TMP_ROOT/status" || die "could not inspect worktree status: $path"
@@ -369,10 +406,12 @@ PY
     continue
   fi
   RECORDED_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not record worktree HEAD: $path"
-  CHERRY_OUTPUT="$(git -C "$path" cherry "$BASE" "$RECORDED_HEAD")" || die "could not compare $path with base $BASE"
-  AHEAD="$(printf '%s\n' "$CHERRY_OUTPUT" | awk '/^\+/{count++} END {print count+0}')"
-  if [ "$AHEAD" -gt 0 ]; then
-    printf '%skeep %s: %s commits not in %s\n' "$prefix" "$path" "$AHEAD" "$BASE"
+  if commits_merged_into_base "$path" "$RECORDED_HEAD"; then
+    :
+  else
+    MERGE_CHECK_STATUS=$?
+    [ "$MERGE_CHECK_STATUS" -eq 1 ] || die "could not compare $path with base $BASE"
+    printf '%skeep %s: commits not in base\n' "$prefix" "$path"
     KEPT=$((KEPT + 1))
     continue
   fi
@@ -403,10 +442,22 @@ PY
   fi
   CURRENT_HEAD="$(git -C "$path" rev-parse --verify HEAD)" || die "could not recheck worktree HEAD: $path"
   CURRENT_STATUS="$(git -C "$path" status --porcelain --untracked-files=all)" || die "could not recheck worktree status: $path"
-  CURRENT_CHERRY="$(git -C "$path" cherry "$BASE" HEAD)" || die "could not recheck worktree commits: $path"
-  CURRENT_AHEAD="$(printf '%s\n' "$CURRENT_CHERRY" | awk '/^\+/{count++} END {print count+0}')"
-  if [ "$CURRENT_HEAD" != "$RECORDED_HEAD" ] || [ -n "$CURRENT_STATUS" ] || [ "$CURRENT_AHEAD" -gt 0 ]; then
+  if [ "$CURRENT_HEAD" != "$RECORDED_HEAD" ] || [ -n "$CURRENT_STATUS" ]; then
     printf 'keep %s: changed during run\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if commits_merged_into_base "$path" "$CURRENT_HEAD"; then
+    :
+  else
+    MERGE_CHECK_STATUS=$?
+    [ "$MERGE_CHECK_STATUS" -eq 1 ] || die "could not recheck worktree commits: $path"
+    printf 'keep %s: changed during run\n' "$path"
+    KEPT=$((KEPT + 1))
+    continue
+  fi
+  if has_submodules "$path"; then
+    printf 'keep %s: submodules\n' "$path"
     KEPT=$((KEPT + 1))
     continue
   fi

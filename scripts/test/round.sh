@@ -306,7 +306,7 @@ set +e
 CASE_CLOSE_STATUS=$?
 set -e
 [ "$CASE_CLOSE_STATUS" -eq 4 ] || fail 'case-variant in-use round close did not keep the worktree'
-grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close.out" || fail 'round close case-variant in-use reason was missing'
+grep -Fq "keep $CASE_CLOSE_WT: in use" "$TEST_ROOT/case-close.out" || { cat "$TEST_ROOT/case-close.out" >&2; fail 'round close case-variant in-use reason was missing'; }
 [ -f "$CASE_CLOSE_WT/apps/web/.next/keep" ] && [ -d "$CASE_CLOSE_WT" ] || fail 'round close removed case-variant in-use worktree output'
 kill "$SLEEP_PID" >/dev/null 2>&1 || true
 wait "$SLEEP_PID" 2>/dev/null || true
@@ -561,9 +561,9 @@ CLOSE_STATUS=$?
 set -e
 [ "$CLOSE_STATUS" -eq 4 ] || fail "close should return 4 for retained worktrees, got $CLOSE_STATUS"
 [ ! -e "$WT_DIR/$ROUND-integrated" ] || fail 'close kept the merged worker worktree'
-if ! grep -Fq "$CONFLICT_WT: 1 commits not in main" "$TEST_ROOT/close.out"; then fail 'close did not name the rebased/conflicting branch reason'; fi
-grep -Fq "$UNMERGED_WT: 1 commits not in main" "$TEST_ROOT/close.out" || fail 'close did not name the unmerged branch reason'
-grep -Fq "$WT_DIR/$ROUND-cherry-picked: 1 commits not in main" "$TEST_ROOT/close.out" || fail 'close did not retain the non-equivalent cherry-pick'
+if ! grep -Fq "$CONFLICT_WT: commits not in base" "$TEST_ROOT/close.out"; then fail 'close did not name the rebased/conflicting branch reason'; fi
+grep -Fq "$UNMERGED_WT: commits not in base" "$TEST_ROOT/close.out" || fail 'close did not name the unmerged branch reason'
+grep -Fq "$WT_DIR/$ROUND-cherry-picked: commits not in base" "$TEST_ROOT/close.out" || fail 'close did not retain the non-equivalent cherry-pick'
 [ ! -e "$SIG_WT/apps/web/.next" ] || fail 'close did not remove SIGKILL leftover .next'
 [ -L "$WT_DIR/$ROUND-symlinked-web/apps/web" ] || fail 'close removed the symlinked apps/web entry'
 [ -f "$SELF_TARGET/apps/web/.next/keep" ] || fail 'close followed a worktree-root symlink and removed its target .next'
@@ -575,7 +575,7 @@ set +e
 CLOSE_AGAIN_STATUS=$?
 set -e
 [ "$CLOSE_AGAIN_STATUS" -eq 4 ] || fail 'repeated close did not report retained worktrees with exit 4'
-grep -Fq "$CONFLICT_WT: 1 commits not in main" "$TEST_ROOT/close-again.out" || fail 'repeated close changed retained reason'
+grep -Fq "$CONFLICT_WT: commits not in base" "$TEST_ROOT/close-again.out" || fail 'repeated close changed retained reason'
 pass 'close is repeatable and preserves the same retained-worktree reasons'
 
 [ -f "$T/.runs/$ROUND/close.json" ] || fail 'close.json missing'
