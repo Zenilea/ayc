@@ -18,7 +18,7 @@ const gemini = {
   kind: 'gemini' as const,
   project: 'owner-project',
   location: 'global',
-  model: 'gemini-2.5-flash',
+  model: 'gemini-3.1-pro-preview',
   timeoutMs: 10_000,
 };
 const credentials = async () => ({
@@ -143,7 +143,7 @@ describe('FRQ grading', () => {
     const call = fake.calls[0]!;
     expect(call.url).toBe(
       'https://aiplatform.googleapis.com/v1/projects/owner-project/locations/global/' +
-        'publishers/google/models/gemini-2.5-flash:generateContent',
+        'publishers/google/models/gemini-3.1-pro-preview:generateContent',
     );
     expect(call.init.headers).toMatchObject({
       authorization: 'Bearer safe-token',
@@ -169,7 +169,7 @@ describe('FRQ grading', () => {
     expect(grade).toMatchObject({
       total: 2,
       max: 2,
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.1-pro-preview',
       summary: 'Add detail. Explain why.',
     });
     expect(grade.criteria[0]!.awarded).toBe(2);
@@ -222,12 +222,12 @@ describe('FRQ grading', () => {
     const result = await gradeFrq(input, {
       env: {
         AYC_GCP_PROJECT: 'owner-project',
-        AYC_GRADER_MODEL: 'gemini-2.5-pro',
+        AYC_GRADER_MODEL: 'gemini-3.1-pro-preview',
       },
       fetchImpl: fake.fetchImpl,
       loadCredentials: credentials,
     });
-    expect(result.model).toBe('gemini-2.5-pro');
+    expect(result.model).toBe('gemini-3.1-pro-preview');
     await expect(
       gradeFrq(input, {
         provider: { ...gemini, model: 'outside-list' },

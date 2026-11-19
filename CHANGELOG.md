@@ -40,6 +40,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The Gemini model allowlist is now `gemini-3.1-pro-preview` and `gemini-3.8-flash`. `gemini-2.5-pro` and `gemini-2.5-flash` return 404 on Vertex for the AYC project and were removed. The grader golden answers were rewritten to match the current question stems, and the live grader eval scored 82 of 82 exactly on 2026-11-19.
 - `pnpm ayc <command>` replaces `pnpm exec ayc`, which pnpm 12 cannot resolve for the root package's own bin.
 - The `<html>` element sets `data-scroll-behavior="smooth"` so Next 16 scrolls to the top instantly on client navigations again. With smooth scrolling left on, the sticky header overlapped the first breadcrumb link mid-scroll after a mock exam submit, and the accessibility e2e's target-size check failed intermittently (CI runs 37829984959 and 38089378966).
 - Question bank, rounds 11 and 12: every changed item in all four courses was re-solved by an independent verifier until it reported no wrong key, computation error or other objective defect. Items flagged twice were rebuilt from a written design, for example a biology item whose old "follow-up" question had two defensible answers. Biology 1.1-q09 now asks about heat removed per gram of evaporating water, because the old rubric rejected the standard heat-of-vaporization answer. Answer positions are back to 25% per letter in every course, and `content:check` reports no violation in any course.

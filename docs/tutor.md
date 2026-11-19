@@ -56,16 +56,16 @@ Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other t
 `~/.config/gcloud/application_default_credentials.json`. Vertex AI usage is billed
 to the selected Google Cloud project's credits.
 
-| Variable                         | Default                                                 | Meaning                                                                                   |
-| -------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `AYC_TUTOR_PROVIDER`             | `gemini`; `mock` in tests/e2e                           | `gemini` or `chatgpt`                                                                     |
-| `AYC_GCP_PROJECT`                | ADC `quota_project_id`                                  | Google Cloud project for Vertex AI                                                        |
-| `AYC_GCP_LOCATION`               | `global`                                                | Vertex AI location                                                                        |
-| `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                      | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`, `gemini-2.5-pro`, `gemini-2.5-flash` |
-| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path                                                                    |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                | Timeout for each model request                                                            |
-| `AYC_GRADER_PROVIDER`            | `gemini`; `mock` in tests/e2e                           | Independent FRQ grader provider: `gemini` or `mock`; mock is rejected in production       |
-| `AYC_GRADER_MODEL`               | `AYC_GEMINI_MODEL` or `gemini-3.8-flash`                | Optional allowlisted Gemini model used for FRQ grading                                    |
+| Variable                         | Default                                                 | Meaning                                                                             |
+| -------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `AYC_TUTOR_PROVIDER`             | `gemini`; `mock` in tests/e2e                           | `gemini` or `chatgpt`                                                               |
+| `AYC_GCP_PROJECT`                | ADC `quota_project_id`                                  | Google Cloud project for Vertex AI                                                  |
+| `AYC_GCP_LOCATION`               | `global`                                                | Vertex AI location                                                                  |
+| `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                      | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`                                 |
+| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path                                                              |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                | Timeout for each model request                                                      |
+| `AYC_GRADER_PROVIDER`            | `gemini`; `mock` in tests/e2e                           | Independent FRQ grader provider: `gemini` or `mock`; mock is rejected in production |
+| `AYC_GRADER_MODEL`               | `AYC_GEMINI_MODEL` or `gemini-3.8-flash`                | Optional allowlisted Gemini model used for FRQ grading                              |
 
 FRQ grading has its own provider setting and does not follow `AYC_TUTOR_PROVIDER`.
 It uses Gemini on Vertex by default when `AYC_GCP_PROJECT` is configured, including
@@ -79,17 +79,18 @@ criterion. Run it against Vertex from `packages/content` with the same ADC setup
 web server. It exits unsuccessfully when exact criterion agreement is below 85% by
 default. `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
 
-Last run 2026-10-06, after the round 8 scoring-note fixes, on `gemini-3.8-flash` through Vertex
-AI: 69 of 70 criteria scored exactly (98.6%), and 70 of 70 within one point. Earlier runs on the
-same date gave 70 of 70 exactly (round 4), 69 of 70 (round 6) and 69 of 70 after the round 7
-rewrite, in which unacceptable examples were cut to only the wrong answer. CI cannot run it, because CI has no Google Cloud credentials, so it is run by
-hand after rubric or prompt changes.
+Last run 2026-11-19, on `gemini-3.8-flash` through Vertex AI: 82 of 82 criteria scored exactly
+(100%), and 82 of 82 within one point. The Vertex 403 seen on 2026-10-07 no longer occurs. The first run that day scored only 38 of 82 (46.3%), because the 20 golden
+answers predated the 2026-10-07 stem rewrites and no longer addressed their questions; the grader
+was marking them correctly. All 20 answers were rewritten against the current stems and rubrics.
+Earlier results, on the old 70-criterion fixture: 69 of 70 exactly after the round 8 scoring-note
+fixes (2026-10-06), after 70 of 70 (round 4), 69 of 70 (round 6) and 69 of 70 (round 7).
 
-Last attempt 2026-10-07 (after the round 13 integration): the eval could not run. Vertex AI
-currently returns HTTP 403 "Request rejected in accordance with our terms of use and policies"
-for the project, so no fresh criterion-agreement score was recorded. The 2026-10-06 numbers
-above remain the last successful run. Do not treat any newer pass as the current state until the
-owner resolves the Vertex block and a fresh eval is run.
+The golden set contains only full-credit answers, so it detects a grader that under-scores
+correct work but not one that over-scores weak work. Partial-credit and wrong-answer cases are still to be
+added (PLAN-0001 W-005). CI cannot run the evaluation, because CI has no Google Cloud credentials, so
+it is run by hand after rubric or prompt changes. Re-check the golden answers whenever a stem or
+rubric in the golden set changes.
 
 ```sh
 AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
