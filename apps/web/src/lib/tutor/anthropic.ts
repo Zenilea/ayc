@@ -1,0 +1,319 @@
+import type {
+  Event,
+  FinishReason,
+  ProviderRequest,
+  ProviderTurn,
+  ToolCall,
+  TutorProvider,
+} from './provider';
+
+export const ANTHROPIC_MODELS = ['claude-haiku-5-5'] as const;
+export type AnthropicModel = (typeof ANTHROPIC_MODELS)[number];
+
+export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
+const ANTHROPIC_VERSION = '2023-06-01';
+
+export type AnthropicProviderOptions = {
+  apiKey?: string;
+  model: string;
+  timeoutMs: number;
+  fetchImpl?: typeof fetch;
+};
+
+export function anthropicHeaders(apiKey: string): Record<string, string> {
+  return {
+    'x-api-key': apiKey,
+    'anthropic-version': ANTHROPIC_VERSION,
+    'content-type': 'application/json',
+  };
+}
+
+export function isAnthropicModel(model: string): model is AnthropicModel {
+  return (ANTHROPIC_MODELS as readonly string[]).includes(model);
+}
+
+type Block = Record<string, unknown>;
+type Message = { role: 'user' | 'assistant'; content: Block[] };
+
+function parseArguments(value: unknown): unknown {
+  try {
+    const parsed = JSON.parse(
+      typeof value === 'string' ? value : '{}',
+    ) as unknown;
+    return typeof parsed === 'object' &&
+      parsed !== null &&
+      !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Converts the app's provider-neutral history into Messages API turns. A tool call
+ * becomes an assistant `tool_use` block and its output a user `tool_result` block;
+ * neighbouring blocks with the same role share one turn.
+ */
+export function anthropicMessages(
+  input: Array<Record<string, unknown>>,
+): Message[] {
+  const blocks = input.flatMap(
+    (item): Array<{ role: Message['role']; block: Block }> => {
+      if (item.type === 'function_call') {
+        return [
+          {
+            role: 'assistant',
+            block: {
+              type: 'tool_use',
+              id: String(item.call_id ?? item.id ?? 'call_unknown'),
+              name: typeof item.name === 'string' ? item.name : 'unknown_tool',
+              input: parseArguments(item.arguments),
+            },
+          },
+        ];
+      }
+      if (item.type === 'function_call_output') {
+        return [
+          {
+            role: 'user',
+            block: {
+              type: 'tool_result',
+              tool_use_id: String(item.call_id ?? 'call_unknown'),
+              content: typeof item.output === 'string' ? item.output : '',
+            },
+          },
+        ];
+      }
+      if (typeof item.content === 'string' && item.content.length > 0) {
+        return [
+          {
+            role: item.role === 'assistant' ? 'assistant' : 'user',
+            block: { type: 'text', text: item.content },
+          },
+        ];
+      }
+      return [];
+    },
+  );
+  return blocks.reduce<Message[]>((messages, { role, block }) => {
+    const previous = messages.at(-1);
+    if (previous?.role === role) previous.content.push(block);
+    else messages.push({ role, content: [block] });
+    return messages;
+  }, []);
+}
+
+async function* sseData(response: Response): AsyncGenerator<string> {
+  if (!response.body) throw new Error('empty');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffered = '';
+  const dataOf = (block: string) =>
+    block
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('data:'))
+      .map((line) => line.slice(5).trim())
+      .join('\n');
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      buffered =
+        `${buffered}${decoder.decode(value, { stream: !done })}`.replace(
+          /\r\n/g,
+          '\n',
+        );
+      let boundary: number;
+      while ((boundary = buffered.indexOf('\n\n')) !== -1) {
+        const data = dataOf(buffered.slice(0, boundary));
+        buffered = buffered.slice(boundary + 2);
+        if (data) yield data;
+      }
+      if (done) break;
+    }
+    const rest = dataOf(buffered);
+    if (rest) yield rest;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+function finishReasonOf(stopReason: unknown): FinishReason {
+  if (stopReason === 'max_tokens') return 'cut_off';
+  if (stopReason === 'refusal') return 'blocked';
+  return 'complete';
+}
+
+const SAFE_MESSAGES = ['Claude is not set up.', 'Invalid AYC_ANTHROPIC_MODEL'];
+
+export function anthropicProvider(
+  options: AnthropicProviderOptions,
+  fetchImpl = options.fetchImpl ?? fetch,
+): TutorProvider {
+  if (!isAnthropicModel(options.model)) {
+    throw new Error(
+      `Invalid AYC_ANTHROPIC_MODEL "${options.model}". Allowed values: ${ANTHROPIC_MODELS.join(', ')}.`,
+    );
+  }
+  const model = options.model;
+  return {
+    name: 'anthropic',
+    async stream(
+      request: ProviderRequest,
+      onEvent: (event: Event) => void,
+    ): Promise<ProviderTurn> {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
+      const abortFromRequest = () => controller.abort(request.signal?.reason);
+      if (request.signal?.aborted) abortFromRequest();
+      else
+        request.signal?.addEventListener('abort', abortFromRequest, {
+          once: true,
+        });
+      try {
+        if (!options.apiKey)
+          throw new Error('Claude is not set up. See docs/tutor.md.');
+        const response = await fetchImpl(ANTHROPIC_MESSAGES_URL, {
+          method: 'POST',
+          headers: anthropicHeaders(options.apiKey),
+          body: JSON.stringify({
+            model,
+            max_tokens: 2048,
+            system: request.system,
+            messages: anthropicMessages(request.input),
+            tools: request.tools.map(({ name, description, parameters }) => ({
+              name,
+              description,
+              input_schema: parameters,
+            })),
+            stream: true,
+          }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('upstream refused request');
+
+        const turn: ProviderTurn = { text: '', toolCalls: [] };
+        let finishReason: FinishReason = 'complete';
+        const tools = new Map<
+          number,
+          { id: string; name: string; json: string }
+        >();
+        for await (const raw of sseData(response)) {
+          let event: Record<string, unknown>;
+          try {
+            event = JSON.parse(raw) as Record<string, unknown>;
+          } catch {
+            continue;
+          }
+          if (event.type === 'error') throw new Error('upstream error');
+          const index = typeof event.index === 'number' ? event.index : -1;
+          if (event.type === 'content_block_start') {
+            const block = event.content_block as Block | undefined;
+            if (block?.type === 'tool_use' && typeof block.name === 'string')
+              tools.set(index, {
+                id: String(block.id ?? `claude-call-${index}`),
+                name: block.name,
+                json: '',
+              });
+          } else if (event.type === 'content_block_delta') {
+            const delta = event.delta as Block | undefined;
+            if (
+              delta?.type === 'text_delta' &&
+              typeof delta.text === 'string'
+            ) {
+              turn.text += delta.text;
+              onEvent({ type: 'delta', text: delta.text });
+            } else if (
+              delta?.type === 'input_json_delta' &&
+              typeof delta.partial_json === 'string'
+            ) {
+              const tool = tools.get(index);
+              if (tool) tool.json += delta.partial_json;
+            }
+          } else if (event.type === 'content_block_stop') {
+            const tool = tools.get(index);
+            if (tool) {
+              const call: ToolCall = {
+                id: tool.id,
+                name: tool.name,
+                arguments: JSON.stringify(parseArguments(tool.json || '{}')),
+              };
+              turn.toolCalls.push(call);
+              tools.delete(index);
+            }
+          } else if (event.type === 'message_delta') {
+            const delta = event.delta as Block | undefined;
+            if (delta?.stop_reason)
+              finishReason = finishReasonOf(delta.stop_reason);
+          }
+        }
+        turn.finishReason = finishReason;
+        onEvent({ type: 'done', turn });
+        return turn;
+      } catch (failure) {
+        const message =
+          failure instanceof Error &&
+          SAFE_MESSAGES.some((prefix) => failure.message.startsWith(prefix))
+            ? failure.message
+            : 'The tutor could not reach Claude.';
+        onEvent({ type: 'error', message });
+        // Drop the original cause because fetch errors may echo request headers.
+        /* eslint-disable preserve-caught-error */
+        throw new Error(message, {
+          cause: new Error('Anthropic provider failure was redacted.'),
+        });
+        /* eslint-enable preserve-caught-error */
+      } finally {
+        clearTimeout(timeout);
+        request.signal?.removeEventListener('abort', abortFromRequest);
+      }
+    },
+  };
+}
+
+export type AnthropicStructuredRequest = {
+  apiKey: string;
+  model: string;
+  system: string;
+  prompt: string;
+  toolName: string;
+  inputSchema: unknown;
+  timeoutMs: number;
+  fetchImpl?: typeof fetch;
+};
+
+/**
+ * One non-streaming call that forces a single tool, so the reply is a JSON object
+ * matching `inputSchema`. Returns that object, or null if the reply has none.
+ * Throws a plain error on a non-2xx status.
+ */
+export async function anthropicStructured(
+  request: AnthropicStructuredRequest,
+): Promise<unknown> {
+  const response = await (request.fetchImpl ?? fetch)(ANTHROPIC_MESSAGES_URL, {
+    method: 'POST',
+    headers: anthropicHeaders(request.apiKey),
+    body: JSON.stringify({
+      model: request.model,
+      max_tokens: 2048,
+      temperature: 0,
+      system: request.system,
+      messages: [{ role: 'user', content: request.prompt }],
+      tools: [
+        {
+          name: request.toolName,
+          description: 'Record the result.',
+          input_schema: request.inputSchema,
+        },
+      ],
+      tool_choice: { type: 'tool', name: request.toolName },
+    }),
+    signal: AbortSignal.timeout(request.timeoutMs),
+  });
+  if (!response.ok) throw new Error('upstream refused request');
+  const payload = (await response.json()) as { content?: Block[] };
+  const block = payload.content?.find(
+    (item) => item.type === 'tool_use' && item.name === request.toolName,
+  );
+  return block?.input ?? null;
+}

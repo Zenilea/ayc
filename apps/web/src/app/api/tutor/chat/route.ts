@@ -298,7 +298,9 @@ export async function GET(request: NextRequest) {
           ? 'Running on your ChatGPT plan'
           : choice.kind === 'gemini'
             ? 'Running on Gemini through your Google Cloud project'
-            : 'Mock provider, deterministic replies';
+            : choice.kind === 'anthropic'
+              ? 'Running on Claude through the Claude API'
+              : 'Mock provider, deterministic replies';
     return Response.json(
       tutorChatConfigResponseSchema.parse({
         provider: choice.kind,

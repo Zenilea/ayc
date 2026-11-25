@@ -1,0 +1,372 @@
+import { describe, expect, it } from 'vitest';
+import {
+  anthropicMessages,
+  anthropicProvider,
+  anthropicStructured,
+} from '../src/lib/tutor/anthropic';
+import {
+  providerFor,
+  resolveAnthropicConfig,
+  resolveProvider,
+  ProviderConfigurationError,
+  type Event,
+} from '../src/lib/tutor/provider';
+import { gradeFrq, resolveGraderProvider } from '../src/lib/grading';
+
+const sse = (...events: Array<Record<string, unknown>>) =>
+  new Response(
+    events
+      .map(
+        (event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`,
+      )
+      .join(''),
+    { headers: { 'content-type': 'text/event-stream' } },
+  );
+
+const request = {
+  system: 'Be a tutor.',
+  input: [{ role: 'user', content: 'Hi' }],
+  tools: [
+    {
+      type: 'function' as const,
+      name: 'next_question',
+      description: 'Pick a question.',
+      parameters: { type: 'object', properties: {} },
+    },
+  ],
+};
+
+function recorder(response: () => Response) {
+  const calls: Array<{ url: string; init: RequestInit }> = [];
+  const fetchImpl = (async (
+    url: string | URL | Request,
+    init?: RequestInit,
+  ) => {
+    calls.push({ url: String(url), init: init ?? {} });
+    return response();
+  }) as typeof fetch;
+  return { calls, fetchImpl };
+}
+
+describe('anthropicMessages', () => {
+  it('turns tool calls and outputs into tool_use and tool_result blocks', () => {
+    expect(
+      anthropicMessages([
+        { role: 'user', content: 'Quiz me' },
+        { role: 'assistant', content: 'Sure.' },
+        {
+          type: 'function_call',
+          call_id: 'toolu_1',
+          name: 'next_question',
+          arguments: '{"a":1}',
+        },
+        {
+          type: 'function_call',
+          call_id: 'toolu_2',
+          name: 'next_question',
+          arguments: 'not json',
+        },
+        {
+          type: 'function_call_output',
+          call_id: 'toolu_1',
+          output: '{"id":"q1"}',
+        },
+        {
+          type: 'function_call_output',
+          call_id: 'toolu_2',
+          output: '{"id":"q2"}',
+        },
+      ]),
+    ).toEqual([
+      { role: 'user', content: [{ type: 'text', text: 'Quiz me' }] },
+      {
+        role: 'assistant',
+        content: [
+          { type: 'text', text: 'Sure.' },
+          {
+            type: 'tool_use',
+            id: 'toolu_1',
+            name: 'next_question',
+            input: { a: 1 },
+          },
+          { type: 'tool_use', id: 'toolu_2', name: 'next_question', input: {} },
+        ],
+      },
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'tool_result',
+            tool_use_id: 'toolu_1',
+            content: '{"id":"q1"}',
+          },
+          {
+            type: 'tool_result',
+            tool_use_id: 'toolu_2',
+            content: '{"id":"q2"}',
+          },
+        ],
+      },
+    ]);
+  });
+});
+
+describe('anthropicProvider', () => {
+  it('streams text and assembles a tool call from partial JSON', async () => {
+    const { calls, fetchImpl } = recorder(() =>
+      sse(
+        { type: 'message_start', message: {} },
+        {
+          type: 'content_block_start',
+          index: 0,
+          content_block: { type: 'text', text: '' },
+        },
+        {
+          type: 'content_block_delta',
+          index: 0,
+          delta: { type: 'text_delta', text: 'Let me ' },
+        },
+        {
+          type: 'content_block_delta',
+          index: 0,
+          delta: { type: 'text_delta', text: 'pick one.' },
+        },
+        { type: 'content_block_stop', index: 0 },
+        {
+          type: 'content_block_start',
+          index: 1,
+          content_block: {
+            type: 'tool_use',
+            id: 'toolu_9',
+            name: 'next_question',
+            input: {},
+          },
+        },
+        {
+          type: 'content_block_delta',
+          index: 1,
+          delta: { type: 'input_json_delta', partial_json: '{"topic' },
+        },
+        {
+          type: 'content_block_delta',
+          index: 1,
+          delta: { type: 'input_json_delta', partial_json: 'Id":"1.1"}' },
+        },
+        { type: 'content_block_stop', index: 1 },
+        { type: 'message_delta', delta: { stop_reason: 'tool_use' } },
+        { type: 'message_stop' },
+      ),
+    );
+    const events: Event[] = [];
+    const turn = await anthropicProvider(
+      { apiKey: 'sk-test', model: 'claude-haiku-5-5', timeoutMs: 5000 },
+      fetchImpl,
+    ).stream(request, (event) => events.push(event));
+
+    expect(turn).toMatchObject({
+      text: 'Let me pick one.',
+      finishReason: 'complete',
+      toolCalls: [
+        {
+          id: 'toolu_9',
+          name: 'next_question',
+          arguments: '{"topicId":"1.1"}',
+        },
+      ],
+    });
+    expect(events.map((event) => event.type)).toEqual([
+      'delta',
+      'delta',
+      'done',
+    ]);
+    const body = JSON.parse(String(calls[0]!.init.body));
+    expect(body).toMatchObject({
+      model: 'claude-haiku-5-5',
+      stream: true,
+      system: 'Be a tutor.',
+      tools: [
+        {
+          name: 'next_question',
+          input_schema: { type: 'object', properties: {} },
+        },
+      ],
+    });
+    expect(calls[0]!.init.headers).toMatchObject({ 'x-api-key': 'sk-test' });
+  });
+
+  it('maps max_tokens and refusal to cut_off and blocked', async () => {
+    for (const [stop, expected] of [
+      ['max_tokens', 'cut_off'],
+      ['refusal', 'blocked'],
+      ['end_turn', 'complete'],
+    ] as const) {
+      const { fetchImpl } = recorder(() =>
+        sse({ type: 'message_delta', delta: { stop_reason: stop } }),
+      );
+      const turn = await anthropicProvider(
+        { apiKey: 'k', model: 'claude-haiku-5-5', timeoutMs: 5000 },
+        fetchImpl,
+      ).stream(request, () => undefined);
+      expect(turn.finishReason).toBe(expected);
+    }
+  });
+
+  it('redacts failures and never echoes the key', async () => {
+    const failing = (async () => {
+      throw new Error('boom sk-secret-key');
+    }) as typeof fetch;
+    const events: Event[] = [];
+    const error = await anthropicProvider(
+      { apiKey: 'sk-secret-key', model: 'claude-haiku-5-5', timeoutMs: 5000 },
+      failing,
+    )
+      .stream(request, (event) => events.push(event))
+      .catch((failure: Error) => failure);
+    expect((error as Error).message).toBe('The tutor could not reach Claude.');
+    expect(JSON.stringify(events)).not.toContain('sk-secret-key');
+    expect(String((error as Error).cause)).not.toContain('sk-secret-key');
+  });
+
+  it('reports a missing key and rejects unknown models', async () => {
+    await expect(
+      anthropicProvider({ model: 'claude-haiku-5-5', timeoutMs: 5000 }).stream(
+        request,
+        () => undefined,
+      ),
+    ).rejects.toThrow('Claude is not set up. See docs/tutor.md.');
+    expect(() =>
+      anthropicProvider({
+        apiKey: 'k',
+        model: 'claude-opus-5-5',
+        timeoutMs: 5000,
+      }),
+    ).toThrow('Invalid AYC_ANTHROPIC_MODEL');
+  });
+});
+
+describe('provider selection', () => {
+  it('selects Claude from the environment and needs a key in production', () => {
+    expect(
+      resolveProvider({
+        AYC_TUTOR_PROVIDER: 'anthropic',
+        ANTHROPIC_API_KEY: ' sk-1 ',
+      }),
+    ).toEqual({
+      kind: 'anthropic',
+      apiKey: 'sk-1',
+      model: 'claude-haiku-5-5',
+      timeoutMs: 120_000,
+    });
+    expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'anthropic' })).toEqual({
+      kind: 'mock',
+    });
+    expect(() =>
+      resolveProvider({
+        AYC_TUTOR_PROVIDER: 'anthropic',
+        NODE_ENV: 'production',
+      }),
+    ).toThrow(ProviderConfigurationError);
+    expect(() => resolveProvider({ AYC_TUTOR_PROVIDER: 'nonsense' })).toThrow(
+      'Use gemini, anthropic or chatgpt',
+    );
+    expect(
+      providerFor(resolveAnthropicConfig({ ANTHROPIC_API_KEY: 'k' })).name,
+    ).toBe('anthropic');
+  });
+});
+
+describe('Claude FRQ grading', () => {
+  const input = {
+    course: 'psychology',
+    stem: 'Explain.',
+    rubric: [
+      { points: 1, criterion: 'Names encoding' },
+      { points: 2, criterion: 'Gives an example' },
+    ],
+    answer: 'Encoding is the first step. For example, a name.',
+  };
+
+  it('reads the forced tool call as the grade', async () => {
+    const { calls, fetchImpl } = recorder(() =>
+      Response.json({
+        content: [
+          {
+            type: 'tool_use',
+            name: 'record_grade',
+            input: {
+              criteria: [
+                { awarded: 1, feedback: 'Names it.' },
+                { awarded: 5, feedback: 'Example given.' },
+              ],
+              summary: 'Good.',
+            },
+          },
+        ],
+      }),
+    );
+    const grade = await gradeFrq(input, {
+      env: { AYC_GRADER_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'sk-1' },
+      fetchImpl,
+    });
+    expect(grade).toMatchObject({
+      total: 3,
+      max: 3,
+      model: 'claude-haiku-5-5',
+    });
+    expect(grade.criteria[1]!.awarded).toBe(2);
+    const body = JSON.parse(String(calls[0]!.init.body));
+    expect(body.tool_choice).toEqual({ type: 'tool', name: 'record_grade' });
+    expect(body.messages[0].content).toContain('Names encoding');
+    expect(body.messages[0].content).toContain('<student_answer>');
+  });
+
+  it('fails closed on a missing key, a bad reply or an upstream error', async () => {
+    const env = { AYC_GRADER_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'sk-1' };
+    await expect(
+      gradeFrq(input, { env: { AYC_GRADER_PROVIDER: 'anthropic' } }),
+    ).rejects.toMatchObject({ name: 'Error', message: 'setup' });
+    const empty = recorder(() =>
+      Response.json({ content: [{ type: 'text', text: 'hi' }] }),
+    );
+    await expect(
+      gradeFrq(input, { env, fetchImpl: empty.fetchImpl }),
+    ).rejects.toThrow();
+    const down = recorder(() => new Response('no', { status: 529 }));
+    await expect(
+      gradeFrq(input, { env, fetchImpl: down.fetchImpl }),
+    ).rejects.toMatchObject({
+      message: 'upstream',
+    });
+  });
+
+  it('only accepts known grader providers and models', () => {
+    expect(
+      resolveGraderProvider({
+        AYC_GRADER_PROVIDER: 'anthropic',
+        ANTHROPIC_API_KEY: 'k',
+      }),
+    ).toMatchObject({
+      kind: 'anthropic',
+      model: 'claude-haiku-5-5',
+    });
+    expect(() =>
+      resolveGraderProvider({ AYC_GRADER_PROVIDER: 'other' }),
+    ).toThrow('gemini, anthropic or mock');
+  });
+
+  it('anthropicStructured returns null when the tool is not called', async () => {
+    const { fetchImpl } = recorder(() => Response.json({ content: [] }));
+    await expect(
+      anthropicStructured({
+        apiKey: 'k',
+        model: 'claude-haiku-5-5',
+        system: 's',
+        prompt: 'p',
+        toolName: 't',
+        inputSchema: { type: 'object' },
+        timeoutMs: 1000,
+        fetchImpl,
+      }),
+    ).resolves.toBeNull();
+  });
+});

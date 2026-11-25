@@ -1,5 +1,6 @@
 import { mockStream } from '@ayc/tutor-bridge/mock';
 import type { MockInput, MockTool } from '@ayc/tutor-bridge/mock';
+import { anthropicProvider } from './anthropic';
 import { geminiProvider } from './gemini';
 import { defaultCredentialsPath } from './google-auth';
 
@@ -38,7 +39,7 @@ export type Event =
   | { type: 'error'; message: string };
 
 export interface TutorProvider {
-  readonly name: 'siwc' | 'mock' | 'gemini';
+  readonly name: 'siwc' | 'mock' | 'gemini' | 'anthropic';
   /** Streams one model turn, calling `onEvent` as it goes. */
   stream(
     request: ProviderRequest,
@@ -247,6 +248,12 @@ export type ProviderChoice =
       model: string;
       credentialsPath?: string;
       timeoutMs: number;
+    }
+  | {
+      kind: 'anthropic';
+      apiKey?: string;
+      model: string;
+      timeoutMs: number;
     };
 
 export type GeminiProviderChoice = Extract<ProviderChoice, { kind: 'gemini' }>;
@@ -271,6 +278,29 @@ export function resolveGeminiConfig(
   };
 }
 
+export type AnthropicProviderChoice = Extract<
+  ProviderChoice,
+  { kind: 'anthropic' }
+>;
+
+/** Resolve the Claude settings shared by tutor replies and FRQ grading. */
+export function resolveAnthropicConfig(
+  env: Record<string, string | undefined>,
+  modelOverride?: string,
+): AnthropicProviderChoice {
+  const timeoutMs = Number(env.AYC_TUTOR_UPSTREAM_TIMEOUT_MS);
+  return {
+    kind: 'anthropic',
+    apiKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
+    model:
+      modelOverride?.trim() ||
+      env.AYC_ANTHROPIC_MODEL?.trim() ||
+      'claude-haiku-5-5',
+    timeoutMs:
+      Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000,
+  };
+}
+
 /**
  * Automated tests and e2e stay deterministic by default. Other runs default to
  * Gemini; setting `chatgpt` selects the existing local bridge.
@@ -281,9 +311,25 @@ export function resolveProvider(
   const secret = env.AYC_TUTOR_SECRET?.trim();
   if (
     env.AYC_TUTOR_PROVIDER &&
-    !['mock', 'gemini', 'chatgpt', 'siwc'].includes(env.AYC_TUTOR_PROVIDER)
+    !['mock', 'gemini', 'chatgpt', 'siwc', 'anthropic'].includes(
+      env.AYC_TUTOR_PROVIDER,
+    )
   ) {
-    throw new Error('Invalid AYC_TUTOR_PROVIDER. Use gemini or chatgpt.');
+    throw new Error(
+      'Invalid AYC_TUTOR_PROVIDER. Use gemini, anthropic or chatgpt.',
+    );
+  }
+  if (env.AYC_TUTOR_PROVIDER === 'anthropic') {
+    const choice = resolveAnthropicConfig(env);
+    if (!choice.apiKey) {
+      if (env.NODE_ENV === 'production') {
+        throw new ProviderConfigurationError(
+          'The tutor is configured for Claude, but ANTHROPIC_API_KEY is missing.',
+        );
+      }
+      return { kind: 'mock' };
+    }
+    return choice;
   }
   if (
     env.AYC_TUTOR_PROVIDER === 'chatgpt' ||
@@ -331,5 +377,6 @@ export function providerFor(
       secret: choice.secret,
       fetchImpl,
     });
+  if (choice.kind === 'anthropic') return anthropicProvider(choice, fetchImpl);
   return geminiProvider(choice, fetchImpl);
 }

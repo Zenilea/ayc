@@ -8,6 +8,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- An `anthropic` tutor and FRQ grader provider calls Claude Haiku 5.5 through the Claude API (`AYC_TUTOR_PROVIDER=anthropic`, `AYC_GRADER_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`). Gemini stays the default.
+- `apps/web/scripts/blind-solve.ts` solves every MCQ blind on two Vertex models, and `frq-check.ts` checks every FRQ rubric against an independent strong answer. Both write resumable results and stop at a dollar budget.
 - `scripts/footprint.sh` reports AYC's disk use for the main checkout, worker worktrees, the production checkout, run logs and the pnpm store, as shown size (what Finder and `du` count) and real size (the APFS private size, which counts clones such as `node_modules` at zero), plus free disk space. `--json` gives bytes for other scripts.
 - `scripts/footprint-guard.sh` deletes `apps/web/.next` build output in worker worktrees that no process is using, previews what `wt-prune` would remove, and enforces the disk budget: it blocks (exit 2) above 8 GB real use or below 40 GB free, warns above 20 GB shown, and reports leftover worktrees (exit 3 with `--fail-on-leftovers`). `--dry-run` and `--report-only` delete nothing. A new `ai.ayc.footprint` LaunchAgent (`scripts/install.sh --footprint-only`) runs it report-only daily at 09:15 and posts a notification when AYC is over budget or a worktree is left over.
 - `content:check` accepts `--root <dir>` so a worker worktree without `node_modules` can be validated by the main checkout's tools, loaded through `node --import` of the tsx loader rather than the tsx CLI, which needs a socket the Codex sandbox blocks.

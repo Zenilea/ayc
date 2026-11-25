@@ -3,14 +3,14 @@ format_version: 1
 id: PLAN-0001
 status: draft
 created: 2026-10-06
-updated: 2026-10-09
+updated: 2026-11-20
 ---
 
 # Close the review loop, then build the trustworthy bank, adaptive daily queue and exam-score layer
 
 ## Goal
 
-Run the phases in order. Each phase is complete only when its items are done, its work is merged to main with gates and CI green, and a fresh harsh review of that phase scores every dimension 9 or more (ADR-0001):
+Run the phases in order, except that W-002 runs first inside the Vertex credit window (ADR-0007). Each phase is complete only when its items are done, its work is merged to main with gates and CI green, and a fresh harsh review of that phase scores every dimension 9 or more (ADR-0001):
 
 - Phase 0: W-001.
 - Phase A: W-002 to W-005.
@@ -19,8 +19,8 @@ Run the phases in order. Each phase is complete only when its items are done, it
 
 Plan-wide constraints:
 
-- Gemini only through Vertex on project claude-code-507316 with allowlisted IDs, server-side.
-- About $20 of Vertex credit.
+- Gemini only through Vertex on project claude-code-507316 with allowlisted IDs, server-side, until the Vertex credit is spent (ADR-0007).
+- Vertex spend is bounded by the $300 credit that ends about 2026-11-30, not the earlier $20.
 - Single user.
 - College Board May 2027 formats.
 - docs/design/tokens.md rules.
@@ -51,17 +51,18 @@ Evidence: [Round 7 merged as e0435e5 with gates from clean on r7-int (unit 49/64
 
 ### W-002 Answer keys are independently verified
 
-Status: todo
-Depends on: [W-001]
-Blocked by: []
-Decisions: [ADR-0001]
+Status: paused
+Depends on: []
+Blocked by: [EXT-VERTEX-403]
+Decisions: [ADR-0001, ADR-0006, ADR-0007]
 Outcome: Every MCQ key and FRQ rubric answer has been checked by a blind solve from a second allowlisted Gemini model. Disagreements are quarantined from practice and mocks until resolved.
-Acceptance: A 100-item pilot that includes known wrong keys catches at least half of them, with a projected full-bank cost of $5 or less. If the pilot fails, the item stops with its evidence. The full run has no unresolved disagreement left in practice or mocks.
-Instructions: []
+Acceptance: A 100-item pilot that includes known wrong keys catches at least half of them, with a projected full-bank cost within the $80 that ADR-0007 allots to verification. If the pilot fails, the item stops with its evidence. The full run has no unresolved disagreement left in practice or mocks.
+Instructions: [EXT-VERTEX-403 clears when claude-code-507316 accepts Vertex calls again or the owner names another project. Then rerun with the same --out directories.]
 Steps:
-1. [status: todo] Build the blind-solve script and run the 100-item pilot.
-2. [status: todo] If the pilot passes, run the full bank, then resolve or quarantine each disagreement.
-Evidence: []
+1. [status: done] Build the blind-solve script and run the 100-item pilot.
+2. [status: in_progress] Run every MCQ through the blind solve and triage disagreements and stems the models call unanswerable.
+3. [status: in_progress] Add an FRQ rubric check to the script, run it on every FRQ, then resolve or quarantine each disagreement.
+Evidence: Pilot 50/50 wrong keys flagged, $1.07. Partial: 938/2278 MCQs, 937 agree, 1 split; 375/594 FRQs, 12 flagged. Stopped by Vertex 403. Details in docs/handoff/rounds/2026-11-19-w002-verification.
 
 ### W-003 Items carry learning-objective and blueprint tags with a coverage map
 

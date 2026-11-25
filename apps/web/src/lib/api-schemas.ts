@@ -45,7 +45,7 @@ const threadChoiceSchema = z.object({
 /** Validated public response bodies shared by API producers and browser clients. */
 export const apiErrorResponseSchema = z.object({ error: z.string() });
 export const tutorChatConfigResponseSchema = z.object({
-  provider: z.enum(['mock', 'gemini', 'siwc']),
+  provider: z.enum(['mock', 'gemini', 'anthropic', 'siwc']),
   bridgeConfigured: z.boolean(),
   providerInfo: z.string().nullable(),
 });
