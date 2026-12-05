@@ -4,12 +4,12 @@ THE PRODUCT
 AYC is a private AP study site for one student (the owner) preparing for four College Board AP exams in May 2027: Biology, Physics 1, Calculus BC, Psychology. It runs on the owner's Mac Mini behind Tailscale, light mode only. Features: course, unit and topic pages with videos and key ideas; practice sets (multiple choice with server-side answer reveal, free response with rubric); AI grading of free-response answers (Gemini via Vertex AI); an AI tutor dock and /tutor page; a spaced-repetition review queue (/review); flashcards with Leitner scheduling; a mistake notebook (/me/mistakes); timed mock exams with an AP score estimate; untimed unit tests and a course challenge; learning insights (/me), a study plan (/plan), search (/search); streak, daily goal and exam countdown on Home; content curation (/curate); backups and ops scripts.
 
 WHAT TO REVIEW
-- Code: the repo at /Users/adhitya/Projects/ayc (git HEAD = d024072). pnpm monorepo: apps/web (Next.js 16 App Router, React 19, Tailwind v4, src/), apps/tutor-bridge, packages/db (Drizzle on PGlite), packages/content (YAML/JSON course content and flashcards), scripts/, docs/. Skip node_modules, .next, dist.
+- Code: the repo at /Users/<owner>/Projects/ayc (git HEAD = d024072). pnpm monorepo: apps/web (Next.js 16 App Router, React 19, Tailwind v4, src/), apps/tutor-bridge, packages/db (Drizzle on PGlite), packages/content (YAML/JSON course content and flashcards), scripts/, docs/. Skip node_modules, .next, dist.
 - UI: full-page screenshots in /tmp/ayc-shots/round2 (desktop-*.png at 1280 wide, mobile-*.png at 390 wide; log.txt lists each page, its URL and any console errors). Open and look at every screenshot with the Read tool. The data is a seeded test user.
 - Project design rules you must respect (they are deliberate; do not ask for these): no gradients or gradient text, no emojis in headings, no colored left-border cards, no glass-morphism, no badge above a headline, no icon library, no fade-in on scroll, no opacity-fade hover, no en dashes in UI copy, no serif, no letter-spaced text, no grain, light mode only. Read docs/design/tokens.md and docs/design/components.md first and judge the UI against them and against the competitors above.
 
 RULES FOR YOU
-- Read-only. Do not edit, create or delete anything inside /Users/adhitya/Projects/ayc. Do not start servers. Never touch port 8790 (production). You may run read-only commands (git log/diff/grep, wc, reading files). Running `pnpm lint` or `pnpm typecheck` there is allowed if useful.
+- Read-only. Do not edit, create or delete anything inside /Users/<owner>/Projects/ayc. Do not start servers. Never touch port 8790 (production). You may run read-only commands (git log/diff/grep, wc, reading files). Running `pnpm lint` or `pnpm typecheck` there is allowed if useful.
 - Evidence for every finding: file:line, or the screenshot name and what is visibly wrong.
 - Severity per finding: critical, high, medium, low.
 

@@ -11,10 +11,10 @@ Error: listen EPERM: operation not permitted /var/folders/ks/wjdm03q963d7643pg1b
     at Server.setupListenHandle [as _listen2] (node:net:2306:21)
     at listenInCluster (node:net:2437:12)
     at Server.listen (node:net:2579:12)
-    at file:///Users/adhitya/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:53:32174
+    at file:///Users/<owner>/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:53:32174
     at new Promise (<anonymous>)
-    at createIpcServer (file:///Users/adhitya/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:53:32152)
-    at async file:///Users/adhitya/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:55:542 {
+    at createIpcServer (file:///Users/<owner>/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:53:32152)
+    at async file:///Users/<owner>/Projects/ayc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs:55:542 {
   code: 'EPERM',
   errno: -1,
   syscall: 'listen',

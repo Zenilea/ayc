@@ -2,10 +2,10 @@
 
 Changed files:
 
-- [scripts/round.sh](/Users/adhitya/Projects/ayc/scripts/round.sh) — process-group signal handling, stdin isolation, safe path checks, round-scoped worktrees, and malformed close-marker refusal.
-- [scripts/test/round.sh](/Users/adhitya/Projects/ayc/scripts/test/round.sh) — symlink, signal, loader execution, prefix-collision, and noninteractive-read coverage.
-- [docs/operations.md](/Users/adhitya/Projects/ayc/docs/operations.md) and [docs/handoff/rounds/README.md](/Users/adhitya/Projects/ayc/docs/handoff/rounds/README.md) — round instructions and checklist.
-- [.gitignore](/Users/adhitya/Projects/ayc/.gitignore) and [scripts/test/run.sh](/Users/adhitya/Projects/ayc/scripts/test/run.sh) — `.runs/` ignore rule and round-test registration.
+- [scripts/round.sh](/Users/<owner>/Projects/ayc/scripts/round.sh) — process-group signal handling, stdin isolation, safe path checks, round-scoped worktrees, and malformed close-marker refusal.
+- [scripts/test/round.sh](/Users/<owner>/Projects/ayc/scripts/test/round.sh) — symlink, signal, loader execution, prefix-collision, and noninteractive-read coverage.
+- [docs/operations.md](/Users/<owner>/Projects/ayc/docs/operations.md) and [docs/handoff/rounds/README.md](/Users/<owner>/Projects/ayc/docs/handoff/rounds/README.md) — round instructions and checklist.
+- [.gitignore](/Users/<owner>/Projects/ayc/.gitignore) and [scripts/test/run.sh](/Users/<owner>/Projects/ayc/scripts/test/run.sh) — `.runs/` ignore rule and round-test registration.
 
 Verification results:
 

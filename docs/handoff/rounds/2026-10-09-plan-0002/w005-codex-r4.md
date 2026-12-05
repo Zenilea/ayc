@@ -2,15 +2,15 @@ Implemented the shared path and process helpers, case insensitive deploy protect
 
 **Changed files**
 
-- [scripts/lib.sh](/Users/adhitya/Projects/ayc/scripts/lib.sh) — added shared canonical path, identity, containment, and in use helpers.
-- [scripts/wt-prune.sh](/Users/adhitya/Projects/ayc/scripts/wt-prune.sh) — added path and branch scoping plus ignored secret retention.
-- [scripts/footprint-guard.sh](/Users/adhitya/Projects/ayc/scripts/footprint-guard.sh) — adopted shared helpers, guarded deletion, and formats its report from the existing measurement.
-- [scripts/round.sh](/Users/adhitya/Projects/ayc/scripts/round.sh) — added deploy protections, worker group handling, and scoped close behavior.
-- [scripts/test/wt-prune.sh](/Users/adhitya/Projects/ayc/scripts/test/wt-prune.sh) — added scope, in use, and secret cases.
-- [scripts/test/footprint-guard.sh](/Users/adhitya/Projects/ayc/scripts/test/footprint-guard.sh) — tightened exit and deploy candidate checks.
-- [scripts/test/round.sh](/Users/adhitya/Projects/ayc/scripts/test/round.sh) — added deploy, symlink, signal, worker group, and scope coverage.
-- [docs/operations.md](/Users/adhitya/Projects/ayc/docs/operations.md) — updated round workflow and close behavior.
-- [docs/handoff/rounds/README.md](/Users/adhitya/Projects/ayc/docs/handoff/rounds/README.md) — updated orchestrator checklist.
+- [scripts/lib.sh](/Users/<owner>/Projects/ayc/scripts/lib.sh) — added shared canonical path, identity, containment, and in use helpers.
+- [scripts/wt-prune.sh](/Users/<owner>/Projects/ayc/scripts/wt-prune.sh) — added path and branch scoping plus ignored secret retention.
+- [scripts/footprint-guard.sh](/Users/<owner>/Projects/ayc/scripts/footprint-guard.sh) — adopted shared helpers, guarded deletion, and formats its report from the existing measurement.
+- [scripts/round.sh](/Users/<owner>/Projects/ayc/scripts/round.sh) — added deploy protections, worker group handling, and scoped close behavior.
+- [scripts/test/wt-prune.sh](/Users/<owner>/Projects/ayc/scripts/test/wt-prune.sh) — added scope, in use, and secret cases.
+- [scripts/test/footprint-guard.sh](/Users/<owner>/Projects/ayc/scripts/test/footprint-guard.sh) — tightened exit and deploy candidate checks.
+- [scripts/test/round.sh](/Users/<owner>/Projects/ayc/scripts/test/round.sh) — added deploy, symlink, signal, worker group, and scope coverage.
+- [docs/operations.md](/Users/<owner>/Projects/ayc/docs/operations.md) — updated round workflow and close behavior.
+- [docs/handoff/rounds/README.md](/Users/<owner>/Projects/ayc/docs/handoff/rounds/README.md) — updated orchestrator checklist.
 
 **Verification**
 

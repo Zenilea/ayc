@@ -2,8 +2,8 @@ Fixed the Bash 3.2 empty-array failure and added the no-deploy-root delete regre
 
 Changed files:
 
-- [scripts/footprint-guard.sh](/Users/adhitya/Projects/ayc/scripts/footprint-guard.sh)
-- [scripts/test/footprint-guard.sh](/Users/adhitya/Projects/ayc/scripts/test/footprint-guard.sh)
+- [scripts/footprint-guard.sh](/Users/<owner>/Projects/ayc/scripts/footprint-guard.sh)
+- [scripts/test/footprint-guard.sh](/Users/<owner>/Projects/ayc/scripts/test/footprint-guard.sh)
 
 Verification:
 

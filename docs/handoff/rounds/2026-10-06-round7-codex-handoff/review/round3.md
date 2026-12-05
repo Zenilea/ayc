@@ -272,10 +272,10 @@ Grading spend is unbounded through mocks and the tutor. Main CI is red. Several 
 - **Inferred, not observed:** the Section I timer sitting under the mobile header (from CSS classes). Gemini parallel tool-call grouping was not verified.
 
 Relevant paths:
-- `/Users/adhitya/Projects/ayc/apps/web/src/lib/plan.ts`
-- `/Users/adhitya/Projects/ayc/apps/web/src/lib/mock-exam.ts`
-- `/Users/adhitya/Projects/ayc/packages/content/courses/calculus-bc/course.yaml`
-- `/Users/adhitya/Projects/ayc/packages/content/questions/psychology/3.1.json`
-- `/Users/adhitya/Projects/ayc/apps/web/src/app/api/frq-grades/route.ts`
-- `/Users/adhitya/Projects/ayc/apps/web/src/components/MockExamFrqSection.tsx`
-- `/Users/adhitya/Projects/ayc/apps/web/src/lib/use-sequenced-saves.test.ts`
+- `/Users/<owner>/Projects/ayc/apps/web/src/lib/plan.ts`
+- `/Users/<owner>/Projects/ayc/apps/web/src/lib/mock-exam.ts`
+- `/Users/<owner>/Projects/ayc/packages/content/courses/calculus-bc/course.yaml`
+- `/Users/<owner>/Projects/ayc/packages/content/questions/psychology/3.1.json`
+- `/Users/<owner>/Projects/ayc/apps/web/src/app/api/frq-grades/route.ts`
+- `/Users/<owner>/Projects/ayc/apps/web/src/components/MockExamFrqSection.tsx`
+- `/Users/<owner>/Projects/ayc/apps/web/src/lib/use-sequenced-saves.test.ts`

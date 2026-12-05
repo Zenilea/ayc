@@ -8,6 +8,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- A README "Status and scope" section for public readers: single-owner design, no credentials in the repository, original question bank, and the AP® trademark notice.
 - An `anthropic` tutor and FRQ grader provider calls Claude Haiku 5.5 through the Claude API (`AYC_TUTOR_PROVIDER=anthropic`, `AYC_GRADER_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`). Gemini stays the default.
 - `apps/web/scripts/blind-solve.ts` solves every MCQ blind on two Vertex models, and `frq-check.ts` checks every FRQ rubric against an independent strong answer. Both write resumable results and stop at a dollar budget.
 - `scripts/footprint.sh` reports AYC's disk use for the main checkout, worker worktrees, the production checkout, run logs and the pnpm store, as shown size (what Finder and `du` count) and real size (the APFS private size, which counts clones such as `node_modules` at zero), plus free disk space. `--json` gives bytes for other scripts.
@@ -42,6 +43,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Archived handoff records no longer contain the owner's home directory, Tailscale host name, tailnet name or GitHub login; they show `<owner>`, `<host>.<tailnet>.ts.net` and `<github-user>` instead.
 - The Gemini model allowlist is now `gemini-3.1-pro-preview` and `gemini-3.8-flash`. `gemini-2.5-pro` and `gemini-2.5-flash` return 404 on Vertex for the AYC project and were removed. The grader golden answers were rewritten to match the current question stems, and the live grader eval scored 82 of 82 exactly on 2026-11-19.
 - `pnpm ayc <command>` replaces `pnpm exec ayc`, which pnpm 12 cannot resolve for the root package's own bin.
 - The `<html>` element sets `data-scroll-behavior="smooth"` so Next 16 scrolls to the top instantly on client navigations again. With smooth scrolling left on, the sticky header overlapped the first breadcrumb link mid-scroll after a mock exam submit, and the accessibility e2e's target-size check failed intermittently (CI runs 37829984959 and 38089378966).

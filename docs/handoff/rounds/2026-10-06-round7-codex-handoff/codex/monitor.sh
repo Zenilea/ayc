@@ -11,7 +11,7 @@ while true; do
     seen[$f]=1; echo "DONE $f: $(head -1 $f)"
   done
   if (( i % 10 == 0 )); then
-    u=$(cd '/Users/adhitya/Claude + Obsidian/.claude/agentflow' && ~/homebrew/bin/python3 agentflow.py usage 2>/dev/null)
+    u=$(cd '/Users/<owner>/Claude + Obsidian/.claude/agentflow' && ~/homebrew/bin/python3 agentflow.py usage 2>/dev/null)
     left=$(echo "$u" | grep '5-hour (codex)' | grep -oE '[0-9]+% remaining' | grep -oE '^[0-9]+')
     wk=$(echo "$u" | grep 'Current week (all models)' | grep -oE '[0-9]+% used' | grep -oE '^[0-9]+')
     [ -n "$wk" ] && (( wk >= 75 )) && echo "WEEKLY $wk% used"

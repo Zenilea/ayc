@@ -2,7 +2,7 @@
 # Part 2: the orchestrator discards the interrupted worker's uncommitted edit by hand, then closes again.
 set -uo pipefail
 export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-M=/Users/adhitya/Projects/ayc; ROUND=2026-10-10-trial2; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial2-log.md"; WT="$HOME/Projects/ayc-wt/$ROUND-content-d"
+M=/Users/<owner>/Projects/ayc; ROUND=2026-10-10-trial2; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial2-log.md"; WT="$HOME/Projects/ayc-wt/$ROUND-content-d"
 cd "$HOME"
 {
 echo; echo "## hand cleanup of the killed worker ($(date '+%H:%M:%S'))"; echo '```'

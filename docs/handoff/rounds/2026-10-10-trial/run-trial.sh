@@ -3,7 +3,7 @@
 # SIGKILL one worker's round.sh mid-run, record the guard's during report.
 set -uo pipefail
 export PATH="$HOME/.local/bin:$HOME/.local/share/pi-node/node-v22.23.2-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-M=/Users/adhitya/Projects/ayc
+M=/Users/<owner>/Projects/ayc
 ROUND=2026-10-10-trial
 P="$M/docs/handoff/rounds/$ROUND"
 LOG="$P/trial-log.md"

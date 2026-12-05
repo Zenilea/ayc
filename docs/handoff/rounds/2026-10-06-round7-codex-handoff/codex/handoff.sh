@@ -6,7 +6,7 @@ r2=/tmp/ayc-codex/r7
 echo "# AYC round 7 Codex handoff"
 echo
 echo "Written $(date '+%Y-%m-%d %H:%M %Z'). Main: $(git -C ~/Projects/ayc log --oneline -1)."
-echo "Codex usage: $(cd '/Users/adhitya/Claude + Obsidian/.claude/agentflow' && ~/homebrew/bin/python3 agentflow.py usage 2>/dev/null | grep '5-hour (codex)' | sed 's/^ *//')"
+echo "Codex usage: $(cd '/Users/<owner>/Claude + Obsidian/.claude/agentflow' && ~/homebrew/bin/python3 agentflow.py usage 2>/dev/null | grep '5-hour (codex)' | sed 's/^ *//')"
 echo
 echo "If Codex is out of quota, the supervisor finishes each job below directly in its worktree, then reviews and gates it as usual (owner instruction 2026-10-06)."
 echo
