@@ -1,4 +1,4 @@
-Updated only [scripts/test/wt-prune.sh](/Users/adhitya/Projects/ayc/scripts/test/wt-prune.sh): added the non-Darwin APFS skip and explicit `FAIL` messages for fixture path and commit lookups, including `IN_USE_PHYSICAL`.
+Updated only [scripts/test/wt-prune.sh](/Users/<owner>/Projects/ayc/scripts/test/wt-prune.sh): added the non-Darwin APFS skip and explicit `FAIL` messages for fixture path and commit lookups, including `IN_USE_PHYSICAL`.
 
 Verification:
 

@@ -7,7 +7,7 @@ path (`BASH_SOURCE` in shell, `import.meta.url` in Node), so the checkout can li
 anywhere. Nothing in `apps/`, `packages/`, `scripts/`, `bin/`, `launchd/` or
 `.github/` hardcodes a directory, and CI does not depend on the checkout path.
 
-The dev checkout is `/Users/adhitya/Projects/ayc`. It may move; if it does, no code
+The dev checkout is `/Users/<owner>/Projects/ayc`. It may move; if it does, no code
 change is needed for builds, tests or CI. Two things do need attention, both
 outside the repo:
 

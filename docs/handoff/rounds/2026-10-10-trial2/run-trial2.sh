@@ -2,7 +2,7 @@
 # PLAN-0002 W-006, second trial: one content worker SIGKILLed cleanly mid-run, then close.
 set -uo pipefail
 export PATH="$HOME/.local/bin:$HOME/.local/share/pi-node/node-v22.23.2-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-M=/Users/adhitya/Projects/ayc; ROUND=2026-10-10-trial2; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial2-log.md"
+M=/Users/<owner>/Projects/ayc; ROUND=2026-10-10-trial2; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial2-log.md"
 cd "$HOME"
 {
 echo "# Trial round $ROUND log (SIGKILL rerun)"; echo; echo "Started $(date '+%Y-%m-%d %H:%M:%S %Z') from $PWD"; echo

@@ -2,7 +2,7 @@
 # Second part of the W-006 trial: a fourth content worker, SIGKILLed about 25 s into its Codex run.
 set -uo pipefail
 export PATH="$HOME/.local/bin:$HOME/.local/share/pi-node/node-v22.23.2-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-M=/Users/adhitya/Projects/ayc; ROUND=2026-10-10-trial; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial-log.md"
+M=/Users/<owner>/Projects/ayc; ROUND=2026-10-10-trial; P="$M/docs/handoff/rounds/$ROUND"; LOG="$P/trial-log.md"
 cd "$HOME"
 bash "$M/scripts/round.sh" worker "$ROUND" content-c --content -- sh -c 'codex exec -s workspace-write --skip-git-repo-check --add-dir "$(dirname "$AYC_WORKER_OUT")" -o "$AYC_WORKER_OUT" - < "$1"' sh "$P/content-c-prompt.md" > "$M/.runs/$ROUND/content-c.launch" 2>&1 &
 A=$!

@@ -13,7 +13,7 @@ The current `content-check` reports **0 Calculus BC findings** in these units. I
 - `6857cad` — unit 9 distractor calculation
 - `9e573a1` — unit 10 answer examples
 
-Changed files are the 24 topic JSON files for units 9 and 10, including [9.2.json](/Users/adhitya/Projects/ayc-wt/r7-Qcalc-d/packages/content/questions/calculus-bc/9.2.json) and [10.1.json](/Users/adhitya/Projects/ayc-wt/r7-Qcalc-d/packages/content/questions/calculus-bc/10.1.json). The worktree is clean.
+Changed files are the 24 topic JSON files for units 9 and 10, including [9.2.json](/Users/<owner>/Projects/ayc-wt/r7-Qcalc-d/packages/content/questions/calculus-bc/9.2.json) and [10.1.json](/Users/<owner>/Projects/ayc-wt/r7-Qcalc-d/packages/content/questions/calculus-bc/10.1.json). The worktree is clean.
 
 ## Verification
 

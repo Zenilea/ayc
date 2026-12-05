@@ -2,10 +2,10 @@ Implemented the review fixes in `round.sh`, its fixture tests, and the requested
 
 Changed files:
 
-- [scripts/round.sh](/Users/adhitya/Projects/ayc/scripts/round.sh)
-- [scripts/test/round.sh](/Users/adhitya/Projects/ayc/scripts/test/round.sh)
-- [docs/operations.md](/Users/adhitya/Projects/ayc/docs/operations.md)
-- [docs/handoff/rounds/README.md](/Users/adhitya/Projects/ayc/docs/handoff/rounds/README.md)
+- [scripts/round.sh](/Users/<owner>/Projects/ayc/scripts/round.sh)
+- [scripts/test/round.sh](/Users/<owner>/Projects/ayc/scripts/test/round.sh)
+- [docs/operations.md](/Users/<owner>/Projects/ayc/docs/operations.md)
+- [docs/handoff/rounds/README.md](/Users/<owner>/Projects/ayc/docs/handoff/rounds/README.md)
 
 Verification results:
 

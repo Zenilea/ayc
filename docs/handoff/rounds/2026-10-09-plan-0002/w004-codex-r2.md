@@ -1,1 +1,1 @@
-Updated [content-root.ts](/Users/adhitya/Projects/ayc/packages/content/src/content-root.ts) to match the requested Prettier formatting.
+Updated [content-root.ts](/Users/<owner>/Projects/ayc/packages/content/src/content-root.ts) to match the requested Prettier formatting.

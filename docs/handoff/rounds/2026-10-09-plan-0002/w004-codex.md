@@ -2,11 +2,11 @@ Implemented `--root <dir>` and `--root=<dir>`. The default content check still r
 
 Changed files:
 
-- [content-check.ts](/Users/adhitya/Projects/ayc/packages/content/bin/content-check.ts)
-- [content-root.ts](/Users/adhitya/Projects/ayc/packages/content/src/content-root.ts)
-- [content-root.test.ts](/Users/adhitya/Projects/ayc/packages/content/test/content-root.test.ts)
-- [content-check-root.sh](/Users/adhitya/Projects/ayc/scripts/test/content-check-root.sh)
-- [run.sh](/Users/adhitya/Projects/ayc/scripts/test/run.sh)
+- [content-check.ts](/Users/<owner>/Projects/ayc/packages/content/bin/content-check.ts)
+- [content-root.ts](/Users/<owner>/Projects/ayc/packages/content/src/content-root.ts)
+- [content-root.test.ts](/Users/<owner>/Projects/ayc/packages/content/test/content-root.test.ts)
+- [content-check-root.sh](/Users/<owner>/Projects/ayc/scripts/test/content-check-root.sh)
+- [run.sh](/Users/<owner>/Projects/ayc/scripts/test/run.sh)
 
 Verification:
 

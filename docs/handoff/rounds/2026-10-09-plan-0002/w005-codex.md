@@ -2,12 +2,12 @@ Implemented W-005. `round.sh` now opens rounds, creates and runs content or code
 
 Changed files:
 
-- [scripts/round.sh](/Users/adhitya/Projects/ayc/scripts/round.sh)
-- [scripts/test/round.sh](/Users/adhitya/Projects/ayc/scripts/test/round.sh)
-- [scripts/test/run.sh](/Users/adhitya/Projects/ayc/scripts/test/run.sh)
-- [.gitignore](/Users/adhitya/Projects/ayc/.gitignore)
-- [docs/operations.md](/Users/adhitya/Projects/ayc/docs/operations.md)
-- [docs/handoff/rounds/README.md](/Users/adhitya/Projects/ayc/docs/handoff/rounds/README.md)
+- [scripts/round.sh](/Users/<owner>/Projects/ayc/scripts/round.sh)
+- [scripts/test/round.sh](/Users/<owner>/Projects/ayc/scripts/test/round.sh)
+- [scripts/test/run.sh](/Users/<owner>/Projects/ayc/scripts/test/run.sh)
+- [.gitignore](/Users/<owner>/Projects/ayc/.gitignore)
+- [docs/operations.md](/Users/<owner>/Projects/ayc/docs/operations.md)
+- [docs/handoff/rounds/README.md](/Users/<owner>/Projects/ayc/docs/handoff/rounds/README.md)
 
 Verification:
 

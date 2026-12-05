@@ -3,7 +3,7 @@ Give the content check a content-root option so a worker worktree that has no no
 
 Today packages/content/bin/content-check.ts fixes its root at line 31 (`const root = fileURLToPath(new URL('../', import.meta.url))`) and derives `courses/` and `questions/` from it, so `packages/content/node_modules/.bin/tsx packages/content/bin/content-check.ts` always checks the checkout the script lives in. Content workers will instead run, from their own worktree with no node_modules:
 
-    /Users/adhitya/Projects/ayc/packages/content/node_modules/.bin/tsx /Users/adhitya/Projects/ayc/packages/content/bin/content-check.ts --root /Users/adhitya/Projects/ayc-wt/<round>-<name>/packages/content
+    /Users/<owner>/Projects/ayc/packages/content/node_modules/.bin/tsx /Users/<owner>/Projects/ayc/packages/content/bin/content-check.ts --root /Users/<owner>/Projects/ayc-wt/<round>-<name>/packages/content
 
 Required behaviour:
 - `--root <dir>` sets the content package directory to check: `<dir>/courses` and `<dir>/questions` are used in place of the script-relative ones. `<dir>` may be given relative to the current directory; resolve it to an absolute path. If `<dir>/courses` is not a directory, print `content-check: --root <dir> has no courses directory` to stderr and exit 2 before checking anything. `--root=<dir>` is accepted as the same thing. `--help` prints one short usage block and exits 0. Any other argument prints the usage to stderr and exits 2.

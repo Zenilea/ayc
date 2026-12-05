@@ -5,6 +5,25 @@ includes topic lessons with worked examples, shuffled practice, unit practice te
 timed mock exams and challenge exams, flashcards, a review queue, progress and study
 planning, and a streamed AI tutor with rubric-based FRQ grading.
 
+## Status and scope
+
+AYC is a personal project, built for one student and run on a single machine
+behind Tailscale. It is not a hosted service. Anyone can read the code and run it
+locally with the quick start below. The production setup described in
+[Operations](docs/operations.md) and [Security](docs/security.md) assumes a single
+owner, and the app does not manage accounts.
+
+The repository holds no credentials. Keys, the owner's email, and the tutor secret
+live in an env file outside the checkout; [`scripts/ayc.env.example`](scripts/ayc.env.example)
+lists the variables with blank values. The tutor and grader call Google Vertex AI
+(Gemini) or the Anthropic API when you configure credentials. For offline work, set
+`AYC_TUTOR_PROVIDER=mock` to use a deterministic mock instead.
+
+The question bank is written to be original (see the
+[question-bank brief](docs/question-bank-brief.md)); released College Board items
+are linked, not reproduced. AP® is a trademark registered by the
+College Board, which is not affiliated with, and does not endorse, this project.
+
 ## Repository layout
 
 - `apps/web` — Next.js 16 App Router site and its API routes.

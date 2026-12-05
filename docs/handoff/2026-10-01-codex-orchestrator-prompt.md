@@ -8,7 +8,7 @@ else (push, install, deploy, launchd, tailscale, other paths). Do not add
 
 ```sh
 cd ~/Projects/ayc && codex -m gpt-6-sol -s workspace-write -a on-request \
-  --add-dir "/Users/adhitya/Claude + Obsidian/Projects/AYC"
+  --add-dir "/Users/<owner>/Claude + Obsidian/Projects/AYC"
 ```
 
 Paste this as the first message:
@@ -22,7 +22,7 @@ Access policy, which overrides convenience: you are running in a workspace-write
 
 Follow the autonomy contract in the snapshot for everything inside the sandbox: take the plan's defaults without asking, reassign a failed worker once then skip and record, and never do the listed owner-only actions (Canva OAuth, Sign in with ChatGPT interest form, YouTube API key, making the repo public, paid signups, any tutor provider other than mock, edits to the Cloud Agent Dashboard repo). Respect every hazard listed, especially: production is 127.0.0.1:8790 behind tailscale serve :8443 and must never be touched by dev or tests (dev/e2e are on 8795); never run `tailscale serve reset`; deploy only from ~/Projects/ayc-deploy with scripts/setup.sh --https; imported owner documents never enter git; draft question banks are not merged until the blind re-derivation and sample review pass.
 
-Work through the phases in order from the snapshot's Resume Steps: Phase 3 video curation (prompt file docs/handoff/phase-3-video-curation-prompt.md), the question-bank verification and the Biology and Calculus BC banks (docs/question-bank-brief.md), then Phases 4e, 5, 6, 7 as specified in ~/.claude/plans/let-s-plan-how-to-dynamic-simon.md. Close every phase with the full check suite, version bump, CHANGELOG promotion, tag, push, redeploy, smoke 4/4, doctor 7/7, a dated entry in the vault file "Projects/AYC/AYC Log.md" and refreshed next actions in "Projects/AYC/AYC.md" (the vault is /Users/adhitya/Claude + Obsidian; edit Markdown there, never run git there). Use your own Co-Authored-By trailer on commits.
+Work through the phases in order from the snapshot's Resume Steps: Phase 3 video curation (prompt file docs/handoff/phase-3-video-curation-prompt.md), the question-bank verification and the Biology and Calculus BC banks (docs/question-bank-brief.md), then Phases 4e, 5, 6, 7 as specified in ~/.claude/plans/let-s-plan-how-to-dynamic-simon.md. Close every phase with the full check suite, version bump, CHANGELOG promotion, tag, push, redeploy, smoke 4/4, doctor 7/7, a dated entry in the vault file "Projects/AYC/AYC Log.md" and refreshed next actions in "Projects/AYC/AYC.md" (the vault is /Users/<owner>/Claude + Obsidian; edit Markdown there, never run git there). Use your own Co-Authored-By trailer on commits.
 
 Run as long as you can inside the sandbox without my input, and ask only through approval prompts. When you stop, give me one message: what shipped per phase with commits and tags, what you skipped and why, open risks, which approvals are still pending, and the exact commands or actions I must take myself.
 ```
