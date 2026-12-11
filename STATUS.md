@@ -24,8 +24,14 @@ PLAN-0003, "Run AYC on Claude Haiku 5.5":
   - The Vertex credit window is archived in
     `docs/handoff/rounds/2026-12-11-vertex-usage-archive/README.md`. The
     repository records about $27 of spend.
-- **W-003** (not done, needs the owner): the 82-criterion grader eval on Haiku.
-  See below.
+- **W-003** (done 2026-12-11, owner-approved spend): the 82-criterion grader
+  eval on Haiku 5.5 scored 81 of 82 exactly (98.8%, threshold 85%) and 82 of 82
+  within one point. See "W-003 grader eval" below. PLAN-0003 is now complete
+  and `PROJECT_INDEX.md` has no active plan.
+- **Grader fix found by the eval**: the Claude grader request sent
+  `temperature: 0`, which Claude Haiku 5.5 rejects with HTTP 400
+  ("`temperature` is deprecated for this model"). Every Haiku FRQ grade failed.
+  The request no longer sends it, and a unit test checks that.
 - **`ANTHROPIC_BASE_URL`** (new): points the Claude provider at a loopback
   stand-in, so the Haiku path can be tested end to end without a key or spend.
   Any host other than `api.anthropic.com` or loopback is refused, so the key
@@ -78,6 +84,36 @@ The production-mode check used a throwaway Playwright spec and a mock server
 outside the repository: `/tmp/ayc-mock-claude/server.mjs`, `haiku.spec.ts` and
 `verify.config.ts`. These are not committed.
 
+## W-003 grader eval (2026-12-11)
+
+The owner approved the spend. The eval ran from `packages/content` in this
+worktree:
+`AYC_GRADER_PROVIDER=anthropic AYC_ANTHROPIC_MODEL=claude-haiku-5-5 node --import tsx ../../apps/web/scripts/grader-eval.ts`
+
+- **Key handling.** The key from `~/.config/ayc/ayc.env` was sourced in a
+  subshell and passed to that one process with `env -i`. No other production
+  setting (such as `AYC_DATA_DIR`) was passed. The key was never printed,
+  logged or written anywhere.
+- **Cost guard.** A metering preload outside the repository
+  (`/tmp/ayc-eval-meter/meter.mjs`) refused any model other than
+  `claude-haiku-5-5`. It logged token usage per call and would have stopped
+  the run at $1, priced conservatively at Haiku 4.5 rates. PLAN-0003 sets no
+  dollar ceiling for the eval; its only figure is the $100 monthly credit.
+- **Sample.** The plan's own golden set: 20 responses, 82 rubric criteria, one
+  call per response.
+
+| Item                      | Result                                                                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exact criterion agreement | 81 of 82 (98.8%); the threshold is 85%                                                                                                                                                                                          |
+| Within one point          | 82 of 82 (100%)                                                                                                                                                                                                                 |
+| Calls                     | 20, all HTTP 200, all `claude-haiku-5-5`                                                                                                                                                                                        |
+| Tokens                    | 36,239 input, 9,305 output (largest prompt 2,058 tokens)                                                                                                                                                                        |
+| Cost                      | about $0.008 at listed Haiku 5.5 rates ($0.10 / $0.50 per million tokens, from third-party listings); at most $0.08 at Haiku 4.5 rates                                                                                          |
+| Failed attempts           | 2 attempts each stopped at call 1 with HTTP 400 `invalid_request_error` "`temperature` is deprecated for this model". No tokens were reported, and Anthropic does not bill rejected requests. This led to the grader fix above. |
+
+The eval script does not say which criterion missed, so the one exact miss is
+not identified. The Gemini result from 2026-11-19 was 82 of 82.
+
 ## Who did what
 
 - **Claude Opus 5.5 (lead)**:
@@ -100,30 +136,26 @@ outside the repository: `/tmp/ayc-mock-claude/server.mjs`, `haiku.spec.ts` and
 
 ## Needs the owner
 
-1. **W-003 grader eval on Haiku.** It needs real Claude API calls, which spend
-   credit, so it was not run.
-   - A key has been in `~/.config/ayc/ayc.env` since 2026-11-26. I checked only
-     that it is set; I did not read the value.
-   - To run it, from `packages/content`:
-     `AYC_GRADER_PROVIDER=anthropic node --import tsx ../../apps/web/scripts/grader-eval.ts`
-   - Then record exact and within-one agreement in docs/tutor.md (the Haiku row
-     says pending). If exact agreement is below 85%, that is a decision for
-     you.
-2. **Review, merge and deploy.**
+1. **Review, merge and deploy, soon.**
+   - Live FRQ grading is very likely failing now. The deployed code (`main` at
+     5bcfda63) still sends `temperature`, and the production env file selects
+     `anthropic` for the grader, so every grade should get the same HTTP 400
+     the eval got. This is inferred from the code and the API's reply; I did not
+     touch the live service to confirm it.
+   - Deploying this branch fixes it.
    - The branch is ready to merge after your review.
    - The production env file already sets `AYC_TUTOR_PROVIDER=anthropic` and
      `AYC_GRADER_PROVIDER=anthropic`, so deploying should not change
      production's provider. Run `ayc doctor` after deploying.
-3. **Total Vertex spend.** The repository records about $27. The Google Cloud
+2. **Total Vertex spend.** The repository records about $27. The Google Cloud
    billing console has the real total for the credit window. The archive
    README notes that you need to confirm it.
-4. **Push the branch.** `git push` failed: the `gh` token for the Zenilea account
-   is invalid and git has no other GitHub credentials. All commits are on the
-   local branch `plan-0003-haiku`. After `gh auth login`, run
-   `git push -u origin plan-0003-haiku`. The nightly doc-sync job's push of
-   `main` will fail the same way until then.
-5. **Codex CLI.** `codex-code-mode-host` is missing on the Mac mini.
-6. **Housekeeping.**
+3. **Push and pull request.** The GitHub login on the mini was fixed on
+   2026-12-11. The branch is held locally until the independent review of this
+   work clears it. Then push `plan-0003-haiku` (never `main`) and open a pull
+   request into `main`.
+4. **Codex CLI.** `codex-code-mode-host` is missing on the Mac mini.
+5. **Housekeeping.**
    - The worktree `.worktrees/plan-0003` is listed in this checkout's
      `.git/info/exclude`, so it does not show as untracked. Remove it with
      `git worktree remove .worktrees/plan-0003` after merging.

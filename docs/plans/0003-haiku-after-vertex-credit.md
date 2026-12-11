@@ -1,10 +1,9 @@
 ---
 format_version: 1
 id: PLAN-0003
-status: active
+status: completed
 created: 2026-11-19
 updated: 2026-12-11
-current_item: W-003
 ---
 
 # Run AYC on Claude Haiku 5.5 once the Vertex credit is spent
@@ -42,16 +41,16 @@ Evidence: apps/web/src/lib/tutor/anthropic.ts and grading/index.ts add it; 23 te
 
 ### W-003 Haiku 5.5 grades FRQs acceptably
 
-Status: todo
+Status: done
 Depends on: [W-001]
-Blocked by: [EXT-ANTHROPIC-API-KEY]
+Blocked by: []
 Decisions: [ADR-0007]
 Outcome: The 82-criterion grader eval on Haiku 5.5 is recorded in docs/tutor.md beside the Gemini result.
 Acceptance: Exact and within-one agreement are recorded. The exact rate is at least the 85% eval threshold, or the shortfall is reported to the owner as a decision.
 Instructions: [EXT-ANTHROPIC-API-KEY clears when the owner provides a Claude API key through the secret request. A key is present in the production env file since 2026-11-26, but running the eval spends Claude API credit, so the owner runs it or approves the run.]
 Steps:
-1. [status: todo] From packages/content run the grader eval with AYC_GRADER_PROVIDER=anthropic and record the result in docs/tutor.md.
-Evidence: [2026-12-11: the eval path is exercised without a key (unit tests with an injected fetch, and a local run against a loopback mock of the Messages API through ANTHROPIC_BASE_URL); docs/tutor.md shows the Haiku row as pending with the command to run.]
+1. [status: done] From packages/content run the grader eval with AYC_GRADER_PROVIDER=anthropic and record the result in docs/tutor.md.
+Evidence: [2026-12-11: the eval path is exercised without a key (unit tests with an injected fetch, and a local run against a loopback mock of the Messages API through ANTHROPIC_BASE_URL); before the key was used, 2026-12-11 owner-approved run from packages/content with the production key loaded into the process only: exact agreement 81 of 82 (98.8%), within one point 82 of 82 (100%), threshold 85% met. 20 calls, all claude-haiku-5-5, 36,239 input and 9,305 output tokens, about $0.008 at listed Haiku 5.5 rates ($0.10/$0.50 per M, third-party listings) and at most $0.08 at Haiku 4.5 rates; a metering preload capped the run at $1. The first two attempts each stopped at call 1 with HTTP 400 "`temperature` is deprecated for this model" (rejected requests, no tokens reported); the Claude grader request no longer sends temperature, with a regression test. Recorded in docs/tutor.md.]
 
 ### W-002 Vertex usage is archived and Haiku is the default
 

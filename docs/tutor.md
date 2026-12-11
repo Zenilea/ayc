@@ -80,12 +80,12 @@ Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other t
 
 The golden set has 20 student responses (82 rubric criteria), with expected points for each criterion. It exits unsuccessfully when exact criterion agreement is below 85% by default; `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
 
-| Provider / model                         | Status / date   | Exact agreement | Within 1 point | Notes                                                 |
-| ---------------------------------------- | --------------- | --------------- | -------------- | ----------------------------------------------------- |
-| `anthropic` / `claude-haiku-5-5`         | Pending (W-003) | —               | —              | Pending owner's `ANTHROPIC_API_KEY` (PLAN-0003 W-003) |
-| `gemini` / `gemini-3.8-flash` (archived) | Run 2026-11-19  | 82 of 82 (100%) | 82 of 82       | Vertex AI run during the November 2026 credit window  |
+| Provider / model                         | Status / date  | Exact agreement  | Within 1 point | Notes                                                |
+| ---------------------------------------- | -------------- | ---------------- | -------------- | ---------------------------------------------------- |
+| `anthropic` / `claude-haiku-5-5`         | Run 2026-12-11 | 81 of 82 (98.8%) | 82 of 82       | PLAN-0003 W-003; 20 calls, about $0.01               |
+| `gemini` / `gemini-3.8-flash` (archived) | Run 2026-11-19 | 82 of 82 (100%)  | 82 of 82       | Vertex AI run during the November 2026 credit window |
 
-The 82-criterion evaluation on Haiku 5.5 is pending the owner's Claude API key (PLAN-0003 W-003). Once `ANTHROPIC_API_KEY` is exported, run it from `packages/content`:
+On 2026-12-11 the 82-criterion evaluation on Haiku 5.5 (PLAN-0003 W-003) scored 81 of 82 criteria exactly (98.8%) and 82 of 82 within one point, above the 85% threshold. It made 20 calls (36,239 input and 9,305 output tokens), about $0.01. The Claude grader request sends no `temperature`, because Haiku 5.5 rejects it with HTTP 400. To re-run it, export `ANTHROPIC_API_KEY` and run from `packages/content`:
 
 ```sh
 AYC_GRADER_PROVIDER=anthropic node --import tsx ../../apps/web/scripts/grader-eval.ts
