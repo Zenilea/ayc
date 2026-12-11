@@ -297,15 +297,19 @@ export async function GET(request: NextRequest) {
     } catch {
       // An unconfigured default (for example no Claude key) is not the active provider.
     }
+    // A development run that fell back to the mock (no Claude key) says so;
+    // test and in-memory runs use the mock on purpose and stay quiet.
+    const intendedMock =
+      process.env.NODE_ENV === 'test' || process.env.AYC_DATA_DIR === 'memory';
     const providerInfo =
-      choice.kind === defaultKind
+      choice.kind === defaultKind && (choice.kind !== 'mock' || intendedMock)
         ? null
         : choice.kind === 'siwc'
           ? 'Running on your ChatGPT plan'
           : choice.kind === 'gemini'
             ? 'Running on Gemini through your Google Cloud project'
             : choice.kind === 'anthropic'
-              ? 'Running on Claude Haiku 5.5 through the Claude API'
+              ? `Running on ${choice.model === 'claude-haiku-5-5' ? 'Claude Haiku 5.5' : choice.model} through the Claude API`
               : 'Mock provider, deterministic replies';
     return Response.json(
       tutorChatConfigResponseSchema.parse({

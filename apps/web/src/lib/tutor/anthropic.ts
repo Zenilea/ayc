@@ -12,10 +12,39 @@ export type AnthropicModel = (typeof ANTHROPIC_MODELS)[number];
 
 export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+
+/**
+ * The Messages endpoint for an optional `ANTHROPIC_BASE_URL`. Only the Claude API
+ * itself or a loopback stand-in (for local end-to-end checks without a key) is
+ * accepted, so a mistyped setting can never send the API key to another host.
+ */
+export function anthropicMessagesUrl(baseUrl?: string): string {
+  const raw = baseUrl?.trim();
+  if (!raw) return ANTHROPIC_MESSAGES_URL;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error('Invalid ANTHROPIC_BASE_URL: not a URL.');
+  }
+  const official =
+    url.protocol === 'https:' && url.hostname === 'api.anthropic.com';
+  const loopback =
+    (url.protocol === 'http:' || url.protocol === 'https:') &&
+    LOOPBACK_HOSTS.has(url.hostname);
+  if (!official && !loopback) {
+    throw new Error(
+      'Invalid ANTHROPIC_BASE_URL: use https://api.anthropic.com or a loopback address.',
+    );
+  }
+  return `${url.origin}${url.pathname.replace(/\/+$/, '')}/v1/messages`;
+}
 
 export type AnthropicProviderOptions = {
   apiKey?: string;
   model: string;
+  messagesUrl?: string;
   timeoutMs: number;
   fetchImpl?: typeof fetch;
 };
@@ -173,23 +202,26 @@ export function anthropicProvider(
       try {
         if (!options.apiKey)
           throw new Error('Claude is not set up. See docs/tutor.md.');
-        const response = await fetchImpl(ANTHROPIC_MESSAGES_URL, {
-          method: 'POST',
-          headers: anthropicHeaders(options.apiKey),
-          body: JSON.stringify({
-            model,
-            max_tokens: 2048,
-            system: request.system,
-            messages: anthropicMessages(request.input),
-            tools: request.tools.map(({ name, description, parameters }) => ({
-              name,
-              description,
-              input_schema: parameters,
-            })),
-            stream: true,
-          }),
-          signal: controller.signal,
-        });
+        const response = await fetchImpl(
+          options.messagesUrl ?? ANTHROPIC_MESSAGES_URL,
+          {
+            method: 'POST',
+            headers: anthropicHeaders(options.apiKey),
+            body: JSON.stringify({
+              model,
+              max_tokens: 2048,
+              system: request.system,
+              messages: anthropicMessages(request.input),
+              tools: request.tools.map(({ name, description, parameters }) => ({
+                name,
+                description,
+                input_schema: parameters,
+              })),
+              stream: true,
+            }),
+            signal: controller.signal,
+          },
+        );
         if (!response.ok) throw new Error('upstream refused request');
 
         const turn: ProviderTurn = { text: '', toolCalls: [] };
@@ -274,6 +306,7 @@ export function anthropicProvider(
 export type AnthropicStructuredRequest = {
   apiKey: string;
   model: string;
+  messagesUrl?: string;
   system: string;
   prompt: string;
   toolName: string;
@@ -290,26 +323,29 @@ export type AnthropicStructuredRequest = {
 export async function anthropicStructured(
   request: AnthropicStructuredRequest,
 ): Promise<unknown> {
-  const response = await (request.fetchImpl ?? fetch)(ANTHROPIC_MESSAGES_URL, {
-    method: 'POST',
-    headers: anthropicHeaders(request.apiKey),
-    body: JSON.stringify({
-      model: request.model,
-      max_tokens: 2048,
-      temperature: 0,
-      system: request.system,
-      messages: [{ role: 'user', content: request.prompt }],
-      tools: [
-        {
-          name: request.toolName,
-          description: 'Record the result.',
-          input_schema: request.inputSchema,
-        },
-      ],
-      tool_choice: { type: 'tool', name: request.toolName },
-    }),
-    signal: AbortSignal.timeout(request.timeoutMs),
-  });
+  const response = await (request.fetchImpl ?? fetch)(
+    request.messagesUrl ?? ANTHROPIC_MESSAGES_URL,
+    {
+      method: 'POST',
+      headers: anthropicHeaders(request.apiKey),
+      body: JSON.stringify({
+        model: request.model,
+        max_tokens: 2048,
+        temperature: 0,
+        system: request.system,
+        messages: [{ role: 'user', content: request.prompt }],
+        tools: [
+          {
+            name: request.toolName,
+            description: 'Record the result.',
+            input_schema: request.inputSchema,
+          },
+        ],
+        tool_choice: { type: 'tool', name: request.toolName },
+      }),
+      signal: AbortSignal.timeout(request.timeoutMs),
+    },
+  );
   if (!response.ok) throw new Error('upstream refused request');
   const payload = (await response.json()) as { content?: Block[] };
   const block = payload.content?.find(

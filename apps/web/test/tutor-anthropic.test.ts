@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ANTHROPIC_MESSAGES_URL,
   anthropicMessages,
+  anthropicMessagesUrl,
   anthropicProvider,
   anthropicStructured,
 } from '../src/lib/tutor/anthropic';
@@ -361,7 +363,8 @@ describe('Claude FRQ grading', () => {
         AYC_GRADER_MODEL: 'claude-haiku-5-5',
       }),
     ).toMatchObject({ kind: 'anthropic' });
-    // Test and memory runs stay on the mock without a key, use Claude with one.
+    // Test and memory runs stay on the mock, even with a key exported; an
+    // explicit provider still selects Claude.
     expect(resolveGraderProvider({ NODE_ENV: 'test' })).toEqual({
       kind: 'mock',
     });
@@ -370,6 +373,16 @@ describe('Claude FRQ grading', () => {
     });
     expect(
       resolveGraderProvider({ AYC_DATA_DIR: 'memory', ANTHROPIC_API_KEY: 'k' }),
+    ).toEqual({ kind: 'mock' });
+    expect(
+      resolveGraderProvider({ NODE_ENV: 'test', ANTHROPIC_API_KEY: 'k' }),
+    ).toEqual({ kind: 'mock' });
+    expect(
+      resolveGraderProvider({
+        AYC_DATA_DIR: 'memory',
+        AYC_GRADER_PROVIDER: 'anthropic',
+        ANTHROPIC_API_KEY: 'k',
+      }),
     ).toMatchObject({ kind: 'anthropic' });
     // An unset provider with an old Vertex project no longer selects Gemini.
     expect(
@@ -434,5 +447,75 @@ describe('Claude FRQ grading', () => {
         fetchImpl,
       }),
     ).resolves.toBeNull();
+  });
+});
+
+describe('ANTHROPIC_BASE_URL', () => {
+  it('defaults to the Claude API and accepts only it or a loopback stand-in', () => {
+    expect(anthropicMessagesUrl()).toBe(ANTHROPIC_MESSAGES_URL);
+    expect(anthropicMessagesUrl('  ')).toBe(ANTHROPIC_MESSAGES_URL);
+    expect(anthropicMessagesUrl('https://api.anthropic.com/')).toBe(
+      ANTHROPIC_MESSAGES_URL,
+    );
+    expect(anthropicMessagesUrl('http://127.0.0.1:8799')).toBe(
+      'http://127.0.0.1:8799/v1/messages',
+    );
+    expect(anthropicMessagesUrl('http://localhost:8799/proxy/')).toBe(
+      'http://localhost:8799/proxy/v1/messages',
+    );
+    for (const bad of [
+      'http://api.anthropic.com',
+      'https://evil.example.com',
+      'https://127.0.0.1.example.com',
+      'file:///etc/passwd',
+      'not a url',
+    ]) {
+      expect(() => anthropicMessagesUrl(bad)).toThrow(/ANTHROPIC_BASE_URL/);
+    }
+  });
+
+  it('routes tutor and grader calls to the configured loopback endpoint', async () => {
+    const env = {
+      AYC_TUTOR_PROVIDER: 'anthropic',
+      AYC_GRADER_PROVIDER: 'anthropic',
+      ANTHROPIC_API_KEY: 'sk-1',
+      ANTHROPIC_BASE_URL: 'http://127.0.0.1:8799',
+    };
+    expect(resolveProvider(env)).toMatchObject({
+      kind: 'anthropic',
+      messagesUrl: 'http://127.0.0.1:8799/v1/messages',
+    });
+    expect(
+      resolveAnthropicConfig({ ANTHROPIC_API_KEY: 'k' }),
+    ).not.toHaveProperty('messagesUrl');
+    const { calls, fetchImpl } = recorder(() =>
+      Response.json({
+        content: [
+          {
+            type: 'tool_use',
+            name: 'record_grade',
+            input: {
+              criteria: [
+                { index: 0, awarded: 1, feedback: 'Named.' },
+                { index: 1, awarded: 0, feedback: 'No example.' },
+              ],
+              summary: 'Add an example.',
+            },
+          },
+        ],
+      }),
+    );
+    await gradeFrq(
+      {
+        prompt: 'Explain encoding.',
+        rubric: [
+          { points: 1, criterion: 'Names encoding' },
+          { points: 1, criterion: 'Gives an example' },
+        ],
+        answer: 'Encoding is the first step.',
+      },
+      { env, fetchImpl },
+    ).catch(() => undefined);
+    expect(calls[0]?.url).toBe('http://127.0.0.1:8799/v1/messages');
   });
 });

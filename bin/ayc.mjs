@@ -93,10 +93,8 @@ async function doctor() {
   // The tutor bridge is optional: with no client id the tutor runs on mock and
   // nothing needs the bridge. So this only complains if it is expected.
   // Unset means Claude Haiku 5.5 (ADR-0007); Gemini and the bridge are explicit.
-  const provider = (process.env.AYC_TUTOR_PROVIDER || 'anthropic').trim();
-  const graderProvider = (
-    process.env.AYC_GRADER_PROVIDER || 'anthropic'
-  ).trim();
+  const provider = process.env.AYC_TUTOR_PROVIDER?.trim() || 'anthropic';
+  const graderProvider = process.env.AYC_GRADER_PROVIDER?.trim() || 'anthropic';
   if (provider === 'siwc' || provider === 'chatgpt') {
     const tutor = run('launchctl', ['print', `${domain}/ai.ayc.tutor`]);
     addCheck(

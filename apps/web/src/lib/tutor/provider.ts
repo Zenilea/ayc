@@ -1,6 +1,6 @@
 import { mockStream } from '@ayc/tutor-bridge/mock';
 import type { MockInput, MockTool } from '@ayc/tutor-bridge/mock';
-import { anthropicProvider } from './anthropic';
+import { anthropicMessagesUrl, anthropicProvider } from './anthropic';
 import { geminiProvider } from './gemini';
 import { defaultCredentialsPath } from './google-auth';
 
@@ -253,6 +253,7 @@ export type ProviderChoice =
       kind: 'anthropic';
       apiKey?: string;
       model: string;
+      messagesUrl?: string;
       timeoutMs: number;
     };
 
@@ -292,6 +293,9 @@ export function resolveAnthropicConfig(
   return {
     kind: 'anthropic',
     apiKey: env.ANTHROPIC_API_KEY?.trim() || undefined,
+    ...(env.ANTHROPIC_BASE_URL?.trim()
+      ? { messagesUrl: anthropicMessagesUrl(env.ANTHROPIC_BASE_URL) }
+      : {}),
     model:
       modelOverride?.trim() ||
       env.AYC_ANTHROPIC_MODEL?.trim() ||
@@ -310,22 +314,19 @@ export function resolveProvider(
   env: Record<string, string | undefined> = process.env,
 ): ProviderChoice {
   const secret = env.AYC_TUTOR_SECRET?.trim();
+  const configured = env.AYC_TUTOR_PROVIDER?.trim() || undefined;
   if (
-    env.AYC_TUTOR_PROVIDER &&
-    !['mock', 'gemini', 'chatgpt', 'siwc', 'anthropic'].includes(
-      env.AYC_TUTOR_PROVIDER,
-    )
+    configured &&
+    !['mock', 'gemini', 'chatgpt', 'siwc', 'anthropic'].includes(configured)
   ) {
     throw new Error(
       'Invalid AYC_TUTOR_PROVIDER. Use anthropic, gemini or chatgpt.',
     );
   }
-  if (env.AYC_TUTOR_PROVIDER === 'gemini') return resolveGeminiConfig(env);
+  if (configured === 'gemini') return resolveGeminiConfig(env);
   if (
-    env.AYC_TUTOR_PROVIDER === 'anthropic' ||
-    (!env.AYC_TUTOR_PROVIDER &&
-      env.NODE_ENV !== 'test' &&
-      env.AYC_DATA_DIR !== 'memory')
+    configured === 'anthropic' ||
+    (!configured && env.NODE_ENV !== 'test' && env.AYC_DATA_DIR !== 'memory')
   ) {
     const choice = resolveAnthropicConfig(env);
     if (!choice.apiKey) {
@@ -338,10 +339,7 @@ export function resolveProvider(
     }
     return choice;
   }
-  if (
-    env.AYC_TUTOR_PROVIDER === 'chatgpt' ||
-    env.AYC_TUTOR_PROVIDER === 'siwc'
-  ) {
+  if (configured === 'chatgpt' || configured === 'siwc') {
     if (!secret) {
       if (env.NODE_ENV === 'production') {
         throw new ProviderConfigurationError(
