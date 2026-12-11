@@ -505,9 +505,10 @@ describe('ANTHROPIC_BASE_URL', () => {
         ],
       }),
     );
-    await gradeFrq(
+    const grade = await gradeFrq(
       {
-        prompt: 'Explain encoding.',
+        course: 'psychology',
+        stem: 'Explain encoding.',
         rubric: [
           { points: 1, criterion: 'Names encoding' },
           { points: 1, criterion: 'Gives an example' },
@@ -515,7 +516,12 @@ describe('ANTHROPIC_BASE_URL', () => {
         answer: 'Encoding is the first step.',
       },
       { env, fetchImpl },
-    ).catch(() => undefined);
+    );
+    expect(grade).toMatchObject({
+      total: 1,
+      max: 2,
+      model: 'claude-haiku-5-5',
+    });
     expect(calls[0]?.url).toBe('http://127.0.0.1:8799/v1/messages');
   });
 });
