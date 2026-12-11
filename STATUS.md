@@ -118,7 +118,7 @@ outside the repository: `/tmp/ayc-mock-claude/server.mjs`, `haiku.spec.ts` and
    billing console has the real total for the credit window. The archive
    README notes that you need to confirm it.
 4. **Push the branch.** `git push` failed: the `gh` token for the Zenilea account
-   is invalid and git has no other GitHub credentials. The 8 commits are on the
+   is invalid and git has no other GitHub credentials. All commits are on the
    local branch `plan-0003-haiku`. After `gh auth login`, run
    `git push -u origin plan-0003-haiku`. The nightly doc-sync job's push of
    `main` will fail the same way until then.
