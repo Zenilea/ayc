@@ -3,7 +3,7 @@ format_version: 1
 id: PLAN-0003
 status: active
 created: 2026-11-19
-updated: 2026-11-20
+updated: 2026-12-11
 current_item: W-003
 ---
 
@@ -16,7 +16,7 @@ The tutor and FRQ grader run on Claude Haiku 5.5 through the Claude API, funded 
 Plan-wide constraints:
 
 - The Claude API key comes from the owner and is never committed.
-- Vertex remains the default until its credit is spent or the owner says to switch.
+- Vertex remains the default until its credit is spent or the owner says to switch. (Met: the credit window ended about 2026-11-30 and the owner directed the switch on 2026-12-11.)
 - Deploys need owner approval.
 
 ## Non-goals
@@ -48,14 +48,14 @@ Blocked by: [EXT-ANTHROPIC-API-KEY]
 Decisions: [ADR-0007]
 Outcome: The 82-criterion grader eval on Haiku 5.5 is recorded in docs/tutor.md beside the Gemini result.
 Acceptance: Exact and within-one agreement are recorded. The exact rate is at least the 85% eval threshold, or the shortfall is reported to the owner as a decision.
-Instructions: [EXT-ANTHROPIC-API-KEY clears when the owner provides a Claude API key through the secret request.]
+Instructions: [EXT-ANTHROPIC-API-KEY clears when the owner provides a Claude API key through the secret request. A key is present in the production env file since 2026-11-26, but running the eval spends Claude API credit, so the owner runs it or approves the run.]
 Steps:
 1. [status: todo] From packages/content run the grader eval with AYC_GRADER_PROVIDER=anthropic and record the result in docs/tutor.md.
-Evidence: []
+Evidence: [2026-12-11: the eval path is exercised without a key (unit tests with an injected fetch, and a local run against a loopback mock of the Messages API through ANTHROPIC_BASE_URL); docs/tutor.md shows the Haiku row as pending with the command to run.]
 
 ### W-002 Vertex usage is archived and Haiku is the default
 
-Status: todo
+Status: done
 Depends on: [W-001, W-003]
 Blocked by: []
 Decisions: [ADR-0007]
@@ -63,5 +63,5 @@ Outcome: Defaults, docs and operations guidance name Haiku 5.5 as the model, and
 Acceptance: A fresh checkout with only the Claude key configured runs the tutor and grader on Haiku. docs/operations.md and docs/tutor.md describe how to re-enable Vertex. A record of the Vertex spend and the stored outputs is in docs/handoff/rounds.
 Instructions: [Start only after the Vertex credit is spent or the owner says to switch.]
 Steps:
-1. [status: todo] Flip the defaults, update the docs and write the Vertex usage archive.
-Evidence: []
+1. [status: done] Flip the defaults, update the docs and write the Vertex usage archive.
+Evidence: [Done 2026-12-11 on branch plan-0003-haiku ahead of W-003, because the owner directed the switch and the credit window had ended. Commits 816aeb08 and c7e97ea2 (defaults, doctor key check, env example, review fixes), e431ea71 and 7c2411dc (docs/tutor.md, docs/operations.md, architecture, security, performance), archive at docs/handoff/rounds/2026-12-11-vertex-usage-archive/README.md. Web unit suite passed; a production build with only ANTHROPIC_API_KEY set and no provider variables ran the tutor and grader on claude-haiku-5-5 against a loopback mock (STATUS.md). Not deployed.]

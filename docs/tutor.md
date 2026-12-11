@@ -39,6 +39,8 @@ When `AYC_TUTOR_PROVIDER` is unset, the provider is `anthropic`; automated tests
 
 Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API is the default engine for both the tutor and the FRQ grader (ADR-0007). Put `ANTHROPIC_API_KEY` in the server environment; the key is read at request time and never sent to the browser. The tutor streams from the Messages API with the same tools. The grader forces one `record_grade` tool call, reads its input as the grade, and applies the same schema and clamping checks as the archived Vertex path.
 
+For local end-to-end checks without a key or spend, `ANTHROPIC_BASE_URL` can point both at a loopback stand-in for the Messages API (for example `http://127.0.0.1:8799`). Only `https://api.anthropic.com` and loopback addresses are accepted, so the key is never sent to another host.
+
 | Variable                         | Default                                                                      | Meaning                                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `AYC_TUTOR_PROVIDER`             | `anthropic`; `mock` in tests/e2e                                             | `anthropic`, `gemini` (archived), or `chatgpt`                                                        |
