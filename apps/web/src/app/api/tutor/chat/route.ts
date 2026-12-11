@@ -45,7 +45,8 @@ function providerError(failure: unknown) {
   const message = failure instanceof Error ? failure.message : '';
   if (
     failure instanceof ProviderConfigurationError ||
-    message.startsWith('Invalid AYC_GEMINI_MODEL')
+    message.startsWith('Invalid AYC_GEMINI_MODEL') ||
+    message.startsWith('Invalid AYC_ANTHROPIC_MODEL')
   )
     return message;
   return 'The tutor could not reach its AI provider. Check the tutor configuration and try again.';
@@ -287,19 +288,24 @@ export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) return new Response('Forbidden', { status: 403 });
   try {
     const choice = resolveProvider();
-    const defaultChoice = resolveProvider({
-      ...process.env,
-      AYC_TUTOR_PROVIDER: undefined,
-    });
+    let defaultKind: string | null = null;
+    try {
+      defaultKind = resolveProvider({
+        ...process.env,
+        AYC_TUTOR_PROVIDER: undefined,
+      }).kind;
+    } catch {
+      // An unconfigured default (for example no Claude key) is not the active provider.
+    }
     const providerInfo =
-      choice.kind === defaultChoice.kind
+      choice.kind === defaultKind
         ? null
         : choice.kind === 'siwc'
           ? 'Running on your ChatGPT plan'
           : choice.kind === 'gemini'
             ? 'Running on Gemini through your Google Cloud project'
             : choice.kind === 'anthropic'
-              ? 'Running on Claude through the Claude API'
+              ? 'Running on Claude Haiku 5.5 through the Claude API'
               : 'Mock provider, deterministic replies';
     return Response.json(
       tutorChatConfigResponseSchema.parse({

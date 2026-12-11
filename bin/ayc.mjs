@@ -92,14 +92,30 @@ async function doctor() {
 
   // The tutor bridge is optional: with no client id the tutor runs on mock and
   // nothing needs the bridge. So this only complains if it is expected.
-  const provider = (process.env.AYC_TUTOR_PROVIDER || 'mock').trim();
-  if (provider === 'siwc') {
+  // Unset means Claude Haiku 5.5 (ADR-0007); Gemini and the bridge are explicit.
+  const provider = (process.env.AYC_TUTOR_PROVIDER || 'anthropic').trim();
+  const graderProvider = (
+    process.env.AYC_GRADER_PROVIDER || 'anthropic'
+  ).trim();
+  if (provider === 'siwc' || provider === 'chatgpt') {
     const tutor = run('launchctl', ['print', `${domain}/ai.ayc.tutor`]);
     addCheck(
       rows,
       'LaunchAgent ai.ayc.tutor loaded',
       tutor.status === 0,
       tutor.status === 0 ? 'loaded' : 'not loaded',
+    );
+  }
+
+  // Claude runs the tutor and the FRQ grader by default. Report only whether the
+  // key is set, never the key itself.
+  if (provider === 'anthropic' || graderProvider === 'anthropic') {
+    const keySet = Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+    addCheck(
+      rows,
+      'ANTHROPIC_API_KEY for Claude Haiku 5.5',
+      keySet,
+      keySet ? 'set' : 'missing',
     );
   }
 

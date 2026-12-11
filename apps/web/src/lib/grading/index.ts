@@ -64,18 +64,31 @@ export function resolveGraderProvider(
       'Invalid AYC_GRADER_PROVIDER. Use gemini, anthropic or mock.',
     );
   }
+  // Unset means Claude Haiku 5.5 (ADR-0007). Test and in-memory runs stay on the
+  // deterministic mock unless a Claude key is present; Gemini needs an explicit
+  // AYC_GRADER_PROVIDER=gemini.
   const useMock =
     configured === 'mock' ||
     (!configured &&
-      !env.AYC_GCP_PROJECT?.trim() &&
+      !env.ANTHROPIC_API_KEY?.trim() &&
       (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'));
   const choice =
     providerOverride ??
     (useMock
       ? { kind: 'mock' as const }
-      : configured === 'anthropic'
-        ? resolveAnthropicConfig(env, env.AYC_GRADER_MODEL)
-        : resolveGeminiConfig(env, env.AYC_GRADER_MODEL));
+      : configured === 'gemini'
+        ? resolveGeminiConfig(env, env.AYC_GRADER_MODEL)
+        : resolveAnthropicConfig(env, env.AYC_GRADER_MODEL));
+  if (
+    !providerOverride &&
+    choice.kind === 'anthropic' &&
+    !choice.apiKey &&
+    env.NODE_ENV === 'production'
+  ) {
+    throw new GraderConfigurationError(
+      'The grader is configured for Claude, but ANTHROPIC_API_KEY is missing.',
+    );
+  }
   if (choice.kind === 'mock' && env.NODE_ENV === 'production') {
     throw new GraderConfigurationError(
       'AYC_GRADER_PROVIDER=mock is not allowed in production.',

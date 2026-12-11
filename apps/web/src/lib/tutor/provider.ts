@@ -303,7 +303,8 @@ export function resolveAnthropicConfig(
 
 /**
  * Automated tests and e2e stay deterministic by default. Other runs default to
- * Gemini; setting `chatgpt` selects the existing local bridge.
+ * Claude Haiku 5.5 through the Claude API (ADR-0007). Gemini on Vertex is archived
+ * but still selectable with `gemini`; `chatgpt` selects the existing local bridge.
  */
 export function resolveProvider(
   env: Record<string, string | undefined> = process.env,
@@ -316,10 +317,16 @@ export function resolveProvider(
     )
   ) {
     throw new Error(
-      'Invalid AYC_TUTOR_PROVIDER. Use gemini, anthropic or chatgpt.',
+      'Invalid AYC_TUTOR_PROVIDER. Use anthropic, gemini or chatgpt.',
     );
   }
-  if (env.AYC_TUTOR_PROVIDER === 'anthropic') {
+  if (env.AYC_TUTOR_PROVIDER === 'gemini') return resolveGeminiConfig(env);
+  if (
+    env.AYC_TUTOR_PROVIDER === 'anthropic' ||
+    (!env.AYC_TUTOR_PROVIDER &&
+      env.NODE_ENV !== 'test' &&
+      env.AYC_DATA_DIR !== 'memory')
+  ) {
     const choice = resolveAnthropicConfig(env);
     if (!choice.apiKey) {
       if (env.NODE_ENV === 'production') {
@@ -349,19 +356,13 @@ export function resolveProvider(
       secret,
     };
   }
-  if (
-    env.AYC_TUTOR_PROVIDER === 'mock' ||
-    (!env.AYC_TUTOR_PROVIDER &&
-      (env.NODE_ENV === 'test' || env.AYC_DATA_DIR === 'memory'))
-  ) {
-    if (env.NODE_ENV === 'production') {
-      throw new ProviderConfigurationError(
-        'AYC_TUTOR_PROVIDER=mock is not allowed in production.',
-      );
-    }
-    return { kind: 'mock' };
+  // Only `mock`, or an unset provider in a test or in-memory run, reaches here.
+  if (env.NODE_ENV === 'production') {
+    throw new ProviderConfigurationError(
+      'AYC_TUTOR_PROVIDER=mock is not allowed in production.',
+    );
   }
-  return resolveGeminiConfig(env);
+  return { kind: 'mock' };
 }
 
 export class ProviderConfigurationError extends Error {}

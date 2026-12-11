@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
       }
       if (error instanceof GraderUnavailableError) {
         return Response.json(
-          { error: 'The grader could not reach Gemini. Try again.' },
+          { error: 'The grader could not reach its AI provider. Try again.' },
           { status: 502 },
         );
       }

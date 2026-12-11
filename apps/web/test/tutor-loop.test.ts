@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   mockProvider,
   parseSseChunk,
+  ProviderConfigurationError,
   providerFor,
   resolveProvider,
   siwcProvider,
@@ -62,22 +63,59 @@ describe('SSE parsing', () => {
 });
 
 describe('provider selection', () => {
-  it('keeps local and test runs on mock and defaults production to Gemini', () => {
+  it('keeps test and in-memory runs on mock and defaults other runs to Claude Haiku 5.5', () => {
     expect(resolveProvider({ NODE_ENV: 'test' })).toEqual({ kind: 'mock' });
-    expect(resolveProvider({ NODE_ENV: 'development' })).toMatchObject({
-      kind: 'gemini',
+    expect(resolveProvider({ AYC_DATA_DIR: 'memory' })).toEqual({
+      kind: 'mock',
     });
-    expect(resolveProvider({ NODE_ENV: 'production' })).toMatchObject({
+    expect(
+      resolveProvider({ NODE_ENV: 'development', ANTHROPIC_API_KEY: 'k' }),
+    ).toMatchObject({ kind: 'anthropic', model: 'claude-haiku-5-5' });
+    expect(
+      resolveProvider({ NODE_ENV: 'production', ANTHROPIC_API_KEY: 'k' }),
+    ).toMatchObject({
+      kind: 'anthropic',
+      apiKey: 'k',
+      model: 'claude-haiku-5-5',
+    });
+    expect(
+      resolveProvider({
+        ANTHROPIC_API_KEY: 'k',
+        AYC_ANTHROPIC_MODEL: 'claude-haiku-5-5',
+      }),
+    ).toMatchObject({ kind: 'anthropic' });
+    // Development without a key still works on the mock.
+    expect(resolveProvider({ NODE_ENV: 'development' })).toEqual({
+      kind: 'mock',
+    });
+    // Production never falls back silently: a missing key or the mock is an error.
+    expect(() => resolveProvider({ NODE_ENV: 'production' })).toThrow(
+      ProviderConfigurationError,
+    );
+    expect(() => resolveProvider({ NODE_ENV: 'production' })).toThrow(
+      /ANTHROPIC_API_KEY is missing/,
+    );
+    expect(() =>
+      resolveProvider({ NODE_ENV: 'production', AYC_DATA_DIR: 'memory' }),
+    ).toThrow(/AYC_TUTOR_PROVIDER=mock/);
+  });
+
+  it('keeps the archived Gemini provider selectable', () => {
+    expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'gemini' })).toMatchObject({
       kind: 'gemini',
       model: 'gemini-3.8-flash',
       location: 'global',
     });
-    expect(() =>
-      resolveProvider({ NODE_ENV: 'production', AYC_DATA_DIR: 'memory' }),
-    ).toThrow(/AYC_TUTOR_PROVIDER=mock/);
-    expect(resolveProvider({ AYC_TUTOR_PROVIDER: 'gemini' })).toMatchObject({
-      kind: 'gemini',
-    });
+    expect(
+      resolveProvider({ NODE_ENV: 'production', AYC_TUTOR_PROVIDER: 'gemini' }),
+    ).toMatchObject({ kind: 'gemini' });
+    expect(
+      resolveProvider({
+        NODE_ENV: 'test',
+        AYC_TUTOR_PROVIDER: 'gemini',
+        ANTHROPIC_API_KEY: 'k',
+      }),
+    ).toMatchObject({ kind: 'gemini' });
   });
 
   it('only uses the bridge when both a provider and a secret are configured', () => {
@@ -117,7 +155,7 @@ describe('provider selection', () => {
 
   it('rejects an unknown provider setting clearly', () => {
     expect(() => resolveProvider({ AYC_TUTOR_PROVIDER: 'other' })).toThrow(
-      /Invalid AYC_TUTOR_PROVIDER/,
+      /Invalid AYC_TUTOR_PROVIDER\. Use anthropic, gemini or chatgpt/,
     );
   });
 });

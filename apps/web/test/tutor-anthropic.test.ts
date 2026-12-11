@@ -11,7 +11,11 @@ import {
   ProviderConfigurationError,
   type Event,
 } from '../src/lib/tutor/provider';
-import { gradeFrq, resolveGraderProvider } from '../src/lib/grading';
+import {
+  GraderConfigurationError,
+  gradeFrq,
+  resolveGraderProvider,
+} from '../src/lib/grading';
 
 const sse = (...events: Array<Record<string, unknown>>) =>
   new Response(
@@ -267,7 +271,7 @@ describe('provider selection', () => {
       }),
     ).toThrow(ProviderConfigurationError);
     expect(() => resolveProvider({ AYC_TUTOR_PROVIDER: 'nonsense' })).toThrow(
-      'Use gemini, anthropic or chatgpt',
+      'Use anthropic, gemini or chatgpt',
     );
     expect(
       providerFor(resolveAnthropicConfig({ ANTHROPIC_API_KEY: 'k' })).name,
@@ -337,6 +341,68 @@ describe('Claude FRQ grading', () => {
     ).rejects.toMatchObject({
       message: 'upstream',
     });
+  });
+
+  it('defaults the grader to Claude Haiku 5.5 and fails clearly without a key', async () => {
+    expect(
+      resolveGraderProvider({
+        NODE_ENV: 'development',
+        ANTHROPIC_API_KEY: 'k',
+      }),
+    ).toMatchObject({
+      kind: 'anthropic',
+      apiKey: 'k',
+      model: 'claude-haiku-5-5',
+    });
+    expect(
+      resolveGraderProvider({
+        ANTHROPIC_API_KEY: 'k',
+        AYC_ANTHROPIC_MODEL: 'claude-haiku-5-5',
+        AYC_GRADER_MODEL: 'claude-haiku-5-5',
+      }),
+    ).toMatchObject({ kind: 'anthropic' });
+    // Test and memory runs stay on the mock without a key, use Claude with one.
+    expect(resolveGraderProvider({ NODE_ENV: 'test' })).toEqual({
+      kind: 'mock',
+    });
+    expect(resolveGraderProvider({ AYC_DATA_DIR: 'memory' })).toEqual({
+      kind: 'mock',
+    });
+    expect(
+      resolveGraderProvider({ AYC_DATA_DIR: 'memory', ANTHROPIC_API_KEY: 'k' }),
+    ).toMatchObject({ kind: 'anthropic' });
+    // An unset provider with an old Vertex project no longer selects Gemini.
+    expect(
+      resolveGraderProvider({ NODE_ENV: 'test', AYC_GCP_PROJECT: 'p' }),
+    ).toEqual({ kind: 'mock' });
+    // Production without a key is a configuration error, never an invented grade.
+    expect(() => resolveGraderProvider({ NODE_ENV: 'production' })).toThrow(
+      GraderConfigurationError,
+    );
+    expect(() => resolveGraderProvider({ NODE_ENV: 'production' })).toThrow(
+      /ANTHROPIC_API_KEY is missing/,
+    );
+    expect(() =>
+      resolveGraderProvider({
+        NODE_ENV: 'production',
+        AYC_GRADER_PROVIDER: 'anthropic',
+      }),
+    ).toThrow(GraderConfigurationError);
+    // Development without a key is the existing unavailable path, not a mock grade.
+    await expect(
+      gradeFrq(input, { env: { NODE_ENV: 'development' } }),
+    ).rejects.toMatchObject({ message: 'setup' });
+    await expect(
+      gradeFrq(input, { env: { NODE_ENV: 'production' } }),
+    ).rejects.toBeInstanceOf(GraderConfigurationError);
+    // Gemini is archived but still selectable, including in memory mode.
+    expect(
+      resolveGraderProvider({
+        AYC_GRADER_PROVIDER: 'gemini',
+        AYC_DATA_DIR: 'memory',
+        AYC_GCP_PROJECT: 'p',
+      }),
+    ).toMatchObject({ kind: 'gemini', project: 'p' });
   });
 
   it('only accepts known grader providers and models', () => {
