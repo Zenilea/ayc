@@ -16,8 +16,12 @@ bridge traffic stays local to the Mini.
   The API also requires a shared secret with at least 32 characters. Sign in uses
   PKCE S256 and one-time state that expires after 10 minutes. The token file is
   mode `0600`, in a mode `0700` directory.
-- **Gemini:** credentials use server-side Application Default Credentials and are
-  never sent to the browser.
+- **Claude API and Vertex AI:** the app holds one API key (`ANTHROPIC_API_KEY`) for
+  the default Claude Haiku 5.5 (`anthropic`) tutor and FRQ grader, read from
+  `~/.config/ayc/ayc.env` (mode `0600`, never committed, never logged, and never sent
+  to the browser; `ayc doctor` reports only whether it is set or missing). Archived
+  Gemini on Vertex AI (`gemini`, selectable) uses server-side Application Default
+  Credentials with no key and is never sent to the browser.
 - **Operations:** the installer sets the env file and token files to `0600`, config,
   data and log directories to `0700`, and removes group and other permissions under
   the data directory. Restore extracts and verifies an archive in a staging
@@ -38,8 +42,11 @@ Anthropic keys (`sk-`, `sk-or-v1-`, `sk-ant-`), GitHub tokens (`ghp_`,
   (`apps/web/.next/standalone`), matched at a token boundary: 0 matches.
 - `.env` is ignored by Git and is not tracked.
 
-Gemini uses Application Default Credentials on the Mini, so the app holds no API
-key. Repeat the scan before each release.
+The app now holds one API key, `ANTHROPIC_API_KEY`, for the default Claude Haiku 5.5
+(`anthropic`) engine; it is read from `~/.config/ayc/ayc.env` (never committed, never
+logged, and `ayc doctor` reports only set or missing). Archived Gemini on Vertex AI
+(`gemini`) uses Application Default Credentials on the Mini with no API key. Repeat
+the scan before each release.
 
 ## Accepted risks
 

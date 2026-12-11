@@ -15,7 +15,8 @@ Next.js web app (apps/web, 127.0.0.1:8790 production / :8795 development)
   ├─ proxy request gate: host allowlist, JSON writes, owner authorization
   ├─ @ayc/content: YAML and question JSON + validated, file-stamp cache
   ├─ @ayc/db: Drizzle + embedded PGlite, migrations and per-user state
-  ├─ Gemini tutor and FRQ grader ── Vertex AI (ADC)
+  ├─ Claude Haiku 5.5 tutor and FRQ grader (default) ── Claude API (ANTHROPIC_API_KEY)
+  ├─ Gemini tutor and FRQ grader (archived, selectable) ── Vertex AI (ADC)
   └─ ChatGPT tutor ── loopback tutor bridge (:8791 API, :8792 login) ── Responses API
 
 Mac mini LaunchAgents: web (:8790), optional tutor bridge, nightly backup,
@@ -64,19 +65,24 @@ when needed, and returns the permitted reveal.
 ## Tutor and grading
 
 The tutor loop, system prompt, tool definitions, thread history, and database writes
-belong to `apps/web`. Gemini on Vertex AI is the default provider and uses server-side
-Application Default Credentials. The `mock` provider is deterministic and used in
+belong to `apps/web`. Claude Haiku 5.5 (`anthropic`, model `claude-haiku-5-5`, configured
+with `ANTHROPIC_API_KEY` and optional `AYC_ANTHROPIC_MODEL`) is the default provider.
+Gemini on Vertex AI (`gemini`, using server-side Application Default Credentials) is
+archived but remains selectable. The `mock` provider is deterministic and used in
 tests. Selecting `chatgpt` sends a request from the web app to
 `apps/tutor-bridge` on loopback; the bridge holds the OAuth token and forwards the
 Responses API stream, but has no course logic and does not open the database.
 Configuration and provider behavior are documented in [Tutor](tutor.md).
 
-FRQ grading uses Gemini on Vertex AI, checks the model response against the rubric,
-and saves one grade per attempted answer. The tutor's `grade_frq` tool and practice
-use the same grading function. AI grading uses the Gemini provider; the mock
-provider has a deterministic grading path for tests. The app permits up to 40 new
-AI grades per user in a rolling 24-hour period. The optional `AYC_GRADER_MODEL`
-overrides the tutor model when it names an allowed Gemini model.
+FRQ grading defaults to Claude Haiku 5.5 (`anthropic`, independent via
+`AYC_GRADER_PROVIDER`), checks the model response against the rubric, and saves one
+grade per attempted answer. The tutor's `grade_frq` tool and practice use the same
+grading function. Gemini on Vertex AI (`gemini`) is archived but remains selectable
+for grading; the `mock` provider has a deterministic grading path for tests and is
+rejected in production. The app permits up to 40 new AI grades per user in a rolling
+24-hour period. The optional `AYC_GRADER_MODEL` overrides the active grader
+provider's model when it names an allowlisted model (default `claude-haiku-5-5` or
+`AYC_ANTHROPIC_MODEL`; `AYC_GEMINI_MODEL` when `AYC_GRADER_PROVIDER=gemini`).
 
 ## Database and backups
 

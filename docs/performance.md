@@ -11,7 +11,7 @@ authenticated requests to each route and fails on any non-2xx response.
 | `POST /api/mock-exams/<id>/submit` (part submit) | 2 ms | 3 ms |
 
 Both are far below anything a student would notice. AI grading and tutor replies are excluded: they
-wait on Gemini, and their time is the model's, not the app's.
+wait on the model provider (Gemini when measured on 2026-10-06; Claude Haiku 5.5 now), and their time is the model's, not the app's.
 
 ## Reproduce
 
