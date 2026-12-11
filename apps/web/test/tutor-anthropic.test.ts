@@ -322,6 +322,8 @@ describe('Claude FRQ grading', () => {
     expect(grade.criteria[1]!.awarded).toBe(2);
     const body = JSON.parse(String(calls[0]!.init.body));
     expect(body.tool_choice).toEqual({ type: 'tool', name: 'record_grade' });
+    // Haiku 5.5 answers 400 "`temperature` is deprecated for this model".
+    expect(body).not.toHaveProperty('temperature');
     expect(body.messages[0].content).toContain('Names encoding');
     expect(body.messages[0].content).toContain('<student_answer>');
   });

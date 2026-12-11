@@ -331,7 +331,7 @@ export async function anthropicStructured(
       body: JSON.stringify({
         model: request.model,
         max_tokens: 2048,
-        temperature: 0,
+        // Claude Haiku 5.5 rejects `temperature` ("deprecated for this model").
         system: request.system,
         messages: [{ role: 'user', content: request.prompt }],
         tools: [
