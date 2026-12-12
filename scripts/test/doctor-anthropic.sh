@@ -30,9 +30,16 @@ printf '%s\n' "$OUT" | grep -Fq "$ROW" || fail 'an anthropic grader alone must b
 
 OUT="$(doctor AYC_TUTOR_PROVIDER=gemini AYC_GRADER_PROVIDER=gemini)"
 printf '%s\n' "$OUT" | grep -Fq "$ROW" && fail 'archived Gemini setup must not require the Claude key'
+printf '%s\n' "$OUT" | grep -F 'Archived Vertex provider' | grep -q 'WARN.*AYC_TUTOR_PROVIDER and AYC_GRADER_PROVIDER=gemini' || fail 'an env file pinning Gemini must warn'
+
+OUT="$(doctor AYC_TUTOR_PROVIDER=gemini AYC_GRADER_PROVIDER=anthropic ANTHROPIC_API_KEY="$SECRET")"
+printf '%s\n' "$OUT" | grep -F 'Archived Vertex provider' | grep -q 'WARN.*AYC_TUTOR_PROVIDER=gemini' || fail 'a tutor left on Gemini must warn'
+
+OUT="$(doctor ANTHROPIC_API_KEY="$SECRET")"
+printf '%s\n' "$OUT" | grep -Fq 'Archived Vertex provider' && fail 'the Claude default must not warn about Vertex'
 
 printf 'ANTHROPIC_API_KEY=%s\n' "$SECRET" > "$TMP/home/.config/ayc/ayc.env"
 OUT="$(doctor)"
 printf '%s\n' "$OUT" | grep -F "$ROW" | grep -q 'PASS.*set' || fail 'a key in the environment file must report set'
 printf '%s\n' "$OUT" | grep -Fq "$SECRET" && fail 'doctor printed the API key from the environment file'
-pass 'doctor checks ANTHROPIC_API_KEY for Claude providers without printing it'
+pass 'doctor checks ANTHROPIC_API_KEY for Claude providers without printing it, and warns about an archived Vertex provider'
