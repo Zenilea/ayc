@@ -50,9 +50,9 @@ PLAN-0003, "Run AYC on Claude Haiku 5.5":
 | Check                                                                                                                                      | Result                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm format:check`, `lint`, `typecheck`, `content:check`, `check-visual-patterns.py`                                                      | pass                                                                                                                                                                                                                                        |
-| `pnpm test` (all packages and the script suite)                                                                                            | pass: web 478, content 182, db 65, bridge 49                                                                                                                                                                                                |
+| `pnpm test` (all packages and the script suite)                                                                                            | pass: web 485, content 182, db 65, bridge 49                                                                                                                                                                                                |
 | `pnpm build` (production standalone, in the worktree)                                                                                      | pass                                                                                                                                                                                                                                        |
-| `pnpm e2e`, the full suite (dev, mobile and tailscale projects)                                                                            | 97 of 97 in one run with `--workers=2`                                                                                                                                                                                                      |
+| `pnpm e2e`, the full suite (dev, mobile and tailscale projects)                                                                            | 97 of 97 in one run with `--workers=2` (after the review fixes too)                                                                                                                                                                         |
 | Nav test with the server clock faked to 2026-11-20, 2026-11-25 and 2027-02-01 (all mock days)                                              | old test fails on 2026-11-25 (0 links, expected 1); new test passes on all three and on today's date                                                                                                                                        |
 | Production build, only `ANTHROPIC_API_KEY` set (a fake key), no provider variables, fresh temp data dir, mock Claude API on 127.0.0.1:8799 | `/api/tutor/chat` reports `anthropic`. Through the UI, an FRQ answer was graded (1 of 3 points, per-criterion feedback shown) and a tutor reply streamed in. The mock logged two calls, both with model `claude-haiku-5-5` and a key header |
 | The same production build with no key                                                                                                      | `/api/tutor/chat` returns 503 "The tutor is configured for Claude, but ANTHROPIC_API_KEY is missing."                                                                                                                                       |
@@ -113,6 +113,53 @@ worktree:
 
 The eval script does not say which criterion missed, so the one exact miss is
 not identified. The Gemini result from 2026-11-19 was 82 of 82.
+
+## Independent review fixes (2026-12-11)
+
+An independent multi-model review (report on the owner's MacBook, not on this
+mini) raised five items. All five are fixed and committed locally:
+
+1. **S1: thinking blocks dropped between tool rounds** (b5486acf). The Claude
+   tutor now keeps the thinking blocks (with their signatures), redacted
+   thinking and text blocks streamed before a tool call. It replays them,
+   unmodified and in order, before that `tool_use` in the next round.
+   - A test drives the real tutor loop against a mock Messages API that
+     answers 400 when the signed thinking block is missing. With the replay
+     disabled, that test fails.
+   - Live proof: one owner-approved tutor turn on `claude-haiku-5-5`, metered
+     with a $0.25 hard stop. It called `get_topic` and answered correctly in
+     the second round. 2 calls, both HTTP 200, 3,737 input and 103 output
+     tokens: about $0.0004 at listed Haiku 5.5 rates and at most $0.004 at
+     Haiku 4.5 rates.
+   - Caveat: Haiku 5.5 returned no thinking block on this request. The live
+     turn proves the tool round-trip, but the thinking replay itself is proven
+     only against the mock.
+2. **Redirects from `ANTHROPIC_BASE_URL`** (b5486acf). Both Claude requests set
+   `redirect: 'error'`. A test with two real loopback servers (a 307
+   redirector and a target) checks that the target never receives the key or
+   the body, for the tutor and for the grader.
+3. **Tests calling the paid API when a provider is exported** (83026291).
+   - vitest forces the mock tutor and grader and clears model keys and
+     projects.
+   - A vitest setup file makes any fetch to anthropic.com, googleapis.com or
+     openai.com fail.
+   - Playwright clears the same variables for both web servers and pins the
+     dev server to the mock.
+   - All web tests passed with `AYC_TUTOR_PROVIDER=anthropic`,
+     `AYC_GRADER_PROVIDER=anthropic` and a fake key exported.
+4. **Archived Vertex scripts** (660cdad3).
+   - `blind-solve.ts` and `frq-check.ts` refuse to run without
+     `--allow-vertex-spend`. Both refusals were checked.
+   - `frq-check` charges the budget guard for the solve as soon as it returns,
+     so a grading failure no longer hides Vertex spend.
+   - Failed spend is saved to `failed-spend.jsonl` and counted again on
+     resume. Unit tests cover all of this.
+5. **`ayc doctor` and old env files** (33d51c6f). A WARN row, not a failure,
+   names `AYC_TUTOR_PROVIDER` and/or `AYC_GRADER_PROVIDER` when either is still
+   `gemini`. The doctor script test covers both, one, and neither.
+
+The review's NITs were not taken: only the five-item summary reached this
+machine, not the report itself.
 
 ## Who did what
 
