@@ -1,3 +1,5 @@
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import {
   ANTHROPIC_MESSAGES_URL,
@@ -13,6 +15,7 @@ import {
   ProviderConfigurationError,
   type Event,
 } from '../src/lib/tutor/provider';
+import { runTutorLoop } from '../src/lib/tutor/loop';
 import {
   GraderConfigurationError,
   gradeFrq,
@@ -525,5 +528,218 @@ describe('ANTHROPIC_BASE_URL', () => {
       model: 'claude-haiku-5-5',
     });
     expect(calls[0]?.url).toBe('http://127.0.0.1:8799/v1/messages');
+  });
+});
+
+describe('Claude thinking blocks across tool rounds', () => {
+  const thinking = {
+    type: 'thinking',
+    thinking: 'The student wants a definition; look it up first.',
+    signature: 'sig-abc123',
+  };
+  // Behaves like the Messages API: a tool-use history must replay the assistant's
+  // thinking block, unmodified and before the tool_use, or the request is a 400.
+  function messagesApi() {
+    const bodies: Array<Record<string, unknown>> = [];
+    const fetchImpl = (async (
+      _url: string | URL | Request,
+      init?: RequestInit,
+    ) => {
+      const body = JSON.parse(String(init?.body)) as {
+        messages: Array<{
+          role: string;
+          content: Array<Record<string, unknown>>;
+        }>;
+      };
+      bodies.push(body);
+      const assistant = body.messages.find(
+        (message) => message.role === 'assistant',
+      );
+      if (!assistant) {
+        return sse(
+          { type: 'message_start', message: { id: 'm1' } },
+          {
+            type: 'content_block_start',
+            index: 0,
+            content_block: { type: 'thinking', thinking: '', signature: '' },
+          },
+          {
+            type: 'content_block_delta',
+            index: 0,
+            delta: {
+              type: 'thinking_delta',
+              thinking: 'The student wants a definition; ',
+            },
+          },
+          {
+            type: 'content_block_delta',
+            index: 0,
+            delta: { type: 'thinking_delta', thinking: 'look it up first.' },
+          },
+          {
+            type: 'content_block_delta',
+            index: 0,
+            delta: { type: 'signature_delta', signature: 'sig-abc123' },
+          },
+          { type: 'content_block_stop', index: 0 },
+          {
+            type: 'content_block_start',
+            index: 1,
+            content_block: { type: 'text', text: '' },
+          },
+          {
+            type: 'content_block_delta',
+            index: 1,
+            delta: { type: 'text_delta', text: 'Let me check. ' },
+          },
+          { type: 'content_block_stop', index: 1 },
+          {
+            type: 'content_block_start',
+            index: 2,
+            content_block: {
+              type: 'tool_use',
+              id: 'toolu_1',
+              name: 'lookup_definition',
+              input: {},
+            },
+          },
+          {
+            type: 'content_block_delta',
+            index: 2,
+            delta: {
+              type: 'input_json_delta',
+              partial_json: '{"term":"encoding"}',
+            },
+          },
+          { type: 'content_block_stop', index: 2 },
+          { type: 'message_delta', delta: { stop_reason: 'tool_use' } },
+        );
+      }
+      const [first, second, third] = assistant.content;
+      if (
+        JSON.stringify(first) !== JSON.stringify(thinking) ||
+        JSON.stringify(second) !==
+          JSON.stringify({ type: 'text', text: 'Let me check. ' }) ||
+        third?.type !== 'tool_use'
+      ) {
+        return Response.json(
+          {
+            type: 'error',
+            error: {
+              type: 'invalid_request_error',
+              message: 'thinking block missing',
+            },
+          },
+          { status: 400 },
+        );
+      }
+      return sse(
+        {
+          type: 'content_block_start',
+          index: 0,
+          content_block: { type: 'text', text: '' },
+        },
+        {
+          type: 'content_block_delta',
+          index: 0,
+          delta: { type: 'text_delta', text: 'Encoding stores information.' },
+        },
+        { type: 'content_block_stop', index: 0 },
+        { type: 'message_delta', delta: { stop_reason: 'end_turn' } },
+      );
+    }) as typeof fetch;
+    return { bodies, fetchImpl };
+  }
+
+  it('replays the signed thinking block before the tool_use in the next round', async () => {
+    const api = messagesApi();
+    const provider = anthropicProvider({
+      apiKey: 'sk-1',
+      model: 'claude-haiku-5-5',
+      timeoutMs: 1000,
+      fetchImpl: api.fetchImpl,
+    });
+    const result = await runTutorLoop({
+      provider,
+      system: 'Tutor.',
+      history: [],
+      message: 'What is encoding?',
+      toolContext: { userId: 'u1', course: 'psychology', topicId: '1.1' },
+    });
+    expect(api.bodies).toHaveLength(2);
+    expect(result.text).toContain('Encoding stores information.');
+    expect(result.finishReason).toBe('complete');
+  });
+
+  it('is rejected by the API when the thinking block is dropped', async () => {
+    const api = messagesApi();
+    const messages = anthropicMessages([
+      { role: 'user', content: 'What is encoding?' },
+      {
+        type: 'function_call',
+        call_id: 'toolu_1',
+        name: 'lookup_definition',
+        arguments: '{}',
+      },
+      { type: 'function_call_output', call_id: 'toolu_1', output: '{}' },
+    ]);
+    const response = await api.fetchImpl(
+      'https://api.anthropic.com/v1/messages',
+      {
+        method: 'POST',
+        body: JSON.stringify({ messages }),
+      },
+    );
+    expect(response.status).toBe(400);
+  });
+});
+
+describe('redirects from ANTHROPIC_BASE_URL', () => {
+  it('never forwards the key or body to the redirect target', async () => {
+    const seenByTarget: string[] = [];
+    const target = createServer((req, res) => {
+      seenByTarget.push(String(req.headers['x-api-key'] ?? 'no-key'));
+      res.writeHead(200, { 'content-type': 'application/json' }).end('{}');
+    });
+    await new Promise<void>((done) => target.listen(0, '127.0.0.1', done));
+    const targetPort = (target.address() as AddressInfo).port;
+    const redirector = createServer((_req, res) => {
+      res
+        .writeHead(307, {
+          location: `http://127.0.0.1:${targetPort}/v1/messages`,
+        })
+        .end();
+    });
+    await new Promise<void>((done) => redirector.listen(0, '127.0.0.1', done));
+    const redirectPort = (redirector.address() as AddressInfo).port;
+    try {
+      const env = {
+        AYC_GRADER_PROVIDER: 'anthropic',
+        ANTHROPIC_API_KEY: 'sk-must-not-leak',
+        ANTHROPIC_BASE_URL: `http://127.0.0.1:${redirectPort}`,
+      };
+      await expect(
+        gradeFrq(
+          {
+            course: 'psychology',
+            stem: 'Explain encoding.',
+            rubric: [{ points: 1, criterion: 'Names encoding' }],
+            answer: 'Encoding is the first step.',
+          },
+          { env },
+        ),
+      ).rejects.toThrow();
+      const provider = providerFor(
+        resolveProvider({ ...env, AYC_TUTOR_PROVIDER: 'anthropic' }),
+      );
+      const events: Event[] = [];
+      await expect(
+        provider.stream(request, (event) => events.push(event)),
+      ).rejects.toThrow('The tutor could not reach Claude.');
+      expect(seenByTarget).toEqual([]);
+    } finally {
+      redirector.close();
+      target.close();
+    }
   });
 });
