@@ -1,16 +1,18 @@
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useRef, type RefObject } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 
-function SearchFormWithQuery() {
-  const searchParams = useSearchParams();
-  const query = searchParams.get('q') ?? '';
-  return <HeaderSearchForm key={query} initialQuery={query} />;
-}
-
-export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
+export function HeaderSearchForm({
+  initialQuery,
+  inputRef,
+  onInput,
+}: {
+  initialQuery: string;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  onInput?: () => void;
+}) {
   return (
     <form
       action="/search"
@@ -26,6 +28,8 @@ export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
         name="q"
         type="search"
         defaultValue={initialQuery}
+        ref={inputRef}
+        onInput={onInput}
         placeholder="Search"
         className={[
           'min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm',
@@ -44,10 +48,37 @@ export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
   );
 }
 
+/**
+ * The header search box. It renders at once, with no Suspense fallback: a
+ * `useSearchParams` boundary streamed a fallback form first and swapped in a new
+ * one later, which threw away anything typed into the fallback (the search then
+ * went out as `/search?q=`). The results page's query is filled in after
+ * hydration instead, unless the student has already started typing.
+ */
 export function HeaderSearch() {
+  const pathname = usePathname();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const typed = useRef(false);
+  const shownPath = useRef<string | null>(null);
+  useEffect(() => {
+    const field = inputRef.current;
+    if (!field) return;
+    const firstRun = shownPath.current === null;
+    const navigated = !firstRun && shownPath.current !== pathname;
+    shownPath.current = pathname;
+    if (navigated) typed.current = false;
+    // Text typed before hydration fires no React onInput; keep it too.
+    if (firstRun && field.value !== '') typed.current = true;
+    if (typed.current) return;
+    field.value = new URLSearchParams(window.location.search).get('q') ?? '';
+  }, [pathname]);
   return (
-    <Suspense fallback={<HeaderSearchForm initialQuery="" />}>
-      <SearchFormWithQuery />
-    </Suspense>
+    <HeaderSearchForm
+      initialQuery=""
+      inputRef={inputRef}
+      onInput={() => {
+        typed.current = true;
+      }}
+    />
   );
 }

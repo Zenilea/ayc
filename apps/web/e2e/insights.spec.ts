@@ -24,11 +24,18 @@ test('an answer appears in insights, the four-course plan, and topic search', as
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'This week' })).toBeVisible();
 
-  await page
-    .getByRole('searchbox', { name: 'Search courses and topics' })
-    .fill('Interaction of Heredity and Environment');
+  const searchbox = page.getByRole('searchbox', {
+    name: 'Search courses and topics',
+  });
+  await searchbox.fill('Interaction of Heredity and Environment');
+  await expect(searchbox).toHaveValue(
+    'Interaction of Heredity and Environment',
+  );
   await page.getByRole('button', { name: 'Go' }).click();
-  await expect(page).toHaveURL(/\/search\?q=/);
+  // The exact query, so a search that lost the typed text (`?q=`) fails here.
+  await expect(page).toHaveURL(
+    /\/search\?q=Interaction\+of\+Heredity\+and\+Environment$/,
+  );
   await expect(
     page.getByRole('region', { name: 'Topics' }).getByRole('link', {
       name: 'Interaction of Heredity and Environment',

@@ -62,3 +62,59 @@ test('broad search starts compact and can expand each result group', async ({
   await expect(collapse).toBeVisible();
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
 });
+
+test('text typed into the header search while the page is still loading is kept and submitted', async ({
+  page,
+}) => {
+  // A slow runner, as in CI run 48908695030: React's batched Suspense reveal
+  // ($RV, React 19 internals) fires late, and the app's scripts are held back so
+  // the box is typed into before hydration. A header form swapped in by a
+  // Suspense boundary would drop the text and search for `?q=`.
+  await page.addInitScript(() => {
+    let reveal: ((batch: unknown) => void) | undefined;
+    Object.defineProperty(window, '$RV', {
+      configurable: true,
+      set(value: (batch: unknown) => void) {
+        reveal = value;
+      },
+      get() {
+        return (
+          reveal && ((batch: unknown) => setTimeout(() => reveal!(batch), 1000))
+        );
+      },
+    });
+  });
+  let release!: () => void;
+  const scriptsHeld = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await scriptsHeld;
+    await route.continue();
+  });
+  await page.goto('/plan', { waitUntil: 'commit' });
+  const searchbox = page.getByRole('searchbox', {
+    name: 'Search courses and topics',
+  });
+  await searchbox.fill('Interaction of Heredity and Environment');
+  release();
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+  // Every streamed Suspense boundary has been revealed.
+  await page.waitForFunction(
+    () => document.querySelectorAll('div[hidden][id^="S:"]').length === 0,
+  );
+  await expect(searchbox).toHaveValue(
+    'Interaction of Heredity and Environment',
+  );
+  await page.getByRole('button', { name: 'Go' }).click();
+  await expect(page).toHaveURL(
+    /\/search\?q=Interaction\+of\+Heredity\+and\+Environment$/,
+  );
+  await expect(searchbox).toHaveValue(
+    'Interaction of Heredity and Environment',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Topics' }).getByRole('link', {
+      name: 'Interaction of Heredity and Environment',
+      exact: true,
+    }),
+  ).toBeVisible();
+});
