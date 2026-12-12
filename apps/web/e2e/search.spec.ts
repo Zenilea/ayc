@@ -118,3 +118,36 @@ test('text typed into the header search while the page is still loading is kept 
     }),
   ).toBeVisible();
 });
+
+test('text typed into the header search while the next page loads is kept', async ({
+  page,
+}) => {
+  await gotoReady(page, '/plan');
+  // Hold the client navigation's server-component request so the next page is
+  // still loading while the student types.
+  let release!: () => void;
+  const rscHeld = new Promise<void>((resolve) => (release = resolve));
+  let held = false;
+  await page.route('**/review**', async (route) => {
+    if (route.request().headers()['rsc'] === '1') {
+      held = true;
+      await rscHeld;
+    }
+    await route.continue();
+  });
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Review', exact: true })
+    .click();
+  await expect.poll(() => held).toBe(true);
+  const searchbox = page.getByRole('searchbox', {
+    name: 'Search courses and topics',
+  });
+  await searchbox.fill('enzyme');
+  release();
+  await expect(page).toHaveURL(/\/review$/);
+  await expect(
+    page.getByRole('heading', { name: 'Review', exact: true }),
+  ).toBeVisible();
+  await expect(searchbox).toHaveValue('enzyme');
+});

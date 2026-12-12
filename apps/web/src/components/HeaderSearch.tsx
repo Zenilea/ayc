@@ -7,11 +7,9 @@ import { Button } from '@/components/ui/button';
 export function HeaderSearchForm({
   initialQuery,
   inputRef,
-  onInput,
 }: {
   initialQuery: string;
   inputRef?: RefObject<HTMLInputElement | null>;
-  onInput?: () => void;
 }) {
   return (
     <form
@@ -29,7 +27,6 @@ export function HeaderSearchForm({
         type="search"
         defaultValue={initialQuery}
         ref={inputRef}
-        onInput={onInput}
         placeholder="Search"
         className={[
           'min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm',
@@ -53,32 +50,31 @@ export function HeaderSearchForm({
  * `useSearchParams` boundary streamed a fallback form first and swapped in a new
  * one later, which threw away anything typed into the fallback (the search then
  * went out as `/search?q=`). The results page's query is filled in after
- * hydration instead, unless the student has already started typing.
+ * hydration instead.
+ *
+ * The effect only replaces text it wrote itself. Anything the student typed,
+ * before hydration or while the next page was loading, stays.
+ *
+ * It re-runs only when the pathname changes. A client-side link from one
+ * `/search?q=` URL to another would keep the old query in the box; today every
+ * search is a full page load through the form, so that cannot happen.
  */
 export function HeaderSearch() {
   const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
-  const typed = useRef(false);
-  const shownPath = useRef<string | null>(null);
+  /** The value this effect last put in the box; null until it first runs. */
+  const written = useRef<string | null>(null);
   useEffect(() => {
     const field = inputRef.current;
     if (!field) return;
-    const firstRun = shownPath.current === null;
-    const navigated = !firstRun && shownPath.current !== pathname;
-    shownPath.current = pathname;
-    if (navigated) typed.current = false;
-    // Text typed before hydration fires no React onInput; keep it too.
-    if (firstRun && field.value !== '') typed.current = true;
-    if (typed.current) return;
-    field.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    const untouched =
+      written.current === null
+        ? field.value === ''
+        : field.value === written.current;
+    if (!untouched) return;
+    const query = new URLSearchParams(window.location.search).get('q') ?? '';
+    field.value = query;
+    written.current = query;
   }, [pathname]);
-  return (
-    <HeaderSearchForm
-      initialQuery=""
-      inputRef={inputRef}
-      onInput={() => {
-        typed.current = true;
-      }}
-    />
-  );
+  return <HeaderSearchForm initialQuery="" inputRef={inputRef} />;
 }
