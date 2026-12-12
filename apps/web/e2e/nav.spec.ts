@@ -42,11 +42,30 @@ test('Today shows the study dashboard and shared footer', async ({ page }) => {
       new RegExp(`/c/${courseSlug(course)}/flashcards`),
     );
   }
-  await expect(
-    page.getByRole('link', {
-      name: /Interaction of Heredity and Environment AP Psychology/,
-    }),
-  ).toHaveCount(1);
+  // Today's plan follows the server's real date. On a course's mock exam day
+  // (fixed back from the exam date every 14 days) the mock fills the daily
+  // budget and the day's topics move to the next days, so the first
+  // Psychology topic is only due on days without a mock.
+  const todayPlan = page
+    .getByRole('region', { name: 'Today’s plan' })
+    .getByRole('listitem');
+  await expect(todayPlan.first()).toBeAttached();
+  const planHrefs = await todayPlan
+    .getByRole('link')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(planHrefs.length).toBeGreaterThan(0);
+  expect(planHrefs.length).toBeLessThanOrEqual(4);
+  for (const href of planHrefs) {
+    expect(href).toMatch(
+      /^\/c\/(?:biology|calculus-bc|physics-1|psychology)\/(?:mock-exam|u\/\d+\/t\/[\w.-]+)$/,
+    );
+  }
+  const heredity = page.getByRole('link', {
+    name: /Interaction of Heredity and Environment AP Psychology/,
+  });
+  if (!planHrefs.some((href) => href?.endsWith('/mock-exam'))) {
+    await expect(heredity).toHaveCount(1);
+  }
 });
 
 function courseSlug(course: string) {

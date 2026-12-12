@@ -1,16 +1,16 @@
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useRef, type RefObject } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 
-function SearchFormWithQuery() {
-  const searchParams = useSearchParams();
-  const query = searchParams.get('q') ?? '';
-  return <HeaderSearchForm key={query} initialQuery={query} />;
-}
-
-export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
+export function HeaderSearchForm({
+  initialQuery,
+  inputRef,
+}: {
+  initialQuery: string;
+  inputRef?: RefObject<HTMLInputElement | null>;
+}) {
   return (
     <form
       action="/search"
@@ -26,6 +26,7 @@ export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
         name="q"
         type="search"
         defaultValue={initialQuery}
+        ref={inputRef}
         placeholder="Search"
         className={[
           'min-w-0 flex-1 rounded-control border border-line bg-paper px-3 text-sm',
@@ -44,10 +45,36 @@ export function HeaderSearchForm({ initialQuery }: { initialQuery: string }) {
   );
 }
 
+/**
+ * The header search box. It renders at once, with no Suspense fallback: a
+ * `useSearchParams` boundary streamed a fallback form first and swapped in a new
+ * one later, which threw away anything typed into the fallback (the search then
+ * went out as `/search?q=`). The results page's query is filled in after
+ * hydration instead.
+ *
+ * The effect only replaces text it wrote itself. Anything the student typed,
+ * before hydration or while the next page was loading, stays.
+ *
+ * It re-runs only when the pathname changes. A client-side link from one
+ * `/search?q=` URL to another would keep the old query in the box; today every
+ * search is a full page load through the form, so that cannot happen.
+ */
 export function HeaderSearch() {
-  return (
-    <Suspense fallback={<HeaderSearchForm initialQuery="" />}>
-      <SearchFormWithQuery />
-    </Suspense>
-  );
+  const pathname = usePathname();
+  const inputRef = useRef<HTMLInputElement>(null);
+  /** The value this effect last put in the box; null until it first runs. */
+  const written = useRef<string | null>(null);
+  useEffect(() => {
+    const field = inputRef.current;
+    if (!field) return;
+    const untouched =
+      written.current === null
+        ? field.value === ''
+        : field.value === written.current;
+    if (!untouched) return;
+    const query = new URLSearchParams(window.location.search).get('q') ?? '';
+    field.value = query;
+    written.current = query;
+  }, [pathname]);
+  return <HeaderSearchForm initialQuery="" inputRef={inputRef} />;
 }

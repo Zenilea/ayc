@@ -12,10 +12,39 @@ export type AnthropicModel = (typeof ANTHROPIC_MODELS)[number];
 
 export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+
+/**
+ * The Messages endpoint for an optional `ANTHROPIC_BASE_URL`. Only the Claude API
+ * itself or a loopback stand-in (for local end-to-end checks without a key) is
+ * accepted, so a mistyped setting can never send the API key to another host.
+ */
+export function anthropicMessagesUrl(baseUrl?: string): string {
+  const raw = baseUrl?.trim();
+  if (!raw) return ANTHROPIC_MESSAGES_URL;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error('Invalid ANTHROPIC_BASE_URL: not a URL.');
+  }
+  const official =
+    url.protocol === 'https:' && url.hostname === 'api.anthropic.com';
+  const loopback =
+    (url.protocol === 'http:' || url.protocol === 'https:') &&
+    LOOPBACK_HOSTS.has(url.hostname);
+  if (!official && !loopback) {
+    throw new Error(
+      'Invalid ANTHROPIC_BASE_URL: use https://api.anthropic.com or a loopback address.',
+    );
+  }
+  return `${url.origin}${url.pathname.replace(/\/+$/, '')}/v1/messages`;
+}
 
 export type AnthropicProviderOptions = {
   apiKey?: string;
   model: string;
+  messagesUrl?: string;
   timeoutMs: number;
   fetchImpl?: typeof fetch;
 };
@@ -34,6 +63,26 @@ export function isAnthropicModel(model: string): model is AnthropicModel {
 
 type Block = Record<string, unknown>;
 type Message = { role: 'user' | 'assistant'; content: Block[] };
+
+/** Assistant blocks that must be replayed, unmodified, before a tool_use. */
+const REPLAYED_BLOCK_TYPES = new Set(['thinking', 'redacted_thinking', 'text']);
+
+/**
+ * The blocks Claude produced before a tool call in the same turn (thinking with its
+ * signature, redacted thinking, text), kept on the call's `rawPart`. The Messages
+ * API rejects a tool-use history whose thinking blocks were dropped.
+ */
+function blocksBefore(rawPart: unknown): Block[] {
+  if (!rawPart || typeof rawPart !== 'object') return [];
+  const before = (rawPart as { anthropicBefore?: unknown }).anthropicBefore;
+  if (!Array.isArray(before)) return [];
+  return before.filter(
+    (block): block is Block =>
+      typeof block === 'object' &&
+      block !== null &&
+      REPLAYED_BLOCK_TYPES.has(String((block as Block).type)),
+  );
+}
 
 function parseArguments(value: unknown): unknown {
   try {
@@ -62,6 +111,10 @@ export function anthropicMessages(
     (item): Array<{ role: Message['role']; block: Block }> => {
       if (item.type === 'function_call') {
         return [
+          ...blocksBefore(item.rawPart).map((block) => ({
+            role: 'assistant' as const,
+            block: structuredClone(block),
+          })),
           {
             role: 'assistant',
             block: {
@@ -173,23 +226,28 @@ export function anthropicProvider(
       try {
         if (!options.apiKey)
           throw new Error('Claude is not set up. See docs/tutor.md.');
-        const response = await fetchImpl(ANTHROPIC_MESSAGES_URL, {
-          method: 'POST',
-          headers: anthropicHeaders(options.apiKey),
-          body: JSON.stringify({
-            model,
-            max_tokens: 2048,
-            system: request.system,
-            messages: anthropicMessages(request.input),
-            tools: request.tools.map(({ name, description, parameters }) => ({
-              name,
-              description,
-              input_schema: parameters,
-            })),
-            stream: true,
-          }),
-          signal: controller.signal,
-        });
+        const response = await fetchImpl(
+          options.messagesUrl ?? ANTHROPIC_MESSAGES_URL,
+          {
+            method: 'POST',
+            headers: anthropicHeaders(options.apiKey),
+            // Never follow a redirect: it would resend the key and body to another origin.
+            redirect: 'error',
+            body: JSON.stringify({
+              model,
+              max_tokens: 2048,
+              system: request.system,
+              messages: anthropicMessages(request.input),
+              tools: request.tools.map(({ name, description, parameters }) => ({
+                name,
+                description,
+                input_schema: parameters,
+              })),
+              stream: true,
+            }),
+            signal: controller.signal,
+          },
+        );
         if (!response.ok) throw new Error('upstream refused request');
 
         const turn: ProviderTurn = { text: '', toolCalls: [] };
@@ -198,6 +256,10 @@ export function anthropicProvider(
           number,
           { id: string; name: string; json: string }
         >();
+        // Thinking, redacted thinking and text blocks, in order, since the last
+        // tool_use; each tool call carries the ones before it for replay.
+        const open = new Map<number, Block>();
+        let pending: Block[] = [];
         for await (const raw of sseData(response)) {
           let event: Record<string, unknown>;
           try {
@@ -215,6 +277,21 @@ export function anthropicProvider(
                 name: block.name,
                 json: '',
               });
+            else if (block?.type === 'thinking')
+              open.set(index, {
+                type: 'thinking',
+                thinking:
+                  typeof block.thinking === 'string' ? block.thinking : '',
+                signature:
+                  typeof block.signature === 'string' ? block.signature : '',
+              });
+            else if (block?.type === 'redacted_thinking')
+              open.set(index, structuredClone(block));
+            else if (block?.type === 'text')
+              open.set(index, {
+                type: 'text',
+                text: typeof block.text === 'string' ? block.text : '',
+              });
           } else if (event.type === 'content_block_delta') {
             const delta = event.delta as Block | undefined;
             if (
@@ -223,6 +300,23 @@ export function anthropicProvider(
             ) {
               turn.text += delta.text;
               onEvent({ type: 'delta', text: delta.text });
+              const textBlock = open.get(index);
+              if (textBlock?.type === 'text')
+                textBlock.text = `${String(textBlock.text)}${delta.text}`;
+            } else if (
+              delta?.type === 'thinking_delta' &&
+              typeof delta.thinking === 'string'
+            ) {
+              const thinking = open.get(index);
+              if (thinking?.type === 'thinking')
+                thinking.thinking = `${String(thinking.thinking)}${delta.thinking}`;
+            } else if (
+              delta?.type === 'signature_delta' &&
+              typeof delta.signature === 'string'
+            ) {
+              const thinking = open.get(index);
+              if (thinking?.type === 'thinking')
+                thinking.signature = `${String(thinking.signature)}${delta.signature}`;
             } else if (
               delta?.type === 'input_json_delta' &&
               typeof delta.partial_json === 'string'
@@ -232,14 +326,24 @@ export function anthropicProvider(
             }
           } else if (event.type === 'content_block_stop') {
             const tool = tools.get(index);
+            const block = open.get(index);
             if (tool) {
               const call: ToolCall = {
                 id: tool.id,
                 name: tool.name,
                 arguments: JSON.stringify(parseArguments(tool.json || '{}')),
+                ...(pending.length
+                  ? { rawPart: { anthropicBefore: pending } }
+                  : {}),
               };
+              pending = [];
               turn.toolCalls.push(call);
               tools.delete(index);
+            } else if (block) {
+              // The API rejects empty text blocks, so those are not replayed.
+              if (block.type !== 'text' || String(block.text).length > 0)
+                pending.push(block);
+              open.delete(index);
             }
           } else if (event.type === 'message_delta') {
             const delta = event.delta as Block | undefined;
@@ -274,6 +378,7 @@ export function anthropicProvider(
 export type AnthropicStructuredRequest = {
   apiKey: string;
   model: string;
+  messagesUrl?: string;
   system: string;
   prompt: string;
   toolName: string;
@@ -290,26 +395,31 @@ export type AnthropicStructuredRequest = {
 export async function anthropicStructured(
   request: AnthropicStructuredRequest,
 ): Promise<unknown> {
-  const response = await (request.fetchImpl ?? fetch)(ANTHROPIC_MESSAGES_URL, {
-    method: 'POST',
-    headers: anthropicHeaders(request.apiKey),
-    body: JSON.stringify({
-      model: request.model,
-      max_tokens: 2048,
-      temperature: 0,
-      system: request.system,
-      messages: [{ role: 'user', content: request.prompt }],
-      tools: [
-        {
-          name: request.toolName,
-          description: 'Record the result.',
-          input_schema: request.inputSchema,
-        },
-      ],
-      tool_choice: { type: 'tool', name: request.toolName },
-    }),
-    signal: AbortSignal.timeout(request.timeoutMs),
-  });
+  const response = await (request.fetchImpl ?? fetch)(
+    request.messagesUrl ?? ANTHROPIC_MESSAGES_URL,
+    {
+      method: 'POST',
+      headers: anthropicHeaders(request.apiKey),
+      // Never follow a redirect: it would resend the key and body to another origin.
+      redirect: 'error',
+      body: JSON.stringify({
+        model: request.model,
+        max_tokens: 2048,
+        // Claude Haiku 5.5 rejects `temperature` ("deprecated for this model").
+        system: request.system,
+        messages: [{ role: 'user', content: request.prompt }],
+        tools: [
+          {
+            name: request.toolName,
+            description: 'Record the result.',
+            input_schema: request.inputSchema,
+          },
+        ],
+        tool_choice: { type: 'tool', name: request.toolName },
+      }),
+      signal: AbortSignal.timeout(request.timeoutMs),
+    },
+  );
   if (!response.ok) throw new Error('upstream refused request');
   const payload = (await response.json()) as { content?: Block[] };
   const block = payload.content?.find(

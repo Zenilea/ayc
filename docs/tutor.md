@@ -26,102 +26,93 @@ OpenAI token.
 
 ## Providers
 
-| Provider    | What it is                                                           | When                                                               |
-| ----------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `mock`      | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or local development with `AYC_TUTOR_PROVIDER=mock`     |
-| `gemini`    | Calls Gemini on Vertex AI from the web server using ADC              | Default when unset outside tests/e2e, or when selected explicitly  |
-| `anthropic` | Calls Claude Haiku 5.5 through the Claude API from the web server    | When `AYC_TUTOR_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` is set |
-| `chatgpt`   | Forwards through the bridge to the Responses API                     | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set              |
+| Provider    | What it is                                                           | When                                                                         |
+| ----------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `mock`      | Deterministic in-process replies. Emits one tool call, then answers. | Tests/e2e, or local development with `AYC_TUTOR_PROVIDER=mock`               |
+| `anthropic` | Calls Claude Haiku 5.5 through the Claude API from the web server    | Default when unset outside tests/e2e, or when `AYC_TUTOR_PROVIDER=anthropic` |
+| `gemini`    | Calls Gemini on Vertex AI from the web server using ADC              | Archived; used only when `AYC_TUTOR_PROVIDER=gemini` (see below)             |
+| `chatgpt`   | Forwards through the bridge to the Responses API                     | When `AYC_TUTOR_PROVIDER=chatgpt` and a secret is set                        |
 
-When unset, the provider is `gemini`; automated tests and e2e use `mock` by default.
-`mock` is a test double, not a model, and is rejected in production. In production,
-selecting the bridge without its secret is shown as a setup error; it never silently
-selects the mock. The legacy provider name `siwc` remains accepted as an alias for
-`chatgpt`.
+When `AYC_TUTOR_PROVIDER` is unset, the provider is `anthropic`; automated tests and e2e (`NODE_ENV=test` or `AYC_DATA_DIR=memory`) use `mock`. `mock` is a test double, not a model, and is rejected in production. In production, a missing `ANTHROPIC_API_KEY` (for `anthropic`) or missing `AYC_TUTOR_SECRET` (for `chatgpt`) is a configuration error; outside production both fall back to `mock`. The legacy provider name `siwc` remains accepted as an alias for `chatgpt`.
 
-## Gemini on Vertex AI
+## Claude Haiku 5.5 (default)
 
-Gemini lets the tutor work while the Sign in with ChatGPT client ID is pending. The
-web server reads Application Default Credentials (ADC) and keeps all credential
-material server-side. Set `AYC_GCP_PROJECT`, or use an ADC file with
-`quota_project_id`. The default location is `global`; the model defaults to
-`gemini-3.8-flash` and must be one of the models listed below.
+Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API is the default engine for both the tutor and the FRQ grader (ADR-0007). Put `ANTHROPIC_API_KEY` in the server environment; the key is read at request time and never sent to the browser. The tutor streams from the Messages API with the same tools. The grader forces one `record_grade` tool call, reads its input as the grade, and applies the same schema and clamping checks as the archived Vertex path.
 
-For a one-time local sign-in, run:
+For local end-to-end checks without a key or spend, `ANTHROPIC_BASE_URL` can point both at a loopback stand-in for the Messages API (for example `http://127.0.0.1:8799`). Only `https://api.anthropic.com` and loopback addresses are accepted, so the key is never sent to another host.
+
+| Variable                         | Default                                                                      | Meaning                                                                                               |
+| -------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `AYC_TUTOR_PROVIDER`             | `anthropic`; `mock` in tests/e2e                                             | `anthropic`, `gemini` (archived), or `chatgpt`                                                        |
+| `ANTHROPIC_API_KEY`              | unset                                                                        | Claude API key; required in production for `anthropic`                                                |
+| `AYC_ANTHROPIC_MODEL`            | `claude-haiku-5-5`                                                           | Allowlisted Claude model (`claude-haiku-5-5`)                                                         |
+| `AYC_GRADER_PROVIDER`            | `anthropic`; `mock` in tests/e2e                                             | Independent FRQ grader provider: `anthropic`, `gemini` (archived), or `mock` (rejected in production) |
+| `AYC_GRADER_MODEL`               | `AYC_ANTHROPIC_MODEL` (`claude-haiku-5-5`); `AYC_GEMINI_MODEL` when `gemini` | Optional allowlisted model override for FRQ grading                                                   |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                                     | Timeout in milliseconds for each model request                                                        |
+| `AYC_GCP_PROJECT`                | ADC `quota_project_id`                                                       | Google Cloud project for archived Vertex AI (`gemini`)                                                |
+| `AYC_GCP_LOCATION`               | `global`                                                                     | Vertex AI location for archived `gemini`                                                              |
+| `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                                           | Archived Gemini allowlist: `gemini-3.1-pro-preview`, `gemini-3.8-flash`                               |
+| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json`                      | Optional ADC file path for archived `gemini`                                                          |
+
+FRQ grading has its own provider setting (`AYC_GRADER_PROVIDER`) and does not follow `AYC_TUTOR_PROVIDER`. When unset, it uses `anthropic` (or `mock` in tests and `AYC_DATA_DIR=memory` runs). It works independently even when the tutor uses the ChatGPT bridge. Set `AYC_GRADER_PROVIDER=mock` only for local development or tests; `mock` is rejected in production.
+
+### Re-enabling Vertex (archived)
+
+Vertex AI (`gemini`) is archived after the November 2026 credit window (ADR-0007). The provider stays in the code behind explicit configuration. To re-enable Vertex for both the tutor and FRQ grading, set:
+
+```sh
+AYC_TUTOR_PROVIDER=gemini
+AYC_GRADER_PROVIDER=gemini
+AYC_GCP_PROJECT=<your-gcp-project-id>
+AYC_GCP_LOCATION=global
+AYC_GEMINI_MODEL=gemini-3.8-flash
+```
+
+You can omit `AYC_GCP_PROJECT` if your ADC file already sets `quota_project_id`. The web server reads Application Default Credentials (ADC) and keeps all credential material server-side. For a one-time local sign-in, run:
 
 ```sh
 gcloud auth application-default login
 ```
 
-Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other than
-`~/.config/gcloud/application_default_credentials.json`. Vertex AI usage is billed
-to the selected Google Cloud project's credits.
+Set `GOOGLE_APPLICATION_CREDENTIALS` only when the ADC file is somewhere other than `~/.config/gcloud/application_default_credentials.json`. ADC can use `authorized_user` credentials from the gcloud login or a `service_account` credential file; access tokens are cached in memory and refreshed before expiry, and tokens and private keys are never sent to the browser. Vertex AI usage is billed to the selected Google Cloud project.
 
-| Variable                         | Default                                                 | Meaning                                                                                          |
-| -------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `AYC_TUTOR_PROVIDER`             | `gemini`; `mock` in tests/e2e                           | `gemini`, `anthropic` or `chatgpt`                                                               |
-| `AYC_GCP_PROJECT`                | ADC `quota_project_id`                                  | Google Cloud project for Vertex AI                                                               |
-| `AYC_GCP_LOCATION`               | `global`                                                | Vertex AI location                                                                               |
-| `AYC_GEMINI_MODEL`               | `gemini-3.8-flash`                                      | One of `gemini-3.1-pro-preview`, `gemini-3.8-flash`                                              |
-| `GOOGLE_APPLICATION_CREDENTIALS` | `~/.config/gcloud/application_default_credentials.json` | Optional ADC file path                                                                           |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS`  | `120000`                                                | Timeout for each model request                                                                   |
-| `ANTHROPIC_API_KEY`              | unset                                                   | Claude API key; required for the `anthropic` provider                                            |
-| `AYC_ANTHROPIC_MODEL`            | `claude-haiku-5-5`                                      | Only `claude-haiku-5-5` is allowlisted                                                           |
-| `AYC_GRADER_PROVIDER`            | `gemini`; `mock` in tests/e2e                           | Independent FRQ grader provider: `gemini`, `anthropic` or `mock`; mock is rejected in production |
-| `AYC_GRADER_MODEL`               | `AYC_GEMINI_MODEL` or `gemini-3.8-flash`                | Optional allowlisted Gemini model used for FRQ grading                                           |
+### Grader evaluation
 
-FRQ grading has its own provider setting and does not follow `AYC_TUTOR_PROVIDER`.
-It uses Gemini on Vertex by default when `AYC_GCP_PROJECT` is configured, including
-when the tutor uses the ChatGPT bridge. Without an explicit grader setting, tests and
-memory-backed runs use the mock grader; other runs use Gemini with the configured ADC
-project or ADC quota project. Set `AYC_GRADER_PROVIDER=mock` only for local development
-or tests.
+The golden set has 20 student responses (82 rubric criteria), with expected points for each criterion. It exits unsuccessfully when exact criterion agreement is below 85% by default; `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
 
-Claude Haiku 5.5 is the planned engine once the Vertex credit is spent (ADR-0007). Set
-`AYC_TUTOR_PROVIDER=anthropic` and `AYC_GRADER_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`
-in the server environment; the key is read at request time and never sent to the browser. The tutor
-streams from the Messages API with the same tools. The grader forces one `record_grade` tool call
-and reads its input as the grade, then applies the same checks as the Gemini path. A missing key is
-an error in production and a mock provider elsewhere. Gemini stays the default until the owner flips it.
+| Provider / model                         | Status / date  | Exact agreement  | Within 1 point | Notes                                                |
+| ---------------------------------------- | -------------- | ---------------- | -------------- | ---------------------------------------------------- |
+| `anthropic` / `claude-haiku-5-5`         | Run 2026-12-11 | 81 of 82 (98.8%) | 82 of 82       | PLAN-0003 W-003; 20 calls, about $0.01               |
+| `gemini` / `gemini-3.8-flash` (archived) | Run 2026-11-19 | 82 of 82 (100%)  | 82 of 82       | Vertex AI run during the November 2026 credit window |
 
-The golden set has 20 student responses, with expected points for each rubric
-criterion. Run it against Vertex from `packages/content` with the same ADC setup as the
-web server. It exits unsuccessfully when exact criterion agreement is below 85% by
-default. `AYC_GRADER_EVAL_MIN_EXACT` can set a threshold between 0 and 1.
+On 2026-12-11 the 82-criterion evaluation on Haiku 5.5 (PLAN-0003 W-003) scored 81 of 82 criteria exactly (98.8%) and 82 of 82 within one point, above the 85% threshold. It made 20 calls (36,239 input and 9,305 output tokens), about $0.01. The Claude grader request sends no `temperature`, because Haiku 5.5 rejects it with HTTP 400. To re-run it, export `ANTHROPIC_API_KEY` and run from `packages/content`:
 
-Last run 2026-11-19, on `gemini-3.8-flash` through Vertex AI: 82 of 82 criteria scored exactly
-(100%), and 82 of 82 within one point. The Vertex 403 seen on 2026-10-07 no longer occurs. The first run that day scored only 38 of 82 (46.3%), because the 20 golden
-answers predated the 2026-10-07 stem rewrites and no longer addressed their questions; the grader
-was marking them correctly. All 20 answers were rewritten against the current stems and rubrics.
-Earlier results, on the old 70-criterion fixture: 69 of 70 exactly after the round 8 scoring-note
-fixes (2026-10-06), after 70 of 70 (round 4), 69 of 70 (round 6) and 69 of 70 (round 7).
+```sh
+AYC_GRADER_PROVIDER=anthropic node --import tsx ../../apps/web/scripts/grader-eval.ts
+```
 
-The golden set contains only full-credit answers, so it detects a grader that under-scores
-correct work but not one that over-scores weak work. Partial-credit and wrong-answer cases are still to be
-added (PLAN-0001 W-005). CI cannot run the evaluation, because CI has no Google Cloud credentials, so
-it is run by hand after rubric or prompt changes. Re-check the golden answers whenever a stem or
-rubric in the golden set changes.
+For the archived Vertex result on 2026-11-19 (`gemini-3.8-flash`), all 82 criteria scored exactly (100%) and 82 of 82 within one point. The Vertex 403 seen on 2026-10-07 did not occur on that run (though a later 403 stopped the bulk verification runs; see the [Vertex usage archive](handoff/rounds/2026-12-11-vertex-usage-archive/README.md)). An earlier run on 2026-10-07 scored 38 of 82 (46.3%) because the 20 golden answers predated that day's stem rewrites; all 20 answers were rewritten against the current stems and rubrics. Earlier results on the old 70-criterion fixture were 69 of 70 after the round 8 scoring-note fixes (2026-10-06), after 70 of 70 (round 4), 69 of 70 (round 6), and 69 of 70 (round 7).
+
+The golden set contains only full-credit answers, so it detects a grader that under-scores correct work but not one that over-scores weak work. Partial-credit and wrong-answer cases are still to be added (PLAN-0001 W-005). CI cannot run the evaluation because CI has no API keys or Google Cloud credentials, so it is run by hand after rubric or prompt changes. Re-check the golden answers whenever a stem or rubric in the golden set changes.
+
+To run against the archived Vertex path from `packages/content` with ADC configured:
 
 ```sh
 AYC_GRADER_PROVIDER=gemini node --import tsx ../../apps/web/scripts/grader-eval.ts
 ```
 
-ADC can use `authorized_user` credentials from the gcloud login or a
-`service_account` credential file. Access tokens are cached in memory and refreshed
-before expiry. Tokens and private keys are never sent to the browser.
-
 ## Bridge configuration
 
-| Variable                        | Default                       | Meaning                                      |
-| ------------------------------- | ----------------------------- | -------------------------------------------- |
-| `AYC_TUTOR_PROVIDER`            | `gemini`; `mock` in tests/e2e | `gemini` or `chatgpt`                        |
-| `AYC_TUTOR_SECRET`              | unset                         | Shared secret the web app must present       |
-| `AYC_TUTOR_CLIENT_ID`           | unset                         | OAuth client id, from OpenAI's interest form |
-| `AYC_BRIDGE_URL`                | `http://127.0.0.1:8791`       | Where the web app reaches the bridge         |
-| `AYC_BRIDGE_API_PORT`           | `8791`                        | Model proxy port                             |
-| `AYC_BRIDGE_LOGIN_PORT`         | `8792`                        | OAuth callback port                          |
-| `AYC_TUTOR_TOKEN_PATH`          | `~/.config/ayc/tutor.json`    | Token file, always `0600`                    |
-| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000`                      | Timeout for each Gemini or bridge request    |
+| Variable                        | Default                          | Meaning                                           |
+| ------------------------------- | -------------------------------- | ------------------------------------------------- |
+| `AYC_TUTOR_PROVIDER`            | `anthropic`; `mock` in tests/e2e | `anthropic`, `gemini` (archived), or `chatgpt`    |
+| `AYC_TUTOR_SECRET`              | unset                            | Shared secret the web app must present            |
+| `AYC_TUTOR_CLIENT_ID`           | unset                            | OAuth client id, from OpenAI's interest form      |
+| `AYC_BRIDGE_URL`                | `http://127.0.0.1:8791`          | Where the web app reaches the bridge              |
+| `AYC_BRIDGE_API_PORT`           | `8791`                           | Model proxy port                                  |
+| `AYC_BRIDGE_LOGIN_PORT`         | `8792`                           | OAuth callback port                               |
+| `AYC_TUTOR_TOKEN_PATH`          | `~/.config/ayc/tutor.json`       | Token file, always `0600`                         |
+| `AYC_TUTOR_UPSTREAM_TIMEOUT_MS` | `120000`                         | Timeout for each upstream model or bridge request |
 
 There is deliberately **no** host variable. The bridge binds `127.0.0.1` and will not
 listen on a routable interface, because it proxies a paid plan.
@@ -244,4 +235,4 @@ The e2e suite fails if any `/api/tutor` response body matches a token shape.
 
 ## AI grading
 
-Free-response grades score each rubric criterion and return specific feedback with a short summary. The app saves one grade per answer and allows up to 40 new AI grades per user in a rolling 24-hour period. `AYC_GRADER_MODEL` selects an allowed Gemini model; if it is unset or not on the allowlist, grading uses the tutor's `AYC_GEMINI_MODEL` (or its default). Grading is available only when the tutor provider resolves to Gemini. The student's answer and the question rubric are sent to Vertex AI in the configured owner's Google Cloud project.
+Free-response grades score each rubric criterion and return specific feedback with a short summary. The app saves one grade per answer and allows up to 40 new AI grades per user in a rolling 24-hour period. `AYC_GRADER_PROVIDER` defaults to `anthropic` (`mock` in tests/e2e; `mock` is refused in production) and runs independently of `AYC_TUTOR_PROVIDER`. `AYC_GRADER_MODEL` selects an allowlisted model for the active grader provider; if unset, grading uses `AYC_ANTHROPIC_MODEL` (`claude-haiku-5-5`) for `anthropic`, or `AYC_GEMINI_MODEL` (`gemini-3.8-flash`) when `AYC_GRADER_PROVIDER=gemini` (archived). With the default `anthropic` provider, the student's answer and the question rubric are sent to the Claude API; with `gemini` (archived), they are sent to Vertex AI in the configured Google Cloud project.

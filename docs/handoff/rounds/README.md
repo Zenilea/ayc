@@ -10,6 +10,7 @@ and were moved here so worktree cleanup cannot delete them.
 | `2026-10-06-review-round3.md` | Next full review: confirms the thermo-r2 blockers fixed, verdict BLOCK on new findings. |
 | `2026-10-06-round7-codex-handoff/` | Round 7 working set: Codex task prompts, shared conventions, worker outputs and session IDs (`codex/`), review briefs and verdicts for rounds 1 to 7 (`review/`), and the gate runner `ayc-gates.sh`. |
 | `2026-10-07-session-handoff-rounds-10-13.md` | Running session handoff, started after round 10 merged and updated with status through the 2026-10-07 13:20 stop for handoff to OpenCode. Was `~/Projects/ayc-wt/HANDOFF.md`. |
+| `2026-12-11-vertex-usage-archive/README.md` | Archive of the November 2026 Vertex AI $300 credit window, recorded spend (~$27), 403 block, and stored benchmark/verification outputs (PLAN-0003 W-002). |
 
 The notes are kept as written. Paths inside them under `/tmp/ayc-codex/`,
 `/tmp/ayc-review/` and `~/Projects/ayc-wt/r*-*` no longer exist.

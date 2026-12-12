@@ -61,6 +61,10 @@ function commandExists(command) {
 function addCheck(rows, name, ok, detail) {
   rows.push({ name, ok, detail });
 }
+/** A row that needs attention but does not fail the doctor run. */
+function addWarning(rows, name, detail) {
+  rows.push({ name, ok: true, warn: true, detail });
+}
 /** Age in ms of the newest AYC backup, or null when there is none. */
 async function newestBackupAge(directory) {
   const backupName =
@@ -92,14 +96,41 @@ async function doctor() {
 
   // The tutor bridge is optional: with no client id the tutor runs on mock and
   // nothing needs the bridge. So this only complains if it is expected.
-  const provider = (process.env.AYC_TUTOR_PROVIDER || 'mock').trim();
-  if (provider === 'siwc') {
+  // Unset means Claude Haiku 5.5 (ADR-0007); Gemini and the bridge are explicit.
+  const provider = process.env.AYC_TUTOR_PROVIDER?.trim() || 'anthropic';
+  const graderProvider = process.env.AYC_GRADER_PROVIDER?.trim() || 'anthropic';
+  if (provider === 'siwc' || provider === 'chatgpt') {
     const tutor = run('launchctl', ['print', `${domain}/ai.ayc.tutor`]);
     addCheck(
       rows,
       'LaunchAgent ai.ayc.tutor loaded',
       tutor.status === 0,
       tutor.status === 0 ? 'loaded' : 'not loaded',
+    );
+  }
+
+  // An environment file from before the Haiku switch can still pin the archived
+  // Vertex provider, which keeps billing Google Cloud. Say so without failing.
+  const onVertex = [
+    provider === 'gemini' ? 'AYC_TUTOR_PROVIDER' : null,
+    graderProvider === 'gemini' ? 'AYC_GRADER_PROVIDER' : null,
+  ].filter(Boolean);
+  if (onVertex.length > 0)
+    addWarning(
+      rows,
+      'Archived Vertex provider',
+      `${onVertex.join(' and ')}=gemini keeps Vertex AI in use; Claude Haiku 5.5 is the default (set anthropic, see docs/operations.md)`,
+    );
+
+  // Claude runs the tutor and the FRQ grader by default. Report only whether the
+  // key is set, never the key itself.
+  if (provider === 'anthropic' || graderProvider === 'anthropic') {
+    const keySet = Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+    addCheck(
+      rows,
+      'ANTHROPIC_API_KEY for Claude Haiku 5.5',
+      keySet,
+      keySet ? 'set' : 'missing',
     );
   }
 
@@ -231,7 +262,7 @@ async function doctor() {
   console.log(`${'-'.repeat(width)}  ------  -------`);
   for (const row of rows)
     console.log(
-      `${row.name.padEnd(width)}  ${row.ok ? 'PASS' : 'FAIL'}    ${row.detail}`,
+      `${row.name.padEnd(width)}  ${row.warn ? 'WARN' : row.ok ? 'PASS' : 'FAIL'}    ${row.detail}`,
     );
   if (rows.some((row) => !row.ok)) process.exitCode = 1;
 }

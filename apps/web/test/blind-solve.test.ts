@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  assertVertexSpendAllowed,
   BudgetGuard,
+  checkFrq,
+  GRADE_COST_ESTIMATE,
   buildPrompt,
   classify,
   corruptKey,
@@ -183,5 +186,69 @@ describe('FRQ rubric check', () => {
         cost: 0,
       }),
     ).toEqual([2, 4]);
+  });
+});
+
+describe('archived Vertex spend', () => {
+  it('refuses to run without the explicit spend flag', () => {
+    expect(() => assertVertexSpendAllowed(['node', 'frq-check.ts'])).toThrow(
+      /--allow-vertex-spend/,
+    );
+    expect(() =>
+      assertVertexSpendAllowed([
+        'node',
+        'frq-check.ts',
+        '--allow-vertex-spend',
+      ]),
+    ).not.toThrow();
+  });
+
+  const question = {
+    id: 'psychology-1.1-q09',
+    kind: 'frq',
+    stem: 'Explain.',
+    rubric: [{ points: 1, criterion: 'Names encoding' }],
+  } as unknown as Parameters<typeof checkFrq>[0];
+  const usage = { input: 1_000_000, output: 0, thinking: 0 };
+
+  it('counts the solve and grade spend when grading fails', async () => {
+    const guard = new BudgetGuard(100);
+    const outcome = await checkFrq(question, 'gemini-3.8-flash', guard, {
+      solve: async () => ({ text: 'An answer.', usage }),
+      grade: async () => {
+        throw new Error('grader down');
+      },
+    });
+    const solveCost = costOf('gemini-3.8-flash', usage);
+    expect(solveCost).toBeGreaterThan(0);
+    expect(outcome).toMatchObject({ ok: false, id: question.id });
+    expect(outcome.ok ? 0 : outcome.cost).toBeCloseTo(
+      solveCost + GRADE_COST_ESTIMATE,
+    );
+    expect(guard.spent).toBeCloseTo(solveCost + GRADE_COST_ESTIMATE);
+  });
+
+  it('counts nothing when the solve itself fails', async () => {
+    const guard = new BudgetGuard(100);
+    const outcome = await checkFrq(question, 'gemini-3.8-flash', guard, {
+      solve: async () => {
+        throw new Error('403');
+      },
+      grade: async () => ({ criteria: [] }),
+    });
+    expect(outcome).toMatchObject({ ok: false, cost: 0 });
+    expect(guard.spent).toBe(0);
+  });
+
+  it('records the full cost on success', async () => {
+    const guard = new BudgetGuard(100);
+    const outcome = await checkFrq(question, 'gemini-3.8-flash', guard, {
+      solve: async () => ({ text: 'An answer.', usage }),
+      grade: async () => ({ criteria: [{ awarded: 1, max: 1 }] }),
+    });
+    expect(outcome.ok && outcome.observation.awarded).toEqual([1]);
+    expect(guard.spent).toBeCloseTo(
+      costOf('gemini-3.8-flash', usage) + GRADE_COST_ESTIMATE,
+    );
   });
 });

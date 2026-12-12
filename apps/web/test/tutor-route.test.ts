@@ -541,6 +541,39 @@ describe('GET /api/tutor/chat', () => {
     expect(JSON.stringify(body)).not.toMatch(/secret|token/i);
   });
 
+  it('names the mock when a development run falls back to it for lack of a Claude key', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('AYC_DATA_DIR', '/tmp/ayc-dev-data');
+    vi.stubEnv('AYC_TUTOR_PROVIDER', '');
+    vi.stubEnv('ANTHROPIC_API_KEY', '');
+    try {
+      const body = tutorChatConfigResponseSchema.parse(
+        await (await GET(post({}))).json(),
+      );
+      expect(body).toMatchObject({
+        provider: 'mock',
+        providerInfo: 'Mock provider, deterministic replies',
+      });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('names Claude Haiku 5.5 when the tutor runs on it', async () => {
+    vi.stubEnv('AYC_TUTOR_PROVIDER', ' anthropic ');
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test-not-a-real-key');
+    try {
+      const raw = await (await GET(post({}))).text();
+      expect(JSON.parse(raw)).toMatchObject({
+        provider: 'anthropic',
+        providerInfo: 'Running on Claude Haiku 5.5 through the Claude API',
+      });
+      expect(raw).not.toContain('sk-test-not-a-real-key');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('says the bridge is configured without naming it when siwc is selected', async () => {
     process.env.AYC_TUTOR_PROVIDER = 'siwc';
     process.env.AYC_TUTOR_SECRET = 'super-secret-value';

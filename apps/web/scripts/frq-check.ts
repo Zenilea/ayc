@@ -3,8 +3,10 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getAllQuestions, loadCourses } from '@ayc/content';
 import {
+  assertVertexSpendAllowed,
   BudgetGuard,
   buildFrqSolvePrompt,
+  checkFrq,
   costOf,
   isFrq,
   lostRows,
@@ -15,12 +17,21 @@ import { callGemini } from './vertex-call';
 import { gradeFrq } from '../src/lib/grading';
 import { quotaProject, vertexAuth } from '../src/lib/tutor/google-auth';
 
-/** gradeFrq reports no token usage, so each grade is billed at this estimate. */
-const GRADE_COST_ESTIMATE = 0.01;
-
 function arg(name: string, fallback?: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
   return index >= 0 ? process.argv[index + 1] : fallback;
+}
+
+/** Dollars spent on items that failed, so a resumed run still counts them. */
+async function readFailedSpend(file: string): Promise<number> {
+  try {
+    return (await readFile(file, 'utf8'))
+      .split('\n')
+      .filter(Boolean)
+      .reduce((sum, line) => sum + Number(JSON.parse(line).cost ?? 0), 0);
+  } catch {
+    return 0;
+  }
 }
 
 async function readDone(file: string): Promise<FrqObservation[]> {
@@ -35,6 +46,7 @@ async function readDone(file: string): Promise<FrqObservation[]> {
 }
 
 async function run() {
+  assertVertexSpendAllowed(process.argv);
   const solver = arg('solver', 'gemini-3.1-pro-preview')!;
   costOf(solver, { input: 0, output: 0, thinking: 0 });
   const budget = Number(arg('budget', '40'));
@@ -53,8 +65,10 @@ async function run() {
   const file = join(out, 'observations.jsonl');
   const done = await readDone(file);
   const seen = new Set(done.map((o) => o.id));
+  const failedFile = join(out, 'failed-spend.jsonl');
   const guard = new BudgetGuard(budget);
   guard.add(done.reduce((sum, o) => sum + o.cost, 0));
+  guard.add(await readFailedSpend(failedFile));
 
   const auth = vertexAuth();
   const project =
@@ -69,34 +83,34 @@ async function run() {
     Array.from({ length: concurrency }, async () => {
       while (cursor < pending.length && !guard.exhausted) {
         const question = pending[cursor++]!;
-        try {
-          const { text, usage } = await callGemini({
-            model: solver,
-            prompt: buildFrqSolvePrompt(question),
-            project,
-            auth,
-          });
-          const grade = await gradeFrq({
-            course: question.id.replace(/-\d+\.\d+-q\d+$/, ''),
-            stem: question.stem,
-            rubric: question.rubric,
-            answer: text,
-          });
-          const observation: FrqObservation = {
-            id: question.id,
-            solver,
-            awarded: grade.criteria.map((c) => c.awarded),
-            max: grade.criteria.map((c) => c.max),
-            answer: text,
-            cost: costOf(solver, usage) + GRADE_COST_ESTIMATE,
-          };
-          guard.add(observation.cost);
-          done.push(observation);
-          await appendFile(file, `${JSON.stringify(observation)}\n`);
-        } catch (error) {
+        const outcome = await checkFrq(question, solver, guard, {
+          solve: () =>
+            callGemini({
+              model: solver,
+              prompt: buildFrqSolvePrompt(question),
+              project,
+              auth,
+            }),
+          grade: (answer) =>
+            gradeFrq({
+              course: question.id.replace(/-\d+\.\d+-q\d+$/, ''),
+              stem: question.stem,
+              rubric: question.rubric,
+              answer,
+            }),
+        });
+        if (outcome.ok) {
+          done.push(outcome.observation);
+          await appendFile(file, `${JSON.stringify(outcome.observation)}\n`);
+        } else {
           failures += 1;
+          if (outcome.cost > 0)
+            await appendFile(
+              failedFile,
+              `${JSON.stringify({ id: outcome.id, cost: outcome.cost })}\n`,
+            );
           console.error(
-            `${question.id}: ${error instanceof Error ? error.message : String(error)}`,
+            `${outcome.id}: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}`,
           );
         }
       }

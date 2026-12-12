@@ -221,6 +221,7 @@ describe('FRQ grading', () => {
     });
     const result = await gradeFrq(input, {
       env: {
+        AYC_GRADER_PROVIDER: 'gemini',
         AYC_GCP_PROJECT: 'owner-project',
         AYC_GRADER_MODEL: 'gemini-3.1-pro-preview',
       },
@@ -256,14 +257,22 @@ describe('FRQ grading', () => {
     expect(fake.calls[0]!.url).toContain('/projects/grader-project/');
   });
 
-  it('uses Gemini by default with a Vertex project even in tests', () => {
+  it('uses Gemini only when it is explicitly selected, even in tests', () => {
+    expect(
+      resolveGraderProvider({
+        NODE_ENV: 'test',
+        AYC_GCP_PROJECT: 'project',
+        AYC_GRADER_PROVIDER: 'gemini',
+        AYC_TUTOR_PROVIDER: 'chatgpt',
+      }),
+    ).toMatchObject({ kind: 'gemini', project: 'project' });
     expect(
       resolveGraderProvider({
         NODE_ENV: 'test',
         AYC_GCP_PROJECT: 'project',
         AYC_TUTOR_PROVIDER: 'chatgpt',
       }),
-    ).toMatchObject({ kind: 'gemini', project: 'project' });
+    ).toEqual({ kind: 'mock' });
   });
 
   it('rejects mock tutor and grader providers in production with clear settings', () => {
