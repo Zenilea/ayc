@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { getAllQuestions, getStimuli, loadCourses } from '@ayc/content';
 import type { Stimulus } from '@ayc/content';
 import {
+  assertVertexSpendAllowed,
   BudgetGuard,
   buildPrompt,
   classify,
@@ -121,6 +122,7 @@ async function solveOnce(
 }
 
 async function run() {
+  assertVertexSpendAllowed(process.argv);
   const options = parseArgs(process.argv.slice(2));
   for (const model of options.models)
     costOf(model, { input: 0, output: 0, thinking: 0 });

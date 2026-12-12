@@ -283,3 +283,61 @@ export function lostRows(observation: FrqObservation): number[] {
     (observation.awarded[index] ?? 0) < max ? [index + 1] : [],
   );
 }
+
+/** Archived Vertex scripts bill the owner's Google Cloud account only when asked. */
+export const VERTEX_SPEND_FLAG = '--allow-vertex-spend';
+
+export function assertVertexSpendAllowed(argv: readonly string[]): void {
+  if (!argv.includes(VERTEX_SPEND_FLAG))
+    throw new Error(
+      `This archived script bills Vertex AI. Pass ${VERTEX_SPEND_FLAG} to run it.`,
+    );
+}
+
+/** gradeFrq reports no token usage, so each grade attempt is billed at this estimate. */
+export const GRADE_COST_ESTIMATE = 0.01;
+
+export type FrqCheckOutcome =
+  | { ok: true; observation: FrqObservation }
+  | { ok: false; id: string; cost: number; error: unknown };
+
+/**
+ * Solves one FRQ and grades the answer, adding every dollar spent to the guard as
+ * soon as it is known. A solve that succeeds is billed even if grading then fails,
+ * so the budget cannot be overrun by failures that already cost money.
+ */
+export async function checkFrq(
+  question: FrqQuestion,
+  solver: string,
+  guard: BudgetGuard,
+  calls: {
+    solve: () => Promise<{ text: string; usage: Usage }>;
+    grade: (answer: string) => Promise<{
+      criteria: Array<{ awarded: number; max: number }>;
+    }>;
+  },
+): Promise<FrqCheckOutcome> {
+  let cost = 0;
+  try {
+    const { text, usage } = await calls.solve();
+    const solveCost = costOf(solver, usage);
+    cost += solveCost;
+    guard.add(solveCost);
+    cost += GRADE_COST_ESTIMATE;
+    guard.add(GRADE_COST_ESTIMATE);
+    const grade = await calls.grade(text);
+    return {
+      ok: true,
+      observation: {
+        id: question.id,
+        solver,
+        awarded: grade.criteria.map((c) => c.awarded),
+        max: grade.criteria.map((c) => c.max),
+        answer: text,
+        cost,
+      },
+    };
+  } catch (error) {
+    return { ok: false, id: question.id, cost, error };
+  }
+}
