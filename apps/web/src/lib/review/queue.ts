@@ -1,5 +1,14 @@
-import { getQuestions, getStimuli, type Question } from '@ayc/content';
-import { ensureCard, findCard, saveSchedule, type AycDb } from '@ayc/db';
+import { getQuestionBank, type Course } from '@ayc/content';
+import {
+  dueReviewCards,
+  ensureCard,
+  findCard,
+  nextDueAt,
+  queueCounts,
+  saveSchedule,
+  type AycDb,
+} from '@ayc/db';
+import { usableQuestions } from '../practice-questions';
 import { schedule, type Card, type Rating } from './scheduler';
 
 /** The database row and the scheduler's in-memory shape are the same fields. */
@@ -67,32 +76,37 @@ export async function reviewAnAttempt(input: {
   return wasAbsent ? 'created' : 'scheduled';
 }
 
-/**
- * The question text for a queue card. A card can outlive its question if the bank is
- * edited, so callers must handle a null here rather than assume it exists.
- */
-export async function cardQuestion(card: {
-  course: string;
-  topicId: string;
-  questionId: string;
-}): Promise<
-  | (Question & { stimulus?: { title: string; body: string; note?: string } })
-  | null
-> {
-  const questions = await getQuestions(card.course, card.topicId);
-  const question = questions.find((item) => item.id === card.questionId);
-  if (!question) return null;
-  const stimulus = (await getStimuli(card.course)).find(
-    (item) => item.id === question.stimulusId,
+export async function loadReviewBank(courses: Course[]) {
+  const banks = new Map(
+    await Promise.all(
+      courses.map(
+        async (course) => [course.slug, await getQuestionBank(course)] as const,
+      ),
+    ),
   );
-  return stimulus
-    ? {
-        ...question,
-        stimulus: {
-          title: stimulus.title,
-          body: stimulus.body,
-          ...(stimulus.note ? { note: stimulus.note } : {}),
-        },
-      }
-    : question;
+  const questionIds = Array.from(banks.values()).flatMap(
+    (bank) => bank?.all.filter((q) => q.kind === 'mcq').map((q) => q.id) ?? [],
+  );
+  return { banks, questionIds };
+}
+
+export async function loadReviewQueue(
+  userId: string,
+  courses: Course[],
+  now = new Date(),
+) {
+  const { banks, questionIds } = await loadReviewBank(courses);
+  const [cards, counts, next] = await Promise.all([
+    dueReviewCards(userId, questionIds, now, 5),
+    queueCounts(userId, questionIds, now),
+    nextDueAt(userId, questionIds, now),
+  ]);
+  const questions = cards.flatMap((card) => {
+    const bank = banks.get(card.course);
+    const question = bank?.byId.get(card.questionId);
+    if (!question || question.topicId !== card.topicId) return [];
+    const [view] = usableQuestions([question], bank?.stimuli);
+    return view?.kind === 'mcq' ? [{ card, view }] : [];
+  });
+  return { questions, counts, next };
 }

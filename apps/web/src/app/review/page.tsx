@@ -1,16 +1,9 @@
-import {
-  dueReviewCards,
-  ensureUser,
-  nextDueAt,
-  progressFor,
-  queueCounts,
-  startedTopicIds,
-} from '@ayc/db';
+import { ensureUser, progressFor, startedTopicIds } from '@ayc/db';
 import Link from 'next/link';
 import { getCourseTopics, loadCourses, unitOf } from '@ayc/content';
 import { EmptyState } from '@/components/EmptyState';
-import { ReviewCard, type ReviewQuestion } from '@/components/ReviewCard';
-import { cardQuestion } from '@/lib/review/queue';
+import { ReviewCard } from '@/components/ReviewCard';
+import { loadReviewQueue } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { whenLabel } from '@/lib/when';
 import { selectFlashcardQueue } from '@/lib/flashcards';
@@ -36,31 +29,7 @@ export default async function ReviewPage() {
     ensureUser(await identity()),
     loadCourses(),
   ]);
-  const [cards, counts, next] = await Promise.all([
-    dueReviewCards(user.id),
-    queueCounts(user.id),
-    nextDueAt(user.id),
-  ]);
-  const questions = await Promise.all(
-    cards.slice(0, 5).map(async (card) => {
-      const question = await cardQuestion(card);
-      let view: ReviewQuestion = null;
-      if (question?.kind === 'mcq') {
-        view = {
-          kind: 'mcq',
-          item: {
-            id: question.id,
-            stem: question.stem,
-            difficulty: question.difficulty,
-            kind: 'mcq',
-            ...(question.stimulus ? { stimulus: question.stimulus } : {}),
-            options: question.options.map(({ key, text }) => ({ key, text })),
-          },
-        };
-      }
-      return { card, view };
-    }),
-  );
+  const { questions, counts, next } = await loadReviewQueue(user.id, courses);
   const flashcardCounts = await Promise.all(
     courses.map(async (course) => {
       const topics = await getCourseTopics(course);

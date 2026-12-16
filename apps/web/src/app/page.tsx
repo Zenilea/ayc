@@ -13,6 +13,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { DailyGoal } from '@/components/DailyGoal';
 import { ExamCountdown } from '@/components/ExamCountdown';
+import { loadReviewBank } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { summarizeStreak } from '@/lib/streak';
 import { courseMasteryPercent } from '@/lib/progress';
@@ -27,12 +28,13 @@ export default async function HomePage() {
     loadCourses(),
     ensureUser(await identity()),
   ]);
+  const { questionIds } = await loadReviewBank(courses);
   const now = new Date();
   const [recent, daily, queue, mistakes] = await Promise.all([
     recentTopics(user.id, 1),
     attemptsPerDay(user.id),
-    queueCounts(user.id, now),
-    latestWrongAttempts(user.id),
+    queueCounts(user.id, questionIds, now),
+    latestWrongAttempts(user.id, questionIds),
   ]);
   const latest = recent[0];
   const latestCourse = courses.find((course) => course.slug === latest?.course);
