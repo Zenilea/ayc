@@ -40,6 +40,8 @@ lesson:
 
       The notation $d^2y/dx^2$ is a second derivative, not $(dy/dx)^2$. Higher derivatives can vanish after finitely many steps for a polynomial, while trig and exponential functions may continue in cycles or remain unchanged.
   example:
-    prompt: "For $s(t)=2t^3+t^2-5t$ meters, find velocity and acceleration as functions of time."
+    prompt: "For $s(t)=2t^3+t^2-5t$ meters, with $t$ in seconds, find velocity and acceleration as functions of time."
     solution: |-
-      Velocity is the first derivative: $v(t)=s'(t)=6t^2+2t-5$ meters per second. Differentiate again to get acceleration $a(t)=v'(t)=12t+2$ meters per second squared. The units change at each derivative because each derivative divides by another unit of time.
+      Differentiate position to get velocity $v(t)=s'(t)=6t^2+2t-5$ meters per second.
+
+      Differentiate velocity to get acceleration $a(t)=v'(t)=12t+2$ meters per second squared.

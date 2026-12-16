@@ -19,11 +19,11 @@ lesson:
   example:
     prompt: "Find the radius and interval of convergence of $\\sum_{n=1}^\\infty (x+1)^n/n$."
     solution: |-
-      Apply the ratio test to the term $a_n=(x+1)^n/n$. The successive-term ratio approaches $|x+1|$, so convergence requires $|x+1|<1$ and the radius is $1$.
+      At $x=-1$ every term is zero. Elsewhere, the ratio of successive magnitudes is $|x+1|n/(n+1)$, which approaches $|x+1|$. The series converges for $|x+1|<1$ and diverges for $|x+1|>1$, so the radius is $1$.
 
-      The interior is $-2<x<0$. At $x=-2$, the series becomes alternating harmonic and converges; at $x=0$, it becomes harmonic and diverges.
+      The interior is $-2<x<0$. At both endpoints the ratio limit is $1$, so the ratio test alone cannot decide convergence there.
 
-      The ratio test gives the open interior around the center before endpoint substitution. The left endpoint is alternating, while the right becomes a positive harmonic series.
+      At $x=-2$, the series becomes alternating harmonic and converges. At $x=0$, it becomes harmonic and diverges.
 
       The interval of convergence is $[-2,0)$.
 videos: []

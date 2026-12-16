@@ -8,13 +8,13 @@ keyIdeas:
   - "Where $f$ is positive $g$ increases; where $f$ crosses zero $g$ may have an extremum."
 lesson:
   explanation: |-
-    Suppose $G(x)=\int_a^x f(t)\,dt$. The Fundamental Theorem gives $G'(x)=f(x)$, so the graph of the integrand directly describes how the accumulation function moves. Where $f$ is positive, $G$ increases; where $f$ is negative, $G$ decreases. A zero of $f$ where its sign changes can give a local maximum or minimum of $G$. A zero without a sign change usually gives a horizontal tangent without an extremum.
+    Suppose $f$ is continuous and $G(x)=\int_a^x f(t)\,dt$. The Fundamental Theorem gives $G'(x)=f(x)$, so the graph of the integrand directly describes how the accumulation function moves. Where $f$ is positive, $G$ increases; where $f$ is negative, $G$ decreases. A zero of $f$ where its sign changes can give a local maximum or minimum of $G$. A zero without a sign change usually gives a horizontal tangent without an extremum.
 
     The value of $G(x)$ is accumulated signed area from $a$ to $x$, while the slope of $G$ is the single height $f(x)$. For example, if $f$ crosses from positive to negative at $x=c$, then $G$ changes from increasing to decreasing and has a local maximum at $c$. The size of $G(c)$ still depends on all earlier signed area, not just the crossing point.
 
     Do not confuse a high point of $f$ with an extremum of $G$: a high point of $f$ identifies a large slope of $G$. Read sign intervals from the graph and accumulate areas separately when asked for values. AP questions commonly ask where an accumulation function increases, decreases, or has extrema, and may also ask for a value using geometric area.
   example:
-    prompt: "Let $G(x)=\\int_0^x f(t)\\,dt$. The graph of $f$ is positive on $(0,2)$ and negative on $(2,5)$. Classify $G$ at $x=2$."
+    prompt: "Let $f$ be continuous on $[0,5]$ and let $G(x)=\\int_0^x f(t)\\,dt$. The graph of $f$ is positive on $(0,2)$ and negative on $(2,5)$. Classify $G$ at $x=2$."
     solution: |-
       By the Fundamental Theorem, $G'(x)=f(x)$. Thus $G$ increases immediately to the left of $2$ because $f>0$ there.
 

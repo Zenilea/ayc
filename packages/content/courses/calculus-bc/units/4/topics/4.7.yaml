@@ -42,4 +42,6 @@ lesson:
   example:
     prompt: "Evaluate $\\lim_{x\\to0}\\frac{e^x-1}{x}$ using L'Hospital's Rule, and state why the rule applies."
     solution: |-
-      Substitution gives $(e^0-1)/0=0/0$, so the original quotient has an allowed indeterminate form. Both functions are differentiable near zero, and the denominator is nonzero for nearby $x\ne0$. Its derivative is $1$, which never vanishes. The derivative quotient is defined nearby and its limit exists, so the rule's conclusion applies directly. Differentiate top and bottom separately: $\lim_{x\to0}\frac{e^x}{1}=1$. The requested limit is $1$.
+      Substitution gives the indeterminate form $0/0$. Both functions are differentiable near zero, and the denominator's derivative is always $1$.
+
+      The derivative quotient has limit $\lim_{x\to0}e^x/1=1$. By L'Hospital's Rule, the original limit is also $1$.

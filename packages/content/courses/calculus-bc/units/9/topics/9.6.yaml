@@ -8,9 +8,9 @@ keyIdeas:
   - "The integral of the velocity vector gives displacement; the integral of speed gives distance traveled."
 lesson:
   explanation: |-
-    For planar motion, position $\mathbf r(t)=\lang\le x(t),y(t)\rang\le$ locates the particle. Velocity $\mathbf v(t)=\mathbf r'(t)$ gives component rates and direction; speed is $|\mathbf v(t)|=\sqrt{x'(t)^2+y'(t)^2}$; acceleration is $\mathbf a(t)=\mathbf v'(t)$. Integrating velocity over time gives displacement, while integrating speed gives total distance traveled along the path.
+    For planar motion, position $\mathbf r(t)=\langle x(t),y(t)\rangle$ locates the particle. Velocity $\mathbf v(t)=\mathbf r'(t)$ gives component rates and direction; speed is $|\mathbf v(t)|=\sqrt{x'(t)^2+y'(t)^2}$; acceleration is $\mathbf a(t)=\mathbf v'(t)$. Integrating velocity over time gives displacement, while integrating speed gives total distance traveled along the path.
 
-    If $\mathbf v(t)=\lang\le t,2t\rang\le$ for $0\le t\le1$, displacement is $\lang\le1/2,1\rang\le$. Speed is $\sqrt5t$ on this interval, so distance is $\sqrt5/2$. The displacement magnitude is also $\sqrt5/2$ here because the velocity direction stays fixed; curved paths generally have greater traveled distance than the magnitude of net displacement.
+    If $\mathbf v(t)=\langle t,2t\rangle$ for $0\le t\le1$, displacement is $\langle 1/2,1\rangle$. Speed is $\sqrt5t$ on this interval, so distance is $\sqrt5/2$. The displacement magnitude is also $\sqrt5/2$ here because the velocity direction stays fixed; curved paths generally have greater traveled distance than the magnitude of net displacement.
 
     Do not confuse a vector displacement with scalar distance or use the magnitude of the integral when the question asks for path length. AP questions often ask for position from velocity and initial data, instantaneous speed, or accumulated distance with units and interpretation.
 
@@ -18,9 +18,9 @@ lesson:
 
     Distance is the integral of the speed magnitude, which may require a nontrivial integral even when both displacement components are simple. The magnitude of displacement gives only the straight-line separation from start to finish.
   example:
-    prompt: "A particle has velocity $\\mathbf v(t)=lang\\le1,2t\\rang\\le$ on $0\\le t\\le2$. Find its displacement and total distance traveled."
+    prompt: "A particle has velocity $\\mathbf v(t)=\\langle 1,2t\\rangle$ on $0\\le t\\le2$. Find its displacement and total distance traveled."
     solution: |-
-      Integrating each component gives displacement $\int_0^2\mathbf v(t)dt=\lang\le2,4\rang\le$.
+      Integrating each component gives displacement $\int_0^2\mathbf v(t)dt=\langle 2,4\rangle$.
 
       The speed is $\sqrt{1+4t^2}$, so distance is $\int_0^2\sqrt{1+4t^2}\,dt$. Using $u=2t$, this equals $\frac12\int_0^4\sqrt{1+u^2}\,du$.
 
@@ -28,7 +28,7 @@ lesson:
 
       The exact expression is positive and measures the curved path length. The displacement vector instead records the net change in horizontal and vertical coordinates.
 
-      Evaluation gives $\sqrt{17}+\frac14\ln(4+\sqrt{17})$ units of distance; displacement is $\lang\le2,4\rang\le$ units.
+      Evaluation gives $\sqrt{17}+\frac14\ln(4+\sqrt{17})$ units of distance; displacement is $\langle 2,4\rangle$ units.
 videos: []
 practice:
   official:

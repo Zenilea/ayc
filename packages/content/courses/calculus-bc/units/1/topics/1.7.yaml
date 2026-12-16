@@ -42,5 +42,8 @@ lesson:
   example:
     prompt: "Evaluate $\\lim_{x\\to0}\\frac{\\sqrt{1+x}-1}{x}$, selecting a method that resolves the indeterminate substitution."
     solution: |-
-      Rationalizing multiplies by a form of one and uses the difference of squares to remove the radical subtraction.
-      Substitution gives $0/0$, so rationalize the numerator with its conjugate. Multiplication produces $\frac{\sqrt{1+x}-1}{x}\cdot\frac{\sqrt{1+x}+1}{\sqrt{1+x}+1}=\frac{1}{\sqrt{1+x}+1}$ for $x\ne0$. The conjugate is nonzero near zero. Taking $x\to0$ makes the denominator $2$, so the limit is $\frac12$. This method preserves the original quotient for nearby inputs while removing the radical difference.
+      Substitution gives $0/0$. Multiply the numerator and denominator by the conjugate $\sqrt{1+x}+1$, which is nonzero near $0$.
+
+      The numerator becomes $(1+x)-1=x$. For $x\ne0$, cancel $x$ to get $\frac{1}{\sqrt{1+x}+1}$.
+
+      As $x\to0$, the denominator approaches $2$, so the limit is $\frac12$.

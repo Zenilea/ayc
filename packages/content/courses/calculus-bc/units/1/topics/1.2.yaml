@@ -45,4 +45,6 @@ lesson:
   example:
     prompt: "For $x\\ne2$, let $f(x)=\\frac{x^2-4}{x-2}$. Evaluate the limit as $x$ approaches $2$ and explain whether $f(2)$ is needed."
     solution: |-
-      Factor the numerator as $(x-2)(x+2)$. For nearby inputs other than $2$, cancellation leaves $x+2$, whose outputs approach $4$. Thus the limit is $4$. The original quotient is undefined at $2$, but a limit depends on nearby inputs rather than the value at the target.
+      Factor $x^2-4=(x-2)(x+2)$. For $x\ne2$, cancel $x-2$ to get $f(x)=x+2$.
+
+      As $x\to2$, $x+2\to4$. The limit is $4$ even though $f(2)$ is undefined, because only nearby values matter.

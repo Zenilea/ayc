@@ -40,6 +40,10 @@ lesson:
 
       An inflection input is often found where $f''=0$ or is undefined, but those conditions only identify candidates. Check a test value on each adjacent interval and verify the signs are opposite.
   example:
-    prompt: "Find the concavity intervals and inflection point of $f(x)=x^4-2x^2$."
+    prompt: "Find the concavity intervals and inflection points of $f(x)=x^4-2x^2$."
     solution: |-
-      The second derivative is $f''(x)=12x^2-4=4(3x^2-1)$. It is positive when $|x|>1/\sqrt3$ and negative when $|x|<1/\sqrt3$. Thus the graph is concave up outside those two values and concave down between them. Concavity changes at $x=\pm1/\sqrt3$; substituting gives $f(x)=-5/9$, so the inflection points are $(\pm1/\sqrt3,-5/9)$.
+      The second derivative is $f''(x)=12x^2-4$. It vanishes at $x=\pm\sqrt3/3$.
+
+      For $|x|>\sqrt3/3$, $f''$ is positive and the graph is concave up. For $|x|<\sqrt3/3$, $f''$ is negative and the graph is concave down.
+
+      Concavity changes at both zeros. Substitution gives $1/9-2/3=-5/9$, so the inflection points are $(\pm\sqrt3/3,-5/9)$.

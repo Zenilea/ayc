@@ -42,4 +42,6 @@ lesson:
   example:
     prompt: "A sphere has volume $V=\\frac43\\pi r^3$. Find $dV/dt$ in terms of $r$ and $dr/dt$."
     solution: |-
-      Differentiate both sides with respect to time, treating the radius as a function of time. The chain rule gives $dV/dt=\frac43\pi(3r^2)(dr/dt)$. Simplifying, $dV/dt=4\pi r^2(dr/dt)$. Volume changes faster for a larger radius when radial growth stays the same.
+      The radius depends on time, so differentiating the volume by the chain rule gives $\frac{dV}{dt}=\frac43\pi(3r^2)\frac{dr}{dt}$.
+
+      Cancel the factor of $3$ to get $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$.

@@ -18,13 +18,13 @@ lesson:
   example:
     prompt: "Find the area enclosed by $x=2y$ and $x=y^2$ for $0\\le y\\le2$."
     solution: |-
-      At $y=1$, $2y=2$ and $y^2=1$, so $x=2y$ is the right boundary throughout the interval. The left boundary is $x=y^2$.
+      Since $2y-y^2=y(2-y)\ge0$ for $0\le y\le2$, the right boundary is $x=2y$. The left boundary is $x=y^2$.
 
       Integrate width with respect to height: $A=\int_0^2(2y-y^2)dy=[y^2-y^3/3]_0^2=4-8/3=4/3$.
 
       The limits are y-coordinates, so dy matches the direction in which the horizontal strips are stacked. The right-minus-left width stays nonnegative on the whole interval.
 
-      The intersection values are already the given y-bounds, and the right boundary stays farther right across them. No additional split is needed.
+      The boundaries meet at $y=0$ and $y=2$ and stay in the same order between them. No additional split is needed.
 
       The enclosed area is $4/3$ square units.
 videos: []

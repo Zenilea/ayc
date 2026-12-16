@@ -42,5 +42,8 @@ lesson:
   example:
     prompt: "A rectangle has perimeter $20$ meters. Find the dimensions that maximize its area."
     solution: |-
-      Use the perimeter constraint to express one side in terms of the other, leaving area as a single-variable function.
-      Let the side lengths be $x$ and $y$ meters. The constraint $2x+2y=20$ gives $y=10-x$, so $A(x)=x(10-x)$ for $0<x<10$. Differentiate: $A'(x)=10-2x$, which vanishes at $x=5$. Since $A''(x)=-2<0$, this is a maximum. Then $y=5$ meters as well, giving maximum area $25$ square meters. The dimensions satisfy the original perimeter and positivity constraints.
+      Let the side lengths be $x$ and $y$ meters. The perimeter constraint $2x+2y=20$ gives $y=10-x$, so $A(x)=x(10-x)$ for $0<x<10$.
+
+      The derivative $A'(x)=10-2x$ vanishes at $x=5$. Since $A''(x)=-2$ throughout the interval, this gives the maximum.
+
+      Then $y=10-5=5$. The rectangle measures $5$ meters by $5$ meters and has area $25$ square meters.

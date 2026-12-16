@@ -8,9 +8,9 @@ keyIdeas:
   - "An initial position fixes the constants."
 lesson:
   explanation: |-
-    Integrating a vector-valued rate means integrating each component separately. If position satisfies $\mathbf r'(t)=\mathbf v(t)=\lang\le v_x(t),v_y(t)\rang\le$, then displacement from $a$ to $b$ is $\int_a^b\mathbf v(t)dt=\lang\le\int_a^b v_x(t)dt,\int_a^b v_y(t)dt\rang\le$. For an indefinite integral, include a constant in each component; an initial position determines both constants.
+    Integrating a vector-valued rate means integrating each component separately. If position satisfies $\mathbf r'(t)=\mathbf v(t)=\langle v_x(t),v_y(t)\rangle$, then displacement from $a$ to $b$ is $\int_a^b\mathbf v(t)dt=\langle\int_a^b v_x(t)dt,\int_a^b v_y(t)dt\rangle$. For an indefinite integral, include a constant in each component; an initial position determines both constants.
 
-    Suppose velocity is $\lang\le2t,3\rang\le$. A position function is $\lang\le t^2+C_1,3t+C_2\rang\le$. If the particle begins at $(1,-2)$ when $t=0$, then $C_1=1$ and $C_2=-2$. The integration constants are coordinates, not one shared scalar added identically to both entries.
+    Suppose velocity is $\langle 2t,3\rangle$. A position function is $\langle t^2+C_1,3t+C_2\rangle$. If the particle begins at $(1,-2)$ when $t=0$, then $C_1=1$ and $C_2=-2$. The integration constants are coordinates, not one shared scalar added identically to both entries.
 
     A classic error is integrating only one component or forgetting an initial coordinate while solving for constants. Distinguish displacement from final position by adding the starting position when appropriate. AP problems give a velocity or derivative vector plus an initial point and ask for position at a later time.
 
@@ -18,17 +18,17 @@ lesson:
 
     Each integration constant corresponds to one coordinate of the initial position. Checking the resulting position at the specified initial time confirms the constants and catches a sign error in an integrated component.
   example:
-    prompt: "A particle has velocity $\\mathbf v(t)=lang\\le 4t,2\\rang\\le$ and position $\\mathbf r(0)=lang\\le3,-1\\rang\\le$. Find its position at $t=2$."
+    prompt: "A particle has velocity $\\mathbf v(t)=\\langle 4t,2\\rangle$ and position $\\mathbf r(0)=\\langle 3,-1\\rangle$. Find its position at $t=2$."
     solution: |-
-      Integrate the velocity components: $\mathbf r(t)=\lang\le2t^2+C_1,2t+C_2\rang\le$.
+      Integrate the velocity components: $\mathbf r(t)=\langle 2t^2+C_1,2t+C_2\rangle$.
 
-      Use $\mathbf r(0)=\lang\le3,-1\rang\le$ to obtain $C_1=3$ and $C_2=-1$. Thus $\mathbf r(t)=\lang\le2t^2+3,2t-1\rang\le$.
+      Use $\mathbf r(0)=\langle 3,-1\rangle$ to obtain $C_1=3$ and $C_2=-1$. Thus $\mathbf r(t)=\langle 2t^2+3,2t-1\rangle$.
 
       The initial vector fixes the two constants independently. Substituting time zero into the resulting position recovers the prescribed coordinates.
 
       The first component gains eight units over the two time units, while the second gains four. Adding these changes to the initial coordinates gives the final point.
 
-      At $t=2$, the particle is at $\lang\le11,3\rang\le$.
+      At $t=2$, the particle is at $\langle 11,3\rangle$.
 videos: []
 practice:
   official:

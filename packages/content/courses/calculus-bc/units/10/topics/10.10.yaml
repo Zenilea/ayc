@@ -16,7 +16,7 @@ lesson:
 
     If the requested tolerance is strict, solve the inequality with a strict sign and check the smallest integer number of terms. Equality with the tolerance does not guarantee an error strictly below it.
   example:
-    prompt: "For $\\sum_{n=1}^\\infty(-1)^{n+1}/n^2$, how many terms ensure an error less than $0.01$?"
+    prompt: "For $\\sum_{n=1}^\\infty(-1)^{n+1}/n^2$, how many terms are needed to make the alternating series error bound less than $0.01$?"
     solution: |-
       The magnitudes $1/n^2$ decrease to zero, so the alternating series error bound applies. After $N$ terms, the error is at most the first omitted magnitude, $1/(N+1)^2$.
 
