@@ -39,13 +39,13 @@ export async function getDb(): Promise<AycDb> {
     const opened: DbState = {
       client,
       db,
-      ready: drizzleMigrate(db, { migrationsFolder }),
+      // Callers hear of a failed open only once it is closed and forgotten, so a retry starts clean.
+      ready: drizzleMigrate(db, { migrationsFolder }).catch(async (error) => {
+        await client.close().catch(() => {});
+        if (globalDb.__aycDb === opened) delete globalDb.__aycDb;
+        throw error;
+      }),
     };
-    // A failed open must not stay cached, or every later call would rethrow it.
-    opened.ready.catch(() => {
-      if (globalDb.__aycDb === opened) delete globalDb.__aycDb;
-      return client.close().catch(() => {});
-    });
     state = globalDb.__aycDb = opened;
   }
   await state.ready;
