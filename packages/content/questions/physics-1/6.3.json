@@ -76,7 +76,7 @@
       {
         "key": "B",
         "text": "$9.3\\,\\text{rad/s}$",
-        "rationale": "Not quite: Dividing torque by time, $4.0/1.5\\approx2.7$, instead of multiplying gives $L\\approx2.0+2.7=4.7$ and $4.7/0.50\\approx9.3$ rad/s."
+        "rationale": "Not quite: Dividing torque by time, $4.0/1.5\\approx2.7$, instead of multiplying gives $L\\approx2.0+2.7=4.7$ and $(2.0+4.0/1.5)/0.50\\approx9.3$ rad/s."
       },
       {
         "key": "C",
@@ -97,7 +97,7 @@
     "id": "physics-1-6.3-q04",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A wheel with rotational inertia $10\\ \\text{kg}\\cdot\\text{m}^2$ is at rest. A constant 5.0 N·m torque acts on it for 4.0 s. What is the wheel's final angular speed?",
+    "stem": "A wheel with rotational inertia $10\\ \\text{kg}\\cdot\\text{m}^2$ is at rest. A constant 5.0 N·m net torque acts on it for 4.0 s. What is the wheel's final angular speed?",
     "options": [
       {
         "key": "A",
@@ -159,7 +159,7 @@
     "id": "physics-1-6.3-q06",
     "topicId": "6.3",
     "kind": "mcq",
-    "stem": "A torque sensor records $6.0\\,\\text{N·m}$ for the first $3.0\\,\\text{s}$ of a $5.0\\,\\text{s}$ trial, then records zero torque. What is the object’s net angular-momentum change during the full trial?",
+    "stem": "A sensor records a net torque of $6.0\\,\\text{N·m}$ for the first $3.0\\,\\text{s}$ of a $5.0\\,\\text{s}$ trial, then records zero torque. What is the object’s net angular-momentum change during the full trial?",
     "options": [
       {
         "key": "A",
@@ -252,7 +252,7 @@
     "id": "physics-1-6.3-q09",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "A wheel with rotational inertia $0.80\\,\\text{kg·m}^2$ is initially at rest. A constant torque of $2.0\\,\\text{N·m}$ is applied for $5.0\\,\\text{s}$. (a) Calculate the angular impulse delivered to the wheel. (b) Calculate the final angular speed. (c) Calculate the wheel’s final rotational kinetic energy. (d) Predict the final angular speed if the same torque acts for half as long, and explain the relation.",
+    "stem": "A wheel with rotational inertia $0.80\\,\\text{kg·m}^2$ is initially at rest. A constant net torque of $2.0\\,\\text{N·m}$ is applied for $5.0\\,\\text{s}$. (a) Calculate the angular impulse delivered to the wheel. (b) Calculate the final angular speed. (c) Calculate the wheel’s final rotational kinetic energy. (d) Predict the final angular speed if the same torque acts for half as long, and explain the relation.",
     "rubric": [
       {
         "points": 1,
@@ -283,7 +283,7 @@
         "criterion": "(c) $K=\\tfrac12(0.80)(12.5)^2=62.5\\,\\text{J}$.",
         "scoringNotes": {
           "acceptable": [
-            "The final rotational energy follows from the computed final speed."
+            "The final rotational energy is $0.5(0.80)(12.5)^2=62.5$ J."
           ],
           "unacceptable": [
             "The final energy is calculated with the angular speed, not its square."
@@ -295,7 +295,7 @@
         "criterion": "(d) Finds half the angular impulse and therefore half the final angular speed from rest.",
         "scoringNotes": {
           "acceptable": [
-            "Half the torque duration halves the angular impulse and the speed change."
+            "Half the torque duration halves the angular impulse and the speed change, so the final speed is 6.25 rad/s."
           ],
           "unacceptable": [
             "Half the torque duration doubles the angular impulse."
@@ -310,14 +310,14 @@
     "id": "physics-1-6.3-q10",
     "topicId": "6.3",
     "kind": "frq",
-    "stem": "A wheel with rotational inertia $2.0\\,\\text{kg·m}^2$ starts at rest. A motor applies a torque of $+6.0\\,\\text{N·m}$ for the first $2.0\\,\\text{s}$. For the next $2.0\\,\\text{s}$, friction produces a net torque of $-3.0\\,\\text{N·m}$. (a) Determine the angular impulse in each $2.0\\,\\text{s}$ interval. (b) Determine the angular speed at $t=4.0\\,\\text{s}$. (c) Describe the shape of the angular momentum-versus-time graph from 0 to $4.0\\,\\text{s}$, giving values at $t=2.0\\,\\text{s}$ and $t=4.0\\,\\text{s}$ and relating the slope to torque.",
+    "stem": "A wheel with rotational inertia $2.0\\,\\text{kg·m}^2$ starts at rest. A motor supplies a net torque of $+6.0\\,\\text{N·m}$ for the first $2.0\\,\\text{s}$. For the next $2.0\\,\\text{s}$, friction produces a net torque of $-3.0\\,\\text{N·m}$. (a) Determine the angular impulse in each $2.0\\,\\text{s}$ interval. (b) Determine the angular speed at $t=4.0\\,\\text{s}$. (c) Describe the shape of the angular momentum-versus-time graph from 0 to $4.0\\,\\text{s}$, giving values at $t=2.0\\,\\text{s}$ and $t=4.0\\,\\text{s}$ and relating the slope to torque.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) Calculates that the angular impulses are $+12\\,\\text{N·m·s}$ in the first interval and $-6.0\\,\\text{N·m·s}$ in the second.",
         "scoringNotes": {
           "acceptable": [
-            "The first two seconds contribute positive angular impulse of 12 N m s."
+            "The two angular impulses are +12 N·m·s and -6.0 N·m·s, respectively."
           ],
           "unacceptable": [
             "The negative torque is treated as positive impulse in the second interval."
@@ -329,7 +329,7 @@
         "criterion": "(b) Calculates that net angular momentum change is $\\Delta L=6.0\\,\\text{kg·m}^2/\\text{s}$, giving $\\omega=6.0/2.0=3.0\\,\\text{rad/s}$ at $t=4.0\\,\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "The next two seconds contribute negative angular impulse of 6 N m s."
+            "The net impulse is 6.0 N·m·s, giving an angular speed of 3.0 rad/s."
           ],
           "unacceptable": [
             "The final angular momentum is set equal to the first impulse alone."
@@ -341,7 +341,7 @@
         "criterion": "(c) Describes the angular momentum graph as rising linearly to $12\\,\\text{kg·m}^2/\\text{s}$ at $2.0\\,\\text{s}$, then falling to $6.0\\,\\text{kg·m}^2/\\text{s}$ at $4.0\\,\\text{s}$.",
         "scoringNotes": {
           "acceptable": [
-            "The net angular momentum at four seconds is 6 kg m²/s."
+            "Angular momentum rises linearly from zero to 12 kg·m²/s at 2 s and falls linearly to 6 kg·m²/s at 4 s."
           ],
           "unacceptable": [
             "The graph is drawn horizontal while the net torque is nonzero."
@@ -353,7 +353,7 @@
         "criterion": "(c) Explains that the slope of the $L$-versus-$t$ graph equals net torque, first $+6.0\\,\\text{N·m}$ and then $-3.0\\,\\text{N·m}$.",
         "scoringNotes": {
           "acceptable": [
-            "The graph slope is positive first and negative during the friction interval."
+            "The slope equals net torque, first +6.0 N·m and then -3.0 N·m."
           ],
           "unacceptable": [
             "The slope is identified as angular speed rather than net torque."
@@ -478,7 +478,7 @@
     "kind": "frq",
     "frqType": "qualitative-quantitative-translation",
     "difficulty": 3,
-    "stem": "A student claims that a platform rotating without external torque keeps the same angular speed when a person steps outward. Measurements show an initial rotational inertia of 1.50 kg·m$^2$ and angular speed of $4.0\\pm0.1$ rad/s, followed by a rotational inertia of 3.10 kg·m$^2$ and angular speed of $1.9\\pm0.1$ rad/s. The rotational-inertia uncertainty is $0.05\\,\\text{kg·m}^2$. (a) State whether the measurements support the claim. (b) Calculate the system angular momentum before and after the step and use the values as evidence. (c) Calculate the initial and final rotational kinetic energies. (d) Explain how the measurements can show constant angular momentum but changing rotational kinetic energy.",
+    "stem": "A student claims that a platform rotating without external torque keeps the same angular speed when a person steps outward. Measurements show an initial rotational inertia of 1.50 kg·m$^2$ and angular speed of $4.0\\pm0.1$ rad/s, followed by a rotational inertia of 3.10 kg·m$^2$ and angular speed of $1.9\\pm0.1$ rad/s. The rotational-inertia uncertainty is $0.05\\,\\text{kg·m}^2$. (a) State whether the measurements support the claim. (b) Calculate the system angular momentum before and after the step and use the values and their uncertainties as evidence. (c) Calculate the initial and final rotational kinetic energies. (d) Explain how the measurements can show constant angular momentum but changing rotational kinetic energy.",
     "rubric": [
       {
         "points": 1,
@@ -566,10 +566,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Explains that angular momentum is approximately constant while rotational kinetic energy decreases.",
+        "criterion": "(d) Explains that at nearly fixed angular momentum, increasing inertia lowers rotational kinetic energy.",
         "scoringNotes": {
           "acceptable": [
-            "The products agree within uncertainty while the calculated kinetic energy drops."
+            "The products agree within uncertainty. Since $K=L^2/(2I)$, the increase in inertia explains the drop in energy."
           ],
           "unacceptable": [
             "Constant angular momentum requires the kinetic energies to be equal."
