@@ -42,4 +42,12 @@ lesson:
   example:
     prompt: "A ball rolls horizontally from a 1.25 m high table at 4.0 m/s. Using $g=10\\ \\text{m/s}^2$, find its time to fall and horizontal range."
     solution: |-
-      Set the launch point as $y=0$ with upward positive, so the floor is at $-1.25\ \text{m}$ and $a_y=-10\ \text{m/s}^2$. Use $\Delta y=v_{0y}t+\tfrac12a_yt^2$: $-1.25=0-5t^2$, giving $t^2=0.25\ \text{s}^2$ and $t=0.50\ \text{s}$. Take the positive time. Horizontally, $a_x=0$, so $\Delta x=v_xt=(4.0\ \text{m/s})(0.50\ \text{s})=2.0\ \text{m}$. It lands 2.0 m from the table edge. With no horizontal acceleration, the ball keeps moving forward until it reaches the ground.
+      Treat the ball as a projectile once it leaves the table: only gravity acts, so the vertical and horizontal motions can be handled separately. Set the launch point at $y=0$ with up positive, so the floor is at $\Delta y=-1.25\ \text{m}$ and $a_y=-10\ \text{m/s}^2$.
+
+      The fall time comes from the vertical motion alone. The ball leaves the table moving horizontally, so $v_{0y}=0$ and $\Delta y=v_{0y}t+\tfrac12a_yt^2$ reduces to $\Delta y=\tfrac12a_yt^2$.
+
+      Substitute: $-1.25\ \text{m}=\tfrac12(-10\ \text{m/s}^2)t^2$, so $t^2=0.25\ \text{s}^2$ and $t=0.50\ \text{s}$. Take the positive root because the fall time cannot be negative.
+
+      Horizontally $a_x=0$, so the horizontal velocity stays $4.0\ \text{m/s}$: $\Delta x=v_xt=(4.0\ \text{m/s})(0.50\ \text{s})=2.0\ \text{m}$.
+
+      The ball takes $0.50\ \text{s}$ to fall and lands $2.0\ \text{m}$ from the table edge. A faster roll would increase the range but not the fall time.
