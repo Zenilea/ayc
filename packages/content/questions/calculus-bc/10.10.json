@@ -3,17 +3,17 @@
     "id": "calculus-bc-10.10-q01",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of its first four terms. What upper bound does the alternating-series estimate give for $|S-S_4|$?",
+    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_4$ be the sum of its first four terms. What bound does the first omitted term give for $|S-S_4|$?",
     "options": [
       {
         "key": "A",
         "text": "$|S-S_4|\\le1/16$.",
-        "rationale": "Not quite: $1/16$ is the fourth included term; the remainder after four terms starts with the next, omitted term."
+        "rationale": "Not quite: $1/16$ is the fourth included magnitude; the remainder after four terms starts with the next, omitted term."
       },
       {
         "key": "B",
         "text": "$|S-S_4|\\le1/25$.",
-        "rationale": "Correct: With four terms included, the next denominator is 5; the alternating-series theorem therefore gives $|S-S_4|\\le1/5^2=1/25$."
+        "rationale": "Correct: With four terms included, the next index is 5; the alternating-series theorem therefore gives $|S-S_4|\\le1/5^2=1/25$."
       },
       {
         "key": "C",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.10-q02",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "A student approximates $\\sum_{n=1}^\\infty(-1)^{n-1}/(2n+1)$ using its first 5 terms. What guaranteed error bound follows?",
+    "stem": "A student approximates $\\sum_{n=1}^\\infty(-1)^{n-1}/(2n+1)$ using its first 5 terms. What error bound does the first omitted term give?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.10-q03",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. What is the alternating-series error bound?",
+    "stem": "For the alternating expansion $\\sum_{n=0}^\\infty(-1)^n x^{2n}/(2n)!$ at $x=1$, a degree-4 partial sum retains terms through $n=2$. What error bound does the first omitted term give?",
     "options": [
       {
         "key": "A",
@@ -86,7 +86,7 @@
       },
       {
         "key": "D",
-        "text": "$|R|\\le1/7!\\approx1/5040$.",
+        "text": "$|R|\\le1/7!=1/5040$.",
         "rationale": "Not quite: This uses exponent 7 even though the even-power cosine series skips odd exponents; the first omitted term has exponent 6."
       }
     ],
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "Yes, and the error is at most $5/32$.",
-        "rationale": "Correct: $b_n=n/2^n$ decreases to 0, and the first omitted term $b_5=5/32$ bounds the error after four terms."
+        "rationale": "Correct: For $n\\ge2$, $b_n=n/2^n$ decreases to 0, and the first omitted term $b_5=5/32$ bounds the error after four terms."
       },
       {
         "key": "B",
@@ -200,22 +200,22 @@
       {
         "key": "A",
         "text": "Two terms",
-        "rationale": "Not quite: After two terms the first omitted term is $1/3^{3}=1/27>0.01$, so two terms are too few."
+        "rationale": "Not quite: After two terms the first omitted magnitude is $1/3^{3}=1/27>0.01$, so two terms are too few."
       },
       {
         "key": "B",
         "text": "Three terms",
-        "rationale": "Not quite: With 3 terms, the first omitted term is $1/4^{3}=1/64>0.01$."
+        "rationale": "Not quite: With 3 terms, the first omitted magnitude is $1/4^{3}=1/64>0.01$."
       },
       {
         "key": "C",
         "text": "Four terms",
-        "rationale": "Correct: With 4 terms, the first omitted term is $1/5^{3}=1/125<0.01$; with 3 terms it is $1/4^{3}=1/64>0.01$."
+        "rationale": "Correct: With 4 terms, the first omitted term is $1/5^{3}=1/125<0.01$; with 3 terms the omitted magnitude is $1/4^{3}=1/64>0.01$."
       },
       {
         "key": "D",
         "text": "Five terms",
-        "rationale": "Not quite: Using the last included term $1/4^{3}=1/64$ as the bound wrongly suggests a fifth term is needed; the first omitted term $1/5^{3}=1/125$ is already below $0.01$."
+        "rationale": "Not quite: Using the last included magnitude $1/4^{3}=1/64$ as the bound wrongly suggests a fifth term is needed; the first omitted term $1/5^{3}=1/125$ is already below $0.01$."
       }
     ],
     "answer": "C",
@@ -227,7 +227,7 @@
     "id": "calculus-bc-10.10-q08",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What guaranteed upper bound does the alternating-series estimate give for the error?",
+    "stem": "For $\\sum_{n=1}^\\infty(-1)^{n-1}/(n+1)$, a partial sum stops at $n=6$. What error bound does the first omitted term give?",
     "options": [
       {
         "key": "A",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-10.10-q09",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_5$ denote its first five terms. (a) Describe the behavior of the magnitudes of the terms and their limit. (b) Give a guaranteed maximum size for the difference between $S$ and $S_5$. (c) State whether that maximum must equal the actual error.",
+    "stem": "For $S=\\sum_{n=1}^\\infty(-1)^{n-1}/n^2$, let $S_5$ denote the sum of its first five terms. (a) Describe the behavior of the magnitudes of the terms and their limit. (b) Use the alternating-series estimate to bound $|S-S_5|$. (c) State whether that bound must equal the actual error.",
     "rubric": [
       {
         "points": 1,
@@ -317,7 +317,7 @@
     "id": "calculus-bc-10.10-q10",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "The convergent series $E=\\sum_{n=0}^\\infty(-1)^n/(n+1)^2$ is approximated by $E_3$, the sum of terms indexed $n=0,1,2$. (a) Give the sign and magnitude of the next omitted term. (b) Give an interval guaranteed to contain $E$. (c) State an absolute error bound for this approximation.",
+    "stem": "The convergent series $E=\\sum_{n=0}^\\infty(-1)^n/(n+1)^2$ is approximated by $E_3$, the sum of terms indexed $n=0,1,2$. (a) Give the sign and magnitude of the next omitted term. (b) Use the next term to bracket $E$ between consecutive partial sums. (c) State the corresponding alternating-series error bound.",
     "rubric": [
       {
         "points": 1,
@@ -375,7 +375,7 @@
     "id": "calculus-bc-10.10-q12",
     "topicId": "10.10",
     "kind": "frq",
-    "stem": "The alternating harmonic series $S=\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$ is approximated by its first five terms, $S_5$. (a) Find $S_5$ and explain why the series converges. (b) Give the alternating-series error bound for $S_5$. (c) Give an interval guaranteed to contain $S$. (d) Classify the convergence as absolute or conditional.",
+    "stem": "The alternating harmonic series $S=\\sum_{n=1}^{\\infty}(-1)^{n-1}/n$ is approximated by its first five terms, $S_5$. (a) Find $S_5$ and explain why the series converges. (b) Give the alternating-series error bound for $S_5$. (c) Use $S_5$ and the next partial sum to bracket $S$. (d) Classify the convergence as absolute or conditional and justify your answer.",
     "rubric": [
       {
         "points": 2,
@@ -458,7 +458,7 @@
     "id": "calculus-bc-10.10-q13",
     "topicId": "10.10",
     "kind": "mcq",
-    "stem": "A lab approximates $\\ln2$ with the alternating series $1-1/2+1/3-1/4+\\cdots$, using the partial sum $S_4=1-1/2+1/3-1/4$. By the alternating series error bound, what is the upper bound on $|\\ln2-S_4|$?",
+    "stem": "A lab approximates $\\ln2$ with the alternating series $1-1/2+1/3-1/4+\\cdots$, using the partial sum $S_4=1-1/2+1/3-1/4$. What bound does the first omitted term give on $|\\ln2-S_4|$?",
     "options": [
       {
         "key": "A",
@@ -468,17 +468,17 @@
       {
         "key": "B",
         "text": "$1/4$",
-        "rationale": "Not quite: The last included term $a_4=1/4$ is not the bound; the bound uses the first omitted term $a_5$."
+        "rationale": "Not quite: The last included magnitude $a_4=1/4$ is not the bound; the bound uses the first omitted term $a_5$."
       },
       {
         "key": "C",
         "text": "$1/6$",
-        "rationale": "Not quite: The term $a_6=1/6$ skips the first omitted term $a_5=1/5$."
+        "rationale": "Not quite: The magnitude $a_6=1/6$ skips the first omitted term $a_5=1/5$."
       },
       {
         "key": "D",
         "text": "$11/30$",
-        "rationale": "Not quite: This adds the two omitted terms $1/5+1/6$; the bound is only the first omitted term."
+        "rationale": "Not quite: This adds the two omitted magnitudes $1/5+1/6$; the bound is only the first omitted term."
       }
     ],
     "answer": "A",
