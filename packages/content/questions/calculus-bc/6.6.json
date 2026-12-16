@@ -131,17 +131,17 @@
     "id": "calculus-bc-6.6-q05",
     "topicId": "6.6",
     "kind": "mcq",
-    "stem": "A rate function $r$ is bounded on $[0,6]$ and has a single jump discontinuity at $t=3$. Which of the following is true about $\\int_0^6 r(t)\\,dt$?",
+    "stem": "A rate function $r$ is bounded on $[0,6]$ and is continuous except for a jump at $t=3$. Which of the following is true about $\\int_0^6 r(t)\\,dt$?",
     "options": [
       {
         "key": "A",
         "text": "The integral does not exist, because integrability on $[0,6]$ requires $r$ to be continuous there.",
-        "rationale": "Not quite: Continuity is sufficient for integrability but not required; bounded functions with finitely many jumps are integrable."
+        "rationale": "Not quite: Continuity is sufficient for integrability but not required; bounded functions with only finitely many discontinuities are integrable."
       },
       {
         "key": "B",
-        "text": "The integral exists if $r(3)$ is defined, but not if $r(3)$ is left undefined at the jump.",
-        "rationale": "Not quite: The value at a single point does not change the integral, so integrability does not depend on whether $r(3)$ is defined."
+        "text": "The integral exists only if $r(3)$ equals one of the one-sided limits.",
+        "rationale": "Not quite: Changing the single value $r(3)$ does not affect the integral."
       },
       {
         "key": "C",
@@ -427,10 +427,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Uses the positive-to-negative derivative change to justify a local maximum there.",
+        "criterion": "(d) Justifies the absolute maximum using the rate signs on the full interval or an endpoint comparison.",
         "scoringNotes": {
           "acceptable": [
-            "Since $A'$ changes from positive to negative, $A$ has a maximum near that time."
+            "The amount increases up to that time and decreases for the rest of the interval, so the maximum is absolute."
           ],
           "unacceptable": [
             "A negative-to-positive change in $A'$ shows a maximum there."
