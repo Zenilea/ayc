@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "$24t$",
-        "rationale": "Not quite: Differentiating $t^4$ three times and stopping there gives $4\\cdot3\\cdot2\\,t=24t$, but five derivatives are required."
+        "rationale": "Not quite: Ignoring the coefficient 2 and differentiating only $t^4$ three times gives $4\\cdot3\\cdot2\\,t=24t$, but five derivatives are required."
       },
       {
         "key": "B",
@@ -317,7 +317,7 @@
     "id": "calculus-bc-3.6-q10",
     "topicId": "3.6",
     "kind": "frq",
-    "stem": "A particle's position is modeled by $s(t)=t^2e^{-t}$ meters, where $t$ is in seconds. (a) Find the velocity and acceleration functions. (b) Find the acceleration at $t=1$. (c) Use the jerk, the rate of change of acceleration, at $t=1$ to estimate the change in acceleration over the next $0.25$ second, and state whether acceleration is increasing or decreasing.",
+    "stem": "A particle's position is modeled by $s(t)=t^2e^{-t}$ meters, where $t$ is in seconds. (a) Find the velocity and acceleration functions. (b) Find the acceleration at $t=1$. (c) Use the jerk, the rate of change of acceleration, at $t=1$ to estimate the change in acceleration over the next $0.25$ second, and state whether acceleration is increasing or decreasing at $t=1$.",
     "rubric": [
       {
         "points": 1,
@@ -369,10 +369,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) States that acceleration is decreasing over the interval because the estimated change is negative.",
+        "criterion": "(c) States that acceleration is decreasing at $t=1$ because the jerk is negative.",
         "scoringNotes": {
           "acceptable": [
-            "The estimated change $-1/(4e)$ m/s$^2$ is negative, so acceleration decreases."
+            "Since $a'(1)=-1/e<0$, acceleration is decreasing at $t=1$."
           ],
           "unacceptable": [
             "The acceleration increases because its value at $t=1$ is negative."
