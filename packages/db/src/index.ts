@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs';
 import {
   mkdir,
   readdir,
@@ -24,19 +25,31 @@ const migrationsFolder = path.join(
   '../../packages/db/migrations',
 );
 export async function getDb(): Promise<AycDb> {
-  if (!globalDb.__aycDb) {
+  let state = globalDb.__aycDb;
+  if (!state) {
     const dataSetting =
       process.env.AYC_DATA_DIR ?? path.join(os.homedir(), '.local/share/ayc');
     const dataDir =
       dataSetting === 'memory' ? undefined : path.join(dataSetting, 'pg');
-    if (dataDir) await mkdir(dataDir, { recursive: true });
+    // Synchronous so nothing awaits between the check above and the assignment
+    // below; an await here let two first callers each open the database.
+    if (dataDir) mkdirSync(dataDir, { recursive: true });
     const client = new PGlite(dataDir);
     const db = drizzle(client, { schema });
-    const ready = drizzleMigrate(db, { migrationsFolder });
-    globalDb.__aycDb = { client, db, ready };
+    const opened: DbState = {
+      client,
+      db,
+      // Callers hear of a failed open only once it is closed and forgotten, so a retry starts clean.
+      ready: drizzleMigrate(db, { migrationsFolder }).catch(async (error) => {
+        await client.close().catch(() => {});
+        if (globalDb.__aycDb === opened) delete globalDb.__aycDb;
+        throw error;
+      }),
+    };
+    state = globalDb.__aycDb = opened;
   }
-  await globalDb.__aycDb.ready;
-  return globalDb.__aycDb.db;
+  await state.ready;
+  return state.db;
 }
 export async function ensureUser(email: string, displayName?: string) {
   const db = await getDb();
