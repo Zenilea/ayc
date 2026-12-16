@@ -79,7 +79,12 @@ export function splitMathSegments(value: string): SplitMathSegments {
     const delimiterLength = delimiter.length;
     const close = closingDelimiter(value, cursor + delimiterLength, delimiter);
     if (close < 0) {
-      if (delimiter === '$' && isUnclosedCurrency(value, cursor)) {
+      // After a math span, require literal currency signs to be escaped.
+      if (
+        delimiter === '$' &&
+        segments.length === 0 &&
+        isUnclosedCurrency(value, cursor)
+      ) {
         cursor += delimiterLength;
         continue;
       }

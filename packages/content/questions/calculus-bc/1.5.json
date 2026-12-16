@@ -192,38 +192,6 @@
     "calculator": "none"
   },
   {
-    "id": "calculus-bc-1.5-q07",
-    "topicId": "1.5",
-    "kind": "mcq",
-    "stem": "A signal is $S(x)=A(x)B(x)$, where near $x=2$ the measured values are $A(2)=-2$, $A'(2)=3$, $B(2)=4$, and $B'(2)=-1$. Which value is the signal’s instantaneous rate at $x=2$?",
-    "options": [
-      {
-        "key": "A",
-        "text": "The signal rate is $-8$.",
-        "rationale": "Not quite: The calculation multiplies the factor values $A(2)B(2)=(-2)(4)=-8$ but does not differentiate the product."
-      },
-      {
-        "key": "B",
-        "text": "The signal rate is $14$.",
-        "rationale": "Correct: $S'=A'B+AB'$, so $S'(2)=3(4)+(-2)(-1)=12+2=14$."
-      },
-      {
-        "key": "C",
-        "text": "The signal rate is $10$.",
-        "rationale": "Not quite: The calculation changes the product-rule sum to a difference: $A'B-AB'=12-2=10$."
-      },
-      {
-        "key": "D",
-        "text": "The signal rate is $2$.",
-        "rationale": "Not quite: The calculation uses only the product-rule term $A(2)B'(2)=2$ and leaves out $A'(2)B(2)=12$."
-      }
-    ],
-    "answer": "B",
-    "difficulty": 3,
-    "source": "generated",
-    "calculator": "none"
-  },
-  {
     "id": "calculus-bc-1.5-q08",
     "topicId": "1.5",
     "kind": "mcq",
@@ -394,5 +362,37 @@
     ],
     "difficulty": 3,
     "source": "generated"
+  },
+  {
+    "id": "calculus-bc-1.5-q11",
+    "topicId": "1.5",
+    "kind": "mcq",
+    "stem": "As $x\\to 4$, the sum $f(x)+g(x)$ approaches $6$ and the difference $f(x)-g(x)$ approaches $-2$. What is $\\displaystyle\\lim_{x\\to 4}\\frac{f(x)^2+g(x)^2}{f(x)g(x)}$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$-10/3$",
+        "rationale": "Not quite: Using $6$ and $-2$ as the individual limits gives $40/(-12)$. Those values describe the sum and difference."
+      },
+      {
+        "key": "B",
+        "text": "$5/2$",
+        "rationale": "Correct: Adding the two expressions gives $2f(x)\\to4$, and subtracting gives $2g(x)\\to8$. The denominator approaches $2\\cdot4=8\\ne0$, so the limit is $(2^2+4^2)/8=5/2$."
+      },
+      {
+        "key": "C",
+        "text": "$9/2$",
+        "rationale": "Not quite: Squaring the sum gives $36$, but this includes the cross term $2f(x)g(x)$, whose limit is $16$."
+      },
+      {
+        "key": "D",
+        "text": "$5/4$",
+        "rationale": "Not quite: Dividing $20$ by $16$ uses twice the product in the denominator. The product alone approaches $8$."
+      }
+    ],
+    "answer": "B",
+    "difficulty": 3,
+    "source": "generated",
+    "calculator": "none"
   }
 ]

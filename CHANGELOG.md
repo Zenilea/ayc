@@ -75,6 +75,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Moved four Calculus BC questions to the topics they test, added limit law and comparison test practice, replaced a shell problem with washers, and clarified calculator requirements and notation. The content checker now catches unclosed numeric expressions after inline math.
 - Retired questions no longer block the review queue, inflate review or mistake counts, or set the next review time. Previous answers and schedules are preserved.
 - Moved eight Psychology questions to the topics they test, added practice on the misinformation effect and gratitude, and corrected the part (b)(i) label in the operant conditioning rubric.
 - Free-response items say what they are. A typed exam FRQ shows "Exam FRQ: <College Board task type>, N points"; an untyped item shows "Short-answer practice, N points". The task-type names sit next to the FRQ type enum in `@ayc/content` as an exhaustive record, so a new type fails to compile until it has a name (R10-M5).
