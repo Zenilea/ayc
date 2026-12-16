@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { getDb, schema } from '@ayc/db';
-import { reviewAnAttempt } from '../src/lib/review/queue';
-import { ensureUser } from '@ayc/db';
+import { loadCourses } from '@ayc/content';
+import { ensureUser, getDb, latestWrongAttempts, schema } from '@ayc/db';
+import {
+  loadReviewBank,
+  loadReviewQueue,
+  reviewAnAttempt,
+} from '../src/lib/review/queue';
 
 afterEach(async () => {
   const db = await getDb();
@@ -26,6 +30,50 @@ async function missAQuestion(
 }
 
 describe('a missed question comes back tomorrow', () => {
+  it('skips retired cards before limiting the queue and counting mistakes', async () => {
+    const user = await ensureUser('dev@local');
+    const db = await getDb();
+    const courses = await loadCourses();
+    const now = new Date('2026-03-10T12:00:00Z');
+    const base = { userId: user.id, course: 'psychology', topicId: '1.1' };
+    const card = (questionId: string, hours: number) => ({
+      ...base,
+      questionId,
+      reps: 1,
+      dueAt: new Date(now.getTime() + hours * 3_600_000),
+    });
+    const live = 'psychology-1.1-q01';
+    const future = card('psychology-1.1-q02', 2);
+    await db
+      .insert(schema.reviewCards)
+      .values([
+        ...Array.from({ length: 21 }, (_, i) =>
+          card(`psychology-1.1-q${100 + i}`, -2),
+        ),
+        card(live, -1),
+        card('psychology-1.1-q121', 1),
+        future,
+      ]);
+    await db.insert(schema.attempts).values(
+      [live, 'psychology-1.1-q100'].map((questionId) => ({
+        ...base,
+        questionId,
+        answer: { value: 'A' },
+        correct: false,
+      })),
+    );
+
+    const queue = await loadReviewQueue(user.id, courses, now);
+    expect(queue.questions.map(({ view }) => view.id)).toEqual([live]);
+    expect(queue.counts).toEqual({ due: 1, total: 2, upcoming: 1 });
+    expect(queue.next).toEqual(future.dueAt);
+    const { questionIds } = await loadReviewBank(courses);
+    expect(await latestWrongAttempts(user.id, questionIds)).toMatchObject([
+      { questionId: live },
+    ]);
+    expect(await db.select().from(schema.reviewCards)).toHaveLength(24);
+  });
+
   it('creates a card due the next day', async () => {
     const user = await ensureUser('dev@local');
     expect(await missAQuestion(user.id)).toBe('created');

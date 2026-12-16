@@ -138,12 +138,21 @@ export async function saveSchedule(
   return row as ReviewCard;
 }
 
+// Filter against the current bank before limiting or counting historical cards.
+function activeCards(userId: string, questionIds: string[]) {
+  return and(
+    eq(reviewCards.userId, userId),
+    sql`${reviewCards.questionId} = any(${sql.param(questionIds)}::text[])`,
+  );
+}
+
 /**
  * Cards that are ready to be reviewed: due now, or never reviewed. Ordered so a card
  * due today comes before one due in a week, which is the order a student wants.
  */
 export async function dueReviewCards(
   userId: string,
+  questionIds: string[],
   now: Date = new Date(),
   limit = 20,
   database?: AycDb,
@@ -154,7 +163,7 @@ export async function dueReviewCards(
     .from(reviewCards)
     .where(
       and(
-        eq(reviewCards.userId, userId),
+        activeCards(userId, questionIds),
         sql`(${reviewCards.reps} = 0 or ${reviewCards.dueAt} is null or ${reviewCards.dueAt} <= ${now})`,
       ),
     )
@@ -167,6 +176,7 @@ export type QueueCounts = { due: number; upcoming: number; total: number };
 
 export async function queueCounts(
   userId: string,
+  questionIds: string[],
   now: Date = new Date(),
   database?: AycDb,
 ): Promise<QueueCounts> {
@@ -178,7 +188,7 @@ export async function queueCounts(
         ${reviewCards.dueAt} is null or ${reviewCards.dueAt} <= ${now})::int`,
     })
     .from(reviewCards)
-    .where(eq(reviewCards.userId, userId));
+    .where(activeCards(userId, questionIds));
   return {
     total: Number(row?.total ?? 0),
     due: Number(row?.due ?? 0),
@@ -189,6 +199,7 @@ export async function queueCounts(
 /** The next day anything is due, so the queue page can say when to come back. */
 export async function nextDueAt(
   userId: string,
+  questionIds: string[],
   now: Date = new Date(),
   database?: AycDb,
 ): Promise<Date | null> {
@@ -197,7 +208,7 @@ export async function nextDueAt(
     .select({ dueAt: reviewCards.dueAt })
     .from(reviewCards)
     .where(
-      and(eq(reviewCards.userId, userId), sql`${reviewCards.dueAt} > ${now}`),
+      and(activeCards(userId, questionIds), sql`${reviewCards.dueAt} > ${now}`),
     )
     .orderBy(asc(reviewCards.dueAt))
     .limit(1);

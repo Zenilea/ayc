@@ -224,7 +224,11 @@ export async function latestAttempts(
 }
 
 /** The latest incorrect MCQ attempt for each question across all of a user's courses. */
-export async function latestWrongAttempts(userId: string, database?: AycDb) {
+export async function latestWrongAttempts(
+  userId: string,
+  questionIds?: string[],
+  database?: AycDb,
+) {
   const db = database ?? (await getDb());
   const rows = await db.execute(sql`
     select course, topic_id, question_id, created_at
@@ -232,6 +236,7 @@ export async function latestWrongAttempts(userId: string, database?: AycDb) {
         select distinct on (course, question_id) course, topic_id, question_id, correct, created_at
           from ${attempts}
          where user_id = ${userId} and source = 'practice'
+           ${questionIds ? sql`and question_id = any(${sql.param(questionIds)}::text[])` : sql.empty()}
          order by course, question_id, created_at desc, id desc
       ) latest
      where correct = false

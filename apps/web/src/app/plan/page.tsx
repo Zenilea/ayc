@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { loadCourses } from '@ayc/content';
 import { ensureUser, queueCounts } from '@ayc/db';
+import { loadReviewBank } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import {
@@ -19,11 +20,12 @@ export default async function PlanPage() {
     loadCourses(),
     ensureUser(await identity()),
   ]);
+  const { questionIds } = await loadReviewBank(courses);
   const today = new Date();
   const week = new Date(today);
   week.setDate(today.getDate() + 7);
   const [queue, courseSchedules] = await Promise.all([
-    queueCounts(user.id, today),
+    queueCounts(user.id, questionIds, today),
     Promise.all(
       courses.map(async (course) => {
         const study = await loadStudyState(user, course, today);

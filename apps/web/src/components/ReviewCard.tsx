@@ -18,8 +18,6 @@ export type ReviewCardData = {
   lapses: number;
 };
 
-export type ReviewQuestion = { kind: 'mcq'; item: McqItemData } | null;
-
 /** Moves to the next card. The server owns the queue, so a refresh is the source of truth. */
 function NextButton() {
   const router = useRouter();
@@ -41,7 +39,7 @@ export function ReviewCard({
 }: {
   card: ReviewCardData;
   index: number;
-  question: ReviewQuestion;
+  question: McqItemData;
 }) {
   const [answered, setAnswered] = useState<boolean | null>(null);
   const hydrated = useHydrated();
@@ -58,37 +56,29 @@ export function ReviewCard({
           ? 'back for another go'
           : 'new to the queue'}
       </p>
-      {question === null && (
-        <p className="mt-2 text-sm text-muted">
-          This question is no longer in the bank. It will be cleaned up at the
-          next fix.
-        </p>
-      )}
-      {question?.kind === 'mcq' && (
-        <div className="mt-3">
-          <McqItem
-            question={{
-              ...question.item,
-              options: shuffleOptions(question.item.options, card.id),
-              course: card.course,
-              topicId: card.topicId,
-              unitNumber: card.unitNumber,
-            }}
-            onAnswered={(_id, outcome) => setAnswered(outcome.correct)}
-            onReported={() => undefined}
-          />
-          {answered !== null && (
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <p className="text-sm font-semibold">
-                {answered
-                  ? 'It will come back later, further out.'
-                  : 'It will come back tomorrow.'}
-              </p>
-              <NextButton />
-            </div>
-          )}
-        </div>
-      )}
+      <div className="mt-3">
+        <McqItem
+          question={{
+            ...question,
+            options: shuffleOptions(question.options, card.id),
+            course: card.course,
+            topicId: card.topicId,
+            unitNumber: card.unitNumber,
+          }}
+          onAnswered={(_id, outcome) => setAnswered(outcome.correct)}
+          onReported={() => undefined}
+        />
+        {answered !== null && (
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <p className="text-sm font-semibold">
+              {answered
+                ? 'It will come back later, further out.'
+                : 'It will come back tomorrow.'}
+            </p>
+            <NextButton />
+          </div>
+        )}
+      </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Link
           href={topicHref}

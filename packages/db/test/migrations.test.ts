@@ -139,7 +139,13 @@ describe('migrations applied to a fresh database', () => {
         mastered: 0,
       });
       expect(
-        await appDb.dueReviewCards(userId, new Date(), 10, database),
+        await appDb.dueReviewCards(
+          userId,
+          ['biology-1.1-q01'],
+          new Date(),
+          10,
+          database,
+        ),
       ).toHaveLength(1);
       expect(
         await appDb.progressFor(userId, 'biology', ['bio-card-1'], database),

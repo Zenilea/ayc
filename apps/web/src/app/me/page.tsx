@@ -17,6 +17,7 @@ import { DailyGoal } from '@/components/DailyGoal';
 import { StreakCard } from '@/components/StreakCard';
 import { LearningProgress } from '@/components/LearningProgress';
 import { Progress } from '@/components/ui/progress';
+import { loadReviewBank } from '@/lib/review/queue';
 import { identity } from '@/lib/auth';
 import {
   accuracyByCourse,
@@ -38,11 +39,12 @@ export default async function MePage() {
     loadCourses(),
     ensureUser(await identity()),
   ]);
+  const { questionIds } = await loadReviewBank(courses);
   const [days, savedAttempts, review, mistakes] = await Promise.all([
     attemptsPerDay(user.id),
     insightAttempts(user.id),
-    queueCounts(user.id),
-    latestWrongAttempts(user.id),
+    queueCounts(user.id, questionIds),
+    latestWrongAttempts(user.id, questionIds),
   ]);
   const courseStudyRows = await Promise.all(
     courses.map(async (course) => {
