@@ -44,4 +44,8 @@ lesson:
   example:
     prompt: "For the implicit relation $x^2+4y^2=100$, find $y''$ at the point $(6,4)$."
     solution: |-
-      Differentiate once: $2x+8yy'=0$, so $y'=-x/(4y)$. Differentiate the first-derivative equation again: $2+8[(y')^2+yy'']=0$. At $(6,4)$, $y'=-3/8$. Thus $y''=-(2+8(9/64))/(32)=-25/256$.
+      Differentiate implicitly to get $2x+8yy'=0$. At $(6,4)$, $y'=-x/(4y)=-3/8$.
+
+      Differentiate the equation again, using the product rule on $yy'$. This gives $2+8[(y')^2+yy'']=0$.
+
+      Substitute $y=4$ and $y'=-3/8$ to get $y''=-\frac{2+8(9/64)}{32}=-\frac{25}{256}$.

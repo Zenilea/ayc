@@ -13,7 +13,7 @@
       {
         "key": "B",
         "text": "$4.7\\,\\text{Hz}$",
-        "rationale": "Not quite: This divides the 4 maxima by the 0.85 s elapsed time, counting maxima instead of the 3 cycles between them."
+        "rationale": "Not quite: This divides the 4 maxima by the last timestamp, 0.85 s, instead of dividing 3 cycles by 0.75 s."
       },
       {
         "key": "C",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$1.2\\,\\text{Hz}$",
-        "rationale": "Not quite: This takes the 0.85 s from the first to the last maximum as one period, $1/0.85\\approx1.2\\,\\text{Hz}$."
+        "rationale": "Not quite: This takes the last timestamp of 0.85 s as one period, $1/0.85\\approx1.2\\,\\text{Hz}$."
       }
     ],
     "answer": "C",
@@ -65,7 +65,7 @@
     "id": "physics-1-7.2-q03",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A student starts two simple pendulums of the same length at the same location, one released from a small angle of $4^\\circ$ and the other from a small angle of $8^\\circ$, and times $20$ complete cycles of each with a stopwatch. How should the measured times compare?",
+    "stem": "A student starts two simple pendulums of the same length at the same location, one released from a small angle of $4^\\circ$ and the other from a small angle of $8^\\circ$, and times $20$ complete cycles of each with a stopwatch. In the small-angle approximation, how should the times compare?",
     "options": [
       {
         "key": "A",
@@ -127,7 +127,7 @@
     "id": "physics-1-7.2-q05",
     "topicId": "7.2",
     "kind": "mcq",
-    "stem": "A student replaces a $m$-mass block on a spring with a $4m$-mass block while keeping the same spring. What period should the student predict for the heavier block?",
+    "stem": "A student replaces a $m$-mass block on a spring with a $4m$-mass block while keeping the same spring. If the original period is $T$, what period should the student predict for the heavier block?",
     "options": [
       {
         "key": "A",
@@ -194,7 +194,7 @@
       {
         "key": "A",
         "text": "126 s",
-        "rationale": "Not quite: Reversing the ratio gives $2\\pi\\sqrt{100/0.25}=125.7$ s, about 126 s."
+        "rationale": "Not quite: Reversing the ratio gives $2\\pi\\sqrt{100/0.25}\\approx126$ in inverse seconds, not seconds."
       },
       {
         "key": "B",
@@ -209,7 +209,7 @@
       {
         "key": "D",
         "text": "0.31 s",
-        "rationale": "Correct: $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.25/100}=0.31$ s."
+        "rationale": "Correct: $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.25/100}\\approx0.31$ s."
       }
     ],
     "answer": "D",
@@ -382,7 +382,7 @@
     "id": "physics-1-7.2-q10",
     "topicId": "7.2",
     "kind": "frq",
-    "stem": "A simple pendulum has length $1.0\\,\\text{m}$. Take $g=10\\,\\text{m/s}^2$ and use $T=2\\pi\\sqrt{L/g}$. (a) Calculate its period. (b) A heavier bob of twice the mass replaces the original bob. State the new period and explain. (c) Determine the length needed for a period of $1.0\\,\\text{s}$.",
+    "stem": "A simple pendulum has length $1.0\\,\\text{m}$. For small oscillations, take $g=10\\,\\text{m/s}^2$ and use $T=2\\pi\\sqrt{L/g}$. (a) Calculate its period. (b) A heavier bob of twice the mass replaces the original bob. State the new period and explain. (c) Determine the length needed for a period of $1.0\\,\\text{s}$.",
     "rubric": [
       {
         "points": 1,
@@ -410,10 +410,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Solves the period equation for length and calculates $L=\\frac{gT^2}{4\\pi^2}=0.25$ m for a 1.0 s target period.",
+        "criterion": "(c) Solves the period equation for length and calculates $L=\\frac{gT^2}{4\\pi^2}\\approx0.25$ m for a 1.0 s target period.",
         "scoringNotes": {
           "acceptable": [
-            "The calculation uses the stated length and gravitational field value."
+            "The target period gives $L=10(1.0)^2/(4\\pi^2)\\approx0.25$ m."
           ],
           "unacceptable": [
             "The target length is found by multiplying $4\\pi^2$ by the period squared."

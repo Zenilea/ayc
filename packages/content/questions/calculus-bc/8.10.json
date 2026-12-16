@@ -413,34 +413,34 @@
     "answer": "C",
     "difficulty": 3,
     "source": "generated",
-    "calculator": "none",
+    "calculator": "required",
     "stimulusId": "calculus-bc-s89"
   },
   {
     "id": "calculus-bc-8.10-q12",
     "topicId": "8.10",
     "kind": "mcq",
-    "stem": "Measured wall heights for a diffuser are listed in the table. What volume does the cylindrical-shell method with a composite trapezoidal estimate give when the region is revolved about the y-axis?",
+    "stem": "Using washers perpendicular to the axis of rotation, what is the volume of material in the ring, in cubic centimeters?",
     "options": [
       {
         "key": "A",
-        "text": "$\\frac{751\\pi}{500}$",
-        "rationale": "Not quite: Averaging the five measured heights to $1.502$ and using that height for every shell gives $2\\pi\\times1.502\\times0.5=1.502\\pi$, above the estimate because the radius weighting in the true integral gives the tall shells near the axis the least influence."
+        "text": "$\\frac{16\\pi}{15}$",
+        "rationale": "Not quite: Using $x$ and $x^2/2$ as radii gives $\\pi\\int_0^2(x^2-x^4/4)\\,dx=16\\pi/15$. Those distances are measured from the $x$-axis."
       },
       {
         "key": "B",
-        "text": "$\\frac{131\\pi}{100}$",
-        "rationale": "Correct: The shell area is $2\\pi xh(x)$; trapezoids on $xh(x)$ at $x=0,0.25,0.5,0.75,1$ give $0.655$, so the estimate is $2\\pi(0.655)=1.31\\pi=\\frac{131\\pi}{100}$ cubic meters."
+        "text": "$\\frac{44\\pi}{15}$",
+        "rationale": "Correct: The curves meet at $x=0$ and $x=2$. The lower curve is farther from $y=3$, so $R=3-x^2/2$ and $r=3-x$. Hence $V=\\pi\\int_0^2(R^2-r^2)\\,dx=\\pi\\int_0^2(6x-4x^2+x^4/4)\\,dx=44\\pi/15$."
       },
       {
         "key": "C",
-        "text": "$\\frac{423\\pi}{400}$",
-        "rationale": "Not quite: A left-endpoint sum on $xh(x)$ drops the last subinterval, giving $2\\pi\\times0.52875=1.0575\\pi$, below the estimate because $xh(x)$ keeps rising toward $x=1$."
+        "text": "$\\frac{4\\pi}{15}$",
+        "rationale": "Not quite: Squaring the wall thickness gives $\\pi\\int_0^2(x-x^2/2)^2\\,dx=4\\pi/15$. A washer requires the difference of the squared radii."
       },
       {
         "key": "D",
-        "text": "$\\frac{1199\\pi}{400}$",
-        "rationale": "Not quite: Leaving out the shell radius $x$ turns the sum into $2\\pi$ times the trapezoid estimate of $h(x)$, $2\\pi\\times1.49875=2.9975\\pi$, which adds height without weighting distance from the axis."
+        "text": "$\\frac{58\\pi}{5}$",
+        "rationale": "Not quite: Integrating $\\pi(3-x^2/2)^2$ from $0$ to $2$ includes the empty core of radius $3-x$ in every slice."
       }
     ],
     "answer": "B",

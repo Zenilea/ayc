@@ -10,11 +10,11 @@ lesson:
   explanation: |-
     A disc rotated around a shifted horizontal or vertical line still has area $\pi r^2$; only the radius calculation changes. Radius means perpendicular distance from the curve to the rotation axis. For rotation around $y=c$ with vertical slices, a curve $y=f(x)$ has radius $|f(x)-c|$. For rotation around $x=c$ with horizontal slices, use the horizontal distance between $x$ values. The slicing direction must remain perpendicular to the axis.
 
-    For $y=x$ on $[0,1]$ revolved around $y=-2$, every slice has radius $x+2$, so $V=\pi\int_0^1(x+2)^2dx=19\pi/3$. If the region touches or crosses the axis, radius may vary in expression and the region may require splitting or a different method.
+    Revolve the region between $y=-2$ and $y=x$ on $[0,1]$ around $y=-2$. Each slice forms a disc of radius $x+2$, so $V=\pi\int_0^1(x+2)^2dx=19\pi/3$. If the region touches or crosses the axis, radius may vary in expression and the region may require splitting or a different method.
 
     A standard error is using the function value as the radius when the axis is shifted. Subtract the axis coordinate and interpret the result as a nonnegative distance. AP questions typically ask for a shifted-axis volume, testing whether you can set up the correct radius and integrate the disc area.
 
-    The distance formula applies to both the near and far boundary when a washer is needed. If the region lies wholly on one side of the shifted axis and touches the axis, the inner radius is zero and the section reduces to a disc.
+    The distance formula applies to both the near and far boundary when a washer is needed. If a slice reaches the axis, its inner radius is zero and its cross section is a disc.
   example:
     prompt: "Revolve the region under $y=x$ on $0\\le x\\le1$ around $y=-1$. Find its volume."
     solution: |-
@@ -22,7 +22,7 @@ lesson:
 
       Its area is $\pi((x+1)^2-1)$. Therefore $V=\pi\int_0^1(x^2+2x)dx=\pi(1/3+1)=4\pi/3$.
 
-      The shifted axis is one unit below the x-axis, so each disc radius is x plus one. Integrating the squared distance gives the accumulated volume.
+      The hole has radius $1$ because the axis is one unit below $y=0$. Subtracting its area removes $\pi$ from each outer disc area.
 
       The volume is $4\pi/3$ cubic units.
 videos: []

@@ -3,7 +3,7 @@
     "id": "calculus-bc-6.5-q01",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "A water-level change is modeled by $G(x)=\\int_{0}^{x}f(t)\\,dt$, where $f$ is the rate of change. If measurements show $f(x)>0$ throughout $(1,4)$, what happens to the water level on that interval?",
+    "stem": "A water-level change is modeled by $G(x)=\\int_{0}^{x}f(t)\\,dt$, where $f$ is a continuous rate of change. If measurements show $f(x)>0$ throughout $(1,4)$, what happens to the water level on that interval?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-6.5-q03",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "A cumulative total is $G(x)=\\int_a^x f(t)\\,dt$. If the measured rate satisfies $f(t)\\ge0$ throughout $[a,b]$, how does the total change as x increases?",
+    "stem": "A cumulative total is $G(x)=\\int_a^x f(t)\\,dt$. If the continuous rate $f$ satisfies $f(t)\\ge0$ throughout $[a,b]$, how does the total change as x increases?",
     "options": [
       {
         "key": "A",
@@ -99,12 +99,12 @@
     "id": "calculus-bc-6.5-q04",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "A running total satisfies $G(x)=\\int_a^x f(t)\\,dt$. If the measured rate $f$ is increasing, what follows about the concavity of $G$?",
+    "stem": "A running total satisfies $G(x)=\\int_a^x f(t)\\,dt$. If the continuous rate $f$ is increasing, what follows about the concavity of $G$?",
     "options": [
       {
         "key": "A",
         "text": "The slopes of $G$ increase, so $G$ is concave up.",
-        "rationale": "Correct: $G'=f$, so an increasing rate means $G'$ is increasing and $G''>0$."
+        "rationale": "Correct: Since $G'=f$ is increasing, the graph of $G$ is concave up."
       },
       {
         "key": "B",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-6.5-q05",
     "topicId": "6.5",
     "kind": "mcq",
-    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$. If $f(t)<0$ on $(0,2)$ and $f(t)>0$ on $(2,5)$, where does $G$ attain its minimum on $[0,5]$?",
+    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$, where $f$ is continuous on $[0,5]$. If $f(t)<0$ on $(0,2)$ and $f(t)>0$ on $(2,5)$, where does $G$ attain its minimum on $[0,5]$?",
     "options": [
       {
         "key": "A",
@@ -259,14 +259,14 @@
     "id": "calculus-bc-6.5-q09",
     "topicId": "6.5",
     "kind": "frq",
-    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$. A graph shows $f<0$ on $(0,2)$, $f>0$ on $(2,5)$, $f$ decreases on $(0,1)$, and $f$ increases on $(1,5)$. (a) State where $G$ increases and decreases. (b) State where $G$ is concave up and concave down. (c) Identify the local extremum and inflection point of $G$.",
+    "stem": "Let $G(x)=\\int_0^x f(t)\\,dt$. The graph of a continuous function $f$ shows $f<0$ on $(0,2)$, $f>0$ on $(2,5)$, $f$ decreases on $(0,1)$, and $f$ increases on $(1,5)$. (a) State where $G$ increases and decreases. (b) State where $G$ is concave up and concave down. (c) Identify the local extremum and inflection point of $G$.",
     "rubric": [
       {
         "points": 1,
         "criterion": "(a) States G decreases on (0,2) and increases on (2,5).",
         "scoringNotes": {
           "acceptable": [
-            "$G'=f$ is negative through $x=2$ and positive afterward, so $G$ falls then rises."
+            "$G'=f$ is negative on $(0,2)$ and positive on $(2,5)$, so $G$ falls then rises."
           ],
           "unacceptable": [
             "$G$ continues decreasing on $(2,5)$."
@@ -275,10 +275,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses G′′=f′ to state G is concave down on (0,1) and up on (1,5).",
+        "criterion": "(b) Uses the monotonicity of $G'=f$ to state G is concave down on (0,1) and up on (1,5).",
         "scoringNotes": {
           "acceptable": [
-            "Since $G''=f'$, the falling part of $f$ makes $G$ concave down on $(0,1)$; its rising part makes $G$ concave up on $(1,5)$."
+            "The slopes $G'=f$ decrease on $(0,1)$ and increase on $(1,5)$, so $G$ is concave down and then concave up."
           ],
           "unacceptable": [
             "$G$ is concave up on $(0,1)$."
@@ -299,10 +299,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Identifies an inflection point at $x=1$ because $G''=f'$ changes sign there.",
+        "criterion": "(c) Identifies an inflection point at $x=1$ because $G'$ changes from decreasing to increasing there.",
         "scoringNotes": {
           "acceptable": [
-            "The graph of $f$ switches from decreasing to increasing at 1, so $G''=f'$ changes sign and $G$ has an inflection point at 1."
+            "The slopes $G'=f$ switch from decreasing to increasing at $1$, so $G$ changes concavity there."
           ],
           "unacceptable": [
             "Since $f(1)$ is a local minimum, $G$ also has a local minimum at 1."

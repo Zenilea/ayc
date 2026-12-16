@@ -55,7 +55,7 @@ describe('math delimiter quality', () => {
         ?.message,
     ).toContain('unbalanced math dollar delimiter');
     expect(
-      findings.find((finding) => finding.questionId === fixtures[6]?.id)
+      findings.find((finding) => finding.questionId === fixtures[7]?.id)
         ?.message,
     ).toContain('literal \\n or \\t sequence outside math');
   });
