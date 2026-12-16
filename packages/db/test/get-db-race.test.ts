@@ -3,6 +3,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+// These open real databases on disk, like the backup tests.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
+
 const opened = vi.hoisted(() => ({ dirs: [] as unknown[], failMigrations: 0 }));
 vi.mock('drizzle-orm/pglite/migrator', async (importOriginal) => {
   const real =
