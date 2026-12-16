@@ -82,7 +82,7 @@
       {
         "key": "C",
         "text": "$\\langle4,3\\rangle$",
-        "rationale": "Not quite: Using the vertical velocity 3 as the vertical displacement skips the integration over the 2-second interval."
+        "rationale": "Not quite: Using the vertical velocity 3 as the vertical displacement skips the integration over the two time units."
       },
       {
         "key": "D",
@@ -247,7 +247,7 @@
       {
         "key": "D",
         "text": "$2$",
-        "rationale": "Not quite: Adding the coordinate changes, $1+1$, gives distance $2$."
+        "rationale": "Not quite: Adding the coordinate changes, $1+1$, gives 2, which exceeds the straight-line distance $\\sqrt2$."
       }
     ],
     "answer": "C",
@@ -259,7 +259,7 @@
     "id": "calculus-bc-9.6-q09",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "(a) A particle moves with $x(t)=t^2$ and $y(t)=t^3$ for $0\\le t\\le2$. Find its velocity vector and its acceleration vector at $t=1$. (b) Find its speed at $t=1$ and decide whether the speed is increasing or decreasing at that time. (c) Set up an integral for the distance traveled from $t=0$ to $t=2$.",
+    "stem": "(a) A particle moves with $x(t)=t^2$ and $y(t)=t^3$ for $0\\le t\\le2$. Find its velocity vector and its acceleration vector at $t=1$. (b) Find its speed at $t=1$ and justify whether speed is increasing or decreasing then. (c) Set up an integral for the distance traveled from $t=0$ to $t=2$.",
     "rubric": [
       {
         "points": 1,
@@ -299,10 +299,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Concludes the speed is increasing because $\\mathbf v\\cdot\\mathbf a=22>0$.",
+        "criterion": "(b) Justifies that speed is increasing at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "Since $\\langle2,3\\rangle\\cdot\\langle2,6\\rangle=22$ is positive, the particle is speeding up."
+            "Speed is $\\sqrt{4t^2+9t^4}$, whose derivative at 1 is $22/\\sqrt{13}>0$, so the particle is speeding up."
           ],
           "unacceptable": [
             "The speed is increasing because the acceleration is nonzero."
@@ -487,10 +487,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) Distinguishes total distance from displacement magnitude.",
+        "criterion": "(d) Explains why the curved flight is longer than the straight segment between its endpoints.",
         "scoringNotes": {
           "acceptable": [
-            "The curved path can be longer than the straight-line displacement between its endpoints."
+            "The drone starts due north and later moves east as well. Its path bends, so the distance exceeds the magnitude of its displacement."
           ],
           "unacceptable": [
             "The distance is the straight-line displacement from the start to the finish."
@@ -506,7 +506,7 @@
     "id": "calculus-bc-9.6-q13",
     "topicId": "9.6",
     "kind": "frq",
-    "stem": "A tracking system records a point’s position as $\\mathbf r(t)=\\langle t^2,2t-t^2\\rangle$ meters for $0\\le t\\le2$ seconds. (a) Find its position at $t=1$ and displacement from the start. (b) Find velocity and acceleration at $t=1$, then use their dot product to decide whether speed increases or decreases. (c) Find speed at $t=1$ and set up exact total distance on $[0,2]$. (d) Determine whether the point ever stops by examining both velocity components.",
+    "stem": "A tracking system records a point’s position as $\\mathbf r(t)=\\langle t^2,2t-t^2\\rangle$ meters for $0\\le t\\le2$ seconds. (a) Find its position at $t=1$ and displacement from the start. (b) Find velocity and acceleration at $t=1$, then justify whether speed increases or decreases at that instant. (c) Find speed at $t=1$ and set up exact total distance on $[0,2]$. (d) Determine whether the point ever stops by examining both velocity components.",
     "rubric": [
       {
         "points": 1,
@@ -558,10 +558,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Computes $\\mathbf v(1)\\cdot\\mathbf a(1)=4$.",
+        "criterion": "(b) Shows the speed derivative is positive, for example by finding $\\mathbf v(1)\\cdot\\mathbf a(1)=4$.",
         "scoringNotes": {
           "acceptable": [
-            "The dot product is $2(2)+0(-2)=4$."
+            "Differentiating $\\sqrt{4t^2+(2-2t)^2}$ gives a speed derivative of 2 at $t=1$."
           ],
           "unacceptable": [
             "The dot product is zero because the second velocity component is zero."
@@ -573,7 +573,7 @@
         "criterion": "(b) Concludes the speed is increasing at $t=1$.",
         "scoringNotes": {
           "acceptable": [
-            "The positive dot product means speed is increasing at that instant."
+            "The positive derivative means speed is increasing at that instant."
           ],
           "unacceptable": [
             "The positive dot product means the point is slowing down."
