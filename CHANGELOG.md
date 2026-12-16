@@ -75,6 +75,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Moved eight Psychology questions to the topics they test, added practice on the misinformation effect and gratitude, and corrected the part (b)(i) label in the operant conditioning rubric.
 - Free-response items say what they are. A typed exam FRQ shows "Exam FRQ: <College Board task type>, N points"; an untyped item shows "Short-answer practice, N points". The task-type names sit next to the FRQ type enum in `@ayc/content` as an exhaustive record, so a new type fails to compile until it has a name (R10-M5).
 - A stimulus can carry an optional `note`, shown as a caption under it. Psychology's "Fictional study written for practice." moved there, so each study opens with the study itself (R10-m6).
 - The mock exam review shows a shared stimulus in full under the first linked question; later questions in the set name that question and keep the stimulus behind a "Show it again" disclosure (R10-m5).
