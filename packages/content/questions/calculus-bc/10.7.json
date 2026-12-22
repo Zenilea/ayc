@@ -8,17 +8,17 @@
       {
         "key": "A",
         "text": "The series converges absolutely, because its terms alternate in sign and decrease in magnitude to zero.",
-        "rationale": "Not quite: Decreasing magnitudes give ordinary convergence by the alternating-series test, but the magnitudes $1/(2n+1)$ compare with the harmonic series $\\sum 1/n$ and diverge, so the convergence is not absolute."
+        "rationale": "Not quite: The magnitudes decrease to zero, but their sum diverges by comparison with the harmonic series."
       },
       {
         "key": "B",
         "text": "The series diverges, because the series of magnitudes $1/(2n+1)$ behaves like the harmonic series and diverges.",
-        "rationale": "Not quite: Divergence of the magnitudes does not make the signed series diverge; the alternating signs allow conditional convergence."
+        "rationale": "Not quite: Divergence of the absolute-value series does not make the signed series diverge; the alternating signs allow conditional convergence."
       },
       {
         "key": "C",
-        "text": "The series converges conditionally, because the terms alternate and decrease to zero while the magnitudes diverge.",
-        "rationale": "Correct: The alternating-series test gives convergence, while limit comparison with $\\sum1/n$ shows the magnitudes diverge, so the convergence is conditional."
+        "text": "The series converges conditionally, because the signs alternate and the magnitudes decrease to zero but have a divergent sum.",
+        "rationale": "Correct: The alternating-series test gives convergence. Since $n/(2n+1)\\to1/2$, limit comparison with $\\sum1/n$ gives divergence of the absolute-value series."
       },
       {
         "key": "D",
@@ -81,8 +81,8 @@
       },
       {
         "key": "C",
-        "text": "The series converges conditionally, because $\\sum1/(n+2)$ diverges.",
-        "rationale": "Correct: The alternating-series test gives convergence, and the shifted harmonic series of magnitudes diverges, so convergence is conditional."
+        "text": "The series converges conditionally, because it passes the alternating-series test but $\\sum1/(n+2)$ diverges.",
+        "rationale": "Correct: The magnitudes decrease to zero, so the alternating-series test gives convergence. But the shifted harmonic series of magnitudes diverges, so convergence is conditional."
       },
       {
         "key": "D",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "Conditional convergence",
-        "rationale": "Correct: The magnitudes decrease eventually to zero, while their absolute sum behaves like the harmonic series."
+        "rationale": "Correct: For $x\\ge2$ the derivative of $(x+1)/(x^2+4)$ has numerator $4-x^2-2x<0$. Thus $b_n$ eventually decreases to zero, but $nb_n\\to1$, so $\\sum b_n$ diverges by limit comparison."
       },
       {
         "key": "C",
@@ -200,17 +200,17 @@
       {
         "key": "A",
         "text": "$65$",
-        "rationale": "Not quite: Solving $3n+4\\ge200$ gives $n\\ge65.33$; rounding down to 65 gives bound $1/199>0.005$."
+        "rationale": "Not quite: Solving $3n+4\\ge200$ gives $n\\ge196/3$; rounding down to 65 gives bound $1/199>0.005$."
       },
       {
         "key": "B",
         "text": "$67$",
-        "rationale": "Not quite: The bound uses the last retained term $a_n=1/(3n+1)$; an error estimate needs the first omitted term $a_{n+1}$, and the resulting $n\\ge66.33$ rounds to 67."
+        "rationale": "Not quite: Using the last retained magnitude $1/(3n+1)$ gives $n\\ge199/3$, hence 67. The bound uses the next magnitude $1/(3n+4)$."
       },
       {
         "key": "C",
         "text": "$66$",
-        "rationale": "Correct: The error is at most $a_{n+1}=1/(3n+4)$, and $3n+4\\ge200$ gives $n\\ge65.33$, so $n=66$."
+        "rationale": "Correct: The error is at most $a_{n+1}=1/(3n+4)$, and $3n+4\\ge200$ gives $n\\ge196/3$, so $n=66$."
       },
       {
         "key": "D",

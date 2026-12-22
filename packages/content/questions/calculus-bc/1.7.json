@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$\\text{DNE}$",
-        "rationale": "Not quite: The calculation assumes that the original denominator still forces a discontinuity at $x=2$, even though canceling the common factor gives nearby values $x+2$."
+        "rationale": "Not quite: The calculation assumes that the original denominator prevents a limit at $x=2$, even though canceling the common factor gives nearby values $x+2$."
       }
     ],
     "answer": "A",
@@ -275,7 +275,7 @@
       },
       {
         "points": 1,
-        "criterion": "Factors and cancels the rational expression to obtain 6.",
+        "criterion": "Evaluates the rational limit as 6 by cancellation or another valid method.",
         "scoringNotes": {
           "acceptable": [
             "Since $x^2-9=(x-3)(x+3)$, the nearby quotient is $x+3$, which approaches 6."
@@ -287,7 +287,7 @@
       },
       {
         "points": 1,
-        "criterion": "Explains that direct substitution works for the polynomial, while factoring is needed to resolve the rational expression’s $0/0$.",
+        "criterion": "Explains that direct substitution works for the polynomial, while the rational expression gives $0/0$ and needs another step.",
         "scoringNotes": {
           "acceptable": [
             "The first expression has a defined polynomial value at 2; the second becomes $0/0$ until its common factor is canceled."
@@ -312,7 +312,7 @@
         "criterion": "Uses $0\\le\\sin^2(1/x),\\cos^2(1/x)\\le1$ to bound the lower expression between $-2x^2$ and $-x^2$, and the upper between $x^2$ and $2x^2$.",
         "scoringNotes": {
           "acceptable": [
-            "Because each squared trigonometric factor lies from 0 to 1, the lower and upper expressions have the stated bounds."
+            "Because each squared trigonometric factor lies from 0 to 1, the lower expression lies between $-2x^2$ and $-x^2$ and the upper between $x^2$ and $2x^2$."
           ],
           "unacceptable": [
             "The lower expression is bounded by $-1$."
@@ -339,7 +339,7 @@
             "Since both bounds approach zero, the trapped residual approaches zero too."
           ],
           "unacceptable": [
-            "The residual limit equals the upper-bound limit."
+            "The upper bound alone forces the residual to approach zero."
           ]
         }
       }

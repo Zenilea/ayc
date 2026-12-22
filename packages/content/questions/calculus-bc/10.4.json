@@ -40,7 +40,7 @@
       {
         "key": "A",
         "text": "Convergence, since each term is less than the matching harmonic term $1/n$.",
-        "rationale": "Not quite: Being smaller than a divergent series proves nothing about convergence; the integral test decides this series."
+        "rationale": "Not quite: The inequality fails at $n=2$. Even for $n\\ge3$, an upper bound by harmonic terms cannot establish convergence."
       },
       {
         "key": "B",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "The integral equals $1/2$, so the series converges.",
-        "rationale": "Correct: The antiderivative is $-1/(2x^2)$, giving limit $0-(-1/2)=1/2$."
+        "rationale": "Correct: On $[1,\\infty)$, $x^{-3}$ is positive, continuous and decreasing. Its antiderivative is $-1/(2x^2)$, giving limit $0-(-1/2)=1/2$."
       },
       {
         "key": "B",
@@ -195,17 +195,17 @@
     "id": "calculus-bc-10.4-q07",
     "topicId": "10.4",
     "kind": "mcq",
-    "stem": "For $a_n=1/(n+1)^2$, which expression is an upper bound for the remainder $R_4=\\sum_{n=5}^{\\infty}a_n$ from the integral test?",
+    "stem": "For $a_n=1/(n+1)^2$, which expression gives a finite upper bound for the remainder $R_4=\\sum_{n=5}^{\\infty}a_n$ from the integral test?",
     "options": [
       {
         "key": "A",
         "text": "$R_4\\le\\int_5^{\\infty}\\frac{dx}{(x+1)^2}=1/6$",
-        "rationale": "Not quite: Starting the integral at 5 omits the rectangle for $n=5$, so it is not an upper bound for the stated tail."
+        "rationale": "Not quite: Starting at 5 places the curve below the left-endpoint rectangles, giving a lower bound."
       },
       {
         "key": "B",
         "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{x+1}=\\infty$",
-        "rationale": "Not quite: The comparison must use the same squared denominator as the series terms."
+        "rationale": "Not quite: This integral diverges and gives no finite upper bound."
       },
       {
         "key": "C",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$R_4\\le\\int_4^{\\infty}\\frac{dx}{(x+1)^2}=1/5$",
-        "rationale": "Correct: For a positive decreasing function, the tail beginning at $n=5$ is bounded above by the integral beginning at $x=4$."
+        "rationale": "Correct: Since $f(x)=1/(x+1)^2$ decreases, each rectangle of height $f(n)$ on $[n-1,n]$ lies below the curve. The first starts at 4."
       }
     ],
     "answer": "D",
@@ -266,7 +266,7 @@
         "criterion": "(a) Identifies $f(x)=x^{-2}$ as positive, continuous, and decreasing for $x\\ge1$.",
         "scoringNotes": {
           "acceptable": [
-            "For every $x\\ge1$, $x^{-2}>0$ and its derivative $-2x^{-3}$ is negative."
+            "On $[1,\\infty)$, $x^{-2}$ is continuous and positive and its derivative $-2x^{-3}$ is negative."
           ],
           "unacceptable": [
             "Since the terms $1/n^2$ are positive, the integral test applies and no monotonic check is needed."
@@ -302,7 +302,7 @@
         "criterion": "(c) Distinguishes the integral’s value from the series sum.",
         "scoringNotes": {
           "acceptable": [
-            "The integral compares the discrete sum with nearby rectangles; it does not give the exact series total $\\pi^2/6$."
+            "The integral is 1, but the first two terms alone sum to $1+1/4>1$ and all later terms are positive."
           ],
           "unacceptable": [
             "The area under the curve is 1, so the series must add up to 1."

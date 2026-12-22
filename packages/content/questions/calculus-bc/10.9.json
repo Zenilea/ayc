@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "The signed series converges, while the magnitude series diverges.",
-        "rationale": "Correct: The alternating series converges, while its absolute-value p-series diverges for $p=1/2<1$."
+        "rationale": "Correct: The magnitudes decrease to zero, so the alternating series converges, while its absolute-value p-series diverges for $p=1/2<1$."
       }
     ],
     "answer": "D",
@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "The signed sum converges, but its absolute-value sum diverges.",
-        "rationale": "Correct: The alternating-series test proves convergence, while the absolute terms are asymptotic to $1/n$."
+        "rationale": "Correct: The magnitudes $(n+2)/(n^2+1)$ decrease to zero for $n\\ge1$, so the alternating series converges. The magnitudes are asymptotic to $1/n$, so their sum diverges."
       },
       {
         "key": "B",
@@ -104,7 +104,7 @@
       {
         "key": "A",
         "text": "The series converges conditionally, because the signs alternate and the terms decrease to zero.",
-        "rationale": "Not quite: Alternating signs with terms decreasing to zero show only convergence; here the absolute-value series also converges, so the convergence is absolute."
+        "rationale": "Not quite: Alternating signs with magnitudes decreasing to zero show only convergence; here the absolute-value series also converges, so the convergence is absolute."
       },
       {
         "key": "B",
@@ -151,7 +151,7 @@
       {
         "key": "D",
         "text": "The series diverges, because its terms do not decrease at each step, so the alternating series test fails.",
-        "rationale": "Not quite: The first two terms, $3/5$ and $5/8$, increase, but the alternating series test only needs the magnitudes to decrease eventually; they decrease for $n\\ge2$ and tend to 0."
+        "rationale": "Not quite: The first two magnitudes, $3/5$ and $5/8$, increase, but the alternating series test only needs the magnitudes to decrease eventually; they decrease for $n\\ge2$ and tend to 0."
       }
     ],
     "answer": "C",
@@ -242,7 +242,7 @@
       {
         "key": "C",
         "text": "The signed series converges conditionally, while its magnitude series diverges.",
-        "rationale": "Correct: Alternation with decreasing terms tending to zero gives convergence, while the absolute series is a shifted harmonic series."
+        "rationale": "Correct: The magnitudes decrease to zero, so the alternating series converges. Their sum is a divergent shifted harmonic series."
       },
       {
         "key": "D",
@@ -336,7 +336,7 @@
         "criterion": "(a) Establishes alternating convergence because magnitudes eventually decrease to zero.",
         "scoringNotes": {
           "acceptable": [
-            "The term magnitudes are asymptotic to $2/n$ and decrease to zero eventually."
+            "For $x\\ge2$, the derivative of $(2x+1)/(x^2+2)$ has numerator $4-2x^2-2x<0$. The magnitudes thus decrease eventually and tend to zero, so the alternating series converges."
           ],
           "unacceptable": [
             "The numerator grows, so the term magnitudes increase with n."
@@ -345,7 +345,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Computes the limit comparison ratio to $1/n$ as 2.",
+        "criterion": "(b) Computes a valid comparison limit, such as 2 against $1/n$.",
         "scoringNotes": {
           "acceptable": [
             "$n(2n+1)/(n^2+2)$ has leading-term ratio $2n^2/n^2$, which tends to 2."
