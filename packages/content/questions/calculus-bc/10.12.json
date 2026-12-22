@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.12-q01",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $f(x)=\\ln x$ centered at 1, what error bound does the Lagrange remainder estimate give for its degree-2 Taylor polynomial at $x=1.2$?",
+    "stem": "For $f(x)=\\ln x$ centered at 1, which degree-2 Lagrange bound at $x=1.2$ uses the maximum derivative magnitude on $[1,1.2]$?",
     "options": [
       {
         "key": "A",
@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.12-q02",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For a degree-1 Taylor approximation to a cosine response centered at $a=0$, suppose $|f^{(2)}(t)|\\le1$ on $[0,0.3]$. What upper bound does the Lagrange theorem give for $|R_1|$ at $x=0.3$?",
+    "stem": "For a degree-1 Taylor approximation to a cosine response centered at $a=0$, suppose $|f^{(2)}(t)|\\le1$ on $[0,0.3]$. Using $M=1$, what Lagrange bound results for $|R_1|$ at $x=0.3$?",
     "options": [
       {
         "key": "A",
@@ -67,7 +67,7 @@
     "id": "calculus-bc-10.12-q03",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For a degree-4 Taylor polynomial of $e^x$ centered at 0, what error bound applies at $x=0.1$ if $0\\le x\\le0.1$?",
+    "stem": "A fourth-degree Maclaurin polynomial approximates $e^{0.1}$. What Lagrange bound results from the maximum of the relevant derivative of $e^x$ on $[0,0.1]$?",
     "options": [
       {
         "key": "A",
@@ -99,7 +99,7 @@
     "id": "calculus-bc-10.12-q04",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A sensor response is modeled by $f(x)=\\sin x$ near 0 using its degree-2 Maclaurin polynomial. If $|f^{(3)}(t)|\\le1$ on $[0,0.4]$, which expression bounds the error at $x=0.4$?",
+    "stem": "A sensor response is modeled by $f(x)=\\sin x$ near 0 using its degree-2 Maclaurin polynomial. Using $M=1$ for $|f^{(3)}(t)|$ on $[0,0.4]$, what Lagrange bound results at $x=0.4$?",
     "options": [
       {
         "key": "A",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-10.12-q05",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $f(x)=1/x$ centered at $a=1$, what error bound does the degree-1 Taylor polynomial give at $x=1.1$?",
+    "stem": "For $f(x)=1/x$ centered at $a=1$, which degree-1 Lagrange bound at $x=1.1$ uses the maximum derivative magnitude on $[1,1.1]$?",
     "options": [
       {
         "key": "A",
@@ -163,7 +163,7 @@
     "id": "calculus-bc-10.12-q06",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "A sensor calibration uses the degree-3 Taylor polynomial for $f(x)=\\ln x$ centered at 1 to estimate $\\ln(1.05)$. What Lagrange expression bounds the error on $[1,1.05]$?",
+    "stem": "A sensor calibration uses the degree-3 Taylor polynomial for $f(x)=\\ln x$ centered at 1 to estimate $\\ln(1.05)$. Which Lagrange bound uses the maximum derivative magnitude on $[1,1.05]$?",
     "options": [
       {
         "key": "A",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$|R_3|\\le6(0.05)^4/4!$.",
-        "rationale": "Correct: For $f(x)=\\ln x$, $f^{(4)}(x)=-6/x^4$, so $|f^{(4)}(x)|\\le6$ on $[1,1.05]$; the cubic remainder is $6(0.05)^4/4!$."
+        "rationale": "Correct: For $f(x)=\\ln x$, $f^{(4)}(x)=-6/x^4$, so $|f^{(4)}(x)|\\le6$ on $[1,1.05]$; the cubic remainder is bounded in magnitude by $6(0.05)^4/4!$."
       },
       {
         "key": "C",
@@ -195,7 +195,7 @@
     "id": "calculus-bc-10.12-q07",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $f(x)=\\sqrt{x}$ centered at 1, what error bound does the degree-2 Taylor polynomial give at $x=1.1$ if $f^{(3)}(x)=3/(8x^{5/2})$ for $x>0$?",
+    "stem": "For $f(x)=\\sqrt{x}$ centered at 1, which degree-2 Lagrange bound at $x=1.1$ uses the maximum of $f^{(3)}(x)=3/(8x^{5/2})$ on $[1,1.1]$?",
     "options": [
       {
         "key": "A",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$|R_2|\\le(3/8)(0.1)^3/3!$.",
-        "rationale": "Correct: On $[1,1.1]$, the third-derivative magnitude is at most $3/8$; the Lagrange remainder is $M(0.1)^3/3!$."
+        "rationale": "Correct: On $[1,1.1]$, the third-derivative magnitude is at most $3/8$; the Lagrange bound is $M(0.1)^3/3!$."
       },
       {
         "key": "C",
@@ -387,7 +387,7 @@
     "id": "calculus-bc-10.12-q12",
     "topicId": "10.12",
     "kind": "frq",
-    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$ on $[0,1]$. (a) Write the equation whose solution gives the threshold $b$ where $e^b-P_4(b)=0.005$, and use a calculator to find $b$. (b) State the interval on which the error is below $0.005$, find the actual error at $x=1$, and compare it with $0.005$. (c) Use a Lagrange remainder bound to determine whether the error at $x=0.7$ is guaranteed to be below $0.005$.",
+    "stem": "Let $P_4(x)=1+x+x^2/2+x^3/6+x^4/24$ approximate $e^x$ on $[0,1]$. (a) Write the equation whose solution gives the threshold $b$ where the absolute error reaches $0.005$, and use a calculator to find $b$. (b) State the interval on which the error is below $0.005$, find the actual error at $x=1$, and compare it with $0.005$. (c) Use a Lagrange remainder bound to determine whether the error at $x=0.7$ is guaranteed to be below $0.005$.",
     "rubric": [
       {
         "points": 1,
@@ -415,10 +415,10 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Gives the interval $[0,0.876)$, to the reported precision.",
+        "criterion": "(b) Gives the interval $[0,b)$ with $b$ from part (a).",
         "scoringNotes": {
           "acceptable": [
-            "The error stays under the threshold from zero up to, but not including, about 0.876."
+            "The omitted positive powers increase with $x$, so the error stays below the threshold exactly on $[0,b)$."
           ],
           "unacceptable": [
             "The interval is $(0.876,1]$."
@@ -526,7 +526,7 @@
       {
         "key": "D",
         "text": "$1.167$",
-        "rationale": "Not quite: Using $x^5/6!$ for the first omitted sine term gives $x\\approx(0.003\\cdot720)^{1/5}=1.167$."
+        "rationale": "Not quite: Using $x^5/6!$ for the first omitted sine term gives $x\\approx(0.003\\cdot720)^{1/5}\\approx1.167$."
       }
     ],
     "answer": "A",
@@ -544,7 +544,7 @@
       {
         "key": "A",
         "text": "$0.537$",
-        "rationale": "Not quite: Using $x^6/6$ and omitting the factorial in the first omitted cosine term gives $x\\approx(0.004\\cdot6)^{1/6}=0.537$."
+        "rationale": "Not quite: Using $x^6/6$ and omitting the factorial in the first omitted cosine term gives $x\\approx(0.004\\cdot6)^{1/6}\\approx0.537$."
       },
       {
         "key": "B",
@@ -554,7 +554,7 @@
       {
         "key": "C",
         "text": "$0.557$",
-        "rationale": "Not quite: Using the retained term $x^4/4!$ as the error gives $x\\approx(0.004\\cdot24)^{1/4}=0.557$."
+        "rationale": "Not quite: Using the retained term $x^4/4!$ as the error gives $x\\approx(0.004\\cdot24)^{1/4}\\approx0.557$."
       },
       {
         "key": "D",
@@ -577,7 +577,7 @@
       {
         "key": "A",
         "text": "$0.654$",
-        "rationale": "Not quite: Using $x^5/4!$ in place of the exponential remainder term $x^5/5!$ gives $x\\approx(0.005\\cdot24)^{1/5}=0.654$."
+        "rationale": "Not quite: Using $x^5/4!$ in place of the first omitted term $x^5/5!$ gives $x\\approx(0.005\\cdot24)^{1/5}\\approx0.654$."
       },
       {
         "key": "B",
@@ -592,7 +592,7 @@
       {
         "key": "D",
         "text": "$1.292$",
-        "rationale": "Not quite: Using $x^5/6!$ for the first omitted exponential term gives $x\\approx(0.005\\cdot720)^{1/5}=1.292$."
+        "rationale": "Not quite: Using $x^5/6!$ for the first omitted exponential term gives $x\\approx(0.005\\cdot720)^{1/5}\\approx1.292$."
       }
     ],
     "answer": "C",
@@ -605,7 +605,7 @@
     "id": "calculus-bc-10.12-q16",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For the degree-3 approximation at $x=0.8$, what error bound follows from the Lagrange remainder theorem?",
+    "stem": "For the degree-3 approximation at $x=0.8$, what Lagrange bound results from the maximum derivative magnitude, to three decimals?",
     "options": [
       {
         "key": "A",
@@ -625,7 +625,7 @@
       {
         "key": "D",
         "text": "$0.038$",
-        "rationale": "Correct: Here $M=e^{0.8}$, so $M\\frac{0.8^4}{4!}=0.037983$, which rounds to $0.038$."
+        "rationale": "Correct: Here $M=e^{0.8}$, so $M\\frac{0.8^4}{4!}\\approx0.037983$, which rounds to $0.038$."
       }
     ],
     "answer": "D",
@@ -638,12 +638,12 @@
     "id": "calculus-bc-10.12-q17",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For the degree-2 approximation, what upper bound does the Lagrange remainder theorem give at the stated input?",
+    "stem": "For the degree-2 approximation, what Lagrange bound at the stated input uses the maximum derivative magnitude, to three decimals?",
     "options": [
       {
         "key": "A",
         "text": "$0.130$",
-        "rationale": "Correct: On $[0,0.73]$, $|f^{(3)}(x)|\\le2$, so the bound is $2\\frac{0.73^3}{3!}=0.129672$, or $0.130$."
+        "rationale": "Correct: On $[0,0.73]$, $|f^{(3)}(x)|\\le2$, so the bound is $2\\frac{0.73^3}{3!}\\approx0.129672$, or $0.130$."
       },
       {
         "key": "B",
@@ -681,17 +681,17 @@
       {
         "key": "B",
         "text": "$0.017$",
-        "rationale": "Correct: With the stated $M=1$, the bound is $1(1.15)^5/5!=0.0168\\ldots$, which rounds to $0.017$."
+        "rationale": "Correct: With the stated $M=1$, the bound is $1(1.15)^5/5!\\approx0.0168$, which rounds to $0.017$."
       },
       {
         "key": "C",
         "text": "$0.084$",
-        "rationale": "Not quite: Using the denominator $4!$ instead of $5!$ gives $1(1.15)^5/4!=0.0838\\ldots$, which rounds to $0.084$."
+        "rationale": "Not quite: Using the denominator $4!$ instead of $5!$ gives $1(1.15)^5/4!\\approx0.0838$, which rounds to $0.084$."
       },
       {
         "key": "D",
         "text": "$0.013$",
-        "rationale": "Not quite: Using the cube of the distance rather than the fifth power gives $1(1.15)^3/5!=0.0127\\ldots$, which rounds to $0.013$."
+        "rationale": "Not quite: Using the cube of the distance rather than the fifth power gives $1(1.15)^3/5!\\approx0.0127$, which rounds to $0.013$."
       }
     ],
     "answer": "B",
@@ -709,7 +709,7 @@
       {
         "key": "A",
         "text": "$8$",
-        "rationale": "Not quite: For degree $8$, the bound is $0.63^9=0.015634$, which exceeds $0.01$."
+        "rationale": "Not quite: For degree $8$, the bound is $0.63^9\\approx0.015634$, which exceeds $0.01$."
       },
       {
         "key": "B",
@@ -719,12 +719,12 @@
       {
         "key": "C",
         "text": "$9$",
-        "rationale": "Correct: The derivative maximum gives the bound $0.63^{n+1}$. Degree $9$ gives $0.009849$, while degree $8$ gives $0.015634$."
+        "rationale": "Correct: The maximum magnitude of $f^{(n+1)}$ is $(n+1)!$ at 0, so canceling the factorial gives the bound $0.63^{n+1}$. Degree $9$ gives $0.009849$, while degree $8$ gives $0.015634$."
       },
       {
         "key": "D",
         "text": "$7$",
-        "rationale": "Not quite: For degree 7, the bound is $0.63^8=0.0248$, above the tolerance."
+        "rationale": "Not quite: For degree 7, the bound is $0.63^8\\approx0.0248$, above the tolerance."
       }
     ],
     "answer": "C",
@@ -737,12 +737,12 @@
     "id": "calculus-bc-10.12-q20",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "For $P_2(x)=x$ approximating $\\arctan x$ at $x=0.55$, suppose $|f^{(3)}(t)|\\le2$ on $[0,0.55]$. Does the Lagrange error bound certify that the error is below $0.060$?",
+    "stem": "For $P_2(x)=x$ approximating $\\arctan x$ at $x=0.55$, suppose $|f^{(3)}(t)|\\le2$ on $[0,0.55]$. Report the bound to three decimals. Does the Lagrange error bound certify that the error is below $0.060$?",
     "options": [
       {
         "key": "A",
         "text": "The bound is $0.028$, so the error is guaranteed below $0.060$.",
-        "rationale": "Not quite: With $M=1$, the expression is $0.55^3/3!=0.027729$, or $0.028$; the interval maximum is $M=2$."
+        "rationale": "Not quite: With $M=1$, the expression is $0.55^3/3!\\approx0.027729$, or $0.028$; the interval maximum is $M=2$."
       },
       {
         "key": "B",
@@ -757,7 +757,7 @@
       {
         "key": "D",
         "text": "The bound is $0.055$, so the error is guaranteed below $0.060$.",
-        "rationale": "Correct: The maximum third derivative magnitude is $2$, giving $2\\frac{0.55^3}{3!}=0.055458$, which is below $0.060$."
+        "rationale": "Correct: The maximum third derivative magnitude is $2$, giving $2\\frac{0.55^3}{3!}\\approx0.055458$, which is below $0.060$."
       }
     ],
     "answer": "D",
@@ -770,12 +770,12 @@
     "id": "calculus-bc-10.12-q21",
     "topicId": "10.12",
     "kind": "mcq",
-    "stem": "Using calculator-evaluated derivative maxima, what are the degree-2 and degree-4 Lagrange upper bounds at $x=0.7$, to the nearest thousandth?",
+    "stem": "Using calculator-evaluated maxima of the derivative magnitudes, what are the degree-2 and degree-4 Lagrange upper bounds at $x=0.7$, to the nearest thousandth?",
     "options": [
       {
         "key": "A",
         "text": "$(0.451,0.044)$",
-        "rationale": "Correct: The derivative maxima are $8\\sin(1.4)$ and $32\\sin(1.4)$, giving bounds $0.450679$ and $0.044167$."
+        "rationale": "Correct: The maximum derivative magnitudes are $8\\sin(1.4)$ and $32\\sin(1.4)$, giving bounds $0.450679$ and $0.044167$."
       },
       {
         "key": "B",
@@ -785,7 +785,7 @@
       {
         "key": "C",
         "text": "$(0.451,0.022)$",
-        "rationale": "Not quite: For degree 4, the fifth derivative maximum is $32\\sin(1.4)$; using half that value halves the second bound to 0.022."
+        "rationale": "Not quite: For degree 4, the maximum fifth derivative magnitude is $32\\sin(1.4)$; using half that value halves the second bound to 0.022."
       },
       {
         "key": "D",

@@ -72,7 +72,7 @@
       {
         "key": "A",
         "text": "$18$ units",
-        "rationale": "Not quite: The declining term contributes $\\int_0^6t\\,dt=18$ units; omitting the initial-rate contribution 24 leaves the wrong net change."
+        "rationale": "Not quite: The magnitude of the declining term is $\\int_0^6t\\,dt=18$ units; its signed contribution is $-18$, which must be added to $24$."
       },
       {
         "key": "B",
@@ -237,7 +237,7 @@
       {
         "key": "B",
         "text": "9",
-        "rationale": "Not quite: Integrating only $2u$ gives $H(3)=\\int_0^3 2u\\,du=9$; the question asks for the instantaneous rate, which is 7."
+        "rationale": "Not quite: Integrating only $2u$ gives $\\int_0^3 2u\\,du=9$; the question asks for the instantaneous rate, which is 7."
       },
       {
         "key": "C",
@@ -339,13 +339,13 @@
             "Solving $6-2t=0$ gives $t=3$ hours."
           ],
           "unacceptable": [
-            "The rate changes sign at 3 hours, so concentration is lowest then."
+            "The rate changes sign at 4 hours because it is negative then."
           ]
         }
       },
       {
         "points": 1,
-        "criterion": "(c) 1 point is earned for explaining that concentration increases while the rate is positive and decreases after $t=3$.",
+        "criterion": "(c) 1 point is earned for stating that concentration decreases after $t=3$.",
         "scoringNotes": {
           "acceptable": [
             "The concentration rises before 3 hours and then falls because the rate becomes negative."
@@ -427,10 +427,10 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Evaluates $\\int_0^1e^{-2x^2}dx\\approx0.598$ numerically and reports $V\\approx0.235$ cubic units.",
+        "criterion": "(c) Numerically evaluates the volume integral to obtain $V\\approx0.235$ cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "A graphing calculator gives $\\int_0^1e^{-2x^2}dx\\approx0.598$, so $V=(\\pi/8)(0.598)\\approx0.235$ cubic units."
+            "A graphing calculator gives $V=(\\pi/8)\\int_0^1e^{-2x^2}dx\\approx0.234891$, which rounds to $0.235$ cubic units."
           ],
           "unacceptable": [
             "A student reports 0.598 as the volume and omits the factor $\\pi/8$."
@@ -466,7 +466,7 @@
         "criterion": "(d) Reports the new volume as approximately 0.940 cubic units.",
         "scoringNotes": {
           "acceptable": [
-            "Four times 0.235 is 0.940 cubic units."
+            "Using the unrounded volume gives $4V\\approx0.940$ cubic units."
           ],
           "unacceptable": [
             "A student multiplies 0.598 by 4 and omits the factor $\\pi/8$, reporting 2.392 cubic units."

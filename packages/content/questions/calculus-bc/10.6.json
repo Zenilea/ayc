@@ -3,7 +3,7 @@
     "id": "calculus-bc-10.6-q01",
     "topicId": "10.6",
     "kind": "mcq",
-    "stem": "A positive series models repeated costs with terms $1/(n^2+4)$. Does the total cost converge?",
+    "stem": "A positive series models repeated costs with terms $1/(n^2+4)$. Which argument settles whether the total cost is finite?",
     "options": [
       {
         "key": "A",
@@ -231,7 +231,7 @@
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Selects $\\sum 1/n^2$ as the comparison based on leading powers.",
+        "criterion": "(a) Selects a suitable comparison such as $\\sum 1/n^2$ based on leading powers.",
         "scoringNotes": {
           "acceptable": [
             "The leading terms have ratio $(3n)/(n^3)=3/n^2$, so comparison with $1/n^2$ applies."
@@ -243,7 +243,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Names limit comparison or direct comparison with $\\sum1/n^2$ and states its condition: a finite positive limit of the ratio of terms (limit comparison), or each term at most a constant multiple of $1/n^2$ (direct comparison).",
+        "criterion": "(b) Names limit comparison or direct comparison and states its condition for positive terms, a finite positive limit of the ratio of terms (limit comparison), or an eventual upper bound by terms of a convergent series (direct comparison).",
         "scoringNotes": {
           "acceptable": [
             "Limit comparison with $\\sum1/n^2$ applies when the ratio of terms approaches a finite positive number.",
@@ -256,7 +256,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Carries out the test: computes the ratio limit 3, or shows each term is at most $5/n^2$.",
+        "criterion": "(c) Carries out the chosen test, for example finding ratio limit 3 against $1/n^2$ or bounding each term by $5/n^2$.",
         "scoringNotes": {
           "acceptable": [
             "$n^2(3n+2)/(n^3+5)\\to3$, which is finite and positive.",
@@ -287,11 +287,11 @@
     "id": "calculus-bc-10.6-q10",
     "topicId": "10.6",
     "kind": "frq",
-    "stem": "A sensor produces total error $\\sum_{n=1}^\\infty 1/(n^2+4n)$. (a) Find a simple upper bound for each term that holds for all $n\\ge1$. (b) Use the exponent in your comparison series to decide whether that series converges. (c) State whether the sensor’s total error is finite, supporting the conclusion with the direction of your inequality.",
+    "stem": "A sensor produces total error $\\sum_{n=1}^\\infty 1/(n^2+4n)$. (a) Find an upper bound of the form $C/n^p$ valid for all $n\\ge1$ that lets you decide convergence by comparison. (b) Use the exponent in your comparison series to decide whether that series converges. (c) State whether the sensor’s total error is finite, supporting the conclusion with the direction of your inequality.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "(a) Establishes $0<1/(n^2+4n)\\le1/n^2$ for positive integers.",
+        "criterion": "(a) Gives a suitable upper bound such as $1/(n^2+4n)\\le1/n^2$ for positive integers.",
         "scoringNotes": {
           "acceptable": [
             "Because $n^2+4n$ is at least $n^2$, each positive term is at most $1/n^2$."
@@ -303,7 +303,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Uses $p=2>1$ to establish convergence of the comparison series.",
+        "criterion": "(b) Uses $p>1$ to establish convergence of the comparison series.",
         "scoringNotes": {
           "acceptable": [
             "The comparison series is $1/n^2$, and its exponent $p=2$ is greater than 1."

@@ -35,7 +35,7 @@
     "id": "calculus-bc-10.11-q02",
     "topicId": "10.11",
     "kind": "mcq",
-    "stem": "A motion sensor uses $f(x)=\\sin x$ at a small input $x=0.2$. What value does the degree-3 Maclaurin model predict?",
+    "stem": "A motion sensor uses $f(x)=\\sin x$ at a small input $x=0.2$. What does the degree-3 Maclaurin model predict to four decimal places?",
     "options": [
       {
         "key": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "The model predicts a value of $0.1973$.",
-        "rationale": "Not quite: The cubic term is $(0.2)^3/3!=0.001333\\ldots$, giving $0.1987$; dividing by 3 instead produces $0.1973$."
+        "rationale": "Not quite: The magnitude of the cubic term is $(0.2)^3/3!=0.001333\\ldots$, giving $0.1987$; dividing by 3 instead produces $0.1973$."
       }
     ],
     "answer": "A",
@@ -305,7 +305,7 @@
     "id": "calculus-bc-10.11-q10",
     "topicId": "10.11",
     "kind": "frq",
-    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) The next term of the Maclaurin series is $x^3/16$. Use it to decide whether your estimate in (b) is an overestimate or an underestimate of $f(0.04)$.",
+    "stem": "A camera calibration curve is $f(x)=\\sqrt{1+x}$ near $x=0$. (a) Construct its degree-2 Maclaurin polynomial from derivatives. (b) Use your polynomial to estimate $f(0.04)$. (c) At this input the remaining terms alternate with decreasing magnitudes tending to zero, starting with $x^3/16$. Use this to decide whether your estimate in (b) is an overestimate or an underestimate of $f(0.04)$.",
     "rubric": [
       {
         "points": 1,
@@ -345,7 +345,7 @@
       },
       {
         "points": 1,
-        "criterion": "(c) Concludes the estimate is an underestimate because the next term, $(0.04)^3/16=0.000004$, is positive.",
+        "criterion": "(c) Concludes the estimate is an underestimate because the alternating remainder has the sign of the positive next term, $(0.04)^3/16=0.000004$.",
         "scoringNotes": {
           "acceptable": [
             "The next term is $+0.000004$, and the alternating terms shrink, so the true value is slightly larger and $1.0198$ underestimates $f(0.04)$."
@@ -451,10 +451,10 @@
       },
       {
         "points": 1,
-        "criterion": "(d) States that the alternating terms decrease in magnitude at $h=1/5$.",
+        "criterion": "(d) States that the alternating terms decrease in magnitude to zero at $h=1/5$.",
         "scoringNotes": {
           "acceptable": [
-            "At this input, each successive term magnitude becomes smaller."
+            "At this input, the magnitudes $(1/5)^n/n$ decrease to zero."
           ],
           "unacceptable": [
             "The alternating pattern stops after the cubic term, so later terms do not get smaller."

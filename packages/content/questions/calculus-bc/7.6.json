@@ -7,8 +7,8 @@
     "options": [
       {
         "key": "A",
-        "text": "$\\ln|y|=x^2/2+C$",
-        "rationale": "Correct: Separate dy/y=x dx and integrate both sides."
+        "text": "$y=Ce^{x^2/2}$",
+        "rationale": "Correct: For $y\\ne0$, integrating $dy/y=x\\,dx$ and exponentiating gives $y=Ce^{x^2/2}$ with either sign of $C$. Taking $C=0$ also solves the equation."
       },
       {
         "key": "B",
@@ -23,7 +23,7 @@
       {
         "key": "D",
         "text": "$y=e^{x^2/2}+C$",
-        "rationale": "Not quite: Exponentiating the separated relation gives $y=Ce^{x^2/2}$; adding a constant after the exponential does not satisfy the original proportional-rate equation."
+        "rationale": "Not quite: Exponentiating the separated relation gives $y=Ce^{x^2/2}$; adding a nonzero constant after the exponential does not satisfy the original proportional-rate equation."
       }
     ],
     "answer": "A",
@@ -55,7 +55,7 @@
       {
         "key": "D",
         "text": "$y=Ce^{3x}$",
-        "rationale": "Correct: Integrate dy/y=3dx to obtain ln|y|=3x+C."
+        "rationale": "Correct: For $y\\ne0$, integrate $dy/y=3\\,dx$ and exponentiate to get $y=Ce^{3x}$. The family also includes $y=0$."
       }
     ],
     "answer": "D",
@@ -82,12 +82,12 @@
       {
         "key": "C",
         "text": "$y^{2}=x^{2}+C$",
-        "rationale": "Correct: Separate y dy=x dx and integrate to $y^{2}/2=x^{2}/2+C.$"
+        "rationale": "Correct: Where $y\\ne0$, integrate $y\\,dy=x\\,dx$ to get $y^{2}/2=x^{2}/2+C$."
       },
       {
         "key": "D",
         "text": "$y=x+C$",
-        "rationale": "Not quite: Differentiating $y=x+C$ gives $y'=1$, while $x/y$ varies with x and y."
+        "rationale": "Not quite: Differentiating $y=x+C$ gives $y'=1$, while $x/(x+C)=1$ only for $C=0$ and $x\\ne0$."
       }
     ],
     "answer": "C",
@@ -109,7 +109,7 @@
       {
         "key": "B",
         "text": "$y^2/2=e^x+C$",
-        "rationale": "Correct: Separate y $dy=e^x$ dx and integrate."
+        "rationale": "Correct: For $y\\ne0$, integrate $y\\,dy=e^x\\,dx$."
       },
       {
         "key": "C",
@@ -131,7 +131,7 @@
     "id": "calculus-bc-7.6-q05",
     "topicId": "7.6",
     "kind": "mcq",
-    "stem": "What is the general solution of $y'=2xy^2$?",
+    "stem": "Which relation describes all nonzero solutions of $y'=2xy^2$?",
     "options": [
       {
         "key": "A",
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "text": "$-1/y=x^2+C$",
-        "rationale": "Correct: Separating gives $y^{-2}dy=2x\\,dx$, whose integrals are $-1/y=x^2+C$."
+        "rationale": "Correct: The equilibrium $y=0$ is excluded. Separating gives $y^{-2}dy=2x\\,dx$, whose integrals are $-1/y=x^2+C$."
       },
       {
         "key": "C",
@@ -173,7 +173,7 @@
       {
         "key": "B",
         "text": "$y=Ce^{-\\cos x}$",
-        "rationale": "Correct: Integrating $dy/y=\\sin x\\,dx$ gives $\\ln|y|=-\\cos x+C$."
+        "rationale": "Correct: Integrating $dy/y=\\sin x\\,dx$ gives $\\ln|y|=-\\cos x+C$ for $y\\ne0$. Exponentiating gives the stated family, which also includes $y=0$."
       },
       {
         "key": "C",
@@ -205,7 +205,7 @@
       {
         "key": "B",
         "text": "$y^2/2=\\ln|x|+C$",
-        "rationale": "Correct: Separate y dy=dx/x and integrate."
+        "rationale": "Correct: For $xy\\ne0$, integrate $y\\,dy=dx/x$."
       },
       {
         "key": "C",
@@ -278,7 +278,7 @@
         "criterion": "(a) Integrates both sides to obtain $\\ln|y|=x^2/2+C$.",
         "scoringNotes": {
           "acceptable": [
-            "Integrating both sides gives $\\ln|y|=\\frac{x^2}{2}+C$ for the general solution."
+            "Integrating both sides gives $\\ln|y|=\\frac{x^2}{2}+C$ for nonzero solutions."
           ],
           "unacceptable": [
             "Integrating $x\\,dx$ gives $x^2$, so $\\ln|y|=x^2+C$."
@@ -363,7 +363,7 @@
     "id": "calculus-bc-7.6-q11",
     "topicId": "7.6",
     "kind": "frq",
-    "stem": "A culture grows according to $P'=2tP$, where $P$ is measured in thousands of cells and time $t$ is in hours. At $t=0$, a count gives $P=3$ thousand. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Find when the culture reaches 6 thousand cells. (d) Verify the solution by substitution and state why the population stays positive for all $t$.",
+    "stem": "A culture grows according to $P'=2tP$, where $P$ is measured in thousands of cells and $t\\ge0$ is time in hours. At $t=0$, a count gives $P=3$ thousand. (a) Separate variables and integrate. (b) Use the initial condition to find the particular solution. (c) Find when the culture reaches 6 thousand cells. (d) Verify the solution by substitution and state why the population stays positive for all $t$.",
     "rubric": [
       {
         "points": 2,
@@ -406,7 +406,7 @@
         "criterion": "(d) Differentiates $P(t)=3e^{t^2}$ to obtain $P'(t)=6te^{t^2}$ and verifies $P'=2tP$.",
         "scoringNotes": {
           "acceptable": [
-            "Differentiating the model $P(t)=3e^{t^2}$ gives $P'(t)=6te^{t^2}$."
+            "Differentiating the model $P(t)=3e^{t^2}$ gives $P'(t)=6te^{t^2}=2tP(t)$."
           ],
           "unacceptable": [
             "Differentiating the proposed population function gives $P'(t)=3te^{t^2}$."

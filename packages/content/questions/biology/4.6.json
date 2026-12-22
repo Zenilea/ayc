@@ -18,7 +18,7 @@
       {
         "key": "C",
         "text": "Allowing replication to proceed and repairing the damaged copies in G2.",
-        "rationale": "Not quite: The damage would already be copied into both new strands; the goal is to reduce copying of damage, which requires a pause before S phase."
+        "rationale": "Not quite: Waiting until G2 allows replication across damaged DNA, risking a copying error."
       },
       {
         "key": "D",
@@ -65,27 +65,27 @@
     "id": "biology-4.6-q03",
     "topicId": "4.6",
     "kind": "mcq",
-    "stem": "Tumor cells keep entering mitosis after DNA damage, and their cyclin B-CDK1 is found dephosphorylated at its inhibitory sites despite active Chk1. Which experiment best tests whether the enzyme that removes those phosphates sustains this response?",
+    "stem": "Tumor cells keep entering mitosis after DNA damage, and their mitotic CDK is found without inhibitory phosphate groups despite an active DNA-damage checkpoint kinase. Which experiment best tests whether the enzyme that removes those phosphates sustains this response?",
     "options": [
       {
         "key": "A",
-        "text": "Inhibit Cdc25, then measure mitotic CDK activity and mitotic entry.",
-        "rationale": "Correct: Cdc25 removes inhibitory phosphates from mitotic CDK; inhibiting it tests whether its activity supports mitotic entry after damage."
+        "text": "Inhibit the CDK-activating phosphatase, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Correct: A CDK-activating phosphatase removes inhibitory phosphates from mitotic CDK; inhibiting it tests whether its activity supports mitotic entry after damage."
       },
       {
         "key": "B",
-        "text": "Inhibit Wee1, then measure mitotic CDK activity and mitotic entry.",
-        "rationale": "Not quite: Wee1 adds inhibitory phosphates to mitotic CDK; inhibiting it tests the opposing kinase, not the enzyme that removes the phosphates."
+        "text": "Inhibit the kinase that adds inhibitory phosphates to CDK, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: Inhibiting the kinase that adds inhibitory phosphates tests the opposing enzyme, not the phosphatase that removes the phosphates."
       },
       {
         "key": "C",
-        "text": "Inhibit Chk1, then measure mitotic CDK activity and mitotic entry.",
-        "rationale": "Not quite: Chk1 is a checkpoint kinase that acts upstream of Cdc25; inhibiting it does not test the enzyme that removes the phosphates."
+        "text": "Inhibit the DNA-damage checkpoint kinase, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: The checkpoint kinase acts upstream; inhibiting it does not test the phosphatase that removes the inhibitory phosphates."
       },
       {
         "key": "D",
-        "text": "Inhibit APC/C, then measure mitotic CDK activity and mitotic entry.",
-        "rationale": "Not quite: APC/C targets proteins for degradation to promote anaphase progression; it does not remove phosphates from mitotic CDK."
+        "text": "Inhibit the complex that degrades mitotic cyclin in anaphase, then measure mitotic CDK activity and mitotic entry.",
+        "rationale": "Not quite: That complex targets proteins for degradation to promote anaphase progression; it does not remove phosphates from mitotic CDK."
       }
     ],
     "answer": "A",
@@ -168,7 +168,7 @@
       {
         "key": "B",
         "text": "The spindle checkpoint holds the cells at metaphase until chromosomes attach to microtubules.",
-        "rationale": "Not quite: The spindle checkpoint acts after chromosomes condense and align, but these cells have few condensed chromosomes."
+        "rationale": "Not quite: The spindle checkpoint monitors spindle attachment during mitosis, but these cells have few condensed chromosomes."
       },
       {
         "key": "C",
@@ -224,22 +224,22 @@
     "options": [
       {
         "key": "A",
-        "text": "Spindle-attachment signaling holds APC/C inactive, so sister chromatids stay joined after mitosis begins.",
+        "text": "Spindle-attachment signaling keeps chromatid separation blocked, so sister chromatids stay joined after mitosis begins.",
         "rationale": "Not quite: The spindle checkpoint arrests cells already in mitosis, which would raise the mitotic fraction rather than lower it."
       },
       {
         "key": "B",
-        "text": "A damage-activated kinase cascade blocks Cdc25, so cyclin B-CDK1 stays inhibited until repair is complete.",
-        "rationale": "Correct: Damage signaling restrains Cdc25 and maintains inhibitory phosphorylation of cyclin B-CDK1, holding 4N cells in G2 and lowering the mitotic fraction."
+        "text": "A damage-activated kinase cascade keeps mitotic CDK inhibited until DNA repair is complete.",
+        "rationale": "Correct: Damage signaling maintains inhibitory phosphorylation of mitotic CDK, holding 4N cells in G2 and lowering the mitotic fraction."
       },
       {
         "key": "C",
-        "text": "Replication-stress signaling slows origin firing, so cells remain in S phase with partly replicated DNA.",
+        "text": "Replication-stress signaling slows DNA synthesis, so cells remain in S phase with partly replicated DNA.",
         "rationale": "Not quite: Cells held in S phase would have DNA content between 2N and 4N, not mostly 4N."
       },
       {
         "key": "D",
-        "text": "A growth-factor pathway lowers cyclin D-CDK4/6 activity, so cells remain in G1 with unreplicated DNA.",
+        "text": "A growth-factor pathway lowers G1 CDK activity, so cells remain in G1 with unreplicated DNA.",
         "rationale": "Not quite: Cells held in G1 would have 2N DNA content, not 4N."
       }
     ],
@@ -309,7 +309,7 @@
     "id": "biology-4.6-q10",
     "topicId": "4.6",
     "kind": "frq",
-    "stem": "Researchers compare four independent cultures of cells treated with a CDK inhibitor or vehicle; each culture contains 100 cells. After 24 hours, the mean percentages ± SD in G1 are 81.25 ± 4.4% for inhibitor and 48.25 ± 3.1% for vehicle; the means in S phase are 7.50 ± 1.6% and 32.75 ± 2.5%, respectively. In a separate UV experiment, four cultures each contribute 100 daughter cells. Mean time from UV exposure to the next division is 12.1 ± 1.8 h with a functional DNA-damage checkpoint and 2.2 ± 0.7 h after checkpoint-gene deletion. New mutations occur in 3.50 ± 1.2% and 22.00 ± 3.5% of daughter cells, respectively. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) A second drug prevents the cyclin from binding the same CDK. Predict how the percentage of treated cells in G1 would compare with that of untreated cells, and explain your prediction using the role of cyclin binding in CDK activity. (c) Explain a possible relationship between time to division and mutation frequency in the UV experiment. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
+    "stem": "Researchers compare four independent cultures per treatment (CDK inhibitor or vehicle); each culture contains 100 cells. After 24 hours, the mean percentages ± SD in G1 are 81.25 ± 4.4% for inhibitor and 48.25 ± 3.1% for vehicle; the means in S phase are 7.50 ± 1.7% and 32.75 ± 2.5%, respectively. In a separate UV experiment, four cultures per group each contribute 100 daughter cells. Mean time from UV exposure to the next division is 12.1 ± 1.8 h with a functional DNA-damage checkpoint and 2.2 ± 0.7 h after checkpoint-gene deletion. New mutations occur in 3.50 ± 1.3% and 22.00 ± 3.5% of daughter cells, respectively. (a) Identify the transition that the inhibited CDK normally promotes, and justify your answer using the percentages. (b) A second drug prevents the cyclin from binding the same CDK. Predict how the percentage of treated cells in G1 would compare with that of untreated cells, and explain your prediction using the role of cyclin binding in CDK activity. (c) Explain a possible relationship between time to division and mutation frequency in the UV experiment. (d) Predict how loss of the checkpoint gene affects the risk of cancer-promoting mutations accumulating in a cell lineage, and justify your prediction using the data.",
     "rubric": [
       {
         "points": 1,

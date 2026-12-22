@@ -200,7 +200,7 @@
       {
         "key": "A",
         "text": "$3x^2-2x$",
-        "rationale": "Not quite: Differentiating the numerator and denominator separately and subtracting gives $3x^2-2x$, but a quotient rule is needed."
+        "rationale": "Not quite: Differentiating the numerator and denominator separately and subtracting gives $3x^2-2x$, but this ignores how the two expressions are divided."
       },
       {
         "key": "B",
@@ -215,7 +215,7 @@
       {
         "key": "D",
         "text": "$3$",
-        "rationale": "Not quite: Differentiating only $x^3+1$ gives $3x^2$; the denominator contribution is still required."
+        "rationale": "Not quite: Using only the numerator derivative gives $3x^2/x^2=3$ and ignores the changing denominator."
       }
     ],
     "answer": "C",
@@ -259,11 +259,11 @@
     "id": "calculus-bc-2.9-q09",
     "topicId": "2.9",
     "kind": "frq",
-    "stem": "A concentration model is $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate the rate at $x=1$. (c) Identify the input excluded by the original model. (d) Describe the model’s one-sided behavior near that input and explain why it cannot be assigned a finite value there.",
+    "stem": "A concentration model is $f(x)=\\frac{x^2+2}{x+1}$. (a) Find $f'(x)$. (b) Evaluate the rate at $x=1$. (c) Identify the input excluded by the original model. (d) Describe the model’s one-sided behavior near that input and decide whether a finite assignment can make it continuous there. Justify your answer.",
     "rubric": [
       {
         "points": 1,
-        "criterion": "Applies the quotient rule to obtain $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
+        "criterion": "Finds $f'(x)=\\frac{x^2+2x-2}{(x+1)^2}$.",
         "scoringNotes": {
           "acceptable": [
             "The quotient-rule numerator is $2x(x+1)-(x^2+2)=x^2+2x-2$, over $(x+1)^2$."
@@ -302,7 +302,7 @@
         "criterion": "Finds that $f(x)$ approaches $-\\infty$ from the left of $-1$ and $+\\infty$ from the right.",
         "scoringNotes": {
           "acceptable": [
-            "The numerator stays positive near $-1$, while the denominator changes from negative to positive across it."
+            "The numerator tends to 3 while $x+1\\to0^-$ from the left and $x+1\\to0^+$ from the right, so the left limit is $-\\infty$ and the right limit is $+\\infty$."
           ],
           "unacceptable": [
             "The limit at $x=-1$ is finite."
@@ -360,7 +360,7 @@
         "criterion": "Interprets the positive derivative as concentration increasing at $4/9$ mg/L per hour at $t=1$ hour.",
         "scoringNotes": {
           "acceptable": [
-            "At one hour the concentration is rising by about $4/9$ mg/L for each additional hour."
+            "At one hour the concentration is increasing at $4/9$ mg/L per hour."
           ],
           "unacceptable": [
             "The calculation reports $4/9$ mg/L as the concentration value rather than its rate of change."
