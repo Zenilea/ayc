@@ -76,13 +76,13 @@
       },
       {
         "key": "B",
-        "text": "Subunit above 5 nM binds an allosteric site and reduces catalytic activity, offsetting further complex formation.",
+        "text": "Subunit above 5 nM binds an allosteric site and lowers the total catalytic rate below its value at 5 nM.",
         "rationale": "Not quite: This predicts that added subunit lowers activity; the measured rate is similar at 5 and 10 nM rather than lower."
       },
       {
         "key": "C",
         "text": "Complexes keep forming until a different component becomes scarce, and that component then sets the rate.",
-        "rationale": "Correct: A rise followed by a plateau indicates that a different required component, here one of the three constant subunits, becomes rate-limiting."
+        "rationale": "Correct: A rise followed by a plateau fits a shift in the limiting component to one of the three constant subunits."
       },
       {
         "key": "D",
@@ -136,7 +136,7 @@
       {
         "key": "A",
         "text": "The substitutions change the bond angles within each peptide bond, so the backbone adopts a different conformation.",
-        "rationale": "Not quite: Every peptide bond has the same planar geometry regardless of the R group attached, so the substitutions do not alter it."
+        "rationale": "Not quite: Peptide bonds remain nearly planar. The substitutions directly change side-chain interactions."
       },
       {
         "key": "B",
@@ -198,7 +198,7 @@
       {
         "key": "A",
         "text": "The variant binds the substrate more tightly, because the uncharged residue forms stronger hydrogen bonds with the substrate.",
-        "rationale": "Not quite: An uncharged residue gives up the ionic attraction to the positive substrate, which is stronger than the hydrogen bonding it can add."
+        "rationale": "Not quite: The substitution removes an ionic attraction, and there is no evidence that stronger hydrogen bonds replace it."
       },
       {
         "key": "B",
@@ -213,7 +213,7 @@
       {
         "key": "D",
         "text": "The variant binds the substrate less tightly, because the ionic attraction to the substrate is lost.",
-        "rationale": "Correct: The uncharged side chain cannot attract the positive substrate, so binding in the active site is weaker."
+        "rationale": "Correct: Losing the ionic attraction to the positive substrate is likely to weaken binding."
       }
     ],
     "answer": "D",
@@ -347,7 +347,7 @@
     "id": "biology-1.7-q11",
     "topicId": "1.7",
     "kind": "mcq",
-    "stem": "A lab compares enzyme rates in two buffers and observes means of 9.8 µmol/min at pH 7 and 5.0 µmol/min at pH 8. What difference should the lab report for the pH 7 mean relative to the pH 8 mean?",
+    "stem": "A lab compares enzyme rates in two buffers and observes means of 9.8 µmol/min at pH 7 and 5.0 µmol/min at pH 8. What difference in µmol/min should the lab report for the pH 7 mean relative to the pH 8 mean?",
     "stimulusId": "biology-s01",
     "options": [
       {
@@ -475,7 +475,7 @@
     "id": "biology-1.7-q15",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "A researcher measures product formed per minute at three temperatures. Tubes at each temperature are prepared in the same way and incubated for the same time; one additional tube containing substrate and buffer but no enzyme is incubated at 25°C. Each value is a mean with a 95% confidence interval.\n\n| Temperature (°C) | Mean rate (units/min) | 95% CI half-width (units/min) |\n| ---: | ---: | ---: |\n| 10 | 12 | 2 |\n| 25 | 38 | 3 |\n| 50 | 4 | 1 |\n\n(a) Explain how temperature can affect enzyme-catalyzed rate across the tested range. (b) Identify the independent variable and explain what result from the additional tube would show that the product comes from enzyme activity. (c) Identify one variable that must be controlled and explain how a difference in it would affect the comparison. (d) Calculate the change in mean rate from 10°C to 25°C. (e) Use the confidence intervals to assess whether the 10°C and 25°C means differ and identify the highest mean. (f) Predict the mean rate at 60°C and justify the prediction using enzyme structure.",
+    "stem": "A researcher measures product formed per minute at three temperatures. Tubes at each temperature are prepared in the same way and incubated for the same time; at each temperature an additional tube contains substrate and buffer but no enzyme. Each value is a mean with a 95% confidence interval.\n\n| Temperature (°C) | Mean rate (units/min) | 95% CI half-width (units/min) |\n| ---: | ---: | ---: |\n| 10 | 12 | 2 |\n| 25 | 38 | 3 |\n| 50 | 4 | 1 |\n\n(a) Explain how temperature can affect enzyme-catalyzed rate across the tested range. (b) Identify the independent variable and explain what result from the additional tubes would show that the product comes from enzyme activity. (c) Identify one variable that must be controlled and explain how a difference in it would affect the comparison. (d) Calculate the change in mean rate from 10°C to 25°C. (e) Use the confidence intervals to assess whether the 10°C and 25°C means differ and identify the highest mean. (f) Predict the mean rate at 60°C and justify the prediction using enzyme structure.",
     "frqType": "interpret-experimental",
     "rubric": [
       {
@@ -504,13 +504,13 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Explains that little or no product in the no-enzyme tube would show the product formed in the other tubes comes from the enzyme.",
+        "criterion": "(b) Explains that little or no product in the no-enzyme tubes would show the product formed in the other tubes comes from the enzyme.",
         "scoringNotes": {
           "acceptable": [
-            "If the tube without enzyme makes little or no product, the product in the other tubes must be due to the enzyme."
+            "If each tube without enzyme makes little or no product, the product in the other tubes must be due to the enzyme."
           ],
           "unacceptable": [
-            "The no-enzyme tube should make as much product as the 25°C tube."
+            "The no-enzyme tubes should make as much product as the enzyme tubes at 25°C."
           ]
         }
       },
@@ -653,7 +653,7 @@
     "id": "biology-1.7-q17",
     "topicId": "1.7",
     "kind": "frq",
-    "stem": "Catalase converts hydrogen peroxide into water and oxygen, and a researcher varies substrate concentration while keeping catalase preparation, temperature, and pH constant. Initial oxygen production is measured for equal time intervals in replicate trials.\n\n| Hydrogen peroxide (mM) | Mean initial rate (µmol O₂/min) | 95% CI half-width |\n| ---: | ---: | ---: |\n| 2 | 11 | 2 |\n| 5 | 23 | 3 |\n| 10 | 25 | 3 |\n\n(a) Explain how catalase increases the reaction rate without changing the overall free-energy difference, and explain whether the catalase is consumed. (b) Identify the independent variable and the negative control. (c) Calculate the rate increase from 2 mM to 5 mM and use the confidence intervals to assess whether the 5 mM and 10 mM means differ significantly, and identify which mean is numerically larger. (d) Predict the effect of adding more catalase at 10 mM substrate and justify your prediction.",
+    "stem": "Catalase converts hydrogen peroxide into water and oxygen, and a researcher varies substrate concentration while keeping catalase preparation, temperature, and pH constant. Initial oxygen production is measured for equal time intervals in replicate trials.\n\n| Hydrogen peroxide (mM) | Mean initial rate (µmol O₂/min) | 95% CI half-width |\n| ---: | ---: | ---: |\n| 2 | 11 | 2 |\n| 5 | 23 | 3 |\n| 10 | 25 | 3 |\n\n(a) Explain how catalase increases the reaction rate without changing the overall free-energy difference, and explain whether the catalase is consumed. (b) Identify the independent variable and propose a negative control for this assay. (c) Calculate the rate increase from 2 mM to 5 mM and use the confidence intervals to assess whether the 5 mM and 10 mM means differ significantly, and identify which mean is numerically larger. (d) Predict the effect of adding more catalase at 10 mM substrate and justify your prediction.",
     "frqType": "interpret-experimental",
     "rubric": [
       {
@@ -694,7 +694,7 @@
       },
       {
         "points": 1,
-        "criterion": "(b) Identifies the no-enzyme treatment as the negative control.",
+        "criterion": "(b) Proposes a negative control, such as hydrogen peroxide incubated without catalase (or with heat-denatured catalase) under the same conditions.",
         "scoringNotes": {
           "acceptable": [
             "A reaction mixture without catalase provides the negative control for product formation."
